@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T15:31:28.762Z",
+  "last_updated": "2026-12-06T15:49:11.457Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "1e15836269a3ca7d24ba38799d172517381cb43e608a91e3ace797a6cde290e2",
-      "verified_at": "2026-12-05T16:04:16.327Z",
+      "content_hash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
+      "verified_at": "2026-12-06T15:49:11.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:04:16.327Z"
+      "last_updated": "2026-12-06T15:49:11.456Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
-      "verified_at": "2026-12-05T07:14:08.287Z",
+      "content_hash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
+      "verified_at": "2026-12-06T15:48:57.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:14:08.287Z"
+      "last_updated": "2026-12-06T15:48:57.481Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",

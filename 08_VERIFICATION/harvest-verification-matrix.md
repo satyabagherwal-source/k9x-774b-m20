@@ -16724,3 +16724,5 @@
 | `CYCLE-20261206-6Y4N` | `2026-12-06T14:39:46.247Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12634` | Yes (`f4cc88b1...`) |
 | `CYCLE-20261206-19PJ` | `2026-12-06T15:31:20.551Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12635` | Yes (`ded6532c...`) |
 | `CYCLE-20261206-1G17` | `2026-12-06T15:31:28.747Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12636` | Yes (`9fcff254...`) |
+| `CYCLE-20261206-NX88` | `2026-12-06T15:48:57.464Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12637` | Yes (`bb4d9a07...`) |
+| `CYCLE-20261206-O80G` | `2026-12-06T15:49:11.440Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12638` | Yes (`eb444429...`) |

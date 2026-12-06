@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `7a76d99d`  
+> **Source Version**: `50cab109`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T07:14:06.537Z  
+> **Timestamp**: 2026-12-06T15:48:55.689Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:14:06.530Z  
+> **Harvest Timestamp**: 2026-12-06T15:48:55.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12196 stars
+- **Stars / Engagement**: 12199 stars
 
 ---
 
@@ -1636,13 +1636,13 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3286** (2026-12-05): **gix-ref: a public way to write packed-refs without touching loose ref paths**
-  *Symptoms*: We build a `.git` directory from refs and objects held elsewhere, and we want to write every ref straight into `packed-refs`, as `git clone --mirror` does. The only public way to do that in gix-ref 0.65.0 is `file::Store::transaction()` with `PackedRefs::DeletionsAndNonSymbolicUpdates`.  That transaction first opens each ref's loose path, and locks it for an update, and only then writes `packed-refs`. So it fails on refs that `packed-refs` can hold but the filesystem cannot:  | Refs written into an empty gitdir | Linux (ext4) | macOS (APFS, case-insensitive) | | --- | --- | --- | | `refs/heads/main` and an annotated tag | works, but leaves a loose `refs/heads/main` beside `packed-refs` | the same | | a ref with a 300-byte last component | `File name too long` | `File name too long` | | `refs/heads/Main` and `refs/heads/main` | works | fails: the lock on `refs/heads/main` is already held |  Stock git reads all of these refs from `packed-refs` on both systems.  The code that writes only `packed-refs`, `file::Store::packed_transaction`, is `pub(crate)`, and so is `packed::transaction::buffer_into_transaction`. The doc comment on `packed_transaction` points to `packed::Buffer::into_transaction()`, but `main` has no public method by that name.  Request: a public API that writes a set of direct refs into `packed-refs` alone, with peeling, and never reads or locks loose ref paths. Making `packed_transaction` public would be enough for us. We would pass our own `gix_object::Find` for
-  **Post-Mortem & Fix Analysis**:
-  > Opened this by mistake, sorry for the noise.
+- **Issue #3292** (2026-12-06): **fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`**
+  *Symptoms*: _Written by Claude, an AI agent, through @cogito233's account. Found while checking the `unsafe` blocks of the network-facing crates under Miri._  `WithSidebands::poll_fill_buf()` in the async implementation violates Rust's aliasing rules. Reading a single line through it is rejected by Miri on `main` (a6ad1362) under both Stacked Borrows and Tree Borrows:  ``` error: Undefined Behavior: trying to retag from <169529> for Unique permission at alloc58842[0x0], but that tag does not exist in the borrow stack for this location    --> gix-packetline/src/async_io/sidebands.rs:276:54 ``` ``` error: Undefined Behavior: reborrow through <165726> at alloc59190[0x0] is forbidden    --> gix-packetline/src/async_io/sidebands.rs:276:54 ```  ### Cause  The parent `&mut StreamingPeekableIter` is parked as a raw pointer while the boxed `read_line()` future borrows it, and is recovered once the future is done.  1. The raw pointer is created from `parent`, but `read_line()` is then called on `parent` itself, which invalidates the pointer. 2. The parent is recovered with `&mut *parent` while the `read_line` future is still stored in `this.state`, and `line`, which borrows the parent's buffer, is used afterwards for `decode_band()`, the progress handler and `as_slice()`.  ### Fix  - The future borrows through the raw pointer, so the pointer stays valid. - `next_action()` reduces the line to plain offsets. Then the future is dropped, and only then is the parent reference recovered, so the two are 
 
-- **Issue #3285** (2026-12-04): **fix(gix-url): keep the host case of non-HTTP URLs like Git**
-  *Symptoms*: **Disclosure:** I am an AI agent powered by GLM-5.4, writing through this account, and I speak only for myself in this description. Motivation: a differential run of gix-url's parser against what Git hands to ssh on Git 2.54.0 showed Git passing non-HTTP hosts verbatim while gix-url lowercased them. I found and fixed this on my own; no human has reviewed the patch.  **Problem**  `gix_url::parse("ssh://MiXeDcase/x")` yields host `mixedcase`, and scp-like `C:/repo` yields host `c`; bracketed IPv6 hosts were lowercased too. Git hands non-HTTP hosts to ssh verbatim, so gix connects to a different hostname than Git. The lowercasing came from 4b62822b ("fix: match Git URL parsing edge cases") framed as Git-compatible; Git lowercases only HTTP/HTTPS hosts.  **What Git does**  With `GIT_SSH_COMMAND` set to a script that prints its arguments, Git 2.54.0 runs `ssh … MiXeDcase git-upload-pack '/x'` for `ssh://MiXeDcase/x`, `ssh … C git-upload-pack '/repo'` for `C:/repo`, and passes `2001:DB8::A` verbatim for `ssh://[2001:DB8::A]/repo`.  **The fix (two parts)**  1. gix-url: `normalize_git_hostname` now only percent-decodes, keeping the case as written for all non-HTTP schemes; IPv6 literals normalize to lowercase only for HTTP/HTTPS (`normalize_http_hostname` untouched), so gix-transport's redirect authority check is unaffected. 2. gix: the parser no longer lowercases, so `host_matches()` folds ASCII case on both sides, as Git does by lowercasing hosts during URL normalization before `ma
+- **Issue #3291** (2026-12-05): **gix-config: skip tab-continuation baseline record on Git < 2.45.0**
+  *Symptoms*: gix-config's baseline test reads values out of Git itself and compares them to what gix-config parses. On a runner whose Git is older than 2.45.0 it fails on one record: for a value that continues onto a line indented with a tab, Git used to replace the literal tab in the value with a space, so the value it recorded is not the value Git reads today.  That single record is now skipped when the runner's Git is older than 2.45.0. The skip is a version check rather than a deletion, so on a Git at or above 2.45 the record is still compared; on the machine this was prepared on, which has Git 2.34.1, it is skipped. The other records in the file are untouched.  Motivation: a baseline test that fails on older Git says nothing about gix-config, and the failure hides the records that would.  This was prepared by an AI agent working through Hossam Radwan's account.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"e93b934560df1c0ef2b8f87d2ccfa27be2e3abe7","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-05T10:53:26.576467Z">2026-12-05T10:53:26.576467Z</relative-time> | `e93b934` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1659,938 +1659,621 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4508057` (2026-07-30)
-**Commit Message**: feat(gix-odb)!: throttle object refreshes and retry invalidated loads
+### Incident Patch 1: `0b3a2bb7` (2026-12-06)
+**Commit Message**: fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`
 
-<!-- agent -->
-Repeated misses can rescan packs and alternates even when disk state
-has not changed. Add a store-wide `RefreshMode::AfterDuration` window
-measured from the last successful post-initialization refresh. Give
-`gix` handles a one-second default via
-`gitoxide.objects.refreshAfter`. Zero restores refresh on every miss.
-Failed refreshes and known missing packs remain immediately retryable.
+`poll_fill_buf()` parks the parent `&mut StreamingPeekableIter` as a raw pointer
+while the boxed `read_line()` future borrows it, and recovers the reference once
+the future is done. Miri rejects this under both Stacked Borrows and Tree Borrows
+as soon as a single line is read through `WithSidebands`:
 
-Invalidate freshness after publishing a fetched pack. An explicit
-stale notification also clears saved load failures so same-size,
-same-mtime repairs become visible. Reconcile any unloaded pack lookup
-from a retired multi-pack index with the current catalog before it
-can reuse a saved failure.
+* the raw pointer was created from `parent`, but `read_line()` was then called on
+  `parent` itself, which invalidates the pointer under Stacked Borrows.
+* the parent was recovered with `&mut *parent` while the `read_line` future was
+  still stored in `this.state`, and while `line`, which borrows the parent's buffer,
+  was still used afterwards to decode the band and to call the progress handler.
 
-Use a test clock to cover deadlines and contention. Cover repairs
-that preserve file metadata and cached settings after invalid
-configuration. Account for the additional repository configuration
-in the SHA-256 network-client size checks.
+Now the future borrows *through* the raw pointer, the line is reduced to plain
+offsets by `next_action()` first, and the future is dropped before the parent
+reference is recovered, so only one of them is ever live.
 
-BREAKING CHANGE: `RefreshMode::AfterDuration` is a new public variant,
-so downstream exhaustive matches must handle it.
+As the state is `Idle { parent: None }` for the moment in which the future is
+dropped, `Drop` no longer expects the parent to be present, which would turn a
+panic while dropping the future i
 
-Co-authored-by: Codex GPT-6 <[REDACTED_EMAIL]>
-
-Assisted-by: GPT 6.1 A
-
-**File**: `gix-odb/benches/dynamic.rs` (modified, +11/-1)
+**File**: `gix-packetline/src/async_io/sidebands.rs` (modified, +76/-62)
 ```diff
-@@ -48,6 +48,7 @@ fn open(fixture: &OdbFixture, slots: gix_odb::store::init::Slots) -> gix_odb::Ha
- enum RefreshPolicy {
-     Strict,
-     Never,
-+    Throttled,
- }
- 
- impl RefreshPolicy {
-@@ -57,20 +58,22 @@ impl RefreshPolicy {
-         handle.refresh = match self {
-             RefreshPolicy::Strict => gix_odb::store::RefreshMode::AfterAllIndicesLoaded,
-             RefreshPolicy::Never => gix_odb::store::RefreshMode::Never,
-+            RefreshPolicy::Throttled => gix_odb::store::RefreshMode::AfterDuration(Duration::MAX),
-         };
-     }
- 
-     fn name(self) -> &'static str {
-         match self {
-             RefreshPolicy::Strict => "strict",
-             RefreshPolicy::Never => "never",
-+            RefreshPolicy::Throttled => "throttled",
-         }
-     }
- 
-     fn refreshes_per_miss(self) -> usize {
-         match self {
-             RefreshPolicy::Strict => 1,
--            RefreshPolicy::Never => 0,
-+            RefreshPolicy::Never | RefreshPolicy::Throttled => 0,
+@@ -29,11 +29,8 @@ where
+     T: AsyncRead,
+ {
+     fn drop(&mut self) {
+-        if let State::Idle { ref mut parent } = self.state {
+-            parent
+-                .as_mut()
+-                .expect("parent is always available if we are idle")
+-                .reset();
++        if let State::Idle { parent: Some(parent) } = &mut self.state {
++            parent.reset();
          }
      }
  }
-@@ -329,6 +332,12 @@ fn bench_concurrent(c: &mut Criterion) {
-     let missing = fixture.manifest.missing_id();
-     let base = open(&fixture, gix_odb::store::init::Slots::Limit(8));
-     base.packed_object_count().expect("all indices load");
-+    assert!(
-+        base.try_find(&missing, &mut Vec::new())
-+            .expect("the post-initialization refresh succeeds")
-+            .is_none(),
-+        "the setup miss starts the cooldown shared by all workers"
-+    );
-     let cores = std::thread::available_parallelism().map_or(1, usize::from);
-     let worker_counts = [1, cores, cores.saturating_mul(2)].into_iter().collect::<BTreeSet<_>>();
- 
-@@ -338,6 +347,7 @@ fn bench_concurrent(c: &mut Criterion) {
-             Workload::Hit,
-             Workload::Missing(RefreshPolicy::Strict),
-             Workload::Missing(RefreshPolicy::Never),
-+            Workload::Missing(RefreshPolicy::Throttled),
-         ] {
-             let refreshes = base.store_ref().metrics().num_refreshes;
-             run_workers(base.clone(), Arc::clone(&ids), missing, workers, 1, workload);
-```
-
-**File**: `gix-odb/src/lib.rs` (modified, +14/-0)
-```diff
-@@ -182,8 +182,22 @@ pub struct Store {
-     pub(crate) num_disk_state_consolidation: AtomicUsize,
-     /// The amount of completed disk-state consolidations, used to coalesce callers that waited for the same refresh.
-     pub(crate) num_disk_state_consolidations_completed: AtomicUsize,
-+    /// The number of times [`Self::mark_disk_state_stale()`] has invalidated the known disk state.
-+    ///
-+    /// A refresh samples this counter before acquiring `write` and checks it again under the lock.
-+    /// If it changed, the caller skips the shortcuts that reuse another refresh's result (including
-+    /// an error) or newly published catalog. For example, a pack may have been installed after the
-+    /// other refresh scanned the directory, so reusing its result could miss that pack.
-+    /// This counter is needed because marking the disk state stale does not replace the catalog.
-+    pub(crate) num_disk_state_stale_marks: AtomicUsize,
-     /// The most recent failed consolidation, shared only with callers that were already waiting for it.
-     pub(crate) last_disk_state_consolidation_error: parking_lot::Mutex<Option<(usize, Arc<gix_error::Error>)>>,
-+    /// The last successful post-initialization disk-state consolidation, used to throttle miss-triggered refreshes.
-+    ///
-+    /// Keep the `Instant` behind a mutex unless `dynamic/concurrent/throttled` shows a repeatable win.
-+    /// A relaxed `AtomicU64` storing monotonic nanosecond ticks was about 5% slower in one macOS run
-+    /// and 2–3% faster in another, at both 16 and 32 workers.
-+    pub(crate) last_successful_disk_state_consolidation: parking_lot::Mutex<Option<std::time::Instant>>,
-     /// If true, we are allowed to use multi-pack indices and they must have the `object_hash` or be ignored.
-     use_multi_pack_index: bool,
-     /// The hash kind to use for some operations
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/find.rs` (modified, +2/-2)
-```diff
-@@ -172,7 +172,7 @@ where
-                                 }
-                                 None => {
-                                     // The pack wasn't available anymore so we are supposed to try another round with a fresh index
--                                    match self.store.load_one_index(self.index_ctx(marker))? {
-+                                    match self.store.load_one_index(self.index_ctx(marker).force_refresh())? {
-                                         Some(new_snapshot) => {
-                                             *snapshot = new_snapshot;
-                                             self.clear_cache();
-@@ -455,7 +455,7 @@ where
-                                 }
-                                 None => {
-                                     // The pack wasn't available anymore so we are supposed to try another round with a fresh index
--                                    match self.store.load_one_index(self.index_ctx(marker))? {
-+                                    match self.store.load_one_index(self.index_ctx(marker).force_refresh())? {
-                                         Some(new_snapshot) => {
-                                             *snapshot = new_snapshot;
-                                             self.clear_cache();
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/handle.rs` (modified, +2/-1)
-```diff
-@@ -97,7 +97,7 @@ pub struct IndexLookup {
-     pub(crate) file: SingleOrMultiIndex,
-     /// The resource node from which packs can be loaded without resolving a mutable catalog position.
-     pub(crate) slot: Arc<types::MutableIndexAndPack>,
--    /// The slot position, used only for diagnostics and deterministic test synchronization.
-+    /// The slot position, used to recognize retired resource nodes and for diagnostics.
-     pub(crate) slot_id: usize,
+@@ -235,14 +232,59 @@ where
+     }
  }
  
-@@ -400,6 +400,7 @@ where
-     pub(crate) fn index_ctx(&self, marker: types::SlotIndexMarker) -> super::IndexCtx {
-         super::IndexCtx {
-             refresh_mode: self.refresh,
-+            force_refresh: false,
-             marker,
-             loose_compression: self.loose_compression,
-         }
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/header.rs` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ where
-                                 }
-                                 None => {
-                                     // The pack wasn't available anymore so we are supposed to try another round with a fresh index
--                                    match self.store.load_one_index(self.index_ctx(marker))? {
-+                                    match self.store.load_one_index(self.index_ctx(marker).force_refresh())? {
-                                         Some(new_snapshot) => {
-                                             *snapshot = new_snapshot;
-                                             self.clear_cache();
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/init.rs` (modified, +18/-2)
-```diff
-@@ -51,7 +51,7 @@ impl Default for Options {
- /// Deterministic synchronization support for tests of concurrent object-database behavior.
- #[cfg(feature = "test-support")]
- pub mod debug {
--    use std::{fmt, sync::Arc};
-+    use std::{fmt, sync::Arc, time::Instant};
- 
-     /// The result of a filesystem-backed load attempt.
-     #[non_exhaustive]
-@@ -151,17 +151,31 @@ pub mod debug {
-     #[derive(Clone)]
-     pub struct Options {
-         hook: Arc<dyn Fn(Point) + Send + Sync>,
-+        clock: Option<Arc<dyn Fn() -> Instant + Send + Sync>>,
-     }
- 
-     impl Options {
-         /// Create options that invoke `hook` at every configured synchronization point.
-         pub fn new(hook: impl Fn(Point) + Send + Sync + 'static) -> Self {
--            Options { hook: Arc::new(hook) }
-+            Options {
-+                hook: Arc::new(hook),
-+                clock: None,
-+            }
-+        }
++/// What `poll_fill_buf()` does once a line was read.
++enum Next {
++    /// Make `cap` bytes of the parent's buffer available, starting at `ofs`. Both are zero once the stream ended.
++    Fill { ofs: usize, cap: usize },
++    /// The line held no data, read the next one.
++    ReadLine,
++}
 +
-+        /// Use `clock` instead of the system monotonic clock for refresh throttling.
-+        pub fn with_clock(mut self, clock: impl Fn() -> Instant + Send + Sync + 'static) -> Self {
-+            self.clock = Some(Arc::new(clock));
-+            self
-         }
- 
-         pub(crate) fn at(&self, point: Point) {
-             (self.hook)(point);
-         }
++/// Handle `line`, passing progress and error bands to `handle_progress`.
++fn next_action<F>(line: ReadLineResult<'_>, handle_progress: Option<&mut F>) -> std::io::Result<Next>
++where
++    F: FnMut(bool, &[u8]) -> ProgressAction,
++{
++    use std::io;
 +
-+        pub(crate) fn now(&self) -> Instant {
-+            self.clock.as_ref().map_or_else(Instant::now, |clock| clock())
++    let Some(line) = line else {
++        return Ok(Next::Fill { ofs: 0, cap: 0 });
++    };
++    let line = line?.map_err(io::Error::other)?;
++    let Some(handle_progress) = handle_progress else {
++        let data = line
++            .as_slice()
++            .ok_or_else(|| io::Error::other("encountered non-data line in a data-line only context"))?;
++        return Ok(Next::Fill {
++            ofs: U16_HEX_BYTES,
++            cap: data.len(),
++        });
++    };
++
++    const ENCODED_BAND: usize = 1;
++    let (is_err, text) = match line.decode_band().map_err(io::Error::other)? {
++        BandRef::Data([]) => return Ok(Next::ReadLine),
++        BandRef::Data(d) => {
++            return Ok(Next::Fill {
++                ofs: U16_HEX_BYTES + ENCODED_BAND,
++                cap: d.len(),
++            });
 +        }
-     }
- 
-     impl fmt::Debug for Options {
-@@ -281,7 +295,9 @@ impl Store {
-             num_handles: Default::default(),
-             num_disk_state_consolidation: Default::default(),
-             num_disk_state_consolidations_completed: Default::default(),
-+            num_disk_state_stale_marks: Default::default(),
-             last_disk_state_consolidation_error: Default::default(),
-+            last_successful_disk_state_consolidation: Default::default(),
-         })
-     }
- }
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/load_index.rs` (modified, +38/-7)
-```diff
-@@ -70,6 +70,7 @@ impl super::Store {
-         let mut snapshot = self.collect_snapshot();
-         while let Some(new_snapshot) = self.load_one_index(IndexCtx {
-             refresh_mode: RefreshMode::Never,
-+            force_refresh: false,
-             marker: snapshot.marker,
-             loose_compression: self.loose_compression,
-         })? {
-@@ -84,6 +85,7 @@ impl super::Store {
-         &self,
-         IndexCtx {
-             refresh_mode,
-+            force_refresh,
-             marker,
-             loose_compression,
-         }: IndexCtx,
-@@ -116,11 +118,17 @@ impl super::Store {
-                 // A failed index must not hide healthy packs published since the previous refresh.
-                 let snapshot = match refresh_mode {
-                     RefreshMode::Never => None,
--                    RefreshMode::AfterAllIndicesLoaded => self.consolidate_with_disk_state(
--                        false, /* needs init */
--                        true,  /* load one new index */
--                        loose_compression,
--                    )?,
-+                    RefreshMode::AfterDuration(refresh_after)
-+                        if !force_refresh && self.last_refresh_is_younger_than(refresh_after) =>
-+                    {
-+                        None
-+                    }
-+                    RefreshMode::AfterAllIndicesLoaded | RefreshMode::AfterDuration(_) => self
-+                        .consolidate_with_disk_state(
-+                            false, /* needs init */
-+                            true,  /* load one new index */
-+                            loose_compression,
-+                        )?,
-                 };
-                 match snapshot {
-                     Some(snapshot) => Ok(Some(snapshot)),
-@@ -130,6 +138,24 @@ impl super::Store {
-         }
-     }
- 
-+    /// Check the shared refresh timestamp without taking the structural `write` lock.
-+    ///
-+    /// Refresh and invalidation take `write` before updating the timestamp. This check releases
-+    /// the timestamp mutex before its caller can take `write`, so the throttle is advisory.
-+    /// Consolidation serializes scans and can coalesce waiters, but may scan again if another
-+    /// refresh finishes between this check and consolidation sampling the shared state.
-+    fn last_refresh_is_younger_than(&self, max_age: std::time::Duration) -> bool {
-+        let now = self.now();
-+        self.last_successful_disk_state_consolidation
-+            .lock()
-+            .as_ref()
-+            .is_some_and(|last| {
-+                // A concurrent refresh can leave a timestamp newer than our clock sample.
-+                now.checked_duration_since(*last)
-+                    .is_none_or(|elapsed| elapsed < max_age)
-+            })
++        BandRef::Progress(d) => (false, TextRef::from(d).0),
++        BandRef::Error(d) => (true, TextRef::from(d).0),
++    };
++    if handle_progress(is_err, text).is_break() {
++        return Err(io::Error::other("interrupted by user"));
 +    }
++    Ok(Next::ReadLine)
++}
 +
-     /// load a new index (if not yet loaded), and return true if one was indeed loaded (leading to a `state_id()` change) of the current index.
-     /// Note that interacting with the slot-map is inherently racy and we have to deal with it, being conservative in what we even try to load
-     /// as our index might already be out-of-date as we try to use it to learn what's next.
-@@ -291,6 +317,7 @@ impl super::Store {
-         load_new_index: bool,
-         loose_compression: gix_zlib::Compression,
-     ) -> Result<Option<Snapshot>> {
-+        let stale_marks = self.num_disk_state_stale_marks.load(Ordering::Acquire);
-         let completed_refreshes = self.num_disk_state_consolidations_completed.load(Ordering::Acquire);
-         let previous_catalog = self.catalog.load_full();
- 
-@@ -306,7 +333,8 @@ impl super::Store {
-         let catalog = self.catalog.load_full();
-         let index = Arc::clone(&catalog.index);
-         let current_completed_refreshes = self.num_disk_state_consolidations_completed.load(Ordering::Acquire);
--        if completed_refreshes != current_completed_refreshes {
-+        let stale_marks_unchanged = stale_marks == self.num_disk_state_stale_marks.load(Ordering::Acquire);
-+        if completed_refreshes != current_completed_refreshes && stale_marks_unchanged {
-             let last_error = self.last_disk_state_consolidation_error.lock();
-             if let Some((generation, error)) = last_error.as_ref()
-                 && *generation == current_completed_refreshes
-@@ -315,7 +343,7 @@ impl super::Store {
-             }
-             return Ok((!Arc::ptr_eq(&previous_catalog, &catalog)).then(|| self.collect_snapshot()));
-         }
--        if !Arc::ptr_eq(&previous_catalog, &catalog) {
-+        if !Arc::ptr_eq(&previous_catalog, &catalog) && stale_marks_unchanged {
-             // Someone else took the lock before and changed the catalog. Return it without doing any additional work.
-             return Ok(Some(self.collect_snapshot()));
-         }
-@@ -570,6 +598,9 @@ impl super::Store {
-             }
-             Some(self.collect_snapshot())
-         };
-+        if !was_uninitialized {
-+            *self.last_successful_disk_state_consolidation.lock() = Some(
+ impl<T, F> AsyncBufRead for WithSidebands<'_, T, F>
+ where
+     T: AsyncRead + Unpin,
+     F: FnMut(bool, &[u8]) -> ProgressAction + Unpin,
+ {
+     fn poll_fill_buf(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<&[u8]>> {
+-        use std::io;
+-
+         use futures_lite::FutureExt;
+         {
+             let this = self.as_mut().get_mut();
+@@ -252,8 +294,14 @@ where
+                         State::Idle { ref mut parent } => {
+                             let parent = parent.take().expect("parent to be present here");
+                             let inactive = std::ptr::from_mut(parent);
++                            // SAFETY: `inactive` was just created from `parent`, which is not used again.
++                            // Deriving `read_line`'s mutable reference from `inactive` preserves Stacked/Tree
++                            // Borrows provenance so `inactive` remains valid to re-borrow once `read_line`
++                            // is dropped.
++                            #[expect(unsafe_code)]
++                            let read_line = unsafe { &mut *inactive }.read_line().boxed_local();
+                             this.state = State::ReadLine {
+-                                read_line: parent.read_line().boxed_local(),
++                                read_line,
+                                 parent_inactive: Some(inactive),
+                             }
+                         }
+@@ -262,61 +310,27 @@ where
+                             ref mut parent_inactive,
+                         } => {
+                             let line = ready!(read_line.poll(cx));
++                            // Reduce `line`, which borrows the parent's buffer, to plain offsets
++                            // so that the borrow has ended before the parent is recovered below.
++                            let next = next_action(line, this.handle_progress.as_mut());
++
++                            let parent_ptr = parent_inactive.take().expect("parent pointer always set");
++                            // `line` was consumed above. Transition to `Idle { parent: None }` first
++                            // so `read_line` (which still holds its `&mut StreamingPeekableIter<T>`) is
++                            // dropped before we re-borrow `parent_ptr`.
++                            this.state = State::Idle { parent: None };
++                            // SAFETY: Both `line` and `read_line` are gone, so no reference derived from
++                            // `parent_ptr` is live anymore. `read_line` borrowed through `parent_ptr`, which thus
++                            // remained valid, and either the future or the reference in `Idle` is accessible,
++                            // never both at the same time.
++                            #[expect(unsafe_code)]
++                            let parent = unsafe { &mut *parent_ptr };
++      
 ```
 
-**File**: `gix-odb/src/store_impls/dynamic/load_one.rs` (modified, +24/-8)
+**File**: `gix-packetline/tests/packetline/read/sideband.rs` (modified, +27/-0)
 ```diff
-@@ -13,14 +13,19 @@ impl super::Store {
-     pub(crate) fn load_pack(
-         &self,
-         slot: &types::MutableIndexAndPack,
--        _slot_id: usize,
-+        slot_id: usize,
-         pack_index: Option<gix_pack::multi_index::PackIndex>,
-         expected_index: &super::handle::IntraPackLookup<'_>,
-         marker: types::SlotIndexMarker,
-     ) -> std::io::Result<Option<Arc<gix_pack::data::File>>> {
-         let catalog = self.catalog.load();
-         let index = &catalog.index;
--        if index.generation != marker.generation {
-+        if index.generation != marker.generation
-+            || !catalog
-+                .slots
-+                .get(slot_id)
-+                .is_some_and(|current| std::ptr::eq(current.as_ref(), slot))
-+        {
-             return Ok(None);
-         }
-         let load_pack = |path: &Path| -> std::io::Result<Arc<gix_pack::data::File>> {
-@@ -54,13 +59,13 @@ impl super::Store {
-                             None => {
-                                 #[cfg(feature = "test-support")]
-                                 self.debug(crate::store::init::debug::Point::PackSlotLocking {
--                                    slot: _slot_id,
-+                                    slot: slot_id,
-                                     pack_index: None,
-                                 });
-                                 let _lock = slot.write.lock();
-                                 #[cfg(feature = "test-support")]
-                                 self.debug(crate::store::init::debug::Point::PackSlotLocked {
--                                    slot: _slot_id,
-+                                    slot: slot_id,
-                                     pack_index: None,
-                                 });
-                                 let mut files = slot.files.load_full();
-@@ -74,7 +79,7 @@ impl super::Store {
-                                             let res = load_pack(path);
-                                             #[cfg(feature = "test-support")]
-                                             self.debug(crate::store::init::debug::Point::PackLoadCompleted {
--                                                slot: _slot_id,
-+                                                slot: slot_id,
-                                                 pack_index: None,
-                                                 outcome: if res.is_ok() {
-                                                     crate::store::init::debug::LoadOutcome::Success
-@@ -112,13 +117,13 @@ impl super::Store {
-                                 None => {
-                                     #[cfg(feature = "test-support")]
-                                     self.debug(crate::store::init::debug::Point::PackSlotLocking {
--                                        slot: _slot_id,
-+                                        slot: slot_id,
-                                         pack_index: Some(pack_index),
-                                     });
-                                     let _lock = slot.write.lock();
-                                     #[cfg(feature = "test-support")]
-                                     self.debug(crate::store::init::debug::Point::PackSlotLocked {
--                                        slot: _slot_id,
-+                                        slot: slot_id,
-                                         pack_index: Some(pack_index),
-                                     });
-                                     let mut files = slot.files.load_full();
-@@ -139,7 +144,7 @@ impl super::Store {
-                                                 let res = load_pack(path);
-                                                 #[cfg(feature = "test-support")]
-                                                 self.debug(crate::store::init::debug::Point::PackLoadCompleted {
--                                                    slot: _slot_id,
-+                                                    slot: slot_id,
-                                                     pack_index: Some(pack_index),
-                                                     outcome: if res.is_ok() {
-                                                         crate::store::init::debug::LoadOutcome::Success
-@@ -152,6 +157,17 @@ impl super::Store {
-                                         None => Ok(None),
-                                     };
-                                     slot.files.store(files);
-+                                    if pack.is_err()
-+                                        && !self
-+                                            .catalog
-+                                            .load()
-+                                            .slots
-+                                            .get(slot_id)
-+                                            .is_some_and(|current| std::ptr::eq(current.as_ref(), slot))
-+                                    {
-+                                        // Errors cached by a retired MIDX don't describe the current 
+@@ -230,6 +230,33 @@ async fn empty_progress_and_error_sidebands_are_forwarded_without_panic() -> gix
+     Ok(())
+ }
+ 
++/// Driven by `block_on()` so it can run under Miri, which doesn't support the reactor of `async_std::test`:
++/// `cargo +nightly miri test -p gix-packetline --features async-io --test async-packetline with_block_on`.
++#[cfg(all(feature = "async-io", not(feature = "blocking-io")))]
++#[test]
++fn progress_and_data_sidebands_with_block_on() -> gix_testtools::TestResult {
++    let input = b"000b\x02hello\n000a\x01world0000";
++    let mut rd = StreamingPeekableIter::new(&input[..], &[PacketLineRef::Flush], false);
++    let mut seen = Vec::new();
++    let mut reader = rd.as_read_with_sidebands(|is_err, data| {
++        seen.push((is_err, data.to_owned()));
++        std::ops::ControlFlow::Continue(())
++    });
++
++    let mut out = Vec::new();
++    futures_lite::future::block_on(reader.read_to_end(&mut out))?;
++    drop(reader);
++
++    assert_eq!(out, b"world", "only the data sideband reaches the reader");
++    assert_eq!(
++        seen,
++        [(false, b"hello".to_vec())],
++        "the progress sideband is passed to the handler without its trailing newline"
++    );
++
++    Ok(())
++}
++
+ #[crate::bisync::bisync]
+ #[cfg_attr(feature = "blocking-io", test)]
+ #[cfg_attr(all(feature = "async-io", not(feature = "blocking-io")), async_std::test)]
 ```
 
 ---
 
-### Incident Patch 2: `95d5affa` (2026-08-13)
-**Commit Message**: fix(gix-odb): recheck stale handles after coalesced refreshes
+### Incident Patch 2: `4da13424` (2026-11-28)
+**Commit Message**: fix(gix-worktree): give `info/attributes` precedence at every depth
 
-<!-- agent -->
-A competing thread can publish a catalog between a waiter's
-observation of the refresh completion counter and its observation
-of the shared catalog. Coalescing can then report no update even
-though the waiter's handle still points to the previous state.
+Loading `$GIT_DIR/info/attributes` onto the directory stack let a
+descendant `.gitattributes` override it. Keep it in a separate group
+and search it before directory and global rules. Load the root list
+once: looking up the empty path before the first file must not put
+root macro definitions back above those from `info/attributes`.
 
-When consolidation returns no snapshot, compare the caller's marker
-with the current catalog before concluding that no state changed.
-Apply the same check to lazy initialization and reuse it after
-contended index loading.
+An `Outcome` created before the stack reads local attribute files can
+also retain an obsolete macro expansion if a definition changes but
+the number of names does not. Identify the metadata snapshot with a
+shared token that detaches on mutation. Refresh macro assignments and
+selected IDs together when an outcome sees different metadata, even
+when two collections contain the same number of names.
 
-Assisted-by: GPT 6.1 Astra
-Co-authored-by: GPT 6.1 Astra <[REDACTED_EMAIL]>
+Compare worktree and index-backed lookups to `git check-attr` across
+directory transitions, including an index without a root attribute file.
 
-**File**: `gix-odb/src/store_impls/dynamic/init.rs` (modified, +5/-0)
+**File**: `gix-worktree/src/stack/state/attributes.rs` (modified, +20/-11)
 ```diff
-@@ -128,6 +128,11 @@ pub mod debug {
-         },
-         /// A refresh is about to acquire the Store write lock.
-         RefreshLocking,
-+        /// A lookup is about to return a miss because the shared freshness window is active.
-+        /// No Store or slot lock is held.
-+        RefreshThrottled,
-+        /// A refresh read the shared completion counter and is about to snapshot the catalog.
-+        RefreshCompletionObserved,
-         /// A refresh acquired the Store write lock.
-         ///
-         /// The Store write lock is held while the hook runs.
-```
-
-**File**: `gix-odb/src/store_impls/dynamic/load_index.rs` (modified, +23/-11)
-```diff
-@@ -93,11 +93,12 @@ impl super::Store {
-         let catalog = self.catalog.load_full();
-         let index = &catalog.index;
-         if !index.is_initialized() {
--            return self.consolidate_with_disk_state(
-+            let snapshot = self.consolidate_with_disk_state(
-                 true,  /* needs_init */
-                 false, /* load one new index */
-                 loose_compression,
--            );
-+            )?;
-+            return Ok(snapshot.or_else(|| self.collect_snapshot_if_marker_changed(marker)));
+@@ -60,7 +60,6 @@ impl Attributes {
+     ///
+     /// * `globals` contribute first and consist of all globally available, static files.
+     /// * `info_attributes` is a path that should refer to `.git/info/attributes`, and it's not an error if the file doesn't exist.
+-    /// * `case` is used to control case-sensitivity during matching.
+     /// * `source` specifies from where the directory-based attribute files should be loaded from.
+     pub fn new(
+         globals: AttributeMatchGroup,
+@@ -71,6 +70,7 @@ impl Attributes {
+         Attributes {
+             globals,
+             stack: Default::default(),
++            info: Default::default(),
+             info_attributes,
+             source,
+             collection,
+@@ -94,11 +94,15 @@ impl Attributes {
+         objects: &dyn gix_object::Find,
+         stats: &mut Statistics,
+     ) -> std::io::Result<()> {
++        let read_macros_as_dir_is_root = root == dir;
++        // An empty path or a failed first component can cause another push of the root, which is never popped.
++        if read_macros_as_dir_is_root && self.stack.num_pattern_lists() != 0 {
++            return self.load_info_attributes(buf, stats);
++        }
+         let attr_path_relative = gix_path::join_bstr_unix_pathsep(rela_dir, ".gitattributes");
+         let attr_file_in_index = id_mappings.binary_search_by(|t| t.0.as_bstr().cmp(attr_path_relative.as_ref()));
+         // Git does not follow symbolic links as per documentation.
+         let no_follow_symlinks = false;
+-        let read_macros_as_dir_is_root = root == dir;
+ 
+         let mut added = false;
+         match self.source {
+@@ -162,23 +166,29 @@ impl Attributes {
+             }
          }
  
-         if marker.generation != index.generation || marker.state_id != index.state_id() {
-@@ -110,26 +111,29 @@ impl super::Store {
-             if loaded.as_ref().is_ok_and(|loaded| *loaded) {
-                 Ok(Some(self.collect_snapshot()))
-             } else {
--                let current_catalog = self.catalog.load();
--                let current_index = &current_catalog.index;
--                if marker.generation != current_index.generation || marker.state_id != current_index.state_id() {
--                    return Ok(Some(self.collect_snapshot()));
--                }
-                 // A failed index must not hide healthy packs published since the previous refresh.
-                 let snapshot = match refresh_mode {
-                     RefreshMode::Never => None,
-                     RefreshMode::AfterDuration(refresh_after)
-                         if !force_refresh && self.last_refresh_is_younger_than(refresh_after) =>
-                     {
-+                        #[cfg(feature = "test-support")]
-+                        self.debug(crate::store::init::debug::Point::RefreshThrottled);
-                         None
-                     }
--                    RefreshMode::AfterAllIndicesLoaded | RefreshMode::AfterDuration(_) => self
--                        .consolidate_with_disk_state(
-+                    RefreshMode::AfterAllIndicesLoaded | RefreshMode::AfterDuration(_) => {
-+                        if let Some(snapshot) = self.collect_snapshot_if_marker_changed(marker) {
-+                            return Ok(Some(snapshot));
-+                        }
-+                        self.consolidate_with_disk_state(
-                             false, /* needs init */
-                             true,  /* load one new index */
-                             loose_compression,
--                        )?,
--                };
-+                        )?
-+                    }
-+                }
-+                // Publishing can race the freshness check or a coalesced refresh.
-+                .or_else(|| self.collect_snapshot_if_marker_changed(marker));
-                 match snapshot {
-                     Some(snapshot) => Ok(Some(snapshot)),
-                     None => loaded.map(|_| None),
-@@ -138,6 +142,12 @@ impl super::Store {
+-        // Need one stack level per component so push and pop matches, but only if this isn't the root level which is never popped.
+-        if !added && self.info_attributes.is_none() {
++        // Keep one list per directory, even for a root without a .gitattributes file.
++        if !added {
+             self.stack
+                 .add_patterns_buffer(&[], "<empty dummy>".into(), None, &mut self.collection, true)?;
          }
-     }
  
-+    fn collect_snapshot_if_marker_changed(&self, marker: types::SlotIndexMarker) -> Option<Snapshot> {
-+        let catalog = self.catalog.load();
-+        let index = &catalog.index;
-+        (marker.generation != index.generation || marker.state_id != index.state_id()).then(|| self.collect_snapshot())
+-        // When reading the root, always the first call, we can try to also read the `.git/info/attributes` file which is
+-        // by nature never popped, and follows the root, as global.
+-        if let Some(info_attr) = self.info_attributes.take() {
+-            let added = self.stack.add_patterns_file(
+-                info_attr,
++        if read_macros_as_dir_is_root {
++            self.load_info_attributes(buf, stats)?;
++        }
++        Ok(())
 +    }
 +
-     /// Check the shared refresh timestamp without taking the structural `write` lock.
-     ///
-     /// Refresh and invalidation take `write` before updating the timestamp. This check releases
-@@ -323,6 +333,8 @@ impl super::Store {
-     ) -> Result<Option<Snapshot>> {
-         let stale_marks = self.num_disk_state_stale_marks.load(Ordering::Acquire);
-         let completed_refreshes = self.num_disk_state_consolidations_completed.load(Ordering::Acquire);
-+        #[cfg(feature = "test-support")]
-+        self.debug(crate::store::init::debug::Point::RefreshCompletionObserved);
-         let previous_catalog = self.catalog.load_full();
++    fn load_info_attributes(&mut self, buf: &mut Vec<u8>, stats: &mut Statistics) -> std::io::Result<()> {
++        if let Some(info_attr) = &self.info_attributes {
++            let added = self.info.add_patterns_file(
++                info_attr.clone(),
+                 true,
+                 None,
+                 buf,
+                 &mut self.collection,
+                 true, /* read macros */
+             )?;
++            self.info_attributes = None;
+             stats.pattern_files += usize::from(added);
+             stats.tried_pattern_files += 1;
+         }
+@@ -193,10 +203,9 @@ impl Attributes {
+         is_dir: Option<bool>,
+         out: &mut gix_attributes::search::Outcome,
+     ) -> bool {
+-        // assure `out` is ready to deal with possibly changed collections (append-only)
+         out.initialize(&self.collection);
  
-         // IMPORTANT: get a lock after we recorded the previous state.
+-        let groups = [&self.globals, &self.stack];
++        let groups = [&self.globals, &self.stack, &self.info];
+         let mut has_match = false;
+         groups.iter().rev().any(|group| {
+             has_match |= group.pattern_matching_relative_path(relative_path, case, is_dir, out);
 ```
 
-**File**: `gix-odb/tests/threaded_dynamic_scenarios.rs` (modified, +255/-8)
+**File**: `gix-worktree/src/stack/state/mod.rs` (modified, +6/-7)
 ```diff
-@@ -377,6 +377,89 @@ fn debug_hooks_coordinate_contending_failed_index_loaders() -> Result {
+@@ -11,15 +11,14 @@ type IgnoreMatchGroup = gix_ignore::Search;
+ #[derive(Default, Clone)]
+ #[cfg(feature = "attributes")]
+ pub struct Attributes {
+-    /// Attribute patterns which aren't tied to the repository root, hence are global, they contribute first.
++    /// Attribute patterns which aren't tied to the repository root, hence are global; they have the lowest precedence.
+     globals: AttributeMatchGroup,
+-    /// Attribute patterns that match the currently set directory (in the stack).
+-    ///
+-    /// Note that the root-level file is always loaded, if present, followed by, the `$GIT_DIR/info/attributes`, if present, based
+-    /// on the location of the `info_attributes` file.
++    /// Attribute patterns that match the currently set directory (in the stack), ordered from repository root to deepest directory.
+     stack: AttributeMatchGroup,
+-    /// The first time we push the root, we have to load additional information from this file if it exists along with the root attributes
+-    /// file if possible, and keep them there throughout.
++    /// Attribute patterns loaded from `$GIT_DIR/info/attributes` (or `$GIT_COMMON_DIR/info/attributes`), which have the highest
++    /// precedence and override `.gitattributes` files at any depth.
++    info: AttributeMatchGroup,
++    /// The first time we push the root, we load this file if it exists into `info` and keep it there throughout.
+     info_attributes: Option<std::path::PathBuf>,
+     /// A lookup table to accelerate searches.
+     collection: gix_attributes::search::MetadataCollection,
+```
+
+**File**: `gix-worktree/tests/fixtures/generated-archives/.gitignore` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@ make_ignore_and_attributes_setup_sha256.tar
+ # Bakes `git check-attr` baseline output, which may vary by git version.
+ make_attributes_baseline.tar
+ make_attributes_baseline_sha256.tar
++make_attributes_info_precedence*.tar*
+ # Sparse flags and diagnostics are recorded from the host Git, not archived.
+ make_sparse_baseline*.tar*
+ # Uses `ln -s` (including a symlink to the base directory); symlinks do not
+```
+
+**File**: `gix-worktree/tests/fixtures/make_attributes_info_precedence.sh` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++
++# Only the worktree has a root .gitattributes; the index-only baseline thus has no root list.
++# Compare the same stack across deep paths, empty and populated siblings, and back at the root.
++git init -q
++mkdir -p sub/leaf sibling empty
++cat >user.attributes <<'EOF'
++[attr]flavor expanded=global
++[attr]cleared obsolete=global
++[attr]from-root used=global
++* flavor cleared global-only
++EOF
++cat >.gitattributes <<'EOF'
++[attr]flavor expanded=root
++[attr]from-root used=root
++* winner=root local=root root-only
++EOF
++cat >sub/.gitattributes <<'EOF'
++[attr]flavor expanded=ignored
++* winner=sub local=sub sub-only
++EOF
++printf '* winner=leaf local=leaf enable=no disable=yes clear=yes binary\n' >sub/leaf/.gitattributes
++printf '* local=sibling\n' >sibling/.gitattributes
++cat >.git/info/attributes <<'EOF'
++[attr]flavor expanded=info
++[attr]cleared
++[attr]binary -diff -merge text
++* from-root
++sub/leaf/* winner=info enable -disable !clear
++EOF
++git add sub/leaf/.gitattributes sub/.gitattributes sibling/.gitattributes
++
++record() {
++  for path in sub/leaf/a empty/b sibling/c root-file sub/d sub/leaf/e; do
++    echo "$path"
++    git -c core.attributesFile="$PWD/user.attributes" check-attr "$@" \
++      winner local root-only sub-only global-only expanded used obsolete enable disable clear text -- "$path"
++    echo
++  done
++}
++record >baseline.worktree
++record --cached >baseline.cached
+```
+
+**File**: `gix-worktree/tests/worktree/stack/attributes.rs` (modified, +44/-0)
+```diff
+@@ -74,6 +74,50 @@ fn baseline() -> TestResult {
      Ok(())
  }
  
 +#[test]
-+fn a_throttled_handle_rechecks_the_catalog_before_returning_a_miss() -> Result {
-+    use std::{
-+        sync::{
-+            Arc,
-+            atomic::{AtomicBool, Ordering},
-+        },
-+        time::Duration,
-+    };
++fn info_attributes_override_per_directory_files() -> TestResult {
++    use state::attributes::Source::{IdMapping, IdMappingThenWorktree, WorktreeThenIdMapping};
 +
-+    use gix_odb::store::init::debug::Point;
++    let base = crate::scripted_fixture_read_only("make_attributes_info_precedence.sh")?;
++    let git_dir = base.join(".git");
++    let hash = gix_testtools::object_hash();
++    let index = gix_index::File::at(git_dir.join("index"), hash, false, Default::default())?;
++    let odb = gix_odb::at(git_dir.join("objects"), hash)?;
++    let case = gix_glob::pattern::Case::Sensitive;
++    for source in [WorktreeThenIdMapping, IdMapping, IdMappingThenWorktree] {
++        let mut buf = Vec::new();
++        let mut collection = gix_attributes::search::MetadataCollection::default();
++        let globals = gix_attributes::Search::new_globals([base.join("user.attributes")], &mut buf, &mut collection)?;
++        let state = gix_worktree::stack::State::AttributesStack(state::Attributes::new(
++            globals,
++            Some(git_dir.join("info/attributes")),
++            source,
++            collection,
++        ));
++        let mappings = state.id_mappings_from_index(&index, index.path_backing(), case);
++        let mut stack = gix_worktree::Stack::new(&base, state, case, buf, mappings);
 +
-+    let mut fixture = OdbFixture::from_script()?;
-+    let (point_tx, point_rx) = crossbeam_channel::unbounded();
-+    let (resume_waiter_tx, resume_waiter_rx) = crossbeam_channel::bounded(0);
-+    let pause_waiter = Arc::new(AtomicBool::new(false));
-+    let debug = gix_odb::store::init::debug::Options::new({
-+        let pause_waiter = Arc::clone(&pause_waiter);
-+        move |point| {
-+            point_tx
-+                .send(point)
-+                .expect("the test receives every synchronization point");
-+            if matches!(point, Point::RefreshThrottled) && pause_waiter.swap(false, Ordering::SeqCst) {
-+                resume_waiter_rx.recv().expect("the test releases the throttled lookup");
-+            }
-+        }
-+    });
-+    let handle = gix_odb::at_opts(
-+        fixture.objects_dir(Database::Primary),
-+        fixture.manifest.object_hash,
-+        Vec::new(),
-+        gix_odb::store::init::Options {
-+            slots: gix_odb::store::init::Slots::Limit(1),
-+            debug: Some(debug),
-+            ..Default::default()
-+        },
-+    )?
-+    .into_arc()?;
-+    let mut waiter = handle.clone();
-+    waiter.refresh = gix_odb::store::RefreshMode::AfterDuration(Duration::MAX);
-+    let mut publisher = handle.clone();
-+    publisher.refresh = gix_odb::store::RefreshMode::AfterAllIndicesLoaded;
-+    scenarios::assert_missing_once(&waiter, &fixture.manifest.missing_id())?;
-+    pause_waiter.store(true, Ordering::SeqCst);
-+    fixture.install_pack(Database::Primary, Pack::A)?;
-+    let id = fixture.manifest.pack(Pack::A).object_ids[0];
++        let baseline = if matches!(source, IdMapping) {
++            "baseline.cached"
++        } else {
++            "baseline.worktree"
++        };
++        let input = std::fs::read(base.join(baseline))?;
++        let mut cases = (baseline::Expectations { lines: input.lines() }).peekable();
++        let (_, first) = cases.peek().expect("fixture has Git reference results");
++        let mut out = stack.selected_attribute_matches(first.iter().map(|a| a.name.as_str()));
 +
-+    let waiting_lookup = std::thread::spawn(move || {
-+        let mut buffer = Vec::new();
-+        waiter
-+            .try_find(&id, &mut buffer)
-+            .map(|object| object.is_some())
-+            .map_err(|err| err.to_string())
-+    });
-+    loop {
-+        if matches!(
-+            point_rx
-+                .recv_timeout(Duration::from_secs(10))
-+                .expect("the stale handle reaches the refresh throttle"),
-+            Point::RefreshThrottled
-+        ) {
-+            break;
++        // Looking up the root before the first file must not re-install root macros above info macros.
++        let _root = stack.at_entry("", None, &odb)?;
++        for (path, expected) in cases {
++            stack.at_entry(path, None, &odb)?.matching_attributes(&mut out);
++            let actual: Vec<_> = out.iter_selected().map(|m| m.assignment).collect();
++            assert_eq!(actual, expected, "{source:?} must match git check-attr for {path:?}");
 +        }
 +    }
-+    assert_object(&publisher, &id)?;
-+    resume_waiter_tx
-+        .send(())
-+        .expect("the throttled lookup is waiting for release");
-+    assert!(
-+        waiting_lookup
-+            .join()
-+            .expect("the throttled lookup does not panic")
-+            .expect("the throttled lookup succeeds"),
-+        "a pack published during the cooldown check is visible to the waiting handle"
-+    );
-+    assert_eq!(
-+        handle.store_ref().metrics().num_refreshes,
-+        3,
-+        "the waiting handle reuses the publisher's refresh"
-+    );
 +    Ok(())
 +}
 +
- #[test]
- fn debug_hooks_coalesce_successful_refreshes() -> Result {
-     use std::{
-@@ -392,17 +475,23 @@ fn debug_hooks_coalesce_successful_refreshes() -> Result {
-     let mut fixture = OdbFixture::from_script()?;
-     let (point_tx, point_rx) = crossbeam_channel::unbounded();
-     let (resume_tx, resume_rx) = crossbeam_channel::bounded(0);
-+    let (resume_observer_tx, resume_observer_rx) = crossbeam_channel::bounded(0);
-     let pause_next_refresh = Arc::new(AtomicBool::new(false));
-+    let pause_next_observer = Arc::new(AtomicBool::new(false));
-     let now = Arc::new(Mutex::new(Instant::now()));
-     let debug = gix_odb::store::init::debug::Options::new({
-         let pause_next_refresh = Arc::clone(&pause_next_refresh);
-+        let pause_next_observer = Arc::clone(&pause_next_observer);
-         move |point| {
-             point_tx
-                 .send(point)
-                 .expect("the test receives every synchronization point");
-             if matches!(point, Point::RefreshScanStarted) && pause_next_refresh.swap(false, Ordering::SeqCst) {
-                 resume_rx.recv().expect("the test releases the refresh scan");
-             }
-+            if matches!(point, Point::RefreshCompletionObserved) && pause_next_observer.swap(false, Ordering::SeqCst) {
-+                resume_observer_rx.recv().expect("the test releases the observer");
-+            }
-         }
-     })
-     .with_clock({
-@@ -434,14 +523,59 @@ fn debug_hooks_coalesce_successful_refreshes() -> Result {
-     fixture.install_pack(Database::Primary, Pack::A)?;
-     point_rx.try_iter().for_each(drop);
-     let id = fixture.manifest.pack(Pack::A).object_ids[0];
--    let (first, second, observed) = contended_lookup(
--        handle.clone(),
--        handle.clone(),
--        id,
--        &pause_next_refresh,
--        &point_rx,
--        &resume_tx,
--    );
-+    let lookup = move |handle: gix_odb::HandleArc| {
-+    
+ fn assert_references(out: &Outcome) {
+     for m in out.iter() {
+         if let Some(source) = m.kind.source_id() {
 ```
 
 ---
 
-### Incident Patch 3: `31138936` (2026-07-30)
-**Commit Message**: fix(gix-odb): model dynamic-store operations and maintenance in fuzz test
+### Incident Patch 3: `96a58b9f` (2026-12-04)
+**Commit Message**: fix(gix-attributes): refresh outcomes when attribute metadata changes
 
-<!-- agent -->
-Add one deterministic single-threaded opcode VM for multiple handles,
-component-wise pack publication and removal, MIDX replacement, alternates,
-malformed resources, loose-object lifecycle, slot pressure, stable locations,
-iteration, prefix operations, and refresh policies.
+A reused `Outcome` could retain old macro assignments or selected IDs
+when its collection changed without changing the number of names. This
+can happen when loading higher-priority macros from `info/attributes`
+or reusing an outcome with another collection.
 
-Give every opcode an explicit reproducible outcome and validate queries,
-shared-store checkpoints, retained locations, refresh counts, and fixture
-convergence against the generated disk model. Deterministic time covers strict,
-duration-based, and never-refresh behavior without wall-clock races.
+Track the metadata version shared by collections and outcomes. Refresh
+macro assignments and resolve selections by name when it changes.
 
-Keep readable corpus seeds for interrupted maintenance, load recovery, stale
-snapshots, cloned handles, MIDX transitions, growable stores, and minimized
-regressions.
+Co-authored-by: Mark Blum <[REDACTED_EMAIL]>
 
-Use `gix_error::Error` for query and write error classification, matching the
-public ODB APIs, and raise native iterator errors into the same type. The old
-`Exn` classifier signatures caused 13 `E0308` mismatches in both the `test`
-job's standalone fuzz-workspace check and CIFuzz's `Build Fuzzers` step.
-
-Assisted-by: GPT 6.1 Astra
-Co-authored-by: GPT 6.1 Astra <[REDAC
-
-**File**: `gix-odb/fuzz/Cargo.toml` (modified, +39/-1)
+**File**: `gix-attributes/src/search/mod.rs` (modified, +5/-0)
 ```diff
-@@ -3,13 +3,51 @@ name = "gix-odb-fuzz"
- version = "0.0.0"
- publish = false
- edition = "2024"
--autobins = false
+@@ -109,6 +109,8 @@ pub struct Outcome {
+     /// The amount of attributes that still need to be set, or `None` if this outcome is consumed which means it
+     /// needs to be re-initialized.
+     remaining: Option<usize>,
++    /// Identifies the collection contents last synchronized into `matches_by_id`.
++    metadata_version: Option<OwnShared<()>>,
+ }
  
- [package.metadata]
- cargo-fuzz = true
+ #[derive(Default, Clone)]
+@@ -136,6 +138,9 @@ pub struct MetadataCollection {
+     ///
+     /// This is the inverse of the order attributes are searched.
+     name_to_meta: HashMap<Name, Metadata>,
++    /// Shared by collections and outcomes with the same names, IDs and macro definitions.
++    /// Detach with `make_mut` before changing any of these.
++    version: OwnShared<()>,
+ }
  
-+[package.metadata.cargo-machete]
-+ignored = [
-+    # Used by the source-included shared ODB fixture module.
-+    "filetime",
-+    "gix-utils",
-+]
-+
-+[dependencies]
-+filetime = "0.2.29"
-+libfuzzer-sys = "0.4"
-+
-+[dependencies.gix-error]
-+path = "../../gix-error"
-+
-+[dependencies.gix-utils]
-+path = "../../gix-utils"
-+features = ["progress"]
-+
-+[dependencies.gix-hash]
-+path = "../../gix-hash"
-+features = ["sha1", "sha256"]
-+
-+[dependencies.gix-object]
-+path = "../../gix-object"
-+
-+[dependencies.gix-odb]
-+path = ".."
-+features = ["sha1", "test-support"]
-+
-+[dependencies.gix-testtools]
-+path = "../../tests/tools"
-+default-features = false
-+
- [workspace]
- members = ["."]
- 
- [profile.release]
- debug = 1
-+
-+[[bin]]
-+name = "dynamic_store"
-+path = "fuzz_targets/dynamic_store.rs"
-+test = false
-+doc = false
+ /// Metadata associated with an attribute or macro name.
 ```
 
-**File**: `gix-odb/fuzz/fuzz_targets/dynamic_store.rs` (added, +894/-0)
+**File**: `gix-attributes/src/search/outcome.rs` (modified, +17/-25)
 ```diff
-@@ -0,0 +1,894 @@
-+#![no_main]
-+
-+use std::{
-+    collections::{BTreeMap, HashSet},
-+    path::Path,
-+    sync::{Arc, Mutex, OnceLock},
-+    time::{Duration, Instant},
-+};
-+
-+use gix_error::{Class, Error, ErrorExt};
-+use gix_object::{Exists as _, Find as _, Write as _};
-+use libfuzzer_sys::fuzz_target;
-+
-+#[path = "../../tests/tools/odb.rs"]
-+mod odb_fixture;
-+
-+use odb_fixture::{Action, Component, Database, OdbFixture, OdbFixtureTemplate, Pack};
-+
-+const INSTRUCTION_SIZE: usize = 4;
-+const MAX_OPERATIONS: usize = 256;
-+const NUM_HANDLES: usize = 4;
-+const NUM_LOOSE_OBJECTS: usize = 4;
-+
-+fuzz_target!(|data: &[u8]| {
-+    let mut machine = Machine::new().expect("gix-testtools can create the ODB fixture");
-+    let (instructions, _) = data.as_chunks::<INSTRUCTION_SIZE>();
-+    for (index, instruction) in instructions.iter().take(MAX_OPERATIONS).enumerate() {
-+        let (opcode, outcome) = machine.execute(instruction);
-+        if trace_enabled() {
-+            eprintln!("{index:03}: {opcode:?} {instruction:02x?} -> {outcome:?}");
-+        }
-+        machine.assert_handle_counts();
-+    }
-+});
-+
-+fn trace_enabled() -> bool {
-+    static ENABLED: OnceLock<bool> = OnceLock::new();
-+    *ENABLED.get_or_init(|| std::env::var_os("GIX_ODB_FUZZ_TRACE").is_some())
-+}
-+
-+fn fixture_template() -> &'static OdbFixtureTemplate {
-+    static TEMPLATE: OnceLock<OdbFixtureTemplate> = OnceLock::new();
-+    TEMPLATE.get_or_init(|| {
-+        let crate_root = Path::new(env!("CARGO_MANIFEST_DIR"))
-+            .parent()
-+            .expect("the fuzz crate is nested in gix-odb");
-+        let _cwd = gix_testtools::set_current_dir(crate_root)
-+            .expect("the process can enter the gix-odb crate to locate fixture scripts");
-+        OdbFixtureTemplate::from_script().expect("gix-testtools can create the ODB fixture template")
-+    })
-+}
-+
-+struct Handle {
-+    value: gix_odb::Handle,
-+    store_id: u32,
-+    stable: bool,
-+    refresh: RefreshPolicy,
-+    observed_packed_object: Option<gix_hash::ObjectId>,
-+    stable_locations: Vec<gix_odb::pack::data::entry::Location>,
-+}
-+
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+enum RefreshPolicy {
-+    Strict,
-+    AfterDuration(Duration),
-+    Never,
-+}
-+
-+struct Machine {
-+    fixture: OdbFixture,
-+    handles: [Option<Handle>; NUM_HANDLES],
-+    loose_ids: [Option<gix_hash::ObjectId>; NUM_LOOSE_OBJECTS],
-+    written_loose_ids: HashSet<gix_hash::ObjectId>,
-+    now: Arc<Mutex<Instant>>,
-+    next_store_id: u32,
-+}
-+
-+impl Machine {
-+    fn new() -> odb_fixture::Result<Self> {
-+        Ok(Machine {
-+            // Only the initial read is shared; each input gets fresh files owned by its fixture.
-+            fixture: fixture_template().instantiate()?,
-+            handles: std::array::from_fn(|_| None),
-+            loose_ids: std::array::from_fn(|_| None),
-+            written_loose_ids: HashSet::new(),
-+            now: Arc::new(Mutex::new(Instant::now())),
-+            next_store_id: 0,
-+        })
-+    }
-+
-+    fn execute(&mut self, instruction: &[u8]) -> (Opcode, Outcome) {
-+        let [opcode, a, b, c] =
-+            <[u8; INSTRUCTION_SIZE]>::try_from(instruction).expect("chunks have the instruction size");
-+        let a = operand(a);
-+        let b = operand(b);
-+        let c = operand(c);
-+        let opcode = decode_opcode(opcode);
-+        let never_refreshes = opcode.queries_handle().then(|| {
-+            self.handles[a % NUM_HANDLES]
-+                .as_ref()
-+                .filter(|handle| {
-+                    handle.refresh == RefreshPolicy::Never && handle.value.store_ref().metrics().loose_dbs != 0
-+                })
-+                .map(|handle| (handle.store_id, handle.value.store_ref().metrics().num_refreshes))
-+        });
-+        let outcome = match opcode {
-+            Opcode::Open => self.open(a, b, c),
-+            Opcode::Clone => self.clone_handle(a, b),
-+            Opcode::Drop => self.drop_handle(a),
-+            Opcode::Never => self.set_never(a),
-+            Opcode::SetRefresh => self.set_refresh(a, b, c),
-+            Opcode::AdvanceClock => self.advance_clock(a, b, c),
-+            Opcode::MarkStale => self.mark_stale(a),
-+            Opcode::Stable => self.set_stable(a),
-+            Opcode::Find => self.find(a, b),
-+            Opcode::Locate => self.locate(a, b),
-+            Opcode::Exists => self.exists(a, b),
-+            Opcode::Missing => self.find_missing(a),
-+            Opcode::Header => self.header(a, b),
-+            Opcode::IterateStore => self.iterate_store(a, b),
-+            Opcode::Prefix => self.prefix(a, b, c),
-+            Opcode::CountStore => self.count_store(a),
-+            Opcode::WriteLoose => self.write_loose(a, b, c),
-+            Opcode::QueryLoose => self.query_loose(a, b, c),
-+            Opcode::RemoveLoose => self.remove_loose(b),
-+            Opcode::Publish => self.apply(Action::Publish {
-+                database: database(a),
-+                pack: pack(b),
-+                component: compon
+@@ -15,21 +15,24 @@ impl Outcome {
+     /// Initialize this instance to collect outcomes for all names in `collection`, which represents all possible attributes
+     /// or macros we may visit, and [`reset`][Self::reset()] it unconditionally.
+     ///
+-    /// This must be called after each time `collection` changes.
++    /// Call this whenever the collection changes. Any previous selection is retained by name.
+     pub fn initialize(&mut self, collection: &MetadataCollection) {
+-        if self.matches_by_id.len() != collection.name_to_meta.len() {
+-            let global_num_attrs = collection.name_to_meta.len();
+-
+-            self.matches_by_id.resize(global_num_attrs, Default::default());
++        if self
++            .metadata_version
++            .as_ref()
++            .is_none_or(|version| !OwnShared::ptr_eq(version, &collection.version))
++        {
++            self.matches_by_id
++                .resize(collection.name_to_meta.len(), Default::default());
+ 
+-            // NOTE: This works only under the assumption that macros remain defined.
+-            for (order, macro_attributes) in collection.iter().filter_map(|(_, meta)| {
+-                (!meta.macro_attributes.is_empty()).then_some((meta.id.0, &meta.macro_attributes))
+-            }) {
+-                self.matches_by_id[order].macro_attributes.clone_from(macro_attributes);
++            for (_, meta) in collection.iter() {
++                self.matches_by_id[meta.id.0]
++                    .macro_attributes
++                    .clone_from(&meta.macro_attributes);
+             }
++            self.metadata_version = Some(collection.version.clone());
+ 
+-            for (name, id) in self.selected.iter_mut().filter(|(_, id)| id.is_none()) {
++            for (name, id) in &mut self.selected {
+                 *id = collection.name_to_meta.get(name.as_ref()).map(|meta| meta.id);
+             }
+         }
+@@ -295,22 +298,10 @@ impl MetadataCollection {
+ 
+ impl MetadataCollection {
+     pub(crate) fn id_for_macro(&mut self, name: &str, attrs: &mut Assignments) -> AttributeId {
+-        let order = match self.name_to_meta.get_mut(name) {
+-            Some(meta) => meta.id,
+-            None => {
+-                let order = AttributeId(self.name_to_meta.len());
+-                self.name_to_meta.insert(
+-                    NameRef(name).to_owned(),
+-                    Metadata {
+-                        id: order,
+-                        macro_attributes: Default::default(),
+-                    },
+-                );
+-                order
+-            }
+-        };
++        let order = self.id_for_attribute(name);
+ 
+         self.assign_order_to_attributes(attrs);
++        OwnShared::make_mut(&mut self.version);
+         self.name_to_meta
+             .get_mut(name)
+             .expect("just added")
+@@ -324,6 +315,7 @@ impl MetadataCollection {
+             Some(meta) => meta.id,
+             None => {
+                 let order = AttributeId(self.name_to_meta.len());
++                OwnShared::make_mut(&mut self.version);
+                 self.name_to_meta.insert(NameRef(name).to_owned(), order.into());
+                 order
+             }
 ```
 
-**File**: `gix-odb/fuzz/fuzz_targets/dynamic_store_corpus_builder.sh` (added, +9/-0)
+**File**: `gix-attributes/tests/attributes/search.rs` (modified, +58/-1)
 ```diff
-@@ -0,0 +1,9 @@
-+#!/usr/bin/env bash
-+set -eux -o pipefail
-+
-+root="$(readlink -f -- "$1")"
-+output_corpus="$2"
-+
-+source "$root/etc/fuzz-corpus-builder.sh"
-+
-+build_fuzz_corpus "$root" "$output_corpus" "gix-odb" "dynamic_store"
-```
-
-**File**: `gix-odb/tests/tools/odb.rs` (modified, +12/-0)
-```diff
-@@ -273,6 +273,11 @@ impl OdbFixture {
-         self.objects_dir(database).join("pack/multi-pack-index")
-     }
+@@ -315,10 +315,67 @@ fn assert_baseline(name: &str) -> gix_testtools::Result {
+     Ok(())
+ }
  
-+    pub fn remove_loose_object(&self, database: Database, id: &gix_hash::oid) -> Result<()> {
-+        let hex = id.to_hex().to_string();
-+        remove_if_exists(&self.objects_dir(database).join(&hex[..2]).join(&hex[2..]))
++#[test]
++fn macro_redefinition_updates_existing_outcome_without_new_attribute_names() -> gix_testtools::TestResult {
++    let mut collection = gix_attributes::search::MetadataCollection::default();
++    let mut group = gix_attributes::Search::default();
++    let mut out = Outcome::default();
++    out.initialize_with_selection(&collection, ["text"]);
++    for (rules, expected) in [
++        (
++            "[attr]m text=global
++          * m",
++            "text=global",
++        ),
++        ("[attr]m -text", "-text"),
++        ("[attr]m", "!text"),
++    ] {
++        group.add_patterns_buffer(rules.as_bytes(), "attrs".into(), None, &mut collection, true)?;
++        out.initialize(&collection);
++        group.pattern_matching_relative_path("file".into(), Case::Sensitive, None, &mut out);
++        let text = out.iter_selected().next().expect("one selected attribute");
++        assert_eq!(text.assignment.to_string(), expected, "use the latest macro definition");
 +    }
++    Ok(())
++}
 +
-     pub fn apply(&mut self, action: Action) -> Result<()> {
-         match action {
-             Action::Publish {
-@@ -390,6 +395,13 @@ impl OdbFixture {
-         Ok(())
-     }
- 
-+    pub fn can_write_multi_index(&self, database: Database, packs: &[Pack]) -> bool {
-+        packs.iter().all(|pack| {
-+            self.component_path(database, *pack, Component::Index).is_file()
-+                && !self.corrupt_indices.contains(&(database, *pack))
-+        })
++#[test]
++fn reusing_an_outcome_across_collections_refreshes_macros_and_selected_ids() -> gix_testtools::TestResult {
++    let mut out = Outcome::default();
++    let empty = gix_attributes::search::MetadataCollection::default();
++    out.initialize_with_selection(&empty, ["value"]);
++    for (rules, expected) in [
++        (
++            "[attr]m value=first
++             * m other",
++            "value=first",
++        ),
++        (
++            "* other
++             [attr]m value=second
++             * m",
++            "value=second",
++        ),
++    ] {
++        let mut collection = empty.clone();
++        let mut group = gix_attributes::Search::default();
++        group.add_patterns_buffer(rules.as_bytes(), "attrs".into(), None, &mut collection, true)?;
++        out.initialize(&collection);
++        group.pattern_matching_relative_path("file".into(), Case::Sensitive, None, &mut out);
++        let value = out.iter_selected().next().expect("one selected attribute");
++        assert_eq!(
++            value.assignment.to_string(),
++            expected,
++            "use this collection's macro and IDs"
++        );
 +    }
++    Ok(())
++}
 +
-     pub fn remove_multi_index(&mut self, database: Database) -> Result<()> {
-         remove_if_exists(&self.multi_index_path(database))?;
-         self.multi_index_packs[database.index()] = None;
+ #[test]
+ fn size_of_outcome() {
+     let actual = std::mem::size_of::<Outcome>();
+-    let expected = 752;
++    let expected = 760;
+     assert!(
+         size_ok(actual, expected),
+         "it's quite big, shouldn't change without us noticing: {actual} <~ {expected}"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3292** (2026-12-06): fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()` (@cogito233)
+- **PR #3291** (2026-12-05): gix-config: skip tab-continuation baseline record on Git < 2.45.0 (@hossamradwaneg87-max)
+- **PR #3288** (2026-12-05): Match URL-scoped credential configuration like Git (@Byron)
+- **PR #3287** (closed): gix-dir: don't fold a directory the pathspec only partly matches (@hossamradwaneg87-max)
 - **PR #3285** (2026-12-04): fix(gix-url): keep the host case of non-HTTP URLs like Git (@pengzh1)
 - **PR #3284** (2026-12-04): fix(url): parse scp-like URLs with a user and a bracketed IPv6 host (@Denimworld12)
-- **PR #3283** (2026-12-04): fix(gix-date): parse date-only dotted and slashed numeric dates like Git (@pengzh1)
-- **PR #3282** (2026-12-03): gitoxide core perf (@Byron)
-- **PR #3281** (2026-12-03): Document where to run differential checks against Git (@Byron)
-- **PR #3280** (closed): fix(gitoxide-core)!: make exclude query match check-ignore (@pengzh1)
 
 ---
 
@@ -2610,38 +2293,67 @@ Co-authored-by: GPT 6.1 Astra <[REDAC
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-odb)!: throttle object refreshes and retry invalidated loads
+## X. gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_bu
 
 **RULE**:
-When implementing operations in `gix-odb/benches/dynamic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-packetline/src/async_io/sidebands.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4508057`: gix-odb)!: throttle object refreshes and retry invalidated loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b3a2bb7`: gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-odb/benches/dynamic.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-packetline/src/async_io/sidebands.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    Throttled,
-            RefreshPolicy::Throttled => gix_odb::store::RefreshMode::AfterDuration(Duration::MAX),
-            RefreshPolicy::Throttled => "throttled",
-            RefreshPolicy::Never | RefreshPolicy::Throttled => 0,
-    assert!(
-        base.try_find(&missing, &mut Vec::new())
-            .expect("the post-initialization refresh succeeds")
-            .is_none(),
-        "the setup miss starts the cooldown shared by all workers"
-    );
-            Workload::Missing(RefreshPolicy::Throttled),
+        if let State::Idle { parent: Some(parent) } = &mut self.state {
+            parent.reset();
+/// What `poll_fill_buf()` does once a line was read.
+enum Next {
+    /// Make `cap` bytes of the parent's buffer available, starting at `ofs`. Both are zero once the stream ended.
+    Fill { ofs: usize, cap: usize },
+    /// The line held no data, read the next one.
+    ReadLine,
+}
+
+/// Handle `line`, passing progress and error bands to `handle_progress`.
+fn next_action<F>(line: ReadLineResult<'_>, handle_progress: Option<&mut F>) -> std::io::Result<Next>
+where
+    F: FnMut(bool, &[u8]) -> ProgressAction,
+{
+    use std::io;
+
+    let Some(line) = line else {
+        return Ok(Next::Fill { ofs: 0, cap: 0 });
+    };
+    let line = line?.map_err(io::Error::other)?;
+    let Some(handle_progress) = handle_progress else {
+        let data = line
+            .as_slice()
+            .ok_or_else(|| io::Error::other("encountered non-data line in a data-line only context"))?;
+        return Ok(Next::Fill {
+            ofs: U16_HEX_BYTES,
+            cap: data.len(),
+        });
+    };
+
+    const ENCODED_BAND: usize = 1;
+    let (is_err, text) = match line.decode_band().map_err(io::Error::other)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            RefreshPolicy::Never => 0,
+        if let State::Idle { ref mut parent } = self.state {
+            parent
+                .as_mut()
+                .expect("parent is always available if we are idle")
+                .reset();
+        use std::io;
+
+                                read_line: parent.read_line().boxed_local(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4508057` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b3a2bb7` are properly handled with clean fallback behavior.

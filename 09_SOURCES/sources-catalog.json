@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "7696a59f",
+    "sourceVersion": "41f79535",
     "license": "NOASSERTION",
-    "contentHash": "1e15836269a3ca7d24ba38799d172517381cb43e608a91e3ace797a6cde290e2",
-    "lastHarvestedAt": "2026-12-05T16:04:16.319Z",
+    "contentHash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
+    "lastHarvestedAt": "2026-12-06T15:49:11.445Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "7a76d99d",
+    "sourceVersion": "50cab109",
     "license": "Apache-2.0",
-    "contentHash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
-    "lastHarvestedAt": "2026-12-05T07:14:08.276Z",
+    "contentHash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
+    "lastHarvestedAt": "2026-12-06T15:48:57.470Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

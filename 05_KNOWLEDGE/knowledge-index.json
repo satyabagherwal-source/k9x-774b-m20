@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T15:31:36.262Z",
+  "last_updated": "2026-12-06T15:49:20.946Z",
   "total_verified_learnings": 9237,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31553,
+  "total_items": 31559,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "7696a59f",
-      "content_hash": "0c005e1586903d43196630a81f3c390a3c7b0b994775375d6438d91163d3d1b5",
+      "source_version": "41f79535",
+      "content_hash": "6cf1adcd76315022f3e1205f5438a898007ba3feb613895591ea7a5cefbbb427",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:04:17.083Z"
+      "persisted_at": "2026-12-06T15:49:12.523Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7fcf26faef6a25b38ce9e142d73e8251a50d3e7c07b889018dac0296f39f9ad",
+      "content_hash": "33b6f4eb6fbe93679fadc301756d76e63888ac5849c6664afc93097f17134cfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:14:10.630Z"
+      "persisted_at": "2026-12-06T15:49:19.280Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -220988,9 +220988,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4f2aa6a2e6f9fa51eca5f4be0823b2441260971fc55bcd85df68dc0803c3330",
+      "content_hash": "7ad299f1da245da29608b722aaa6f505dbf9b53b9ab830cc59c6a898ef686a01",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T15:02:25.442Z"
+      "persisted_at": "2026-12-06T15:49:20.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221000,9 +221000,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a13fb8a53c5826b4991e0fb8eeb2f19deb1aea7bcd2b8d686ee63dcdd249b7b",
+      "content_hash": "361cb65ce2c28d4a64d7486c090999569a17ab627035a78a19240fbe95d9ea9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:02:25.691Z"
+      "persisted_at": "2026-12-06T15:49:20.946Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222150,8 +222150,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "7696a59f",
-      "content_hash": "1e15836269a3ca7d24ba38799d172517381cb43e608a91e3ace797a6cde290e2",
+      "source_version": "41f79535",
+      "content_hash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222549,6 +222549,11 @@
           "number": 12456,
           "title": "docs(viz): restricted CARTO key works in allow-same-origin frames",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12638,
+          "title": "apply and enforce map_unwrap_or",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222556,7 +222561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:04:15.995Z",
+      "verified_at": "2026-12-06T15:49:11.056Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223958,10 +223963,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "7696a59f",
-      "content_hash": "2e53c56597c27b935d8c6b16d214ef30faf901f7c2d3614664722e3436c9776a",
+      "source_version": "41f79535",
+      "content_hash": "f87b597eaef1f6b270a39548410e3e464c0b558f23ace6d57f93ddcdecf8a2b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:04:16.866Z"
+      "persisted_at": "2026-12-06T15:49:12.200Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -224031,9 +224036,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c09033cfc821a00f384c08393f9c308c54da77f9b3e589f33c11b3cd5c8c236",
+      "content_hash": "3bbd3bdea6563585687b5f48cfd95fa537d616e01cc776cfca5d831d07d3fff0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T15:14:10.371Z"
+      "persisted_at": "2026-12-06T15:49:18.937Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -254569,8 +254574,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "7a76d99d",
-      "content_hash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
+      "source_version": "50cab109",
+      "content_hash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -254678,6 +254683,11 @@
           "number": 12375,
           "title": "!: throttle object refreshes and retry invalidated loads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12637,
+          "title": "avoid aliasing violations in async `WithSidebands::poll_fill_bu",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254685,7 +254695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:14:07.901Z",
+      "verified_at": "2026-12-06T15:48:57.082Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254727,10 +254737,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "7a76d99d",
-      "content_hash": "da2ac51a8ae204216d5eb62b0050d40dd64c52532a70e86903873d570af7d1ff",
+      "source_version": "50cab109",
+      "content_hash": "784ae16d5025b0abb083babbe28e7b9a538a76a587f976c256a87a755a24e767",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:14:09.035Z"
+      "persisted_at": "2026-12-06T15:48:58.244Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -254739,10 +254749,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "7a76d99d",
-      "content_hash": "072b007739941deb025abf87eb14d593eb330d99b363a739911352a0821313fb",
+      "source_version": "50cab109",
+      "content_hash": "97a3538361cc51ba38f6f0de5f4387b80d21cdf579f8fc7ed9c39f0fe1d410c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:14:09.346Z"
+      "persisted_at": "2026-12-06T15:48:58.578Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -254924,9 +254934,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "c454a760b96af7a1992eded70e0dac6a66af828dc6f8e239ec3ab66da1c317c3",
+      "content_hash": "d2d24122a6b8ae05fd72178078349d8880376490df4da81a2b37eee2d084a36e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:14:26.454Z"
+      "persisted_at": "2026-12-06T15:49:16.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -254936,9 +254946,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "69ee27306c796535edcd1035a62deecbf4d1cca39a5eed32d75d418275aec99c",
+      "content_hash": "e3d166989c2cb1575e0f649b43c883c117942b7f7ca506f93896d483a2ef70ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:14:26.786Z"
+      "persisted_at": "2026-12-06T15:49:16.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -358569,13 +358579,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-02OQ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OETO-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a7c6a39835854a22444cd6b45ab086a649faf335810a54774d6d954f069118d",
+      "content_hash": "9c1102e7b5133e90f335efc0ad570d3e7ee3f137810aa786b77275e3f9e2403b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T15:02:25.189Z"
+      "persisted_at": "2026-12-06T15:49:20.268Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -438205,6 +438215,82 @@
       "content_hash": "36e257f9f55f57eb040463608030007518b4e1c28978747f38f266f3b0831530",
       "domain_letter": "D",
       "persisted_at": "2026-12-06T15:31:34.014Z"
+    },
+    "rule-12637": {
+      "learning_id": "rule-12637",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12637,
+      "title": "avoid aliasing violations in async `WithSidebands::poll_fill_bu",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "50cab109",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T15:48:57.082Z"
+    },
+    "candidate_directive-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu": {
+      "item_id": "candidate_directive-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NXJK-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu.md",
+      "title": "avoid aliasing violations in async `WithSidebands::poll_fill_bu",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "50cab109",
+      "content_hash": "317ba3892a944f2f3cef5cbb36536f2a5e4c82f2c3fc790dea3eb719cdd29a7a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T15:48:57.881Z"
+    },
+    "rule-12638": {
+      "learning_id": "rule-12638",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12638,
+      "title": "apply and enforce map_unwrap_or",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "41f79535",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T15:49:11.056Z"
+    },
+    "candidate_directive-apply-and-enforce-map_unwrap_or": {
+      "item_id": "candidate_directive-apply-and-enforce-map_unwrap_or",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O8C0-apply-and-enforce-map_unwrap_or.md",
+      "title": "apply and enforce map_unwrap_or",
+      "repository": "dathere/qsv",
+      "source_version": "41f79535",
+      "content_hash": "da4d315a3998a7af1a8f1e07a043bc9b39f740419439a194f6d82c7425134e10",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T15:49:11.863Z"
+    },
+    "candidate_directive-gix-packetline-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu": {
+      "item_id": "candidate_directive-gix-packetline-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OBOV-gix-packetline-avoid-aliasing-violations-in-async-withsidebands-poll_fill_bu.md",
+      "title": "gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_bu",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4020d66965135e8a46db247b1a8c04f86599f5d6659af194e4c2da92781fcea0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T15:49:16.215Z"
+    },
+    "candidate_directive-clippy-apply-and-enforce-map_unwrap_or": {
+      "item_id": "candidate_directive-clippy-apply-and-enforce-map_unwrap_or",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODJA-clippy-apply-and-enforce-map_unwrap_or.md",
+      "title": "clippy): apply and enforce map_unwrap_or",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f451b130b57cafcd80820e830390bd2dab047f7812ea5b9802bc712a1f67552",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T15:49:18.605Z"
     }
   },
   "ai-builder-brain": {

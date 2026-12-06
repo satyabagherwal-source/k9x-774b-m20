@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ODFH",
-    "timestamp": "2026-12-04T21:49:53.021Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-12SS",
-    "timestamp": "2026-12-04T21:59:45.772Z",
-    "repository": "thinkingmachines/Inkling-2-Mini",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-    "contentHash": "957d96fa590a03449f01783d497a78bde60a3fbd6a524bae411152397e7ca9cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-19BN",
     "timestamp": "2026-12-04T21:59:54.227Z",
     "repository": "emberstack/kubernetes-reflector",
@@ -7490,6 +7460,36 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NX88",
+    "timestamp": "2026-12-06T15:48:57.464Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "bb4d9a07d9d44b03c029a5e82816575d131da6572c0436670960229415547fef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-O80G",
+    "timestamp": "2026-12-06T15:49:11.440Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

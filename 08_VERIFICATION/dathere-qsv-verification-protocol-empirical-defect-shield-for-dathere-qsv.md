@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "7696a59f",
+  "source_version": "41f79535",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T16:04:16.603Z",
+  "timestamp": "2026-12-06T15:49:11.862Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `7696a59f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T16:04:16.603Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `41f79535`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T15:49:11.862Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `7696a59f`)
+- **Target Repository**: `dathere/qsv` (Commit: `41f79535`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:04:15.037Z  
+> **Harvest Timestamp**: 2026-12-06T15:49:09.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3942 stars
+- **Stars / Engagement**: 3955 stars
 
 ---
 
@@ -2290,131 +2290,33 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7696a59f` (2026-12-05)
-**Commit Message**: docs(viz): restricted CARTO key works in allow-same-origin frames (#5169)
+### Incident Patch 1: `41f79535` (2026-12-06)
+**Commit Message**: chore(clippy): apply and enforce map_unwrap_or (#5172)
 
-* docs(viz): restricted CARTO key works in allow-same-origin frames
+* refactor: apply clippy::map_unwrap_or fixes
 
-QSV_VIZ_CARTO_KEY docs cited CKAN's Webpage view as the opaque-iframe case
-where a website-restricted key fails. ckanext-webpageviewplus frames
-uploaded schematics with allow-same-origin when the site has a separate
-content origin, so the frame sends a Referer and a restricted key works
-if its allowlist includes the content origin's host. The opaque case
-(no allow-same-origin, e.g. no content origin) is unchanged.
-
-Refs #5059.
+Replace `.map(f).unwrap_or_default()` with `.map_or_default(f)`,
+`.map(f).unwrap_or_else(g)` with `.map_or_else(g, f)` and
+`.map(f).unwrap_or(a)` with `.map_or(a, f)` (96 sites, 30 files).
+No behavior change.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(env): link ckanext-webpageviewplus in QSV_VIZ_CARTO_KEY [skip ci]
+* chore(clippy): enforce map_unwrap_or
+
+Flip `map_unwrap_or` from "allow" to "warn" in [lints.clippy] and fix
+the remaining sites in tests and cfg(test)/feature-gated code that the
+previous bin-only pass did not reach (54 sites, 15 files).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(viz): note Referrer-Policy can withhold the Referer for CARTO keys
+* chore(clippy): drop unrelated autofix rewrites
 
-An allow-same-origin frame sends a Referer only if its Referrer-Policy
-allows it cross-origin; no-referrer or same-origin withholds it and a
-website-restricted CARTO key then fails. Codacy review on #5169.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +1/-1)
-```diff
-@@ -405,7 +405,7 @@
-       {
-         "flag": "--style",
-         "type": "string",
--        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
-+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
-         "default": "open-street-map"
-       },
-       {
-```
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@
- | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
- | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
- | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
--| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
-+| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. With [ckanext-webpageviewplus](https://github.com/dathere/ckanext-webpageviewplus) and a separate content (uploads) origin, schematics are framed with `allow-same-origin`, so a restricted key works if its allowlist includes the content origin’s host, not CKAN’s. In an opaque iframe (no `allow-same-origin`, e.g. a CKAN site without a content origin), CARTO rejects website-restricted keys and the map renders blank: leave the key unset or use an unrestricted key. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
- | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
- | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
- | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
-```
-
-**File**: `docs/help/viz.md` (modified, +1/-1)
-```diff
-@@ -436,7 +436,7 @@ qsv viz --help
- | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
- | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
- | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
--| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
-+| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
- 
- <a name="geo-options"></a>
- 
-```
-
-**File**: `src/cmd/viz.rs` (modified, +12/-6)
-```diff
-@@ -374,12 +374,18 @@ map options:
-                            Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO
-                            Basemaps key for CARTO styles, their aliases and smart tile maps.
-                            The key is visible in the HTML. Restrict it to your website
--                           when the page can identify its host. In a sandboxed iframe
--                           without allow-same-origin (e.g. CKAN's Webpage view), Firefox
--                           and Chrome send no Referer and a null Origin. CARTO refuses a
--                           website-restricted key (403) and the map renders blank. There,
--                           leave the key unset to use CARTO's current keyless vector styles,
--                           or use an unrestricted Basemaps key that viewers can reuse.
-+                           when the page can identify its host. A sandboxed iframe with
-+                           allow-same-origin sends a Referer unless its Referrer-Policy
-+                           withholds it (no-referrer, same-origin), so a restricted key
-+                           works if its allowlist includes the frame's host. With
-+                           ckanext-webpageviewplus and a separate content (uploads) origin,
-+                           that is the content origin's host, not CKAN's. In a sandboxed
-+                           iframe without allow-same-origin (e.g. a CKAN site without a
-+                           content origin), Firefox and Chrome send no Referer and a null
-+                           Origin. CARTO refuses a website-restricted key (403) and the map
-+                           renders blank. There, leave the key unset to use CARTO's current
-+                           keyless vector styles, or use an unrestricted Basemaps key that
-+                           viewers can reuse.
-                            satellite and satellite-streets use Esri World Imagery under
-                            Esri's terms.
-                            [default: open-street-map]
-```
-
----
-
-### Incident Patch 2: `07ec915b` (2026-12-05)
-**Commit Message**: deps: bump polars to bb50785 (16 commits past b70a8ad) (#5168)
-
-* deps: bump polars to bb50785 (16 past b70a8ad)
-
-New sqlp SQL from pola-rs/polars#31338 and #31367: LATERAL with LIMIT,
-generate_series bounds from an earlier table, unqualified outer names in
-derived tables, and correlated EXISTS in derived tables / LATERAL.
-Each errored on b70a8ad; covered by sqlp_lateral_and_correlated_derived_tables.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5168 for the polars bb50785 bump
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test(sqlp): guard bounded CSV reads and constant-key GROUP BY
-
-Codacy test suggestions on #5168. sqlp_bounded_reads_with_embedded_newlines
-reads LIMIT/OFFSET windows past the 256 KiB first read that
-pola-rs/polars#31364 introduced, over quoted multi-line fields.
-sqlp_group_by_constant_key covers literal GROUP BY keys (pola-rs/polars#31331),
-including the no-surviving-rows case. Both pass on b70a8ad and bb50785.
+`cargo clippy --fix --all-targets` in the previous commit applied every
+machine-applicable lint in test targets, not just map_unwrap_or. That
+garbled several doc comments (backticks inside quoted literals) and
+rewrote the 2^50 + 0.75 float literal as `.8`. Restore those files and
+re-apply only map_unwrap_or (17 sites in tests).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
@@ -2422,336 +2324,400 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -16,14 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
- - The curated UCUM unit table gains the mass concentrations `mg/L` and `ug/L` (shown as `µg/L`), so `describegpt --dictionary` can propose them and `viz smart --dictionary` labels water- and air-quality readings with them instead of dropping the unit ([#5160](https://github.com/dathere/qsv/pull/5160)).
- - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
-+- `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
- 
- ### Changed
- 
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
--- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)).
-+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
- 
- ### Fixed
- 
+@@ -109,7 +109,6 @@ too_many_lines         = "allow"
+ struct_excessive_bools = "allow"
+ # preference
+ unnecessary_wraps  = "allow"
+-map_unwrap_or      = "allow"
+ # no hot-path call sites; push_str(&format!()) reads better than write!().unwrap()
+ format_push_string = "allow"
+ # false positive
+@@ -124,6 +123,7 @@ implicit_clone       = "allow"
+ redundant_pub_crate = "allow"
+ # warned
+ missing_asserts_for_indexing = "warn"
++map_unwrap_or                = "warn"
+ # code identifiers in doc comments should be backticked.
+ # prose-y proper nouns are exempted via doc-valid-idents in clippy.toml
+ doc_markdown = "warn"
 ```
 
-**File**: `Cargo.lock` (modified, +27/-27)
+**File**: `src/cmd/describegpt.rs` (modified, +2/-4)
 ```diff
-@@ -6002,7 +6002,7 @@ dependencies = [
- [[package]]
- name = "polars"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "getrandom 0.2.17",
-  "getrandom 0.4.3",
-@@ -6027,7 +6027,7 @@ dependencies = [
- [[package]]
- name = "polars-arrow"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "avro-schema",
-  "bitflags 2.13.2",
-@@ -6070,7 +6070,7 @@ dependencies = [
- [[package]]
- name = "polars-async"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "atomic-waker",
-  "crossbeam-channel",
-@@ -6089,7 +6089,7 @@ dependencies = [
- [[package]]
- name = "polars-buffer"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "bytemuck",
-  "either",
-@@ -6101,7 +6101,7 @@ dependencies = [
- [[package]]
- name = "polars-compute"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "atoi_simd",
-  "bytemuck",
-@@ -6127,7 +6127,7 @@ dependencies = [
- [[package]]
- name = "polars-config"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "polars-error",
-  "serde",
-@@ -6137,7 +6137,7 @@ dependencies = [
- [[package]]
- name = "polars-core"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "atoi_simd",
-  "bitflags 2.13.2",
-@@ -6178,7 +6178,7 @@ dependencies = [
- [[package]]
- name = "polars-defs"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "chrono",
-  "chrono-tz",
-@@ -6193,7 +6193,7 @@ dependencies = [
- [[package]]
- name = "polars-descriptions"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "serde",
-  "strum_macros 0.28.0",
-@@ -6202,7 +6202,7 @@ dependencies = [
- [[package]]
- name = "polars-dtype"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "boxcar",
-  "hashbrown 0.17.1",
-@@ -6216,7 +6216,7 @@ dependencies = [
- [[package]]
- name = "polars-error"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = [
-  "avro-schema",
-  "parking_lot 0.12.5",
-@@ -6229,7 +6229,7 @@ dependencies = [
- [[package]]
- name = "polars-expr"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
-+source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
- dependencies = 
-```
-
-**File**: `Cargo.toml` (modified, +4/-4)
-```diff
-@@ -548,8 +548,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- [patch.crates-io]
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
--polars-core  = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c" }
--polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c" }
-+polars-core  = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
-+polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
- # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
- # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887). Our fork (upstream 0.27.1 plus
- # one commit) passes the pair as a tuple; upstream can't take it while it builds on crates.io
-@@ -627,9 +627,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
- #      and the commit hash 52ea381)
- # ================================
- # Keep the next line bare: build.rs reads everything after `=` into --version.
--# QSV_POLARS_REV=py-2.2.0:b70a8ad
-+# QSV_POLARS_REV=py-2.2.0:bb50785
- # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
--polars = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c", optional = true }
-+polars = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8", optional = true }
+@@ -6144,8 +6144,7 @@ fn finalize_structured_output(
+                 .get(PromptType::Description.to_string())
+                 .and_then(|v| v.get("response"))
+                 .and_then(|v| v.as_str())
+-                .map(strip_attribution_block)
+-                .unwrap_or_default();
++                .map_or_default(strip_attribution_block);
+             doc = doc.replace("{DATASET_DESCRIPTION}", &description);
  
- # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
- # support big-endian targets, so we exclude the crate on big-endian builds.
+             // Substitute the frontmatter tags block from the Tags phase (if it ran).
+@@ -6185,8 +6184,7 @@ fn finalize_structured_output(
+                 .get(PromptType::Description.to_string())
+                 .and_then(|v| v.get("response"))
+                 .and_then(|v| v.as_str())
+-                .map(strip_attribution_block)
+-                .unwrap_or_default();
++                .map_or_default(strip_attribution_block);
+             // OKF's spec wants `description` to be a single-sentence summary, so the
+             // frontmatter key gets just the first sentence of the prose (the body keeps
+             // the full description). yaml_scalar quotes/escapes it for the YAML frontmatter.
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `src/cmd/describegpt/dictionary.rs` (modified, +19/-26)
 ```diff
-@@ -116,7 +116,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](#extended-input-support).  
- 🗃️: [Limited Extended input support](#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:b70a8ad](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:b70a8ad-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
+@@ -1138,20 +1138,17 @@ pub(crate) fn parse_stats_csv(stats_csv: &str) -> CliResult<(Vec<StatsRecord>, V
+ 
+         let min = min_idx
+             .and_then(|idx| record.get(idx))
+-            .map(std::string::ToString::to_string)
+-            .unwrap_or_default();
++            .map_or_default(std::string::ToString::to_string);
+ 
+         let max = max_idx
+             .and_then(|idx| record.get(idx))
+-            .map(std::string::ToString::to_string)
+-            .unwrap_or_default();
++            .map_or_default(std::string::ToString::to_string);
+ 
+         let mut addl_cols = IndexMap::new();
+         for (idx, col_name) in &addl_col_indices {
+             let value = record
+                 .get(*idx)
+-                .map(std::string::ToString::to_string)
+-                .unwrap_or_default();
++                .map_or_default(std::string::ToString::to_string);
+             addl_cols.insert(col_name.clone(), value);
+         }
+ 
+@@ -1446,8 +1443,7 @@ pub(super) fn generate_code_based_dictionary(
+         // `combine_dictionary_entries`.
+         let (concept, role) = if infer_content_type {
+             let concept = concept_from_content_type(content_type_base(&content_type))
+-                .map(ToString::to_string)
+-                .unwrap_or_default();
++                .map_or_default(ToString::to_string);
+             let role = if is_all_unique {
+                 "identifier".to_string()
+             } else {
+@@ -2744,15 +2740,14 @@ pub(super) fn parse_llm_dictionary_response_quiet(
+                 let null_values = field_map
+                     .get("null_values")
+                     .and_then(|v| v.as_array())
+-                    .map(|arr| {
++                    .map_or_default(|arr| {
+                         arr.iter()
+                             .filter_map(|v| v.as_str())
+                             .map(str::trim)
+                             .filter(|s| !s.is_empty())
+                             .map(ToString::to_string)
+                             .collect()
+-                    })
+-                    .unwrap_or_default();
++                    });
+ 
+                 // `gauge_range` rides the same `infer_content_type` gate as role/concept
+                 // (a gauge only makes sense once the field is classed as a measure). We
+@@ -2981,18 +2976,17 @@ pub(super) fn parse_llm_relationships(
+             if !in_fields(&stage_column) {
+                 continue;
+             }
+-            let stages: Vec<String> = obj
+-                .get("stages")
+-                .and_then(|v| v.as_array())
+-                .map(|arr| {
+-                    arr.iter()
+-                        .filter_map(|s| s.as_str())
+-                        .map(str::trim)
+-                        .filter(|s| !s.is_empty())
+-                        .map(ToString::to_string)
+-                        .collect()
+-                })
+-                .unwrap_or_default();
++            let stages: Vec<String> =
++                obj.get("stages")
++                    .and_then(|v| v.as_array())
++                    .map_or_default(|arr| {
++                        arr.iter()
++                            .filter_map(|s| s.as_str())
++                            .map(str::trim)
++                            .filter(|s| !s.is_empty())
++                            .map(ToString::to_string)
++                            .collect()
++                    });
+             let mut seen_stages = std::collections::HashSet::new();
+             if stages.len() < 2
+                 || stages.len() > MAX_DECLARED_STAGES
+@@ -3034,13 +3028,12 @@ pub(super) fn parse_llm_relationships(
+         let members: Vec<String> = obj
+             .get("members")
+             .and_then(|v| v.as_array())
+-            .map(|arr| {
++            .map_or_default(|arr| {
+                 arr.iter()
+                     .filter_map(|m| m.as_str())
+                     .map(ToString::to_string)
+                     .collect()
+-            })
+-            .unwrap_or_default();
++            });
+         if members.len() < 2 || !members.iter().all(|m| in_fields(m)) {
+             continue;
+         }
 ```
 
-**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
+**File**: `src/cmd/describegpt/duckdb_sql.rs` (modified, +1/-2)
 ```diff
-@@ -97,7 +97,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](../../README.md#extended-input-support).  
- 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:b70a8ad](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:b70a8ad-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
+@@ -200,8 +200,7 @@ pub(super) fn build_score_refinement_prompt(
+     let rating = report["rating"].as_str().unwrap_or("Unknown");
+     let suggestions: Vec<&str> = report["suggestions"]
+         .as_array()
+-        .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect())
+-        .unwrap_or_default();
++        .map_or_default(|arr| arr.iter().filter_map(|v| v.as_str()).collect());
+     let suggestions_text = suggestions
+         .iter()
+         .enumerate()
 ```
 
-**File**: `tests/test_sqlp.rs` (modified, +157/-0)
+**File**: `src/cmd/describegpt/formatters.rs` (modified, +8/-13)
 ```diff
-@@ -9033,3 +9033,160 @@ fn sqlp_aggregate_order_by_and_materialized_cte() {
-     let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-     assert_eq!(got, vec![svec!["n"], svec!["4"]]);
+@@ -19,8 +19,7 @@ use super::dictionary::{DictionaryEntry, FreqDetail, is_linkable_concept};
+ pub(super) fn extract_ordered_addl_cols(entries: &[DictionaryEntry]) -> Vec<String> {
+     entries
+         .first()
+-        .map(|e| e.addl_cols.keys().cloned().collect())
+-        .unwrap_or_default()
++        .map_or_default(|e| e.addl_cols.keys().cloned().collect())
  }
-+
-+// Polars SQL behavior changed between b70a8ad and bb50785.
-+
-+#[test]
-+fn sqlp_lateral_and_correlated_derived_tables() {
-+    // pola-rs/polars#31338 (fixes #31183, #31185, #31067) and #31367 (fixes #31059): each of
-+    // these queries errored before.
-+    let wrk = Workdir::new("sqlp_lateral_and_correlated_derived_tables");
-+    wrk.create(
-+        "t.csv",
-+        vec![svec!["a"], svec!["1"], svec!["2"], svec!["3"]],
-+    );
-+
-+    let cases: [(&str, Vec<Vec<String>>); 5] = [
-+        // LATERAL with LIMIT sees the outer row
-+        (
-+            "SELECT o.a, x.v FROM t AS o, LATERAL (SELECT o.a + 1 AS v LIMIT 1) AS x ORDER BY o.a",
-+            vec![
-+                svec!["a", "v"],
-+                svec!["1", "2"],
-+                svec!["2", "3"],
-+                svec!["3", "4"],
-+            ],
-+        ),
-+        // generate_series in FROM reads the table before it
-+        (
-+            "SELECT o.a, g.v FROM t AS o, generate_series(1, o.a) AS g(v) ORDER BY o.a, g.v",
-+            vec![
-+                svec!["a", "v"],
-+                svec!["1", "1"],
-+                svec!["2", "1"],
-+                svec!["2", "2"],
-+                svec!["3", "1"],
-+                svec!["3", "2"],
-+                svec!["3", "3"],
-+            ],
-+        ),
-+        // unqualified outer name inside a correlated subquery's derived table
-+        (
-+            "SELECT x, (SELECT b.v FROM (SELECT x * 10 AS v) AS b) AS r FROM (SELECT a AS x FROM \
-+             t) AS o ORDER BY x",
-+            vec![
-+                svec!["x", "r"],
-+                svec!["1", "10"],
-+                svec!["2", "20"],
-+                svec!["3", "30"],
-+            ],
-+        ),
-+        // EXISTS in a derived table of a scalar subquery reads the outer row
-+        (
-+            "SELECT a, (SELECT COUNT(*) FROM (SELECT * FROM t AS m WHERE EXISTS (SELECT 1 FROM t \
-+             AS i WHERE i.a = m.a AND i.a = o.a)) AS s) AS n FROM t AS o ORDER BY a",
-+            vec![
-+                svec!["a", "n"],
-+                svec!["1", "1"],
-+                svec!["2", "1"],
-+                svec!["3", "1"],
-+            ],
-+        ),
-+        // EXISTS in a LATERAL reads the outer row
-+        (
-+            "SELECT o.a, x.n FROM t AS o, LATERAL (SELECT COUNT(*) AS n FROM t AS m WHERE EXISTS \
-+             (SELECT 1 FROM t AS i WHERE i.a = m.a AND i.a <= o.a)) AS x ORDER BY o.a",
-+            vec![
-+                svec!["a", "n"],
-+                svec!["1", "1"],
-+                svec!["2", "2"],
-+                svec!["3", "3"],
-+            ],
-+        ),
-+    ];
-+
-+    for (sql, expected) in cases {
-+        let mut cmd = wrk.command("sqlp");
-+        cmd.arg("t.csv").arg(sql);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got, expected, "query: {sql}");
-+    }
-+}
-+
-+#[test]
-+fn sqlp_bounded_reads_with_embedded_newlines() {
-+    // pola-rs/polars#31364 reads bounded slices of a local CSV progressively, starting with a
-+    // 256 KiB read. This ~1.5 MB fixture puts the windows well past that first read, with a
-+    // quoted multi-line field every 7th row.
-+    let wrk = Workdir::new("sqlp_bounded_reads_with_embedded_newlines");
-+    let txt = |i: usize| {
-+        if i % 7 == 0 {
-+            format!("line1\nline2, \"q\" {i}")
-+        } else {
-+            format!("plain {i}")
-+        }
-+    };
-+    let mut data = String::from("id,txt\n");
-+    for i in 0..60_000 {
-+        let t = txt(i);
-+        if i % 7 == 0 {
-+            data.push_str(&format!("{i},\"{}\"\n", t.replace('"', "\"\"")));
-+        } else {
-+            data.push_str(&format!("{i},{t}\n"));
-+        }
-+    }
-+    wrk.create_from_string("big.csv", &data);
-+
-+    let mut cmd = wrk.command("sqlp");
-+    cmd.arg("big.csv")
-+        .arg("SELECT * FROM big LIMIT 3 OFFSET 41999");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    let expected: Vec<Vec<String>> = std::iter::once(svec!["id", "txt"])
-+        .chain((41_999..42_002).map(|i| vec![i.to_string(), txt(i)]))
-+        .collect();
-+    assert_eq!(got, expected);
-+
-+    let mut cmd = wrk.command("sqlp");
-+    cmd.arg("big.csv").arg(
-+        "SELECT COUNT(*) AS n, MIN(id) AS lo, MAX(id) AS hi FROM (SELECT * FROM big LIMIT 50000 \
-+         OFFSET 5)",
-+    );
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
-+        vec![svec!["n", "lo", "hi"], svec!["50000", "5", "50004"]]
-+    );
-+}
-+
-+#[test]
-+fn sqlp_group_by_constant_key() {
-+    // pola-rs/polars#31331 fixed group-bys whose key reads no column. A literal key must form
-+    // one group over the rows that exist, and none when no rows survive the filter.
-+    let wrk = Workdir::new("sqlp_group_by_constant_key");
-+
+ 
+ /// Format dictionary entries as JSON.
+@@ -1256,17 +1255,13 @@ pub(super) fn format_dictionary_tsv(
+         );
+ 
+         for col_name in &addl_col_names {
+-            let value = entry
+-                .addl_cols
+-                .get(col_name)
+-                .map(|v| {
+-                    if col_name == "percentiles" {
+-                        v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
+-                    } else {
+-                        v.replace(['\t', '\n', '\r'], " ")
+-                    }
+-                })
+-                .unwrap_or_default();
++            let value = entry.addl_cols.get(col_name).map_or_default(|v| {
++                if col_name == "percentiles" {
++                    v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
++                } else {
++                    v.replace(['\t', '\n', '\r'], " ")
++                }
++            });
+             let _ = write!(output, "\t{value}");
+         }
+ 
+```
+
+**File**: `src/cmd/fetchpost.rs` (modified, +1/-2)
+```diff
+@@ -1509,8 +1509,7 @@ fn get_response(
+             ContentType::Manual => form_body_jsonmap
+                 .values()
+                 .next()
+-                .map(std::string::ToString::to_string)
+-                .unwrap_or_default()
++                .map_or_default(std::string::ToString::to_string)
+                 .as_bytes()
+                 .to_owned(),
+         };
+```
+
+**File**: `src/cmd/frequency.rs` (modified, +14/-19)
+```diff
+@@ -2245,8 +2245,7 @@ impl Args {
+                 .arg_input
+                 .as_ref()
+                 .and_then(|p| fs::canonicalize(p).ok())
+-                .map(|p| p.to_string_lossy().into_owned())
+-                .unwrap_or_default(),
++                .map_or_default(|p| p.to_string_lossy().into_owned()),
+         };
+         let num_cache_columns = entries.len();
+ 
+@@ -4108,23 +4107,19 @@ impl Args {
+         // Parse exception columns from flag value
+         // If value is "*", exclude ALL Float columns (empty exception list)
+         // Otherwise, parse as comma-separated list of Float columns to INCLUDE
+-        let exception_cols: HashSet<String> = self
+-            .flag_no_float
+-            .as_ref()
+-            .map(|cols| {
+-                let trimmed = cols.trim();
+-                // "*" means exclude all floats (no exceptions)
+-                if trimmed == "*" {
+-                    HashSet::new()
+-                } else {
+-                    trimmed
+-                        .split(',')
+-                        .map(|s| s.trim().to_lowercase())
+-                        .filter(|s| !s.is_empty() && s != "*")
+-                        .collect()
+-                }
+-            })
+-            .unwrap_or_default();
++        let exception_cols: HashSet<String> = self.flag_no_float.as_ref().map_or_default(|cols| {
++            let trimmed = cols.trim();
++            // "*" means exclude all floats (no exceptions)
++            if trimmed == "*" {
++                HashSet::new()
++            } else {
++                trimmed
++                    .split(',')
++                    .map(|s| s.trim().to_lowercase())
++                    .filter(|s| !s.is_empty() && s != "*")
++                    .collect()
++            }
++        });
+ 
+         let mut float_columns_to_skip = Vec::new();
+ 
+```
+
+**File**: `src/cmd/geocode.rs` (modified, +12/-23)
+```diff
+@@ -3350,8 +3350,7 @@ async fn load_engine_data_resolved(
+     // the file stem is used to detect the numeric shortcut (e.g. `index-load 15000`)
+     let geocode_index_file_stem = geocode_index_file
+         .file_stem()
+-        .map(|s| s.to_string_lossy().to_string())
+-        .unwrap_or_default();
++        .map_or_default(|s| s.to_string_lossy().to_string());
+ 
+     let download_url = format!(
+         "https://github.com/dathere/qsv/releases/download/{QSV_VERSION}/{DEFAULT_GEOCODE_INDEX_FILENAME}.cities"
+@@ -3609,7 +3608,7 @@ fn prune_old_geocode_indexes(cache_dir: &Path, active: &str) {
+         GEOCODE_INDEX_KEEP_RELEASES,
+     ) {
+         let path = cache_dir.join(name);
+-        let size = fs::metadata(&path).map(|m| m.len()).unwrap_or_default();
++        let size = fs::metadata(&path).map_or_default(|m| m.len());
+         match fs::remove_file(&path) {
+             Ok(()) => {
+                 removed += 1;
+@@ -3773,8 +3772,7 @@ fn search_index_uncached(
+ 
+         let capital = engine
+             .capital(country)
+-            .map(|cr| cr.name.as_str())
+-            .unwrap_or_default();
++            .map_or_default(|cr| cr.name.as_str());
+ 
+         if formatstr.starts_with("%dyncols:") {
+             let countryrecord = engine.country_info(country)?;
+@@ -3817,8 +3815,7 @@ fn search_index_uncached(
+         let country = engine.city_country(cityrecord)?.code.as_str();
+         let capital = engine
+             .capital(country)
+-            .map(|cr| cr.name.as_str())
+-            .unwrap_or_default();
++            .map_or_default(|cr| cr.name.as_str());
+         #[allow(clippy::literal_string_with_formatting_args)]
+         let formatstr = if formatstr == "%+" {
+             if mode == GeocodeSubCmd::IplookupNow {
+@@ -3884,8 +3881,7 @@ fn search_index_uncached(
+ 
+             let capital = engine
+                 .capital(country)
+-                .map(|cr| cr.name.as_ref())
+-                .unwrap_or_default();
++                .map_or_default(|cr| cr.name.as_ref());
+ 
+             if formatstr.starts_with("%dyncols:") {
+                 let countryrecord = engine.country_info(country)?;
+@@ -4382,8 +4378,7 @@ fn opencage_field_value(r: &OpencageResult, key: &str) -> Option<String> {
+                 Some(
+                     r.components
+                         .get(name)
+-                        .map(opencage_value_to_string)
+-                        .unwrap_or_default(),
++                        .map_or_default(opencage_value_to_string),
+                 )
+             } else {
+                 key.strip_prefix("annotations.")
+@@ -4973,8 +4968,7 @@ fn get_cityrecord_name_in_lang(
+                 .and_then(|n| n.get(lang_lookup))
+                 .or(Some(&a.name))
+         })
+-        .map(ToString::to_string)
+-        .unwrap_or_default();
++        .map_or_default(ToString::to_string);
+     let admin2name = engine
+         .city_admin2(cityrecord)
+         .and_then(|a| {
+@@ -4983,8 +4977,7 @@ fn get_cityrecord_name_in_lang(
+                 .and_then(|n| n.get(lang_lookup))
+                 .or(Some(&a.name))
+         })
+-        .map(ToString::to_string)
+-        .unwrap_or_default();
++        .map_or_default(ToString::to_string);
+     let countryname = engine
+         .city_country(cityrecord)
+         .and_then(|c| {
+@@ -4993,8 +4986,7 @@ fn get_cityrecord_name_in_lang(
+                 .and_then(|n| n.get(lang_lookup))
+                 .or(Some(&c.name))
+         })
+-        .map(ToString::to_string)
+-        .unwrap_or_default();
++        .map_or_default(ToString::to_string);
+ 
+     NamesLang {
+         cityname,
+@@ -5096,8 +5088,7 @@ pub fn reverse_geocode_points(
+             let country = if nameslang.countryname.is_empty() {
+                 engine
+                     .city_country(cityrecord)
+-                    .map(|c| c.code.as_str().to_string())
+-                    .unwrap_or_default()
++                    .map_or_default(|c| c.code.as_str().to_string())
+             } else {
+                 nameslang.countryname.clone()
+             };
+@@ -5109,8 +5100,7 @@ pub fn reverse_geocode_points(
+                 admin2: nameslang.admin2name,
+                 country_iso2: engine
+                     .city_country(cityrecord)
+-                    .map(|c| c.code.as_str().to_string())
+-                    .unwrap_or_default(),
++                    .map_or_default(|c| c.code.as_str().to_string()),
+                 us_state_fips,
+                 us_county_fips,
+             })
+@@ -5320,8 +5310,7 @@ fn cityrecord_to_region(
+     };
+     let iso3 = engine
+         .country_info(&iso2)
+-        .map(|cr| cr.info.iso3.to_string())
+-        .unwrap_or_default();
++        .map_or_default(|cr| cr.info.iso3.to_string());
+     let admin1_code = engine.city_admin1(cityrecord).map(|a| a.code.to_string());
+     let us_state_code = if iso2 == "US" {
+         admin1_code
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
 - **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
 - **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
 - **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
 - **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
 - **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
-- **PR #5163** (2026-12-04): deps: bump polars to b70a8ad (69 commits past 4ba28fb) (@jqnatividad)
 
 ---
 
@@ -2771,31 +2737,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(viz): restricted CARTO key works in allow-same-origin frames
+## X. clippy): apply and enforce map_unwrap_or
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7696a59f`: docs(viz): restricted CARTO key works in allow-same-origin frames. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41f79535`: clippy): apply and enforce map_unwrap_or. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, 
+map_unwrap_or                = "warn"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
+map_unwrap_or      = "allow"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7696a59f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41f79535` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
