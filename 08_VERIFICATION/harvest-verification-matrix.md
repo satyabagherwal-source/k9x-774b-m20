@@ -16578,3 +16578,6 @@
 | `CYCLE-20261206-3YL7` | `2026-12-06T03:25:36.091Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12521` | Yes (`4b006321...`) |
 | `CYCLE-20261206-GSQU` | `2026-12-06T03:35:35.046Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`16e5bbd1...`) |
 | `CYCLE-20261206-GTYH` | `2026-12-06T03:35:36.617Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12522` | Yes (`2b52b991...`) |
+| `CYCLE-20261206-VJYS` | `2026-12-06T03:47:03.508Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`2ca0a4a1...`) |
+| `CYCLE-20261206-VMB4` | `2026-12-06T03:47:06.544Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12523` | Yes (`00dc4eaf...`) |
+| `CYCLE-20261206-VQLQ` | `2026-12-06T03:47:12.110Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12524` | Yes (`ce0fea69...`) |

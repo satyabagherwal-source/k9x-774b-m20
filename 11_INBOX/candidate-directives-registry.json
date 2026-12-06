@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:35:48.879Z",
+  "last_updated": "2026-12-06T03:47:20.277Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112463,6 +112463,46 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2D482D-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-VUD9",
+      "directive_title": "agent,workbench): default external agent sessions to danger_full_access",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VUD9-agent-workbench-default-external-agent-sessions-to-danger_full_access.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VWWL",
+      "directive_title": "stop docs deploy failing on concurrent PR preview pushes",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VWWL-stop-docs-deploy-failing-on-concurrent-pr-preview-pushes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9E2898",
+      "directive_title": "agent,workbench): default external agent sessions to danger_full_access",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-maka",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E2898-agent-workbench-default-external-agent-s.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-C4E242",
+      "directive_title": "stop docs deploy failing on concurrent PR preview pushes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C4E242-stop-docs-deploy-failing-on-concurrent-p.md",
       "staged_date": "2026-12-06"
     }
   ]

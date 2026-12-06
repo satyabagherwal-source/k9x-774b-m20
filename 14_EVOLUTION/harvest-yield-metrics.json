@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:35:36.628Z",
-  "total_cycles_completed": 15690,
-  "total_learnings_persisted": 15690,
-  "total_rules_promoted": 13564,
+  "last_updated": "2026-12-06T03:47:12.123Z",
+  "total_cycles_completed": 15693,
+  "total_learnings_persisted": 15693,
+  "total_rules_promoted": 13566,
   "history": [
-    {
-      "timestamp": "2026-12-05T10:48:41.926Z",
-      "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T11:00:37.880Z",
-      "repository": "Comfy-Org/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T11:00:45.432Z",
-      "repository": "JuulLabs/kable",
-      "learningId": "learn-github-juullabs-kable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T11:01:45.228Z",
       "repository": "Minglink/dsh-infinite-gen-5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T03:35:36.628Z",
       "repository": "xevrion/hatchzip",
       "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:47:03.521Z",
+      "repository": "LiquidAI/d1-3B",
+      "learningId": "learn-huggingface-liquidai-d1-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:47:06.558Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:47:12.123Z",
+      "repository": "kirillzyusko/react-native-keyboard-controller",
+      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-8AOW",
-    "timestamp": "2026-12-04T12:45:30.272Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-8DL1",
-    "timestamp": "2026-12-04T12:45:34.021Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "3a79a92147f64069155d8f2f2b5562ef0c84712286868a25ebe7ce5a3880561e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-C0OM",
-    "timestamp": "2026-12-04T12:48:23.926Z",
-    "repository": "deepseek-ai/DeepSeek-V3.2",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-    "contentHash": "f4affed258652ddc9b8258978115745059fcbc3e114811b18709062d5c93f1a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-Z7NM",
     "timestamp": "2026-12-04T13:06:26.050Z",
     "repository": "higurashi-ai/Haru-4B",
@@ -7490,6 +7445,51 @@
     "repository": "xevrion/hatchzip",
     "learningId": "learn-github-xevrion-hatchzip",
     "contentHash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-VJYS",
+    "timestamp": "2026-12-06T03:47:03.508Z",
+    "repository": "LiquidAI/d1-3B",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-VMB4",
+    "timestamp": "2026-12-06T03:47:06.544Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-VQLQ",
+    "timestamp": "2026-12-06T03:47:12.110Z",
+    "repository": "kirillzyusko/react-native-keyboard-controller",
+    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+    "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

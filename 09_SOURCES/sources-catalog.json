@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "77015873117a043f56bf6e8e5af17ee770350a2db7494ad300c3500f0adeccbb",
-    "lastHarvestedAt": "2026-12-02T05:24:16.731Z",
+    "contentHash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
+    "lastHarvestedAt": "2026-12-06T03:47:03.514Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "dc0b4862",
+    "sourceVersion": "82ea2906",
     "license": "MIT",
-    "contentHash": "2938b810f511bc3e4292b98ade13c79cfc72f3b3f08c5a64ce21d26fd8368662",
-    "lastHarvestedAt": "2026-12-03T13:38:17.254Z",
+    "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
+    "lastHarvestedAt": "2026-12-06T03:47:12.116Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "ad3dc67f",
+    "sourceVersion": "e0fbce1b",
     "license": "Apache-2.0",
-    "contentHash": "631ef82ff4e6ef4fa5888352742fab9eade868ec44933cff4038ddf1ccaf3446",
-    "lastHarvestedAt": "2026-12-04T23:34:39.741Z",
+    "contentHash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
+    "lastHarvestedAt": "2026-12-06T03:47:06.550Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

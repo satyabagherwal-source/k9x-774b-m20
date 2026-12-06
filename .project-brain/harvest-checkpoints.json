@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T03:35:36.632Z",
+  "last_updated": "2026-12-06T03:47:12.129Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -170,14 +170,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-3b",
-      "content_hash": "77015873117a043f56bf6e8e5af17ee770350a2db7494ad300c3500f0adeccbb",
-      "verified_at": "2026-12-02T05:24:16.740Z",
+      "content_hash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
+      "verified_at": "2026-12-06T03:47:03.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:24:16.740Z"
+      "last_updated": "2026-12-06T03:47:03.526Z"
     },
     "Cactus-Compute/whistle": {
       "repository": "Cactus-Compute/whistle",
@@ -17046,14 +17046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "content_hash": "2938b810f511bc3e4292b98ade13c79cfc72f3b3f08c5a64ce21d26fd8368662",
-      "verified_at": "2026-12-03T13:38:17.262Z",
+      "content_hash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
+      "verified_at": "2026-12-06T03:47:12.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:38:17.262Z"
+      "last_updated": "2026-12-06T03:47:12.128Z"
     },
     "margelo/react-native-blur": {
       "repository": "margelo/react-native-blur",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "631ef82ff4e6ef4fa5888352742fab9eade868ec44933cff4038ddf1ccaf3446",
-      "verified_at": "2026-12-04T23:34:39.751Z",
+      "content_hash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
+      "verified_at": "2026-12-06T03:47:06.561Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:34:39.751Z"
+      "last_updated": "2026-12-06T03:47:06.561Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

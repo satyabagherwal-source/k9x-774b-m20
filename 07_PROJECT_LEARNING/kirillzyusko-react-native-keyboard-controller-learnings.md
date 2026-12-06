@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source**: github ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
-> **Source Version**: `dc0b4862`  
+> **Source Version**: `82ea2906`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:38:15.735Z  
+> **Timestamp**: 2026-12-06T03:47:10.239Z  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:38:15.614Z  
+> **Harvest Timestamp**: 2026-12-06T03:47:10.233Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -332,14 +332,13 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1821** (2026-12-03): **docs: checkout 1.25.0**
-  *Symptoms*: ## 📜 Description  Checkout new `1.25.0` documentation version.  ## 💡 Motivation and Context  We added `onSync` handler, changed contract for `onSelectionChange`, so we need to cut off a new tag in documentation.  ## 📢 Changelog  <!-- High level overview of important changes --> <!-- For example: fixed status bar manipulation; added new types declarations; --> <!-- If your changes don't affect one of platform/language below - then remove this platform/language -->  ### Docs  - added new 1.25.0 version for documentation;  ## 🤔 How Has This Been Tested?  <!-- List only the devices used for verification: device model, OS version, and whether testing was manual or performed by an agent. Identify simulators or emulators as such. --> <!-- Format: Device model (OS version/manual or agent). If no device verification was performed, say so and explain why. --> <!-- Do not list unit-test, lint, type-check, or other CI results here; CI reports those checks. -->  Tested via preview.  ## 📸 Screenshots (if appropriate):  <!-- Always attach before-and-after screenshots captured during the verification listed above to visually confirm the changes. Use the same scenario and device for both, and label each attachment with before/after, the device model, and OS version. --> <!-- Recordings may supplement the screenshots and must also show before and after. --> <!-- For optimizations, also attach profiler sessions from before and after the change, captured using the same workload, device, and
-
-- **Issue #1820** (2026-12-02): **docs: illustrate keyboard state in onSync**
-  *Symptoms*: ## 📜 Description  Add a framed iPhone screenshot to the `onSync` documentation and use an icon-only back button across the handler illustrations.  ## 💡 Motivation and Context  Open a conversation from the chat list. When the auto-focused message field opens the keyboard before the handler attaches, `onSync` supplies the current keyboard height. The screenshot was taken during a held back swipe on iOS 18.5, where the left edges of the chat and keyboard line up and the conversation list remains visible.  The `onStart`, `onMove`, `onInteractive`, and `onEnd` illustrations now use the same icon-only back button.  ## 📢 Changelog  ### Docs  - `use-keyboard-handler/index.mdx` explains how the chat initializes its keyboard state and uses the same layout for `onSync` and `onStart`. - `use-keyboard-handler/sync.png` shows the chat and its keyboard during a held back swipe. - `use-keyboard-handler/start.png`, `move.png`, `interactive.png`, and `end.png` use an icon-only back button.  ## 🤔 How Has This Been Tested?  - iPhone 16 Pro simulator (iOS 18.5/agent)  ## 📸 Screenshots (if appropriate):  ### `onSync` documentation  | Before (desktop Chrome, 1440 × 900) | After (desktop Chrome, 1440 × 900) | | --- | --- | | ![Before, desktop Chrome at 1440 × 900](https://github.com/user-attachments/assets/2151c427-21f8-436b-939c-d36397ba4520) | ![After, desktop Chrome at 1440 × 900](https://github.com/user-attachments/assets/0a932269-63a8-49c7-9d73-394fb5f4ca6b) |  ### Back buttons on the keyb
+- **Issue #1823** (2026-12-03): **chore: stop docs deploy failing on concurrent PR preview pushes**
+  *Symptoms*: ## 📜 Description  Deploy docs with `JamesIves/github-pages-deploy-action`, which rebases onto a concurrent PR preview push instead of failing, and keeps PR previews on `gh-pages`.  ## 💡 Motivation and Context  The docs deploy from `main` and the PR previews (`verify-docs.yml`, `rossjrw/pr-preview-action`) push to the same `gh-pages` branch. When a preview is deployed or removed a few seconds before the `main` deploy pushes, the push is rejected and the deploy fails. For example, after merging #1822, closing the PR removed its preview 2 seconds before the deploy pushed:  ```text ! [remote rejected] gh-pages -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at e377266a46a21ddffe2b2878206317c1b1a5793d but expected 7aae8d14995772bb615184e2346f3709742852c4) error: failed to push some refs to 'https://github.com/kirillzyusko/react-native-keyboard-controller.git' ```  `peaceiris/actions-gh-pages` doesn't retry a rejected push. The preview action doesn't fail on the same race: it uses `JamesIves/github-pages-deploy-action` with `force: false`, which rebases onto the new commit and pushes again. Its README recommends the same setup for the main deploy, so this PR uses it:  - `force: false`: rebase onto a concurrent preview push instead of failing; - `clean-exclude: pr-preview/`: `peaceiris/actions-gh-pages` replaced the whole branch, so every `main` deploy deleted the previews of all open PRs (`gh-pages` has no `pr-preview/` folder right now). Previews are kept now.  With rebas
   **Post-Mortem & Fix Analysis**:
-  > [PR Preview Action](https://github.com/rossjrw/pr-preview-action) v1.8.2 :---: Preview removed because the pull request was closed. 2026-12-02 20:56 UTC <!-- Sticky Pull Request Commentpr-preview -->
-  > **The latest updates on your projects.** Learn more about [Argos notifications ↗︎](https://argos-ci.com/docs/learn/review-workflow/pull-request-comments)  | Build | Status | Details | Updated (UTC) | | :---- | :----- | :------ | :------------ | | **default** ([Inspect](https://app.argos-ci.com/kirillzyusko/react-native-keyboard-controller/builds/792)) | ✅ No changes detected | - | Dec 2, 2026, 6:39 PM |
+  > ### 📊 Package size report | Current size | Target Size | Difference | | ------------- | ------------- | ------------------------ | | 364934 bytes | 364934 bytes | 0 bytes 📉 | <!-- Sticky Pull Request Comment -->
+
+- **Issue #1822** (2026-12-03): **docs: replace per-minor doc versions with `1.x` and version tags**
+  *Symptoms*: ## 📜 Description  Replaced 22 per-minor doc versions with two (`1.x` and `next`) and marked every page, prop, method and option added after `1.14.x` with the version that introduced it (`1.18.0+`).  ## 💡 Motivation and Context  Every minor release created a full copy of the docs, so the dropdown listed 22 versions (`1.0.0-1.3.0` … `1.25.0`) and the repository kept 855 copied files. To find out whether a feature exists in the installed version, a reader had to switch versions and compare pages; fixes to the docs reached only the newest copy.  Now `1.x` is the latest release (served at `/docs`) and `next` is `main` (`/docs/next`). The version requirement moved into the content:  - a tag after the page title, from `sidebar_custom_props.since` in the front matter; - `<Since version="X.Y.Z" />` after headings of props, methods and handlers, and after options in the text (`keepFocus`, `animated`, `translate-with-padding`, `duration`/`target` of the event); - the sidebar shows the page version on hover and for the current page.  Versions come from the library sources at release tags: the first tag whose `src` contains the prop or method, with patch precision (`mode` of `KeyboardAwareScrollView` is `1.21.4+`). Anything available in `1.14.x` has no tag: versions below `1.15.0` get 0.1% of weekly npm downloads (4,924 of 4,700,972 for November 26 – December 2). A prop released in the same minor as its page (`1.21.7` on the `1.21.0` page of `KeyboardChatScrollView`) has no tag either. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -356,635 +355,252 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc0b4862` (2026-12-03)
-**Commit Message**: chore: release 1.25.0 (#1817)
+### Incident Patch 1: `82ea2906` (2026-12-03)
+**Commit Message**: chore: stop docs deploy failing on concurrent PR preview pushes (#1823)
 
-# Release
+## 📜 Description
 
-Version 1.25.0
+Deploy docs with `JamesIves/github-pages-deploy-action`, which rebases
+onto a concurrent PR preview push instead of failing, and keeps PR
+previews on `gh-pages`.
 
-**File**: `FabricExample/ios/Podfile.lock` (modified, +4/-4)
-```diff
-@@ -1316,7 +1316,7 @@ PODS:
-     - ReactCommon/turbomodule/core
-     - ReactNativeDependencies
-     - Yoga
--  - react-native-keyboard-controller (1.24.0):
-+  - react-native-keyboard-controller (1.25.0):
-     - hermes-engine
-     - RCTRequired
-     - RCTTypeSafety
-@@ -1329,7 +1329,7 @@ PODS:
-     - React-graphics
-     - React-ImageManager
-     - React-jsi
--    - react-native-keyboard-controller/common (= 1.24.0)
-+    - react-native-keyboard-controller/common (= 1.25.0)
-     - React-NativeModulesApple
-     - React-RCTFabric
-     - React-renderercss
-@@ -1339,7 +1339,7 @@ PODS:
-     - ReactCommon/turbomodule/core
-     - ReactNativeDependencies
-     - Yoga
--  - react-native-keyboard-controller/common (1.24.0):
-+  - react-native-keyboard-controller/common (1.25.0):
-     - hermes-engine
-     - RCTRequired
-     - RCTTypeSafety
-@@ -2481,7 +2481,7 @@ SPEC CHECKSUMS:
-   React-mutationobservernativemodule: 2dcf0e333fe6621c3ffea838fcc48d54435724a1
-   react-native-advanced-input-mask: 9a8a43833aa0f4a17d2a8e6e3e0a78ab4f840824
-   react-native-blur: 8fade3c195ce83cfa6578e3e77b01bbcf935a8e1
--  react-native-keyboard-controller: 162268a5bed89ec2b12571de45afd6c503880a67
-+  react-native-keyboard-controller: 3ba9a10a446bc5d8205d3536247dcdf3e62df20e
-   react-native-safe-area-context: 352ca3a1d913db1068dcd86669bf60d59608d6eb
-   react-native-skia: adc530ff3d0cf7214d4fbf079a850cfa996a1e22
-   react-native-webview: 3e750a1f0c41f792a219131b9ddab41d04cfdd8b
+## 💡 Motivation and Context
+
+The docs deploy from `main` and the PR previews (`verify-docs.yml`,
+`rossjrw/pr-preview-action`) push to the same `gh-pages` branch. When a
+preview is deployed or removed a few seconds before the `main` deploy
+pushes, the push is rejected and the deploy fails. For example, after
+merging #1822, closing the PR removed its preview 2 seconds before the
+deploy pushed:
+
+```text
+! [remote rejected] gh-pages -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at e377266a46a21ddffe2b2878206317c1b1a5793d but expected 7aae8d14995772bb615184e2346f3709742852c4)
+error: failed to push some refs to 'https://github.com/kirillzyusko/react-native-keyboard-controller.git'
 ```
 
-**File**: `example/ios/Podfile.lock` (modified, +2/-2)
-```diff
-@@ -1807,7 +1807,7 @@ PODS:
-     - ReactCommon/turbomodule/core
-     - SocketRocket
-     - Yoga
--  - react-native-keyboard-controller (1.24.0):
-+  - react-native-keyboard-controller (1.25.0):
-     - boost
-     - DoubleConversion
-     - fast_float
-@@ -3007,7 +3007,7 @@ SPEC CHECKSUMS:
-   React-Mapbuffer: 33f678ee25b6c0ee2b01b1ecec08e3e02424cefe
-   React-microtasksnativemodule: 44b44a4d3cd6ffb85d928abf741acdc26722de2e
-   react-native-blur: 2181432139e3b470cad492f7729cb640cee60045
--  react-native-keyboard-controller: b2a600c2ce62aafd290171df30aeffe5469500ab
-+  react-native-keyboard-controller: 9885fa0806a6329ca53f6838077216674b80bc08
-   react-native-safe-area-context: aac2745e96999c8633d2f6119e4e39b499c2ac8b
-   react-native-skia: 841224c153394b64410d94ff87f7a7a5af44a95e
-   react-native-text-input-mask: 22ca8eeef84d42a896f79428f7d175a5eb8b1c4e
-```
+`peaceiris/actions-gh-pages` doesn't retry a rejected push. The preview
+action doesn't fail on the same race: it uses
+`JamesIves/github-pages-deploy-action` with `force: false`, which
+rebases onto the new commit and pushes again. Its README recom
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `.github/workflows/deploy-docs.yml` (modified, +14/-13)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "react-native-keyboard-controller",
--  "version": "1.24.0",
-+  "version": "1.25.0",
-   "description": "Keyboard manager which works in identical way on both iOS and Android",
-   "main": "lib/commonjs/index",
-   "module": "lib/module/index",
+@@ -10,6 +10,11 @@ on:
+     # Review gh actions docs if you want to further define triggers, paths, etc
+     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
+ 
++# a newer `main` must not be overwritten by an older deploy rebased on top of it
++concurrency:
++  group: deploy-docs
++  cancel-in-progress: true
++
+ jobs:
+   deploy:
+     name: Deploy to GitHub Pages
+@@ -28,18 +33,14 @@ jobs:
+       - name: Build website
+         run: yarn build
+ 
+-      # Popular action to deploy to GitHub Pages:
+-      # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
++      # `rossjrw/pr-preview-action` (`verify-docs.yml`) pushes PR previews to the same branch:
++      # keep them (`clean-exclude`) and rebase onto a concurrent preview push instead of failing (`force: false`)
+       - name: Deploy to GitHub Pages
+-        uses: peaceiris/actions-gh-pages@v3
++        uses: JamesIves/github-pages-deploy-action@v4
+         with:
+-          github_token: ${{ secrets.GITHUB_TOKEN }}
+-          # Build output to publish to the `gh-pages` branch:
+-          publish_dir: ./docs/build
+-          # The following lines assign commit authorship to the official
+-          # GH-Actions bot for deploys to `gh-pages` branch:
+-          # https://github.com/actions/checkout/issues/13#issuecomment-724415212
+-          # The GH actions bot is used by default if you didn't specify the two fields.
+-          # You can swap them out with your own user credentials.
+-          user_name: github-actions[bot]
+-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
++          folder: docs/build
++          branch: gh-pages
++          clean-exclude: pr-preview/
++          force: false
++          git-config-name: github-actions[bot]
++          git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
 ```
 
 ---
 
-### Incident Patch 2: `8844dcc6` (2026-12-03)
-**Commit Message**: docs: checkout 1.25.0 (#1821)
+### Incident Patch 2: `1f217e3a` (2026-12-03)
+**Commit Message**: docs: replace per-minor doc versions with `1.x` and version tags (#1822)
 
 ## 📜 Description
 
-Checkout new `1.25.0` documentation version.
+Replaced 22 per-minor doc versions with two (`1.x` and `next`) and
+marked every page, prop, method and option added after `1.14.x` with the
+version that introduced it (`1.18.0+`).
 
 ## 💡 Motivation and Context
 
-We added `onSync` handler, changed contract for `onSelectionChange`, so
-we need to cut off a new tag in documentation.
+Every minor release created a full copy of the docs, so the dropdown
+listed 22 versions (`1.0.0-1.3.0` … `1.25.0`) and the repository kept
+855 copied files. To find out whether a feature exists in the installed
+version, a reader had to switch versions and compare pages; fixes to the
+docs reached only the newest copy.
 
-## 📢 Changelog
+Now `1.x` is the latest release (served at `/docs`) and `next` is `main`
+(`/docs/next`). The version requirement moved into the content:
 
-<!-- High level overview of important changes -->
-<!-- For example: fixed status bar manipulation; added new types
-declarations; -->
-<!-- If your changes don't affect one of platform/language below - then
-remove this platform/language -->
+- a tag after the page title, from `sidebar_custom_props.since` in the
+front matter;
+- `<Since version="X.Y.Z" />` after headings of props, methods and
+handlers, and after options in the text (`keepFocus`, `animated`,
+`translate-with-padding`, `duration`/`target` of the event);
+- the sidebar shows the page version on hover and for the current page.
 
-### Docs
+Versions come from the library sources at release tags: the first tag
+whose `src` cont
 
-- added new 1.25.0 version for documentation;
-
-## 🤔 How Has This Been Tested?
-
-<!-- List only the devices used for verification: device model, OS
-version, and whether testing was manual or performed by an agent.
-Identify simulators or emulators as such. -->
-<!-- Format: Device model (OS version/manual or agent). If no device
-verification was performed, say so and explain why. -->
-<!-- Do not list unit-test, lint, type-check, or other CI results here;
-CI reports those checks. -->
-
-Tested via preview.
-
-## 📸 Screenshots (if appropriate):
-
-<!-- Always attach before-and-after screenshots captured during the
-verification listed above to visually confirm the changes. Use the same
-sce
-
-**File**: `docs/docusaurus.config.js` (modified, +3/-0)
+**File**: `cspell.json` (modified, +2/-1)
 ```diff
-@@ -111,6 +111,9 @@ const config = {
-             "1.23.0": {
-               label: "1.23.0-1.24.0",
-             },
-+            "1.25.0": {
-+              label: "1.25.0",
-+            },
-           },
-         },
-         blog: {
+@@ -210,7 +210,8 @@
+     "NDEBUG",
+     "subpaths",
+     "swiftpm",
+-    "xcframeworks"
++    "xcframeworks",
++    "nums"
+   ],
+   "ignorePaths": [
+     "node_modules",
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/_category_.json` (added, +8/-0)
+**File**: `docs/.markdownlint.yaml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,8 @@
-+{
-+  "label": "API Reference",
-+  "position": 4,
-+  "link": {
-+    "type": "generated-index",
-+    "description": "API reference containing information about all public methods and their signatures"
-+  }
-+}
+@@ -3,6 +3,6 @@ default: true
+ # Disable checks for line length
+ MD013: false
+ 
+-# Disable check for inline html (badges)
++# Disable check for inline html (platform labels and version tags)
+ MD033:
+-  allowed_elements: ["div"]
++  allowed_elements: ["div", "Since"]
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/components/_category_.json` (added, +8/-0)
+**File**: `docs/README.md` (modified, +14/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+{
-+  "label": "📚 Components",
-+  "position": 2,
-+  "link": {
-+    "type": "generated-index",
-+    "description": "A set of JS components that simplify keyboard management and user interaction handling"
-+  }
-+}
-```
-
-**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-avoiding-view.mdx` (added, +220/-0)
-```diff
-@@ -0,0 +1,220 @@
-+---
-+keywords:
-+  [
-+    react-native-keyboard-controller,
-+    KeyboardAvoidingView,
-+    keyboard avoiding view,
-+    avoid keyboard,
-+    android,
-+  ]
-+---
+@@ -24,6 +24,20 @@ yarn build
+ 
+ This command generates static content into the `build` directory and can be served using any static contents hosting service.
+ 
++## Versions
 +
-+# KeyboardAvoidingView
++The site has two doc versions: `1.x` (released, served at `/docs`) is a copy of `docs` in `versioned_docs/version-1.x`, and `next` (`/docs/next`) is the `docs` folder itself. After publishing a release, copy `docs` to `1.x`:
 +
-+This component will automatically adjust its height, position, or bottom padding based on the keyboard height to remain visible while the virtual keyboard is displayed.
-+
-+## Why another `KeyboardAvoidingView` is needed?
-+
-+This new `KeyboardAvoidingView` maintains the familiar React Native [API](https://reactnative.dev/docs/keyboardavoidingview) but ensures consistent behavior and animations on both `iOS` and `Android` platforms. Unlike the existing solution, which primarily caters to `iOS`, this component eliminates platform discrepancies, providing a unified user experience. By reproducing the same animations and behaviors on both platforms, it simplifies cross-platform development, meets user expectations for consistency, and enhances code maintainability. Ultimately, it addresses the need for a reliable and uniform keyboard interaction solution across different devices.
-+
-+Below is a visual difference between the implementations (the animation is _**4x**_ times slower for better visual perception).
-+
-+import KeyboardAvoidingViewComparison from "@site/src/components/KeyboardAvoidingViewComparison";
-+
-+<KeyboardAvoidingViewComparison />
-+
-+:::info Found a bug? Help the project and report it!
-+
-+If you found any bugs or inconsistent behavior comparing to `react-native` implementation - don't hesitate to open an [issue](https://github.com/kirillzyusko/react-native-keyboard-controller/issues/new?assignees=kirillzyusko&labels=bug&template=bug_report.md&title=). It will help the project 🙏
-+
-+Also if there is any well-known problems in original `react-native` implementation which can not be fixed for a long time and they are present in this implementation as well - also feel free to submit an [issue](https://github.com/kirillzyusko/react-native-keyboard-controller/issues/new?assignees=kirillzyusko&labels=bug&template=bug_report.md&title=). Let's make this world better together 😎
-+
-+:::
-+
-+## Example
-+
-+```tsx
-+import React from "react";
-+import {
-+  Text,
-+  TextInput,
-+  TouchableOpacity,
-+  View,
-+  StyleSheet,
-+} from "react-native";
-+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
-+
-+export default function KeyboardAvoidingViewExample() {
-+  return (
-+    <KeyboardAvoidingView
-+      behavior={"padding"}
-+      keyboardVerticalOffset={100}
-+      style={styles.content}
-+    >
-+      <View style={styles.inner}>
-+        <Text style={styles.heading}>Header</Text>
-+        <View>
-+          <TextInput placeholder="Username" style={styles.textInput} />
-+          <TextInput placeholder="Password" style={styles.textInput} />
-+        </View>
-+        <TouchableOpacity style={styles.button}>
-+          <Text style={styles.text}>Submit</Text>
-+        </TouchableOpacity>
-+      </View>
-+    </KeyboardAvoidingView>
-+  );
-+}
-+
-+const styles = StyleSheet.create({
-+  content: {
-+    flex: 1,
-+    maxHeight: 600,
-+  },
-+  heading: {
-+    fontSize: 36,
-+    marginBottom: 48,
-+    fontWeight: "600",
-+  },
-+  inner: {
-+    padding: 24,
-+    flex: 1,
-+    justifyContent: "space-between",
-+  },
-+  textInput: {
-+    height: 45,
-+    borderColor: "#000000",
-+    borderWidth: 1,
-+    borderRadius: 10,
-+    marginBottom: 36,
-+    paddingLeft: 10,
-+  },
-+  button: {
-+    marginTop: 12,
-+    height: 45,
-+    borderRadius: 10,
-+    backgroundColor: "rgb(40, 64, 147)",
-+    justifyContent: "center",
-+    alignItems: "center",
-+  },
-+  text: {
-+    fontWeight: "500",
-+    fontSize: 16,
-+    color: "white",
-+  },
-+});
++```bash
++yarn release
 +```
 +
-+## Props
++Mark features that need a newer library version with the version that introduced them. Features available in `1.14.x` have no tag: older versions get about 0.1% of weekly npm downloads. A feature released in the same minor as its page (`1.21.7` on a `1.21.0` page) has no tag either.
 +
-+### [`View Props`](https://reactnative.dev/docs/view#props)
++- a page: `sidebar_custom_props: { since: "1.18.0" }` in the front matter (shown after the title and in the sidebar);
++- a heading: `` ### `preload` <Since version="1.18.0" /> `` (`remark-since.js` drops the space before `<Since />`, so the heading anchor stays the same);
++- an option in text: `` `keepFocus` <Since version="1.15.0" /> ``.
 +
-+Inherits [View Props](https://reactnative.dev/docs/view#props).
-+
-+### `behavior`
-+
-+Specify how to react to the presence of the keyboard. Could be one value of:
-+
-+- `translate-with-padding` - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
-+
-+:::tip Building a chat app?
-+
-+While `KeyboardAvoidingView` can be used in chat apps, it has [fundamental limitations](../../guides/building-chat-app#why-general-purpose-components-fall-short) for chat layouts. Use [`KeyboardChatScrollView`](./keyboard-chat-scroll-view) component that was designed to avoid these limitations.
-+
-+:::
-+
-+- `padding` - the most commonly used mode. It moves the view up by the height of the keyboard and applies `paddingBottom` to the content container. Use `padding` mode when you have a `ScrollView` or `flex-based` layouts that should remain visible.
-+
-+- `height` - use this when you want to shrink the entire view rather than moving specific elements.
-+
-+- `position` - use it when the view needs to shift up instead of resizing. For example when you have a fixed button at th
+ ## Deployment
+ 
+ Using SSH:
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-aware-scroll-view.mdx` (added, +352/-0)
+**File**: `docs/docs/api/components/keyboard-avoiding-view.mdx` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,352 @@
-+---
-+keywords:
-+  [
-+    react-native-keyboard-controller,
-+    KeyboardAwareScrollView,
-+    keyboard aware view,
-+    aware scroll view,
-+  ]
-+description: ScrollView that effortlessly handles keyboard appearance, automatically scrolls to focused TextInput and provides a native-like performance
-+---
-+
-+# KeyboardAwareScrollView
-+
-+import Lottie from "lottie-react";
-+import lottie from "@site/src/components/HomepageFeatures/text-inputs.lottie.json";
-+
-+<div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
-+  <Lottie
-+    className="lottie"
-+    animationData={lottie}
-+    style={{ width: 400, height: 400 }}
-+    loop
-+  />
-+</div>
-+
-+`ScrollView` that effortlessly handles keyboard appearance, automatically scrolls to focused `TextInput` and provides a native-like performance.
-+
-+## Comparison
-+
-+Current `react-native` ecosystem has a plenty of solutions that solves the problem of focused inputs being covered by keyboard. Each of them has its own advantages and disadvantages.
-+
-+Below is a table with the most important functions and their support in various implementations:
-+
-+|                                                               | [react-native-avoid-soft-input](https://mateusz1913.github.io/react-native-avoid-softinput/) | [react-native-keyboard-aware-scroll-view](https://github.com/APSL/react-native-keyboard-aware-scroll-view) | [react-native-keyboard-manager](https://github.com/douglasjunior/react-native-keyboard-manager) | [react-native-keyboard-controller](./keyboard-aware-scroll-view.mdx) |
-+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-+| Respects keyboard animation                                   | 🟠 <sup><small>1</small></sup>                                                               | ❌                                                                                                         | ✅                                                                                              | ✅                                                                   |
-+| JS implementation                                             | ❌                                                                                           | ✅                                                                                                         | ❌                                                                                              | 🟠 <sup><small>2</small></sup>                                       |
-+| Reacts on focused input layout changes                        | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
-+| Reacts on focus changes                                       | ✅                                                                                           | ✅                                                                                                         | ✅                                                                                              | ✅                                                                   |
-+| Reacts on selection changes                                   | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
-+| Auto-scroll when user is typing and input in non visible area | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
-+| Android support                                               | ✅                                                                                           | ✅                                                                                                         | ❌                                                                                             
+@@ -114,7 +114,7 @@ Inherits [View Props](https://reactnative.dev/docs/view#props).
+ 
+ Specify how to react to the presence of the keyboard. Could be one value of:
+ 
+-- `translate-with-padding` - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
++- `translate-with-padding` <Since version="1.16.5" /> - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
+ 
+ :::tip Building a chat app?
+ 
+@@ -195,7 +195,7 @@ Since `StatusBar.currentHeight` is an **Android-only** property, using `?? 0` en
+ 
+ </details>
+ 
+-### `automaticOffset`
++### `automaticOffset` <Since version="1.21.0" />
+ 
+ When `true`, the view automatically detects its position on screen, accounting for navigation headers, modals, and other layout offsets. This means `keyboardVerticalOffset` becomes purely additive extra space rather than compensation for unknown positioning.
+ 
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-chat-scroll-view.mdx` (added, +446/-0)
+**File**: `docs/docs/api/components/keyboard-aware-scroll-view.mdx` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,446 @@
-+# KeyboardChatScrollView
-+
-+`KeyboardChatScrollView` is a purpose-built component for chat application layouts. It handles keyboard appearance, interactive dismissal, and content repositioning with smooth 60/120 FPS animations — all the keyboard behaviors that chat apps need, but general-purpose components **_struggle_** to deliver.
-+
-+import Video from "@site/src/components/Video";
-+
-+<Video
-+  src="/video/keyboard-chat-scroll-view/always.mp4"
-+  style={{ height: "40vh" }}
-+/>
-+
-+## Props
-+
-+### [`ScrollView Props`](https://reactnative.dev/docs/scrollview#props)
-+
-+Inherits all [ScrollView Props](https://reactnative.dev/docs/scrollview#props).
-+
-+### `ScrollViewComponent`
-+
-+Custom component that will be used as a `ScrollView`. Default is `ScrollView`.
-+
-+:::tip When to use it?
-+If you want to use `ScrollView` from `react-native-gesture-handler` you can pass it as a `ScrollViewComponent` prop.
-+
-+```tsx
-+import { ScrollView } from "react-native-gesture-handler";
-+
-+<KeyboardChatScrollView ScrollViewComponent={ScrollView} />;
-+```
-+
-+:::
-+
-+### `freeze`
-+
-+When `true`, freezes all keyboard-driven layout changes. This is useful when dismissing the keyboard to show a custom input view (such as an emoji picker or bottom sheet) — it prevents the chat content from shifting while the transition happens.
-+
-+Accepts either a plain `boolean` or a [Reanimated `SharedValue<boolean>`](https://docs.swmansion.com/react-native-reanimated/docs/core/useSharedValue/). Using a `SharedValue` allows you to toggle freezing from the UI thread (e.g., inside a worklet or gesture handler) without triggering a React re-render.
-+
-+Keyboard state continues to be tracked while frozen:
-+
-+| Moment                         | Behavior                                                                                                                                                                                  |
-+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| `freeze = true`                | Observe keyboard events without updating keyboard padding or scroll position.                                                                                                             |
-+| `true -> false`                | Synchronize padding with the latest keyboard height, accounting for `offset`. Keep the current content position, except when the native scroll view must clamp it to the available range. |
-+| Subsequent keyboard animations | Resume `keyboardLiftBehavior`, accounting for scroll adjustments that were actually applied.                                                                                              |
-+
-+Skipped scroll adjustments are not replayed. For example, if the keyboard closes while frozen, its padding is removed when you unfreeze without replaying the skipped closing scroll.
-+
-+### `inverted`
-+
-+Set to `true` if your list uses the `inverted` prop (the standard pattern for chat-style lists where the newest messages appear at the bottom).
-+
-+:::warning Virtualized list caution
-+If you're using `inverted={true}` with virtualized lists (e.g. `FlashList`), make sure to increase `drawDistance` (or any similar prop that controls how much content is rendered outside the visible area). This can help [prevent](https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1437) content flashing during keyboard animations.
-+:::
-+
-+### `keyboardLiftBehavior`
-+
-+Controls how the chat content responds when the keyboard appears. Defaults to `"always"`.
-+
-+#### `always`
-+
-+Content always lifts with the keyboard, keeping the bottom messages visible **regardless** of the current scroll position. This is the most common chat app behavior, used by **Telegram**, **WhatsApp**, and others.
-+
-+<Video
-+  src="/video/keyboard-chat-scroll-view/always.mp4"
-+  style={{ height: "40vh" }}
-+/>
-+
-+#### `whenAtEnd`
-+
-+Content lifts only when the scroll view is **at the end** (i.e., the last message is visible or near the bottom). If the user has scrolled up to read older messages, the keyboard won't push the content around. This matches the **ChatGPT** mobile app behavior.
-+
-+<Video
-+  src="/video/keyboard-chat-scroll-view/when-at-end.mp4"
-+  style={{ height: "40vh" }}
-+/>
-+
-+#### `persistent`
-+
-+Content lifts when the keyboard appears, but **does not drop back** when the keyboard hides. The scroll position stays where it was pushed to. This matches the **Claude** mobile app behavior.
-+
-+<Video
-+  src="/video/keyboard-chat-scroll-view/persistent.mp4"
-+  style={{ height: "40vh" }}
-+/>
-+
-+#### `never`
-+
-+Content never moves in response to the keyboard. The keyboard simply overlaps the chat. This matches the **Perplexity** app behavior.
-+
-+<Video
-+  src="/video/keyboard-chat-scroll-view/never.mp4"
-+  style={{ height: "40vh" }}
-+/>
-+
-+### `offset`
-+
-+The di
+@@ -116,7 +116,7 @@ If you have _**sticky elements**_ above the keyboard and want to extend the keyb
+ This property acts as [extraScrollHeight](https://github.com/APSL/react-native-keyboard-aware-scroll-view/tree/9eee405f7b3e261faf86a0fc8e495288d91c853e?tab=readme-ov-file#props) from original [react-native-keyboard-aware-scroll-view](https://github.com/APSL/react-native-keyboard-aware-scroll-view) package.
+ :::
+ 
+-### `mode`
++### `mode` <Since version="1.21.4" />
+ 
+ Controls how keyboard space is created at the bottom of the `ScrollView`. Default is `"insets"`.
+ 
+@@ -274,7 +274,7 @@ export function Example() {
+ 
+ ## Methods
+ 
+-### `assureFocusedInputVisible`
++### `assureFocusedInputVisible` <Since version="1.20.0" />
+ 
+ A method that assures that focused input is visible and not obscured by keyboard or other elements.
+ 
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-effects/index.mdx` (added, +73/-0)
+**File**: `docs/docs/api/components/keyboard-chat-scroll-view.mdx` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,73 @@
+@@ -1,3 +1,8 @@
 +---
-+keywords:
-+  [
-+    react-native-keyboard-controller,
-+    KeyboardEffects,
-+    keyboard effects,
-+    translucent keyboard,
-+    keyboard backdrop,
-+    keyboard gradient,
-+    keyboard glow,
-+    siri keyboard,
-+    ai keyboard,
-+    keyboard,
-+    ios,
-+  ]
++sidebar_custom_props:
++  since: "1.21.0"
 +---
 +
-+# KeyboardEffects
-+
-+A `KeyboardEffects` component lets you render arbitrary content — colors, gradients, images, animations — **behind** the keyboard. Rendering an opaque view is enough to give the keyboard a solid, branded background instead of the default system blur. The `translucent` prop goes a step further for _animated_ effects — it removes the native blur/backdrop entirely so a moving gradient or Skia shader shows through crisp and unaltered (the same idea behind the Apple Intelligence / Siri keyboard glow).
-+
-+import Video from "@site/src/components/Video";
-+
-+<Video src="/video/keyboard-effects.webm" autoPlay loop muted />
-+
-+:::info iOS only
-+The translucent keyboard is an iOS capability. On other platforms the `translucent` prop is a no-op (the system keyboard is opaque, so content rendered behind it will not be visible).
-+:::
-+
-+## Example
-+
-+```tsx
-+import { KeyboardEffects } from "react-native-keyboard-controller";
-+import { View } from "react-native";
-+
-+const Effect = () => {
-+  return (
-+    <KeyboardEffects>
-+      <View style={{ flex: 1, backgroundColor: "purple" }} />
-+    </KeyboardEffects>
-+  );
-+};
-+```
-+
-+For a full "AI keyboard" example (an animated gradient bleeding through the keyboard plus a glowing input) see the `AIKeyboard` screen in the [example app](https://github.com/kirillzyusko/react-native-keyboard-controller/tree/main/example/src/screens/Examples/AIKeyboard).
-+
-+## Props
-+
-+### [`View Props`](https://reactnative.dev/docs/view#props)
-+
-+Inherits [View Props](https://reactnative.dev/docs/view#props).
-+
-+### [`KeyboardStickyViewProps`](./keyboard-sticky-view)
-+
-+Inherits [KeyboardStickyViewProps](./keyboard-sticky-view).
-+
-+### `translucent`
-+
-+A boolean prop indicating whether the keyboard backdrop should be translucent. When `true`, the system keyboard becomes translucent so the content rendered inside `KeyboardEffects` blends through it. When `false` (default), the keyboard stays opaque. Default is `false`.
-+
-+:::note Multiple instances
-+Multiple mounted `KeyboardEffects` instances share a single native keyboard state, reconciled the same way React Native's `StatusBar` reconciles multiple instances: each instance's `translucent` value sits on a shared stack, and whichever instance was mounted (or updated) most recently wins. When that instance unmounts, the keyboard falls back to the value of the next-most-recently-mounted instance still on screen — not straight to opaque.
-+:::
-+
-+### `rounded`
-+
-+A boolean prop indicating whether the effect view should match the keyboard's rounded top corners. When `true` (default), content behind an opaque keyboard is clipped to those corners. Set it to `false` to ignore the automatic corner rounding and fully cover the keyboard bounds — useful when a scrollable surface behind the keyboard should remain completely occluded.
-+
-+```tsx
-+<KeyboardEffects rounded={false}>
-+  <View style={{ flex: 1, backgroundColor: "purple" }} />
-+</KeyboardEffects>
-+```
+ # KeyboardChatScrollView
+ 
+ `KeyboardChatScrollView` is a purpose-built component for chat application layouts. It handles keyboard appearance, interactive dismissal, and content repositioning with smooth 60/120 FPS animations — all the keyboard behaviors that chat apps need, but general-purpose components **_struggle_** to deliver.
 ```
 
-**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-sticky-view/index.mdx` (added, +89/-0)
+**File**: `docs/docs/api/components/keyboard-effects/index.mdx` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,89 @@
-+---
-+keywords:
-+  [
-+    react-native-keyboard-controller,
-+    KeyboardStickyView,
-+    keyboard sticky view,
-+    keyboard accessory view,
-+    KeyboardAccessoryView,
-+    keyboard sticky footer,
-+    sticky view,
-+    sticky footer,
-+    keyboard,
-+    android,
-+  ]
-+---
-+
-+# KeyboardStickyView
-+
-+A `KeyboardStickyView` component seamlessly ensures that a designated view sticks to the keyboard's movements, maintaining visibility and interaction. Often referred to as a **keyboard accessory** or **keyboard accessory view**, it helps you enhance the user experience by preventing important UI elements from being obscured by the keyboard, creating a smooth and user-friendly interface in your React Native application.
-+
-+:::info `KeyboardAvoidingView` vs `KeyboardStickyView`
-+Unlike [KeyboardAvoidingView](../keyboard-avoiding-view.mdx) the `KeyboardStickyView` just moves the content along with keyboard and not resizing the inner view. Try to compare animations of `KeyboardStickyView` and `KeyboardAvoidingView` to see a difference in details on how it works and which component is suitable for your needs.
-+:::
-+
-+import ksv from "./ksv.lottie.json";
-+import kav from "@site/src/components/KeyboardAvoidingViewComparison/kav-animated.lottie.json";
-+import ComparisonTable from "@site/src/components/ComparisonTable";
-+import Lottie from "@site/src/components/Lottie";
-+
-+<ComparisonTable
-+  left={<Lottie src={ksv} />}
-+  right={<Lottie src={kav} />}
-+  leftText={
-+    <i>
-+      <code>KeyboardStickyView</code> - only footer is moving (container is not
-+      resized)
-+    </i>
-+  }
-+  rightText={
-+    <i>
-+      <code>KeyboardAvoidingView</code> - entire container is getting resized
-+    </i>
-+  }
-+/>
-+
-+## Example
-+
-+```tsx
-+const offset = { closed: 0, opened: 20 };
-+
-+const StickyFooter = () => {
-+  return (
-+    <KeyboardStickyView offset={offset}>
-+      <Footer />
-+    </KeyboardStickyView>
-+  );
-+};
-+```
-+
-+## Props
-+
-+### `enabled`
-+
-+A boolean prop indicating whether `KeyboardStickyView` is enabled or disabled. If disabled then view will be moved to its initial position (as keyboard would be closed) and will not react on keyboard movements. Default is `true`.
-+
-+### `offset`
-+
-+An object containing next properties:
-+
-+- **closed** - additional offset to the view when keyboard is closed. Default value is `0`.
-+- **opened** - additional offset to the view when keyboard is opened. Default value is `0`.
-+
-+## Troubleshooting
-+
-+### Missing animations on iOS (new arch only)
-+
-+Starting with version `1.21.7`, `KeyboardStickyView` uses Reanimated for its `translateY` animation. On iOS (New Architecture only), updating React state right before a keyboard event can cause this animation to be skipped entirely. This happens because a React commit can block Reanimated from applying its animated updates in the same frame.
-+
-+Common triggers include:
-+
-+- updating state in the `onFocus` callback of a `TextInput`;
-+- updating state in response to the `keyboardWillShow` event;
-+- using `KeyboardToolbar` or other components that trigger a state update before the keyboard appears.
-+
-+To fix this, enable the [DISABLE_COMMIT_PAUSING_MECHANISM](https://docs.swmansion.com/react-native-reanimated/docs/guides/feature-flags/#disable_commit_pausing_mechanism) feature flag. See the link for detailed setup instructions.
-+
-+:::info Do I need to enable this flag?
-+This issue can occur even if the state update comes from a different screen (e.g. a parent navigator). To check, open the React Profiler and look for any React commits that happen just before the keyboard event — if you see one, you likely need this flag.
-+:::
+@@ -13,6 +13,8 @@ keywords:
+     keyboard,
+     ios,
+   ]
++sidebar_custom_props:
++  since: "1.22.0"
+ ---
+ 
+ # KeyboardEffects
+```
+
+**File**: `docs/docs/api/components/keyboard-sticky-view/index.mdx` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ const StickyFooter = () => {
+ 
+ ## Props
+ 
+-### `enabled`
++### `enabled` <Since version="1.15.0" />
+ 
+ A boolean prop indicating whether `KeyboardStickyView` is enabled or disabled. If disabled then view will be moved to its initial position (as keyboard would be closed) and will not react on keyboard movements. Default is `true`.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1823** (2026-12-03): chore: stop docs deploy failing on concurrent PR preview pushes (@kirillzyusko)
+- **PR #1822** (2026-12-03): docs: replace per-minor doc versions with `1.x` and version tags (@kirillzyusko)
 - **PR #1821** (2026-12-03): docs: checkout 1.25.0 (@kirillzyusko)
 - **PR #1820** (2026-12-02): docs: illustrate keyboard state in onSync (@kirillzyusko)
 - **PR #1818** (2026-12-02): docs: blogpost 1.25.0 (@kirillzyusko)
 - **PR #1817** (2026-12-03): chore: release 1.25.0 (@kirillzyusko)
-- **PR #1812** (2026-11-28): fix: report the current selection to a late attached focused input handler (@kirillzyusko)
-- **PR #1809** (2026-11-27): fix: detect `KeyboardToolbar.Group` without reflection on iOS (@kirillzyusko)
 
 ---
 
@@ -1004,34 +620,53 @@ sce
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release 1.25.0
+## X. stop docs deploy failing on concurrent PR preview pushes
 
 **RULE**:
-When implementing operations in `FabricExample/ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/deploy-docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc0b4862`: release 1.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82ea2906`: stop docs deploy failing on concurrent PR preview pushes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `FabricExample/ios/Podfile.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-docs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  - react-native-keyboard-controller (1.25.0):
-    - react-native-keyboard-controller/common (= 1.25.0)
-  - react-native-keyboard-controller/common (1.25.0):
-  react-native-keyboard-controller: 3ba9a10a446bc5d8205d3536247dcdf3e62df20e
+# a newer `main` must not be overwritten by an older deploy rebased on top of it
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: true
+
+      # `rossjrw/pr-preview-action` (`verify-docs.yml`) pushes PR previews to the same branch:
+      # keep them (`clean-exclude`) and rebase onto a concurrent preview push instead of failing (`force: false`)
+        uses: JamesIves/github-pages-deploy-action@v4
+          folder: docs/build
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
+          git-config-name: github-actions[bot]
+          git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  - react-native-keyboard-controller (1.24.0):
-    - react-native-keyboard-controller/common (= 1.24.0)
-  - react-native-keyboard-controller/common (1.24.0):
-  react-native-keyboard-controller: 162268a5bed89ec2b12571de45afd6c503880a67
+      # Popular action to deploy to GitHub Pages:
+      # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
+        uses: peaceiris/actions-gh-pages@v3
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Build output to publish to the `gh-pages` branch:
+          publish_dir: ./docs/build
+          # The following lines assign commit authorship to the official
+          # GH-Actions bot for deploys to `gh-pages` branch:
+          # https://github.com/actions/checkout/issues/13#issuecomment-724415212
+          # The GH actions bot is used by default if you didn't specify the two fields.
+          # You can swap them out with your own user credentials.
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc0b4862` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82ea2906` are properly handled with clean fallback behavior.

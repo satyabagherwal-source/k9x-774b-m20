@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T03:35:49.132Z",
+  "last_updated": "2026-12-06T03:47:20.635Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -10317,8 +10317,8 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kirillzyusko-react-native-keyboard-controller-learnings-technical-construction-i.md",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
-      "content_hash": "4b9a67c4e3f474537d6f2c54f1512d99fc53152d1d37ad32c60cc06f01dc15e3",
-      "created_at": "2026-12-03T13:38:23.694Z"
+      "content_hash": "cdd3d2cde04d3ed99cf6cab537801e255e4d8d3d64cbf5af6f45d2dea81c26ca",
+      "created_at": "2026-12-06T03:47:20.635Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -18631,8 +18631,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "47649bac02fa8a0282f0fa94cf108dae79f72ee2b244ec95bf599a3950b91b26",
-      "created_at": "2026-12-02T05:24:17.042Z"
+      "content_hash": "e49e1936be4c0208387f00368307fdbf953e94fc19347279a9fa1f2653117913",
+      "created_at": "2026-12-06T03:47:03.937Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -18709,8 +18709,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "d63da953d3504573f5fc43c258533594fb1b3ff1d5a22b2327e41c76c2cca5b6",
-      "created_at": "2026-12-02T05:24:30.395Z"
+      "content_hash": "7f6e4586b3357eed87d4e42d6e58985730bd725dd6f9d05050d4255773ca644d",
+      "created_at": "2026-12-06T03:47:18.455Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -47981,8 +47981,8 @@
       "title": "Architecture Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-maka-architecture-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "bb3c0afdc7ad62c4cdbc0afd52cf97ab0729a3d4840e740d5c95b7352f90feec",
-      "created_at": "2026-11-29T08:30:19.906Z"
+      "content_hash": "aaf4690b6eb8073c5a0e8f7d236cd7a384dbcfca6b05a8c5b0fde51f37bbae17",
+      "created_at": "2026-12-06T03:47:07.370Z"
     },
     "domain_intelligence-architecture-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-maka-learnings-core-invariants",
@@ -47990,8 +47990,8 @@
       "title": "Architecture Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-maka-learnings-architecture-intelligence-apache-maka-learnings-core-invar.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "155cc90fb21162f6a93dca71b6407fa7a6a4ad9e44a6c7bc8d6d2fc21d705688",
-      "created_at": "2026-11-29T08:30:55.436Z"
+      "content_hash": "f1420801568f125c68b35bbc1c7b93934e0edbd5519d0958688b8fa993bb1092",
+      "created_at": "2026-12-06T03:47:17.334Z"
     },
     "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-saluki-27b-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-saluki-27b-1-0-core-invariants",

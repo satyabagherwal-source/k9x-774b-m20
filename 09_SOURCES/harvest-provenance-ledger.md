@@ -16611,3 +16611,6 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `cd835764` | Multi-dimensional audit evidence | 2026-12-06T03:25:36.097Z |
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T03:35:35.052Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `15630953` | Multi-dimensional audit evidence | 2026-12-06T03:35:36.622Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-06T03:47:03.514Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `e0fbce1b` | Multi-dimensional audit evidence | 2026-12-06T03:47:06.550Z |
+| `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `82ea2906` | Multi-dimensional audit evidence | 2026-12-06T03:47:12.116Z |
