@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T22:46:46.815Z",
+  "last_updated": "2026-12-06T22:57:02.366Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-L8V0",
+      "id": "CD-YFTM",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-L8V0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFTM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -102803,14 +102803,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-QU3J",
+      "id": "CD-YEQO",
       "directive_title": "Empirical Invariant Guard in abi-spec.json",
       "source_repo": "vespa-engine-vespa-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QU3J-empirical-invariant-guard-in-abi-spec-json.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YEQO-empirical-invariant-guard-in-abi-spec-json.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
+      "date_staged": "2026-12-06",
       "domain_letter": "D"
     },
     {
@@ -115757,6 +115757,44 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-239C2C-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-YDL6",
+      "directive_title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YDL6-jwt-auth-session-harden-oidc-refresh-budgets-and-session-cookie-handling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7C2855",
+      "directive_title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "salvo-rs-salvo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7C2855-jwt-auth-session-harden-oidc-refresh-bud.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-DD7089",
+      "directive_title": "Empirical Invariant Guard in abi-spec.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vespa-engine-vespa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DD7089-empirical-invariant-guard-in-abi-spec-js.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-55B05D",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-55B05D-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-06"
     }
   ]

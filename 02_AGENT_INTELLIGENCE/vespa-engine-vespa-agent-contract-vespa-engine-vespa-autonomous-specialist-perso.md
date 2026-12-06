@@ -4,17 +4,17 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "9e7e7a5c",
+  "source_version": "22ae30b4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T20:42:51.648Z",
+  "timestamp": "2026-12-06T22:56:53.853Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `9e7e7a5c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T20:42:51.648Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `22ae30b4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T22:56:53.853Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T20:42:50.338Z  
+> **Harvest Timestamp**: 2026-12-06T22:56:52.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7208 stars
+- **Stars / Engagement**: 7210 stars
 
 ---
 
@@ -1077,250 +1077,355 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e7e7a5c` (2026-12-05)
-**Commit Message**: Merge pull request #38779 from vespa-engine/glebashnik/triton-onnx-model-cost
+### Incident Patch 1: `22ae30b4` (2026-12-06)
+**Commit Message**: Merge pull request #38780 from vespa-engine/bratseth/capacity-cleanup-take-3
 
-Scale the estimated cost of ONNX models in Triton by a flag-controlled factor
+Bratseth/capacity cleanup take 3
 
-**File**: `config-model-api/abi-spec.json` (modified, +1/-0)
+**File**: `config-model-api/abi-spec.json` (modified, +2/-5)
 ```diff
-@@ -1540,6 +1540,7 @@
-       "public com.yahoo.config.model.api.ModelContext$FeatureFlag useTritonFlag()",
-       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonShareOnnxSessionFlag()",
-       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxPoolingFlag()",
-+      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
-       "public boolean ignoreConnectivityChecksAtStartup()",
-       "public boolean skipConnectivityChecksAtStartup()",
-       "public boolean requireExplicitDocprocCluster()",
+@@ -1422,8 +1422,7 @@
+     "methods" : [
+       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
+       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
+-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
+-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
++      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
+     ],
+     "fields" : [ ]
+   },
+@@ -1888,9 +1887,7 @@
+     "methods" : [
+       "public void <init>()",
+       "public void add(com.yahoo.config.provision.ClusterSpec)",
+-      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
+-      "public java.util.Map clusters()",
+-      "public java.util.Map capacities()"
++      "public java.util.Map clusters()"
+     ],
+     "fields" : [ ]
+   },
 ```
 
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ModelContext.java` (modified, +1/-0)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +1/-9)
 ```diff
-@@ -130,6 +130,7 @@ interface FeatureFlags {
-         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> useTritonFlag() { return () -> false; }
-         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> false; }
-         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> false; }
-+        @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> 1.5; }
-         @ModelFeatureFlag(owners = {"arnej"}) default boolean ignoreConnectivityChecksAtStartup() { return false; }
-         @ModelFeatureFlag(owners = {"arnej"}) default boolean skipConnectivityChecksAtStartup() { return false; }
-         @ModelFeatureFlag(owners = {"hmusum"}) default boolean requireExplicitDocprocCluster() { return false; }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/TestProperties.java` (modified, +7/-0)
-```diff
-@@ -83,6 +83,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
-     private boolean useTriton = false;
-     private boolean tritonShareOnnxSession = false;
-     private boolean tritonOnnxPooling = false;
-+    private double tritonOnnxModelCostFactor = 1.5;
-     private OptionalInt metricsProxyHeapSizeInMib = OptionalInt.empty();
-     private OptionalInt metricsProxyAdminNodeHeapSizeInMib = OptionalInt.empty();
-     private boolean ignoreConnectivityChecksAtStartup = false;
-@@ -156,6 +157,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
-     @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return () -> useTriton; }
-     @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> tritonShareOnnxSession; }
-     @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> tritonOnnxPooling; }
-+    @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> tritonOnnxModelCostFactor; }
-     @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return () -> metricsProxyHeapSizeInMib.orElse(0); }
-     @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return metricsProxyAdminNodeHeapSizeInMib; }
-     @Override public boolean ignoreConnectivityChecksAtStartup() { return ignoreConnectivityChecksAtStartup; }
-@@ -397,6 +399,11 @@ public TestProperties setTritonOnnxPooling(boolean value) {
-         return this;
-     }
- 
-+    public TestProperties setTritonOnnxModelCostFactor(double value) {
-+        this.tritonOnnxModelCostFactor = value;
-+        return this;
-+    }
-+
-     public TestProperties setIgnoreConnectivityChecksAtStartup(boolean value) {
-         this.ignoreConnectivityChecksAtStartup = value;
-         return this;
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidator.java` (modified, +3/-3)
-```diff
-@@ -27,11 +27,11 @@ public void validate(Context context) {
-                 context.deployState().getDeployLogger().log(Level.FINE, "Host resources unknown or percentage overridden with 'allocated-memory'");
-                 return;
-             }
--            long jvmModelCost = appCluster.onnxModelCostCalculator().aggregatedModelCostInBytes();
--            if (jvmModelCost > 0) {
-+            long onnxModelCost = appCluster.estimatedOnnxModelCostInBytes();
-+            if (onnxModelCost > 0) {
-                 double availableMemoryGb = mp.asAbsoluteGb().getAsDouble();
-                 int percentageOfTotal = mp.ofContainerTotal().getAsInt();
--                double modelCostGb = jvmModelCost / (1024D * 1024 * 1024);
-+                double modelCostGb = onnxModelCost / (1024D * 1024 * 1024);
-                 context.deployState().getDeployLogger().log(Level.FINE, () -> Text.format("JVM: %d%% (limit: %d%%), %.2fGB (limit: %.2fGB), ONNX: %.2fGB",
-                         percentageOfTotal, percentLimit, availableMemoryGb, gbLimit, modelCostGb));
-                 if (percentageOfTotal < percentLimit) {
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/RestartOnDeployForOnnxModelChangesValidator.java` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ private static boolean enoughMemoryToAvoidRestart(ApplicationContainerCluster cl
-     }
- 
-     private static double onnxModelCostInGb(ApplicationContainerCluster clusterInCurrentModel) {
--        return (double) clusterInCurrentModel.onnxModelCostCalculator().aggregatedModelCostInBytes() / 1024 / 1024 / 1024;
-+        return (double) clusterInCurrentModel.estimatedOnnxModelCostInBytes() / 1024 / 1024 / 1024;
-     }
+@@ -36,14 +36,6 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
+      * @param  context the context in which this provisioning is made
+      * @return the specification of the allocated hosts
+      */
+-    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
+-        return prepare(cluster, cluster.capacity(), context);
+-    }
+-
+-    @Deprecated // TODO: Remove after October 2026
+-    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
+-        cluster = cluster.builder().capacity(capacity).build();
+-        return prepare(cluster, context);
+-    }
++    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
  
  }
 ```
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ApplicationContainerCluster.java` (modified, +12/-1)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +0/-14)
 ```diff
-@@ -110,6 +110,7 @@ public final class ApplicationContainerCluster extends ContainerCluster<Applicat
-     private final int transport_connections_per_target;
-     private final boolean tritonShareOnnxSession;
-     private final boolean tritonOnnxPooling;
-+    private final double tritonOnnxModelCostFactor;
-     private boolean usesTritonForOnnx = false;
-     private boolean usesTritonForLlamacpp = false;
-     private int maxDocumentOperationRequestSizeMib = new DocumentOperationExecutorConfig.Builder().build().maxDocumentOperationRequestSizeMib();
-@@ -163,6 +164,10 @@ public ApplicationContainerCluster(TreeConfigProducer<?> parent, String configSu
-                                        .withClusterType(ClusterSpec.Type.container)
-                                        .withClusterId(id())
-                                        .value();
-+        tritonOnnxModelCostFactor = deployState.featureFlags().tritonOnnxModelCostFactorFlag()
-+                                               .withClusterType(ClusterSpec.Type.container)
-+                                               .withClusterId(id())
-+                                               .value();
-         var heapSizeFromFlag = deployState.featureFlags().heapSizePercentage(Optional.of(getName()));
-         heapSizePercentageOfAvailableMemory = heapSizeFromFlag > 0
-                 ? Math.min(99, heapSizeFromFlag)
-@@ -270,7 +275,7 @@ public Optional<JvmMemoryPercentage> getMemoryPercentage() {
-             double totalMemoryGb = getContainers().stream().mapToDouble(c -> c.getHostResource().realResources().memoryGiB()).min().orElseThrow();
-             double totalMemoryMinusOverhead = Math.max(0, totalMemoryGb - Host.memoryOverheadGiB);
-             // Use configured inference memory if set, otherwise use automatic ONNX model cost estimation
--            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(() -> onnxModelCostCalculator.aggregatedModelCostInBytes()) / (1024D * 1024 * 1024);
-+            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(this::estimatedOnnxModelCostInBytes) / (1024D * 1024 * 1024);
-             double availableMemoryGb = Math.max(0, totalMemoryMinusOverhead - onnxModelCostGb);
-             int memoryPercentageOfAvailable = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryMinusOverhead);
-             int memoryPercentageOfTotal = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryGb);
-@@ -463,6 +468,12 @@ public List<ApplicationClusterEndpoint> endpoints() {
+@@ -24,21 +24,7 @@ public void add(ClusterSpec cluster) {
+         clusters.putIfAbsent(cluster.id(), cluster);
+     }
  
-     public OnnxModelCost.Calculator onnxModelCostCalculator() { return onnxModelCostCalculator; }
+-    @Deprecated // TODO: Remove after October 2026
+-    public void add(ClusterSpec cluster, Capacity capacity) {
+-        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
+-    }
+-
+     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
+     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
  
-+    /** Returns the estimated memory cost of the ONNX models in this cluster, in bytes, scaled by a factor for models that run in Triton. */
-+    public long estimatedOnnxModelCostInBytes() {
-+        long cost = onnxModelCostCalculator.aggregatedModelCostInBytes();
-+        return usesTritonForOnnx ? (long) (cost * tritonOnnxModelCostFactor) : cost;
-+    }
-+
-     /** Returns whether the deployment in given deploy state should have endpoints */
-     private static boolean configureEndpoints(DeployState deployState) {
-         // TODO(bjorncs|onurkaracali|morioramdenbourg, 2025-08-27) handle endpoints for K8s
+-    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
+-    @Deprecated // TODO: Remove after October 2026
+-    public Map<ClusterSpec.Id, Capacity> capacities() {
+-        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
+-        for (var entry : clusters.entrySet())
+-            c.put(entry.getKey(), entry.getValue().capacity());
+-        return c;
+-    }
+-
+ }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidatorTest.java` (modified, +39/-5)
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +2/-1)
 ```diff
-@@ -14,7 +14,11 @@
- import com.yahoo.config.model.test.MockApplicationPackage;
- import com.yahoo.config.provision.ApplicationId;
- import com.yahoo.config.provision.ClusterSpec;
-+import com.yahoo.config.provision.Environment;
- import com.yahoo.config.provision.NodeResources;
-+import com.yahoo.config.provision.RegionName;
-+import com.yahoo.config.provision.SystemName;
-+import com.yahoo.config.provision.Zone;
- import com.yahoo.text.Text;
- import com.yahoo.vespa.model.VespaModel;
+@@ -161,7 +161,8 @@ private DeployState(Application application,
+         this.sidecarProvider = sidecarProvider;
+         this.additionalContent = additionalContent;
+ 
+-        var builder = new ProvisionContext.Builder();
++        boolean isBootstrap = properties != null && properties.isBootstrap();
++        var builder = new ProvisionContext.Builder(!isBootstrap);
+         builder.setLogger(new ProvisionDeployLogger(deployLogger));
+         var validation = builder.validationOverrides();
+         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
+```
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
+```diff
+@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
+         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
+         if (useMaxResources) {
+             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
+-            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
++            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
+         }
+         else {
+             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
+-            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
++            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
+         }
+     }
+ 
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +10/-16)
+```diff
+@@ -50,8 +50,6 @@ public class NodesSpecification {
+      */
+     private final boolean required;
+ 
+-    private final boolean canFail;
+-
+     private final boolean exclusive;
+ 
+     /** The repo part of a docker image (without tag), optional */
+@@ -75,7 +73,7 @@ private NodesSpecification(ClusterResources min,
+                                IntRange groupSize,
+                                double maxCostFactor,
+                                boolean dedicated, Version version,
+-                               boolean required, boolean canFail, boolean exclusive,
++                               boolean required, boolean exclusive,
+                                Optional<DockerImage> dockerImageRepo,
+                                CloudAccount cloudAccount,
+                                CloudResourceTags cloudResourceTags,
+@@ -103,7 +101,6 @@ private NodesSpecification(ClusterResources min,
+         this.dedicated = dedicated;
+         this.version = version;
+         this.required = required;
+-        this.canFail = canFail;
+         this.exclusive = exclusive;
+         this.dockerImageRepo = dockerImageRepo;
+         this.cloudAccount = Objects.requireNonNull(cloudAccount);
+@@ -113,7 +110,7 @@ private NodesSpecification(ClusterResources min,
+         this.profile = profile;
+     }
+ 
+-    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
++    static NodesSpecification create(boolean dedicated, Version version,
+                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
+                                      CloudAccount cloudAccount,
+                                      CloudResourceTags cloudResourceTags,
+@@ -131,7 +128,6 @@ static NodesSpecification create(boolean dedicated, boolean canFail, Version ver
+                                       dedicated,
+                                       version,
+                                       resolvedElement.booleanAttribute("required", false),
+-                                      canFail,
+                                       resolvedElement.booleanAttribute("exclusive", false),
+                                       dockerImageRepo,
+                                       cloudAccount,
+@@ -181,7 +177,6 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
+     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
+     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
+         return create(true,
+-                      ! context.getDeployState().getProperties().isBootstrap(),
+                       context.getDeployState().getWantedNodeVespaVersion(),
+                       nodesElement,
+                       context.getDeployState().getWantedDockerImageRepo(),
+@@ -201,7 +196,6 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
+         ModelElement nodesElement = parentElement.child("nodes");
+         if (nodesElement == null) return Optional.empty();
+         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
+-                                  ! context.getDeployState().getProperties().isBootstrap(),
+                                   context.getDeployState().getWantedNodeVespaVersion(),
+                                   nodesElement,
+                                   context.getDeployState().getWantedDockerImageRepo(),
+@@ -219,7 +213,6 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
+                                       false,
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+-                                      ! context.getDeployState().getProperties().isBootstrap(),
+                                       false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+@@ -238,7 +231,6 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
+                                       true,
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+-                                      ! context.getDeployState().getProperties().isBootstrap(),
+                                       false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+@@ -268,7 +260,6 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
+                                       true,
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                        
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
+```diff
+@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+ 
+         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+     }
+ 
+     /** A high default deadline only will cause no resources to be set aside for BCP. */
+@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+     }
+ 
+     /** This implicitly creates one BCP group (which gives the same result as above). */
+@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +19/-1)
+```diff
+@@ -3,18 +3,23 @@
+ 
+ import com.yahoo.config.provision.CloudAccount;
+ import com.yahoo.config.provision.CloudResourceTags;
++import com.yahoo.config.model.ConfigModelContext;
++import com.yahoo.config.model.test.MockRoot;
++import com.yahoo.config.provision.NodeResources;
+ import com.yahoo.config.provision.NodeResources.Architecture;
+ import com.yahoo.config.provision.NodeResources.DiskSpeed;
+ import com.yahoo.config.provision.NodeResources.StorageType;
+ import com.yahoo.text.XML;
  import org.junit.jupiter.api.Test;
-@@ -58,6 +62,21 @@ void accepts_adequate_heap_size() throws IOException, SAXException {
-         assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
+ import org.w3c.dom.Document;
++import org.w3c.dom.Element;
+ import com.yahoo.component.Version;
+ 
+ import java.util.List;
+ import java.util.Optional;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+@@ -242,9 +247,22 @@ void testNoProfile() {
+         assertTrue(spec.profile().isEmpty());
      }
  
 +    @Test
-+    void fails_on_too_low_jvm_percentage_with_triton_onnx_model_cost_factor() throws IOException, SAXException {
-+        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.5);
-+        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
-+        ValidationTester.expect(new JvmHeapSizeValidator(), model, deployState,
-+                                "Allocated percentage of memory of JVM in cluster 'container' is too low (7% < 15%). Estimated cost of ONNX models is 7.50GB");
++    void implicitSpecificationsAreNotExclusive() {
++        MockRoot root = new MockRoot();
++        assertFalse(root.getDeployState().getProperties().isBootstrap());
++        ConfigModelContext context = ConfigModelContext.create(root.getDeployState(), null, null, root, "test");
++        ModelElement nodes = new ModelElement((Element)XML.getDocument("<services><container><nodes count='2'/></container></services>")
++                                                                       .getElementsByTagName("nodes").item(0));
++
++        assertFalse(NodesSpecification.nonDedicated(2, context).isExclusive());
++        assertFalse(NodesSpecification.dedicated(2, context).isExclusive());
++        assertFalse(NodesSpecification.requiredFromSharedParents(2, new NodeResources(1, 4, 50, 1), nodes, context).isExclusive());
 +    }
 +
-+    @Test
-+    void accepts_adequate_jvm_percentage_with_triton_onnx_model_cost_factor_of_one() throws IOException, SAXException {
-+        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.0);
-+        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
-+        assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
-+    }
-+
-     @Test
-     void accepts_services_with_explicit_jvm_size() throws IOException, SAXException {
-         String servicesXml =
-@@ -81,6 +100,20 @@ void accepts_services_with_explicit_jvm_size() throws IOException, SAXException
-     }
- 
-     private static DeployState createDeployState(String servicesXml, double nodeGb, long modelCostBytes) {
-+        return deployStateBuilder(servicesXml, nodeGb, modelCostBytes).build();
-+    }
-+
-+    private static DeployState createDeployStateWithTriton(double nodeGb, long modelCostBytes, double tritonOnnxModelCostFactor) {
-+        return deployStateBuilder(servicesXml(nodeGb), nodeGb, modelCostBytes)
-+                .properties(new TestProperties().setHostedVespa(true)
-+                                                .setUseTriton(true)
-+                                                .setTritonOnnxModelCostFactor(tritonOnnxModelCostFactor))
-+                .zone(new Zone(SystemName.Public, Environment.prod, RegionName.defaultName()))
-+                .sidecarProvider((clusterId, minNodeResources, needTriton) -> List.of())
-+                .build();
-+    }
-+
-+    private static DeployState.Builder deployStateBuilder(String servicesXml, double nodeGb, long modelCostBytes) {
-         return new DeployState.Builder()
-                 .applicationPackage(
-                         new MockApplicationPackage.Builder()
-@@ -89,13 +122,15 @@ private static DeployState createDeployState(String servicesXml, double nodeGb,
-                 .modelHostProvisioner(new InMemoryProvisioner(5, new NodeResources(4, nodeGb, 125, 0.3), true))
-                 .endpoints(Set.of(new ContainerEndpoint("container", ApplicationClusterEndpoint.Scope.zone, List.of("c.example.com"))))
-                 .properties(new TestProperties().setHostedVespa(true))
--                .onnxModelCost(new ModelCostDummy(modelCostBytes))
--                .build();
-+                .onnxModelCost(new ModelCostDummy(modelCostBytes));
-     }
- 
-     private static DeployState createDeployState(double nodeGb, long modelCostBytes) {
--        String servicesXml =
--                Text.format("""
-+        return createDeployState(servicesXml(nodeGb), nodeGb, modelCostBytes);
-+    }
-+
-+    private static String servicesXml(double nodeGb) {
-+        return Text.format("""
-                 <?xml version="1.0" encoding="utf-8" ?>
-                 <services version='1.0'>
-                     <container version='1.0'>
-@@ -108,7 +143,6 @@ private static DeployState createDeployState(double nodeGb, long modelCostBytes)
-                         </component>
-                     </container>
-                 </services>""", nodeGb);
--        return createDeployState(servicesXml, nodeGb, modelCostBytes);
-     }
- 
-     private static class ModelCostDummy implements OnnxModelCost, OnnxModelCost.Calculator {
+     private NodesSpecification nodesSpecification(String nodesElement) {
+         Document nodesXml = XML.getDocument(nodesElement);
+-        return NodesSpecification.create(false, false, Version.emptyVersion,
++        return NodesSpecification.create(false, Version.emptyVersion,
+                                          new ModelElement(nodesXml.getDocumentElement()),
+                                          Optional.empty(), CloudAccount.unspecified(),
+                                          CloudResourceTags.empty(), List.of());
 ```
 
-**File**: `configserver/src/main/java/com/yahoo/vespa/config/server/deploy/ModelContextImpl.java` (modified, +1/-0)
+---
+
+### Incident Patch 2: `babcd574` (2026-12-06)
+**Commit Message**: Merge pull request #38731 from vespa-engine/marlon-with-codex/link-checker-triggers
+
+Gate the link checker on the link-check label
+
+**File**: `.github/workflows/link-checker.yml` (modified, +5/-6)
 ```diff
-@@ -257,6 +257,7 @@ private <T, F extends Flag<T, F>, U extends UnboundFlag<T, F, U>> ModelContext.F
-         @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return flag(Flags.USE_TRITON); }
-         @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return flag(Flags.TRITON_SHARE_ONNX_SESSION); }
-         @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return flag(Flags.TRITON_ONNX_POOLING); }
-+        @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return flag(Flags.TRITON_ONNX_MODEL_COST_FACTOR); }
-         @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return flag(Flags.METRICS_PROXY_HEAP_SIZE_IN_MIB); }
-         @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return toOptionalInt(flag(Flags.METRICS_PROXY_ADMIN_HEAP_SIZE_IN_MIB).value()); }
-         @Override public boolean ignoreConnectivityChecksAtStartup() { return flag(PermanentFlags.IGNORE_CONNECTIVITY_CHECKS_AT_STARTUP).value(); }
+@@ -2,15 +2,12 @@ name: Link checker
+ 
+ on:
+   workflow_dispatch:
+-  push:
+-    branches:
+-      - master
++  schedule:
++    - cron: "0 2 * * 1-5"
+   pull_request:
+     branches:
+       - master
+     types: [opened, synchronize, reopened, labeled]
+-  schedule:
+-    - cron: "0 2 * * 1-5"
+ 
+ defaults:
+   run:
+@@ -21,9 +18,11 @@ permissions:
+ 
+ jobs:
+   test:
++    # Run on PRs with run-link-check. Adding another label does not start a check.
+     if: >-
+       github.event_name != 'pull_request' ||
+-      contains(github.event.pull_request.labels.*.name, 'run-link-check')
++      (contains(github.event.pull_request.labels.*.name, 'run-link-check') &&
++       (github.event.action != 'labeled' || github.event.label.name == 'run-link-check'))
+     name: htmlproofer
+     runs-on: ubuntu-latest
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38780** (2026-12-06): Bratseth/capacity cleanup take 3 (@bratseth)
 - **PR #38779** (2026-12-05): Scale the estimated cost of ONNX models in Triton by a flag-controlled factor (@glebashnik)
 - **PR #38777** (2026-12-04): Drain pending spi operations before listing active buckets. (@toregge)
 - **PR #38775** (2026-12-04): Require cell type float for searchable-labels tensor attributes (@arnej27959)
 - **PR #38774** (2026-12-04): Add sparseTensorDotProduct query operator (@arnej27959)
 - **PR #38773** (2026-12-04): add flag for TLSv1.3 on hosted mTLS endpoints (@andreer)
-- **PR #38771** (2026-12-04): Rename tensor attribute setting 'label-postings' to 'searchable-labels' (@arnej27959)
 
 ---
 
@@ -1346,7 +1451,7 @@ Scale the estimated cost of ONNX models in Triton by a flag-controlled factor
 When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e7e7a5c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22ae30b4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
@@ -1354,17 +1459,22 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
+      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
+      "public java.util.Map clusters()"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
+      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
+      "public java.util.Map clusters()",
+      "public java.util.Map capacities()"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e7e7a5c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22ae30b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

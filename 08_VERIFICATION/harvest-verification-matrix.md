@@ -16763,3 +16763,5 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T22:36:18.528Z` | `nativewind-nativewind` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6926910D` [Domain H] | Yes (`58d8d8fb...`) |
 | `CYCLE-20261206-KY8L` | `2026-12-06T22:46:33.045Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12667` | Yes (`6871cabb...`) |
 | `CYCLE-20261206-L1TF` | `2026-12-06T22:46:37.683Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12668` | Yes (`d6996192...`) |
+| `CYCLE-20261206-XZAV` | `2026-12-06T22:56:40.951Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12669` | Yes (`ebf9d08c...`) |
+| `CYCLE-20261206-Y90S` | `2026-12-06T22:56:53.548Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`d8e5b682...`) |

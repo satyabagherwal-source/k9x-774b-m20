@@ -4,22 +4,22 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "89a3068a",
+  "source_version": "79f31fe0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T14:10:09.745Z",
+  "timestamp": "2026-12-06T22:56:41.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `89a3068a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T14:10:09.745Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `79f31fe0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T22:56:41.248Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `salvo-rs/salvo` (Commit: `89a3068a`)
+- **Target Repository**: `salvo-rs/salvo` (Commit: `79f31fe0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:10:07.432Z  
+> **Harvest Timestamp**: 2026-12-06T22:56:39.350Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -742,7 +742,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::fuse::{ArcFusePolicy, FuseConfig};
 use crate::http::Version;
-use crate::service::HyperHandler;
+pub use crate::service::HyperHandler;
 
 mod admission;
 mod proto;
@@ -991,7 +991,7 @@ pub trait Acceptor: Send {
     /// each bound address, supported HTTP versions, and scheme.
     fn holdings(&self) -> &[Holding];
 
-    //
+  
 ```
 
 ### Core Architecture Module: `crates/core/src/conn/addr.rs`
@@ -1897,812 +1897,935 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `964dcb46` (2026-12-05)
-**Commit Message**: Bound blocking compression tasks, skip default SSE, and fix default levels (#2039)
+### Incident Patch 1: `e77174ca` (2026-12-05)
+**Commit Message**: fix(jwt-auth,session): harden OIDC refresh budgets and session cookie handling (#2047)
 
-**File**: `crates/compression/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ futures-util = { workspace = true }
- indexmap = { workspace = true }
- salvo_core = { workspace = true }
- smallvec = { workspace = true }
--tokio = { workspace = true }
-+tokio = { workspace = true, features = ["sync"] }
- tokio-util = { workspace = true, features = ["io"] }
- tracing = { workspace = true }
- zstd = { workspace = true, optional = true, features = ["default"] }
-```
+* fix(jwt-auth,session): harden OIDC refresh budgets and session cookie handling
 
-**File**: `crates/compression/src/encoder.rs` (modified, +27/-4)
-```diff
-@@ -46,7 +46,8 @@ impl CompressionLevel {
-     #[cfg(feature = "brotli")]
-     fn into_brotli(self) -> BrotliEncoder<Writer> {
-         let quality = match self {
--            Self::Fastest | Self::Default => 0,
-+            Self::Fastest => 0,
-+            Self::Default => 4,
-             Self::Minsize => 11,
-             Self::Precise(quality) => quality.min(11),
-         };
-@@ -61,7 +62,8 @@ impl CompressionLevel {
-     #[cfg(feature = "deflate")]
-     fn into_deflate(self) -> ZlibEncoder<Writer> {
-         let compression = match self {
--            Self::Fastest | Self::Default => flate2::Compression::fast(),
-+            Self::Fastest => flate2::Compression::fast(),
-+            Self::Default => flate2::Compression::default(),
-             Self::Minsize => flate2::Compression::best(),
-             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
-         };
-@@ -71,7 +73,8 @@ impl CompressionLevel {
-     #[cfg(feature = "gzip")]
-     fn into_gzip(self) -> GzEncoder<Writer> {
-         let compression = match self {
--            Self::Fastest | Self::Default => flate2::Compression::fast(),
-+            Self::Fastest => flate2::Compression::fast(),
-+            Self::Default => flate2::Compression::default(),
-             Self::Minsize => flate2::Compression::best(),
-             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
-         };
-@@ -81,7 +84,8 @@ impl CompressionLevel {
-     #[cfg(feature = "zstd")]
-     fn into_zstd(self) -> ZstdEncoder<'static, Writer> {
-         let quality = match self {
--            Self::Fastest | Self::Default => 1,
-+            Self::Fastest => 1,
-+            Self::Default => 3,
-             Self::Minsize => 21,
-             Self::Precise(quality) => quality.min(21) as i32,
-         };
-@@ -262,4 +266,23 @@ mod tests {
-         decoder.read_to_string(&mut decompressed).unwrap();
-         assert_eq!(decompressed, "hello");
-     }
-+
-+    #[cfg(feature = "brotli")]
-+    #[test]
-+    fn default_level_compresses_better_than_fastest_uncompressed_mode() {
-+        let sample: Vec<u8> = "salvo web framework compression benchmark payload "
-+            .bytes()
-+            .cycle()
-+            .take(16 * 1024)
-+            .collect();
-+        let mut fastest = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Fastest);
-+        fastest.write(&sample).unwrap();
-+        let fastest_out = fastest.finish().unwrap();
-+
-+        let mut default = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Default);
-+        default.write(&sample).unwrap();
-+        let default_out = default.finish().unwrap();
-+
-+        assert!(default_out.len() < fastest_out.len());
-+    }
- }
-```
+* fix(session): respect explicit request CookieJar edits during session load
 
-**File**: `crates/compression/src/lib.rs` (modified, +35/-1)
-```diff
-@@ -398,9 +398,14 @@ impl Compression {
-                 return None;
-             }
-             if let Ok(content_type) = content_type.parse::<Mime>() {
-+                // Exclude `text/event-stream` from `text/*` wildcards so Server-Sent
-+                // Events are not buffered by codecs unless explicitly configured.
-                 if !self.content_types.iter().any(|citem| {
-                     citem.type_() == content_type.type_()
--                        && (citem.subtype() == "*" || citem.subtype() == content_type.subtype())
-+                        && ((citem.subtype() == "*"
-+                            && !(content_type.type_() == mime::TEXT
-+                                && content_type.subtype() == mime::EVENT_STREAM))
-+                            || citem.subtype() == content_type.subtype())
-                 }) {
-                     return None;
-                 }
-@@ -2029,4 +2034,33 @@ mod tests {
-             assert_eq!(comp_handler.content_types.len(), 1);
-         }
-     }
-+
-+    #[cfg(feature = "gzip")]
-+    #[tokio::test]
-+    async fn sse_event_stream_is_excluded_by_default_wildcard_unless_explicitly_enabled() {
-+        #[handler]
-+        async fn sse_endpoint(res: &mut Response) {
-+            res.headers_mut()
-+                .insert(CONTENT_TYPE, HeaderValue::from_static("text/event-stream"));
-+            res.body(ResBody::Once(bytes::Bytes::from(
-+                "data: ping\n\n".repeat(200),
-+            )));
-+        }
-+
-+        let default_router = Router::with_hoop(Compression::new()).get(sse_endpoint);
-+        let res = TestClient::get("http://127.0.0.1:5801/")
-+            .add_header(ACCEPT_ENCODING, "gzip", true)
-+            .send(default_router)
-+            .await;
-+        assert!(res.headers().get(CONTENT_ENCODING).is_none());
-+
-+        let opt_in_router =
-+            Router::with_hoop(Compression::new().content_types(&[mime::TEXT_EVENT_STREAM]))
-+                .get(sse_endpoint);
-+        let res = TestClient::get("http://127.0.0.1:5801/")
-+            .add_header(ACCEPT_ENCODING, "gzip", true)
-+            .send(opt_in_router)
-+            .await;
-+        assert_eq!(res.headers()[CONTENT_ENCODING], "gzip");
-+    }
- }
-```
+* fix(session): exclude final active session from replacement cleanup
 
-**File**: `crates/compression/src/stream.rs` (modified, +142/-36)
+**File**: `crates/jwt-auth/src/lib.rs` (modified, +24/-0)
 ```diff
-@@ -1,13 +1,16 @@
- //! Compress the body of a response.
- use std::collections::VecDeque;
-+use std::future::Future;
- use std::io::{Error as IoError, Result as IoResult};
- use std::pin::Pin;
-+use std::sync::{Arc, OnceLock};
- use std::task::{Context, Poll, ready};
- 
- use bytes::Bytes;
- use futures_util::stream::{BoxStream, Stream};
- use salvo_core::BoxedError;
- use salvo_core::http::body::{Body, BytesFrame, HyperBody, ResBody};
-+use tokio::sync::Semaphore;
- use tokio::task::{JoinHandle, spawn_blocking};
- 
- use super::{CompressionAlgo, CompressionLevel, Encoder};
-@@ -17,39 +20,96 @@ use super::{CompressionAlgo, CompressionLevel, Encoder};
- const MAX_CHUNK_SIZE_ENCODE_IN_PLACE: usize = 16 * 1024;
- 
- type Encoded = (Option<Encoder>, Bytes);
-+type EncodingFuture = Pin<Box<dyn Future<Output = IoResult<Encoded>> + Send>>;
-+
-+struct AbortOnDrop<T>(JoinHandle<T>);
-+
-+impl<T> Drop for AbortOnDrop<T> {
-+    fn drop(&mut self) {
-+        // Dropping a JoinHandle alone detaches its task. Abort queued work
-+        // when the response is no longer needed; a blocking task that has
-+        // already started keeps its semaphore permit until it finishes.
-+        self.0.abort();
-+    }
-+}
-+
-+fn default_blocking_capacity() -> Arc<Semaphore> {
-+    static CAPACITY: OnceLock<Arc<Semaphore>> = OnceLock::new();
-+    CAPACITY
-+        .get_or_init(|| {
-+            let permits = std::thread::available_parallelism()
-+                .map_or(2, |n| n.get().saturating_mul(2).clamp(2, 64));
-+            Arc::new(Semaphore::new(permits))
-+        })
-+        .clone()
-+}
-+
-+fn spawn_bounded_encoding(
-+    capacity: Arc<Semaphore>,
-+    work: impl FnOnce() -> IoResult<Encoded> + Send + 'static,
-+) -> EncodingFuture {
-+    if let Ok(permit) = capacity.clone().try_acquire_owned() {
-+        let mut task = AbortOnDrop(spawn_blocking(move || {
-+            let _permit = permit;
-+            work()
-+        }));
-+        return Box::pin(async move {
-+            (&mut task.0)
-+                .await
-+                .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
-+        });
-+    }
-+    Box::pin(async move {
-+        let permit = capacity
-+            .acquire_owned()
-+            .await
-+            .map_err(|e| IoError::other(format!("compression semaphore closed: {e}")))?;
-+        let mut task = AbortOnDrop(spawn_blocking(move || {
-+            let _permit = permit;
-+            work()
-+        }));
-+        (&mut task.0)
-+            .await
-+            .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
-+    })
-+}
- 
- pub(super) struct EncodeStream<B> {
-     encoder: Option<Encoder>,
-     body: B,
-     eof: bool,
--    offload: bool,
-+    always_offload: bool,
-+    offload_finish: bool,
-+    capacity: Arc<Semaphore>,
-     trailers: Option<BytesFrame>,
-     pending_frame: Option<BytesFrame>,
-     input_finished: bool,
--    encoding: Option<JoinHandle<IoResult<Encoded>>>,
--}
--
--impl<B> Drop for EncodeStream<B> {
--    fn drop(&mut self) {
--        if let Some(encoding) = &self.encoding {
--            // Dropping a JoinHandle alone detaches its task. Abort queued work
--            // when the response is no longer needed; a blocking task that has
--            // already started must still finish on its worker thread.
--            encoding.abort();
--        }
--    }
-+    encoding: Option<EncodingFuture>,
+@@ -312,6 +312,30 @@ pub enum JwtAuthError {
+     MissingKid,
  }
  
- impl<B> EncodeStream<B> {
-     #[allow(unused_variables)]
-     pub(super) fn new(algo: CompressionAlgo, level: CompressionLevel, body: B) -> Self {
-+        Self::with_capacity(algo, level, body, default_blocking_capacity())
-+    }
-+
-+    #[allow(unreachable_code, unused_variables)]
-+    pub(super) fn with_capacity(
-+        algo: CompressionAlgo,
-+        level: CompressionLevel,
-+        body: B,
-+        capacity: Arc<Semaphore>,
-+    ) -> Self {
-+        let always_offload = matches!(
-+            level,
-+            CompressionLevel::Minsize | CompressionLevel::Precise(_)
-+        );
-         Self {
-             body,
-             eof: false,
--            offload: matches!(
--                level,
--                CompressionLevel::Minsize | CompressionLevel::Precise(_)
--            ),
-+            always_offload,
-+            offload_finish: always_offload,
-+            capacity,
-             trailers: None,
-             pending_frame: None,
-             input_finished: false,
-@@ -62,9 +122,10 @@ impl<B> EncodeStream<B> {
-         let Some(mut encoder) = self.encoder.take() else {
-             return Err(IoError::other("compression encoder is unavailable"));
-         };
--        self.offload |= chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
--        if self.offload {
--            self.encoding = Some(spawn_blocking(move || {
-+        let offload_chunk = self.always_offload || chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
-+        self.offload_finish |= offload_chunk;
-+        if offload_chunk {
-+            self.encoding = Some(spawn_bounded_encoding(self.capacity.clone
-```
-
----
-
-### Incident Patch 2: `5be12b84` (2026-12-05)
-**Commit Message**: Omit Connection header on H2/H3 timeouts and discard partial cookies (#2034)
-
-**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +7/-0)
-```diff
-@@ -141,6 +141,13 @@ impl FlowCtrl {
-     pub fn conn(&self) -> &ConnCtrl {
-         &self.conn
-     }
-+    /// Returns whether this flow is executing [`Catcher`](crate::catcher::Catcher)
-+    /// error handlers.
-+    #[inline]
++impl JwtAuthError {
++    /// Returns `true` when validation failed due to a transient OIDC discovery or JWKS
++    /// upstream transport/server failure rather than a malformed or rejected token.
++    ///
++    /// Applications using [`JwtAuth::force_passed`] can inspect this via
++    /// [`JwtAuthDepotExt::jwt_auth_error_typed`] to return `503 Service Unavailable`
++    /// instead of `401 Unauthorized` when desired.
++    #[cfg(feature = "oidc")]
++    #[cfg_attr(docsrs, doc(cfg(feature = "oidc")))]
 +    #[must_use]
-+    pub fn is_catching(&self) -> bool {
-+        self.catching.unwrap_or_default()
++    pub fn is_transient_upstream_error(&self) -> bool {
++        match self {
++            Self::ClientError(_)
++            | Self::Hyper(_)
++            | Self::OidcHttpTimeout
++            | Self::OidcBodyRead(_) => true,
++            Self::OidcHttpStatus(status) => {
++                status.is_server_error() || *status == StatusCode::TOO_MANY_REQUESTS
++            }
++            _ => false,
++        }
 +    }
-     /// Returns whether there is another handler in the chain.
-     #[inline]
-     #[must_use]
++}
++
+ /// Possible states of JWT authentication.
+ ///
+ /// The middleware sets this state in the depot after processing a request.
 ```
 
-**File**: `crates/extra/src/catch_panic.rs` (modified, +94/-0)
+**File**: `crates/jwt-auth/src/oidc.rs` (modified, +259/-31)
 ```diff
-@@ -26,6 +26,7 @@ use std::panic::AssertUnwindSafe;
- 
- use futures_util::FutureExt;
- 
-+use salvo_core::http::header::{LOCATION, SET_COOKIE};
- use salvo_core::http::{Request, Response, StatusError};
- use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
- 
-@@ -63,7 +64,20 @@ impl Handler for CatchPanic {
-             // if the app renders `StatusError::cause`, that would leak internal
-             // details (and possibly request data) to clients.
-             tracing::error!(error = ?e, "panic occurred");
-+            let version = res.version();
-+            let mut headers = std::mem::take(res.headers_mut());
-+            headers.remove(SET_COOKIE);
-+            headers.remove(LOCATION);
-+            let extensions = std::mem::take(&mut res.extensions);
-+            *res = Response::new();
-+            *res.version_mut() = version;
-+            res.set_headers(headers);
-+            res.extensions = extensions;
-             res.render(StatusError::internal_server_error().brief("panic occurred on server"));
-+            if ctrl.is_catching() {
-+                salvo_core::catcher::write_error_default(req, res, None);
-+            }
-+            ctrl.skip_rest();
+@@ -30,7 +30,7 @@ use salvo_core::Depot;
+ use salvo_core::http::header::{AGE, CACHE_CONTROL};
+ use salvo_core::http::headers::{Date, HeaderMapExt};
+ use salvo_core::http::uri::Uri;
+-use salvo_core::http::{HeaderMap, HeaderValue};
++use salvo_core::http::{HeaderMap, HeaderValue, StatusCode};
+ use salvo_core::hyper::Request as HyperRequest;
+ use serde::Deserialize;
+ use serde::de::DeserializeOwned;
+@@ -50,6 +50,7 @@ pub(super) type HyperClient = Client<HttpsConnector<HttpConnector>, Full<Bytes>>
+ const OIDC_HTTP_TIMEOUT: Duration = Duration::from_secs(10);
+ const OIDC_CONFIG_MAX_BYTES: usize = 64 * 1024;
+ const OIDC_JWKS_MAX_BYTES: usize = 1024 * 1024;
++const OIDC_DISCOVERY_MAX_AGE: Duration = Duration::from_secs(3600);
+ // Freshness is independent from refresh admission. Sequential unknown kids and
+ // responses requiring per-use validation must not amplify provider traffic.
+ const OIDC_REVALIDATION_INTERVAL: Duration = Duration::from_secs(1);
+@@ -99,6 +100,7 @@ fn resolve_or_else<T, E>(
+ pub struct OidcDecoder {
+     issuer: String,
+     http_client: HyperClient,
++    jwks_uri: Arc<RwLock<Option<(Uri, Instant)>>>,
+     cache: Arc<RwLock<JwkSetStore>>,
+     cache_state: Arc<CacheState>,
+     notifier: Arc<Notify>,
+@@ -255,6 +257,7 @@ where
+         let decoder = OidcDecoder {
+             issuer,
+             http_client,
++            jwks_uri: Arc::new(RwLock::new(None)),
+             cache,
+             cache_state,
+             notifier: Arc::new(Notify::new()),
+@@ -319,14 +322,29 @@ impl OidcDecoder {
          }
+         Ok(config)
      }
- }
-@@ -104,6 +118,86 @@ mod tests {
-         );
+-    async fn jwks_uri(&self) -> Result<String, JwtAuthError> {
+-        Ok(self.get_config().await?.jwks_uri)
++    async fn discover_jwks_uri(&self) -> Result<Uri, JwtAuthError> {
++        let uri = self.get_config().await?.jwks_uri.parse::<Uri>()?;
++        *self.jwks_uri.write().await = Some((uri.clone(), Instant::now()));
++        Ok(uri)
      }
  
-+    #[tokio::test]
-+    async fn panic_discards_uncommitted_cookies_location_and_skips_remaining_catcher_hoops() {
-+        use std::sync::Arc;
-+        use std::sync::atomic::{AtomicUsize, Ordering};
-+
-+        use salvo_core::catcher::Catcher;
-+
-+        #[handler]
-+        async fn panicking_login(res: &mut Response) {
-+            res.add_header("x-trace-id", "keep-me", true).unwrap();
-+            res.add_header("set-cookie", "raw=uncommitted", false)
-+                .unwrap();
-+            res.add_header("location", "/dashboard", true).unwrap();
-+            panic!("aborted after staging session cookie");
-+        }
-+
-+        let service = Service::new(Router::new().hoop(CatchPanic::new()).get(panicking_login));
-+        let response = service
-+            .handle(TestClient::get("http://localhost/").build())
-+            .await
-+            .into_hyper();
-+        assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
-+        assert_eq!(response.headers()["x-trace-id"], "keep-me");
-+        assert!(response.headers().get("set-cookie").is_none());
-+        assert!(response.headers().get("location").is_none());
-+
-+        let trailing = Arc::new(AtomicUsize::new(0));
-+        struct TrailingCatcher(Arc<AtomicUsize>);
-+        #[async_trait]
-+        impl Handler for TrailingCatcher {
-+            async fn handle(
-+                &self,
-+                _req: &mut Request,
-+                _depot: &mut Depot,
-+                _res: &mut Response,
-+                _ctrl: &mut FlowCtrl,
-+            ) {
-+                self.0.fetch_add(1, Ordering::SeqCst);
+-    /// Triggers an HTTP Request to get a fresh `JwkSet`
+-    async fn get_jwks(&self) -> Result<JwkSetFetch, JwtAuthError> {
+-        let uri = self.jwks_uri().await?.parse::<Uri>()?;
+-        // Get the jwks endpoint
++    async fn resolve_jwks_uri(&self) -> Result<(Uri, bool), JwtAuthError> {
++        {
++            let cached = self.jwks_uri.read().await;
++            if let Some((uri, fetched_at)) = cached.as_ref()
++                && fetched_at.elapsed() < OIDC_DISCOVERY_MAX_AGE
++            {
++                return Ok((uri.clone(), true));
 +            }
 +        }
-+        #[handler]
-+        async fn panic_in_catcher() {
-+            panic!("catcher panic");
-+        }
-+
-+        let service = Service::new(Router::new()).catcher(
-+            Catcher::default()
-+                .hoop(CatchPanic::new())
-+                .hoop(panic_in_catcher)
-+                .hoop(TrailingCatcher(trailing.clone())),
-+        );
-+        let mut res = TestClient::get("http://localhost/missing")
-+            .add_header("accept", "text/plain", true)
-+            .send(&service)
-+            .await;
-+        assert_eq!(res.status_code, Some(StatusCode::INTERNAL_SERVER_ERROR));
-+        assert!(res.headers().get("content-type").is_some());
-+        let body = res.take_string().await.unwrap();
-+        assert!(body.contains("500"));
-+        assert!(body.contains("panic occurred on server"));
-+        assert_eq!(trailing.load(Ordering::SeqCst), 0);
-+
-+        let hyper_res = service
-+            .handle(
-+                TestClient::get("http://localhost/missing")
-+                    .add_header("accept", "text/plain", true)
-+                    .build(),
-+            )
-+            .await
-+            .into_hyper();
-+        assert_eq!(hyper_res.status(), StatusCode::INTERNAL_SERVER_ERROR);
-+        let wire_bytes = http_body_util::BodyExt::collect(hyper_res.into_body())
-+            .await
-+            .unwrap()
-+            .to_bytes();
-+        let wire_text = std::str::from_utf8(&wire_bytes).unwrap();
-+        assert!(wire_text.contains("panic occurred on server"));
-+        assert_eq!(trailing.load(Ordering::SeqCst), 0);
++        Ok((self.discover_jwks_uri().await?, false))
 +    }
 +
-     #[tokio::test]
-     #[traced_test]
-     async fn test_catch_panic() {
-```
-
-**File**: `crates/extra/src/timeout.rs` (modified, +47/-2)
-```diff
-@@ -70,8 +70,9 @@
- use std::fmt::{self, Debug, Formatter};
- use std::time::Duration;
- 
-+use salvo_core::http::header::{LOCATION, SET_COOKIE};
- use salvo_core::http::headers::{Connection, HeaderMapExt};
--use salvo_core::http::{Request, Response, StatusError};
-+use salvo_core::http::{Request, Response, StatusError, Version};
- use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
- 
- /// Deadline for downstream handler processing, ending before response-body transmission.
-@@ -131,7 +132,18 @@ impl Handler for Timeout {
-         tokio::select! {
-             _ = ctrl.call_next(req, depot, res) => {},
-             _ = tokio::time::sleep(self.value) => {
--                res.headers_mut().typed_insert(Connection::close());
-+                let version = res.version();
-+                let mut headers = std::mem::take(res.headers_mut());
-+                headers.remove(SET_COOKIE);
-+                headers.remove(LOCATION);
-+                let extensions = std::mem::take(&mut res.extensions);
-+                *res = Response::new();
-+                *res.version_mut() = version;
-+                res.set_headers(headers);
-+                res.extensions = extensions;
-+                if req.version() <= Version::HTTP_11 {
-+                    res.headers_mut().typed_insert(Connection::close());
-+                }
-                 res.render((self.error)());
-                 ctrl.skip_rest();
-             }
-@@ -166,9 +178,42 @@ mod tests {
-         assert!(response.headers().get("content-encoding").is_none());
-         assert!(response.headers().get("content-length").is_none());
-         assert!(response.headers().get("etag").is_none());
-+        assert_eq!(response.headers().get("connection").unwrap(), "close");
-         assert!(response.take_string().await.unwrap().contains("timed out"));
-     }
- 
-+    #[tokio::test]
-+    async fn timeout_omits_connection_header_on_h2_and_h3_and_discards_partial_cookies() {
-+        #[handler]
-+        async fn slow_mutating(res: &mut Response) {
-+            res.add_header("x-request-id", "preserved", true).unwrap();
-+            res.add_header("set-cookie", "raw=partial", false).unwrap();
-+            res.add_header("location", "/partial-redirect", true)
-+                .unwrap();
-+            std::future::pending::<()>().await;
-+        }
-+
-+        let service = Service::new(
-+            Router::new()
-+                .hoop(Timeout::new(Duration::from_millis(10)))
-+                .get(slow_mutating),
-+        );
-+
-+        for version in [Version::HTTP_2, Version::HTTP_3] {
-+            let mut req = TestClient::get("https://localhost/").build();
-+            *req.version_mut() = version;
-+            let response = service.handle(req).await.into_hyper();
-+            assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
-+            assert!(
-+                response.headers().get("connection").is_none(),
-+                "{version:?} must not carry a connection-specific header"
-+            );
-+            assert_eq!(response.headers()["x-request-id"], "preserved");
-+            assert!(response.headers().get("set-cookie").is_none());
-+            assert!(response.headers().get("location").is_none());
-+        }
-+    }
-+
-     #[tokio::test]
-     async fn test_timeout_handler() {
-         #[handler]
-```
-
----
-
-### Incident Patch 3: `89a3068a` (2026-12-05)
-**Commit Message**: fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (#2043)
-
-**File**: `crates/acme/src/listener.rs` (modified, +99/-9)
-```diff
-@@ -101,11 +101,19 @@ impl ResolvesServerCert for ManagedResolver {
- }
- 
- impl AcmeMaintenance {
--    fn start(&self, before_expired: Duration, check_duration: Duration) {
-+    fn start(
++    async fn fetch_jwks_response(
 +        &self,
-+        domains: Vec<String>,
-+        has_missing_initial: bool,
-+        before_expired: Duration,
-+        check_duration: Duration,
-+    ) {
-         let mut tasks = self.tasks.lock().unwrap_or_else(|e| e.into_inner());
-         tasks.push(certon::start_maintenance(&self.manager));
-         tasks.push(tokio::spawn(maintain_absolute_window(
-             Arc::downgrade(&self.manager),
-+            domains,
-+            has_missing_initial,
-             before_expired,
-             check_duration,
-         )));
-@@ -126,6 +134,8 @@ fn within_renewal_window(cert: &certon::Certificate, before_expired: Duration) -
- 
- async fn maintain_absolute_window(
-     manager: Weak<certon::CertManager>,
-+    domains: Vec<String>,
-+    mut retry_missing_soon: bool,
-     before_expired: Duration,
-     check_duration: Duration,
- ) {
-@@ -138,13 +148,55 @@ async fn maintain_absolute_window(
-     } else {
-         check_duration
-     };
--    let mut interval = tokio::time::interval(check_duration);
--    interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-+    let mut missing_backoff = Duration::from_secs(5).min(check_duration);
-     loop {
--        interval.tick().await;
-+        let sleep_for = if retry_missing_soon {
-+            missing_backoff
-+        } else {
-+            check_duration
-+        };
-+        tokio::time::sleep(sleep_for).await;
-         let Some(manager) = manager.upgrade() else {
-             return;
-         };
++        uri: Uri,
++    ) -> Result<(salvo_core::hyper::Response<salvo_core::hyper::body::Incoming>, Instant), JwtAuthError>
++    {
+         tracing::debug!("Requesting JWKS From Uri: {uri}");
+         let request_started = Instant::now();
+         let mut request = HyperRequest::new(Full::new(Bytes::new()));
+@@ -337,6 +355,13 @@ impl OidcDecoder {
+         let res = timeout(OIDC_HTTP_TIMEOUT, self.http_client.request(request))
+             .await
+             .map_err(|_| JwtAuthError::OidcHttpTimeout)??;
++        Ok((res, request_started))
++    }
 +
-+        let managed = manager.cache.get_managed_certificates().await;
-+        let missing_domains: Vec<String> = domains
-+            .iter()
-+            .filter(|domain| {
-+                !managed.iter().any(|cert| {
-+                    cert.names
-+                        .iter()
-+                        .any(|name| name.eq_ignore_ascii_case(domain))
-+                })
-+            })
-+            .cloned()
-+            .collect();
-+        if !missing_domains.is_empty() {
-+            if let Err(error) = manager.manage(&missing_domains).await {
-+                tracing::warn!(
-+                    domains = ?missing_domains,
-+                    error = ?error,
-+                    "retrying initial ACME certificate issuance failed"
-+                );
-+            }
-+            let mut still_missing = false;
-+            for domain in &missing_domains {
-+                if let Err(error) = manager.cache_certificate(domain).await {
-+                    still_missing = true;
-+                    tracing::debug!(domain, error = ?error, "certificate still unavailable after retry");
-+                }
-+            }
-+            retry_missing_soon = still_missing;
-+            missing_backoff = if still_missing {
-+                missing_backoff.saturating_mul(2).min(check_duration)
-+            } else {
-+                Duration::from_secs(5).min(check_duration)
-+            };
-+        } else {
-+            retry_missing_soon = false;
-+        }
-+
-         // The absolute renewal window supplements upstream ARI and
-         // emergency/revocation maintenance without retaining this owner.
-         for cert in manager.cache.get_managed_certificates().await {
-@@ -174,11 +226,17 @@ async fn renew_in_absolute_window(
-         &format!("salvo_absolute_renewal:{domain}"),
-     )
-     .await?;
--    let cert = manager.cache_certificate(domain).await?;
--    if within_renewal_window(&cert, before_expired) {
--        manager.renew(domain, true).await?;
-+    let outcome: certon::Result<()> = async {
-+        let cert = manager.cache_certificate(domain).await?;
-+        if within_renewal_window(&cert, before_expired) {
-+            manager.renew(domain, true).await?;
-+        }
-+        Ok(())
++    /// Triggers an HTTP Request to get a fresh `JwkSet`
++    async fn get_jwks(&self) -> Result<JwkSetFetch, JwtAuthError> {
++        let (uri, from_cache) = self.resolve_jwks_uri().await?;
++        let (res, request_started) = self.fetch_jwks_request_with_fallback(uri, from_cache).await?;
+         if !res.status().is_success() {
+             return Err(JwtAuthError::OidcHttpStatus(res.status()));
+         }
+@@ -359,6 +384,22 @@ impl OidcDecoder {
+         })
      }
--    lock.release().await
-+    .await;
-+    let release_outcome = lock.release().await;
-+    outcome?;
-+    release_outcome
+ 
++    async fn fetch_jwks_request_with_fallback(
++        &self,
++        uri: Uri,
++        from_cache: bool,
++    ) -> Result<(salvo_core::hyper::Response<salvo_core::hyper::body::Incoming>, Instant), JwtAuthError>
++    {
++        let (res, started) = self.fetch_jwks_response(uri.clone()).await?;
++        if from_cache && matches!(res.status(), StatusCode::NOT_FOUND | StatusCode::GONE) {
++            let refreshed = self.discover_jwks_uri().await?;
++            if refreshed != uri {
++                return self.fetch_jwks_response(refreshed).await;
++            }
++        }
++        Ok((res, started))
++    }
++
+     /// Triggers an immediate update from the JWKS URL
+     /// Publishes response age, restrictions, and key material under one write lock.
+     async fn update_cache(&self) -> Result<UpdateAction, JwtAuthError> {
+@@ -417,43 +458,66 @@ impl OidcDecoder {
+             read.restrictions.revalidate || read.restrictions.no_store
+         };
+         if requires_validation {
+-            return self.revalidate_for_use(kid).await;
++            return self.revalidate_for_use(kid, false).await;
+         }
+-        // Check to see if we have the kid
+-        if let Ok(Some(key)) = self.get_kid(kid).await {
+-            // if we have it, then return it
+-            Ok(key)
+-        } else {
+-            // The initiating lookup owns
+```
+
+**File**: `crates/jwt-auth/src/oidc/cache.rs` (modified, +25/-0)
+```diff
+@@ -210,6 +210,7 @@ pub struct CacheState {
+     is_revalidating: AtomicBool,
+     is_error: AtomicBool,
+     last_revalidation: Mutex<Option<Instant>>,
++    last_miss_revalidation: Mutex<Option<Instant>>,
  }
  
- /// Returns the [`CryptoProvider`] used to build the ACME `ServerConfig`.
-@@ -697,13 +755,20 @@ where
+ impl CacheState {
+@@ -225,6 +226,7 @@ impl CacheState {
+             is_revalidating: AtomicBool::new(false),
+             is_error: AtomicBool::new(false),
+             last_revalidation: Mutex::new(None),
++            last_miss_revalidation: Mutex::new(None),
          }
-         // Certon's obtain path persists new certificates, but unlike its load
-         // path does not put them in the resolver's cache.
-+        let mut has_missing_initial = false;
-         for domain in &acme_config.domains {
-             if let Err(error) = certon_manager.cache_certificate(domain).await {
-+                has_missing_initial = true;
-                 tracing::warn!(domain, error = ?error, "certificate unavailable after initial management");
-             }
+     }
+     /// Check is the cache is error
+@@ -290,6 +292,18 @@ impl CacheState {
+         true
+     }
+ 
++    pub(super) fn begin_miss_revalidation_after(&self, interval: Duration) -> bool {
++        let mut last = self
++            .last_miss_revalidation
++            .lock()
++            .unwrap_or_else(|poisoned| poisoned.into_inner());
++        if last.is_some_and(|last| last.elapsed() < interval) || !self.begin_revalidation() {
++            return false;
++        }
++        *last = Some(Instant::now());
++        true
++    }
++
+     /// Mark the cache as no longer revalidating.
+     pub fn finish_revalidation(&self) {
+         let mut last = self
+@@ -303,6 +317,17 @@ impl CacheState {
          }
+         self.is_revalidating.store(false, Ordering::Release);
+     }
++
++    pub(super) fn finish_miss_revalidation(&self) {
++        let mut last = self
++            .last_miss_revalidation
++            .lock()
++            .unwrap_or_else(|poisoned| poisoned.into_inner());
++        if last.is_some() {
++            *last = Some(Instant::now());
++        }
++        self.is_revalidating.store(false, Ordering::Release);
++    }
+ }
  
--        maintenance.start(acme_config.before_expired, check_duration);
-+        maintenance.start(
-+            acme_config.domains.clone(),
-+            has_missing_initial,
-+            acme_config.before_expired,
-+            check_duration,
-+        );
- 
-         let acceptor = AcmeAcceptor::new(acme_config, server_config, inner, tls_acceptor);
-        
+ impl Default for CacheState {
 ```
 
-**File**: `crates/core/src/conn/native_tls/listener.rs` (modified, +9/-5)
+**File**: `crates/session/src/lib.rs` (modified, +462/-8)
 ```diff
-@@ -155,16 +155,20 @@ where
-             .holdings()
-             .iter()
-             .map(|h| {
-+                // `native-tls` 0.2 does not expose server-side ALPN configuration on
-+                // `TlsAcceptorBuilder`, so `NativeTlsAcceptor` cannot negotiate `h2`
-+                // and only serves HTTP/1.1.
-                 #[allow(unused_mut)]
--                let mut versions = h.http_versions.clone();
-+                let mut versions = h
-+                    .http_versions
-+                    .iter()
-+                    .copied()
-+                    .filter(|v| *v != crate::http::Version::HTTP_2)
-+                    .collect::<Vec<_>>();
-                 #[cfg(feature = "http1")]
-                 if !versions.contains(&crate::http::Version::HTTP_11) {
-                     versions.push(crate::http::Version::HTTP_11);
-                 }
--                #[cfg(feature = "http2")]
--                if !versions.contains(&crate::http::Version::HTTP_2) {
--                    versions.push(crate::http::Version::HTTP_2);
--                }
-                 Holding {
-                     local_addr: h.local_addr.clone(),
-                     http_versions: versions,
-```
-
-**File**: `crates/core/src/conn/rustls/config.rs` (modified, +41/-12)
-```diff
-@@ -8,10 +8,7 @@ use std::sync::Arc;
+@@ -82,7 +82,10 @@ pub use saysion::{CookieStore, MemoryStore, Session, SessionStore};
  
- use futures_util::stream::{Once, Stream, once};
- use tokio_rustls::rustls::SupportedProtocolVersion;
--#[cfg(any(feature = "aws-lc-rs", not(feature = "ring")))]
--use tokio_rustls::rustls::crypto::aws_lc_rs::sign::any_supported_type;
--#[cfg(all(not(feature = "aws-lc-rs"), feature = "ring"))]
--use tokio_rustls::rustls::crypto::ring::sign::any_supported_type;
-+use tokio_rustls::rustls::crypto::CryptoProvider;
- use tokio_rustls::rustls::pki_types::pem::PemObject;
- use tokio_rustls::rustls::pki_types::{CertificateDer, PrivateKeyDer};
- use tokio_rustls::rustls::server::{ClientHello, ResolvesServerCert, WebPkiClientVerifier};
-@@ -56,7 +53,9 @@ impl Keycert {
+ /// Key for store data in depot.
+ pub const SESSION_KEY: &str = "::salvo::session";
++const REPLACED_SESSIONS_KEY: &str = "::salvo::session::replaced";
+ const BASE64_DIGEST_LEN: usize = 44;
++const MAX_SIGNATURE_CHECKS: usize = 32;
++const MAX_STORE_LOADS: usize = 4;
+ 
+ /// Trait for `Depot` to get and set session.
+ pub trait SessionDepotExt {
+@@ -99,6 +102,16 @@ pub trait SessionDepotExt {
+ impl SessionDepotExt for Depot {
      #[inline]
-     pub fn key_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
-         let mut file = File::open(path.as_ref())?;
--        file.read_to_end(&mut self.key)?;
-+        let mut key = Vec::new();
-+        file.read_to_end(&mut key)?;
-+        self.key = key;
-         Ok(self)
-     }
- 
-@@ -72,7 +71,9 @@ impl Keycert {
-     #[inline]
-     pub fn cert_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
-         let mut file = File::open(path)?;
--        file.read_to_end(&mut self.cert)?;
-+        let mut cert = Vec::new();
-+        file.read_to_end(&mut cert)?;
-+        self.cert = cert;
-         Ok(self)
-     }
- 
-@@ -91,7 +92,7 @@ impl Keycert {
-         &self.ocsp_resp
-     }
- 
--    fn build_certified_key(&self) -> IoResult<CertifiedKey> {
-+    fn build_certified_key(&self, provider: &CryptoProvider) -> IoResult<CertifiedKey> {
-         let cert = CertificateDer::pem_slice_iter(&self.cert)
-             .collect::<Result<Vec<_>, _>>()
-             .map_err(|e| IoError::other(format!("failed to parse certificate pem: {e}")))?;
-@@ -103,7 +104,10 @@ impl Keycert {
-         let key = PrivateKeyDer::from_pem_slice(&self.key)
-             .map_err(|e| IoError::other(format!("failed to parse private key pem: {e}")))?;
- 
--        let key = any_supported_type(&key).map_err(|_| IoError::other("invalid private key"))?;
-+        let key = provider
-+            .key_provider
-+            .load_private_key(key)
-+            .map_err(|e| IoError::other(format!("invalid private key: {e}")))?;
- 
-         Ok(CertifiedKey {
-             cert,
-@@ -267,29 +271,30 @@ impl RustlsConfig {
- 
-     /// ServerConfig
-     pub(crate) fn build_server_config(mut self) -> IoResult<ServerConfig> {
-+        let provider = default_crypto_provider();
-         let fallback = self
-             .fallback
-             .as_mut()
--            .map(|fallback| fallback.build_certified_key())
-+            .map(|fallback| fallback.build_certified_key(&provider))
-             .transpose()?
-             .map(Arc::new);
-         let mut literal_certified_keys = HashMap::new();
-         let mut wildcard_certified_keys = HashMap::new();
-         for (name, keycert) in &mut self.keycerts {
--            let certified_key = Arc::new(keycert.build_certified_key()?);
-+            let certified_key = Arc::new(keycert.build_certified_key(&provider)?);
-             for domain in name {
-                 if domain.starts_with("*.") {
-                     wildcard_certified_keys.insert(
-                         domain.trim_start_matches("*.").to_ascii_lowercase(),
-                         certified_key.clone(),
-                     );
-                 } else {
--                    literal_certified_keys.insert(domain.to_ascii_lowercase(), certified_key.clone());
-+                    literal_certified_keys
-+                        .insert(domain.to_ascii_lowercase(), certified_key.clone());
-                 }
-             }
-         }
- 
--        let provider = default_crypto_provider();
-         let client_auth = match &self.client_auth {
-             TlsClientAuth::Off => WebPkiClientVerifier::no_client_auth(),
-             TlsClientAuth::Optional(trust_anchor) => {
-@@ -401,3 +406,27 @@ where
+     fn set_session(&mut self, session: Session) -> &mut Self {
++        if let Some(previous) = self.take_session()
++            && previous.id() != session.id()
++        {
++            match self.get_mut::<Vec<Session>>(REPLACED_SESSIONS_KEY) {
++                Ok(replaced) => replaced.push(previous),
++                Err(_) => {
++                    self.insert(REPLACED_SESSIONS_KEY, vec![previous]);
++                }
++            }
++        }
+         self.insert(SESSION_KEY, session);
          self
      }
+@@ -420,10 +433,8 @@ where
+         res: &mut Response,
+         ctrl: &mut FlowCtrl,
+     ) {
+-        let cookie = req.cookies().get(&self.cookie_name);
+-        let cookie_value = cookie.and_then(|cookie| self.verify_signature(cookie.value()).ok());
+-
+-        let loaded = match self.load(cookie_value).await {
++        depot.remove(REPLACED_SESSIONS_KEY);
++        let loaded = match self.load_from_request(req).await {
+             Ok(session) => session,
+             Err(error) => {
+                 tracing::error!(error = ?error, "load session error");
+@@ -434,6 +445,7 @@ where
+                 None
+             }
+         };
++        let loaded_id = loaded.as_ref().map(|session| session.id().to_owned());
+         let is_new = loaded.is_none();
+         let mut session = loaded.unwrap_or_default();
+         if let Some(ttl) = self.session_ttl {
+@@ -445,28 +457,64 @@ where
+             }
+         }
+ 
+-        depot.set_session(session);
++        depot.insert(SESSION_KEY, session);
+ 
+         ctrl.call_next(req, depot, res).await;
+         if ctrl.is_ceased() {
+             return;
+         }
+ 
+-        let session = depot.take_session().expect("session should exist in depot");
++        let replaced_sessions = depot
++            .remove(REPLACED_SESSIONS_KEY)
++            .and_then(|v| v.downcast::<Vec<Session>>().ok())
++            .map(|v| *v)
++            .unwrap_or_default();
++        let Some(session) = depot.take_session() else {
++            let _ = self
++                .destroy_replaced_loaded(replaced_sessions, loaded_id.as_deref(), None, res, ctrl)
++                .await;
++            return;
++        };
+         if session.is_destroyed() {
++            let destroyed_id = session.id().to_owned();
+             if let Err(e) = self.store.destroy_session(session).await {
+                 tracing::error!(error = ?e, "unable to destroy session");
+                 if self.store_error_policy == StoreErrorPolicy::FailClosed {
+                     Self::store_unavailable(res, ctrl);
+                     return;
+                 }
+             }
++            if !self
++                .destroy_replaced_loaded(
++                    replaced_sessions,
++                    loaded_id.as_deref(),
++                    Some(destroyed_id.as_str()),
++                    res,
++                    ctrl,
++                )
++                .await
++            {
++                return;
++            }
+             let secure_cookie =
+                 self.same_site_policy == SameSite::None || self.secure_cookie_policy.is_secure(req);
+             res.remove_cookie_with(self.build_removal_cookie(secure_cookie));
+         } else if self.save_unchanged || session.data_changed() {
++            let active_id = session.id().to_owned();
+             match self.store.store_session(session).await {
+                 Ok(cookie_value) => {
++                    if !self
++                        .destroy_replaced_loaded(
++                            replaced_sessions,
++                            loaded_id.as_deref(),
++                            Some(active_id.as_str()),
++                            res,
++                            ctrl,
++                        )
++                        .await
++                    {
++                        return;
++                    }
+                     if let Some(cookie_value) = cookie_value {
+                         let secure_cookie = self.same_site_policy == SameSite::None
+                             || self.secure_cookie_policy.is_secure(req);
+@@ -481,6 +529,16 @@ where
+                     }
+                 }
+             }
++        } else {
++            let _ = self
++                .destroy_replaced_loaded(
++                    replaced_sessions,
++                    loaded_id.as_deref(),
++                    Some(session.id()),
++                    res,
++                    ctrl,
++                )
++                .await;
+         }
+     }
  }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn key_and_cert_from_path_replace_previous_bytes() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let key_path = dir.path().join("key.pem");
-+        let cert_path = dir.path().join("cert.pem");
-+        std::fs::write(&key_path, b"new-key").unwrap();
-+        std::fs::write(&cert_path, b"new-cert").unwrap();
-+
-+        let kc = Keycert::new()
-+            .key(b"stale-key".to_vec())
-+            .cert(b"stale-cert".to_vec())
-+            .key_from_path(&key_path)
-+            .unwrap()
-+            .cert_from_path(&cert_path)
-+            .unwrap();
-+        assert_eq!(kc.key, b"new-key");
-+        assert_eq!(kc.cert, b"new-cert");
+@@ -5
+```
+
+---
+
+### Incident Patch 2: `7d919d69` (2026-12-05)
+**Commit Message**: fix(websocket,proxy): comply with RFC 6455 version/upgrade negotiation and fix proxy URL/status handling (#2046)
+
+* fix(websocket,proxy): comply with RFC 6455 version/upgrade negotiation and fix proxy URL/status handling
+
+* fix(proxy,core): expose Error::source so wrapped client timeouts map to 504
+
+**File**: `crates/core/src/error.rs` (modified, +23/-1)
+```diff
+@@ -198,7 +198,29 @@ impl Display for Error {
+     }
+ }
+ 
+-impl StdError for Error {}
++impl StdError for Error {
++    fn source(&self) -> Option<&(dyn StdError + 'static)> {
++        match self {
++            Self::Hyper(e) => Some(e),
++            Self::HttpParse(e) => Some(e),
++            Self::HttpStatus(e) => Some(e),
++            Self::Io(e) => Some(e),
++            Self::SerdeJson(e) => Some(e),
++            Self::InvalidUri(e) => Some(e),
++            #[cfg(feature = "quinn")]
++            Self::H3Connection(e) => Some(e),
++            #[cfg(feature = "quinn")]
++            Self::H3Stream(e) => Some(e),
++            #[cfg(feature = "quinn")]
++            Self::H3SendDatagram(e) => Some(e),
++            #[cfg(feature = "anyhow")]
++            Self::Anyhow(e) => Some(e.as_ref()),
++            #[cfg(feature = "eyre")]
++            Self::Eyre(e) => Some(e.as_ref()),
++            Self::Other(e) => Some(e.as_ref()),
++        }
 +    }
 +}
+ 
+ impl From<Infallible> for Error {
+     #[inline]
+```
+
+**File**: `crates/extra/src/websocket.rs` (modified, +60/-13)
+```diff
+@@ -398,26 +398,38 @@ impl WebSocketUpgrade {
+             tracing::debug!("missing connection upgrade");
+             return Err(StatusError::bad_request().brief("missing connection upgrade"));
+         }
+-        // Per RFC 7230 §6.7 the Upgrade token is case-insensitive. Use the byte-level
+-        // ASCII compare so we don't allocate a fresh `String` on every request.
++        // Per RFC 9110 §7.8, `Upgrade` is a comma-separated list of case-insensitive
++        // protocol tokens that may span one or more header fields.
+         let matched = req_headers
+-            .get(UPGRADE)
+-            .and_then(|v| v.to_str().ok())
+-            .is_some_and(|v| v.eq_ignore_ascii_case("websocket"));
++            .get_all(UPGRADE)
++            .iter()
++            .filter_map(|v| v.to_str().ok())
++            .flat_map(|v| v.split(','))
++            .any(|token| token.trim().eq_ignore_ascii_case("websocket"));
+         if !matched {
+             tracing::debug!("missing upgrade header or it is not websocket");
+             return Err(StatusError::bad_request()
+                 .brief("missing upgrade header or it is not websocket"));
+         }
+-        let matched = req_headers.get_all(SEC_WEBSOCKET_VERSION).iter().count() != 1 || !req_headers
+-            .get(SEC_WEBSOCKET_VERSION)
+-            .and_then(|v| v.to_str().ok())
+-            .map(|v| v == "13")
+-            .unwrap_or(false);
+-        if matched {
++        let mut versions = req_headers.get_all(SEC_WEBSOCKET_VERSION).iter();
++        let Some(version_header) = versions.next() else {
++            tracing::debug!("missing sec-websocket-version header");
++            return Err(StatusError::bad_request().brief("missing sec-websocket-version header"));
++        };
++        if versions.next().is_some() {
++            tracing::debug!("multiple sec-websocket-version headers");
++            return Err(StatusError::bad_request().brief("multiple sec-websocket-version headers"));
++        }
++        if version_header
++            .to_str()
++            .ok()
++            .map(str::trim)
++            .is_none_or(|v| v != "13")
++        {
+             tracing::debug!("websocket version is not 13");
+-            res.add_header(SEC_WEBSOCKET_VERSION, "13", true).expect("static version is valid");
+-            return Err(StatusError::bad_request().brief("websocket version is not 13"));
++            res.add_header(SEC_WEBSOCKET_VERSION, "13", true)
++                .expect("static version is valid");
++            return Err(StatusError::upgrade_required().brief("websocket version is not 13"));
+         }
+         use base64::Engine as _;
+         let mut keys = req_headers.get_all(SEC_WEBSOCKET_KEY).iter();
+@@ -1244,4 +1256,39 @@ mod tests {
+             Some(&HeaderValue::from_static("chat.v1")),
+         );
+     }
++
++    #[tokio::test]
++    async fn test_websocket_multi_token_upgrade_and_version_negotiation_426() {
++        let service = Service::new(Router::new().goal(connect));
++
++        // Unsupported version returns 426 Upgrade Required + Sec-WebSocket-Version: 13 (RFC 6455 §4.4).
++        let res = TestClient::get("http://127.0.0.1:5801")
++            .add_header(CONNECTION, "keep-alive, Upgrade", true)
++            .add_header(UPGRADE, "h2c, WebSocket", true)
++            .add_header(SEC_WEBSOCKET_KEY, "6D69KGBOr4Re+Nj6zx9aQA==", true)
++            .add_header(SEC_WEBSOCKET_VERSION, "8", true)
++            .send(&service)
++            .await;
++        assert_eq!(res.status_code, Some(StatusCode::UPGRADE_REQUIRED));
++        assert_eq!(
++            res.headers().get(SEC_WEBSOCKET_VERSION),
++            Some(&HeaderValue::from_static("13"))
++        );
++
++        // Multi-token Upgrade header passes Upgrade validation (reaching OnUpgrade check in TestClient).
++        let mut res = TestClient::get("http://127.0.0.1:5801")
++            .add_header(CONNECTION, "keep-alive, Upgrade", true)
++            .add_header(UPGRADE, "h2c, WebSocket", true)
++            .add_header(SEC_WEBSOCKET_KEY, "6D69KGBOr4Re+Nj6zx9aQA==", true)
++            .add_header(SEC_WEBSOCKET_VERSION, "13", true)
++            .send(&service)
++            .await;
++        assert_eq!(res.status_code, Some(StatusCode::BAD_REQUEST));
++        assert!(
++            res.take_string()
++                .await
++                .unwrap()
++                .contains("websocket upgrade state is missing")
++        );
++    }
+ }
+```
+
+**File**: `crates/proxy/src/lib.rs` (modified, +143/-3)
+```diff
+@@ -343,7 +343,8 @@ pub fn standard_host_header_getter(
+ 
+         if let Some(scheme) = forward_uri.scheme_str()
+             && let Some(port) = forward_uri.port_u16()
+-            && (scheme == "http" && port != 80 || scheme == "https" && port != 443)
++            && ((matches!(scheme, "http" | "ws") && port != 80)
++                || (matches!(scheme, "https" | "wss") && port != 443))
+         {
+             parts.push(port.to_string());
+         }
+@@ -635,6 +636,15 @@ where
+             format!("{upstream}{path_and_query}")
+         } else if path_and_query.is_empty() {
+             upstream.to_owned()
++        } else if path_and_query.starts_with('?') {
++            if upstream
++                .split_once("://")
++                .is_some_and(|(_, rest)| rest.contains('/'))
++            {
++                format!("{upstream}{path_and_query}")
++            } else {
++                format!("{upstream}/{path_and_query}")
++            }
+         } else {
+             format!("{upstream}/{path_and_query}")
+         };
+@@ -754,7 +764,7 @@ where
+                             error_type = std::any::type_name_of_val(&e),
+                             "upstream request failed"
+                         );
+-                        res.status_code(StatusCode::INTERNAL_SERVER_ERROR);
++                        res.status_code(upstream_error_status(&e));
+                     }
+                 }
+             }
+@@ -771,6 +781,33 @@ where
+     }
+ }
+ 
++fn upstream_error_status(err: &(dyn StdError + 'static)) -> StatusCode {
++    let mut current: Option<&(dyn StdError + 'static)> = Some(err);
++    while let Some(cause) = current {
++        if cause
++            .downcast_ref::<std::io::Error>()
++            .is_some_and(|io_err| io_err.kind() == std::io::ErrorKind::TimedOut)
++            || cause
++                .downcast_ref::<tokio::time::error::Elapsed>()
++                .is_some()
++            || cause
++                .downcast_ref::<hyper::Error>()
++                .is_some_and(hyper::Error::is_timeout)
++        {
++            return StatusCode::GATEWAY_TIMEOUT;
++        }
++        #[cfg(feature = "reqwest-client")]
++        if cause
++            .downcast_ref::<reqwest::Error>()
++            .is_some_and(reqwest::Error::is_timeout)
++        {
++            return StatusCode::GATEWAY_TIMEOUT;
++        }
++        current = cause.source();
++    }
++    StatusCode::BAD_GATEWAY
++}
++
+ #[cfg(any(
+     feature = "hyper-client",
+     feature = "reqwest-client",
+@@ -966,7 +1003,7 @@ mod tests {
+                 &mut FlowCtrl::new(vec![]),
+             )
+             .await;
+-        assert_eq!(res.status_code, Some(StatusCode::INTERNAL_SERVER_ERROR));
++        assert_eq!(res.status_code, Some(StatusCode::BAD_GATEWAY));
+         assert!(!logs_contain("proxy-secret-marker"));
+         assert!(logs_contain("upstream request failed"));
+         assert!(logs_contain("/download"));
+@@ -1905,4 +1942,107 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
+             Some(&HeaderValue::from_static("ok"))
+         );
+     }
++
++    #[tokio::test]
++    async fn test_proxy_query_only_path_ws_port_and_timeout_status() {
++        let mut req =
++            salvo_core::test::TestClient::get("http://local.example/items?x=1&y=2").build();
++        let depot = Depot::new();
++        let proxy = Proxy::new("http://backend.example/api", HyperClient::default());
++        let proxied = proxy.build_proxied_request(&mut req, &depot).await.unwrap();
++        assert_eq!(
++            proxied.uri().to_string(),
++            "http://backend.example/api?x=1&y=2"
++        );
++
++        let bare_proxy = Proxy::new("http://backend.example", HyperClient::default());
++        let bare_proxied = bare_proxy
++            .build_proxied_request(&mut req, &depot)
++            .await
++            .unwrap();
++        assert_eq!(
++            bare_proxied.uri().to_string(),
++            "http://backend.example/?x=1&y=2"
++        );
++
++        let ws_uri: Uri = "ws://backend.example:9001/socket".parse().unwrap();
++        assert_eq!(
++            standard_host_header_getter(&ws_uri, &req, &depot).as_deref(),
++            Some("backend.example:9001")
++        );
++        let wss_default: Uri = "wss://backend.example:443/socket".parse().unwrap();
++        assert_eq!(
++            standard_host_header_getter(&wss_default, &req, &depot).as_deref(),
++            Some("backend.example")
++        );
++
++        struct TimeoutClient;
++        impl Client for TimeoutClient {
++            type Error = std::io::Error;
++            async fn execute(
++                &self,
++                _req: HyperRequest,
++                _upgraded: Option<OnUpgrade>,
++            ) -> Result<HyperResponse, Self::Error> {
++                Err(std::io::Error::new(
++                    std::io::ErrorKind::TimedOut,
++                    "upstream timed out",
++                ))
++            }
++        }
++
++        let mut timeout_res = Response::new();
++        Proxy::new("http://backend.example
+```
+
+**File**: `crates/proxy/tests/upgrade_selection.rs` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ async fn round_trip<C: Client>(client: C, offered: &[&str], selected: &[&str], a
+         stream.read_exact(&mut data).await.unwrap();
+         assert_eq!(&data, b"pong");
+     } else {
+-        assert!(head.starts_with("HTTP/1.1 500 "), "{head}");
++        assert!(head.starts_with("HTTP/1.1 502 "), "{head}");
+     }
+     drop(stream);
+     tokio::time::timeout(Duration::from_secs(5), &mut upstream.0)
+```
+
+---
+
+### Incident Patch 3: `f118677b` (2026-12-06)
+**Commit Message**: fix(session): use saysion 0.5 metadata-only renewal and structured errors (#2063)
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+ 
+ ## [Unreleased]
+ 
++### Changed
++
++- Upgrade session support to saysion 0.5. Custom session stores use native async
++  trait methods and structured `SessionError` values. Read-only session renewal
++  uses `touch_session` to preserve concurrent data writes; malformed tokens and
++  lifecycle conflicts use saysion's error predicates.
++
+ ## [1.2.2] - 2026-12-02
+ 
+ ### Fixed
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ ring = "0.17"
+ rust_decimal = "1"
+ rustls = { version = "0.23.46", default-features = false }
+ rust-embed = { version = ">= 6, <= 9" }
+-saysion = "0.4"
++saysion = "0.5"
+ serde = "1"
+ serde_json = "1"
+ serde-xml-rs = "0.8"
+```
+
+**File**: `crates/session/src/lib.rs` (modified, +18/-21)
+```diff
+@@ -557,7 +557,12 @@ where
+                 && !session.data_changed()
+                 && replaced_sessions.is_empty()
+                 && loaded_id.as_deref() == Some(active_id.as_str());
+-            match self.store.store_session(session).await {
++            let saved = if passive_renewal_only {
++                self.store.touch_session(session).await
++            } else {
++                self.store.store_session(session).await
++            };
++            match saved {
+                 Ok(cookie_value) => {
+                     if !self
+                         .destroy_replaced_loaded(
+@@ -578,7 +583,7 @@ where
+                         res.add_cookie(cookie);
+                     }
+                 }
+-                Err(e) if passive_renewal_only && e.downcast_ref::<SessionConflict>().is_some() => {
++                Err(e) if passive_renewal_only && e.is_conflict() => {
+                     tracing::debug!(
+                         error = ?e,
+                         "skipping passive renewal of concurrently removed or rotated session"
+@@ -627,12 +632,7 @@ where
+         let session = match cookie_value {
+             Some(cookie_value) => match self.store.load_session(cookie_value).await {
+                 Ok(session) => session,
+-                Err(error)
+-                    if error
+-                        .downcast_ref::<saysion::base64::DecodeError>()
+-                        .is_some()
+-                        || error.downcast_ref::<SessionConflict>().is_some() =>
+-                {
++                Err(error) if error.is_invalid_token() || error.is_conflict() => {
+                     tracing::debug!(
+                         error = ?error,
+                         "ignoring unrecognized or conflicted session cookie value"
+@@ -878,31 +878,28 @@ mod tests {
+         operation: &'static str,
+     }
+ 
+-    #[async_trait]
+     impl SessionStore for FailingStore {
+         async fn load_session(&self, value: String) -> saysion::Result<Option<Session>> {
+             if self.operation == "load" {
+-                return Err(saysion::Error::msg("injected load failure"));
+-            }
+-            // Model a remote backend's serialization boundary: MemoryStore clones
+-            // share interior state and would mutate before store_session is called.
+-            match self.inner.load_session(value).await? {
+-                Some(session) => {
+-                    let encoded = CookieStore.store_session(session).await?.unwrap();
+-                    CookieStore.load_session(encoded).await
+-                }
+-                None => Ok(None),
++                return Err(saysion::SessionError::backend(std::io::Error::other(
++                    "injected load failure",
++                )));
+             }
++            self.inner.load_session(value).await
+         }
+         async fn store_session(&self, session: Session) -> saysion::Result<Option<String>> {
+             if self.operation == "save" {
+-                return Err(saysion::Error::msg("injected save failure"));
++                return Err(saysion::SessionError::backend(std::io::Error::other(
++                    "injected save failure",
++                )));
+             }
+             self.inner.store_session(session).await
+         }
+         async fn destroy_session(&self, session: Session) -> saysion::Result {
+             if self.operation == "destroy" {
+-                return Err(saysion::Error::msg("injected destroy failure"));
++                return Err(saysion::SessionError::backend(std::io::Error::other(
++                    "injected destroy failure",
++                )));
+             }
+             self.inner.destroy_session(session).await
+         }
+```
+
+**File**: `crates/session/tests/passive_renewal.rs` (added, +202/-0)
+```diff
+@@ -0,0 +1,202 @@
++#![allow(clippy::unwrap_used)]
++//! Passive renewal must preserve data written by an independent request.
++
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::Duration;
++
++use salvo_core::http::header::{COOKIE, SET_COOKIE};
++use salvo_core::prelude::*;
++use salvo_core::test::{ResponseExt, TestClient};
++use salvo_session::{MemoryStore, Session, SessionDepotExt, SessionHandler, SessionStore};
++
++#[derive(Clone)]
++struct RenewalStore {
++    inner: MemoryStore,
++    cookie: String,
++    stores: Arc<AtomicUsize>,
++    touches: Arc<AtomicUsize>,
++}
++
++impl SessionStore for RenewalStore {
++    async fn load_session(&self, cookie: String) -> saysion::Result<Option<Session>> {
++        self.inner.load_session(cookie).await
++    }
++
++    async fn store_session(&self, session: Session) -> saysion::Result<Option<String>> {
++        self.stores.fetch_add(1, Ordering::SeqCst);
++        self.inner.store_session(session).await
++    }
++
++    async fn touch_session(&self, session: Session) -> saysion::Result<Option<String>> {
++        self.touches.fetch_add(1, Ordering::SeqCst);
++        // Model a database's metadata-only update: renew the latest stored
++        // record, rather than overwriting it with the request's stale data.
++        let mut current = self
++            .inner
++            .load_session(self.cookie.clone())
++            .await?
++            .ok_or(saysion::SessionConflict)?;
++        assert_eq!(session.id(), current.id());
++        current.set_expiry(*session.expiry().expect("middleware configured a TTL"));
++        self.inner.store_session(current).await
++    }
++
++    async fn destroy_session(&self, session: Session) -> saysion::Result {
++        self.inner.destroy_session(session).await
++    }
++
++    async fn clear_store(&self) -> saysion::Result {
++        self.inner.clear_store().await
++    }
++}
++
++async fn seeded_store() -> RenewalStore {
++    let inner = MemoryStore::new();
++    let mut session = Session::new();
++    session.insert("value", 1_u64).unwrap();
++    session.set_principal("alice");
++    session.expire_in(Duration::from_secs(60));
++    let cookie = inner.store_session(session).await.unwrap().unwrap();
++    RenewalStore {
++        inner,
++        cookie,
++        stores: Arc::default(),
++        touches: Arc::default(),
++    }
++}
++
++fn cookie_pair(response: &Response) -> &str {
++    response.headers()[SET_COOKIE]
++        .to_str()
++        .unwrap()
++        .split(';')
++        .next()
++        .unwrap()
++}
++
++#[tokio::test]
++async fn passive_renewal_preserves_concurrent_data_and_principal_changes() {
++    for save_unchanged in [true, false] {
++        let store = seeded_store().await;
++        let old_expiry = store
++            .load_session(store.cookie.clone())
++            .await
++            .unwrap()
++            .unwrap()
++            .expiry()
++            .copied();
++        let handler = SessionHandler::without_signing(store.clone())
++            .save_unchanged(save_unchanged)
++            .build()
++            .unwrap();
++        let service = Service::new(
++            Router::new()
++                .hoop(handler)
++                .get(ConcurrentWrite(store.clone())),
++        );
++        let mut response = TestClient::get("http://localhost/")
++            .add_header(COOKIE, format!("salvo.session.id={}", store.cookie), true)
++            .send(&service)
++            .await;
++        assert_eq!(response.status_code, Some(StatusCode::OK));
++        assert_eq!(response.take_string().await.unwrap(), "read:1");
++        assert!(!response.headers().contains_key(SET_COOKIE));
++        let saved = store
++            .load_session(store.cookie.clone())
++            .await
++            .unwrap()
++            .unwrap();
++        assert_eq!(saved.get::<u64>("value"), Some(2));
++        assert_eq!(saved.principal().as_deref(), Some("bob"));
++        assert!(saved.expiry().copied() > old_expiry);
++        assert_eq!(store.touches.load(Ordering::SeqCst), 1);
++        assert_eq!(store.stores.load(Ordering::SeqCst), 0);
++    }
++}
++
++struct ConcurrentWrite(RenewalStore);
++
++#[async_trait]
++impl Handler for ConcurrentWrite {
++    async fn handle(
++        &self,
++        _req: &mut Request,
++        depot: &mut Depot,
++        res: &mut Response,
++        _ctrl: &mut FlowCtrl,
++    ) {
++        let value = depot.session().unwrap().get::<u64>("value").unwrap();
++        // Another request commits after middleware has loaded its snapshot.
++        let mut concurrent = self
++            .0
++            .load_session(self.0.cookie.clone())
++            .await
++            .unwrap()
++            .unwrap();
++        concurrent.insert("value", 2_u64).unwrap();
++        concurrent.set_principal("bob");
++        self.0.inner.store_session(concurrent).await.unwrap();
++        res.render(format!("read:{value}"));
++    }
++}
++
++#[handler]
++async fn edit(req: &mut Request, depot: &mut Depot) -> &'static str {
++    let session = depot.session_mut().u
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2045** (2026-12-05): feat(core,ci): add Request::normalized_path, unblind path_filter fuzzing, and run format on PRs (@chrislearn)
-- **PR #2043** (2026-12-05): fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (@chrislearn)
-- **PR #2042** (2026-12-05): Harden embedded SVG disposition, bound MokaStore builder, and keep flash across 3xx (@chrislearn)
-- **PR #2041** (2026-12-05): Short-circuit CORS preflights, omit disallowed grants, and vary on PNA (@chrislearn)
-- **PR #2039** (2026-12-05): Bound blocking compression tasks, skip default SSE, and fix default levels (@chrislearn)
-- **PR #2037** (2026-12-05): Drop salvo_core from salvo-oapi-macros and remove unused Swagger UI bundles (@chrislearn)
+- **PR #2070** (2026-12-06): Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
+- **PR #2063** (2026-12-06): fix(session): use saysion 0.5 renewal and structured errors (@chrislearn)
+- **PR #2062** (2026-12-06): feat(core): publicly re-export HyperHandler for custom Coupler implementations (@chrislearn)
+- **PR #2061** (2026-12-06): fix(craft-macros): avoid requiring syn extra-traits Debug under -Z avoid-dev-deps (@chrislearn)
+- **PR #2060** (2026-12-06): Add sharded self-healing TowerLayerCompat and CSRF BREACH token masking (@chrislearn)
+- **PR #2059** (2026-12-06): Inline PathState segments with SmallVec and deduplicate static directory scans (@chrislearn)
 
 ---
 
@@ -2722,31 +2845,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bound blocking compression tasks, skip default SSE, and fix default levels
+## X. jwt-auth,session): harden OIDC refresh budgets and session cookie handling
 
 **RULE**:
-When implementing operations in `crates/compression/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jwt-auth/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `964dcb46`: Bound blocking compression tasks, skip default SSE, and fix default levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e77174ca`: jwt-auth,session): harden OIDC refresh budgets and session cookie handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/compression/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jwt-auth/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tokio = { workspace = true, features = ["sync"] }
+impl JwtAuthError {
+    /// Returns `true` when validation failed due to a transient OIDC discovery or JWKS
+    /// upstream transport/server failure rather than a malformed or rejected token.
+    ///
+    /// Applications using [`JwtAuth::force_passed`] can inspect this via
+    /// [`JwtAuthDepotExt::jwt_auth_error_typed`] to return `503 Service Unavailable`
+    /// instead of `401 Unauthorized` when desired.
+    #[cfg(feature = "oidc")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "oidc")))]
+    #[must_use]
+    pub fn is_transient_upstream_error(&self) -> bool {
+        match self {
+            Self::ClientError(_)
+            | Self::Hyper(_)
+            | Self::OidcHttpTimeout
+            | Self::OidcBodyRead(_) => true,
+            Self::OidcHttpStatus(status) => {
+                status.is_server_error() || *status == StatusCode::TOO_MANY_REQUESTS
+            }
+            _ => false,
+        }
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-tokio = { workspace = true }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `964dcb46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e77174ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

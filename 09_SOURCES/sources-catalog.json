@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "89a3068a",
+    "sourceVersion": "79f31fe0",
     "license": "Apache-2.0",
-    "contentHash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
-    "lastHarvestedAt": "2026-12-05T14:10:09.313Z",
+    "contentHash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
+    "lastHarvestedAt": "2026-12-06T22:56:40.957Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "9e7e7a5c",
+    "sourceVersion": "22ae30b4",
     "license": "Apache-2.0",
-    "contentHash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
-    "lastHarvestedAt": "2026-12-05T20:42:51.347Z",
+    "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
+    "lastHarvestedAt": "2026-12-06T22:56:53.554Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T22:46:47.063Z",
+  "last_updated": "2026-12-06T22:57:02.648Z",
   "total_records": 3542,
   "domains": {
     "A": {
@@ -10275,8 +10275,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8bf8cbe6b647cdf7e4004f014da6bf1610b490844d96113cae8d9c7db1d8f5da",
-      "created_at": "2026-12-06T22:46:47.063Z"
+      "content_hash": "b5c7a0d808ffd09fdb1e35673a7b785f53165c3ea959aa701d1d730e52c17977",
+      "created_at": "2026-12-06T22:57:02.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11835,8 +11835,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "70a1738800a4a849cd5ffcd2ba02bf833c7d1136aa9cd21411d1f9128b813570",
-      "created_at": "2026-12-05T14:10:10.113Z"
+      "content_hash": "8f5130161169cc93d8fee67987e874337601384b3442246dc0b492f2d36672ed",
+      "created_at": "2026-12-06T22:56:41.497Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -11862,8 +11862,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "d11860834f43a06a935fbe308f9558fc3fecfd99c71693b8b8f0151b4f73691b",
-      "created_at": "2026-12-05T14:11:57.382Z"
+      "content_hash": "eac71b17aae55ca35b4afbb8806c2540c65387e20db3706413f6f90d4f854f50",
+      "created_at": "2026-12-06T22:56:59.740Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -19228,8 +19228,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "4f87ec967fd90f909b4f3cf56c438988896ac70d8ac9ad0e72dcbe48800a6739",
-      "created_at": "2026-12-05T20:42:51.906Z"
+      "content_hash": "0d387badbb2835e42d0d1acc3df2da1d356a2d270078033c74b695c7bbdc6dfd",
+      "created_at": "2026-12-06T22:56:54.105Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -19298,8 +19298,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "a906c35d3c87fda0c570a4dca864c3d132c61386337c11f42b250cb5fe6bb1fe",
-      "created_at": "2026-12-05T20:43:29.396Z"
+      "content_hash": "fe4af7e30d3e79ff1334252bd185cd03139f54ff65c06cec1c8a90b001150e55",
+      "created_at": "2026-12-06T22:57:01.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",

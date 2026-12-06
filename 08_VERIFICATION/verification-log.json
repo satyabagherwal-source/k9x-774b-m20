@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-SADT",
-    "timestamp": "2026-12-04T23:44:54.161Z",
-    "repository": "EL4CTEO/fast-anything",
-    "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-SKBW",
-    "timestamp": "2026-12-04T23:45:07.052Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-53Y1",
     "timestamp": "2026-12-04T23:54:52.345Z",
     "repository": "llamaindex/OCRia-nano-1",
@@ -7490,6 +7460,36 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-XZAV",
+    "timestamp": "2026-12-06T22:56:40.951Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-Y90S",
+    "timestamp": "2026-12-06T22:56:53.548Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

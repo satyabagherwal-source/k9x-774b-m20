@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T22:07:26.314Z",
+    "lastChecked": "2026-12-06T22:56:49.760Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T22:07:26.314Z"
+    "lastVerified": "2026-12-06T22:56:49.760Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T22:46:41.207Z",
-    "lastVerified": "2026-12-06T22:46:41.207Z",
+    "lastChecked": "2026-12-06T22:56:57.312Z",
+    "lastVerified": "2026-12-06T22:56:57.312Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1079,9 +1079,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-06T16:39:46.605Z",
+    "lastChecked": "2026-12-06T22:56:44.832Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-06T16:39:46.605Z"
+    "lastVerified": "2026-12-06T22:56:44.832Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2726,9 +2726,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-05T22:22:07.258Z",
+    "lastChecked": "2026-12-06T22:56:42.676Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-05T22:22:07.258Z"
+    "lastVerified": "2026-12-06T22:56:42.676Z"
   },
   "ontos-ai-knowhere": {
     "name": "knowhere",
@@ -4365,9 +4365,9 @@
   "akveo-kittentricks": {
     "name": "kittenTricks",
     "officialUrl": "https://github.com/akveo/kittenTricks",
-    "lastChecked": "2026-12-04T03:23:23.756Z",
+    "lastChecked": "2026-12-06T22:56:39.743Z",
     "revisionIdentifier": "e9d81da3",
-    "lastVerified": "2026-12-04T03:23:23.756Z"
+    "lastVerified": "2026-12-06T22:56:39.743Z"
   },
   "kubeshop-botkube": {
     "name": "botkube",
@@ -5411,14 +5411,14 @@
     "officialUrl": "https://github.com/salvo-rs/salvo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T14:10:07.432Z",
-    "lastVerified": "2026-12-05T14:10:07.432Z",
+    "lastChecked": "2026-12-06T22:56:39.350Z",
+    "lastVerified": "2026-12-06T22:56:39.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+    "contentHash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 8,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6813,12 +6813,12 @@
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-05T20:42:50.338Z",
-    "lastVerified": "2026-12-05T20:42:50.338Z",
+    "lastChecked": "2026-12-06T22:56:52.509Z",
+    "lastVerified": "2026-12-06T22:56:52.509Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
+    "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -9996,9 +9996,9 @@
   "lifesciforge-seo-auditor": {
     "name": "seo-auditor",
     "officialUrl": "https://github.com/LifeSciForge/seo-auditor",
-    "lastChecked": "2026-12-02T19:13:27.721Z",
+    "lastChecked": "2026-12-06T22:56:37.275Z",
     "revisionIdentifier": "cb5dbfbf",
-    "lastVerified": "2026-12-02T19:13:27.721Z"
+    "lastVerified": "2026-12-06T22:56:37.275Z"
   },
   "oliviertassinari-react-swipeable-views": {
     "name": "react-swipeable-views",

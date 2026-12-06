@@ -16796,3 +16796,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-6926910d` | `project://nativewind-nativewind` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md` | 2026-12-06T22:36:18.528Z |
 | `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `023c8fa8` | Multi-dimensional audit evidence | 2026-12-06T22:46:33.050Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `713a71d3` | Multi-dimensional audit evidence | 2026-12-06T22:46:37.688Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `79f31fe0` | Multi-dimensional audit evidence | 2026-12-06T22:56:40.957Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `22ae30b4` | Multi-dimensional audit evidence | 2026-12-06T22:56:53.554Z |

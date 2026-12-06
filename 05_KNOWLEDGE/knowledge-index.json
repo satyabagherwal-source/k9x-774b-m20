@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T22:46:47.290Z",
+  "last_updated": "2026-12-06T22:57:02.892Z",
   "total_verified_learnings": 9241,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31659,
+  "total_items": 31661,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bf8cbe6b647cdf7e4004f014da6bf1610b490844d96113cae8d9c7db1d8f5da",
+      "content_hash": "b5c7a0d808ffd09fdb1e35673a7b785f53165c3ea959aa701d1d730e52c17977",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:47.063Z"
+      "persisted_at": "2026-12-06T22:57:02.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "732ec6dfcda8bc5aa59b568e2d05d8a4a700aa87677cafadeea87a6d802dedcf",
+      "content_hash": "901df9643fbb97d9efcb4e7b2681df4f46c31d9b5b701b7aef90e92d4be06da3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:46:47.290Z"
+      "persisted_at": "2026-12-06T22:57:02.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -215948,8 +215948,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "89a3068a",
-      "content_hash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+      "source_version": "79f31fe0",
+      "content_hash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -215967,6 +215967,11 @@
           "number": 12444,
           "title": "Bound blocking compression tasks, skip default SSE, and fix default levels",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12669,
+          "title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215974,7 +215979,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T14:10:08.928Z",
+      "verified_at": "2026-12-06T22:56:40.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216002,10 +216007,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "89a3068a",
-      "content_hash": "70a1738800a4a849cd5ffcd2ba02bf833c7d1136aa9cd21411d1f9128b813570",
+      "source_version": "79f31fe0",
+      "content_hash": "8f5130161169cc93d8fee67987e874337601384b3442246dc0b492f2d36672ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:10:10.113Z"
+      "persisted_at": "2026-12-06T22:56:41.497Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -216014,10 +216019,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "89a3068a",
-      "content_hash": "9cad51bdc674ac276993c4f51d4ea455b4720595793619633742b21fa717c0d1",
+      "source_version": "79f31fe0",
+      "content_hash": "f39140e48bb7c1fba7e9334292c57737588dde8fc27c8500ef5138725eef4c37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:10:10.439Z"
+      "persisted_at": "2026-12-06T22:56:41.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216026,10 +216031,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "89a3068a",
-      "content_hash": "6feebdc492de829ba8d59d836b55525ab7607a99856ccb15b9b255fa12b541dc",
+      "source_version": "79f31fe0",
+      "content_hash": "c78ca8294efb5f3b88445e63554c7a7147dcd6078f04eea8eda66b11e9477799",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:10:10.726Z"
+      "persisted_at": "2026-12-06T22:56:41.945Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -216305,9 +216310,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d11860834f43a06a935fbe308f9558fc3fecfd99c71693b8b8f0151b4f73691b",
+      "content_hash": "eac71b17aae55ca35b4afbb8806c2540c65387e20db3706413f6f90d4f854f50",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:11:57.382Z"
+      "persisted_at": "2026-12-06T22:56:59.740Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -216317,9 +216322,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "c227e6f014a7c53b3703fb73c55bbc59b28fc8801c55de190d9bd071cf40d604",
+      "content_hash": "c3fe554803ae19d91a44ec0d2fccc3634e37c49267e21a0ba8db8836cfb2c27c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:11:57.711Z"
+      "persisted_at": "2026-12-06T22:56:59.987Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -216329,9 +216334,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "deda4961f14f99c2dd4e908fa62a32aeac6fa0765148d34754d719f7a2cef568",
+      "content_hash": "d5e07c3289029fed3961056c0050ec55b8465adf14091cde43b2ca2d73053503",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:11:57.986Z"
+      "persisted_at": "2026-12-06T22:57:00.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -244345,8 +244350,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "9e7e7a5c",
-      "content_hash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
+      "source_version": "22ae30b4",
+      "content_hash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -244436,7 +244441,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:42:51.037Z",
+      "verified_at": "2026-12-06T22:56:53.240Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244478,10 +244483,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "9e7e7a5c",
-      "content_hash": "4f87ec967fd90f909b4f3cf56c438988896ac70d8ac9ad0e72dcbe48800a6739",
+      "source_version": "22ae30b4",
+      "content_hash": "0d387badbb2835e42d0d1acc3df2da1d356a2d270078033c74b695c7bbdc6dfd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:42:51.906Z"
+      "persisted_at": "2026-12-06T22:56:54.105Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -244490,10 +244495,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "9e7e7a5c",
-      "content_hash": "b710f873710cdc8f814cbc779807094423154f2c9f37d47b6d337342cd8c0e10",
+      "source_version": "22ae30b4",
+      "content_hash": "b24dc1519ab06e11c3032b739448969b0e61b21ab421225a11e4e23483134b70",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:42:52.147Z"
+      "persisted_at": "2026-12-06T22:56:54.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -244502,10 +244507,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "9e7e7a5c",
-      "content_hash": "09e914160d947fd3d15dc14f127a84e40b39a6515e5a83e9f4e429c0ff987331",
+      "source_version": "22ae30b4",
+      "content_hash": "7bd6be3a30518a5960578b635a66c885ae62fb8d496236d03118cb5266ac376f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:42:52.365Z"
+      "persisted_at": "2026-12-06T22:56:54.565Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -244728,9 +244733,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "a906c35d3c87fda0c570a4dca864c3d132c61386337c11f42b250cb5fe6bb1fe",
+      "content_hash": "fe4af7e30d3e79ff1334252bd185cd03139f54ff65c06cec1c8a90b001150e55",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:43:29.396Z"
+      "persisted_at": "2026-12-06T22:57:01.218Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -244740,9 +244745,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a1e8508406132d70d211b0274c7b562d6aa876e47cd28f274c2bf5dfd06ee7b",
+      "content_hash": "7b4773c8a037174f9359fd0a7cb6a0f11024c2d5a534388f1157eb443e66ea20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T20:43:29.662Z"
+      "persisted_at": "2026-12-06T22:57:01.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -244752,9 +244757,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "d39316b10bf1f1a8b697667f80ec56c8783071d10e4f8e9da64d85a36b81f1e4",
+      "content_hash": "56bf6118e163b4d197c2634ea1e51527f697265b905c0f084158648ccac999ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:43:29.901Z"
+      "persisted_at": "2026-12-06T22:57:01.687Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -369692,13 +369697,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L8V0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFTM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b25e93a291521ce30523b3d2b781466abd9ff7ee332356a743583e24f150ea4",
+      "content_hash": "4b9cb25e3c4d70b19c24de8e359c7d6fec09a1fa36d50ed4ecbd08bf46d94e17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:46.815Z"
+      "persisted_at": "2026-12-06T22:57:02.366Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -417820,25 +417825,25 @@
       "rule_number": 12101,
       "title": "Empirical Invariant Guard in abi-spec.json",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "9e7e7a5c",
+      "source_version": "22ae30b4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T20:42:51.037Z"
+      "verified_at": "2026-12-06T22:56:53.240Z"
     },
     "candidate_directive-empirical-invariant-guard-in-abi-spec-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-abi-spec-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QU3J-empirical-invariant-guard-in-abi-spec-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YEQO-empirical-invariant-guard-in-abi-spec-json.md",
       "title": "Empirical Invariant Guard in abi-spec.json",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f1df76706991d69c4fb871604fa49572126f82cf00be0c256ab677f6ec10fbe",
+      "content_hash": "ab239233432b59cabc723abd93814828a0ca80d8b4a8ec71b4782463a1ef4fdb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T20:43:29.120Z"
+      "persisted_at": "2026-12-06T22:57:00.961Z"
     },
     "candidate_directive-socketio-align-context-dispatch-with-rest-handler": {
       "item_id": "candidate_directive-socketio-align-context-dispatch-with-rest-handler",
@@ -439765,6 +439770,32 @@
       "content_hash": "5fae03a726bbbfc42975c9d8070c80150df7f9d727faeb59f923f5ade8edb09f",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T22:46:42.740Z"
+    },
+    "rule-12669": {
+      "learning_id": "rule-12669",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12669,
+      "title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "79f31fe0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T22:56:40.651Z"
+    },
+    "candidate_directive-jwt-auth-session-harden-oidc-refresh-budgets-and-session-cookie-handling": {
+      "item_id": "candidate_directive-jwt-auth-session-harden-oidc-refresh-budgets-and-session-cookie-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YDL6-jwt-auth-session-harden-oidc-refresh-budgets-and-session-cookie-handling.md",
+      "title": "jwt-auth,session): harden OIDC refresh budgets and session cookie handling",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03fae306e5df4e3f0249cb00f8094bf8c3d528e55442afef36e2c09b026dec5f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:56:59.470Z"
     }
   },
   "ai-builder-brain": {
