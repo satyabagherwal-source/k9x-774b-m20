@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T06:42:54.173Z",
+    "lastChecked": "2026-12-06T07:28:33.271Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T06:42:54.173Z"
+    "lastVerified": "2026-12-06T07:28:33.271Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T07:17:37.140Z",
-    "lastVerified": "2026-12-06T07:17:37.140Z",
+    "lastChecked": "2026-12-06T07:28:35.456Z",
+    "lastVerified": "2026-12-06T07:28:35.456Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "justjavac-free-programming-books-zh_cn": {
     "name": "free-programming-books-zh_CN",
     "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
-    "lastChecked": "2026-12-03T17:24:01.814Z",
+    "lastChecked": "2026-12-06T07:28:23.073Z",
     "revisionIdentifier": "cc1108ac",
-    "lastVerified": "2026-12-03T17:24:01.814Z"
+    "lastVerified": "2026-12-06T07:28:23.073Z"
   },
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
@@ -1077,9 +1077,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-06T02:22:34.340Z",
+    "lastChecked": "2026-12-06T07:28:28.137Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-06T02:22:34.340Z"
+    "lastVerified": "2026-12-06T07:28:28.137Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1783,8 +1783,8 @@
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T03:15:03.257Z",
-    "lastVerified": "2026-12-05T03:15:03.257Z",
+    "lastChecked": "2026-12-06T07:28:17.946Z",
+    "lastVerified": "2026-12-06T07:28:17.946Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
@@ -3229,12 +3229,12 @@
     "lastVerified": "2026-12-05T23:49:18.146Z"
   },
   "lioensky-vcptoolbox": {
-    "name": "lioensky/VCPToolBox",
+    "name": "VCPToolBox",
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-05T08:58:30.724Z",
-    "lastVerified": "2026-12-05T08:58:30.724Z",
+    "lastChecked": "2026-12-06T07:28:30.460Z",
+    "lastVerified": "2026-12-06T07:28:30.460Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
@@ -3243,7 +3243,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0a7c3cb2"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -5839,22 +5840,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "dnscontrol",
+    "name": "DNSControl/dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T11:00:41.862Z",
-    "lastVerified": "2026-12-05T11:00:41.862Z",
+    "lastChecked": "2026-12-06T07:28:30.344Z",
+    "lastVerified": "2026-12-06T07:28:30.344Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
+    "contentHash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cef607e1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "citusdata-citus": {
     "name": "citus",
@@ -8482,12 +8482,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T09:16:21.836Z",
-    "lastVerified": "2026-12-02T09:16:21.836Z",
+    "lastChecked": "2026-12-06T07:28:20.924Z",
+    "lastVerified": "2026-12-06T07:28:20.924Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-    "contentHash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
+    "contentHash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

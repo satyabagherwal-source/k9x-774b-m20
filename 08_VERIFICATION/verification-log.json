@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-6WV0",
-    "timestamp": "2026-12-04T17:52:21.468Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "f163dcbcc4be28d64e2b6e12a63f64eaa1fcae786e8bade8a65f42847fb12f0e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-70IE",
-    "timestamp": "2026-12-04T17:52:26.198Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-V5L5",
     "timestamp": "2026-12-04T18:11:12.521Z",
     "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -7490,6 +7460,36 @@
     "repository": "react/react-native",
     "learningId": "learn-github-react-react-native",
     "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-S5JF",
+    "timestamp": "2026-12-06T07:28:21.771Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-SDAU",
+    "timestamp": "2026-12-06T07:28:31.830Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

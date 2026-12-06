@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T07:18:19.565Z",
+  "last_updated": "2026-12-06T07:28:39.557Z",
   "total_records": 3466,
   "domains": {
     "A": {
@@ -10199,8 +10199,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "98094b788b59aeb3613b954574f8af39d330b2153e0a5a685b8f77ed6ade1a88",
-      "created_at": "2026-12-06T07:18:19.565Z"
+      "content_hash": "bab82ee99ba2990ac44f968eceac73e18bd123b4b53840f31bbcc24ead2d4721",
+      "created_at": "2026-12-06T07:28:39.557Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20281,8 +20281,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-research-knowledge-intelligence-liquidai-lfm2-5-24b-a.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "content_hash": "cc653f0bec1b75c168c39dd466d7ce78fb4ea4c206188619c9ec43ed4ddabbd9",
-      "created_at": "2026-12-02T09:16:22.874Z"
+      "content_hash": "52b9d2e7cf1970876f16dbfa9a1d5503e6604a2aef590251a65feaa444c6f4c0",
+      "created_at": "2026-12-06T07:28:22.063Z"
     },
     "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants",
@@ -20359,8 +20359,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
-      "content_hash": "6b027abb70358702ce165362fef55c4921a5394acbd618280ecb1cce6fbc3589",
-      "created_at": "2026-12-02T09:16:41.695Z"
+      "content_hash": "b3013db6d6c47fa52e5b8759f0cc5ad5a35ec891524c2ded369c134ad15480e7",
+      "created_at": "2026-12-06T07:28:35.946Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -32131,8 +32131,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "05262a47ddc46c80c93c062192b8efeb2077c060f2fd109c26f825cdb6e673a5",
-      "created_at": "2026-12-02T19:56:57.404Z"
+      "content_hash": "4ad5eb2f779a26c5b4e7e9237b4ea86eb36f9770de94ec98f7e5bd17ea166d36",
+      "created_at": "2026-12-06T07:28:32.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -32140,8 +32140,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "cb58ae04272085b5c1de853ffbd4d1fe53681aa238600244287fa69ad66a73c6",
-      "created_at": "2026-12-02T19:57:44.466Z"
+      "content_hash": "9ef2091283198391ec4796979987d26ba2ebf7766faa35b13ab930522e13b5d4",
+      "created_at": "2026-12-06T07:28:38.343Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",

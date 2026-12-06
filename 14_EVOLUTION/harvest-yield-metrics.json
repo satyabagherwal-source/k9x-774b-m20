@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T07:17:32.940Z",
-  "total_cycles_completed": 15747,
-  "total_learnings_persisted": 15747,
-  "total_rules_promoted": 13603,
+  "last_updated": "2026-12-06T07:28:31.842Z",
+  "total_cycles_completed": 15749,
+  "total_learnings_persisted": 15749,
+  "total_rules_promoted": 13604,
   "history": [
-    {
-      "timestamp": "2026-12-05T16:04:16.324Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T16:24:53.795Z",
-      "repository": "Qwen/Qwen3-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T16:25:02.835Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T07:17:32.940Z",
       "repository": "react/react-native",
       "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:28:21.783Z",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:28:31.842Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

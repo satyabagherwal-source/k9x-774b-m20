@@ -16671,3 +16671,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T07:17:25.769Z |
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `40cead47` | Multi-dimensional audit evidence | 2026-12-06T07:17:32.932Z |
 | `learn-dom-h-8fc914ee` | `project://react-react-native` | `40cead47` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-06T07:18:16.187Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-06T07:28:21.777Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `dea0de78` | Multi-dimensional audit evidence | 2026-12-06T07:28:31.836Z |

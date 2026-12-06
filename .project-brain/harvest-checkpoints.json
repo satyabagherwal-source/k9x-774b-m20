@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:17:32.944Z",
+  "last_updated": "2026-12-06T07:28:31.845Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
-      "verified_at": "2026-12-02T09:16:22.615Z",
+      "content_hash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
+      "verified_at": "2026-12-06T07:28:21.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:16:22.615Z"
+      "last_updated": "2026-12-06T07:28:21.786Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
-      "verified_at": "2026-12-02T19:56:56.741Z",
+      "content_hash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
+      "verified_at": "2026-12-06T07:28:31.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:56:56.741Z"
+      "last_updated": "2026-12-06T07:28:31.845Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
