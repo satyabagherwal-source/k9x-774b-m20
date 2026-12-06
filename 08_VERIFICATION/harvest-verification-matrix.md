@@ -16684,3 +16684,5 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:27:51.936Z` | `hf-nvidia-qwen3.8-flash-next-fp4-local` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-99C35B7C` [Domain H] | Yes (`eef1ae6a...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:28:33.639Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-72C72D78` [Domain H] | Yes (`24b01c86...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:29:24.200Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3A08EEDB` [Domain F] | Yes (`3a20b70e...`) |
+| `CYCLE-20261206-P2RR` | `2026-12-06T10:41:55.527Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`c71afaa9...`) |
+| `CYCLE-20261206-P6SX` | `2026-12-06T10:42:00.753Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`fc9c89ff...`) |

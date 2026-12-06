@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T10:27:14.289Z",
+  "last_updated": "2026-12-06T10:42:00.768Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2646,14 +2646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
-      "content_hash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
-      "verified_at": "2026-12-02T11:34:28.632Z",
+      "content_hash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
+      "verified_at": "2026-12-06T10:41:55.541Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:34:28.632Z"
+      "last_updated": "2026-12-06T10:41:55.541Z"
     },
     "OpenMOSS-Team/MOSS-Image-SFT": {
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
-      "verified_at": "2026-12-06T04:17:37.526Z",
+      "content_hash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
+      "verified_at": "2026-12-06T10:42:00.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:17:37.526Z"
+      "last_updated": "2026-12-06T10:42:00.767Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

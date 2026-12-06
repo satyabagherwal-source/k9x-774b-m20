@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T10:27:18.366Z",
-    "lastVerified": "2026-12-06T10:27:18.367Z",
+    "lastChecked": "2026-12-06T10:42:04.241Z",
+    "lastVerified": "2026-12-06T10:42:04.241Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T09:02:26.062Z",
-    "lastVerified": "2026-12-06T09:02:26.062Z",
+    "lastChecked": "2026-12-06T10:41:58.945Z",
+    "lastVerified": "2026-12-06T10:41:58.945Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1126,9 +1126,9 @@
   "jaredpalmer-formik": {
     "name": "formik",
     "officialUrl": "https://github.com/jaredpalmer/formik",
-    "lastChecked": "2026-12-03T19:16:41.665Z",
+    "lastChecked": "2026-12-06T10:41:48.958Z",
     "revisionIdentifier": "91475adb",
-    "lastVerified": "2026-12-03T19:16:41.665Z"
+    "lastVerified": "2026-12-06T10:41:48.958Z"
   },
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
@@ -1948,14 +1948,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T04:17:36.386Z",
-    "lastVerified": "2026-12-06T04:17:36.386Z",
+    "lastChecked": "2026-12-06T10:41:59.828Z",
+    "lastVerified": "2026-12-06T10:41:59.828Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
+    "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2740,9 +2740,9 @@
   "ratatui-ratatui": {
     "name": "ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
-    "lastChecked": "2026-12-05T05:14:47.442Z",
+    "lastChecked": "2026-12-06T10:41:43.991Z",
     "revisionIdentifier": "9ecdde77",
-    "lastVerified": "2026-12-05T05:14:47.442Z"
+    "lastVerified": "2026-12-06T10:41:43.991Z"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -3934,9 +3934,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-05T11:33:54.918Z",
+    "lastChecked": "2026-12-06T10:41:56.772Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-05T11:33:54.918Z"
+    "lastVerified": "2026-12-06T10:41:56.772Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -6546,8 +6546,8 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T13:15:08.312Z",
-    "lastVerified": "2026-12-05T13:15:08.312Z",
+    "lastChecked": "2026-12-06T10:41:51.503Z",
+    "lastVerified": "2026-12-06T10:41:51.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
@@ -8937,12 +8937,12 @@
     "officialUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T11:34:27.646Z",
-    "lastVerified": "2026-12-02T11:34:27.646Z",
+    "lastChecked": "2026-12-06T10:41:46.771Z",
+    "lastVerified": "2026-12-06T10:41:46.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
+    "contentHash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

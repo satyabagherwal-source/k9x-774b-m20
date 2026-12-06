@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
-    "lastHarvestedAt": "2026-12-02T11:34:28.622Z",
+    "contentHash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
+    "lastHarvestedAt": "2026-12-06T10:41:55.533Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "0726cd67",
+    "sourceVersion": "acff191e",
     "license": "Apache-2.0",
-    "contentHash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
-    "lastHarvestedAt": "2026-12-06T04:17:37.517Z",
+    "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
+    "lastHarvestedAt": "2026-12-06T10:42:00.759Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T10:29:27.112Z",
+  "last_updated": "2026-12-06T10:42:07.985Z",
   "directives": [
     {
       "id": "CD-001",
@@ -14610,14 +14610,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-NDMI",
+      "id": "CD-P714",
       "directive_title": "update all go dependencies main",
       "source_repo": "cilium/cilium",
-      "source_commit": "8cce3eb1",
-      "staged_file": "11_INBOX/candidate-directives/CD-NDMI-update-all-go-dependencies-main.md",
+      "source_commit": "acff191e",
+      "staged_file": "11_INBOX/candidate-directives/CD-P714-update-all-go-dependencies-main.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-29",
+      "date_staged": "2026-12-06",
       "domain_letter": "B"
     },
     {
@@ -14632,14 +14632,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-NH3D",
+      "id": "CD-PBIP",
       "directive_title": "deps): update all go dependencies main",
       "source_repo": "cilium-cilium-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NH3D-deps-update-all-go-dependencies-main.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PBIP-deps-update-all-go-dependencies-main.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-29",
+      "date_staged": "2026-12-06",
       "domain_letter": "B"
     },
     {
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-919T",
+      "id": "CD-PCDS",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-919T-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PCDS-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -113969,6 +113969,24 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0E28AC-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-99689E",
+      "directive_title": "deps): update all go dependencies main",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cilium-cilium",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-99689E-deps-update-all-go-dependencies-main.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-FF7D59",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FF7D59-bump-version-number.md",
       "staged_date": "2026-12-06"
     }
   ]

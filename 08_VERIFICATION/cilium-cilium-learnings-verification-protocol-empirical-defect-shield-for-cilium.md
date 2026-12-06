@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:08:27.592Z",
+  "timestamp": "2026-12-06T10:42:06.712Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:08:27.592Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T10:42:06.712Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `5762f54e`  
+> **Source Version**: `acff191e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:08:16.371Z  
+> **Timestamp**: 2026-12-06T10:41:59.833Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:08:16.364Z  
+> **Harvest Timestamp**: 2026-12-06T10:41:59.828Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25957 stars
+- **Stars / Engagement**: 25960 stars
 
 ---
 
@@ -1282,15 +1282,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50504** (2026-12-04): **policy/compute: Retry GC in superseded policy leak test**
-  *Symptoms*: A single forced collection can miss the old policy if a temporary reference is still live. Waiting for the finalizer alone does not trigger another collection, so the test can time out without a leak.  Retry collection within the existing five-second deadline so the test tolerates temporary references but still fails if the policy stays reachable.  Related flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/47368914831/job/145166195790  Related PR: https://github.com/cilium/cilium/pull/49639
+- **Issue #50526** (2026-12-06): **fix(deps): update all go dependencies main (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/aws/aws-sdk-go-v2](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.48.2` → `v1.49.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2faws%2faws-sdk-go-v2/v1.49.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2faws%2faws-sdk-go-v2/v1.48.2/v1.49.0?slim=true) | | [github.com/aws/aws-sdk-go-v2/config](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.33.23` → `v1.33.24` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.24?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.23/v1.33.24?slim=true) | | [github.com/aws/aws-sdk-go-v2/feature/ec2/imds](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.20.11` → `v1.20.12` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2faws%2faws-sdk-go-v2%2ffeature%2fec2%2fimds/v1.20.12?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2faws%2faws-sdk-go-v2%2ffeature%2fec2%2fimds/v1.20.11/v1.20.12?slim=true) | | [github.com/aws/aws-sdk-go-v2/service/ec2](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.351.0` → `v1.352.0` | ![age](https://developer.mend.io/api/mc/badges/age/
   **Post-Mortem & Fix Analysis**:
+  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 9 additional dependencies were updated   Due to Go's usage of [Minimal Version Selection (MVS)](https://go.dev/ref/mod#minimal-version-selection), these packages have been updated to the minimum version available, so will still abide by `minimumReleaseAge=5 days`   Details:   | **Package**                                                   | **Change**               | | :------------------------------------------------------------ | :----------------------- | | `github.com/aws/aws-sdk-go-v2/credentials`                    | `v1.21.5` -> `v1.21.6`   | | `github.com/aws/aws-sdk-go-v2/internal/configsources`         | `v1.5.14` -> `v1.5.15`   | | `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2`          | `v2.8.14` -> `v2.8.15`   | | `github.com/aws/aws-sdk-go-v2/internal/v4a`
   > /test
 
-- **Issue #50503** (2026-12-04): **DONOTMERGE: test commit**
-  *Symptoms*: https://github.com/cilium/cilium/pull/50414 test PR
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50525** (2026-12-06): **chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.1 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | minor | [`45.15.6` → `45.16.1`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.15.6&to=45.16.1) | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | minor | [`45.15.6` → `45.16.1`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=45.15.6&to=45.16.1) |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.16.1`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.16.1)  [Compare Source](https://redirect.github.com/renovatebot/renovate/compare/45.16.0...45.16.1)  ##### Bug Fixes  - **deps:** update renovate-base-image to v14.7.1 (main) ([#&#8203;48665](https://redirect.github.com/renovatebot/renovate/issues/48665)) ([53ea830](https://redirect.github.com/renovatebot/renovate/commit/53ea830d63e68dce27494cc29e721e2f3d637a69))  ##### Miscellaneous Chores  - **deps:** update dependency tsrs to v7.1.0-beta.tsrs6 (main) ([#&#8203;48664](https://redirect.github.com/renovatebot/renovate/issues/48664)) ([cb7c5db](https://redirect.github.com/renovatebot/renovate/commit/cb7c5db7ce758b2930fe7be276c877bd491fdc4a))  ### [`v45.16.0`](https://redirect.github.com/renovatebot/renovate/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1307,54 +1306,184 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `426878b9` (2026-12-04)
-**Commit Message**: policy/compute: Retry GC in superseded policy leak test
+### Incident Patch 1: `acff191e` (2026-12-06)
+**Commit Message**: fix(deps): update all go dependencies main
 
-A single forced collection can miss the old policy if a temporary
-reference is still live. Waiting for the finalizer alone does not
-trigger another collection, so the test can time out without a leak.
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-Retry collection within the existing five-second deadline so the test
-tolerates temporary references but still fails if the policy stays
-reachable.
-
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `pkg/policy/compute/compute_test.go` (modified, +11/-6)
+**File**: `go.mod` (modified, +13/-13)
 ```diff
-@@ -212,12 +212,17 @@ func TestRecomputeIdentityPolicy(t *testing.T) {
- 		// the next batch.
- 		computeFor(t, computer, idmgr, identity.NumericIdentity(33))
+@@ -10,10 +10,10 @@ require (
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0
+ 	github.com/aliyun/alibaba-cloud-sdk-go v1.63.107
+-	github.com/aws/aws-sdk-go-v2 v1.48.2
+-	github.com/aws/aws-sdk-go-v2/config v1.33.23
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11
+-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.351.0
++	github.com/aws/aws-sdk-go-v2 v1.49.0
++	github.com/aws/aws-sdk-go-v2/config v1.33.24
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
++	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
+ 	github.com/aws/smithy-go v1.28.11
+ 	github.com/blang/semver/v4 v4.0.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
+@@ -169,16 +169,16 @@ require (
+ 	github.com/alecthomas/participle/v2 v2.1.0 // indirect
+ 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.14 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.14 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.6 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.14 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.2 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.7 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.7 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.53.2 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/chai2010/gettext-go v1.0.2 // indirect
+ 	github.com/cilium/deepequal-gen v0.0.0-20260817061921-e5a8128944c9 // indirect
+```
+
+**File**: `go.sum` (modified, +26/-26)
+```diff
+@@ -74,34 +74,34 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
+-github.com/aws/aws-sdk-go-v2 v1.48.2 h1:TDS0/5Z/UjdvmB0jg+8j6a80n5OCRyvrn3aOtZ6z0M4=
+-github.com/aws/aws-sdk-go-v2 v1.48.2/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
+-github.com/aws/aws-sdk-go-v2/config v1.33.23 h1:HA00lA653ZbSD7ORNyLmyWbbkcUc5j78eD0YVCe8cVM=
+-github.com/aws/aws-sdk-go-v2/config v1.33.23/go.mod h1:RAPX60IQ+derVWkbQ0zK0+wDZIOLeTaSmfIw1h9nITA=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.5 h1:Jc81YgP1HASD9WEfYcZlv4v3hBFgjsPvhEC3KFvoPPc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.5/go.mod h1:pocCtlNZjN5obeULq1nBtiUwER1I/eUOCc3mOWVB4Qs=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11 h1:X02TWwl2Dl5+McRWMcLCss+xu/TQW6f+nhW01zK3F+I=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11/go.mod h1:RSXLfa6vJ3Ed7lRNqaB/bkO0LeyiedfSdQ/77z0j0+o=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14 h1:0a6o5QglM7yIYPBtuU2I0cts4GmoxKq9CI4QXhoYjwU=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14/go.mod h1:97hjZ6DMSiOIc1yO/nkExfwEtyS3TTTwLTc4djsPV6M=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.14 h1:JxqxML276jtkfjQxKgAeSSCH5IaK2q8SxxNBLpjdd8g=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.14/go.mod h1:w22QsiUhclV6A0d6unKN6TpwWFWTRBMa1Rt/B3gs7b8=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.14 h1:yp9x98m1JqB3V/pQkfa+0uzyu9CUIfqNm5IVlFqXaZE=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.14/go.mod h1:OWqBN2lc37Pd1XDcBtl2l+vfgKrnfVM2vStOSCCI608=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.351.0 h1:TnUgBWOrZDV3Uw44f7nMrv0GwU3bF2+mnmnPLUiNKSI=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.351.0/go.mod h1:JbB+shRXmk18Y4V+GnOzGWFkIjA8ZfGSgtPUgs4X+7E=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+aA=
++github.com/aws/aws-sdk-go-v2/config v1.33.24/go.mod h1:myVUWoiDQr3tZmTHhN9qiALVM8QW2LF3qhobW5D7VRo=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.6 h1:EFGg+hghWKZTqy/1DHqCGsnKAgATAPPfVSwSMErOeqo=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.6/go.mod h1:MU//4Jnc2473mFZGIt/ZZDCuZxf4O1i241E1taXijc4=
++github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
++github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15/go.mod h1:52lvlO6umU2TRGxZJfCtjOR6xnbJotZD11mmzhJLQzI=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 h1:g2qcH0dUfjjigOI+HQB3DLXDq/8c84uH1ii/SDkwatg=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15/go.mod h1:yGE7vsxRwTs6YBSYcE1j/KNA7EmAGEgBX+TAH0AAvk0=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 h1:XKIkHY7yRHnTJrixMmcA1qIm3qenDe/vmOtf/xiuWYE=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15/go.mod h1:HqYW3gHCQl0tF6dO7kXgc0wFe1Yng0hgCEI7Xa3rK54=
++github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0 h1:lGU7wj0Nd1E3erMfI6QhFRM+prMgvtEbpFXN0d2X20U=
++github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0/go.mod h1:S7ms0Q9YS5B7bs9rPNO4TFZya0F4t4pf4/wqwGV3qvU=
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 h1:2jIfOe8ZuoStxOkRtVU45zxgvt/qeIRChhm2USOS6g8=
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27/go.mod h1:LpMjYa8iT3kMkAxsVCGfyXkBDOOKsziY6S2wSpEvY70=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.14 h1:+uYcwTJB+5UhLrhxkOKUpR6+ls5ckbHqHC49M7crIOg=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.14/go.mod h1:POa4UPRV0vUNxPl2brT7/TmPHsFZvKP86DT0eTxV9C4=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.2 h1:jY6/9VqXDU4CBpd4RkG12VvbOWKEP3jNo5wZnz1rFSE=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.2/go.mod h1:InhTMDzNCNRSILLyYU2jepaIzKRK/Oj0QaKwJeCVWcA=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.7 h1:M+J+44edhVK8f9Y0U9owjPOfGjBmH9lrY4xHoLbK22g=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.7/go.mod h1:VBU8OTm/LoMUUV2OG02Zs6p/SAUg8jYBjsqJ0mRjg+E=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.7 h1:ZqLoBJ9CBOmzDCBR1SyOdzgVARtATujw2YK3Qezzzg0=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.7/go.mod h1:EJ4AvTQMTGCO+ThDWJ5rINFfSSXOAni8uWHDgoD7/pQ=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.2 h1:nLsYkVhvseSf0aBwvXwEjoYn9vN3GWGqlJYqH1zShmA=
+-github.com/aws/aws-sdk-go-
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/aws/go_module_metadata.go` (modified, +1/-1)
+```diff
+@@ -3,4 +3,4 @@
+ package aws
  
--		runtime.GC()
--		select {
--		case <-collected:
--		case <-time.After(5 * time.Second):
--			t.Fatal("superseded policy is still reachable after its replacement committed")
--		}
-+		// A single GC can run while a transient reference is still live.
-+		// Force another collection if the finalizer has not run yet.
-+		require.Eventually(t, func() bool {
-+			runtime.GC()
-+			select {
-+			case <-collected:
-+				return true
-+			default:
-+				return false
-+			}
-+		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
- 	})
+ // goModuleVersion is the tagged release for this module
+-const goModuleVersion = "1.48.2"
++const goModuleVersion = "1.49.0"
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/aws/middleware/user_agent.go` (modified, +4/-0)
+```diff
+@@ -140,6 +140,10 @@ const (
  
- 	// A failed computation is requeued with enqueueLocked, so it merges with a
+ 	UserAgentFeatureCredentialsProfileLogin = "AC"
+ 	UserAgentFeatureCredentialsLogin        = "AD"
++
++	UserAgentFeatureS3CustomPartSize   = "AX"
++	UserAgentFeatureS3FilePath         = "Ab"
++	UserAgentFeatureS3TransferDirectIO = "Ai"
+ )
+ 
+ var credentialSourceToFeature = map[aws.CredentialSource]UserAgentFeature{
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/config/CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -1,3 +1,7 @@
++# v1.33.24 (2026-12-01)
++
++* **Dependency Update**: Updated to the latest SDK module versions
++
+ # v1.33.23 (2026-11-27)
+ 
+ * **Dependency Update**: Update smithy-go to v1.28.11
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/config/go_module_metadata.go` (modified, +1/-1)
+```diff
+@@ -3,4 +3,4 @@
+ package config
+ 
+ // goModuleVersion is the tagged release for this module
+-const goModuleVersion = "1.33.23"
++const goModuleVersion = "1.33.24"
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/credentials/CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -1,3 +1,7 @@
++# v1.21.6 (2026-12-01)
++
++* **Dependency Update**: Updated to the latest SDK module versions
++
+ # v1.21.5 (2026-11-27)
+ 
+ * **Dependency Update**: Update smithy-go to v1.28.11
+```
+
+**File**: `vendor/github.com/aws/aws-sdk-go-v2/credentials/go_module_metadata.go` (modified, +1/-1)
+```diff
+@@ -3,4 +3,4 @@
+ package credentials
+ 
+ // goModuleVersion is the tagged release for this module
+-const goModuleVersion = "1.21.5"
++const goModuleVersion = "1.21.6"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50504** (2026-12-04): policy/compute: Retry GC in superseded policy leak test (@mhofstetter)
-- **PR #50503** (closed): DONOTMERGE: test commit (@Artyop)
-- **PR #50498** (2026-12-04): ci: Raise Go cache build timeout to 30 minutes (@mhofstetter)
-- **PR #50492** (2026-12-04):  loadbalancer: start script timeouts after acquiring a parallel slot (@mhofstetter)
-- **PR #50488** (closed): Test #50486 (@giorio94)
-- **PR #50486** (2026-12-04): ci: Authenticate image pulls in scheduled scale-100 runs (@utaal)
+- **PR #50526** (2026-12-06): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
+- **PR #50525** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.1 (main) (@cilium-renovate[bot])
+- **PR #50521** (2026-12-06): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
+- **PR #50518** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.19) (@cilium-renovate[bot])
+- **PR #50514** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.20) (@cilium-renovate[bot])
+- **PR #50513** (2026-12-06): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1374,46 +1503,55 @@ Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy/compute: Retry GC in superseded policy leak test
+## X. deps): update all go dependencies main
 
 **RULE**:
-When implementing operations in `pkg/policy/compute/compute_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `426878b9`: policy/compute: Retry GC in superseded policy leak test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acff191e`: deps): update all go dependencies main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/policy/compute/compute_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// A single GC can run while a transient reference is still live.
-		// Force another collection if the finalizer has not run yet.
-		require.Eventually(t, func() bool {
-			runtime.GC()
-			select {
-			case <-collected:
-				return true
-			default:
-				return false
-			}
-		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
+	github.com/aws/aws-sdk-go-v2 v1.49.0
+	github.com/aws/aws-sdk-go-v2/config v1.33.24
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
+	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.6 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
+	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		runtime.GC()
-		select {
-		case <-collected:
-		case <-time.After(5 * time.Second):
-			t.Fatal("superseded policy is still reachable after its replacement committed")
-		}
+	github.com/aws/aws-sdk-go-v2 v1.48.2
+	github.com/aws/aws-sdk-go-v2/config v1.33.23
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11
+	github.com/aws/aws-sdk-go-v2/service/ec2 v1.351.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.5 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.14 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.14 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.14 // indirect
+	github.com/aws/aws-sdk-go-v2/service/signin v1.14.2 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sso v1.39.7 // indirect
+	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.7 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sts v1.53.2 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `426878b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acff191e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

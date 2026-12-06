@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T10:27:14.286Z",
-  "total_cycles_completed": 15774,
-  "total_learnings_persisted": 15774,
-  "total_rules_promoted": 13652,
+  "last_updated": "2026-12-06T10:42:00.764Z",
+  "total_cycles_completed": 15776,
+  "total_learnings_persisted": 15776,
+  "total_rules_promoted": 13653,
   "history": [
-    {
-      "timestamp": "2026-12-05T18:19:30.365Z",
-      "repository": "MiniMaxAI/MiniMax-H3",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T18:19:46.143Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T18:29:38.385Z",
       "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -1403,6 +1389,20 @@
       "repository": "NervJS/taro",
       "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T10:41:55.538Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T10:42:00.764Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

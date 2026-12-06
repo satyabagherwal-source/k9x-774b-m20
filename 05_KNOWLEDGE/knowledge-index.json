@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T10:29:29.194Z",
+  "last_updated": "2026-12-06T10:42:08.470Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "0726cd67",
-      "content_hash": "6cb2d41a1da76b3b1d10ac2f4dff27e12aab958b803fb2f7e6a07e45d6f4933e",
+      "source_version": "acff191e",
+      "content_hash": "2c4fadd97219b820d37edc19bcc0894894569ba7a5caf6d97944ff6a8cee6493",
       "domain_letter": "B",
-      "persisted_at": "2026-12-06T04:17:38.222Z"
+      "persisted_at": "2026-12-06T10:42:01.279Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "0726cd67",
-      "content_hash": "148d017e27b0515fe7aa77a7ac49e10c8fc2b40c2e6e8959ee2f495125fd17a7",
+      "source_version": "acff191e",
+      "content_hash": "20c3063317d199812950e31798dec29351451a1284327212c7abc16ff6fa4577",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:38.526Z"
+      "persisted_at": "2026-12-06T10:42:01.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "f10476d7712a9285dc8c880d0202000547af21f6bf17366e1d96671d03329aa1",
+      "content_hash": "930e52e5d567853806cdadfb1d813754962b02538152442f22a1a1b0a24f631b",
       "domain_letter": "B",
-      "persisted_at": "2026-12-05T01:08:28.125Z"
+      "persisted_at": "2026-12-06T10:42:07.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "58fc525dc8f20f259422fe785ab0890a22f699d01069f0e43f29b3c7996c8a68",
+      "content_hash": "c713673cce5d99d0f81d9b51d971d95155517a61e1cc35f46895842fdc5ff4eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:08:28.484Z"
+      "persisted_at": "2026-12-06T10:42:07.323Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214863,8 +214863,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "0726cd67",
-      "content_hash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
+      "source_version": "acff191e",
+      "content_hash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214875,7 +214875,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "update cilium-{runtime,builder}",
+          "title": "update all go dependencies main",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -215124,7 +215124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:17:37.139Z",
+      "verified_at": "2026-12-06T10:42:00.472Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220948,9 +220948,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b62c1e82d3bc3cf96a18704fcfce8dfbb5cc34ac79493435722632e26896a73c",
+      "content_hash": "3858afa5d4adc1357894bca353b3cf28fe44a2d0b095ab813b73083caf5ac487",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T06:42:56.221Z"
+      "persisted_at": "2026-12-06T10:42:08.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220960,9 +220960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "801d8b2e32fd0575dfc7fe7fe2cdff4cf3dfe4f509f2c413097a64bbc67fea1c",
+      "content_hash": "84c156c4022d836f26ffc049df05b4979bc11ef869391b71cae58a9cf3c22032",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:42:56.535Z"
+      "persisted_at": "2026-12-06T10:42:08.470Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -252216,7 +252216,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
+      "content_hash": "c71afaa9d5679976b3c8d4b5403f64ad7d61bed249eab8ec5fb529ae7c787ecc",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -252225,7 +252225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:34:28.244Z",
+      "verified_at": "2026-12-06T10:41:55.232Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252242,9 +252242,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "1a3a0bdbea2e2268e239618341734bc2d8ccd08951dd5334da09af0fe5ba76a4",
+      "content_hash": "0b4193f8fb94f0bbf9dfe147a35039c1cac92ee971763161d6dc371d53c44c07",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T11:34:28.973Z"
+      "persisted_at": "2026-12-06T10:41:55.819Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -252389,9 +252389,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7d784890a5c5c5dc4afa81d0565afdcfddbf9e5d0f8fd21be3778a72587d3ed",
+      "content_hash": "4f66b1a7a43ddaf6809832cc6dd62de6a421243d9eb6a1dcd07e62287d69b6e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T11:34:48.074Z"
+      "persisted_at": "2026-12-06T10:42:04.719Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -252603,13 +252603,13 @@
       "item_id": "candidate_directive-update-all-go-dependencies-main",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NDMI-update-all-go-dependencies-main.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P714-update-all-go-dependencies-main.md",
       "title": "update all go dependencies main",
       "repository": "cilium/cilium",
-      "source_version": "8cce3eb1",
-      "content_hash": "86a17814b10df33dc7484a52ed723b1354e9f424d6334307118b23ee2ab42c19",
+      "source_version": "acff191e",
+      "content_hash": "de8c1f276870cfdffae1d3f1b926f5c102318b9b97f46b9e1c62e951ed8d491d",
       "domain_letter": "B",
-      "persisted_at": "2026-11-29T04:10:59.903Z"
+      "persisted_at": "2026-12-06T10:42:01.049Z"
     },
     "learn-huggingface-openmoss-team-moss-image-sft": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
@@ -252714,13 +252714,13 @@
       "item_id": "candidate_directive-deps-update-all-go-dependencies-main",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NH3D-deps-update-all-go-dependencies-main.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PBIP-deps-update-all-go-dependencies-main.md",
       "title": "deps): update all go dependencies main",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b97c45325a417837dc67a0dbfece0718ad4339b7e66e3b179a47f40725942b5",
+      "content_hash": "030a17134e1b11698c2b0bfc429a0a64edb692abbdff3cb89d0a0c4c373a7179",
       "domain_letter": "B",
-      "persisted_at": "2026-11-29T04:11:04.397Z"
+      "persisted_at": "2026-12-06T10:42:06.865Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
@@ -358457,13 +358457,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-919T-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PCDS-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "aeb1038648cf43d1e7322bfcce1e385e0415a9ea0debd048ae68a17727c8fd5f",
+      "content_hash": "22344e02654781ff9e81db6080c97987400a72cca50e95225164d3cb7335d750",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T10:29:27.112Z"
+      "persisted_at": "2026-12-06T10:42:07.985Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
