@@ -16623,3 +16623,5 @@
 | `CYCLE-20261206-LG1J` | `2026-12-06T05:59:09.943Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12550` | Yes (`8e07bb31...`) |
 | `CYCLE-20261206-ZXWV` | `2026-12-06T06:10:26.287Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`6f24e930...`) |
 | `CYCLE-20261206-03MY` | `2026-12-06T06:10:33.706Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12551` | Yes (`50c96f55...`) |
+| `CYCLE-20261206-DV7C` | `2026-12-06T06:21:15.960Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`40c3f32b...`) |
+| `CYCLE-20261206-DWBV` | `2026-12-06T06:21:17.419Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3a233ae3...`) |

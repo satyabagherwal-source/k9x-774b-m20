@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T06:10:43.364Z",
+  "last_updated": "2026-12-06T06:21:31.063Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-06T02:11:31.338Z",
+      "processed_at": "2026-12-06T06:21:29.601Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -338,7 +338,7 @@
       "staged_for_review": 1
     },
     "sharkdp-fd-learnings.md": {
-      "processed_at": "2026-12-05T02:15:02.685Z",
+      "processed_at": "2026-12-06T06:21:27.635Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2788,7 +2788,7 @@
       "staged_for_review": 1
     },
     "hf-speridlabs-iris-3b-learnings.md": {
-      "processed_at": "2026-12-02T07:45:29.871Z",
+      "processed_at": "2026-12-06T06:21:28.985Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4468,7 +4468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8253,
+  "total_dossiers_evaluated": 8256,
   "total_canonical_promoted": 764,
-  "total_staged_for_review": 6154
+  "total_staged_for_review": 6156
 }

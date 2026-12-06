@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T06:10:37.952Z",
-    "lastVerified": "2026-12-06T06:10:37.952Z",
+    "lastChecked": "2026-12-06T06:21:27.413Z",
+    "lastVerified": "2026-12-06T06:21:27.414Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T05:36:29.523Z",
+    "lastChecked": "2026-12-06T06:21:27.404Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T05:36:29.523Z"
+    "lastVerified": "2026-12-06T06:21:27.404Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -568,8 +568,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T01:18:51.376Z",
-    "lastVerified": "2026-12-06T01:18:51.376Z",
+    "lastChecked": "2026-12-06T06:21:22.402Z",
+    "lastVerified": "2026-12-06T06:21:22.402Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1292,12 +1292,12 @@
     "officialUrl": "https://github.com/sharkdp/fd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T02:14:42.394Z",
-    "lastVerified": "2026-12-05T02:14:42.394Z",
+    "lastChecked": "2026-12-06T06:21:16.340Z",
+    "lastVerified": "2026-12-06T06:21:16.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
+    "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2867,9 +2867,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-05T07:35:49.644Z",
+    "lastChecked": "2026-12-06T06:21:24.930Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-05T07:35:49.644Z"
+    "lastVerified": "2026-12-06T06:21:24.930Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -5457,9 +5457,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-05T09:38:39.781Z",
+    "lastChecked": "2026-12-06T06:21:20.054Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-05T09:38:39.781Z"
+    "lastVerified": "2026-12-06T06:21:20.054Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -8213,12 +8213,12 @@
     "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T07:45:08.795Z",
-    "lastVerified": "2026-12-02T07:45:08.795Z",
+    "lastChecked": "2026-12-06T06:21:15.079Z",
+    "lastVerified": "2026-12-06T06:21:15.079Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
+    "contentHash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12593,9 +12593,9 @@
   "daveebbelaar-bama": {
     "name": "bama",
     "officialUrl": "https://github.com/daveebbelaar/bama",
-    "lastChecked": "2026-12-03T16:13:19.280Z",
+    "lastChecked": "2026-12-06T06:21:17.561Z",
     "revisionIdentifier": "22dc792e",
-    "lastVerified": "2026-12-03T16:13:19.280Z"
+    "lastVerified": "2026-12-06T06:21:17.561Z"
   },
   "hf-meta-models-muse-spark-open-816b-a42b-nvfp4": {
     "name": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",

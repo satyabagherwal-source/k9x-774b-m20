@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-QCPA",
-    "timestamp": "2026-12-04T17:11:29.230Z",
-    "repository": "apple/FastFrames-L",
-    "learningId": "learn-huggingface-apple-fastframes-l",
-    "contentHash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-QI6E",
-    "timestamp": "2026-12-04T17:11:36.326Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-QJLJ",
     "timestamp": "2026-12-04T17:11:38.167Z",
     "repository": "opentofu/opentofu",
@@ -7490,6 +7460,36 @@
     "repository": "abue-ammar/tinycast",
     "learningId": "learn-github-abue-ammar-tinycast",
     "contentHash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DV7C",
+    "timestamp": "2026-12-06T06:21:15.960Z",
+    "repository": "speridlabs/iris-3b",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DWBV",
+    "timestamp": "2026-12-06T06:21:17.419Z",
+    "repository": "sharkdp/fd",
+    "learningId": "learn-github-sharkdp-fd",
+    "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T06:10:33.723Z",
+  "last_updated": "2026-12-06T06:21:17.433Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1967,14 +1967,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
-      "content_hash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
-      "verified_at": "2026-12-02T07:45:09.549Z",
+      "content_hash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
+      "verified_at": "2026-12-06T06:21:15.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:45:09.549Z"
+      "last_updated": "2026-12-06T06:21:15.974Z"
     },
     "Infisical/infisical": {
       "repository": "Infisical/infisical",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
-      "verified_at": "2026-12-05T02:14:43.793Z",
+      "content_hash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
+      "verified_at": "2026-12-06T06:21:17.432Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:14:43.793Z"
+      "last_updated": "2026-12-06T06:21:17.432Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",

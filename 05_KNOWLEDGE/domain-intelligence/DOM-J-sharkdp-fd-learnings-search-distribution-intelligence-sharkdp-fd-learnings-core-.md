@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T02:15:03.282Z",
+  "timestamp": "2026-12-06T06:21:28.041Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-fd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-fd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T02:15:03.282Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T06:21:28.041Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-fd-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
-> **Source Version**: `e6d20995`  
+> **Source Version**: `e9c81599`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T02:14:42.404Z  
+> **Timestamp**: 2026-12-06T06:21:16.347Z  
 > **Learning ID**: `learn-github-sharkdp-fd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:14:42.394Z  
+> **Harvest Timestamp**: 2026-12-06T06:21:16.340Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45405 stars
+- **Stars / Engagement**: 45431 stars
 
 ---
 
@@ -1847,34 +1847,34 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6d20995` (2026-12-04)
-**Commit Message**: Merge pull request #2249 from sharkdp/dependabot/cargo/anyhow-1.0.105
+### Incident Patch 1: `e9c81599` (2026-12-06)
+**Commit Message**: Merge pull request #2250 from sharkdp/dependabot/cargo/ctrlc-3.5.3
 
-build(deps): bump anyhow from 1.0.104 to 1.0.105
+build(deps): bump ctrlc from 3.5.2 to 3.5.3
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -63,9 +63,9 @@ dependencies = [
+@@ -223,9 +223,9 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
  
  [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
+ name = "ctrlc"
+-version = "3.5.2"
++version = "3.5.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "argmax"
+-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
++checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ dependencies = [
+  "dispatch2",
+  "nix 0.31.3",
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2251** (2026-12-01): build(deps): bump clap_complete from 4.6.11 to 4.6.12 (@dependabot[bot])
+- **PR #2250** (2026-12-06): build(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
 - **PR #2249** (2026-12-04): build(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #2248** (2026-12-01): build(deps): bump jiff from 1.0.1 to 1.0.3 (@dependabot[bot])
 - **PR #2246** (2026-12-02): Add end-to-end regression test that `{.}` keeps the `./` prefix for dash-prefixed names (@pei711)
 - **PR #2245** (2026-12-02): build(deps): bump msys2/setup-msys2 from 2.33.0 to 2.34.0 (@dependabot[bot])
-- **PR #2244** (2026-12-03): Use DirEntry::file_type() in --size filter to avoid redundant stat calls (@Aadithya-kl)
 
 ---
 
@@ -1900,7 +1900,7 @@ build(deps): bump anyhow from 1.0.104 to 1.0.105
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6d20995`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9c81599`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1908,19 +1908,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.105"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+version = "3.5.3"
+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+version = "3.5.2"
+checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6d20995` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9c81599` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

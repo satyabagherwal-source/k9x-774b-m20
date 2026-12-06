@@ -16656,3 +16656,5 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `afbd4e2b` | Multi-dimensional audit evidence | 2026-12-06T05:59:09.949Z |
 | `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-06T06:10:26.293Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `01d99266` | Multi-dimensional audit evidence | 2026-12-06T06:10:33.712Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-06T06:21:15.965Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `e9c81599` | Multi-dimensional audit evidence | 2026-12-06T06:21:17.424Z |

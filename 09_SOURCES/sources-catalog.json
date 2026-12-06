@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
-    "lastHarvestedAt": "2026-12-02T07:45:09.541Z",
+    "contentHash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
+    "lastHarvestedAt": "2026-12-06T06:21:15.965Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "e6d20995",
+    "sourceVersion": "e9c81599",
     "license": "Apache-2.0",
-    "contentHash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
-    "lastHarvestedAt": "2026-12-05T02:14:43.782Z",
+    "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
+    "lastHarvestedAt": "2026-12-06T06:21:17.424Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {

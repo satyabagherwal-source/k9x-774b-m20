@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T06:10:33.719Z",
-  "total_cycles_completed": 15733,
-  "total_learnings_persisted": 15733,
-  "total_rules_promoted": 13595,
+  "last_updated": "2026-12-06T06:21:17.430Z",
+  "total_cycles_completed": 15735,
+  "total_learnings_persisted": 15735,
+  "total_rules_promoted": 13596,
   "history": [
-    {
-      "timestamp": "2026-12-05T15:02:59.199Z",
-      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-      "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T15:03:01.738Z",
-      "repository": "Cloudflare/clef-flash",
-      "learningId": "learn-huggingface-cloudflare-clef-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T15:03:11.682Z",
       "repository": "temporalio/temporal",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T06:10:33.719Z",
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:21:15.971Z",
+      "repository": "speridlabs/iris-3b",
+      "learningId": "learn-huggingface-speridlabs-iris-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:21:17.430Z",
+      "repository": "sharkdp/fd",
+      "learningId": "learn-github-sharkdp-fd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
