@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T17:42:57.865Z",
+    "lastChecked": "2026-12-06T18:33:32.742Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T17:42:57.865Z"
+    "lastVerified": "2026-12-06T18:33:32.742Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T18:19:10.718Z",
-    "lastVerified": "2026-12-06T18:19:10.718Z",
+    "lastChecked": "2026-12-06T18:33:32.754Z",
+    "lastVerified": "2026-12-06T18:33:32.754Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1073,9 +1073,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-05T18:39:35.470Z",
+    "lastChecked": "2026-12-06T18:33:25.251Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-05T18:39:35.470Z"
+    "lastVerified": "2026-12-06T18:33:25.251Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -1684,9 +1684,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-06T09:28:26.038Z",
+    "lastChecked": "2026-12-06T18:33:27.758Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-06T09:28:26.038Z"
+    "lastVerified": "2026-12-06T18:33:27.758Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3107,9 +3107,9 @@
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
     "officialUrl": "https://github.com/leecade/react-native-swiper",
-    "lastChecked": "2026-12-03T23:48:40.481Z",
+    "lastChecked": "2026-12-06T18:33:22.746Z",
     "revisionIdentifier": "98cc9060",
-    "lastVerified": "2026-12-03T23:48:40.481Z"
+    "lastVerified": "2026-12-06T18:33:22.746Z"
   },
   "taubyte-tau": {
     "name": "tau",
@@ -4144,9 +4144,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-05T09:51:16.384Z",
+    "lastChecked": "2026-12-06T18:33:17.772Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-05T09:51:16.384Z"
+    "lastVerified": "2026-12-06T18:33:17.772Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -5482,8 +5482,8 @@
     "officialUrl": "https://github.com/cockroachdb/cockroach",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T17:01:39.061Z",
-    "lastVerified": "2026-12-05T17:01:39.061Z",
+    "lastChecked": "2026-12-06T18:33:30.504Z",
+    "lastVerified": "2026-12-06T18:33:30.504Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cockroachdb-cockroach",
@@ -9624,9 +9624,9 @@
   "turbopress-x-seo-auditing-software": {
     "name": "seo-auditing-software",
     "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
-    "lastChecked": "2026-12-02T15:44:20.156Z",
+    "lastChecked": "2026-12-06T18:33:20.180Z",
     "revisionIdentifier": "68d4a606db",
-    "lastVerified": "2026-12-02T15:44:20.156Z"
+    "lastVerified": "2026-12-06T18:33:20.180Z"
   },
   "ivanvorobei-swiftui": {
     "name": "SwiftUI",
