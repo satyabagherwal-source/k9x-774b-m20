@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "aaf621a7",
+    "sourceVersion": "676a66d1",
     "license": "MIT",
-    "contentHash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
-    "lastHarvestedAt": "2026-12-03T20:49:22.921Z",
+    "contentHash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
+    "lastHarvestedAt": "2026-12-06T13:40:31.226Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "816c7385",
+    "sourceVersion": "7beb4ed1",
     "license": "Apache-2.0",
-    "contentHash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
-    "lastHarvestedAt": "2026-12-05T15:13:56.484Z",
+    "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
+    "lastHarvestedAt": "2026-12-06T13:40:34.419Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -14288,5 +14288,15 @@
     "contentHash": "3764d2c7b98d29bfe6f09da0c25ee62382ada2aa10270c705835e6e9f9c72546",
     "lastHarvestedAt": "2026-12-06T12:41:11.745Z",
     "learningId": "learn-github-rlaope-oh-my-hermes"
+  },
+  "anymorph-ai-morph-code": {
+    "repository": "anymorph-ai/morph-code",
+    "platform": "github",
+    "sourceUrl": "https://github.com/anymorph-ai/morph-code",
+    "sourceVersion": "52acd590",
+    "license": "MIT",
+    "contentHash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
+    "lastHarvestedAt": "2026-12-06T13:40:27.586Z",
+    "learningId": "learn-github-anymorph-ai-morph-code"
   }
 }

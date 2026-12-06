@@ -23392,5 +23392,20 @@
     "qualityScore": 3733,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-06T12:37:28.538Z"
+  },
+  {
+    "name": "morph-code",
+    "fullName": "anymorph-ai/morph-code",
+    "url": "https://github.com/anymorph-ai/morph-code",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Native macOS SwiftUI + pure-Go coding agent studio with built-in Live Web Preview, Git worktrees, PTY terminal, and Claude Code / Codex / OpenAI-compatible support.",
+    "stars": 4051,
+    "forks": 618,
+    "openIssues": 26,
+    "language": "TypeScript",
+    "qualityScore": 2513,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-06T13:38:28.157Z"
   }
 ]

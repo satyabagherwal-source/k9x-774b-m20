@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T15:14:08.294Z",
+  "timestamp": "2026-12-06T13:40:42.337Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T15:14:08.294Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T13:40:42.337Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `816c7385`  
+> **Source Version**: `7beb4ed1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T15:13:55.021Z  
+> **Timestamp**: 2026-12-06T13:40:33.142Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:13:55.016Z  
+> **Harvest Timestamp**: 2026-12-06T13:40:33.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29346 stars
+- **Stars / Engagement**: 29348 stars
 
 ---
 
@@ -1070,450 +1070,198 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7438b991` (2026-12-04)
-**Commit Message**: test/ext_proc: Fix use after free in the router retry tests (#49851)
+### Incident Patch 1: `7df7b562` (2026-12-05)
+**Commit Message**: build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python (#48615)
 
-`ExtProcIntegrationTestUpstream.RouterRetrySendBody` and
-`RouterRetrySendTrailers` fail with tsan, eg in
-[postsubmit](https://github.com/envoyproxy/envoy/actions/runs/47418088476/job/145339194598):
 
-```
-WARNING: ThreadSanitizer: heap-use-after-free (virtual call vs free)
-  Read of size 8 by thread T1584:
-    #0 Envoy::Http::StreamCallbackHelper::runResetCallbacks(...)
-    #1 Envoy::Http::Http2::ConnectionImpl::onStreamClose(...)
-    ...
-    #6 nghttp2_session_on_rst_stream_received
-  Previous write of size 8 by main thread:
-    #3 Envoy::FakeStream::~FakeStream()
-    ...
-    #7 Envoy::FakeHttpConnection::waitForNewStream(...)
-    #8 ...::ExtProcIntegrationTestUpstream::testRouterRetryWithExtProcUpstream(bool)
-```
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-The tests left the stream to the processor of the first attempt open.
-Envoy half closes it, and resets it when the processor has not closed it
-by a timeout (1s, `ext_proc_graceful_grpc_close`). The reset was handled
-on the thread of the fake upstream about when the test freed the stream,
-by waiting for the stream of the retry into the same variable.
-
-Close the first stream from the processor when Envoy 
-
-**File**: `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc` (modified, +8/-0)
+**File**: `bazel/tests/external/MODULE.bazel.lock` (modified, +2/-6)
 ```diff
-@@ -1881,6 +1881,14 @@ class ExtProcIntegrationTestUpstream : public ExtProcIntegrationTest {
-     }
-     EXPECT_TRUE(upstream_request_->complete());
-     processResponseHeadersMessage(*grpc_upstreams_[0], true, std::nullopt);
-+    // Envoy half closes the stream to the processor of the first attempt, and resets it if the
-+    // processor has not closed it by a timeout. Close it, so that it is not reset later on, on
-+    // the thread of the fake upstream, while the test frees it.
-+    ASSERT_TRUE(processor_stream_->waitForEndStream(*dispatcher_));
-+    processor_stream_->finishGrpcStream(Grpc::Status::Ok);
-+    // The retry has its own stream to the processor. The first is kept until the end of the
-+    // test, as the fake upstream may still be closing it.
-+    FakeStreamPtr first_processor_stream = std::move(processor_stream_);
-     // Upstream receives a retry request and returns a 200 response, which should not trigger a
-     // retry.
-     ASSERT_TRUE(fake_upstream_connection_->waitForNewStream(*dispatcher_, upstream_request_));
+@@ -11142,10 +11142,6 @@
+             "https://files.pythonhosted.org/packages/04/54/6f679c435d28e0a568d8e8a7c0a93a09010818634c3c3907fc98d8983770/roman_numerals-4.1.0-py3-none-any.whl": "sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7",
+             "https://files.pythonhosted.org/packages/ae/f9/41dc953bbeb056c17d5f7a519f50fdf010bd0553be2d630bc69d1e022703/roman_numerals-4.1.0.tar.gz": "sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2"
+           },
+-          "roman-numerals-py": {
+-            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
+-            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
+-          },
+           "rsa": {
+             "https://files.pythonhosted.org/packages/49/97/fa78e3d2f65c02c8e1268b9aba606569fe97f6c8f7c2d74394553347c145/rsa-4.9-py3-none-any.whl": "sha256:90260d9058e514786967344d0ef75fa8727eed8a7d2e43ce9f4bcf1b536174f7",
+             "https://files.pythonhosted.org/packages/aa/65/7d973b89c4d2351d7fb232c2e452547ddfa243e93131e7cfa766da627b52/rsa-4.9.tar.gz": "sha256:e38464a49c6c85d7f1351b0126661487a7e0a14a50f1675ec50eb34d4f20ef21"
+@@ -11179,8 +11175,8 @@
+             "https://files.pythonhosted.org/packages/c8/78/3565d011c61f5a43488987ee32b6f3f656e7f107ac2782dd57bdd7d91d9a/snowballstemmer-3.0.1-py3-none-any.whl": "sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064"
+           },
+           "sphinx": {
+-            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
+-            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
++            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
++            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
+           },
+           "sphinx-copybutton": {
+             "https://files.pythonhosted.org/packages/9e/48/1ea60e74949eecb12cdd6ac43987f9fd331156388dcc2319b45e2ebb81bf/sphinx_copybutton-0.5.2-py3-none-any.whl": "sha256:fb543fd386d917746c9a2c50360c7905b605726b9355cd26e9974857afeae06e",
 ```
 
----
-
-### Incident Patch 2: `8d749605` (2026-12-04)
-**Commit Message**: test/postgres: Fix flaky RequireSSL (#49849)
-
-`DownstreamSSLPostgresIntegrationTest.RequireSSL` flakes, eg in
-[postsubmit](https://github.com/envoyproxy/envoy/actions/runs/47418088465/job/145339172919)
-(arm64 release):
-
-```
-contrib/postgres_proxy/filters/network/test/postgres_integration_test.cc:209: Failure
-Value of: tcp_client->write(data.toString())
-  Actual: false (Failed to complete write or unexpected disconnect. disconnected_: true bytes_drained: 37 bytes_expected: 37)
-Expected: true
-```
-
-The filter replies with an error and closes the connection as soon as it
-has the message. When the client saw that before its write returned, the
-write was failed as an unexpected disconnect, with all of it written.
-
-Do not verify the write, as `TerminateSSLNoStartTlsTransportSocket` in
-the same file does for the same reason. It is the only other write there
-that Envoy answers by closing.
-
-Reproduced with `Envoy/deflake`, with the flags of the release job
-(x64):
-
--
-[before](https://github.com/envoyproxy/envoy/actions/runs/47424151693):
-the test alone, 1000 runs at bf66e66cf4, 2 failed with the failure above
-(IPv4 and IPv6)
-- [after](https://github.com/envoyproxy/envoy/actions/runs/474249906
-
-**File**: `contrib/postgres_proxy/filters/network/test/postgres_integration_test.cc` (modified, +4/-1)
+**File**: `docs/MODULE.bazel.lock` (modified, +2/-6)
 ```diff
-@@ -205,8 +205,11 @@ TEST_P(DownstreamSSLPostgresIntegrationTest, RequireSSL) {
-   ASSERT_TRUE(fake_upstreams_[0]->waitForRawConnection(fake_upstream_connection));
- 
-   // Send the non SSL message.
-+  // The filter replies with an error and closes the connection as soon as it has the message,
-+  // which can be before the write returns: so the write is not verified, as a disconnect by then
-+  // would fail it.
-   createInitialPostgresRequest(data);
--  ASSERT_TRUE(tcp_client->write(data.toString()));
-+  ASSERT_TRUE(tcp_client->write(data.toString(), false, false));
-   data.drain(data.length());
- 
-   // Message will be processed by Postgres filter which
+@@ -11140,10 +11140,6 @@
+             "https://files.pythonhosted.org/packages/04/54/6f679c435d28e0a568d8e8a7c0a93a09010818634c3c3907fc98d8983770/roman_numerals-4.1.0-py3-none-any.whl": "sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7",
+             "https://files.pythonhosted.org/packages/ae/f9/41dc953bbeb056c17d5f7a519f50fdf010bd0553be2d630bc69d1e022703/roman_numerals-4.1.0.tar.gz": "sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2"
+           },
+-          "roman-numerals-py": {
+-            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
+-            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
+-          },
+           "rsa": {
+             "https://files.pythonhosted.org/packages/49/97/fa78e3d2f65c02c8e1268b9aba606569fe97f6c8f7c2d74394553347c145/rsa-4.9-py3-none-any.whl": "sha256:90260d9058e514786967344d0ef75fa8727eed8a7d2e43ce9f4bcf1b536174f7",
+             "https://files.pythonhosted.org/packages/aa/65/7d973b89c4d2351d7fb232c2e452547ddfa243e93131e7cfa766da627b52/rsa-4.9.tar.gz": "sha256:e38464a49c6c85d7f1351b0126661487a7e0a14a50f1675ec50eb34d4f20ef21"
+@@ -11177,8 +11173,8 @@
+             "https://files.pythonhosted.org/packages/c8/78/3565d011c61f5a43488987ee32b6f3f656e7f107ac2782dd57bdd7d91d9a/snowballstemmer-3.0.1-py3-none-any.whl": "sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064"
+           },
+           "sphinx": {
+-            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
+-            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
++            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
++            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
+           },
+           "sphinx-copybutton": {
+             "https://files.pythonhosted.org/packages/9e/48/1ea60e74949eecb12cdd6ac43987f9fd331156388dcc2319b45e2ebb81bf/sphinx_copybutton-0.5.2-py3-none-any.whl": "sha256:fb543fd386d917746c9a2c50360c7905b605726b9355cd26e9974857afeae06e",
 ```
 
----
-
-### Incident Patch 3: `0562d86f` (2026-12-05)
-**Commit Message**: dynamic_modules: fail closed after an HTTP filter hook panics in the Rust SDK (#49805)
-
-## Description
-
-The Rust SDK catches a panic in an HTTP filter hook at the FFI boundary,
-logs it and returns a stop status, but it keeps calling the filter and
-sends nothing. A later body hook that returns the default Continue then
-releases the request headers that the panicking hook had stopped, and a
-request with no body waits for the stream idle timeout.
-
-This marks the filter as failed on the first panic, never calls it
-again, and ends the stream once: a request-path hook sends a 500 unless
-a local reply was already sent, and a response-path or asynchronous hook
-resets the stream, as the CatchUnwind wrapper does.
-
-
----
-
-**Commit Message:** dynamic_modules: fail closed after an HTTP filter
-hook panics in the Rust SDK
-**Risk Level:** Low
-**Testing:** Added Tests
-**Docs Changes:** Added
-**Release Notes**: Added
-
-Signed-off-by: Rohit Agrawal <[REDACTED_EMAIL]>
-
-**File**: `changelogs/current/minor_behavior_changes/dynamic_modules__rust-sdk-http-panic-fails-closed.rst` (added, +12/-0)
+**File**: `docs/tools/python/requirements.in` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,12 @@
-+Changed the Rust SDK of the dynamic modules HTTP filter to stop the filter and end the stream after
-+one of its request, response or asynchronous hooks panics. The SDK used to log the panic, return a
-+stop status and keep calling the filter, so a later body hook that returned the default
-+``Continue`` released the request headers that the panicking hook had stopped, and a request with no
-+body waited for the stream idle timeout. A panic in a request hook now sends a 500 response, unless
-+a local reply was already sent for the stream, and a panic in a response hook or an asynchronous
-+hook resets the stream. The filter is not called again after that, its cleanup hooks included, so a
-+module that continued to serve a stream after a caught panic in one of those hooks no longer does.
-+A panic in a notification hook, such as a watermark or the local reply hook, is only logged, as
-+before.
-+The 500 that ``CatchUnwind`` sends after a request hook panics now carries the response code details
-+``dynamic_module_filter_panic``, where it carried ``dynamic_module``.
+@@ -1,6 +1,6 @@
+ # Docs-specific dependencies
+ envoy.docs.sphinx_runner>=0.3.2
+-sphinx>=8.1.3,<9
++sphinx>=9.1.1,<10
+ sphinxcontrib-applehelp>=1.0.8
+ sphinxcontrib-devhelp>=1.0.6
+ sphinxcontrib.googleanalytics
 ```
 
-**File**: `docs/root/intro/arch_overview/advanced/dynamic_modules.rst` (modified, +12/-2)
+**File**: `docs/tools/python/requirements.txt` (modified, +20/-24)
 ```diff
-@@ -166,8 +166,18 @@ and returns a fail-closed default:
- 
- The SDK always guards each callback at the FFI boundary so a panic can never unwind into
- Envoy and corrupt the process, regardless of whether ``CatchUnwind`` is used. The wrapper
--adds graceful filter-level teardown on top of that guard. The affected request or
--connection is terminated. Other traffic is unaffected.
-+adds graceful filter-level teardown on top of that guard. An HTTP filter is also torn down by the
-+guard without the wrapper, as described below. The affected request or connection is terminated.
-+Other traffic is unaffected.
-+
-+For an HTTP filter the guard fails closed without the wrapper. After a request-path, response-path
-+or asynchronous callback panics, the SDK does not call the filter again and returns the stop status
-+of each later callback that has one, and it ends the stream once. A request-path callback sends a
-+500 response, unless a local reply was already sent for the stream, and a response-path or
-+asynchronous callback resets the stream. The filter is not called again, which includes its
-+stream complete and callout callbacks, so a module that releases a resource in one of them cannot
-+rely on it after a panic. A panic in a notification callback, such as a watermark or the local
-+reply callback, is only logged, and the filter keeps running.
- 
- Getting started
- --------------------------
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +3/-3)
-```diff
-@@ -154,18 +154,18 @@ use crate::buffer::EnvoyBuffer;
- use crate::http::{EnvoyHttpFilter, HttpFilter};
- 
- /// Fail-closed 500 response sent when an HTTP filter panics on the request path.
--fn send_500<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
-+pub(crate) fn send_500<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
-   envoy.send_response(
-     500,
-     &[("content-type", b"text/plain")],
-     Some(b"Internal Server Error: filter panic"),
--    None,
-+    Some("dynamic_module_filter_panic"),
-   );
- }
- 
- /// Reset the stream when an HTTP filter panics on the response path.
- /// We can't send a 500 at this point because response headers may already be sent downstream.
--fn reset_stream<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
-+pub(crate) fn reset_stream<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
-   envoy.reset_stream(
-     abi::envoy_dynamic_module_type_http_filter_stream_reset_reason::LocalReset,
-     "filter panic",
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/http.rs` (modified, +122/-14)
-```diff
-@@ -237,6 +237,11 @@ pub trait HttpFilterConfig<EHF: EnvoyHttpFilter>: Sync {
- /// its reference to the filter while the hook is still running, so the filter is dropped as that
- /// hook returns; the SDK catches a panic from there, but a `Drop` that panics while another panic
- /// is already unwinding aborts the process.
-+///
-+/// When a request, response or asynchronous hook panics, the SDK ends the stream, with a 500
-+/// response for a request hook and a reset for the others, and does not call the filter again,
-+/// `on_stream_complete` and the callout stream hooks included. A panic in `on_stream_complete`, in
-+/// a watermark hook or in `on_local_reply` is only logged, and the filter keeps running.
- pub trait HttpFilter<EHF: EnvoyHttpFilter> {
-   /// This is called when the request headers are received.
-   /// The `envoy_filter` can be used to interact with the underlying Envoy filter object.
-@@ -5128,15 +5133,48 @@ pub fn envoy_dynamic_module_on_http_filter_per_route_config_new_impl(
-   }
- }
- 
-+/// What the SDK does to the stream the first time a hook of the in-module HTTP filter panics, on
-+/// top of returning the hook's fail-closed status.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum PanicAction {
-+  /// Send a 500 local reply, unless the stream already has a local reply. Used by the request
-+  /// path, where nothing has been sent downstream yet.
-+  LocalReply,
-+  /// Reset the stream. Used by the response path and the asynchronous hooks, where a response may
-+  /// already be on its way downstream.
-+  ResetStream,
-+  /// Only log, and leave the filter live. Used by the notification hooks, which cannot change the
-+  /// outcome of the stream, so a panic in one neither stops the filter nor ends the stream.
-+  /// Poisoning would stop the status hooks that follow with nothing to end the stream.
-+  LogOnly,
-+}
-+
-+/// The in-module HTTP filter together with the SDK's own per-stream state.
-+///
-+/// `poisoned` is set when a hook panicked. The module's state may be inconsistent after that, so
-+/// no later hook calls into the filter, and every hook that returns a status keeps returning the
-+/// fail-closed one. Without it Envoy keeps calling the filter, and a default `Continue` from a body
-+/// hook releases the headers that the panicking hook had stopped.
-+struct InModuleHttpFilterBlock {
-+  filter: Box<dyn HttpFilter<EnvoyHttpFilterImpl>>,
-+  poisoned: std::cell::Cell<bool>,
-+  /// Set once Envoy reports a local reply on the stream, by any filter of the downstream chain.
-+  /// Envoy answers a local reply that is made after the response headers were encoded by resetting
-+  /// the stream, which would cut off the reply that was reported first, so a panic then sends no
-+  /// 500 of its own. A filter in the upstream chain is never told of a local reply, so it sends
-+  /// one.
-+  local_reply_seen: std::cell::Cell<bool>,
-+}
-+
- /// Shared handle to the in-module HTTP filter.
- ///
- /// Behind an [`Rc`] so that a hook which triggers a synchronous `on_http_filter_destroy` (e.g. via
- /// `recreate_stream`) only drops Envoy's reference; the hook's own clone keeps the filter alive
- /// until it returns, preventing a use-after-free. Single-threaded, so `Rc` (not `Arc`) suffices.
- ///
--/// `Box<dyn HttpFilter>` is sized, so this `Rc` is a thin pointer and round-trips through the
--/// opaque module handle as-is, with no outer `Box`.
--type InModuleHttpFilter = Rc<Box<dyn HttpFilter<EnvoyHttpFilterImpl>>>;
-+/// The block is sized, so this `Rc` is a thin pointer and round-trips through the opaque module
-+/// handle as-is, with no outer `Box`.
-+type InModuleHttpFilter = Rc<InModuleHttpFilterBlock>;
- 
- /// Run `hook` against the in-module filter behind `filter_ptr`, catching panics.
- ///
-@@ -5145,26 +5183,52 @@ type InModuleHttpFilter = Rc<Box<dyn HttpFilter<EnvoyHttpFilterImpl>>>;
- /// last, so releasing it runs the filter's `Drop`; doing that while unwinding a hook panic would be
- /// a panic during unwind, which aborts the process. Here each panic is caught and logged instead.
- ///
--/// Returns `Err(())` if the hook panicked, leaving the caller to supply a fallback value.
-+/// A hook that panics and has an `action` other than [`PanicAction::LogOnly`] poisons the filter
-+/// and then runs the action once, so the stream ends instead of waiting for the filter to continue
-+/// it. A poisoned filter is never called again, and its hooks return `Err(())` at once with no
-+/// action. A [`PanicAction::LogOnly`] hook only logs. `envoy_ptr` is only used for the action.
-+///
-+/// Returns `Err(())` if the hook panicked or was skipped, leaving the caller to supply a fallback
-+/// value.
- ///
- /// # Safety
- ///
- /// `filter_ptr` must be a pointer previously returned by `envoy_dynamic_module_on_http_filter_new`
--/// and not yet fully released.
-+/// and not yet fully released, and `envoy_ptr` the Envoy filter that owns it.
- unsafe fn with_in_module_filter<R>(
-   name: &'static str,
-+  envoy_ptr: abi::envoy_dynamic_module_type_
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +642/-3)
-```diff
-@@ -480,6 +480,612 @@ fn test_panicking_hook_and_drop_after_reentrant_destroy_does_not_abort() {
-   );
- }
- 
-+// Trampoline tests for a panicking in-module HTTP filter. The probe filter records each hook that
-+// reaches it and panics in the one named by `PROBE_PANIC_ON`, and the stubs of `send_response` and
-+// `reset_stream` record what the SDK did to the stream.
-+thread_local! {
-+  static PROBE_LOG: std::cell::RefCell<Vec<&'static str>> =
-+    const { std::cell::RefCell::new(Vec::new()) };
-+  static PROBE_PANIC_ON: std::cell::Cell<&'static str> = const { std::cell::Cell::new("") };
-+  static PROBE_PTR: std::cell::Cell<abi::envoy_dynamic_module_type_http_filter_module_ptr> =
-+    const { std::cell::Cell::new(std::ptr::null()) };
-+  // Makes the probe's request headers hook run its request body hook first, as Envoy does when a
-+  // call a hook makes re-enters the filter.
-+  static PROBE_NESTED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-+}
-+
-+fn probe_hit(name: &'static str) {
-+  PROBE_LOG.with(|log| log.borrow_mut().push(name));
-+  let panic_on = PROBE_PANIC_ON.with(std::cell::Cell::get);
-+  let both_request_hooks =
-+    panic_on == "both_request_hooks" && (name == "on_request_headers" || name == "on_request_body");
-+  if panic_on == name || both_request_hooks {
-+    panic!("probe panic in {name}");
-+  }
-+}
-+
-+struct ProbeHttpFilterConfig;
-+impl<EHF: EnvoyHttpFilter> HttpFilterConfig<EHF> for ProbeHttpFilterConfig {
-+  fn new_http_filter(&self, _envoy: &mut EHF) -> Box<dyn HttpFilter<EHF>> {
-+    Box::new(ProbeHttpFilter)
-+  }
-+}
-+
-+struct ProbeHttpFilter;
-+impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for ProbeHttpFilter {
-+  fn on_request_headers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _end_of_stream: bool,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_headers_status {
-+    if PROBE_NESTED.with(|nested| nested.replace(false)) {
-+      unsafe {
-+        envoy_dynamic_module_on_http_filter_request_body(
-+          std::ptr::null_mut(),
-+          PROBE_PTR.with(std::cell::Cell::get),
-+          false,
-+        );
-+      }
-+    }
-+    probe_hit("on_request_headers");
-+    abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::Continue
-+  }
-+
-+  fn on_request_body(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _end_of_stream: bool,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_body_status {
-+    probe_hit("on_request_body");
-+    abi::envoy_dynamic_module_type_on_http_filter_request_body_status::Continue
-+  }
-+
-+  fn on_request_trailers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status {
-+    probe_hit("on_request_trailers");
-+    abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue
-+  }
-+
-+  fn on_response_headers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _end_of_stream: bool,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_headers_status {
-+    probe_hit("on_response_headers");
-+    abi::envoy_dynamic_module_type_on_http_filter_response_headers_status::Continue
-+  }
-+
-+  fn on_response_body(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _end_of_stream: bool,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_body_status {
-+    probe_hit("on_response_body");
-+    abi::envoy_dynamic_module_type_on_http_filter_response_body_status::Continue
-+  }
-+
-+  fn on_response_trailers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status {
-+    probe_hit("on_response_trailers");
-+    abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::Continue
-+  }
-+
-+  fn on_stream_complete(&self, _envoy_filter: &mut EHF) {
-+    probe_hit("on_stream_complete");
-+  }
-+
-+  fn on_scheduled(&self, _envoy_filter: &mut EHF, _event_id: u64) {
-+    probe_hit("on_scheduled");
-+  }
-+
-+  fn on_http_callout_done(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _callout_id: u64,
-+    _result: abi::envoy_dynamic_module_type_http_callout_result,
-+    _response_headers: Option<&[(EnvoyBuffer, EnvoyBuffer)]>,
-+    _response_body: Option<&[EnvoyBuffer]>,
-+  ) {
-+    probe_hit("on_http_callout_done");
-+  }
-+
-+  fn on_http_stream_headers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _stream_handle: u64,
-+    _response_headers: &[(EnvoyBuffer, EnvoyBuffer)],
-+    _end_stream: bool,
-+  ) {
-+    probe_hit("on_http_stream_headers");
-+  }
-+
-+  fn on_http_stream_data(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _stream_handle: u64,
-+    _response_data: &[EnvoyBuffer],
-+    _end_stream: bool,
-+  ) {
-+    probe_hit("on_http_stream_data");
-+  }
-+
-+  fn on_http_stream_trailers(
-+    &self,
-+    _envoy_filter: &mut EHF,
-+    _stream_handle: u64,
-+    _response_trailers: &[(EnvoyBuffer, EnvoyBuffer)],
-+  ) {
-+    probe_hit("on_http_stream_trailers");
-+  }
-+
-+  fn on_http_stream_complete(&self, _envoy_filter: &mut EHF, _stream_handle: u64) {
-+    probe_hit("on_http_stream_com
+@@ -34,7 +34,7 @@ aio-run-runner==0.4.1 \
+     --hash=sha256:03c2978e4c7e1d02a55e25b0c081603d7900387bcce4fe80b8e8af8f3284e05b \
+     --hash=sha256:43c80688c50ba3a528d88635fee5653b9f0f40fc4a036e1aeaddf8ada3794d2e
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   aio-run-checker
+     #   envoy-base-utils
+     #   envoy-docs-sphinx-runner
+@@ -509,17 +509,17 @@ envoy-base-utils==0.6.12 \
+     --hash=sha256:8b860c9d88493f1eb1044cc48fa9ae953cd31d9da77102d05e9c6af65ff14eae \
+     --hash=sha256:d2ab511a1f6f59f7319c6dc6b70088bad139be2165466ed9ce6932b0c96faa02
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   envoy-code-check
+     #   envoy-docs-sphinx-runner
+ envoy-code-check==0.6.10 \
+     --hash=sha256:4d76314c019af45d23d7fe004a76e24e8f009040a5743a4a82db2de066a08eb6 \
+     --hash=sha256:f0357c197427b2e5c88ddade4a9abef1a35bf86d90ce2b522acdde2288085ff7
+-    # via -r tools/python/requirements.in
++    # via -r requirements.in
+ envoy-docs-sphinx-runner==0.3.2 \
+     --hash=sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be \
+     --hash=sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae
+-    # via -r tools/python/requirements.in
++    # via -r requirements.in
+ flake8==7.3.0 \
+     --hash=sha256:b9696257b9ce8beb888cdbe31cf885c90d31928fe202be0889a7cdafad32f01e \
+     --hash=sha256:fe044858146b9fc69b551a4b490d69cf960fcb78ad1edcb84e7fbb1b4a8e3872
+@@ -582,7 +582,7 @@ frozendict==2.5.1 \
+     --hash=sha256:fec61966881770afbb3bfd3ce8566a2b42941a8a45ef622501e2599bb61e3790 \
+     --hash=sha256:ff31f60c91b8fa91ff1bc8d802f94be3a2386b5250ba19622f06eec9bdabb8f7
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   aio-run-runner
+     #   envoy-base-utils
+ frozenlist==1.8.0 \
+@@ -741,7 +741,7 @@ jinja2==3.1.6 \
+     --hash=sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d \
+     --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   envoy-base-utils
+     #   sphinx
+ markupsafe==3.0.3 \
+@@ -1095,7 +1095,7 @@ packaging==26.3 \
+     --hash=sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79 \
+     --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   aio-api-github
+     #   envoy-base-utils
+     #   envoy-code-check
+@@ -1249,7 +1249,7 @@ protobuf==7.37.0rc3 \
+     --hash=sha256:e4f07716fb26c8225135454c2f7a969744b77a622ca21d25c7d956e0b931a8d2 \
+     --hash=sha256:f0736da2239abd73bc862483dddd99a612c8cca135b0628d112316c24e30dceb
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   envoy-base-utils
+     #   envoy-docs-sphinx-runner
+ pycodestyle==2.14.0 \
+@@ -1356,7 +1356,7 @@ pyyaml==6.0.3 \
+     --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
+     --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   aio-core
+     #   envoy-base-utils
+     #   envoy-docs-sphinx-runner
+@@ -1368,20 +1368,16 @@ requests==2.33.0 \
+ roman-numerals==4.1.0 \
+     --hash=sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2 \
+     --hash=sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7
+-    # via roman-numerals-py
+-roman-numerals-py==4.1.0 \
+-    --hash=sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780 \
+-    --hash=sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9
+     # via sphinx
+ snowballstemmer==3.0.1 \
+     --hash=sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064 \
+     --hash=sha256:6d5eeeec8e9f84d4d56b847692bacf79bc2c8e90c7f80ca4444ff8b6f2e52895
+     # via sphinx
+-sphinx==8.2.3 \
+-    --hash=sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348 \
+-    --hash=sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3
++sphinx==9.1.1 \
++    --hash=sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc \
++    --hash=sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   envoy-docs-sphinx-runner
+     #   sphinx-copybutton
+     #   sphinx-rtd-theme
+@@ -1398,7 +1394,7 @@ sphinx-rtd-theme==3.1.0 \
+     --hash=sha256:1785824ae8e6632060490f67cf3a72d404a85d2d9fc26bce3619944de5682b89 \
+     --hash=sha256:b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
+     # via
+-    #   -r tools/python/requirements.in
++    #   -r requirements.in
+     #   envoy-docs-sphinx-runner
+ sphinx-tabs==3.5.0 \
+     --hash=sha256:154be49de4d5c8249ea08c5d9bf88ca8f9c31e00a178305a93cbc33e000339e5 \
+@@ -1408,25 +1404,25 @@ sphinxc
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49863** (2026-12-05): Fix concatenation in the multivalue header formatter (@yanavlasov)
-- **PR #49861** (2026-12-05): reverse_connection: add new hosts in one priority set update per main thread pass (@agrawroh)
-- **PR #49860** (2026-12-05): reverse_tunnel: count idle tunnel closes by reason (@agrawroh)
-- **PR #49858** (2026-12-05): deps: Bump toolshed actions -> actions-v0.4.40 (@dependency-envoy[bot])
-- **PR #49851** (2026-12-04): test/ext_proc: Fix use after free in the router retry tests (@phlax)
-- **PR #49849** (2026-12-04): test/postgres: Fix flaky RequireSSL (@phlax)
+- **PR #49890** (2026-12-06): deps: Bump toolshed actions -> actions-v0.4.41 (@dependency-envoy[bot])
+- **PR #49889** (closed): temp: test to check if buffered data drops on reset for http tunneling (@AlterHoodie)
+- **PR #49886** (2026-12-06): test: wait for the token server connection to close in credential_injector's teardown (@derekargueta)
+- **PR #49885** (2026-12-06): test: shard ext_authz_test 4 ways (@derekargueta)
+- **PR #49884** (2026-12-06): test: shard lua_integration_test 8 ways (@derekargueta)
+- **PR #49883** (2026-12-06): test: wait for the file system cache's first eviction pass in its tests (@derekargueta)
 
 ---
 
@@ -1533,38 +1281,37 @@ Signed-off-by: Rohit Agrawal <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test/ext_proc: Fix use after free in the router retry tests
+## X. build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python
 
 **RULE**:
-When implementing operations in `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bazel/tests/external/MODULE.bazel.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7438b991`: test/ext_proc: Fix use after free in the router retry tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7df7b562`: build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bazel/tests/external/MODULE.bazel.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // Envoy half closes the stream to the processor of the first attempt, and resets it if the
-    // processor has not closed it by a timeout. Close it, so that it is not reset later on, on
-    // the thread of the fake upstream, while the test frees it.
-    ASSERT_TRUE(processor_stream_->waitForEndStream(*dispatcher_));
-    processor_stream_->finishGrpcStream(Grpc::Status::Ok);
-    // The retry has its own stream to the processor. The first is kept until the end of the
-    // test, as the fake upstream may still be closing it.
-    FakeStreamPtr first_processor_stream = std::move(processor_stream_);
+            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
+            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          "roman-numerals-py": {
+            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
+            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
+          },
+            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
+            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7438b991` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7df7b562` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

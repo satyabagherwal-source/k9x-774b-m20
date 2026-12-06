@@ -16712,3 +16712,6 @@
 | `CYCLE-20261206-KKWT` | `2026-12-06T13:26:23.453Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12626` | Yes (`be391f47...`) |
 | `CYCLE-20261206-KOJP` | `2026-12-06T13:26:28.165Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12627` | Yes (`ee83da7e...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T13:26:57.005Z` | `melnixdev-seo-crawl-audit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-774AE610` [Domain J] | Yes (`0f73fcdf...`) |
+| `CYCLE-20261206-2O8U` | `2026-12-06T13:40:27.582Z` | `anymorph-ai/morph-code` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12628` | Yes (`4f4a20c4...`) |
+| `CYCLE-20261206-2R1Y` | `2026-12-06T13:40:31.222Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12629` | Yes (`27a7057d...`) |
+| `CYCLE-20261206-2TIN` | `2026-12-06T13:40:34.415Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12630` | Yes (`54dff78b...`) |

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-SNRA",
-    "timestamp": "2026-12-04T20:57:13.798Z",
-    "repository": "kube-rs/kube",
-    "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-7QZ6",
-    "timestamp": "2026-12-04T21:08:57.810Z",
-    "repository": "Sentinel7/h3",
-    "learningId": "learn-huggingface-sentinel7-h3",
-    "contentHash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-7UZI",
-    "timestamp": "2026-12-04T21:09:03.006Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-8013",
     "timestamp": "2026-12-04T21:09:09.543Z",
     "repository": "gardener/gardener",
@@ -7490,6 +7445,51 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2O8U",
+    "timestamp": "2026-12-06T13:40:27.582Z",
+    "repository": "anymorph-ai/morph-code",
+    "learningId": "learn-github-anymorph-ai-morph-code",
+    "contentHash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2R1Y",
+    "timestamp": "2026-12-06T13:40:31.222Z",
+    "repository": "feathersjs/feathers",
+    "learningId": "learn-github-feathersjs-feathers",
+    "contentHash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2TIN",
+    "timestamp": "2026-12-06T13:40:34.415Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

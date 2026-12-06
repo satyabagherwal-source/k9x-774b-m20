@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T13:27:03.349Z",
-  "total_verified_learnings": 9235,
+  "last_updated": "2026-12-06T13:40:43.048Z",
+  "total_verified_learnings": 9236,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31515,
+  "total_items": 31529,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216914,8 +216914,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "816c7385",
-      "content_hash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
+      "source_version": "7beb4ed1",
+      "content_hash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217023,6 +217023,11 @@
           "number": 12450,
           "title": "test/ext_proc: Fix use after free in the router retry tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12630,
+          "title": "build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217030,7 +217035,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:13:56.167Z",
+      "verified_at": "2026-12-06T13:40:34.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217072,10 +217077,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "816c7385",
-      "content_hash": "93843a3d1c8063ea3aaa04653bed030c02e96af2bf8800a4c0afc0ee7141e415",
+      "source_version": "7beb4ed1",
+      "content_hash": "154a42c60bcc8196d474ee9e010a431e03f6a7b22b8d960d41aafe8d6959794e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T15:13:57.043Z"
+      "persisted_at": "2026-12-06T13:40:34.925Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -217084,10 +217089,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "816c7385",
-      "content_hash": "418ed92baec9b6cd27c643fd1ed8856558b0c37726baa3a35784c92a148db0ea",
+      "source_version": "7beb4ed1",
+      "content_hash": "8b6dcdf7461c032316322fd274f23ce4ffd4c9244442b7f00cf186a30cf24a28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:13:57.289Z"
+      "persisted_at": "2026-12-06T13:40:35.147Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217533,9 +217538,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f743d3a10b2c79bedbc36d4a912c895437fff8b4302716f2fa36508b4cab428",
+      "content_hash": "4d9ce386493857bb3bb8204aaf94215b08e2ce0e4dbcbdff6526d0d271e751df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T15:14:08.711Z"
+      "persisted_at": "2026-12-06T13:40:42.769Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217545,9 +217550,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "730b2351bfe2d077147902501e7d2fdc5a8f09038f67dc046c3fcecdde703ffe",
+      "content_hash": "6048075f0e42630028b550d13f82fe6159fa8095fedcbed400c19bb0ef0fa3a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:14:08.977Z"
+      "persisted_at": "2026-12-06T13:40:43.048Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -366924,8 +366929,8 @@
       "slug": "feathersjs-feathers",
       "platform": "github",
       "source_url": "https://github.com/feathersjs/feathers",
-      "source_version": "aaf621a7",
-      "content_hash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
+      "source_version": "676a66d1",
+      "content_hash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
       "dossier_path": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "promoted_rules": [
@@ -366938,6 +366943,11 @@
           "number": 12099,
           "title": "Align context.dispatch with REST handler",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12629,
+          "title": "Fix Cloudflare pages build",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -366945,7 +366955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:49:22.531Z",
+      "verified_at": "2026-12-06T13:40:30.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366987,10 +366997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "repository": "feathersjs/feathers",
-      "source_version": "aaf621a7",
-      "content_hash": "63a7ee1d551f19669ff08d73e6dc27059ddd21a6acc41c4f79cba49691af4686",
+      "source_version": "676a66d1",
+      "content_hash": "fc8927d027ce4f9881773b9752a0f0b37e9cb5cddd9f55c2849c747ed3f34758",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:49:23.697Z"
+      "persisted_at": "2026-12-06T13:40:31.847Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers",
@@ -366999,10 +367009,10 @@
       "relative_path": "08_VERIFICATION/feathersjs-feathers-verification-protocol-empirical-defect-shield-for-feathersjs.md",
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs/feathers",
       "repository": "feathersjs/feathers",
-      "source_version": "aaf621a7",
-      "content_hash": "ee169c7d964580497e3f34522918ca2f6c6566a3c15e65d61a24e22b5cf929af",
+      "source_version": "676a66d1",
+      "content_hash": "65f2d0af00fb55179dbdfe649a3bbd1a61deb8e9920a419b2dc9183ec205c9f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:49:24.018Z"
+      "persisted_at": "2026-12-06T13:40:32.072Z"
     },
     "rule-10751": {
       "learning_id": "rule-10751",
@@ -367076,9 +367086,9 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2288d50104260355e11cf18554d283838a7238b03e2e7f37c6fb2a0d0bfc046",
+      "content_hash": "a4bb526e64423bcd46f217d11e90a9f63347b0079fe155bdbae988482ed4fb88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:49:38.461Z"
+      "persisted_at": "2026-12-06T13:40:40.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings",
@@ -367088,9 +367098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs-feathers-learnings",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a927a261b98ee3b1d7364b52eebf71b16dfc0ea78804c53493944e82b2ba16",
+      "content_hash": "40ee266d38806dacd87acd95b84d9a94b7549d70f019f699a8fda53dcd024997",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:49:38.775Z"
+      "persisted_at": "2026-12-06T13:40:40.674Z"
     },
     "candidate_directive-deps-bump-hcl-v2-to-2-25-0": {
       "item_id": "candidate_directive-deps-bump-hcl-v2-to-2-25-0",
@@ -437655,6 +437665,201 @@
       "content_hash": "462a28eeea796f21133a883a27f4c8d7c749abe0478c10a5b2b9e97fad8e770f",
       "domain_letter": "L",
       "persisted_at": "2026-12-06T13:27:02.629Z"
+    },
+    "learn-github-anymorph-ai-morph-code": {
+      "learning_id": "learn-github-anymorph-ai-morph-code",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "anymorph-ai/morph-code",
+      "repository": "anymorph-ai/morph-code",
+      "slug": "anymorph-ai-morph-code",
+      "platform": "github",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "content_hash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
+      "dossier_path": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12628,
+          "title": "show preview failures and clean up settings, dialogs and 404",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T13:40:27.295Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12628": {
+      "learning_id": "rule-12628",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12628,
+      "title": "show preview failures and clean up settings, dialogs and 404",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:40:27.295Z"
+    },
+    "candidate_directive-show-preview-failures-and-clean-up-settings-dialogs-and-404": {
+      "item_id": "candidate_directive-show-preview-failures-and-clean-up-settings-dialogs-and-404",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OH3-show-preview-failures-and-clean-up-settings-dialogs-and-404.md",
+      "title": "show preview failures and clean up settings, dialogs and 404",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "content_hash": "2d484be556af903cde0667b694c7c05e3a51b8bf65ccd1d279012f04a04b8cee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:27.887Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-anymorph-ai-morph-code-technical-construction-intelligence-anymorph-ai-morph-cod.md",
+      "title": "Technical Construction Intelligence: anymorph-ai/morph-code Core Invariants",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "content_hash": "d73af8d734a2abb572456f039f75cdc4b47a1a97f18329e7b3998faf754d7afe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:28.157Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/anymorph-ai-morph-code-skill-operational-integration-playbook-for-anymorph-ai-mo.md",
+      "title": "Skill: Operational & Integration Playbook for anymorph-ai/morph-code",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "content_hash": "8a8ae227a43136a40eb7489ae19de39cffe6d379e7a9d3ce20fd7824d70110ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:28.400Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-anymorph-ai-morph-code": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-anymorph-ai-morph-code",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/anymorph-ai-morph-code-verification-protocol-empirical-defect-shield-for-anymorp.md",
+      "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai/morph-code",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "52acd590",
+      "content_hash": "9e2caaa53738f90a6cd3d6932418eb94aaf0ae14bfe0309a534d27f230a54a65",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T13:40:28.618Z"
+    },
+    "rule-12629": {
+      "learning_id": "rule-12629",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12629,
+      "title": "Fix Cloudflare pages build",
+      "source_url": "https://github.com/feathersjs/feathers",
+      "source_version": "676a66d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:40:30.953Z"
+    },
+    "candidate_directive-fix-cloudflare-pages-build": {
+      "item_id": "candidate_directive-fix-cloudflare-pages-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XYA-fix-cloudflare-pages-build.md",
+      "title": "Fix Cloudflare pages build",
+      "repository": "feathersjs-feathers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4816964a791667578799fb78176e60cf494062a4886bceb009b54224595b2d3",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T13:40:40.168Z"
+    },
+    "rule-12630": {
+      "learning_id": "rule-12630",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12630,
+      "title": "build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "7beb4ed1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:40:34.114Z"
+    },
+    "candidate_directive-build-deps-bump-sphinx-from-8-2-3-to-9-1-1-in-docs-tools-python": {
+      "item_id": "candidate_directive-build-deps-bump-sphinx-from-8-2-3-to-9-1-1-in-docs-tools-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZRQ-build-deps-bump-sphinx-from-8-2-3-to-9-1-1-in-docs-tools-python.md",
+      "title": "build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae9a385bd065f20199991ba7a90c19369d3613d1327af4378d2fa60094f3cc3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:42.518Z"
+    },
+    "candidate_directive-ui-show-preview-failures-and-clean-up-settings-dialogs-and-404": {
+      "item_id": "candidate_directive-ui-show-preview-failures-and-clean-up-settings-dialogs-and-404",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2WXP-ui-show-preview-failures-and-clean-up-settings-dialogs-and-404.md",
+      "title": "ui): show preview failures and clean up settings, dialogs and 404",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "083fe264665207e4b6471daf9ecf74aaed9d786da34593fb4e93c160a4871458",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:38.852Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-anymorph-ai-morph-code-learnings-technical-construction-intelligence-anymorph-ai.md",
+      "title": "Technical Construction Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd177968c72ce16633125093d26e282b4de5b1c1afbbdb29dc47331a94178532",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:39.072Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/anymorph-ai-morph-code-learnings-skill-operational-integration-playbook-for-anym.md",
+      "title": "Skill: Operational & Integration Playbook for anymorph-ai-morph-code-learnings",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db512e29119e1dbce15bea80a0521fc0472e79a291a1fef3ed6f6613aefdaf73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:40:39.291Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-anymorph-ai-morph-code-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-anymorph-ai-morph-code-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/anymorph-ai-morph-code-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai-morph-code-learnings",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff4801b297178424acc606a9a0a5fd12f912046a7827c60e39ce2d42769c40bb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T13:40:39.489Z"
     }
   },
   "ai-builder-brain": {

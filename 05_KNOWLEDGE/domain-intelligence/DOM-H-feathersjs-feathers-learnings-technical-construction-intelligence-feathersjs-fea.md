@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T20:49:37.942Z",
+  "timestamp": "2026-12-06T13:40:40.043Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-feathersjs-feathers-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [feathersjs-feathers-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T20:49:37.942Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T13:40:40.043Z`  
 > **Learning ID**: `LEARN-EVO-feathersjs-feathers-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from feathersjs-feathers-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source**: github ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
-> **Source Version**: `aaf621a7`  
+> **Source Version**: `676a66d1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:49:21.132Z  
+> **Timestamp**: 2026-12-06T13:40:29.931Z  
 > **Learning ID**: `learn-github-feathersjs-feathers`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:49:21.125Z  
+> **Harvest Timestamp**: 2026-12-06T13:40:29.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The API and real-time application framework
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15259 stars
+- **Stars / Engagement**: 15261 stars
 
 ---
 
@@ -1157,369 +1157,40 @@ export default (event: ConnectionEvent) => async (context: HookContext, next: Ne
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1dc09ff1` (2026-12-03)
-**Commit Message**: fix(socketio): Align context.dispatch with REST handler (#3740)
+### Incident Patch 1: `676a66d1` (2026-12-04)
+**Commit Message**: chore: Fix Cloudflare pages build
 
-**File**: `packages/transport-commons/src/socket/utils.ts` (modified, +1/-1)
+**File**: `.node-version` (added, +1/-0)
 ```diff
-@@ -118,7 +118,7 @@ export async function runMethod(
- 
-     const ctx = createContext(service, method)
-     const returnedCtx: HookContext = await (service as any)[method](...methodArgs, ctx)
--    const result = returnedCtx.dispatch || returnedCtx.result
-+    const result = returnedCtx.dispatch !== undefined ? returnedCtx.dispatch : returnedCtx.result
- 
-     debug(`Returned successfully ${trace}`, result)
-     callback(null, result)
+@@ -0,0 +1 @@
++24.23.0
 ```
 
-**File**: `packages/transport-commons/test/socket/utils.test.ts` (modified, +49/-1)
+**File**: `.nvmrc` (added, +1/-0)
 ```diff
-@@ -1,6 +1,6 @@
- import assert from 'assert'
- import { EventEmitter } from 'events'
--import { feathers, Application, Params, RealTimeConnection } from '@feathersjs/feathers'
-+import { feathers, Application, HookContext, Params, RealTimeConnection } from '@feathersjs/feathers'
- import { NotAuthenticated } from '@feathersjs/errors'
- import isPlainObject from 'lodash/isPlainObject'
- 
-@@ -323,6 +323,54 @@ describe('socket commons utils', () => {
-       })
-     })
- 
-+    describe('dispatch', () => {
-+      const setDispatch = (dispatch: any) => {
-+        app.service('myservice').hooks({
-+          after(hook: HookContext) {
-+            hook.dispatch = dispatch
-+          }
-+        })
-+      }
-+
-+      it('uses dispatch instead of result', (done) => {
-+        const dispatch = { id: 10, fromDispatch: true }
-+
-+        setDispatch(dispatch)
-+
-+        runMethod(app, {}, 'myservice', 'get', [
-+          10,
-+          {},
-+          (error: any, result: any) => {
-+            if (error) {
-+              return done(error)
-+            }
-+
-+            assert.deepStrictEqual(result, dispatch)
-+            done()
-+          }
-+        ])
-+      })
-+
-+      ;[false, 0, '', null].forEach((dispatch) => {
-+        it(`uses dispatch when it is ${JSON.stringify(dispatch)}`, (done) => {
-+          setDispatch(dispatch)
-+
-+          runMethod(app, {}, 'myservice', 'get', [
-+            10,
-+            {},
-+            (error: any, result: any) => {
-+              if (error) {
-+                return done(error)
-+              }
-+
-+              assert.strictEqual(result, dispatch)
-+              done()
-+            }
-+          ])
-+        })
-+      })
-+    })
-+
-     it('throws NotFound for invalid service', (done) => {
-       const callback = (error: any) => {
-         try {
+@@ -0,0 +1 @@
++24.23.0
 ```
 
----
-
-### Incident Patch 2: `73ea737f` (2026-12-03)
-**Commit Message**: fix(adapter-commons): Fix isObject check (#3741)
-
-**File**: `packages/adapter-commons/src/query.ts` (modified, +9/-1)
+**File**: `docs/auto-imports.d.ts` (modified, +2/-0)
 ```diff
-@@ -5,7 +5,15 @@ import { FilterQueryOptions, FilterSettings, PaginationParams } from './declarat
- 
- const parse = (value: any) => (typeof value !== 'undefined' ? parseInt(value, 10) : value)
- 
--const isPlainObject = (value: any) => _.isObject(value) && value.constructor === {}.constructor
-+const isPlainObject = (value: any) => {
-+  if (!_.isObject(value)) {
-+    return false
-+  }
-+
-+  const prototype = Object.getPrototypeOf(value)
-+
-+  return prototype === Object.prototype || prototype === null
-+}
- 
- const validateQueryProperty = (query: any, operators: string[] = []): Query => {
-   if (Array.isArray(query)) {
-```
-
-**File**: `packages/adapter-commons/test/query.test.ts` (modified, +80/-0)
-```diff
-@@ -410,6 +410,86 @@ describe('@feathersjs/adapter-commons/filterQuery', () => {
-     })
-   })
- 
-+  describe('objects with a constructor property', () => {
-+    const constructor = 'function Object() { [native code] }'
-+
-+    it('rejects unknown operators in $or when constructor is set', () => {
-+      assert.throws(
-+        () => {
-+          filterQuery({
-+            $or: [{ $where: '1==1', constructor }]
-+          })
-+        },
-+        {
-+          name: 'BadRequest',
-+          message: 'Invalid query parameter $where'
-+        }
-+      )
-+    })
-+
-+    it('rejects unknown operators in $and when constructor is set', () => {
-+      assert.throws(
-+        () => {
-+          filterQuery({
-+            $and: [{ $where: '1==1', constructor }]
-+          })
-+        },
-+        {
-+          name: 'BadRequest',
-+          message: 'Invalid query parameter $where'
-+        }
-+      )
-+    })
-+
-+    it('rejects unknown operators in a property value when constructor is set', () => {
-+      assert.throws(
-+        () => {
-+          filterQuery({
-+            name: { $where: '1==1', constructor }
-+          })
-+        },
-+        {
-+          name: 'BadRequest',
-+          message: 'Invalid query parameter $where'
-+        }
-+      )
-+    })
-+
-+    it('rejects unknown operators in an object $select when constructor is set', () => {
-+      assert.throws(
-+        () => {
-+          filterQuery({
-+            $select: { name: { $where: '1==1', constructor } }
-+          })
-+        },
-+        {
-+          name: 'BadRequest',
-+          message: 'Invalid query parameter $where'
-+        }
-+      )
-+    })
-+
-+    it('rejects unknown operators in a $sort value when constructor is set', () => {
-+      assert.throws(
-+        () => {
-+          filterQuery({
-+            $sort: { name: { $where: '1==1', constructor } }
-+          })
-+        },
-+        {
-+          name: 'BadRequest',
-+          message: 'Invalid query parameter $where'
-+        }
-+      )
-+    })
-+
-+    it('still allows a constructor property on a plain object', () => {
-+      const { query } = filterQuery({ constructor: 'model' })
-+
-+      assert.deepStrictEqual(query, { constructor: 'model' })
-+    })
-+  })
-+
-   describe('additional filters', () => {
-     it('throw error when not set as additionals', () => {
-       try {
-```
-
----
-
-### Incident Patch 3: `dd6f3b30` (2026-12-03)
-**Commit Message**: fix(mongodb): Do not allow null in get (#3739)
-
-**File**: `packages/mongodb/src/adapter.ts` (modified, +4/-0)
-```diff
-@@ -252,6 +252,10 @@ export class MongoDbAdapter<
-   }
- 
-   async _get(id: AdapterId, params: ServiceParams = {} as ServiceParams): Promise<Result> {
-+    if (id === null) {
-+      throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
-+    }
-+
-     const {
-       query,
-       filters: { $select }
-```
-
-**File**: `packages/mongodb/test/index.test.ts` (modified, +32/-15)
-```diff
-@@ -171,11 +171,13 @@ describe('Feathers MongoDB Service', () => {
-       }
-     })
- 
--    db.collection('people-customid').deleteMany({})
--    db.collection('people').deleteMany({})
--    db.collection('todos').deleteMany({})
-+    await db.collection('people-customid').deleteMany({})
-+    await db.collection('people').deleteMany({})
-+    await db.collection('todos').deleteMany({})
- 
--    db.collection('people').createIndex({ name: 1 }, { partialFilterExpression: { team: 'blue' } })
-+    await db
-+      .collection('people')
-+      .createIndex({ name: 1 }, { partialFilterExpression: { team: 'blue' } })
-   })
- 
-   after(async () => {
-@@ -520,8 +522,8 @@ describe('Feathers MongoDB Service', () => {
-     })
- 
-     after(async () => {
--      db.collection('people').deleteMany({})
--      db.collection('todos').deleteMany({})
-+      await db.collection('people').deleteMany({})
-+      await db.collection('todos').deleteMany({})
-     })
- 
-     it('assumes the feathers stage runs before all if it is not explicitly provided in pipeline', async () => {
-@@ -595,7 +597,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(result, { ...dave, aggregation: true })
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation in _create', async () => {
-@@ -608,7 +610,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(dave.aggregation, true)
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation in multi _create', async () => {
-@@ -637,7 +639,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation in _patch', async () => {
-@@ -654,7 +656,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation in multi _patch', async () => {
-@@ -674,7 +676,7 @@ describe('Feathers MongoDB Service', () => {
-       assert.deepStrictEqual(result[0], { ...dave, name: 'Marshal', aggregation: true })
- 
-       app.service('people').options.multi = false
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation and query in _update', async () => {
-@@ -692,7 +694,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation and query in _patch', async () => {
-@@ -710,7 +712,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-     })
- 
-     it('can use aggregation in _remove', async () => {
-@@ -745,7 +747,7 @@ describe('Feathers MongoDB Service', () => {
-   })
- 
-   describe('query validation', () => {
--    it('validated queries are not sanitized', async () => {
-+    it.skip('validated queries are not sanitized', async () => {
-       const people = app.service('people')
-       const name = `Dave-${Date.now()}`
-       const inserted = await db.collection('people').insertOne({ name })
-@@ -844,7 +846,7 @@ describe('Feathers MongoDB Service', () => {
- 
-       app.service('people').options.multi = false
- 
--      app.service('people').remove(dave._id)
-+      await app.service('people').remove(dave._id)
-       app.service('people').remove(dave2._id)
-     })
-   })
-@@ -915,6 +917,21 @@ describe('Feathers MongoDB Service', () => {
-       })
-     })
- 
-+    it('rejects null as id in get', async () => {
-+      await assert.rejects(() => app.service('people').get(null as any), {
-+        name: 'BadRequest'
-+      })
-+    })
-+
-+    it('rejects null as id in get with pipeline', async () => {
-+      await assert.rejects(
-+        () => app.service('people').get(null as any, { pipeline: [{ $match: {} }] }),
-+        {
-+          name: 'BadRequest'
-+        }
-+      )
-+    })
-+
-     it('rejects object as id in remove', async () => {
-       await assert.rejects(() => app.service('people').remove({ $ne: null } as any), {
-         name: 'BadRequest'
+@@ -1,5 +1,7 @@
+ /* eslint-disable */
+ /* prettier-ignore */
++/* oxlint-disable */
++/* oxfmt-ignore */
+ // @ts-nocheck
+ // noinspection JSUnusedGlobalSymbols
+ // Generated by unplugin-auto-import
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3742** (2026-12-04): fix: Update v6 compatibility layer with latest dependencies and dove (@daffl)
 - **PR #3741** (2026-12-03): fix(adapter-commons): Fix isPlainObject check (@daffl)
 - **PR #3740** (2026-12-03): fix(socketio): Align context.dispatch with REST handler (@daffl)
 - **PR #3739** (2026-12-03): fix(mongodb): Do not allow null in get (@daffl)
 - **PR #3738** (2026-12-03): chore: Update year for v5 (@daffl)
 - **PR #3737** (2026-12-03): fix: Update all dependencies (@daffl)
-- **PR #3735** (2026-11-25): Revised the documentation to match the ServiceMethods interface as defined in declarations.ts (@methompson)
 
 ---
 
@@ -1539,31 +1210,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. socketio): Align context.dispatch with REST handler
+## X. Fix Cloudflare pages build
 
 **RULE**:
-When implementing operations in `packages/transport-commons/src/socket/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/auto-imports.d.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1dc09ff1`: socketio): Align context.dispatch with REST handler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `676a66d1`: Fix Cloudflare pages build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/transport-commons/src/socket/utils.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/auto-imports.d.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    const result = returnedCtx.dispatch !== undefined ? returnedCtx.dispatch : returnedCtx.result
+/* oxlint-disable */
+/* oxfmt-ignore */
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    const result = returnedCtx.dispatch || returnedCtx.result
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1dc09ff1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `676a66d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T13:26:28.177Z",
+  "last_updated": "2026-12-06T13:40:34.427Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4491,14 +4491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-feathersjs-feathers",
-      "content_hash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
-      "verified_at": "2026-12-03T20:49:22.936Z",
+      "content_hash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
+      "verified_at": "2026-12-06T13:40:31.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:49:22.936Z"
+      "last_updated": "2026-12-06T13:40:31.234Z"
     },
     "litmuschaos/litmus": {
       "repository": "litmuschaos/litmus",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
-      "verified_at": "2026-12-05T15:13:56.493Z",
+      "content_hash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
+      "verified_at": "2026-12-06T13:40:34.426Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:13:56.493Z"
+      "last_updated": "2026-12-06T13:40:34.426Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -21629,6 +21629,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-06T12:41:11.756Z"
+    },
+    "anymorph-ai/morph-code": {
+      "repository": "anymorph-ai/morph-code",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-anymorph-ai-morph-code",
+      "content_hash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
+      "verified_at": "2026-12-06T13:40:27.597Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-06T13:40:27.597Z"
     }
   },
   "repos": {

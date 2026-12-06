@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T13:26:28.174Z",
-  "total_cycles_completed": 15797,
-  "total_learnings_persisted": 15797,
-  "total_rules_promoted": 13673,
+  "last_updated": "2026-12-06T13:40:34.424Z",
+  "total_cycles_completed": 15800,
+  "total_learnings_persisted": 15800,
+  "total_rules_promoted": 13676,
   "history": [
-    {
-      "timestamp": "2026-12-05T20:32:34.736Z",
-      "repository": "iPlug2/iPlug2",
-      "learningId": "learn-github-iplug2-iplug2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T20:42:36.568Z",
-      "repository": "deepseek-ai/DeepSeek-V3",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T20:42:38.765Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T20:42:51.353Z",
       "repository": "vespa-engine/vespa",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T13:26:28.174Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:40:27.594Z",
+      "repository": "anymorph-ai/morph-code",
+      "learningId": "learn-github-anymorph-ai-morph-code",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:40:31.231Z",
+      "repository": "feathersjs/feathers",
+      "learningId": "learn-github-feathersjs-feathers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:40:34.424Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

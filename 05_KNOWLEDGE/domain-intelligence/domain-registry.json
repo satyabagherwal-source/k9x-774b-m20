@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T13:27:02.903Z",
-  "total_records": 3515,
+  "last_updated": "2026-12-06T13:40:42.769Z",
+  "total_records": 3517,
   "domains": {
     "A": {
       "total": 34,
@@ -2087,7 +2087,7 @@
       ]
     },
     "H": {
-      "total": 883,
+      "total": 885,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2971,7 +2971,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-",
         "DOM-H-4741D0C4",
         "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
-        "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le"
+        "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
+        "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari"
       ]
     },
     "I": {
@@ -11967,8 +11969,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "93843a3d1c8063ea3aaa04653bed030c02e96af2bf8800a4c0afc0ee7141e415",
-      "created_at": "2026-12-05T15:13:57.043Z"
+      "content_hash": "154a42c60bcc8196d474ee9e010a431e03f6a7b22b8d960d41aafe8d6959794e",
+      "created_at": "2026-12-06T13:40:34.925Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12087,8 +12089,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "8f743d3a10b2c79bedbc36d4a912c895437fff8b4302716f2fa36508b4cab428",
-      "created_at": "2026-12-05T15:14:08.711Z"
+      "content_hash": "4d9ce386493857bb3bb8204aaf94215b08e2ce0e4dbcbdff6526d0d271e751df",
+      "created_at": "2026-12-06T13:40:42.769Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -47471,8 +47473,8 @@
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "repository": "feathersjs/feathers",
-      "content_hash": "63a7ee1d551f19669ff08d73e6dc27059ddd21a6acc41c4f79cba49691af4686",
-      "created_at": "2026-12-03T20:49:23.697Z"
+      "content_hash": "fc8927d027ce4f9881773b9752a0f0b37e9cb5cddd9f55c2849c747ed3f34758",
+      "created_at": "2026-12-06T13:40:31.847Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant",
@@ -47480,8 +47482,8 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-learnings-technical-construction-intelligence-feathersjs-fea.md",
       "repository": "feathersjs-feathers-learnings",
-      "content_hash": "e2288d50104260355e11cf18554d283838a7238b03e2e7f37c6fb2a0d0bfc046",
-      "created_at": "2026-12-03T20:49:38.461Z"
+      "content_hash": "a4bb526e64423bcd46f217d11e90a9f63347b0079fe155bdbae988482ed4fb88",
+      "created_at": "2026-12-06T13:40:40.456Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian",
@@ -61254,6 +61256,24 @@
       "confidence": 0.65,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T13:26:56.970Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: anymorph-ai/morph-code Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-anymorph-ai-morph-code-technical-construction-intelligence-anymorph-ai-morph-cod.md",
+      "repository": "anymorph-ai/morph-code",
+      "content_hash": "d73af8d734a2abb572456f039f75cdc4b47a1a97f18329e7b3998faf754d7afe",
+      "created_at": "2026-12-06T13:40:28.157Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-anymorph-ai-morph-code-learnings-technical-construction-intelligence-anymorph-ai.md",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "content_hash": "bd177968c72ce16633125093d26e282b4de5b1c1afbbdb29dc47331a94178532",
+      "created_at": "2026-12-06T13:40:39.072Z"
     }
   }
 }

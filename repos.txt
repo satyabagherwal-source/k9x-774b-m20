@@ -5732,3 +5732,7 @@ https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-06T12:41:04.858Z] ---
 # [AI-AGENTS] rlaope/oh-my-hermes (3733 score) - ⚚ The ultrawork agent with AI coworkers wired into you
 https://github.com/rlaope/oh-my-hermes
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-06T13:40:15.524Z] ---
+# [MOBILE-CROSS-PLATFORM] anymorph-ai/morph-code (2513 score) - Native macOS SwiftUI + pure-Go coding agent studio with built-in Live Web Previe
+https://github.com/anymorph-ai/morph-code

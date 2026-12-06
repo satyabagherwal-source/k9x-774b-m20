@@ -16745,3 +16745,6 @@ Every entry in this ledger must capture:
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `c973d3f2` | Multi-dimensional audit evidence | 2026-12-06T13:26:23.457Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `38ca2b3e` | Multi-dimensional audit evidence | 2026-12-06T13:26:28.169Z |
 | `learn-dom-j-774ae610` | `project://melnixdev-seo-crawl-audit` | `7817233f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | 2026-12-06T13:26:57.005Z |
+| `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `52acd590` | Multi-dimensional audit evidence | 2026-12-06T13:40:27.586Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `676a66d1` | Multi-dimensional audit evidence | 2026-12-06T13:40:31.226Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `7beb4ed1` | Multi-dimensional audit evidence | 2026-12-06T13:40:34.419Z |
