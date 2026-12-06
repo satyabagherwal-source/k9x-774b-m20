@@ -16673,3 +16673,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-8fc914ee` | `project://react-react-native` | `40cead47` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-06T07:18:16.187Z |
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-06T07:28:21.777Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `dea0de78` | Multi-dimensional audit evidence | 2026-12-06T07:28:31.836Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-06T07:38:35.819Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `925c7d74` | Multi-dimensional audit evidence | 2026-12-06T07:38:43.792Z |

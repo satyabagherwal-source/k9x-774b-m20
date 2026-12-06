@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T07:28:39.557Z",
-  "total_records": 3466,
+  "last_updated": "2026-12-06T07:38:51.523Z",
+  "total_records": 3468,
   "domains": {
     "A": {
       "total": 34,
@@ -1350,7 +1350,7 @@
       ]
     },
     "F": {
-      "total": 149,
+      "total": 151,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1500,7 +1500,9 @@
         "DOM-F-D00A1EA3",
         "domain_intelligence-design-intelligence-automattic-harper-core-invariants",
         "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants",
-        "DOM-F-85860ECD"
+        "DOM-F-85860ECD",
+        "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
+        "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants"
       ]
     },
     "G": {
@@ -20377,8 +20379,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "3f903c7637583b4484aa0bdef4dea8d99ebf811fc15bc9551beee54749d5d035",
-      "created_at": "2026-12-02T09:28:28.374Z"
+      "content_hash": "ffe5e187efb2ef500578ad4c6347f3dabd06adaa34a63aa94f4ba4df82ff7b8b",
+      "created_at": "2026-12-06T07:38:36.155Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -20437,8 +20439,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "73c68ff8fd64961d6c9f861c614ed05f6f667fcf1f2631a1d433017311d10f10",
-      "created_at": "2026-12-02T09:28:50.251Z"
+      "content_hash": "87113a3dff5c27586dd0d28f9d44cc6110dee505d046e32101350dcc91a7a9fc",
+      "created_at": "2026-12-06T07:38:48.318Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -47413,8 +47415,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7b2b927b16bdb74ff0b160bb465d0660f7891f79594b09e5048b73981f36efd0",
-      "created_at": "2026-12-06T06:21:30.618Z"
+      "content_hash": "a043907a8d041e65e99eac352a7488d4e76e0283d74df0f6eea74dc0f13c9339",
+      "created_at": "2026-12-06T07:38:51.523Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
@@ -60104,6 +60106,24 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T07:18:16.131Z"
+    },
+    "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: storybookjs/storybook Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-design-intelligence-storybookjs-storybook-core-invariants.md",
+      "repository": "storybookjs/storybook",
+      "content_hash": "62ca8387c111eba2b2e05a1ed0df60d0d0a759fbd927ce1fd4c970b349ee0459",
+      "created_at": "2026-12-06T07:38:44.422Z"
+    },
+    "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: storybookjs-storybook-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-learnings-design-intelligence-storybookjs-storybook-learni.md",
+      "repository": "storybookjs-storybook-learnings",
+      "content_hash": "c06dfa0042fa9123577d427e323e66f5161b8fe5ee2e85211a3cf6a58fb2e9a4",
+      "created_at": "2026-12-06T07:38:49.438Z"
     }
   }
 }

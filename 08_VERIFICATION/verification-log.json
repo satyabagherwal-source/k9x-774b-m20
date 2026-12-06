@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-V5L5",
-    "timestamp": "2026-12-04T18:11:12.521Z",
-    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-    "contentHash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-V7L6",
-    "timestamp": "2026-12-04T18:11:15.114Z",
-    "repository": "rosenpass/rosenpass",
-    "learningId": "learn-github-rosenpass-rosenpass",
-    "contentHash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-VCAI",
     "timestamp": "2026-12-04T18:11:21.210Z",
     "repository": "CrossPaste/crosspaste-desktop",
@@ -7490,6 +7460,36 @@
     "repository": "DNSControl/dnscontrol",
     "learningId": "learn-github-dnscontrol-dnscontrol",
     "contentHash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-5BC6",
+    "timestamp": "2026-12-06T07:38:35.814Z",
+    "repository": "fishaudio/drama-3",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-5HHN",
+    "timestamp": "2026-12-06T07:38:43.787Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

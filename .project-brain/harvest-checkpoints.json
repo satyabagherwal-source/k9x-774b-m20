@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:28:31.845Z",
+  "last_updated": "2026-12-06T07:38:43.802Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
-      "verified_at": "2026-12-02T09:28:28.109Z",
+      "content_hash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
+      "verified_at": "2026-12-06T07:38:35.828Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:28:28.109Z"
+      "last_updated": "2026-12-06T07:38:35.828Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
-      "verified_at": "2026-12-03T17:34:01.900Z",
+      "content_hash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
+      "verified_at": "2026-12-06T07:38:43.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:34:01.900Z"
+      "last_updated": "2026-12-06T07:38:43.802Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",

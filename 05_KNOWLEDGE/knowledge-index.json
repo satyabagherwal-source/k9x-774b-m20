@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T07:28:39.800Z",
+  "last_updated": "2026-12-06T07:38:51.805Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31305,
+  "total_items": 31309,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "acd4eb811de3bd4344c58754576653b72456956e3ab76735180715c47fa67a03",
+      "content_hash": "319eb848bbe36a6871bce00081a517a00fb1b3da38f2147352304fbfcc52cfe2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:21:30.859Z"
+      "persisted_at": "2026-12-06T07:38:51.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114273,10 +114273,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "d6fce043",
-      "content_hash": "542ac1922710cbe9c7242746514cb9a1db077f0955074526ecb32e62e90b712e",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:34:02.672Z"
+      "source_version": "925c7d74",
+      "content_hash": "85c03785342b86dcc80dcf597919c359b4f6db7968b71b482ea12ddd6ce40ef6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T07:38:44.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114285,10 +114285,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "d6fce043",
-      "content_hash": "afd12308b1a6a3c84decd8266c3b8a965fa1c307cbcd509770af57ac4689f8c2",
+      "source_version": "925c7d74",
+      "content_hash": "6a4dddc04ada498e95a43864c46c5eddd952cf033c1e7129fd819261dd6b7af5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:34:02.893Z"
+      "persisted_at": "2026-12-06T07:38:44.928Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114322,9 +114322,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "54b5028b9d1bc12bcc31281496fad23e6cc1eb3a30816e01fe0605ecceb2a15a",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:34:15.039Z"
+      "content_hash": "d005222214c0d493d89a948326732f178f89afdd798199efe26106b46dd11462",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T07:38:49.763Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114334,9 +114334,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "07015d8b413a8f5bc631c2499b0f52b9a193381400426d260b91fa2ae10ea34f",
+      "content_hash": "8c4f4d5be60ac61d33c17566ad920377d563b895ff2d82b03f878187ecee18c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:34:15.231Z"
+      "persisted_at": "2026-12-06T07:38:50.131Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -249260,7 +249260,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
+      "content_hash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
       "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "promoted_rules": [],
@@ -249269,7 +249269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:28:27.808Z",
+      "verified_at": "2026-12-06T07:38:35.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249286,9 +249286,9 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "repository": "fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "3f903c7637583b4484aa0bdef4dea8d99ebf811fc15bc9551beee54749d5d035",
+      "content_hash": "ffe5e187efb2ef500578ad4c6347f3dabd06adaa34a63aa94f4ba4df82ff7b8b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T09:28:28.374Z"
+      "persisted_at": "2026-12-06T07:38:36.155Z"
     },
     "learn-github-kcl-lang-kcl": {
       "learning_id": "learn-github-kcl-lang-kcl",
@@ -249401,9 +249401,9 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "repository": "hf-fishaudio-drama-3-learnings",
       "source_version": "HEAD",
-      "content_hash": "73c68ff8fd64961d6c9f861c614ed05f6f667fcf1f2631a1d433017311d10f10",
+      "content_hash": "87113a3dff5c27586dd0d28f9d44cc6110dee505d046e32101350dcc91a7a9fc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T09:28:50.251Z"
+      "persisted_at": "2026-12-06T07:38:48.318Z"
     },
     "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable": {
       "item_id": "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable",
@@ -281518,8 +281518,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "d6fce043",
-      "content_hash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
+      "source_version": "925c7d74",
+      "content_hash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -281562,6 +281562,11 @@
           "number": 12056,
           "title": "test(change-detection): make the filename cases catch the bugs they name",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12560,
+          "title": "Empirical Invariant Guard in resolver-factory.test.ts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281569,7 +281574,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:34:01.594Z",
+      "verified_at": "2026-12-06T07:38:43.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366285,9 +366290,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b2b927b16bdb74ff0b160bb465d0660f7891f79594b09e5048b73981f36efd0",
+      "content_hash": "a043907a8d041e65e99eac352a7488d4e76e0283d74df0f6eea74dc0f13c9339",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T06:21:30.618Z"
+      "persisted_at": "2026-12-06T07:38:51.523Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -416905,13 +416910,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E69M-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5N78-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f941f49b9be5342469e9c0d0373e7dacc0993b075b1cfe99f61813bf36b31eb1",
+      "content_hash": "453bcc19e7740f3ee833b8136db11b0b01cc7812df6ed614b899e26bb617bbed",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T06:21:30.301Z"
+      "persisted_at": "2026-12-06T07:38:51.194Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",
@@ -434612,6 +434617,56 @@
       "content_hash": "2dbf0ff13e4b6f359d01d5549d173ec8a7590325ff7a140d9d2576cb30c43bf0",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T07:28:38.080Z"
+    },
+    "rule-12560": {
+      "learning_id": "rule-12560",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12560,
+      "title": "Empirical Invariant Guard in resolver-factory.test.ts",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "925c7d74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T07:38:43.471Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-resolver-factory-test-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-resolver-factory-test-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5LMG-empirical-invariant-guard-in-resolver-factory-test-ts.md",
+      "title": "Empirical Invariant Guard in resolver-factory.test.ts",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d893055e74938cdf0c078270d2a4622051f15d303809f8ea28c51897752f7c6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T07:38:49.145Z"
+    },
+    "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-design-intelligence-storybookjs-storybook-core-invariants.md",
+      "title": "Design Intelligence: storybookjs/storybook Core Invariants",
+      "repository": "storybookjs/storybook",
+      "source_version": "925c7d74",
+      "content_hash": "62ca8387c111eba2b2e05a1ed0df60d0d0a759fbd927ce1fd4c970b349ee0459",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T07:38:44.422Z"
+    },
+    "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-learnings-design-intelligence-storybookjs-storybook-learni.md",
+      "title": "Design Intelligence: storybookjs-storybook-learnings Core Invariants",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c06dfa0042fa9123577d427e323e66f5161b8fe5ee2e85211a3cf6a58fb2e9a4",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T07:38:49.438Z"
     }
   },
   "ai-builder-brain": {

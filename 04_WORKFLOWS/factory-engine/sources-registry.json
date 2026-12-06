@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T07:28:35.456Z",
-    "lastVerified": "2026-12-06T07:28:35.456Z",
+    "lastChecked": "2026-12-06T07:38:47.746Z",
+    "lastVerified": "2026-12-06T07:38:47.746Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T06:54:41.904Z",
-    "lastVerified": "2026-12-06T06:54:41.904Z",
+    "lastChecked": "2026-12-06T07:38:47.216Z",
+    "lastVerified": "2026-12-06T07:38:47.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -276,12 +276,12 @@
     "officialUrl": "https://github.com/storybookjs/storybook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T17:34:00.442Z",
-    "lastVerified": "2026-12-03T17:34:00.442Z",
+    "lastChecked": "2026-12-06T07:38:42.305Z",
+    "lastVerified": "2026-12-06T07:38:42.305Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
+    "contentHash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
@@ -1153,8 +1153,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T02:32:31.713Z",
-    "lastVerified": "2026-12-06T02:32:31.713Z",
+    "lastChecked": "2026-12-06T07:38:42.109Z",
+    "lastVerified": "2026-12-06T07:38:42.109Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1886,9 +1886,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-05T03:24:58.352Z",
+    "lastChecked": "2026-12-06T07:38:32.004Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-05T03:24:58.352Z"
+    "lastVerified": "2026-12-06T07:38:32.004Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -3297,9 +3297,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-05T09:11:54.322Z",
+    "lastChecked": "2026-12-06T07:38:44.646Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-05T09:11:54.322Z"
+    "lastVerified": "2026-12-06T07:38:44.646Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -5918,9 +5918,9 @@
   "octodns-octodns": {
     "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
-    "lastChecked": "2026-12-05T11:18:39.388Z",
+    "lastChecked": "2026-12-06T07:38:39.552Z",
     "revisionIdentifier": "31bb4d3b",
-    "lastVerified": "2026-12-05T11:18:39.388Z"
+    "lastVerified": "2026-12-06T07:38:39.552Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -8533,12 +8533,12 @@
     "officialUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T09:28:27.369Z",
-    "lastVerified": "2026-12-02T09:28:27.369Z",
+    "lastChecked": "2026-12-06T07:38:34.755Z",
+    "lastVerified": "2026-12-06T07:38:34.755Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fishaudio-drama-3",
-    "contentHash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
+    "contentHash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1455,8 +1455,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceVersion": "hf-fishaudio-drama-3",
     "license": "Open-Source",
-    "contentHash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
-    "lastHarvestedAt": "2026-12-02T09:28:28.101Z",
+    "contentHash": "3f160ce5bfb7c916ddd4104c2735d1993bf9af105d0f3df25189a54d0fb6e2c3",
+    "lastHarvestedAt": "2026-12-06T07:38:35.819Z",
     "learningId": "learn-huggingface-fishaudio-drama-3"
   },
   "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "d6fce043",
+    "sourceVersion": "925c7d74",
     "license": "MIT",
-    "contentHash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
-    "lastHarvestedAt": "2026-12-03T17:34:01.892Z",
+    "contentHash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
+    "lastHarvestedAt": "2026-12-06T07:38:43.792Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {

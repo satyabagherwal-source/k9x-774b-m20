@@ -4,22 +4,22 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "d6fce043",
+  "source_version": "925c7d74",
   "license": "MIT",
-  "timestamp": "2026-12-03T17:34:02.179Z",
+  "timestamp": "2026-12-06T07:38:44.135Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `d6fce043`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T17:34:02.179Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `925c7d74`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T07:38:44.135Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `storybookjs/storybook` (Commit: `d6fce043`)
+- **Target Repository**: `storybookjs/storybook` (Commit: `925c7d74`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:34:00.442Z  
+> **Harvest Timestamp**: 2026-12-06T07:38:42.305Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91869 stars
+- **Stars / Engagement**: 91896 stars
 
 ---
 
@@ -566,11 +566,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38014** (2026-12-03): **[Bug]: Server docgen builds a TypeScript program for every tsconfig in the project-reference graph and runs out of memory (Vue 3, 11.0.1)**
-  *Symptoms*: ### Describe the bug  In a pnpm monorepo that uses TypeScript project references, `storybook build` with server docgen ends with `docgen worker died … ERR_WORKER_OUT_OF_MEMORY`, at the default heap and with `--max-old-space-size=8192`. Same symptom as #37401. This issue reports two causes that I measured, and what happened when I took them out.  **Cause 1: a program for every referenced tsconfig, built when the project is created.** `findMatchTSConfig` → `getReferencesChains` calls `getOrCreateConfiguredProject` for every tsconfig in the reference graph, to read its command line. `getOrCreateConfiguredProject` then runs `this.watchProgramSourceDirs(project)`, which calls `getSourceFilePaths()` → `getProgram()`. So each referenced tsconfig gets a full program at once, whether or not a component is ever extracted from it. This also happens in `storybook build`. The call is still there on `next`.  ``` getSourceFilePaths ← watchProgramSourceDirs ← getOrCreateConfiguredProject ← getCommandLine ← getReferencesChains ← findTSConfig ← findDirectIncludeTsconfig ← findMatchTSConfig ← getProjectForFile ```  **Cause 2: one file that no tsconfig lists builds every remaining program.** When `findDirectIncludeTsconfig` finds nothing, `findIndirectReferenceTsconfig` calls `hasSourceFile` on every configured project, and `hasSourceFile` builds each project's program. Here the file was a `.ts` component file next to stories, in a folder its `tsconfig.json` did not include.  ### Measurements  M
+- **Issue #38039** (2026-12-04): **Vue3-vite: Alias only the bare vue specifier**
+  *Symptoms*: Closes #38038  ## What I did  - Alias only the bare `vue` specifier to `vue/dist/vue.esm-bundler.js`, with `{ find: /^vue$/, replacement: ... }`, so `vue/server-renderer` and other `vue/*` subpaths resolve to the files of the `vue` package. - Add `vue-template.test.ts`, which resolves `vue` and `vue/server-renderer` through a Vite server that uses the plugin.  <details> <summary>Detailed changes</summary>  `@storybook/vue3-vite` set `alias: { vue: 'vue/dist/vue.esm-bundler.js' }`. Vite string aliases also match subpaths, so `vue/server-renderer` became `vue/dist/vue.esm-bundler.js/server-renderer`, which does not exist.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected, so every story that imports an SFC was selected whatever file changed. In a Vue app with about 100 stories, a change to one unrelated file selected 106 of 109 stories. With `vue/server-renderer` resolving, it selected none, and a component change still selected its own stories.  The alias is now in array form. Vite merges it with the alias of the user's config, in object or array form, as before. The `vue` key does not match `vue/...` anymore, and nothing in the repo imports a `vue/*` subpath that relied on the rewrite.  The new test uses the `ssr` environment, as the module graph of `vitest related` does. With the old 
 
-- **Issue #38010** (2026-12-03): **Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s**
-  *Symptoms*: ## What I did  Docgen's worker thread now gets a memory limit derived from the machine: half of what the process may use (a container's limit if there is one), at most 8 GB, and only when that is more than Node's default. This helps large TypeScript 6 projects, whose TypeScript program is bigger than 70% of Node's default limit.  A large Next.js project, TypeScript 6, Node 26.14, a 60 GB machine (worker limit 8 GB instead of 4 GB), medians of 6 pairs. In `storybook dev`, four `docs show` calls alternate between the app's tsconfig and the root tsconfig:  | | `next` | This PR | | -- | -- | -- | | 1. A component of the app | 8.0 s | 7.4 s | | 2. A component under the root tsconfig | 19.3 s | 19.3 s | | 3. Another component of the app | 5.6 s | 2.1 s | | 4. Another component under the root tsconfig | 21.9 s | 2.1 s | | `storybook build` | 95.6 s | 58.2 s | | Peak memory, `storybook build` | 7.3 GB | 7.2 GB | | `storybook dev` in an 8 GB container | worker dies, root-tsconfig docs fail | all docs work |  On `next`, every switch disposes and rebuilds the TypeScript program ("recycled its TypeScript program" in 6 of 6 runs, 0 of 6 with this PR).  Memory use does not go down: the program is kept instead of rebuilt. An explicit `--max-old-space-size` still decides the worker's limit. A container's limit is respected, so a 4 GB container behaves as before. On TypeScript 7.1 nothing changes.  <details> <summary>Detailed changes</summary>  **Change** (`docgen-worker-client.ts`, one funct
+- **Issue #38038** (2026-12-04): **[Bug]: vue3-vite alias rewrites vue/server-renderer, so vitest related selects every story**
+  *Symptoms*: ### Describe the bug  `@storybook/vue3-vite` sets the Vite alias `vue: 'vue/dist/vue.esm-bundler.js'` in `code/frameworks/vue3-vite/src/plugins/vue-template.ts`. Vite string aliases also match subpaths, so `vue/server-renderer` is rewritten to `vue/dist/vue.esm-bundler.js/server-renderer`, which does not resolve.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode with `@storybook/addon-vitest`, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected. So every story that imports any SFC is selected, whatever file changed.  In a Vue app with about 100 stories, changing one unrelated file selected 106 of 109 stories. With the alias below added it selected none, and changing a component still selected its own stories.  I think the fix is to alias only the bare specifier: `{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }`. I'll open a PR.  ### Reproduction link  https://github.com/seanogdev/storybook-vue-alias-subpath-repro  ### Reproduction steps  1. Clone the repo, run `pnpm install` and `pnpm exec playwright install chromium`. 2. Run `pnpm check:resolve`. `vue/server-renderer` resolves to `vue/dist/vue.esm-bundler.js/server-renderer`. 3. Run `pnpm related`, which is `vitest related src/unrelated.ts --run --project storybook`. `src/unrelated.ts` is imported by nothing, so no story should run. Both stories run (`Affected 2 of 2 test 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -587,679 +587,341 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9414dc6` (2026-12-03)
-**Commit Message**: test(change-detection): make the filename cases catch the bugs they name
+### Incident Patch 1: `f0385498` (2026-12-04)
+**Commit Message**: Merge pull request #38026 from abdul-karim-mia/fix/38023-strip-resolver-query
 
-The leading-space case used a path under src/, which the old trimming never touched, and the
-non-ASCII name made the test fail on next for that reason alone. Split it: non-ASCII names, a
-leading space at the repository root, and a quote in a path, each failing on next for its own
-reason.
+Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +34/-6)
+**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts` (modified, +56/-0)
 ```diff
-@@ -203,18 +203,46 @@ describe('GitDiffProvider.getChangedFiles()', () => {
+@@ -49,6 +49,62 @@ describe('ChangeDetectionResolverFactory', () => {
+       expect(await r.resolve(a, './b')).toBe(b);
      });
-   });
  
--  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-+  it('keeps paths with non-ASCII characters as git stores them', async () => {
-     write('src/Größe.tsx', 'initial');
--    write('src/ Leading.tsx', 'initial');
--    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
--    git('commit', '-qm', 'add non-ascii and leading-space files');
-+    git('add', 'src/Größe.tsx');
-+    git('commit', '-qm', 'add non-ascii file');
-     write('src/Größe.tsx', 'edited');
--    write('src/ Leading.tsx', 'edited');
-     write('src/Knöpfe.tsx', 'untracked');
- 
-     expect(await changedFiles()).toEqual({
--      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
-+      changed: ['src/Größe.tsx'],
-       new: ['src/Knöpfe.tsx'],
-     });
-   });
-+
-+  it('keeps the leading space of a path at the repository root', async () => {
-+    write(' Leading.tsx', 'initial');
-+    git('add', ' Leading.tsx');
-+    git('commit', '-qm', 'add leading-space file');
-+    write(' Leading.tsx', 'edited');
-+    write(' Untracked.tsx', 'untracked');
-+
-+    expect(await changedFiles()).toEqual({
-+      changed: [' Leading.tsx'],
-+      new: [' Untracked.tsx'],
++    it('strips query and fragment suffixes from resolved file paths', async () => {
++      const a = write('src/a.ts');
++      const css = write('src/styles.css', '.btn {}');
++      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
++      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
++      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
++      expect(await r.resolve(a, './styles.css#section')).toBe(css);
++      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
 +    });
++
++    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
++      const a = write('pkg#1/src/a.ts');
++      const css = write('pkg#1/src/styles.css', '.btn {}');
++      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
++      expect(await r.resolve(a, './styles.css')).toBe(css);
++      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
++    });
++
++    it('preserves real filenames containing `#`', async () => {
++      const a = write('src/a.ts');
++      const button = write('src/Button#v2.tsx');
++      const css = write('src/x#y.css', '.btn {}');
++      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
++      expect(await r.resolve(a, './Button#v2')).toBe(button);
++      expect(await r.resolve(a, './Button#v2.tsx')).toBe(button);
++      expect(await r.resolve(a, './x#y.css')).toBe(css);
++    });
++
++    it('strips queries on package subpath imports and node_modules resolutions', async () => {
++      const internalCss = write('src/s.css', '.btn {}');
++      writeFileSync(
++        join(dir, 'package.json'),
++        JSON.stringify({ name: 'app', imports: { '#internal/*': './src/*' } })
++      );
++      const pkgCss = write('node_modules/query-pkg/styles.css', '.pkg {}');
++      writeFileSync(
++        join(dir, 'node_modules/query-pkg/package.json'),
++        JSON.stringify({ name: 'query-pkg', exports: { './style.css': './styles.css' } })
++      );
++      const from = write('src/a.ts');
++      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
++      expect(await r.resolve(from, '#internal/s.css?raw')).toBe(internalCss);
++      expect(await r.resolve(from, 'query-pkg/style.css?inline')).toBe(pkgCss);
++    });
++
++    it('strips queries contributed by alias targets', async () => {
++      const from = write('src/a.ts');
++      const css = write('src/styles.css', '.btn {}');
++      const r = new ChangeDetectionResolverFactory({
++        projectRoot: dir,
++        alias: { '@s': join(dir, 'src/styles.css?inline') },
++      });
++      expect(await r.resolve(from, '@s')).toBe(css);
++      expect(await r.resolve(from, '@s?raw')).toBe(css);
++    });
++
+     it('returns null for bare specifiers without node_modules', async () => {
+       const a = write('src/a.ts');
+       const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
+```
+
+**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.ts` (modified, +29/-3)
+```diff
+@@ -1,3 +1,5 @@
++import { statSync } from 'node:fs';
++
+ import { join } from 'pathe';
+ 
+ import { ResolverFactory as OxcResolverFactory } from 'oxc-resolver';
+@@ -11,6 +13,28 @@ import type { ImportEdge } from '../parser-registry/types.ts';
+ 
+ const DEFAULT_EXTENSIONS = ['.tsx', '.ts', '.d.ts', '.jsx', '.js', '.mjs', '.cjs', '.json'];
+ 
++const isFile = (filePath: string): boolean =>
++  statSync(filePath, { throwIfNoEntry: false })?.isFile() ?? false;
++
++/**
++ * `oxc-resolver` returns `<file><?query><#fragment>`; keep the longest prefix
++ * that exists as a file on disk so query/fragment suffixes collapse to the real
++ * file while filenames or ancestor directories containing `#` stay intact.
++ */
++function toFilePath(resolvedPath: string): string {
++  if (!/[?#]/.test(resolvedPath) || isFile(resolvedPath)) {
++    return resolvedPath;
++  }
++  const markers = Array.from(resolvedPath.matchAll(/[?#]/g), (m) => m.index);
++  for (let i = markers.length - 1; i >= 0; i -= 1) {
++    const candidate = resolvedPath.slice(0, markers[i]);
++    if (isFile(candidate)) {
++      return candidate;
++    }
++  }
++  return resolvedPath;
++}
++
+ /**
+  * `ModuleResolveConfig.alias` accepts both Vite shapes:
+  *   - `Record<string, string>` (object form)
+@@ -138,7 +162,9 @@ export class ChangeDetectionResolverFactory {
+    * per-package tsconfig does not extend it. Only then does package resolution run through
+    * `node_modules`, from `from` and then from the project root.
+    *
+-   * Returns the absolute resolved path, or `null` if every attempt fails.
++   * Returns the absolute resolved file path with any trailing query or fragment
++   * collapsed to the underlying file (including `?raw` and `?url` imports, so edits
++   * invalidate dependent stories conservatively), or `null` if every attempt fails.
+    * Never throws — internal errors are converted to `null` and a debug-level log
+    * line is emitted.
+    */
+@@ -153,15 +179,15 @@ export class ChangeDetectionResolverFactory {
+       for (const origin of origins) {
+         const { path } = await paths.resolveFileAsync(origin, specifier);
+         if (path) {
+-          return path;
++          return toFilePath(path);
+         }
+       }
+ 
+       let error: string | undefined;
+       for (const origin of origins) {
+         const result = await packages.resolveFileAsync(origin, specifier);
+         if (result.path) {
+-          return result.path;
++          return toFilePath(result.path);
+         }
+         error ??= result.error;
+       }
+```
+
+---
+
+### Incident Patch 2: `f44ab403` (2026-12-03)
+**Commit Message**: fix(docs): show-story resolves in full when a component has no story docs
+
+Web Components build no story docs when docgen throws. show-story then
+answered "Story not found" for a story that exists; it now fails with
+the docgen error, as on next.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `code/core/src/shared/open-service/toolsets/docs/access-local.ts` (modified, +2/-2)
+```diff
+@@ -18,7 +18,7 @@ import { getRegisteredServices, getService } from '../../service-registry.ts';
+ import type { ToolsetGetService } from '../../toolset-definition.ts';
+ import { createManifestDocsAccess, type RawManifests } from './access-manifest.ts';
+ import { createServiceDocsAccess } from './access-service.ts';
+-import { listEntryNames, resolveStories, type DocsAccess } from './access.ts';
++import { listEntryNames, resolveStoryEntry, type DocsAccess } from './access.ts';
+ 
+ export type LocalDocsAccessOptions = {
+   /** Reads the live inline manifests, e.g. core-server's `loadManifests`. */
+@@ -40,7 +40,7 @@ export function createLocalDocsAccess({ getManifests }: LocalDocsAccessOptions):
+   return {
+     list: (options) => pick().list(options),
+     resolve: (id) => pick().resolve(id),
+-    resolveStories: (id) => resolveStories(pick(), id),
++    resolveStories: (id) => resolveStoryEntry(pick(), id),
+     listNames: () => listEntryNames(pick()),
+   };
+ }
+```
+
+**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.test.ts` (modified, +13/-0)
+```diff
+@@ -404,6 +404,19 @@ describe('showStory over createServiceDocsAccess', () => {
+     expect(docgen).not.toHaveBeenCalled();
+     expect(mdxForComponent).not.toHaveBeenCalled();
+   });
++
++  it('fails with the docgen error when a listed component has no story docs', async () => {
++    storyDocs.mockResolvedValue(undefined);
++    docgen.mockRejectedValue(new Error('docgen failed'));
++    const toolset = createDocsToolset({ docsAccess: createAccess() });
++
++    await expect(
++      toolset.methods.showStory.handler(
++        { storyId: 'alpha--primary' },
++        { transport: 'mcp', getService: () => ({}) as never }
++      )
++    ).rejects.toThrow('docgen failed');
++  });
+ });
+ 
+ describe('a story without the manifest tag, read from the registered services', () => {
+```
+
+**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.ts` (modified, +8/-7)
+```diff
+@@ -196,20 +196,21 @@ export function createServiceDocsAccess({ getService }: ServiceDocsAccessOptions
+     // Story docs name the component and carry its import, so a story is shown without docgen.
+     async resolveStories(id) {
+       const manifestIndex = await getManifestIndex();
+-      if (!manifestIndex.components.some((entry) => entry.id === id)) {
++      const component = manifestIndex.components.find((entry) => entry.id === id);
++      if (!component) {
+         return undefined;
+       }
+       const storyDocs = await loadOptionalComponentPayload(
+         getStoryDocs().queries.storyDocs.loaded({ id, scope: 'manifest' })
+       );
++      // Web Components build no story docs when docgen throws: `resolve` then fails with that error.
++      if (!storyDocs) {
++        return resolveComponent(component);
++      }
++      const { name, import: componentImport, stories } = storyDocs;
+       return {
+         kind: 'component',
+-        component: adaptCoreComponent({
+-          id,
+-          name: storyDocs?.name ?? id,
+-          import: storyDocs?.import,
+-          stories: storyDocs?.stories,
+-        }),
++        component: adaptCoreComponent({ id, name, import: componentImport, stories }),
+       };
+     },
+ 
+```
+
+**File**: `code/core/src/shared/open-service/toolsets/docs/access.ts` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ export async function listEntryNames(access: DocsAccess): Promise<EntryName[]> {
+   ];
+ }
+ 
+-export async function resolveStories(
++export async function resolveStoryEntry(
+   access: DocsAccess,
+   id: string
+ ): Promise<ResolvedDocsEntry | undefined> {
+```
+
+**File**: `code/core/src/shared/open-service/toolsets/docs/definition.ts` (modified, +3/-3)
+```diff
+@@ -4,7 +4,7 @@ import { defineToolset, type ToolsetCtx, type ToolsetOutcome } from '../../tools
+ import { getToolName, type ToolsetMethodId } from '../../toolset-names.ts';
+ import {
+   listEntryNames,
+-  resolveStories,
++  resolveStoryEntry,
+   type DocsAccess,
+   type ResolvedDocsEntry,
+ } from './access.ts';
+@@ -638,7 +638,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
+             selected.access && resolveId !== undefined
+               ? {
+                   ...request,
+-                  ...(await resolveFromSource(selected.access, resolveId, resolveStories)),
++                  ...(await resolveFromSource(selected.access, resolveId, resolveStoryEntry)),
+                 }
+               : { ...request, sourceError: selected.sourceError };
+           if (
+@@ -648,7 +648,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
+           ) {
+             data = {
+               ...data,
+-              ...(await resolveInOtherSource(resolveId, storybookId, resolveStories)),
++              ...(await resolveInOtherSource(resolveId, storybookId, resolveStoryEntry)),
+             };
+           }
+ 
+```
+
+---
+
+### Incident Patch 3: `f233debf` (2026-12-04)
+**Commit Message**: fix(vue3-vite): alias only the bare vue specifier
+
+**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.test.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++import { describe, expect, it } from 'vitest';
++import { createServer } from 'vite';
++
++import { templateCompilation } from './vue-template.ts';
++
++async function resolve(id: string) {
++  const server = await createServer({
++    configFile: false,
++    logLevel: 'silent',
++    server: { middlewareMode: true },
++    plugins: [await templateCompilation()],
++  });
++  try {
++    const resolved = await server.environments.ssr.pluginContainer.resolveId(id);
++    return resolved?.id.replaceAll('\\', '/');
++  } finally {
++    await server.close();
++  }
++}
++
++describe('templateCompilation', () => {
++  it('resolves vue to the build that includes the template compiler', async () => {
++    expect(await resolve('vue')).toMatch(/\/vue\/dist\/vue\.esm-bundler\.js$/);
 +  });
 +
-+  // Windows file names cannot contain `"`.
-+  it.skipIf(process.platform === 'win32')(
-+    'keeps a quote in a path, which git would otherwise quote',
-+    async () => {
-+      write('src/q"uote.tsx', 'initial');
-+      git('add', 'src/q"uote.tsx');
-+      git('commit', '-qm', 'add a file with a quote');
-+      write('src/q"uote.tsx', 'edited');
-+      write('src/un"tracked.tsx', 'untracked');
-+
-+      expect(await changedFiles()).toEqual({
-+        changed: ['src/q"uote.tsx'],
-+        new: ['src/un"tracked.tsx'],
-+      });
-+    }
-+  );
- });
++  it('resolves vue subpaths to the files of the vue package', async () => {
++    expect(await resolve('vue/server-renderer')).toMatch(/\/vue\/server-renderer\/index\.mjs$/);
++  });
++});
 ```
 
----
-
-### Incident Patch 2: `0742ac2d` (2026-12-03)
-**Commit Message**: Merge pull request #37464 from storybookjs/norbert/storybook-ghost-story-bug-ec4867
-
-Addon Docs: Hide the Stories block when only one story is shown
-
-**File**: `code/addons/docs/src/blocks/blocks/DocsPage.stories.tsx` (modified, +36/-0)
+**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.ts` (modified, +1/-3)
 ```diff
-@@ -1,5 +1,7 @@
- import type { Meta, StoryObj } from '@storybook/react-vite';
- 
-+import { expect } from 'storybook/test';
-+
- import { DocsPage } from './DocsPage';
- 
- const meta = {
-@@ -27,3 +29,37 @@ export const SingleStory: Story = {
-     relativeCsfPaths: ['../examples/DocsPageParameters.stories'],
-   },
- };
-+export const SingleStoryWithHiddenStory: Story = {
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageHiddenStory.stories'],
-+    chromatic: { disableSnapshot: false },
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByText('This is the description for the visible story')
-+    ).toBeVisible();
-+    await expect(
-+      canvas.queryByText('This is the description for the hidden story')
-+    ).not.toBeInTheDocument();
-+    await expect(
-+      canvas.queryByRole('heading', { level: 2, name: /Stories/ })
-+    ).not.toBeInTheDocument();
-+  },
-+};
-+export const PrimaryStoryLeftOutOfStories: Story = {
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
-+    chromatic: { disableSnapshot: false },
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByRole('heading', { level: 2, name: /Stories/ })
-+    ).toBeInTheDocument();
-+    await expect(
-+      await canvas.findByText('This is the description for the other story')
-+    ).toBeVisible();
-+    await expect(
-+      canvas.queryByText('This is the description for the mount story')
-+    ).not.toBeInTheDocument();
-+  },
-+};
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/DocsPage.tsx` (modified, +5/-5)
-```diff
-@@ -7,19 +7,19 @@ import { Primary } from './Primary';
- import { Stories } from './Stories';
- import { Subtitle } from './Subtitle';
- import { Title } from './Title';
--import { useOf } from './useOf';
-+import { useDocsStories } from './useDocsStories.ts';
-+import { usePrimaryStory } from './usePrimaryStory.ts';
- 
- export const DocsPage: FC = () => {
--  const resolvedOf = useOf('meta', ['meta']);
--  const { stories } = resolvedOf.csfFile;
--  const isSingleStory = Object.keys(stories).length === 1;
-+  const primaryStory = usePrimaryStory();
-+  const isSingleStory = useDocsStories({ includePrimary: false }).length === 0;
- 
-   return (
-     <>
-       <Title />
-       <Subtitle />
-       <Description of="meta" />
--      {isSingleStory ? <Description of="story" /> : null}
-+      {isSingleStory && primaryStory ? <Description of={primaryStory.moduleExport} /> : null}
-       <Primary />
-       <Controls />
-       {isSingleStory ? null : <Stories />}
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/Stories.stories.tsx` (modified, +13/-0)
-```diff
-@@ -1,5 +1,7 @@
- import type { Meta, StoryObj } from '@storybook/react-vite';
- 
-+import { expect } from 'storybook/test';
-+
- import { Stories } from './Stories';
- 
- const meta = {
-@@ -28,6 +30,17 @@ export const WithoutPrimary: Story = {
-     relativeCsfPaths: ['../examples/Button.stories'],
-   },
- };
-+export const WithoutPrimaryWhenPrimaryUsesMount: Story = {
-+  args: { includePrimary: false },
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByText('This is the description for the other story')
-+    ).toBeVisible();
-+  },
-+};
- export const DifferentToolbars: Story = {
-   parameters: {
-     relativeCsfPaths: ['../examples/StoriesParameters.stories'],
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/Stories.tsx` (modified, +3/-30)
-```diff
-@@ -1,45 +1,18 @@
- import type { FC, ReactElement } from 'react';
--import React, { useContext } from 'react';
-+import React from 'react';
- 
--import { Tag } from 'storybook/internal/preview-api';
--
--import { DocsContext } from './DocsContext';
- import { DocsStory } from './DocsStory';
- import { Heading } from './Heading';
-+import { useDocsStories } from './useDocsStories.ts';
- import { withMdxComponentOverride } from './with-mdx-component-override';
--import type { DocsParameters } from '../../types.ts';
- 
- interface StoriesProps {
-   title?: ReactElement | string;
-   includePrimary?: boolean;
- }
- 
- const StoriesImpl: FC<StoriesProps> = ({ title = 'Stories', includePrimary = true }) => {
--  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
--
--  let stories = componentStories();
--  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
--    ?.filter;
--  if (filter) {
--    stories = stories.filter((story) => filter(story, getStoryContext(story)));
--  }
--  // NOTE: this should be part of the default filter function. However, there is currently
--  // no way to distinguish a Stories block in an autodocs page from Stories in an MDX file
--  // making https://github.com/storybookjs/storybook/pull/26634 an unintentional breaking change.
--  //
--  // The new behavior here is that if NONE of the stories in the autodocs page are tagged
--  // with 'autodocs', we show all stories. If ANY of the stories have autodocs then we use
--  // the new behavior.
--  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
--  if (hasAutodocsTaggedStory) {
--    // Don't show stories where mount is used in docs.
--    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
--    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
--  }
--
--  if (!includePrimary) {
--    stories = stories.slice(1);
--  }
-+  const stories = useDocsStories({ includePrimary });
- 
-   if (!stories || stories.length === 0) {
-     return null;
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/useDocsStories.ts` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+import { useContext } from 'react';
-+
-+import { Tag } from 'storybook/internal/preview-api';
-+import type { PreparedStory } from 'storybook/internal/types';
-+
-+import { DocsContext } from './DocsContext.ts';
-+import { usePrimaryStory } from './usePrimaryStory.ts';
-+import type { DocsParameters } from '../../types.ts';
-+
-+// The stories the `Stories` block lists on the current docs page.
-+export const useDocsStories = ({ includePrimary = true } = {}): PreparedStory[] => {
-+  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
-+  const primaryStory = usePrimaryStory();
-+
-+  let stories = componentStories();
-+  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
-+    ?.filter;
-+  if (filter) {
-+    stories = stories.filter((story) => filter(story, getStoryContext(story)));
-+  }
-+  // NOTE: `DocsContext.filterByAutodocs` tells autodocs pages from MDX pages, and `usePrimaryStory`
-+  // uses it. This list still keys off whether ANY story has the 'autodocs' tag: when none does, all
-+  // stories are shown, as before https://github.com/storybookjs/storybook/pull/26634. Switching to
-+  // `filterByAutodocs` would change which stories `Stories` lists on MDX pages.
-+  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
-+  if (hasAutodocsTaggedStory) {
-+    // Don't show stories where mount is used in docs.
-+    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
-+    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
-+  }
-+  return includePrimary ? stories : stories.filter((story) => story.id !== primaryStory?.id);
-+};
-```
-
-**File**: `code/addons/docs/src/blocks/examples/DocsPageHiddenStory.stories.tsx` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import type { Meta, StoryObj } from '@storybook/react-vite';
-+
-+import { EmptyExample } from './EmptyExample.tsx';
-+
-+/** One story on the docs page, one story opted out of it with `!autodocs` */
-+const meta = {
-+  title: 'examples/DocsPage with a hidden story',
-+  component: EmptyExample,
-+  parameters: { chromatic: { disableSnapshot: true } },
-+  tags: ['autodocs'],
-+} satisfies Meta<typeof EmptyExample>;
-+export default meta;
-+
-+type Story = StoryObj<typeof meta>;
-+
-+/** This is the description for the hidden story */
-+export const Hidden: Story = {
-+  tags: ['!autodocs'],
-+};
-+
-+/** This is the description for the visible story */
-+export const Visible: Story = {};
-```
-
-**File**: `code/addons/docs/src/blocks/examples/DocsPageMountPrimary.stories.tsx` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+import type { Meta, StoryObj } from '@storybook/react-vite';
-+
-+import { EmptyExample } from './EmptyExample.tsx';
-+
-+/** The primary story uses mount, so the Stories block leaves it out */
-+const meta = {
-+  title: 'examples/DocsPage with a mount primary story',
-+  component: EmptyExample,
-+  parameters: { chromatic: { disableSnapshot: true } },
-+  tags: ['autodocs'],
-+} satisfies Meta<typeof EmptyExample>;
-+export default meta;
-+
-+type Story = StoryObj<typeof meta>;
-+
-+/** This is the description for the mount story */
-+export const WithMount: Story = {
-+  play: async ({ mount }) => {
-+    await mount();
-+  },
-+};
-+
-+/** This is the description for the other story */
-+export const Other: Story = {};
-```
-
-**File**: `code/e2e-sandbox/tags.spec.ts` (modified, +2/-2)
-```diff
-@@ -25,8 +25,8 @@ test.describe('tags', () => {
-     const preview = sbPage.previewRoot();
- 
-     await expect(preview.locator('#anchor--core-tags-add--dev')).toHaveCount(0);
--    // FIXME: shows as primary story and also in stories, inconsistent btw dev/CI?
--    await expect(preview.locator('#anchor--core-tags-add--autodocs')).not.toHaveCount(0);
-+    await expect(preview.locator('#anchor--primary--core-tags-add--autodocs')).toHaveCount(1);
-+    await expect(preview.locator('#anchor--core-tags-add--autodocs')).toHaveCount(0);
-     await expect(preview.locator('#anchor--core-tags-add--test')).toHaveCount(0);
-   });
- 
-```
-
----
-
-### Incident Patch 3: `c287d260` (2026-12-03)
-**Commit Message**: fix(change-detection): use -z on existing git commands instead of porcelain v2
-
-Pass -z to the existing git diff --name-only and git ls-files calls and split on NUL without trimming. This fixes non-ASCII, quoted, and space-padded filenames without rewriting GitDiffProvider to parse git status --porcelain=v2, keeping git config behavior, ordering, and git version compatibility identical to next.
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.since.test.ts` (modified, +3/-2)
-```diff
-@@ -28,7 +28,7 @@ async function changedFiles(since?: string, cwd = repo) {
- }
- 
- beforeEach(() => {
--  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
-+  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
-   // what these tests see.
-   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
-   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
-@@ -113,13 +113,14 @@ describe('GitDiffProvider.getChangedFiles(since)', () => {
-   });
- 
-   it('keeps paths with non-ASCII characters as git stores them', async () => {
-+    git('mv', 'app/src/Button.tsx', 'app/src/Über.tsx');
-     write('app/src/Größe.tsx', 'committed');
-     git('add', '-A');
-     git('commit', '-qm', 'feature work');
-     write('app/src/Knöpfe.tsx', 'untracked');
- 
-     expect(await changedFiles('main')).toEqual({
--      changed: [],
-+      changed: ['app/src/Über.tsx'],
-       new: ['app/src/Größe.tsx', 'app/src/Knöpfe.tsx'],
-     });
-   });
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.test.ts` (modified, +35/-31)
-```diff
-@@ -126,21 +126,22 @@ function getLatestWatcherByPath(
- 
- describe('GitDiffProvider', () => {
-   let repoRootResult: ExecaMockResult;
--  let changedFilesResult: ExecaMockResult;
-+  let stagedResult: ExecaMockResult;
-+  let unstagedResult: ExecaMockResult;
-+  let untrackedResult: ExecaMockResult;
-+  let stagedAddedResult: ExecaMockResult;
-+  let intentToAddResult: ExecaMockResult;
-   let headCommitResult: ExecaMockResult;
-   let statusPorcelainResult: ExecaMockResult;
- 
-   beforeEach(() => {
-     vi.clearAllMocks();
-     repoRootResult = resolved('/repo');
--    changedFilesResult = resolved(
--      [
--        '1 MM N... 100644 100644 100644 1111111 2222222 src/Button.tsx',
--        '1 A. N... 000000 100644 100644 0000000 3333333 src/NewButton.stories.tsx',
--        '? src/Button.css',
--        '',
--      ].join('\0')
--    );
-+    stagedResult = resolved('src/Button.tsx\0');
-+    unstagedResult = resolved('src/Button.tsx\0');
-+    untrackedResult = resolved('src/Button.css\0');
-+    stagedAddedResult = resolved('src/NewButton.stories.tsx\0');
-+    intentToAddResult = resolved('');
-     headCommitResult = resolved('abc123\n');
-     statusPorcelainResult = resolved('');
- 
-@@ -150,13 +151,21 @@ describe('GitDiffProvider', () => {
-       const result =
-         gitArgs === 'rev-parse --show-toplevel'
-           ? repoRootResult
--          : gitArgs === 'status --porcelain=v2 -z -uall'
--            ? changedFilesResult
--            : gitArgs === 'rev-parse HEAD'
--              ? headCommitResult
--              : gitArgs === 'status --porcelain'
--                ? statusPorcelainResult
--                : undefined;
-+          : gitArgs === 'diff --name-only -z --diff-filter=ad --cached'
-+            ? stagedResult
-+            : gitArgs === 'diff --name-only -z --diff-filter=ad'
-+              ? unstagedResult
-+              : gitArgs === 'ls-files --others --exclude-standard -z'
-+                ? untrackedResult
-+                : gitArgs === 'diff --name-only -z --diff-filter=A --cached'
-+                  ? stagedAddedResult
-+                  : gitArgs === 'diff --name-only -z --diff-filter=A'
-+                    ? intentToAddResult
-+                    : gitArgs === 'rev-parse HEAD'
-+                      ? headCommitResult
-+                      : gitArgs === 'status --porcelain'
-+                        ? statusPorcelainResult
-+                        : undefined;
- 
-       if (!result) {
-         throw new Error(`Unexpected git args: ${gitArgs}`);
-@@ -174,7 +183,7 @@ describe('GitDiffProvider', () => {
-     vi.clearAllMocks();
-   });
- 
--  it('returns changed and new files', async () => {
-+  it('returns changed and new files without overlap', async () => {
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).resolves.toEqual({
-@@ -183,20 +192,13 @@ describe('GitDiffProvider', () => {
-     });
-   });
- 
--  it('reads renamed files by their new path, and paths with spaces whole', async () => {
--    changedFilesResult = resolved(
--      [
--        '2 R. N... 100644 100644 100644 1111111 1111111 R100 src/New Name.tsx',
--        'src/Old Name.tsx',
--        '1 .A N... 000000 000000 100644 0000000 0000000 src/Intent To Add.ts',
--        '',
--      ].join('\0')
--    );
-+  it('includes intent-to-add files in new', async () => {
-+    intentToAddResult = resolved('src/IntentToAdd.ts\0');
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).resolves.toEqual({
--      changed: new Set(['src/New Name.tsx']),
--      new: new Set(['src/Intent To Add.ts']),
-+      changed: new Set(['src/Button.tsx']),
-+      new: new Set(['src/Button.css', 'src/NewButton.stories.tsx', 'src/IntentToAdd.ts']),
-     });
-   });
- 
-@@ -231,15 +233,17 @@ describe('GitDiffProvider', () => {
-     );
-   });
- 
--  it('attributes git status failures to the specific git command', async () => {
--    changedFilesResult = rejected(new Error('index is locked'));
-+  it('attributes staged diff failures to the specific git command', async () => {
-+    stagedResult = rejected(new Error('index is locked'));
- 
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).rejects.toEqual(
-       expect.objectContaining({
-         name: 'ChangeDetectionFailureError',
--        message: expect.stringContaining('git status --porcelain=v2 -z -uall failed'),
-+        message: expect.stringContaining(
-+          'git diff --name-only -z --diff-filter=ad --cached failed'
-+        ),
-       })
-     );
-     await expect(provider.getChangedFiles()).rejects.toBeInstanceOf(ChangeDetectionFailureError);
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.ts` (modified, +33/-120)
-```diff
-@@ -21,114 +21,9 @@ type GitFileSystem = {
-   stat: typeof stat;
- };
- 
--// Git's `-z` output: NUL-separated fields, paths as stored, never quoted.
--function splitNul(stdout: string): string[] {
--  return stdout.split('\0').filter(Boolean);
--}
--
--// The entry's path, after the given number of space-separated fields.
--function pathAfterFields(entry: string, fields: number): string {
--  let start = 0;
--  for (let field = 0; field < fields; field++) {
--    start = entry.indexOf(' ', start) + 1;
--  }
--  return entry.slice(start);
--}
--
--// The status code of a file that changed but was not added or deleted: modified, type-changed,
--// renamed or copied.
--function isChange(code: string): boolean {
--  return 'MTRC'.includes(code);
--}
--
--// Merges two lists of paths that are each in git's byte order.
--function mergeInPathOrder(a: string[], b: string[]): string[] {
--  const merged: string[] = [];
--  let [i, j] = [0, 0];
--  while (i < a.length && j < b.length) {
--    merged.push(Buffer.compare(Buffer.from(a[i]), Buffer.from(b[j])) <= 0 ? a[i++] : b[j++]);
--  }
--  return [...merged, ...a.slice(i), ...b.slice(j)];
--}
--
--// Sorts `git status --porcelain=v2 -z -uall` entries: modified, type-changed, renamed or copied
--// files, staged or not, are changed (by their new path); added, intent-to-add and untracked files
--// are new; files with a merge conflict are changed; deleted files are left out; a submodule with
--// only untracked files is not changed. The sets are in the order `git diff` lists them (staged
--// before unstaged, each in path order; added before intent-to-add before untracked), because
--// callers show only the first files.
--function parseStatus(stdout: string): GitDiffResult {
--  const stagedChanged: string[] = [];
--  const unmerged: string[] = [];
--  const unstagedChanged: string[] = [];
--  const stagedAdded: string[] = [];
--  const intentToAdd: string[] = [];
--  const untracked: string[] = [];
--  const addTracked = (entry: string, path: string) => {
--    const [staged, unstaged] = [entry[2], entry[3]];
--    // `N...` for a file; `S<commit><tracked><untracked>` for a submodule.
--    const submodule = entry.slice(5, 9);
--    const worktreeChanged =
--      submodule[0] === 'S' ? submodule[1] === 'C' || submodule[2] === 'M' : isChange(unstaged);
--    if (isChange(staged)) {
--      stagedChanged.push(path);
--    } else if (staged === 'A') {
--      stagedAdded.push(path);
--    }
--    if (worktreeChanged) {
--      unstagedChanged.push(path);
--    } else if (unstaged === 'A') {
--      intentToAdd.push(path);
--    }
--  };
--  const entries = splitNul(stdout);
--  for (let i = 0; i < entries.length; i++) {
--    const entry = entries[i];
--    switch (entry[0]) {
--      case '1':
--        addTracked(entry, pathAfterFields(entry, 8));
--        break;
--      case '2':
--        addTracked(entry, pathAfterFields(entry, 9));
--        // A rename or copy is followed by its original path.
--        i++;
--        break;
--      case 'u':
--        unmerged.push(pathAfterFields(entry, 10));
--        break;
--      case '?':
--        untracked.push(pathAfterFields(entry, 1));
--        break;
--      default:
--      // Headers (`#`) are not changes.
--    }
--  }
--  return {
--    // Git lists unmerged files after the others; `git diff` lists them in path order.
--    changed: new Set([...mergeInPathOrder(stagedChanged, unmerged), ...unstagedChanged]),
--    new: new Set([...stagedAdded, ...intentToAdd, ...untracked]),
--  };
--}
--
--// Sorts `git diff --name-status -z` entries: added files are new, deleted files are left out, and
--// every other file is changed (a rename or copy by its new path).
--function parseNameStatus(stdout: string): GitDiffResult {
--  const result: GitDiffResult = { changed: new Set(), new: new Set() };
--  const fields = splitNul(stdout);
--  let i = 0;
--  while (i < fields.length) {
--    const status = fields[i][0];
--    // A rename or copy names the original path, then the new one.
--    const entryLength = 'RC'.includes(status) ? 3 : 2;
--    const path = fields[i + entryLength - 1];
--    i += entryLength;
--    if (status === 'A') {
--      result.new.add(path);
--    } else if (status !== 'D') {
--      result.changed.add(path);
--    }
--  }
--  return result;
-+// Git's `-z` output is NUL-separated and unquoted, preserving spaces and non-ASCII paths.
-+function parseChangedFiles(stdout: string): Set<string> {
-+  return new Set(stdout.split('\0').filter(Boolean));
- }
- 
- export class GitDiffProvider {
-@@ -179,22 +74,40 @@ export class GitDiffProvider {
-     const repoRoot = await this.getRepoRoot();
-     const runGitCommand = (args: string[]) => this.runGitCommand(repoRoot, args);
- 
--    if (since === undefined) {
--      return parseStatus((await runGitCommand(['status', '--porcelain=v2', '-z', '-uall'])).stdout);
-+    if (since !== undefined) {
-+      // The working tree against the fork point, so a file that was committed on the branch and
-+      // deleted since is left out, as any other deleted file.
-+      const forkPoi
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +12/-3)
-```diff
-@@ -35,7 +35,7 @@ async function changedFiles(cwd = repo) {
- }
- 
- beforeEach(() => {
--  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
-+  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
-   // what these tests see.
-   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
-   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
-@@ -203,9 +203,18 @@ describe('GitDiffProvider.getChangedFiles()', () => {
-     });
-   });
- 
--  it('keeps a path with non-ASCII characters as git stores it', async () => {
-+  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-+    write('src/Größe.tsx', 'initial');
-+    write('src/ Leading.tsx', 'initial');
-+    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
-+    git('commit', '-qm', 'add non-ascii and leading-space files');
-+    write('src/Größe.tsx', 'edited');
-+    write('src/ Leading.tsx', 'edited');
-     write('src/Knöpfe.tsx', 'untracked');
- 
--    expect(await changedFiles()).toEqual({ changed: [], new: ['src/Knöpfe.tsx'] });
-+    expect(await changedFiles()).toEqual({
-+      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
-+      new: ['src/Knöpfe.tsx'],
-+    });
-   });
- });
+@@ -5,9 +5,7 @@ export async function templateCompilation(): Promise<Plugin> {
+     name: 'storybook:vue-template-compilation',
+     config: () => ({
+       resolve: {
+-        alias: {
+-          vue: 'vue/dist/vue.esm-bundler.js',
+-        },
++        alias: [{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }],
+       },
+     }),
+   } satisfies Plugin;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38010** (2026-12-03): Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s (@kasperpeulen)
-- **PR #38006** (2026-12-03): Docgen: Add typescript.docgenTsconfig to select the tsconfig of server docgen (@seanogdev)
-- **PR #38005** (2026-12-03): CI: Refresh chromatic lockfile resolution to 18.15.6 to fix nightly E2BIG (@obvious-autobuild[bot])
-- **PR #38000** (closed): CI: Start CircleCI for fork PRs only on a team member's label (@ndelangen)
-- **PR #37997** (2026-12-03): Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s in large projects (@kasperpeulen)
-- **PR #37996** (closed): Core: Skip re-reading built snapshots and needless re-parses in storybook build, 0.5 s faster on TS 6 and no measurable change on TS 7.1 in a large project (@kasperpeulen)
+- **PR #38039** (2026-12-04): Vue3-vite: Alias only the bare vue specifier (@seanogdev)
+- **PR #38035** (2026-12-04): WC: Enable component manifest  by default (@huang-julien)
+- **PR #38029** (closed): Builder-Vite: Warm up the preview entry once the dev server listens (first story 50–150 ms sooner, manager about 45 ms later) (@kasperpeulen)
+- **PR #38026** (2026-12-04): Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory (@abdul-karim-mia)
+- **PR #38024** (2026-12-04): React: Print $-prefixed args as JSX attributes in snippets (@Samsong1018)
+- **PR #38018** (2026-12-04): Skills: Leave storybook-init out of the skills repository so the install needs no skill list (@kasperpeulen)
 
 ---
 
@@ -1279,69 +941,53 @@ Pass -z to the existing git diff --name-only and git ls-files calls and split on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(change-detection): make the filename cases catch the bugs they name
+## X. Empirical Invariant Guard in resolver-factory.test.ts
 
 **RULE**:
-When implementing operations in `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9414dc6`: test(change-detection): make the filename cases catch the bugs they name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0385498`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('keeps paths with non-ASCII characters as git stores them', async () => {
-    git('add', 'src/Größe.tsx');
-    git('commit', '-qm', 'add non-ascii file');
-      changed: ['src/Größe.tsx'],
-
-  it('keeps the leading space of a path at the repository root', async () => {
-    write(' Leading.tsx', 'initial');
-    git('add', ' Leading.tsx');
-    git('commit', '-qm', 'add leading-space file');
-    write(' Leading.tsx', 'edited');
-    write(' Untracked.tsx', 'untracked');
-
-    expect(await changedFiles()).toEqual({
-      changed: [' Leading.tsx'],
-      new: [' Untracked.tsx'],
+    it('strips query and fragment suffixes from resolved file paths', async () => {
+      const a = write('src/a.ts');
+      const css = write('src/styles.css', '.btn {}');
+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
+      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
+      expect(await r.resolve(a, './styles.css#section')).toBe(css);
+      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
     });
-  });
 
-  // Windows file names cannot contain `"`.
-  it.skipIf(process.platform === 'win32')(
-    'keeps a quote in a path, which git would otherwise quote',
-    async () => {
-      write('src/q"uote.tsx', 'initial');
-      git('add', 'src/q"uote.tsx');
-      git('commit', '-qm', 'add a file with a quote');
-      write('src/q"uote.tsx', 'edited');
-      write('src/un"tracked.tsx', 'untracked');
+    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
+      const a = write('pkg#1/src/a.ts');
+      const css = write('pkg#1/src/styles.css', '.btn {}');
+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
+      expect(await r.resolve(a, './styles.css')).toBe(css);
+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
+    });
 
-      expect(await changedFiles()).toEqual({
-        changed: ['src/q"uote.tsx'],
-        new: ['src/un"tracked.tsx'],
-      });
-    }
-  );
+    it('preserves real filenames containing `#`', async () => {
+      const a = write('src/a.ts');
+      const button = write('src/Button#v2.tsx');
+      const css = write('src/x#y.css', '.btn {}');
+      const r = new ChangeDetectionResolverFactory({ pro
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-    write('src/ Leading.tsx', 'initial');
-    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
-    git('commit', '-qm', 'add non-ascii and leading-space files');
-    write('src/ Leading.tsx', 'edited');
-      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9414dc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0385498` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

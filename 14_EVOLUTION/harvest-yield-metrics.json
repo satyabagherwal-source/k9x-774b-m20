@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T07:28:31.842Z",
-  "total_cycles_completed": 15749,
-  "total_learnings_persisted": 15749,
-  "total_rules_promoted": 13604,
+  "last_updated": "2026-12-06T07:38:43.798Z",
+  "total_cycles_completed": 15751,
+  "total_learnings_persisted": 15751,
+  "total_rules_promoted": 13605,
   "history": [
-    {
-      "timestamp": "2026-12-05T16:25:02.835Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T16:25:05.334Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T16:34:52.737Z",
       "repository": "google-t5/t5-small",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T07:28:31.842Z",
       "repository": "DNSControl/dnscontrol",
       "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:38:35.825Z",
+      "repository": "fishaudio/drama-3",
+      "learningId": "learn-huggingface-fishaudio-drama-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:38:43.798Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

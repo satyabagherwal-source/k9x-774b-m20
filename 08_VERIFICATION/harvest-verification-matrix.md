@@ -16640,3 +16640,5 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T07:18:16.187Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8FC914EE` [Domain H] | Yes (`79e3c827...`) |
 | `CYCLE-20261206-S5JF` | `2026-12-06T07:28:21.771Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`3ce361ce...`) |
 | `CYCLE-20261206-SDAU` | `2026-12-06T07:28:31.830Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12559` | Yes (`2c6769da...`) |
+| `CYCLE-20261206-5BC6` | `2026-12-06T07:38:35.814Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`3f160ce5...`) |
+| `CYCLE-20261206-5HHN` | `2026-12-06T07:38:43.787Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12560` | Yes (`f185bcd6...`) |
