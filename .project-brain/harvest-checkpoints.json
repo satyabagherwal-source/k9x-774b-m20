@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T22:17:18.979Z",
+  "last_updated": "2026-12-06T22:35:51.728Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7551,14 +7551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativewind-nativewind",
-      "content_hash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
-      "verified_at": "2026-11-30T11:06:35.373Z",
+      "content_hash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
+      "verified_at": "2026-12-06T22:35:51.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:06:35.373Z"
+      "last_updated": "2026-12-06T22:35:51.727Z"
     },
     "crossplane/crossplane": {
       "repository": "crossplane/crossplane",

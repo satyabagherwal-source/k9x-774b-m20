@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T22:17:18.976Z",
-  "total_cycles_completed": 15838,
-  "total_learnings_persisted": 15838,
-  "total_rules_promoted": 13711,
+  "last_updated": "2026-12-06T22:35:51.725Z",
+  "total_cycles_completed": 15839,
+  "total_learnings_persisted": 15839,
+  "total_rules_promoted": 13713,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:00:31.886Z",
-      "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:00:36.237Z",
       "repository": "biomejs/biome",
@@ -1403,6 +1396,13 @@
       "repository": "webrtc-rs/webrtc",
       "learningId": "learn-github-webrtc-rs-webrtc",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T22:35:51.725Z",
+      "repository": "nativewind/nativewind",
+      "learningId": "learn-github-nativewind-nativewind",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

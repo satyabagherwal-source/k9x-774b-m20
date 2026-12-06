@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T22:17:32.918Z",
+  "last_updated": "2026-12-06T22:36:22.805Z",
   "total_verified_learnings": 9240,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31641,
+  "total_items": 31651,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c567eac98c83d1f065ded2701ec5309f98eeafc740a9c5903b6995006db41639",
+      "content_hash": "2fd598985abb5e5735cd43e2f4efa73f67b79a3cb511fbf41f3e9d68cd41aa8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:32.645Z"
+      "persisted_at": "2026-12-06T22:36:22.565Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4684c5452b448bb9ace9a58da2eaf0a98a83a5975f451389feb4a6fc2f59594",
+      "content_hash": "8a10b27871318b83c545546948d2bbf68f5e51b4839e2190fbcdd1cafbf3d990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:17:32.918Z"
+      "persisted_at": "2026-12-06T22:36:22.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221003,9 +221003,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "96def551377b97124fcb3f20dad02cf638217d40eae9921e67de9a58638c27e4",
+      "content_hash": "eb5512aeb9a22b00c47cd708916224ec75bc69dcf2e74140b09a993c912d6131",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:31.432Z"
+      "persisted_at": "2026-12-06T22:36:21.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221015,9 +221015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "743292a7f8853ba8601aca8b563ef19315fdf66c984daf9146e79062bdbfcbf8",
+      "content_hash": "b0787e0e75b787db3544ded186141fd6190a8bcaf688812141c674a29b6eec0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:17:31.685Z"
+      "persisted_at": "2026-12-06T22:36:21.580Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -330761,8 +330761,8 @@
       "slug": "nativewind-nativewind",
       "platform": "github",
       "source_url": "https://github.com/nativewind/nativewind",
-      "source_version": "3a3765fb",
-      "content_hash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
+      "source_version": "e2446dc5",
+      "content_hash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
       "dossier_path": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "promoted_rules": [
@@ -330780,6 +330780,16 @@
           "number": 11358,
           "title": "skill+scan fixes/tweaks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12665,
+          "title": "Invariant Configuration Merge via Nullish Coalescing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12666,
+          "title": "Guarded In-Operator Property Access Against Non-Object Operands",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -330787,7 +330797,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T11:06:35.085Z",
+      "verified_at": "2026-12-06T22:35:51.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330841,10 +330851,10 @@
       "relative_path": "08_VERIFICATION/nativewind-nativewind-verification-protocol-empirical-defect-shield-for-nativewi.md",
       "title": "Verification Protocol: Empirical Defect Shield for nativewind/nativewind",
       "repository": "nativewind/nativewind",
-      "source_version": "3a3765fb",
-      "content_hash": "fcf257f0d968e14e57c1ed2b962e600e81d20888050d6d210429f50fb2bf9077",
+      "source_version": "e2446dc5",
+      "content_hash": "398703816683112605e1db24d7e9af6b32b09c94761ff6711dcc78b6de68b222",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:06:36.077Z"
+      "persisted_at": "2026-12-06T22:35:53.233Z"
     },
     "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants",
@@ -330866,9 +330876,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativewind-nativewind-learnings",
       "repository": "nativewind-nativewind-learnings",
       "source_version": "HEAD",
-      "content_hash": "af84f56cd96309483dea2408989fd1a45c4dcefc449e7428e8587fe0e386b352",
+      "content_hash": "ba65fce11f589022388955b6e6395a6fa438ccdfd96508f368ba813c42761ea3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:06:41.566Z"
+      "persisted_at": "2026-12-06T22:36:20.351Z"
     },
     "rule-9872": {
       "learning_id": "rule-9872",
@@ -358689,13 +358699,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JM76-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7U1M-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "25e358d623a43fe12979c524a59ab28deb0e7bffa79f953ea63bc2a3556f85a9",
+      "content_hash": "272ca3b798140974591e877422e7f0c037b07af201574dccf47a2a80aeec731b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:31.171Z"
+      "persisted_at": "2026-12-06T22:36:21.082Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -369677,13 +369687,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JN4U-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UYA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b61d711393e4ba88b32366c1ca3403a5faac7f8467a80219ae5c848c84c65db",
+      "content_hash": "8be616937ff04e03890e27a083471f5b164089fe7763a9fff871434d28084c11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:17:32.385Z"
+      "persisted_at": "2026-12-06T22:36:22.273Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -390154,10 +390164,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativewind-nativewind-technical-construction-intelligence-nativewind-nativewind-.md",
       "title": "Technical Construction Intelligence: nativewind/nativewind Core Invariants",
       "repository": "nativewind/nativewind",
-      "source_version": "3a3765fb",
-      "content_hash": "4b065c7ab81d0a8f3ccd7a70a886bcb06ce63392bb92e26e33a915c8d3ad4af9",
+      "source_version": "e2446dc5",
+      "content_hash": "d9076fbb48224c943e2b7ec6be55aca05d0dd0a80e1f6293d8b4f6f64bf25c27",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:06:35.854Z"
+      "persisted_at": "2026-12-06T22:35:52.490Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria",
@@ -390167,9 +390177,9 @@
       "title": "Technical Construction Intelligence: nativewind-nativewind-learnings Core Invariants",
       "repository": "nativewind-nativewind-learnings",
       "source_version": "HEAD",
-      "content_hash": "19dc24de1ae524ce4fba44a96e9f8905fa6f023d5324a952c1ea2018c0335e59",
+      "content_hash": "13902fbd532cf578caa4a63815212e9b8733926902106a5e3f775e7514331bc0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:06:41.336Z"
+      "persisted_at": "2026-12-06T22:36:19.474Z"
     },
     "rule-11359": {
       "learning_id": "rule-11359",
@@ -439505,6 +439515,130 @@
       "content_hash": "f9ca20fb8cb8ba28cfbc938fb60439b4476ede884e2a4a6d357dc21038ba8b7f",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T22:17:29.873Z"
+    },
+    "rule-12665": {
+      "learning_id": "rule-12665",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12665,
+      "title": "Invariant Configuration Merge via Nullish Coalescing",
+      "source_url": "https://github.com/nativewind/nativewind",
+      "source_version": "e2446dc5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T22:35:51.404Z"
+    },
+    "rule-12666": {
+      "learning_id": "rule-12666",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12666,
+      "title": "Guarded In-Operator Property Access Against Non-Object Operands",
+      "source_url": "https://github.com/nativewind/nativewind",
+      "source_version": "e2446dc5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T22:35:51.404Z"
+    },
+    "candidate_directive-invariant-configuration-merge-via-nullish-coalescing": {
+      "item_id": "candidate_directive-invariant-configuration-merge-via-nullish-coalescing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7SCP-invariant-configuration-merge-via-nullish-coalescing.md",
+      "title": "Invariant Configuration Merge via Nullish Coalescing",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eede6747503c32df21ac520a18f2578e07193235801acd3ba1637926967801ab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T22:36:18.890Z"
+    },
+    "candidate_directive-guarded-in-operator-property-access-against-non-object-operands": {
+      "item_id": "candidate_directive-guarded-in-operator-property-access-against-non-object-operands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7SCP-guarded-in-operator-property-access-against-non-object-operands.md",
+      "title": "Guarded In-Operator Property Access Against Non-Object Operands",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6891c8e4de877e1555bba193807e6589af40caada8313746db78ca01fcf9858f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:36:19.204Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-nativewind-nativewind": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-nativewind-nativewind",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/nativewind-nativewind-skill-operational-integration-playbook-for-nativewind-nati.md",
+      "title": "Skill: Operational & Integration Playbook for nativewind/nativewind",
+      "repository": "nativewind/nativewind",
+      "source_version": "e2446dc5",
+      "content_hash": "0b20192f300042f0b38807f8ada9234fa952bdb29b8de81e933ac78d25f6bcbe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:35:52.690Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nativewind-nativewind": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nativewind-nativewind",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-nativewind-nativewind-adr-subsystem-boundary-modular-decoupling-in-nativewind-na.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in nativewind/nativewind",
+      "repository": "nativewind/nativewind",
+      "source_version": "e2446dc5",
+      "content_hash": "e2feef56e9e75c286233719a5ad46b976099b69b5aeded8c230c4971f3188399",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:35:52.874Z"
+    },
+    "agent_contract-agent-contract-nativewind-nativewind-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nativewind-nativewind-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nativewind-nativewind-agent-contract-nativewind-nativewind-autonomous-specialist.md",
+      "title": "Agent Contract: nativewind/nativewind Autonomous Specialist Persona",
+      "repository": "nativewind/nativewind",
+      "source_version": "e2446dc5",
+      "content_hash": "0eb24e723d22233c43552a8d38b6438eb8f1729d9d381cc39b07a2bb31495edc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:35:53.054Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-nativewind-nativewind-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-nativewind-nativewind-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/nativewind-nativewind-learnings-skill-operational-integration-playbook-for-nativ.md",
+      "title": "Skill: Operational & Integration Playbook for nativewind-nativewind-learnings",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2651a172d20290a4b7f640fc51322d47fe71c700af73fa42eeaa3ea7508ce1fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:36:19.709Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nativewind-nativewind-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nativewind-nativewind-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-nativewind-nativewind-learnings-adr-subsystem-boundary-modular-decoupling-in-nat.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in nativewind-nativewind-learnings",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c7efa61d5e392e485c5f62ea957d54646372abe18d4ad486d423b65bbd47b33",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:36:19.923Z"
+    },
+    "agent_contract-agent-contract-nativewind-nativewind-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nativewind-nativewind-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nativewind-nativewind-learnings-agent-contract-nativewind-nativewind-learnings-a.md",
+      "title": "Agent Contract: nativewind-nativewind-learnings Autonomous Specialist Persona",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4adcdcf533d4de4e207f3e639828d6b9f3455659b2f75b8e53a08e40664b323",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T22:36:20.137Z"
     }
   },
   "ai-builder-brain": {

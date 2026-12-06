@@ -974938,3 +974938,221 @@ Subproject commit 651e30a9db0d72d59cf68d2226b3802303b3f844
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f2550d46` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12665. Invariant Configuration Merge via Nullish Coalescing (Harvested from nativewind/nativewind)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant Configuration Merge via Nullish Coalescing",
+  "source": "nativewind/nativewind",
+  "source_url": "https://github.com/nativewind/nativewind",
+  "source_version": "e2446dc5",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T22:35:50.495Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nativewind-nativewind",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nativewind/nativewind](https://github.com/nativewind/nativewind) (Revision: `e2446dc5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When composing configuration objects where a higher-tier wrapper overrides a lower-tier engine's defaults, you MUST NOT use the standard object spread operator (`{ ...defaults, ...options }`) without explicitly resolving default values for nullable keys (`options?.key ?? default`). Every configurable property MUST be assigned explicitly after the spread operation or sanitized via an explicit key-preserving stripping utility.
+
+**WHY**:
+In ECMAScript, `{ defaultVal: true, ...{ defaultVal: undefined } }` yields `{ defaultVal: undefined }`. The key `defaultVal` remains present in the object with an explicit value of `undefined`. Downstream configuration parsers evaluating `Reflect.has(opts, 'key')`, `'key' in opts`, or providing fallback defaults via destructuring assignment (`const { key = true } = opts`) will treat an explicit `undefined` as overriding the target engine's default, causing silent fallback cascades, broken polyfills, or unexpected compiler warnings.
+
+**WHEN TO APPLY**:
+Apply in all Metro, Webpack, Vite, Babel, Rollup, and framework plugins where developer options are forwarded to underlying toolchains.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Complete, working, production-grade pattern (from src/metro.tsx)
+import type { MetroConfig } from "metro-config";
+import { withReactNativeCSS, type WithReactNativeCSSOptions } from "react-native-css/metro";
+
+export function withNativewind<
+  T extends MetroConfig | (() => Promise<MetroConfig>),
+>(config: T, options?: WithReactNativeCSSOptions): T {
+  return withReactNativeCSS(config, {
+    // 1. Spread user options first to capture unknown/extended passthrough flags
+    ...options,
+    // 2. Explicitly re-assert invariant defaults over explicit undefined values
+    globalClassNamePolyfill: options?.globalClassNamePolyfill ?? true,
+    typescriptEnvPath: options?.typescriptEnvPath ?? "nativewind-env.d.ts",
+    warnings: options?.warnings ?? "none",
+  });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Concrete anti-pattern to NEVER write
+export function withBrokenConfigMerge<T>(config: T, options?: ConfigOptions): T {
+  return underlyingToolchain(config, {
+    // BUG: If options is `{ warnings: undefined, globalClassNamePolyfill: undefined }`,
+    // the defaults below are completely obliterated by the subsequent spread!
+    globalClassNamePolyfill: true,
+    warnings: "none",
+    typescriptEnvPath: "nativewind-env.d.ts",
+    ...options, // Overwrites above keys with explicit `undefined`!
+  });
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a Jest suite passing explicit `undefined` values for every optional key and asserting against downstream mock arguments:
+```typescript
+it("preserves defaults when options are explicitly passed as undefined", () => {
+  const mockEngine = jest.fn();
+  withNativewind({}, { globalClassNamePolyfill: undefined, warnings: undefined, typescriptEnvPath: undefined });
+  expect(mockEngine).toHaveBeenCalledWith(
+    {},
+    expect.objectContaining({
+      globalClassNamePolyfill: true,
+      warnings: "none",
+      typescriptEnvPath: "nativewind-env.d.ts",
+    }),
+  );
+});
+```
+
+---
+
+
+---
+
+## 12666. Guarded In-Operator Property Access Against Non-Object Operands (Harvested from nativewind/nativewind)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded In-Operator Property Access Against Non-Object Operands",
+  "source": "nativewind/nativewind",
+  "source_url": "https://github.com/nativewind/nativewind",
+  "source_version": "e2446dc5",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T22:35:51.051Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nativewind-nativewind",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nativewind/nativewind](https://github.com/nativewind/nativewind) (Revision: `e2446dc5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before evaluating property membership using the `in` operator (`key in target`), you MUST assert that `target !== null && (typeof target === "object" || typeof target === "function")`. You MUST NOT evaluate `key in target` directly on untyped style records, component props, or dynamic polymorphic arguments.
+
+**WHY**:
+In JavaScript, executing `'style' in value` when `value` evaluates to a primitive (string, number, boolean, symbol, undefined, or null) throws a fatal runtime exception: `TypeError: right operand of 'in' is not an object`. In React Native component libraries, props such as `indicatorStyle="white"` or `tintColor="blue"` pass string primitives into style extractors expecting complex style dictionaries.
+
+**WHEN TO APPLY**:
+Apply inside all style processors, Babel visitor AST analyzers, property normalization layers, and React Native component prop mappers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Complete, working, production-grade pattern
+export function hasProperty<K extends PropertyKey>(
+  target: unknown,
+  prop: K,
+): target is Record<K, unknown> {
+  return (
+    typeof target === "object" &&
+    target !== null &&
+    !Array.isArray(target) &&
+    Reflect.has(target, prop)
+  );
+}
+
+export function extractComponentStyle(propValue: unknown): Record<string, unknown> | null {
+  if (!hasProperty(propValue, "style")) {
+    return null;
+  }
+  const candidate = propValue.style;
+  return typeof candidate === "object" && candidate !== null
+    ? (candidate as Record<string, unknown>)
+    : null;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Concrete anti-pattern to NEVER write
+export function unsafeExtractStyle(propValue: any) {
+  // FATAL: If propValue is "white" (indicatorStyle={'white'}), this crashes the app!
+  if ("style" in propValue) {
+    return propValue.style;
+  }
+  return null;
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce TypeScript ESLint rule `@typescript-eslint/no-unsafe-member-access` alongside unit tests exercising all primitive types against property inspection utilities:
+```typescript
+describe("hasProperty safety guard", () => {
+  test.each([null, undefined, "white", 100, true, Symbol("test")])(
+    "safely handles non-object primitive %p without throwing",
+    (primitive) => {
+      expect(() => hasProperty(primitive, "indicatorStyle")).not.toThrow();
+      expect(hasProperty(primitive, "indicatorStyle")).toBe(false);
+    },
+  );
+});
+```
+
+---

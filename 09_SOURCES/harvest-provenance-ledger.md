@@ -16792,3 +16792,5 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `ce6bc0c9` | Multi-dimensional audit evidence | 2026-12-06T21:46:42.671Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `fc29a959` | Multi-dimensional audit evidence | 2026-12-06T21:46:57.173Z |
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `f2550d46` | Multi-dimensional audit evidence | 2026-12-06T22:17:18.970Z |
+| `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `e2446dc5` | Multi-dimensional audit evidence | 2026-12-06T22:35:51.721Z |
+| `learn-dom-h-6926910d` | `project://nativewind-nativewind` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md` | 2026-12-06T22:36:18.528Z |

@@ -16759,3 +16759,5 @@
 | `CYCLE-20261206-FZVT` | `2026-12-06T21:46:42.665Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12662` | Yes (`e122f5c6...`) |
 | `CYCLE-20261206-GB2N` | `2026-12-06T21:46:57.167Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12663` | Yes (`5f27153a...`) |
 | `CYCLE-20261206-JCS4` | `2026-12-06T22:17:18.964Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12664` | Yes (`4f682d25...`) |
+| `CYCLE-20261206-77DY` | `2026-12-06T22:35:51.718Z` | `nativewind/nativewind` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12665, Rule 12666` | Yes (`651a0766...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T22:36:18.528Z` | `nativewind-nativewind` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6926910D` [Domain H] | Yes (`58d8d8fb...`) |
