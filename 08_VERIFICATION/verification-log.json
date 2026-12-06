@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-C3EW",
-    "timestamp": "2026-12-04T21:40:20.168Z",
-    "repository": "thaw-app/Thaw",
-    "learningId": "learn-github-thaw-app-thaw",
-    "contentHash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-OBWF",
-    "timestamp": "2026-12-04T21:49:51.039Z",
-    "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ODFH",
     "timestamp": "2026-12-04T21:49:53.021Z",
     "repository": "tw93/Pake",
@@ -7490,6 +7460,36 @@
     "repository": "ClementTsang/bottom",
     "learningId": "learn-github-clementtsang-bottom",
     "contentHash": "f4cc88b163d193020373639b21cd401a8941e8bd2bc88d2509ce94144516f545",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-19PJ",
+    "timestamp": "2026-12-06T15:31:20.551Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "ded6532c6b68ebdd12be60c2a5cd5b543e5d8a89a5139e670a7572f4914bc6f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-1G17",
+    "timestamp": "2026-12-06T15:31:28.747Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

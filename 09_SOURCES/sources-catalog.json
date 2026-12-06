@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "13ee3a2b",
+    "sourceVersion": "1c183ca0",
     "license": "MIT",
-    "contentHash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
-    "lastHarvestedAt": "2026-12-05T06:52:23.269Z",
+    "contentHash": "ded6532c6b68ebdd12be60c2a5cd5b543e5d8a89a5139e670a7572f4914bc6f4",
+    "lastHarvestedAt": "2026-12-06T15:31:20.557Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "9975503b",
+    "sourceVersion": "04ceb1f2",
     "license": "Apache-2.0",
-    "contentHash": "a9406519d36e6c9f39f1fd35464cd1b437c12bf4c6a100f40886db3a119e12fa",
-    "lastHarvestedAt": "2026-12-05T16:25:02.828Z",
+    "contentHash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
+    "lastHarvestedAt": "2026-12-06T15:31:28.752Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

@@ -16755,3 +16755,5 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `f36790da` | Multi-dimensional audit evidence | 2026-12-06T14:24:08.317Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `13e2a415` | Multi-dimensional audit evidence | 2026-12-06T14:24:10.184Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `e77a6352` | Multi-dimensional audit evidence | 2026-12-06T14:39:46.253Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `1c183ca0` | Multi-dimensional audit evidence | 2026-12-06T15:31:20.557Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `04ceb1f2` | Multi-dimensional audit evidence | 2026-12-06T15:31:28.752Z |

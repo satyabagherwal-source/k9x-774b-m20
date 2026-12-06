@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T14:07:13.930Z",
+    "lastChecked": "2026-12-06T15:31:31.519Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T14:07:13.930Z"
+    "lastVerified": "2026-12-06T15:31:31.519Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T15:02:21.299Z",
-    "lastVerified": "2026-12-06T15:02:21.299Z",
+    "lastChecked": "2026-12-06T15:31:32.311Z",
+    "lastVerified": "2026-12-06T15:31:32.311Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -757,8 +757,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T06:42:49.238Z",
-    "lastVerified": "2026-12-06T06:42:49.238Z",
+    "lastChecked": "2026-12-06T15:31:26.375Z",
+    "lastVerified": "2026-12-06T15:31:26.375Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2262,9 +2262,9 @@
   "expo-create-react-native-app": {
     "name": "create-react-native-app",
     "officialUrl": "https://github.com/expo/create-react-native-app",
-    "lastChecked": "2026-12-03T21:42:40.118Z",
+    "lastChecked": "2026-12-06T15:31:21.536Z",
     "revisionIdentifier": "3a7b11ee",
-    "lastVerified": "2026-12-03T21:42:40.118Z"
+    "lastVerified": "2026-12-06T15:31:21.536Z"
   },
   "kubeedge-kubeedge": {
     "name": "kubeedge",
@@ -3259,12 +3259,12 @@
     "officialUrl": "https://github.com/o2sh/onefetch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T06:52:21.100Z",
-    "lastVerified": "2026-12-05T06:52:21.100Z",
+    "lastChecked": "2026-12-06T15:31:19.006Z",
+    "lastVerified": "2026-12-06T15:31:19.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
+    "contentHash": "ded6532c6b68ebdd12be60c2a5cd5b543e5d8a89a5139e670a7572f4914bc6f4",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -4708,9 +4708,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-05T14:26:00.837Z",
+    "lastChecked": "2026-12-06T15:31:29.042Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-05T14:26:00.837Z"
+    "lastVerified": "2026-12-06T15:31:29.042Z"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -7424,12 +7424,12 @@
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T16:25:01.316Z",
-    "lastVerified": "2026-12-05T16:25:01.316Z",
+    "lastChecked": "2026-12-06T15:31:27.277Z",
+    "lastVerified": "2026-12-06T15:31:27.277Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "a9406519d36e6c9f39f1fd35464cd1b437c12bf4c6a100f40886db3a119e12fa",
+    "contentHash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -9384,9 +9384,9 @@
   "davo20019-seo-analysis": {
     "name": "seo-analysis",
     "officialUrl": "https://github.com/davo20019/seo-analysis",
-    "lastChecked": "2026-12-02T13:34:10.643Z",
+    "lastChecked": "2026-12-06T15:31:18.900Z",
     "revisionIdentifier": "902c09fd",
-    "lastVerified": "2026-12-02T13:34:10.643Z"
+    "lastVerified": "2026-12-06T15:31:18.900Z"
   },
   "apppear-chartview": {
     "name": "ChartView",

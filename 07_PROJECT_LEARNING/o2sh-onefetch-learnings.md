@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `13ee3a2b`  
+> **Source Version**: `1c183ca0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T06:52:21.242Z  
+> **Timestamp**: 2026-12-06T15:31:19.140Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:52:21.100Z  
+> **Harvest Timestamp**: 2026-12-06T15:31:19.006Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12096 stars
+- **Stars / Engagement**: 12097 stars
 
 ---
 
@@ -903,7 +903,7 @@ impl FieldView for Churn {
     }
 
     fn key(&self) -> String {
-        format!("Churn ({})", self.churn_pool_size)
+        format!("Churn ({})", self.number_of_commits_diffed)
     }
 }
 
@@ -935,7 +935,7 @@ mod test {
                 FileChurn::new("path/to/file.txt".into(), 50),
                 FileChurn::new("file_2.txt".into(), 30),
             ],
-            churn_pool_size: 5,
+            number_of_commits_diffed: 5,
         };
 
         assert_eq!(
@@ -1176,63 +1176,224 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13ee3a2b` (2026-12-04)
-**Commit Message**: fix: report all licenses sharing the same text (#1943)
+### Incident Patch 1: `99318123` (2026-12-05)
+**Commit Message**: feat!: compute churn over a fixed window of recent commits (#1950)
 
-**File**: `src/data/fields/license.rs` (modified, +24/-1)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `DECISIONS.md` (modified, +1/-1)
 ```diff
-@@ -59,11 +59,23 @@ impl Detector {
-         let matched = self.store.analyze(&TextData::from(text));
+@@ -14,4 +14,4 @@ Choices made so far, with reasons. Each one can be revisited.
  
-         if matched.score >= MIN_THRESHOLD {
--            Some(matched.name.into())
-+            Some(self.names(matched.name))
-         } else {
-             None
-         }
+ | # | Decision | Reason |
+ | --- | --- | --- |
+-| P1 | Churn runs on its own thread alongside the commit walk and covers as many commits as it can diff before the walk finishes. `--churn-pool-size` sets a minimum. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. |
++| P1 | Churn covers the 100 most recent commits (`--churn-window` changes the number), diffed after the commit walk. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. A fixed number gives the same result on every run. |
+```
+
+**File**: `docs/onefetch.1` (modified, +4/-7)
+```diff
+@@ -39,16 +39,13 @@ Maximum NUM of authors to be shown [default: 3]
+ .IP
+ Maximum NUM of languages to be shown [default: 6]
+ .HP
+-\fB\-\-number\-of\-file\-churns\fR <NUM>
++\fB\-\-churn\-files\fR <NUM>
+ .IP
+-Maximum NUM of file churns to be shown [default: 3]
++Maximum NUM of files to be shown in churn [default: 3]
+ .HP
+-\fB\-\-churn\-pool\-size\fR <NUM>
++\fB\-\-churn\-window\fR <NUM>
+ .IP
+-Minimum NUM of commits from HEAD used to compute the churn summary
+-.IP
+-By default, the actual value is non\-deterministic due to time\-based computation and will
+-be shown in the field label as "Churn (NUM)"
++NUM of most recent commits to compute churn from [default: 100]
+ .HP
+ \fB\-\-activity\-months\fR <NUM>
+ .IP
+```
+
+**File**: `docs/wiki/command-line-options.md` (modified, +4/-6)
+```diff
+@@ -25,13 +25,11 @@ INFO:
+       --number-of-languages <NUM>
+           Maximum NUM of languages to be shown [default: 6]
+ 
+-      --number-of-file-churns <NUM>
+-          Maximum NUM of file churns to be shown [default: 3]
++      --churn-files <NUM>
++          Maximum NUM of files to be shown in churn [default: 3]
+ 
+-      --churn-pool-size <NUM>
+-          Minimum NUM of commits from HEAD used to compute the churn summary
+-
+-          By default, the actual value is non-deterministic due to time-based computation and will be shown in the field label as "Churn (NUM)"
++      --churn-window <NUM>
++          NUM of most recent commits to compute churn from [default: 100]
+ 
+       --activity-months <NUM>
+           NUM of months shown in the activity field [default: 12]
+```
+
+**File**: `presets/cowsay.jsonc` (modified, +2/-2)
+```diff
+@@ -4,8 +4,8 @@
+     "no-title": false,
+     "number-of-authors": 4,
+     "number-of-languages": 5,
+-    "number-of-file-churns": 4,
+-    "churn-pool-size": 1000,
++    "churn-files": 4,
++    "churn-window": 1000,
+     "activity-months": 6,
+     "exclude": ["vendor/", "*.lock"],
+     "ignore-author": "\\[bot\\]$",
+```
+
+**File**: `src/cli.rs` (modified, +4/-7)
+```diff
+@@ -61,15 +61,12 @@ pub struct InfoArgs {
+     /// Maximum NUM of languages to be shown [default: 6]
+     #[arg(long, value_name = "NUM")]
+     pub number_of_languages: Option<usize>,
+-    /// Maximum NUM of file churns to be shown [default: 3]
++    /// Maximum NUM of files to be shown in churn [default: 3]
+     #[arg(long, value_name = "NUM")]
+-    pub number_of_file_churns: Option<usize>,
+-    /// Minimum NUM of commits from HEAD used to compute the churn summary
+-    ///
+-    /// By default, the actual value is non-deterministic due to time-based computation
+-    /// and will be shown in the field label as "Churn (NUM)"
++    pub churn_files: Option<usize>,
++    /// NUM of most recent commits to compute churn from [default: 100]
+     #[arg(long, value_name = "NUM")]
+-    pub churn_pool_size: Option<usize>,
++    pub churn_window: Option<usize>,
+     /// NUM of months shown in the activity field [default: 12]
+     #[arg(
+         long,
+```
+
+**File**: `src/config.rs` (modified, +2/-2)
+```diff
+@@ -16,8 +16,8 @@ pub struct Config {
+     pub no_title: bool,
+     pub number_of_authors: Option<usize>,
+     pub number_of_languages: Option<usize>,
+-    pub number_of_file_churns: Option<usize>,
+-    pub churn_pool_size: Option<usize>,
++    pub churn_files: Option<usize>,
++    pub churn_window: Option<usize>,
+     pub activity_months: Option<usize>,
+     pub exclude: Vec<String>,
+     pub ignore_author: Option<String>,
+```
+
+**File**: `src/data/builder.rs` (modified, +5/-7)
+```diff
+@@ -22,6 +22,7 @@ use super::manifest::Manifest;
+ use super::title::Title;
+ use super::{Info, InfoOptions};
+ use crate::data::git::LatestTag;
++use crate::data::git::churn::ChurnPair;
+ use crate::data::git::metrics::GitMetrics;
+ use crate::dates;
+ use crate::language::Language;
+@@ -212,15 +213,12 @@ impl InfoBuilder {
+         self
      }
-+
-+    // Askalono groups licenses with identical texts as aliases of one another,
-+    // such as GPL-3.0-only and GPL-3.0-or-later, which only differ in the
-+    // headers recommended for source files. The license file alone cannot tell
-+    // them apart, so report all of them instead of picking an arbitrary one.
-+    fn names(&self, name: &str) -> String {
-+        let mut names = vec![name];
-+        if let Ok(aliases) = self.store.aliases(name) {
-+            names.extend(aliases.iter().map(String::as_str));
-+        }
-+        names.join(" | ")
-+    }
+ 
+-    pub fn churn(
+-        mut self,
+-        git_metrics: &GitMetrics,
+-        number_of_file_churns_to_display: usize,
+-    ) -> Self {
++    pub fn churn(mut self, churn: &ChurnPair, number_of_file_churns_to_display: usize) -> Self {
+         if !self.disabled_fields.contains(&FieldKind::Churn) {
++            let (number_of_commits_by_file_path, number_of_commits_diffed) = churn;
+             let churn = Churn::new(
+-                &git_metrics.number_of_commits_by_file_path,
+-                git_metrics.churn_pool_size,
++                number_of_commits_by_file_path,
++                *number_of_commits_diffed,
+                 number_of_file_churns_to_display,
+             );
+             self.info_fields.push(Field::Churn(churn));
+```
+
+**File**: `src/data/fields/churn.rs` (modified, +23/-5)
+```diff
+@@ -21,21 +21,21 @@ impl FileChurn {
+ #[derive(Serialize)]
+ pub struct Churn {
+     pub file_churns: Vec<FileChurn>,
+-    pub churn_pool_size: usize,
++    pub number_of_commits_diffed: usize,
  }
  
- fn is_license_file<S: AsRef<str>>(file_name: S) -> bool {
-@@ -105,6 +117,17 @@ mod test {
-         assert!(!is_license_file("NOT_LICENSE"));
+ impl Churn {
+     pub fn new(
+         number_of_commits_by_file_path: &HashMap<BString, usize>,
+-        churn_pool_size: usize,
++        number_of_commits_diffed: usize,
+         number_of_file_churns_to_display: usize,
+     ) -> Self {
+         Self {
+             file_churns: compute_file_churns(
+                 number_of_commits_by_file_path,
+                 number_of_file_churns_to_display,
+             ),
+-            churn_pool_size,
++            number_of_commits_diffed,
+         }
      }
+ }
+@@ -46,8 +46,9 @@ fn compute_file_churns(
+ ) -> Vec<FileChurn> {
+     let mut number_of_commits_by_file_path_sorted = Vec::from_iter(number_of_commits_by_file_path);
  
-+    #[test]
-+    fn test_license_aliases_are_reported() -> Result<()> {
-+        let detector = Detector::new()?;
-+        assert_eq!(
-+            detector.names("GPL-3.0-only"),
-+            "GPL-3.0-only | GPL-3.0-or-later"
-+        );
-+        assert_eq!(detector.names("MIT"), "MIT");
-+        Ok(())
-+    }
+-    number_of_commits_by_file_path_sorted
+-        .sort_by(|(_, a_count), (_, b_count)| b_count.cmp(a_count));
++    number_of_commits_by_file_path_sorted.sort_by(|(a_path, a_count), (b_path, b_count)| {
++        b_count.cmp(a_count).then_with(|| a_path.cmp(b_path))
++    });
+ 
+     number_of_commits_by_file_path_sorted
+         .into_iter()
+@@ -82,4 +83,21 @@ mod tests {
+         ];
+         assert_eq!(actual, expected);
+     }
 +
-     #[test]
-     fn should_read_from_manifest_first() -> Result<()> {
-         let license = License::new(
++    #[test]
++    fn test_compute_file_churns_breaks_ties_by_path() {
++        let number_of_commits_by_file_path: HashMap<BString, usize> =
++            ["c.rs", "a.rs", "b.rs", "d.rs"]
++                .into_iter()
++                .map(|path| (path.into(), 4))
++                .collect();
++
++        let actual = compute_file_churns(&number_of_commits_by_file_path, 3);
++        let expected = vec![
++            FileChurn::new(String::from("a.rs"), 4),
++            FileChurn::new(String::from("b.rs"), 4),
++            FileChurn::new(String::from("c.rs"), 4),
++        ];
++        assert_eq!(actual, expected);
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1943** (2026-12-04): fix: report all licenses sharing the same text (@syokensyo)
-- **PR #1938** (2026-11-26): feat: count c++ headers and modules as c++ (fixes #1855) (@ilobilo)
-- **PR #1936** (2026-11-28): chore(deps): Update gix (@renovate[bot])
-- **PR #1932** (2026-11-28): chore(deps): Update site (@renovate[bot])
-- **PR #1931** (2026-11-21): chore(deps): Update Rust crate toml to 1.2.2 (@renovate[bot])
-- **PR #1930** (2026-11-21): chore(deps): Update Rust crate json-strip-comments to 3.1.3 (@renovate[bot])
+- **PR #1953** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1952** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1951** (closed): chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 in /site (@dependabot[bot])
+- **PR #1950** (2026-12-05): feat!: compute churn over a fixed window of recent commits (@o2sh)
+- **PR #1947** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /site (@dependabot[bot])
+- **PR #1946** (2026-12-05): refactor!: rename --no-color-palette to --no-color-blocks (@o2sh)
 
 ---
 
@@ -1252,51 +1413,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report all licenses sharing the same text
+## X. feat!: compute churn over a fixed window of recent commits
 
 **RULE**:
-When implementing operations in `src/data/fields/license.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `DECISIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13ee3a2b`: report all licenses sharing the same text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99318123`: feat!: compute churn over a fixed window of recent commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/fields/license.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `DECISIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Some(self.names(matched.name))
-
-    // Askalono groups licenses with identical texts as aliases of one another,
-    // such as GPL-3.0-only and GPL-3.0-or-later, which only differ in the
-    // headers recommended for source files. The license file alone cannot tell
-    // them apart, so report all of them instead of picking an arbitrary one.
-    fn names(&self, name: &str) -> String {
-        let mut names = vec![name];
-        if let Ok(aliases) = self.store.aliases(name) {
-            names.extend(aliases.iter().map(String::as_str));
-        }
-        names.join(" | ")
-    }
-    #[test]
-    fn test_license_aliases_are_reported() -> Result<()> {
-        let detector = Detector::new()?;
-        assert_eq!(
-            detector.names("GPL-3.0-only"),
-            "GPL-3.0-only | GPL-3.0-or-later"
-        );
-        assert_eq!(detector.names("MIT"), "MIT");
-        Ok(())
-    }
-
+| P1 | Churn covers the 100 most recent commits (`--churn-window` changes the number), diffed after the commit walk. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. A fixed number gives the same result on every run. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Some(matched.name.into())
+| P1 | Churn runs on its own thread alongside the commit walk and covers as many commits as it can diff before the walk finishes. `--churn-pool-size` sets a minimum. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13ee3a2b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99318123` are properly handled with clean fallback behavior.

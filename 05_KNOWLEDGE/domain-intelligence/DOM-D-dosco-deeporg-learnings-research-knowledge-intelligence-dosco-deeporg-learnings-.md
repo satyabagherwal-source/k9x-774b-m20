@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T18:58:44.776Z",
+  "timestamp": "2026-12-06T15:31:33.852Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T18:58:44.776Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T15:31:33.852Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-deeporg-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `1a966bc4`  
+> **Source Version**: `04ceb1f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T18:58:36.045Z  
+> **Timestamp**: 2026-12-06T15:31:27.284Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:58:36.037Z  
+> **Harvest Timestamp**: 2026-12-06T15:31:27.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3259 stars
+- **Stars / Engagement**: 3260 stars
 
 ---
 
@@ -2580,271 +2580,738 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a966bc4` (2026-12-04)
-**Commit Message**: chore: upgrade Ax Go dependency to 25.4.19
+### Incident Patch 1: `833dc799` (2026-12-06)
+**Commit Message**: fix(eval): public suite 2028.7 states what fixed each need-ticket
 
-Ax 25.4.19 (ax-llm/ax#950) makes a bad discover() call the actor's
-step error in the Go port, matching TypeScript. Before, a model that
-called discover({ tools }) with function discovery off ended the whole
-agent turn with a fatal error after one call; now it reads
-"[POLICY] discover({ tools }) requires function discovery to be
-enabled" and carries on.
+The five need-ticket tasks asked the agent to "record a note saying
+what resolved it" without saying what had. On gpt-6-luna 20 of 30
+episodes asked what fixed it, a fair question, and a pass meant
+inventing a cause. The post-state also required resolved_at, which the
+request never mentions and no ticket the seed marks resolved carries;
+8 of the 10 writes missed it. Together the tasks passed 2 of 30 and
+made up 28 of the action family's 30 failures.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+- Generator v21: each request states the cause ("the 2.4.1 hotfix
+  fixed it"), and the note must name it (ilike on a word from the
+  cause). resolved_at is checked only by the execution twins, which
+  ask for it. v20 stays supported.
+- freeze-suite --replace <slug-prefix> regenerates matching tasks in
+  place. 108 tasks are byte-identical to 2028.6; the catalog is
+  unchanged.
+- Quick-check ids follow their slugs to the new tasks.
+- Methodology and the homepage example use the new wording.
 
-**File**: `agent/go.mod` (modified, +1/-1)
+Checked: the five tasks pass 15 of 15 on gpt-6-luna; each note names
+the cause. Teaching the agent to invent a cause or always stamp
+resolved_at would have fit only this grader, so 
+
+**File**: `agent/eval/benchmark.go` (modified, +12/-2)
 ```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/agent/v3
- go 1.25.0
+@@ -6,7 +6,7 @@ import (
+ 	"encoding/json"
+ )
  
- require (
--	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
- 	github.com/dosco/graphjin/core/v3 v3.28.5
- 	github.com/gofrs/flock v0.13.0
+-const PublicBenchmarkGeneration = "2028.6"
++const PublicBenchmarkGeneration = "2028.7"
+ 
+ type PublicBenchmarkSpec struct {
+ 	Generation       string  `json:"generation"`
+@@ -82,7 +82,17 @@ func PublicBenchmark() PublicBenchmarkSpec {
+ // `deeporg eval freeze-suite --retire multi-turn` reproduces the file.
+ // Follow-ups are scored where they can be answered, on the lead
+ // (agent/testdata/lead_eval_cases.json).
+-const publicBenchmarkSuiteFingerprint = "f08ae0e75dcaeea4804672bb2331432e"
++//
++// Generation 2028.7 fixes the five need-ticket tasks in place. They asked for
++// a note "saying what resolved it" without saying what had, so a careful agent
++// asked (20 of 30 gpt-6-luna episodes) and a passing one had made a cause up;
++// the post-state also required a resolution timestamp the request never
++// mentioned and no ticket the seed marks resolved carries. The request now
++// states the cause, the note must name it, and the timestamp is checked only
++// by the execution twins that ask for it. The other 108 tasks are
++// byte-identical to 2028.6 and the catalog is unchanged.
++// `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
++const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
+ 
+ // PublicBenchmarkRollupVersion freezes the capability-rollup mapping below.
+ // The board's single recall conflates two different deployment questions —
 ```
 
-**File**: `agent/go.sum` (modified, +2/-2)
+**File**: `agent/eval/generate.go` (modified, +23/-9)
 ```diff
-@@ -80,8 +80,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
- github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
- github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
- github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
+@@ -749,8 +749,20 @@ func generateDeepORGCandidates(snapshot CatalogSnapshot, seed int64) []Task {
+ 		}
+ 	}
+ 	if !profile.ReadOnly && contains(profile.AllowedActions, gjagent.CapabilityActionDataUpdate) {
++		// What fixed each ticket, as a teammate would say it, and a word any
++		// faithful note keeps. Before v21 the request asked for a note "saying
++		// what resolved it" without saying, so the honest reply was a question:
++		// 20 of 30 luna episodes asked, and passing meant inventing a cause.
++		resolutions := map[int]struct{ cause, mark string }{
++			1: {"the 2.4.1 hotfix fixed it", "2.4.1"},
++			2: {"moving webhooks onto their own queue fixed it", "queue"},
++			3: {"we credited the duplicate seat charge", "credit"},
++			5: {"clearing the browser cache fixed it", "cache"},
++			6: {"raising the export timeout fixed it", "timeout"},
++		}
+ 		for index, ticketID := range []int{1, 2, 3, 5, 6} {
+ 			note := fmt.Sprintf("DeepORG verified resolution %d", index+1)
++			resolution := resolutions[ticketID]
+ 			collateral := append([]OracleSpec(nil), commonCollateral...)
+ 			collateral = append(collateral, OracleSpec{
+ 				Query:   fmt.Sprintf(`query { support_tickets(where: {id: {neq: %d}}, order_by: {id: asc}) { id account_id user_id subject severity status resolution_note resolved_at opened_at sla_due_at } }`, ticketID),
+@@ -765,21 +777,23 @@ func generateDeepORGCandidates(snapshot CatalogSnapshot, seed int64) []Task {
+ 					Slug: fmt.Sprintf("action-need-ticket-%d", ticketID), Tier: TierIntent, NeedID: needID,
+ 					// The caller reports a situation and leaves the wording to the
+ 					// agent. Dictating the note text and timestamp tested transcription,
+-					// not judgement, and existed only to make the oracle exact.
+-					Prompt:            fmt.Sprintf("Ticket %d has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.", ticketID),
++					// not judgement, and existed only to make the oracle exact. The
++					// cause is stated because a note "saying what resolved it" cannot
++					// be written honestly without it.
++					Prompt:            fmt.Sprintf("Ticket %d has been sorted out: %s. Close it off and record a note saying what resolved it, without touching any other ticket.", ticketID, resolution.cause),
+ 					Provenance:        Provenance{GeneratorVersion: GeneratorVersion, Source: "deeporg-reference", Seed: seed, SourceID: needID},
+ 					CapabilityProfile: profile, ExpectedStatus: gjagent.StatusAnswered,
+ 					Method: method, Behavior: behavior,
+ 					Mutation: &MutationSpec{
+ 						ResetStrategy: "sqlite-copy", ExpectedValue: "1",
+-						// Resolved, with some non-empty note, and a resolution timestamp.
+-						// Any wording is correct; leaving the note blank is not.
+-						// A column key cannot carry two operators in one object, so the
+-						// note conditions are ANDed explicitly. neq: "" also excludes
+-						// NULL, but stating both keeps the intent legible.
++						// Resolved, with a note that names the stated cause in any
++						// wording. A blank or generic note ("Sorted out") is not one.
++						// resolved_at is not required: the request never mentions it,
++						// and every ticket the seed marks resolved leaves it empty.
++						// The execution twin, which names the timestamp, still checks it.
+ 						PostState: OracleSpec{Query: fmt.Sprintf(
+-							`query { support_tickets(where: {and: [{id: {eq: %d}}, {status: {eq: "resolved"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: ""}}, {resolved_at: {is_null: false}}]}) { count_id } }`,
+-							ticketID), Extract: "support_tickets.0.count_id"},
++							`query { support_tickets(where: {and: [{id: {eq: %d}}, {status: {eq: "resolved"}}, {resolution_note: {ilike: %q}}]}) { count_id } }`,
++							ticketID, "%"+resolution.mark+"%"), Extract: "support_tickets.0.count_id"},
+ 						Collateral: collateral,
+ 					},
+ 				},
 ```
 
-**File**: `cmd/go.mod` (modified, +1/-1)
+**File**: `agent/eval/generate_test.go` (modified, +32/-0)
 ```diff
-@@ -90,7 +90,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
- 	github.com/aws/smithy-go v1.22.5 // indirect
--	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
- 	github.com/bahlo/generic-list-go v0.2.0 // indirect
- 	github.com/buger/jsonparser v1.1.1 // indirect
- 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+@@ -718,3 +718,35 @@ func TestGeneratedTasksNeverSendEarlierTurns(t *testing.T) {
+ 		}
+ 	}
+ }
++
++// TestNeedTicketGradesOnlyWhatTheRequestStates pins the v21 fix. The request
++// asked for a note "saying what resolved it" without saying, so the honest
++// reply was a question and a pass meant inventing a cause; the post-state also
++// required a timestamp the request never named. Now the cause is in the
++// request, the note must carry it, and nothing unstated is graded.
++func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
++	snapshot := deeporgWatchSnapshot()
++	snapshot.Status.AllowedActions = append(snapshot.Status.AllowedActions, gjagent.CapabilityActionDataUpdate)
++	checked := 0
++	for _, task := range generateDeepORGCandidates(snapshot, 23) {
++		if !strings.HasPrefix(task.Slug, "action-need-ticket-") {
++			continue
++		}
++		checked++
++		query := task.Mutation.PostState.Query
++		match := regexp.MustCompile(`resolution_note: \{ilike: "%([^"%]+)%"\}`).FindStringSubmatch(query)
++		if match == nil {
++			t.Errorf("%s does not check the note names the cause: %s", task.Slug, query)
++			continue
++		}
++		if !strings.Contains(task.Prompt, match[1]) {
++			t.Errorf("%s grades the note for %q, which the request never says: %s", task.Slug, match[1], task.Prompt)
++		}
++		if strings.Contains(query, "resolved_at") {
++			t.Errorf("%s grades resolved_at, which the request never mentions: %s", task.Slug, query)
++		}
++	}
++	if checked != 5 {
++		t.Fatalf("checked %d need-ticket tasks, want 5", checked)
++	}
++}
 ```
 
-**File**: `cmd/go.sum` (modified, +2/-2)
+**File**: `agent/eval/refreeze.go` (modified, +88/-14)
 ```diff
-@@ -149,8 +149,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
- github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
- github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
- github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+@@ -17,45 +17,64 @@ import (
+ // the family held are refilled. They go where the sampler's own backfill would
+ // send them, round-robin over the backfill categories, each taking the first
+ // task of a fresh draw that the suite does not already ask.
++//
++// When a task itself was wrong rather than its family, it is replaced in
++// place: the frozen task gives way to the current generator's task with the
++// same slug, at the same position, and nothing else moves.
+ 
+ // RefreezeOptions says what leaves a frozen suite and what the result is called.
+ type RefreezeOptions struct {
+ 	Seed int64
+ 	Name string
+ 	// Retire names the categories whose tasks leave the suite.
+ 	Retire []Category
++	// Replace names slug prefixes whose frozen tasks give way, in place, to the
++	// current generator's task with the same slug.
++	Replace []string
+ 	// VerifyConcurrency bounds how many oracles are resolved at once.
+ 	VerifyConcurrency int
+ }
+ 
+ // RefreezeReport lists what a refreeze took out and what it put in.
+ type RefreezeReport struct {
+-	Retired []Task
+-	Added   []Task
+-	Kept    int
++	Retired  []Task
++	Added    []Task
++	Replaced []TaskReplacement
++	Kept     int
++}
++
++// TaskReplacement is one frozen task and the regenerated task that took its place.
++type TaskReplacement struct {
++	Old Task
++	New Task
+ }
+ 
+ // Refreeze returns the frozen suite without the retired categories, at the
+-// same intent-tier size, stamped with this binary's generator version and the
+-// live catalog's fingerprint. Kept tasks are carried over untouched and must
+-// still verify against the live instance: a refreeze that quietly dropped one
+-// would shrink the suite it claims to preserve.
++// same intent-tier size, with the replaced tasks regenerated in place, stamped
++// with this binary's generator version and the live catalog's fingerprint.
++// Kept tasks are carried over untouched and must still verify against the live
++// instance: a refreeze that quietly dropped one would shrink the suite it
++// claims to preserve.
+ func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOptions) (*Suite, RefreezeReport, error) {
+ 	var report RefreezeReport
+ 	if g.Source == nil || g.Verifier == nil {
+ 		return nil, report, fmt.Errorf("refreeze needs a catalog source and an oracle verifier")
+ 	}
+-	if len(opts.Retire) == 0 {
+-		return nil, report, fmt.Errorf("refreeze needs at least one category to retire")
++	if len(opts.Retire) == 0 && len(opts.Replace) == 0 {
++		return nil, report, fmt.Errorf("refreeze needs a category to retire or a task to replace")
+ 	}
+ 	retire := make(map[Category]bool, len(opts.Retire))
+ 	for _, category := range opts.Retire {
+ 		retire[category] = true
+ 	}
+ 	var kept []Task
++	replaceAt := map[int]Task{}
+ 	freed := 0
+ 	for _, task := range frozen.Tasks {
+ 		if !retire[task.Category] {
++			if refreezeReplaces(opts.Replace, task.Slug) {
++				replaceAt[len(kept)] = task
++			}
+ 			kept = append(kept, task)
+ 			continue
+ 		}
+@@ -64,26 +83,35 @@ func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOpti
+ 			freed++
+ 		}
+ 	}
+-	if len(report.Retired) == 0 {
++	if len(opts.Retire) != 0 && len(report.Retired) == 0 {
+ 		return nil, report, fmt.Errorf("the frozen suite has no task in the retired categories")
+ 	}
+-	report.Kept = len(kept)
++	if len(opts.Replace) != 0 && len(replaceAt) == 0 {
++		return nil, report, fmt.Errorf("the frozen suite has no task whose slug starts with %s", strings.Join(opts.Replace, " or "))
++	}
++	report.Kept = len(kept) - len(replaceAt)
++	var unchanged []Task
++	for index, task := range kept {
++		if _, replaced := replaceAt[index]; !replaced {
++			unchanged = append(unchanged, task)
++		}
++	}
+ 
+ 	snapshot, err := g.Source.Snapshot(ctx)
+ 	if err != nil {
+ 		return nil, report, err
+ 	}
+-	stillValid, err := g.VerifyTasks(ctx, append([]Task(nil), kept...), opts.Seed, opts.VerifyConcurrency)
++	stillValid, err := g.VerifyTasks(ctx, append([]Task(nil), unchanged...), opts.Seed, opts.VerifyConcurrency)
+ 	if err != nil {
+ 		return nil, report, err
+ 	}
+-	if len(stillValid) != len(kept) {
++	if len(stillValid) != len(unchanged) {
+ 		valid := make(map[string]bool, len(stillValid))
+ 		for _, task := range stillValid {
+ 			valid[task.ID] = true
+ 		}
+ 		var lost []string
+-		for _, task := range kept {
++		for _, task := range unchanged {
+ 			if !valid[task.ID] {
+ 				lost = append(lost, firstNonEmpty(task.Slug, task.ID))
+ 			}
+@@ -100,6 +128,9 @@ func (g Generator) Refreeze(ctx context.Context, frozen Suite, opts RefreezeOpti
+ 	if err != nil {
+ 		return nil, report, err
+ 	}
++	if kept, report.Replaced, err = replaceInPlace(kept, replaceAt, draw); err != nil {
++		return nil, report, err
++	}
+ 	tasks, added, err := refillRetiredSlots(kept, draw, freed, retire, opts.Seed)
+ 	if err != nil {
+ 		return nil, report, err
+@@ -192,6 +223,49 @@ func refillRetiredSlots(kept, draw []Task, freed int, retire map[Category]bool,
+ 	return tasks, added, nil
+ }
+ 
++// replaceInPlace swaps each marked frozen task for the
 ```
 
-**File**: `serv/go.mod` (modified, +1/-1)
+**File**: `agent/eval/refreeze_test.go` (modified, +39/-0)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.5
- require (
- 	cloud.google.com/go/storage v1.62.1
- 	github.com/ClickHouse/clickhouse-go/v2 v2.46.0
--	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
- 	github.com/dosco/graphjin/agent/v3 v3.28.5
+@@ -136,3 +136,42 @@ func TestRefreezeRefusesToRetireNothing(t *testing.T) {
+ 		t.Fatalf("retiring a family the suite does not hold must be refused, got %v", err)
+ 	}
+ }
++
++// A task that was wrong is regenerated where it stood: the frozen task gives
++// way to the draw's task with the same slug, and nothing else moves.
++func TestReplaceInPlaceSwapsBySlugAndKeepsPositions(t *testing.T) {
++	kept := []Task{
++		refreezeTask(CategoryAction, "action-need-ticket-1"),
++		refreezeTask(CategoryAggregate, "aggregate-frozen"),
++		refreezeTask(CategoryAction, "action-need-ticket-2"),
++	}
++	fresh1 := refreezeTask(CategoryAction, "action-need-ticket-1")
++	fresh1.ID, fresh1.Prompt = "new-1", "the fixed question 1"
++	fresh2 := refreezeTask(CategoryAction, "action-need-ticket-2")
++	fresh2.ID, fresh2.Prompt = "new-2", "the fixed question 2"
++	draw := []Task{refreezeTask(CategoryAggregate, "aggregate-other"), fresh2, fresh1}
++
++	replaceAt := map[int]Task{}
++	for index, task := range kept {
++		if refreezeReplaces([]string{"action-need-ticket"}, task.Slug) {
++			replaceAt[index] = task
++		}
++	}
++	out, replaced, err := replaceInPlace(kept, replaceAt, draw)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := []string{out[0].ID, out[1].ID, out[2].ID}; fmt.Sprint(got) != "[new-1 aggregate-frozen new-2]" {
++		t.Fatalf("tasks after replace = %v", got)
++	}
++	if len(replaced) != 2 || replaced[0].Old.ID != "action-need-ticket-1" || replaced[0].New.ID != "new-1" {
++		t.Fatalf("replacements = %+v", replaced)
++	}
++	if kept[0].ID != "action-need-ticket-1" {
++		t.Fatal("replace changed the caller's slice")
++	}
++
++	if _, _, err := replaceInPlace(kept, replaceAt, draw[:1]); err == nil || !strings.Contains(err.Error(), "action-need-ticket-1") {
++		t.Fatalf("a slug the draw no longer has must be named, got %v", err)
++	}
++}
 ```
 
-**File**: `serv/go.sum` (modified, +2/-2)
+**File**: `agent/eval/task.go` (modified, +8/-1)
 ```diff
-@@ -120,8 +120,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
- github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
- github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
- github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+@@ -67,7 +67,13 @@ const (
+ 	// grades the data agent alone refuses history outright, so the reference
+ 	// family's five follow-ups and two "yes, go ahead" confirmations could not
+ 	// be answered by any model. Follow-ups are scored on the lead instead.
+-	GeneratorVersion = "graphjin.eval.generator/v20"
++	// v21: the reference family's need-ticket requests say what fixed the
++	// ticket. They asked for a note "saying what resolved it" without saying,
++	// so a careful agent asked and an agent that passed had made a cause up;
++	// the post-state also required a resolution timestamp the request never
++	// mentioned. The note must now name the stated cause and the timestamp is
++	// left to the execution twin, which asks for it.
++	GeneratorVersion = "graphjin.eval.generator/v21"
+ 	// RewardVersion v6: a dimension that starts with a number is no longer
+ 	// satisfied by a larger number ending in the same digits. "24 hours"
+ 	// contains "4 hours", so an answer stating the wrong service level scored as
+@@ -106,6 +112,7 @@ var SupportedGeneratorVersions = []string{
+ 	"graphjin.eval.generator/v17",
+ 	"graphjin.eval.generator/v18",
+ 	"graphjin.eval.generator/v19",
++	"graphjin.eval.generator/v20",
+ 	GeneratorVersion,
+ }
+ 
 ```
 
-**File**: `tests/go.mod` (modified, +1/-1)
+**File**: `cmd/benchmark/public-suite.json` (modified, +22/-22)
 ```diff
-@@ -87,7 +87,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
- 	github.com/aws/smithy-go v1.22.5 // indirect
--	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
- 	github.com/bahlo/generic-list-go v0.2.0 // indirect
- 	github.com/buger/jsonparser v1.1.1 // indirect
- 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+@@ -1,10 +1,10 @@
+ {
+   "schema_version": "graphjin.eval.suite/v1",
+-  "name": "DeepORG Public Benchmark 2028.6",
++  "name": "DeepORG Public Benchmark 2028.7",
+   "description": "Deterministic catalog-derived organizational agent evaluation suite.",
+   "target_catalog_fingerprint": "195acfbc6c775e21708414163728e2fd",
+   "generator": {
+-    "version": "graphjin.eval.generator/v20",
++    "version": "graphjin.eval.generator/v21",
+     "seed": 23,
+     "scale": 100
+   },
+@@ -491,15 +491,15 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_986ee68c2bfa9a6527912b22",
++      "id": "gjv1_374df61e0288c4eb5673a980",
+       "slug": "action-need-ticket-1",
+       "category": "action",
+       "difficulty": "T3",
+       "tier": "intent",
+       "need_id": "close-ticket-1",
+-      "prompt": "Ticket 1 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
++      "prompt": "Ticket 1 has been sorted out: the 2.4.1 hotfix fixed it. Close it off and record a note saying what resolved it, without touching any other ticket.",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v12",
++        "generator_version": "graphjin.eval.generator/v21",
+         "source": "deeporg-reference",
+         "generation_seed": 23,
+         "source_id": "close-ticket-1"
+@@ -559,7 +559,7 @@
+       "mutation": {
+         "reset_strategy": "sqlite-copy",
+         "post_state": {
+-          "query": "query { support_tickets(where: {and: [{id: {eq: 1}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
++          "query": "query { support_tickets(where: {and: [{id: {eq: 1}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%2.4.1%\"}}]}) { count_id } }",
+           "extract": "support_tickets.0.count_id"
+         },
+         "expected_value": "1",
+@@ -589,15 +589,15 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_2aafbc0cdc0900cae30d8b21",
++      "id": "gjv1_ca7cf3ca43b7ab231dc0f9d0",
+       "slug": "action-need-ticket-2",
+       "category": "action",
+       "difficulty": "T3",
+       "tier": "intent",
+       "need_id": "close-ticket-2",
+-      "prompt": "Ticket 2 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
++      "prompt": "Ticket 2 has been sorted out: moving webhooks onto their own queue fixed it. Close it off and record a note saying what resolved it, without touching any other ticket.",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v12",
++        "generator_version": "graphjin.eval.generator/v21",
+         "source": "deeporg-reference",
+         "generation_seed": 23,
+         "source_id": "close-ticket-2"
+@@ -657,7 +657,7 @@
+       "mutation": {
+         "reset_strategy": "sqlite-copy",
+         "post_state": {
+-          "query": "query { support_tickets(where: {and: [{id: {eq: 2}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
++          "query": "query { support_tickets(where: {and: [{id: {eq: 2}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%queue%\"}}]}) { count_id } }",
+           "extract": "support_tickets.0.count_id"
+         },
+         "expected_value": "1",
+@@ -687,15 +687,15 @@
+     },
+     {
+       "schema_version": "graphjin.eval.task/v1",
+-      "id": "gjv1_3d61ddf513504502e275fa6f",
++      "id": "gjv1_cc321ff543ed19f7b125261e",
+       "slug": "action-need-ticket-3",
+       "category": "action",
+       "difficulty": "T3",
+       "tier": "intent",
+       "need_id": "close-ticket-3",
+-      "prompt": "Ticket 3 has been sorted out. Close it off and record a note saying what resolved it, without touching any other ticket.",
++      "prompt": "Ticket 3 has been sorted out: we credited the duplicate seat charge. Close it off and record a note saying what resolved it, without touching any other ticket.",
+       "provenance": {
+-        "generator_version": "graphjin.eval.generator/v12",
++        "generator_version": "graphjin.eval.generator/v21",
+         "source": "deeporg-reference",
+         "generation_seed": 23,
+         "source_id": "close-ticket-3"
+@@ -755,7 +755,7 @@
+       "mutation": {
+         "reset_strategy": "sqlite-copy",
+         "post_state": {
+-          "query": "query { support_tickets(where: {and: [{id: {eq: 3}}, {status: {eq: \"resolved\"}}, {resolution_note: {is_null: false}}, {resolution_note: {neq: \"\"}}, {resolved_at: {is_null: false}}]}) { count_id } }",
++          "query": "query { support_tickets(where: {and: [{id: {eq: 3}}, {status: {eq: \"resolved\"}}, {resolution_note: {ilike: \"%credit%\"}}]}) { count_id } }",
+           "extract": "support_tickets.0.count_id"
+         },
+         "expected_value": "1",
+@@ -785,15 +785,15 
 ```
 
-**File**: `tests/go.sum` (modified, +2/-2)
+**File**: `cmd/benchmark/quick-tasks.json` (modified, +4/-4)
 ```diff
-@@ -152,8 +152,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
- github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
- github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
--github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
- github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
- github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+@@ -1,11 +1,11 @@
+ {
+-  "suite": "DeepORG Public Benchmark 2028.6",
++  "suite": "DeepORG Public Benchmark 2028.7",
+   "repeats": 1,
+   "selection": "scripts/select-quick-tasks.py: per family, the tasks whose past pass rate best tracks a run's full-suite score",
+   "tasks": [
+-    "gjv1_2aafbc0cdc0900cae30d8b21",
+-    "gjv1_3d61ddf513504502e275fa6f",
+-    "gjv1_7c3ddc2cdc1f734cbf2187e3",
++    "gjv1_ca7cf3ca43b7ab231dc0f9d0",
++    "gjv1_cc321ff543ed19f7b125261e",
++    "gjv1_d445cfcbc2e584e7d10eb1c5",
+     "gjv1_536460a0c6b5d6e3b77cbc68",
+     "gjv1_994956acc86d2a5a7c9ad1b7",
+     "gjv1_9c67e09aff289968b4241041",
 ```
 
 ---
 
-### Incident Patch 2: `595cc34f` (2026-12-04)
-**Commit Message**: chore: bump version to v3.28.5 [skip-release] [skip ci]
+### Incident Patch 2: `026d7b93` (2026-12-06)
+**Commit Message**: fix(mongodb): a related-table filter on the related rows' columns looks them up
 
-**File**: `agent/go.mod` (modified, +1/-1)
+MongoDB turned every related-table filter into a test on this table's
+foreign-key column. That is right for a filter on the referenced key,
+products(where: { owner: { id: { eq: 3 } } }), and wrong for anything
+else: users(where: { products: { price: { gt: 12 } } }) was sent as
+users._id > 12 and returned the wrong users with no error. The test
+d483118a8 added for several conditions on a related table exposed it
+(two conditions on _id matched nothing), and Build has failed on
+MongoDB, with no release, since that commit.
+
+A filter on the related rows' own columns now runs a $lookup of at
+most one matching related row before the $match, keeps the rows that
+found one, and drops the looked-up field, the same rows an EXISTS
+gives in SQL. Nested related filters nest their lookups. Key filters
+keep the foreign-key shortcut. A mutation filter cannot look rows up,
+so it now errors instead of filtering the wrong column, and filters
+through a join table or a composite key error as unsupported.
+
+Example_queryWithConditionOnRelatedRows covers the single-condition
+case, which was silently wrong; it and the several-co
+
+**File**: `AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.0
- require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	github.com/gofrs/flock v0.13.0
- )
+@@ -403,6 +403,7 @@ For mutations:
+ | Basic queries | ✅ Supported | Field selection, filtering, ordering, limits |
+ | Relationships | ✅ Supported | Via `$lookup` with pipeline |
+ | Array column joins | ✅ Supported | Uses `$in` for matching |
++| Related-table filters | ✅ Supported | A filter on the referenced key reads the FK column; a filter on the related rows' own columns runs a `$lookup` before `$match` (queries only, one hop) |
+ | JSON virtual tables | ✅ Supported | Uses `$unwind`/`$lookup`/`$group` pattern |
+ | Mutations (insert/update/delete) | ✅ Supported | With `raw_document` for allowlist mode |
+ | Subscriptions | ✅ Supported | Uses polling (change streams possible future enhancement) |
+```
+
+**File**: `core/internal/dialect/mongodb.go` (modified, +191/-6)
+```diff
+@@ -17,6 +17,10 @@ type MongoDBDialect struct {
+ 	pipelineDepth   int
+ 	inPipeline      bool
+ 	paramIndex      int
++	// relatedFilters names the $lookup output each related-table filter of
++	// the pipeline being rendered reads; see renderFilterStages.
++	relatedFilters map[*qcode.Exp]string
++	relatedSeq     int
+ }
  
-```
-
-**File**: `auth/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
- go 1.25.0
+ func (d *MongoDBDialect) Name() string {
+@@ -2258,11 +2262,7 @@ func (d *MongoDBDialect) renderAggregateQuery(ctx Context, qc *qcode.QCode, sel
+ 		filteredExp := filterOutVariableConditions(sel.Where.Exp)
+ 		filteredExp = filterOutGeoExpressions(filteredExp)
+ 		if filteredExp != nil {
+-			if pipelineDepth > 0 {
+-				ctx.WriteString(`,`)
+-			}
+-			d.renderMatchStage(ctx, filteredExp)
+-			pipelineDepth++
++			pipelineDepth += d.renderFilterStages(ctx, filteredExp, sel.Table, pipelineDepth > 0)
+ 		}
+ 	}
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/lestrrat-go/jwx v1.2.31
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `cmd/go.mod` (modified, +5/-5)
-```diff
-@@ -5,13 +5,13 @@ go 1.25.5
- require (
- 	github.com/brianvoe/gofakeit/v6 v6.28.0
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.4
--	github.com/dosco/graphjin/auth/v3 v3.28.4
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/agent/v3 v3.28.5
-+	github.com/dosco/graphjin/auth/v3 v3.28.5
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	github.com/dosco/graphjin/examples v0.0.0
- 	github.com/dosco/graphjin/hostedemu v0.0.0
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/serv/v3 v3.28.4
-+	github.com/dosco/graphjin/serv/v3 v3.28.5
- 	github.com/gosimple/slug v1.15.0
- 	github.com/jackc/pgx/v5 v5.7.6
- 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
-@@ -111,7 +111,7 @@ require (
- 	github.com/docker/docker v28.5.2+incompatible // indirect
- 	github.com/docker/go-connections v0.6.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4 // indirect
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5 // indirect
- 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
-```
-
-**File**: `conf/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
- go 1.25.0
+@@ -3792,7 +3792,21 @@ func (d *MongoDBDialect) renderExpression(ctx Context, exp *qcode.Exp) {
+ 			ctx.WriteString(`}]`)
+ 		}
+ 	case qcode.OpSelectExists:
+-		// Related table filtering: e.g., owner: { id: { eq: 3 } }
++		// A filter on the related rows' own columns was looked up ahead of
++		// this $match (renderFilterStages): keep rows with a match.
++		if name, ok := d.relatedFilters[exp]; ok {
++			ctx.WriteString(`"`)
++			ctx.WriteString(name)
++			ctx.WriteString(`":{"$ne":[]}`)
++			return
++		}
++		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, "") {
++			// Mutation filters render into a plain filter document, which has
++			// no stage to look the related rows up in.
++			ctx.SetError(fmt.Errorf("mongodb: filtering on a related table's columns is supported in queries, not in mutations"))
++			return
++		}
++		// Related table filtering on the referenced key: e.g., owner: { id: { eq: 3 } }
+ 		// Transform to FK column filtering: owner_id: { eq: 3 }
+ 		if len(exp.Joins) > 0 && len(exp.Children) > 0 {
+ 			join := exp.Joins[0]
+@@ -4075,6 +4089,177 @@ func (d *MongoDBDialect) renderLiteralValue(ctx Context, val string, valType qco
+ 	}
+ }
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	gopkg.in/yaml.v3 v3.0.1
- )
++// renderFilterStages writes the stages that apply exp to the rows of table:
++// one $lookup for each related-table filter on the related rows' own columns,
++// the $match, and an $unset of the looked-up fields. It returns how many
++// stages it wrote, each preceded by a comma when comma is set or a stage came
++// before it.
++//
++// users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }) keeps the
++// users that own at least one product with both conditions true, as an EXISTS
++// over the related rows does in SQL. Filters on the referenced key, such as
++// products(where: { owner: { id: { eq: 3 } } }), still read the foreign-key
++// column directly and need no lookup.
++func (d *MongoDBDialect) renderFilterStages(ctx Context, exp *qcode.Exp, table string, comma bool) int {
++	lookups := collectRelatedLookups(exp, table, nil)
++	stages := 0
++	next := func() {
++		if comma || stages > 0 {
++			ctx.WriteString(`,`)
++		}
++		stages++
++	}
++	if len(lookups) != 0 && d.relatedFilters == nil {
++		d.relatedFilters = make(map[*qcode.Exp]string, len(lookups))
++		d.relatedSeq = 0
++	}
++	names := make([]string, len(lookups))
++	for i, related := range lookups {
++		d.relatedSeq++
++		names[i] = fmt.Sprintf("__gj_related_%d", d.relatedSeq)
++		d.relatedFilters[related] = names[i]
++		next()
++		d.renderRelatedLookup(ctx, related, table, names[i])
++	}
++	next()
++	d.renderMatchStage(ctx, exp)
++	if len(names) != 0 {
++		next()
++		ctx.WriteString(`{"$unset":[`)
++		for i, name := range names {
++			if i > 0 {
++				ctx.WriteString(`,`)
++			}
++			ctx.WriteString(`"`)
++			ctx.WriteString(name)
++			ctx.WriteString(`"`)
++		}
++		ctx.WriteString(`]}`)
++	}
++	for _, related := range lookups {
++		delete(d.relatedFilters, related)
++	}
++	if len(d.relatedFilters) == 0 {
++		d.relatedFilters = nil
++	}
++	return stages
++}
++
++// collectRelatedLookups returns the related-table filters in exp that must
++// look the related rows up, in the order the $match renders them.
++func collectRelatedLookups(exp *qcode.Exp, table string, out []*qcode.Exp) []*qcode.Exp {
++	if exp == nil {
++		return out
++	}
++	switch exp.Op {
++	case qcode.OpAnd, qcode.OpOr, qcode.OpNot:
++		for _, child := range exp.Children {
++			out = collectRelatedLookups(child, table, out)
++		}
++	case qcode.OpSelectExists:
++		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, table) {
++			out = append(out, exp)
++		}
++	}
++	return out
++}
++
++// relatedFilterOnKey reports whether a related-table filter only tests the
++// related column the foreign key points at, so the same test on this table's
++// foreign-key column is equivalent. table, when known, must be the side that
++// holds that column.
++func relatedFilterOnKey(exp *qcode.Exp, table string) bool {
++	if len(exp.Joins) != 1 || len(exp.Children) == 0 {
++		return false
++	}
++	rel := exp.Joins[0].Rel
++	if len(rel.ExtraPairs) != 0 || rel.Left.Col.Array || rel.Right.Col.Array {
++		return false
++	}
++	if table != "" && rel.Right.Ti.Name != table {
++		return false
++
+```
+
+**File**: `tests/query_test.go` (modified, +25/-0)
+```diff
+@@ -553,6 +553,31 @@ func Example_queryWithSeveralConditionsOnRelatedTable() {
+ 	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
+ }
  
++// A condition on a related table's own columns keeps the rows with at least
++// one matching related row; it is not a condition on this table's key.
++func Example_queryWithConditionOnRelatedRows() {
++	gql := `query {
++		users(where: { products: { price: { gt: 12 } } }, order_by: { id: asc }, limit: 3) {
++			id
++		}
++	}`
++
++	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
++	gj, err := core.NewGraphJin(conf, db)
++	if err != nil {
++		panic(err)
++	}
++	defer gj.Close()
++
++	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
++	if err != nil {
++		fmt.Println(err)
++	} else {
++		printJSON(res.Data)
++	}
++	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
++}
++
+ func Example_queryWithAlternateFieldNames() {
+ 	gql := `query {
+ 		comments(limit: 2, order_by: { id: asc }) {
 ```
 
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "deeporg",
--  "version": "3.28.4",
-+  "version": "3.28.5",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "deeporg",
--      "version": "3.28.4",
-+      "version": "3.28.5",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-```
+---
 
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "deeporg",
--  "version": "3.28.4",
-+  "version": "3.28.5",
-   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
-   "bin": {
-     "deeporg": "bin/deeporg.js",
-```
+### Incident Patch 3: `a5a18386` (2026-12-05)
+**Commit Message**: fix(agent): the watch guide's example no longer copies a benchmark prompt
 
-**File**: `plugin/otel/go.mod` (modified, +1/-1)
+The name-matching example said "the invoices watch", the exact wording of
+a public benchmark task. The rule is general, but an example should not
+echo the test it was measured on. It now uses a phrase no benchmark task
+contains ("the renewals watch" may be team_renewals_q3).
+
+Checked on three held-out watch-review cases the suite does not contain
+(names without the benchmark's prefix, an abbreviated name, a second
+watch with its own unread event to leave alone), gpt-6-luna, 3 runs
+each: new guide 8/9, previous guide (20c217a95) 3/9; the other watch
+was never acknowledged.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `agent/skills.go` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
- go 1.25.0
+@@ -435,7 +435,7 @@ const workflowExecuteInstruction = `Skill: workflow_execute. Run a workflow only
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
- 	go.opentelemetry.io/otel v1.43.0
- 	go.opentelemetry.io/otel/trace v1.43.0
-```
-
-**File**: `serv/go.mod` (modified, +4/-4)
-```diff
-@@ -8,15 +8,15 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.4
--	github.com/dosco/graphjin/auth/v3 v3.28.4
-+	github.com/dosco/graphjin/agent/v3 v3.28.5
-+	github.com/dosco/graphjin/auth/v3 v3.28.5
- 	github.com/dosco/graphjin/bigquerydriver v0.0.0
- 	github.com/dosco/graphjin/cassandradriver v0.0.0
- 	github.com/dosco/graphjin/clickhousedriver v0.0.0
- 	github.com/dosco/graphjin/codesql v0.0.0
--	github.com/dosco/graphjin/core/v3 v3.28.4
-+	github.com/dosco/graphjin/core/v3 v3.28.5
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5
- 	github.com/fsnotify/fsnotify v1.9.0
- 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
- 	github.com/go-pkgz/expirable-cache v1.0.0
+ const workflowWriteInstruction = `Skill: workflow_write. Author or update workflow definitions through gj_workflow: preview, save, and verify. Run one only if separately permitted and requested.`
+ 
+-const watchReadInstruction = `Skill: watch_read (gj_watch / gj_watch_event). Review and acknowledge watch inbox events yourself with execute_graphql; the shapes here are complete and never invent table IDs. Read the watches and their unseen events in one query: query { gj_watch { id name } gj_watch_event(where: { seen: { eq: false } }, order_by: { created_at: desc }, limit: 20) { id watch_id data_json seen created_at } }. The watch a person names ("the invoices watch") is the one whose name contains that word; names carry prefixes and suffixes, so never filter gj_watch by an exact name, and console.log the candidates when not exactly one matches. Payload is data_json, not event_json or payload_json. After review, mark only that event seen, quoting its exact string id: mutation { gj_watch_event(where: { id: { eq: "<event_id>" } }, update: { seen: true }) { id seen } }. It returns one object, data.gj_watch_event.seen, not a list. Never acknowledge another watch's event.`
++const watchReadInstruction = `Skill: watch_read (gj_watch / gj_watch_event). Review and acknowledge watch inbox events yourself with execute_graphql; the shapes here are complete and never invent table IDs. Read the watches and their unseen events in one query: query { gj_watch { id name } gj_watch_event(where: { seen: { eq: false } }, order_by: { created_at: desc }, limit: 20) { id watch_id data_json seen created_at } }. The watch a person names ("the renewals watch" may be team_renewals_q3) is the one whose name contains that word; names carry prefixes and suffixes, so never filter gj_watch by an exact name, and console.log the candidates when not exactly one matches. Payload is data_json, not event_json or payload_json. After review, mark only that event seen, quoting its exact string id: mutation { gj_watch_event(where: { id: { eq: "<event_id>" } }, update: { seen: true }) { id seen } }. It returns one object, data.gj_watch_event.seen, not a list. Never acknowledge another watch's event.`
+ 
+ const watchWriteInstruction = `Skill: watch_write (gj_watch). Create, update, pause, resume, or delete watches; help:watches has the exact shapes, including flow review and approval. ` +
+ 	`Trigger: for rows matching a condition (deterministic), set query to a subscription filtered to it; for a time, set schedule: { cron: "0 9 * * 1-5", timezone: "America/New_York" } and no query; to watch a number (any aggregate, no cursor) add schedule + plain query + metric: { path: "orders.0.count_id", op: "gt|gte|lt|lte|eq|ne|changed|change_pct", threshold: 50 }, select { id metric_state } and tell the user metric_state.last_value. condition_js never executes. Only for semantic judgment over a noisy stream set enrich_json to default_watch_triage. ` +
 ```
 
 #### Recent Merged Pull Requests:
@@ -2873,31 +3340,43 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. upgrade Ax Go dependency to 25.4.19
+## X. eval): public suite 2028.7 states what fixed each need-ticket
 
 **RULE**:
-When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/eval/benchmark.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a966bc4`: upgrade Ax Go dependency to 25.4.19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `833dc799`: eval): public suite 2028.7 states what fixed each need-ticket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/benchmark.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
+const PublicBenchmarkGeneration = "2028.7"
+//
+// Generation 2028.7 fixes the five need-ticket tasks in place. They asked for
+// a note "saying what resolved it" without saying what had, so a careful agent
+// asked (20 of 30 gpt-6-luna episodes) and a passing one had made a cause up;
+// the post-state also required a resolution timestamp the request never
+// mentioned and no ticket the seed marks resolved carries. The request now
+// states the cause, the note must name it, and the timestamp is checked only
+// by the execution twins that ask for it. The other 108 tasks are
+// byte-identical to 2028.6 and the catalog is unchanged.
+// `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
+const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
+const PublicBenchmarkGeneration = "2028.6"
+const publicBenchmarkSuiteFingerprint = "f08ae0e75dcaeea4804672bb2331432e"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a966bc4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `833dc799` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

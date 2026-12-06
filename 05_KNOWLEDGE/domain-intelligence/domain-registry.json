@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T15:02:25.442Z",
+  "last_updated": "2026-12-06T15:31:36.262Z",
   "total_records": 3524,
   "domains": {
     "A": {
@@ -19174,8 +19174,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "686b4f48f417abdf8021ca28b2fa3304e17a3ab99763e3ce0a56620903f38a7a",
-      "created_at": "2026-12-06T15:02:23.048Z"
+      "content_hash": "819bef824409fbe68f8c1458721737c1bc8378bb7d463ae6140e222cd9fd69c3",
+      "created_at": "2026-12-06T15:31:36.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -31708,8 +31708,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "70e271b0eae41362d138227a4b7d55de556fd4a610589590ac964c40a815fd33",
-      "created_at": "2026-12-05T06:52:24.024Z"
+      "content_hash": "8297a77c4f9e6569f8e2172902f1aa7a0481420990cf65cccbe20169767d7f0a",
+      "created_at": "2026-12-06T15:31:21.100Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31759,8 +31759,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "a11c086d7cf62ed0a40a136aa4a43af51faf3f6c6b6d37c84ad4668da6a65508",
-      "created_at": "2026-12-05T06:52:40.698Z"
+      "content_hash": "f8773667f7d2ae066bc84fab7e440fac38a85b98d1809a47b8e417454690d83c",
+      "created_at": "2026-12-06T15:31:33.162Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -40226,10 +40226,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "d47f0a56efbc74ff810b6c34784cb11907b74c760d8c360e4ea0ef1c7d0c2ee7",
-      "created_at": "2026-12-06T01:18:55.510Z"
+      "content_hash": "9e4950814dc046a6c2418ff1f5fbf4ab1b0811d4159967ad1fc9d42d35330fe5",
+      "created_at": "2026-12-06T15:31:29.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -40454,8 +40454,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "69b7518b9095e030071066b9231c233bab8e3f2df58d22472155f98796b1d085",
-      "created_at": "2026-12-04T18:58:45.287Z"
+      "content_hash": "bb92dac9ad60740fc717779b42445cb8a0f409c3536894ee76c8aead3d69a090",
+      "created_at": "2026-12-06T15:31:34.266Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

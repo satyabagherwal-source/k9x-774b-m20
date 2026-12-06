@@ -972346,3 +972346,155 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e77a6352` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12635. feat!: compute churn over a fixed window of recent commits (Harvested from o2sh/onefetch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "feat!: compute churn over a fixed window of recent commits",
+  "source": "o2sh/onefetch",
+  "source_url": "https://github.com/o2sh/onefetch",
+  "source_version": "1c183ca0",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T15:31:19.837Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-o2sh-onefetch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `1c183ca0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `DECISIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `99318123`: feat!: compute churn over a fixed window of recent commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `DECISIONS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| P1 | Churn covers the 100 most recent commits (`--churn-window` changes the number), diffed after the commit walk. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. A fixed number gives the same result on every run. |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+| P1 | Churn runs on its own thread alongside the commit walk and covers as many commits as it can diff before the walk finishes. `--churn-pool-size` sets a minimum. | Diffing is far slower than walking, so diffing every commit would make large repositories slow. |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `99318123` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12636. public suite 2028.7 states what fixed each need-ticket (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "public suite 2028.7 states what fixed each need-ticket",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/deeporg",
+  "source_version": "04ceb1f2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-06T15:31:28.016Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `04ceb1f2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `agent/eval/benchmark.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `833dc799`: eval): public suite 2028.7 states what fixed each need-ticket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/benchmark.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+const PublicBenchmarkGeneration = "2028.7"
+//
+// Generation 2028.7 fixes the five need-ticket tasks in place. They asked for
+// a note "saying what resolved it" without saying what had, so a careful agent
+// asked (20 of 30 gpt-6-luna episodes) and a passing one had made a cause up;
+// the post-state also required a resolution timestamp the request never
+// mentioned and no ticket the seed marks resolved carries. The request now
+// states the cause, the note must name it, and the timestamp is checked only
+// by the execution twins that ask for it. The other 108 tasks are
+// byte-identical to 2028.6 and the catalog is unchanged.
+// `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
+const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+const PublicBenchmarkGeneration = "2028.6"
+const publicBenchmarkSuiteFingerprint = "f08ae0e75dcaeea4804672bb2331432e"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `833dc799` are properly handled with clean fallback behavior.

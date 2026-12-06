@@ -16722,3 +16722,5 @@
 | `CYCLE-20261206-MUEV` | `2026-12-06T14:24:08.311Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12632` | Yes (`95f61104...`) |
 | `CYCLE-20261206-MVUR` | `2026-12-06T14:24:10.179Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12633` | Yes (`c6c6bb96...`) |
 | `CYCLE-20261206-6Y4N` | `2026-12-06T14:39:46.247Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12634` | Yes (`f4cc88b1...`) |
+| `CYCLE-20261206-19PJ` | `2026-12-06T15:31:20.551Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12635` | Yes (`ded6532c...`) |
+| `CYCLE-20261206-1G17` | `2026-12-06T15:31:28.747Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12636` | Yes (`9fcff254...`) |
