@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:25:37.379Z",
-  "total_cycles_completed": 15762,
-  "total_learnings_persisted": 15762,
-  "total_rules_promoted": 13620,
+  "last_updated": "2026-12-06T08:43:44.320Z",
+  "total_cycles_completed": 15764,
+  "total_learnings_persisted": 15764,
+  "total_rules_promoted": 13625,
   "history": [
-    {
-      "timestamp": "2026-12-05T17:21:39.108Z",
-      "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:21:44.409Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T17:33:16.583Z",
       "repository": "hexgrad/Kokoro-82M",
@@ -1403,6 +1389,20 @@
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T08:43:31.349Z",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T08:43:44.320Z",
+      "repository": "dkhamsing/open-source-ios-apps",
+      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

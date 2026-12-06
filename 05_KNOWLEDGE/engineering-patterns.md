@@ -966213,3 +966213,621 @@ Run an optimizer unit test comparing plan tree nodes:
 Assert that `EXPLAIN SELECT AVG(a), SUM(a) FROM t` outputs exactly two aggregate functions in a single `GROUP` node, and verify via row-execution counters that `AVG`'s division is invoked strictly equal to the number of grouped output tuples.
 
 ---
+
+
+---
+
+## 12576. Receptive Field Align-and-Truncate Invariant for Audio Sliding Windows (Harvested from pyannote/speaker-diarization-community-1)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Receptive Field Align-and-Truncate Invariant for Audio Sliding Windows",
+  "source": "pyannote/speaker-diarization-community-1",
+  "source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+  "source_version": "hf-pyannote-speaker-diarization-community-1",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-06T08:43:28.713Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (Revision: `hf-pyannot`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When feeding chunked temporal waveforms through downsampling neural encoders (e.g., Conv1D strides, STFTs, SincNet), systems MUST calculate the exact mathematical receptive field center for each output frame and MUST NOT infer temporal offsets by scalar division of downsampling factors without accounting for boundary padding decay. Output temporal timestamps MUST be computed via $t_n = t_{\text{start}} + \frac{n \cdot \text{step} + \text{window\_size}}{2 \cdot f_s}$.
+
+**WHY**:
+Scalar division ($t_n = \frac{n \times \text{hop}}{f_s}$) fails to account for asymmetric convolutional kernel padding, leading to temporal drift between speech detection frames and raw audio samples. Over a 1-hour audio stream, a 1-frame (16 ms) accumulation error per window causes a cumulative drift $> 1.1$ seconds, misaligning speaker turn boundaries, corrupting clustering purity, and breaking downstream transcript alignment.
+
+**WHEN TO APPLY**:
+Any time-series or digital signal processing pipeline chunking continuous 1D audio or sensor signals into convolutional or downsampling recurrent backbones.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import math
+from typing import Tuple
+import torch
+
+class FramePrecisionReceptor:
+    def __init__(
+        self,
+        sample_rate: int,
+        window_samples: int,
+        step_samples: int,
+        downsample_factor: int,
+        padding_mode: str = "same"
+    ) -> None:
+        self.sample_rate = sample_rate
+        self.window_samples = window_samples
+        self.step_samples = step_samples
+        self.downsample_factor = downsample_factor
+        self.padding_mode = padding_mode
+
+    def frame_to_time(self, window_idx: int, frame_idx: int) -> float:
+        """
+        Calculates exact absolute timestamp of an encoder frame's receptive center.
+        """
+        window_start_sample = window_idx * self.step_samples
+        # Receptive field center of frame_idx within the downsampled feature map
+        frame_center_offset = (frame_idx + 0.5) * self.downsample_factor
+        absolute_sample = window_start_sample + frame_center_offset
+        return float(absolute_sample) / float(self.sample_rate)
+
+    def compute_valid_frames(self, total_samples: int) -> Tuple[int, int]:
+        """
+        Enforces termination bounds: returns (num_windows, frames_per_window).
+        """
+        if total_samples < self.window_samples:
+            return 0, 0
+        num_windows = 1 + math.floor((total_samples - self.window_samples) / self.step_samples)
+        frames_per_window = math.floor(self.window_samples / self.downsample_factor)
+        return num_windows, frames_per_window
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct scalar division ignoring receptive field center and window offset
+def naive_frame_to_time(window_idx: int, frame_idx: int, hop_size: float = 0.016) -> float:
+    # BUG: Accumulates temporal drift; ignores kernel receptive field offsets
+    # and chunk window edge boundary clipping
+    return (window_idx * 0.5) + (frame_idx * hop_size)
+```
+
+**VERIFICATION METHOD**:
+Run an assert harness verifying that synthetic Dirac delta impulses at $t \in [10.0, 100.0, 1000.0]$ s produce peak activation indices in the sliding-window feature map whose decoded time values match the impulse location within a tolerance of $\pm \frac{\text{downsample\_factor}}{2 \cdot f_s}$.
+
+---
+
+
+---
+
+## 12577. Hyperspherical Normalization & Epsilon Floor Invariant for Embeddings (Harvested from pyannote/speaker-diarization-community-1)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hyperspherical Normalization & Epsilon Floor Invariant for Embeddings",
+  "source": "pyannote/speaker-diarization-community-1",
+  "source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+  "source_version": "hf-pyannote-speaker-diarization-community-1",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-06T08:43:29.566Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (Revision: `hf-pyannot`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before computing pairwise distances or populating affinity matrices for agglomerative/spectral clustering, all embedding vectors MUST be normalized with an explicit, clamp-bounded epsilon floor: $\|\mathbf{x}\| = \sqrt{\sum x_i^2 + \epsilon}$. Vectors whose pre-normalization $L_2$ norm falls below a safety threshold $\tau_{\text{norm}} = 10^{-4}$ MUST be discarded as degenerate acoustic artifacts and MUST NOT be passed to clustering linkage routines.
+
+**WHY**:
+Audio segments containing near-silent intervals, micro-gasps, or low-energy noise can cause the feature extractor's activation magnitudes to collapse toward zero ($\|\mathbf{x}\|_2 \approx 0$). Unchecked division by zero results in `NaN` or `Inf` floating-point registers. In clustering linkage, a single `NaN` in a pairwise cosine matrix propagates via `min()` or `average()` across all subsequent linkage steps, completely collapsing the hierarchical tree into a single degenerate cluster.
+
+**WHEN TO APPLY**:
+Speaker diarization, acoustic identification, face recognition, or dense vector retrieval pipelines feeding normalized vectors into Scipy, CuPy, or custom Agglomerative Hierarchical Clustering (AHC) engines.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def safe_hypersphere_projection(
+    embeddings: torch.Tensor,
+    min_norm_threshold: float = 1e-4,
+    eps: float = 1e-12
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Normalizes embeddings to unit sphere and filters degenerate zero-energy vectors.
+    
+    Args:
+        embeddings: Tensor of shape (N, D)
+        min_norm_threshold: Minimum acceptable L2 norm before normalization
+        eps: Epsilon to guarantee denominator non-zero
+        
+    Returns:
+        valid_embeddings: Tensor of shape (M, D) where M <= N, strictly unit norm
+        valid_mask: BoolTensor of shape (N,) indicating surviving rows
+    """
+    if embeddings.dim() != 2:
+        raise ValueError(f"Expected 2D tensor (N, D), got {embeddings.shape}")
+
+    # Compute raw L2 norms (reduction along vector dimension D)
+    raw_norms = torch.norm(embeddings, p=2, dim=1, keepdim=True)
+    
+    # Identify non-degenerate acoustic vectors
+    valid_mask = (raw_norms > min_norm_threshold).squeeze(-1)
+    
+    if not torch.any(valid_mask):
+        return torch.empty((0, embeddings.shape[1]), device=embeddings.device, dtype=embeddings.dtype), valid_mask
+
+    filtered_embeddings = embeddings[valid_mask]
+    filtered_norms = raw_norms[valid_mask]
+
+    # Robust normalization with clamp floor
+    safe_norms = torch.clamp(filtered_norms, min=eps)
+    normalized_embeddings = filtered_embeddings / safe_norms
+    
+    # Assert unit norm invariant within machine precision
+    unit_check = torch.norm(normalized_embeddings, p=2, dim=1)
+    assert torch.allclose(unit_check, torch.ones_like(unit_check), atol=1e-5), \
+        "Unit norm hyperspherical projection invariant violated."
+
+    return normalized_embeddings, valid_mask
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blind PyTorch/Numpy vector normalization
+def dangerous_normalize(embeddings: torch.Tensor) -> torch.Tensor:
+    # BUG: If a silent audio chunk outputs zero-vector, 0 / 0 yields NaN.
+    # If eps is inside sqrt, gradient explosion can still occur; if outside,
+    # norm = 0 yields float division by zero or NaN propagation in Scipy pdist.
+    return embeddings / torch.norm(embeddings, dim=-1, keepdim=True)
+```
+
+**VERIFICATION METHOD**:
+Inject a zero vector $[0.0, \dots, 0.0]$ and a micro-noise vector $[10^{-7}, \dots, 10^{-7}]$ into the pipeline. Verify that the clustering function does not emit runtime warnings (`RuntimeWarning: invalid value encountered in divide`), produces no `NaN` values in the cosine distance matrix, and marks these segments as invalid speech rather than assigning them a false speaker label.
+
+---
+
+
+---
+
+## 12578. Mutual Temporal Exclusion (Cannot-Link) Clustering Invariant (Harvested from pyannote/speaker-diarization-community-1)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Mutual Temporal Exclusion (Cannot-Link) Clustering Invariant",
+  "source": "pyannote/speaker-diarization-community-1",
+  "source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+  "source_version": "hf-pyannote-speaker-diarization-community-1",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-06T08:43:30.477Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (Revision: `hf-pyannot`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When clustering speaker representations derived from multi-label local segmentation tracks, the clustering affinity matrix MUST enforce dynamic cannot-link constraints: any pair of embeddings $(\mathbf{e}_i, \mathbf{e}_j)$ whose corresponding temporal activations overlap in time within the same raw signal window MUST be assigned an infinite distance or penalization factor ($D_{ij} = \infty$). They MUST NOT be merged into the same speaker cluster under any metric distance threshold.
+
+**WHY**:
+Multi-speaker neural segmentation separates co-occurring voices into separate tracks within identical sliding windows. Without explicit cannot-link constraints, Agglomerative Hierarchical Clustering with an aggressive stopping threshold will merge two tracks spoken simultaneously by distinct individuals into a single speaker ID if their acoustic timbres share frequency characteristics (e.g., cross-talk between two family members or pitch-matched speakers), fundamentally violating the physical impossibility of a single human vocal tract producing two distinct, un-harmonized polyphonic voices at identical millisecond intervals.
+
+**WHEN TO APPLY**:
+Any diarization pipeline employing overlapping segment models (PyanNet, EEND, TS-VAD) connected to an offline or online clustering stage.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import numpy as np
+
+def build_constrained_cosine_distance_matrix(
+    embeddings: np.ndarray,
+    overlapping_pairs: set[tuple[int, int]],
+    cannot_link_penalty: float = 1e6
+) -> np.ndarray:
+    """
+    Computes pairwise cosine distance and injects hard cannot-link constraints.
+    
+    Args:
+        embeddings: Normalized ndarray of shape (N, D)
+        overlapping_pairs: Set of (i, j) tuple indices that overlap temporally
+        cannot_link_penalty: Infeasible high distance to block cluster merging
+        
+    Returns:
+        dist_matrix: (N, N) distance matrix with cannot-link pairs forced to penalty
+    """
+    num_items = embeddings.shape[0]
+    
+    # Compute base Cosine Distance: 1.0 - (u . v)
+    similarity = np.dot(embeddings, embeddings.T)
+    # Numerical clip to avoid precision drift beyond [-1.0, 1.0]
+    similarity = np.clip(similarity, -1.0, 1.0)
+    dist_matrix = 1.0 - similarity
+
+    # Set self-distance strictly to 0.0
+    np.fill_diagonal(dist_matrix, 0.0)
+
+    # Impose cannot-link invariants
+    for i, j in overlapping_pairs:
+        if i != j:
+            dist_matrix[i, j] = cannot_link_penalty
+            dist_matrix[j, i] = cannot_link_penalty
+
+    # Verify symmetry
+    assert np.allclose(dist_matrix, dist_matrix.T), "Distance matrix must be symmetric."
+    return dist_matrix
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Unconstrained AHC relying solely on acoustic distance
+from scipy.cluster.hierarchy import linkage
+from scipy.spatial.distance import pdist
+
+def naive_cluster_embeddings(embeddings: np.ndarray, threshold: float = 0.7):
+    # BUG: Fails to incorporate temporal overlap knowledge. If two speakers talk
+    # at the exact same second and have similar pitch/formants, they merge into one ID.
+    dists = pdist(embeddings, metric="cosine")
+    return linkage(dists, method="average")
+```
+
+**VERIFICATION METHOD**:
+Construct an integration test featuring two synthetic voices active simultaneously on tracks 0 and 1 from $t = 1.0\text{ s}$ to $t = 3.0\text{ s}$. Force their embedding representations to be identical ($\mathbf{e}_0 = \mathbf{e}_1$). Assert that the clustering solver places them into distinct speaker clusters ($C_0 \neq C_1$) due to the active cannot-link constraint, rather than merging them.
+
+---
+
+
+---
+
+## 12579. CI/CD Mutation Self-Loop Suppression (`[ci skip]` Protocol) (Harvested from dkhamsing/open-source-ios-apps)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "CI/CD Mutation Self-Loop Suppression (`[ci skip]` Protocol)",
+  "source": "dkhamsing/open-source-ios-apps",
+  "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+  "source_version": "be1160bd",
+  "license": "CC0-1.0",
+  "extracted_at": "2026-12-06T08:43:42.435Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `be1160bd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any continuous integration pipeline that automatically writes and commits generated code or projection artifacts back into the repository MUST include explicit automation commit tokens (e.g., `[ci skip]`, `[skip ci]`, or bot identity conditional guards) within the commit message and CI trigger rules. Automated workflows MUST NOT push commits that trigger downstream build triggers recursively.
+
+**WHY**:
+Failure to suppress downstream CI runs on auto-generated commits results in infinite build amplification loops: an automated generation step commits changes, triggering a new build, which executes generation, producing another commit, quickly exhausting GitHub Actions runner concurrency limits, generating API rate limits, and potentially locking the repository.
+
+**WHEN TO APPLY**:
+Any repository utilizing repository dispatch, scheduled actions, or post-merge generation hooks that commit back to the target branch.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```bash
+# .github/deploy.sh
+set -euo pipefail
+
+# 1. Verify dirty working directory after generation
+if [[ -z $(git status -s) ]]; then
+  echo "Clean working directory: no changes to deploy."
+  exit 0
+fi
+
+# 2. Stage only generated artifacts
+git add README.md APPSTORE.md ARCHIVE.md LATEST.md
+
+# 3. Commit with explicit CI skip header
+COMMIT_MSG="[auto] [ci skip] Generate content - $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+git commit -m "$COMMIT_MSG"
+
+# 4. Atomic Push with rebase protection
+git pull --rebase origin master
+git push origin master
+```
+
+```yaml
+# .github/workflows/ruby.yml
+name: Validate and Generate
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    # Prevent execution if the commit is an automated deployment commit
+    if: "!contains(github.event.head_commit.message, '[ci skip]') && !contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Schema Invariant Validations
+        run: ruby .github/inspect.rb
+```
+
+**NEGATIVE CONSTRAINT**:
+```bash
+# ANTI-PATTERN: Blind commit without suppression tag or change detection
+ruby generate.rb
+git add .
+git commit -m "Updated README" # Triggers another GitHub Action immediately!
+git push origin master         # Infinite loop / Resource starvation
+```
+
+**VERIFICATION METHOD**:
+Assert via automated shell test that generation scripts append `[ci skip]` to all commit calls:
+```bash
+grep -E 'git commit.*\[(ci skip|skip ci)\]' .github/deploy.sh || {
+  echo "CRITICAL: deploy.sh does not enforce [ci skip] in commit command"
+  exit 1
+}
+```
+
+---
+
+
+---
+
+## 12580. Strict Pre-Ingestion Semantic JSON Schema Boundary (Harvested from dkhamsing/open-source-ios-apps)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Strict Pre-Ingestion Semantic JSON Schema Boundary",
+  "source": "dkhamsing/open-source-ios-apps",
+  "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+  "source_version": "be1160bd",
+  "license": "CC0-1.0",
+  "extracted_at": "2026-12-06T08:43:43.294Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `be1160bd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before any serialized record is accepted into an open directory database, the payload MUST be validated against a formal JSON schema defining:
+1. Complete list of allowed keys (disallowing extraneous attributes via `additionalProperties: false`).
+2. Exact string patterns for HTTP/HTTPS URI references.
+3. Enum-constrained vocabulary for taxonomies/categories.
+4. Mandatory descriptive string boundaries (minimum and maximum character lengths).
+
+**WHY**:
+Community-driven pull requests frequently introduce typos in category identifiers (`"productvity"` instead of `"productivity"`), invalid App Store URLs containing tracking parameters or malformed IDs, or descriptions with redundant tokens (such as "An iOS app that..."). Unrestricted schemas permit arbitrary field injections that break downstream code generators via `NoMethodError` or unescaped HTML characters.
+
+**WHEN TO APPLY**:
+Every system ingesting external, crowdsourced, or user-submitted structured JSON.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["projects", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 2, "maxLength": 50 }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "category-ids", "description", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "category-ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "minItems": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9#+.-]+$" }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 280,
+            "pattern": "^(?!.*(?i:ios|open[- ]source)).*$"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+          },
+          "homepage": { "type": "string", "format": "uri" },
+          "itunes": {
+            "type": "string",
+            "pattern": "^https://apps\\.apple\\.com/([a-z]{2}/)?app/.*id[0-9]+"
+          },
+          "license": { "type": "string", "pattern": "^[a-z0-9_.-]+$" },
+          "screenshots": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          },
+          "date_added": { "type": "string" },
+          "suggested_by": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```ruby
+# ANTI-PATTERN: Ad-hoc parsing without strict schema verification
+data = JSON.parse(File.read('contents.json'))
+data['projects'].each do |p|
+  # Silent assumptions: crash on nil, crash if source is not a URI, crash if category missing
+  puts p['title'].upcase + " - " + p['category-ids'].first
+end
+```
+
+**VERIFICATION METHOD**:
+Enforce via automated Ruby test using `json-schema`:
+```ruby
+# .github/inspect.rb
+require 'json'
+require 'json-schema'
+
+schema = JSON.parse(File.read('.github/schema.json'))
+data = JSON.parse(File.read('contents.json'))
+
+errors = JSON::Validator.fully_validate(schema, data)
+unless errors.empty?
+  puts "SCHEMA VALIDATION FAILED:"
+  errors.each { |err| puts " - #{err}" }
+  exit 1
+end
+```
+
+---

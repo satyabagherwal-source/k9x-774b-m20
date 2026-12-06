@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:26:58.877Z",
+  "last_updated": "2026-12-06T08:46:14.116Z",
   "directives": [
     {
       "id": "CD-001",
@@ -113567,6 +113567,90 @@
       "source_repo": "matrixorigin-matrixone",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-97B81E-engineering-pattern-multi-version-concur.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-K4I8",
+      "directive_title": "Deterministic Multi-View Projection from Canonical JSON State",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-K4I8-deterministic-multi-view-projection-from-canonical-json-state.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-K4I9",
+      "directive_title": "Strict Pre-Ingestion Semantic JSON Schema Boundary",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-K4I9-strict-pre-ingestion-semantic-json-schema-boundary.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H3GL",
+      "directive_title": "Strict Pre-Ingestion Semantic JSON Schema Boundary",
+      "source_repo": "dkhamsing/open-source-ios-apps",
+      "source_commit": "be1160bd",
+      "staged_file": "11_INBOX/candidate-directives/CD-H3GL-strict-pre-ingestion-semantic-json-schema-boundary.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-76255E",
+      "directive_title": "Hugging Face Model Hub Access Token Gating Deserialization Failure (BUG-PYAN-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-pyannote-speaker-diarization-community-1",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-76255E-hugging-face-model-hub-access-token-gati.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-I0CL",
+      "directive_title": "Receptive Field Align-and-Truncate Invariant for Audio Sliding Windows",
+      "source_repo": "hf-pyannote-speaker-diarization-community-1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0CL-receptive-field-align-and-truncate-invariant-for-audio-sliding-windows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-I0CM",
+      "directive_title": "Hyperspherical Normalization & Epsilon Floor Invariant for Embeddings",
+      "source_repo": "hf-pyannote-speaker-diarization-community-1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0CM-hyperspherical-normalization-epsilon-floor-invariant-for-embeddings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-I0CN",
+      "directive_title": "Mutual Temporal Exclusion (Cannot-Link) Clustering Invariant",
+      "source_repo": "hf-pyannote-speaker-diarization-community-1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0CN-mutual-temporal-exclusion-cannot-link-clustering-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-9E9491",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E9491-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-06"
     }
   ]

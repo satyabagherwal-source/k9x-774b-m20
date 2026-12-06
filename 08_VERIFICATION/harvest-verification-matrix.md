@@ -16658,3 +16658,8 @@
 | `CYCLE-20261206-TSGP` | `2026-12-06T08:25:37.369Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12573, Rule 12574, Rule 12575` | Yes (`e358d1ef...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:26:13.444Z` | `hf-black-forest-labs-flux-3-image-klein` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FB216498` [Domain H] | Yes (`8b31bcd7...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:26:53.817Z` | `hf-black-forest-labs-flux-3-image-klein` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8780CE8B` [Domain H] | Yes (`edaa3732...`) |
+| `CYCLE-20261206-GT55` | `2026-12-06T08:43:31.337Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12576, Rule 12577, Rule 12578` | Yes (`dddbad61...`) |
+| `CYCLE-20261206-H339` | `2026-12-06T08:43:44.229Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12579, Rule 12580` | Yes (`ec94fcb7...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:44:26.831Z` | `hf-pyannote-speaker-diarization-community-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9197D564` [Domain H] | Yes (`b682ed33...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:45:11.069Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2A9DED63` [Domain D] | Yes (`da15dfd1...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:46:03.255Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EA947CBF` [Domain D] | Yes (`cfcfea23...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:27:00.016Z",
+  "last_updated": "2026-12-06T08:46:17.116Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T07:38:50.439Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-06T02:55:15.927Z",
+      "processed_at": "2026-12-06T08:46:14.137Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2858,9 +2858,9 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
-      "processed_at": "2026-12-02T10:29:33.204Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-06T08:44:26.831Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "hf-meta-models-muse-spark-open-816b-a42b-learnings.md": {
       "processed_at": "2026-12-02T10:39:51.377Z",
@@ -3263,9 +3263,9 @@
       "staged_for_review": 1
     },
     "dkhamsing-open-source-ios-apps-learnings.md": {
-      "processed_at": "2026-12-03T18:27:03.432Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-06T08:46:03.255Z",
+      "promoted_canonical": 2,
+      "staged_for_review": 0
     },
     "react-hook-form-react-hook-form-learnings.md": {
       "processed_at": "2026-12-03T18:37:26.178Z",
@@ -4468,7 +4468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8289,
-  "total_canonical_promoted": 770,
-  "total_staged_for_review": 6176
+  "total_dossiers_evaluated": 8292,
+  "total_canonical_promoted": 773,
+  "total_staged_for_review": 6178
 }

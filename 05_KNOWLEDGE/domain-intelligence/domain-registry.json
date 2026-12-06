@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T08:26:59.164Z",
-  "total_records": 3475,
+  "last_updated": "2026-12-06T08:46:16.756Z",
+  "total_records": 3480,
   "domains": {
     "A": {
       "total": 34,
@@ -99,7 +99,7 @@
       ]
     },
     "D": {
-      "total": 1237,
+      "total": 1239,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1337,7 +1337,9 @@
         "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants",
         "DOM-D-27420174",
         "DOM-D-78509536",
-        "DOM-D-92A19E17"
+        "DOM-D-92A19E17",
+        "DOM-D-2A9DED63",
+        "DOM-D-EA947CBF"
       ]
     },
     "E": {
@@ -2073,7 +2075,7 @@
       ]
     },
     "H": {
-      "total": 862,
+      "total": 865,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2936,7 +2938,10 @@
         "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in",
         "DOM-H-FB216498",
         "DOM-H-8780CE8B",
-        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear"
+        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear",
+        "domain_intelligence-technical-construction-intelligence-pyannote-speaker-diarization-community-1-cor",
+        "DOM-H-9197D564",
+        "domain_intelligence-technical-construction-intelligence-hf-pyannote-speaker-diarization-community-1-"
       ]
     },
     "I": {
@@ -19125,8 +19130,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "d4329f73025f72cabf24f97511f4cd2e33ea38bb8b3802e12525fe1b7127cf3c",
-      "created_at": "2026-12-06T02:55:17.252Z"
+      "content_hash": "ab6d217d8d172ebc557bb16ff061ea8ab3a9123a2ec23d7940f4b444f246c0f3",
+      "created_at": "2026-12-06T08:46:16.756Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -27834,8 +27839,8 @@
       "title": "Content & Information Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dkhamsing-open-source-ios-apps-content-information-intelligence-dkhamsing-open-s.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "865ad7ef617a99043a9eeddc8bb050a7f7db0f2d3fc7fd12ebe9101c294e8454",
-      "created_at": "2026-11-26T16:30:50.340Z"
+      "content_hash": "51e75a22979cad33cffabcc0273604229ee0a1a12038805250fcb0b03ae1be5b",
+      "created_at": "2026-12-06T08:43:45.729Z"
     },
     "DOM-K-8B2A4B0A": {
       "record_id": "DOM-K-8B2A4B0A",
@@ -27920,8 +27925,8 @@
       "title": "Content & Information Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dkhamsing-open-source-ios-apps-learnings-content-information-intelligence-dkhams.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "dcfcb756e452fb2b652fbe1e99f8823e11d9566e5bcf031f65a4c62ba56b59a2",
-      "created_at": "2026-11-26T16:31:10.454Z"
+      "content_hash": "9451bccf5ee557799cb5177da0cb5e014843705dc9fd1065f44391e05c644473",
+      "created_at": "2026-12-06T08:46:13.257Z"
     },
     "DOM-K-93409B61": {
       "record_id": "DOM-K-93409B61",
@@ -60319,6 +60324,134 @@
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
       "content_hash": "6d5ac7bed5b24378c5576c3ff8e111d0e1ad49e4a419029cd341cc09f6ecbde4",
       "created_at": "2026-12-06T08:26:55.242Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pyannote-speaker-diarization-community-1-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pyannote-speaker-diarization-community-1-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-pyannote-speaker-diarization-community-1-technical-construction-intelligence-.md",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "content_hash": "f6307e35a68b9580868160d0a9931cea3bfa91e0208258a60097ecdd02b9594f",
+      "created_at": "2026-12-06T08:43:32.196Z"
+    },
+    "DOM-H-9197D564": {
+      "record_id": "DOM-H-9197D564",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "In-Memory Audio Tensor Resampling Anti-Aliasing Drift (BUG-PYAN-02)",
+      "content": "Multi-rate signal processing in ML pipelines requires strict synchronization of resampler filter parameters, channel mixing prior to resampling (to save $C\\times$ compute), and exact sample length pre-calculation.",
+      "content_hash": "b682ed33b9fefa642d6e7c3626d34027c3bc3d03d4a74373098a281d95fda075",
+      "summary": "Non-integer ratio downsampling ($44100 \\to 16000 = \\frac{160}{441}$) without explicit calculation of filter delays and total output samples: -> Multi-rate signal processing in ML pipelines requires strict synchronization of resampler filter parameters, channel mixing prior to resampl",
+      "provenance": {
+        "source_uri": "project://hf-pyannote-speaker-diarization-community-1/hf-pyannote-speaker-diarization-community-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:43:49.151Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-pyannote-speaker-diarization-community-1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audio loader rework standardizing on `torchaudio.compliance.kaldi` / deterministic Kaiser windowed sinc filters."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:44:26.771Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-pyannote-speaker-diarization-community-1-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-pyannote-speaker-diarization-community-1-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-pyannote-speaker-diarization-community-1-learnings-technical-construction-int.md",
+      "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
+      "content_hash": "35ce290ae25f92e225b51a06efaa4a6a7c565604514048a06d100af05417c2f5",
+      "created_at": "2026-12-06T08:44:28.430Z"
+    },
+    "DOM-D-2A9DED63": {
+      "record_id": "DOM-D-2A9DED63",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Redundant Platform & Open-Source Descriptive Bloat (BUG-OSIA-02)",
+      "content": "Apply negative regex constraints against domain tautologies during schema validation.",
+      "content_hash": "da15dfd1cd1715966f87923d0ee1b0d82e03dbe66772172932dd8bea74848daa",
+      "summary": "Natural human tendency to write redundant contextual qualifiers in standalone project summaries. -> Apply negative regex constraints against domain tautologies during schema validation.",
+      "provenance": {
+        "source_uri": "project://dkhamsing-open-source-ios-apps/dkhamsing-open-source-ios-apps-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:44:29.095Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dkhamsing-open-source-ios-apps)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed PRs #2593 and #2592 include strict checklist items: `Avoid iOS or open-source in description as it is assumed` and `Description omits generic platform and license wording`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:45:11.015Z"
+    },
+    "DOM-D-EA947CBF": {
+      "record_id": "DOM-D-EA947CBF",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "App Store ID Extraction & Link Normalization Failure (BUG-OSIA-03)",
+      "content": "Always sanitize and normalize external platform identifiers into canonical domain URIs before persistence.",
+      "content_hash": "cfcfea23c8b8d25beffb102cf7a84c2acc2469bde1e78031ddfefff6a7af880b",
+      "summary": "Ingestion permitted unnormalized URLs without stripping regional paths (`/us/`, `/de/`) or affiliate parameters. -> Always sanitize and normalize external platform identifiers into canonical domain URIs before persistence.",
+      "provenance": {
+        "source_uri": "project://dkhamsing-open-source-ios-apps/dkhamsing-open-source-ios-apps-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:44:29.095Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dkhamsing-open-source-ios-apps)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `f6258778` (Trina AX entry) and `be1160bd` normalization:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:46:03.202Z"
     }
   }
 }

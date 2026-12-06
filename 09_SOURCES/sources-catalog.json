@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "25f157eb1b634a9aefb5f54877dfd4ba26a60205d8e8ddabab9e73f2b8ab0f60",
-    "lastHarvestedAt": "2026-12-02T10:29:17.424Z",
+    "contentHash": "dddbad61361bce6c4cc5dbdefcb4844886339da9245167ad499c072ba6575454",
+    "lastHarvestedAt": "2026-12-06T08:43:31.342Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "a67a28ea",
+    "sourceVersion": "be1160bd",
     "license": "CC0-1.0",
-    "contentHash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
-    "lastHarvestedAt": "2026-12-03T18:26:47.305Z",
+    "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
+    "lastHarvestedAt": "2026-12-06T08:43:44.234Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {

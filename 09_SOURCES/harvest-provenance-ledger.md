@@ -16691,3 +16691,8 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `38db73c9` | Multi-dimensional audit evidence | 2026-12-06T08:25:37.373Z |
 | `learn-dom-h-fb216498` | `project://hf-black-forest-labs-flux-3-image-klein` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | 2026-12-06T08:26:13.444Z |
 | `learn-dom-h-8780ce8b` | `project://hf-black-forest-labs-flux-3-image-klein` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | 2026-12-06T08:26:53.817Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-06T08:43:31.342Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `be1160bd` | Multi-dimensional audit evidence | 2026-12-06T08:43:44.234Z |
+| `learn-dom-h-9197d564` | `project://hf-pyannote-speaker-diarization-community-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | 2026-12-06T08:44:26.831Z |
+| `learn-dom-d-2a9ded63` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-12-06T08:45:11.069Z |
+| `learn-dom-d-ea947cbf` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-12-06T08:46:03.255Z |

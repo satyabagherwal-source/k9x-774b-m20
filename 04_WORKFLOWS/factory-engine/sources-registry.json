@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T08:25:41.683Z",
-    "lastVerified": "2026-12-06T08:25:41.683Z",
+    "lastChecked": "2026-12-06T08:43:48.929Z",
+    "lastVerified": "2026-12-06T08:43:48.929Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T07:49:10.350Z",
+    "lastChecked": "2026-12-06T08:42:16.752Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T07:49:10.350Z"
+    "lastVerified": "2026-12-06T08:42:16.752Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -723,14 +723,14 @@
     "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
     "sourceType": "github",
     "technology": "Multi-language",
-    "lastChecked": "2026-12-03T18:26:46.104Z",
-    "lastVerified": "2026-12-03T18:26:46.104Z",
+    "lastChecked": "2026-12-06T08:42:10.526Z",
+    "lastVerified": "2026-12-06T08:42:10.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1525,9 +1525,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-06T03:25:40.149Z",
+    "lastChecked": "2026-12-06T08:42:11.832Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-06T03:25:40.149Z"
+    "lastVerified": "2026-12-06T08:42:11.832Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2375,12 +2375,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "flox-flox": {
-    "name": "flox/flox",
+    "name": "flox",
     "officialUrl": "https://github.com/flox/flox",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T04:19:48.083Z",
-    "lastVerified": "2026-12-05T04:19:48.083Z",
+    "lastChecked": "2026-12-06T08:42:01.803Z",
+    "lastVerified": "2026-12-06T08:42:01.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flox-flox",
@@ -2389,7 +2389,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b40ee0ec"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -3628,9 +3629,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-05T10:19:22.936Z",
+    "lastChecked": "2026-12-06T08:42:14.332Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-05T10:19:22.936Z"
+    "lastVerified": "2026-12-06T08:42:14.332Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -6238,8 +6239,8 @@
     "officialUrl": "https://github.com/kcl-lang/kcl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:18:51.890Z",
-    "lastVerified": "2026-12-05T12:18:51.890Z",
+    "lastChecked": "2026-12-06T08:42:09.275Z",
+    "lastVerified": "2026-12-06T08:42:09.275Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kcl-lang-kcl",
@@ -8751,13 +8752,13 @@
     "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T10:29:16.726Z",
-    "lastVerified": "2026-12-02T10:29:16.726Z",
+    "lastChecked": "2026-12-06T08:42:04.458Z",
+    "lastVerified": "2026-12-06T08:42:04.458Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-    "contentHash": "25f157eb1b634a9aefb5f54877dfd4ba26a60205d8e8ddabab9e73f2b8ab0f60",
-    "promotedRulesCount": 0,
+    "contentHash": "dddbad61361bce6c4cc5dbdefcb4844886339da9245167ad499c072ba6575454",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
