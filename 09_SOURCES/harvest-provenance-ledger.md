@@ -16584,3 +16584,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-06T01:40:34.397Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `e19fa130` | Multi-dimensional audit evidence | 2026-12-06T01:40:38.282Z |
 | `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `ad6f2c68` | Multi-dimensional audit evidence | 2026-12-06T01:40:41.857Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-06T01:50:40.637Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `c50cc421` | Multi-dimensional audit evidence | 2026-12-06T01:50:43.012Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `95e395b0` | Multi-dimensional audit evidence | 2026-12-06T01:50:48.388Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T01:40:49.203Z",
+  "last_updated": "2026-12-06T01:50:55.922Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -17467,8 +17467,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "3f0ec5e32dd6e0c6b60cb432ac873412a4edcf0e8a64f704cc2170fd1de5d2f4",
-      "created_at": "2026-12-02T03:34:40.721Z"
+      "content_hash": "e426249ec84ec72019d0d03a430ac0af0dadf6626cd46f353fde506ac1e79c93",
+      "created_at": "2026-12-06T01:50:40.909Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -34132,8 +34132,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "c8736a80d0836b20f69994893a17d33308a52c8e7bb7807b0d6ef537f35e8661",
-      "created_at": "2026-12-02T03:35:04.339Z"
+      "content_hash": "adc6fbc04072554890aa51a6485a4e3a031e5aa5b7dbc231479a40874a85dd58",
+      "created_at": "2026-12-06T01:50:55.922Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",
@@ -40872,8 +40872,8 @@
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "repository": "google/tcmalloc",
-      "content_hash": "ff79758808fdd0b14656bd0cc22b3a70454b1efdbffd73ad9848f22533665061",
-      "created_at": "2026-12-02T10:29:20.670Z"
+      "content_hash": "bc397f25c3a2c2ad6517041c9d5cb7bc57cbca8be5375efff03c2ea0b59c2d2d",
+      "created_at": "2026-12-06T01:50:43.529Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants",
@@ -40890,8 +40890,8 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-learnings-architecture-intelligence-google-tcmalloc-learnings-co.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "4d924787592f3580960df16ad25101976c0f73f157d01985afc37cd1421debcf",
-      "created_at": "2026-12-02T10:29:32.803Z"
+      "content_hash": "f584e4be9970ab4fbb20af34c52cd24a7648112ec9640844b52705c772d07de2",
+      "created_at": "2026-12-06T01:50:53.099Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants",
@@ -47060,8 +47060,8 @@
       "title": "Architecture Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-architecture-intelligence-tauri-apps-tauri-core-invariants.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "9a16edf1105e23630bc6fca60804d3560642bad2c7aa392d97994903881b5d12",
-      "created_at": "2026-11-26T11:39:46.515Z"
+      "content_hash": "6eb05b9b4af3ea257688d0c173d0cd012fbd6c23fb961a02976f849481270e26",
+      "created_at": "2026-12-06T01:50:48.885Z"
     },
     "domain_intelligence-architecture-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -47069,8 +47069,8 @@
       "title": "Architecture Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-learnings-architecture-intelligence-tauri-apps-tauri-learnings-.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "e9aa5a213a4672de7765a893333e3ce5e820c0af984d1bca259146d4198b149d",
-      "created_at": "2026-11-26T11:40:00.282Z"
+      "content_hash": "9fbb67f0c135f4bff3e4e7330f2ac13d33c3adb06a8c38beb94a38abddb40e24",
+      "created_at": "2026-12-06T01:50:55.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-saffsanity-sill-core-invariants",

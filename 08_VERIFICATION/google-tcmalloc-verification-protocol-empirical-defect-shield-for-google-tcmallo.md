@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "a61e912e",
+  "source_version": "c50cc421",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T21:22:24.122Z",
+  "timestamp": "2026-12-06T01:50:43.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `a61e912e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T21:22:24.122Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `c50cc421`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T01:50:43.297Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `a61e912e`)
+- **Target Repository**: `google/tcmalloc` (Commit: `c50cc421`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:22:22.583Z  
+> **Harvest Timestamp**: 2026-12-06T01:50:41.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5418 stars
+- **Stars / Engagement**: 5419 stars
 
 ---
 
@@ -1258,13 +1258,13 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1985** (2026-12-02): **Unify the max capacity and slab resizing timers.**
-  *Symptoms*: Unify the max capacity and slab resizing timers.  They were both on the same 29-second cadence anyway, and with the PI controller, they will be even more intertwined, so stop pretending they're separate. 
-
-- **Issue #1984** (2026-12-04): **Use a common interface to check for cold memory.**
-  *Symptoms*: Use a common interface to check for cold memory.  Replace direct comparisons against MemoryTag::kSampledOrCold with IsSampledOrColdMemory(). In the unsized free path, detect bad bits by clearing kSampledOrColdTagBits (the tag bits of kSampledOrCold and kSampledOrColdP1) from kTagOrBadDeallocationMask and comparing with 0, so both cold tags pass.  NFC: only sampled allocations are tagged kSampledOrColdP1 today. They still take the slow free path; an unsized free reads their size class from the pagemap first, as for kSampledOrCold. 
+- **Issue #1993** (2026-12-05): **No public description**
+  *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1984/checks?check_run_id=143272801867) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1993/checks?check_run_id=145602717132) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+
+- **Issue #1992** (2026-12-04): **Remove the opt-out controls for CentralFreeList subbucket prioritization.**
+  *Symptoms*: Remove the opt-out controls for CentralFreeList subbucket prioritization.  Deletes :want_disable_cfl_subbucket_prioritization and stops reading TCMALLOC_DISABLE_CFL_SUBBUCKET_PRIORITIZATION now that the feature is permanently enabled. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1281,155 +1281,435 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a61e912e` (2026-12-04)
-**Commit Message**: Use a common interface to check for cold memory.
+### Incident Patch 1: `c50cc421` (2026-12-05)
+**Commit Message**: Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.
 
-Replace direct comparisons against MemoryTag::kSampledOrCold with
-IsSampledOrColdMemory(). In the unsized free path, detect bad bits by clearing
-kSampledOrColdTagBits (the tag bits of kSampledOrCold and kSampledOrColdP1)
-from kTagOrBadDeallocationMask and comparing with 0, so both cold tags pass.
+TCMalloc's `__hot_cold_t` allocation entry points only receive traffic when MemProf hot/cold hinting is enabled. Instrumentation FDO binaries build without MemProf, and AutoFDO profiles can predate MemProf enablement, so both can record zero counts for these entry points. Optimizers then treat them as cold, applying cold-function heuristics such as disabling tail-call elimination on allocation fast paths.
 
-NFC: only sampled allocations are tagged kSampledOrColdP1 today. They still
-take the slow free path; an unsized free reads their size class from the
-pagemap first, as for kSampledOrCold.
-PiperOrigin-RevId: 1036537002
+LLVM's `ProfileSummaryInfo` now honors the `hot` function attribute over profile counts (https://github.com/llvm/llvm-project/commit/be7aacdc8c4ba1c0db220a0d63ea999584d4d2a7). Annotate all `__hot_cold_t` allocation entry points in `tcmalloc.cc` with `ABSL_ATTRIBUTE_HOT` so they stay hot even when unexecuted in the profile. This covers the `operator new` and `operator new[]` overloads, `TCMallocInternalNew*HotCold*` functions, size-returning hot/cold functions, and `DEFINE_ALLOC_TOKEN_NEW_EXTENSION` variants.
 
-**File**: `tcmalloc/allocation_sampling.cc` (modified, +2/-2)
+PiperOrigin-RevId: 1037097974
+
+**File**: `tcmalloc/tcmalloc.cc` (modified, +31/-21)
 ```diff
-@@ -40,6 +40,7 @@
- #include "tcmalloc/internal/config.h"
- #include "tcmalloc/internal/exponential_biased.h"
- #include "tcmalloc/internal/logging.h"
-+#include "tcmalloc/internal/memory_tag.h"
- #include "tcmalloc/internal/page_size.h"
- #include "tcmalloc/internal/sampled_allocation.h"
- #include "tcmalloc/malloc_extension.h"
-@@ -161,8 +162,7 @@ SampleifyAllocation(Static& state, DynamicPolicy policy, size_t requested_size,
-     // the current assumption is that only class sized allocs are sampled
-     // for gwp-asan.
-     stack_trace.allocated_size = r.in_bytes();
--    stack_trace.cold_allocated =
--        GetMemoryTag(r.start_addr()) == MemoryTag::kSampledOrCold;
-+    stack_trace.cold_allocated = IsSampledOrColdMemory(r.start_addr());
-     capacity = stack_trace.allocated_size;
+@@ -1637,13 +1637,13 @@ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+         TCMALLOC_ALIAS(TCMallocInternalSizeReturningNewAligned);
+ 
+ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+-    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
++    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+     __size_returning_new_hot_cold(size_t size, __hot_cold_t hot_cold) {
+   return fast_alloc(size, CppPolicy().AccessAs(hot_cold).SizeReturning());
+ }
+ 
+ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+-    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
++    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+     __size_returning_new_aligned_hot_cold(size_t size,
+                                           std::align_val_t alignment,
+                                           __hot_cold_t hot_cold) {
+@@ -1668,24 +1668,24 @@ TCMallocInternalNewAlignedNothrow(size_t size, std::align_val_t alignment,
+   return fast_alloc(size, CppPolicy().Nothrow().AlignAs(alignment));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void* TCMallocInternalNewHotCold(
+-    size_t size, tcmalloc::hot_cold_t hot_cold) {
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
++TCMallocInternalNewHotCold(size_t size, tcmalloc::hot_cold_t hot_cold) {
+   return fast_alloc(size, CppPolicy().AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewAlignedHotCold(size_t size, std::align_val_t alignment,
+                                   tcmalloc::hot_cold_t hot_cold) {
+   return fast_alloc(size, CppPolicy().AlignAs(alignment).AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewHotColdNothrow(size_t size, const std::nothrow_t&,
+                                   tcmalloc::hot_cold_t hot_cold) noexcept {
+   return fast_alloc(size, CppPolicy().Nothrow().AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewAlignedHotColdNothrow(
+     size_t size, std::align_val_t alignment, const std::nothrow_t&,
+     tcmalloc::hot_cold_t hot_cold) noexcept {
+@@ -1826,15 +1826,15 @@ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+ }
+ 
+ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+-    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
++    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+     tcmalloc_size_returning_operator_new_hot_cold_nothrow(
+         size_t size, __hot_cold_t hot_cold) noexcept {
+   return fast_alloc(size,
+                     CppPolicy().AccessAs(hot_cold).Nothrow().SizeReturning());
+ }
+ 
+ extern "C" ABSL_ATTRIBUTE_SECTION(google_malloc)
+-    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
++    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+     tcmalloc_size_returning_operator_new_aligned_hot_cold_nothrow(
+         size_t size, std::align_val_t alignment,
+         __hot_cold_t hot_cold) noexcept {
+@@ -1940,25 +1940,25 @@ TCMallocInternalNewArrayAlignedNothrow(size_t size, std::align_val_t alignment,
+   return fast_alloc(size, CppArrayPolicy().Nothrow().AlignAs(alignment));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewArrayHotCold(size_t size, tcmalloc::hot_cold_t hot_cold) {
+   return fast_alloc(size, CppArrayPolicy().AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewArrayAlignedHotCold(size_t size, std::align_val_t alignment,
+                                        tcmalloc::hot_cold_t hot_cold) {
+   return fast_alloc(size,
+                     CppArrayPolicy().AlignAs(alignment).AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewArrayHotColdNothrow(size_t size, const std::nothrow_t&,
+                                        tcmalloc::hot_cold_t hot_cold) noexcept {
+   return fast_alloc(size, CppArrayPolicy().Nothrow().AccessAs(hot_cold));
+ }
+ 
+-extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
++extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+ TCMallocInternalNewArrayAlignedHotColdNothrow(
+     size_t size, std::align_val_t alignment, const std::nothrow_t&,
+     tcmalloc::hot_cold_t hot_cold) noexcept {
+@@ -2126,46 +2126,46 @@ static TCMallocGuard module_enter_exit_hook;
+ }  // namespace tcmalloc
+ 
+ #ifndef TCMALLOC_INTERNAL_METHODS_ONLY
+-TCMALLOC_INTERNAL_CACHELINE_ALIGNED void* operator new(
++TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void* operator new(
+     size_t size, __hot_cold_t hot_cold)
+```
+
+---
+
+### Incident Patch 2: `1e1b273e` (2026-12-05)
+**Commit Message**: Tweak the PI controller for more responsivity.
+
+Three small but related changes to the PI controller, designed to
+make it more responsive:
+
+ 1. Calculate the P and I constants automatically to be as high as
+    possible without breaking the stability limits, separately
+    for each size class.
+
+ 2. Make the integrator leaky (this is often called a “lag network”),
+    which helps take idle classes faster back to zero (small classes
+    could use hours or even days before if they suddenly went idle,
+    since rate - desired_rate could never be larger than desired_rate
+    and desired_rate was low), as well as supply natural anti-windup
+    for the case of low plant gain.
+
+ 3. With #1 + #2 giving us so much more responsiveness, we can
+    (surprisingly) drop the P term altogether. It mainly boosts
+    high frequencies, which for us generally means noise boost --
+    and noise is particularly bad for us when resizing up and down
+    means we could need to take trips to the transfer cache to
+    move elements around.
+
+PiperOrigin-RevId: 1036974543
+
+**File**: `tcmalloc/BUILD` (modified, +1/-0)
+```diff
+@@ -795,6 +795,7 @@ cc_library(
+         "@com_google_absl//absl/base:core_headers",
+         "@com_google_absl//absl/numeric:bits",
+         "@com_google_absl//absl/strings:string_view",
++        "@com_google_absl//absl/time",
+         "@com_google_googletest//:gtest",
+     ],
+ )
+```
+
+**File**: `tcmalloc/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -1008,6 +1008,7 @@ tcmalloc_cc_library(
+     "absl::bits"
+     "absl::core_headers"
+     "absl::string_view"
++    "absl::time"
+     "tcmalloc::common_8k_pages"
+     "tcmalloc::internal_allocation_guard"
+     "tcmalloc::internal_clock"
+```
+
+**File**: `tcmalloc/background.cc` (modified, +2/-1)
+```diff
+@@ -108,7 +108,8 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+     // Shuffle per-cpu caches once per cpu_cache_shuffle_period.
+     const absl::Duration cpu_cache_shuffle_period = 5 * sleep_time;
+ 
+-    const absl::Duration size_class_resize_period = 2 * sleep_time;
++    const absl::Duration size_class_resize_period =
++        tc_globals.cpu_cache().size_class_resize_period();
+ 
+     // See if we should resize max capacities and/or the entire slab
+     // once per size_class_max_capacity_resize_period. This period is
+```
+
+**File**: `tcmalloc/cpu_cache.h` (modified, +113/-38)
+```diff
+@@ -498,6 +498,12 @@ class CpuCache {
+ 
+   [[nodiscard]] CapacityControlMode capacity_pi() const { return capacity_pi_; }
+ 
++  [[nodiscard]] absl::Duration size_class_resize_period() const {
++    const absl::Duration sleep_time =
++        forwarder_.background_process_sleep_interval();
++    return 2 * sleep_time;
++  }
++
+  private:
+   friend struct DrainHandler<CpuCache>;
+   friend class ::tcmalloc::tcmalloc_internal::CpuCachePeer;
+@@ -523,21 +529,23 @@ class CpuCache {
+   //
+   // The technique we are using to attain this rate of overflows
+   // is a PI (proportional-integral) controller, known from control
+-  // theory. We treat the application+allocator as a black box that is
+-  // well-behaved enough that we can regulate it by linear techniques;
+-  // in particular, we assume that the rate of overflows is a function
+-  // of the capacity in a way that is monotonous, not varying wildly
+-  // by time, and ideally linear in the area around the operating point.
+-  // (It also helps that the system generally has near-zero lag.)
+-  // If so, we can generally close in on the right capacity without
+-  // using undue amounts of time or oscillating wildly.
++  // theory. (Actually, we drop the proportional term altogether,
++  // making it just an integrator, but still call it PI for ease of
++  // recognition.) We treat the application+allocator as a black box
++  // that is well-behaved enough that we can regulate it by linear
++  // techniques; in particular, we assume that the rate of overflows
++  // is a function of the capacity in a way that is monotonous,
++  // not varying wildly by time, and ideally linear in the area
++  // around the operating point. (It also helps that the system
++  // generally has near-zero lag.) If so, we can generally close
++  // in on the right capacity without using undue amounts of time
++  // or oscillating wildly.
+   //
+   // Describing the details of a PI controller is beyond the scope
+   // of tcmalloc, but we generally track the error (how far away we are
+   // from the desired rate) and multiply that by some constant to add
+-  // to the current capacity (the I term), plus we have a factor based
+-  // on the current error only (P) on top of that which matters a bit less
+-  // in our case.
++  // to the current capacity (the I term), while we leak a bit of the
++  // capacity at the same time.
+   //
+   // There are situations where adjusting the capacity of a given size class
+   // will not do much for its miss rate, i.e. the system is unresposive
+@@ -551,6 +559,15 @@ class CpuCache {
+   //    never get out of when conditions change. (This is a pretty common
+   //    technique.)
+   //
++  //  - The integrator is also leaky, which means it loses a certain
++  //    fraction of its value every time step. (A PI controller with this
++  //    property is often called a “lag network”.) This keeps it naturally
++  //    from going towards infinity, and also takes completely idle classes
++  //    quickly down towards zero. The main disadvantage is that it will not
++  //    necessarily hit its rate targets exactly even in steady state
++  //    (K_DC < infinity), although this problem is so small with our
++  //    chosen parameters that it is unlikely to matter much.
++  //
+   //  - When servicing a miss, TargetOverflowRefillCount() will cause us
+   //    to eventually scale up the transfer size to a proportion of the
+   //    freelist size instead of just a constant; this naturally keeps
+@@ -565,12 +582,8 @@ class CpuCache {
+   //
+   // Still, this is not ideal for all situations and could be improved.
+   //
+-  // We also don't have a very good way of reducing a small-size class
+-  // that stops getting traffic, as their target rate will be so close
+-  // to zero and thus the error is always small. (This mostly matters
+-  // for metadata size.) Similarly, we never drain leftover elements past
+-  // the minimum size (the batch size), which can matter a little for
+-  // large objects.
++  // We never drain leftover elements past the minimum size (the batch size,
++  // for hot classes), which can matter a little for large objects.
+   //
+   // The chosen capacity is returned in two different formats:
+   // First, the actual value to be used after clamping and rounding,
+@@ -726,9 +739,7 @@ class CpuCache {
+   // See ChooseCapacity().
+   struct PIControllerCapacityState {
+     // Current value of integrator for the PI controller governing
+-    // this size class' capacity. This is the term dominating the capacity;
+-    // there's a small proportional term that is added and then the roundoff
+-    // to an integer, but this tends to be the most important term.
++    // this size class' capacity.
+     //
+     // See ChooseCapacity() for more information about the PI controller.
+     float cur_value = 0.0;
+@@ -1114,6 +1125,18 @@ class CpuCache {
+   // Kept for /mallocz only. Only used in PI mode. Not updated atomically, so
+   // may contain torn values or similar.
+   std::array<float, kNumClasses> max_uncappe
+```
+
+**File**: `tcmalloc/cpu_cache_fuzz.cc` (modified, +7/-2)
+```diff
+@@ -924,20 +924,25 @@ struct TickFakeClock {
+ struct ChangePIParameters {
+   float multi_span_lambda;
+   float single_span_lambda;
++  unsigned background_process_sleep_interval;
+ 
+   template <typename Sink>
+   friend void AbslStringify(Sink& sink, const ChangePIParameters& param) {
+     absl::Format(
+         &sink,
+-        "ChangePIParameters{.multi_span_lambda=%v, .single_span_lambda=%v}",
+-        param.multi_span_lambda, param.single_span_lambda);
++        "ChangePIParameters{.multi_span_lambda=%v, .single_span_lambda=%v, "
++        ".background_process_sleep_interval=%v}",
++        param.multi_span_lambda, param.single_span_lambda,
++        param.background_process_sleep_interval);
    }
  
+   void Perform(State& state) const {
+     state.forwarder().capacity_multi_span_lambda_ =
+         ClampLambda(multi_span_lambda);
+     state.forwarder().capacity_single_span_lambda_ =
+         ClampLambda(single_span_lambda);
++    state.forwarder().background_process_sleep_interval_ =
++        absl::Milliseconds(std::max(background_process_sleep_interval, 1u));
+   }
+ 
+   static float ClampLambda(float lambda) {
 ```
 
-**File**: `tcmalloc/common.cc` (modified, +2/-1)
+**File**: `tcmalloc/cpu_cache_test.cc` (modified, +24/-8)
 ```diff
-@@ -17,6 +17,7 @@
- #include <cstddef>
+@@ -719,12 +719,22 @@ static void RunPICapacityTest(bool overflow) {
+   CpuCachePeer::ResizeCpuSizeClassesPI(cache, kCpuId, max_uncapped_desire);
  
- #include "tcmalloc/internal/config.h"
-+#include "tcmalloc/internal/memory_tag.h"
- #include "tcmalloc/internal/optimization.h"
+   for (int i = 0; i < 100; ++i) {
+-    // We should not have much overshoot in this case; only the step function
+-    // in kLargeClass is pretty bad.
+-    EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 103);
+-    EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 60);
++    // We should not have much over- and undershoot in this case; only the step
++    // function in kLargeClass is pretty bad. The small and large classes will
++    // overshoot a bit and then leak down to right below the limit, before it
++    // shoots up again (this is pretty much the expected behavior at high gain
++    // and an area with zero misses).
++    EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 121);
++    EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 70);
+     EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kVeryLargeClass), 54);
  
- GOOGLE_MALLOC_SECTION_BEGIN
-@@ -26,7 +27,7 @@ namespace tcmalloc_internal {
- // This only provides correct answer for TCMalloc-allocated memory,
- // and may give a false positive for non-allocated block.
- extern "C" bool TCMalloc_Internal_PossiblyCold(const void* ptr) {
--  return GetMemoryTag(ptr) == MemoryTag::kSampledOrCold;
-+  return IsSampledOrColdMemory(ptr);
- }
++    // Also test undershoot after a certain point; we don't want standing
++    // oscillations around the equilibrium point.
++    if (i > 5) {
++      EXPECT_GT(cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 95);
++      EXPECT_GT(cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 45);
++    }
++
+     InduceOverflowsPI(kCpuId, kSmallClass, overflow, cache, [](int capacity) {
+       return 300.0 * std::sqrt(1 - (capacity * 0.01) * (capacity * 0.01));
+     });
+@@ -742,7 +752,13 @@ static void RunPICapacityTest(bool overflow) {
+     }
+   }
  
- extern "C" size_t TCMalloc_Internal_GetPageSize() { return kPageSize; }
+-  EXPECT_NEAR(100, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
++  if (overflow) {
++    // This overshoots a bit to begin with, and since we never shrink
++    // with overflows only, it will get stuck there.
++    EXPECT_NEAR(120, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
++  } else {
++    EXPECT_NEAR(100, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
++  }
+   EXPECT_NEAR(50, cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 5.0);
+   EXPECT_NEAR(52, cache.GetCapacityOfSizeClass(kCpuId, kVeryLargeClass), 3.0);
+ 
+@@ -860,7 +876,7 @@ TEST(CpuCacheTest, ResizeMaxCapacityAndResizeSlabPI) {
+ 
+   // Now the first class should have converged, and the busy one
+   // should be pegged at the max (which is far below where it would want).
+-  EXPECT_NEAR(100, cache.GetCapacityOfSizeClass(kCpuId, /*size_class=*/1), 3.0);
++  EXPECT_NEAR(120, cache.GetCapacityOfSizeClass(kCpuId, /*size_class=*/1), 3.0);
+   EXPECT_GT(cache.GetCapacityOfSizeClass(kCpuId, kBusySizeClass), 100);
+   EXPECT_LT(cache.GetCapacityOfSizeClass(kCpuId, kBusySizeClass), 1000);
+   EXPECT_EQ(cache.GetCapacityOfSizeClass(kCpuId, kBusySizeClass),
+@@ -876,8 +892,8 @@ TEST(CpuCacheTest, ResizeMaxCapacityAndResizeSlabPI) {
+                                        /*can_resize_slab=*/false);
+   EXPECT_EQ(14, CpuCachePeer::GetSlabShift(cache));  // No resize.
+ 
+-  EXPECT_NEAR(55, cache.GetMaxCapacity(/*size_class=*/1), 5.0);
+-  EXPECT_NEAR(55, cache.GetMaxCapacity(/*size_class=*/2), 5.0);
++  EXPECT_NEAR(90, cache.GetMaxCapacity(/*size_class=*/1), 5.0);
++  EXPECT_NEAR(90, cache.GetMaxCapacity(/*size_class=*/2), 5.0);
+   EXPECT_GT(cache.GetMaxCapacity(kBusySizeClass), 1000);
+   EXPECT_LT(cache.GetMaxCapacity(kBusySizeClass), 2000);
+ 
 ```
 
-**File**: `tcmalloc/internal/memory_tag.h` (modified, +13/-2)
+**File**: `tcmalloc/mock_cpu_cache.h` (modified, +6/-0)
 ```diff
-@@ -48,6 +48,16 @@ inline constexpr uintptr_t kTagMask =
-     uintptr_t{kSanitizerAddressSpace ? 0x3 : 0x7} << kTagShift;
- inline constexpr uintptr_t kNormalTagMask =
-     uintptr_t{kSanitizerAddressSpace ? 0x3 : 0x5} << kTagShift;
-+// The tag bits set in kSampledOrCold or kSampledOrColdP1. A pointer has one of
-+// the two tags iff it has no other tag bits set, which holds because
-+// kSampledOrCold is 0 and the two tags differ in at most one tag bit.
-+inline constexpr uintptr_t kSampledOrColdTagBits =
-+    ((static_cast<uintptr_t>(MemoryTag::kSampledOrCold) |
-+      static_cast<uintptr_t>(MemoryTag::kSampledOrColdP1))
-+     << kTagShift) &
-+    kTagMask;
-+static_assert(static_cast<uintptr_t>(MemoryTag::kSampledOrCold) == 0);
-+static_assert((kSampledOrColdTagBits & (kSampledOrColdTagBits - 1)) == 0);
+@@ -33,6 +33,7 @@
+ #include "absl/base/thread_annotations.h"
+ #include "absl/numeric/bits.h"
+ #include "absl/strings/string_view.h"
++#include "absl/time/time.h"
+ #include "tcmalloc/common.h"
+ #include "tcmalloc/cpu_cache.h"
+ #include "tcmalloc/internal/allocation_guard.h"
+@@ -453,6 +454,10 @@ class TestStaticForwarder : private Parameters {
  
- [[nodiscard]] inline MemoryTag GetMemoryTag(const void* ptr) {
-   return static_cast<MemoryTag>((reinterpret_cast<uintptr_t>(ptr) & kTagMask) >>
-@@ -73,8 +83,9 @@ inline constexpr uintptr_t kNormalTagMask =
- }
+   [[nodiscard]] Clock clock() const { return clock_; }
  
- [[nodiscard]] inline bool IsSampledOrColdMemory(const void* ptr) {
--  bool res = (static_cast<uintptr_t>(GetMemoryTag(ptr)) &
--              ~static_cast<uintptr_t>(MemoryTag::kSampledOrColdP1)) == 0;
-+  // This is slightly faster than checking kSampledOrCold/P1 separately.
-+  bool res = (reinterpret_cast<uintptr_t>(ptr) & kTagMask &
-+              ~kSampledOrColdTagBits) == 0;
-   TC_ASSERT(res == IsSampledOrColdMemory(GetMemoryTag(ptr)),
-             "ptr=%p res=%d tag=%d", ptr, res,
-             static_cast<int>(GetMemoryTag(ptr)));
++  [[nodiscard]] absl::Duration background_process_sleep_interval() const {
++    return background_process_sleep_interval_;
++  }
++
+   size_t arena_reported_nonresident_bytes_ = 0;
+   int64_t arena_reported_impending_bytes_ = 0;
+   size_t shrink_to_usage_limit_calls_ = 0;
+@@ -468,6 +473,7 @@ class TestStaticForwarder : private Parameters {
+   float capacity_multi_span_lambda_ = 0.17f;
+   float capacity_single_span_lambda_ = 1.0f;
+   Clock clock_{};
++  absl::Duration background_process_sleep_interval_ = absl::Seconds(1);
+ 
+  private:
+   NumaTopology<kNumaPartitions, kNumBaseClasses> numa_topology_;
 ```
 
-**File**: `tcmalloc/tcmalloc.cc` (modified, +15/-11)
+**File**: `tcmalloc/mock_static_forwarder.h` (modified, +4/-0)
 ```diff
-@@ -849,13 +849,15 @@ bool CorrectAlignment(void* ptr, std::align_val_t alignment);
- ABSL_ATTRIBUTE_NOINLINE static void do_unsized_free_irregular(
-     void* ptr, DynamicPolicy policy) {
-   const uintptr_t uptr = absl::bit_cast<uintptr_t>(ptr);
--  // Only aligned kSampledOrCold pointers can belong to small cold spans.
--  // GWP-ASan guarded allocations (which may be right-aligned and tagged
--  // kGuarded), sampled allocations in kSampledOrColdP1, and ill-formed
--  // pointers (misaligned, bad high bits, or other tags) have sizeclass == 0
--  // and are handled or rejected by InvokeHooksAndFreePages().
--  if (ABSL_PREDICT_FALSE((uptr & kTagOrBadDeallocationMask) !=
--                         kSampledOrColdMask)) {
-+  // Well-formed normal pointers are handled by the caller.  Any bad bits (bad
-+  // high bits, misalignment, or a tag other than kSampledOrCold and
-+  // kSampledOrColdP1, e.g. kGuarded for GWP-ASan allocations, which may be
-+  // right-aligned) send the pointer to InvokeHooksAndFreePages(), which handles
-+  // or rejects it.  Only aligned cold-tagged pointers can belong to small cold
-+  // spans; sampled and large cold allocations have sizeclass 0 and go there
-+  // too.
-+  if (ABSL_PREDICT_FALSE(
-+          (uptr & kTagOrBadDeallocationMask & ~kSampledOrColdTagBits) != 0)) {
-     SLOW_PATH_BARRIER();
-     InvokeHooksAndFreePages(ptr, std::nullopt, policy);
-     return;
-@@ -915,8 +917,8 @@ inline ABSL_ATTRIBUTE_ALWAYS_INLINE void do_free(void* ptr, Policy policy) {
- // `ptr` is non-null and is one of:
- //
- //   Valid:
--//   - Sampled allocation (any size, either partition): kSampledOrCold tag,
--//     span-aligned, size class 0; must be unsampled.
-+//   - Sampled allocation (any size, either partition): kSampledOrCold or
-+//     kSampledOrColdP1 tag, span-aligned, size class 0; must be unsampled.
- //   - GWP-ASan guarded allocation: kGuarded tag, and may be right-aligned
- //     (low bits set).
- //   - Large cold allocation (> kMaxSize): kSampledOrCold tag, span-aligned,
-@@ -927,10 +929,12 @@ inline ABSL_ATTRIBUTE_ALWAYS_INLINE void do_free(void* ptr, Policy policy) {
- //   Invalid:
- //   - Misaligned (kBadAlignmentMask bits set) and not kGuarded.
- //   - Corrupted high bits (kBadDeallocationHighMask) or an illegal tag.
--//   - Wild or double-freed pointer with a kSampledOrCold or kGuarded tag.
-+//   - Wild or double-freed pointer with a kSampledOrCold, kSampledOrColdP1 or
-+//     kGuarded tag.
- //
- // Routing:
--//   - kGuarded or kSampledOrCold tag: InvokeHooksAndFreePages().  It validates
-+//   - kGuarded, kSampledOrCold or kSampledOrColdP1 tag:
-+//     InvokeHooksAndFreePages().  It validates
- //     against the pagemap (null span -> corrupted, invalid span -> double
- //     free, misaligned and not in a sampled span -> alignment, ptr != span
- //     start -> corrupted, size mismatch -> mismatched delete).  Misaligned
+@@ -138,6 +138,10 @@ class FakeStaticForwarder {
+   float capacity_single_span_lambda() const { return 1.0f; }
+   float capacity_multi_span_lambda() const { return 0.17f; }
+ 
++  [[nodiscard]] static absl::Duration background_process_sleep_interval() {
++    return absl::Seconds(1);
++  }
++
+  private:
+   struct SpanInfo {
+     Span* span;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1993** (closed): No public description (@copybara-service[bot])
+- **PR #1992** (2026-12-04): Remove the opt-out controls for CentralFreeList subbucket prioritization. (@copybara-service[bot])
+- **PR #1991** (2026-12-04): Retire the TCMALLOC_CFL_PRIORITIZATION_ABLATION experiment. (@copybara-service[bot])
+- **PR #1987** (2026-12-05): Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT. (@copybara-service[bot])
 - **PR #1985** (2026-12-02): Unify the max capacity and slab resizing timers. (@copybara-service[bot])
 - **PR #1984** (2026-12-04): Use a common interface to check for cold memory. (@copybara-service[bot])
-- **PR #1983** (2026-12-01): Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage. (@copybara-service[bot])
-- **PR #1982** (closed): No public description (@copybara-service[bot])
-- **PR #1981** (2026-12-02): Fix realloc moving sampled partition-1 allocations into partition 0. (@copybara-service[bot])
-- **PR #1980** (2026-11-30): Raise default min_hot_access_hint from 1 to 2. (@copybara-service[bot])
 
 ---
 
@@ -1449,33 +1729,57 @@ PiperOrigin-RevId: 1036537002
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use a common interface to check for cold memory.
+## X. Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.
 
 **RULE**:
-When implementing operations in `tcmalloc/allocation_sampling.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/tcmalloc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a61e912e`: Use a common interface to check for cold memory.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c50cc421`: Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/allocation_sampling.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/tcmalloc.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "tcmalloc/internal/memory_tag.h"
-    stack_trace.cold_allocated = IsSampledOrColdMemory(r.start_addr());
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+TCMallocInternalNewHotCold(size_t size, tcmalloc::hot_cold_t hot_cold) {
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT __sized_ptr_t
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void*
+TCMALLOC_INTERNAL_CACHELINE_ALIGNED ABSL_ATTRIBUTE_HOT void* operator new(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    stack_trace.cold_allocated =
-        GetMemoryTag(r.start_addr()) == MemoryTag::kSampledOrCold;
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void* TCMallocInternalNewHotCold(
+    size_t size, tcmalloc::hot_cold_t hot_cold) {
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
+    TCMALLOC_INTERNAL_CACHELINE_ALIGNED __sized_ptr_t
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+extern "C" TCMALLOC_INTERNAL_CACHELINE_ALIGNED void*
+TCMALLOC_INTERNAL_CACHELINE_ALIGNED void* operator new(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a61e912e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c50cc421` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

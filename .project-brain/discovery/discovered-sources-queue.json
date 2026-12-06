@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T01:40:48.498Z",
+  "updated_at": "2026-12-06T01:50:54.627Z",
   "stats": {
-    "total_discovered": 14724,
-    "approved_pending_harvest": 13992,
+    "total_discovered": 14728,
+    "approved_pending_harvest": 13996,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13991,
+      "COMMUNITY_AND_EXPERT": 13995,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -318834,6 +318834,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
         "fileName": "software-mansion-react-native-screens-learnings.md"
+      }
+    },
+    "SRC-3E1891C03F45": {
+      "id": "SRC-3E1891C03F45",
+      "url": "https://github.com/google/tcmalloc/pull/1993/checks?check_run_id=145602717132",
+      "title": "https://github.com/google/tcmalloc/pull/1993/checks?check_run_id=145602717132",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T01:50:52.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-4642DA67D214": {
+      "id": "SRC-4642DA67D214",
+      "url": "https://github.com/llvm/llvm-project/commit/be7aacdc8c4ba1c0db220a0d63ea999584d4d2a7",
+      "title": "https://github.com/llvm/llvm-project/commit/be7aacdc8c4ba1c0db220a0d63ea999584d4d2a7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T01:50:52.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-65D03C870E38": {
+      "id": "SRC-65D03C870E38",
+      "url": "https://github.com/kanatapple/tauri-deadlock-get_focused_window",
+      "title": "https://github.com/kanatapple/tauri-deadlock-get_focused_window",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T01:50:54.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
+      }
+    },
+    "SRC-FA41538CEBC8": {
+      "id": "SRC-FA41538CEBC8",
+      "url": "https://github.com/tauri-apps/tauri/issues/12488",
+      "title": "https://github.com/tauri-apps/tauri/issues/12488",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T01:50:54.627Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
       }
     }
   }

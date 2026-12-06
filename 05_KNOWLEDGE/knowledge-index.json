@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T01:40:49.446Z",
+  "last_updated": "2026-12-06T01:50:55.922Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31179,
+  "total_items": 31184,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237378,7 +237378,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "209724406660cd8d000cebaaf5c58d5207776f3ed2e1604906e587e35103e016",
+      "content_hash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "promoted_rules": [],
@@ -237387,7 +237387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:34:40.068Z",
+      "verified_at": "2026-12-06T01:50:40.336Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237404,9 +237404,9 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "repository": "lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "3f0ec5e32dd6e0c6b60cb432ac873412a4edcf0e8a64f704cc2170fd1de5d2f4",
+      "content_hash": "e426249ec84ec72019d0d03a430ac0af0dadf6626cd46f353fde506ac1e79c93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:34:40.721Z"
+      "persisted_at": "2026-12-06T01:50:40.909Z"
     },
     "learn-github-biomejs-biome": {
       "learning_id": "learn-github-biomejs-biome",
@@ -242109,8 +242109,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "a61e912e",
-      "content_hash": "3cd61277015a6da0a7e18f55a0f1225288eda60aa16c63c5858283fcd9a317a0",
+      "source_version": "c50cc421",
+      "content_hash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -242178,6 +242178,11 @@
           "number": 12297,
           "title": "Use a common interface to check for cold memory.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12508,
+          "title": "Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242185,7 +242190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:22:23.565Z",
+      "verified_at": "2026-12-06T01:50:42.737Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242239,10 +242244,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "a61e912e",
-      "content_hash": "98420f141ff431269ed566920ae019369802300856230dd67c53c3357d8f8ff5",
+      "source_version": "c50cc421",
+      "content_hash": "dc8d32e1c7d7e66de6bccc139bafc77a4321f157df9a907244f9a54788bcde94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:22:24.616Z"
+      "persisted_at": "2026-12-06T01:50:43.751Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -242379,9 +242384,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "faded55c453ab7d8daa12296f9cf5560e87fb3be1ea0ece0d2bce8afc64fc8a7",
+      "content_hash": "1b4164b806d49e35302047786d7f0fe0e743cb3060db8d5fb0c7a093c3a31c52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:22:34.598Z"
+      "persisted_at": "2026-12-06T01:50:53.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -278139,8 +278144,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "0c3c984e",
-      "content_hash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
+      "source_version": "95e395b0",
+      "content_hash": "14490bb36665e7a626281db0769bc08143aec44de8f2ea0144a1dcb3950b72fb",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -278173,6 +278178,11 @@
           "number": 11984,
           "title": "drop tray icon on main thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12509,
+          "title": "avoid stack overflow in large invoke handlers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278180,7 +278190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:49:02.532Z",
+      "verified_at": "2026-12-06T01:50:48.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278234,10 +278244,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "0c3c984e",
-      "content_hash": "9c52d5e2cb50bc00861a1b564699a31b5a1613b16d0dc6d2b2fcf2e5b43aa504",
+      "source_version": "95e395b0",
+      "content_hash": "1840794db68b705fcc5541b59357e753321b4a79096b68716b1cf3d09d0b8a75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:49:03.898Z"
+      "persisted_at": "2026-12-06T01:50:49.100Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -278345,9 +278355,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b143b38c4616482a899fc545f90c989dd28589b3b715ee9360fb796c200280d",
+      "content_hash": "70d6a845f3e5e3c7d66f75318531203c299b7e51b6b08e030df8a740c36a8f3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:49:18.711Z"
+      "persisted_at": "2026-12-06T01:50:55.407Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -306616,9 +306626,9 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8736a80d0836b20f69994893a17d33308a52c8e7bb7807b0d6ef537f35e8661",
+      "content_hash": "adc6fbc04072554890aa51a6485a4e3a031e5aa5b7dbc231479a40874a85dd58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:35:04.339Z"
+      "persisted_at": "2026-12-06T01:50:55.922Z"
     },
     "rule-9332": {
       "learning_id": "rule-9332",
@@ -334158,10 +334168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "f3e085da",
-      "content_hash": "ff79758808fdd0b14656bd0cc22b3a70454b1efdbffd73ad9848f22533665061",
+      "source_version": "c50cc421",
+      "content_hash": "bc397f25c3a2c2ad6517041c9d5cb7bc57cbca8be5375efff03c2ea0b59c2d2d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T10:29:20.670Z"
+      "persisted_at": "2026-12-06T01:50:43.529Z"
     },
     "agent_contract-agent-contract-google-tcmalloc-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-google-tcmalloc-autonomous-specialist-persona",
@@ -334221,9 +334231,9 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d924787592f3580960df16ad25101976c0f73f157d01985afc37cd1421debcf",
+      "content_hash": "f584e4be9970ab4fbb20af34c52cd24a7648112ec9640844b52705c772d07de2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T10:29:32.803Z"
+      "persisted_at": "2026-12-06T01:50:53.099Z"
     },
     "agent_contract-agent-contract-google-tcmalloc-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-google-tcmalloc-learnings-autonomous-specialist-persona",
@@ -363250,10 +363260,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-architecture-intelligence-tauri-apps-tauri-core-invariants.md",
       "title": "Architecture Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "c868ce68",
-      "content_hash": "9a16edf1105e23630bc6fca60804d3560642bad2c7aa392d97994903881b5d12",
+      "source_version": "95e395b0",
+      "content_hash": "6eb05b9b4af3ea257688d0c173d0cd012fbd6c23fb961a02976f849481270e26",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T11:39:46.515Z"
+      "persisted_at": "2026-12-06T01:50:48.885Z"
     },
     "rule-10666": {
       "learning_id": "rule-10666",
@@ -363353,9 +363363,9 @@
       "title": "Architecture Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9aa5a213a4672de7765a893333e3ce5e820c0af984d1bca259146d4198b149d",
+      "content_hash": "9fbb67f0c135f4bff3e4e7330f2ac13d33c3adb06a8c38beb94a38abddb40e24",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T11:40:00.282Z"
+      "persisted_at": "2026-12-06T01:50:55.189Z"
     },
     "candidate_directive-selector-return-cloud-target-encoding-errors": {
       "item_id": "candidate_directive-selector-return-cloud-target-encoding-errors",
@@ -432715,6 +432725,70 @@
       "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T01:40:49.203Z"
+    },
+    "rule-12508": {
+      "learning_id": "rule-12508",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12508,
+      "title": "Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "c50cc421",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T01:50:42.737Z"
+    },
+    "candidate_directive-mark-tcmalloc-hot-cold-allocation-entry-points-with-absl_attribute_hot": {
+      "item_id": "candidate_directive-mark-tcmalloc-hot-cold-allocation-entry-points-with-absl_attribute_hot",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q5DX-mark-tcmalloc-hot-cold-allocation-entry-points-with-absl_attribute_hot.md",
+      "title": "Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "84080405411f9c73888ccfb9e44de4d1b89ca057a1eab9a28236aab8433096b0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:50:52.872Z"
+    },
+    "rule-12509": {
+      "learning_id": "rule-12509",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12509,
+      "title": "avoid stack overflow in large invoke handlers",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "95e395b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T01:50:48.110Z"
+    },
+    "candidate_directive-avoid-stack-overflow-in-large-invoke-handlers": {
+      "item_id": "candidate_directive-avoid-stack-overflow-in-large-invoke-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q24Y-avoid-stack-overflow-in-large-invoke-handlers.md",
+      "title": "avoid stack overflow in large invoke handlers",
+      "repository": "tauri-apps/tauri",
+      "source_version": "95e395b0",
+      "content_hash": "3a87a7b6c297cb8b403a4522f5a9c741289bcbf7533f4c21a3452ffbbc19ef00",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:50:48.661Z"
+    },
+    "candidate_directive-macros-avoid-stack-overflow-in-large-invoke-handlers": {
+      "item_id": "candidate_directive-macros-avoid-stack-overflow-in-large-invoke-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q6ZL-macros-avoid-stack-overflow-in-large-invoke-handlers.md",
+      "title": "macros): avoid stack overflow in large invoke handlers",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ead923f75af0d495ab31bae0b593bb314d5bd06e30091ef7a5b9c27e95fccfb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:50:54.948Z"
     }
   },
   "ai-builder-brain": {

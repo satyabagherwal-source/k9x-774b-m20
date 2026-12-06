@@ -4,22 +4,22 @@
 {
   "source_repository": "tauri-apps/tauri",
   "source_url": "https://github.com/tauri-apps/tauri",
-  "source_version": "0c3c984e",
+  "source_version": "95e395b0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T11:49:03.271Z",
+  "timestamp": "2026-12-06T01:50:48.661Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tauri-apps-tauri",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `0c3c984e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T11:49:03.271Z`  
+> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `95e395b0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T01:50:48.661Z`  
 > **Learning ID**: `learn-github-tauri-apps-tauri`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tauri-apps/tauri` (Commit: `0c3c984e`)
+- **Target Repository**: `tauri-apps/tauri` (Commit: `95e395b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:49:01.180Z  
+> **Harvest Timestamp**: 2026-12-06T01:50:47.030Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113489 stars
+- **Stars / Engagement**: 113588 stars
 
 ---
 
@@ -2287,15 +2287,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16715** (2026-12-03): **Guard Windows kill_before_dev_process against PID reuse and cycles**
-  *Symptoms*: Fixes #16707.  On Windows, `kill_before_dev_process` previously matched descendants solely by `ParentProcessId` and re-queried `Win32_Process` at every recursion step. If the parent PID was reused or already exited, traversal could match unrelated older processes such as `services.exe`. Taking a single `Win32_Process` snapshot, tracking visited PIDs, and requiring child `CreationDate -ge $parent.CreationDate` prevents PID-reuse traversal.
-  **Post-Mortem & Fix Analysis**:
-  > Closing duplicate of #16714.
+- **Issue #16735** (2026-12-05): **chore: fix typos in comments**
+  *Symptoms*: Fixes a few typos I found in comments, a doc comment and an example message: `SAFTY` (two places in `menu/mod.rs`), `grap`, `softwares`, `isnt`, `perserves` and `satisified`. Only comments and one example string change, no code behavior. 
 
-- **Issue #16714** (2026-12-03): **feat(bundler): allow opting out of GStreamer asset plugin in Debian packages**
-  *Symptoms*: Fixes #16686.  Adds an optional `gstreamer_plugin: Option<bool>` field to `DebianSettings` (defaulting to `true` for backward compatibility) and skips `copy_gst_plugin` during `.deb` bundling when set to `Some(false)`, allowing apps that do not use the `asset://` media protocol to avoid bundling the plugin.
-  **Post-Mortem & Fix Analysis**:
-  > we went with https://github.com/tauri-apps/tauri/pull/16711 - thanks though
+- **Issue #16728** (2026-12-05): **fix(core): don't hold the windows lock while checking focus**
+  *Symptoms*: ## Root cause `get_focused_window()` holds the windows lock while calling `is_focused()` on each window. Off the main thread, `is_focused()` waits for the main thread to reply, so if the main thread calls `windows()` at that moment, both threads block forever.   ## Reproduction https://github.com/kanatapple/tauri-deadlock-get_focused_window   It calls `get_focused_window()` from a background thread while the main thread is busy, then calls `windows()` on the main thread. The app hangs after printing:   ``` bg: calling get_focused_window() main: calling windows() ```   ## Fix Clone the window list with `windows()` first, then check focus after the lock is released.   ## Testing Tested on Windows with the reproduction app above. - Before: hangs. - After: both calls return.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2312,400 +2308,137 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92443c8e` (2026-11-30)
-**Commit Message**: fix: drop tray icon on main thread (#15558)
+### Incident Patch 1: `28cd9068` (2026-12-04)
+**Commit Message**: fix(macros): avoid stack overflow in large invoke handlers (#16692)
 
-* fix: drop tray icon on main thread
+* fix(macros): avoid inlining command wrappers and box release async futures
 
-* fix unsound clone off main thread
+* fix(macros): revert unrelated ipc boxing change from PR
 
-* wait for the drop
+* chore: address PR review feedback
 
-* Add change file
-
-* do not block on drop, wait in cleanup_before_exit instead
-
----------
-
-Co-authored-by: Lucas Nogueira <[REDACTED_EMAIL]>
-
-**File**: `.changes/use-tray-main-thread.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+tauri: patch:bug
-+---
-+
-+Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
-```
-
-**File**: `crates/tauri/src/app.rs` (modified, +21/-3)
-```diff
-@@ -1218,14 +1218,32 @@ macro_rules! shared_app_impl {
-       pub fn cleanup_before_exit(&self) {
-         #[cfg(all(desktop, feature = "tray-icon"))]
-         self.manager.tray.icons.lock().unwrap().clear();
--        self.manager.resources_table().clear();
-+        // take the resources out and drop them after releasing the table locks:
-+        // dropping a resource may need the main thread (e.g. tray icons),
-+        // which could be waiting for one of these locks
-+        let mut resources = vec![self.manager.resources_table().take_all()];
-         for (_, window) in self.manager.windows() {
--          window.resources_table().clear();
-+          resources.push(window.resources_table().take_all());
-           #[cfg(windows)]
-           let _ = window.hide();
-         }
-         for (_, webview) in self.manager.webviews() {
--          webview.resources_table().clear();
-+          resources.push(webview.resources_table().take_all());
-+        }
-+        drop(resources);
-+
-+        // resources that must be dropped on the main thread (e.g. tray icons) queue
-+        // a task there, wait for it to run so the process does not exit before that
-+        // (on Windows a tray icon would be left over).
-+        // The event loop runs tasks in order, so once this one runs the previous ones did too.
-+        let (tx, rx) = std::sync::mpsc::channel();
-+        if self
-+          .run_on_main_thread(move || {
-+            let _ = tx.send(());
-+          })
-+          .is_ok()
-+        {
-+          let _ = rx.recv();
-         }
-       }
- 
-```
-
-**File**: `crates/tauri/src/resources/mod.rs` (modified, +5/-4)
-```diff
-@@ -215,9 +215,10 @@ impl ResourceTable {
-       .map(|resource| resource.close())
-   }
- 
--  /// Removes and frees all resources stored. Note that the
--  /// resource's `close()` method is *not* called.
--  pub(crate) fn clear(&mut self) {
--    self.index.clear()
-+  /// Removes all resources stored and returns them, so they can be dropped
-+  /// after the table's lock is released. Note that the resource's `close()`
-+  /// method is *not* called.
-+  pub(crate) fn take_all(&mut self) -> BTreeMap<ResourceId, Arc<dyn Resource>> {
-+    std::mem::take(&mut self.index)
-   }
- }
-```
-
-**File**: `crates/tauri/src/tray/mod.rs` (modified, +65/-41)
-```diff
-@@ -16,7 +16,9 @@ use crate::{
- };
- use crate::{ResourceId, UnsafeSend};
- use serde::Serialize;
-+use std::mem::ManuallyDrop;
- use std::path::Path;
-+use std::sync::Arc;
- pub use tray_icon::TrayIconId;
- 
- /// Describes the mouse button state.
-@@ -447,14 +449,14 @@ impl<R: Runtime> TrayIconBuilder<R> {
-       })
-       .and_then(|_| rx.recv().map_err(|_| crate::Error::FailedToReceiveMessage))??;
- 
--    let icon = TrayIcon {
-+    let icon = TrayIcon(Arc::new(TrayIconInner {
-       id,
--      inner: unsafe_tray.take(),
-+      inner: ManuallyDrop::new(unsafe_tray.take()),
-       app_handle: app_handle.clone(),
--    };
-+    }));
- 
-     let rid = icon.register(
--      &icon.app_handle,
-+      &icon.0.app_handle,
-       self.on_menu_event,
-       self.on_tray_icon_event,
-     );
-@@ -469,34 +471,50 @@ impl<R: Runtime> TrayIconBuilder<R> {
-   }
- }
- 
-+struct TrayIconInner<R: Runtime> {
-+  id: TrayIconId,
-+  // SAFETY: we only call `ManuallyDrop::take` in [`Self::drop`] to drop it on main thread
-+  inner: ManuallyDrop<tray_icon::TrayIcon>,
-+  app_handle: AppHandle<R>,
-+}
-+
-+impl<R: Runtime> Drop for TrayIconInner<R> {
-+  fn drop(&mut self) {
-+    // SAFETY: `inner` is never used again after this
-+    let inner = unsafe { ManuallyDrop::take(&mut self.inner) };
-+    // SAFETY: inner was created on main thread and is being dropped on main thread
-+    let inner = UnsafeSend(inner);
-+    // Do not wait for the main thread here: the last reference is usually dropped
-+    // while a lock is held (e.g. the resources table), and blocking on the main thread
-+    // there can deadlock. `AppHandle::cleanup_before_exit` waits for pending drops instead.
-+    //
-+    // If the event loop is gone the closure, and the tray icon, is dropped on this thread.
-+    let _ = self.app_handle.run_on_main_thread(move || {
-+      drop(inner.take());
-+    });
-+  }
-+}
-+
-+/// # Safety
-+///
-+/// We make sure it always runs on the main thread.
-+unsafe impl<R: Runtime> Sync for TrayIconInner<R> {}
-+unsafe impl<R: Runtime> Send for TrayIconInner<R> {}
-+
- /// Tray icon struct and associated methods.
- ///
- /// This type is reference-counted and the icon is removed when the last instance is dropped.
- ///
- /// See [`TrayIconBuilder`] to construct this type.
- #[tauri_macros::default_runtime(crate::Wry, wry)]
--pub struct TrayIcon<R: Runtime> {
--  id: TrayIconId,
--  inner: tray_icon::TrayIcon,
--  app_handle: AppHandle<R>,
--}
-+pub struct TrayIcon<R: Runtime>(Arc<TrayIconInner<R>>);
- 
- impl<R: Runtime> Clone for TrayIcon<R> {
-   fn clone(&self) -> Self {
--    Self {
--      id: self.id.clone(),
--      inner: self.inner.clone(),
--      app_handle: self.app_handle.clone(),
--    }
-+    Self(self.0.clone())
-   }
- }
- 
--/// # Safety
--///
--/// We make sure it always runs on the main thread.
--unsafe impl<R: Runtime> Sync for TrayIcon<R> {}
--unsafe impl<R: Runtime> Send for TrayIcon<R> {}
--
- impl<R: Runtime> TrayIcon<R> {
-   fn register(
-     &self,
-@@ -521,7 +539,7 @@ impl<R: Runtime> TrayIcon<R> {
-         .event_listeners
-         .lock()
-         .unwrap()
--        .insert(self.id.clone(), handler);
-+        .insert(self.0.id.clone(), handler);
-     }
- 
-     let rid = app_handle.resources_table().add(self.clone());
-@@ -537,7 +555,7 @@ impl<R: Runtime> TrayIcon<R> {
- 
-   /// The application handle associated with this type.
-   pub fn app_handle(&self) -> &AppHandle<R> {
--    &self.app_handle
-+    &self.0.app_handle
-   }
- 
-   /// Register a global handler for menu events.
-@@ -553,6 +571,7 @@ impl<R: Runtime> TrayIcon<R> {
-   /// To handle only the events of this tray menu, compare [`MenuEvent::id`] with the IDs of the items in this menu.
-   pub fn on_menu_event<F: Fn(&AppHandle<R>, MenuEvent) + Sync + Send + 'static>(&self, f: F) {
-     self
-+      .0
-       .app_handle
-       .manager
-       .menu
-@@ -568,18 +587,19 @@ impl<R: Runtime> TrayIcon<R> {
-     f: F,
-   ) {
-     self
-+      .0
-       .app_handle
-       .manager
-       .tray
-       .event_listeners
-       .lock()
-       .unwrap()
--      .insert(self.id.clone(), Box::new(f));
-+      .insert(self.0.id.clone(), Box::new(f));
-   }
- 
-   /// Returns the id associated with this tray icon.
-   pub fn id(&self) -> &TrayIconId {
--    &self.id
-+    &self.0.id
-   }
- 
-   /// Sets a new tray icon. If `None` is provided, it will remove the icon.
-@@ -588,7 +608,7 @@ impl<R: Runtime> TrayIcon<R> {
-       Some(i) => Some(i.try_into()?),
-       None => None,
-     };
--    run_item_main_thread!(self, |self_: Self| self_.inner.set_icon(icon))?.map_err(Into::into)
-+    run_item_main_thread!(self, |self_: Self| self_.0.inner.set_icon(icon))?.map_err(Into::into)
-   }
- 
-   /// Sets a new tray menu.
-@@ -598,7 +618,10 @@ impl<R: Runtime> TrayIcon<R> {
-   /// - **Linux**: once a menu is set it cannot be removed so `None` has no effect
-   pub fn set_menu<M: ContextMenu + 'static>(&self, menu: Option<M>) -> crate::Result<()> {
-     run_item_main_thread!(self, |self_: Self| {
--      self_.inner.set_menu(menu.map(|m| m.inner_context_owned()))
-+
-```
-
----
-
-### Incident Patch 2: `f6d6f9d6` (2026-11-30)
-**Commit Message**: docs(api): fix broken @example blocks in window/webview listen JSDoc (#16679)
-
-* docs(api): fix broken @example blocks in window/webview listen JSDoc
-
-Three `listen` examples named the callback parameter `event` but read
-`payload`, which does not exist, so each example fails to type-check with
-TS2304 whenever a reader copies it. Use `event.payload` instead.
-
-The `mockIPC` example indexed `payload.a`/`payload.b` on the `InvokeArgs`
-union, which fails with TS2339. Cast it to an object like the sibling
-example in the same file already does.
-
-Only JSDoc examples change, so no change file is needed.
-
-* docs(api): keep payload as the mockIPC example parameter name
-
-Address review feedback: payload is the name used consistently elsewhere
-in these examples, so only fix the type by casting instead of renaming
-the parameter.
-
-**File**: `packages/api/src/mocks.ts` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ export interface MockIPCOptions {
-  *  mockIPC((cmd, payload) => {
-  *   switch (cmd) {
-  *     case "add":
-- *       return (payload.a as number) + (payload.b as number);
-+ *       return (payload as { a: number; b: number }).a + (payload as { a: number; b: number }).b;
-  *     default:
-  *       break;
-  *     }
-```
-
-**File**: `packages/api/src/webview.ts` (modified, +1/-1)
-```diff
-@@ -312,7 +312,7 @@ class Webview {
-    * ```typescript
-    * import { getCurrentWebview } from '@tauri-apps/api/webview';
-    * const unlisten = await getCurrentWebview().listen<string>('state-changed', (event) => {
--   *   console.log(`Got error: ${payload}`);
-+   *   console.log(`Got payload: ${event.payload}`);
-    * });
-    *
-    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
-```
-
-**File**: `packages/api/src/webviewWindow.ts` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ class WebviewWindow {
-    * ```typescript
-    * import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
-    * const unlisten = await WebviewWindow.getCurrent().listen<string>('state-changed', (event) => {
--   *   console.log(`Got error: ${payload}`);
-+   *   console.log(`Got payload: ${event.payload}`);
-    * });
-    *
-    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
-```
-
-**File**: `packages/api/src/window.ts` (modified, +1/-1)
-```diff
-@@ -479,7 +479,7 @@ class Window {
-    * ```typescript
-    * import { getCurrentWindow } from '@tauri-apps/api/window';
-    * const unlisten = await getCurrentWindow().listen<string>('state-changed', (event) => {
--   *   console.log(`Got error: ${payload}`);
-+   *   console.log(`Got payload: ${event.payload}`);
-    * });
-    *
-    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
-```
-
----
-
-### Incident Patch 3: `e312c529` (2026-12-01)
-**Commit Message**: fix(cli): make generated ICNS files reproducible (#16688)
-
-**File**: `.changes/deterministic-icns.md` (added, +6/-0)
+**File**: `.changes/generate-handler-inline-never.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
 +---
-+"tauri-cli": patch:bug
-+"@tauri-apps/cli": patch:bug
++"tauri": patch:bug
++"tauri-macros": patch:bug
 +---
 +
-+Generate identical `icon.icns` files when running `tauri icon` repeatedly with the same source image.
++Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
 ```
 
-**File**: `crates/tauri-cli/src/icon.rs` (modified, +15/-3)
+**File**: `crates/tauri-macros/src/command/wrapper.rs` (modified, +1/-0)
 ```diff
-@@ -8,7 +8,7 @@ use crate::{
- };
+@@ -344,6 +344,7 @@ pub fn wrapper(attributes: TokenStream, item: TokenStream) -> TokenStream {
+         // The IIFE here is for preventing stack overflow on Windows,
+         // see https://github.com/tauri-apps/tauri/issues/12488
+         {
++          #[inline(never)]
+           move || {
+             #[allow(unused_imports)]
+             use #root::ipc::private::*;
+```
+
+---
+
+### Incident Patch 2: `f581294f` (2026-12-05)
+**Commit Message**: fix(core): don't hold the windows lock while checking focus (#16728)
+
+* fix(core): don't hold the windows lock while checking focus
+
+* fix change file
+
+* fix: normalize change file line endings to LF
+
+**File**: `.changes/focused-window-deadlock.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++tauri: "patch:bug"
++---
++
++Fix a deadlock when a background thread calls `Manager::get_focused_window` while the main thread accesses the window list.
+```
+
+**File**: `crates/tauri/src/manager/mod.rs` (modified, +2/-4)
+```diff
+@@ -668,11 +668,9 @@ impl<R: Runtime> AppManager<R> {
  
- use std::{
--  collections::HashMap,
-+  collections::BTreeMap,
-   fs::{File, create_dir_all},
-   io::{BufWriter, Write},
-   path::{Path, PathBuf},
-@@ -416,12 +416,12 @@ fn appx(source: &Source, out_dir: &Path) -> Result<()> {
- // Main target: macOS
- fn icns(source: &Source, out_dir: &Path) -> Result<()> {
-   log::info!(action = "ICNS"; "Creating icon.icns");
--  let entries: HashMap<String, IcnsEntry> =
-+  let entries: BTreeMap<String, IcnsEntry> =
-     serde_json::from_slice(include_bytes!("helpers/icns.json")).unwrap();
- 
-   let mut family = IconFamily::new();
- 
--  for (_name, entry) in entries {
-+  for entry in entries.into_values() {
-     let size = entry.size;
-     let mut buf = Vec::new();
- 
-@@ -1172,6 +1172,18 @@ mod tests {
-     assert_eq!(color("#fff"), "#FFFFFF");
+   pub fn get_focused_window(&self) -> Option<Window<R>> {
+     self
+-      .window
+-      .windows_lock()
+-      .values()
++      .windows()
++      .into_values()
+       .find(|w| w.is_focused().unwrap_or(false))
+-      .cloned()
    }
  
-+  #[test]
-+  fn icns_is_reproducible() {
-+    let out_dir = tempfile::tempdir().unwrap();
-+    let path = out_dir.path().join("icon.icns");
-+    let source = landscape(64, 64);
+   pub(crate) fn on_window_close(&self, label: &str) {
+```
+
+---
+
+### Incident Patch 3: `56e1d75d` (2026-12-03)
+**Commit Message**: fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (#16718)
+
+**File**: `.changes/nsis-publisher-upgrade.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"tauri-bundler": "patch:bug"
++---
 +
-+    icns(&source, out_dir.path()).unwrap();
-+    let first = std::fs::read(&path).unwrap();
-+    icns(&source, out_dir.path()).unwrap();
-+    assert!(first == std::fs::read(path).unwrap(), "icon.icns changed");
-+  }
++Fix NSIS upgrades failing with "Error launching installer" after changing `bundle.publisher` and preserve the previous installation location by deriving it from the registered uninstaller path.
+```
+
+**File**: `crates/tauri-bundler/src/bundle/windows/nsis/includes/pages/reinstall.nsh` (modified, +1/-1)
+```diff
+@@ -238,7 +238,7 @@ Function PageLeaveReinstall
+       ReadRegStr $UninstallCommand HKLM "$WixUninstallKey" "UninstallString"
+       ExecWait '$UninstallCommand' $UninstallExitCode
+     ${Else}
+-      ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
++      Call GetPreviousInstallLocation
+       ReadRegStr $UninstallCommand SHCTX "${UNINSTKEY}" "UninstallString"
+       ${IfThen} $UpdateMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /UPDATE" ${|} ; append /UPDATE
+       ${IfThen} $PassiveMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /P" ${|} ; append /P
+```
+
+**File**: `crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi` (modified, +9/-1)
+```diff
+@@ -696,11 +696,19 @@ Function RestorePreviousInstallLocation
+     Return
+   ${EndIf}
+ 
+-  ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
++  Call GetPreviousInstallLocation
+   StrCmp $PreviousInstallDir "" +2 0
+     StrCpy $INSTDIR $PreviousInstallDir
+ FunctionEnd
+ 
++Function GetPreviousInstallLocation
++  ; The registered uninstaller path does not depend on the publisher, which may
++  ; have changed since the previous installation. Strip its surrounding quotes.
++  ReadRegStr $PreviousInstallDir SHCTX "${UNINSTKEY}" "UninstallString"
++  StrCpy $PreviousInstallDir $PreviousInstallDir -1 1
++  ${GetParent} $PreviousInstallDir $PreviousInstallDir
++FunctionEnd
 +
-   #[test]
-   fn ico_stores_entries_smallest_first() {
-     let out_dir = tempfile::tempdir().unwrap();
+ Function Skip
+   Abort
+ FunctionEnd
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16735** (2026-12-05): chore: fix typos in comments (@JayPokale)
+- **PR #16728** (2026-12-05): fix(core): don't hold the windows lock while checking focus (@kanatapple)
+- **PR #16720** (2026-12-03): fix(bundler): read NSIS flags from parameters (fix #16660) (@amrbashir)
+- **PR #16719** (closed): fix(bundler): give the AppImage's AppRun mode 0755 (@mayocream)
+- **PR #16718** (2026-12-03): fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (@amrbashir)
 - **PR #16715** (closed): Guard Windows kill_before_dev_process against PID reuse and cycles (@theluckystrike)
-- **PR #16714** (closed): feat(bundler): allow opting out of GStreamer asset plugin in Debian packages (@theluckystrike)
-- **PR #16711** (2026-12-03): refactor(bundler): embed gstreamer plugin, closes #16686 (@lucasfernog)
-- **PR #16703** (closed): chore(deps): bump terser from 5.51.2 to 5.51.4 (@dependabot[bot])
-- **PR #16701** (2026-12-02): chore(deps): bump minimatch from 11.0.5 to 11.0.10 (@dependabot[bot])
-- **PR #16698** (2026-12-02): chore(deps): bump glob from 14.0.4 to 14.0.7 (@dependabot[bot])
 
 ---
 
@@ -2725,25 +2458,26 @@ the parameter.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop tray icon on main thread
+## X. macros): avoid stack overflow in large invoke handlers
 
 **RULE**:
-When implementing operations in `.changes/use-tray-main-thread.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/generate-handler-inline-never.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92443c8e`: drop tray icon on main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28cd9068`: macros): avoid stack overflow in large invoke handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/use-tray-main-thread.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/generate-handler-inline-never.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ---
-tauri: patch:bug
+"tauri": patch:bug
+"tauri-macros": patch:bug
 ---
 
-Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
+Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2753,7 +2487,7 @@ Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner t
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92443c8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28cd9068` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

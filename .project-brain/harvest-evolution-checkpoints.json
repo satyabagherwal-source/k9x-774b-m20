@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:40:49.661Z",
+  "last_updated": "2026-12-06T01:50:56.153Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T00:47:39.297Z",
@@ -153,7 +153,7 @@
       "staged_for_review": 1
     },
     "google-tcmalloc-learnings.md": {
-      "processed_at": "2026-12-04T21:22:33.553Z",
+      "processed_at": "2026-12-06T01:50:52.300Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1898,7 +1898,7 @@
       "staged_for_review": 0
     },
     "tauri-apps-tauri-learnings.md": {
-      "processed_at": "2026-12-03T11:49:16.328Z",
+      "processed_at": "2026-12-06T01:50:53.542Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3493,7 +3493,7 @@
       "staged_for_review": 0
     },
     "hf-lilylilith-qi_2.1_anyangle-learnings.md": {
-      "processed_at": "2026-12-02T03:35:03.992Z",
+      "processed_at": "2026-12-06T01:50:55.617Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8178,
+  "total_dossiers_evaluated": 8181,
   "total_canonical_promoted": 762,
-  "total_staged_for_review": 6100
+  "total_staged_for_review": 6102
 }

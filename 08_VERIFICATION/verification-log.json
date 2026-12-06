@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-BJC5",
-    "timestamp": "2026-12-04T07:40:05.669Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-O77J",
-    "timestamp": "2026-12-04T07:49:56.479Z",
-    "repository": "Cactus-Compute/mirage",
-    "learningId": "learn-huggingface-cactus-compute-mirage",
-    "contentHash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-OIYF",
-    "timestamp": "2026-12-04T07:50:11.703Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-0W9G",
     "timestamp": "2026-12-04T07:59:48.820Z",
     "repository": "Comfy-Org/RelayVSR",
@@ -7490,6 +7445,51 @@
     "repository": "software-mansion/react-native-screens",
     "learningId": "learn-github-software-mansion-react-native-screens",
     "contentHash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-PVY1",
+    "timestamp": "2026-12-06T01:50:40.633Z",
+    "repository": "lilylilith/QI_2.1_AnyAngle",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-PXRZ",
+    "timestamp": "2026-12-06T01:50:43.007Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "a5abb97c5dfe478c5d89a87aa3d08628a612333232d6158137a051eb6b1a038a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-Q1XB",
+    "timestamp": "2026-12-06T01:50:48.383Z",
+    "repository": "tauri-apps/tauri",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "14490bb36665e7a626281db0769bc08143aec44de8f2ea0144a1dcb3950b72fb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

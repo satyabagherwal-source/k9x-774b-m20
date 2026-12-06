@@ -16551,3 +16551,6 @@
 | `CYCLE-20261206-CW60` | `2026-12-06T01:40:34.392Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`7ae168df...`) |
 | `CYCLE-20261206-CZ5W` | `2026-12-06T01:40:38.276Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12506` | Yes (`53c959df...`) |
 | `CYCLE-20261206-D1X8` | `2026-12-06T01:40:41.852Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12507` | Yes (`4a44b654...`) |
+| `CYCLE-20261206-PVY1` | `2026-12-06T01:50:40.633Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`12d50e2e...`) |
+| `CYCLE-20261206-PXRZ` | `2026-12-06T01:50:43.007Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12508` | Yes (`a5abb97c...`) |
+| `CYCLE-20261206-Q1XB` | `2026-12-06T01:50:48.383Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12509` | Yes (`14490bb3...`) |
