@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/google/embeddinggemma-2",
   "source_version": "hf-google-embeddinggemma-2",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T04:43:25.508Z",
+  "timestamp": "2026-12-06T03:05:01.120Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-google-embeddinggemma-2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google/embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) (Revision: `hf-google-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T04:43:25.508Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T03:05:01.120Z`  
 > **Learning ID**: `learn-huggingface-google-embeddinggemma-2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:43:24.259Z  
+> **Harvest Timestamp**: 2026-12-06T03:04:59.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 479223 downloads | 3548 likes
+- **Stars / Engagement**: 415016 downloads | 3293 likes
 
 ---
 

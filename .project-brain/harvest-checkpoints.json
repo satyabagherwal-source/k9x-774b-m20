@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T02:55:10.343Z",
+  "last_updated": "2026-12-06T03:05:16.180Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "2ebba7a06cae97aeb20cf5b91c7e53e95f541c0e304dded2ee92e9c7d1e14d74",
-      "verified_at": "2026-12-02T04:43:25.187Z",
+      "content_hash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
+      "verified_at": "2026-12-06T03:05:00.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:43:25.187Z"
+      "last_updated": "2026-12-06T03:05:00.825Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "727840400b6d59c2e6c0d36479a501bbd5d6ff00b9681914b2040ef5d9177607",
-      "verified_at": "2026-12-05T04:20:03.076Z",
+      "content_hash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
+      "verified_at": "2026-12-06T03:05:16.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:20:03.076Z"
+      "last_updated": "2026-12-06T03:05:16.180Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "8dbe56a89a19cdc13420c5f66fa873c872eb650beca4264afd0ce8d3275396c4",
-      "verified_at": "2026-12-04T22:54:40.871Z",
+      "content_hash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
+      "verified_at": "2026-12-06T03:05:04.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:54:40.871Z"
+      "last_updated": "2026-12-06T03:05:04.233Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

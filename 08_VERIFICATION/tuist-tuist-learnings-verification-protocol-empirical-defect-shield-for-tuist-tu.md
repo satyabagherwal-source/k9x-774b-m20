@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T22:54:55.368Z",
+  "timestamp": "2026-12-06T03:05:20.389Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T22:54:55.368Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T03:05:20.389Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `fc56fd29`  
+> **Source Version**: `4f6dd8a7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T22:54:39.506Z  
+> **Timestamp**: 2026-12-06T03:05:02.793Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:54:39.502Z  
+> **Harvest Timestamp**: 2026-12-06T03:05:02.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -481,263 +481,259 @@ struct PreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6234bf94` (2026-12-04)
-**Commit Message**: fix(runner-image): retain pre-upgrade guest agent grant path
+### Incident Patch 1: `c2e36471` (2026-12-05)
+**Commit Message**: fix(infra): seed the encrypted volume before waiting for the sandbox daemon
 
-Capture the base agent realpath before Homebrew upgrades its version and deletes the old Cellar entry. TCC still names that original path, not the new symlink target.
+On rdtw5 the encrypted volume came up, but sandboxd exits without a
+template and the template installer had seeded the plaintext directory the
+volume now covers. The rollout restarted the installer only after the
+daemon was Ready, so the daemon could never become Ready and every node
+would have failed at the 15-minute step timeout. v8zzc and lh6sp were
+seeded by hand.
 
-Reproduced the missing-grants failure on a disposable Mac by changing the Homebrew symlink. Passing the captured original path preserves all four grants and desktop capture works; an unapproved source still fails. Packer checks and all 17 TCC tests pass.
+The rollout now restarts the node's installer Pods that started before the
+volume was mounted (the daemon's data-key init container finished), while
+it waits for the daemon. Not earlier: the installer also starts on a
+plaintext directory that is not empty yet, and would seed it again. The
+phase doc also says how to resume a node that failed after it was labeled.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a21d84-e188-720b-bb6f-839d5ce2001d
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23690-801f-7151-b20b-0f5291c531c2
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `infra/runner-image/runner.pkr.hcl` (modified, +5/-2)
+**File**: `infra/runners-controller/controllers/sandbox_encryption.go` (modified, +45/-19)
 ```diff
-@@ -381,6 +381,9 @@ build {
-       "echo 'admin' | sudo -S install -m 0644 /tmp/tuist-cacerts.pem /etc/ssl/cert.pem",
-       "rm /tmp/tuist-cacerts.pem",
-       "/opt/homebrew/bin/brew update",
-+      # TCC names the base agent's versioned Cellar path. Preserve it before
-+      # brew upgrades the symlink and cleanup removes that version.
-+      "/usr/bin/python3 -c 'import os; print(os.path.realpath(\"/opt/homebrew/bin/tart-guest-agent\"))' > /var/tmp/tuist-base-guest-agent-path",
-       # Upgrade every formula, not only ca-certificates: Layer 1 rebuilds only
-       # for a new Xcode, so its formulae go stale, and a job's `brew install`
-       # then has to upgrade the outdated dependencies its bottles link against
-@@ -950,8 +953,8 @@ build {
-     inline = [
-       "set -euo pipefail",
-       "sudo install -m 0755 -o root -g wheel /tmp/tcc-approvals.sh /opt/tuist/tcc-approvals.sh",
--      "sudo /opt/tuist/tcc-approvals.sh guest-agent",
--      "rm -f /tmp/tcc-approvals.sh"
-+      "sudo /opt/tuist/tcc-approvals.sh guest-agent \"$(cat /var/tmp/tuist-base-guest-agent-path)\"",
-+      "rm -f /tmp/tcc-approvals.sh /var/tmp/tuist-base-guest-agent-path"
-     ]
-   }
- 
-```
-
-**File**: `infra/runner-image/tcc-approvals.sh` (modified, +5/-4)
-```diff
-@@ -4,7 +4,7 @@
- #   tcc-approvals.sh wait    wait for runner's login session to create its TCC.db
- #   tcc-approvals.sh seed    write the approvals into it and read them back
- #   tcc-approvals.sh check   list missing approvals; exit 1 when any are
--#   tcc-approvals.sh guest-agent  preserve the base agent's grants for our binary (root)
-+#   tcc-approvals.sh guest-agent [base-path]  preserve the base agent's grants (root)
- #
- # The image build runs `wait` and `seed` while `runner` is logged in, and
- # `check` after a further reboot. dispatch-poll.sh runs `check` at boot.
-@@ -88,15 +88,16 @@ check() {
+@@ -43,15 +43,20 @@ import (
+ //	           uncordons only nodes it cordoned
+ //	           (sandboxEncryptionCordonedAnnotation), once verifying ends.
+ //	           Its data-key init container clears the plaintext caches,
+-//	           creates the volume and mounts it; the new Pod is Ready only
+-//	           once that succeeded.
+-//	verifying  the template installer Pod is deleted so it seeds the
+-//	           encrypted volume; the node must reconnect with a ready
+-//	           template.
++//	           creates the volume and mounts it. Once it has, the template
++//	           installer Pods started before are deleted so a new one seeds
++//	           the volume: the daemon exits without a template, so it is
++//	           Ready only after that.
++//	verifying  the node must reconnect with a ready template.
+ //	done       the maintenance annotation is removed.
+ //	failed     a step timed out or found something unexpected. Nothing else
+-//	           moves until a person removes the phase annotation.
++//	           moves until a person resumes it: remove the phase annotation
++//	           on a node that is not labeled yet, or set a labeled one back
++//	           to encrypting (since now) and delete its sandboxd Pod.
+ const (
++	// dataKeyContainer is sandboxd's init container that mounts the volume.
++	dataKeyContainer = "data-key"
++
+ 	sandboxEncryptionPhaseAnnotation  = "tuist.dev/sandbox-encryption-phase"
+ 	sandboxEncryptionSinceAnnotation  = "tuist.dev/sandbox-encryption-since"
+ 	sandboxEncryptionReasonAnnotation = "tuist.dev/sandbox-encryption-reason"
+@@ -272,25 +277,35 @@ func (r *SandboxEncryptionRollout) advance(ctx context.Context, logger logr.Logg
+ 		return client.IgnoreNotFound(r.Client.Delete(ctx, daemon, client.Preconditions{UID: &daemon.UID}))
+ 	case phaseEncrypting:
+ 		// A daemon created before the label was set must not count.
++		if daemon != nil && !daemon.CreationTimestamp.Time.Before(since) {
++			// The daemon exits without a template, and the installer seeded
++			// the plaintext directory the volume now covers. So once the
++			// volume is mounted, restart the installers that started before
++			// it; the new one seeds the volume. Not earlier: the installer
++			// also starts on a plaintext directory that is not yet empty.
++			if mounted, ok := volumeMountedAt(daemon); ok {
++				templates, err := r.templatePods(ctx, node.Name)
++				if err != nil {
++					return err
++				}
++				for _, pod := range templates {
++					if pod.CreationTimestamp.Time.After(mounted) {
++						continue
++					}
++					logger.Info("restarting the template installer so it seeds the encrypted volume", "node", node.Name, "pod", pod.Name)
++					if err := client.IgnoreNotFound(r.Client.Delete(ctx, pod, client.Preconditions{UID: &pod.UID})); err != nil {
++						return err
++					}
++				}
++			}
++		}
+ 		if daemon == nil || daemon.CreationTimestamp.Time.Before(since) || !podReady(daemon) {
+ 			if elapsed > r.StepTimeout {
+ 				return r.fail(ctx, logger, node, "sandbox daemon did not come back on the encrypted volume")
+ 			}
+ 			return nil
+ 		}
+-		templates, err := r.templatePods(ctx, node.Name)
+-		if err != nil {
+-			return err
+-		}
+-		if err := r.setPhase(ctx, node, phaseVerifying, "", nil, nil, false); err != nil {
+-			return err
+-		}
+-		for _, pod := range templates {
+-			if err := client.IgnoreNotFound(r.Client.Delete(ctx, pod, client.Preconditions{UID: &pod.UID})); err != nil {
+-				return err
+-			}
+-		}
+-		return nil
++		return r.setPhase(ctx, node, phaseVerifying, "", nil, nil, false)
+ 	case phaseVerifying:
+ 		drain, err := r.Server.EncryptionDrain(ctx, node.Name)
+ 		if err != nil {
+@@ -417,6 +432,17 @@ func hasSandboxMaintenance(node *corev1.Node) bool {
+ 	return node.Annotations[sandboxEncryptionMaintenance] == "true"
  }
  
- guest_agent() {
--  /usr/bin/python3 - <<'PY'
-+  /usr/bin/python3 - "$1" <<'PY'
- import os
- import re
- import sqlite3
- import subprocess
-+import sys
- import tempfile
- import time
++// volumeMountedAt reports when the daemon's data-key init container, which
++// creates or opens the encrypted volume and mounts it, finished successfully.
++func volumeMountedAt(pod *corev1.Pod) (time.Time, bool) {
++	for _, cs := range pod.Status.InitContainerStatuses {
++		if cs.Name == dataKeyContainer && cs.State.Terminated != nil && cs.State.Terminated.ExitCode == 0 {
++			return cs.State.Terminated.FinishedAt.Time, true
++		}
++	}
++	return time.Time{}, false
++}
++
+ func podReady(pod *corev1.Pod) bool {
+ 	if pod == nil || pod.DeletionTimestamp != nil {
+ 		return false
+```
+
+**File**: `infra/runners-controller/controllers/sandbox_encryption_test.go` (modified, +46/-5)
+```diff
+@@ -129,21 +129,62 @@ func TestSandboxEncryptionRollout_EncryptsOneNodeAtATime(t *testing.T) {
+ 		t.Fatal("b's daemon Pod must stay")
+ 	}
  
--original = os.path.realpath('/opt/homebrew/bin/tart-guest-agent')
-+original = os.path.realpath(sys.argv[1])
- replacement = '/opt/tuist/tart-guest-agent'
- signature = subprocess.run(['/usr/bin/codesign', '-dr', '-', replacement],
-                            capture_output=True, text=True, check=True)
-@@ -130,7 +131,7 @@ case "${1:-}" in
-   wait) wait_for_database ;;
-   seed) resolve_database && seed ;;
-   check) resolve_database && check ;;
--  guest-agent) guest_agent ;;
-+  guest-agent) guest_agent "${2:-/opt/homebrew/bin/tart-guest-agent}" ;;
-   *)
-     echo "usage: $0 wait|seed|check|guest-agent" >&2
-     exit 64
+-	// The DaemonSet recreates the Pod; once Ready on the volume, templates restart.
++	// The DaemonSet recreates the Pod. Its data-key init container is still
++	// clearing the plaintext directory: the installer must not restart yet,
++	// or it would seed that directory again.
+ 	now = now.Add(time.Minute)
+-	if err := c.Create(ctx, daemonPod("sandboxd-a2", "a", now)); err != nil {
++	daemon := daemonPod("sandboxd-a2", "a", now)
++	daemon.Status.Conditions = nil
++	daemon.Status.InitContainerStatuses = []corev1.ContainerStatus{{Name: dataKeyContainer,
++		State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{}}}}
++	if err := c.Create(ctx, daemon); err != nil {
++		t.Fatal(err)
++	}
++	now = now.Add(time.Minute)
++	step(t, r)
++	if err := c.Get(ctx, types.NamespacedName{Namespace: "tuist-sandboxes", Name: "template-a"}, &p); err != nil {
++		t.Fatal("a's template Pod must stay until the volume is mounted")
++	}
++
++	// The volume is mounted, but the daemon exits without a template: the
++	// installer that seeded the plaintext directory restarts, and a new
++	// one started after the mount stays.
++	mounted := now
++	daemon.Status.InitContainerStatuses[0].State = corev1.ContainerState{Terminated: &corev1.ContainerStateTerminated{
++		ExitCode: 0, FinishedAt: metav1.NewTime(mounted)}}
++	if err := c.Status().Update(ctx, daemon); err != nil {
++		t.Fatal(err)
++	}
++	now = now.Add(time.Minute)
++	step(t, r)
++	if err := c.Get(ctx, types.NamespacedName{Namespace: "tuist-sandboxes", Name: "template-a"}, &p); err == nil {
++		t.Fatal("a's template Pod should have been deleted once the volume was mounted, before the daemon is Ready")
++	}
++	if got := getNode(t, c, "a").Annotations[sandboxEncryptionPhaseAnnotation]; got != phaseEncrypting {
++		t.Fatalf("a must stay encrypting until its daemon is Ready, got %q", got)
++	}
++	if err := c.Create(ctx, readyPod("template-a2", "a", sandboxTemplateComponent, nil, now)); err != nil {
++		t.Fatal(err)
++	}
++
++	// Seeded: the daemon is Ready.
++	if err := c.Get(ctx, types.NamespacedName{Namespace: "tuist-sandboxes", Name: "sandboxd-a2"}, daemon); err != nil {
++		t.Fatal(err)
++	}
++	daemon.Status.Conditions = []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionTrue}}
++	if err := c.Status().Update(ctx, daemon); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	now = now.Add(time.Minute)
+ 	step(t, r)
+ 	if got := getNode(t, c, "a").Annotations[sandboxEncryptionPhaseAnnotation]; got != phaseVerifying {
+ 		t.Fatalf("a should be verifying, got %q", got)
+ 	}
+-	if err := c.Get(ctx, types.NamespacedName{Namespace: "tuist-sandboxes", Name: "template-a"}, &p); err == nil {
+-		t.Fatal("a's template Pod should have been deleted")
++	if err := c.Get(ctx, types.NamespacedName{Namespace: "tuist-sandboxes", Name: "template-a2"}, &p); err != nil {
++		t.Fatal("the template Pod started after the mount must stay")
+ 	}
+ 	if !getNode(t, c, "a").Spec.Unschedulable {
+-		t.Fatal("a must stay cordoned while its template reseeds")
++		t.Fatal("a must stay cordoned while verifying")
+ 	}
+ 
+ 	// Not done until the node reconnects with a ready template.
 ```
 
 ---
 
-### Incident Patch 2: `1af1f8a8` (2026-12-04)
-**Commit Message**: fix(runner-image): eliminate guest agent accept backoff
+### Incident Patch 2: `2c2187b3` (2026-12-05)
+**Commit Message**: fix(server): request 1Gi of memory for canary's server pods
 
-Wait for VSOCK readability instead of returning EAGAIN to gRPC, which otherwise backs off up to one second on idle connections. Preserve descriptor flags and release ForkLock before polling.
+Canary's server pods use about 1.5Gi (BEAM plus Chromium for Open Graph
+images) against a 256Mi request, so the scheduler packs them onto nodes
+that can't hold them. Staging already moved to 1Gi in batch B. Both
+canary nodes that host the server have room for the extra request.
 
-Build the pinned patched agent with native CGO and install it in the existing GUI LaunchAgent. Keep its session and arguments unchanged.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23acd-8ff8-74c5-8cda-78bbd1d5583f
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-Validated the regression red/green, native macOS race tests, exact CI build and signing, and VSOCK commands after reboot. Same-Mac command median fell from 1.21s to 0.72s across six samples per variant; fresh-snapshot boot savings remain unmeasured.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a21d84-e188-720b-bb6f-839d5ce2001d
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `.github/actions/build-runner-image-binaries/action.yml` (modified, +23/-0)
+**File**: `infra/helm/tuist/values-managed-canary.yaml` (modified, +4/-3)
 ```diff
-@@ -24,6 +24,29 @@ runs:
-       with:
-         go-version-file: infra/runner-image/go.mod
+@@ -258,12 +258,13 @@ server:
+     enabled: true
  
-+    # Match the base image's agent, with poller-backed VSOCK accept instead of
-+    # gRPC's temporary-error backoff (up to one second per idle connection).
-+    - name: Build guest agent
-+      shell: bash
-+      env:
-+        GOWORK: "off"
-+        CGO_ENABLED: "1"
-+      run: |
-+        set -euo pipefail
-+        source_dir=$(mktemp -d)
-+        trap 'rm -rf "$source_dir"' EXIT
-+        git -C "$source_dir" init -q
-+        git -C "$source_dir" fetch --depth 1 https://github.com/cirruslabs/tart-guest-agent 26268c6d77d1c1059cd4a0fb88ae170c64cd2d9a
-+        git -C "$source_dir" checkout --detach FETCH_HEAD
-+        git -C "$source_dir" apply "$GITHUB_WORKSPACE/infra/runner-image/tart-guest-agent.patch"
-+        mkdir -p "$GITHUB_WORKSPACE/infra/runner-image/build"
-+        cd "$source_dir"
-+        go test -race ./internal/vsock ./internal/rpc ./internal/execuser
-+        go build -trimpath -ldflags="-s -w -X github.com/cirruslabs/tart-guest-agent/internal/version.Version=0.15.0-tuist.1 -X github.com/cirruslabs/tart-guest-agent/internal/version.Commit=26268c6" \
-+          -o "$GITHUB_WORKSPACE/infra/runner-image/build/tart-guest-agent" ./cmd
-+        codesign --force --sign - --identifier tart-guest-agent --timestamp=none \
-+          "$GITHUB_WORKSPACE/infra/runner-image/build/tart-guest-agent"
-+
-     # The trusted interactive shell bridge (`/opt/tuist/runner-shell-agent`).
-     - name: Build runner shell agent
-       shell: bash
-```
-
-**File**: `infra/runner-image/runner.pkr.hcl` (modified, +10/-1)
-```diff
-@@ -793,6 +793,11 @@ build {
-     destination = "/tmp/runner-shell-agent"
-   }
- 
-+  provisioner "file" {
-+    source      = "${path.root}/build/tart-guest-agent"
-+    destination = "/tmp/tart-guest-agent"
-+  }
-+
-   provisioner "file" {
-     source      = "${path.root}/runner-shell-agent-supervisor.sh"
-     destination = "/tmp/runner-shell-agent-supervisor.sh"
-@@ -819,6 +824,10 @@ build {
-       "echo 'admin' | sudo -S install -m 0755 /tmp/metrics-poll.sh /opt/tuist/metrics-poll.sh",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/logd-watchdog.sh /opt/tuist/logd-watchdog.sh",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/runner-shell-agent /opt/tuist/runner-shell-agent",
-+      "echo 'admin' | sudo -S install -m 0755 /tmp/tart-guest-agent /opt/tuist/tart-guest-agent",
-+      # Load the patched agent at the existing image-build reboots below. Keep
-+      # the base's GUI session, arguments and environment; only replace its binary.
-+      "echo 'admin' | sudo -S /usr/libexec/PlistBuddy -c 'Set :ProgramArguments:0 /opt/tuist/tart-guest-agent' /Library/LaunchAgents/org.cirruslabs.tart-guest-agent.plist",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-cache-volume /usr/local/bin/tuist-cache-volume",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-runner-cache /usr/local/bin/tuist-runner-cache",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-gitlab-runner /opt/tuist/tuist-gitlab-runner",
-@@ -838,7 +847,7 @@ build {
-       # agent-config.yml dispatch-poll writes.
-       "echo 'admin' | sudo -S mkdir -p /opt/tuist/bitrise-hooks",
-       "echo 'admin' | sudo -S install -m 0755 /tmp/bitrise-hooks/build-start /opt/tuist/bitrise-hooks/build-start",
--      "rm -rf /tmp/inject-env.sh /tmp/dispatch-poll.sh /tmp/metrics-poll.sh /tmp/logd-watchdog.sh /tmp/tuist-runner-cache /tmp/runner-shell-agent /tmp/runner-shell-agent-supervisor.sh /tmp/tuist-cas-proxy /tmp/dev.tuist.runner-shell-agent.plist /tmp/dev.tuist.logd-watchdog.plist /tmp/buildkite-hooks /tmp/bitrise-hooks"
-+      "rm -rf /tmp/inject-env.sh /tmp/dispatch-poll.sh /tmp/metrics-poll.sh /tmp/logd-watchdog.sh /tmp/tuist-runner-cache /tmp/runner-shell-agent /tmp/tart-guest-agent /tmp/runner-shell-agent-supervisor.sh /tmp/tuist-cas-proxy /tmp/dev.tuist.runner-shell-agent.plist /tmp/dev.tuist.logd-watchdog.plist /tmp/buildkite-hooks /tmp/bitrise-hooks"
-     ]
-   }
- 
-```
-
-**File**: `infra/runner-image/tart-guest-agent.patch` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+diff --git a/internal/vsock/listener.go b/internal/vsock/listener.go
-+index 7fe71c7..7d987fd 100644
-+--- a/internal/vsock/listener.go
-++++ b/internal/vsock/listener.go
-+@@ -97,15 +97,27 @@ func acceptSocket(file *os.File) (int, error) {
-+ 
-+ 	var socketFD int
-+ 	var acceptErr error
-+-	err = raw.Control(func(listenerFD uintptr) {
-++	err = raw.Read(func(listenerFD uintptr) bool {
-+ 		syscall.ForkLock.RLock()
-+ 		defer syscall.ForkLock.RUnlock()
-+ 
-+-		socketFD, _, acceptErr = unix.Accept(int(listenerFD))
-++		for {
-++			socketFD, _, acceptErr = unix.Accept(int(listenerFD))
-++			if acceptErr != unix.EINTR {
-++				break
-++			}
-++		}
-++		// Wait in the network poller, without holding ForkLock, until a
-++		// connection arrives. Returning EAGAIN makes gRPC back off for up
-++		// to a second even though the listener is healthy.
-++		if acceptErr == unix.EAGAIN || acceptErr == unix.EWOULDBLOCK {
-++			return false
-++		}
-+ 		if acceptErr != nil {
-+-			return
-++			return true
-+ 		}
-+ 		unix.CloseOnExec(socketFD)
-++		return true
-+ 	})
-+ 	if err != nil {
-+ 		return -1, err
-+diff --git a/internal/vsock/socket_test.go b/internal/vsock/socket_test.go
-+index c12101a..9e4803c 100644
-+--- a/internal/vsock/socket_test.go
-++++ b/internal/vsock/socket_test.go
-+@@ -64,8 +64,12 @@ func TestSocketDescriptorsNotInherited(t *testing.T) {
-+ 	require.NoError(t, unix.Listen(socketFD, unix.SOMAXCONN))
-+ 	requireSocketFlags(t, socketFD)
-+ 
-++	// An idle listener waits for readability instead of handing EAGAIN to
-++	// gRPC, whose temporary-error backoff delays the next connection.
-++	require.NoError(t, file.SetReadDeadline(time.Now().Add(50*time.Millisecond)))
-+ 	_, err = acceptSocket(file)
-+-	require.ErrorIs(t, err, unix.EAGAIN)
-++	require.ErrorIs(t, err, os.ErrDeadlineExceeded)
-++	require.NoError(t, file.SetReadDeadline(time.Time{}))
-+ 
-+ 	dialer := net.Dialer{Timeout: socketTestTimeout}
-+ 	client, err := dialer.DialContext(t.Context(), "unix", path)
+   # Request sized so a surge pod (chart-default maxSurge: 1) co-schedules
+-  # alongside the live pod on the canary nodepool. Steady-state
+-  # working set is ~700 MiB; the 2 GiB limit absorbs that under load.
++  # alongside the live pod on the canary nodepool. A pod uses ~1.3 GiB
++  # (BEAM plus Chromium for Open Graph images), so the request covers it;
++  # the 2 GiB limit absorbs spikes.
+   resources:
+     requests:
+       cpu: "250m"
+-      memory: "256Mi"
++      memory: "1Gi"
+     limits:
+       cpu: "2000m"
+       memory: "2Gi"
 ```
 
 ---
 
-### Incident Patch 3: `fa144bdd` (2026-12-04)
-**Commit Message**: fix(server): map the filter docs page's update actions explicitly
+### Incident Patch 3: `5a653287` (2026-12-05)
+**Commit Message**: fix(server): pin canary's ClickHouse to 26.3.77.6
 
-The Try it example turned the event's action into an atom with
-String.to_existing_atom/1. Those atoms exist only once
-Noora.Filter.Operations is loaded, and on a CI shard that had not loaded it
-yet the example crashed. An explicit map of the four actions does not
-depend on load order.
+clickhouse/clickhouse-server:26.3 floats, so canary's pods ran three
+builds (2026-12-05, from the pods' imageID and the images' build labels):
+replica 0 on 26.3.32.14, replica 1 on 26.3.33.24, Keeper on 26.3.77.6.
+Pin the newest of them, so no component moves back, and it already
+carries the Keeper host-name fix that use needs. Rolls both replicas and
+Keeper once; nothing else in the render changes.
 
-Co-authored-by: Asmit Malakannawar <[REDACTED_EMAIL]>
-Amp-Thread-ID: https://ampcode.com/threads/T-01a24029-4411-7501-86b1-711be349e5e0
+Amp-Thread-ID: https://ampcode.com/threads/T-01a240da-82c5-72a2-8869-c21071541892
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-**File**: `server/lib/tuist_web/noora/pages/filter.ex` (modified, +11/-3)
+**File**: `infra/helm/tuist/values-managed-canary.yaml` (modified, +6/-0)
 ```diff
-@@ -113,11 +113,19 @@ defmodule TuistWeb.Noora.Pages.Filter do
-     end
-   end
- 
--  def handle_example_event("update_filter", %{"type" => type} = params, assigns)
--      when type in ~w(change_value change_operator delete clear) do
-+  # A map rather than String.to_existing_atom/1: the action atoms exist only once
-+  # Noora.Filter.Operations is loaded, which a fresh test node may not have done yet.
-+  @update_actions %{
-+    "change_value" => :change_value,
-+    "change_operator" => :change_operator,
-+    "delete" => :delete,
-+    "clear" => :clear
-+  }
-+
-+  def handle_example_event("update_filter", %{"type" => type} = params, assigns) when is_map_key(@update_actions, type) do
-     active_filters =
-       assigns.active_filters
--      |> Operations.update_filters(String.to_existing_atom(type), params)
-+      |> Operations.update_filters(Map.fetch!(@update_actions, type), params)
-       # Applying an empty field clears the value, as decoding it from a URL would.
-       |> Enum.map(fn
-         %{value: ""} = filter -> %{filter | value: nil}
+@@ -366,6 +366,12 @@ clickhouse:
+     # internal links" in README.md.
+     tls:
+       mode: "serve"
++    # The chart's "26.3" floats: each node ran whatever patch it cached
++    # (on 2026-12-05: replicas 26.3.32.14 and 26.3.33.24, Keeper
++    # 26.3.77.6). Pinned to the newest of them, so nothing moves back.
++    # `use` needs 26.3.34 or later (see clickhouse-managed.yaml).
++    image:
++      tag: "26.3.77.6"
+     # Canary carries no production-sized copy: its AX42-1s have a 2x512 GB
+     # mirror each, so this is sized for the environment's own data. What
+     # canary is for is the shape production will run, which staging does not
 ```
 
 #### Recent Merged Pull Requests:
@@ -766,36 +762,71 @@ Amp-Thread-ID: https://ampcode.com/threads/T-01a24029-4411-7501-86b1-711be349e5e
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runner-image): retain pre-upgrade guest agent grant path
+## X. infra): seed the encrypted volume before waiting for the sandbox daemon
 
 **RULE**:
-When implementing operations in `infra/runner-image/runner.pkr.hcl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/runners-controller/controllers/sandbox_encryption.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6234bf94`: runner-image): retain pre-upgrade guest agent grant path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2e36471`: infra): seed the encrypted volume before waiting for the sandbox daemon. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/runner-image/runner.pkr.hcl`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/runners-controller/controllers/sandbox_encryption.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-      # TCC names the base agent's versioned Cellar path. Preserve it before
-      # brew upgrades the symlink and cleanup removes that version.
-      "/usr/bin/python3 -c 'import os; print(os.path.realpath(\"/opt/homebrew/bin/tart-guest-agent\"))' > /var/tmp/tuist-base-guest-agent-path",
-      "sudo /opt/tuist/tcc-approvals.sh guest-agent \"$(cat /var/tmp/tuist-base-guest-agent-path)\"",
-      "rm -f /tmp/tcc-approvals.sh /var/tmp/tuist-base-guest-agent-path"
+//	           creates the volume and mounts it. Once it has, the template
+//	           installer Pods started before are deleted so a new one seeds
+//	           the volume: the daemon exits without a template, so it is
+//	           Ready only after that.
+//	verifying  the node must reconnect with a ready template.
+//	           moves until a person resumes it: remove the phase annotation
+//	           on a node that is not labeled yet, or set a labeled one back
+//	           to encrypting (since now) and delete its sandboxd Pod.
+	// dataKeyContainer is sandboxd's init container that mounts the volume.
+	dataKeyContainer = "data-key"
+
+		if daemon != nil && !daemon.CreationTimestamp.Time.Before(since) {
+			// The daemon exits without a template, and the installer seeded
+			// the plaintext directory the volume now covers. So once the
+			// volume is mounted, restart the installers that started before
+			// it; the new one seeds the volume. Not earlier: the installer
+			// also starts on a plaintext directory that is not yet empty.
+			if mounted, ok := volumeMountedAt(daemon); ok {
+				templates, err := r.templatePods(ctx, node.Name)
+				if err != nil {
+					return err
+				}
+				for
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-      "sudo /opt/tuist/tcc-approvals.sh guest-agent",
-      "rm -f /tmp/tcc-approvals.sh"
+//	           creates the volume and mounts it; the new Pod is Ready only
+//	           once that succeeded.
+//	verifying  the template installer Pod is deleted so it seeds the
+//	           encrypted volume; the node must reconnect with a ready
+//	           template.
+//	           moves until a person removes the phase annotation.
+		templates, err := r.templatePods(ctx, node.Name)
+		if err != nil {
+			return err
+		}
+		if err := r.setPhase(ctx, node, phaseVerifying, "", nil, nil, false); err != nil {
+			return err
+		}
+		for _, pod := range templates {
+			if err := client.IgnoreNotFound(r.Client.Delete(ctx, pod, client.Preconditions{UID: &pod.UID})); err != nil {
+				return err
+			}
+		}
+		return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6234bf94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2e36471` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

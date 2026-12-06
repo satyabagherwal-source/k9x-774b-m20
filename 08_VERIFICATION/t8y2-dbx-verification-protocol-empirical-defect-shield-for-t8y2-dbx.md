@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "9cd0fa80",
+  "source_version": "75c5ade9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T04:20:03.459Z",
+  "timestamp": "2026-12-06T03:05:16.466Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `9cd0fa80`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T04:20:03.459Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `75c5ade9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T03:05:16.466Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `9cd0fa80`)
+- **Target Repository**: `t8y2/dbx` (Commit: `75c5ade9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:20:01.271Z  
+> **Harvest Timestamp**: 2026-12-06T03:05:14.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32454 stars
+- **Stars / Engagement**: 32490 stars
 
 ---
 
@@ -2036,11 +2036,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16296** (2026-12-04): **[Bug] ClickHouse 含标量 WITH 和 merge() 的 SELECT 显示成功但返回 0 行**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  ClickHouse。现场版本待补充。本地使用 ClickHouse `26.12.1.1637` 验证。  ### 问题描述 / Problem description  用户在 DBX 查询 ClickHouse 时，带标量 `WITH` 别名、`merge()` 表函数和 `ARRAY JOIN` 的 SELECT 显示执行成功、返回 0 行。同一条查询在 DataGrip 返回 1 行。用户已确认，在 DBX 中把原语句包在 `SELECT * FROM (...)` 里能查到这 1 行。  在有权限读取 `system.one` 的 ClickHouse 连接中，将下面的只读 SQL 整段作为一条语句执行。  ```sql WITH 'system' AS db_name SELECT count() AS n FROM merge(db_name, '^one$'); ```  - **预期结果**为 1 行，`n = 1`。 - **实际结果**为执行成功，但结果集为空。  ### 支持信息 / Support information  用户现场使用 DBX Desktop。现场 DBX 版本、操作系统和架构待补充。  ### 优先级 / Priority  P1。查询成功却显示空结果，容易被误认为数据不存在。  ### 补充信息 / Additional information  DBX 的 SQL 解析器无法解析标量 `WITH`，回退到关键字判断时把 `merge()` 识别成写入关键字。驱动按无结果集的命令处理 HTTP 响应，丢弃了服务器返回的列和行。 
+- **Issue #16357** (2026-12-06): **[Bug] v0.6.77 开启侧边栏附加信息后树中不显示**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 v0.6.77 中开启导航侧边栏的附加信息（注释和对象大小）后，树结构没有显示这些信息。  ### 原始描述 v0.6.77 开启导航里的侧边栏附加信息（注释+对象大小）后树中不显示 (=^・ω・^=)
+  **Post-Mortem & Fix Analysis**:
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16325  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > 重新安装软件已解决，关闭lssues
 
-- **Issue #16275** (2026-12-04): **[Bug] Oracle 19c 加载全部查询结果时第 100、101 行重复并漏行**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Oracle Database 19c  ### 问题描述 / Problem description  1. 在 SQL 编辑器运行下面的查询，结果页大小设为 100。 2. 在结果网格点击「加载全部数据」。 3. 检查第 100、101 行和 `ID` 的唯一值数量。  ```sql SELECT ID, ORA_HASH(ID, 6, 20) AS DEF_TYPE FROM (SELECT LEVEL AS ID FROM DUAL CONNECT BY LEVEL <= 145) ORDER BY DEF_TYPE; ```  期望结果为 145 行，`ID` 1 至 145 各出现一次。反馈录屏中第 100、101 行重复，页大小设为 200 时正常。  使用 Oracle Agent 在 Oracle 19c 上按录屏中的 `ROWNUM` 分页方式连续复测 3 次。每次先取 `ROWNUM <= 100`，再独立查询并拼接行号大于 100 的结果。拼接后恰有 145 行，但第 100、101 行都是 `ID=12`，且 `ID=136` 缺失，共 144 个不同的 ID。对照测试中，一次请求取 200 行或从同一游标取 `100 + 45` 行均得到完整的 145 个 ID。  ### 支持信息 / Support information  反馈客户端为 DBX Desktop，录屏中的构建号待确认。上述 SQL 复现通过 DBX Oracle Agent 在 Oracle 19c 上执行，测试客户端为 macOS 26.3（arm64）。  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon 
+- **Issue #16325** (2026-12-06): **[Bug] 开启侧边栏附加信息后不显示**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### 数据库类型和版本 Oracle  ### AI 摘要 v0.6.77 桌面端 Windows 11 开启侧边栏附加信息后不显示。数据库类型: oracle, sqlserver; 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14。  ### 原始描述 v0.6.77 开启侧边栏附加信息后不显示 DBX 版本: v0.6.77 (0.6.77-beta.20261201.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 数据库类型: oracle, sqlserver 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14
+  **Post-Mortem & Fix Analysis**:
+  > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示  <img width="838" height="608" alt="image" src="https://github.com/user-attachments/assets/906a6043-2d19-4399-a859-d0f4eb2b922b" />  
+  > > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示 >  > <img alt="image" width="838" height="608" src="https://private-user-images.githubusercontent.com/33259379/730678272-906a6043-2d19-4399-a859-d0f4eb2b922b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY0ODQ0ODgsIm5iZiI6MTc5NjQ4NDE4OCwicGF0aCI6Ii8zMzI1OTM3OS83MzA2NzgyNzItOTA2YTYwNDMtMmQxOS00Mzk5LWE4NTktZDBmNGViMmI5MjJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMDUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjA1VDE1MjMwOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE1MzBmNDhiYjRhMzg0ZjE3OTFkOWI5NDU3ZTZkMDM2MWIzNjMyZmNkNWQzZjAyYTYxYTQyYTFiZmJjMmU1NDImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gxfY01kpnuZr9YwSiAalSgAt2gwO0NyBfHlRtyXfJ9A">  重新安装软件后已解决
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,999 +2063,420 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92ec30ec` (2026-12-04)
-**Commit Message**: fix(vastbase): make the A-mode package scan work on real G100 kernels (#16245)
+### Incident Patch 1: `3bc6bb7c` (2026-12-05)
+**Commit Message**: fix(redis): cancel value searches without blocking the connection (#16352)
 
-The package listing merged for #15359 never ran against a real instance:
-both gs_package candidates joined pg_catalog.gs_namespace/gs_description,
-which do not exist on G100 (verified on V3.0 Build 9, openGauss 6.0.0
-lineage), so every package scan failed and the A-mode object tree stayed
-empty. The hasBody probe compared with '', which A-compatibility kernels
-evaluate as NULL (Oracle semantics), turning the boolean into NULL for
-every row and failing the scan even with the joins fixed. CREATE PACKAGE
-support in the SQL editor had the same shape twice: trimStatementSQL
-stripped the terminator the package grammar requires after END <name>;,
-and the rebuilt DDL quoted the package name, which the package parser
-rejects outright.
-
-- package list/source queries join pg_namespace/pg_description next to
-  pg_catalog.gs_package (sys_catalog candidates keep the sys_* family).
-- the body probe uses COALESCE(length(col), 0) > 0, NULL-safe in every
-  compatibility mode.
-- trimStatementSQL keeps the trailing semicolon for CREATE [OR REPLACE]
-  PACKAGE [BODY], mirroring the Oracle driver's PL/SQL block handling.
-- re
-
-**File**: `agents/drivers/vastbase-go/integration_test.go` (modified, +126/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -172,6 +172,132 @@ func TestVastbaseIntegration(t *testing.T) {
- 	}
- }
+@@ -2470,6 +2470,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "tokio",
++ "tokio-util",
+ ]
  
-+// TestVastbasePackageIntegration covers the #15359 flow end to end against a
-+// real kernel: the package scan itself, the A-mode object tree request, the
-+// rebuilt DDL (which has to stay runnable), and the routine list excluding
-+// package members. Only Oracle-compatible databases run it; other modes skip
-+// because gs_package objects cannot exist there.
-+func TestVastbasePackageIntegration(t *testing.T) {
-+	host := os.Getenv("VASTBASE_TEST_HOST")
-+	portText := os.Getenv("VASTBASE_TEST_PORT")
-+	username := os.Getenv("VASTBASE_TEST_USERNAME")
-+	password := os.Getenv("VASTBASE_TEST_PASSWORD")
-+	if host == "" || portText == "" || username == "" || password == "" {
-+		t.Skip("Vastbase integration environment is not configured")
-+	}
-+	port, err := strconv.Atoi(portText)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	database := os.Getenv("VASTBASE_TEST_DATABASE")
-+	if database == "" {
-+		database = "postgres"
-+	}
-+	suffix := strconv.FormatInt(time.Now().UnixNano(), 36)
-+	pkg := "dbx_go_pkg_" + suffix
-+
-+	server := newServer()
-+	cp := connectParams{
-+		Host: host, Port: port, Database: database, Username: username, Password: password,
-+		ConnectionString: fmt.Sprintf("jdbc:vastbase://%s:%d/%s", host, port, database),
-+	}
-+	if err := server.connect(cp); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() { _ = server.disconnect() })
-+	t.Cleanup(func() {
-+		_, _ = server.executeQuery(queryOptions{SQL: "DROP PACKAGE IF EXISTS public." + pkg})
-+	})
-+	if server.mode.compatibilityMode != "oracle" {
-+		t.Skipf("packages only exist in Oracle-compatible databases, mode=%q", server.mode.compatibilityModeRaw)
-+	}
-+
-+	// The package name is spelled unquoted on purpose: the A-compatibility
-+	// CREATE PACKAGE parser rejects quoted package names, and the generated
-+	// suffix is lowercase-safe. The trailing semicolon is likewise required by
-+	// the package grammar — the driver has to preserve it through trimming.
-+	mustExecute(t, server, "CREATE OR REPLACE PACKAGE public."+pkg+" AS "+
-+		"FUNCTION add1(n INTEGER) RETURN INTEGER; "+
-+		"g_const CONSTANT INTEGER := 42; "+
-+		"END "+pkg+";")
-+	mustExecute(t, server, "CREATE OR REPLACE PACKAGE BODY public."+pkg+" AS "+
-+		"FUNCTION add1(n INTEGER) RETURN INTEGER IS BEGIN RETURN n + g_const; END add1; "+
-+		"BEGIN NULL; END "+pkg+";")
-+
-+	// Package scan: both the PACKAGE node and the stored PACKAGE_BODY node must
-+	// come back from gs_package with the schema attached.
-+	objects, err := server.listPackages("public")
-+	if err != nil {
-+		t.Fatalf("list packages failed: %v", err)
-+	}
-+	var spec, body bool
-+	for _, item := range objects {
-+		if item.Name != pkg || item.Schema != "public" {
-+			continue
-+		}
-+		switch item.ObjectType {
-+		case "PACKAGE":
-+			spec = true
-+		case "PACKAGE_BODY":
-+			body = true
-+		}
-+	}
-+	if !spec || !body {
-+		t.Fatalf("expected PACKAGE and PACKAGE_BODY nodes for %s, got %#v", pkg, objects)
-+	}
-+
-+	// The sidebar requests packages as their own group: a package-only request
-+	// must return the nodes without scanning relations or routines.
-+	packageOnly, err := server.listObjects("public", metadataListConstraints{ObjectTypes: []string{"PACKAGE", "PACKAGE_BODY"}, Filter: pkg})
-+	if err != nil {
-+		t.Fatalf("package-only object request failed: %v", err)
-+	}
-+	if len(packageOnly) != 2 {
-+		t.Fatalf("expected the package and its body from a package-only request, got %#v", packageOnly)
-+	}
-+
-+	// Routine scan must not duplicate package members at the top level.
-+	routines, err := server.listRoutines("public")
-+	if err != nil {
-+		t.Fatalf("list routines failed: %v", err)
-+	}
-+	for _, routine := range routines {
-+		if routine.Name == "add1" {
-+			t.Fatalf("package member add1 leaked into the top-level routine list: %#v", routine)
-+		}
-+	}
-+
-+	// Source rebuild: the kernel stores fragments, the driver has to emit
-+	// runnable CREATE OR REPLACE statements.
-+	specSource, err := server.getObjectSource("public", pkg, "PACKAGE")
-+	if err != nil {
-+		t.Fatalf("get package source failed: %v", err)
-+	}
-+	specDDL, _ := specSource["source"].(string)
-+	if !strings.Contains(specDDL, "CREATE OR REPLACE PACKAGE public."+pkg+" ") {
-+		t.Fatalf("package source was not rebuilt: %q", specDDL)
-+	}
-+	bodySource, err := server.getObjectSource("public", pkg, "PACKAGE_BODY")
-+	if err != nil {
-+		t.Fatalf("get package body source failed: %v", err)
-+	}
-+	bodyDDL, _ := bodySource["source"].(string)
-+	if !strings.Contains(bodyDDL, "CREATE OR REPLACE PACKAGE BODY public."+pkg+" ") {
-+		t.Fatalf("package body source was not rebuilt: %q", bodyDDL)
-+	}
-+
-+	// Round-trip: the rebuilt DDL has to execute on a real kernel.
-+	mustExecute(t, server, specDDL)
-+	mustExecute(t, server, bodyDDL)
-+	result, err := server.executeQuery(queryOptions{SQL: "SELECT public." + pkg + ".add1(1)", MaxRows: 1})
-+	if err != nil {
-+		t.Fatalf("call package function failed: %v", err)
-+	}
-+	if len(result.Rows) != 1 || len(result.Rows[0]) !=
+ [[package]]
 ```
 
-**File**: `agents/drivers/vastbase-go/main.go` (modified, +43/-1)
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1424,7 +1424,49 @@ func errorResponse(id json.RawMessage, method, agentSessionID string, err error)
- }
+@@ -1456,6 +1456,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "tokio",
++ "tokio-util",
+ ]
  
- func trimStatementSQL(sqlText string) string {
--	return strings.TrimRight(strings.TrimSpace(sqlText), "; \t\r\n")
-+	trimmed := strings.TrimSpace(sqlText)
-+	if vastbasePackageDDLNeedsTerminator(trimmed) {
-+		return strings.TrimRight(trimmed, " \t\r\n")
-+	}
-+	return strings.TrimRight(trimmed, "; \t\r\n")
-+}
-+
-+// vastbasePackageDDLNeedsTerminator reports whether the statement is a
-+// A-compatibility CREATE PACKAGE [BODY]. The kernel grammar only finishes the
-+// package after the `END <name>;` terminator, so the trailing semicolon is part
-+// of the statement and must survive trimming — stripping it makes the server
-+// reject the statement with "package variable/function/procedure is not
-+// terminated at end of input". The Oracle driver keeps terminators for PL/SQL
-+// blocks for the same reason.
-+func vastbasePackageDDLNeedsTerminator(sqlText string) bool {
-+	start := strings.ToUpper(strings.TrimSpace(sqlText))
-+	for {
-+		if strings.HasPrefix(start, "--") {
-+			newline := strings.IndexAny(start, "\r\n")
-+			if newline < 0 {
-+				return false
-+			}
-+			start = strings.ToUpper(strings.TrimSpace(start[newline:]))
-+			continue
-+		}
-+		if strings.HasPrefix(start, "/*") {
-+			end := strings.Index(start, "*/")
-+			if end < 0 {
-+				return false
-+			}
-+			start = strings.ToUpper(strings.TrimSpace(start[end+2:]))
-+			continue
-+		}
-+		break
-+	}
-+	fields := strings.Fields(start)
-+	if len(fields) < 2 || fields[0] != "CREATE" {
-+		return false
-+	}
-+	if fields[1] == "PACKAGE" {
-+		return true
-+	}
-+	return len(fields) > 3 && fields[1] == "OR" && fields[2] == "REPLACE" && fields[3] == "PACKAGE"
- }
- 
- func isQuerySQL(sqlText string) bool {
+ [[package]]
 ```
 
-**File**: `agents/drivers/vastbase-go/main_test.go` (modified, +26/-0)
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.expiry.spec.ts` (modified, +5/-5)
 ```diff
-@@ -418,6 +418,32 @@ func TestVastbaseObjectSourceNormalization(t *testing.T) {
- 	}
- }
- 
-+// The A-compatibility package grammar only finishes the package after the
-+// `END <name>;` terminator, so trimming the trailing semicolon off a CREATE
-+// PACKAGE statement makes the server reject it. Everything else keeps the
-+// historical separator-stripping behavior.
-+func TestVastbaseTrimStatementSQLKeepsPackageTerminator(t *testing.T) {
-+	const spec = `CREATE OR REPLACE PACKAGE app.pkg AS FUNCTION f() RETURN INTEGER; END pkg;`
-+	const body = `CREATE OR REPLACE PACKAGE BODY app.pkg AS BEGIN NULL; END pkg;`
-+	for _, statement := range []string{spec, body} {
-+		if got := trimStatementSQL(statement); got != statement {
-+			t.Fatalf("trimStatementSQL(%q) = %q, want the statement with its terminator", statement, got)
-+		}
-+	}
-+	if got := trimStatementSQL("-- header comment\n" + spec); got != "-- header comment\n"+spec {
-+		t.Fatalf("trimStatementSQL must skip leading comments before the package check: %q", got)
-+	}
-+	// Non-package statements still lose the separator.
-+	for input, expected := range map[string]string{
-+		"SELECT 1;":                    "SELECT 1",
-+		"CREATE TABLE t (id integer);": "CREATE TABLE t (id integer)",
-+	} {
-+		if got := trimStatementSQL(input); got != expected {
-+			t.Fatalf("trimStatementSQL(%q) = %q, want %q", input, got, expected)
-+		}
-+	}
-+}
-+
- func TestVastbaseDataTypesIncludeVectorFamilies(t *testing.T) {
- 	types := agentDataTypes()
- 	for _, expected := range []string{"floatvector", "halfvector", "int8vector", "sparsevector"} {
-```
-
-**File**: `agents/drivers/vastbase-go/vastbase_metadata.go` (modified, +59/-12)
-```diff
-@@ -2456,14 +2456,22 @@ func (s *server) listPackages(schema string) ([]objectInfo, error) {
- // vastbasePackageListQueries prefers pg_catalog, which every openGauss-derived
- // kernel exposes directly, and falls back to the sys_catalog mirror used by
- // instances that only publish the system catalogs there. The mirror renames the
--// table as well (sys_package), not just the catalog schema.
-+// package table (sys_package) together with the namespace and description
-+// tables, so each candidate keeps its own catalog family.
-+//
-+// The body probe must not compare with '': A-compatibility kernels evaluate ''
-+// as NULL (Oracle semantics), which turns `COALESCE(col, '') <> ''` into NULL
-+// for every row and fails the boolean scan. length() is NULL-safe in every
-+// compatibility mode.
- func vastbasePackageListQueries(schema string) []string {
- 	queries := make([]string, 0, 2)
--	for _, catalogs := range [][2]string{{"pg_catalog", "gs"}, {"sys_catalog", "sys"}} {
--		catalog, prefix := catalogs[0], catalogs[1]
-+	for _, catalogs := range [][3]string{
-+		{"pg_catalog.gs_package", "pg_catalog.pg_namespace", "pg_catalog.pg_description"},
-+		{"sys_catalog.sys_package", "sys_catalog.sys_namespace", "sys_catalog.sys_description"},
-+	} {
- 		queries = append(queries, fmt.Sprintf(
--			"SELECT p.pkgname, d.description, (COALESCE(p.pkgbodydeclsrc, '') <> '' OR COALESCE(p.pkgbodyinitsrc, '') <> '') FROM %s.%s_package p JOIN %s.%s_namespace n ON n.oid = p.pkgnamespace LEFT JOIN %s.%s_description d ON d.objoid = p.oid AND d.objsubid = 0 WHERE n.nspname = %s ORDER BY p.pkgname",
--			catalog, prefix, catalog, prefix, catalog, prefix, quoteLiteral(schema)))
-+			"SELECT p.pkgname, d.description, (COALESCE(length(p.pkgbodydeclsrc), 0) > 0 OR COALESCE(length(p.pkgbodyinitsrc), 0) > 0) FROM %s p JOIN %s n ON n.oid = p.pkgnamespace LEFT JOIN %s d ON d.objoid = p.oid AND d.objsubid = 0 WHERE n.nspname = %s ORDER BY p.pkgname",
-+			catalogs[0], catalogs[1], catalogs[2], quoteLiteral(schema)))
- 	}
- 	return queries
- }
-@@ -2518,13 +2526,19 @@ func (s *server) packageSource(schema, name, kind string) (string, error) {
- 	return "", firstErr
- }
- 
-+// vastbasePackageSourceQueries mirrors the catalog pairing of the list queries:
-+// pg_catalog.gs_package lives next to pg_namespace/pg_description (there is no
-+// gs_namespace on a real G100 kernel), while the sys_catalog mirror keeps the
-+// sys_* spellings for every table.
- func vastbasePackageSourceQueries(schema, name string) []string {
- 	queries := make([]string, 0, 2)
--	for _, catalogs := range [][2]string{{"pg_catalog", "gs"}, {"sys_catalog", "sys"}} {
--		catalog, prefix := catalogs[0], catalogs[1]
-+	for _, catalogs := range [][2]string{
-+		{"pg_catalog.gs_package", "pg_catalog.pg_namespace"},
-+		{"sys_catalog.sys_package", "sys_catalog.sys_namespace"},
-+	} {
- 		queries = append(queries, fmt.Sprintf(
--			"SELECT p.pkgspecsrc, p.pkgbodydeclsrc, p.pkgbodyinitsrc, p.pkgsecdef FROM %s.%s_package p JOIN %s.%s_namespace n ON n.oid = p.pkgnamespace WHERE n.nspname = %s AND p.pkgname = %s LIMIT 1",
--			catalog, prefix, catalog, prefix, quoteLiteral(schema), quoteLiteral(name)))
-+			"SELECT p.pkgspecsrc, p.pkgbodydeclsrc, p.pkgbodyinitsrc, p.pkgsecdef FROM %s p JOIN %s n ON n.oid = p.pkgnamespace WHERE n.nspname = %s AND p.pkgname = %s LIMIT 1",
-+			catalogs[0], catalogs[1], quoteLiteral(schema), quoteLiteral(name)))
- 	}
- 	return queries
- }
-@@ -2567,7 +2581,7 @@ func vastbasePackageSpecSource(schema, name, spec string, secdef bool) string {
- 		authid = " AUTHID DEFINER"
- 	}
- 	return fmt.Sprintf("CREATE OR REPLACE PACKAGE %s.%s%s AS\n%s\nEND %s;",
--		quoteIdentifier(schema), quoteIdentifier(name), authid, decl, quoteIdentifier(name))
-+		packageDDLIdentifier(schema), packageDDLIdentifier(name), authid, decl, packageDDLIdentifier(name))
- }
- 
- // vastbasePackageBodySource rebuilds a complete CREATE OR REPLACE PACKAGE BODY.
-@@ -2581,7 +2595,7 @@ func vastbasePackageBodySource(schema, name, declFragment, initFragment string)
- 		return strings.TrimSpace(strings.Join([]string{declFragment, initFragment}, "\n"))
- 	}
- 	var source strings.Builder
--	fmt.Fprintf(&source, "CREATE OR REPLACE PACKAGE BODY %s.%s AS\n", quoteIdentifier(schema), quoteIdentifier(name))
-+	fmt.Fprintf(&source, "CREATE OR REPLACE PACKAGE BODY %s.%s AS\n", packageDDLIdentifier(schema), packageDDLIdentifier(name))
- 	if decl != "" {
- 		source.WriteString(decl)
- 		source.WriteString("\n")
-@@ -2590,10 +2604,43 @@ func vastbasePackageBodySource(schema, name, declFragment, initFragment string)
- 		source.WriteString(init)
- 		source.WriteString("\n")
- 	}
--	fmt.Fprintf(&source, "END %s;", quoteIdentifier(name))
-+	fmt.Fprintf(&source, "END %s;", packageDDLIdentifier(name))
- 	return source.String()
- }
- 
-+// packageDDLIdentifier renders an identifier for a CREATE PACKAGE [BODY]
-+// header. A-compatibility kernels reject quoted package names — the parser
-+// reads the quoted token as the start of the member list and the statement
-+// fails with "p
-```
-
-**File**: `agents/drivers/vastbase-go/vastbase_metadata_test.go` (modified, +78/-4)
-```diff
-@@ -867,6 +867,13 @@ type vastbaseListObjectsState struct {
- 
- func (state *vastbaseListObjectsState) query(statement string) (driver.Rows, error) {
- 	state.queries = append(state.queries, statement)
-+	for _, missing := range []string{"gs_namespace", "gs_description"} {
-+		if strings.Contains(statement, missing) {
-+			// A real G100 kernel has no gs_namespace/gs_description next to
-+			// gs_package; joining them fails the whole package scan (#15359).
-+			return nil, fmt.Errorf("relation %q does not exist", missing)
-+		}
-+	}
- 	for _, marker := range state.markerOrder() {
- 		if strings.Contains(statement, marker) {
- 			return &valueRows{columns: state.columns[marker], rows: state.rows[marker]}, nil
-@@ -1048,18 +1055,18 @@ func TestVastbaseObjectSourceReturnsPackageText(t *testing.T) {
- 	server.db = openVastbaseListObjectsDB(t, state)
- 
- 	want := map[string]string{
--		"PACKAGE": `CREATE OR REPLACE PACKAGE "app"."pkg_order" AUTHID CURRENT_USER AS
-+		"PACKAGE": `CREATE OR REPLACE PACKAGE app.pkg_order AUTHID CURRENT_USER AS
-   PROCEDURE touch(order_id INTEGER);
--END "pkg_order";`,
-+END pkg_order;`,
- 		// The body keeps the member declarations and the initialization block.
--		"PACKAGE_BODY": `CREATE OR REPLACE PACKAGE BODY "app"."pkg_order" AS
-+		"PACKAGE_BODY": `CREATE OR REPLACE PACKAGE BODY app.pkg_order AS
-   PROCEDURE touch(order_id INTEGER) IS
-   BEGIN
-     NULL;
-   END;
- BEGIN
-   NULL;
--END "pkg_order";`,
-+END pkg_order;`,
- 	}
- 	for objectType, expected := range want {
- 		source, err := server.getObjectSource("app", "pkg_order", objectType)
-@@ -1155,3 +1162,70 @@ func TestVastbaseListDatabasesFallsBackWithoutCompatibilityColumn(t *testing.T)
- 		t.Fatalf("unexpected fallback databases: %#v", databases)
- 	}
- }
-+
-+// A-compatibility kernels evaluate '' as NULL (Oracle semantics), so any
-+// `COALESCE(col, '') <> ''` predicate is NULL for every row and the boolean
-+// scan into hasBody fails. The body probe must use the NULL-safe length()
-+// form, which reads correctly in every compatibility mode (verified on G100
-+// V3.0 Build 9, openGauss 6.0.0 lineage).
-+func TestVastbasePackageListQueryIsNullSafeInOracleMode(t *testing.T) {
-+	for _, query := range vastbasePackageListQueries("app") {
-+		if strings.Contains(query, "<> ''") {
-+			t.Fatalf("package list query compares with '' (NULL in A mode): %s", query)
-+		}
-+		if !strings.Contains(query, "COALESCE(length(p.pkgbodydeclsrc), 0)") ||
-+			!strings.Contains(query, "COALESCE(length(p.pkgbodyinitsrc), 0)") {
-+			t.Fatalf("package list query lost the length-based body probe: %s", query)
-+		}
-+	}
-+}
-+
-+// CREATE PACKAGE headers must keep plain identifiers unquoted: the kernel
-+// parser rejects a quoted package name, so the rebuilt DDL would not run.
-+// Identifiers that cannot be spelled unquoted (mixed case, embedded spaces,
-+// digits up front) keep the quoted form — there is no runnable alternative.
-+func TestVastbasePackageDDLIdentifierQuoting(t *testing.T) {
-+	plain := map[string]bool{"fdc": true, "pkg_tool": true, "dbx_go_pkg_9x1": true, "_private": true}
-+	for value := range plain {
-+		if got := packageDDLIdentifier(value); got != value {
-+			t.Fatalf("packageDDLIdentifier(%q) = %q, want the plain identifier", value, got)
-+		}
-+	}
-+	for _, value := range []string{"PkgTool", "pkg tool", "1pkg", ""} {
-+		if got := packageDDLIdentifier(value); got == value {
-+			t.Fatalf("packageDDLIdentifier(%q) stayed unquoted", value)
-+		}
-+	}
-+}
-+
-+// The pg_catalog package candidates must only join catalogs a real G100 kernel
-+// exposes: gs_package sits next to pg_namespace/pg_description and there is no
-+// gs_namespace/gs_description. Joining them made both candidates fail, which
-+// took the package group (and the whole A-mode object listing) down on real
-+// instances while the mock-based suite stayed green.
-+func TestVastbasePackageQueriesJoinExistingCatalogs(t *testing.T) {
-+	list := vastbasePackageListQueries("app")
-+	source := vastbasePackageSourceQueries("app", "pkg_order")
-+	if len(list) != 2 || len(source) != 2 {
-+		t.Fatalf("expected two candidates each, got list=%d source=%d", len(list), len(source))
-+	}
-+	pgList, sysList := list[0], list[1]
-+	for _, query := range []string{pgList, source[0]} {
-+		if !strings.Contains(query, "pg_catalog.gs_package") ||
-+			!strings.Contains(query, "pg_catalog.pg_namespace") {
-+			t.Fatalf("pg_catalog candidate must join gs_package with pg_namespace: %s", query)
-+		}
-+		if strings.Contains(query, "gs_namespace") || strings.Contains(query, "gs_description") {
-+			t.Fatalf("pg_catalog candidate joins a catalog that does not exist on G100: %s", query)
-+		}
-+	}
-+	if !strings.Contains(pgList, "pg_catalog.pg_description") {
-+		t.Fatalf("pg_catalog list query lost the description join: %s", pgList)
-+	}
-+	for _, query := range []string{sysList, source[1]} {
-+		if !strings.Contains(query, "sys_catalog.sys_package") ||
-+			!strings.Contains(query, "sys_catalog.sys_namespace") {
-+			t.Fatalf("sys_catalog candidate must keep the sys_* 
-```
-
----
-
-### Incident Patch 2: `9958bc00` (2026-12-04)
-**Commit Message**: fix(tabs): scroll overflowing pinned tabs with the mouse wheel (#16285)
-
-**File**: `apps/desktop/src/components/layout/EditorGroupTabBar.vue` (modified, +6/-2)
-```diff
-@@ -385,7 +385,11 @@ function hasHorizontalRowOverflow(): boolean {
-   return tabSectionHasOverflow("fixed") || tabSectionHasOverflow("regular");
- }
- 
--function onHorizontalTabWheel(event: WheelEvent) {
-+function onHorizontalTabWheel(event: WheelEvent, sectionKey: string, pinned: boolean) {
-+  if (pinned && tabSectionHasOverflow(sectionKey)) {
-+    fixedTabsScroll.onTabsWheel(event);
-+    return;
-+  }
-   // A trackpad can emit vertical and horizontal deltas together. Only let a
-   // clearly horizontal gesture reach the row's native horizontal scroller.
-   if (Math.abs(event.deltaX) < Math.abs(event.deltaY)) {
-@@ -2522,7 +2526,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
-                 class="tab-section"
-                 :class="isVerticalLayout ? 'tab-section--vertical' : ['tab-section--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : '']"
-                 @scroll="hasHorizontalFixedRows && tabSectionScroll(section.key).updateScrollButtons()"
--                @wheel="hasHorizontalFixedRows && onHorizontalTabWheel($event)"
-+                @wheel="hasHorizontalFixedRows && onHorizontalTabWheel($event, section.key, section.pinned)"
-               >
-                 <template v-for="entry in section.entries" :key="entry.key">
-                   <CustomContextMenu v-if="entry.kind === 'header'" :items="() => getTabGroupHeaderMenuItems(entry)" v-slot="{ onContextMenu }">
-```
-
-**File**: `apps/desktop/src/components/layout/__tests__/EditorGroupTabBar.behavior.spec.ts` (modified, +33/-0)
-```diff
-@@ -194,6 +194,39 @@ describe("EditorGroupTabBar behavior", () => {
-     setActivePinia(pinia);
-   });
- 
-+  it.each([{ deltaY: 80 }, { deltaY: 80, shiftKey: true }, { deltaX: 80 }])("scrolls only the overflowing fixed row with %o", async (wheel) => {
-+    const store = useQueryStore();
-+    useSettingsStore().editorSettings.tabGroupRows = "single";
-+    const pinned = store.createTab("pg-1", "app", "Pinned");
-+    const regular = store.createTab("pg-1", "app", "Regular");
-+    store.togglePinnedTab(pinned);
-+    const { app, host } = mountBar(store.groups[0].id, [pinned, regular], regular, pinia);
-+    try {
-+      await settle();
-+      const fixedRow = tabPill(host, pinned).closest<HTMLElement>(".tab-section--horizontal")!;
-+      const regularRow = tabPill(host, regular).closest<HTMLElement>(".tab-section--horizontal")!;
-+      expect(fixedRow).not.toBe(regularRow);
-+      for (const row of [fixedRow, regularRow]) {
-+        Object.defineProperties(row, { clientWidth: { value: 120 }, scrollWidth: { value: 360, configurable: true } });
-+        row.scrollLeft = 0;
-+      }
-+      const event = new WheelEvent("wheel", { ...wheel, bubbles: true, cancelable: true });
-+      tabPill(host, pinned).dispatchEvent(event);
-+      expect(fixedRow.scrollLeft).toBe(80);
-+      expect(regularRow.scrollLeft).toBe(0);
-+      expect(event.defaultPrevented).toBe(true);
-+      regularRow.dispatchEvent(new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
-+      expect(regularRow.scrollLeft).toBe(0);
-+      fixedRow.scrollLeft = 0;
-+      Object.defineProperty(fixedRow, "scrollWidth", { value: 120, configurable: true });
-+      fixedRow.dispatchEvent(new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
-+      expect(fixedRow.scrollLeft).toBe(0);
-+    } finally {
-+      app.unmount();
-+      host.remove();
-+    }
-+  });
-+
-   it.each(["pointerup", "pointercancel", "blur", "unmount"])("blocks content selection from pointerdown until %s", async (ending) => {
-     const store = useQueryStore();
-     useSettingsStore().editorSettings.tabSortMode = "manual";
-```
-
----
-
-### Incident Patch 3: `55dd6243` (2026-12-04)
-**Commit Message**: fix(postgres): skip ctid locator for non-heap access methods (#15883)
-
-* fix(postgres): skip ctid locator for non-heap access methods
-
-PolarDB CSI column-store tables (USING duckdb) reject the
-tableoid/ctid/xmin tuple locator DBX injects for keyless tables, and
-the version-string engine check cannot see them because PolarDB
-reports a plain PostgreSQL version. Probe the table access method
-(pg_class.relam -> pg_am.amname) during table metadata load and skip
-the locator when it is not heap.
-
-Also scope the locator-rejection memory to the failing table instead
-of the whole connection, so one column-store table no longer strips
-the locator from heap tables on the same instance, and give the
-large-value preview the same no-locator retry the grid load has.
-
-* fix(editor): narrow connection id for large-value preview
-
-* fix(postgres): preserve row locators for compatible custom access methods
-
----------
-
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +9/-6)
-```diff
-@@ -159,7 +159,7 @@ import {
-   showsKeylessEditWarning,
-   postgresTupleLocatorUnsupportedEngine,
- } from "@/lib/table/tableEditing";
--import { rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
-+import { rowIdLocatorTableKey, rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
- import { buildDataGridConditionalUpdateSql, buildDataGridContextFilterCondition, buildDataGridCountSql, buildHiveTablePropertiesSql, type DataGridContextFilterMode } from "@/lib/dataGrid/dataGridSql";
- import { sumGridCountValues } from "@/lib/dataGrid/dataGridCountValue";
- import {
-@@ -693,6 +693,7 @@ interface DataGridProps {
-     tableType?: string;
-     columns: ColumnInfo[];
-     primaryKeys: string[];
-+    accessMethod?: string;
-     virtualPrimaryKeys?: string[];
-   };
-   tableInfoTab?: TableInfoTab;
-@@ -5170,7 +5171,9 @@ async function refreshSavedRows(request: { dirtyRows: ReadonlyMap<number, Readon
-     whereInput: identityConditions.join(" OR "),
-     limit: planResult.plan.sourceIndexes.length + 1,
-     includeRowId:
--      shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) && !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) && !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
-+      shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
-+      !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
-+      !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
-   });
-   const refreshed = await executeDataGridSavedRowRefreshQuery(api, {
-     connectionId,
-@@ -8944,8 +8947,8 @@ async function applyOrderBySearch(_value?: string, structuredOrderByOverride?: s
-       limit: pageSize.value,
-       whereInput: currentWhereInput(),
-       includeRowId:
--        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
--        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) &&
-+        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
-+        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
-         !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
-     });
-     markConditionInputsApplied();
-@@ -9032,8 +9035,8 @@ async function applyWhereFilter() {
-       guardUnboundedScan: true,
-       whereInput,
-       includeRowId:
--        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
--        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) &&
-+        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
-+        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
-         !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
-     });
-     markConditionInputsApplied();
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useNavigationTargets.spec.ts` (modified, +4/-3)
-```diff
-@@ -356,7 +356,7 @@ describe("useNavigationTargets openTableTarget", () => {
-   });
- 
-   it("retries without the synthetic row-id locator when the engine rejects system columns (Hologres, #12647)", async () => {
--    const { resetRowIdLocatorStateForTests, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
-+    const { resetRowIdLocatorStateForTests, rowIdLocatorTableKey, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
-     resetRowIdLocatorStateForTests();
-     expect(rowIdLocatorUnsupported("connection-1")).toBe(false);
-     // Hologres-like: keyless PostgreSQL base table; the engine rejects every
-@@ -381,9 +381,10 @@ describe("useNavigationTargets openTableTarget", () => {
-     expect(executedSql.some((sql) => sql.includes("__DBX_ROWID"))).toBe(true);
-     // Same degradation contract as the sidebar open path: replay once without
-     // the locator so the table still opens (read-only), then remember the
--    // connection so later opens skip the locator up front.
-+    // table so later opens skip the locator up front (#15865: the memory is
-+    // per table, so heap tables on the same connection keep theirs).
-     expect(executedSql.some((sql) => !sql.includes("__DBX_ROWID") && sql.includes("FROM users"))).toBe(true);
--    expect(rowIdLocatorUnsupported("connection-1")).toBe(true);
-+    expect(rowIdLocatorUnsupported("connection-1", rowIdLocatorTableKey("connection-1", "app", undefined, undefined, "users"))).toBe(true);
-     resetRowIdLocatorStateForTests();
-   });
- });
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +5/-3)
-```diff
-@@ -9,7 +9,7 @@ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { tableDataLargeValuePreviewOptions, tableDataPreviewRowBudget } from "@/lib/dataGrid/dataGridLargeValues";
- import { elasticsearchCursorPageJumpRequestCount } from "@/lib/dataGrid/dataGridPagination";
- import { editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableMetaForDataTab } from "@/lib/table/tableDataTabMeta";
- import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
- import * as api from "@/lib/backend/api";
-@@ -124,7 +124,8 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-     const primaryKeys = tab.tableMeta ? tab.tableMeta.primaryKeys : (tableMeta?.primaryKeys ?? []);
-     // 已确认该连接拒绝合成行定位器（如 Hologres 拒绝 tableoid，#12647）时不再注入，
-     // 避免无主键表每次打开都报错。
--    const useRowId = includeRowId ?? (shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableMeta?.tableType) && !rowIdLocatorUnsupported(tab.connectionId) && !postgresTupleLocatorUnsupportedEngine(config));
-+    const locatorTableKey = tableMeta ? rowIdLocatorTableKey(tab.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName) : undefined;
-+    const useRowId = includeRowId ?? (shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableMeta?.tableType, tableMeta?.accessMethod) && !rowIdLocatorUnsupported(tab.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(config));
-     // 列投影只信任真实元数据列：tableMetaForDataTab 的 fallback 列来自查询
-     // 结果（可能是失败结果的 ["Error"]），进入 SQL 会生成非法投影；
-     // 真实列缺失时省略 columns 让 builder 生成 SELECT *
-@@ -163,7 +164,8 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       const fallbackSql = await rebuildSql();
-       queryStore.updateSql(tab.id, fallbackSql);
-       await queryStore.executeTabSql(tab.id, fallbackSql, executeOptions);
--      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId);
-+      const fallbackMeta = tableMetaForDataTab(tab);
-+      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined);
-     } catch {
-       // Keep the fallback/build error visible without changing shared capability memory.
+@@ -2885,12 +2885,12 @@ describe("RedisKeyBrowser connection default key scope", () => {
+     expect(mocks.redisScanValues).not.toHaveBeenCalled();
+     expect(groupRowOrUndefined("order")).toBeDefined();
+     await submitKeySearch("value-needle");
+-    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all");
++    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1+ keys");
+     clickButtonWithText("redis.fetchAllKeys");
+     await settle();
+     await vi.waitFor(() => expect(document.body.textContent).not.toContain("redis.stopFetchAll"));
+-    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all");
++    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("2 keys");
+     expect(groupRowOrUndefined("session")).toBeUndefined();
+     await submitKeySearch("");
+@@ -3011,7 +3011,7 @@ describe("RedisKeyBrowser connection default key scope", () => {
      }
+     const query = valueSearch ? "value-needle" : first.key_display;
+     await submitKeySearch(query);
+-    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
++    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
+     const scanCalls = valueSearch ? mocks.redisScanValues.mock.calls.length : mocks.redisScanKeysBatch.mock.calls.length;
+     mocks.redisGetValue.mockResolvedValue({ ...redisValue(created.key_raw), key_display: created.key_display });
+     await openCreateDialog();
+@@ -3020,11 +3020,11 @@ describe("RedisKeyBrowser connection default key scope", () => {
+     await submitCreate();
+     expect(mocks.redisSetString).toHaveBeenCalledWith("connection", 0, created.key_raw, "value");
+     expect(requiredElement<HTMLInputElement>("[data-redis-search-input]").value).toBe(query);
+-    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
++    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
+     expect(document.querySelector(`[data-redis-leaf="${created.key_raw}"]`)).toBeNull();
+     if (valueSearch) {
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(scanCalls + 1);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all");
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     } else {
+       expect(mocks.redisScanKeysBatch).toHaveBeenCalledTimes(scanCalls + 1);
+       expect(mocks.redisScanKeysBatch.mock.calls[mocks.redisScanKeysBatch.mock.calls.length - 1]?.[3]).toBe(query);
 ```
 
-**File**: `apps/desktop/src/composables/useDataGridLargeValues.ts` (modified, +53/-30)
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.infiniteScroll.spec.ts` (modified, +74/-14)
 ```diff
-@@ -5,7 +5,7 @@ import { chunkLegacyLargeValueRequests, fetchLegacyLargeValueRequestChunk, legac
- import { useConnectionStore } from "@/stores/connectionStore";
- import { buildTableSelectSql } from "@/lib/table/tableSelectSql";
- import { postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { queryTimeoutSecsForConnection } from "@/lib/sql/queryTimeout";
- import { SnapshotCompletionError } from "@/lib/export/snapshotCompletion";
- import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
-@@ -47,6 +47,7 @@ interface LargeValueTableMeta {
-   tableType?: string;
-   columns: ColumnInfo[];
-   primaryKeys: string[];
-+  accessMethod?: string;
+@@ -691,6 +691,59 @@ function clickFetchAll(host: HTMLElement) {
+   button!.click();
  }
  
- export interface UseDataGridLargeValuesOptions {
-@@ -357,40 +358,58 @@ export function useDataGridLargeValues(options: UseDataGridLargeValuesOptions) {
-     const sourceLocator = createResultKeyLocator(sourceResult, primaryKeyIndexes, originalKeys, options.translate("grid.largeValueOriginalKeyUnavailable"));
-     const predicates = await Promise.all([...requests.values()].map((request) => largeValueRowPredicate(request.sourceIndex, primaryKeyIndexes)));
-     if (!visibleLargeValuePreviewActive || generation !== visibleLargeValuePreviewRequestedGeneration || options.result.value !== sourceResult) return;
--    const sql = await buildTableSelectSql({
--      databaseType: options.databaseType.value,
--      serverVersion: options.getConnectionConfig(options.connectionId.value!)?.database_info?.productVersion,
--      identifierQuote: options.connectionIdentifierQuote(options.connectionId.value),
--      database: tableMeta.database,
--      schema: tableMeta.schema,
--      tableName: tableMeta.tableName,
--      tableType: tableMeta.tableType,
--      catalog: tableMeta.catalog,
--      columns: selectedColumns,
--      columnTypes: selectedColumnTypes,
--      largeValuePreviewSize: TABLE_DATA_VISIBLE_PREVIEW_SIZE,
--      primaryKeys: tableMeta.primaryKeys,
--      whereInput: predicates.map((predicate) => `(${predicate})`).join(" OR "),
--      limit: requests.size,
--      offset: 0,
--      includeRowId:
--        shouldIncludeSyntheticRowId(options.databaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
--        !(options.connectionId.value ? rowIdLocatorUnsupported(options.connectionId.value) : false) &&
-+    const locatorTableKey = options.connectionId.value ? rowIdLocatorTableKey(options.connectionId.value, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName) : undefined;
-+    const buildPreviewSql = (includeRowId: boolean) =>
-+      buildTableSelectSql({
-+        databaseType: options.databaseType.value,
-+        serverVersion: options.getConnectionConfig(options.connectionId.value!)?.database_info?.productVersion,
-+        identifierQuote: options.connectionIdentifierQuote(options.connectionId.value),
-+        database: tableMeta.database,
-+        schema: tableMeta.schema,
-+        tableName: tableMeta.tableName,
-+        tableType: tableMeta.tableType,
-+        catalog: tableMeta.catalog,
-+        columns: selectedColumns,
-+        columnTypes: selectedColumnTypes,
-+        largeValuePreviewSize: TABLE_DATA_VISIBLE_PREVIEW_SIZE,
-+        primaryKeys: tableMeta.primaryKeys,
-+        whereInput: predicates.map((predicate) => `(${predicate})`).join(" OR "),
-+        limit: requests.size,
-+        offset: 0,
-+        includeRowId,
-+      });
-+    const sql = await buildPreviewSql(
-+      shouldIncludeSyntheticRowId(options.databaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
-+        !(options.connectionId.value ? rowIdLocatorUnsupported(options.connectionId.value, locatorTableKey) : false) &&
-         !postgresTupleLocatorUnsupportedEngine(useConnectionStore().getConfig(options.connectionId.value)),
--    });
-+    );
-     if (!visibleLargeValuePreviewActive || generation !== visibleLargeValuePreviewRequestedGeneration || options.result.value !== sourceResult) return;
--    const connection = options.getConnectionConfig(options.connectionId.value!);
-+    const connectionId = options.connectionId.value;
-+    if (!connectionId) return;
-+    const connection = options.getConnectionConfig(connectionId);
-     const executionId = options.uuid();
-     visibleLargeValuePreviewExecutionIds.set(generation, executionId);
-     let results: QueryResult[];
-     try {
--      results = await api.executeMulti(options.connectionId.value, options.executionDatabase.value, sql, undefined, executionId, {
--        maxRows: requests.size,
--        fetchSize: requests.size,
--        resultKeyColumns: tableMeta.primaryKeys,
--        tableDataPreview: true,
--        timeoutSecs: queryTimeoutSecs
-```
-
-**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +6/-4)
-```diff
-@@ -8,7 +8,7 @@ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWi
- import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
- import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
- import { editableRowIdentifierColumns, isViewTableType, physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { uuid } from "@/lib/common/utils";
- import { beginDataTabNavigation, endDataTabNavigation, isCurrentDataTabNavigation } from "@/lib/tabs/dataTabNavigationGeneration";
-@@ -254,7 +254,8 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-     }
-     const eagerColumns = eagerMetadata?.metadata.columns ?? [];
-     const eagerPrimaryKeys = eagerMetadata?.metadata.primaryKeys ?? [];
--    const eagerIncludeRowId = Boolean(eagerMetadata) && shouldIncludeSyntheticRowId(effectiveDbType, eagerPrimaryKeys, targetTableType) && !rowIdLocatorUnsupported(target.connectionId) && !postgresTupleLocatorUnsupportedEngine(config);
-+    const locatorTableKey = rowIdLocatorTableKey(target.connectionId, target.database, tableSchema, target.catalog, target.tableName);
-+    const eagerIncludeRowId = Boolean(eagerMetadata) && shouldIncludeSyntheticRowId(effectiveDbType, eagerPrimaryKeys, targetTableType, eagerMetadata?.metadata.accessMethod) && !rowIdLocatorUnsupported(target.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(config);
-     const defaultSort = resolveTableDefaultSort(settingsStore.editorSettings, effectiveDbType, physicalTablePrimaryKeys(eagerColumns, eagerMetadata?.metadata.indexes, effectiveDbType), identifierQuote);
-     const tableSelectSqlOptions = {
-       databaseType: effectiveDbType,
-@@ -316,7 +317,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-       await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
-       if (!isCurrentTarget()) return;
-       const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
--      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId);
-+      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId, locatorTableKey);
-     }
-     // 保存的默认筛选/排序随首查执行失败（列被删/改名，schema 漂移）：镜像
-     // #12647 的降级契约——清掉过期默认值并不带它们重试一次，表仍能打开；
-@@ -377,7 +378,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-       // 异步窗口内 tab 可能已被复用为其他目标：旧请求的元数据不得落地、
-       // 不得解除新目标的 pending
-       if (!isCurrentTarget() || !isCurrentGeneration()) return;
--      const useRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, targetTableType) && !rowIdLocatorUnsupported(target.connectionId) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(target.connectionId));
-+      const useRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, targetTableType, metadata.accessMethod) && !rowIdLocatorUnsupported(target.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(target.connectionId));
-       queryStore.setTableMeta(tabId, {
-         schema: tableSchema,
-         catalog: target.catalog,
-@@ -386,6 +387,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-         tableType: targetTableType,
-         columns,
-         primaryKeys,
-+        ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
-       });
-       if (!fellBackToLimitZero && !firstQueryFailed && ((useRowId && !eagerIncludeRowId) || config.db_type === "tdengine")) {
-         const newSql = await buildTableSelectSql({
-```
-
-**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +4/-3)
-```diff
-@@ -16,7 +16,7 @@ import { buildTableSelectSql, requiresEagerTableMetadataForDataOpen } from "@/li
- import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWithoutTableDataQueryDefaults } from "@/lib/table/tableDataQueryDefaults";
- import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
- import { physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
- import { canActivateExistingDataTableTab } from "@/lib/tabs/dataTabActivation";
-@@ -431,7 +431,8 @@ export function useSidebarDataOpenRuntime() {
-       const initialOrderBy = savedOrderBy ?? defaultSort.orderBy;
-       // #12647：首开路径同样尊重"该连接的行定位器已被引擎拒绝"的记忆，否则
-       // 被降级过的连接每次重新单击表都会再发一次注定失败的定位器查询。
--      const includeRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableType) && !rowIdLocatorUnsupported(node.connectionId) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(node.connectionId));
-+      const locatorTableKey = rowIdLocatorTableKey(node.connectionId, node.database, tableSchema, node.catalog, node.label);
-+      const includeRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableType, loadedTableMeta?.accessMethod) && !rowIdLocatorUnsupported(node.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(node.connectionId));
-       const buildOpenSql = (withRowId: boolean, withSavedDefaults = true) =>
-         buildTableSelectSql({
-           databaseType: effectiveDbType,
-@@ -520,7 +521,7 @@ export function useSidebarDataOpenRuntime() {
-             return;
-           }
-           finalExecutedSql = fallbackSql;
--          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId);
-+          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId, locatorTableKey);
-         } catch {
-           // Fallback execution keeps its own error result visible and must not
-           // change the connection capability memory.
-```
-
-**File**: `apps/desktop/src/lib/metadata/__tests__/tableMetadataCache.accessMethod.spec.ts` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+import { beforeEach, describe, expect, it, vi } from "vitest";
-+import type { ColumnInfo } from "@/types/database";
++describe("RedisKeyBrowser value search cancellation (issue #16301)", () => {
++  it.each(["value", "all"] as const)("stops a pending %s page, retains its partial hits, and can resume from zero", async (mode) => {
++    const aborted = vi.fn();
++    mocks.redisScanValues
++      .mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
++        return new Promise((resolve) => {
++          controls?.onProgress({ checked: 32, matched: 1 });
++          controls?.signal.addEventListener("abort", () => {
++            aborted();
++            resolve({ cursor: 0, keys: [keyInfo("partial-match")], total_keys: 1000, cancelled: true });
++          });
++        });
++      })
++      .mockResolvedValueOnce({ cursor: 0, keys: [keyInfo("partial-match"), keyInfo("next-match")], total_keys: 1000 });
 +
-+/**
-+ * PostgreSQL access-method probe (#15865): keyless base tables carry their
-+ * `pg_am.amname` in table metadata so the grid can skip the ctid tuple
-+ * locator on column-store storage (PolarDB CSI `polar_duckdb`). Keyed
-+ * tables never receive the locator, so they must not pay the probe.
-+ */
++    const host = mountBrowser();
++    await settleThoroughly();
++    await searchByValue(host, mode);
++    expect(host.textContent).toContain("redis.valueSearchProgress");
++    const stop = Array.from(host.querySelectorAll("button")).find((button) => button.textContent?.trim() === "redis.collectionSearchStop");
++    expect(stop).toBeDefined();
++    stop!.click();
++    await vi.waitFor(() => expect(host.textContent).toContain("partial-match"));
 +
-+const mocks = vi.hoisted(() => ({
-+  getColumns: vi.fn(),
-+  listIndexes: vi.fn(),
-+  executeQuery: vi.fn(),
-+}));
-+
-+vi.mock("@/lib/backend/api", () => ({
-+  getColumns: mocks.getColumns,
-+  listIndexes: mocks.listIndexes,
-+  executeQuery: mocks.executeQuery,
-+}));
-+
-+import { clearTableMetadataCache, loadTableMetadata, postgresAccessMethodFromResult, postgresAccessMethodProbeSql } from "@/lib/metadata/tableMetadataCache";
-+
-+function column(name: string, primaryKey = false): ColumnInfo {
-+  return { name, data_type: "text", is_nullable: true, is_primary_key: primaryKey } as ColumnInfo;
-+}
-+
-+const keylessRequest = { connectionId: "pg-1", database: "app", schema: "chat", tableName: "room_messages", tableType: "BASE TABLE", databaseType: "postgres" };
-+
-+describe("postgres access-method probe", () => {
-+  beforeEach(() => {
-+    clearTableMetadataCache();
-+    mocks.getColumns.mockReset();
-+    mocks.listIndexes.mockReset();
-+    mocks.executeQuery.mockReset();
-+    mocks.listIndexes.mockResolvedValue([]);
++    expect(aborted).toHaveBeenCalledOnce();
++    expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
++    clickLoadMore(host);
++    await vi.waitFor(() => expect(host.textContent).toContain("next-match"));
++    expect(mocks.redisScanValues.mock.calls[1]?.[2]).toBe(0);
++    expect(host.textContent?.match(/partial-match/g)).toHaveLength(1);
 +  });
 +
-+  it("attaches the probed access method for keyless postgres tables", async () => {
-+    mocks.getColumns.mockResolvedValue([column("payload")]);
-+    mocks.executeQuery.mockResolvedValue({ columns: ["amname"], rows: [["polar_duckdb"]], execution_error: false });
++  it("cancels the old page when switching back to keys and ignores its late hits", async () => {
++    const partialPage = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number; cancelled: boolean }>();
++    const aborted = vi.fn();
++    mocks.redisScanValues.mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
++      controls?.signal.addEventListener("abort", aborted);
++      return partialPage.promise;
++    });
++    const host = mountBrowser();
++    await settleThoroughly();
++    await searchByValue(host, "all");
 +
-+    const { metadata } = await loadTableMetadata(keylessRequest);
-+
-+    expect(metadata.accessMethod).toBe("polar_duckdb");
-+    expect(mocks.executeQuery).toHaveBeenCalledTimes(1);
-+    expect(String(mocks.executeQuery.mock.calls[0]?.[2])).toContain("pg_am");
-+  });
-+
-+  it("does not probe keyed tables", async () => {
-+    mocks.getColumns.mockResolvedValue([column("id", true)]);
-+
-+    const { metadata } = await loadTableMetadata(keylessRequest);
-+
-+    expect(metadata.accessMethod).toBeUndefined();
-+    expect(mocks.executeQuery).not.toHaveBeenCalled();
-+  });
-+
-+  it("keeps metadata usable when the probe fails", async () => {
-+    mocks.getColumns.mockResolvedValue([column("payload")]);
-+    mocks.executeQuery.mockRejectedValue(new Error("permission denied"));
-+
-+    const { metadata } = await loadTableMetadata(keylessRequest);
-+
-+    expect(metadata.columns).toHaveLength(1);
-+    expect(metadata.accessMethod).toBeUndefined();
-+  });
-+
-+  it("builds a schema-scoped probe and escapes literals", () => {
-+    expect(postgresAccessMethodProbeSql("chat", "room_messages")).toContain("n.nspname = 'chat'");
-+    expect(postgresAccessMethodProbeSql(undefined, "o'brien")).toContain("current_schema()");
-+    expect(postgresAccessMethodProbeSql(undefined, "o'brien")).toContain("'o''brien'");
-+  });
-+
-+  it("parses only successful non-empty probe results", () => {
-+    expect(postgresAccessMethodFromResult({ rows: [["heap"]] })).toBe("heap");
-+    expect(postgresAccessMethodFromResult({ rows: [[""]] })).toBeUndefined();
-+    expect(postgresAccessMethodFromResult({ rows: [["heap"]], execution_error: true })).toBeUndefined();
-+    expect(postgresAccessMethodFromResult(undefined)).toBeUndefined();
++    mocks.redisScanKeysBatch.mockResolvedValue({ cursor: 0, keys: [keyInfo("needle-key")], total_keys: 1 });
++    host.querySelectorAll<HTMLButtonElement>(".redis-search-mode-button")[0]!.click();
++    await vi.waitFor(() => expect(host.textContent).toContain("needle-key"));
++    expect(aborted).toHaveBeenCalledOnce();
++    partialPage.resolve({ cursor: 0, keys: [keyInfo("stale-match")], total_keys: 1000, cancelled: true });
++    await settleThoroughly();
++    expect(host.textContent).not.toContain("stale-match");
 +  });
 +});
++
+ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+   describe.each([
+     ["value", false],
+@@ -710,14 +763,14 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+       await settleThoroughly(10);
+ 
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth);
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+       expect(host.textContent).toContain("redis.fetchMoreKeys");
+ 
+       clickLoadMore(host);
+       await settleThoroughly(10);
+ 
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(2);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth);
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+       expect(host.textContent).toContain("redis.fetchMoreKeys");
+     });
+ 
+@@ -736,16 +789,23 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+       clickFetchAll(host);
+       await settleThoroughly();
+ 
+-      expect(mocks.redisScanValues.mock.calls).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
++      expect(mocks.redisScanValues.mock.calls.map((args) => args.slice(0, 7))).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
+       expect(host.textContent).toContain("last");
+     });
+ 
+-    it("stops Fetch all after the in-flight configured page and retains its prior cursor", async () => {
++    it("stops Fetch all during a page, publishes partial hits, and resumes at that page", async () => {
+       mocks.redisScanPageSize = 5000;
+-      const pending = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number }>();
++      const aborted = vi.fn();
+       mocks.redisScanValues
+         .mockResolvedVal
 ```
 
-**File**: `apps/desktop/src/lib/metadata/tableMetadataCache.ts` (modified, +44/-2)
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.vue` (modified, +69/-22)
 ```diff
-@@ -19,6 +19,8 @@ export interface TableMetadata {
-   columns: ColumnInfo[];
-   indexes: IndexInfo[];
-   primaryKeys: string[];
-+  /** PostgreSQL table access method (`pg_am.amname`), probed for keyless base tables. */
-+  accessMethod?: string;
-   virtualPrimaryKeys?: string[];
-   rowIdentityResolved?: boolean;
-   cachedAt: number;
-@@ -294,6 +296,7 @@ export function tableMetadataToDataTabMeta(metadata: TableMetadata, overrides?:
-     database: metadata.database,
-     columns: metadata.columns,
-     primaryKeys: metadata.primaryKeys,
-+    ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
-     ...(metadata.virtualPrimaryKeys?.length ? { virtualPrimaryKeys: metadata.virtualPrimaryKeys } : {}),
-     physicalPrimaryKeys: physicalTablePrimaryKeys(metadata.columns, metadata.indexes, metadata.databaseType),
-   };
-@@ -348,12 +351,51 @@ function tableMetadataFromFacets(request: TableMetadataRequest, columnsResult: T
-   };
+@@ -69,6 +69,7 @@ import { redisFuzzySearchScanBudget, createRedisKeyPatternMatcher, redisKeySearc
+ import { filterRedisKeyTemplates, resolveRedisKeyTemplates } from "@/lib/redis/redisKeyTemplates";
+ import { forgetRedisKeySearchHistory, loadRedisKeySearchHistory, rememberRedisKeySearchHistory, type RedisKeySearchHistoryScope } from "@/lib/redis/redisKeySearchHistory";
+ import { REDIS_SCAN_PAGE_SIZE_DEFAULT } from "@/lib/redis/redisKeyPattern";
++import type { RedisValueScanProgress } from "@/lib/backend/redisValueScan";
+ import { REDIS_FETCH_ALL_SCAN_COUNT, redisFetchAllShouldInlineMetadata, trimRedisMetadataBackfillQueue } from "@/lib/redis/redisKeyMetadata";
+ import { chunkRedisKeyRaws, collectUniqueRedisKeys } from "@/lib/redis/redisKeyBatch";
+ import { getRedisCreateKeyTypeHelp, redisCreateKeyTypeHelpOptionOnOpen, shouldActivateRedisCreateKeyTypeHelpOnFocus } from "@/lib/redis/redisCreateKeyTypeHelp";
+@@ -155,6 +156,8 @@ let flatKeyByRaw = new Map<string, RedisKeyInfo>();
+ const loading = ref(false);
+ const loadingMore = ref(false);
+ const searchPending = ref(false);
++const activeValueScan = shallowRef<{ controller: AbortController; progress: RedisValueScanProgress; stopping: boolean } | null>(null);
++const valueSearchPaused = shallowRef(false);
+ const isFetchingAll = ref(false);
+ const fetchAllSnapshotComplete = ref(false);
+ const fetchAllStopRequested = ref(false);
+@@ -1366,6 +1369,9 @@ function mergeTree(newKeys: RedisKeyInfo[]) {
  }
  
-+function quoteMetadataSqlLiteral(value: string): string {
-+  return `'${value.replace(/'/g, "''")}'`;
-+}
-+
-+/**
-+ * Access-method probe for keyless PostgreSQL base tables. The tuple locator
-+ * decision needs `pg_class.relam -> pg_am.amname`: system columns exist in
-+ * `pg_attribute` even on column-store tables that reject them at execution
-+ * (PolarDB CSI `polar_duckdb`, #15865), so only the access method tells.
-+ */
-+export function postgresAccessMethodProbeSql(schema: string | undefined, tableName: string): string {
-+  const schemaPredicate = schema ? `n.nspname = ${quoteMetadataSqlLiteral(schema)}` : "n.nspname = current_schema()";
-+  return `SELECT COALESCE(am.amname, '') FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace LEFT JOIN pg_catalog.pg_am am ON am.oid = c.relam WHERE ${schemaPredicate} AND c.relname = ${quoteMetadataSqlLiteral(tableName)} AND c.relkind IN ('r', 'p', 'f')`;
-+}
-+
-+export function postgresAccessMethodFromResult(result: { rows: readonly (readonly unknown[])[]; execution_error?: boolean } | undefined | null): string | undefined {
-+  if (!result || result.execution_error) return undefined;
-+  const value = result.rows[0]?.[0];
-+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
-+}
-+
-+async function withPostgresAccessMethod(request: TableMetadataRequest, metadata: TableMetadata, read?: <T>(request: () => Promise<T>) => Promise<T>): Promise<TableMetadata> {
-+  // Only keyless base tables ever receive the locator, so keyed tables and
-+  // other engines skip the probe round trip entirely.
-+  if (request.databaseType !== "postgres" || metadata.primaryKeys.length > 0 || metadata.columns.length === 0) return metadata;
-+  const tableType = metadata.tableType?.trim().toUpperCase();
-+  if (tableType !== "TABLE" && tableType !== "BASE TABLE") return metadata;
+ function invalidateScanRequests(resetAutoLoadBudget = true): number {
++  const oldValueScan = activeValueScan.value;
++  activeValueScan.value = null;
++  oldValueScan?.controller.abort();
+   rollbackFetchAllPublication();
+   deactivateFetchAllVisibleRows();
+   // Keep invalidation authoritative even when the old Fetch All continuation
+@@ -1392,10 +1398,35 @@ function isCurrentScanOperation(requestId: number, operationId?: number): boolea
+   return requestId === searchRequestId && (operationId === undefined || operationId === loadMoreOperationId);
+ }
+ 
++async function fetchValueScanPage(cursor: number, pattern: string): Promise<RedisScanResult> {
++  const controller = new AbortController();
++  activeValueScan.value = { controller, progress: { checked: 0, matched: 0 }, stopping: false };
 +  try {
-+    const sql = postgresAccessMethodProbeSql(metadata.schema || request.schema || request.currentSchema, metadata.tableName);
-+    const run = () => api.executeQuery(request.connectionId, request.database, sql, metadata.schema || request.schema, undefined, { maxRows: 1, pageSize: 1 });
-+    const accessMethod = postgresAccessMethodFromResult(read ? await read(run) : await run());
-+    return accessMethod ? { ...metadata, accessMethod } : metadata;
-+  } catch {
-+    // A failed probe keeps the previous behavior: inject the locator and let
-+    // the retry fallback handle engines that reject it.
-+    return metadata;
++    return await api.redisScanValues(props.connectionId, props.db, cursor, pattern, valueQuery.value, redisScanPageSize.value, searchMode.value === "all", {
++      signal: controller.signal,
++      onProgress(progress) {
++        const scan = activeValueScan.value;
++        if (scan?.controller === controller) activeValueScan.value = { ...scan, progress };
++      },
++    });
++  } finally {
++    if (activeValueScan.value?.controller === controller) activeValueScan.value = null;
 +  }
 +}
 +
- export async function loadTableMetadataForExport(request: TableMetadataRequest, read: <T>(request: () => Promise<T>) => Promise<T>, capturedVirtualPrimaryKeys: readonly string[] = []): Promise<TableMetadata> {
-   const columnsResult = await read(() => loadTableColumns({ ...request, force: true }));
-   const resolvedTarget = columnsResult.columns.find((column) => column.resolved_table);
-   const indexRequest = { ...request, force: true, schema: resolvedTarget?.resolved_schema ?? (columnsResult.schema || request.schema || request.currentSchema), tableName: resolvedTarget?.resolved_table ?? request.tableName };
-   const indexes = columnsResult.columns.length ? await read(() => loadTableIndexes(indexRequest)) : [];
--  const metadata = tableMetadataFromFacets(request, columnsResult, indexes, true);
-+  const metadata = await withPostgresAccessMethod(request, tableMetadataFromFacets(request, columnsResult, indexes, true), read);
-   const virtualPrimaryKeys = metadata.primaryKeys.length ? [] : (resolveRowIdentifierColumns(capturedVirtualPrimaryKeys, metadata.columns) ?? []);
-   return virtualPrimaryKeys.length ? { ...metadata, primaryKeys: virtualPrimaryKeys, virtualPrimaryKeys } : metadata;
- }
-@@ -405,7 +447,7 @@ export async function loadTableMetadata(request: TableMetadataRequest): Promise<
-         const indexRequest = { ...request, schema: resolvedTarget?.resolved_schema ?? (resolvedSchema || request.currentSchema), tableName: resolvedTarget?.resolved_table ?? request.tableName };
-         const loadedInde
++function stopValueSearch() {
++  const scan = activeValueScan.value;
++  if (!scan || scan.stopping) return;
++  valueSearchPaused.value = true;
++  if (isFetchingAll.value) fetchAllStopRequested.value = true;
++  activeValueScan.value = { ...scan, stopping: true };
++  scan.controller.abort();
++}
++
+ async function fetchScanPage(requestId = searchRequestId, operationId?: number, iterationBudget?: ScanIterationBudget): Promise<RedisScanResult> {
+   const pageSize = redisScanPageSize.value;
+   if (isValueSearchMode.value && valueQuery.value) {
+-    return filterScanResultToScope(await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, pageSize, searchMode.value === "all"));
++    return filterScanResultToScope(await fetchValueScanPage(scanCursor.value, defaultScopePattern.value));
+   }
+ 
+   // Keep each backend call small so a changed search can cancel between calls.
+@@ -1479,10 +1510,8 @@ interface ScanBatchPage {
+ /// Batch-scan variant that performs multiple SCAN iterations server-side.
+ /// Dramatically reduces frontend↔backend roundtrips for bulk loading.
+ async function fetchScanBatchPage(maxIterations: number, options: { count?: number; includeTypes?: boolean } = {}): Promise<ScanBatchPage> {
+-  // Value search cannot be batched because each key requires a GET.
+-  // Keep its configured COUNT independent of the key-only bulk override.
+   if (isValueSearchMode.value && valueQuery.value) {
+-    const scanned = await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, redisScanPageSize.value, searchMode.value === "all");
++    const scanned = await fetchValueScanPage(scanCursor.value, defaultScopePattern.value);
+     // The value scan never asks for inline metadata.
+     return { result: filterScanResultToScope(scanned), metadataKeyCount: 0 };
+   }
+@@ -1502,12 +1531,12 @@ function appendScanResult(result: RedisScanResult, options: { updateTree?: boole
+   }
+   const loadedCount = flatKeys.value.length + (options.buffer?.length ?? 0);
+   scanCursor.value = result.cursor;
+-  hasMore.value = result.cursor !== 0;
++  hasMore.value = result.cursor !== 0 || result.cancelled === true;
+   
+```
+
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
+```diff
+@@ -5931,6 +5931,7 @@ export default withEnglishFallback({
+     keys: "{count} açar",
+     loadedKeys: "{loaded} / {total} açar yüklənib",
+     loadingKeys: "Açarlar yüklənir...",
++    valueSearchProgress: "{checked} açar yoxlanıldı · {matched} uyğunluq",
+     searchingValues: "Dəyərlər axtarılır...",
+     searchingAll: "Açarlar və dəyərlər axtarılır...",
+     fetchMoreKeys: "Daha çox açar götür",
+```
+
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
+```diff
+@@ -8530,6 +8530,7 @@ export default {
+     keys: "{count} keys",
+     loadedKeys: "{loaded} / {total} keys loaded",
+     loadingKeys: "Loading keys...",
++    valueSearchProgress: "Checked {checked} keys · matched {matched}",
+     searchingValues: "Searching values...",
+     searchingAll: "Searching keys and values...",
+     fetchMoreKeys: "Fetch more keys",
+```
+
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
+```diff
+@@ -7578,6 +7578,7 @@ export default withEnglishFallback({
+     keys: "{count} claves",
+     loadedKeys: "{loaded} / {total} claves cargadas",
+     loadingKeys: "Cargando claves...",
++    valueSearchProgress: "{checked} claves examinadas · {matched} coincidencias",
+     searchingValues: "Buscando por valor...",
+     searchingAll: "Buscando claves y valores...",
+     fetchMoreKeys: "Obtener más claves",
+```
+
+---
+
+### Incident Patch 2: `4cea758e` (2026-12-06)
+**Commit Message**: fix(ci): gate stale docs export manifests on frontend changes
+
+**File**: `.github/workflows/ci.yml` (modified, +11/-0)
+```diff
+@@ -53,6 +53,17 @@ jobs:
+       - name: Rebuild the docs export bundle
+         run: pnpm build:docs-export
+ 
++      # The manifest records only source hashes and dependency versions, so it is
++      # byte-identical on every platform. Its sources all live under apps/desktop,
++      # which the Rust-gated `docs_export_bundle_is_current` test never sees on a
++      # frontend-only PR; gate here so such a PR cannot leave main stale.
++      - name: Check the docs export manifest is current
++        run: |
++          if ! git diff --exit-code -- crates/dbx-core/assets/docs-export.manifest.json; then
++            echo "::error file=crates/dbx-core/assets/docs-export.manifest.json::The docs export bundle is stale. Run 'pnpm build:docs-export' and commit crates/dbx-core/assets/."
++            exit 1
++          fi
++
+       # continue-on-error for one cycle: every reproducibility observation
+       # so far was same-platform, and this job is ubuntu-24.04 x86_64 like
+       # every contributor's toolchain is lockfile-pinned to expect. If a
+```
+
+---
+
+### Incident Patch 3: `24371c1c` (2026-12-06)
+**Commit Message**: fix(document): let the grid cancel follow-up document loads
+
+**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +4/-0)
+```diff
+@@ -3175,6 +3175,9 @@ defineExpose({ focusSearch });
+       :editable="documentStoreEditable"
+       :custom-save-handler="customSaveHandler"
+       :loading="loading"
++      show-cancel
++      :cancelling="documentLoadCancelling"
++      :cancel-disabled="!documentLoadExecutionId || documentLoadCancelling"
+       :sql="documentStoreLabels.queryPreview"
+       :page-offset="page * pageSize"
+       :page-limit="pageSize"
+@@ -3186,6 +3189,7 @@ defineExpose({ focusSearch });
+       :count-total-rows="countExactDocumentTotal"
+       :full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? exportAllDocumentStoreDocuments : undefined"
+       :capture-full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? captureDocumentStoreExport : undefined"
++      @cancel="cancelDocumentLoad"
+       @sort="onSort"
+       @reload="refreshDocuments"
+       @paginate="(offset: number, limit: number) => paginate(offset, limit)"
+```
+
+**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (modified, +30/-1)
+```diff
+@@ -19,6 +19,9 @@ const backend = vi.hoisted(() => ({
+ const dataGrid = vi.hoisted(() => ({
+   rows: [] as unknown[],
+   columns: [] as string[],
++  showCancel: undefined as boolean | undefined,
++  cancelDisabled: undefined as boolean | undefined,
++  cancel: undefined as (() => void) | undefined,
+ }));
+ 
+ const settings = vi.hoisted(() => ({
+@@ -78,8 +81,12 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
+       pageOffset: { type: Number, required: false },
+       pageLimit: { type: Number, required: false },
+       pageSizePreference: { type: String, required: false },
++      showCancel: { type: Boolean, required: false },
++      cancelDisabled: { type: Boolean, required: false },
+     },
+-    setup(props, { expose }) {
++    emits: ["cancel"],
++    setup(props, { expose, emit }) {
++      dataGrid.cancel = () => emit("cancel");
+       expose({
+         visibleColumnCount: 2,
+         displayableColumnCount: 2,
+@@ -104,6 +111,8 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
+         const result = props.result as { rows: unknown[]; columns?: string[] };
+         dataGrid.rows = result.rows;
+         dataGrid.columns = result.columns ?? [];
++        dataGrid.showCancel = props.showCancel;
++        dataGrid.cancelDisabled = props.cancelDisabled;
+         return h("div", { "data-testid": "data-grid" });
+       };
+     },
+@@ -241,6 +250,26 @@ describe("DocumentBrowser MongoDB page fetch (issue #16206)", () => {
+     expect(dataGrid.columns).toContain("name");
+   });
+ 
++  it("lets the grid stop the rest of a page once its first chunk is shown", async () => {
++    backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
++      if (skip === 0) return Promise.resolve(documentResult(0, limit));
++      return new Promise(() => undefined);
++    });
++    backend.cancelQuery.mockResolvedValue(undefined);
++
++    await mountBrowser();
++    await vi.waitFor(() => expect(dataGrid.rows).toHaveLength(200));
++    expect(dataGrid.showCancel).toBe(true);
++    expect(dataGrid.cancelDisabled).toBe(false);
++
++    const inFlightChunkId = backend.documentFindDocuments.mock.calls[1][9];
++    dataGrid.cancel?.();
++    await vi.waitFor(() => expect(backend.cancelQuery).toHaveBeenCalledWith(inFlightChunkId));
++    await flushUi();
++    expect(dataGrid.rows).toHaveLength(200);
++    expect(dataGrid.cancelDisabled).toBe(true);
++  });
++
+   it("keeps loaded rows and shows the failure in the table view when a later chunk fails", async () => {
+     backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
+       if (skip === 0) return Promise.resolve(documentResult(0, limit));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16314** (2026-12-04): feat(objects): preview table structure without opening the editor (@ThugKd)
-- **PR #16313** (2026-12-04): fix(grid): export the transposed result layout from the context menu (@ThugKd)
-- **PR #16312** (2026-12-04): fix(grid): scroll horizontally on small Shift wheel deltas (@ThugKd)
-- **PR #16310** (2026-12-04): feat(editor): locate SQL tables in the sidebar from the editor (@ThugKd)
-- **PR #16309** (2026-12-04): Add MongoDB collection filter history (@ThugKd)
-- **PR #16308** (2026-12-04): Allow adjusting SQL editor line height (@ThugKd)
+- **PR #16356** (2026-12-05): perf: page and virtualize huge database lists (ProxySQL with 50k databases) (@rilcydev)
+- **PR #16352** (2026-12-05): fix(redis): cancel value searches without blocking the connection (@lcq928)
+- **PR #16351** (2026-12-06): fix(docs): rebuild the export bundle for updated font tokens (@ThugKd)
+- **PR #16332** (2026-12-05): feat(objects): export selected tables as Excel files (@ThugKd)
+- **PR #16329** (2026-12-06): Use the existing alias in single-table column completions (@ThugKd)
+- **PR #16328** (closed): Stabilize the tab strip near the overflow boundary (@ThugKd)
 
 ---
 
@@ -3069,48 +2496,21 @@ Co-authored-by: zipg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vastbase): make the A-mode package scan work on real G100 kernels
+## X. redis): cancel value searches without blocking the connection
 
 **RULE**:
-When implementing operations in `agents/drivers/vastbase-go/integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92ec30ec`: vastbase): make the A-mode package scan work on real G100 kernels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bc6bb7c`: redis): cancel value searches without blocking the connection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/vastbase-go/integration_test.go`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// TestVastbasePackageIntegration covers the #15359 flow end to end against a
-// real kernel: the package scan itself, the A-mode object tree request, the
-// rebuilt DDL (which has to stay runnable), and the routine list excluding
-// package members. Only Oracle-compatible databases run it; other modes skip
-// because gs_package objects cannot exist there.
-func TestVastbasePackageIntegration(t *testing.T) {
-	host := os.Getenv("VASTBASE_TEST_HOST")
-	portText := os.Getenv("VASTBASE_TEST_PORT")
-	username := os.Getenv("VASTBASE_TEST_USERNAME")
-	password := os.Getenv("VASTBASE_TEST_PASSWORD")
-	if host == "" || portText == "" || username == "" || password == "" {
-		t.Skip("Vastbase integration environment is not configured")
-	}
-	port, err := strconv.Atoi(portText)
-	if err != nil {
-		t.Fatal(err)
-	}
-	database := os.Getenv("VASTBASE_TEST_DATABASE")
-	if database == "" {
-		database = "postgres"
-	}
-	suffix := strconv.FormatInt(time.Now().UnixNano(), 36)
-	pkg := "dbx_go_pkg_" + suffix
-
-	server := newServer()
-	cp := connectParams{
-		Host: host, Port: port, Database: database, Username: username, Password: password,
-		ConnectionString: fmt.Sprintf("jdbc:vastbase://%s:%d/%s", host, port, database
+ "tokio-util",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3120,7 +2520,7 @@ func TestVastbasePackageIntegration(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92ec30ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bc6bb7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

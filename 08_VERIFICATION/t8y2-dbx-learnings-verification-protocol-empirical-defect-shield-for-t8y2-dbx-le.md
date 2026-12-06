@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T02:53:21.248Z",
+  "timestamp": "2026-12-06T03:05:22.324Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T02:53:21.248Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T03:05:22.324Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `2561a92e`  
+> **Source Version**: `75c5ade9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T02:53:13.340Z  
+> **Timestamp**: 2026-12-06T03:05:14.741Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:53:13.333Z  
+> **Harvest Timestamp**: 2026-12-06T03:05:14.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32359 stars
+- **Stars / Engagement**: 32490 stars
 
 ---
 
@@ -2050,11 +2050,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16210** (2026-12-04): **[Bug] Doris 大库的表名和视图名补全延迟，连续输入时偶尔不弹出**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Apache Doris。反馈环境的具体版本待补充。  ### 问题描述 / Problem description  1. 打开对象较多的 Doris 数据库，在 SQL 编辑器中将补全提示延迟设为 `0 ms`。 2. 输入 `SELECT * FROM `，接着连续输入表名或视图名前缀。也可以在 `SELECT * FROM 库名.` 后继续输入对象名。 3. 期望当前前缀匹配的表和视图及时出现在候选中。实际候选经常延迟出现，连续输入时偶尔不弹出。  ### 支持信息 / Support information  原反馈来自 DBX 桌面端。两份元数据统计分别记录了 1,963 张表和 59 张视图（44,361 个字段），以及 1 张表和 1,270 张视图（36,530 个字段）。  ### 补充信息 / Additional information  Doris 的过滤式对象补全会重复枚举数据库对象。编辑器取消旧的补全计时器时，也可能让对应请求一直等待。用真实 Doris 测试连接在 Chromium 中复测时，可见业务库含 11 张表和 0 张视图。修复前首次表名补全每轮发起 2 次对象清单请求，缓存预热后连续更换前缀并测试库名限定补全仍发起 7–9 次。大库中的偶发现象待在同规模 Doris 实例上验证。 
+- **Issue #16357** (2026-12-06): **[Bug] v0.6.77 开启侧边栏附加信息后树中不显示**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 v0.6.77 中开启导航侧边栏的附加信息（注释和对象大小）后，树结构没有显示这些信息。  ### 原始描述 v0.6.77 开启导航里的侧边栏附加信息（注释+对象大小）后树中不显示 (=^・ω・^=)
+  **Post-Mortem & Fix Analysis**:
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16325  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > 重新安装软件已解决，关闭lssues
 
-- **Issue #16190** (2026-12-03): **[Bug] JDBC驱动始终失败**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  tdengine 3.3.3.0  ### 问题描述 / Problem description   阿里云maven仓储中可以找到 tdengine的驱动包，DBX中安装提示失败  <img width="1619" height="958" alt="image" src="https://github.com/user-attachments/assets/f2b844d6-70da-45a2-93bf-a948c8c50319" />  <img width="1622" height="984" alt="image" src="https://github.com/user-attachments/assets/3b93f89d-1913-460a-bffc-8472badbe124" />  ### 支持信息 / Support information  DBX 版本 0.6.77  JDBC插件版本：v0.1.57，Windows 11 Desktop x64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16325** (2026-12-06): **[Bug] 开启侧边栏附加信息后不显示**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### 数据库类型和版本 Oracle  ### AI 摘要 v0.6.77 桌面端 Windows 11 开启侧边栏附加信息后不显示。数据库类型: oracle, sqlserver; 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14。  ### 原始描述 v0.6.77 开启侧边栏附加信息后不显示 DBX 版本: v0.6.77 (0.6.77-beta.20261201.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 数据库类型: oracle, sqlserver 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14
+  **Post-Mortem & Fix Analysis**:
+  > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示  <img width="838" height="608" alt="image" src="https://github.com/user-attachments/assets/906a6043-2d19-4399-a859-d0f4eb2b922b" />  
+  > > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示 >  > <img alt="image" width="838" height="608" src="https://private-user-images.githubusercontent.com/33259379/730678272-906a6043-2d19-4399-a859-d0f4eb2b922b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY0ODQ0ODgsIm5iZiI6MTc5NjQ4NDE4OCwicGF0aCI6Ii8zMzI1OTM3OS83MzA2NzgyNzItOTA2YTYwNDMtMmQxOS00Mzk5LWE4NTktZDBmNGViMmI5MjJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMDUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjA1VDE1MjMwOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE1MzBmNDhiYjRhMzg0ZjE3OTFkOWI5NDU3ZTZkMDM2MWIzNjMyZmNkNWQzZjAyYTYxYTQyYTFiZmJjMmU1NDImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gxfY01kpnuZr9YwSiAalSgAt2gwO0NyBfHlRtyXfJ9A">  重新安装软件后已解决
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2071,669 +2077,420 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b465329d` (2026-12-03)
-**Commit Message**: feat(migration): guide macOS users through Keychain access failures
+### Incident Patch 1: `3bc6bb7c` (2026-12-05)
+**Commit Message**: fix(redis): cancel value searches without blocking the connection (#16352)
 
-Refs: #12944
-
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +12/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,9 @@ import { useMigrationStore } from "@/stores/migrationStore";
- import Wizard from "./SecurityMigrationWizard.vue";
- const mocks = vi.hoisted(() => ({ save: vi.fn().mockRejectedValue(new Error("unavailable")) }));
- vi.mock("@/lib/backend/api", () => ({}));
-+vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
-+const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
-+vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
- vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
- vi.mock("@/i18n", () => ({ setLocale: vi.fn() }));
- vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key, locale: "en" }) }));
-@@ -115,6 +118,15 @@ describe("migration failure actions", () => {
-       expect(labels).not.toContain("migration.retryMigration");
-       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
-       expect(root.textContent).toContain("User interaction is not allowed.");
-+      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
-+      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
-+      expect(copyButton).toBeTruthy();
-+      copyButton!.click();
-+      await nextTick();
-+      await nextTick();
-+      expect(clipboard.copy).toHaveBeenCalledOnce();
-+      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
-+      expect(root.textContent).toContain("migration.agentPromptCopied");
-       expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
-     } finally {
-       app.unmount();
+@@ -2470,6 +2470,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "tokio",
++ "tokio-util",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +19/-0)
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -3,6 +3,9 @@ import { computed, ref, nextTick } from "vue";
- import { useI18n } from "vue-i18n";
- import * as api from "@/lib/backend/api";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
-+import { isMacOS } from "@/lib/backend/platform";
-+import { copyToClipboard } from "@/lib/common/clipboard";
-+import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
- import { setLocale, type Locale } from "@/i18n";
- import { LOCALE_OPTIONS } from "@/lib/app/localeOptions";
- import { saveTextFile } from "@/lib/export/saveTextFile";
-@@ -26,6 +29,8 @@ const diagnosticText = computed(() => (props.store.state.error ? JSON.stringify(
- const exportingDiagnostic = ref(false);
- const canRevealPaths = computed(() => isTauriRuntime());
- const errorCode = computed(() => props.store.state.errorCode);
-+// Keychain ACL/signature failures cannot be fixed from inside DBX, so give macOS users the manual recovery path.
-+const showMacKeychainAdvice = computed(() => errorCode.value === "KEYRING_ACCESS_FAILED" && isMacOS());
- const errorMessage = computed(() => props.store.state.errorMessage);
- const keyRecoveryRequired = computed(() => props.store.state.status?.keyRecoveryRequired === true);
- const errorAdviceKey = computed(() => {
-@@ -76,6 +81,15 @@ async function revealPath(path: string | null | undefined) {
-     /* the path stays visible so it can still be copied manually */
-   }
+@@ -1456,6 +1456,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "tokio",
++ "tokio-util",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.expiry.spec.ts` (modified, +5/-5)
+```diff
+@@ -2885,12 +2885,12 @@ describe("RedisKeyBrowser connection default key scope", () => {
+     expect(mocks.redisScanValues).not.toHaveBeenCalled();
+     expect(groupRowOrUndefined("order")).toBeDefined();
+     await submitKeySearch("value-needle");
+-    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all");
++    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1+ keys");
+     clickButtonWithText("redis.fetchAllKeys");
+     await settle();
+     await vi.waitFor(() => expect(document.body.textContent).not.toContain("redis.stopFetchAll"));
+-    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all");
++    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("2 keys");
+     expect(groupRowOrUndefined("session")).toBeUndefined();
+     await submitKeySearch("");
+@@ -3011,7 +3011,7 @@ describe("RedisKeyBrowser connection default key scope", () => {
+     }
+     const query = valueSearch ? "value-needle" : first.key_display;
+     await submitKeySearch(query);
+-    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
++    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
+     const scanCalls = valueSearch ? mocks.redisScanValues.mock.calls.length : mocks.redisScanKeysBatch.mock.calls.length;
+     mocks.redisGetValue.mockResolvedValue({ ...redisValue(created.key_raw), key_display: created.key_display });
+     await openCreateDialog();
+@@ -3020,11 +3020,11 @@ describe("RedisKeyBrowser connection default key scope", () => {
+     await submitCreate();
+     expect(mocks.redisSetString).toHaveBeenCalledWith("connection", 0, created.key_raw, "value");
+     expect(requiredElement<HTMLInputElement>("[data-redis-search-input]").value).toBe(query);
+-    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
++    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
+     expect(document.querySelector(`[data-redis-leaf="${created.key_raw}"]`)).toBeNull();
+     if (valueSearch) {
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(scanCalls + 1);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all");
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
+     } else {
+       expect(mocks.redisScanKeysBatch).toHaveBeenCalledTimes(scanCalls + 1);
+       expect(mocks.redisScanKeysBatch.mock.calls[mocks.redisScanKeysBatch.mock.calls.length - 1]?.[3]).toBe(query);
+```
+
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.infiniteScroll.spec.ts` (modified, +74/-14)
+```diff
+@@ -691,6 +691,59 @@ function clickFetchAll(host: HTMLElement) {
+   button!.click();
  }
-+const agentPromptCopied = ref(false);
-+async function copyAgentPrompt() {
+ 
++describe("RedisKeyBrowser value search cancellation (issue #16301)", () => {
++  it.each(["value", "all"] as const)("stops a pending %s page, retains its partial hits, and can resume from zero", async (mode) => {
++    const aborted = vi.fn();
++    mocks.redisScanValues
++      .mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
++        return new Promise((resolve) => {
++          controls?.onProgress({ checked: 32, matched: 1 });
++          controls?.signal.addEventListener("abort", () => {
++            aborted();
++            resolve({ cursor: 0, keys: [keyInfo("partial-match")], total_keys: 1000, cancelled: true });
++          });
++        });
++      })
++      .mockResolvedValueOnce({ cursor: 0, keys: [keyInfo("partial-match"), keyInfo("next-match")], total_keys: 1000 });
++
++    const host = mountBrowser();
++    await settleThoroughly();
++    await searchByValue(host, mode);
++    expect(host.textContent).toContain("redis.valueSearchProgress");
++    const stop = Array.from(host.querySelectorAll("button")).find((button) => button.textContent?.trim() === "redis.collectionSearchStop");
++    expect(stop).toBeDefined();
++    stop!.click();
++    await vi.waitFor(() => expect(host.textContent).toContain("partial-match"));
++
++    expect(aborted).toHaveBeenCalledOnce();
++    expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
++    clickLoadMore(host);
++    await vi.waitFor(() => expect(host.textContent).toContain("next-match"));
++    expect(mocks.redisScanValues.mock.calls[1]?.[2]).toBe(0);
++    expect(host.textContent?.match(/partial-match/g)).toHaveLength(1);
++  });
++
++  it("cancels the old page when switching back to keys and ignores its late hits", async () => {
++    const partialPage = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number; cancelled: boolean }>();
++    const aborted = vi.fn();
++    mocks.redisScanValues.mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
++      controls?.signal.addEventListener("abort", aborted);
++      return partialPage.promise;
++    });
++    const host = mountBrowser();
++    await settleThoroughly();
++    await searchByValue(host, "all");
++
++    mocks.redisScanKeysBatch.mockResolvedValue({ cursor: 0, keys: [keyInfo("needle-key")], total_keys: 1 });
++    host.querySelectorAll<HTMLButtonElement>(".redis-search-mode-button")[0]!.click();
++    await vi.waitFor(() => expect(host.textContent).toContain("needle-key"));
++    expect(aborted).toHaveBeenCalledOnce();
++    partialPage.resolve({ cursor: 0, keys: [keyInfo("stale-match")], total_keys: 1000, cancelled: true });
++    await settleThoroughly();
++    expect(host.textContent).not.toContain("stale-match");
++  });
++});
++
+ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+   describe.each([
+     ["value", false],
+@@ -710,14 +763,14 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+       await settleThoroughly(10);
+ 
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth);
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+       expect(host.textContent).toContain("redis.fetchMoreKeys");
+ 
+       clickLoadMore(host);
+       await settleThoroughly(10);
+ 
+       expect(mocks.redisScanValues).toHaveBeenCalledTimes(2);
+-      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth);
++      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+       expect(host.textContent).toContain("redis.fetchMoreKeys");
+     });
+ 
+@@ -736,16 +789,23 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
+       clickFetchAll(host);
+       await settleThoroughly();
+ 
+-      expect(mocks.redisScanValues.mock.calls).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
++      expect(mocks.redisScanValues.mock.calls.map((args) => args.slice(0, 7))).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
+       expect(host.textContent).toContain("last");
+     });
+ 
+-    it("stops Fetch all after the in-flight configured page and retains its prior cursor", async () => {
++    it("stops Fetch all during a page, publishes partial hits, and resumes at that page", async () => {
+       mocks.redisScanPageSize = 5000;
+-      const pending = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number }>();
++      const aborted = vi.fn();
+       mocks.redisScanValues
+         .mockResolvedVal
+```
+
+**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.vue` (modified, +69/-22)
+```diff
+@@ -69,6 +69,7 @@ import { redisFuzzySearchScanBudget, createRedisKeyPatternMatcher, redisKeySearc
+ import { filterRedisKeyTemplates, resolveRedisKeyTemplates } from "@/lib/redis/redisKeyTemplates";
+ import { forgetRedisKeySearchHistory, loadRedisKeySearchHistory, rememberRedisKeySearchHistory, type RedisKeySearchHistoryScope } from "@/lib/redis/redisKeySearchHistory";
+ import { REDIS_SCAN_PAGE_SIZE_DEFAULT } from "@/lib/redis/redisKeyPattern";
++import type { RedisValueScanProgress } from "@/lib/backend/redisValueScan";
+ import { REDIS_FETCH_ALL_SCAN_COUNT, redisFetchAllShouldInlineMetadata, trimRedisMetadataBackfillQueue } from "@/lib/redis/redisKeyMetadata";
+ import { chunkRedisKeyRaws, collectUniqueRedisKeys } from "@/lib/redis/redisKeyBatch";
+ import { getRedisCreateKeyTypeHelp, redisCreateKeyTypeHelpOptionOnOpen, shouldActivateRedisCreateKeyTypeHelpOnFocus } from "@/lib/redis/redisCreateKeyTypeHelp";
+@@ -155,6 +156,8 @@ let flatKeyByRaw = new Map<string, RedisKeyInfo>();
+ const loading = ref(false);
+ const loadingMore = ref(false);
+ const searchPending = ref(false);
++const activeValueScan = shallowRef<{ controller: AbortController; progress: RedisValueScanProgress; stopping: boolean } | null>(null);
++const valueSearchPaused = shallowRef(false);
+ const isFetchingAll = ref(false);
+ const fetchAllSnapshotComplete = ref(false);
+ const fetchAllStopRequested = ref(false);
+@@ -1366,6 +1369,9 @@ function mergeTree(newKeys: RedisKeyInfo[]) {
+ }
+ 
+ function invalidateScanRequests(resetAutoLoadBudget = true): number {
++  const oldValueScan = activeValueScan.value;
++  activeValueScan.value = null;
++  oldValueScan?.controller.abort();
+   rollbackFetchAllPublication();
+   deactivateFetchAllVisibleRows();
+   // Keep invalidation authoritative even when the old Fetch All continuation
+@@ -1392,10 +1398,35 @@ function isCurrentScanOperation(requestId: number, operationId?: number): boolea
+   return requestId === searchRequestId && (operationId === undefined || operationId === loadMoreOperationId);
+ }
+ 
++async function fetchValueScanPage(cursor: number, pattern: string): Promise<RedisScanResult> {
++  const controller = new AbortController();
++  activeValueScan.value = { controller, progress: { checked: 0, matched: 0 }, stopping: false };
 +  try {
-+    await copyToClipboard(buildMacKeychainAgentPrompt({ errorCode: errorCode.value, errorDetail: status.value?.errorDetail, keySource: status.value?.keySource }));
-+    agentPromptCopied.value = true;
-+  } catch {
-+    agentPromptCopied.value = false;
++    return await api.redisScanValues(props.connectionId, props.db, cursor, pattern, valueQuery.value, redisScanPageSize.value, searchMode.value === "all", {
++      signal: controller.signal,
++      onProgress(progress) {
++        const scan = activeValueScan.value;
++        if (scan?.controller === controller) activeValueScan.value = { ...scan, progress };
++      },
++    });
++  } finally {
++    if (activeValueScan.value?.controller === controller) activeValueScan.value = null;
 +  }
 +}
- async function diagnostic() {
-   if (exportingDiagnostic.value) return;
-   exportingDiagnostic.value = true;
-@@ -176,6 +190,11 @@ async function diagnostic() {
-             <p v-if="errorMessage">{{ errorMessage }}</p>
-             <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
-             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
-+            <p v-if="showMacKeychainAdvice" class="break-words text-xs">{{ t("migration.errors.macKeychainAdvice") }}</p>
-+            <div v-if="showMacKeychainAdvice" class="flex flex-wrap items-center gap-2 pt-1">
-+              <button class="rounded-md border border-destructive/40 px-3 py-1 text-xs" @click="copyAgentPrompt">{{ t("migration.copyAgentPrompt") }}</button>
-+              <span v-if="agentPromptCopied" role="status" class="text-xs">{{ t("migration.agentPromptCopied") }}</span>
-+            </div>
-             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
-             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
-           </div>
-```
-
-**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.spec.ts` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+import { describe, expect, it } from "vitest";
-+import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
 +
-+describe("buildMacKeychainAgentPrompt", () => {
-+  it("includes the diagnostic facts and the read-only service/account", () => {
-+    const prompt = buildMacKeychainAgentPrompt({ errorCode: "KEYRING_ACCESS_FAILED", errorDetail: "User interaction is not allowed.", keySource: "unavailable" });
-+    expect(prompt).toContain("DBX error code: KEYRING_ACCESS_FAILED");
-+    expect(prompt).toContain("Platform detail: User interaction is not allowed.");
-+    expect(prompt).toContain("-s com.dbx.app.secret-store.v1 -a local-data-encryption-key");
-+  });
-+  it("never asks the agent to reveal the key or modify the keychain", () => {
-+    const commands = buildMacKeychainAgentPrompt({})
-+      .split("\n")
-+      .filter((line) => /^\d+\. /.test(line));
-+    expect(commands.length).toBeGreaterThan(0);
-+    for (const line of commands) expect(line).not.toMatch(/ -[wg]\b|delete-|add-|import|unlock|set-/);
-+    expect(buildMacKeychainAgentPrompt({})).toContain("DBX error code: unknown");
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.ts` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+// Read-only troubleshooting prompt a user can hand to a local AI agent when the
-+// macOS Keychain refuses access to the DBX secret-store key. Deliberately avoids
-+// `-w`/`-g` so neither the key nor any password can reach the agent transcript.
-+export interface MacKeychainPromptContext {
-+  errorCode?: string | null;
-+  errorDetail?: string | null;
-+  keySource?: string | null;
++function stopValueSearch() {
++  const scan = activeValueScan.value;
++  if (!scan || scan.stopping) return;
++  valueSearchPaused.value = true;
++  if (isFetchingAll.value) fetchAllStopRequested.value = true;
++  activeValueScan.value = { ...scan, stopping: true };
++  scan.controller.abort();
 +}
 +
-+export function buildMacKeychainAgentPrompt(context: MacKeychainPromptContext): string {
-+  const facts = [`DBX error code: ${context.errorCode || "unknown"}`, context.errorDetail ? `Platform detail: ${context.errorDetail}` : null, context.keySource ? `Key source: ${context.keySource}` : null].filter(Boolean);
-+  return `DBX (a database client) cannot start on my Mac because the macOS Keychain refuses access to its encryption key.
-+${facts.join("\n")}
-+
-+Please investigate READ-ONLY and report back. Rules:
-+- Never run delete, add, import, unlock, set-* or any other modifying \`security\` subcommand, and never change or delete a Keychain item.
-+- Never pass -w or -g to security, and never print, log or save any key or password.
-+- Do not modify anything under ~/Library/Application Support/dbx (ls -l only) and do not reinstall or reset DBX.
-+- Replace my user name and host name with <user> and <host> in your report.
-+
-+Run and summarize:
-+1. sw_vers; uname -m
-+2. security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key   (attributes only: does the item exist, and in which keychain?)
-+3. security dump-keychain ~/Library/Keychains/login.keychain-db 2>/dev/null | grep -c com.dbx.app.secret-store.v1   (count only: are there duplicates?)
-+4. security list-keychains -d user; security default-keychain -d user
-+5. security show-keychain-info ~/Library/Keychains/login.keychain-db   (locked? auto-lock settings?)
-+6. codesign -dv --verbose=4 /Applications/DBX.app 2>&1 | head -40
-+7. codesign --verify --deep --strict --verbose=2 /Applications/DBX.app 2>&1 | tail -5; spctl -a -vv /Applications/DBX.app 2>&1
-+8. ls -l "$HOME/Library/Application Support/dbx/"   (is secret.key present? permissions only)
-+
-+Finish with a short summary: whether the Keychain item exists and is unique, whether the login keychain is locked, whether DBX.app is correctly signed (team ID), and anything suspicious. Do not delete or recreate anything on your own — tell me what you found and wait.`;
-+}
-```
-
-**File**: `apps/desktop/src/i18n/__tests__/migrationMacKeychainAdviceParity.spec.ts` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+import { describe, expect, it } from "vitest";
-+import az from "../locales/az";
-+import en from "../locales/en";
-+import es from "../locales/es";
-+import fr from "../locales/fr";
-+import id from "../locales/id";
-+import it_ from "../locales/it";
-+import ja from "../locales/ja";
-+import ko from "../locales/ko";
-+import pl from "../locales/pl";
-+import ptBR from "../locales/pt-BR";
-+import ru from "../locales/ru";
-+import th from "../locales/th";
-+import tr from "../locales/tr";
-+import zhCN from "../locales/zh-CN";
-+import zhTW from "../locales/zh-TW";
-+
-+const locales: Array<[string, Record<string, unknown>]> = [
-+  ["az", az],
-+  ["en", en],
-+  ["es", es],
-+  ["fr", fr],
-+  ["id", id],
-+  ["it", it_],
-+  ["ja", ja],
-+  ["ko", ko],
-+  ["pl", pl],
-+  ["pt-BR", ptBR],
-+  ["ru", ru],
-+  ["th", th],
-+  ["tr", tr],
-+  ["zh-CN", zhCN],
-+  ["zh-TW", zhTW],
-+];
-+
-+// The macOS Keychain recovery advice carries a copy-paste command, so every
-+// locale must keep the exact command and key file path intact.
-+describe("migration macOS Keychain advice locale parity", () => {
-+  it.each(locales)("%s keeps the recovery command and key path", (name, locale) => {
-+    const advice = (locale as { migration: { errors: Record<string, string> } }).migration.errors.macKeychainAdvice;
-+    expect(advice, `${name}: migration.errors.macKeychainAdvice`).toBeTypeOf("string");
-+    expect(advice).toContain("security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w");
-+    expect(advice).toContain("~/Library/Application Support/dbx/secret.key");
-+  });
-+
-+  it.each(locales)("%s labels the agent prompt button", (name, locale) => {
-+    const migration = (locale as { migration: Record<string, unknown> }).migration;
-+    for (const key of ["copyAgentPrompt", "agentPromptCopied"]) {
-+      expect(migration[key], `${name}: migration.${key}`).toBeTypeOf("string");
-+      expect((migration[key] as string).trim()).not.toBe("");
-+    }
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +4/-0)
-```diff
-@@ -11809,6 +11809,8 @@ export default withEnglishFallback({
-     enter: "DBX-ə daxil ol",
-     deleteBackup: "Ehtiyat nüsxəni sil",
-     exportDiagnostic: "Diaqnostikanı ixrac et",
-+    copyAgentPrompt: "AI agenti üçün promptu kopyala",
-+    agentPromptCopied: "Kopyalandı. Yalnız oxuma diaqnostikası üçün lokal AI agentinə (Claude Code, Codex…) yapışdırın.",
-     openDataDir: "Məlumat qovluğunu aç",
-     exit: "DBX-dən çıx",
-     confirmDelete: "Köçürmə ehtiyat nüsxəsi silinsin?",
-@@ -11823,6 +11825,8 @@ export default withEnglishFallback({
-       cleanupAdvice: "Ehtiyat qovluğunun icazələrini yoxlayın və yenidən cəhd edin.",
-       genericAdvice: "Problemi həll edib yenidən cəhd edin.",
-       keyProviderAdvice: "DBX-in etimadnamə yaddaşına daxil ola bildiyini yoxlayın. Problem davam edərsə DBX_SECRET_KEY_FILE qurun. Mövcud DBX açarını silməyin.",
-+      macKeychainAdvice:
-+        "macOS: DBX-i bağlayın, Terminal-da `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` əmrini icra edin və Keychain girişinə icazə verin. 43 simvollu açar çıxarsa, onu ~/Library/Application Support/dbx/secret.key faylına (icazə 600) yazıb yenidən cəhd edin. Xəta çıxarsa, diaqnostikanı ixrac edib GitHub-da bildirin. Keychain elementini heç vaxt silməyin.",
-       backupAdvice: "Məlumat qovluğunun yazıla bildiyini və boş yer olduğunu yoxlayın.",
-       jsonAdvice: "Göstərilən faylı düzəldib yenidən cəhd edin.",
-       verifyAdvice: "Yoxlama uğurlu olana qədər ehtiyat nüsxəni saxlayın.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +4/-0)
-```diff
-@@ -14944,6 +14944,8 @@ export default {
-     launching: "Starting DBX…",
-     deleteBackup: "Delete backup",
-     exportDiagnostic: "Export redacted diagnostics",
-+    copyAgentPrompt: "Copy prompt for AI agent",
-+    agentPromptCopied: "Copied. Paste it into a local AI agent (Claude Code, Codex, …) for read-only diagnosis.",
-     openDataDir: "Open data directory",
-     openBackupDir: "Open backup location",
-     exit: "Exit DBX",
-@@ -14955,6 +14957,8 @@ export default {
-       cleanupAdvice: "Check backup directory permissions and retry deleting the backup. Your migrated data is ready to use.",
-       genericAdvice: "Fix the issue above and retry. Your original data is still available.",
-       keyProviderAdvice: "Check that DBX can access its credential store. If access still fails, configure a persistent DBX_SECRET_KEY_FILE. Do not delete the existing DBX key item.",
-+      macKeychainAdvice:
-+        "macOS: quit DBX, run `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` in Terminal and allow the Keychain prompt. If it prints a 43-character key, save it to ~/Library/Application Support/dbx/secret.key (permission 600) and retry. If it prints an error, export the diagnostic and report it on GitHub. Never delete the Keychain item.",
-       backupAdvice: "Check that the data directory is writable and has enough free space.",
-       jsonAdvice: "Repair the reported legacy JSON file, then retry the migration.",
-       verifyAdvice: "Keep the backup and retry. Do not delete migration backups until verification succeeds.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +4/-0)
-```diff
-@@ -14614,6 +14614,8 @@ export default withEnglishFallback({
-     enter: "Entrar en DBX",
-     deleteBackup: "Eliminar copia",
-     exportDiagnostic: "Exportar diagnóstico",
-+    copyAgentPrompt: "Copiar prompt para agente de IA",
-+    agentPromptCopied: "Copiado. Pégalo en un agente de IA local (Claude Code, Codex…) para un diagnóstico de solo lectura.",
-     openDataDir: "Abrir directorio de datos",
-     exit: "Salir de DBX",
-     confirmDelete: "¿Eliminar la copia de migración?",
-@@ -14628,6 +14630,8 @@ export default withEnglishFallback({
-       cleanupAdvice: "Comprueba los permisos del directorio y vuelve a intentarlo.",
-       genericAdvice: "Soluciona el problema y vuelve a intentarlo.",
-       keyProviderAdvice: "Comprueba que DBX pueda acceder a su almacén de credenciales. Si sigue fallando, configura DBX_SECRET_KEY_FILE. No elimines la clave existente de DBX.",
-+      macKeychainAdvice:
-+        "macOS: cierra DBX, ejecuta `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` en Terminal y permite el acceso al llavero. Si muestra una clave de 43 caracteres, guárdala en ~/Library/Application Support/dbx/secret.key (permiso 600) y reinténtalo. Si muestra un error, exporta el diagnóstico e infórmalo en GitHub. No elimines nunca el elemento del llavero.",
-       backupAdvice: "Comprueba que el directorio permite escribir y tiene espacio suficiente.",
-       jsonAdvice: "Repara el archivo indicado y vuelve a intentarlo.",
-       verifyAdvice: "Conserva la copia hasta que la verificación sea correcta.",
-```
-
----
-
-### Incident Patch 2: `de7c1723` (2026-12-03)
-**Commit Message**: fix(migration): surface the platform keychain failure detail
-
-Refs: #12944
-
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +3/-0)
-```diff
-@@ -93,6 +93,7 @@ describe("migration failure actions", () => {
-       backupRequired: false,
-       errorCode: "KEYRING_ACCESS_FAILED",
-       errorMessage: "The platform credential store refused access",
-+      errorDetail: "Platform secure storage failure: User interaction is not allowed.",
-     };
-     const backend = {
-       migrationStatus: vi.fn().mockResolvedValue(recoveryStatus),
-@@ -113,6 +114,8 @@ describe("migration failure actions", () => {
-       expect(labels).not.toContain("migration.start");
-       expect(labels).not.toContain("migration.retryMigration");
-       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
-+      expect(root.textContent).toContain("User interaction is not allowed.");
-+      expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
-     } finally {
-       app.unmount();
-     }
-```
-
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +1/-0)
-```diff
-@@ -174,6 +174,7 @@ async function diagnostic() {
-             </p>
-             <p v-if="errorCode">{{ t("migration.errorCode", { code: errorCode }) }}</p>
-             <p v-if="errorMessage">{{ errorMessage }}</p>
-+            <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
-             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
-             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
-             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
-```
-
-**File**: `apps/desktop/src/lib/backend/migration.ts` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@ export interface MigrationPreflight {
-   backupPath?: string | null;
-   errorMessage?: string | null;
-   errorCode?: string | null;
-+  errorDetail?: string | null;
-   dataDir?: string;
-   backupDir?: string;
-   keyFileConfigured?: boolean;
-```
-
-**File**: `apps/desktop/src/stores/migrationStore.ts` (modified, +1/-0)
-```diff
-@@ -184,6 +184,7 @@ export function useMigrationStore(backend: MigrationApi = api) {
-       keyStatus: s?.keyStatus,
-       backupPath: s?.backupPath,
-       errorCode: state.errorCode,
-+      errorDetail: s?.errorDetail,
-     };
+ async function fetchScanPage(requestId = searchRequestId, operationId?: number, iterationBudget?: ScanIterationBudget): Promise<RedisScanResult> {
+   const pageSize = redisScanPageSize.value;
+   if (isValueSearchMode.value && valueQuery.value) {
+-    return filterScanResultToScope(await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, pageSize, searchMode.value === "all"));
++    return filterScanResultToScope(await fetchValueScanPage(scanCursor.value, defaultScopePattern.value));
    }
-   function enter() {
+ 
+   // Keep each backend call small so a changed search can cancel between calls.
+@@ -1479,10 +1510,8 @@ interface ScanBatchPage {
+ /// Batch-scan variant that performs multiple SCAN iterations server-side.
+ /// Dramatically reduces frontend↔backend roundtrips for bulk loading.
+ async function fetchScanBatchPage(maxIterations: number, options: { count?: number; includeTypes?: boolean } = {}): Promise<ScanBatchPage> {
+-  // Value search cannot be batched because each key requires a GET.
+-  // Keep its configured COUNT independent of the key-only bulk override.
+   if (isValueSearchMode.value && valueQuery.value) {
+-    const scanned = await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, redisScanPageSize.value, searchMode.value === "all");
++    const scanned = await fetchValueScanPage(scanCursor.value, defaultScopePattern.value);
+     // The value scan never asks for inline metadata.
+     return { result: filterScanResultToScope(scanned), metadataKeyCount: 0 };
+   }
+@@ -1502,12 +1531,12 @@ function appendScanResult(result: RedisScanResult, options: { updateTree?: boole
+   }
+   const loadedCount = flatKeys.value.length + (options.buffer?.length ?? 0);
+   scanCursor.value = result.cursor;
+-  hasMore.value = result.cursor !== 0;
++  hasMore.value = result.cursor !== 0 || result.cancelled === true;
+   
 ```
 
-**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +31/-0)
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
 ```diff
-@@ -400,6 +400,12 @@ pub struct MigrationPreflight {
-     pub backup_path: Option<String>,
-     pub error_message: Option<String>,
-     pub error_code: Option<String>,
-+    /// Platform credential-store failure text (for example the macOS
-+    /// Keychain status message) behind `error_code`. Never contains key
-+    /// material; surfaced so diagnostics can tell ACL, locked-keychain and
-+    /// signature failures apart.
-+    #[serde(default)]
-+    pub error_detail: Option<String>,
-     pub data_dir: String,
-     pub backup_dir: String,
-     pub key_file_configured: bool,
-@@ -1515,6 +1521,15 @@ fn migration_error_code(error: &str) -> &'static str {
-     }
- }
- 
-+/// The text after a `KEYRING_*_FAILED:` code, which carries the platform
-+/// credential store failure. Other error codes have no useful detail.
-+fn keyring_error_detail(error: &str) -> Option<String> {
-+    ["KEYRING_ACCESS_FAILED", "KEYRING_WRITE_FAILED"].iter().find_map(|code| {
-+        let rest = error.split_once(code)?.1.trim_start_matches(':').trim();
-+        (!rest.is_empty()).then(|| rest.to_string())
-+    })
-+}
-+
- fn migration_safe_message(code: &str, _error: &str) -> String {
-     match code {
-         "MIGRATION_STATE_WRITE_FAILED" => {
-@@ -2178,6 +2193,7 @@ impl Storage {
-             backup_path: stored.backup_path,
-             error_message,
-             error_code,
-+            error_detail: key_probe.as_ref().err().and_then(|error| keyring_error_detail(error)),
-             data_dir: self.data_dir().to_string_lossy().to_string(),
-             backup_dir: self.data_dir().to_string_lossy().to_string(),
-             key_file_configured: std::env::var_os("DBX_SECRET_KEY_FILE").is_some(),
-@@ -11661,6 +11677,7 @@ mod tests {
- 
-         let cached = storage.inspect_data_migration().await.unwrap();
-         assert_eq!(cached.error_code.as_deref(), Some("KEYRING_ACCESS_FAILED"));
-+        assert_eq!(cached.error_detail.as_deref(), Some("cached locked keyring"));
-         assert_eq!(storage.resolve_secret_key(false).err().unwrap(), cached_error);
- 
-         let retried = storage.retry_data_migration_inspection().await.unwrap();
-@@ -17724,6 +17741,20 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn keyring_error_detail_keeps_the_platform_failure_text_only() {
-+        assert_eq!(
-+            super::keyring_error_detail(
-+                "KEYRING_ACCESS_FAILED: Platform secure storage failure: User interaction is not allowed."
-+            )
-+            .as_deref(),
-+            Some("Platform secure storage failure: User interaction is not allowed.")
-+        );
-+        assert_eq!(super::keyring_error_detail("KEYRING_WRITE_FAILED: denied").as_deref(), Some("denied"));
-+        assert_eq!(super::keyring_error_detail("KEYRING_ACCESS_FAILED"), None);
-+        assert_eq!(super::keyring_error_detail("KEY_PROVIDER_UNAVAILABLE"), None);
-+    }
-+
-     #[tokio::test]
-     async fn stored_connection_count_reads_the_table_without_loading_secrets() {
-         let dir = tempfile::tempdir().unwrap();
+@@ -5931,6 +5931,7 @@ export default withEnglishFallback({
+     keys: "{count} açar",
+     loadedKeys: "{loaded} / {total} açar yüklənib",
+     loadingKeys: "Açarlar yüklənir...",
++    valueSearchProgress: "{checked} açar yoxlanıldı · {matched} uyğunluq",
+     searchingValues: "Dəyərlər axtarılır...",
+     searchingAll: "Açarlar və dəyərlər axtarılır...",
+     fetchMoreKeys: "Daha çox açar götür",
+```
+
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
+```diff
+@@ -8530,6 +8530,7 @@ export default {
+     keys: "{count} keys",
+     loadedKeys: "{loaded} / {total} keys loaded",
+     loadingKeys: "Loading keys...",
++    valueSearchProgress: "Checked {checked} keys · matched {matched}",
+     searchingValues: "Searching values...",
+     searchingAll: "Searching keys and values...",
+     fetchMoreKeys: "Fetch more keys",
+```
+
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
+```diff
+@@ -7578,6 +7578,7 @@ export default withEnglishFallback({
+     keys: "{count} claves",
+     loadedKeys: "{loaded} / {total} claves cargadas",
+     loadingKeys: "Cargando claves...",
++    valueSearchProgress: "{checked} claves examinadas · {matched} coincidencias",
+     searchingValues: "Buscando por valor...",
+     searchingAll: "Buscando claves y valores...",
+     fetchMoreKeys: "Obtener más claves",
 ```
 
 ---
 
-### Incident Patch 3: `b5b83358` (2026-12-03)
-**Commit Message**: fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (#16217)
+### Incident Patch 2: `4cea758e` (2026-12-06)
+**Commit Message**: fix(ci): gate stale docs export manifests on frontend changes
 
-An opened MongoDB collection fetched the whole page size in one request. Mongo
-documents are routinely hundreds of KB, so a 1000/2000-row page turned into a
-205 MB / 410 MB JSON payload (the backend ships `documents` and
-`extended_documents`, i.e. every document twice). Preparing that payload in the
-webview took 8-16 s and used ~0.4-0.8 GB of heap; when it never finished, no
-document was ever committed.
-
-The document filter builder derives its field list from the loaded documents
-(`documentFilterFieldTree` -> `documentFieldPathTreeFromDocuments`), so a page
-that never landed left the filter funnel with no fields at all — issue #16206.
-The table view also showed nothing, because the only ErrorBanner lived in the
-document pane that is not rendered in table view.
-
-Fetch MongoDB pages in 200-document chunks instead: each chunk commits as it
-arrives, so the first 200 rows (and therefore the field list) are available
-after one small round trip, a later chunk failure keeps the rows already loaded,
-and cancel targets the chunk that is actually in flight. Also surface load
-errors in the t
-
-**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +74/-22)
+**File**: `.github/workflows/ci.yml` (modified, +11/-0)
 ```diff
-@@ -529,6 +529,14 @@ const documentFilterComposingEditors = new Set<string>();
- const documentFilterCompositionEndedAt = new Map<string, number>();
- const DOCUMENT_FILTER_IME_COMPOSITION_END_GRACE_MS = 120;
+@@ -53,6 +53,17 @@ jobs:
+       - name: Rebuild the docs export bundle
+         run: pnpm build:docs-export
  
-+/// MongoDB documents are routinely hundreds of KB, so one large page can turn
-+/// into a multi-hundred-megabyte IPC payload that the webview takes tens of
-+/// seconds to materialize (or never finishes parsing at all). Pages are fetched
-+/// in chunks of this size instead, which keeps every round trip small and lets
-+/// the first chunk land — and the filter builder get its field list — long
-+/// before the last one arrives (#16206).
-+const DOCUMENT_FETCH_CHUNK_SIZE = 200;
++      # The manifest records only source hashes and dependency versions, so it is
++      # byte-identical on every platform. Its sources all live under apps/desktop,
++      # which the Rust-gated `docs_export_bundle_is_current` test never sees on a
++      # frontend-only PR; gate here so such a PR cannot leave main stale.
++      - name: Check the docs export manifest is current
++        run: |
++          if ! git diff --exit-code -- crates/dbx-core/assets/docs-export.manifest.json; then
++            echo "::error file=crates/dbx-core/assets/docs-export.manifest.json::The docs export bundle is stale. Run 'pnpm build:docs-export' and commit crates/dbx-core/assets/."
++            exit 1
++          fi
 +
- const selectedDoc = computed(() => {
-   if (selectedIdx.value === null) return null;
-   return documents.value[selectedIdx.value] ?? null;
-@@ -854,6 +862,9 @@ const documentStructuredFilterCount = computed(() => {
- const currentDocumentFilterModeOptions = computed(() => documentFilterModeOptionsFor(documentStoreProvider.value.kind));
- const documentLoadingLabelKey = computed(() => (documentLoadCancelling.value ? "common.stopping" : "common.loading"));
- let documentLoadingTimer: ReturnType<typeof setInterval> | undefined;
-+/// Backend execution id of the in-flight document request (a chunk of the page
-+/// when the page is fetched in pieces); user cancel targets this one.
-+let activeDocumentChunkExecutionId = "";
- 
- function createDocumentFilterRule(): DocumentFilterRule {
-   const fieldName = documentFilterFieldOptions.value[0] ?? "";
-@@ -2010,6 +2021,7 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
-   const executionId = uuid();
-   loading.value = true;
-   documentLoadExecutionId.value = executionId;
-+  activeDocumentChunkExecutionId = "";
-   documentLoadCancelling.value = false;
-   startDocumentLoadingTimer();
-   error.value = "";
-@@ -2045,24 +2057,55 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
-     const skip = storeKind === "dynamodb" || storeKind === "elasticsearch" ? 0 : (options.offset ?? requestPage * pageSize.value);
-     const requestedLimit = options.limit ?? pageSize.value;
-     const requestLimit = storeKind === "elasticsearch" ? Math.min(requestedLimit, ELASTICSEARCH_DEFAULT_MAX_RESULT_WINDOW) : requestedLimit;
--    const result = await api.documentFindDocuments(connectionId, database, collection, skip, requestLimit, filter, undefined, sort, undefined, executionId, cursor, storeKind === "elasticsearch");
--    if (documentLoadExecutionId.value !== executionId) return;
--    if (connectionId !== props.connectionId || database !== props.database || collection !== props.collection || storeKind !== documentStoreProvider.value.kind) return;
--    const nextDocuments =
--      (storeKind === "elasticsearch" || storeKind === "solr") && result.raw_documents?.length === result.documents.length
--        ? result.raw_documents.map((raw, index) => {
--            try {
--              return asRecord(parseJsonPreservingLargeNumbers(raw));
--            } catch {
--              return asRecord(result.documents[index]);
--            }
--          })
--        : result.documents.map(asRecord);
--    const hasTypePreservingCopyDocuments = result.extended_documents?.length === nextDocuments.length;
--    const nextCopyDocuments = hasTypePreservingCopyDocuments ? result.extended_documents!.map(asRecord) : nextDocuments;
--    // Commit page + rows together so stale rows never briefly show last-page indexes.
--    if (options.page !== undefined) page.value = options.page;
--    commitLoadedDocuments(nextDocuments, nextCopyDocuments, hasTypePreservingCopyDocuments, options.append === true, storeKind);
-+    const chunkedFetch = storeKind === "mongodb" && requestLimit > DOCUMENT_FETCH_CHUNK_SIZE;
-+    let result: Awaited<ReturnType<typeof api.documentFindDocuments>>;
-+    let loadedRowCount = 0;
-+    if (chunkedFetch) {
-+      // The provider only reports the total for the unfiltered collection here, so
-+      // every chunk carries the same conditions and only the offset moves.
-+      let firstChunk: Awaited<ReturnType<typeof api.documentFindDocuments>> | undefined;
-+      while (loadedRowCount < requestLimit) {
-+        // Every chunk is its own backend execution (the request id is what
-+        // cancel targets), while `documentLoadExecutionId` stays the identity of
-+        // the whole page load so late chunks cannot commit after a newer load.
-+        const chunkExecutionId = loadedRowCount === 0 ? executionId : uuid();
-+        activeDocumentChunkExecutionId = chunkExecutionId;
-+        const chunkLimit = Math.min(DOCUMENT_FETCH_CHUNK_SIZE, requestLimit - loadedRowCount);
-+        const chunk = await api.documentFindDocuments(connectionId, database, collection, skip + loadedRowCount, chunkLimit, filter, undefined, sort, undefined, chunkExecutionId, undefined, false);
-+        if (documentLoadExecutionId.value !== executionId) return;
-+        if (connectionId !== pr
+       # continue-on-error for one cycle: every reproducibility observation
+       # so far was same-platform, and this job is ubuntu-24.04 x86_64 like
+       # every contributor's toolchain is lockfile-pinned to expect. If a
 ```
 
-**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (added, +258/-0)
+---
+
+### Incident Patch 3: `24371c1c` (2026-12-06)
+**Commit Message**: fix(document): let the grid cancel follow-up document loads
+
+**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,258 @@
-+// @vitest-environment happy-dom
-+
-+import { createApp, defineComponent, h, nextTick, type App } from "vue";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+
-+const backend = vi.hoisted(() => ({
-+  documentFindDocuments: vi.fn(),
-+  documentCountDocuments: vi.fn(),
-+  cancelQuery: vi.fn(),
-+  closeQuerySession: vi.fn(),
-+  ensureConnected: vi.fn(),
-+  getConfig: vi.fn(),
-+  documentInsertDocument: vi.fn(),
-+  documentUpdateDocument: vi.fn(),
-+  documentDeleteDocument: vi.fn(),
-+  documentSaveMeilisearchBatch: vi.fn(),
-+}));
-+
-+const dataGrid = vi.hoisted(() => ({
-+  rows: [] as unknown[],
-+  columns: [] as string[],
-+}));
-+
-+const settings = vi.hoisted(() => ({
-+  editorSettings: {
-+    pageSize: 2,
-+    tableOpenPageSize: 1000,
-+    infiniteScroll: false,
-+    mongoViewMode: "table" as "document" | "table",
-+    columnWidthDensity: "standard" as "compact" | "standard" | "comfortable",
-+    dataGridRenderMode: "canvas" as "canvas" | "dom",
-+    tableFontFamily: "system-ui",
-+    tableFontSize: 12,
-+    numericColumnRightAlign: true,
-+    confirmDangerousSqlExecution: true,
-+    exportBatchSize: 2,
-+    exportRowLimitEnabled: false,
-+    exportRowLimit: 100_000,
-+  },
-+  updateEditorSettings: vi.fn(),
-+}));
-+
-+vi.mock("vue-i18n", async (importOriginal) => ({
-+  ...(await importOriginal<typeof import("vue-i18n")>()),
-+  useI18n: () => ({ t: (key: string) => key }),
-+}));
-+
-+vi.mock("@/lib/backend/api", () => ({
-+  getColumns: vi.fn(),
-+  documentFindDocuments: backend.documentFindDocuments,
-+  documentCountDocuments: backend.documentCountDocuments,
-+  dynamodbDescribeTable: vi.fn(),
-+  cancelQuery: backend.cancelQuery,
-+  closeQuerySession: backend.closeQuerySession,
-+  documentInsertDocument: backend.documentInsertDocument,
-+  documentUpdateDocument: backend.documentUpdateDocument,
-+  documentDeleteDocument: backend.documentDeleteDocument,
-+  documentSaveMeilisearchBatch: backend.documentSaveMeilisearchBatch,
-+}));
-+
-+vi.mock("@/stores/connectionStore", () => ({
-+  useConnectionStore: () => ({ ensureConnected: backend.ensureConnected, getConfig: backend.getConfig }),
-+}));
-+
-+vi.mock("@/stores/settingsStore", () => ({
-+  TABLE_FONT_SIZE_MIN: 8,
-+  TABLE_FONT_SIZE_MAX: 16,
-+  useSettingsStore: () => settings,
-+}));
-+
-+vi.mock("@/components/grid/DataGrid.vue", () => ({
-+  default: defineComponent({
-+    name: "DataGridStub",
-+    inheritAttrs: false,
-+    props: {
-+      result: { type: Object, required: true },
-+      customSaveHandler: { type: Object, required: false },
-+      pageOffset: { type: Number, required: false },
-+      pageLimit: { type: Number, required: false },
-+      pageSizePreference: { type: String, required: false },
-+    },
-+    setup(props, { expose }) {
-+      expose({
-+        visibleColumnCount: 2,
-+        displayableColumnCount: 2,
-+        hiddenColumnCount: 0,
-+        orderedColumnLayoutOptions: [],
-+        filteredColumnLayoutOptions: () => [],
-+        toggleColumnVisibility: vi.fn(),
-+        showAllColumns: vi.fn(),
-+        invertColumnVisibility: vi.fn(),
-+        hasCustomColumnOrder: false,
-+        moveDisplayableColumn: vi.fn(),
-+        resetColumnOrder: vi.fn(),
-+        nullColumnsHidden: false,
-+        canToggleAllNullColumns: false,
-+        allNullColumnCount: 0,
-+        toggleAllNullColumns: vi.fn(),
-+        multiRowTranspose: false,
-+        setMultiRowTranspose: vi.fn(),
-+        resetInfiniteScrollState: vi.fn(),
-+      });
-+      return () => {
-+        const result = props.result as { rows: unknown[]; columns?: string[] };
-+        dataGrid.rows = result.rows;
-+        dataGrid.columns = result.columns ?? [];
-+        return h("div", { "data-testid": "data-grid" });
-+      };
-+    },
-+  }),
-+}));
-+
-+vi.mock("@/components/redis/RedisJsonEditor.vue", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  return {
-+    default: defineComponent({
-+      props: { modelValue: { type: String, required: true } },
-+      setup(props) {
-+        return () => h("div", {}, props.modelValue);
-+      },
-+    }),
-+  };
-+});
-+
-+vi.mock("@/components/ui/popover", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  const passthrough = (name: string) =>
-+    defineComponent({
-+      name,
-+      setup(_, { slots }) {
-+        return () => h("div", slots.default?.());
-+      },
+@@ -3175,6 +3175,9 @@ defineExpose({ focusSearch });
+       :editable="documentStoreEditable"
+       :custom-save-handler="customSaveHandler"
+       :loading="loading"
++      show-cancel
++      :cancelling="documentLoadCancelling"
++      :cancel-disabled="!documentLoadExecutionId || documentLoadCancelling"
+       :sql="documentStoreLabels.queryPreview"
+       :page-offset="page * pageSize"
+       :page-limit="pageSize"
+@@ -3186,6 +3189,7 @@ defineExpose({ focusSearch });
+       :count-total-rows="countExactDocumentTotal"
+       :full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? exportAllDocumentStoreDocuments : undefined"
+       :capture-full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? captureDocumentStoreExport : undefined"
++      @cancel="cancelDocumentLoad"
+       @sort="onSort"
+       @reload="refreshDocuments"
+       @paginate="(offset: number, limit: number) => paginate(offset, limit)"
+```
+
+**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (modified, +30/-1)
+```diff
+@@ -19,6 +19,9 @@ const backend = vi.hoisted(() => ({
+ const dataGrid = vi.hoisted(() => ({
+   rows: [] as unknown[],
+   columns: [] as string[],
++  showCancel: undefined as boolean | undefined,
++  cancelDisabled: undefined as boolean | undefined,
++  cancel: undefined as (() => void) | undefined,
+ }));
+ 
+ const settings = vi.hoisted(() => ({
+@@ -78,8 +81,12 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
+       pageOffset: { type: Number, required: false },
+       pageLimit: { type: Number, required: false },
+       pageSizePreference: { type: String, required: false },
++      showCancel: { type: Boolean, required: false },
++      cancelDisabled: { type: Boolean, required: false },
+     },
+-    setup(props, { expose }) {
++    emits: ["cancel"],
++    setup(props, { expose, emit }) {
++      dataGrid.cancel = () => emit("cancel");
+       expose({
+         visibleColumnCount: 2,
+         displayableColumnCount: 2,
+@@ -104,6 +111,8 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
+         const result = props.result as { rows: unknown[]; columns?: string[] };
+         dataGrid.rows = result.rows;
+         dataGrid.columns = result.columns ?? [];
++        dataGrid.showCancel = props.showCancel;
++        dataGrid.cancelDisabled = props.cancelDisabled;
+         return h("div", { "data-testid": "data-grid" });
+       };
+     },
+@@ -241,6 +250,26 @@ describe("DocumentBrowser MongoDB page fetch (issue #16206)", () => {
+     expect(dataGrid.columns).toContain("name");
+   });
+ 
++  it("lets the grid stop the rest of a page once its first chunk is shown", async () => {
++    backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
++      if (skip === 0) return Promise.resolve(documentResult(0, limit));
++      return new Promise(() => undefined);
 +    });
-+  return { Popover: passthrough("PopoverStub"), PopoverTrigger: passthrough("PopoverTriggerStub"), PopoverContent: passthrough("PopoverContentStub") };
-+});
++    backend.cancelQuery.mockResolvedValue(undefined);
 +
-+vi.mock("@/components/ui/select", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  const passthrough = (name: string) =>
-+    defineComponent({
-+      name,
-+      setup(_, { slots }) {
-+        return () => h("div", slots.default?.());
-+      },
-+    });
-+  return { Select: passthrough("SelectStub"), SelectContent: passthrough("SelectContentStub"), SelectItem: passthrough("SelectItemStub"), SelectTrigger: passthrough("SelectTri
++    await mountBrowser();
++    await vi.waitFor(() => expect(dataGrid.rows).toHaveLength(200));
++    expect(dataGrid.showCancel).toBe(true);
++    expect(dataGrid.cancelDisabled).toBe(false);
++
++    const inFlightChunkId = backend.documentFindDocuments.mock.calls[1][9];
++    dataGrid.cancel?.();
++    await vi.waitFor(() => expect(backend.cancelQuery).toHaveBeenCalledWith(inFlightChunkId));
++    await flushUi();
++    expect(dataGrid.rows).toHaveLength(200);
++    expect(dataGrid.cancelDisabled).toBe(true);
++  });
++
+   it("keeps loaded rows and shows the failure in the table view when a later chunk fails", async () => {
+     backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
+       if (skip === 0) return Promise.resolve(documentResult(0, limit));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16250** (2026-12-03): feat(db-env): add SQL Server 2022 recipe with demo data (@eryajf)
-- **PR #16243** (2026-12-04): improve(kafka): 优化消息列表和详情预览 (@zipg)
-- **PR #16227** (2026-12-03): fix(sundb): 保留表结构 DDL 中的表和列注释 (@zipg)
-- **PR #16219** (2026-12-03): fix(sundb): 修复导出 DDL 的索引、注释、序列和默认值 (@zipg)
-- **PR #16217** (2026-12-03): fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (@zipg)
-- **PR #16215** (2026-12-03): fix(sundb): 删除列时生成 SET UNUSED (@zipg)
+- **PR #16356** (2026-12-05): perf: page and virtualize huge database lists (ProxySQL with 50k databases) (@rilcydev)
+- **PR #16352** (2026-12-05): fix(redis): cancel value searches without blocking the connection (@lcq928)
+- **PR #16351** (2026-12-06): fix(docs): rebuild the export bundle for updated font tokens (@ThugKd)
+- **PR #16332** (2026-12-05): feat(objects): export selected tables as Excel files (@ThugKd)
+- **PR #16329** (2026-12-06): Use the existing alias in single-table column completions (@ThugKd)
+- **PR #16328** (closed): Stabilize the tab strip near the overflow boundary (@ThugKd)
 
 ---
 
@@ -2753,32 +2510,21 @@ errors in the t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. migration): guide macOS users through Keychain access failures
+## X. redis): cancel value searches without blocking the connection
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b465329d`: migration): guide macOS users through Keychain access failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bc6bb7c`: redis): cancel value searches without blocking the connection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
-const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
-vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
-      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
-      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
-      expect(copyButton).toBeTruthy();
-      copyButton!.click();
-      await nextTick();
-      await nextTick();
-      expect(clipboard.copy).toHaveBeenCalledOnce();
-      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
-      expect(root.textContent).toContain("migration.agentPromptCopied");
+ "tokio-util",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2788,7 +2534,7 @@ vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b465329d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bc6bb7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

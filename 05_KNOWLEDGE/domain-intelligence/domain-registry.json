@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T02:55:17.252Z",
+  "last_updated": "2026-12-06T03:05:22.737Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -11502,8 +11502,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "8883c2bf317b7e689ce260a36d549918648dfb902d9044bf8dd600d632279719",
-      "created_at": "2026-12-05T04:20:03.776Z"
+      "content_hash": "f03cea22a1a748cd2b30d1247c53b975a299d14a382dabac49327c6a4fec42d8",
+      "created_at": "2026-12-06T03:05:16.714Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -18229,8 +18229,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "01ec2af70aeba0213da1a852f2cfe814d6b9633b6e98f15f5b78939f5965d6a1",
-      "created_at": "2026-12-02T04:43:25.509Z"
+      "content_hash": "a9fcdca1c857d38c10b4b4b8da9e6ce76cd14ecd382cb48836f456844c097628",
+      "created_at": "2026-12-06T03:05:01.121Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -18316,8 +18316,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "b208555127f347daa44cdbc426849c98ceba770e0b397a2d97a3cfe57309d049",
-      "created_at": "2026-12-02T04:43:40.275Z"
+      "content_hash": "a89b5eba31a41cc0ea45228b4ff7bc5397827a948a30c52169e28b083aebd86d",
+      "created_at": "2026-12-06T03:05:21.606Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",
@@ -21548,8 +21548,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "1657153c1890ed86c397752179882d5d21cfd8e11223ab474391a43fc80fbb46",
-      "created_at": "2026-12-04T02:53:21.685Z"
+      "content_hash": "7131257a13a801e7c4a7dd6a10f231b4fcaa11c2c32bc7441fca754db6fb2dd1",
+      "created_at": "2026-12-06T03:05:22.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -21797,8 +21797,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "852aa8ac5d31c40da9463a23abeae260eaf3846b079455a52377a195d946650b",
-      "created_at": "2026-12-04T22:54:41.420Z"
+      "content_hash": "9d1b554867928c5ea4cfc10227b24ba669c28fddfe4f2ec9fa57083a4a33a729",
+      "created_at": "2026-12-06T03:05:04.763Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -21824,8 +21824,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "828dd3b826bf715781afa5605e6c09b71b847a1a01294a488d1e7fececfa656b",
-      "created_at": "2026-12-04T22:54:55.756Z"
+      "content_hash": "ad07f4c585d191b6c1ab08bfc24c3b60b808c00fa28de2a1e5adaae901cabcca",
+      "created_at": "2026-12-06T03:05:20.811Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",

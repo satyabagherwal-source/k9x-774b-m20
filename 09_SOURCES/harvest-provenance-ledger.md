@@ -16601,3 +16601,6 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `0cda97cf` | Multi-dimensional audit evidence | 2026-12-06T02:45:02.036Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T02:55:01.196Z |
 | `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `541c5d31` | Multi-dimensional audit evidence | 2026-12-06T02:55:10.335Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-06T03:05:00.814Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `4f6dd8a7` | Multi-dimensional audit evidence | 2026-12-06T03:05:04.224Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `75c5ade9` | Multi-dimensional audit evidence | 2026-12-06T03:05:16.171Z |

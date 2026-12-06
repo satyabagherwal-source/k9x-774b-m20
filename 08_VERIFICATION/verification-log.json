@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-QTH3",
-    "timestamp": "2026-12-04T10:39:56.343Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-QZ80",
-    "timestamp": "2026-12-04T10:40:03.792Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-X68D",
-    "timestamp": "2026-12-04T11:12:52.429Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "8cc8eb0a510ac17ddbd22b66a22725fbdf8695706ade1f2f0dfd458d0e81645f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-29TX",
     "timestamp": "2026-12-04T11:16:50.373Z",
     "repository": "Edge0/Edge0-145B-NVFP4",
@@ -7490,6 +7445,51 @@
     "repository": "gee1k/uPic",
     "learningId": "learn-github-gee1k-upic",
     "contentHash": "66e287602a275dd978cfb9549d2666206349f3acebc2849debf6dc3c85a05f33",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DHFS",
+    "timestamp": "2026-12-06T03:05:00.808Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DK2H",
+    "timestamp": "2026-12-06T03:05:04.217Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DTAE",
+    "timestamp": "2026-12-06T03:05:16.166Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

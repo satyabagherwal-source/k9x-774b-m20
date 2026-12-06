@@ -16568,3 +16568,6 @@
 | `CYCLE-20261206-NSGE` | `2026-12-06T02:45:02.030Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | Yes (`08a8fe72...`) |
 | `CYCLE-20261206-0MRS` | `2026-12-06T02:55:01.192Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`d56d15e1...`) |
 | `CYCLE-20261206-0TTN` | `2026-12-06T02:55:10.331Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12516` | Yes (`66e28760...`) |
+| `CYCLE-20261206-DHFS` | `2026-12-06T03:05:00.808Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`ace777f8...`) |
+| `CYCLE-20261206-DK2H` | `2026-12-06T03:05:04.217Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12517` | Yes (`6d0cd3af...`) |
+| `CYCLE-20261206-DTAE` | `2026-12-06T03:05:16.166Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12518` | Yes (`3b6dfd4b...`) |
