@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T12:42:09.029Z",
+  "updated_at": "2026-12-06T13:05:40.576Z",
   "stats": {
-    "total_discovered": 14936,
-    "approved_pending_harvest": 14197,
+    "total_discovered": 14965,
+    "approved_pending_harvest": 14226,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14195,
+      "COMMUNITY_AND_EXPERT": 14222,
       "OFFICIAL_DOCUMENTATION": 429,
-      "STANDARDS_AND_SPECIFICATIONS": 191,
+      "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
       "LEGAL_AND_REGULATORY": 3,
@@ -323449,6 +323449,644 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
         "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-C1D4DA85F211": {
+      "id": "SRC-C1D4DA85F211",
+      "url": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+      "title": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:33.659Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-793243D93A5D": {
+      "id": "SRC-793243D93A5D",
+      "url": "https://upstash.com/docs/qstash",
+      "title": "https://upstash.com/docs/qstash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:33.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-1D2EC65486F3": {
+      "id": "SRC-1D2EC65486F3",
+      "url": "https://qstash.upstash.io/v2/publish",
+      "title": "https://qstash.upstash.io/v2/publish",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:33.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-6C05608751DF": {
+      "id": "SRC-6C05608751DF",
+      "url": "https://our-worker/v1/webhook/qstash-audit",
+      "title": "https://our-worker/v1/webhook/qstash-audit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:34.125Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-D90CD7304A1A": {
+      "id": "SRC-D90CD7304A1A",
+      "url": "https://shopify.com/",
+      "title": "https://shopify.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:34.458Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-77E5336F3D86": {
+      "id": "SRC-77E5336F3D86",
+      "url": "https://www.rfc-editor.org/rfc/rfc9421",
+      "title": "IETF RFC 9421",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:34.629Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-AD8DEC76D9CD": {
+      "id": "SRC-AD8DEC76D9CD",
+      "url": "https://www.rfc-editor.org/rfc/rfc8941",
+      "title": "IETF RFC 8941",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:34.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+        "fileName": "addy0-com-free-open-technical-seo-crawler-learnings.md"
+      }
+    },
+    "SRC-8189976A69A2": {
+      "id": "SRC-8189976A69A2",
+      "url": "https://sharp.pixelplumbing.com/",
+      "title": "https://sharp.pixelplumbing.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:37.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-BB647B1ED50A": {
+      "id": "SRC-BB647B1ED50A",
+      "url": "https://redirect.github.com/lovell/sharp",
+      "title": "https://redirect.github.com/lovell/sharp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:37.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-8C529443CC65": {
+      "id": "SRC-8C529443CC65",
+      "url": "https://redirect.github.com/lovell/sharp/blob/main/docs/src/content/docs/changelog.md",
+      "title": "https://redirect.github.com/lovell/sharp/blob/main/docs/src/content/docs/changelog.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:37.689Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-2413CDF74AC2": {
+      "id": "SRC-2413CDF74AC2",
+      "url": "https://renovatebot.com/diffs/npm/sharp/0.35.5/0.35.6",
+      "title": "https://renovatebot.com/diffs/npm/sharp/0.35.5/0.35.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:37.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-7B88B918BA00": {
+      "id": "SRC-7B88B918BA00",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/sharp/0.35.6?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/sharp/0.35.6?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:37.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-40E2A3471CBF": {
+      "id": "SRC-40E2A3471CBF",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/sharp/0.35.5/0.35.6?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/sharp/0.35.5/0.35.6?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-49C51D185737": {
+      "id": "SRC-49C51D185737",
+      "url": "https://redirect.github.com/lovell/sharp/releases/tag/v0.35.6",
+      "title": "https://redirect.github.com/lovell/sharp/releases/tag/v0.35.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-D6C8DC55EA6C": {
+      "id": "SRC-D6C8DC55EA6C",
+      "url": "https://redirect.github.com/lovell/sharp/compare/v0.35.5...v0.35.6",
+      "title": "https://redirect.github.com/lovell/sharp/compare/v0.35.5...v0.35.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.444Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-516EEFFC5DD3": {
+      "id": "SRC-516EEFFC5DD3",
+      "url": "https://github.com/lovell/sharp-libvips/releases/tag/v1.3.5",
+      "title": "https://github.com/lovell/sharp-libvips/releases/tag/v1.3.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-50FCBED1DC91": {
+      "id": "SRC-50FCBED1DC91",
+      "url": "https://redirect.github.com/lovell/sharp/pull/4596",
+      "title": "https://redirect.github.com/lovell/sharp/pull/4596",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.734Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-B1DB8826AA95": {
+      "id": "SRC-B1DB8826AA95",
+      "url": "https://testcafe.io/",
+      "title": "https://testcafe.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:38.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-B169AE906CFA": {
+      "id": "SRC-B169AE906CFA",
+      "url": "https://redirect.github.com/DevExpress/testcafe",
+      "title": "https://redirect.github.com/DevExpress/testcafe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-0D9F4AC96E74": {
+      "id": "SRC-0D9F4AC96E74",
+      "url": "https://renovatebot.com/diffs/npm/testcafe/3.7.7/3.7.8",
+      "title": "https://renovatebot.com/diffs/npm/testcafe/3.7.7/3.7.8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-3E33D3257C77": {
+      "id": "SRC-3E33D3257C77",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/testcafe/3.7.8?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/testcafe/3.7.8?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-D9163CDF7500": {
+      "id": "SRC-D9163CDF7500",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/testcafe/3.7.7/3.7.8?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/testcafe/3.7.7/3.7.8?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-25EFFA731C88": {
+      "id": "SRC-25EFFA731C88",
+      "url": "https://redirect.github.com/DevExpress/testcafe/releases/tag/v3.7.8",
+      "title": "https://redirect.github.com/DevExpress/testcafe/releases/tag/v3.7.8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-301D6EC91AAC": {
+      "id": "SRC-301D6EC91AAC",
+      "url": "https://redirect.github.com/DevExpress/testcafe/compare/v3.7.7...v3.7.8",
+      "title": "https://redirect.github.com/DevExpress/testcafe/compare/v3.7.7...v3.7.8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-C1034395EDD9": {
+      "id": "SRC-C1034395EDD9",
+      "url": "https://redirect.github.com/aleks-pro",
+      "title": "https://redirect.github.com/aleks-pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:39.981Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-0A907E302AB4": {
+      "id": "SRC-0A907E302AB4",
+      "url": "https://redirect.github.com/DevExpress/testcafe/pull/8570",
+      "title": "https://redirect.github.com/DevExpress/testcafe/pull/8570",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:40.124Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-370A72EFADC9": {
+      "id": "SRC-370A72EFADC9",
+      "url": "https://redirect.github.com/DevExpress/testcafe/pull/8571",
+      "title": "https://redirect.github.com/DevExpress/testcafe/pull/8571",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:40.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-42BF63BB0BDF": {
+      "id": "SRC-42BF63BB0BDF",
+      "url": "https://redirect.github.com/DevExpress/testcafe/pull/8572",
+      "title": "https://redirect.github.com/DevExpress/testcafe/pull/8572",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:40.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-E8482392E5BE": {
+      "id": "SRC-E8482392E5BE",
+      "url": "https://redirect.github.com/Aleksey28",
+      "title": "https://redirect.github.com/Aleksey28",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T13:05:40.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
       }
     }
   }

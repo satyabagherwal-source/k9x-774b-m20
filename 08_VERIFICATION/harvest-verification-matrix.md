@@ -16705,3 +16705,6 @@
 | `CYCLE-20261206-YIQC` | `2026-12-06T12:41:14.580Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`83d09067...`) |
 | `CYCLE-20261206-YOQX` | `2026-12-06T12:41:22.377Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12622` | Yes (`ed906da7...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T12:42:08.374Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4741D0C4` [Domain H] | Yes (`d7d6a11f...`) |
+| `CYCLE-20261206-TKO6` | `2026-12-06T13:05:23.430Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12623` | Yes (`aaf47dbb...`) |
+| `CYCLE-20261206-TLY5` | `2026-12-06T13:05:25.085Z` | `Addy0-com/free-open-technical-SEO-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12624` | Yes (`1806c221...`) |
+| `CYCLE-20261206-TNP2` | `2026-12-06T13:05:27.350Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12625` | Yes (`5f904272...`) |

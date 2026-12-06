@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T12:42:09.858Z",
-  "total_records": 3510,
+  "last_updated": "2026-12-06T13:05:41.361Z",
+  "total_records": 3514,
   "domains": {
     "A": {
       "total": 34,
@@ -1517,7 +1517,7 @@
       ]
     },
     "G": {
-      "total": 563,
+      "total": 565,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2081,11 +2081,13 @@
         "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants",
         "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i",
         "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-"
+        "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-",
+        "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants",
+        "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 881,
+      "total": 883,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2967,7 +2969,9 @@
         "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
         "DOM-H-A2CC5A36",
         "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-",
-        "DOM-H-4741D0C4"
+        "DOM-H-4741D0C4",
+        "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
+        "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le"
       ]
     },
     "I": {
@@ -12100,8 +12104,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "5a5bb61215dec03302b95d947c8a76d30c606eeea1058ae4f326f0a5544a2e57",
-      "created_at": "2026-12-03T20:26:02.473Z"
+      "content_hash": "dcac8cb9758b00234390da62d866ead74e01e5369669b78dd73e74c2184da26f",
+      "created_at": "2026-12-06T13:05:28.120Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -12211,8 +12215,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "8ceec583aa983170aad4e1c6a430c7b409a5921021422e1e079d2ee713dc3bca",
-      "created_at": "2026-12-03T20:26:13.038Z"
+      "content_hash": "230495795492d4267fc898c794384b5023fd487ef2cb3311f7b7191a220fcef3",
+      "created_at": "2026-12-06T13:05:41.361Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -61165,6 +61169,42 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T12:42:08.319Z"
+    },
+    "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "content_hash": "35e79c35d52a30f69f77f8851763f7d982907857a5ad38a3a3985d00dfd7d6fa",
+      "created_at": "2026-12-06T13:05:24.257Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Addy0-com/free-open-technical-SEO-crawler Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-addy0-com-free-open-technical-seo-crawler-technical-construction-intelligence-ad.md",
+      "repository": "Addy0-com/free-open-technical-SEO-crawler",
+      "content_hash": "4e033c8c1ea259876c26e6bb85fa49d84dc05b63df92fae8a9086dd584625fd2",
+      "created_at": "2026-12-06T13:05:26.006Z"
+    },
+    "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "content_hash": "d8e4b1581ddfa5bb9ead8a7a3d60b49e4de881fcd8839f36a9614eaa3d2233c7",
+      "created_at": "2026-12-06T13:05:32.925Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: addy0-com-free-open-technical-seo-crawler-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-addy0-com-free-open-technical-seo-crawler-learnings-technical-construction-intel.md",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "content_hash": "1edaf5c94e6ffd46e3f0cbb8598a6f958a976a1eecc37b5a9c2817583942a89b",
+      "created_at": "2026-12-06T13:05:35.639Z"
     }
   }
 }

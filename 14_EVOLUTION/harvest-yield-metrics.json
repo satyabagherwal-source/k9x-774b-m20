@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T12:41:22.390Z",
-  "total_cycles_completed": 15791,
-  "total_learnings_persisted": 15791,
-  "total_rules_promoted": 13668,
+  "last_updated": "2026-12-06T13:05:27.363Z",
+  "total_cycles_completed": 15794,
+  "total_learnings_persisted": 15794,
+  "total_rules_promoted": 13671,
   "history": [
-    {
-      "timestamp": "2026-12-05T20:10:31.496Z",
-      "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T20:10:33.000Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T20:22:13.557Z",
-      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T20:22:18.596Z",
       "repository": "topgrade-rs/topgrade",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T12:41:22.390Z",
       "repository": "react-navigation/react-navigation",
       "learningId": "learn-github-react-navigation-react-navigation",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:05:23.444Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:05:25.098Z",
+      "repository": "Addy0-com/free-open-technical-SEO-crawler",
+      "learningId": "learn-github-addy0-com-free-open-technical-seo-crawler",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T13:05:27.363Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T12:42:10.178Z",
-  "total_verified_learnings": 9234,
+  "last_updated": "2026-12-06T13:05:41.993Z",
+  "total_verified_learnings": 9235,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31493,
+  "total_items": 31509,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217694,10 +217694,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "22976b87",
-      "content_hash": "5a5bb61215dec03302b95d947c8a76d30c606eeea1058ae4f326f0a5544a2e57",
+      "source_version": "cea18363",
+      "content_hash": "dcac8cb9758b00234390da62d866ead74e01e5369669b78dd73e74c2184da26f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:26:02.473Z"
+      "persisted_at": "2026-12-06T13:05:28.120Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -217706,10 +217706,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "22976b87",
-      "content_hash": "7988a998b15a76550481c41cae074f2abb0a39ed9162013a9f2aec66d8219bd5",
+      "source_version": "cea18363",
+      "content_hash": "0a8674c4289aafae135d7de08572e6c5c424c834abae96f2d44387709ebea36a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:26:02.732Z"
+      "persisted_at": "2026-12-06T13:05:28.448Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -217718,10 +217718,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "22976b87",
-      "content_hash": "7182456b81edade19844fa755ce6749e5efb26be502cc3f56d37b7cdaed24362",
+      "source_version": "cea18363",
+      "content_hash": "36c222b2c08a3e9eaf01fee0abe8d40f761f346ae02b78f74efd638628cbf320",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:26:02.972Z"
+      "persisted_at": "2026-12-06T13:05:28.735Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -217878,9 +217878,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ceec583aa983170aad4e1c6a430c7b409a5921021422e1e079d2ee713dc3bca",
+      "content_hash": "230495795492d4267fc898c794384b5023fd487ef2cb3311f7b7191a220fcef3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:26:13.038Z"
+      "persisted_at": "2026-12-06T13:05:41.361Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -217890,9 +217890,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8efa36905401702c5fca84ca6deaa11c9e89da824d327d177769bd3882bd7e03",
+      "content_hash": "bcbabe227dff2b7d4da952de13cb953d45fbca43e160e76d504b569f3fba6d77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:26:13.358Z"
+      "persisted_at": "2026-12-06T13:05:41.704Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -217902,9 +217902,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c447f0fd79d2a1469aacb573704a369921e40bd53778bdc98f249f3bbd08c32",
+      "content_hash": "51462efb32df15eb9995d44c2ad44a0211a309c8c705b06457e6659bba1fd60f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:26:13.583Z"
+      "persisted_at": "2026-12-06T13:05:41.993Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -427630,17 +427630,23 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "d744db9e",
-      "content_hash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
+      "source_version": "218b850e",
+      "content_hash": "aaf47dbbef939da257361fcd224799d0584624b5b3eeb7470dc35661793fdb98",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12623,
+          "title": "an unreadable panel script no longer blocks the others",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:58:52.248Z",
+      "verified_at": "2026-12-06T13:05:22.997Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -437346,6 +437352,223 @@
       "content_hash": "97e0090c4e4e252ef9d1782868c98b97f8f1deb2f177f2dad7310e2e0cb3cff3",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T12:41:27.966Z"
+    },
+    "rule-12623": {
+      "learning_id": "rule-12623",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12623,
+      "title": "an unreadable panel script no longer blocks the others",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "218b850e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:05:22.997Z"
+    },
+    "candidate_directive-an-unreadable-panel-script-no-longer-blocks-the-others": {
+      "item_id": "candidate_directive-an-unreadable-panel-script-no-longer-blocks-the-others",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TL14-an-unreadable-panel-script-no-longer-blocks-the-others.md",
+      "title": "an unreadable panel script no longer blocks the others",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "218b850e",
+      "content_hash": "ba7d08e19433ffbe3b4b2956ec84bfafb2df141651b8c70e885af692151e01b2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T13:05:23.904Z"
+    },
+    "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
+      "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "218b850e",
+      "content_hash": "35e79c35d52a30f69f77f8851763f7d982907857a5ad38a3a3985d00dfd7d6fa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T13:05:24.257Z"
+    },
+    "learn-github-addy0-com-free-open-technical-seo-crawler": {
+      "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Addy0-com/free-open-technical-SEO-crawler",
+      "repository": "Addy0-com/free-open-technical-SEO-crawler",
+      "slug": "addy0-com-free-open-technical-seo-crawler",
+      "platform": "github",
+      "source_url": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+      "source_version": "4e7856fa",
+      "content_hash": "1806c221fc22cbe8712580de788f2eba546e703abd066bf98a564a09f2db6bff",
+      "dossier_path": "07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/addy0-com-free-open-technical-seo-crawler-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12624,
+          "title": "Record per-link CSS path, image flag and first redirect status",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T13:05:24.697Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12624": {
+      "learning_id": "rule-12624",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12624,
+      "title": "Record per-link CSS path, image flag and first redirect status",
+      "source_url": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+      "source_version": "4e7856fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:05:24.697Z"
+    },
+    "candidate_directive-record-per-link-css-path-image-flag-and-first-redirect-status": {
+      "item_id": "candidate_directive-record-per-link-css-path-image-flag-and-first-redirect-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TTTV-record-per-link-css-path-image-flag-and-first-redirect-status.md",
+      "title": "Record per-link CSS path, image flag and first redirect status",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5f6e4d5e79e6b53ef965f0be2a5bb98c8d4f9581f800b8b69f3f7e12af1ef0a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T13:05:35.307Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-addy0-com-free-open-technical-seo-crawler-technical-construction-intelligence-ad.md",
+      "title": "Technical Construction Intelligence: Addy0-com/free-open-technical-SEO-crawler Core Invariants",
+      "repository": "Addy0-com/free-open-technical-SEO-crawler",
+      "source_version": "4e7856fa",
+      "content_hash": "4e033c8c1ea259876c26e6bb85fa49d84dc05b63df92fae8a9086dd584625fd2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:26.006Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-addy0-com-free-open-technical-seo-cra": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-addy0-com-free-open-technical-seo-cra",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/addy0-com-free-open-technical-seo-crawler-learnings-skill-operational-integratio.md",
+      "title": "Skill: Operational & Integration Playbook for addy0-com-free-open-technical-seo-crawler-learnings",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8e40406e0fce1e155fe69ef916e760e16cbb792697d30b27450cb11061db925",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:35.981Z"
+    },
+    "agent_contract-agent-contract-addy0-com-free-open-technical-seo-crawler-autonomous-specialist-p": {
+      "item_id": "agent_contract-agent-contract-addy0-com-free-open-technical-seo-crawler-autonomous-specialist-p",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/addy0-com-free-open-technical-seo-crawler-agent-contract-addy0-com-free-open-tec.md",
+      "title": "Agent Contract: Addy0-com/free-open-technical-SEO-crawler Autonomous Specialist Persona",
+      "repository": "Addy0-com/free-open-technical-SEO-crawler",
+      "source_version": "4e7856fa",
+      "content_hash": "d204a7d0ae92a23fd2d3202f6275c96fd69a026d3f73ca2f91e11254e2bd632e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:26.641Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-addy0-com-free-open-technical-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-addy0-com-free-open-technical-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/addy0-com-free-open-technical-seo-crawler-learnings-verification-protocol-empiri.md",
+      "title": "Verification Protocol: Empirical Defect Shield for addy0-com-free-open-technical-seo-crawler-learnings",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54db19e411704394574c85dc1588c5ec5b26e5748bc2c6dc0f82c7f016c84126",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T13:05:36.552Z"
+    },
+    "candidate_directive-update-dependency-com-android-tools-build-gradle-to-v9-5-3": {
+      "item_id": "candidate_directive-update-dependency-com-android-tools-build-gradle-to-v9-5-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TY8U-update-dependency-com-android-tools-build-gradle-to-v9-5-3.md",
+      "title": "Update dependency com.android.tools.build:gradle to v9.5.3",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04f6b56d5dd70f69b05f239281eb9a7db31323b393c0386b27cf278e917315af",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:41.023Z"
+    },
+    "candidate_directive-extensions-an-unreadable-panel-script-no-longer-blocks-the-others": {
+      "item_id": "candidate_directive-extensions-an-unreadable-panel-script-no-longer-blocks-the-others",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TRPN-extensions-an-unreadable-panel-script-no-longer-blocks-the-others.md",
+      "title": "extensions): an unreadable panel script no longer blocks the others",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e31d9b201138b61676deac03511e221efc4157618988da774822100ab80f26b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T13:05:32.563Z"
+    },
+    "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
+      "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8e4b1581ddfa5bb9ead8a7a3d60b49e4de881fcd8839f36a9614eaa3d2233c7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T13:05:32.925Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b44b6ccb7d4778b5d9db0a2a24e2c0467a3936c3d74760dc41315f7039f4d612",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T13:05:33.250Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-addy0-com-free-open-technical-seo-crawler-learnings-technical-construction-intel.md",
+      "title": "Technical Construction Intelligence: addy0-com-free-open-technical-seo-crawler-learnings Core Invariants",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1edaf5c94e6ffd46e3f0cbb8598a6f958a976a1eecc37b5a9c2817583942a89b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:35.639Z"
+    },
+    "agent_contract-agent-contract-addy0-com-free-open-technical-seo-crawler-learnings-autonomous-sp": {
+      "item_id": "agent_contract-agent-contract-addy0-com-free-open-technical-seo-crawler-learnings-autonomous-sp",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/addy0-com-free-open-technical-seo-crawler-learnings-agent-contract-addy0-com-fre.md",
+      "title": "Agent Contract: addy0-com-free-open-technical-seo-crawler-learnings Autonomous Specialist Persona",
+      "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ece20dbc913117e4204f945f9096885eb125d0290bcef2d7bb8dcec3be78f322",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T13:05:36.266Z"
     }
   },
   "ai-builder-brain": {

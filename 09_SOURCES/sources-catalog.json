@@ -1753,10 +1753,10 @@
     "repository": "Addy0-com/free-open-technical-SEO-crawler",
     "platform": "github",
     "sourceUrl": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
-    "sourceVersion": "7e5d3c5",
-    "license": "Open-Source",
-    "contentHash": "150472c3270a9365dfe62cf3f8b9fae60252c3ac0e726d4ea9e63e8e42aa12c5",
-    "lastHarvestedAt": "2026-10-18T04:49:58.977Z",
+    "sourceVersion": "4e7856fa",
+    "license": "MIT",
+    "contentHash": "1806c221fc22cbe8712580de788f2eba546e703abd066bf98a564a09f2db6bff",
+    "lastHarvestedAt": "2026-12-06T13:05:25.090Z",
     "learningId": "learn-github-addy0-com-free-open-technical-seo-crawler"
   },
   "melnixdev-seo-crawl-audit": {
@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "22976b87",
+    "sourceVersion": "cea18363",
     "license": "Apache-2.0",
-    "contentHash": "1f521ae40b785874483c020b910e1f71229ea6f2edc1ad1c2181418983378ad7",
-    "lastHarvestedAt": "2026-12-03T20:26:01.789Z",
+    "contentHash": "5f904272a652221d9aa4fa8c0a25cf425e63657ce822d4384f1ce1c683ac2eb8",
+    "lastHarvestedAt": "2026-12-06T13:05:27.356Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "d744db9e",
+    "sourceVersion": "218b850e",
     "license": "MIT",
-    "contentHash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
-    "lastHarvestedAt": "2026-12-05T05:58:52.643Z",
+    "contentHash": "aaf47dbbef939da257361fcd224799d0584624b5b3eeb7470dc35661793fdb98",
+    "lastHarvestedAt": "2026-12-06T13:05:23.436Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

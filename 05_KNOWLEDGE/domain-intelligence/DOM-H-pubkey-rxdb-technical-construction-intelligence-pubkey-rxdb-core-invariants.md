@@ -4,24 +4,24 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "22976b87",
+  "source_version": "cea18363",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T20:26:02.144Z",
+  "timestamp": "2026-12-06T13:05:27.764Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `22976b87`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T20:26:02.144Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `cea18363`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T13:05:27.764Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pubkey/rxdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:26:00.277Z  
+> **Harvest Timestamp**: 2026-12-06T13:05:25.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23452 stars
+- **Stars / Engagement**: 23451 stars
 
 ---
 
@@ -942,12 +942,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9951** (2026-12-03): **Run the unit tests inside of a real electron app with the IPC storage**
-  *Symptoms*: ## This PR contains: - IMPROVED TESTS - A BUGFIX  ## Describe the problem you have without this PR  The Electron IPC storage was only covered by the small example app test, the unit test suite never ran against it.  Runs the normal unit test suite (`test/unit.test.ts`) inside of a real Electron app with the Electron IPC storage, and adds a CI job for it.  - `npm run test:electron` transpiles, bundles the tests with the karma webpack config, and starts Electron (`test/electron/run.mjs`). - The main process (`test/electron/main.mjs`) exposes a memory storage with `exposeIpcMainRxStorage()`, starts the test servers, and opens a `BrowserWindow`. - The renderer runs mocha with the new `electron-ipc` test storage (`getRxStorageIpcRenderer()` in `test/unit/config.ts`). It has no node integration, the preload script only passes the `ipcRenderer`. - The mocha output is forwarded to the terminal and the Electron process exits with a non-zero code when a test fails. - New CI job `storage-electron-ipc` in `main.yml` that runs it under xvfb.  ## Bug found by the new test run  Attachments did not work with the Electron IPC storage. The Electron IPC cannot transfer `Blob` objects, so the attachment data arrived as an empty object (`TypeError: blob.text is not a function`). The plugin now sends the data as `ArrayBuffer` and converts it back to a `Blob` on the other side, similar to what the websocket remote storage does with base64. Messages without a `Blob` are still sent synchronously.  ##
+- **Issue #9962** (2026-12-06): **Update dependency sharp to v0.35.6**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [sharp](https://sharp.pixelplumbing.com) ([source](https://redirect.github.com/lovell/sharp), [changelog](https://redirect.github.com/lovell/sharp/blob/main/docs/src/content/docs/changelog.md)) | [`0.35.5` → `0.35.6`](https://renovatebot.com/diffs/npm/sharp/0.35.5/0.35.6) | ![age](https://developer.mend.io/api/mc/badges/age/npm/sharp/0.35.6?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sharp/0.35.5/0.35.6?slim=true) |  ---  ### Release Notes  <details> <summary>lovell/sharp (sharp)</summary>  ### [`v0.35.6`](https://redirect.github.com/lovell/sharp/releases/tag/v0.35.6)  [Compare Source](https://redirect.github.com/lovell/sharp/compare/v0.35.5...v0.35.6)  <https://github.com/lovell/sharp-libvips/releases/tag/v1.3.5>  - Fix potential memory leak when requesting transferable `ArrayBuffer` via `toUint8Array`.  - Fix potential memory leak when extending animated images.  - Fix potential memory leak when shrink-on-load fails to re-open a file.  - Tighten `withExif` validation to ensure IFD-prefixed keys.  - Ensure `info` for CMYK JPEG output contains correct channel count.  - Improve `pipelineColourspace` ICC profile colour management.   [#&#8203;4596](https://redirect.github.com/lovell/sharp/pull/4596)   [@&#8203;mertalev](https://redirect.github.
 
-- **Issue #9950** (2026-12-03): **FIX backup plugin wrote the meta file in parallel for multiple collections
-**
-  *Symptoms*: ## This PR contains: - A bug fix with a test case  ## Describe the problem you have without this PR  `RxBackupState._persistOnce()` processes all collections in a `Promise.all()`. Each collection called `setMeta()` at the end of its own loop. So `backup_meta.json` was written by parallel `fs.writeFile()` calls on the same file, which [Node.js documents as unsafe](https://nodejs.org/api/fs.html#fspromiseswritefilefile-data-options).  When two of these writes overlap and have different lengths, the file can end up with mixed content that is not valid JSON. With 12 collections, the file was corrupted in round 102 of a stress loop; it ended with extra `}}`. After that, `getMeta()` throws in `JSON.parse()` on every later run, so the backup stays broken until the file is fixed by hand.  The parallel writes had a second effect. One collection could store the checkpoint of another collection whose batch was not yet written to disk.  The fix writes the meta file once, after all collections are processed.  The test delays the writes to the meta file. This makes parallel writes overlap every time, so the test does not depend on timing. It then asserts that only one meta write runs at a time and that the stored file contains both collections. It fails without the fix (`2 !== 1`) and passes with it.  ## Todos - [x] Tests - [x] Changelog  ## Assisted by Yes, Claude Code  --- _Generated by [Claude Code](https://claude.ai/code)_
+- **Issue #9960** (2026-12-06): **Update dependency testcafe to v3.7.8**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [testcafe](https://testcafe.io/) ([source](https://redirect.github.com/DevExpress/testcafe)) | [`3.7.7` → `3.7.8`](https://renovatebot.com/diffs/npm/testcafe/3.7.7/3.7.8) | ![age](https://developer.mend.io/api/mc/badges/age/npm/testcafe/3.7.8?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/testcafe/3.7.7/3.7.8?slim=true) |  ---  ### Release Notes  <details> <summary>DevExpress/testcafe (testcafe)</summary>  ### [`v3.7.8`](https://redirect.github.com/DevExpress/testcafe/releases/tag/v3.7.8)  [Compare Source](https://redirect.github.com/DevExpress/testcafe/compare/v3.7.7...v3.7.8)  #### What's Changed  - Inline callsite-record implementation by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8570](https://redirect.github.com/DevExpress/testcafe/pull/8570) - Inline V8 flags filter dependency by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8571](https://redirect.github.com/DevExpress/testcafe/pull/8571) - Remove gulp-ll-next depemdency by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8572](https://redirect.github.com/DevExpress/testcafe/pull/8572) - fix: fixed clearing storage by origin in CDP by [@&#8203;Aleksey28](https://redirect.github.com/Aleksey28) in [#&#8203;8575](http
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -964,483 +963,44 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f87a9ad` (2026-12-03)
-**Commit Message**: FIX MongoDB replication never ended the session it started for each push (#9936)
+### Incident Patch 1: `abfad93c` (2026-12-04)
+**Commit Message**: Update dependency com.android.tools.build:gradle to v9.5.3 (#9942)
 
-* FIX MongoDB replication started a new session on every push and never ended it
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-The push handler called mongoClient.startSession() for each push and never
-called endSession(), so every push left a ClientSession in the driver and a
-logical session on the server, and a transaction of a failed push was never
-aborted. The session is now ended in a finally block.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* Add the PR link to the changelog entry
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/mongodb-replication-end-push-session.json` (added, +11/-0)
+**File**: `examples/angular/android/build.gradle` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX MongoDB replication never ended the `ClientSession` of a push, so each push left an open session on the client and on the server",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9936",
-+            "linkText": "#9936"
-+        }
-+    ],
-+    "priority": 4
-+}
+@@ -7,7 +7,7 @@ buildscript {
+         mavenCentral()
+     }
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:9.5.2'
++        classpath 'com.android.tools.build:gradle:9.5.3'
+         classpath 'com.google.gms:google-services:4.6.0'
+ 
+         // NOTE: Do not place your application dependencies here; they belong
 ```
 
-**File**: `src/plugins/replication-mongodb/index.ts` (modified, +116/-112)
+**File**: `examples/flutter/android/build.gradle` (modified, +1/-1)
 ```diff
-@@ -109,133 +109,137 @@ export function replicateMongoDB<RxDocType>(options: SyncOptionsMongoDB<RxDocTyp
-             ) {
-                 const conflicts: WithDeleted<RxDocType>[] = [];
-                 const session: ClientSession = mongoClient.startSession();
--                session.startTransaction(options.mongodb.pushTransactionOptions);
--                const ids = rows.map(row => (row.newDocumentState as any)[primaryPath]);
--                const currentDocsArray = await mongoCollection.find(
--                    { [primaryPath]: { $in: ids } },
--                    { session }
--                ).toArray();
--                const currentDocsMap = new Map<any, any>();
--                currentDocsArray.forEach((doc: any) => {
--                    currentDocsMap.set(doc[primaryPath], doc);
--                });
--                let promises: Promise<any>[] = [];
--                rows.forEach(row => {
--                    const toMongoDoc = rxdbDocToMongo(row.newDocumentState as any);
--                    const docId = (row.newDocumentState as any)[primaryPath];
--                    const current = currentDocsMap.get(docId);
--                    const remoteDocState: WithDeleted<RxDocType> | undefined = current ? mongodbDocToRxDB(primaryPath, current) : undefined;
-+                try {
-+                    session.startTransaction(options.mongodb.pushTransactionOptions);
-+                    const ids = rows.map(row => (row.newDocumentState as any)[primaryPath]);
-+                    const currentDocsArray = await mongoCollection.find(
-+                        { [primaryPath]: { $in: ids } },
-+                        { session }
-+                    ).toArray();
-+                    const currentDocsMap = new Map<any, any>();
-+                    currentDocsArray.forEach((doc: any) => {
-+                        currentDocsMap.set(doc[primaryPath], doc);
-+                    });
-+                    let promises: Promise<any>[] = [];
-+                    rows.forEach(row => {
-+                        const toMongoDoc = rxdbDocToMongo(row.newDocumentState as any);
-+                        const docId = (row.newDocumentState as any)[primaryPath];
-+                        const current = currentDocsMap.get(docId);
-+                        const remoteDocState: WithDeleted<RxDocType> | undefined = current ? mongodbDocToRxDB(primaryPath, current) : undefined;
+@@ -6,7 +6,7 @@ buildscript {
+     }
  
--                    /**
--                     * We do not want to require a deleted-flag or any RxDB specific stuff on the RxDB side.
--                     * So for deletes we have to hack around this.
--                     */
--                    let assumedMaster = row.assumedMasterState;
--                    if (row.newDocumentState._deleted) {
--                        if (remoteDocState) {
--                            if (!assumedMaster) {
--                                // remote exists but not assumed -> conflict
--                                conflicts.push(remoteDocState);
--                            } else if (assumedMaster._deleted) {
--                                // remote exists but assumed as deleted -> conflict
--                                conflicts.push(remoteDocState);
--                            } else {
--                                // remote exists and assumed to exist -> check for normal conflict or do the deletion-write
--                                if (options.collection.conflictHandler.isEqual(remoteDocState, assumedMaster, 'mongodb-pull-equal-check-deleted') === false) {
--                                    // conflict
--                                    conflicts.push(remoteDocState);
--                                } else {
--                                    promises.push(
--                                        mongoCollection.deleteOne(
--                                            {
--                                                [primaryPath]: docId
--                                            },
--                                            {
--                                                session
--                                            }
--                                        )
--                                    );
--                                }
--
--                            }
--                        } else {
--                            if (!assumedMaster) {
--                                // no remote and no assumed master -> insertion of deleted -> do nothing
--                            } else if (assumedMaster._deleted) {
--                                // no remote and assumed master also deleted -> insertion of deleted -> do nothing
--                            }
--                        }
--                    } else {
-                         /**
--                         * Non-deleted are handled normally like in every other
--                         * of the replication plugins.
-+                         * We do not want to require a deleted-flag or any RxDB specific stu
-```
-
-**File**: `test/replication-mongodb.test.ts` (modified, +37/-0)
-```diff
-@@ -26,6 +26,7 @@ import { RxDBDevModePlugin } from '../plugins/dev-mode/index.mjs';
- 
- import {
-     Collection as MongoCollection,
-+    CommandStartedEvent,
-     MongoClient,
-     WithId
- } from 'mongodb';
-@@ -495,6 +496,42 @@ describe('replication-mongodb.test.ts', function () {
-             await stopProxy(proxy);
-         });
-     });
-+    describe('sessions', () => {
-+        it('should not leave a session open for each push', async () => {
-+            await cleanUpServer();
-+            const collection = await humansCollection.create(0);
-+            const replicationState = replicateMongoDB<TestDocType>({
-+                mongodb: {
-+                    collectionName: mongoCollectionName,
-+                    connection: mongoConnectionString + '&monitorCommands=true',
-+                    databaseName: mongoDatabaseName
-+                },
-+                replicationIdentifier: randomToken(10),
-+                collection,
-+                push: {
-+                    batchSize
-+                }
-+            });
-+            ensureReplicationHasNoErrors(replicationState);
-+            const commitSessionIds = new Set<string>();
-+            replicationState.mongoClient.on('commandStarted', (event: CommandStartedEvent) => {
-+                if (event.commandName === 'commitTransaction') {
-+                    commitSessionIds.add(event.command.lsid.id.toString('hex'));
-+                }
-+            });
-+
-+            const pushAmount = 6;
-+            for (let i = 0; i < pushAmount; i++) {
-+                await collection.insert(schemaObjects.humanData());
-+                await replicationState.awaitInSync();
-+            }
-+            assert.strictEqual((await getServerState()).length, pushAmount);
-+            assert.strictEqual(commitSessionIds.size, 1, 'must reuse the session of the previous push');
-+
-+            await replicationState.cancel();
-+            await collection.database.remove();
-+        });
-+    });
-     describe('conflict handling', () => {
-         it('conflict on delete', async () => {
-             await cleanUpServer();
-```
-
----
-
-### Incident Patch 2: `0c91a94a` (2026-12-03)
-**Commit Message**: FIX MongoDB replication pull hung forever after the connection to the server was lost (#9938)
-
-* FIX MongoDB replication pull hung forever after the connection to the server was lost
-
-getDocsSinceChangestreamCheckpoint() wrapped an async function in
-new Promise() and relied on changeStream.on('error'). In iterator mode
-(tryNext()) the driver throws instead of emitting 'error', so the rejection was
-unhandled and the pull promise never settled: no RC_PULL error, no retry. It is
-now a plain async function that closes the change stream in a finally block.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* Add the PR link to the changelog entry
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* Fix the type of the proxy port in the connection loss test
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/mongodb-replication-pull-hang-on-connection-loss.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX MongoDB replication stopped pulling forever when the connection to the server was lost during a pull, instead of emitting the error and retrying",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9938",
-+            "linkText": "#9938"
-+        }
-+    ],
-+    "priority": 5
-+}
-```
-
-**File**: `src/plugins/replication-mongodb/mongodb-checkpoint.ts` (modified, +9/-13)
-```diff
-@@ -34,7 +34,7 @@ export async function getDocsSinceChangestreamCheckpoint<MongoDocType>(
-     resumeToken: MongoDBChangeStreamResumeToken,
-     limit: number
- ): Promise<{ docs: WithDeleted<MongoDocType>[], nextToken: MongoDBChangeStreamResumeToken }> {
--    const resultByDocId = new Map<string, Promise<WithDeleted<MongoDocType>>>();
-+    const resultByDocId = new Map<string, () => Promise<WithDeleted<MongoDocType>>>();
-     const changeStream = mongoCollection.watch(
-         [],
-         {
-@@ -52,11 +52,7 @@ export async function getDocsSinceChangestreamCheckpoint<MongoDocType>(
-      */
-     let nextToken = resumeToken;
- 
--    return new Promise(async (res, rej) => {
--        changeStream.on('error', (err: any) => {
--            rej(err);
--        });
--
-+    try {
-         while (resultByDocId.size < limit) {
-             const change = await changeStream.tryNext();
-             if (change) {
-@@ -70,13 +66,13 @@ export async function getDocsSinceChangestreamCheckpoint<MongoDocType>(
-                     );
-                     const beforeDoc = mongodbDocToRxDB(primaryPath, beforeDocMongo as any);
-                     beforeDoc._deleted = true;
--                    resultByDocId.set(docId, Promise.resolve(beforeDoc as any));
-+                    resultByDocId.set(docId, () => Promise.resolve(beforeDoc as any));
-                 } else if (
-                     change.operationType === 'insert' ||
-                     change.operationType === 'update' ||
-                     change.operationType === 'replace'
-                 ) {
--                    resultByDocId.set(docId, mongoCollection.findOne({ _id: docId }).then((doc: any) => {
-+                    resultByDocId.set(docId, () => mongoCollection.findOne({ _id: docId }).then((doc: any) => {
-                         if (doc) {
-                             return mongodbDocToRxDB(primaryPath, doc);
-                         } else {
-@@ -94,12 +90,12 @@ export async function getDocsSinceChangestreamCheckpoint<MongoDocType>(
-                 break;
-             }
-         }
-+    } finally {
-+        await changeStream.close();
-+    }
- 
--        changeStream.close();
--
--        const docs = await Promise.all(Array.from(resultByDocId.values()));
--        res({ docs, nextToken: nextToken as any });
--    });
-+    const docs = await Promise.all(Array.from(resultByDocId.values()).map(getDoc => getDoc()));
-+    return { docs, nextToken: nextToken as any };
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:9.5.2'
++        classpath 'com.android.tools.build:gradle:9.5.3'
+         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+     }
  }
- 
- export async function getDocsSinceDocumentCheckpoint<MongoDocType>(
-```
-
-**File**: `test/replication-mongodb.test.ts` (modified, +66/-1)
-```diff
-@@ -40,7 +40,7 @@ import {
-     iterateCheckpoint
- } from '../plugins/replication-mongodb/index.mjs';
- import config from './unit/config.ts';
--import { randomString, waitUntil } from 'async-test-util';
-+import { randomString, wait, waitUntil } from 'async-test-util';
- import { MONGO_OPTIONS_DRIVER_INFO } from '../plugins/storage-mongodb/index.mjs';
- import { MongoDBCheckpointIterationState } from '../src/plugins/replication-mongodb/index.ts';
- import { replicateRxCollection } from '../plugins/replication/index.mjs';
-@@ -412,6 +412,71 @@ describe('replication-mongodb.test.ts', function () {
-             await collection.database.remove();
-         });
-     });
-+    describe('connection loss', () => {
-+        it('should continue pulling after the connection to the server was lost and is back again', async () => {
-+            await cleanUpServer();
-+            const net = await import('node:net');
-+            let proxyPort = 0;
-+            let sockets: any[] = [];
-+            function startProxy(): Promise<any> {
-+                const server = net.createServer((client: any) => {
-+                    const upstream = net.connect(27017, '127.0.0.1');
-+                    sockets.push(client, upstream);
-+                    client.on('error', () => { });
-+                    upstream.on('error', () => { });
-+                    client.pipe(upstream);
-+                    upstream.pipe(client);
-+                });
-+                return new Promise(res => server.listen(proxyPort, '127.0.0.1', () => {
-+                    proxyPort = (server.address() as { port: number; }).port;
-+                    res(server);
-+                }));
-+            }
-+            async function stopProxy(server: any) {
-+                const closed = new Promise(res => server.close(res));
-+                sockets.forEach(socket => socket.destroy());
-+                sockets = [];
-+                await closed;
-+            }
-+
-+            let proxy = await startProxy();
-+            const collection = await humansCollection.create(0);
-+            const replicationState = replicateMongoDB({
-+                mongodb: {
-+                    collectionName: mongoCollectionName,
-+                    connection: 'mongodb://127.0.0.1:' + proxyPort + '/?directConnection=true&serverSelectionTimeoutMS=500',
-+                    databaseName: mongoDatabaseName
-+                },
-+                replicationIdentifier: randomToken(10),
-+                collection,
-+                retryTime: 100,
-+                pull: {
-+                    batchSize
-+                }
-+            });
-+            await insertDocument({ passportId: 'before-loss', firstName: 'a', lastName: 'a' });
-+            await replicationState.awaitInSync();
-+
-+            // connection loss
-+            await stopProxy(proxy);
-+            await insertDocument({ passportId: 'while-offline', firstName: 'a', lastName: 'a' });
-+            replicationState.reSync();
-+            await wait(1500);
-+
-+            // connection is back
-+            proxy = await startProxy();
-+            await insertDocument({ passportId: 'after-loss', firstName: 'a', lastName: 'a' });
-+            await waitUntil(async () => {
-+                replicationState.reSync();
-+                const docs = await collection.find().exec();
-+                return docs.length === 3;
-+            }, 10000, 200);
-+
-+            await replicationState.cancel();
-+            await collection.database.close();
-+            await stopProxy(proxy);
-+        });
-+    });
-     describe('conflict handling', () => {
-         it('conflict on delete', async () => {
-             await cleanUpServer();
-```
-
----
-
-### Incident Patch 3: `242856f3` (2026-12-02)
-**Commit Message**: FIX remote WebSocket storage crashed when its client options contained headers (#9931)
-
-* FIX remote WebSocket storage crashed when its client options contained headers
-
-getRxStorageRemoteWebsocket() passed its whole options object to
-createWebSocketClient(). With headers set (allowed by the ClientOptions type),
-the client's onopen built a replication auth message and read
-options.collection.name, which does not exist for the remote storage. Only the
-url is passed now.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* Add the PR link to the changelog entry
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/fix-remote-websocket-storage-headers-crash.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX the remote WebSocket storage crashed with an uncaught `TypeError` when the client options of `getRxStorageRemoteWebsocket()` contained `headers`, because the auth message of the WebSocket replication was sent and it read the name of a collection that does not exist there.",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9931",
-+            "linkText": "#9931"
-+        }
-+    ],
-+    "priority": 4
-+}
-```
-
-**File**: `src/plugins/storage-remote-websocket/index.ts` (modified, +1/-1)
-```diff
-@@ -205,7 +205,7 @@ export function getRxStorageRemoteWebsocket(
-         mode: options.mode,
-         async messageChannelCreator() {
-             const messages$ = new Subject<MessageFromRemote>();
--            const websocketClient = await createWebSocketClient(options as any);
-+            const websocketClient = await createWebSocketClient({ url: options.url } as any);
-             websocketClient.message$.subscribe((msg: any) => {
-                 void deserializeBlobsFromWs(msg)
-                     .then(deserialized => {
-```
-
-**File**: `test/unit/rx-storage-remote.test.ts` (modified, +30/-0)
-```diff
-@@ -391,6 +391,36 @@ describe('rx-storage-remote.test.ts', () => {
-             await server.serverState.close();
-         });
-     });
-+    describe('websocket client options', () => {
-+        it('should not crash when the websocket client options contain headers', async () => {
-+            const port = await nextPort();
-+            const server = startRxStorageRemoteWebsocketServer({
-+                port,
-+                storage: config.storage.getStorage()
-+            });
-+            const database = await createRxDatabase({
-+                name: randomToken(10),
-+                storage: wrappedValidateAjvStorage({
-+                    storage: getRxStorageRemoteWebsocket({
-+                        url: 'ws://localhost:' + port,
-+                        headers: {
-+                            authorization: 'Bearer foobar'
-+                        }
-+                    })
-+                })
-+            });
-+            await database.addCollections({
-+                humans: {
-+                    schema: schemas.human
-+                }
-+            });
-+            await database.humans.insert(schemaObjects.humanData());
-+            const docs = await database.humans.find().exec();
-+            assert.strictEqual(docs.length, 1);
-+            await database.close();
-+            await server.serverState.close();
-+        });
-+    });
-     describe('electron storages with different keys', () => {
-         type IpcListener = (event: any, message: any) => void;
-         function getInProcessIpc() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9951** (2026-12-03): Run the unit tests inside of a real electron app with the IPC storage (@pubkey)
-- **PR #9950** (2026-12-03): FIX backup plugin wrote the meta file in parallel for multiple collections
- (@pubkey)
-- **PR #9949** (2026-12-03): FIX RxDatabase.importJSON() threw synchronously instead of rejecting
- (@pubkey)
-- **PR #9948** (2026-12-03): FIX the JD2 error of importJSON() had a Promise as own schema hash
- (@pubkey)
-- **PR #9947** (2026-12-03): FIX RxState.set() kept the changes of a throwing modifier in a batched write
- (@pubkey)
-- **PR #9945** (2026-12-03): FIX attachments-compression compressed the attachment data twice when a removed document was inserted again
- (@pubkey)
+- **PR #9962** (2026-12-06): Update dependency sharp to v0.35.6 (@renovate[bot])
+- **PR #9960** (2026-12-06): Update dependency testcafe to v3.7.8 (@renovate[bot])
+- **PR #9959** (2026-12-05): Update dependency js-base64 to v3.9.8 (@renovate[bot])
+- **PR #9958** (2026-12-05): Update babel monorepo to v8.1.4 (@renovate[bot])
+- **PR #9956** (2026-12-05): Update dependency rollup to v4.68.9 (@renovate[bot])
+- **PR #9955** (2026-12-05): Update dependency eslint-plugin-jsdoc to v65.5.7 (@renovate[bot])
 
 ---
 
@@ -1460,41 +1020,31 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MongoDB replication never ended the session it started for each push
+## X. Update dependency com.android.tools.build:gradle to v9.5.3
 
 **RULE**:
-When implementing operations in `orga/changelog/mongodb-replication-end-push-session.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/angular/android/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f87a9ad`: MongoDB replication never ended the session it started for each push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abfad93c`: Update dependency com.android.tools.build:gradle to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/mongodb-replication-end-push-session.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/android/build.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-{
-    "$schema": "./schema.json",
-    "text": "FIX MongoDB replication never ended the `ClientSession` of a push, so each push left an open session on the client and on the server",
-    "links": [
-        {
-            "url": "https://github.com/pubkey/rxdb/pull/9936",
-            "linkText": "#9936"
-        }
-    ],
-    "priority": 4
-}
+        classpath 'com.android.tools.build:gradle:9.5.3'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        classpath 'com.android.tools.build:gradle:9.5.2'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f87a9ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abfad93c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

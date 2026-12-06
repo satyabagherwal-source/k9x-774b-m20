@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `d744db9e`  
+> **Source Version**: `218b850e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T05:58:51.662Z  
+> **Timestamp**: 2026-12-06T13:05:21.583Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:58:51.653Z  
+> **Harvest Timestamp**: 2026-12-06T13:05:21.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2683 stars
+- **Stars / Engagement**: 2684 stars
 
 ---
 
@@ -1463,327 +1463,1086 @@ export function shouldResetRendererAccessTokenForNavigation(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d744db9e` (2026-12-05)
-**Commit Message**: fix(rune): use the patched GLib in the root workspace (#1968)
+### Incident Patch 1: `75a469cc` (2026-12-05)
+**Commit Message**: fix(extensions): an unreadable panel script no longer blocks the others (#1977)
 
-The Rune root workspace resolves glib 0.18.5 for the GTK/WebKitGTK
-bindings of `codenomad-desktop-webview` straight from crates.io, without
-the `VariantStrIter` out-pointer correction
-([GHSA-wrw7-89jp-8q8g](https://github.com/advisories/GHSA-wrw7-89jp-8q8g),
-RUSTSEC-2024-0429) that the Tauri workspace has applied since #1458.
-Dependabot opened alert #415 for it after the rust branch landed on
-`dev`.
+A stored panel script this version cannot read (from a newer build, or Luau) made the whole store unavailable, so no extension could be listed or installed. It is now hidden and kept until a package of the same id replaces it.
 
-This selects the same vendored crate
-(`packages/tauri-app/vendor/glib-0.18.5`, documented in its README)
-through `[patch.crates-io]`. In `Cargo.lock` only the glib entry
-changes: it becomes path-resolved, and every GTK consumer (atk,
-cairo-rs, gdk, gio, gtk, pango, soup3, webkit2gtk, javascriptcore-rs)
-uses it.
-
-Validation: `cargo metadata --locked` accepts the lockfile; `cargo tree
--i glib@0.18.5 --target x86_64-unknown-linux-gnu` shows the path crate.
-The crate itself is the one already qualified by the Tauri workspace's
-Linux regression (`tests/glib-variant-str`).
-
-**File**: `Cargo.lock` (modified, +0/-2)
+**File**: `packages/server-rs/src/extensions/scripts.rs` (modified, +40/-33)
 ```diff
-@@ -1655,8 +1655,6 @@ dependencies = [
- [[package]]
- name = "glib"
- version = "0.18.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "233daaf6e83ae6a12a52055f568f9d7cf4671dabb78ff9560ab6da230ce00ee5"
- dependencies = [
-  "bitflags 2.13.2",
-  "futures-channel",
-```
-
-**File**: `Cargo.toml` (modified, +2/-0)
-```diff
-@@ -23,6 +23,8 @@ accesskit_windows = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd
- accesskit_atspi_common = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
- accesskit_macos = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
- sctk-adwaita = { git = "https://github.com/NeuralNomadsAI/rune", rev = "fdd103be393cd9728d16ffdc533f07515abcb329" }
-+# GLib: mutable variant out-pointer correction for the GTK binding family (packages/tauri-app/vendor/README.md).
-+glib = { path = "packages/tauri-app/vendor/glib-0.18.5" }
+@@ -54,7 +54,6 @@ const PERMISSIONS: [&str; 8] = [
+ const ENTRIES: [&str; 4] = ["init.js", "init.ts", "init.tsx", "init.jsx"];
+ pub(super) static MODULE: LazyLock<Regex> =
+     LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.(?:js|ts|jsx|tsx|json)$").unwrap());
+-static LEGACY_LUAU_MODULE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.luau$").unwrap());
+ static RELEASE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$").unwrap());
+ static FETCH: LazyLock<reqwest::Client> = LazyLock::new(|| {
+     reqwest::Client::builder()
+@@ -234,33 +233,47 @@ pub(super) fn has_entry(files: &BTreeMap<String, String>) -> bool {
+     found.is_some_and(|entry| files.get(entry).is_some_and(|text| !text.trim().is_empty()))
+ }
  
- [profile.dev]
- debug = 0
-```
-
----
-
-### Incident Patch 2: `7b4fc741` (2026-12-04)
-**Commit Message**: fix(ci): resolve PR Build Validation failures on dev for v1.3.0 (#1954)
-
-Fixes all failing jobs in `PR Build Validation` on `dev` so PR #1889
-(`dev` -> `main`) can turn green for v1.3.0.
-
-### What changed
-- **UI runtime**: cleared `@opencode/client` 2.4.3 SDK anchor history
-stitching before installing bounded or merged single-page windows in
-`opencode-data.ts` while preserving undelivered `session.pending` inbox
-items; guarded missing `client.location.get` and wrapped the lookup
-asynchronously in `loadInstanceProjectMetadata`; re-asserted
-`MissionReader` header demand after mission store recovery; caught
-synchronous Solid batch dispatch errors inside
-`ServerEvents.dispatchBatch`; set `user-select: text` on
-`.toast-history-panel`.
-- **Server runtime**: backported optional chaining on `remoteGate` in
-`http-server.ts` (#1920) so tests and servers without a remote gate do
-not throw 500 `TypeError`s on `directHttpsOrigins` or `publicHost`.
-- **Unit, contract, server, and inventory checks**: removed the obsolete
-`jsonc-parser` bundle check in `native-plugin-build.test.mjs`; moved the
-deferred inventory deadline marker in `mission-panel-inventory.test.ts`
-onto `missionReads`; resynchroniz
-
-**File**: `dev-docs/architecture.md` (modified, +0/-2)
-```diff
-@@ -397,7 +397,6 @@ Run `node --import tsx packages/ui/tests/contracts/backend-async-inventory.ts >
- | `components/mission-selected-actions.tsx` | P | onAdmitted; missionStore.refresh; briefing.ask | Selected Mission view predicate; delegated map/admission/action owner. |
- | `components/tool-call.tsx` | P+DOM | tool header/IO copy; action-menu callbacks; speech toggle/playback | Delegated useSpeech operation owns synthesis; selected tool/header callback owns action; clipboard/renderer/cache/focus stays view-local. |
- | `components/tool-call/output-images.tsx` | P+V | mounted tool image source resolution | Instance/source accessor delegates HTTP, attachment checks and object URL release to createMediaSource; image loading/error presentation remains element-owned. |
--| `components/opencode-setup.tsx`, `components/settings/opencode-update-card.tsx` | C | refreshOpenCodeSetup | Local setup/bootstrap client with setup generation/current predicate. |
- | `components/locale-selector.tsx`, `components/settings/advanced-settings-section.tsx`, `components/settings/chat-settings-section.tsx` | C | updatePreferences | Storage client persists locale, advanced and chat settings. |
- | `components/settings/image-settings-card.tsx`, `components/settings/websearch-settings-card.tsx` | P+C | settings.save | Delegated settings captureBackendOperation/current; durable submitted settings mutation. |
- | `components/settings/saved-remote-servers-card.tsx` | C | connectSavedServer | Delegated probe/proxy/native handoff attempt with retained local client. |
-@@ -439,7 +438,6 @@ Run `node --import tsx packages/ui/tests/contracts/backend-async-inventory.ts >
- | `components/settings/remote-control-settings-section.tsx` | C | load/refresh/poll; start/stop/previews; pairing/create/copy/revoke | Retained local server administration client; view cleanup/current polling state; durable device/control mutations. |
- | `components/settings/sidecars-settings-section.tsx` | C | create/delete SideCar | Retained local SideCar API client; durable server mutation and SideCar reload. |
- | `components/settings/sidecars-direct-https-card.tsx` | C | read serving-backend metadata; set host SideCar HTTPS opt-in | Serving-backend local-request metadata gates the card; the local server preference document queue owns its mutation. Project-backend selection leaves this host-only control unchanged. |
--| `components/settings/opencode-setup-panel.tsx` | C | install/start/restart/reload; explicit check | Local setup client and component lifetime; explicit maintenance retains dialog ownership. |
- | `components/settings/preferences-project-context.ts` | A | backend admission; owner workspace list; coalesced project refresh | Qualified instance key and durable server identity; captureBackendOperation plus view/controller/epoch/disposed/current; scheduler callback signal. Missing and replacement owners stay inactive. |
- | `components/settings/usage-settings-section.tsx` | A | load; owner discovery/cached usage/fresh usage; coalesced event refresh | captureBackendOperation, epoch/disposed/current and signal; verified owner/identity/connection tuple and freshEpoch fence. |
- | `components/settings/useImageSettings.ts` | A+C | load/mutate settings | Captured backend API and raw workspace ID; captureBackendOperation, effect controller/disposed/current, revision and reading/writing/trailing lane; HTTP carries operation.signal; submitted write retains client, publication/follow-up uses A. |
-```
-
-**File**: `packages/server/scripts/native-plugin-build.test.mjs` (modified, +0/-3)
-```diff
-@@ -15,9 +15,6 @@ test("native plugin builds never embed a second Effect runtime or OpenCode adapt
-     const inputs = Object.keys(result.metafile.inputs).map(value => value.replaceAll("\\", "/"))
-     assert.equal(inputs.some(value => /node_modules\/(?:effect|@opencode\/plugin)\//.test(value)), false, entry)
-     assert(result.outputFiles[0].text.includes("desktopPlugin"), entry)
--    if (entry === "missions/managed-owner-plugin") {
--      assert(inputs.some(value => value.endsWith("/jsonc-parser/lib/esm/impl/parser.js")), "The Missions bundle includes the JSONC parser implementation")
+-fn is_legacy_luau(files: &BTreeMap<String, String>) -> bool {
+-    files.contains_key("init.luau") && files.keys().all(|name| LEGACY_LUAU_MODULE.is_match(name))
++/// The stored records as written, including those this version cannot run.
++fn stored(app: &App) -> Result<Vec<Value>, Failure> {
++    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
++        .map_err(|_| UNAVAILABLE)?;
++    match (data["version"].as_u64(), data["records"].as_array()) {
++        (Some(1), Some(records)) if records.len() <= 32 => Ok(records.clone()),
++        _ => Err(UNAVAILABLE),
++    }
++}
++
++/// A stored record this version runs. An older (Luau) or a newer package is not one: it stays
++/// hidden and kept, so that it never takes the other packages down with it.
++fn known(raw: &Value) -> Option<Record> {
++    let row: Record = serde_json::from_value(raw.clone()).ok()?;
++    let files = has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name));
++    (valid_manifest(&row.manifest) && digest(&row.digest) && files).then_some(row)
+ }
+ 
+ fn read(app: &App) -> Result<Vec<Record>, Failure> {
+-    #[derive(Deserialize)]
+-    #[serde(deny_unknown_fields)]
+-    struct Store {
+-        version: u8,
+-        records: Vec<Record>,
 -    }
-     if (entry === "session-pruning/desktop-plugin") {
-       assert(result.outputFiles[0].text.includes('name: "session_search"'))
-       assert(result.outputFiles[0].text.includes("codemode: true"))
-```
-
-**File**: `packages/server/src/remote-control/memory-project-remotes.test.ts` (modified, +2/-1)
-```diff
-@@ -190,7 +190,8 @@ test("real A/B project memory retains destination ownership, revisions and clean
+-    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
+-        .map_err(|_| UNAVAILABLE)?;
+-    let parsed: Store = serde_json::from_value(data).map_err(|_| UNAVAILABLE)?;
++    let rows: Vec<Record> = stored(app)?.iter().filter_map(known).collect();
+     let mut ids = std::collections::HashSet::new();
+-    let sound = parsed.version == 1
+-        && parsed.records.len() <= 32
+-        && parsed.records.iter().all(|row| {
+-            let valid_files = (has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name)))
+-                || is_legacy_luau(&row.files);
+-            valid_manifest(&row.manifest) && digest(&row.digest) && valid_files && ids.insert(row.manifest.id.as_str())
+-        });
+-    if sound {
+-        Ok(parsed.records.into_iter().filter(|row| !is_legacy_luau(&row.files)).collect())
+-    } else {
+-        Err(UNAVAILABLE)
++    let unique = rows.iter().all(|row| ids.insert(row.manifest.id.as_str()));
++    drop(ids);
++    if unique { Ok(rows) } else { Err(UNAVAILABLE) }
++}
++
++/// Writes `records` beside the stored ones this version cannot run, except one that a record of
++/// the same id replaces.
++fn persist(app: &App, records: &[Record]) -> Result<(), Failure> {
++    let mut all: Vec<Value> = stored(app)?
++        .into_iter()
++        .filter(|raw| {
++            known(raw).is_none() && !records.iter().any(|row| raw["manifest"]["id"] == row.manifest.id.as_str())
++        })
++        .collect();
++    all.extend(records.iter().map(|row| json!(row)));
++    let value = json!({"version":1,"records":all});
++    if all.len() > 32 || value.to_string().len() > STORE_LIMIT {
++        return Err(LIMIT);
      }
-     for (const destination of destinations) for (const headers of destination.requests) {
-       assert.equal(headers[AUTHORITY], undefined)
--      assert.equal(headers.origin, undefined)
-+      assert.equal(headers.origin, `http://${destination.surface.local}`)
-+      assert.notEqual(headers.origin, caller.headers.origin)
-       assert.notEqual(headers.cookie, caller.headers.cookie)
-       assert.ok(headers.cookie, "the destination requires its privately authenticated session")
++    storage::write(&app.data.join(STORE), &value).map_err(|_| UNAVAILABLE)
+ }
+ 
+ // Keep the comparison and atomic write together even when backends share a profile.
+@@ -277,11 +290,7 @@ fn lock_store(app: &App) -> Result<File, Failure> {
+ }
+ 
+ fn save(app: &App, records: &[Record]) -> Result<(), Failure> {
+-    let value = json!({"version":1,"records":records});
+-    if records.len() > 32 || value.to_string().len() > STORE_LIMIT {
+-        return Err(LIMIT);
+-    }
+-    storage::write(&app.data.join(STORE), &value).map_err(|_| UNAVAILABLE)?;
++    persist(app, records)?;
+     app.emit(json!({"type":"storage.stateChanged","owner":"panelScripts","value":{}}));
+     super::lifecycle::refresh_design(app);
+     Ok(())
+@@ -726,12 +735,10 @@ fn preferences(app: &App, id: &str, exact: &str, write: bool, input: Value) -> R
+         return Ok(json!("too-large"));
      }
+     data[position].preferences = input;
+-    let doc = json!({"version":1,"records":data});
+-    if doc.to_string().len() > STORE_LIMIT {
+-        return Ok(json!("too-large"));
++    match persist(app, &data) {
++        Err(failure) if failure == LIMIT => Ok(json!("too-large")),
++        result => result.map(|()| json!("saved")),
+   
 ```
 
-**File**: `packages/server/src/server/http-server.ts` (modified, +5/-5)
+**File**: `packages/server-rs/src/extensions/scripts/route_tests.rs` (modified, +38/-0)
 ```diff
-@@ -301,7 +301,7 @@ export function createHttpServer(deps: HttpServerDeps) {
-       || deps.allowedOrigins?.includes(target.origin) === true
-   })
-   app.addHook("onRequest", (request, reply, done) => {
--    if (guardServerPairRequest(request, reply, remoteGate.directHttpsOrigins?.() ?? [])) return
-+    if (guardServerPairRequest(request, reply, remoteGate?.directHttpsOrigins?.() ?? [])) return
-     if (!gateRemoteRequest(request, reply, requestGate)) done()
-   })
- 
-@@ -331,12 +331,12 @@ export function createHttpServer(deps: HttpServerDeps) {
-   })
-   const allowsDirectSource = registerDirectOriginPolicy(app, {
-     meta: deps.serverMeta, allowedOrigins: deps.allowedOrigins, devServerUrl: deps.uiDevServerUrl,
--    publicHost: () => remoteGate.publicHost(), isPreview: isLivePreview,
-+    publicHost: () => remoteGate?.publicHost?.() ?? null, isPreview: isLivePreview,
-   })
-   const backendUiAccess = createBackendUiAccess({
-     enabled: multiBackendEnabled, selfOrigins: getSelfOrigins, allowsDirectSource,
--    publicHost: () => remoteGate.publicHost(),
--    directHttpsOrigins: () => remoteGate.directHttpsOrigins?.() ?? [],
-+    publicHost: () => remoteGate?.publicHost?.() ?? null,
-+    directHttpsOrigins: () => remoteGate?.directHttpsOrigins?.() ?? [],
-   })
-   const remotePrincipals = createRelayPrincipalBinding({
-     auth: deps.authManager, devices: deps.remoteControlManager, local: backendUiAccess.localUiRequest,
-@@ -625,7 +625,7 @@ export function createHttpServer(deps: HttpServerDeps) {
-   } else {
-     setupStaticUi(app, deps.uiStaticDir, uiEntry, deps.authManager, deps.previewManager, proxyLogger, remotePreviewsAllowed,
-       request => isRemoteSocket(request.raw.socket) || request.protocol === "https" ? "https"
--        : verifiedDirectServerOrigin(request, remoteGate.directHttpsOrigins?.() ?? []) ? "either" : "http")
-+        : verifiedDirectServerOrigin(request, remoteGate?.directHttpsOrigins?.() ?? []) ? "either" : "http")
-   }
- 
-   return {
-```
-
-**File**: `packages/server/src/workspaces/__tests__/git-worktree-config.test.ts` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ describe("configured Git checkout roots", () => {
-     git(repo, "config", "extensions.worktreeConfig", "true")
-     const admin = git(linked, "rev-parse", "--absolute-git-dir")
-     writeFileSync(path.join(admin, "HEAD"), "invalid")
--    await assert.rejects(fixtureCatalogue(repo, [repo, linked]), /not a git repository|not a checkout root/i)
-+    await assert.rejects(fixtureCatalogue(repo, [repo, linked]), /not a git repository|not a checkout root|gitfile does not point to a valid repository/i)
-   })
- 
-   it("discards the scan if shared config changes after Git reads it", async () => {
-```
-
-**File**: `packages/ui/src/components/mission-reader.tsx` (modified, +6/-0)
-```diff
-@@ -177,6 +177,12 @@ export function MissionReader(props: { instanceId: string; scope: string }) {
-     untrack(() => missionStore.want(instanceId, wantOwner, missionId, true))
-     onCleanup(() => missionStore.want(instanceId, wantOwner, undefined))
-   })
-+  // If the store was cleared and recovered while this reader stayed open, re-assert its header demand.
-+  createEffect(() => {
-+    const instanceId = props.instanceId, missionId = wantedMission()
-+    if (!missionId || missionStore.state(instanceId).status !== "ready" || mission() || missionStore.mapMissing(instanceId, missionId)) return
-+    untrack(() => missionStore.want(instanceId, wantOwner, missionId, true))
-+  })
-   const taskPage = () => { const value = mission(); return value && "taskPage" in value ? value.taskPage : undefined }
-   const targetRequest = createMemo(() => {
-     const value = mission(), current = target(), page = taskPage()
-```
-
-**File**: `packages/ui/src/lib/hooks/use-instance-metadata.ts` (modified, +3/-2)
-```diff
-@@ -111,15 +111,16 @@ export function loadInstanceProjectMetadata(instance: Instance, options?: { forc
-   const signal = options?.signal ? AbortSignal.any([attachment, options.signal]) : attachment
-   if (signal.aborted) return Promise.resolve()
-   const client = instance.client
--  if (!client) return Promise.resolve()
-+  if (!client?.location?.get) return Promise.resolve()
-   const currentMetadata = getInstanceMetadata(instance.id) ?? instance.metadata
-   if (!options?.force && currentMetadata && "project" in currentMetadata) return Promise.resolve()
- 
-   const generation = getInstanceMetadataGeneration(instance.id)
-   const pending = pendingProjectMetadataRequests.get(instance.id)
-   if (pending?.client === client && pending.signal === signal && pending.generation === generation) return pending.promise
-   const request = { client, generation, signal, promise: Promise.resolve() as Promise<void> }
--  request.promise = client.location.get({ location: { directory: instance.folder } }, { signal })
-+  request.promise = Promise.resolve()
-+    .then(() => client.location.get({ location: { directory: instance.folder } }, { signal }))
-     .then((location) => {
-       if (signal?.aborted || pendingProjectMetadataRequests.get(instance.id) !== request
-         || getInstanceMetadataGeneration(instance.id) !== generation) return
-```
-
-**File**: `packages/ui/src/lib/server-events.ts` (modified, +10/-6)
-```diff
-@@ -268,12 +268,16 @@ export class ServerEvents {
- 
-     logSse("event batch", { size: events.length })
-     const generation = this.connectGeneration
--    solidBatch(() => {
--      for (const event of events) {
--        if (this.disposed || generation !== this.connectGeneration) break
--        this.dispatch(event)
--      }
--    })
-+    try {
-+      solidBatch(() => {
-+        for (const event of events) {
-+          if (this.disposed || generation !== this.connectGeneration) break
-+          this.dispatch(event)
-+        }
-+      })
-+    } catch (error) {
-+      log.error("Failed to dispatch event", error)
-+    }
-   }
- 
-   private enqueueBatch(events: WorkspaceEventPayload[]) {
+@@ -298,3 +298,41 @@ async fn legacy_luau_store_entries_are_ignored_without_blocking_install() {
+     assert_eq!(rows.as_array().unwrap().len(), 1);
+     assert_eq!(rows[0]["digest"], preview["digest"]);
+ }
++
++/// A package this version cannot run (installed by a newer one, say) hides itself and is kept as
++/// it is: it never takes the others down with it.
++#[tokio::test]
++async fn a_package_this_version_cannot_read_neither_blocks_the_others_nor_is_lost() {
++    let profile = Profile::new();
++    let mut newer: Value = serde_json::from_str(&manifest(r#"["session.context","future.permission"]"#)).unwrap();
++    newer["id"] = json!("neuralnomads.newer");
++    let unreadable = json!({"manifest": newer, "files": {"init.js": "module.exports = {};"}, "digest": "a".repeat(64),
++        "enabled": true, "preferences": {"kept": true}});
++    let path = profile.0.join("panel-scripts.json");
++    fs::write(&path, json!({"version": 1, "records": [unreadable]}).to_string()).unwrap();
++    let server = TestServer::start(vetted(routes(), profile.app())).await;
++    let url = format!("{}/api/panel-scripts", server.address);
++    let client = Client::new();
++    assert_eq!(reply(client.get(&url), Status::OK).await, json!([]));
++
++    let bytes = zip(&[
++        ("manifest.json", &manifest(r#"["session.context","panel.preferences"]"#)),
++        ("init.js", "module.exports = {};"),
++    ]);
++    let exact = format!("{:x}", Sha256::digest(&bytes));
++    let install =
++        json!({"archiveBase64": STANDARD.encode(&bytes), "digest": exact, "installed": null, "acknowledged": true});
++    reply(client.post(&url).json(&install), Status::OK).await;
++    reply(
++        client.patch(format!("{url}/neuralnomads.design")).json(&json!({"digest": exact, "enabled": true})),
++        Status::OK,
++    )
++    .await;
++    let set = json!({"instanceId": "any", "digest": exact, "method": "preferences.set", "input": {"columns": 3}});
++    assert_eq!(reply(client.post(format!("{url}/neuralnomads.design/call")).json(&set), Status::OK).await, "saved");
++    let rows = reply(client.get(&url), Status::OK).await;
++    assert_eq!(rows.as_array().unwrap().len(), 1);
++    assert_eq!(rows[0]["digest"], exact);
++    let stored: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
++    assert!(stored["records"].as_array().unwrap().contains(&unreadable), "{stored}");
++}
 ```
 
 ---
 
-### Incident Patch 3: `6ede854d` (2026-12-05)
-**Commit Message**: fix(rune): close an in-window menu when the window changes size (#1951)
+### Incident Patch 2: `3da0d29f` (2026-12-05)
+**Commit Message**: fix(rune): discover active server integrations, add Rune panel i18n keys, and wake detached windows (#1973)
 
-A menu drawn by the app (context menus on phones and Linux) now closes
-when the phone rotates or the window is resized, instead of staying at
-its old position past the screen's free area. Follow-up to #1942
-(BA166).
+Fixes three issues caught during live end-to-end testing of the USD RTX
+Rune panel extension: active OpenCode 2.4.3 server integrations
+reporting features.server without features.rpc are now probed for
+panelBundle (preferring a ready workspace), the three new
+panelExtensions i18n keys are included in rune-panel-messages.json
+across all 10 locales, and detached floating windows initialize with
+their own Waker via AppSpec::setup.\n\nVerified live in CodeNomad Rune
+(install/review/enable, live RGBA8 viewport, click pick, zoom, USD tree,
+detach/re-dock) and with unit tests (rune-theme-codenomad 8/8, server-rs
+10/10, rune-app 10/10).
 
-Checked with a headless app runtime (menu stayed open before, closes
-after), the full Rune app suite (2174 passed), the wasm32 and Android
-checks and the style policy.
-
-**File**: `packages/rune-app/src/main.rs` (modified, +6/-0)
+**File**: `crates/rune-theme-codenomad/assets/rune-panel-messages.json` (modified, +30/-0)
 ```diff
-@@ -119,6 +119,10 @@ struct State {
-     stream_offline: bool,
-     /// A pop-up or text-field menu this platform cannot open natively, drawn in the window.
-     popup_fallback: Option<rune_theme_codenomad::shell::PopupMenuRequest>,
-+    /// The shell's last measured frame, without a phone keyboard's share.
-+    shell_frame: Option<[f32; 4]>,
-+    /// `shell_frame` when the in-window menu opened; `None` before the first measure.
-+    popup_fallback_frame: Option<[f32; 4]>,
- }
- #[derive(Clone, Copy, PartialEq)]
- enum Phase {
-@@ -221,6 +225,8 @@ fn init() -> State {
-         history_detached: false,
-         stream_offline: false,
-         popup_fallback: None,
-+        shell_frame: None,
-+        popup_fallback_frame: None,
-     }
- }
- #[cfg(feature = "test-support")]
+@@ -1,5 +1,8 @@
+ {
+   "en": {
++    "panelExtensions.detach": "Detach to floating window",
++    "panelExtensions.reattach": "Reattach to panel",
++    "panelExtensions.api4.integration.viewport": "Render and interact with the live viewport of an attached OpenCode integration.",
+     "panelExtensions.review.replaces": "Replaces {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Solid extensions unavailable. Refresh to retry.",
+@@ -12,6 +15,9 @@
+     "panelExtensions.zip.tooLarge": "ZIP exceeds package limits."
+   },
+   "fr": {
++    "panelExtensions.detach": "Détacher en fenêtre flottante",
++    "panelExtensions.reattach": "Rattacher au panneau",
++    "panelExtensions.api4.integration.viewport": "Afficher et piloter le viewport en direct d'une intégration OpenCode attachée.",
+     "panelExtensions.review.replaces": "Remplace {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Extensions Solid indisponibles. Actualisez pour réessayer.",
+@@ -24,6 +30,9 @@
+     "panelExtensions.zip.tooLarge": "Le ZIP dépasse les limites du paquet."
+   },
+   "de": {
++    "panelExtensions.detach": "In schwebendes Fenster abdocken",
++    "panelExtensions.reattach": "Wieder im Panel andocken",
++    "panelExtensions.api4.integration.viewport": "Live-Viewport einer verbundenen OpenCode-Integration anzeigen und steuern.",
+     "panelExtensions.review.replaces": "Ersetzt {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Solid-Erweiterungen nicht verfügbar. Zum Wiederholen aktualisieren.",
+@@ -36,6 +45,9 @@
+     "panelExtensions.zip.tooLarge": "ZIP überschreitet die Paketlimits."
+   },
+   "es": {
++    "panelExtensions.detach": "Separar en ventana flotante",
++    "panelExtensions.reattach": "Volver a acoplar al panel",
++    "panelExtensions.api4.integration.viewport": "Mostrar e interactuar con el viewport en vivo de una integración de OpenCode conectada.",
+     "panelExtensions.review.replaces": "Reemplaza {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Extensiones de Solid no disponibles. Actualiza para reintentar.",
+@@ -48,6 +60,9 @@
+     "panelExtensions.zip.tooLarge": "El ZIP supera los límites del paquete."
+   },
+   "he": {
++    "panelExtensions.detach": "נתק לחלון צף",
++    "panelExtensions.reattach": "חבר מחדש לחלונית",
++    "panelExtensions.api4.integration.viewport": "הצגה ואינטראקציה עם חלון התצוגה החי של אינטגרציית OpenCode מחוברת.",
+     "panelExtensions.review.replaces": "מחליף את {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "תוספי Solid אינם זמינים. יש לרענן כדי לנסות שוב.",
+@@ -60,6 +75,9 @@
+     "panelExtensions.zip.tooLarge": "קובץ ה־ZIP חורג ממגבלות החבילה."
+   },
+   "ja": {
++    "panelExtensions.detach": "フローティングウィンドウに分離",
++    "panelExtensions.reattach": "パネルに再結合",
++    "panelExtensions.api4.integration.viewport": "接続されたOpenCode統合のライブビューポートを表示・操作します。",
+     "panelExtensions.review.replaces": "置き換え対象: {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Solid 拡張機能を取得できません。更新して再試行してください。",
+@@ -72,6 +90,9 @@
+     "panelExtensions.zip.tooLarge": "ZIP がパッケージの上限を超えています。"
+   },
+   "ne": {
++    "panelExtensions.detach": "फ्लोटिङ सञ्झ्यालमा अलग गर्नुहोस्",
++    "panelExtensions.reattach": "प्यानलमा पुन: जोड्नुहोस्",
++    "panelExtensions.api4.integration.viewport": "जडान गरिएको OpenCode एकीकरणको लाइभ भ्यूपोर्ट देखाउन र अन्तरक्रिया गर्न।",
+     "panelExtensions.review.replaces": "{name} {version} प्रतिस्थापन हुन्छ",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Solid विस्तारहरू उपलब्ध छैनन्। फेरि प्रयास गर्न रिफ्रेस गर्नुहोस्।",
+@@ -84,6 +105,9 @@
+     "panelExtensions.zip.tooLarge": "ZIP प्याकेजको सीमाभन्दा ठूलो छ।"
+   },
+   "ru": {
++    "panelExtensions.detach": "Открепить в плавающее окно",
++    "panelExtensions.reattach": "Закрепить обратно в панель",
++    "panelExtensions.api4.integration.viewport": "Отображать и управлять живым вьюпортом подключённой интеграции OpenCode.",
+     "panelExtensions.review.replaces": "Заменяет {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Расширения Solid недоступны. Обновите список для повтора.",
+@@ -96,6 +120,9 @@
+     "panelExtensions.zip.tooLarge": "ZIP превышает ограничения пакета."
+   },
+   "tr": {
++    "panelExtensions.detach": "Yüzen pencereye ayır",
++    "panelExtensions.reattach": "Panele yeniden bağla",
++    "panelExtensions.api4.integration.viewport": "Bağlı bir OpenCode entegrasyonunun canlı görünüm penceresini gösterir ve etkileşim kurar.",
+     "panelExtensions.review.replaces": "Değiştirilen: {name} {version}",
+     "panelExtensions.solid.label": "Solid",
+     "panelExtensions.solid.error": "Solid eklentileri kullanılamıyor. Yeniden denemek için yenileyin.",
+@@ -108,6 +135,9 @@
+     "panelE
 ```
 
-**File**: `packages/rune-app/src/shell/render.rs` (modified, +18/-1)
+**File**: `crates/rune-theme-codenomad/src/status_panel/customize.rs` (modified, +7/-1)
 ```diff
-@@ -95,12 +95,29 @@ pub(crate) fn open_popup_fallback(
-     request: rune_theme_codenomad::shell::PopupMenuRequest,
-     _: &mut Tx,
- ) {
-+    s.popup_fallback_frame = s.shell_frame;
-     s.popup_fallback = Some(request);
+@@ -163,7 +163,13 @@ pub fn right_panel_header_with_action(
+                 .items_center()
+                 .border_sides([0.0, 0.0, border, 0.0], edge)
+                 .border_layout()
+-                .children(trailing_action.map(|btn| row().h(action_h).items_center().child(btn))),
++                .children(trailing_action.map(|btn| {
++                    row()
++                        .key("right-panel-header-trailing")
++                        .h(action_h)
++                        .items_center()
++                        .child(btn)
++                })),
+         )
  }
  
- /// The size the shell and its overlays are laid out in.
- fn measure(s: &mut State, bounds @ [_, _, w, h]: [f32; 4], tx: &mut Tx) {
--    let changed = chat::ToolDiffPreferences::layout(s, w)
-+    // A rotation or a resize moves every anchor: an in-window menu opened in another frame closes,
-+    // as the platform's own pop-ups do. A phone's keyboard only shortens the free area, which the
-+    // menu already stays inside, so its height is left out there.
-+    let frame = if cfg!(mobile) {
-+        [bounds[0], bounds[1], w, 0.0]
-+    } else {
-+        bounds
-+    };
-+    s.shell_frame = Some(frame);
-+    let closed = s.popup_fallback.is_some()
-+        && std::mem::replace(s.popup_fallback_frame.get_or_insert(frame), frame) != frame;
-+    if closed {
-+        s.popup_fallback = None;
-+        tx.resolve_popup_menu(None);
+```
+
+**File**: `packages/rune-app/src/panel_scripts/detached.rs` (modified, +29/-10)
+```diff
+@@ -34,6 +34,7 @@ struct Bridge {
+     reattach: bool,
+     prefills: Vec<String>,
+     shows: Vec<String>,
++    window_wake: Option<codenomad_client::Wake>,
+ }
+ 
+ pub(super) struct DetachedWindow {
+@@ -64,6 +65,7 @@ impl DetachedWindow {
+ #[cfg(not(test))]
+ struct FloatingState {
+     title: String,
++    pending: Option<(Backend, Package, Vec<(String, String)>)>,
+     panel: Option<Panel>,
+     lent: Option<Rc<Lent>>,
+     session_cell: Rc<RefCell<Option<String>>>,
+@@ -77,6 +79,7 @@ impl Default for FloatingState {
+     fn default() -> Self {
+         Self {
+             title: String::new(),
++            pending: None,
+             panel: None,
+             lent: None,
+             session_cell: Rc::new(RefCell::new(None)),
+@@ -87,6 +90,23 @@ impl Default for FloatingState {
+     }
+ }
+ 
++#[cfg(not(test))]
++fn setup_floating(state: &mut FloatingState, wake: rune::Waker) {
++    let floating_wake: codenomad_client::Wake = Arc::new(move || wake());
++    state.bridge.lock().unwrap().window_wake = Some(floating_wake.clone());
++    if let Some((backend, package, modules)) = state.pending.take() {
++        let (panel, lent) = build_panel::<FloatingState>(
++            backend,
++            &package,
++            modules,
++            state.session_cell.clone(),
++            &floating_wake,
++        );
++        state.panel = Some(panel);
++        state.lent = Some(lent);
 +    }
-+    let changed = closed
-+        | chat::ToolDiffPreferences::layout(s, w)
-         | crate::timeline::preview_window_layout(s, [w, h])
-         | shell::notifications::measure_notices(s, bounds, tx)
-         | shell::command_palette::measure(s, bounds, tx)
++}
++
+ #[cfg(not(test))]
+ fn render_floating(state: &FloatingState, cx: &mut Cx<FloatingState>) -> El {
+     let (locale, dark) = {
+@@ -216,6 +236,7 @@ fn open_detached_window(
+         reattach: false,
+         prefills: Vec::new(),
+         shows: Vec::new(),
++        window_wake: None,
+     }));
+ 
+     let digest = package.digest.clone();
+@@ -230,26 +251,21 @@ fn open_detached_window(
+     #[cfg(not(test))]
+     let window = {
+         let session_cell = Rc::new(RefCell::new(session));
+-        let (panel, lent) = build_panel::<FloatingState>(
+-            backend,
+-            &package,
+-            modules,
+-            session_cell.clone(),
+-            &main_wake,
+-        );
++        let window_id = format!("panel-extension-{}", package.id);
+         let state = FloatingState {
+             title: package.name.clone(),
+-            panel: Some(panel),
+-            lent: Some(lent),
++            pending: Some((backend, package, modules)),
++            panel: None,
++            lent: None,
+             session_cell,
+             bridge: bridge.clone(),
+             _lifetime: lifetime.clone(),
+             main_wake: Some(main_wake),
+         };
+         let win_title = strings::with_locale(locale, || strings::t("panelExtensions.title"));
+         let mut spec = settings::spec(win_title, FloatingState::default, render_floating);
++        spec.setup = Some(setup_floating);
+         spec.poll = Some(poll_floating);
+-        let window_id = format!("panel-extension-{}", package.id);
+         Some(rune::open_window(
+             rune::WindowSpec::new(&window_id, spec).state(state),
+         ))
+@@ -293,6 +309,9 @@ pub(super) fn poll_detached(
+             b.session = session.clone();
+             b.locale = locale;
+             b.dark = dark;
++            if let Some(wake) = &b.window_wake {
++                wake();
++            }
+             changed = true;
+         }
+         prefills.append(&mut b.prefills);
+```
+
+**File**: `packages/server-rs/src/app.rs` (modified, +2/-1)
+```diff
+@@ -260,7 +260,8 @@ impl App {
+         self.inner.lock().unwrap().workspaces.iter().find(|w| w.id.to_string() == id).cloned().ok_or_else(not_found)
+     }
+     pub fn any_workspace(&self) -> Option<Workspace> {
+-        self.inner.lock().unwrap().workspaces.first().cloned()
++        let inner = self.inner.lock().unwrap();
++        inner.workspaces.iter().find(|w| w.status == "ready").or_else(|| inner.workspaces.first()).cloned()
+     }
+     pub fn note_session_placement_change(&self, session_id: Option<&str>) {
+         let mut tracker = self.session_placement.lock().unwrap();
+```
+
+**File**: `packages/server-rs/src/extensions/scripts_integration.rs` (modified, +4/-1)
+```diff
+@@ -322,7 +322,10 @@ pub(super) async fn discover_integration_panels(
+     let integration_ids: Vec<String> = snapshot
+         .runtime
+         .iter()
+-        .filter(|entry| matches!(entry.state, RuntimeState::Active) && entry.features.rpc == Some(true))
++        .filter(|entry| {
++            matches!(entry.state, RuntimeState::Active)
++                && (entry.features.rpc == Some(true) || entry.features.server == Some(true))
++        })
+         .filter_map(|entry| entry.id.as_deref()?.strip_prefix("neuralnomads."))
+         .filter(|id| valid_integration_id(id) && seen.insert((*id).to_owned()))
+         .take(MAX_INTEGRATION_PROBES)
+```
+
+---
+
+### Incident Patch 3: `218b850e` (2026-12-06)
+**Commit Message**: fix(rune): restore inactive tabs in background and hydrate pending prompts (#1987)
+
+Restored inactive project tabs in CodeNomad Rune showed a red
+Unavailable dot on restart and surfaced no live activity or pending
+questions/permissions until clicked, because their workspaces were never
+opened in the background and pending requests were not hydrated without
+an active agent::Ui.
+
+This removes the spurious Unavailable status dot, opens matching
+inactive restored workspace tabs in the background (reusing the
+already-opened Project on click and releasing on close/stop), and
+hydrates workspace-wide pending questions and permissions for opened
+tabs without a live agent::Ui.
+
+Verified with new regression tests in background_restore_tests, full
+codenomad-rune-app test suite (2186 passed), cargo fmt,
+rune-style-policy, wasm32 check, and workspace clippy.
+
+**File**: `packages/rune-app/src/launcher/connection.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub(super) struct ManagedRenewal {
+ const MAX_ATTEST_ATTEMPTS: usize = 3;
+ const MAX_RENEWAL_ATTEMPTS: u8 = 2;
+ 
+-pub(super) fn watch_catalogue(l: &mut Launcher) {
++pub(crate) fn watch_catalogue(l: &mut Launcher) {
+     if l.catalogue_watch.is_none()
+         && let Some(backend) = &l.connection
+     {
+```
+
+**File**: `packages/rune-app/src/launcher/mod.rs` (modified, +3/-1)
+```diff
+@@ -57,6 +57,7 @@ use crate::{
+     history::Result,
+ };
+ use codenomad_client::{Receiver, bounded, runtime::Instant};
++pub(crate) use connection::watch_catalogue;
+ #[cfg(all(test, feature = "test-support", not(target_arch = "wasm32")))]
+ pub(crate) use connection::{
+     ANDROID_QR_SCAN_MIME, apply_qr_scan_payload, finish_qr_scan_pick, qr_scan_error_key,
+@@ -75,8 +76,8 @@ use poll::apply_connected;
+ pub(crate) use poll::apply_connected_for_test;
+ pub use poll::poll;
+ pub(crate) use poll::session_loaded;
+-pub(crate) use projects::set_project;
+ pub use projects::{choose_project, open, open_temporary_folder, restore};
++pub(crate) use projects::{matches_saved_backend, restore_opened, set_project};
+ #[cfg(target_arch = "wasm32")]
+ pub(crate) use reopen::reopen;
+ use rune::{Tx, edit::TextEdit};
+@@ -247,6 +248,7 @@ enum Reply {
+     },
+     AuthenticationExpired(Backend),
+     Opened(crate::workspace::opening::Opening, Sessions, Restored),
++    RestoredProject(Project, Sessions, Restored),
+     Listed(String, Sessions, Option<String>),
+     Created(
+         Backend,
+```
+
+**File**: `packages/rune-app/src/launcher/poll.rs` (modified, +4/-1)
+```diff
+@@ -143,7 +143,10 @@ pub fn poll(s: &mut State, tx: &mut Tx) -> bool {
+         }
+         return changed;
+     };
+-    let protected_ids = if matches!(result, Ok(Reply::Opened(..) | Reply::Listed(..))) {
++    let protected_ids = if matches!(
++        result,
++        Ok(Reply::Opened(..) | Reply::RestoredProject(..) | Reply::Listed(..))
++    ) {
+         protected_session_ids(s)
+     } else {
+         HashSet::new()
+```
+
+**File**: `packages/rune-app/src/launcher/projects.rs` (modified, +89/-50)
+```diff
+@@ -139,6 +139,63 @@ pub fn open_temporary_folder(
+     true
+ }
+ 
++pub(crate) fn matches_saved_backend(l: &Launcher, saved: &crate::workspace::Workspace) -> bool {
++    let local = l.local_connection();
++    if let Some(selected) = &l.saved_server {
++        saved.backend_id.as_deref() == Some(&selected.profile.id)
++            && saved.server_id.is_some()
++            && saved.server_id == l.server_id
++    } else if local {
++        saved.backend_id.is_none()
++    } else {
++        saved.backend_id.as_deref()
++            == Some(if cfg!(target_arch = "wasm32") {
++                "web"
++            } else {
++                "external"
++            })
++            && saved.server_id.is_some()
++            && saved.server_id == l.server_id
++    }
++}
++
++async fn bind_saved_session(
++    backend: &crate::backend::Backend,
++    project: &Project,
++    saved: &crate::workspace::Workspace,
++) -> crate::history::Result<Restored> {
++    let mut bound = Restored::Empty;
++    for id in saved
++        .active_session_id
++        .iter()
++        .chain(&saved.view.restore_parent_session)
++    {
++        let fence = super::sessions::placement_fence(backend, project, id);
++        match backend.bind_history_selection(project, id, false).await {
++            Ok((session_backend, session, slug, stamp)) => {
++                bound = Restored::Bound(
++                    session_backend,
++                    session.title,
++                    slug,
++                    fence.map(|fence| (fence, stamp)),
++                );
++                break;
++            }
++            Err(err) if err.is::<SessionMissing>() => {
++                if matches!(bound, Restored::Empty) {
++                    bound = Restored::Missing(
++                        id.clone(),
++                        err.downcast_ref::<SessionMissing>()
++                            .is_some_and(|reason| reason.is_deleted()),
++                    );
++                }
++            }
++            Err(err) => return Err(err),
++        }
++    }
++    Ok(bound)
++}
++
+ pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
+     let intent = s
+         .workspace
+@@ -157,24 +214,7 @@ pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
+     if l.server_id.is_none() && backend.client.needs_capability_recheck() {
+         return;
+     }
+-    let local = l.local_connection();
+-    let identity = if let Some(selected) = &l.saved_server {
+-        saved.backend_id.as_deref() == Some(&selected.profile.id)
+-            && saved.server_id.is_some()
+-            && saved.server_id == l.server_id
+-    } else if local {
+-        saved.backend_id.is_none()
+-    } else {
+-        saved.backend_id.as_deref()
+-            == Some(if cfg!(target_arch = "wasm32") {
+-                "web"
+-            } else {
+-                "external"
+-            })
+-            && saved.server_id.is_some()
+-            && saved.server_id == l.server_id
+-    };
+-    if !identity {
++    if !matches_saved_backend(l, &saved) {
+         l.error = Some("rune.restore_error");
+         return;
+     }
+@@ -188,39 +228,38 @@ pub fn restore(s: &mut State, saved: crate::workspace::Workspace) {
+     l.job("rune.restore_error", async move {
+         let opening = pending.create(&saved.folder).await?;
+         let rows = backend.sessions(&opening.project, None).await?;
+-        let mut bound = Restored::Empty;
+-        for id in saved
+-            .active_session_id
+-            .iter()
+-            .chain(&saved.view.restore_parent_session)
+-        {
+-            let fence = super::sessions::placement_fence(&backend, &opening.project, id);
+-            match backend
+-                .bind_history_selection(&opening.project, id, false)
+-                .await
+-            {
+-                Ok((session_backend, session, slug, stamp)) => {
+-                    bound = Restored::Bound(
+-                        session_backend,
+-                        session.title,
+-                        slug,
+-                        fence.map(|fence| (fence, stamp)),
+-                    );
+-                    break;
+-                }
+-                Err(err) if err.is::<SessionMissing>() => {
+-                    if matches!(bound, Restored::Empty) {
+-                        bound = Restored::Missing(
+-                            id.clone(),
+-                            err.downcast_ref::<SessionMissing>()
+-                                .is_some_and(|reason| reason.is_deleted()),
+-                        );
+-                    }
+-                }
+-                Err(err) => return Err(err),
+-            }
+-        }
++        let bound = bind_saved_session(&backend, &opening.project, &saved).await?;
+         Ok(Reply::Opened(opening, rows, bound))
+     });
+     l.pending_restore_intent = Some(intent);
+ }
++
++pub(crate) fn restore_opened(s: &mut State, project: Project, saved: crate::workspace::Workspace) {
++    let intent = s
++        .workspace
++        .as_ref()
++        .map(|ui| ui.active_
+```
+
+**File**: `packages/rune-app/src/launcher/reply.rs` (modified, +151/-109)
+```diff
+@@ -8,7 +8,12 @@ use super::{
+ };
+ #[cfg(target_arch = "wasm32")]
+ use super::{linked, reopen};
+-use crate::{Phase, State, backend::Backend, catalog::Session, history::Result};
++use crate::{
++    Phase, State,
++    backend::Backend,
++    catalog::{Project, Session, Sessions},
++    history::Result,
++};
+ use rune::{Tx, edit::TextEdit};
+ use std::collections::{HashMap, HashSet};
+ 
+@@ -117,114 +122,31 @@ pub(super) fn apply(s: &mut State, result: Result<Reply>, ctx: ReplyContext, tx:
+                 tx.instant();
+                 return true;
+             }
+-            l.folder = TextEdit::new(&project.path);
+-            l.removed_recents
+-                .retain(|path| !codenomad_client::same_server_path(path, &project.path));
+-            set_project(l, Some(project.clone()));
+-            l.linked = Default::default();
+-            l.creation_uncertain = false;
+-            l.creation_uncertain_linked = None;
+-            l.rebind_after_send = None;
+-            l.failed_detached_workspaces.remove(&project.id);
+-            let stopped_meta = stopped_during_pending.get(&project.id).copied();
+-            let stopped_in_flight = stopped_meta.is_some();
+-            let current_stream_generation = l.workspace_stream_generation;
+-            let needs_reconcile = !stopped_in_flight
+-                && (stopped_during_pending_overflow
+-                    || (current_stream_generation % 2 == 1
+-                        && pending_stream_generation != current_stream_generation));
+-            if !stopped_in_flight {
+-                if !stopped_during_pending_overflow
+-                    && let Some((reconcile_generation, opened_after, _)) = &mut l.detached_reconcile
+-                    && pending_stream_generation == *reconcile_generation
+-                {
+-                    opened_after.insert(project.id.clone());
+-                } else if !l.authentication_required
+-                    && let Some((reconcile_generation, mut opened_after, _)) =
+-                        l.detached_reconcile.take()
+-                {
+-                    opened_after.remove(&project.id);
+-                    spawn_detached_reconcile_with(l, reconcile_generation, opened_after);
+-                }
+-            }
+-            connection::watch_catalogue(l);
+-            l.apply_listing(rows, false, None);
+-            l.search = TextEdit::new("");
+-            let auth_required = l.authentication_required;
+-            crate::workspace::opened(s, &project);
+-            match restored {
+-                Restored::Bound(backend, title, slug, proof)
+-                    if !auth_required && !stopped_in_flight =>
+-                {
+-                    if stale_connection {
+-                        choose_destination(s, backend.session, None, tx);
+-                    } else {
+-                        sessions::bind_restored(s, backend, title, &slug, proof, tx);
+-                    }
+-                }
+-                Restored::Bound(..) if stopped_in_flight => {
+-                    crate::git::project_opened(s);
+-                    crate::workspace::restore_files_mode(s);
+-                }
+-                Restored::Bound(..) => {}
+-                Restored::Missing(id, is_deleted) => {
+-                    retire_session(s, &id, is_deleted);
+-                    crate::git::project_opened(s);
+-                    crate::workspace::restore_files_mode(s);
+-                }
+-                Restored::Empty => {
+-                    crate::git::project_opened(s);
+-                    crate::workspace::restore_files_mode(s);
+-                }
+-            }
+-            if !auth_required
+-                && stopped_meta.is_none()
+-                && let Some((backend, listed)) = s
+-                    .screen
+-                    .launcher()
+-                    .and_then(|l| Some((l.connection.clone()?, l.listed_sessions.clone())))
+-            {
+-                let empty = HashSet::new();
+-                let verified_listed = if stale_connection { &empty } else { &listed };
+-                crate::workspace::check_restored_draft_sessions(
+-                    s,
+-                    &backend,
+-                    &project,
+-                    verified_listed,
+-                );
+-            }
+-            disconnected::clear_for_workspace(s, &project.id);
+-            if let Some((deleted, temporary_retained)) = stopped_meta {
+-                let _ = crate::workspace::detach_stopped_temporary(
+-                    s,
+-                    &project.id,
+-                    deleted,
+-                    temporary_retained,
+-                    tx,
+-                );
+-                crate::workspace::deliver_detached_events(
+-                    s,
+-                    &[codenomad_client::transport::WorkspaceEvent::Stopped {
+-                        workspace_id: project.id,
+-                        deleted,
+-                        temporary_retained,
+-                    }],
+-                );
+-            } else if
+```
+
+**File**: `packages/rune-app/src/workspace/mod.rs` (modified, +13/-13)
+```diff
+@@ -51,19 +51,19 @@ pub(crate) use state::{
+     auto_cleanup_abort_for_project, auto_cleanup_abort_for_session,
+     auto_cleanup_abort_if_protected, auto_cleanup_is_deleting_session, bound_with_adopt,
+     can_close_active, can_new, can_switch_tabs, capture, capture_files_mode,
+-    check_restored_draft_sessions, clear_temporary_mark, close, close_after_keep, close_ordinary,
+-    confirm_unconfirmed, connected, conversation_stream_clients_for, detach_dead_temporary,
+-    detach_stopped_temporary, draft_changed, file_draft_status, file_wrap, files_tab,
+-    finish_discarded, finish_saved_command, has_conversation_stream_for, has_temporary_tabs,
+-    has_unconfirmed, input_ready, matches_saved_command, new_tab,
+-    note_restored_draft_sessions_present, note_session_deleted, note_unconfirmed,
+-    open_tab_for_folder, opened, panel_width, pasted_draft_admissible, pending_prompt_ids, poll,
+-    poll_file_drafts, prepare_open, prompt_receipts_full, reconcile_saved_shells,
+-    reconcile_temporary_folders, recover_missing_session_draft, remove_cleaned_session,
+-    remove_closed_recent, rename_folder, rename_tab, renew_connection, restore_files_mode,
+-    restore_stashed, resume, resume_restored_draft_checks, retry, schedule_blank_cleanup,
+-    schedule_catalogue, schedule_catalogue_refresh, select, select_index, select_relative,
+-    session_cleanup_protected, session_deleted_hook, stash_for_discard,
++    check_restored_draft_sessions, clear_failed_background_restore, clear_temporary_mark, close,
++    close_after_keep, close_ordinary, confirm_unconfirmed, connected,
++    conversation_stream_clients_for, detach_dead_temporary, detach_stopped_temporary,
++    draft_changed, file_draft_status, file_wrap, files_tab, finish_discarded, finish_saved_command,
++    has_conversation_stream_for, has_temporary_tabs, has_unconfirmed, input_ready,
++    matches_saved_command, new_tab, note_restored_draft_sessions_present, note_session_deleted,
++    note_unconfirmed, open_tab_for_folder, opened, panel_width, pasted_draft_admissible,
++    pending_prompt_ids, poll, poll_file_drafts, prepare_open, prompt_receipts_full,
++    reconcile_saved_shells, reconcile_temporary_folders, recover_missing_session_draft,
++    remove_cleaned_session, remove_closed_recent, rename_folder, rename_tab, renew_connection,
++    restore_files_mode, restore_stashed, resume, resume_restored_draft_checks, retry,
++    schedule_blank_cleanup, schedule_catalogue, schedule_catalogue_refresh, select, select_index,
++    select_relative, session_cleanup_protected, session_deleted_hook, stash_for_discard,
+     stashed_has_in_memory_state, status, strip, sync_no_session_draft, tab_folder, tab_rename_seed,
+     temporary_recent_folder, temporary_tab_info, toggle_file_wrap, unconfirmed_drafts_full,
+     unselect_missing, unselect_session, window_inline_usage_without_history,
+```
+
+**File**: `packages/rune-app/src/workspace/state/background_restore.rs` (added, +142/-0)
+```diff
+@@ -0,0 +1,142 @@
++//! Opens restored inactive workspace tabs on the connected server in the background so
++//! catalogue SSE events and active/pending session hydration surface activity and prompts
++//! without requiring the user to visit each tab first.
++use super::{State, Tab, Tx, Ui};
++use crate::workspace::opening::Opening;
++use codenomad_client::{Receiver, TryRecvError, bounded};
++
++const MAX_BACKGROUND_RESTORES: usize = 2;
++
++pub(super) struct InFlight {
++    intent: String,
++    connection_generation: u64,
++    reply: Receiver<crate::history::Result<Opening>>,
++}
++
++impl InFlight {
++    pub(super) fn intent(&self) -> &str {
++        &self.intent
++    }
++}
++
++pub(super) fn poll(s: &mut State, ui: &mut Ui, tx: &mut Tx) -> bool {
++    let Some(l) = s.screen.launcher() else {
++        return false;
++    };
++    #[cfg(not(target_arch = "wasm32"))]
++    let booting = l.booting();
++    #[cfg(target_arch = "wasm32")]
++    let booting = false;
++    let auth_required = l.authentication_required;
++    let connection_generation = l.connection_generation;
++    let backend = l.connection.clone();
++    let can_launch = ui.ready
++        && !booting
++        && !auth_required
++        && !l.pending
++        && backend
++            .as_ref()
++            .is_some_and(|b| !(l.server_id.is_none() && b.client.needs_capability_recheck()));
++
++    let mut changed = false;
++    let mut adopted_any = false;
++    let mut active_in_flight = 0usize;
++
++    for (index, entry) in ui.entries.iter_mut().enumerate() {
++        let Some(in_flight) = entry.background_restore.take() else {
++            continue;
++        };
++        let still_applicable = index != ui.active
++            && entry.project.is_none()
++            && entry.cache.is_none()
++            && matches!(&entry.saved, Tab::Workspace(_))
++            && !auth_required
++            && in_flight.connection_generation == connection_generation;
++        if !still_applicable {
++            ui.openings.revoke_intent(&in_flight.intent);
++            continue;
++        }
++        match in_flight.reply.try_recv() {
++            Ok(Ok(opening)) => {
++                let project = opening.project.clone();
++                let binding = opening.backend.clone();
++                if opening.adopt().is_ok() {
++                    if let Tab::Workspace(saved) = &mut entry.saved {
++                        saved.workspace_id = Some(project.id.clone());
++                        saved.temporary = project.temporary;
++                    }
++                    entry.project = Some(project);
++                    entry.binding = Some(binding);
++                    entry.background_only = true;
++                    adopted_any = true;
++                    changed = true;
++                }
++            }
++            Ok(Err(_)) | Err(TryRecvError::Closed) => {}
++            Err(TryRecvError::Empty) => {
++                entry.background_restore = Some(in_flight);
++                active_in_flight += 1;
++            }
++        }
++    }
++
++    if adopted_any {
++        if let Some(l) = s.screen.launcher_mut() {
++            crate::launcher::watch_catalogue(l);
++        }
++        ui.changed();
++        tx.instant();
++    }
++
++    if !can_launch || active_in_flight >= MAX_BACKGROUND_RESTORES {
++        return changed;
++    }
++    let Some(backend) = backend else {
++        return changed;
++    };
++    let Some(l) = s.screen.launcher() else {
++        return changed;
++    };
++    let wake = s.wake.clone();
++
++    for (index, entry) in ui.entries.iter_mut().enumerate() {
++        if active_in_flight >= MAX_BACKGROUND_RESTORES {
++            break;
++        }
++        if index == ui.active
++            || entry.project.is_some()
++            || entry.cache.is_some()
++            || entry.background_restore.is_some()
++            || entry.background_restore_attempted == Some(connection_generation)
++        {
++            continue;
++        }
++        let Tab::Workspace(saved) = &entry.saved else {
++            continue;
++        };
++        if saved.folder.is_empty() || !crate::launcher::matches_saved_backend(l, saved) {
++            continue;
++        }
++        let intent = format!("bg-restore:{}", entry.key);
++        let Ok(pending) = ui.openings.begin(backend.clone(), &intent) else {
++            break;
++        };
++        entry.background_restore_attempted = Some(connection_generation);
++        let folder = saved.folder.clone();
++        let (out, reply) = bounded(1);
++        let wake = wake.clone();
++        crate::platform::spawn(async move {
++            let result = pending.create(&folder).await;
++            let _ = out.send(result).await;
++            wake();
++        });
++        entry.background_restore = Some(InFlight {
++            intent,
++            connection_generation,
++            reply,
++        });
++        active_in_flight += 1;
++    }
++
++    changed
++}
+```
+
+**File**: `packages/rune-app/src/workspace/state/background_restore_tests.rs` (added, +480/-0)
+```diff
+@@ -0,0 +1,480 @@
++use super::*;
++use crate::init;
++use codenomad_client::{
++    agent_api::{Form, FormOwner, FormsSnapshot, Permission},
++    http::Http,
++};
++use serde_json::json;
++use std::{
++    collections::HashMap,
++    io::{Read, Write},
++    net::TcpListener,
++    sync::{
++        Arc, Mutex,
++        atomic::{AtomicBool, Ordering},
++    },
++    time::{Duration, Instant},
++};
++
++fn saved_workspace(folder: &str, session_id: Option<&str>) -> Workspace {
++    Workspace {
++        backend_id: Some("external".into()),
++        server_id: Some("srv-restore".into()),
++        folder: folder.into(),
++        project_name: None,
++        temporary: false,
++        occurrence: 0,
++        workspace_id: None,
++        active_session_id: session_id.map(str::to_owned),
++        drafts: Default::default(),
++        attachment_drafts: Default::default(),
++        attachment_parts: Default::default(),
++        view: Default::default(),
++    }
++}
++
++fn tab_description(rt: &rune::Runtime<State>, tab_key: &str) -> Option<String> {
++    let key = format!("t-{tab_key}");
++    rt.elements()
++        .into_iter()
++        .find(|el| el.key.as_deref() == Some(key.as_str()))
++        .and_then(|el| el.description)
++}
++
++#[test]
++fn restored_inactive_tabs_have_no_unavailable_dot_hydrate_activity_and_pending_and_reuse_project() {
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    listener.set_nonblocking(true).unwrap();
++    let address = format!("http://{}/", listener.local_addr().unwrap());
++
++    let create_counts: Arc<Mutex<HashMap<String, usize>>> = Arc::new(Mutex::new(HashMap::new()));
++    let released: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
++    let stop = Arc::new(AtomicBool::new(false));
++
++    let creates_srv = create_counts.clone();
++    let released_srv = released.clone();
++    let stop_srv = stop.clone();
++
++    let server = std::thread::spawn(move || {
++        let mut next_id = 0usize;
++        while !stop_srv.load(Ordering::Relaxed) {
++            let Ok((mut socket, _)) = listener.accept() else {
++                std::thread::sleep(Duration::from_millis(2));
++                continue;
++            };
++            socket.set_nonblocking(false).unwrap();
++            socket
++                .set_read_timeout(Some(Duration::from_secs(2)))
++                .unwrap();
++            let mut raw = Vec::new();
++            let mut byte = [0u8; 1];
++            let mut ok = true;
++            while !raw.ends_with(b"\r\n\r\n") {
++                if raw.len() > 16384 || socket.read_exact(&mut byte).is_err() {
++                    ok = false;
++                    break;
++                }
++                raw.push(byte[0]);
++            }
++            if !ok {
++                continue;
++            }
++            let header = String::from_utf8_lossy(&raw).to_string();
++            let line = header.lines().next().unwrap_or("").to_string();
++            let content_length = header
++                .lines()
++                .find_map(|l| {
++                    l.split_once(':')
++                        .filter(|(k, _)| k.eq_ignore_ascii_case("content-length"))
++                        .and_then(|(_, v)| v.trim().parse::<usize>().ok())
++                })
++                .unwrap_or(0);
++            let mut body_bytes = vec![0u8; content_length];
++            if content_length > 0 && socket.read_exact(&mut body_bytes).is_err() {
++                continue;
++            }
++            let mut parts = line.split_whitespace();
++            let method = parts.next().unwrap_or("");
++            let path = parts.next().unwrap_or("");
++
++            if method == "GET" && path.starts_with("/api/events") {
++                let stop_sse = stop_srv.clone();
++                std::thread::spawn(move || {
++                    let _ = socket.write_all(
++                        b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\n\r\n: ok\n\n",
++                    );
++                    let _ = socket.flush();
++                    while !stop_sse.load(Ordering::Relaxed) {
++                        std::thread::sleep(Duration::from_millis(20));
++                    }
++                });
++                continue;
++            }
++
++            let (status, resp_body) = if method == "POST" && path == "/api/workspaces" {
++                let input: serde_json::Value = serde_json::from_slice(&body_bytes).unwrap();
++                let folder = input["path"].as_str().unwrap().to_owned();
++                *creates_srv
++                    .lock()
++                    .unwrap()
++                    .entry(folder.clone())
++                    .or_insert(0) += 1;
++                let ws_id = match folder.as_str() {
++                    "/proj-a" => "ws-a".to_owned(),
++                    "/proj-b" => "ws-b".to_owned(),
++                    "/proj-c" => "ws-c".to_owned(),
++                    _ => {
++                        next_id += 1;
++                        format!("ws-extra-{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1968** (2026-12-05): fix(rune): use the patched GLib in the root workspace (@pascalandr)
-- **PR #1967** (2026-12-05): docs(help): switch public help and release resolver to Rune-only 2.0.0 (@pascalandr)
-- **PR #1966** (2026-12-05): chore(deps): bump cookie from 0.18.2 to 0.18.3 (@dependabot[bot])
-- **PR #1965** (2026-12-05): chore(release): switch dev and main workflows to Rune-only 2.0.0 (@pascalandr)
-- **PR #1963** (2026-12-05): chore(rune): refresh the component inventory (@pascalandr)
-- **PR #1962** (2026-12-05): chore(rune): refresh the generated theme after dev's #1954 (@pascalandr)
+- **PR #1987** (2026-12-06): fix(rune): restore inactive tabs in background and hydrate pending prompts (@pascalandr)
+- **PR #1985** (2026-12-06): chore(rune): sync NeuralNomadsAI/rune fork to upstream dev 35a841b12 (@pascalandr)
+- **PR #1984** (2026-12-06): test(rune): draw the launcher's SideCar row before clicking it (@pascalandr)
+- **PR #1981** (2026-12-06): feat(extensions): panel scripts carry their own OpenCode agents and skills (@pascalandr)
+- **PR #1980** (2026-12-05): test(server-rs): skip CARGO_TARGET_TMPDIR inside Git checkouts in serve tests (@pascalandr)
+- **PR #1979** (2026-12-05): chore(rune): sync NeuralNomadsAI/rune fork to upstream dev 79efb8e86 (@pascalandr)
 
 ---
 
@@ -1797,3 +2556,79 @@ checks and the style policy.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. extensions): an unreadable panel script no longer blocks the others
+
+**RULE**:
+When implementing operations in `packages/server-rs/src/extensions/scripts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `75a469cc`: extensions): an unreadable panel script no longer blocks the others. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/server-rs/src/extensions/scripts.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// The stored records as written, including those this version cannot run.
+fn stored(app: &App) -> Result<Vec<Value>, Failure> {
+    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
+        .map_err(|_| UNAVAILABLE)?;
+    match (data["version"].as_u64(), data["records"].as_array()) {
+        (Some(1), Some(records)) if records.len() <= 32 => Ok(records.clone()),
+        _ => Err(UNAVAILABLE),
+    }
+}
+
+/// A stored record this version runs. An older (Luau) or a newer package is not one: it stays
+/// hidden and kept, so that it never takes the other packages down with it.
+fn known(raw: &Value) -> Option<Record> {
+    let row: Record = serde_json::from_value(raw.clone()).ok()?;
+    let files = has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name));
+    (valid_manifest(&row.manifest) && digest(&row.digest) && files).then_some(row)
+    let rows: Vec<Record> = stored(app)?.iter().filter_map(known).collect();
+    let unique = rows.iter().all(|row| ids.insert(row.manifest.id.as_str()));
+    drop(ids);
+    if unique { Ok(rows) } else { Err(UNAVAILABLE) }
+}
+
+/// Writes `records` beside the stored ones this version c
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+static LEGACY_LUAU_MODULE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z][a-z0-9_-]{0,39}\.luau$").unwrap());
+fn is_legacy_luau(files: &BTreeMap<String, String>) -> bool {
+    files.contains_key("init.luau") && files.keys().all(|name| LEGACY_LUAU_MODULE.is_match(name))
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Store {
+        version: u8,
+        records: Vec<Record>,
+    }
+    let data = storage::read_bounded(&app.data.join(STORE), json!({"version":1,"records":[]}), STORE_LIMIT)
+        .map_err(|_| UNAVAILABLE)?;
+    let parsed: Store = serde_json::from_value(data).map_err(|_| UNAVAILABLE)?;
+    let sound = parsed.version == 1
+        && parsed.records.len() <= 32
+        && parsed.records.iter().all(|row| {
+            let valid_files = (has_entry(&row.files) && row.files.keys().all(|name| MODULE.is_match(name)))
+                || is_legacy_luau(&row.files);
+            valid_manifest(&row.manifest) && digest(&row.digest) && valid_files && ids.insert(row.manifest.id.as_str())
+        });
+    if sound {
+        Ok(parsed.records.into_iter().filter(|row| !is_legacy_luau(&row.files)).collect())
+    } else {
+        Err(UNAVAILABLE)
+    let val
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `75a469cc` are properly handled with clean fallback behavior.

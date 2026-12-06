@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T12:42:10.474Z",
+  "last_updated": "2026-12-06T13:05:42.281Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T11:46:34.058Z",
@@ -2173,7 +2173,7 @@
       "staged_for_review": 0
     },
     "pubkey-rxdb-learnings.md": {
-      "processed_at": "2026-12-03T20:26:11.528Z",
+      "processed_at": "2026-12-06T13:05:36.918Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4418,9 +4418,9 @@
       "staged_for_review": 1
     },
     "neuralnomadsai-codenomad-learnings.md": {
-      "processed_at": "2026-12-05T05:59:02.185Z",
+      "processed_at": "2026-12-06T13:05:31.853Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-black-forest-labs-flung-8b-learnings.md": {
       "processed_at": "2026-12-05T07:03:03.330Z",
@@ -4476,9 +4476,14 @@
       "processed_at": "2026-12-06T12:41:26.432Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "addy0-com-free-open-technical-seo-crawler-learnings.md": {
+      "processed_at": "2026-12-06T13:05:33.587Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8322,
+  "total_dossiers_evaluated": 8325,
   "total_canonical_promoted": 788,
-  "total_staged_for_review": 6194
+  "total_staged_for_review": 6197
 }

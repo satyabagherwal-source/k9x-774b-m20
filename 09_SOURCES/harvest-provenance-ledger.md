@@ -16738,3 +16738,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2026-12-06T12:41:14.585Z |
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `d795c088` | Multi-dimensional audit evidence | 2026-12-06T12:41:22.382Z |
 | `learn-dom-h-4741d0c4` | `project://react-navigation-react-navigation` | `d795c088` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-06T12:42:08.374Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `218b850e` | Multi-dimensional audit evidence | 2026-12-06T13:05:23.436Z |
+| `learn-github-addy0-com-free-open-technical-seo-crawler` | `https://github.com/Addy0-com/free-open-technical-SEO-crawler` | `4e7856fa` | Multi-dimensional audit evidence | 2026-12-06T13:05:25.090Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `cea18363` | Multi-dimensional audit evidence | 2026-12-06T13:05:27.356Z |

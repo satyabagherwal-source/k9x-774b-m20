@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-562C",
-    "timestamp": "2026-12-04T20:38:57.780Z",
-    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-    "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-5EZ0",
-    "timestamp": "2026-12-04T20:39:09.324Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "9764b4fb75a5ca1c9ddf6d1d6cb1a6f035d054973a61df4283095b6375400466",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-5HBR",
-    "timestamp": "2026-12-04T20:39:12.375Z",
-    "repository": "olric-data/olric",
-    "learningId": "learn-github-olric-data-olric",
-    "contentHash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SH71",
     "timestamp": "2026-12-04T20:57:05.293Z",
     "repository": "microsoft/Aion-1.0-Instruct-2.3B",
@@ -7490,6 +7445,51 @@
     "repository": "react-navigation/react-navigation",
     "learningId": "learn-github-react-navigation-react-navigation",
     "contentHash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TKO6",
+    "timestamp": "2026-12-06T13:05:23.430Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "aaf47dbbef939da257361fcd224799d0584624b5b3eeb7470dc35661793fdb98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TLY5",
+    "timestamp": "2026-12-06T13:05:25.085Z",
+    "repository": "Addy0-com/free-open-technical-SEO-crawler",
+    "learningId": "learn-github-addy0-com-free-open-technical-seo-crawler",
+    "contentHash": "1806c221fc22cbe8712580de788f2eba546e703abd066bf98a564a09f2db6bff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TNP2",
+    "timestamp": "2026-12-06T13:05:27.350Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "5f904272a652221d9aa4fa8c0a25cf425e63657ce822d4384f1ce1c683ac2eb8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
