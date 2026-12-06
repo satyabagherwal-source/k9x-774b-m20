@@ -16579,3 +16579,5 @@ Every entry in this ledger must capture:
 | `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `0e0ea1ff` | Multi-dimensional audit evidence | 2026-12-06T01:07:42.198Z |
 | `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-06T01:18:44.975Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `833dc799` | Multi-dimensional audit evidence | 2026-12-06T01:18:54.752Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-06T01:30:27.680Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `b2417adc` | Multi-dimensional audit evidence | 2026-12-06T01:30:30.599Z |

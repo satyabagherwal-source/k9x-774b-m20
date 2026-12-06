@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
-    "lastHarvestedAt": "2026-12-02T03:15:35.160Z",
+    "contentHash": "422268c10925b2078bbce21ed12c791145a2d05fc65720b7cc251bdccad3d16a",
+    "lastHarvestedAt": "2026-12-06T01:30:27.680Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "33480b97",
+    "sourceVersion": "b2417adc",
     "license": "Apache-2.0",
-    "contentHash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
-    "lastHarvestedAt": "2026-12-04T20:57:06.772Z",
+    "contentHash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
+    "lastHarvestedAt": "2026-12-06T01:30:30.599Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

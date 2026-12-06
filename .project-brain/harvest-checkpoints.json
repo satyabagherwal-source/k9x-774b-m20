@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T01:18:54.764Z",
+  "last_updated": "2026-12-06T01:30:30.615Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
-      "verified_at": "2026-12-02T03:15:35.170Z",
+      "content_hash": "422268c10925b2078bbce21ed12c791145a2d05fc65720b7cc251bdccad3d16a",
+      "verified_at": "2026-12-06T01:30:27.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:15:35.170Z"
+      "last_updated": "2026-12-06T01:30:27.691Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
-      "verified_at": "2026-12-04T20:57:06.781Z",
+      "content_hash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
+      "verified_at": "2026-12-06T01:30:30.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:57:06.781Z"
+      "last_updated": "2026-12-06T01:30:30.614Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

@@ -16546,3 +16546,5 @@
 | `CYCLE-20261206-6MEP` | `2026-12-06T01:07:42.193Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12504` | Yes (`1e78ab3b...`) |
 | `CYCLE-20261206-KTT5` | `2026-12-06T01:18:44.969Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`089f8a4e...`) |
 | `CYCLE-20261206-L1CQ` | `2026-12-06T01:18:54.746Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12457` | Yes (`6189eaf1...`) |
+| `CYCLE-20261206-ZW0Q` | `2026-12-06T01:30:27.674Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`422268c1...`) |
+| `CYCLE-20261206-ZY9T` | `2026-12-06T01:30:30.593Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12505` | Yes (`e6665e7e...`) |

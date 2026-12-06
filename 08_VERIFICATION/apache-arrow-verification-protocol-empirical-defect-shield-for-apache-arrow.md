@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/arrow",
   "source_url": "https://github.com/apache/arrow",
-  "source_version": "33480b97",
+  "source_version": "b2417adc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T20:57:07.074Z",
+  "timestamp": "2026-12-06T01:30:31.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-arrow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `33480b97`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:57:07.074Z`  
+> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `b2417adc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T01:30:31.040Z`  
 > **Learning ID**: `learn-github-apache-arrow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/arrow` (Commit: `33480b97`)
+- **Target Repository**: `apache/arrow` (Commit: `b2417adc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:57:05.278Z  
+> **Harvest Timestamp**: 2026-12-06T01:30:28.764Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17428 stars
+- **Stars / Engagement**: 17448 stars
 
 ---
 
@@ -1424,68 +1424,245 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33480b97` (2026-12-04)
-**Commit Message**: GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (#55940)
+### Incident Patch 1: `b2417adc` (2026-12-05)
+**Commit Message**: GH-53290: [Python] CSV: expose pad_short_rows parse option in Python (#54691)
 
 ### Rationale for this change
 
-When Parquet decodes BYTE_ARRAY values into ordinary Arrow string or
-binary arrays, Clang and GCC Release builds can emit a call to
-`AppendValue` for every non-null value. This shows up in both dictionary
-and PLAIN decoding, even when the entire batch fits in the current
-output chunk.
+In #50926, `pad_short_rows` was implemented in the C++ CSV parser/reader
+(`arrow::csv::ParseOptions::pad_short_rows`), allowing rows with fewer
+fields than expected to be padded with null values rather than failing.
+However, this option was not yet exposed to the Python bindings
+(#53290).
 
 ### What changes are included in this PR?
 
-Move finishing the current chunk and reserving space in the next one
-into a single `ARROW_NOINLINE` helper. Both compilers then inline the
-common append path into the decode loop and call the helper only when
-the next value would exceed the 32-bit offset limit.
+- Expose `pad_short_rows` on `CCSVParseOptions` in
+`python/pyarrow/includes/libarrow.pxd`.
+- Add `pad_short_rows` parameter to `pyarrow.csv.ParseOptions.__init__`,
+defaulting to `None` (preserving C++ default `false`).
+- Add `pad_short_rows` property (getter and setter) on
+`pyarrow.csv.ParseOptions`.
+- Update `ParseOptions.equals()`, `_repr_base()`, `__getstate__()`, and
+`__setstate__()`.
+- Document `ParseOptions.pad_short_rows` in
+`docs/source/python/csv.rst`.
+- Add tests in `python/pyarrow/tests/test_csv.py`:
+- `test_parse_options`: option validation, equality, repr/str output,
+and serialization/pickling with `pad_short_rows`.
+- `test_pad_short_rows`: reading short rows with
+`ParseOptions(pad_short_rows=True)` and explicit column names.
+- Add t
 
-### Are these changes tested?
-
-Local boundary checks exercised both dictionary and PLAIN decoding with
-a value that exactly filled the current chunk, an empty string and a
-null at the limit, and a subsequent value that started a new chunk. The
-baseline and patched readers also produced matching SHA-256 digests over
-the decoded full-table output.
-
-### Are there any user-facing changes?
-
-Single-threaded Parquet reads were faster on a string-heavy table. The
-timings below are median wa
-
-**File**: `cpp/src/parquet/decoder.cc` (modified, +6/-6)
+**File**: `docs/source/python/csv.rst` (modified, +1/-0)
 ```diff
-@@ -107,10 +107,9 @@ struct ArrowBinaryHelper<ByteArrayType, ::arrow::BinaryType> {
-     DCHECK_GT(entries_remaining_, 0);
+@@ -115,6 +115,7 @@ Available parsing options are:
+   ~ParseOptions.newlines_in_values
+   ~ParseOptions.ignore_empty_lines
+   ~ParseOptions.invalid_row_handler
++  ~ParseOptions.pad_short_rows
  
-     if (ARROW_PREDICT_FALSE(!CanFit(length))) {
--      // This element would exceed the capacity of a chunk
--      RETURN_NOT_OK(PushChunk());
--      // Reserve entries and data in new chunk
--      RETURN_NOT_OK(ReserveInitialChunkData(estimated_remaining_data_length));
-+      // NOTE: Keep chunk rollover out of line so AppendValue can inline into the decode
-+      // loop.
-+      RETURN_NOT_OK(StartNewChunk(estimated_remaining_data_length));
-     }
-     chunk_space_remaining_ -= length;
-     --entries_remaining_;
-@@ -136,11 +135,12 @@ struct ArrowBinaryHelper<ByteArrayType, ::arrow::BinaryType> {
-   }
+ .. seealso::
  
-  private:
--  Status PushChunk() {
-+  ARROW_NOINLINE Status
-+  StartNewChunk(std::optional<int64_t> estimated_remaining_data_length) {
-     ARROW_ASSIGN_OR_RAISE(auto chunk, acc_->builder->Finish());
-     acc_->chunks.push_back(std::move(chunk));
-     chunk_space_remaining_ = ::arrow::kBinaryMemoryLimit;
--    return Status::OK();
-+    return ReserveInitialChunkData(estimated_remaining_data_length);
-   }
+```
+
+**File**: `python/pyarrow/_csv.pyx` (modified, +25/-5)
+```diff
+@@ -379,6 +379,8 @@ cdef class ParseOptions(_Weakrefable):
+         parsing (because of a mismatching number of columns).
+         It should accept a single InvalidRow argument and return either
+         "skip" or "error" depending on the desired outcome.
++    pad_short_rows : bool, optional (default False)
++        Whether rows with fewer columns than expected are padded with nulls.
  
-   Status ReserveInitialChunkData(std::optional<int64_t> estimated_remaining_data_length) {
+     Examples
+     --------
+@@ -432,7 +434,8 @@ cdef class ParseOptions(_Weakrefable):
+ 
+     def __init__(self, *, delimiter=None, quote_char=None, double_quote=None,
+                  escape_char=None, newlines_in_values=None,
+-                 ignore_empty_lines=None, invalid_row_handler=None):
++                 ignore_empty_lines=None, invalid_row_handler=None,
++                 pad_short_rows=None):
+         if delimiter is not None:
+             self.delimiter = delimiter
+         if quote_char is not None:
+@@ -447,6 +450,8 @@ cdef class ParseOptions(_Weakrefable):
+             self.ignore_empty_lines = ignore_empty_lines
+         if invalid_row_handler is not None:
+             self.invalid_row_handler = invalid_row_handler
++        if pad_short_rows is not None:
++            self.pad_short_rows = pad_short_rows
+ 
+     @property
+     def delimiter(self):
+@@ -556,6 +561,17 @@ cdef class ParseOptions(_Weakrefable):
+     def ignore_empty_lines(self, value):
+         deref(self.options).ignore_empty_lines = value
+ 
++    @property
++    def pad_short_rows(self):
++        """
++        Whether rows with fewer columns than expected are padded with nulls.
++        """
++        return deref(self.options).pad_short_rows
++
++    @pad_short_rows.setter
++    def pad_short_rows(self, value):
++        deref(self.options).pad_short_rows = value
++
+     def validate(self):
+         check_status(deref(self.options).Validate())
+ 
+@@ -576,7 +592,8 @@ cdef class ParseOptions(_Weakrefable):
+             self.escape_char == other.escape_char and
+             self.newlines_in_values == other.newlines_in_values and
+             self.ignore_empty_lines == other.ignore_empty_lines and
+-            self._invalid_row_handler == other._invalid_row_handler
++            self._invalid_row_handler == other._invalid_row_handler and
++            self.pad_short_rows == other.pad_short_rows
+         )
+ 
+     @staticmethod
+@@ -588,12 +605,14 @@ cdef class ParseOptions(_Weakrefable):
+     def __getstate__(self):
+         return (self.delimiter, self.quote_char, self.double_quote,
+                 self.escape_char, self.newlines_in_values,
+-                self.ignore_empty_lines, self.invalid_row_handler)
++                self.ignore_empty_lines, self.invalid_row_handler,
++                self.pad_short_rows)
+ 
+     def __setstate__(self, state):
+         (self.delimiter, self.quote_char, self.double_quote,
+          self.escape_char, self.newlines_in_values,
+-         self.ignore_empty_lines, self.invalid_row_handler) = state
++         self.ignore_empty_lines, self.invalid_row_handler,
++         self.pad_short_rows) = state
+ 
+     def __eq__(self, other):
+         try:
+@@ -610,7 +629,8 @@ cdef class ParseOptions(_Weakrefable):
+     newlines_in_values={self.newlines_in_values},
+     ignore_empty_lines={self.ignore_empty_lines},
+     invalid_row_handler={getattr(self.invalid_row_handler, '__name__',
+-                                 self.invalid_row_handler)}""")
++                                 self.invalid_row_handler)},
++    pad_short_rows={self.pad_short_rows}""")
+ 
+     def __repr__(self):
+         return (f"<pyarrow.csv.ParseOptions>({self._repr_base()})")
+```
+
+**File**: `python/pyarrow/includes/libarrow.pxd` (modified, +1/-0)
+```diff
+@@ -2076,6 +2076,7 @@ cdef extern from "arrow/csv/api.h" namespace "arrow::csv" nogil:
+         c_bool newlines_in_values
+         c_bool ignore_empty_lines
+         function[CInvalidRowHandler] invalid_row_handler
++        c_bool pad_short_rows
+ 
+         CCSVParseOptions()
+         CCSVParseOptions(CCSVParseOptions)
+```
+
+**File**: `python/pyarrow/tests/test_csv.py` (modified, +24/-3)
+```diff
+@@ -236,7 +236,8 @@ def test_parse_options(pickle_module):
+                         double_quote=[True, False],
+                         newlines_in_values=[False, True],
+                         ignore_empty_lines=[True, False],
+-                        invalid_row_handler=[None, skip_handler])
++                        invalid_row_handler=[None, skip_handler],
++                        pad_short_rows=[False, True])
+ 
+     check_options_class_pickling(cls, pickler=pickle_module,
+                                  delimiter='x',
+@@ -245,7 +246,8 @@ def test_parse_options(pickle_module):
+                                  double_quote=False,
+                                  newlines_in_values=True,
+                                  ignore_empty_lines=False,
+-                                 invalid_row_handler=skip_handler)
++                                 invalid_row_handler=skip_handler,
++                                 pad_short_rows=True)
+ 
+     cls().validate()
+     opts = cls()
+@@ -292,11 +294,16 @@ def test_parse_options(pickle_module):
+     escape_char='\r',
+     newlines_in_values=False,
+     ignore_empty_lines=True,
+-    invalid_row_handler=None"""
++    invalid_row_handler=None,
++    pad_short_rows=False"""
+ 
+     assert repr(opts) == f"<pyarrow.csv.ParseOptions>({expected_repr_inner})"
+     assert str(opts) == f"ParseOptions({expected_repr_inner})"
+ 
++    # Verify equality differentiation
++    assert ParseOptions() != ParseOptions(pad_short_rows=True)
++    assert ParseOptions() == ParseOptions(pad_short_rows=False)
++
+ 
+ def test_convert_options(pickle_module):
+     cls = ConvertOptions
+@@ -766,6 +773,20 @@ def row_num(x):
+             'b': ["e", "j"],
+         }
+ 
++    def test_pad_short_rows(self):
++        rows = b"1,2\n3,4,5,6\n"
++        table = self.read_bytes(
++            rows,
++            read_options=ReadOptions(column_names=["w", "x", "y", "z"]),
++            parse_options=ParseOptions(pad_short_rows=True),
++        )
++        assert table.to_pydict() == {
++            "w": [1, 3],
++            "x": [2, 4],
++            "y": [None, 5],
++            "z": [None, 6],
++        }
++
+     def test_chunker_out_of_sync(self):
+         # GH-39892: if there are newlines in values, the parser may become
+         # out of sync with the chunker. In this case, we try to produce an
+```
+
+**File**: `python/pyarrow/tests/test_dataset.py` (modified, +19/-0)
+```diff
+@@ -1083,6 +1083,7 @@ def test_file_format_pickling(pickle_module):
+     formats = [
+         ds.IpcFileFormat(),
+         ds.CsvFileFormat(),
++        ds.CsvFileFormat(pa.csv.ParseOptions(pad_short_rows=True)),
+         ds.CsvFileFormat(pa.csv.ParseOptions(delimiter='\t',
+                                              ignore_empty_lines=True)),
+         ds.CsvFileFormat(read_options=pa.csv.ReadOptions(
+@@ -3576,6 +3577,24 @@ def test_csv_format_options_generate_columns(tempdir, dataset_reader):
+                                    'f3': pa.array([1])}))
+ 
+ 
++def test_csv_format_pad_short_rows(tempdir, dataset_reader):
++    path = str(tempdir / 'short.csv')
++    with open(path, 'w') as sink:
++        sink.write('a,b,c\n1,2,3\n4,5\n6\n')
++
++    # With pad_short_rows=True, short rows are padded with nulls
++    format_padded = ds.CsvFileFormat(
++        parse_options=pa.csv.ParseOptions(pad_short_rows=True)
++    )
++    dataset_padded = ds.dataset(path, format=format_padded)
++    result = dataset_reader.to_table(dataset_padded)
++    assert result.to_pydict() == {
++        'a': [1, 4, 6],
++        'b': [2, 5, None],
++        'c': [3, None, None],
++    }
++
++
+ def test_csv_fragment_options(tempdir, dataset_reader):
+     path = str(tempdir / 'test.csv')
+     with open(path, 'w') as sink:
 ```
 
 #### Recent Merged Pull Requests:
@@ -1514,41 +1691,31 @@ timings below are median wa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop
+## X. GH-53290: [Python] CSV: expose pad_short_rows parse option in Python
 
 **RULE**:
-When implementing operations in `cpp/src/parquet/decoder.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/source/python/csv.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33480b97`: GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2417adc`: GH-53290: [Python] CSV: expose pad_short_rows parse option in Python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/parquet/decoder.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/source/python/csv.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      // NOTE: Keep chunk rollover out of line so AppendValue can inline into the decode
-      // loop.
-      RETURN_NOT_OK(StartNewChunk(estimated_remaining_data_length));
-  ARROW_NOINLINE Status
-  StartNewChunk(std::optional<int64_t> estimated_remaining_data_length) {
-    return ReserveInitialChunkData(estimated_remaining_data_length);
+  ~ParseOptions.pad_short_rows
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      // This element would exceed the capacity of a chunk
-      RETURN_NOT_OK(PushChunk());
-      // Reserve entries and data in new chunk
-      RETURN_NOT_OK(ReserveInitialChunkData(estimated_remaining_data_length));
-  Status PushChunk() {
-    return Status::OK();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33480b97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2417adc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

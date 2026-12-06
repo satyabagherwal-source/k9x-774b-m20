@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:18:54.760Z",
-  "total_cycles_completed": 15658,
-  "total_learnings_persisted": 15658,
-  "total_rules_promoted": 13546,
+  "last_updated": "2026-12-06T01:30:30.610Z",
+  "total_cycles_completed": 15660,
+  "total_learnings_persisted": 15660,
+  "total_rules_promoted": 13547,
   "history": [
-    {
-      "timestamp": "2026-12-05T07:56:09.085Z",
-      "repository": "pingcap/autoflow",
-      "learningId": "learn-github-pingcap-autoflow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T08:10:57.211Z",
-      "repository": "Lightricks/LTX-2.5",
-      "learningId": "learn-huggingface-lightricks-ltx-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T08:13:09.822Z",
       "repository": "aws/aws-cdk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T01:18:54.760Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T01:30:27.688Z",
+      "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T01:30:30.610Z",
+      "repository": "apache/arrow",
+      "learningId": "learn-github-apache-arrow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

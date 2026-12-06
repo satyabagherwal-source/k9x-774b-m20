@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T01:19:02.567Z",
+  "last_updated": "2026-12-06T01:30:42.752Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31169,
+  "total_items": 31172,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216641,13 +216641,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f2638e220096d77ffbe03ba95e990cffe6dcd27d799ebe8f05b96d830f41cb5",
+      "content_hash": "48f1f72950cd12aa464fc8e0024f0ca8d96889945a7085ba649afa54e46be79a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:14:07.241Z"
+      "persisted_at": "2026-12-06T01:30:40.989Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -220888,9 +220888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "80f954297562054597ac416cc0e43a0f1ab7670788cd115fc88493b81c58c354",
+      "content_hash": "1aef6126bd4e280ad7510b652aa684e7b5f3c25778c9a2049f676282e69278c9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T01:19:02.234Z"
+      "persisted_at": "2026-12-06T01:30:42.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220900,9 +220900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "79dadf29086d1290b73399cfe10f42bf96477a698c5d72c7e2c807794686fb29",
+      "content_hash": "7bb02b7da044707f2d9a49965269d0dc1bae6512bf862b47c2666ce3ce0dbad8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:19:02.567Z"
+      "persisted_at": "2026-12-06T01:30:42.752Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -236631,7 +236631,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
+      "content_hash": "422268c10925b2078bbce21ed12c791145a2d05fc65720b7cc251bdccad3d16a",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md",
       "promoted_rules": [],
@@ -236640,7 +236640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:15:34.789Z",
+      "verified_at": "2026-12-06T01:30:27.185Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236657,9 +236657,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "05dd8ad26167ee8d6096f95af250f99fedea4584ea4c794d216221410d307a6a",
+      "content_hash": "4de5b28a1cb9bc8ac733050e3f4e4f6ff49c111fb131d79961c538e0994bfbe8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:15:35.462Z"
+      "persisted_at": "2026-12-06T01:30:28.030Z"
     },
     "learn-github-codewhale-hq-codewhale": {
       "learning_id": "learn-github-codewhale-hq-codewhale",
@@ -241159,8 +241159,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "33480b97",
-      "content_hash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
+      "source_version": "b2417adc",
+      "content_hash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -241243,6 +241243,11 @@
           "number": 12292,
           "title": "[C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12505,
+          "title": "[Python] CSV: expose pad_short_rows parse option in Python",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241250,7 +241255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:57:06.460Z",
+      "verified_at": "2026-12-06T01:30:30.195Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241292,10 +241297,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "33480b97",
-      "content_hash": "80847977e8067a7e91246977e3badcb75139f0a18519d6aba44e2767d74fa2d6",
+      "source_version": "b2417adc",
+      "content_hash": "87cb8df9416ed5693e4ff3ff4354e7a8bf87736d542abf14b16d74672c310c42",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T20:57:07.359Z"
+      "persisted_at": "2026-12-06T01:30:31.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -241304,10 +241309,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "33480b97",
-      "content_hash": "d10e50f18fc3e6c6f1cda2751e9c72dbbc5a2bad8947f069432e5a4eea5df579",
+      "source_version": "b2417adc",
+      "content_hash": "d79a59644fb801090ec25cc7a1a4d6e59ebcd5d0603c4b569e9206217d772a9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:57:07.609Z"
+      "persisted_at": "2026-12-06T01:30:31.865Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -241497,9 +241502,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2efcc674a661233d68b15f679dd4f84f960f485c2eafea7aad28a7e0461a9cb",
+      "content_hash": "e14ac915fc1f6156e9cbba695636cabc4cd948247c78fa7a196eaf90cd0e4330",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T20:57:18.261Z"
+      "persisted_at": "2026-12-06T01:30:39.902Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -241509,9 +241514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "15fd753c33605e58299c9a7d31412957300f907ce5e01afd3fd267a25e4f96d4",
+      "content_hash": "44c0bd96de1ad7f1f30cf5cd42d5fcda11a64a61c8641853cb1d71e752da7850",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:57:18.512Z"
+      "persisted_at": "2026-12-06T01:30:40.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -357953,13 +357958,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L6VK-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-073I-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a337186de2ece94199b62c9ce3c70ff29694f3c088a7e68479dcd0cb9898b9ef",
+      "content_hash": "a90cdc94164fd57df9e391bb74c8b69fe4d8cdad8a45ccdcc4d3ec8408fcff54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T01:19:01.905Z"
+      "persisted_at": "2026-12-06T01:30:42.031Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -432574,6 +432579,44 @@
       "content_hash": "a986a9efefbe19b32bf812d7d9f6318762d211effe4955d4af2da1d1a9d259ef",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T01:07:48.923Z"
+    },
+    "rule-12505": {
+      "learning_id": "rule-12505",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12505,
+      "title": "[Python] CSV: expose pad_short_rows parse option in Python",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "b2417adc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T01:30:30.195Z"
+    },
+    "candidate_directive-python-csv-expose-pad_short_rows-parse-option-in-python": {
+      "item_id": "candidate_directive-python-csv-expose-pad_short_rows-parse-option-in-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZYM7-python-csv-expose-pad_short_rows-parse-option-in-python.md",
+      "title": "[Python] CSV: expose pad_short_rows parse option in Python",
+      "repository": "apache/arrow",
+      "source_version": "b2417adc",
+      "content_hash": "18d20c6d77cf84c62e33a7439e872a77f16f45547268e6b0bdf8e746e94a0c65",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T01:30:31.040Z"
+    },
+    "candidate_directive-gh-53290-python-csv-expose-pad_short_rows-parse-option-in-python": {
+      "item_id": "candidate_directive-gh-53290-python-csv-expose-pad_short_rows-parse-option-in-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0565-gh-53290-python-csv-expose-pad_short_rows-parse-option-in-python.md",
+      "title": "GH-53290: [Python] CSV: expose pad_short_rows parse option in Python",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8178ce188ba5dc1808dfcaf78863c3ec403fbad3a55662913e79949c0f37c79f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T01:30:39.534Z"
     }
   },
   "ai-builder-brain": {
