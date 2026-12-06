@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T23:23:47.179Z",
-    "lastVerified": "2026-12-06T23:23:47.179Z",
+    "lastChecked": "2026-12-06T23:34:03.888Z",
+    "lastVerified": "2026-12-06T23:34:03.888Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T22:46:36.683Z",
-    "lastVerified": "2026-12-06T22:46:36.683Z",
+    "lastChecked": "2026-12-06T23:33:56.281Z",
+    "lastVerified": "2026-12-06T23:33:56.281Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1360,9 +1360,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-06T17:29:26.920Z",
+    "lastChecked": "2026-12-06T23:33:51.303Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-06T17:29:26.920Z"
+    "lastVerified": "2026-12-06T23:33:51.303Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2917,8 +2917,8 @@
     "officialUrl": "https://github.com/litmuschaos/litmus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T22:54:12.715Z",
-    "lastVerified": "2026-12-05T22:54:12.715Z",
+    "lastChecked": "2026-12-06T23:33:48.894Z",
+    "lastVerified": "2026-12-06T23:33:48.894Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-litmuschaos-litmus",
@@ -4544,9 +4544,9 @@
   "fangwei716-30-days-of-react-native": {
     "name": "30-days-of-react-native",
     "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
-    "lastChecked": "2026-12-04T03:54:57.441Z",
+    "lastChecked": "2026-12-06T23:33:46.332Z",
     "revisionIdentifier": "66af6134",
-    "lastVerified": "2026-12-04T03:54:57.441Z"
+    "lastVerified": "2026-12-06T23:33:46.332Z"
   },
   "gocrane-crane": {
     "name": "crane",
@@ -5608,9 +5608,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-05T15:13:42.710Z",
+    "lastChecked": "2026-12-06T23:33:41.299Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-05T15:13:42.710Z"
+    "lastVerified": "2026-12-06T23:33:41.299Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -6992,14 +6992,14 @@
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T21:18:20.103Z",
-    "lastVerified": "2026-12-05T21:18:20.103Z",
+    "lastChecked": "2026-12-06T23:33:58.519Z",
+    "lastVerified": "2026-12-06T23:33:58.519Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "6dc2c5869d8a3437d605b5929e93adfa2d29778972d305d1781db989efa725ed",
+    "contentHash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10049,9 +10049,9 @@
   "a4csi-schema-org-validate": {
     "name": "schema-org-validate",
     "officialUrl": "https://github.com/a4csi/schema-org-validate",
-    "lastChecked": "2026-12-02T19:45:54.993Z",
+    "lastChecked": "2026-12-06T23:33:43.799Z",
     "revisionIdentifier": "79086e29",
-    "lastVerified": "2026-12-02T19:45:54.993Z"
+    "lastVerified": "2026-12-06T23:33:43.799Z"
   },
   "obytes-react-native-template-obytes": {
     "name": "react-native-template-obytes",

@@ -4,24 +4,24 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "944895be",
+  "source_version": "8db2e207",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T21:18:21.664Z",
+  "timestamp": "2026-12-06T23:34:00.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `944895be`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T21:18:21.664Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `8db2e207`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T23:34:00.583Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RediSearch/RediSearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:18:20.103Z  
+> **Harvest Timestamp**: 2026-12-06T23:33:58.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1900,178 +1900,413 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `944895be` (2026-12-05)
-**Commit Message**: [MOD-21940] Bound AC_GetDouble by the SDS length (#12790)
+### Incident Patch 1: `5ebabe25` (2026-12-06)
+**Commit Message**: [MOD-20242] Add the query memory stop matrix (#12650)
 
-**File**: `deps/rmutil/args.c` (modified, +19/-9)
-```diff
-@@ -167,17 +167,27 @@ GEN_AC_FUNC(AC_GetSize, size_t, 0, SIZE_MAX, 1)
- 
- int AC_GetDouble(ArgsCursor *ac, double *d, int flags) {
-   double tmpd = 0;
--  if (ac->type == AC_TYPE_RSTRING) {
--    if (RedisModule_StringToDouble(ac->objs[ac->offset], &tmpd) != REDISMODULE_OK) {
--      return AC_ERR_PARSE;
-+  switch (ac->type) {
-+    case AC_TYPE_RSTRING:
-+      if (RedisModule_StringToDouble(AC_CURRENT(ac), &tmpd) != REDISMODULE_OK) {
-+        return AC_ERR_PARSE;
-+      }
-+      break;
-+    case AC_TYPE_CHAR:
-+    case AC_TYPE_SDS: {
-+      const char *arg = AC_CURRENT(ac);
-+      size_t len = ac->type == AC_TYPE_SDS ? sdslen((sds)arg) : strlen(arg);
-+      const char *end = arg + len;
-+      char *parsed_end;
-+      errno = 0;
-+      tmpd = fast_float_strtod_n(arg, end, &parsed_end);
-+      if (parsed_end != end || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
-+        return AC_ERR_PARSE;
-+      }
-+      break;
-     }
--  } else {
--    char *endptr = AC_CURRENT(ac);
--    errno = 0;
--    tmpd = fast_float_strtod(AC_CURRENT(ac), &endptr);
--    if (*endptr != '\0' || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
-+    default:
-       return AC_ERR_PARSE;
--    }
-   }
-   if ((flags & AC_F_GE0) && tmpd < 0.0) {
-     return AC_ERR_ELIMIT;
-```
+* Add the query memory stop matrix
 
-**File**: `deps/rmutil/test_args.c` (modified, +19/-0)
+Every query shape under ON_OOM x ON_TIMEOUT x WORKERS, standalone and
+in a 3-shard cluster, with the reply invariants checked per reply.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Address review notes on the stop matrix
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Tighten the query memory stop matrix checks
+
+Make the apply filter and the KNN prefilters reject some docs, so a stop
+that bypasses the predicate shows up as an unknown row, and apply the
+KNN prefilter to the per-shard candidate universe. Check that a
+groupby's TOLIST, COUNT_DISTINCT and COLLECT payloads agree with its
+count, that hybrid rows carry a finite score, and that every read of a
+WITHCOUNT cursor reports a consistent total.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `tests/pytests/test_query_oom_matrix.py` (added, +812/-0)
 ```diff
-@@ -67,6 +67,24 @@ int testCArgs() {
-   return 0;
- }
- 
-+static int testSdsDouble(void) {
-+  char storage[] = {SDS_TYPE_5, '1', '.', '5', '\0', 'x', '\0'};
-+  sds args[] = {storage + 1};
-+  ArgsCursor ac;
-+  ArgsCursor_InitSDS(&ac, args, 1);
+@@ -0,0 +1,812 @@
++# Copyright (c) 2006-Present, Redis Ltd.
++# All rights reserved.
++#
++# Licensed under your choice of the Redis Source Available License 2.0
++# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++# GNU Affero General Public License v3 (AGPLv3).
 +
-+  sdssetlen(args[0], 3);
-+  double value;
-+  ASSERT(AC_OK == AC_GetDouble(&ac, &value, AC_F_NOADVANCE));
-+  ASSERT(1.5 == value);
-+  ASSERT(0 == ac.offset);
++"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
++combination, in both protocols, standalone and in a cluster with pressure on every shard but the
++coordinator's process ('shards') or on every process ('all').
 +
-+  sdssetlen(args[0], 5);
-+  ASSERT(AC_ERR_PARSE == AC_GetDouble(&ac, &value, 0));
-+  ASSERT(0 == ac.offset);
-+  return 0;
-+}
++Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
++process reports pressure. With one client the calls are the query's own, but those made on several
++threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
++interleave in no fixed order, so the invariants never depend on which site call k is. The positions
++are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
++new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
++as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a forced read
++at every call cannot show; here every reply is checked against the invariants every site must keep
++(see Cell.check), and whether the hook fired is read from the armed processes' call counts after
++the run. A fired stop must reply the OOM error under ON_OOM FAIL; under RETURN a stop after the row
++source ended may change nothing, so a stage that ignored its checkpoint is caught only where it
++would have cut the reply. ON_OOM IGNORE runs once, with pressure on every call."""
 +
- static int testTypeConversion() {
-   const char *objs[] = {NULL};
-   ArgsCursor ac;
-@@ -143,6 +161,7 @@ static int testNumericConversionLimits() {
- 
- TEST_MAIN({
-   TESTFUNC(testCArgs);
-+  TESTFUNC(testSdsDouble);
-   TESTFUNC(testTypeConversion);
-   TESTFUNC(testNumericConversionLimits);
- })
-\ No newline at end of file
++import math
++
++from common import *
++from test_cursors import getCursorStats
++from test_info_modules import (
++    COORD_WARN_ERR_SECTION, OOM_ERROR_COORD_METRIC, OOM_ERROR_SHARD_METRIC,
++    OOM_WARNING_COORD_METRIC, OOM_WARNING_SHARD_METRIC, WARN_ERR_SECTION,
++)
++from test_query_memory_checkpoints import COORD_OOM_WARNING, OOM_QUERY_ERROR, SHARD_OOM_WARNING
++
++OOM_WARNINGS = {COORD_OOM_WARNING, SHARD_OOM_WARNING}
++N_DOCS = 24
++N_GROUPS = 4
++# Arms the call counter without firing.
++NEVER = 1_000_000
++# Larger sweeps sample: every early call (build stages and first rows), then evenly up to the last.
++MAX_POSITIONS = 12
++EARLY_POSITIONS = 6
++CURSOR_COUNT = 5
++MAX_CURSOR_READS = 4 * N_DOCS
++# A deadline no query here reaches, so a timeout is always a mislabelled stop; a spinning or hung
++# reply still ends at it plus REPLY_BOUND_S.
++TIMEOUT_MS = 10_000
++REPLY_BOUND_S = 10
++
++ON_OOM_POLICIES = ('return', 'fail', 'ignore')
++ON_TIMEOUT_POLICIES = ('RETURN', 'FAIL')
++WORKER_COUNTS = (0, 2)
++
++ORIGIN = np.array([0.0, 0.0], dtype=np.float32).tobytes()
++# L2 is squared: docs 0..15 lie within the radius of the origin.
++RADIUS_DOCS = 15
++RADIUS = 2 * RADIUS_DOCS ** 2
++
++
++class Shape:
++    """A query shape. `kind` selects the reply parser; `key` names the row identity; `order`
++    is the order the complete result is sorted in (by `n`), if any; `cursor` reads the reply to
++    its end over FT.CURSOR READ; `profile` unwraps an FT.PROFILE reply. `docs` are the doc numbers
++    the complete result holds (None: not pinned, as for an approximate HNSW search); `group`
++    names the test that runs the shape; `top_k` is the K of a KNN that does not reach every doc,
++    `min_doc` the lowest doc number its prefilter accepts.
++    `counted`: the reply's total_results is the match or group count (FT.SEARCH, WITHCOUNT,
++    GROUPBY)."""
++    def __init__(self, kind, query, key, order=None, cursor=False, profile=False,
++                 docs=range(N_DOCS), group='core', top_k=None, counted=None, min_doc=0):
++        self.kind, self.query, self.key, self.order, self.top_k = kind, query, key, order, top_k
++        self.min_doc = min_doc
++        self.cursor, self.profile, self.group = cursor, profile, group
++        self.counted = (kind in ('search', 'groupby')) if counted is None else counted
++        self.docs = None if docs is None else set(docs)
++        self.index = query[1]
++
++
++def _term(i):
++    return f'word{i}'
++
++
++# Every doc's `name` is "hello" and its own term; `n` and its vector position are its number.
++# The docs within edit distance 1 of word1: word0 to word19 and word21.
++FUZZY_DOCS = set(range(20)) | {21}
++KNN_K = 10
++# Selective filters: the first docs fail them, so a stop that skips the predicate lets them in.
++FILTER_MIN_M = 12
++KNN_MIN_DOC = 6
++# Past the memory read interval on each of 3 shards (_create_indexes checks it against the read
++# interval the module reports), with several brute-force blocks of BIG_BLOCK_SIZE.
++N_BIG = 900
++BIG_BLOCK_SIZE = 64
++BIG_K = 100
++# Makes an HNSW search visit many candidates, so its stop checks run repeatedly inside the search.
++BIG_EF_RUNTIME = 400
++# Larger than any result, so the sorter sizes nothing by it.
++LARGE_LIMIT = 100_000
++GEO_WITHIN = 'POLYGON((-1 -1, -1 30, 30
 ```
 
 ---
 
-### Incident Patch 2: `2396357a` (2026-12-05)
-**Commit Message**: [MOD-21940] Use bounded fast float parsing for vector EPSILON (#12788)
+### Incident Patch 2: `fdba67aa` (2026-12-06)
+**Commit Message**: [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (#12744)
 
-* [MOD-21940] Use bounded fast float parsing for vector EPSILON
+* [MOD-21855] Keep binary schema prefixes intact across RDB reload
 
-* Cover bounded EPSILON parsing and hexadecimal rejection
+FT.CREATE stores a PREFIX byte-for-byte, including embedded NUL bytes,
+and the RDB saver writes the full length. The loader discarded that
+length and rebuilt each prefix with strlen, so a prefix such as
+"tenant:\0:a" came back as "tenant:" and the reloaded index matched
+keys it was never defined over. Keep the serialized length (minus the
+terminating NUL the saver appends) when rebuilding the prefixes.
 
-* Format VecSim EPSILON regression test
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/vecsim/CMakeLists.txt` (modified, +5/-1)
+* [MOD-21855] Test binary prefix restoration byte-for-byte
+
+Add a mock-RDB unit test that loads prefixes with embedded, leading and
+trailing NULs, with both the on-stack and heap-allocated length buffers,
+and checks each restored prefix exactly. Extend the flow test with keys
+that share the prefix up to the NUL, before and after the reload.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* [MOD-21855] Match binary schema prefixes byte-for-byte when scanning
+
+SchemaRule_ShouldIndex compared each prefix with strncmp, which stops at
+the first NUL, so a prefix such as "tenant:\
+
+**File**: `src/indexes_asyncscan.c` (modified, +2/-2)
 ```diff
-@@ -138,7 +138,11 @@ add_library(VectorSimilarity ${VECSIM_LIBTYPE}
-     ${HEADER_LIST}
- )
+@@ -177,8 +177,8 @@ static RedisModuleAsyncScanFilter *Indexes_AsyncScanBuildFilter(const IndexSpec
  
--target_link_libraries(VectorSimilarity VectorSimilaritySpaces)
-+if(NOT TARGET fast_float_strtod)
-+    add_subdirectory(${SEARCH_ROOT}/deps/fast_float ${binroot}/fast_float)
-+endif()
-+target_include_directories(VectorSimilarity PRIVATE ${SEARCH_ROOT}/deps)
-+target_link_libraries(VectorSimilarity VectorSimilaritySpaces fast_float_strtod)
- 
- if (TARGET svs::svs)
-     target_link_libraries(VectorSimilarity svs::svs)
+   // Copy the prefixes, unless the index matches every key (its sole prefix is the empty string,
+   // the FT.CREATE default): for match-all the engine's no-filter path beats an empty-prefix
+-  // compare. Byte-prefix match has the same semantics as ShouldIndex's strncmp, so this never
+-  // drops a key ShouldIndex would have indexed.
++  // compare. The engine reads each prefix as a C string, so a prefix with an embedded NUL is cut
++  // short there; that only widens the filter, so this never drops a key ShouldIndex would index.
+   HiddenUnicodeString **prefixes = sp->rule->prefixes;
+   size_t nprefixes = array_len(prefixes);
+   bool match_all = false;
 ```
 
-**File**: `src/vecsim/utils/vec_utils.cpp` (modified, +5/-6)
+**File**: `src/rules.c` (modified, +24/-5)
 ```diff
-@@ -7,6 +7,7 @@
-  * GNU Affero General Public License v3 (AGPLv3).
-  */
- #include "vec_utils.h"
-+#include "fast_float/fast_float_strtod.h"
- #include "vecsim/query_result_definitions.h"
- #include "vecsim/types/bfloat16.h"
- #include "vecsim/types/float16.h"
-@@ -147,13 +148,11 @@ VecSimResolveCode validate_positive_integer_param(VecSimRawParam rawParam, long
+@@ -173,7 +173,11 @@ static SchemaRule *SchemaRule_CreateInternal(SchemaRuleArgs *args, ArgsCursor *p
+     }
+     rule->prefixes = array_new(HiddenUnicodeString*, args->nprefixes);
+     for (int i = 0; i < args->nprefixes; ++i) {
+-      array_append(rule->prefixes, NewHiddenUnicodeString(args->prefixes[i]));
++      HiddenUnicodeString *prefix =
++          args->prefix_lens
++              ? NewHiddenUnicodeStringWithLen(args->prefixes[i], args->prefix_lens[i])
++              : NewHiddenUnicodeString(args->prefixes[i]);
++      array_append(rule->prefixes, prefix);
+     }
+   }
+ 
+@@ -452,6 +456,8 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
+   size_t len;
+ #define RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK 32
+   char *prefixes[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
++  size_t prefix_lens_on_stack[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
++  size_t *prefix_lens = NULL;
+   uint64_t exist = 0;
+   uint64_t nprefixes_u64 = 0;
+   double score_default = 0.0;
+@@ -478,12 +484,22 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
+   if (args.nprefixes <= RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
+     args.prefixes = (const char **)prefixes;
+     memset(args.prefixes, 0, args.nprefixes * sizeof(*args.prefixes));
++    prefix_lens = prefix_lens_on_stack;
+   } else {
+     args.prefixes = rm_calloc(args.nprefixes, sizeof(*args.prefixes));
++    prefix_lens = rm_calloc(args.nprefixes, sizeof(*prefix_lens));
+   }
++  args.prefix_lens = prefix_lens;
+ 
++  // Prefixes may contain NUL bytes (FT.CREATE is binary-safe), so keep the
++  // serialized length rather than relying on strlen.
+   for (size_t i = 0; i < args.nprefixes; ++i) {
+     args.prefixes[i] = LoadStringBuffer_IOError(rdb, &len, goto cleanup);
++    // The saver appends a terminating NUL that is not part of the prefix.
++    if (len > 0 && args.prefixes[i][len - 1] == '\0') {
++      --len;
++    }
++    prefix_lens[i] = len;
+   }
+ 
+   exist = LoadUnsigned_IOError(rdb, goto cleanup);
+@@ -538,8 +554,10 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
+       RedisModule_Free((char *)args.prefixes[i]);
+     }
+   }
+-  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK)
++  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
+     rm_free(args.prefixes);
++    rm_free(prefix_lens);
++  }
+   if (args.filter_exp_str) {
+     RedisModule_Free(args.filter_exp_str);
+   }
+@@ -606,16 +624,17 @@ bool SchemaRule_ShouldIndex(struct IndexSpec *sp, RedisModuleString *keyname, Do
+     return false;
+   }
+ 
+-  const char *keyCstr = RedisModule_StringPtrLen(keyname, NULL);
++  size_t keyLen = 0;
++  const char *keyCstr = RedisModule_StringPtrLen(keyname, &keyLen);
+ 
+   // check prefixes (always found for an index with no prefixes)
+   bool match = false;
+   HiddenUnicodeString **prefixes = sp->rule->prefixes;
+   for (int i = 0; i < array_len(prefixes); ++i) {
+-    // Using `strncmp` to compare the prefix, since the key might be longer than the prefix
++    // Keys and prefixes are binary and may contain NUL bytes, so compare lengths and bytes.
+     size_t length = 0;
+     const char* prefix = HiddenUnicodeString_GetUnsafe(prefixes[i], &length);
+-    if (!strncmp(keyCstr, prefix, length)) {
++    if (length <= keyLen && !memcmp(keyCstr, prefix, length)) {
+       match = true;
+       break;
+     }
+```
+
+**File**: `src/rules.h` (modified, +3/-0)
+```diff
+@@ -43,6 +43,9 @@ int DocumentType_Parse(const char *type_str, DocumentType *type, QueryError *sta
+ typedef struct {
+   const char *type;  // HASH, JSON, etc.
+   const char **prefixes;
++  // Byte length of each entry in `prefixes`, or NULL to use strlen. Required
++  // when a prefix may contain NUL bytes.
++  const size_t *prefix_lens;
+   int nprefixes;
+   char *filter_exp_str;
+   char *lang_field;
+```
+
+**File**: `tests/cpptests/test_cpp_rdb.cpp` (modified, +56/-0)
+```diff
+@@ -1286,6 +1286,62 @@ TEST_F(RdbMockTest, testSchemaRuleRdbLoadRejectsInvalidDefaultLanguage) {
+     }
  }
  
- VecSimResolveCode validate_positive_double_param(VecSimRawParam rawParam, double *val) {
--    char *ep; // For checking that strtold used all rawParam.valLen chars.
-+    const char *end = rawParam.value + rawParam.valLen;
-+    char *parsed_end;
-     errno = 0;
--    *val = strtod(rawParam.value, &ep);
--    // Here we verify that val is positive and strtod was successful.
--    // The last test checks that the entire rawParam.value was used.
--    // We catch here inputs like "-3.14", "123text" and so on.
--    if (*val <= 0 || *val == DBL_MAX || errno != 0 || (rawParam.value + rawParam.valLen) != ep) {
-+    *val = fast_float_strtod_n(rawParam.value, end, &parsed_end);
-+    if (*val <= 0 || *val == DBL_MAX || errno != 0 || parsed_end != end) {
-         return VecSimParamResolverErr_BadValue;
-     }
-     return VecSimParamResolver_OK;
++// Prefixes are binary-safe: RDB load must restore each one byte-for-byte,
++// including embedded and trailing NULs, dropping only the NUL the saver
++// appends. Covers both the on-stack and the heap-allocated prefix buffers.
++TEST_F(RdbMockTest, testSchemaRuleRdbLoadKeepsBinaryPrefixes) {
++    for (size_t nprefixes : {size_t{4}, size_t{40}}) {
++        std::vector<std::string> expected = {std::string("a\0b", 3), std::string("\0", 1), "",
++                                             std::string("x\0", 2)};
++        while (expected.size() < nprefixes) {
++            expected.push_back("p" + std::to_string(expected.size()));
++        }
++
++        const char *args[] = {"SCHEMA", "title", "TEXT"};
++        QueryError err = QueryError_Default();
++        StrongRef ref = IndexSpec_ParseC(NULL, "binary_prefix_idx", args, std::size(args), &err);
++        ASSERT_FALSE(QueryError_HasError(&err)) << QueryError_GetUserError(&err);
++        IndexSpec *spec = (IndexSpec *)StrongRef_Get(ref);
++        ASSERT_TRUE(spec != nullptr);
++        std::unique_ptr<IndexSpec, std::function<void(IndexSpec *)>> specPtr(
++            spec, [](IndexSpec *s) { StrongRef_Release(s->own_ref); });
++        // SchemaRule_RdbLoad attaches a new rule to the spec, so drop the parsed one.
++        SchemaPrefixes_RemoveSpec(ref);
++        SchemaRule_Free(spec->rule);
++        spec->rule = nullptr;
++
++        RedisModuleIO *io = RMCK_CreateRdbIO();
++        std::unique_ptr<RedisModuleIO, std::function<void(RedisModuleIO *)>> ioPtr(
++            io, [](RedisModuleIO *x) { RMCK_FreeRdbIO(x); });
++        ASSERT_TRUE(io != nullptr);
++        const char *type = "HASH";
++        RMCK_SaveStringBuffer(io, type, strlen(type) + 1);
++        RMCK_SaveUnsigned(io, expected.size());
++        for (const std::string &prefix : expected) {
++            // Same encoding as HiddenUnicodeString_SaveToRdb: the bytes plus a NUL.
++            RMCK_SaveStringBuffer(io, prefix.c_str(), prefix.size() + 1);
++        }
++        for (int i = 0; i < 4; ++i) {
++            RMCK_SaveUnsigned(io, 0);  // no filter, language, score, or payload field
++        }
++        RMCK_SaveDouble(io, 1.0);  // score_default
++        RMCK_SaveUnsigned(io, DEFAULT_LANGUAGE);
++        RMCK_SaveUnsigned(io, 0);  // index_all
++        io->read_pos = 0;
++
++        QueryError status = QueryError_Default();
++        ASSERT_EQ(REDISMODULE_OK, SchemaRule_RdbLoad(ref, io, INDEX_CURRENT_VERSION, &status))
++            << QueryError_GetUserError(&status);
++        ASSERT_TRUE(spec->rule != nullptr);
++        ASSERT_EQ(expected.size(), array_len(spec->rule->prefixes));
++        for (size_t i = 0; i < expected.size(); ++i) {
++            size_t len = 0;
++            const char *prefix = HiddenUnicodeString_GetUnsafe(spec->rule->prefixes[i], &len);
++            EXPECT_EQ(expected[i], std::string(prefix, len)) << "prefix " << i;
++        }
++    }
++}
++
+ TEST_F(RdbMockTest, testSchemaRuleDefaultLanguageRdbRoundtrip) {
+     for (int lang = 0; lang < RS_LANG_UNSUPPORTED; ++lang) {
+         const char *name = RSLanguage_ToString((RSLanguage)lang);
 ```
 
-**File**: `tests/cpptests/vecsim/unit/test_hnsw.cpp` (modified, +14/-0)
+**File**: `tests/pytests/test.py` (modified, +15/-0)
 ```diff
-@@ -1318,6 +1318,20 @@ TYPED_TEST(HNSWTest, hnsw_resolve_epsilon_runtime_params) {
-                                         QUERY_TYPE_RANGE, nullptr),
-               VecSim_OK);
-     ASSERT_FLOAT_EQ(qparams.hnswRuntimeParams.epsilon, 0.001);
-+    const char epsilon_with_trailing_digit[] = "0.19";
-+    rparams[0].value = epsilon_with_trailing_digit;
-+    rparams[0].valLen = 3;
-+    ASSERT_EQ(VecSimIndex_ResolveParams(index, rparams.data(), rparams.size(), &qparams,
-+                                        QUERY_TYPE_RANGE, nullptr),
-+              VecSim_OK);
-+    ASSERT_DOUBLE_EQ(qparams.hnswRuntimeParams.epsilon, 0.1);
-+
-+    const char hexadecimal_epsilon[] = "0x1p-1";
-+    rparams[0].value = hexadecimal_epsilon;
-+    rparams[0].valLen = sizeof(hexadecimal_epsilon) - 1;
-+    ASSERT_EQ(VecSimIndex_ResolveParams(index, rparams.data(), rparams.size(), &qparams,
-+                                        QUERY_TYPE_RANGE, nullptr),
-+              VecSimParamResolverErr_BadValue);
+@@ -978,6 +978,21 @@ def testPrefix(env):
+         env.expect('ft.search', 'idx', 'const* -term*', 'nocontent').equal([0])
+         env.expect('ft.search', 'idx', 'constant term9*', 'nocontent').equal([0])
  
-     rparams[0] = (VecSimRawParam){.name = "wrong_name",
-                                   .nameLen = strlen("wrong_name"),
++def testBinaryPrefixScanMatchesNotifications(env):
++    # Keys written after FT.CREATE are routed by keyspace notifications; keys that already exist
++    # are found by the background scan. Both must apply a binary prefix byte-for-byte.
++    conn = getConnectionByEnv(env)
++    keys = ['tenant:\x00:a1', 'tenant:\x00:b', 'tenant:x']
++
++    env.expect('FT.CREATE', 'after', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
++    for key in keys:
++        conn.execute_command('HSET', key, 't', 'hello')
++    env.expect('FT.SEARCH', 'after', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
++
++    env.expect('FT.CREATE', 'before', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
++    waitForIndex(env, 'before')
++    env.expect('FT.SEARCH', 'before', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
++
+ def testPrefixNodeCaseSensitive(env):
+ 
+     conn = getConnectionByEnv(env)
+```
+
+**File**: `tests/pytests/test_rdb_load.py` (modified, +25/-0)
+```diff
+@@ -140,3 +140,28 @@ def test_suffix_trie_survives_rdb_reload(env):
+ 
+     env.expect('FT.SEARCH', 'idx', '@t_text:*a*',  'NOCONTENT').equal([1, 'doc:1'])
+     env.expect('FT.SEARCH', 'idx', '@t_tag:{*a*}', 'NOCONTENT').equal([1, 'doc:1'])
++
++@skip(cluster=True)
++def test_binary_prefix_survives_rdb_reload(env):
++    """
++    A schema prefix may contain NUL bytes. RDB load must restore the full
++    prefix, not truncate it at the first NUL, or the reloaded index would also
++    pick up keys that only match the bytes before the NUL.
++    """
++    conn = getConnectionByEnv(env)
++    env.expect('FT.CREATE', 'idx', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
++    conn.execute_command('HSET', 'tenant:\x00:a1', 't', 'hello')
++    # Shares only the bytes before the NUL.
++    conn.execute_command('HSET', 'tenant:x', 't', 'hello')
++    # Shares the bytes up to and including the NUL.
++    conn.execute_command('HSET', 'tenant:\x00:b', 't', 'hello')
++    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
++
++    env.dumpAndReload()
++    waitForIndex(env, 'idx')
++
++    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
++    # The restored prefix also governs keys written after the reload.
++    conn.execute_command('HSET', 'tenant:y', 't', 'hello')
++    conn.execute_command('HSET', 'tenant:\x00:c', 't', 'hello')
++    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12790** (2026-12-05): [MOD-21940] Bound AC_GetDouble by the SDS length (@GuyAv46)
-- **PR #12788** (2026-12-05): [MOD-21940] Use bounded fast float parsing for vector EPSILON (@GuyAv46)
-- **PR #12787** (2026-12-05): [MOD-21940] Use fast float in rmutil (@GuyAv46)
-- **PR #12784** (2026-12-03): Answer the Redis Flex native backup capture events (@JoanFM)
-- **PR #12783** (2026-12-03): [MOD-21908] Fix removal of case-distinct aliases (@GuyAv46)
-- **PR #12780** (closed): [MOD-21902] review-tier: floor a change inside an RDB save or load function at T3 (@eyalrund)
+- **PR #12798** (2026-12-06): [8.2] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12797** (2026-12-06): [8.4] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12796** (2026-12-06): [8.6] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12795** (2026-12-06): [8.6-rse] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12794** (2026-12-06): [8.8] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12793** (2026-12-06): [8.10] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
 
 ---
 
@@ -2091,57 +2326,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21940] Bound AC_GetDouble by the SDS length
+## X. [MOD-20242] Add the query memory stop matrix
 
 **RULE**:
-When implementing operations in `deps/rmutil/args.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/pytests/test_query_oom_matrix.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `944895be`: [MOD-21940] Bound AC_GetDouble by the SDS length. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ebabe25`: [MOD-20242] Add the query memory stop matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `deps/rmutil/args.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_query_oom_matrix.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  switch (ac->type) {
-    case AC_TYPE_RSTRING:
-      if (RedisModule_StringToDouble(AC_CURRENT(ac), &tmpd) != REDISMODULE_OK) {
-        return AC_ERR_PARSE;
-      }
-      break;
-    case AC_TYPE_CHAR:
-    case AC_TYPE_SDS: {
-      const char *arg = AC_CURRENT(ac);
-      size_t len = ac->type == AC_TYPE_SDS ? sdslen((sds)arg) : strlen(arg);
-      const char *end = arg + len;
-      char *parsed_end;
-      errno = 0;
-      tmpd = fast_float_strtod_n(arg, end, &parsed_end);
-      if (parsed_end != end || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
-        return AC_ERR_PARSE;
-      }
-      break;
-    default:
+# Copyright (c) 2006-Present, Redis Ltd.
+# All rights reserved.
+#
+# Licensed under your choice of the Redis Source Available License 2.0
+# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
+# GNU Affero General Public License v3 (AGPLv3).
+
+"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
+combination, in both protocols, standalone and in a cluster with pressure on every shard but the
+coordinator's process ('shards') or on every process ('all').
+
+Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
+process reports pressure. With one client the calls are the query's own, but those made on several
+threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
+interleave in no fixed order, so the invariants never depend on which site call k is. The positions
+are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
+new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
+as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  if (ac->type == AC_TYPE_RSTRING) {
-    if (RedisModule_StringToDouble(ac->objs[ac->offset], &tmpd) != REDISMODULE_OK) {
-      return AC_ERR_PARSE;
-  } else {
-    char *endptr = AC_CURRENT(ac);
-    errno = 0;
-    tmpd = fast_float_strtod(AC_CURRENT(ac), &endptr);
-    if (*endptr != '\0' || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
-    }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `944895be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ebabe25` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

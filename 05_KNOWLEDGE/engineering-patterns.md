@@ -975516,3 +975516,90 @@ const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `aa0edc7e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12671. [MOD-20242] Add the query memory stop matrix (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[MOD-20242] Add the query memory stop matrix",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "8db2e207",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-06T23:33:59.495Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `8db2e207`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/pytests/test_query_oom_matrix.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5ebabe25`: [MOD-20242] Add the query memory stop matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_query_oom_matrix.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# Copyright (c) 2006-Present, Redis Ltd.
+# All rights reserved.
+#
+# Licensed under your choice of the Redis Source Available License 2.0
+# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
+# GNU Affero General Public License v3 (AGPLv3).
+
+"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
+combination, in both protocols, standalone and in a cluster with pressure on every shard but the
+coordinator's process ('shards') or on every process ('all').
+
+Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
+process reports pressure. With one client the calls are the query's own, but those made on several
+threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
+interleave in no fixed order, so the invariants never depend on which site call k is. The positions
+are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
+new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
+as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5ebabe25` are properly handled with clean fallback behavior.

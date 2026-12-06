@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-55WF",
-    "timestamp": "2026-12-04T23:54:54.879Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-58IO",
     "timestamp": "2026-12-04T23:54:58.272Z",
     "repository": "momenbasel/PureMac",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-9Z5Y",
+    "timestamp": "2026-12-06T23:34:00.262Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

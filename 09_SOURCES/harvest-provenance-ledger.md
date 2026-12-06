@@ -16799,3 +16799,4 @@ Every entry in this ledger must capture:
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `79f31fe0` | Multi-dimensional audit evidence | 2026-12-06T22:56:40.957Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `22ae30b4` | Multi-dimensional audit evidence | 2026-12-06T22:56:53.554Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a8a74779` | Multi-dimensional audit evidence | 2026-12-06T23:23:43.588Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `8db2e207` | Multi-dimensional audit evidence | 2026-12-06T23:34:00.267Z |

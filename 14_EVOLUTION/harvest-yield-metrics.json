@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T23:23:43.594Z",
-  "total_cycles_completed": 15844,
-  "total_learnings_persisted": 15844,
-  "total_rules_promoted": 13718,
+  "last_updated": "2026-12-06T23:34:00.274Z",
+  "total_cycles_completed": 15845,
+  "total_learnings_persisted": 15845,
+  "total_rules_promoted": 13719,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:24:54.985Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:24:57.624Z",
       "repository": "zed-industries/zed",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T23:23:43.594Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T23:34:00.274Z",
+      "repository": "RediSearch/RediSearch",
+      "learningId": "learn-github-redisearch-redisearch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

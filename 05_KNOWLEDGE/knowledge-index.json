@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T23:23:51.533Z",
+  "last_updated": "2026-12-06T23:34:07.637Z",
   "total_verified_learnings": 9241,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31663,
+  "total_items": 31665,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "976ff56985e441bd04bf0a13975999d0a1724d7f3feb3f57ba0ebe1cea8105bc",
+      "content_hash": "8c094e47623eafc3892ac9be17f7054a2b0dd6f2420d5f8be55e7197564ccc5f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:23:49.274Z"
+      "persisted_at": "2026-12-06T23:34:07.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c853631be21f2ed58ad4c476292fe5e7ad80b955cdfd1a1d7023f793607ab41",
+      "content_hash": "cd9a0c69a110da64ac5f99994d833f9298dd8ae7a0e473f83fcf71ad8fe741b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:23:49.513Z"
+      "persisted_at": "2026-12-06T23:34:07.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "67e87e04c2265fd7b374eba49a4e4be6b1390212e00659b5e39ec54701e1ae98",
+      "content_hash": "0e841bf4249098bd4073bc7b2c0d096f93f8fba94bcf28a5adb92d76f62ffd8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:13:40.739Z"
+      "persisted_at": "2026-12-06T23:34:06.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fed4b227ace3a04a055c327b0cb7d6b5d49f7b968a28d4ae93efe16f2c3a7b6",
+      "content_hash": "afb9c177b331e795658ad9bb470c660a140ad95fb9a55338b067043d3a17e1f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:13:41.137Z"
+      "persisted_at": "2026-12-06T23:34:06.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -266570,8 +266570,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "944895be",
-      "content_hash": "6dc2c5869d8a3437d605b5929e93adfa2d29778972d305d1781db989efa725ed",
+      "source_version": "8db2e207",
+      "content_hash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -266644,6 +266644,11 @@
           "number": 12480,
           "title": "[MOD-21940] Bound AC_GetDouble by the SDS length",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12671,
+          "title": "[MOD-20242] Add the query memory stop matrix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266651,7 +266656,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:18:21.066Z",
+      "verified_at": "2026-12-06T23:33:59.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286742,10 +286747,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "944895be",
-      "content_hash": "37327f59ef93cd863ddf5e0d9d89f3f0ff63221e77bf2cee19821f13d3c9aa4e",
+      "source_version": "8db2e207",
+      "content_hash": "5ac23a14eda867e7f67a7ab3c391ad5e3903b101b6af2eb1e13f2ad42a73343e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:18:21.891Z"
+      "persisted_at": "2026-12-06T23:34:00.857Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -286754,10 +286759,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "944895be",
-      "content_hash": "8e3c8115de3f498d99a53cee34e381daffedc7c4bb8ebbebec952c2cc81db067",
+      "source_version": "8db2e207",
+      "content_hash": "454930979c46ac9833c9e8347d60bf6eee69b57f7f8fc7fa2ab7499838f74798",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:18:22.107Z"
+      "persisted_at": "2026-12-06T23:34:01.117Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -317695,9 +317700,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6bd954d63730c9d2404678997eab49797c305d052b3c78ba0246b7dfeb57bf8",
+      "content_hash": "39e486d520a09ada185f1abd62d5ec515b94922a486c71a89459209c964cdc27",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:18:53.376Z"
+      "persisted_at": "2026-12-06T23:34:04.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -317707,9 +317712,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "a65e3cd2c7d0dd9e0a6e448bc55d1b22acf8d03683454abeb65c4f1167c328ab",
+      "content_hash": "c27936637b0518a3edcf0d8315a0959efe59e1dbf687afebc2aa67c040bb66f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:18:53.630Z"
+      "persisted_at": "2026-12-06T23:34:05.005Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -369702,13 +369707,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JTV8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A3E7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a687759acd5321c9b0016ba3f24680068ec6d10264926e7836ee4761d0c5ce19",
+      "content_hash": "b21cb13da82710424a9127791a741cd407d6d9cf04125bbb1a70880dd904e46f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:13:40.344Z"
+      "persisted_at": "2026-12-06T23:34:05.747Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437186,13 +437191,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WVIZ-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A4FW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "514d0573d90b232acdbf3b3f07f0d2798c8a621734e829063e72e11beedac7fb",
+      "content_hash": "74c0edd0a77738a5b0f7610265975d958a6681a8b8c36752d7cd55d4d450796b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:23:49.019Z"
+      "persisted_at": "2026-12-06T23:34:07.100Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -439827,6 +439832,32 @@
       "content_hash": "953491e2e931136798add869500d3cc6f3672bcb2ca8f27e42de99290f85b139",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T23:23:47.730Z"
+    },
+    "rule-12671": {
+      "learning_id": "rule-12671",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12671,
+      "title": "[MOD-20242] Add the query memory stop matrix",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "8db2e207",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T23:33:59.935Z"
+    },
+    "candidate_directive-mod-20242-add-the-query-memory-stop-matrix": {
+      "item_id": "candidate_directive-mod-20242-add-the-query-memory-stop-matrix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A2EE-mod-20242-add-the-query-memory-stop-matrix.md",
+      "title": "[MOD-20242] Add the query memory stop matrix",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7e4af018ace4dc3abcebf293fe6c3957e6910a9f54c441643c377d7dc530b3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T23:34:04.458Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T23:23:43.597Z",
+  "last_updated": "2026-12-06T23:34:00.277Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "6dc2c5869d8a3437d605b5929e93adfa2d29778972d305d1781db989efa725ed",
-      "verified_at": "2026-12-05T21:18:21.386Z",
+      "content_hash": "d52d2d9472f0f5e64aa673acfb00e8625a472cbf91271c08ac4ccdb73572ce49",
+      "verified_at": "2026-12-06T23:34:00.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:18:21.386Z"
+      "last_updated": "2026-12-06T23:34:00.276Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
