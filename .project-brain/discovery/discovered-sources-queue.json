@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T04:29:41.478Z",
+  "updated_at": "2026-12-06T04:41:19.742Z",
   "stats": {
-    "total_discovered": 14790,
-    "approved_pending_harvest": 14057,
+    "total_discovered": 14791,
+    "approved_pending_harvest": 14058,
     "harvested_count": 0,
     "rejected_count": 733,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14057,
+      "COMMUNITY_AND_EXPERT": 14058,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -320279,6 +320279,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
         "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-8263346DFA09": {
+      "id": "SRC-8263346DFA09",
+      "url": "https://github.com/dt-jegomez/cicada-es-local/actions/runs/47385805815",
+      "title": "https://github.com/dt-jegomez/cicada-es-local/actions/runs/47385805815",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:41:19.742Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
+        "fileName": "wquguru-cicada-learnings.md"
       }
     }
   }

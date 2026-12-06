@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T14:29:39.121Z",
+  "timestamp": "2026-12-06T04:41:20.032Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wquguru-cicada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wquguru-cicada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T14:29:39.121Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T04:41:20.032Z`  
 > **Learning ID**: `LEARN-EVO-wquguru-cicada-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source**: github ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
-> **Source Version**: `c85cab90`  
+> **Source Version**: `c69f6bf0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T14:29:24.999Z  
+> **Timestamp**: 2026-12-06T04:41:10.761Z  
 > **Learning ID**: `learn-github-wquguru-cicada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:29:24.993Z  
+> **Harvest Timestamp**: 2026-12-06T04:41:10.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4132 stars
+- **Stars / Engagement**: 4254 stars
 
 ---
 
@@ -1955,11 +1955,11 @@ class LingClient(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #47** (2026-11-29): **fix: locale integrity — missing zh-Hans strings, duplicate Linux keys, phantom zh-Hant**
-  *Symptoms*: Found while adding the Vietnamese localization (#46). Three independent fixes, one per commit:  ## 1. zh-Hans table was missing 89 of 1,520 keys  `Resources/zh-Hans.lproj/Localizable.strings` had 1,431 entries against 1,520 in en — including most of the meeting-share flow and part of AI settings. Per the fallback rule documented in `scripts/strings.py` (development region = English), macOS/iOS users on Chinese systems see English for those strings. The repo checkers don't catch it because they only assert en/ja/ko.  In this file 99.9% of values equal their key (Chinese is the source language), so the missing entries are restored with the key text, inserted in canonical key order. Result: 1,520/1,520, key order and format specifiers verified identical to en. Insert-only: no existing line changed.  ## 2. Duplicate keys in the Linux tables  `linux/strings/{en,ja,ko}.lproj/Linux.strings` each defined two keys twice with conflicting values:  - 同声传译的声音 — "Interpreting voice" vs "Interpreter voice" - 注册或登录后点“创建令牌” — "Create Credential" vs "Create token"  The last definition wins at runtime, so one variant was dead. I kept the variants matching the canonical tables and feature terminology ("Interpreting" as in the feature name; "Create token" is the button label used in the canonical table and the Android table's single entry) and removed the duplicates; the same resolution is applied in all three locales.  Note: for 同声传译的声音 the removed line was the live one, so this changes the Linu
+- **Issue #70** (2026-12-05): **fix(windows): a long interpreting voice is no longer cut off 20 s after it starts while audio keeps arriving**
+  *Symptoms*: Fixes #69.  ## What  `LingClient.Speech()` armed one `CancelAfter(20 s)` (30 s for a Ling reference voice) for the request and the whole streamed body, so a voice longer than that was cut mid-sentence with a timeout even while audio kept arriving. The Mac's `speech()` sets `req.timeoutInterval = 20`/30, which `URLSession` treats as an idle timeout.  Now the same limit covers the response headers and is re-armed before each read of the body (SSE, JSON and raw PCM), so the voice is cut only after that long without new data. Production values are unchanged (20 s / 30 s); `SpeechIdle` is a static only so tests don't wait 20 s, like `Spacing`.  ## Verifying  - `Cicada.Tests`: 225 passed. New: `SpeechKeepsGoingWhileDataKeepsArriving` (raw PCM and SSE, chunks keep coming past the limit: all arrive) and `SpeechTimesOutWhenTheServiceGoesQuiet` (one chunk then silence: `Timeout`). Fork CI: [windows](https://github.com/dt-jegomez/cicada-es-local/actions/runs/47385805815). - Real app on Windows 11, dev build, Other (OpenAI-compatible) pointing at a local service whose voice streams 25 s of PCM at real time, interpreting a 22.7 s English clip into Spanish:   - before: `Speak first audio 12 ms`, then `custom voice failed Timeout (try 1)` exactly 20 s later;   - after: no timeout, the whole 25 s voiced (`voiced by 26590 ms`).  ## Changelog  Suggested item:  ```json {   "kind": "fixed",   "platforms": ["windows"],   "title": "同声传译时，较长的一句不会再在开始 20 秒后被截断。",   "text": "以前不管声音还在不在传，20 秒一到就停；现在和 
 
-- **Issue #42** (2026-11-29): **fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles**
-  *Symptoms*: Fixes #41.  ## What changes  Two filters in `windows/src/Cicada.Core/Translator.cs`, Windows only.  **1. The prompt as what was said** — `Translator.IsPromptEcho`, called from `ParseHeard`. A line that is mostly pieces of `HearPrompt` / `HearInstruction` (60% of its letters) is dropped and logged as `hear: the prompt came back, dropped`. The 60% keeps real lines that happen to use the same words ("Its translation into Japanese is ready next week."). A test splits both prompts into sentences and checks each is caught, so a later prompt edit that forgets `PromptPieces` fails the tests.  **2. Stray words** — `Translator.IsNoise`. A line made only of fillers and the words seen in #41 (`so`, `just`, `you`, `the`, `and`, `but`, `click`) is noise: "So.", "Just.", "You.", "Click. Click.". Tests keep "Yes.", "No.", "Okay.", "Thank you.", "Just a second.", "So good.", "You know what?".  ## Tried and left out: driver noise suppression on the room mic  I also tried opening the room mic in the communications category with the driver's noise suppression on and its echo cancellation off (AEC off because of the Mac's finding in `RoomMic.swift`). On the one PC available, the Intel Smart Sound mic lists NS and AEC both on and neither settable, so that design always fell back to the plain stream. Kept with AEC on, it was much worse (Windows 11 x64, headphones, one minute of typing with nobody speaking, then 10 short English lines read from about 1 m, one round each):  | | plain stream | NS + AE
+- **Issue #69** (2026-12-05): **Windows: a streamed interpreting voice is cut off 20 s after the request starts, even while audio keeps arriving**
+  *Symptoms*: ## What happens  On Windows, with interpreting on and a streamed voice from Other (OpenAI-compatible) or another non-Ling service, a long sentence is cut off mid-word about 20 s after the voice request starts, even though audio is still arriving. The cut is logged as a timeout.  ## Why  `windows/src/Cicada.Core/Ling.cs`, `Speech()`:  ```csharp cts.CancelAfter(TimeSpan.FromSeconds(reference is not null && c.IsLing ? 30 : 20)); ```  The same token covers sending the request and reading the whole streamed body, so 20 s is a limit on the total. A voice that speaks at about real time (for example a local Chatterbox on a laptop GPU, ~1.2 s per second of audio) starts playing after a few seconds but can't finish a translation longer than ~15 s of speech.  On the Mac, `Ling.swift` `speech()` sets `req.timeoutInterval = 20` (30 with a Ling reference voice). For `URLSession` that is an idle timeout: it fires only when no data arrives for that long, so a long voice that keeps streaming is never cut.  ## Proposal  Match the Mac: keep 20 s (30 s for a Ling reference) to the response, then re-arm the same limit before each read, so the voice is cut only after that long without new audio. A stalled service is still caught. I'll send a Windows-only PR. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1976,459 +1976,592 @@ class LingClient(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `968ffa9c` (2026-11-25)
-**Commit Message**: fix(windows): Simultaneous interpretation no longer goes silent with "This PC doesn't have a voice" when the AI service sends back a voice reply without audio
+### Incident Patch 1: `309d230e` (2026-12-05)
+**Commit Message**: Merge pull request #70 from dt-jegomez/fix/windows-voice-idle-timeout
 
-Ling sometimes answers /audio/speech with a 200 whose SSE stream carries no
-audio at all. The reader skipped it silently, so SpeakEngine.Voice fell
-through to the Windows voice, and on a PC without one for the language the
-sentence was dropped.
+fix(windows): a long interpreting voice is no longer cut off 20 s after it starts while audio keeps arriving
 
-- LingClient.Speech: an SSE stream (Ling, ZenMux) with no audio now throws
-  LingException(Parse) and logs the first non-audio data line, so the log
-  shows what the service sent.
-- SpeakEngine.Voice: one more try before Windows' voice, except for a
-  refused key, a 429 or a timeout (the room already waited 20 s).
-- Test: an empty reply then a real one is spoken by Ming; two empty replies
-  fall back to Windows.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `site/changelog.json` (modified, +8/-0)
+**File**: `windows/src/Cicada.Core/Ling.cs` (modified, +10/-2)
 ```diff
-@@ -40,6 +40,14 @@
-         ],
-         "title": "在笔记窗口的文字记录里搜索，会滚到找到的那句。",
-         "text": "以前计数会变，但那句可能停在看不到的地方。"
-+      },
-+      {
-+        "kind": "fixed",
-+        "platforms": [
-+          "windows"
-+        ],
-+        "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
-+        "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
-       }
-     ]
-   },
-```
-
-**File**: `windows/src/Cicada.Core/Ling.cs` (modified, +9/-1)
-```diff
-@@ -635,6 +635,7 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+@@ -613,7 +613,8 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+         };
+         if (k.Length > 0) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", k);
+         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+-        cts.CancelAfter(TimeSpan.FromSeconds(reference is not null && c.IsLing ? 30 : 20));
++        var idle = TimeSpan.FromSeconds(SpeechIdle * (reference is not null && c.IsLing ? 1.5 : 1));
++        cts.CancelAfter(idle);
+         HttpResponseMessage res;
+         try { res = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cts.Token); }
+         catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
+@@ -630,7 +631,10 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+                 default: Log.Debug($"ai {c.Provider.Id}: voice HTTP {(int)res.StatusCode}"); throw new LingException(LingException.Kind.Http, (int)res.StatusCode);
+             }
+             var kind = res.Content.Headers.ContentType?.MediaType ?? "";
+-            var stream = await res.Content.ReadAsStreamAsync(cts.Token);
++            cts.CancelAfter(idle);
++            Stream stream;
++            try { stream = await res.Content.ReadAsStreamAsync(cts.Token); }
++            catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
+             int chunks = 0;
              if (kind.Contains("event-stream") || c.IsLing)
              {
-                 using var reader = new StreamReader(stream);
-+                string? other = null;
+@@ -639,6 +643,7 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
                  while (true)
                  {
                      string? line;
-@@ -643,10 +644,17 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
++                    cts.CancelAfter(idle);
+                     try { line = await reader.ReadLineAsync(cts.Token); }
+                     catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
                      if (line is null) break;
-                     var pcm = SpeechChunk(line, out var done);
-                     if (done) break;
--                    if (pcm is null) continue;
-+                    if (pcm is null) { if (other is null && line.StartsWith("data:")) other = line; continue; }
-                     if (chunks++ == 0) Log.Debug($"ai {c.Provider.Id}: Speak first audio {(int)(DateTime.UtcNow - started).TotalMilliseconds} ms");
-                     yield return pcm;
-                 }
-+                // A 200 that carried no audio (an error event inside the stream, or nothing at all) is a
-+                // failure, not silence: the caller tries again or says so, and the log shows what came.
-+                if (chunks == 0)
-+                {
-+                    Log.Debug($"ai {c.Provider.Id}: voice reply had no audio{(other is null ? "" : ": " + other[..Math.Min(other.Length, 200)])}");
-+                    throw new LingException(LingException.Kind.Parse);
-+                }
-             }
+@@ -657,6 +662,7 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
              else if (kind.Contains("json"))
              {
-```
-
-**File**: `windows/src/Cicada.Core/Speak.cs` (modified, +16/-6)
-```diff
-@@ -219,16 +219,26 @@ public async Task<bool> Voice(string text, string language, ISpeechSink sink)
-         if ((id.StartsWith(prefix) || reference is not null) && ling.Speaks)
-         {
-             int chunks = 0;
--            try
-+            var voice = reference is null ? id[prefix.Length..] : null;
-+            // Ling now and then answers a short line with no audio: one more try before Windows' voice,
-+            // which may not have the language at all. A refused key or a 429 won't change in a second,
-+            // and a timeout already kept the room waiting 20 s.
-+            for (int attempt = 1; attempt <= 2 && chunks == 0; attempt++)
-             {
--                var voice = reference is null ? id[prefix.Length..] : null;
--                await foreach (var pcm in ling.Speech(text, voice, config.IsLing ? VoiceCatalog.MingLanguage(language) : null, reference))
-+                try
+                 string all;
++                cts.CancelAfter(idle);
+                 try { all = await new StreamReader(stream).ReadToEndAsync(cts.Token); }
+                 catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
+                 byte[] wav;
+@@ -672,6 +678,7 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+                 while (true)
                  {
--                    if (chunks++ == 0) sink.Begin(24000);
--                    sink.Write(pcm);
-+                    await foreach (var pcm in ling.Speech(text, voice, config.IsLing ? VoiceCatalog.MingLanguage(language) : null, reference))
-+                    {
-+                        if (chunks++ == 0) sink.Begin(24000);
-+                        sink.Write(pcm);
-+                    }
-+                }
-+                catch (LingException e)
-+                {
-+                    Log.Debug($"speak: {config.Provider.Id} {(reference is null ? "voice" : "cloned voice")} failed {e.Message} (try {attempt})");
-+                    if (chunks > 0 || e.Failure is LingException.Kind.InvalidKey or LingException.Kind.NoKey or LingException.Kind.RateLimited or LingException.Kind.Timeout) break;
-                 }
-             }
--            catch (LingException e) { Log.Debug($"speak: {config.Provider.Id} {(reference is null ? "voice" : "cloned voice")} failed {e.Message}"); }
-             ling.VoiceSpoke(chunks > 0);
-             if (chunks > 0) { await sink.End(); LastVoice = reference is not null ? "clone" : config.IsLing ? "ming" : "cloud"; return true; }
-         }
-```
-
-**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +28/-0)
-```diff
-@@ -2848,6 +2848,34 @@ public static void OwnVoiceFallsBackWithoutItsRecordingOrLing()
-         Check(AIProvider.Ling.Clones && !AIProvider.ZenMux.Clones && !AIProvider.OpenRouter.Clones && !AIProvider.Custom.Clones, "only Ling clones");
+                     int n;
++                    cts.CancelAfter(idle);
+                     try { n = await stream.ReadAsync(buffer.AsMemory(held), cts.Token); }
+                     catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
+                     if (n == 0) break;
+@@ -804,6 +811,7 @@ async Task<JsonNode> Post(Uri url, string payload, string k, double timeout, Can
      }
  
-+    public static async Task AnEmptyVoiceReplyIsTriedAgain()
+     public static double? Spacing { get; set; }
++    public static double SpeechIdle { get; set; } = 20;
+     readonly GateClock clock;
+     readonly object gate = new();
+     readonly Dictionary<string, StartGate> gates = [];
+```
+
+**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +69/-0)
+```diff
+@@ -2769,6 +2769,75 @@ public static async Task SpeechFromEachService()
+         finally { LingClient.Spacing = old; }
+     }
+ 
++    sealed class Drip(byte[][] pieces, int gap, bool stall) : Stream
 +    {
-+        var old = LingClient.Spacing; LingClient.Spacing = 0;
-+        try
++        int next;
++        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancel = default)
 +        {
-+            // Ling's 200 with an error event and no audio, then a real one.
-+            int n = 0;
-+            var flaky = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK)
++            if (next == pieces.Length)
 +            {
-+                Content = new StringContent(n++ == 0 ? "data: {\"error\":{\"message\":\"busy\"}}\n\n" : "data: {\"audio\":\"AQACAA==\"}\n\ndata: {\"type\":\"speech.audio.done\"}\n\n", System.Text.Encoding.UTF8, "text/event-stream"),
-+            });
-+            var (ling, s) = Using(flaky, "ling");
-+            s.SpeakVoices["ja"] = "ming:UK_George";
-+            var voice = new NoVoice();
-+            var engine = new SpeakEngine(ling, new Translator(ling), new SessionStore(), s, () => "ja", () => null, voice);
-+            Check(await engine.Voice("はい", "ja", new Sink()), "spoken");
-+            Equal(("ming", 2, 0), (engine.LastVoice, flaky.Sent.Count, voice.Calls), "by Ming on the second try, Windows not asked");
-+            // Never any audio: two tries, then Windows' voice.
-+            var empty = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("data: {\"type\":\"speech.audio.done\"}\n\n", System.Text.Encoding.UTF8, "text/event-stream") });
-+            var (ling2, s2) = Using(empty, "ling");
-+            s2.SpeakVoices["ja"] = "ming:UK_George";
-+            var engine2 = new SpeakEngine(ling2, new Translator(ling2), new SessionStore(), s2, () => "ja", () => null, voice);
-+            Check(await engine2.Voice("はい", "ja", new Sink()), "still spoken");
-+            Equal(("system", 2), (engine2.LastVoice, empty.Sent.Count), "Windows after two empty replies");
++                if (stall) await Task.Delay(Timeout.Infinite, cancel);
++                return 0;
++            }
++            await Task.Delay(gap, cancel);
++            var piece = pieces[next++];
++            piece.CopyTo(buffer);
++            return piece.Length;
 +        }
-+        finally { LingClient.Spacing = old; }
++        public override int Read(byte[] buffer, int offset, int count) => ReadAsync(buffer.AsMemory(offset, count)).AsTask().GetAwaiter().GetResult();
++        public override bool CanRead => true;
++        public override bool CanSeek => false;
++        public override bool CanWrite => false;
++        public override long Length => throw new NotSupportedException();
++        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
++        public override void Flush() { }
++        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
++        public override void SetLength(long value) => throw new NotSupportedException();
++        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 +    }
 +
-     public static async Task SpeaksInTheOwnVoiceAndFallsBackToWindows()
++    static byte[] Bytes(string s) => System.Text.Encoding.UTF8.GetBytes(s);
++
++    static Service Slow(string type, byte[][] pieces, bool stall = false) => new((_, _) => new HttpResponseMessage(HttpStatusCode.OK)
++    {
++        Content = new StreamContent(new Drip(pieces, 200, stall)) { Headers = { ContentType = new(type) } },
++    });
++
++    public static async Task SpeechKeepsGoingWhileDataKeepsArriving()
++    {
++        var old = LingClient.Spacing; LingClient.Spacing = 0;
++        var idle = LingClient.SpeechIdle; LingClient.SpeechIdle = 0.5;
++        try
++        {
++            var pcm = Slow("audio/pcm", [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]]);
++            var (ling, _) = Using(pcm, "openrouter");
++            var timer = System.Diagnostics.Stopwatch.StartNew();
++            Equal("1,0,2,0,3,0,4,0,5,0,6,0", await Joined(ling.Speech("Hi", null)), "raw PCM longer than the limit");
++            Check(timer.Elapsed.TotalSeconds > 0.5, "it did outlast the limit");
++            var sse = Slow("text/event-stream", Enumerable.Range(1, 6).Select(i => Bytes($"data: {{\"audio\":\"{Convert.ToBase64String([(byte)i, 0])}\"}}\n\n")).Append(Bytes("data: {\"type\":\"speech.audio.done\"}\n\n")).ToArray());
++            (ling, _) = Using(sse);
++            Equal("1,0,2,0,3,0,4,0,5,0,6,0", await Joined(ling.Speech("Hi", null)), "SSE longer than the limit");
++        }
++        finally { LingClient.Spacing = old; LingClient.SpeechIdle = idle; }
++    }
++
++    public static async Task SpeechTimesOutWhenTheServiceGoesQuiet()
++    {
++        var old = LingClient.Spacing; LingClient.Spacing = 0;
++        var idle = LingClient.SpeechIdle; LingClient.SpeechIdle = 0.5;
++        try
++        {
++            var (ling, _) = Using(Slow("audio/pcm", [[1, 0]], stall: true), "openrouter");
++            var got = new List<byte>();
++            var kind = LingException.Kind.Parse;
++            try { await foreach (var c in ling.Speech("Hi", null)) got.AddRange(c); }
++            catch (LingException e) { kind = e.Failure; }
++            Equal("1,0", string.Join(",", got), "the first chunk arrived");
++            Equal(LingException.Kind.Timeout, kind, "then silence times out");
++        }
++        finally { LingClient.Spacing = old; LingClient.SpeechIdle = idle; }
++    }
++
+     public static async Task NoVoiceModelMeansWindowsSpeaks()
      {
          var old = LingClient.Spacing; LingClient.Spacing = 0;
 ```
 
 ---
 
-### Incident Patch 2: `ff336067` (2026-11-29)
-**Commit Message**: build(ios): release notes get an iOS section, and each release hands its TestFlight build to the public group for review
+### Incident Patch 2: `c69f6bf0` (2026-12-05)
+**Commit Message**: Merge pull request #67 from dt-jegomez/fix/notes-truncation
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+fix: live notes stop resending the whole meeting every 45 s when the AI service's reply keeps failing
 
-**File**: `.claude/skills/release/SKILL.md` (modified, +2/-0)
+**File**: `Sources/Cicada/Notes.swift` (modified, +16/-4)
 ```diff
-@@ -69,6 +69,7 @@ Smoke check: onboarding, sample meeting, one AI service with a good key, End Mee
- | Windows | qemu `cicada-win11` | `windows/vm/`, `windows/scripts/cicadactl.ps1` |
- | Linux | qemu `cicada-ubuntu` | `linux/vm/`, `linux/scripts/cicadactl` |
- | Android | emulator `cicada` | `android/scripts/` `emulator.sh`, `cicadactl.sh`, `shot.sh` |
-+| iOS | iPhone and iPad simulators; TestFlight on a person's phone | `ios/AGENTS.md`, `ios/scripts/run.sh`, `ctl.sh` |
+@@ -122,12 +122,18 @@ final class NotesEngine: ObservableObject {
+     func settling(_ id: String) -> Bool { generatingID == id || pendingFinals.contains(id) }
+     private var pendingRewrite: String?
+     private var lastAttempt = Date.distantPast
++    private var failures = 0
+     private var freshGeneration = 0
+     static let interval: TimeInterval = 45
+     static let maxTopics = 8
+     static let liveMaxTopics = 12
+     static let topicSummaryLimit = 160
+     static let editableTopics = 2
++    static let liveBatch = 60
++
++    static func retryAfter(_ failures: Int) -> TimeInterval { interval * Double(1 << min(max(failures - 1, 0), 3)) }
++
++    static func liveEnd(covered: Int, count: Int) -> Int { min(count, min(covered, count) + liveBatch) }
  
- - Only the platforms and checks the plan names. One background agent per port that needs one (within the resource budget), the Mac yourself; brief each in a file under `~/cicada-verify/<x.y.z>/` (change list, checks, machine, stop command) rather than in the prompt.
- - Screenshots: `~/cicada-verify/<x.y.z>/<platform>/{pre-release,post-draft,post-publish}/NN-what.png`. Never under `~/Downloads`, `~/Desktop` or `~/Documents`.
-@@ -91,6 +92,7 @@ Smoke check: onboarding, sample meeting, one AI service with a good key, End Mee
- ## 4. Publish (only if the gate holds)
+     init(ling: LingClient, store: SessionStore) {
+         self.ling = ling
+@@ -147,6 +153,7 @@ final class NotesEngine: ObservableObject {
+         fresh = []
+         state = ling.hasKey ? .idle : .noKey
+         lastAttempt = Date()
++        failures = 0
+         timer?.invalidate()
+         let t = Timer(timeInterval: 5, repeats: true) { [weak self] _ in
+             MainActor.assumeIsolated { self?.tick() }
+@@ -208,8 +215,9 @@ final class NotesEngine: ObservableObject {
+         if state == .unreachable, ling.aiCheck.failure?.reason != .unreachable { state = .idle }
+         guard let id = sessionID, !inFlight else { return }
+         guard let s = store.session(id), s.lines.count > notes.covered else { return }
+-        let due = notes.isEmpty ? (s.lines.count >= 3 || Date().timeIntervalSince(lastAttempt) > 20)
+-                                : Date().timeIntervalSince(lastAttempt) >= Self.interval
++        let since = Date().timeIntervalSince(lastAttempt)
++        let due = failures > 0 ? since >= Self.retryAfter(failures)
++                : notes.isEmpty ? (s.lines.count >= 3 || since > 20) : since >= Self.interval
+         if due { Task { await update(id, final: false) } }
+     }
  
- - `echo y | scripts/publish-release.sh <x.y.z>`, then `scripts/deploy-site.sh` from the release worktree. Neither commits. `gh api repos/wquguru/cicada/releases/latest -q .tag_name` must be the new tag.
-+- iOS from the tag: `ios/scripts/testflight.sh` (build number = commit count), then `ios/tools/beta.py <build>` with an App Manager key (`ASC_KEY_ID`/`ASC_KEY_PATH` of the admin key in `~/.cicada-signing`): it waits for processing, writes What to Test from `site/changelog.json`, adds the build to the Public group and submits it to Beta App Review. Review takes up to a day; the public link keeps serving the last approved build meanwhile.
- - Real in-app update from the previous version: on every platform when the updater, installer or signing changed (Mac: the old app from `~/backup` in the VM; Windows: tray dot; Linux: tray; Android: update check), else on the Mac only.
- - If the update is broken: `gh release edit v<prev> --latest`, `gh release edit v<x.y.z> --draft=true`, fix, recut. Once a published version was downloaded, fix in the next patch instead.
+@@ -242,8 +250,9 @@ final class NotesEngine: ObservableObject {
+             }
+         }
+ 
+-        let lines = Array(session.lines.prefix(upto ?? session.lines.count))
+         let base = final || fresh ? MeetingNotes() : (id == shownID ? notes : session.notes ?? MeetingNotes())
++        let end = upto ?? (final || fresh ? session.lines.count : Self.liveEnd(covered: base.covered, count: session.lines.count))
++        let lines = Array(session.lines.prefix(end))
+         let from = final ? 0 : min(base.covered, lines.count)
+         let lang = language(id)
+         let names = TranscriptExport.voices ? SpeakerLabels.names(session) : [:]
+@@ -261,7 +270,8 @@ final class NotesEngine: ObservableObject {
+                 debugLog("notes: \(final ? "final" : "live") reply not in \(lang) (attempt \(attempt)), dropped")
+             }
+             guard var next else {
+-                debugLog("notes: no usable reply, kept the previous notes")
++                if !final { failures += 1 }
++                debugLog("notes: no usable reply, kept the previous notes, next try in \(Int(Self.retryAfter(failures))) s")
+                 state = .failed
+                 return
+             }
+@@ -277,6 +287,7 @@ final class NotesEngine: ObservableObject {
+             if next.title == nil, !fresh { next.title = (id == shownID ? notes : session.notes)?.title }
+             next.covered = lines.count
+             next.updatedAt = Date()
++            if !final { failures = 0 }
+             next.final = final
+             if id == shownID {
+                 markFresh(old: notes, new: next, final: final)
+@@ -296,6 +307,7 @@ final class NotesEngine: ObservableObject {
+             debugLog("notes: update can't reach the service")
+             state = .unreachable
+         } catch {
++            if !final { failures += 1 }
+             debugLog("notes: update failed \(error)")
+             state = .failed
+         }
+```
+
+**File**: `Tests/CicadaTests/NotesTests.swift` (modified, +10/-0)
+```diff
+@@ -11,6 +11,16 @@ import Testing
+         (0..<n).map { TranscriptLine(id: "l\($0)", t: Double($0 * 10), speaker: "them", src: "line \($0)", dst: nil, srcLang: "zh-CN", dstLang: "en") }
+     }
+ 
++    @Test func failedLiveUpdatesWaitLongerEachTime() {
++        #expect((1...5).map { NotesEngine.retryAfter($0) } == [45, 90, 180, 360, 360])
++    }
++
++    @Test func liveUpdateSendsAtMostOneBatchOfNewLines() {
++        #expect(NotesEngine.liveEnd(covered: 0, count: 720) == 60)
++        #expect(NotesEngine.liveEnd(covered: 700, count: 720) == 720)
++        #expect(NotesEngine.liveEnd(covered: 900, count: 720) == 720)
++    }
++
+     @Test func termsKeepOnlyFormsTheRecognizerWrote() {
+         var l = TranscriptLine(id: "a", t: 0, speaker: "them", src: "我们 twoty 平台", dst: nil, srcLang: "zh-CN", dstLang: "en")
+         l.fixes = [LineFix(from: "平台", to: "platform")]
+```
+
+**File**: `android/cli/src/main/kotlin/cicada/cli/Tests.kt` (modified, +4/-0)
+```diff
+@@ -569,6 +569,10 @@ object Tests {
+         equal(null, n.todos[0].owner, "empty owner is none")
+         equal("Strip", n.terms[0].heard.joinToString(","), "the correct spelling isn't a mishearing")
+         equal(null, NotesEngine.parse("not json", emptyList(), 0.0), "garbage")
++        equal(listOf(45.0, 90.0, 180.0, 360.0, 360.0), (1..5).map { NotesEngine.retryAfter(it) }, "failed live updates wait longer each time")
++        equal(60, NotesEngine.liveEnd(0, 720), "a live update sends at most one batch of new lines")
++        equal(720, NotesEngine.liveEnd(700, 720), "the last batch ends at the newest line")
++        equal(720, NotesEngine.liveEnd(900, 720), "covered past the end stays at the end")
+         equal(null, NotesEngine.parse("{}", emptyList(), 0.0), "empty notes")
+     }
  
 ```
 
-**File**: `AGENTS.md` (modified, +4/-4)
+**File**: `android/core/src/main/kotlin/cicada/Notes.kt` (modified, +15/-4)
 ```diff
-@@ -1,10 +1,10 @@
- # AGENTS.md
+@@ -18,6 +18,7 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+     private var pendingFinal: String? = null
+     private var finalId: String? = null
+     private var lastAttempt = 0L
++    private var failures = 0
+     private val listeners = mutableListOf<() -> Unit>()
  
--Cicada (知了, formerly Live Subs) turns what a computer plays into live translated subtitles and meeting notes, keeps each meeting as a bilingual record, and speaks what you say back into the room in their language. The Mac app (menu bar) is the main one; `windows/`, `android/` and `linux/` are ports with their own AGENTS.md. This file covers the whole repo and the Mac app.
-+Cicada (知了, formerly Live Subs) turns what a computer plays into live translated subtitles and meeting notes, keeps each meeting as a bilingual record, and speaks what you say back into the room in their language. The Mac app (menu bar) is the main one; `windows/`, `android/`, `linux/` and `ios/` are ports with their own AGENTS.md. This file covers the whole repo and the Mac app.
+     @Volatile var notes = MeetingNotes(); private set
+@@ -42,6 +43,7 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+             notes = store.get(id)?.notes ?: MeetingNotes()
+             status = if (ling.hasKey) State.Idle else State.NoKey
+             lastAttempt = System.currentTimeMillis()
++            failures = 0
+             tick?.cancel(false)
+             tick = timer.scheduleWithFixedDelay({ tick() }, 5, 5, TimeUnit.SECONDS)
+         }
+@@ -80,7 +82,7 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+             val s = store.get(id) ?: return
+             if (s.lines.size <= notes.covered) return
+             val since = (System.currentTimeMillis() - lastAttempt) / 1000.0
+-            val due = if (notes.isEmpty) s.lines.size >= 3 || since > 20 else since >= INTERVAL
++            val due = if (failures > 0) since >= retryAfter(failures) else if (notes.isEmpty) s.lines.size >= 3 || since > 20 else since >= INTERVAL
+             if (!due) return
+             id
+         }
+@@ -106,7 +108,8 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+         }
+         changed()
+         try {
+-            val lines = store.lines(id)
++            val all = store.lines(id)
++            val lines = if (final) all else all.take(liveEnd(base.covered, all.size))
+             val from = if (final) 0 else minOf(base.covered, lines.size)
+             val lang = language()
+             val frozen = if (final) 0 else maxOf(0, base.topics.size - EDITABLE_TOPICS)
+@@ -123,7 +126,8 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+                 Log.d("notes: ${if (final) "final" else "live"} reply not in $lang (attempt $attempt), dropped")
+             }
+             if (next == null) {
+-                Log.d("notes: no usable reply, kept the previous notes")
++                if (!final) synchronized(gate) { failures++ }
++                Log.d("notes: no usable reply, kept the previous notes, next try in ${retryAfter(failures).toInt()} s")
+                 status = State.Failed
+                 return
+             }
+@@ -135,7 +139,7 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+             next.covered = lines.size
+             next.updatedAt = Instant.now()
+             next.final = final
+-            synchronized(gate) { if (id == shownId) notes = next }
++            synchronized(gate) { if (id == shownId) notes = next; if (!final) failures = 0 }
+             store.setNotes(id, next)
+             status = State.Idle
+             Log.d("notes: ${if (final) "final" else "live"} update ${lines.size - from} new lines -> ${next.topics.size} topics, ${next.terms.size} terms")
+@@ -146,9 +150,11 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
+                 LingException.Kind.NoKey -> State.NoKey
+                 else -> State.Failed
+             }
++            if (!final && status == State.Failed) synchronized(gate) { failures++ }
+             Log.d("notes: update failed ${e.message}")
+         } catch (e: Exception) {
+             status = State.Failed
++            if (!final) synchronized(gate) { failures++ }
+             Log.d("notes: update failed ${e.javaClass.simpleName}")
+         } finally {
+             val queued = synchronized(gate) { inFlight = false; if (final) finalId = null; pendingFinal.also { pendingFinal = null } }
+@@ -208,6 +214,11 @@ class NotesEngine(private val ling: LingClient, private val store: SessionStore)
  
- ## Scope
- 
--- Mac surfaces: menu bar panel, live notes window (default) or subtitle bar while listening, main window (meeting records), settings, four-step onboarding (system audio, sample meeting, Ling key, speaking if wanted). A request that fits none of them gets pushed back before any UI is added.
-+- Mac surfaces: menu bar panel, live notes window (default) or subtitle bar while listening, main window (meeting records), settings, four-step onboarding (system audio, sample meeting, Ling key, speaking if wanted). Anything else gets pushed back before any UI is added.
- - Nothing the user does needs the Terminal.
- - Listening: Core Audio process tap → on-device language detection and `SpeechAnalyzer` → translation. Voices: a bundled Core ML voiceprint model (`SpeakerID.swift`). Speaking: hold right ⌥ → mic → Ming (with a Ling key) or on-device + translation → voice → BlackHole 2ch virtual mic.
- 
-@@ -54,8 +54,8 @@ scripts/deploy-site.sh                 # deploy the site and server/ (cicada.ind
- ## Conventions
- 
- - Match existing naming. No comments but TODO, FIXME, MARK, tool directives and licenses (`scripts/comments.py`).
--- Commits are English Conventional Commits (`feat:` `fix:` `docs:` `build:` `refactor:` `test:` `chore:`). `feat:` and `fix:` subjects are the release notes (`scripts/changelog.py`): say what the user gets in one plain sentence, one change per commit. The scope picks the platform: `(windows)` `(android)` `(linux)` `(site)`, anything else is Mac.
-+- Commits are English Conventional Commits (`feat:` `fix:` `docs:` `build:` `refactor:` `test:` `chore:`). `feat:` and `fix:` subjects are the release notes (`scripts/changelog.py`): say what the user gets in one plain sentence, one change per commit. The scope picks the platform: `(windows)` `(android)` `(linux)` `(ios)` `(site)`, anything else is Mac.
- - Release notes have no Chinese but the brand: name UI in English (Listen to › Room).
- - Every user-visible change also gets a Chinese item in `site/changelog.json`; keep `README.md` (English) and `README.{zh-CN,ja,ko}.md` in step.
--- One semver version for every platform, in `VERSION`; every build reads it. Patch for fixes only, minor for features, major only when users of any platform must grant permissions again. Every release ships all four platforms.
-+- One semver version for every platform, in `VERSION`; every build reads it. Patch for fixes only, minor for features, major only when users of any platform must grant permissions again. Every release ships every platform.
- - This file stays under 6 KB with these sections (`scripts/check-agents.py`); implementation detail belongs in code and tests.
+     companion object {
+         const val INTERVAL = 45.0
++        const val LIVE_BATCH = 60
++
++        fun retryAfter(failures: Int): Double = INTERVAL * (1 shl (failures - 1).coerceIn(0, 3))
++
++        fun liveEnd(covered: Int, count: Int): Int = minOf(count, minOf(covered, count) + LIVE_BATCH)
+         const val MAX_TOPICS = 8
+         const val LIVE_MAX_TOPICS = 12
+         const val TOPIC_SUMMARY_LIMIT = 160
 ```
 
-**File**: `ios/AGENTS.md` (modified, +1/-1)
+**File**: `linux/cicada/core/notes.py` (modified, +26/-2)
 ```diff
-@@ -8,4 +8,4 @@ The iPhone and iPad app: listens to the room with the microphone, interprets fac
- - The key: the `ling-api-key` file in the app container readable only after the first unlock (listening goes on while locked), excluded from backups; never UserDefaults, logs or exports.
- - UI text: the same Chinese keys and `Resources/*.lproj/Localizable.strings` as the Mac; reuse a Mac key where the feature is the same. `python3 scripts/strings.py` checks the iOS build too when Xcode is there.
- - Verify in the iPhone and iPad simulators: `ios/scripts/build.sh`, `ios/scripts/run.sh "<device>" [--seed <Mac meeting folders>]`, drive it with `ios/scripts/ctl.sh` (commands in `Debug.swift`), read `Library/Caches/livesubs-dev-debug.log` in the app container, `xcrun simctl io <device> screenshot` against the design; pass `-AppleLanguages "(zh-Hans)"` to `simctl launch` for Chinese. A real microphone, the lock screen, the Dynamic Island and TestFlight need a person.
--- Commits use the `(ios)` scope. `scripts/changelog.py` has no iOS group yet (M4 in the plan); until then such commits land under Mac.
-+- Commits use the `(ios)` scope. Each release uploads a TestFlight build of `VERSION` and submits it to the public group (`ios/tools/beta.py`); the App Store comes later.
+@@ -14,6 +14,15 @@
+ from .support import Log, clock, written_in
+ 
+ INTERVAL = 45.0
++LIVE_BATCH = 60
++
++
++def retry_after(failures: int) -> float:
++    return INTERVAL * (1 << min(max(failures - 1, 0), 3))
++
++
++def live_end(covered: int, count: int) -> int:
++    return min(count, min(covered, count) + LIVE_BATCH)
+ IDLE, UPDATING, NO_KEY, INVALID_KEY, RATE_LIMITED, FAILED = "idle", "updating", "noKey", "invalidKey", "rateLimited", "failed"
+ UNREACHABLE = "unreachable"
+ 
+@@ -31,6 +40,7 @@ def __init__(self, ling, store):
+         self._pending_final = None
+         self._pending_fresh = None
+         self._last_attempt = 0.0
++        self._failures = 0
+         self._listeners = []
+         self.notes = MeetingNotes()
+         self.status = IDLE
+@@ -74,6 +84,7 @@ def begin(self, sid: str) -> None:
+             self.status = IDLE if self.ling.has_key else NO_KEY
+             self._sync_key()
+             self._last_attempt = time.time()
++            self._failures = 0
+             self._stop_ticker()
+             stop = threading.Event()
+ 
+@@ -144,7 +155,10 @@ def _tick(self) -> None:
+             if s is None or len(s.lines) <= self.notes.covered:
+                 return
+             since = time.time() - self._last_attempt
+-            due = (len(s.lines) >= 3 or since > 20) if self.notes.is_empty else since >= INTERVAL
++            if self._failures:
++                due = since >= retry_after(self._failures)
++            else:
++                due = (len(s.lines) >= 3 or since > 20) if self.notes.is_empty else since >= INTERVAL
+             if not due:
+                 return
+         self._work.submit(self._update, sid, False)
+@@ -180,6 +194,8 @@ def _update(self, sid: str, final: bool, fresh: bool = False) -> None:
+         self._changed()
+         try:
+             lines = self.store.lines(sid)
++            if not final and not fresh:
++                lines = lines[:live_end(base.covered, len(lines))]
+             frm = 0 if final else min(base.covered, len(lines))
+             lang = self.language(sid)
+             voices = self.voices()
+@@ -201,7 +217,9 @@ def _update(self, sid: str, final: bool, fresh: bool = False) -> None:
+                     break
+                 Log.d("notes: %s reply not in %s (attempt %d), dropped" % ("final" if final else "live", lang, attempt))
+             if nxt is None:
+-                Log.d("notes: no usable reply, kept the previous notes")
++                if not final:
++                    self._failures += 1
++                Log.d("notes: no usable reply, kept the previous notes, next try in %d s" % retry_after(self._failures))
+                 self.status = FAILED
+                 return
+             if not final and not fresh:
+@@ -218,6 +236,8 @@ def _update(self, sid: str, final: bool, fresh: bool = False) -> None:
+             with self._gate:
+                 if sid == self.shown_id:
+                     self.notes = nxt
++                if not final:
++                    self._failures = 0
+             self.store.set_notes(sid, nxt)
+             self.status = IDLE
+             Log.d("notes: %s update %d new lines -> %d topics, %d terms" % (
+@@ -226,9 +246,13 @@ def _update(self, sid: str, final: bool, fresh: bool = False) -> None:
+             self.status = {LingError.INVALID_KEY: INVALID_KEY, LingError.RATE_LIMITED: RATE_LIMITED,
+                            LingError.NO_KEY: NO_KEY, LingError.NETWORK: UNREACHABLE,
+                            LingError.TIMEOUT: UNREACHABLE}.get(e.kind, FAILED)
++            if not final and self.status == FAILED:
++                self._failures += 1
+             Log.d("notes: update failed %s" % e)
+         except Exception as e:  # noqa: BLE001
+             self.status = FAILED
++            if not final:
++                self._failures += 1
+             Log.d("notes: update failed %s" % type(e).__name__)
+         finally:
+             with self._gate:
 ```
 
-**File**: `ios/tools/beta.py` (added, +86/-0)
+**File**: `linux/tests/test_core.py` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,86 @@
-+#!/usr/bin/env python3
-+"""Hand an uploaded build to the public TestFlight group and submit it to Beta App Review.
+@@ -516,6 +516,14 @@ def test_wav_round_trip(self):
+ 
+ 
+ class Notes(Base):
++    def test_failed_live_updates_wait_longer_each_time(self):
++        self.assertEqual([notesmod.retry_after(n) for n in range(1, 6)], [45, 90, 180, 360, 360])
 +
-+  ios/tools/beta.py <build number> [--wait <minutes>]
++    def test_live_update_sends_at_most_one_batch_of_new_lines(self):
++        self.assertEqual(notesmod.live_end(0, 720), 60)
++        self.assertEqual(notesmod.live_end(700, 720), 720)
++        self.assertEqual(notesmod.live_end(900, 720), 720)
 +
-+Waits until App Store Connect has processed the build, writes What to Test from the newest
-+iOS items in site/changelog.json, adds the build to the group named Public (the one with the
-+public link) and submits it for review unless it is already submitted or approved.
-+Needs a key with the App Manager role (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, as asc.py).
-+"""
-+import json, os, sys, time
-+
-+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-+from asc import call
-+
-+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-+BUNDLE = "com.indaloop.cicada"
-+GROUP = "Public"
-+
-+
-+def ok(status, reply, what):
-+    if status >= 400:
-+        sys.exit(f"beta.py: {what}: {status} {json.dumps(reply.get('errors'), ensure_ascii=False)[:600]}")
-+    return reply
-+
-+
-+def what_to_test():
-+    log = json.load(open(os.path.join(ROOT, "site", "changelog.json"), encoding="utf-8"))
-+    for release in log:
-+        items = [i["title"] for i in release["items"] if "ios" in i["platforms"]]
-+        if items:
-+            return "\n".join(f"• {t}" for t in items)[:3900]
-+    return ""
-+
-+
-+def main():
-+    if len(sys.argv) < 2 or not sys.argv[1].isdigit():
-+        sys.exit(__doc__)
-+    number = sys.argv[1]
-+    wait = float(sys.argv[sys.argv.index("--wait") + 1]) if "--wait" in sys.argv else 30
-+    app = ok(*call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}"), "app")["data"][0]["id"]
-+
-+    deadline = time.time() + wait * 60
-+    while True:
-+        found = ok(*call("GET", f"/v1/builds?filter[app]={app}&filter[version]={number}&include=buildBetaDetail"), "build")
-+        state = found["data"][0]["attributes"]["processingState"] if found["data"] else "NOT_UPLOADED"
-+        if state == "VALID":
-+            build = found["data"][0]["id"]
-+            break
-+        if state in ("FAILED", "INVALID") or time.time() > deadline:
-+            sys.exit(f"beta.py: build {number} is {state}")
-+        print(f"build {number}: {state}, waiting")
-+        time.sleep(60)
-+
-+    notes = what_to_test()
-+    have = ok(*call("GET", f"/v1/builds/{build}/betaBuildLocalizations"), "notes")["data"]
-+    for loc in ("zh-Hans", "en-US"):
-+        mine = [x for x in have if x["attributes"]["locale"] == loc]
-+        if mine:
-+            ok(*call("PATCH", f"/v1/betaBuildLocalizations/{mine[0]['id']}", {"data": {
-+                "type": "betaBuildLocalizations", "id": mine[0]["id"], "attributes": {"whatsNew": notes}}}), "notes")
-+        else:
-+            ok(*call("POST", "/v1/betaBuildLocalizations", {"data": {
-+                "type": "betaBuildLocalizations", "attributes": {"locale": loc, "whatsNew": notes},
-+                "relationships": {"build": {"data": {"type": "builds", "id": build}}}}}), "notes")
-+
-+    groups = ok(*call("GET", f"/v1/apps/{app}/betaGroups"), "groups")["data"]
-+    group = next((g for g in groups if g["attributes"]["name"] == GROUP), None)
-+    if not group:
-+        sys.exit(f"beta.py: no TestFlight group named {GROUP}")
-+    ok(*call("POST", f"/v1/betaGroups/{group['id']}/relationships/builds",
-+             {"data": [{"type": "builds", "id": build}]}), "group")
-+
-+    detail = ok(*call("GET", f"/v1/builds/{build}/buildBetaDetail"), "detail")["data"]["attributes"]
-+    if detail["externalBuildState"] == "READY_FOR_BETA_SUBMISSION":
-+        sub = ok(*call("POST", "/v1/betaAppReviewSubmissions", {"data": {
-+            "type": "betaAppReviewSubmissions",
-+            "relationships": {"build": {"data": {"type": "builds", "id": build}}}}}), "submit")
-+        print(f"build {number}: submitted, {sub['data']['attributes']['betaReviewState']}")
-+    else:
-+        print(f"build {number}: {detail['externalBuildState']}")
-+    print(f"public link: {group['attributes'].get('publicLink')}")
-+
-+
-+if __name__ == "__main__":
-+    main()
+     def test_terms_keep_their_place(self):
+         terms = lambda names: [NoteTerm(n) for n in names.split(",")]
+         self.assertEqual([t.name for t in NoteTerm.keeping_order(terms("A,B,C"), terms("C,D,A,B"))], ["A", "B", "C", "D"])
 ```
 
-**File**: `scripts/changelog.py` (modified, +10/-2)
+**File**: `windows/src/Cicada.Core/Notes.cs` (modified, +12/-5)
 ```diff
-@@ -26,8 +26,8 @@ def commits():
-     return [(sha, subject) for sha, subject in entries if not any(sha.startswith(g) for g in gone)]
+@@ -8,20 +8,24 @@ public sealed class NotesEngine
+     public enum State { Idle, Updating, NoKey, InvalidKey, RateLimited, Unreachable, Failed }
  
+     public const double Interval = 45;
++    public const int LiveBatch = 60;
++    public static double RetryAfter(int failures) => Interval * (1 << Math.Min(Math.Max(failures - 1, 0), 3));
++    public static int LiveEnd(int covered, int count) => Math.Min(count, Math.Min(covered, count) + LiveBatch);
+     readonly LingClient ling;
+     readonly SessionStore store;
+     readonly object gate = new();
+     string? sessionId;
+     bool inFlight;
+     string? pendingFinal;
+     DateTime lastAttempt = DateTime.MinValue;
++    int failures;
+     string? writtenIn;
+     Timer? timer;
  
--PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "site": "Website"}
--UNSHIPPED = {"ios"}
-+PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "ios": "iOS", "site": "Website"}
-+UNSHIPPED = set()
+     public MeetingNotes Notes { get; private set; } = new();
+     public State Status { get; private set; } = State.Idle;
+     public void SimulateStatus(string state) { Status = Enum.TryParse<State>(state, true, out var s) ? s : State.Idle; Changed?.Invoke(); }
+-    public DateTime? NextUpdate { get { lock (gate) return sessionId is null || Notes.IsEmpty || inFlight ? null : lastAttempt.AddSeconds(Interval); } }
++    public DateTime? NextUpdate { get { lock (gate) return sessionId is null || Notes.IsEmpty || inFlight ? null : lastAttempt.AddSeconds(failures > 0 ? RetryAfter(failures) : Interval); } }
+     public string? ShownId { get; private set; }
+     public Func<string> Language { get; set; } = () => "Simplified Chinese";
+     public event Action? Changed;
+@@ -39,6 +43,7 @@ public void Begin(string id)
+             Notes = store.Get(id)?.Notes ?? new MeetingNotes();
+             Status = ling.HasKey ? State.Idle : State.NoKey;
+             lastAttempt = DateTime.UtcNow;
++            failures = 0;
+         }
+         timer?.Dispose();
+         timer = new Timer(_ => Tick(), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+@@ -93,7 +98,7 @@ void Tick()
+             var s = store.Get(id);
+             if (s is null || s.Lines.Count <= Notes.Covered) return;
+             var since = (DateTime.UtcNow - lastAttempt).TotalSeconds;
+-            bool due = Notes.IsEmpty ? s.Lines.Count >= 3 || since > 20 : since >= Interval;
++            bool due = failures > 0 ? since >= RetryAfter(failures) : Notes.IsEmpty ? s.Lines.Count >= 3 || since > 20 : since >= Interval;
+             if (!due) return;
+         }
+         _ = Update(id, final: false);
+@@ -120,10 +125,10 @@ async Task Update(string id, bool final)
+         Changed?.Invoke();
+         try
+         {
+-            var lines = session.Lines.ToList();
+             var lang = Language();
+             bool fresh = !final && writtenIn is not null && writtenIn != lang;
+             if (fresh) { baseNotes = new MeetingNotes(); Log.Debug($"notes: language now {lang}, rewriting"); }
++            var lines = final || fresh ? session.Lines.ToList() : session.Lines.Take(LiveEnd(baseNotes.Covered, session.Lines.Count)).ToList();
+             int from = final ? 0 : Math.Min(baseNotes.Covered, lines.Count);
+             var names = SpeakerLabels.Voices ? SpeakerLabels.Names(session) : null;
+             var startedAt = lines.FirstOrDefault()?.T ?? 0;
+@@ -140,7 +145,8 @@ async Task Update(string id, bool final)
+             }
+             if (next is null)
+             {
+-                Log.Debug("notes: no usable reply, kept the previous notes");
++                if (!final) lock (gate) failures++;
++                Log.Debug($"notes: no usable reply, kept the previous notes, next try in {RetryAfter(failures)} s");
+                 Status = State.Failed;
+                 return;
+             }
+@@ -152,7 +158,7 @@ async Task Update(string id, bool final)
+             next.Covered = lines.Count;
+             next.UpdatedAt = DateTimeOffset.Now;
+             next.Final = final;
+-            lock (gate) { if (id == ShownId) Notes = next; writtenIn = lang; }
++            lock (gate) { if (id == ShownId) Notes = next; writtenIn = lang; if (!final) failures = 0; }
+             store.SetNotes(id, next);
+             Status = State.Idle;
+             Log.Debug($"notes: {(final ? "final" : "live")} update {lines.Count - from} new lines -> {next.Topics.Count} topics, {next.Terms.Count} terms");
+@@ -167,6 +173,7 @@ async Task Update(string id, bool final)
+                 LingException.Kind.Network or LingException.Kind.Timeout => State.Unreachable,
+                 _ => State.Failed,
+             };
++            if (!final && Status == State.Failed) lock (gate) failures++;
+             Log.Debug($"notes: update failed {e.Message}");
+         }
+         finally
+```
+
+**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +4/-0)
+```diff
+@@ -851,6 +851,10 @@ public static void ParsesNotes()
+         Equal(null, n.Todos[0].Owner, "empty owner is none");
+         Equal("Strip", string.Join(",", n.Terms[0].Heard), "the correct spelling isn't a mishearing");
+         Equal(null, NotesEngine.Parse("not json", [], 0), "garbage");
++        Check(Enumerable.Range(1, 5).Select(NotesEngine.RetryAfter).SequenceEqual([45.0, 90, 180, 360, 360]), "failed live updates wait longer each time");
++        Equal(60, NotesEngine.LiveEnd(0, 720), "a live update sends at most one batch of new lines");
++        Equal(720, NotesEngine.LiveEnd(700, 720), "the last batch ends at the newest line");
++        Equal(720, NotesEngine.LiveEnd(900, 720), "covered past the end stays at the end");
+         Equal(null, NotesEngine.Parse("{}", [], 0), "empty notes");
+     }
  
- 
- def platforms(scope):
-@@ -38,15 +38,23 @@ def platforms(scope):
-     return names or ["Mac"]
- 
- 
-+def shipped_before(name):
-+    path = os.path.join(ROOT, "CHANGELOG.md")
-+    return os.path.exists(path) and re.search(rf"^### {name}$", open(path, encoding="utf-8").read(), re.M) is not None
-+
-+
- def section(version, summary, entries=None):
-     groups = {name: {"New": [], "Fixed": []} for name in PLATFORMS.values()}
-+    first = {name for name in PLATFORMS.values() if name != "Website" and not shipped_before(name)}
-     for sha, subject in commits() if entries is None else entries:
-         m = SUBJECT.match(subject)
-         if not m:
-             continue
-         kind, scope, text = m.groups()
-         line = f"- {text[0].upper() + text[1:]} ([{sha[:7]}]({REPO}/commit/{sha}))"
-         for name in platforms(scope):
-+            if kind != "feat" and name in first:
-+                continue
-             groups[name]["New" if kind == "feat" else "Fixed"].append(line)
-     lines = [f"## {version} — {datetime.date.today().isoformat()}", ""]
-     if summary:
 ```
 
 ---
 
-### Incident Patch 3: `67c84aff` (2026-11-29)
-**Commit Message**: fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles
+### Incident Patch 3: `852fa2a9` (2026-12-05)
+**Commit Message**: fix: a failed record-track cut no longer aborts the live line cut
 
-Fixes #41.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `site/changelog.json` (modified, +8/-0)
+**File**: `Sources/Cicada/Recognition.swift` (modified, +1/-1)
 ```diff
-@@ -48,6 +48,14 @@
-         ],
-         "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
-         "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
-+      },
-+      {
-+        "kind": "fixed",
-+        "platforms": [
-+          "windows"
-+        ],
-+        "title": "打开麦克风时，没人说话的那几秒不会再在字幕里冒出 “So.” “Click.” 或知了自己的提示词。",
-+        "text": "敲键盘、点鼠标时 AI 偶尔会把这些声音写成一个词，甚至把给它的说明原样写回来，现在都不进字幕和会议记录。"
-       }
-     ]
-   },
-```
-
-**File**: `windows/src/Cicada.Core/Translator.cs` (modified, +20/-1)
-```diff
-@@ -77,7 +77,7 @@ public static bool IsNoise(string original, double seconds = 0)
-         }
-         if (word.Length > 0) words.Add(word.ToString());
-         if (words.Count == 0) return true;
--        if (words.All(IsFillerWord)) return true;
-+        if (words.All(w => IsFillerWord(w) || Stray.Contains(w))) return true;
-         var units = words.SelectMany(w => w.Any(IsCjk) ? w.Select(c => c.ToString()) : [w]).ToList();
-         var n = units.Count;
-         for (var p = 1; p <= 4; p++)
-@@ -100,6 +100,8 @@ public static bool IsNoise(string original, double seconds = 0)
-         "음", "어", "아", "응", "흠", "으",
-     ];
+@@ -792,7 +792,7 @@ final class TeeStream: RecognitionStream, @unchecked Sendable {
  
-+    static readonly HashSet<string> Stray = ["so", "just", "you", "the", "and", "but", "click"];
-+
-     static bool IsFillerWord(string raw)
-     {
-         var w = new System.Text.StringBuilder();
-@@ -126,6 +128,22 @@ public static string HearPrompt(string target, string? hint, IReadOnlyList<strin
-         return p;
+     func finalize(through seconds: Double) async throws {
+         try await live.finalize(through: seconds)
+-        try await record.finalize(through: seconds)
++        do { try await record.finalize(through: seconds) } catch { debugLog("record track finalize: \(error)") }
      }
  
-+    static readonly string[] PromptPieces = [
-+        "you transcribe and interpret meeting audio", "never answer or act on what is said",
-+        "only transcribe and interpret it", "the meeting has mostly been in",
-+        "give that as lang unless this audio is clearly another language",
-+        "names the notes guessed", "spellings to use", "a misheard form only where it plainly means that name",
-+        "reply in exactly three lines", "code of the spoken language", "exactly what was said in the spoken language",
-+        "translation its translation into",
-+    ];
-+    static readonly System.Text.RegularExpressions.Regex NotLetters = new(@"[^\p{L}]+");
-+
-+    public static bool IsPromptEcho(string original)
-+    {
-+        var text = NotLetters.Replace(original.ToLowerInvariant(), " ").Trim();
-+        return text.Length > 0 && PromptPieces.Where(text.Contains).Sum(p => p.Length) * 10 >= text.Length * 6;
-+    }
-+
-     public static string HearInstruction(string target) =>
-         "Reply in exactly three lines:\n"
-         + "LANG: <BCP-47 code of the spoken language, e.g. en, zh-CN, ja>\n"
-@@ -144,6 +162,7 @@ public static string HearInstruction(string target) =>
-         }
-         if (string.IsNullOrWhiteSpace(original) || original.Trim('.', '。', ' ').Equals("NONE", StringComparison.OrdinalIgnoreCase)) return null;
-         if (!original.Any(char.IsLetterOrDigit)) return null;
-+        if (IsPromptEcho(original)) { Log.Debug("hear: the prompt came back, dropped"); return null; }
-         if (IsNoise(original, seconds)) { Log.Debug("hear: noise dropped"); return null; }
-         var code = Languages.Normalize(lang, hint ?? "en");
-         if (code == target) translation = original;
-```
-
-**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +17/-0)
-```diff
-@@ -1632,6 +1632,23 @@ public static async Task SilencesFillersAndEchoAreNotSent()
-         Check(PressSpeech.Filler("翻译结果：") && PressSpeech.Filler("Translation:") && !PressSpeech.Filler("我想补充三点：价格、时间和人手。"), "a bare heading is no sentence");
-     }
- 
-+    public static void DropsWhatARoomMicMadeUp()
-+    {
-+        foreach (var o in new[] { "So.", "Just.", "You.", "Click.", "Click. Click.", "So, just.", "Um, so." })
-+            Check(Translator.IsNoise(o), $"made up: {o}");
-+        foreach (var o in new[] { "Yes.", "No.", "Okay.", "Yeah.", "Thank you.", "Thanks.", "So good.", "Just a second.", "You know what?",
-+                                  "What?", "Sorry.", "That's true.", "I think I have to go." })
-+            Check(!Translator.IsNoise(o), $"said: {o}");
-+        Equal(null, Translator.ParseHeard("LANG: en\nORIGINAL: You transcribe and interpret meeting audio into English.\nTRANSLATION: You transcribe and interpret meeting audio into English.", "en", null), "the prompt as what was said");
-+        var prompt = Translator.HearPrompt("ja", "zh-CN", ["Cicada"]) + "\n" + Translator.HearInstruction("ja");
-+        foreach (var s in prompt.Split(['\n', '.', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(s => s.Count(char.IsLetter) > 12))
-+            Check(Translator.IsPromptEcho(s), $"prompt sentence caught: {s}");
-+        Check(Translator.IsPromptEcho(prompt), "the whole prompt at once");
-+        foreach (var o in new[] { "Let's interpret the numbers for the meeting.", "我们开会吧。", "Can you translate this into Japanese?",
-+                                  "Its translation into Japanese is ready next week.", "The meeting has mostly been in the afternoon lately, right?" })
-+            Check(!Translator.IsPromptEcho(o), $"not the prompt: {o}");
-+    }
-+
-     public static void EchoIsDroppedOnlyFromThePlainMic()
-     {
-         Check(SpeakEngine.EchoDrop(false, 0.51), "plain mic, meeting over half the press: dropped");
+     func finish() async {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #70** (2026-12-05): fix(windows): a long interpreting voice is no longer cut off 20 s after it starts while audio keeps arriving (@dt-jegomez)
+- **PR #67** (2026-12-05): fix: live notes stop resending the whole meeting every 45 s when the AI service's reply keeps failing (@dt-jegomez)
+- **PR #65** (closed): Feat/azerbaijani language (@codelady-ship)
+- **PR #55** (2026-12-05): fix: release the record track's audio at every line cut, not just at meeting end (@nideyeye)
+- **PR #51** (closed): feat: add Vietnamese language support on Mac (@SherwinVN)
 - **PR #47** (closed): fix: locale integrity — missing zh-Hans strings, duplicate Linux keys, phantom zh-Hant (@dung997tb)
-- **PR #42** (2026-11-29): fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles (@DPhngNam)
-- **PR #40** (2026-11-29): fix(windows): Simultaneous interpretation no longer goes silent when the AI service sends back a voice reply without audio (@DPhngNam)
-- **PR #38** (closed): Feat(site): the website is available in Vietnamese at /vi/ (@tms-anhnguyen1)
-- **PR #37** (closed): Docs: Vietnamese README (@tms-anhnguyen1)
-- **PR #29** (2026-11-14): feat(speakers): remember known voices across meetings (@clementchen816-svg)
 
 ---
 
@@ -2448,38 +2581,41 @@ Fixes #41.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): Simultaneous interpretation no longer goes silent with "This PC doesn'
+## X. Empirical Invariant Guard in Ling.cs
 
 **RULE**:
-When implementing operations in `site/changelog.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `windows/src/Cicada.Core/Ling.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `968ffa9c`: windows): Simultaneous interpretation no longer goes silent with "This PC doesn't have a voice" when the AI service sends back a voice reply without audio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `309d230e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/changelog.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/src/Cicada.Core/Ling.cs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      },
-      {
-        "kind": "fixed",
-        "platforms": [
-          "windows"
-        ],
-        "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
-        "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
+        var idle = TimeSpan.FromSeconds(SpeechIdle * (reference is not null && c.IsLing ? 1.5 : 1));
+        cts.CancelAfter(idle);
+            cts.CancelAfter(idle);
+            Stream stream;
+            try { stream = await res.Content.ReadAsStreamAsync(cts.Token); }
+            catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new LingException(LingException.Kind.Timeout); }
+                    cts.CancelAfter(idle);
+                cts.CancelAfter(idle);
+                    cts.CancelAfter(idle);
+    public static double SpeechIdle { get; set; } = 20;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        cts.CancelAfter(TimeSpan.FromSeconds(reference is not null && c.IsLing ? 30 : 20));
+            var stream = await res.Content.ReadAsStreamAsync(cts.Token);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `968ffa9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `309d230e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

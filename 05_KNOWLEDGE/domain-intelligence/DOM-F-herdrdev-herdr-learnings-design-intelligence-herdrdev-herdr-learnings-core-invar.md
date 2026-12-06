@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T07:59:00.408Z",
+  "timestamp": "2026-12-06T04:41:17.243Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-herdrdev-herdr-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [herdrdev-herdr-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T07:59:00.408Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T04:41:17.243Z`  
 > **Learning ID**: `LEARN-EVO-herdrdev-herdr-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from herdrdev-herdr-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/herdrdev-herdr-learnings.md`  
 > **Source**: github ([https://github.com/herdrdev/herdr](https://github.com/herdrdev/herdr))  
-> **Source Version**: `e8d7d970`  
+> **Source Version**: `fc0f99a5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T07:58:42.002Z  
+> **Timestamp**: 2026-12-06T04:41:04.711Z  
 > **Learning ID**: `learn-github-herdrdev-herdr`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/herdrdev-herdr-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/herdrdev/herdr](https://github.com/herdrdev/herdr))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T07:58:41.997Z  
+> **Harvest Timestamp**: 2026-12-06T04:41:04.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: the runtime your coding agents live on
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 52108 stars
+- **Stars / Engagement**: 54354 stars
 
 ---
 
@@ -2518,10 +2518,8 @@ export default function (pi) {
 - **Issue #5976** (2026-11-13): **Mastra Code: ask_user question is reported as working, never blocked**
   *Symptoms*: ### Is this a reproducible bug?  - [x] I confirm this is a reproducible bug, not a feature request, idea, question, contribution proposal, or direction check. - [x] I reproduced this bug on the version and environment reported below using the exact steps provided.  ### Current behavior  While Mastra Code shows an `ask_user` question and waits for an answer, Herdr reports the pane as `working`. It never shows `blocked`, so the sidebar and agent list say the agent is busy when it is actually waiting for me.  ### Expected behavior  While the question is open, the pane is `blocked`, then goes back to `working` once I answer.  ### Reproduction  1. `herdr integration install mastracode`, then start `mastracode` (0.50.0) in a pane. 2. Prompt: `Use the ask_user tool to ask me a question with two options.` 3. While the question picker is on screen (`Enter to select` / `Esc to skip`), run `herdr agent list`.  The pane's `agent_status` is `working` the whole time the question is open.  ### Impact  I run several Mastra Code agents in parallel and use Herdr's status to see which one needs me. An agent waiting on a question looks busy, so it can sit unanswered for a long time.  ### Environment  - Herdr version: 0.9.5 - Update channel (stable or preview): stable - Operating system: macOS 26.5.1 (arm64) - Terminal: iTerm2 3.7.7 - Shell, if relevant: zsh 5.9.2 - Relevant config, if any: Mastra Code 0.50.0 with the Herdr Mastra Code integration installed  `herdr agent list` sampled every 3 s w
 
-- **Issue #5678** (2026-10-30): **GPUI: tab bar loading animation stutters on macOS**
-  *Symptoms*: ### Is this a reproducible bug?  - [x] I confirm this is a reproducible bug, not a feature request, idea, question, contribution proposal, or direction check.  ### Current behavior  In the desktop app (GPUI), the loading animation on the top tab bar (shown while an agent in that tab is working) is not smooth: it visibly stutters / drops frames.  There is no setting in `config-gpui.toml` to tune or disable this animation (`[tabs]` only exposes font family/size/fallback).  ### Expected behavior  The tab loading animation runs smoothly, or there is an option to reduce/disable it.  ### Reproduction  1. Open Herdr.app on macOS. 2. Start a coding agent (Claude Code) in a tab and give it work so the tab shows its loading indicator. 3. Watch the indicator on the top tab bar: the motion is choppy.  ### Environment  - Herdr.app (GPUI) 0.1.8, herdr core 0.9.5 (also seen on 0.9.3; Herdr.app restarted after updating) - macOS 15 (Darwin 24.6.0), Apple M2, built-in Retina LCD 2560x1600 - Low Power Mode off, Reduce Motion off - `config-gpui.local.toml`: `layout = "comfortable-rounded"`, `theme = "Follow Herdr"` - Herdr.app sits around 10–14% CPU in normal use, which may be related  Possibly related: #1134 (60Hz limit, TUI). 
-  **Post-Mortem & Fix Analysis**:
-  > Filed in the wrong repo, sorry — this is about the desktop app. Moved to herdrdev/herdr-app#94.
+- **Issue #5799** (2026-12-05): **Copilot sidebar shows idle during work**
+  *Symptoms*: ### Is this a reproducible bug?  - [x] This is a reproducible bug. - [x] I reproduced it using the steps below.  ### Current behavior  Herdr sometimes shows my Copilot pane as idle while Copilot is working.  Copilot's footer now says `Working ctrl+c interrupt`. Herdr's detector looks for older text such as `esc interrupt`, which isn't present in that footer.  ### Expected behavior  Herdr should show the pane as working while Copilot's footer says `Working`.  ### Reproduction  1. Start a Copilot turn in Herdr. 2. While Copilot is working, check the footer and the Agents sidebar. 3. Run `herdr agent explain <pane-id>`. It reports idle with no matching rule, even though the footer says `Working ctrl+c interrupt`.  ### Impact  I can't reliably tell which Copilot panes are working from the sidebar.  ### Environment  - Herdr client and server: `0.9.4-preview.2026-10-14-fbd2ae23927f` - Channel: preview - Windows 11 Enterprise, native Herdr pane, PowerShell - Copilot detector: remote `2026.08.29.1`, no local override
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2538,253 +2536,829 @@ export default function (pi) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8d7d970` (2026-11-19)
-**Commit Message**: fix: retry interrupted handoff reads; reap pane shells in 500+ pane sessions (#6107)
+### Incident Patch 1: `47171967` (2026-12-05)
+**Commit Message**: fix: tighten copilot blocker and background rules
 
-**File**: `src/pane.rs` (modified, +10/-9)
+refs #5799
+
+**File**: `distribution/agent-detection/github-copilot.toml` (modified, +20/-17)
 ```diff
-@@ -2738,14 +2738,13 @@ impl PaneRuntime {
-             let child_pid = child_pid.clone();
-             let child_wait_completed = child_wait_completed.clone();
-             let events = events.clone();
--            let rt = tokio::runtime::Handle::current();
--            let mut child = spawned.child;
-+            let child = spawned.child;
-             if let Some(pid) = child.process_id() {
-                 child_pid.store(pid, Ordering::Release);
-                 crate::logging::pane_spawned(pane_id.raw(), pid);
-             }
--            tokio::task::spawn_blocking(move || {
--                let exit_reason = match child.wait() {
-+            tokio::spawn(async move {
-+                let exit_reason = match crate::pty::backend::wait_for_child(child).await {
-                     Ok(status) => {
-                         let exit_reason = crate::platform::classify_child_exit(&status);
-                         let status_text = format!("{status:?}");
-@@ -2758,11 +2757,13 @@ impl PaneRuntime {
-                     }
-                 };
-                 child_wait_completed.store(true, Ordering::Release);
--                // Use blocking send — PaneDied is critical, must not be dropped
--                if let Err(e) = rt.block_on(events.send(AppEvent::PaneDied {
--                    pane_id,
--                    exit_reason,
--                })) {
-+                if let Err(e) = events
-+                    .send(AppEvent::PaneDied {
-+                        pane_id,
-+                        exit_reason,
-+                    })
-+                    .await
-+                {
-                     error!(pane = pane_id.raw(), err = %e, "failed to send PaneDied event");
-                 }
-             });
+@@ -1,5 +1,5 @@
+ id = "copilot"
+-version = "2026.12.05.1"
++version = "2026.12.05.2"
+ min_engine_version = 1
+ updated_at = "2026-12-05T00:00:00Z"
+ aliases = ["github-copilot", "ghcs"]
+@@ -10,28 +10,31 @@ state = "blocked"
+ priority = 300
+ region = "whole_recent"
+ visible_blocker = true
+-# Copilot's hints can wrap even in the middle of a word.
+-all = [
+-  { any = [
+-    { contains = ["esc to cancel"] },
+-    { contains = ["esc cancel"] },
+-    { regex = ['(?i)\be(?:\r?\n)?s(?:\r?\n)?c\s+c(?:\r?\n)?a(?:\r?\n)?n(?:\r?\n)?c(?:\r?\n)?e(?:\r?\n)?l\b'] },
+-  ] },
+-  { any = [
+-    { contains = ["enter to select"] },
+-    { contains = ["enter select"] },
+-    { regex = ['(?i)\be(?:\r?\n)?n(?:\r?\n)?t(?:\r?\n)?e(?:\r?\n)?r\s+s(?:\r?\n)?e(?:\r?\n)?l(?:\r?\n)?e(?:\r?\n)?c(?:\r?\n)?t\b'] },
+-    { contains = ["enter to confirm"] },
+-    { contains = ["enter to submit"] },
+-    { contains = ["enter accept"] },
+-  ] },
++# Pair hints on one footer, including narrow wraps and adjacent bordered footer rows.
++any = [
++  { regex = ['''
++(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
++ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
++ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
++ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
++ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
++ [\x20\t]*(?:[·•,│║|]|$)
++  '''] },
++  { regex = ['''
++(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
++ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
++ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
++ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
++ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
++ [\x20\t]*(?:[·•,│║|]|$)
++  '''] },
+ ]
+ 
+ [[rules]]
+ id = "background_agents_working"
+ state = "working"
+ priority = 110
+-region = "bottom_non_empty_lines(6)"
++region = "bottom_non_empty_lines(14)"
+ visible_working = true
+ line_regex = ['(?i)^\s*(?:[a-z][a-z0-9 -]{0,20}\s*·\s*)*[◎◉●○\u2801-\u28ff]\s+Waiting for background agents(?:\s|·|$)']
+ 
 ```
 
-**File**: `src/pty/backend.rs` (modified, +16/-0)
+**File**: `src/detect/manifests/github-copilot.toml` (modified, +20/-17)
 ```diff
-@@ -13,6 +13,22 @@ pub(crate) struct SpawnedPty {
-     pub child: Box<dyn Child + Send + Sync>,
+@@ -1,5 +1,5 @@
+ id = "copilot"
+-version = "2026.12.05.1"
++version = "2026.12.05.2"
+ min_engine_version = 1
+ updated_at = "2026-12-05T00:00:00Z"
+ aliases = ["github-copilot", "ghcs"]
+@@ -10,28 +10,31 @@ state = "blocked"
+ priority = 300
+ region = "whole_recent"
+ visible_blocker = true
+-# Copilot's hints can wrap even in the middle of a word.
+-all = [
+-  { any = [
+-    { contains = ["esc to cancel"] },
+-    { contains = ["esc cancel"] },
+-    { regex = ['(?i)\be(?:\r?\n)?s(?:\r?\n)?c\s+c(?:\r?\n)?a(?:\r?\n)?n(?:\r?\n)?c(?:\r?\n)?e(?:\r?\n)?l\b'] },
+-  ] },
+-  { any = [
+-    { contains = ["enter to select"] },
+-    { contains = ["enter select"] },
+-    { regex = ['(?i)\be(?:\r?\n)?n(?:\r?\n)?t(?:\r?\n)?e(?:\r?\n)?r\s+s(?:\r?\n)?e(?:\r?\n)?l(?:\r?\n)?e(?:\r?\n)?c(?:\r?\n)?t\b'] },
+-    { contains = ["enter to confirm"] },
+-    { contains = ["enter to submit"] },
+-    { contains = ["enter accept"] },
+-  ] },
++# Pair hints on one footer, including narrow wraps and adjacent bordered footer rows.
++any = [
++  { regex = ['''
++(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
++ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
++ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
++ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
++ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
++ [\x20\t]*(?:[·•,│║|]|$)
++  '''] },
++  { regex = ['''
++(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
++ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
++ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
++ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
++ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
++ [\x20\t]*(?:[·•,│║|]|$)
++  '''] },
+ ]
+ 
+ [[rules]]
+ id = "background_agents_working"
+ state = "working"
+ priority = 110
+-region = "bottom_non_empty_lines(6)"
++region = "bottom_non_empty_lines(14)"
+ visible_working = true
+ line_regex = ['(?i)^\s*(?:[a-z][a-z0-9 -]{0,20}\s*·\s*)*[◎◉●○\u2801-\u28ff]\s+Waiting for background agents(?:\s|·|$)']
+ 
+```
+
+---
+
+### Incident Patch 2: `275f864a` (2026-12-05)
+**Commit Message**: fix: let reporting agents own their pane identity and status
+
+**File**: `src/app/actions.rs` (modified, +18/-9)
+```diff
+@@ -1476,15 +1476,17 @@ impl AppState {
+                 observed_at,
+             } => self
+                 .update_terminal_state(pane_id, |terminal| {
+-                    Some(terminal.set_detected_state_with_screen_signals_at(
+-                        agent,
+-                        state,
+-                        visible_blocker,
+-                        false,
+-                        visible_working,
+-                        process_exited,
+-                        observed_at,
+-                    ))
++                    (!terminal.program_status_active()).then(|| {
++                        terminal.set_detected_state_with_screen_signals_at(
++                            agent,
++                            state,
++                            visible_blocker,
++                            false,
++                            visible_working,
++                            process_exited,
++                            observed_at,
++                        )
++                    })
+                 })
+                 .into_iter()
+                 .collect(),
+@@ -1498,6 +1500,13 @@ impl AppState {
+                     status.is_none(),
+                     |terminal| terminal.set_program_status_at(status, observed_at),
+                 )
++                .map(|mut update| {
++                    if update.agent_released && update.previous_state == AgentState::Idle {
++                        // A completed reporter may clear before an idle wait observes it.
++                        update.agent_release_status = Some(crate::api::schema::AgentStatus::Idle);
++                    }
++                    update
++                })
+                 .into_iter()
+                 .collect(),
+             AppEvent::HookStateReported {
+```
+
+**File**: `src/app/api.rs` (modified, +40/-21)
+```diff
+@@ -206,6 +206,20 @@ impl App {
+             return self.handle_api_worktree_remove_finished(*result);
+         }
+ 
++        if let AppEvent::ReportedAgentShellReturned {
++            pane_id,
++            observed_at,
++        } = &ev
++        {
++            if self
++                .find_pane(*pane_id)
++                .and_then(|(_, pane)| self.terminal_runtimes.get(&pane.attached_terminal_id))
++                .is_some_and(|runtime| !runtime.accept_reported_shell_return(*observed_at))
++            {
++                return Vec::new();
++            }
++        }
++
+         let mut worktree_restore_updates = Vec::new();
+         if let AppEvent::PaneDied { pane_id, .. } = &ev {
+             if self
+@@ -252,7 +266,7 @@ impl App {
+                     .state
+                     .publish_pane_process_exit_if_agent(*pane_id, false)
+                 {
+-                    self.sync_full_lifecycle_authority_detection_pauses();
++                    self.sync_pane_detection_authority(*pane_id);
+                     self.refresh_new_herdr_toast_context_for_update(&update, &previous_toast);
+                     self.emit_pane_state_update(&update);
+                 }
+@@ -352,6 +366,17 @@ impl App {
+             } else {
+                 None
+             };
++        let detection_pane = match &ev {
++            AppEvent::ProgramStatusChanged { pane_id, .. }
++            | AppEvent::ReportedAgentShellReturned { pane_id, .. }
++            | AppEvent::AgentProcessDetected { pane_id, .. }
++            | AppEvent::StateChanged { pane_id, .. }
++            | AppEvent::HookStateReported { pane_id, .. }
++            | AppEvent::AgentSessionReported { pane_id, .. }
++            | AppEvent::HookAuthorityCleared { pane_id, .. }
++            | AppEvent::HookAgentReleased { pane_id, .. } => Some(*pane_id),
++            _ => None,
++        };
+         let terminal_cwd_reported = matches!(ev, AppEvent::TerminalCwdReported { .. });
+         let previous_toast = self.state.toast.clone();
+         let mut pane_updates = self.state.handle_app_event(ev);
+@@ -377,7 +402,9 @@ impl App {
+                 }
+             }
+         }
+-        self.sync_full_lifecycle_authority_detection_pauses();
++        if let Some(pane_id) = detection_pane {
++            self.sync_pane_detection_authority(pane_id);
++        }
+         if terminal_cwd_reported {
+             self.request_git_identity_refresh(Instant::now());
+             self.render_dirty.request_generic();
+@@ -478,24 +505,16 @@ impl App {
+         }
+     }
+ 
+-    fn sync_full_lifecycle_authority_detection_pauses(&self) {
+-        for workspace in &self.state.workspaces {
+-            for tab in &workspace.tabs {
+-                for pane in tab.panes.values() {
+-                    let Some(terminal) = self.state.terminals.get(&pane.attached_terminal_id)
+-                    else {
+-                        continue;
+-                    };
+-                    let Some(runtime) = self.terminal_runtimes.get(&pane.attached_terminal_id)
+-                    else {
+-                        continue;
+-                    };
+-                    runtime.set_full_lifecycle_authority_active(
+-                        terminal.full_lifecycle_hook_authority_active(),
+-                    );
+-                    runtime.set_self_reported_agent_active(terminal.self_reported_agent_active());
+-                }
+-            }
++    fn sync_pane_detection_authority(&self, pane_id: crate::layout::PaneId) {
++        let Some((_, pane)) = self.find_pane(pane_id) else {
++            return;
++        };
++        let terminal_id = &pane.attached_terminal_id;
++        if let (Some(terminal), Some(runtime)) = (
++            self.state.terminals.get(terminal_id),
++            self.terminal_runtimes.get(terminal_id),
++        ) {
++            runtime.sync_detection_authority(terminal);
+         }
+     }
+ 
+@@ -667,7 +686,7 @@ impl App {
+         let update = self
+             .state
+             .publish_pane_process_exit_if_agent(pane_id, true)?;
+-        self.sync_full_lifecycle_authority_detection_pauses();
++        self.sync_pane_detection_authority(pane_id);
+         self.refresh_new_herdr_toast_context_for_update(&update, &previous_toast);
+         self.emit_pane_state_update(&update);
+         Some(update)
+```
+
+**File**: `src/handoff_runtime.rs` (modified, +2/-0)
+```diff
+@@ -38,6 +38,8 @@ pub(crate) struct HandoffRuntimeState {
+ pub(crate) struct HandoffProgramStatus {
+     pub state: crate::detect::AgentState,
+     pub agent: Option<String>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub fallback_agent_label: Option<String>,
  }
  
-+#[cfg(target_os = "linux")]
-+mod linux;
-+#[cfg(target_os = "linux")]
-+pub(crate) use linux::wait_for_child;
-+
-+#[cfg(not(target_os = "linux"))]
-+pub(crate) use wait_for_child_blocking as wait_for_child;
-+
-+pub(crate) async fn wait_for_child_blocking(
-+    mut child: Box<dyn portable_pty::Child + Send + Sync>,
-+) -> std::io::Result<portable_pty::ExitStatus> {
-+    tokio::task::spawn_blocking(move || child.wait())
-+        .await
-+        .map_err(std::io::Error::other)?
-+}
-+
- #[cfg(windows)]
- pub(crate) fn spawn_with_portable_pty(
-     rows: u16,
+ #[cfg(unix)]
 ```
 
-**File**: `src/pty/backend/linux.rs` (added, +125/-0)
+**File**: `src/pane.rs` (modified, +61/-38)
 ```diff
-@@ -0,0 +1,125 @@
-+use std::os::fd::{FromRawFd, OwnedFd};
-+use std::sync::atomic::{AtomicBool, Ordering};
-+
-+use portable_pty::Child;
-+use tokio::io::unix::AsyncFd;
-+
-+fn child_pidfd(child: &dyn Child) -> std::io::Result<AsyncFd<OwnedFd>> {
-+    let pid = child
-+        .process_id()
-+        .ok_or_else(|| std::io::Error::other("pane child has no process ID"))?;
-+    let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, pid, 0) };
-+    if fd < 0 {
-+        return Err(std::io::Error::last_os_error());
-+    }
-+    AsyncFd::new(unsafe { OwnedFd::from_raw_fd(fd as _) })
+@@ -2,7 +2,7 @@ use std::cell::Cell;
+ use std::io;
+ use std::path::Path;
+ use std::sync::{
+-    atomic::{AtomicBool, AtomicU16, AtomicU32, AtomicU64, Ordering},
++    atomic::{AtomicBool, AtomicU16, AtomicU32, AtomicU64, AtomicU8, Ordering},
+     Arc, Mutex, OnceLock,
+ };
+ 
+@@ -681,6 +681,13 @@ fn observe_foreground_agent(
+     (action, changed)
+ }
+ 
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(crate) enum DetectionAuthority {
++    Process,
++    Hook,
++    Program,
 +}
 +
-+pub(crate) async fn wait_for_child(
-+    mut child: Box<dyn Child + Send + Sync>,
-+) -> std::io::Result<portable_pty::ExitStatus> {
-+    let pidfd = match child_pidfd(child.as_ref()) {
-+        Ok(pidfd) => pidfd,
-+        Err(err) => {
-+            static WARNED: AtomicBool = AtomicBool::new(false);
-+            if !WARNED.swap(true, Ordering::Relaxed) {
-+                tracing::warn!(%err, "pidfd unavailable; using blocking pane child wait");
-+            } else {
-+                tracing::debug!(%err, "pidfd unavailable; using blocking pane child wait");
+ /// Lifecycle-hook authority normally skips steady-state probes, but a held
+ /// agent is invisible to its hooks once killed, so it keeps the probe cadence.
+ fn should_check_foreground_process(
+@@ -970,7 +977,7 @@ fn spawn_basic_detection_task(
+     terminal: Arc<PaneTerminal>,
+     content_seq: Arc<AtomicU64>,
+     detection_content_seq: Arc<AtomicU64>,
+-    full_lifecycle_authority_active: Arc<AtomicBool>,
++    detection_authority: Arc<AtomicU8>,
+     self_reported_agent_active: Arc<AtomicBool>,
+     state_events: mpsc::Sender<AppEvent>,
+ ) -> (
+@@ -1063,8 +1070,7 @@ fn spawn_basic_detection_task(
+             let pid = child_pid.load(Ordering::Acquire);
+             let mut agent_changed = false;
+             let mut agent = agent_presence.current_agent();
+-            let lifecycle_authority_active =
+-                full_lifecycle_authority_active.load(Ordering::Acquire);
++            let authority = detection_authority.load(Ordering::Acquire);
+             report_self_reported_agent_shell_return(
+                 &self_reported_agent_active,
+                 pid,
+@@ -1074,6 +1080,10 @@ fn spawn_basic_detection_task(
+                 pane_id,
+             )
+             .await;
++            if authority == DetectionAuthority::Program as u8 {
++                continue;
 +            }
-+            return super::wait_for_child_blocking(child).await;
++            let lifecycle_authority_active = authority == DetectionAuthority::Hook as u8;
+             let foreground_pgid = (pid > 0)
+                 .then(|| crate::detect::foreground_process_group_id(pid))
+                 .flatten();
+@@ -1560,7 +1570,7 @@ pub struct PaneRuntime {
+     content_seq: Arc<AtomicU64>,
+     content_write_lock: Arc<Mutex<()>>,
+     detection_content_seq: Arc<AtomicU64>,
+-    full_lifecycle_authority_active: Arc<AtomicBool>,
++    detection_authority: Arc<AtomicU8>,
+     self_reported_agent_active: Arc<AtomicBool>,
+     detect_reset_notify: Arc<Notify>,
+     pending_release: Arc<Mutex<Option<PendingAgentRelease>>>,
+@@ -2702,15 +2712,20 @@ impl PaneRuntime {
+             })?)
+         };
+ 
+-        let full_lifecycle_authority_active = Arc::new(AtomicBool::new(false));
++        let authority = if program_status.is_some() {
++            DetectionAuthority::Program
++        } else {
++            DetectionAuthority::Process
++        };
++        let detection_authority = Arc::new(AtomicU8::new(authority as u8));
+         let self_reported_agent_active = Arc::new(AtomicBool::new(program_status.is_some()));
+         let (detect_handle, detect_reset_notify, pending_release) = spawn_basic_detection_task(
+             pane_id,
+             child_pid.clone(),
+             terminal.clone(),
+             content_seq.clone(),
+             detection_content_seq.clone(),
+-            full_lifecycle_authority_active.clone(),
++            detection_authority.clone(),
+             self_reported_agent_active.clone(),
+             events,
+         );
+@@ -2729,7 +2744,7 @@ impl PaneRuntime {
+             content_seq,
+             content_write_lock,
+             detection_content_seq,
+-            full_lifecycle_authority_active,
++            detection_authority,
+             self_reported_agent_active,
+             detect_reset_notify,
+             pending_release,
+@@ -2789,7 +2804,7 @@ impl PaneRuntime {
+         let child_wait_completed = Arc::new(AtomicBool::new(false));
+         let content_seq = Arc::new(AtomicU64::new(0));
+         let detection_content_seq = Arc::new(AtomicU64::new(0));
+-        let full_lifecycle_authority_active = Arc::new(AtomicBool::new(false));
++        let detection_authority = Arc::new(AtomicU8::new(DetectionAuthority::Process as u8));
+         let self_reported_agent_active = Arc::new(AtomicBool::new(false));
+         {
+             let child_pid = child_pid.clone();
+@@ -2916,7 +2931,7 @@ impl PaneRuntime {
+             let state_events = events.clone();
+             let text_content_seq = content_seq.clone();
+             let detection_content_seq = detection_content_seq.clone();
+-            let full_lifecycle_authority_active_for_task = full_lifecycle_authority_active.clone();
++            let detection_authority_for_task = detection_authority.clone();
+             let self_reported_agent_active_for_task = self_reported_agent_active.clone();
+             let render_notify = render_notify.clone();
+             let render_dirty = render_dirty.clone();
+@@ -3018,8 +3033,7 @@ impl PaneRuntime {
+                     release_was_active = suppressed_agent.is_some();
+                     let pid = child_pid.load(Ordering::A
+```
+
+**File**: `src/pane/terminal.rs` (modified, +67/-7)
+```diff
+@@ -230,7 +230,6 @@ pub(crate) type ProgramStatusReport = (Instant, Option<ProgramStatus>);
+ #[derive(Default)]
+ struct ProgramStatusInbox {
+     reports: VecDeque<ProgramStatusReport>,
+-    #[cfg(unix)]
+     latest: Option<ProgramStatusReport>,
+ }
+ 
+@@ -257,20 +256,28 @@ impl PaneTerminal {
+             .program_status
+             .lock()
+             .unwrap_or_else(|err| err.into_inner());
++        let was_empty = inbox.reports.is_empty();
+         for status in reports {
++            let report = (Instant::now(), status);
++            let repeated = inbox.latest.is_some_and(|(_, previous)| previous == status);
++            inbox.latest = Some(report);
++            if repeated {
++                if let Some(queued) = inbox.reports.back_mut() {
++                    *queued = report;
++                }
++                continue;
++            }
+             // Keep the latest state even if the server falls behind the PTY.
+             if inbox.reports.len() == MAX_QUEUED_PROGRAM_STATUS_REPORTS {
+                 inbox.reports.pop_front();
+             }
+-            let report = (Instant::now(), status);
+             inbox.reports.push_back(report);
+-            #[cfg(unix)]
+-            {
+-                inbox.latest = Some(report);
+-            }
+         }
++        let needs_wake = was_empty && !inbox.reports.is_empty();
+         drop(inbox);
+-        self.program_status_ready.notify_one();
++        if needs_wake {
++            self.program_status_ready.notify_one();
 +        }
-+    };
-+    loop {
-+        if let Some(status) = child.try_wait()? {
-+            return Ok(status);
-+        }
-+        let mut ready = pidfd.readable().await?;
-+        ready.clear_ready();
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::os::fd::{FromRawFd, OwnedFd};
-+    use std::sync::Arc;
-+    use std::time::Duration;
-+
-+    use tokio::sync::{mpsc, Notify};
-+
-+    use crate::events::AppEvent;
-+    use crate::layout::PaneId;
-+    use crate::pane::{AgentDetection, PaneLaunchEnv, PaneRuntime};
-+    use crate::render_signal::RenderSignal;
-+
-+    fn pidfd_supported() -> bool {
-+        let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, std::process::id(), 0) };
-+        if fd < 0 {
+     }
+ 
+     pub(super) fn take_program_status_reports(&self) -> VecDeque<ProgramStatusReport> {
+@@ -286,6 +293,19 @@ impl PaneTerminal {
+         self.program_status.lock().ok()?.latest
+     }
+ 
++    pub(super) fn accept_reported_shell_return(&self, observed_at: Instant) -> bool {
++        let mut inbox = self
++            .program_status
++            .lock()
++            .unwrap_or_else(|err| err.into_inner());
++        if inbox.latest.is_some_and(|(at, _)| at > observed_at) {
 +            return false;
 +        }
-+        drop(unsafe { OwnedFd::from_raw_fd(fd as _) });
++        // Let the next program report the same state as the one that just exited.
++        inbox.latest = None;
 +        true
 +    }
 +
-+    #[test]
-+    fn closed_pane_children_are_reaped_when_blocking_pool_is_busy() {
-+        // Without pidfd the blocking fallback needs the pool this test fills.
-+        if !pidfd_supported() {
-+            return;
-+        }
-+        let rt = tokio::runtime::Builder::new_multi_thread()
-+            .worker_threads(1)
-+            .enable_all()
-+            .max_blocking_threads(1)
-+            .build()
-+            .unwrap();
-+        let (release_tx, release_rx) = std::sync::mpsc::channel();
-+        let (started_tx, started_rx) = std::sync::mpsc::channel();
-+        let blocker = rt.spawn_blocking(move || {
-+            started_tx.send(()).unwrap();
-+            let _ = release_rx.recv();
+     pub fn process_pty_bytes(
+         &self,
+         pane_id: PaneId,
+@@ -7304,6 +7324,46 @@ mod tests {
+         assert!(result.program_status_reports.is_empty());
+     }
+ 
++    #[tokio::test]
++    async fn duplicate_program_reports_do_not_wake_detection_but_still_order_shell_return() {
++        let (tx, _rx) = mpsc::channel(4);
++        let terminal = crate::ghostty::Terminal::new(20, 5, 0).unwrap();
++        let pane = PaneTerminal::new(GhosttyPaneTerminal::new(terminal, tx).unwrap());
++        let working = Some(ProgramStatus {
++            state: crate::detect::AgentState::Working,
++            agent: None,
 +        });
-+        started_rx.recv().unwrap();
++        let blocked = Some(ProgramStatus {
++            state: crate::detect::AgentState::Blocked,
++            agent: None,
++        });
++        pane.queue_program_status_reports(vec![working, working, blocked, blocked]);
++        pane.program_status_ready.notified().await;
++        let statuses: Vec<_> = pane
++            .take_program_status_reports()
++            .into_iter()
++            .map(|(_, status)| status)
++            .collect();
++        assert_eq!(statuses, vec![working, blocked]);
 +
-+        let reaped = rt.block_on(async {
-+            let (events, mut event_rx) = mpsc::channel(32);
-+            let runtime = PaneRuntime::spawn_shell_command(
-+                PaneId::from_raw(42),
-+                24,
-+                80,
-+                std::env::temp_dir(),
-+                "exec sleep 30",
-+                &PaneLaunchEnv::default(),
-+                AgentDetection::Disabled,
-+                0,
-+                crate::terminal_theme::TerminalTheme::default(),
-+                None,
-+                events,
-+                Arc::new(Notify::new()),
-+                Arc::new(RenderSignal::new()),
-+            )
-+            .unwrap();
-+            runtime.shutdown();
-+            tokio::time::timeout(Duration::from_secs(1), async {
-+                while let Some(event) = event_rx.recv().await {
-+                    if let AppEvent::PaneDied {
-+                        pane_id,
-+                        exit_reason,
-+                    } = event
-+                    {
-+                        return pane_id == PaneId::from_raw(42)
-+                            && !matches!(
-+                                exit_reason,
-+                                crate::platform::ChildExitReason::WaitFailed
-+                            );
-+                    }
-+                }
-+                false
-+            })
-+            .await
-+        });
-+        release_tx.send(()).unwrap();
-+        rt.block_on(blocker).unwrap();
-+        assert!(matches!(reaped, Ok(true)));
++        let shell_return = Instant::now() - std::time::Duration::from_millis(1);
++        pane.queue_program_status_reports(vec![blocked]);
++        tokio::select! {
++            biased;
++            _ = pane.program_status_ready.notified() => panic!("duplicate report woke detection"),
++            _ = std::future::ready(()) => {}
++        }
++        assert!(pane.take_program_status_reports().is_empty());
++        assert!(!pane.accept_reported_shell_return(shell_return));
++        assert!(pane.accept_reported_shell_return(Instant::now()));
++        pane.queue_program_status_reports(vec![blocked]);
++        pane.program_status_ready.notified().await;
++        assert_eq!(
++            pane.take_program_status_reports().pop_front().unwrap().1,
++            blocked
++        );
 +    }
-+}
++
+     #[test]
+     fn program_status_reports_only_root_states_and_clear() {
+         use crate::detect::{Agent, AgentState};
 ```
 
-**File**: `src/server/handoff.rs` (modified, +16/-5)
+**File**: `src/persist/restore.rs` (modified, +1/-0)
 ```diff
-@@ -362,7 +362,11 @@ fn read_line_unbuffered(stream: &mut UnixStream) -> io::Result<String> {
-     let mut bytes = Vec::new();
-     let mut byte = [0u8; 1];
-     loop {
--        let read = stream.read(&mut byte)?;
-+        let read = match stream.read(&mut byte) {
-+            Ok(read) => read,
-+            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
-+            Err(err) => return Err(err),
+@@ -734,6 +734,7 @@ fn restore_tab(
+                 if let Some(program_status) = handoff_program_status {
+                     terminal.restore_handoff_program_status(program_status);
+                 }
++                runtime.sync_detection_authority(&terminal);
+                 panes.insert(*id, PaneState::new(terminal_id.clone()));
+                 terminal_runtimes.insert(terminal_id, runtime);
+                 terminals.push(terminal);
+```
+
+**File**: `src/terminal/runtime.rs` (modified, +14/-4)
+```diff
+@@ -250,12 +250,22 @@ impl TerminalRuntime {
+         self.0.agent_detection_reset_notify_for_test()
+     }
+ 
+-    pub fn set_full_lifecycle_authority_active(&self, active: bool) {
+-        self.0.set_full_lifecycle_authority_active(active);
++    pub(crate) fn sync_detection_authority(&self, terminal: &super::TerminalState) {
++        use crate::pane::DetectionAuthority;
++        let authority = if terminal.program_status_active() {
++            DetectionAuthority::Program
++        } else if terminal.full_lifecycle_hook_authority_active() {
++            DetectionAuthority::Hook
++        } else {
++            DetectionAuthority::Process
 +        };
-         if read == 0 {
-             return Err(io::Error::new(
-                 io::ErrorKind::UnexpectedEof,
-@@ -474,10 +478,17 @@ fn recv_fd_batch(stream: &UnixStream, wanted: usize) -> io::Result<Vec<RawFd>> {
-     msg.msg_control = control.as_mut_ptr() as *mut libc::c_void;
-     msg.msg_controllen = control.len() as _;
++        self.0
++            .set_self_reported_agent_active(terminal.self_reported_agent_active());
++        self.0.set_detection_authority(authority);
+     }
  
--    let read = unsafe { libc::recvmsg(stream.as_raw_fd(), &mut msg, 0) };
--    if read < 0 {
--        return Err(io::Error::last_os_error());
--    }
-+    let read = loop {
-+        msg.msg_controllen = control.len() as _;
-+        let read = unsafe { libc::recvmsg(stream.as_raw_fd(), &mut msg, 0) };
-+        if read >= 0 {
-+            break read;
-+        }
-+        let err = io::Error::last_os_error();
-+        if err.kind() != io::ErrorKind::Interrupted {
-+            return Err(err);
-+        }
-+    };
+-    pub fn set_self_reported_agent_active(&self, active: bool) {
+-        self.0.set_self_reported_agent_active(active);
++    pub(crate) fn accept_reported_shell_return(&self, observed_at: std::time::Instant) -> bool {
++        self.0.accept_reported_shell_return(observed_at)
+     }
  
-     let mut out = Vec::new();
-     unsafe {
+     pub fn resize(&self, rows: u16, cols: u16, cell_width_px: u32, cell_height_px: u32) {
+```
+
+**File**: `src/terminal/state.rs` (modified, +156/-42)
+```diff
+@@ -135,6 +135,7 @@ pub struct TerminalState {
+     fallback_observed_at: Option<Instant>,
+     pub hook_authority: Option<HookAuthority>,
+     program_status: Option<ProgramStatus>,
++    program_status_fallback_agent_label: Option<String>,
+     program_status_observed_at: Option<Instant>,
+     pub agent_metadata: HashMap<String, AgentMetadata>,
+     pub metadata_tokens: crate::metadata_tokens::MetadataTokens,
+@@ -177,6 +178,7 @@ impl TerminalState {
+             fallback_observed_at: None,
+             hook_authority: None,
+             program_status: None,
++            program_status_fallback_agent_label: None,
+             program_status_observed_at: None,
+             agent_metadata: HashMap::new(),
+             metadata_tokens: crate::metadata_tokens::MetadataTokens::default(),
+@@ -280,6 +282,11 @@ impl TerminalState {
+                 .agent
+                 .map(crate::detect::agent_label)
+                 .map(str::to_owned),
++            fallback_agent_label: if self.program_status_active() {
++                self.program_status_fallback_agent_label.clone()
++            } else {
++                self.fallback_agent_label().map(str::to_owned)
++            },
+         })
+     }
+ 
+@@ -298,6 +305,7 @@ impl TerminalState {
+             }),
+             Instant::now(),
+         );
++        self.program_status_fallback_agent_label = status.fallback_agent_label;
+     }
+ 
+     pub(crate) fn finish_agent_process_acquisition(&mut self) -> bool {
+@@ -413,18 +421,30 @@ impl TerminalState {
+         {
+             return None;
+         }
+-        self.program_status_observed_at = Some(observed_at);
+         if self.program_status == status {
++            self.program_status_observed_at = Some(observed_at);
+             return None;
+         }
+         let now = Instant::now();
+         let previous_agent_label = self.effective_agent_label().map(str::to_string);
+         let previous_known_agent = self.effective_known_agent();
+         let previous_state = self.state;
+         let previous_presentation = self.effective_presentation_for_state_at(previous_state, now);
+-        self.program_status = status;
+-        if status.is_some() {
+-            self.agent_process_acquisition_pending = false;
++        let previous_session = self.current_session_identity_for_persistence();
++        if let Some(status) = status {
++            if !self.program_status_active() {
++                self.program_status_fallback_agent_label =
++                    self.fallback_agent_label().map(str::to_owned);
++                self.reset_process_detection();
++            }
++            self.program_status = Some(status);
++            self.program_status_observed_at = Some(observed_at);
++        } else {
++            self.reset_program_status_at(observed_at);
++        }
++        let agent_released = status.is_none() && self.effective_agent_label().is_none();
++        if agent_released {
++            self.clear_agent_name();
+         }
+         Some(TerminalStateMutation {
+             effective_state_change: self.recompute_effective_state(
+@@ -434,19 +454,52 @@ impl TerminalState {
+                 previous_presentation,
+                 now,
+             ),
+-            session_ref_changed: false,
+-            agent_released: false,
++            session_ref_changed: previous_session
++                != self.current_session_identity_for_persistence(),
++            agent_released,
+         })
+     }
+ 
++    fn reset_program_status_at(&mut self, observed_at: Instant) {
++        self.program_status = None;
++        self.program_status_fallback_agent_label = None;
++        self.program_status_observed_at = Some(observed_at);
++    }
++
++    fn reset_process_detection(&mut self) {
++        self.detected_agent = None;
++        self.fallback_state = AgentState::Unknown;
++        self.fallback_visible_blocker = false;
++        self.fallback_observed_at = None;
++        self.recent_agent_process_exit = None;
++        self.agent_process_acquisition_pending = false;
++    }
++
+     pub(crate) fn clear_program_status_on_exit(
+         &mut self,
+         observed_at: Instant,
+     ) -> Option<TerminalStateMutation> {
+-        self.program_status?;
+-        let mut mutation = self.set_program_status_at(None, observed_at)?;
+-        mutation.agent_released = self.effective_agent_label().is_none();
+-        Some(mutation)
++        if self
++            .program_status_observed_at
++            .is_some_and(|at| at > observed_at)
++        {
++            return None;
++        }
++        if let Some(agent) = self
++            .effective_known_agent()
++            .filter(|_| self.program_status_active())
++        {
++            return Some(self.set_detected_state_with_screen_signals_at(
++                Some(agent),
++                AgentState::Unknown,
++                false,
++                false,
++                false,
++                true,
++                observed_at,
++            ));
++        }
++        self.set_program_status_at(None, observed_at)
+   
+```
+
+---
+
+### Incident Patch 3: `e1f538ce` (2026-12-05)
+**Commit Message**: fix: detect current copilot cli working and permission states
+
+refs #5799
+
+**File**: `distribution/agent-detection/github-copilot.toml` (modified, +16/-3)
+```diff
+@@ -1,7 +1,7 @@
+ id = "copilot"
+-version = "2026.08.29.1"
++version = "2026.12.05.1"
+ min_engine_version = 1
+-updated_at = "2026-08-29T00:00:00Z"
++updated_at = "2026-12-05T00:00:00Z"
+ aliases = ["github-copilot", "ghcs"]
+ 
+ [[rules]]
+@@ -10,13 +10,17 @@ state = "blocked"
+ priority = 300
+ region = "whole_recent"
+ visible_blocker = true
++# Copilot's hints can wrap even in the middle of a word.
+ all = [
+   { any = [
+     { contains = ["esc to cancel"] },
+     { contains = ["esc cancel"] },
++    { regex = ['(?i)\be(?:\r?\n)?s(?:\r?\n)?c\s+c(?:\r?\n)?a(?:\r?\n)?n(?:\r?\n)?c(?:\r?\n)?e(?:\r?\n)?l\b'] },
+   ] },
+   { any = [
+     { contains = ["enter to select"] },
++    { contains = ["enter select"] },
++    { regex = ['(?i)\be(?:\r?\n)?n(?:\r?\n)?t(?:\r?\n)?e(?:\r?\n)?r\s+s(?:\r?\n)?e(?:\r?\n)?l(?:\r?\n)?e(?:\r?\n)?c(?:\r?\n)?t\b'] },
+     { contains = ["enter to confirm"] },
+     { contains = ["enter to submit"] },
+     { contains = ["enter accept"] },
+@@ -29,7 +33,7 @@ state = "working"
+ priority = 110
+ region = "bottom_non_empty_lines(6)"
+ visible_working = true
+-line_regex = ['^\s*◎\s+Waiting for background agents(?:\s|·|$)']
++line_regex = ['(?i)^\s*(?:[a-z][a-z0-9 -]{0,20}\s*·\s*)*[◎◉●○\u2801-\u28ff]\s+Waiting for background agents(?:\s|·|$)']
+ 
+ [[rules]]
+ id = "working_cancel_hint"
+@@ -43,3 +47,12 @@ any = [
+   { contains = ["esc again to cancel"] },
+   { contains = ["esc interrupt"] }
+ ]
++
++[[rules]]
++id = "working_interrupt_footer"
++state = "working"
++priority = 105
++region = "bottom_non_empty_lines(14)"
++visible_working = true
++# The interrupt hint can wrap onto the next visible row in a narrow pane.
++regex = ['(?im)^[ \t]*(?:[a-z][a-z0-9 -]{0,20}[ \t]*·[ \t]*)*[◎◉●○\u2801-\u28ff][ \t]+\S[^\r\n]*?(?:[ \t(]+|\r?\n[ \t]*(?:·[ \t]*)?(?:\d+(?:\.\d+)? [KMG]?i?B[ \t]+)?\(?)(?:ctrl\+c|esc esc)[ \t]+interrupt\b']
+```
+
+**File**: `src/detect/manifests/github-copilot.toml` (modified, +16/-3)
+```diff
+@@ -1,7 +1,7 @@
+ id = "copilot"
+-version = "2026.08.29.1"
++version = "2026.12.05.1"
+ min_engine_version = 1
+-updated_at = "2026-08-29T00:00:00Z"
++updated_at = "2026-12-05T00:00:00Z"
+ aliases = ["github-copilot", "ghcs"]
+ 
+ [[rules]]
+@@ -10,13 +10,17 @@ state = "blocked"
+ priority = 300
+ region = "whole_recent"
+ visible_blocker = true
++# Copilot's hints can wrap even in the middle of a word.
+ all = [
+   { any = [
+     { contains = ["esc to cancel"] },
+     { contains = ["esc cancel"] },
++    { regex = ['(?i)\be(?:\r?\n)?s(?:\r?\n)?c\s+c(?:\r?\n)?a(?:\r?\n)?n(?:\r?\n)?c(?:\r?\n)?e(?:\r?\n)?l\b'] },
+   ] },
+   { any = [
+     { contains = ["enter to select"] },
++    { contains = ["enter select"] },
++    { regex = ['(?i)\be(?:\r?\n)?n(?:\r?\n)?t(?:\r?\n)?e(?:\r?\n)?r\s+s(?:\r?\n)?e(?:\r?\n)?l(?:\r?\n)?e(?:\r?\n)?c(?:\r?\n)?t\b'] },
+     { contains = ["enter to confirm"] },
+     { contains = ["enter to submit"] },
+     { contains = ["enter accept"] },
+@@ -29,7 +33,7 @@ state = "working"
+ priority = 110
+ region = "bottom_non_empty_lines(6)"
+ visible_working = true
+-line_regex = ['^\s*◎\s+Waiting for background agents(?:\s|·|$)']
++line_regex = ['(?i)^\s*(?:[a-z][a-z0-9 -]{0,20}\s*·\s*)*[◎◉●○\u2801-\u28ff]\s+Waiting for background agents(?:\s|·|$)']
+ 
+ [[rules]]
+ id = "working_cancel_hint"
+@@ -43,3 +47,12 @@ any = [
+   { contains = ["esc again to cancel"] },
+   { contains = ["esc interrupt"] }
+ ]
++
++[[rules]]
++id = "working_interrupt_footer"
++state = "working"
++priority = 105
++region = "bottom_non_empty_lines(14)"
++visible_working = true
++# The interrupt hint can wrap onto the next visible row in a narrow pane.
++regex = ['(?im)^[ \t]*(?:[a-z][a-z0-9 -]{0,20}[ \t]*·[ \t]*)*[◎◉●○\u2801-\u28ff][ \t]+\S[^\r\n]*?(?:[ \t(]+|\r?\n[ \t]*(?:·[ \t]*)?(?:\d+(?:\.\d+)? [KMG]?i?B[ \t]+)?\(?)(?:ctrl\+c|esc esc)[ \t]+interrupt\b']
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6120** (closed): feat(rex): Rex server control and data clients (@Parsifa1)
-- **PR #6107** (2026-11-19): fix: retry interrupted handoff reads; reap pane shells in 500+ pane sessions (@ogulcancelik)
-- **PR #6097** (2026-11-19): fix: stop queuing stale screens for tui clients that stop reading (@ogulcancelik)
-- **PR #6093** (2026-11-19): ci: fix windows checks (pin windows-2022, worktree remove race) (@ogulcancelik)
-- **PR #6092** (2026-11-19): fix: keep the terminal theme readable on light terminals (@ogulcancelik)
-- **PR #6056** (closed): perf: defer hidden tab resizes until the host resize settles (@safa0)
+- **PR #6352** (2026-12-05): fix: osc 7501 follow-ups and copilot rule tightening (@ogulcancelik)
+- **PR #6349** (2026-12-05): feat: honor osc 7501 program status (@ogulcancelik)
+- **PR #6305** (closed): docs: list FreePi as supporting herdr (@dennisonbertram)
+- **PR #6186** (closed): feat: plugin sidebar widgets API (report-widget, structured rows, click actions, bottom slot, show_agents) (@zaycruz)
+- **PR #6155** (closed): feat: Added collapsible workspace groups to the sidebar and an option to skip loading the agent to prevent slowdowns when Herdr starts up (@antoinebous)
+- **PR #6131** (closed): fix: report hermes agent state to herdr-core over OSC 7501 (integration v6) (@warm-stone)
 
 ---
 
@@ -2804,48 +3378,66 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retry interrupted handoff reads; reap pane shells in 500+ pane sessions
+## X. tighten copilot blocker and background rules
 
 **RULE**:
-When implementing operations in `src/pane.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in herdrdev/herdr. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `distribution/agent-detection/github-copilot.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in herdrdev/herdr. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8d7d970`: retry interrupted handoff reads; reap pane shells in 500+ pane sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47171967`: tighten copilot blocker and background rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/pane.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `distribution/agent-detection/github-copilot.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let child = spawned.child;
-            tokio::spawn(async move {
-                let exit_reason = match crate::pty::backend::wait_for_child(child).await {
-                if let Err(e) = events
-                    .send(AppEvent::PaneDied {
-                        pane_id,
-                        exit_reason,
-                    })
-                    .await
-                {
+version = "2026.12.05.2"
+# Pair hints on one footer, including narrow wraps and adjacent bordered footer rows.
+any = [
+  { regex = ['''
+(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
+ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
+ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
+ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
+ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
+ [\x20\t]*(?:[·•,│║|]|$)
+  '''] },
+  { regex = ['''
+(?imx)^[\x20\t│║|]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*
+ \be\r?\n?s\r?\n?c (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:to[\x20\t]+)?c\r?\n?a\r?\n?n\r?\n?c\r?\n?e\r?\n?l\b
+ [\x20\t]*(?:[·•,|][^│║|·•,\r\n]+)*[\x20\t]*
+ (?:[·•,|][\x20\t]*|[\x20\t]+|[\x20\t│║|·•,]*\r?\n[\x20\t│║|·•,]*(?:[^│║|·•,\r\n]+[·•,|][\x20\t]*)*)
+ \be\r?\n?n\r?\n?t\r?\n?e\r?\n?r (?:[\x20\t]+|[\x20\t]*\r?\n[\x20\t]*)(?:(?:to[\x20\t]+)?s\r?\n?e\r?\n?l\r?\n?e\r?\n?c\r?\n?t|to[\x20\t]+(?:confirm|submit)|accept)\b
+ [\x20\t]*(?:[·•,│║|]|$)
+  '''] },
+region = "bottom_non_em
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let rt = tokio::runtime::Handle::current();
-            let mut child = spawned.child;
-            tokio::task::spawn_blocking(move || {
-                let exit_reason = match child.wait() {
-                // Use blocking send — PaneDied is critical, must not be dropped
-                if let Err(e) = rt.block_on(events.send(AppEvent::PaneDied {
-                    pane_id,
-                    exit_reason,
-                })) {
+version = "2026.12.05.1"
+# Copilot's hints can wrap even in the middle of a word.
+all = [
+  { any = [
+    { contains = ["esc to cancel"] },
+    { contains = ["esc cancel"] },
+    { regex = ['(?i)\be(?:\r?\n)?s(?:\r?\n)?c\s+c(?:\r?\n)?a(?:\r?\n)?n(?:\r?\n)?c(?:\r?\n)?e(?:\r?\n)?l\b'] },
+  ] },
+  { any = [
+    { contains = ["enter to select"] },
+    { contains = ["enter select"] },
+    { regex = ['(?i)\be(?:\r?\n)?n(?:\r?\n)?t(?:\r?\n)?e(?:\r?\n)?r\s+s(?:\r?\n)?e(?:\r?\n)?l(?:\r?\n)?e(?:\r?\n)?c(?:\r?\n)?t\b'] },
+    { contains = ["enter to confirm"] },
+    { contains = ["enter to submit"] },
+    { contains = ["enter accept"] },
+  ] },
+region = "bottom_non_empty_lines(6)"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8d7d970` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47171967` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

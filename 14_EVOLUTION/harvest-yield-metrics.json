@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T04:29:30.867Z",
-  "total_cycles_completed": 15705,
-  "total_learnings_persisted": 15705,
-  "total_rules_promoted": 13574,
+  "last_updated": "2026-12-06T04:41:12.657Z",
+  "total_cycles_completed": 15708,
+  "total_learnings_persisted": 15708,
+  "total_rules_promoted": 13576,
   "history": [
-    {
-      "timestamp": "2026-12-05T12:08:49.347Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T12:18:48.023Z",
-      "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T12:19:02.987Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T12:29:03.479Z",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T04:29:30.867Z",
       "repository": "ShiftHackZ/SDAI-KMP",
       "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T04:41:04.529Z",
+      "repository": "Qwen/Qwen3-4B",
+      "learningId": "learn-huggingface-qwen-qwen3-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T04:41:06.662Z",
+      "repository": "herdrdev/herdr",
+      "learningId": "learn-github-herdrdev-herdr",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T04:41:12.657Z",
+      "repository": "wquguru/cicada",
+      "learningId": "learn-github-wquguru-cicada",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

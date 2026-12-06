@@ -16626,3 +16626,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-06T04:29:23.556Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `555c65be` | Multi-dimensional audit evidence | 2026-12-06T04:29:25.341Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `83f38992` | Multi-dimensional audit evidence | 2026-12-06T04:29:30.859Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T04:41:04.522Z |
+| `learn-github-herdrdev-herdr` | `https://github.com/herdrdev/herdr` | `fc0f99a5` | Multi-dimensional audit evidence | 2026-12-06T04:41:06.654Z |
+| `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `c69f6bf0` | Multi-dimensional audit evidence | 2026-12-06T04:41:12.649Z |

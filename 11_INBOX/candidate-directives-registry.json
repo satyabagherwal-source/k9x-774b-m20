@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T04:29:41.951Z",
+  "last_updated": "2026-12-06T04:41:20.233Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112661,6 +112661,46 @@
       "source_repo": "shifthackz-sdai-kmp",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-449F4F-announce-sdai-1-4-0-unfolding-upscaling.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-TAPQ",
+      "directive_title": "tighten copilot blocker and background rules",
+      "source_repo": "herdrdev-herdr-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TAPQ-tighten-copilot-blocker-and-background-rules.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-TCV5",
+      "directive_title": "Empirical Invariant Guard in Ling.cs",
+      "source_repo": "wquguru-cicada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TCV5-empirical-invariant-guard-in-ling-cs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-EBFE95",
+      "directive_title": "tighten copilot blocker and background rules",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "herdrdev-herdr",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EBFE95-tighten-copilot-blocker-and-background-r.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-6227EF",
+      "directive_title": "Empirical Invariant Guard in Ling.cs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "wquguru-cicada",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6227EF-empirical-invariant-guard-in-ling-cs.md",
       "staged_date": "2026-12-06"
     }
   ]

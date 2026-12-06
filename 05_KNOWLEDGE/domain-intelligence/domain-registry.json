@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T04:29:42.393Z",
+  "last_updated": "2026-12-06T04:41:20.595Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -18982,8 +18982,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "28a97449042a8322f01ed702b17e70b5f076ef7ef21e08c33e7370abb63bc4bd",
-      "created_at": "2026-12-02T06:15:00.160Z"
+      "content_hash": "8f6d6d8337a0ee950383a2625cf1f87f1886fbed47046d2f86d05036c1e1279a",
+      "created_at": "2026-12-06T04:41:04.962Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -19033,8 +19033,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "6d91eb9249c4a01bc20990f2cbcd8313b9557a0ee30e4c896739e968d139d5ed",
-      "created_at": "2026-12-02T06:15:21.784Z"
+      "content_hash": "b6c59eafb280c17c3256a7970d7e9c5cc4bce547079adfd0e07f141dda65dabc",
+      "created_at": "2026-12-06T04:41:18.932Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -25872,8 +25872,8 @@
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "repository": "wquguru/cicada",
-      "content_hash": "7c554bfbb44b89921efbd7f910bdd07449e2f8484e3ee67eef65a9fe6f4509c5",
-      "created_at": "2026-12-03T14:29:27.385Z"
+      "content_hash": "23a31b3e940999430e26fcf35b049dca49540329f40c2783c04e09ec670e967d",
+      "created_at": "2026-12-06T04:41:13.459Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants",
@@ -25890,8 +25890,8 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-learnings-architecture-intelligence-wquguru-cicada-learnings-core.md",
       "repository": "wquguru-cicada-learnings",
-      "content_hash": "6af86cf85e10113de5a5e8e22cd34e96b2f06acb7c1d63bc1a92863dcf2fb1d6",
-      "created_at": "2026-12-03T14:29:39.610Z"
+      "content_hash": "ec7def9564b5dc744a71125f6fb7ce30e715df262c2e146e5f820f005327ba83",
+      "created_at": "2026-12-06T04:41:20.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants",
@@ -35417,8 +35417,8 @@
       "title": "Design Intelligence: herdrdev/herdr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-herdrdev-herdr-design-intelligence-herdrdev-herdr-core-invariants.md",
       "repository": "herdrdev/herdr",
-      "content_hash": "60c2baf4ac9406c7263974e2e4cc7009c7c4613b91f969b0d0904f1bb9618ce8",
-      "created_at": "2026-11-21T07:58:43.209Z"
+      "content_hash": "e8a09c0d9eef14f1313155c77c1841f73af4b38258520fd682962b719d246f4a",
+      "created_at": "2026-12-06T04:41:07.438Z"
     },
     "domain_intelligence-design-intelligence-herdrdev-herdr-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-herdrdev-herdr-learnings-core-invariants",
@@ -35426,8 +35426,8 @@
       "title": "Design Intelligence: herdrdev-herdr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-herdrdev-herdr-learnings-design-intelligence-herdrdev-herdr-learnings-core-invar.md",
       "repository": "herdrdev-herdr-learnings",
-      "content_hash": "15df09429c395b896b83ddcf41173a9872406303b4331e40300fb4057cd6d6b3",
-      "created_at": "2026-11-21T07:59:00.624Z"
+      "content_hash": "409370f112ce5cc8cdc7572ba7356dd9dc7cb124964ee6624e7a417d1442220e",
+      "created_at": "2026-12-06T04:41:17.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-core-invariants",

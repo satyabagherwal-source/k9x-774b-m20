@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "d09d6bcb85e7f75037c731cc3b939eece15795078238b1b2e8a557fa73927968",
-    "lastHarvestedAt": "2026-12-02T06:14:59.903Z",
+    "contentHash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
+    "lastHarvestedAt": "2026-12-06T04:41:04.522Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {
@@ -7883,10 +7883,10 @@
     "repository": "herdrdev/herdr",
     "platform": "github",
     "sourceUrl": "https://github.com/herdrdev/herdr",
-    "sourceVersion": "e8d7d970",
+    "sourceVersion": "fc0f99a5",
     "license": "Apache-2.0",
-    "contentHash": "5919375293dbaf225004b42c2ad398c590bbd4889b8327b8b1b731ae3bbff504",
-    "lastHarvestedAt": "2026-11-21T07:58:42.892Z",
+    "contentHash": "d6d36f5eb448951ab53e1d91ea0ed91f7f2fcb1c0aeeb48fff88e031f0da5553",
+    "lastHarvestedAt": "2026-12-06T04:41:06.654Z",
     "learningId": "learn-github-herdrdev-herdr"
   },
   "darrylmorley-whatcable": {
@@ -12223,10 +12223,10 @@
     "repository": "wquguru/cicada",
     "platform": "github",
     "sourceUrl": "https://github.com/wquguru/cicada",
-    "sourceVersion": "c85cab90",
+    "sourceVersion": "c69f6bf0",
     "license": "Apache-2.0",
-    "contentHash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
-    "lastHarvestedAt": "2026-12-03T14:29:26.652Z",
+    "contentHash": "5df4deb7a703e43fefb7074c3d33894019ab82fa2e16bda8d0d219af60325b5f",
+    "lastHarvestedAt": "2026-12-06T04:41:12.649Z",
     "learningId": "learn-github-wquguru-cicada"
   },
   "heymrun-heym": {

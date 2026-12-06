@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T04:29:30.872Z",
+  "last_updated": "2026-12-06T04:41:12.662Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1355,14 +1355,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
-      "content_hash": "d09d6bcb85e7f75037c731cc3b939eece15795078238b1b2e8a557fa73927968",
-      "verified_at": "2026-12-02T06:14:59.911Z",
+      "content_hash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
+      "verified_at": "2026-12-06T04:41:04.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:14:59.911Z"
+      "last_updated": "2026-12-06T04:41:04.533Z"
     },
     "FermionResearch/Phonon-2": {
       "repository": "FermionResearch/Phonon-2",
@@ -11856,14 +11856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-herdrdev-herdr",
-      "content_hash": "5919375293dbaf225004b42c2ad398c590bbd4889b8327b8b1b731ae3bbff504",
-      "verified_at": "2026-11-21T07:58:42.901Z",
+      "content_hash": "d6d36f5eb448951ab53e1d91ea0ed91f7f2fcb1c0aeeb48fff88e031f0da5553",
+      "verified_at": "2026-12-06T04:41:06.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T07:58:42.901Z"
+      "last_updated": "2026-12-06T04:41:06.666Z"
     },
     "darrylmorley/whatcable": {
       "repository": "darrylmorley/whatcable",
@@ -18396,14 +18396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wquguru-cicada",
-      "content_hash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
-      "verified_at": "2026-12-03T14:29:26.662Z",
+      "content_hash": "5df4deb7a703e43fefb7074c3d33894019ab82fa2e16bda8d0d219af60325b5f",
+      "verified_at": "2026-12-06T04:41:12.661Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:29:26.662Z"
+      "last_updated": "2026-12-06T04:41:12.661Z"
     },
     "heymrun/heym": {
       "repository": "heymrun/heym",

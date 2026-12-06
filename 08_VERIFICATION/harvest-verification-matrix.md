@@ -16593,3 +16593,6 @@
 | `CYCLE-20261206-DZVH` | `2026-12-06T04:29:23.549Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`0be115aa...`) |
 | `CYCLE-20261206-E192` | `2026-12-06T04:29:25.334Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12529` | Yes (`7f58e0d4...`) |
 | `CYCLE-20261206-E5ID` | `2026-12-06T04:29:30.853Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12530` | Yes (`9821f0f1...`) |
+| `CYCLE-20261206-T0QR` | `2026-12-06T04:41:04.515Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`85a9a832...`) |
+| `CYCLE-20261206-T2E0` | `2026-12-06T04:41:06.648Z` | `herdrdev/herdr` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12531` | Yes (`d6d36f5e...`) |
+| `CYCLE-20261206-T70J` | `2026-12-06T04:41:12.643Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12532` | Yes (`5df4deb7...`) |

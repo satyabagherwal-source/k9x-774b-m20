@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T04:29:42.758Z",
+  "last_updated": "2026-12-06T04:41:20.921Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31232,
+  "total_items": 31236,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243802,7 +243802,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "d09d6bcb85e7f75037c731cc3b939eece15795078238b1b2e8a557fa73927968",
+      "content_hash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -243811,7 +243811,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:14:59.624Z",
+      "verified_at": "2026-12-06T04:41:04.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243828,9 +243828,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "28a97449042a8322f01ed702b17e70b5f076ef7ef21e08c33e7370abb63bc4bd",
+      "content_hash": "8f6d6d8337a0ee950383a2625cf1f87f1886fbed47046d2f86d05036c1e1279a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T06:15:00.160Z"
+      "persisted_at": "2026-12-06T04:41:04.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -243840,9 +243840,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d91eb9249c4a01bc20990f2cbcd8313b9557a0ee30e4c896739e968d139d5ed",
+      "content_hash": "b6c59eafb280c17c3256a7970d7e9c5cc4bce547079adfd0e07f141dda65dabc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T06:15:21.784Z"
+      "persisted_at": "2026-12-06T04:41:18.932Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -271267,8 +271267,8 @@
       "slug": "wquguru-cicada",
       "platform": "github",
       "source_url": "https://github.com/wquguru/cicada",
-      "source_version": "c85cab90",
-      "content_hash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
+      "source_version": "c69f6bf0",
+      "content_hash": "5df4deb7a703e43fefb7074c3d33894019ab82fa2e16bda8d0d219af60325b5f",
       "dossier_path": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "promoted_rules": [
@@ -271296,6 +271296,11 @@
           "number": 12022,
           "title": "Simultaneous interpretation no longer goes silent with \"This PC doesn'",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12532,
+          "title": "Empirical Invariant Guard in Ling.cs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271303,7 +271308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:29:26.322Z",
+      "verified_at": "2026-12-06T04:41:12.254Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271345,10 +271350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "repository": "wquguru/cicada",
-      "source_version": "c85cab90",
-      "content_hash": "7c554bfbb44b89921efbd7f910bdd07449e2f8484e3ee67eef65a9fe6f4509c5",
+      "source_version": "c69f6bf0",
+      "content_hash": "23a31b3e940999430e26fcf35b049dca49540329f40c2783c04e09ec670e967d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:29:27.385Z"
+      "persisted_at": "2026-12-06T04:41:13.459Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada",
@@ -271357,10 +271362,10 @@
       "relative_path": "08_VERIFICATION/wquguru-cicada-verification-protocol-empirical-defect-shield-for-wquguru-cicada.md",
       "title": "Verification Protocol: Empirical Defect Shield for wquguru/cicada",
       "repository": "wquguru/cicada",
-      "source_version": "c85cab90",
-      "content_hash": "5639021d0846204e8f080558af70bb877f592afc620e611e67fe1736a49350cf",
+      "source_version": "c69f6bf0",
+      "content_hash": "a37b51da0b2b9fa4f544fdcefd02d6e10bf0cbeedecab58367910fefad34bf95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:29:27.678Z"
+      "persisted_at": "2026-12-06T04:41:13.792Z"
     },
     "rule-8781": {
       "learning_id": "rule-8781",
@@ -271508,9 +271513,9 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "6af86cf85e10113de5a5e8e22cd34e96b2f06acb7c1d63bc1a92863dcf2fb1d6",
+      "content_hash": "ec7def9564b5dc744a71125f6fb7ce30e715df262c2e146e5f820f005327ba83",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:29:39.610Z"
+      "persisted_at": "2026-12-06T04:41:20.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings",
@@ -271520,9 +271525,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wquguru-cicada-learnings",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "15d9164d72a8aca6abb3145a2c82208fdd19200cd4a63222872bdd0044c9f901",
+      "content_hash": "a65e94d3dc3489995afd19087cd4ab2b99609c3a7cec80cc7f0a4cc12e2abfdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:29:39.928Z"
+      "persisted_at": "2026-12-06T04:41:20.921Z"
     },
     "learn-github-fb55-css-select": {
       "learning_id": "learn-github-fb55-css-select",
@@ -311340,8 +311345,8 @@
       "slug": "herdrdev-herdr",
       "platform": "github",
       "source_url": "https://github.com/herdrdev/herdr",
-      "source_version": "e8d7d970",
-      "content_hash": "5919375293dbaf225004b42c2ad398c590bbd4889b8327b8b1b731ae3bbff504",
+      "source_version": "fc0f99a5",
+      "content_hash": "d6d36f5eb448951ab53e1d91ea0ed91f7f2fcb1c0aeeb48fff88e031f0da5553",
       "dossier_path": "07_PROJECT_LEARNING/herdrdev-herdr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/herdrdev-herdr-learnings.md",
       "promoted_rules": [
@@ -311354,6 +311359,11 @@
           "number": 9746,
           "title": "retry interrupted handoff reads; reap pane shells in 500+ pane sessions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12531,
+          "title": "tighten copilot blocker and background rules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311361,7 +311371,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T07:58:42.692Z",
+      "verified_at": "2026-12-06T04:41:06.248Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311403,10 +311413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-herdrdev-herdr-design-intelligence-herdrdev-herdr-core-invariants.md",
       "title": "Design Intelligence: herdrdev/herdr Core Invariants",
       "repository": "herdrdev/herdr",
-      "source_version": "e8d7d970",
-      "content_hash": "60c2baf4ac9406c7263974e2e4cc7009c7c4613b91f969b0d0904f1bb9618ce8",
+      "source_version": "fc0f99a5",
+      "content_hash": "e8a09c0d9eef14f1313155c77c1841f73af4b38258520fd682962b719d246f4a",
       "domain_letter": "F",
-      "persisted_at": "2026-11-21T07:58:43.209Z"
+      "persisted_at": "2026-12-06T04:41:07.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-herdrdev-herdr": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-herdrdev-herdr",
@@ -311415,10 +311425,10 @@
       "relative_path": "08_VERIFICATION/herdrdev-herdr-verification-protocol-empirical-defect-shield-for-herdrdev-herdr.md",
       "title": "Verification Protocol: Empirical Defect Shield for herdrdev/herdr",
       "repository": "herdrdev/herdr",
-      "source_version": "e8d7d970",
-      "content_hash": "643f694963064fd5ef615bf49217fbd8d08ea8b7ea711c470047b6868e18059c",
+      "source_version": "fc0f99a5",
+      "content_hash": "bc2e87a752098bc06cded12bad67c220db7c4d491aa2a404dc3529b2d3ac5db4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T07:58:43.332Z"
+      "persisted_at": "2026-12-06T04:41:07.769Z"
     },
     "rule-9444": {
       "learning_id": "rule-9444",
@@ -311480,9 +311490,9 @@
       "title": "Design Intelligence: herdrdev-herdr-learnings Core Invariants",
       "repository": "herdrdev-herdr-learnings",
       "source_version": "HEAD",
-      "content_hash": "15df09429c395b896b83ddcf41173a9872406303b4331e40300fb4057cd6d6b3",
+      "content_hash": "409370f112ce5cc8cdc7572ba7356dd9dc7cb124964ee6624e7a417d1442220e",
       "domain_letter": "F",
-      "persisted_at": "2026-11-21T07:59:00.624Z"
+      "persisted_at": "2026-12-06T04:41:17.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-herdrdev-herdr-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-herdrdev-herdr-learnings",
@@ -311492,9 +311502,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for herdrdev-herdr-learnings",
       "repository": "herdrdev-herdr-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3683d4970aa2dcef5f899a18e860b3a57992d415f740e82b5e9b568134e24be",
+      "content_hash": "372c8d3284b0c8d3a63bbf9310c3d1becce08d05f59a4a0d920ad1177a04ae62",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T07:59:00.764Z"
+      "persisted_at": "2026-12-06T04:41:18.134Z"
     },
     "candidate_directive-revert-read-the-git-repository-with-go-git-only": {
       "item_id": "candidate_directive-revert-read-the-git-repository-with-go-git-only",
@@ -433517,6 +433527,58 @@
       "content_hash": "aa993d21d85418cbcb93cc08a94a4f6f465a0aab37a23fbe0ac3ad299678f8e5",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T04:29:41.951Z"
+    },
+    "rule-12531": {
+      "learning_id": "rule-12531",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12531,
+      "title": "tighten copilot blocker and background rules",
+      "source_url": "https://github.com/herdrdev/herdr",
+      "source_version": "fc0f99a5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:41:06.248Z"
+    },
+    "candidate_directive-tighten-copilot-blocker-and-background-rules": {
+      "item_id": "candidate_directive-tighten-copilot-blocker-and-background-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAPQ-tighten-copilot-blocker-and-background-rules.md",
+      "title": "tighten copilot blocker and background rules",
+      "repository": "herdrdev-herdr-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8ffbe956dafcda5495cd7ec9d89893fe9db15e23fe6df1f185ae40aec249cca",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T04:41:17.447Z"
+    },
+    "rule-12532": {
+      "learning_id": "rule-12532",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12532,
+      "title": "Empirical Invariant Guard in Ling.cs",
+      "source_url": "https://github.com/wquguru/cicada",
+      "source_version": "c69f6bf0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:41:12.254Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-ling-cs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-ling-cs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCV5-empirical-invariant-guard-in-ling-cs.md",
+      "title": "Empirical Invariant Guard in Ling.cs",
+      "repository": "wquguru-cicada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "005d94019e5233eb7b537e5fb4c64564f42067c52d2cc87754318006fec6a959",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T04:41:20.233Z"
     }
   },
   "ai-builder-brain": {
