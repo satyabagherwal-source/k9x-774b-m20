@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-HP8L",
-    "timestamp": "2026-12-04T22:12:41.349Z",
-    "repository": "unsloth/Inkling-2-Mini-GGUF",
-    "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-    "contentHash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-HQPZ",
-    "timestamp": "2026-12-04T22:12:43.271Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-HWO9",
     "timestamp": "2026-12-04T22:12:50.985Z",
     "repository": "pingcap/tidb",
@@ -7492,6 +7462,36 @@
     "contentHash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QMOM",
+    "timestamp": "2026-12-06T17:15:02.614Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a7bd62292c1f432ea3c5494508112fee7c959a1f0a9555b6b8586e06f359a1e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-T7Y8",
+    "timestamp": "2026-12-06T17:17:03.488Z",
+    "repository": "invertase/react-native-firebase",
+    "learningId": "learn-github-invertase-react-native-firebase",
+    "contentHash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

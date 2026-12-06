@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T14:07:53.462Z",
+  "updated_at": "2026-12-06T17:18:21.280Z",
   "statistics": {
-    "total_nodes": 794,
+    "total_nodes": 796,
     "total_edges": 299,
     "domain_distribution": {
       "D": 440,
       "M": 1,
-      "H": 175,
+      "H": 176,
       "J": 26,
-      "K": 60,
+      "K": 61,
       "L": 14,
       "G": 1,
       "F": 46,
@@ -17713,6 +17713,50 @@
       ],
       "created_at": "2026-12-06T14:07:53.462Z",
       "updated_at": "2026-12-06T14:07:53.462Z"
+    },
+    "DOM-H-87EBB5D4": {
+      "id": "DOM-H-87EBB5D4",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Delivery Failure in iOS UIScene Background Apps (BUG-RNFB-01)",
+      "summary": "The bridge checked solely for the presence of `launchOptions[UIApplicationLaunchOptionsRemoteNotificationKey]`. In Scene-backed apps, UIKit  -> Operating system architecture migrations (such as iOS moving from AppDelegate to SceneDelegate) invalidate assumptions about centralized lau",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T17:17:08.006Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T17:17:40.820Z",
+      "updated_at": "2026-12-06T17:17:40.820Z"
+    },
+    "DOM-K-BCACC86A": {
+      "id": "DOM-K-BCACC86A",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "E2E Fail-Fast Test Breakage on Structural Doc Splitting (BUG-RNFB-02)",
+      "summary": "The test suite relied on a rigid filesystem path assumption rather than a directory traversal or glob search over the knowledge base bundle. -> Verification tests validating repository policy or documentation constraints must read composite file structures recursively rather than bin",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T17:17:08.006Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-06T17:18:21.280Z",
+      "updated_at": "2026-12-06T17:18:21.280Z"
     }
   },
   "edges": [

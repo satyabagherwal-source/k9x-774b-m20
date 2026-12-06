@@ -16728,3 +16728,7 @@
 | `CYCLE-20261206-O80G` | `2026-12-06T15:49:11.440Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12638` | Yes (`eb444429...`) |
 | `CYCLE-20261206-H8L4` | `2026-12-06T16:39:44.824Z` | `seo-skills/seo-audit-skill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12639` | Yes (`bc1c898d...`) |
 | `CYCLE-20261206-HG0Q` | `2026-12-06T16:39:54.458Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12640` | Yes (`da1022a9...`) |
+| `CYCLE-20261206-QMOM` | `2026-12-06T17:15:02.614Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12641` | Yes (`a7bd6229...`) |
+| `CYCLE-20261206-T7Y8` | `2026-12-06T17:17:03.488Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12642, Rule 12643, Rule 12644` | Yes (`dd5bf44a...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T17:17:40.824Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-87EBB5D4` [Domain H] | Yes (`2b0fc56f...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T17:18:21.284Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BCACC86A` [Domain K] | Yes (`8e827ad8...`) |

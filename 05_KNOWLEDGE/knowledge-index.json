@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T16:56:23.549Z",
+  "last_updated": "2026-12-06T17:18:26.681Z",
   "total_verified_learnings": 9237,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31566,
+  "total_items": 31575,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "680b00da",
-      "content_hash": "22d38d1b713912da7479a37972f6f0a67f4222951230a637d083786c42c68f39",
+      "source_version": "35ba5c2b",
+      "content_hash": "1118d23ccfc48e420a30fda4b36a25265b440d8e311e498e714e14c279b49ffd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:49:11.340Z"
+      "persisted_at": "2026-12-06T17:15:03.309Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "680b00da",
-      "content_hash": "9fad27c5752f446aeb4d71599f36d8a94c8e5520de8c22191f3a5f4249ec9edb",
+      "source_version": "35ba5c2b",
+      "content_hash": "3f184c9106c5694525d6d1f321a035977795005865cb00e88cb59cfad6bf2a3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:49:11.609Z"
+      "persisted_at": "2026-12-06T17:15:03.584Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "69cbdbbd8e7b8403341382941a5b44696ab67fc3e653a1203e90bbf855b1d7de",
+      "content_hash": "ebfefe0e10e75dc60a8db19e1175dee924330da51fc0c7626598fadaf1c2b8c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:49:17.968Z"
+      "persisted_at": "2026-12-06T17:18:24.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "52fc7e85f5701286d6ccbbc486340779e7070670ed12d323783c0f4ce6e6eb2a",
+      "content_hash": "731ef10739b746e1017699b38b30f50d09bc966b04753c71c16468801554f197",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:49:18.249Z"
+      "persisted_at": "2026-12-06T17:18:24.930Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -220993,9 +220993,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d16504da2f02605b1f5087ffa3dada90605eb037bcafbe49ccc9db8c4ab7c17b",
+      "content_hash": "90e459ae26a74292913f406222a27895ca668e3a36725532dec6b38fb3a90c15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T16:40:02.028Z"
+      "persisted_at": "2026-12-06T17:18:26.357Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221005,9 +221005,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4f043a8577694d2fe9564f23c06b3ce8d40803522131c5619ffa3498c189650",
+      "content_hash": "6659a9a87340fa94bb148381a3171156663a90d415ac02cb604ddc53c8d4d9e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T16:40:02.266Z"
+      "persisted_at": "2026-12-06T17:18:26.681Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222819,8 +222819,8 @@
       "slug": "invertase-react-native-firebase",
       "platform": "github",
       "source_url": "https://github.com/invertase/react-native-firebase",
-      "source_version": "77a8177a",
-      "content_hash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
+      "source_version": "a7d90e4d",
+      "content_hash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
       "dossier_path": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "promoted_rules": [
@@ -222848,6 +222848,21 @@
           "number": 12118,
           "title": "messaging, ios): reset isHeadless on bridgeless and scene root views",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12642,
+          "title": "Dual-Path Lifecycle Synchronization for Background Native-to-JS Bridges",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12643,
+          "title": "Thread-Safe Bridge Event Queuing with Synchronous Barrier Flush",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12644,
+          "title": "Dynamic Class Verification for ProGuard / R8 Obfuscation Defense",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222855,7 +222870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:47:29.416Z",
+      "verified_at": "2026-12-06T17:17:03.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222897,10 +222912,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "repository": "invertase/react-native-firebase",
-      "source_version": "77a8177a",
-      "content_hash": "0c0edfcaec4d0a644d0945649f787048cf28e3dc6266b7210a1bc5dfcb7898cd",
+      "source_version": "a7d90e4d",
+      "content_hash": "e086adea125710149229c09a9c9f62d6a14d9fba4c69a84d7d7522b9612300f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T22:47:30.219Z"
+      "persisted_at": "2026-12-06T17:17:04.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas",
@@ -222910,9 +222925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for invertase-react-native-firebase-learnings",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a9b2cc1f928f1123f047ba70143a0d884d6526397f5bbccbd6f027b9d0335b7",
+      "content_hash": "c79d95f2d386e0b70742c0c0fb6f03280c6ba7a4da3d40d06c28cc756afe5a82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T22:47:38.623Z"
+      "persisted_at": "2026-12-06T17:18:23.333Z"
     },
     "learn-github-freenet-freenet-core": {
       "learning_id": "learn-github-freenet-freenet-core",
@@ -222922,8 +222937,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "680b00da",
-      "content_hash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
+      "source_version": "35ba5c2b",
+      "content_hash": "a7bd62292c1f432ea3c5494508112fee7c959a1f0a9555b6b8586e06f359a1e6",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223311,6 +223326,11 @@
           "number": 12562,
           "title": "common admission path, offer decline, demand-signal fixes, and observa",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12641,
+          "title": "price transfer speed beyond the sampled range and sample it at relays",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223318,7 +223338,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:49:10.289Z",
+      "verified_at": "2026-12-06T17:15:02.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223409,9 +223429,9 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "119ec4a74bc4b902ea0fd64adb4f2f9ca75a10b75e3f418f873b023f9e309fe8",
+      "content_hash": "080c5bf1ec8f00a05a59e988b7f6c0d611f60e67b71009a69640ac6b3975dd3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T22:47:38.374Z"
+      "persisted_at": "2026-12-06T17:18:22.936Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-schnell": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -358589,13 +358609,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HLO1-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZLF-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9ce6efe58812a981de88018b0bc90dd03bd49c1182b004512035120d93639b7",
+      "content_hash": "ebc9d98376192583da25b7041002b291a9d70ae140062e1b8a8097ec5caa66b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T16:40:01.777Z"
+      "persisted_at": "2026-12-06T17:18:25.972Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -438389,6 +438409,122 @@
       "content_hash": "09520271f1c7a665b558e4a1e8e962d2b1219f78f20246dc3707dad423f004a2",
       "domain_letter": "I",
       "persisted_at": "2026-12-06T16:39:59.666Z"
+    },
+    "rule-12641": {
+      "learning_id": "rule-12641",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12641,
+      "title": "price transfer speed beyond the sampled range and sample it at relays",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "35ba5c2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T17:15:02.223Z"
+    },
+    "candidate_directive-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays": {
+      "item_id": "candidate_directive-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QMYD-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays.md",
+      "title": "price transfer speed beyond the sampled range and sample it at relays",
+      "repository": "freenet/freenet-core",
+      "source_version": "35ba5c2b",
+      "content_hash": "1ecd7b2f43eb00b14ebb5ba7fd756f16bc0144067b7785056392e4467754efda",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T17:15:02.972Z"
+    },
+    "rule-12642": {
+      "learning_id": "rule-12642",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12642,
+      "title": "Dual-Path Lifecycle Synchronization for Background Native-to-JS Bridges",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "a7d90e4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T17:17:03.101Z"
+    },
+    "rule-12643": {
+      "learning_id": "rule-12643",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12643,
+      "title": "Thread-Safe Bridge Event Queuing with Synchronous Barrier Flush",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "a7d90e4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T17:17:03.101Z"
+    },
+    "rule-12644": {
+      "learning_id": "rule-12644",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12644,
+      "title": "Dynamic Class Verification for ProGuard / R8 Obfuscation Defense",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "a7d90e4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T17:17:03.101Z"
+    },
+    "candidate_directive-dual-path-lifecycle-synchronization-for-background-native-to-js-bridges": {
+      "item_id": "candidate_directive-dual-path-lifecycle-synchronization-for-background-native-to-js-bridges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWDB-dual-path-lifecycle-synchronization-for-background-native-to-js-bridges.md",
+      "title": "Dual-Path Lifecycle Synchronization for Background Native-to-JS Bridges",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e17bcc74e8b3f39c0bca992659bd0d1ab014decb9a28c099ad8c24b3fa138d73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T17:18:21.793Z"
+    },
+    "candidate_directive-thread-safe-bridge-event-queuing-with-synchronous-barrier-flush": {
+      "item_id": "candidate_directive-thread-safe-bridge-event-queuing-with-synchronous-barrier-flush",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWDB-thread-safe-bridge-event-queuing-with-synchronous-barrier-flush.md",
+      "title": "Thread-Safe Bridge Event Queuing with Synchronous Barrier Flush",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f74b7b02f6c7d69ece4f09655e9540da353c0de3d6a409d348787d05412d88d3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T17:18:22.212Z"
+    },
+    "candidate_directive-dynamic-class-verification-for-proguard-r8-obfuscation-defense": {
+      "item_id": "candidate_directive-dynamic-class-verification-for-proguard-r8-obfuscation-defense",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWDC-dynamic-class-verification-for-proguard-r8-obfuscation-defense.md",
+      "title": "Dynamic Class Verification for ProGuard / R8 Obfuscation Defense",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ebfd2a53af1988c188412d48d578aba75d670b1fa4877d434a3e5a6ced9576c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T17:18:22.601Z"
+    },
+    "candidate_directive-router-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays": {
+      "item_id": "candidate_directive-router-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UY90-router-price-transfer-speed-beyond-the-sampled-range-and-sample-it-at-relays.md",
+      "title": "router): price transfer speed beyond the sampled range and sample it at relays",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87c29b52c1506a633c461a54a08d7598733a1eed79e79e7f32c8390861337970",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T17:18:24.248Z"
     }
   },
   "ai-builder-brain": {

@@ -16761,3 +16761,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `41f79535` | Multi-dimensional audit evidence | 2026-12-06T15:49:11.445Z |
 | `learn-github-seo-skills-seo-audit-skill` | `https://github.com/seo-skills/seo-audit-skill` | `e4506d98` | Multi-dimensional audit evidence | 2026-12-06T16:39:44.828Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `5918e6f1` | Multi-dimensional audit evidence | 2026-12-06T16:39:54.462Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `35ba5c2b` | Multi-dimensional audit evidence | 2026-12-06T17:15:02.619Z |
+| `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `a7d90e4d` | Multi-dimensional audit evidence | 2026-12-06T17:17:03.493Z |
+| `learn-dom-h-87ebb5d4` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-06T17:17:40.824Z |
+| `learn-dom-k-bcacc86a` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-06T17:18:21.284Z |

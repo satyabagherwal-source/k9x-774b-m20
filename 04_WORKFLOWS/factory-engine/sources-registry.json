@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T16:56:16.826Z",
-    "lastVerified": "2026-12-06T16:56:16.826Z",
+    "lastChecked": "2026-12-06T17:17:07.822Z",
+    "lastVerified": "2026-12-06T17:17:07.822Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T16:12:43.994Z",
+    "lastChecked": "2026-12-06T17:15:02.461Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T16:12:43.994Z"
+    "lastVerified": "2026-12-06T17:15:02.461Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -552,8 +552,8 @@
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T17:33:20.452Z",
-    "lastVerified": "2026-12-05T17:33:20.452Z",
+    "lastChecked": "2026-12-06T17:14:54.906Z",
+    "lastVerified": "2026-12-06T17:14:54.906Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-gatekeeper",
@@ -1259,12 +1259,12 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:49:09.057Z",
-    "lastVerified": "2026-12-06T07:49:09.057Z",
+    "lastChecked": "2026-12-06T17:15:00.913Z",
+    "lastVerified": "2026-12-06T17:15:00.913Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
+    "contentHash": "a7bd62292c1f432ea3c5494508112fee7c959a1f0a9555b6b8586e06f359a1e6",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -2711,14 +2711,14 @@
     "officialUrl": "https://github.com/invertase/react-native-firebase",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T22:47:28.303Z",
-    "lastVerified": "2026-12-03T22:47:28.303Z",
+    "lastChecked": "2026-12-06T17:14:55.703Z",
+    "lastVerified": "2026-12-06T17:14:55.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-invertase-react-native-firebase",
-    "contentHash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3785,12 +3785,12 @@
     "lastVerified": "2026-12-06T09:28:28.509Z"
   },
   "nasiko-labs-nasiko": {
-    "name": "Nasiko-Labs/nasiko",
+    "name": "nasiko",
     "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T08:28:04.192Z",
-    "lastVerified": "2026-12-05T08:28:04.192Z",
+    "lastChecked": "2026-12-06T17:14:47.420Z",
+    "lastVerified": "2026-12-06T17:14:47.420Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nasiko-labs-nasiko",
@@ -3799,7 +3799,8 @@
     "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "983e2188"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -5104,9 +5105,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-05T15:36:56.134Z",
+    "lastChecked": "2026-12-06T17:14:59.923Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-05T15:36:56.134Z"
+    "lastVerified": "2026-12-06T17:14:59.923Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -9480,9 +9481,9 @@
   "jeffli1993-seo-audit-skill": {
     "name": "seo-audit-skill",
     "officialUrl": "https://github.com/JeffLi1993/seo-audit-skill",
-    "lastChecked": "2026-12-02T14:34:48.067Z",
+    "lastChecked": "2026-12-06T17:14:49.893Z",
     "revisionIdentifier": "523bdfb2",
-    "lastVerified": "2026-12-02T14:34:48.067Z"
+    "lastVerified": "2026-12-06T17:14:49.893Z"
   },
   "igorescodro-alkaa": {
     "name": "igorescodro/alkaa",

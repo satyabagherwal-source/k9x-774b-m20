@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T16:56:23.549Z",
-  "total_records": 3526,
+  "last_updated": "2026-12-06T17:18:26.357Z",
+  "total_records": 3528,
   "domains": {
     "A": {
       "total": 34,
@@ -2090,7 +2090,7 @@
       ]
     },
     "H": {
-      "total": 887,
+      "total": 888,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2978,7 +2978,8 @@
         "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-core-invariants",
         "domain_intelligence-technical-construction-intelligence-anymorph-ai-morph-code-learnings-core-invari",
         "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-learnings-core-invariant",
+        "DOM-H-87EBB5D4"
       ]
     },
     "I": {
@@ -3271,7 +3272,7 @@
       ]
     },
     "K": {
-      "total": 261,
+      "total": 262,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3533,7 +3534,8 @@
         "DOM-K-6422A774",
         "DOM-K-74213EFA",
         "DOM-K-98572027",
-        "DOM-K-225C7595"
+        "DOM-K-225C7595",
+        "DOM-K-BCACC86A"
       ]
     },
     "L": {
@@ -10892,8 +10894,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "22d38d1b713912da7479a37972f6f0a67f4222951230a637d083786c42c68f39",
-      "created_at": "2026-12-06T07:49:11.340Z"
+      "content_hash": "1118d23ccfc48e420a30fda4b36a25265b440d8e311e498e714e14c279b49ffd",
+      "created_at": "2026-12-06T17:15:03.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10970,8 +10972,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "69cbdbbd8e7b8403341382941a5b44696ab67fc3e653a1203e90bbf855b1d7de",
-      "created_at": "2026-12-06T07:49:17.968Z"
+      "content_hash": "ebfefe0e10e75dc60a8db19e1175dee924330da51fc0c7626598fadaf1c2b8c5",
+      "created_at": "2026-12-06T17:18:24.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12917,8 +12919,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "d16504da2f02605b1f5087ffa3dada90605eb037bcafbe49ccc9db8c4ab7c17b",
-      "created_at": "2026-12-06T16:40:02.028Z"
+      "content_hash": "90e459ae26a74292913f406222a27895ca668e3a36725532dec6b38fb3a90c15",
+      "created_at": "2026-12-06T17:18:26.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13315,8 +13317,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "0c0edfcaec4d0a644d0945649f787048cf28e3dc6266b7210a1bc5dfcb7898cd",
-      "created_at": "2026-12-03T22:47:30.219Z"
+      "content_hash": "e086adea125710149229c09a9c9f62d6a14d9fba4c69a84d7d7522b9612300f7",
+      "created_at": "2026-12-06T17:17:04.712Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -13418,8 +13420,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "119ec4a74bc4b902ea0fd64adb4f2f9ca75a10b75e3f418f873b023f9e309fe8",
-      "created_at": "2026-12-03T22:47:38.374Z"
+      "content_hash": "080c5bf1ec8f00a05a59e988b7f6c0d611f60e67b71009a69640ac6b3975dd3b",
+      "created_at": "2026-12-06T17:18:22.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -61397,6 +61399,74 @@
       "repository": "seo-skills-seo-audit-skill-learnings",
       "content_hash": "09520271f1c7a665b558e4a1e8e962d2b1219f78f20246dc3707dad423f004a2",
       "created_at": "2026-12-06T16:39:59.666Z"
+    },
+    "DOM-H-87EBB5D4": {
+      "record_id": "DOM-H-87EBB5D4",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Delivery Failure in iOS UIScene Background Apps (BUG-RNFB-01)",
+      "content": "Operating system architecture migrations (such as iOS moving from AppDelegate to SceneDelegate) invalidate assumptions about centralized launch dictionaries; runtime background probing must listen to lifecycle notifications (`UISceneWillEnterForegroundNotification`) and dynamically sync root views.",
+      "content_hash": "2b0fc56f10fe096ff7e7936ae9840caafc82e1c98f18b9346f06d26f232323c3",
+      "summary": "The bridge checked solely for the presence of `launchOptions[UIApplicationLaunchOptionsRemoteNotificationKey]`. In Scene-backed apps, UIKit  -> Operating system architecture migrations (such as iOS moving from AppDelegate to SceneDelegate) invalidate assumptions about centralized lau",
+      "provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T17:17:08.006Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `19837125`, PR `#9538`. Added `messaging_ios_scene_headless_detection_enabled` configuration flag in `firebase.json` and `firebase-schema.json`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T17:17:40.757Z"
+    },
+    "DOM-K-BCACC86A": {
+      "record_id": "DOM-K-BCACC86A",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "E2E Fail-Fast Test Breakage on Structural Doc Splitting (BUG-RNFB-02)",
+      "content": "Verification tests validating repository policy or documentation constraints must read composite file structures recursively rather than binding tests to legacy monolithic file paths.",
+      "content_hash": "8e827ad8ef0fb6294c816d5878106c603408ce52c201eab03d7e4a603dcb2683",
+      "summary": "The test suite relied on a rigid filesystem path assumption rather than a directory traversal or glob search over the knowledge base bundle. -> Verification tests validating repository policy or documentation constraints must read composite file structures recursively rather than bin",
+      "provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T17:17:08.006Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue `#9553`, Commit `c74ea59`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T17:18:21.218Z"
     }
   }
 }
