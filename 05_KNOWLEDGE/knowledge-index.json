@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T09:07:32.247Z",
+  "last_updated": "2026-12-06T09:31:29.376Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31393,
+  "total_items": 31411,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244009,9 +244009,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab6d217d8d172ebc557bb16ff061ea8ab3a9123a2ec23d7940f4b444f246c0f3",
+      "content_hash": "9c27e53236648f9e4d1d8e337837944fb509f256418bff38c18cfb2a3fe0c807",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T08:46:16.756Z"
+      "persisted_at": "2026-12-06T09:31:29.376Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -251359,16 +251359,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
+      "content_hash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12588,
+          "title": "Zero-Allocation SafeTensor Deserialization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12589,
+          "title": "Multi-Reference Positional Coordinate Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12590,
+          "title": "Asynchronous Model Patcher Mutex Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:51:44.120Z",
+      "verified_at": "2026-12-06T09:30:44.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251397,8 +251413,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "802dd1a5",
-      "content_hash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
+      "source_version": "b7524360",
+      "content_hash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -251446,6 +251462,21 @@
           "number": 11604,
           "title": "Drain the private PTY fixture group before reaping its leader",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12591,
+          "title": "Zero-Allocation High-Frequency FFI Serialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12592,
+          "title": "Verified Process Ancestry Epoch Verification (Anti-TOCTOU TTY Hijack)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12593,
+          "title": "Backpressure-Governed Loopback Socket Coupling with Connection Caps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251453,7 +251484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:01:42.132Z",
+      "verified_at": "2026-12-06T09:30:56.944Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251493,10 +251524,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "802dd1a5",
-      "content_hash": "a95323afefda52d435b2a4c9b74015b4e425f5148c498c6a468441f08a7148f3",
+      "source_version": "b7524360",
+      "content_hash": "675ddd66e7c728e135ccb5a856dd90f954da251c5a4308ca51cae4c213211de4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:01:43.719Z"
+      "persisted_at": "2026-12-06T09:30:58.525Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -251518,9 +251549,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b4e0adc091007f2c7d2573b15dc11edc997caee5088a688184f15a4c2caafd8",
+      "content_hash": "2f79e03b42d0b66c2e9bc1bc146e5b3b31f5fd04abb7fcefe2b32b320bed082a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:01:59.930Z"
+      "persisted_at": "2026-12-06T09:31:02.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -313743,10 +313774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "078e9839",
-      "content_hash": "6730681ed899ba14b2ce6eb5c81b9354ded4f6eca119318dbba019ca92a6d463",
+      "source_version": "b7524360",
+      "content_hash": "e59595497eea07040527821f90fa1c722dac130ab570f9e187fc5418cb3208ea",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T17:19:20.684Z"
+      "persisted_at": "2026-12-06T09:30:58.148Z"
     },
     "rule-9494": {
       "learning_id": "rule-9494",
@@ -313808,9 +313839,9 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "9dcbfca1a5ac313b10eef73e699d0104d0349adf948a74142817eed81c1f845d",
+      "content_hash": "e8ee0655b82aea6615d848275899fedf9780069df690f4f0fd08d4682d1f41ad",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T17:19:36.609Z"
+      "persisted_at": "2026-12-06T09:31:02.473Z"
     },
     "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store": {
       "item_id": "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store",
@@ -435170,13 +435201,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-black-forest-labs-flux-3-image",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-verification-protocol-empirical-defect-s.md",
-      "title": "Verification Protocol: Empirical Defect Shield for black-forest-labs/flux-3-image-klein",
-      "repository": "black-forest-labs/flux-3-image-klein",
-      "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "fb51ba1f88d3cf44647da65326ed2d967172cd227d18f0f2e00b2c683df01bad",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-comfy-verification-protocol-empirical-de.md",
+      "title": "Verification Protocol: Empirical Defect Shield for black-forest-labs/flux-3-image-klein-comfy",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "content_hash": "20c18eab19bd783a81f85fe24052412225c29dc4f690a63ddb93d295faeecad7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:25:08.146Z"
+      "persisted_at": "2026-12-06T09:30:46.393Z"
     },
     "rule-12573": {
       "learning_id": "rule-12573",
@@ -435332,13 +435363,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-black-forest-labs-flux-3-im",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-learnings-verification-protocol-empirica.md",
-      "title": "Verification Protocol: Empirical Defect Shield for hf-black-forest-labs-flux-3-image-klein-learnings",
-      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-comfy-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d805f2084f9fed6caa0205b244eff4ece9e96c0abd54124e0c223124f5d0329c",
+      "content_hash": "70101bfdab294714a9f6a727f7592e7bfb70e811fb2cb5f48f1e60275083e406",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:26:55.791Z"
+      "persisted_at": "2026-12-06T09:31:27.700Z"
     },
     "agent_contract-agent-contract-matrixorigin-matrixone-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matrixorigin-matrixone-learnings-autonomous-specialist-persona",
@@ -435867,6 +435898,234 @@
       "content_hash": "e267d6c2c5722fc22bf06615c7196809107e9353e25bc96619cb2dd51d52a745",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T09:07:31.906Z"
+    },
+    "rule-12588": {
+      "learning_id": "rule-12588",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12588,
+      "title": "Zero-Allocation SafeTensor Deserialization Invariant",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:44.988Z"
+    },
+    "rule-12589": {
+      "learning_id": "rule-12589",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12589,
+      "title": "Multi-Reference Positional Coordinate Isolation Invariant",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:44.988Z"
+    },
+    "rule-12590": {
+      "learning_id": "rule-12590",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12590,
+      "title": "Asynchronous Model Patcher Mutex Invariant",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:44.988Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-comfy-technical-construction-intelligenc.md",
+      "title": "Technical Construction Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "content_hash": "a74c79de6b23592a44a267a47920af6fc12300bfe4e758eb3663ef809c3b5d4a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:30:45.885Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-black-forest-labs-flux-3-image-klei": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-black-forest-labs-flux-3-image-klei",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-black-forest-labs-flux-3-image-klein-comfy-adr-subsystem-boundary-modular-dec.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in black-forest-labs/flux-3-image-klein-comfy",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
+      "content_hash": "3fea9ad8d54c73c15296c1152cb4f7b113a6915a6e939342edac73df7b2ada49",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:30:46.188Z"
+    },
+    "rule-12591": {
+      "learning_id": "rule-12591",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12591,
+      "title": "Zero-Allocation High-Frequency FFI Serialization",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "b7524360",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:56.944Z"
+    },
+    "rule-12592": {
+      "learning_id": "rule-12592",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12592,
+      "title": "Verified Process Ancestry Epoch Verification (Anti-TOCTOU TTY Hijack)",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "b7524360",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:56.944Z"
+    },
+    "rule-12593": {
+      "learning_id": "rule-12593",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12593,
+      "title": "Backpressure-Governed Loopback Socket Coupling with Connection Caps",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "b7524360",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:30:56.944Z"
+    },
+    "candidate_directive-zero-allocation-high-frequency-ffi-serialization": {
+      "item_id": "candidate_directive-zero-allocation-high-frequency-ffi-serialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WJ8-zero-allocation-high-frequency-ffi-serialization.md",
+      "title": "Zero-Allocation High-Frequency FFI Serialization",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf190d12f74d629d1b4546489f93b92660d0e7797aa68d1871e74d8d07153088",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:31:01.749Z"
+    },
+    "candidate_directive-verified-process-ancestry-epoch-verification-anti-toctou-tty-hijack": {
+      "item_id": "candidate_directive-verified-process-ancestry-epoch-verification-anti-toctou-tty-hijack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WJ8-verified-process-ancestry-epoch-verification-anti-toctou-tty-hijack.md",
+      "title": "Verified Process Ancestry Epoch Verification (Anti-TOCTOU TTY Hijack)",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f45319a5532fde07728ea9565f3378a1886ac69c0f2ee2a027566763eb6022c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:31:02.014Z"
+    },
+    "candidate_directive-backpressure-governed-loopback-socket-coupling-with-connection-caps": {
+      "item_id": "candidate_directive-backpressure-governed-loopback-socket-coupling-with-connection-caps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WJ9-backpressure-governed-loopback-socket-coupling-with-connection-caps.md",
+      "title": "Backpressure-Governed Loopback Socket Coupling with Connection Caps",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da192a1c95005769b7dd532d96e4281c06438291f51c04d97317c98db19d0977",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T09:31:02.267Z"
+    },
+    "agent_contract-agent-contract-kuddev-pebrel-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kuddev-pebrel-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kuddev-pebrel-agent-contract-kuddev-pebrel-autonomous-specialist-persona.md",
+      "title": "Agent Contract: Kuddev/pebrel Autonomous Specialist Persona",
+      "repository": "Kuddev/pebrel",
+      "source_version": "b7524360",
+      "content_hash": "9252321d87d66e3cf9756b400f2228001008da2d50c5cdbf6e5ad2a261104795",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:30:58.347Z"
+    },
+    "agent_contract-agent-contract-kuddev-pebrel-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kuddev-pebrel-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kuddev-pebrel-learnings-agent-contract-kuddev-pebrel-learnings-autonomous-specia.md",
+      "title": "Agent Contract: kuddev-pebrel-learnings Autonomous Specialist Persona",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09f113385bdfd2db62fb5cb3cd19974874d73e4e4f86541b3ef6bb882c267ab7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:31:02.691Z"
+    },
+    "candidate_directive-zero-allocation-safetensor-deserialization-invariant": {
+      "item_id": "candidate_directive-zero-allocation-safetensor-deserialization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6FMV-zero-allocation-safetensor-deserialization-invariant.md",
+      "title": "Zero-Allocation SafeTensor Deserialization Invariant",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "496203355f988a9bd97b9d19b052266975d097a5ce22514277b852ef72ad33fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:31:26.517Z"
+    },
+    "candidate_directive-multi-reference-positional-coordinate-isolation-invariant": {
+      "item_id": "candidate_directive-multi-reference-positional-coordinate-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6FMW-multi-reference-positional-coordinate-isolation-invariant.md",
+      "title": "Multi-Reference Positional Coordinate Isolation Invariant",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "799a2f42cfd7ff42e84566f59ef9feb7f9f58273680f45f5d1ce47fa95c0d0c3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:31:26.795Z"
+    },
+    "candidate_directive-asynchronous-model-patcher-mutex-invariant": {
+      "item_id": "candidate_directive-asynchronous-model-patcher-mutex-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6FMW-asynchronous-model-patcher-mutex-invariant.md",
+      "title": "Asynchronous Model Patcher Mutex Invariant",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6194445c4082491d9c1c9d087ef441ff22ed493789a81605dd2decf1c5db8c7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T09:31:27.030Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-technical-construction-i.md",
+      "title": "Technical Construction Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9843e386b7374a65798ba15f8cee395e22d814ba45a829da8316b99647cb1e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:31:27.266Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-black-forest-labs-flux-3-image-k": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-black-forest-labs-flux-3-image-k",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-adr-subsystem-boundary-m.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae28b1e04307faa62b8e5148251277922876b1ec661e5f14a193d56ad6feb97a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:31:27.492Z"
     }
   },
   "ai-builder-brain": {

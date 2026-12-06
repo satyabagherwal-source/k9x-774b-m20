@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T09:05:08.121Z",
-  "total_cycles_completed": 15767,
-  "total_learnings_persisted": 15767,
-  "total_rules_promoted": 13632,
+  "last_updated": "2026-12-06T09:30:57.244Z",
+  "total_cycles_completed": 15769,
+  "total_learnings_persisted": 15769,
+  "total_rules_promoted": 13638,
   "history": [
-    {
-      "timestamp": "2026-12-05T17:47:13.950Z",
-      "repository": "meta-llama/Meta-Llama-3-8B",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:47:16.871Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T17:47:30.988Z",
       "repository": "trinodb/trino",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T09:05:08.121Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:30:45.317Z",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:30:57.244Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

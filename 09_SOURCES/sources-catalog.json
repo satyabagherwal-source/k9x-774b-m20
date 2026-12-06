@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
-    "lastHarvestedAt": "2026-12-02T10:51:44.405Z",
+    "contentHash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
+    "lastHarvestedAt": "2026-12-06T09:30:45.312Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "802dd1a5",
+    "sourceVersion": "b7524360",
     "license": "GPL-3.0",
-    "contentHash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
-    "lastHarvestedAt": "2026-12-03T21:01:42.591Z",
+    "contentHash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
+    "lastHarvestedAt": "2026-12-06T09:30:57.240Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {

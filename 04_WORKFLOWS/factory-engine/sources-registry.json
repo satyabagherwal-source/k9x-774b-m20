@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T08:10:02.962Z",
+    "lastChecked": "2026-12-06T09:28:31.015Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T08:10:02.962Z"
+    "lastVerified": "2026-12-06T09:28:31.015Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T09:05:13.018Z",
-    "lastVerified": "2026-12-06T09:05:13.018Z",
+    "lastChecked": "2026-12-06T09:31:01.306Z",
+    "lastVerified": "2026-12-06T09:31:01.306Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -907,9 +907,9 @@
   "sudheerj-reactjs-interview-questions": {
     "name": "reactjs-interview-questions",
     "officialUrl": "https://github.com/sudheerj/reactjs-interview-questions",
-    "lastChecked": "2026-12-03T18:47:21.395Z",
+    "lastChecked": "2026-12-06T09:28:21.042Z",
     "revisionIdentifier": "55b7d491",
-    "lastVerified": "2026-12-03T18:47:21.395Z"
+    "lastVerified": "2026-12-06T09:28:21.042Z"
   },
   "devspace-sh-devspace": {
     "name": "devspace",
@@ -1671,9 +1671,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-06T03:47:10.004Z",
+    "lastChecked": "2026-12-06T09:28:26.038Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-06T03:47:10.004Z"
+    "lastVerified": "2026-12-06T09:28:26.038Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2518,22 +2518,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
-    "name": "pebrel",
+    "name": "Kuddev/pebrel",
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T04:41:18.700Z",
-    "lastVerified": "2026-12-05T04:41:18.700Z",
+    "lastChecked": "2026-12-06T09:28:19.697Z",
+    "lastVerified": "2026-12-06T09:28:19.697Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 20,
+    "contentHash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "802dd1a5"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
     "name": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -3770,9 +3769,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-05T10:46:38.127Z",
+    "lastChecked": "2026-12-06T09:28:28.509Z",
     "revisionIdentifier": "4bb74f4c",
-    "lastVerified": "2026-12-05T10:46:38.127Z"
+    "lastVerified": "2026-12-06T09:28:28.509Z"
   },
   "nasiko-labs-nasiko": {
     "name": "Nasiko-Labs/nasiko",
@@ -6370,9 +6369,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-05T12:40:57.816Z",
+    "lastChecked": "2026-12-06T09:28:23.546Z",
     "revisionIdentifier": "21183338",
-    "lastVerified": "2026-12-05T12:40:57.816Z"
+    "lastVerified": "2026-12-06T09:28:23.546Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -8825,13 +8824,13 @@
     "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T10:51:43.710Z",
-    "lastVerified": "2026-12-02T10:51:43.710Z",
+    "lastChecked": "2026-12-06T09:28:18.646Z",
+    "lastVerified": "2026-12-06T09:28:18.646Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-    "contentHash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
-    "promotedRulesCount": 0,
+    "contentHash": "4000bd1bc38bac637650aedb4ed5c0a9564b4136ebc82b43dc8525577e52b979",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

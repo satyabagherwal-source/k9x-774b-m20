@@ -16669,3 +16669,6 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:05:50.980Z` | `hf-meta-models-muse-spark-open-816b-a42b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-F98F3534` [Domain J] | Yes (`5499773a...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:06:35.383Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B380850D` [Domain H] | Yes (`d950bbb5...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:07:29.673Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0CE1E483` [Domain H] | Yes (`6e5b1869...`) |
+| `CYCLE-20261206-5JUL` | `2026-12-06T09:30:45.309Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12588, Rule 12589, Rule 12590` | Yes (`4000bd1b...`) |
+| `CYCLE-20261206-5T1W` | `2026-12-06T09:30:57.236Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12591, Rule 12592, Rule 12593` | Yes (`3ec5e7d0...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:31:26.187Z` | `hf-black-forest-labs-flux-3-image-klein-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4158C30D` [Domain H] | Yes (`8c07f60d...`) |

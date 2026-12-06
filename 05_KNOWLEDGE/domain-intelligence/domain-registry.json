@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T09:07:31.531Z",
-  "total_records": 3485,
+  "last_updated": "2026-12-06T09:31:29.376Z",
+  "total_records": 3488,
   "domains": {
     "A": {
       "total": 34,
@@ -2075,7 +2075,7 @@
       ]
     },
     "H": {
-      "total": 869,
+      "total": 872,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2945,7 +2945,10 @@
         "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i",
         "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea",
         "DOM-H-B380850D",
-        "DOM-H-0CE1E483"
+        "DOM-H-0CE1E483",
+        "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c",
+        "DOM-H-4158C30D",
+        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf"
       ]
     },
     "I": {
@@ -19135,8 +19138,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ab6d217d8d172ebc557bb16ff061ea8ab3a9123a2ec23d7940f4b444f246c0f3",
-      "created_at": "2026-12-06T08:46:16.756Z"
+      "content_hash": "9c27e53236648f9e4d1d8e337837944fb509f256418bff38c18cfb2a3fe0c807",
+      "created_at": "2026-12-06T09:31:29.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -36027,8 +36030,8 @@
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "6730681ed899ba14b2ce6eb5c81b9354ded4f6eca119318dbba019ca92a6d463",
-      "created_at": "2026-11-27T17:19:20.684Z"
+      "content_hash": "e59595497eea07040527821f90fa1c722dac130ab570f9e187fc5418cb3208ea",
+      "created_at": "2026-12-06T09:30:58.148Z"
     },
     "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -36036,8 +36039,8 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-learnings-technical-construction-intelligence-kuddev-pebrel-learni.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "9dcbfca1a5ac313b10eef73e699d0104d0349adf948a74142817eed81c1f845d",
-      "created_at": "2026-11-27T17:19:36.609Z"
+      "content_hash": "e8ee0655b82aea6615d848275899fedf9780069df690f4f0fd08d4682d1f41ad",
+      "created_at": "2026-12-06T09:31:02.473Z"
     },
     "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants",
@@ -60577,6 +60580,58 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T09:07:29.609Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-comfy-technical-construction-intelligenc.md",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "content_hash": "a74c79de6b23592a44a267a47920af6fc12300bfe4e758eb3663ef809c3b5d4a",
+      "created_at": "2026-12-06T09:30:45.885Z"
+    },
+    "DOM-H-4158C30D": {
+      "record_id": "DOM-H-4158C30D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Safetensors Header Buffer Overflow on Custom Node Load (BUG-FLUXKLEIN-02)",
+      "content": "Never parse binary file lengths without asserting strict upper and lower bounds against physical file boundaries.",
+      "content_hash": "8c07f60d1a75aed2849c5cf3aacb9ca0d2118cbd019d3d16215691e736820777",
+      "summary": "Checkpoints lacked validation of header bounds prior to reading, allowing malformed or malicious headers to trigger unbounded memory allocat -> Never parse binary file lengths without asserting strict upper and lower bounds against physical file boundaries.",
+      "provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein-comfy/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:31:03.048Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein-comfy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Upstream Hugging Face `safetensors` security limit enforcement: maximum header size capped at $100\\text{MB}$ (`104_857_600` bytes)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T09:31:26.149Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-technical-construction-i.md",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
+      "content_hash": "e9843e386b7374a65798ba15f8cee395e22d814ba45a829da8316b99647cb1e8",
+      "created_at": "2026-12-06T09:31:27.266Z"
     }
   }
 }

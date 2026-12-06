@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T09:07:29.669Z",
+  "updated_at": "2026-12-06T09:31:26.184Z",
   "statistics": {
-    "total_nodes": 780,
+    "total_nodes": 781,
     "total_edges": 294,
     "domain_distribution": {
       "D": 438,
       "M": 1,
-      "H": 168,
+      "H": 169,
       "J": 25,
       "K": 60,
       "L": 12,
@@ -17400,6 +17400,28 @@
       ],
       "created_at": "2026-12-06T09:07:29.669Z",
       "updated_at": "2026-12-06T09:07:29.669Z"
+    },
+    "DOM-H-4158C30D": {
+      "id": "DOM-H-4158C30D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Safetensors Header Buffer Overflow on Custom Node Load (BUG-FLUXKLEIN-02)",
+      "summary": "Checkpoints lacked validation of header bounds prior to reading, allowing malformed or malicious headers to trigger unbounded memory allocat -> Never parse binary file lengths without asserting strict upper and lower bounds against physical file boundaries.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein-comfy/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:31:03.048Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein-comfy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T09:31:26.184Z",
+      "updated_at": "2026-12-06T09:31:26.184Z"
     }
   },
   "edges": [

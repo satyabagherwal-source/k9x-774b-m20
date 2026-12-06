@@ -16702,3 +16702,6 @@ Every entry in this ledger must capture:
 | `learn-dom-j-f98f3534` | `project://hf-meta-models-muse-spark-open-816b-a42b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | 2026-12-06T09:05:50.980Z |
 | `learn-dom-h-b380850d` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-06T09:06:35.383Z |
 | `learn-dom-h-0ce1e483` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-06T09:07:29.673Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-06T09:30:45.312Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `b7524360` | Multi-dimensional audit evidence | 2026-12-06T09:30:57.240Z |
+| `learn-dom-h-4158c30d` | `project://hf-black-forest-labs-flux-3-image-klein-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | 2026-12-06T09:31:26.187Z |
