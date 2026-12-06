@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T16:22:56.308Z",
+  "last_updated": "2026-12-06T16:40:01.777Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-VMEK",
+      "id": "CD-HLO1",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VMEK-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HLO1-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -114687,6 +114687,57 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5C559A-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-H8TF",
+      "directive_title": "never run git in a skill folder; don't follow links; quote paths",
+      "source_repo": "seo-skills/seo-audit-skill",
+      "source_commit": "e4506d98",
+      "staged_file": "11_INBOX/candidate-directives/CD-H8TF-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-HKQK",
+      "directive_title": "Reject duplicate active drain compactions in Compactor::submit",
+      "source_repo": "slatedb-slatedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HKQK-reject-duplicate-active-drain-compactions-in-compactor-submit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HJUG",
+      "directive_title": "update): never run git in a skill folder; don't follow links; quote paths",
+      "source_repo": "seo-skills-seo-audit-skill-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HJUG-update-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-0B2976",
+      "directive_title": "Reject duplicate active drain compactions in Compactor::submit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "slatedb-slatedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0B2976-reject-duplicate-active-drain-compaction.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-9166E0",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9166E0-bump-version-number.md",
       "staged_date": "2026-12-06"
     }
   ]

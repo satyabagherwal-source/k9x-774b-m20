@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T15:49:11.457Z",
+  "last_updated": "2026-12-06T16:39:54.470Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
-      "verified_at": "2026-12-04T15:42:00.610Z",
+      "content_hash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
+      "verified_at": "2026-12-06T16:39:54.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T15:42:00.610Z"
+      "last_updated": "2026-12-06T16:39:54.469Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -19041,14 +19041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seo-skills-seo-audit-skill",
-      "content_hash": "9431c5e425388678abfcc49b4b229936b0ca1afb9598d4ccd4f56e5cae070736",
-      "verified_at": "2026-11-19T22:27:38.500Z",
+      "content_hash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
+      "verified_at": "2026-12-06T16:39:44.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-19T22:27:38.500Z"
+      "last_updated": "2026-12-06T16:39:44.835Z"
     },
     "chocoford/ExcalidrawZ": {
       "repository": "chocoford/ExcalidrawZ",

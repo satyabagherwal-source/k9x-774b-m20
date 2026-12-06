@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T15:49:11.453Z",
-  "total_cycles_completed": 15810,
-  "total_learnings_persisted": 15810,
-  "total_rules_promoted": 13684,
+  "last_updated": "2026-12-06T16:39:54.467Z",
+  "total_cycles_completed": 15812,
+  "total_learnings_persisted": 15812,
+  "total_rules_promoted": 13686,
   "history": [
-    {
-      "timestamp": "2026-12-05T21:40:12.384Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T21:50:21.325Z",
-      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T21:50:29.188Z",
       "repository": "wzh4869/AppPorts",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T15:49:11.453Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T16:39:44.833Z",
+      "repository": "seo-skills/seo-audit-skill",
+      "learningId": "learn-github-seo-skills-seo-audit-skill",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T16:39:54.467Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

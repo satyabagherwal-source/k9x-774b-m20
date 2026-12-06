@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T15:49:18.139Z",
+  "updated_at": "2026-12-06T16:39:59.074Z",
   "stats": {
-    "total_discovered": 15013,
-    "approved_pending_harvest": 14273,
+    "total_discovered": 15020,
+    "approved_pending_harvest": 14280,
     "harvested_count": 0,
     "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14267,
+      "COMMUNITY_AND_EXPERT": 14274,
       "OFFICIAL_DOCUMENTATION": 432,
       "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
@@ -325136,6 +325136,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-131871CB76BE": {
+      "id": "SRC-131871CB76BE",
+      "url": "https://bookedlocalai.com/ru/services",
+      "title": "https://bookedlocalai.com/ru/services",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-36F1682D8662": {
+      "id": "SRC-36F1682D8662",
+      "url": "https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer%60",
+      "title": "https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-A2A97C813ACF": {
+      "id": "SRC-A2A97C813ACF",
+      "url": "https://downloads.seomator.com/desktop/SEOmator-mac.dmg",
+      "title": "https://downloads.seomator.com/desktop/SEOmator-mac.dmg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.579Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-0512C1EA5C62": {
+      "id": "SRC-0512C1EA5C62",
+      "url": "https://downloads.seomator.com/desktop/SEOmator-mac.dmg%60",
+      "title": "https://downloads.seomator.com/desktop/SEOmator-mac.dmg%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-289B36657F5C": {
+      "id": "SRC-289B36657F5C",
+      "url": "https://downloads.seomator.com/index.html",
+      "title": "https://downloads.seomator.com/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-9D2DE0EB0142": {
+      "id": "SRC-9D2DE0EB0142",
+      "url": "https://downloads.seomator.com/",
+      "title": "https://downloads.seomator.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:58.962Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-E77A0002D879": {
+      "id": "SRC-E77A0002D879",
+      "url": "https://downloads.seomator.com/source/seomator-latest-source.tar.gz",
+      "title": "https://downloads.seomator.com/source/seomator-latest-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T16:39:59.074Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
       }
     }
   }

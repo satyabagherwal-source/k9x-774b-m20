@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T16:22:56.565Z",
-  "total_records": 3524,
+  "last_updated": "2026-12-06T16:40:02.028Z",
+  "total_records": 3526,
   "domains": {
     "A": {
       "total": 34,
@@ -2982,7 +2982,7 @@
       ]
     },
     "I": {
-      "total": 208,
+      "total": 210,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3191,7 +3191,9 @@
         "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants",
         "DOM-I-8CEFEBB9",
         "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
-        "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian"
+        "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian",
+        "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants",
+        "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar"
       ]
     },
     "J": {
@@ -12915,8 +12917,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "7ad299f1da245da29608b722aaa6f505dbf9b53b9ab830cc59c6a898ef686a01",
-      "created_at": "2026-12-06T15:49:20.605Z"
+      "content_hash": "d16504da2f02605b1f5087ffa3dada90605eb037bcafbe49ccc9db8c4ab7c17b",
+      "created_at": "2026-12-06T16:40:02.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16594,8 +16596,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "00c7a645c7cce93b07601f350499747501251962fd2e8596ad32a15765cd2d89",
-      "created_at": "2026-12-04T15:42:01.307Z"
+      "content_hash": "be902b7b06aa4f73a56b729057794d02e7dae52f4652cb599c6a914ce3716326",
+      "created_at": "2026-12-06T16:39:54.988Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -23964,8 +23966,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "77e503b35bba71974e7c708013ee379beacb503a3a817d99f88d71cee9f1002f",
-      "created_at": "2026-12-01T08:45:18.225Z"
+      "content_hash": "4c3300a60d45282f1b48aa41840c25a4ffa8f5076a63d3e9f9b5523959de7dac",
+      "created_at": "2026-12-06T16:40:00.855Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -61377,6 +61379,24 @@
       "repository": "clementtsang-bottom-learnings",
       "content_hash": "f066774bbb544910fdc7bd1a248594e5c189aa96aad0fb7c7d4f894ec00becaa",
       "created_at": "2026-12-06T14:39:58.758Z"
+    },
+    "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: seo-skills/seo-audit-skill Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-seo-skills-seo-audit-skill-content-information-intelligence-seo-skills-seo-audit.md",
+      "repository": "seo-skills/seo-audit-skill",
+      "content_hash": "34875c907a5819ce2ce18fd95e88e5ab235bf1a49044acc2a790935381133c23",
+      "created_at": "2026-12-06T16:39:45.439Z"
+    },
+    "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar": {
+      "record_id": "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: seo-skills-seo-audit-skill-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-seo-skills-seo-audit-skill-learnings-content-information-intelligence-seo-skills.md",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "content_hash": "09520271f1c7a665b558e4a1e8e962d2b1219f78f20246dc3707dad423f004a2",
+      "created_at": "2026-12-06T16:39:59.666Z"
     }
   }
 }

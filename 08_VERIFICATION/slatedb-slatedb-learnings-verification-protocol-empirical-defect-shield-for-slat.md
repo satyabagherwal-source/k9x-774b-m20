@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:45:17.748Z",
+  "timestamp": "2026-12-06T16:40:00.444Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:45:17.748Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T16:40:00.444Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `a4ef070b`  
+> **Source Version**: `5918e6f1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:45:10.340Z  
+> **Timestamp**: 2026-12-06T16:39:53.124Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:45:07.218Z  
+> **Harvest Timestamp**: 2026-12-06T16:39:53.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3697 stars
+- **Stars / Engagement**: 3724 stars
 
 ---
 
@@ -861,6 +861,16 @@ impl CompactionSpec {
             .iter()
             .any(|s| matches!(s, SourceId::SortedRun(_)))
     }
+
+    /// Returns true if all L0 SST views appear before all sorted runs.
+    pub(crate) fn has_valid_source_order(&self) -> bool {
+        // Use an exhaustive match, not `matches!`, so a new `SourceId` variant requires an
+        // explicit order instead of defaulting to L0.
+        self.sources().is_sorted_by_key(|s| match s {
+            SourceId::SstView(_) => false,
+            SourceId::SortedRun(_) => true,
+        })
+    }
 }
 
 impl Display for CompactionSpec {
@@ -905,16 +915,7 @@ impl Display for CompactionSpec {
 /// the spec has been validated against the current manifest. Workers exclusively
 /// claim `Scheduled` entries — they never act on `Submitted` — which keeps the
 /// coordinator the single gatekeeper for validation and ensures the coordinator
-/// has the entry in local state before any worker can transition it onward.
-/// See RFC-0025.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-pub enum CompactionStatus {
-    /// The compaction has been submitted but the coordinator has not yet
-    /// validated it. May originate from the internal scheduler, an admin
-    /// submission, or a reload of `.compactions`.
-    Submitted,
-    /// The coordinator has validated the spec against the current manifest
-    /// and promoted it; the jo
+/// has the entry in local state before any worker can transitio
 ```
 
 ### Core Architecture Module: `slatedb/src/compactor_state_protocols.rs`
@@ -2373,299 +2374,307 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4ef070b` (2026-12-01)
-**Commit Message**: Avoid version maps for single-version retention keys (#2279)
+### Incident Patch 1: `5918e6f1` (2026-12-06)
+**Commit Message**: Reject duplicate active drain compactions in Compactor::submit (#2301)
 
-Signed-off-by: siddon <[REDACTED_EMAIL]>
-Signed-off-by: siddontang <[REDACTED_EMAIL]>
-
-**File**: `slatedb/Cargo.toml` (modified, +5/-1)
+**File**: `slatedb/src/admin.rs` (modified, +254/-2)
 ```diff
-@@ -176,9 +176,13 @@ name = "sst_block_fetch_bench"
- harness = false
- required-features = ["foyer"]
+@@ -1037,12 +1037,12 @@ mod tests {
+     };
+     use crate::manifest::store::{ManifestStore, StoredManifest};
+     use crate::manifest::ManifestCore;
+-    use crate::test_utils::{FlakyObjectStore, StringConcatMergeOperator};
++    use crate::test_utils::{FlakyObjectStore, GatedObjectStore, StringConcatMergeOperator};
+     use crate::ErrorKind;
+     use object_store::memory::InMemory;
+     use object_store::path::Path;
+     use object_store::{ObjectStore, ObjectStoreExt};
+-    use slatedb_common::clock::DefaultSystemClock;
++    use slatedb_common::clock::{DefaultSystemClock, MockSystemClock, SystemClock};
+     use slatedb_common::metrics::{lookup_metric_with_labels, DefaultMetricsRecorder, MetricValue};
+     use std::sync::Arc;
+     use tokio_util::sync::CancellationToken;
+@@ -1742,6 +1742,258 @@ mod tests {
+         assert_eq!(compaction.status(), CompactionStatus::Submitted);
+     }
  
-+[[bench]]
-+name = "retention_throughput"
-+harness = false
++    #[tokio::test]
++    async fn test_admin_submit_compaction_rejects_duplicate_active_drain() {
++        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let path = Path::from("/tmp/test_admin_submit_compaction_duplicate_drain");
++        let compactions_store = Arc::new(CompactionsStore::new(&path, object_store.clone()));
++        StoredCompactions::create(compactions_store.clone(), 0)
++            .await
++            .unwrap();
 +
- [lints]
- workspace = true
- 
- [[test]]
- name = "foyer_cache_flush"
--required-features = ["foyer"]
-\ No newline at end of file
-+required-features = ["foyer"]
++        let admin = AdminBuilder::new(path.clone(), object_store).build();
++        let seg_a = bytes::Bytes::from_static(b"seg-a/");
++        let seg_b = bytes::Bytes::from_static(b"seg-b/");
++
++        // An active tiered compaction on seg-a/ still allows a drain on seg-a/.
++        let tiered = admin
++            .submit_compaction(CompactionSpec::for_segment(
++                seg_a.clone(),
++                vec![SourceId::SortedRun(10)],
++                10,
++            ))
++            .await
++            .unwrap();
++        assert_eq!(tiered.status(), CompactionStatus::Submitted);
++
++        let first = admin
++            .submit_compaction(CompactionSpec::drain_segment(
++                seg_a.clone(),
++                vec![SourceId::SortedRun(1)],
++            ))
++            .await
++            .unwrap();
++        assert_eq!(first.status(), CompactionStatus::Submitted);
++
++        let err = admin
++            .submit_compaction(CompactionSpec::drain_segment(
++                seg_a.clone(),
++                vec![SourceId::SortedRun(1)],
++            ))
++            .await
++            .unwrap_err();
++        assert_eq!(err.kind(), ErrorKind::Invalid);
++
++        let latest = compactions_store.read_latest_compactions().await.unwrap();
++        assert_eq!(latest.compactions.iter().count(), 2);
++
++        // Drains for different segments can still proceed together.
++        let other = admin
++            .submit_compaction(CompactionSpec::drain_segment(
++                seg_b,
++                vec![SourceId::SortedRun(2)],
++            ))
++            .await
++            .unwrap();
++        assert_eq!(other.status(), CompactionStatus::Submitted);
++
++        // A new drain for seg-a/ succeeds after the active drain completes.
++        let mut stored = StoredCompactions::load(compactions_store.clone())
++            .await
++            .unwrap();
++        let mut dirty = stored.prepare_dirty().unwrap();
++        dirty
++            .value
++            .get_mut(&first.id())
++            .unwrap()
++            .set_status(CompactionStatus::Completed);
++        stored.update(dirty).await.unwrap();
++
++        let next = admin
++            .submit_compaction(CompactionSpec::drain_segment(
++                seg_a.clone(),
++                vec![SourceId::SortedRun(3)],
++            ))
++            .await
++            .unwrap();
++        assert_eq!(next.status(), CompactionStatus::Submitted);
++
++        // A new drain for seg-a/ also succeeds after a prior drain fails.
++        let mut stored = StoredCompactions::load(compactions_store.clone())
++            .await
++            .unwrap();
++        let mut dirty = stored.prepare_dirty().unwrap();
++        dirty
++            .value
++            .get_mut(&next.id())
++            .unwrap()
++            .set_status(CompactionStatus::Failed);
++        stored.update(dirty).await.unwrap();
++
++        let after_failure = admin
++            .submit_compaction(CompactionSpec::drain_segment(
++                seg_a,
++                vec![SourceId::SortedRun(4)],
++            ))
++            .await
++            .unwrap();
++        assert_eq!(after_failure.status(), CompactionStatus::Submitted);
++    }
++
++    #[tokio::test]
++    async fn test_admin_submit_compaction_concurrent_duplicate_drain_rejects_loser() {
++        let raw_os: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let path = Path::from("/tmp/test_admin_submit_compaction_concurrent_duplicate_drain");
++        let compactions_store = Arc::new(CompactionsStore::new(&path, raw_os.clone()));
++        StoredCompactions::create(compactions_store.clone(), 0)
++            .awai
 ```
 
-**File**: `slatedb/benches/retention_throughput.rs` (added, +243/-0)
+**File**: `slatedb/src/compactor.rs` (modified, +254/-5)
 ```diff
-@@ -0,0 +1,243 @@
-+// our microbenchmarks use pprof, but it doesn't work on windows
-+#![cfg(not(windows))]
-+
-+//! Measures flush and compaction throughput for keys with one version.
-+//!
-+//! Each iteration loads the rows into eight L0 SSTs with interleaved key ranges.
-+//!
-+//! - `flush` times the eight explicit memtable flushes.
-+//! - `compaction` times one compaction that merges the eight L0 SSTs into one sorted run. The
-+//!   time includes compactor startup and manifest polling at 5 ms intervals.
-+//!
-+//! Data loading and WAL flushes are outside the timers. A full scan checks the flush and
-+//! compaction output once before Criterion starts.
-+//!
-+//! Run with: cargo bench -p slatedb --bench retention_throughput
-+
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use criterion::{criterion_group, criterion_main, Criterion, SamplingMode, Throughput};
-+use object_store::memory::InMemory;
-+use object_store::ObjectStore;
-+use pprof::criterion::{Output, PProfProfiler};
-+use slatedb::admin::Admin;
-+use slatedb::config::{
-+    CompactionWorkerOptions, CompactorOptions, FlushOptions, FlushType, ScanOptions,
-+    SizeTieredCompactionSchedulerOptions,
-+};
-+use slatedb::{CompactorBuilder, Db, DbReader, Settings, SstBlockSize, WriteBatch};
-+use slatedb_common::clock::{DefaultSystemClock, SystemClock};
-+use tokio::runtime::Runtime;
-+
-+const PATH: &str = "/retention_throughput";
-+const SOURCES: u64 = 8;
-+const ROWS: u64 = 200_000;
-+
-+fn key(index: u64) -> [u8; 20] {
-+    let mut key = [0; 20];
-+    key[12..].copy_from_slice(&index.to_be_bytes());
-+    key
-+}
-+
-+fn value(index: u64) -> [u8; 12] {
-+    let mut mixed = index.wrapping_add(0x9e3779b97f4a7c15);
-+    mixed = (mixed ^ (mixed >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
-+    mixed = (mixed ^ (mixed >> 27)).wrapping_mul(0x94d049bb133111eb);
-+    mixed ^= mixed >> 31;
-+    let mut value = [0; 12];
-+    value[..8].copy_from_slice(&mixed.to_be_bytes());
-+    value[8..].copy_from_slice(&(mixed as u32).to_be_bytes());
-+    value
-+}
-+
-+fn elapsed_since(clock: &DefaultSystemClock, start: chrono::DateTime<chrono::Utc>) -> Duration {
-+    clock
-+        .now()
-+        .signed_duration_since(start)
-+        .to_std()
-+        .expect("clock moved backwards")
-+}
-+
-+fn settings() -> Settings {
-+    Settings {
-+        compactor_options: None,
-+        garbage_collector_options: None,
-+        // Keep all rows in the memtable until the benchmark flushes them.
-+        l0_sst_size_bytes: 128 * 1024 * 1024,
-+        max_unflushed_bytes: 256 * 1024 * 1024,
-+        max_wal_flushes_before_l0_flush: u64::MAX,
-+        l0_max_ssts: 32,
-+        l0_max_ssts_per_key: 32,
-+        min_filter_keys: u32::MAX,
-+        ..Settings::default()
-+    }
-+}
-+
-+/// Loads the rows into eight L0 SSTs and returns the time spent in memtable flushes.
-+async fn load_l0(store: Arc<dyn ObjectStore>, clock: &DefaultSystemClock) -> Duration {
-+    let db = Db::builder(PATH, store)
-+        .with_settings(settings())
-+        .with_sst_block_size(SstBlockSize::Block16Kib)
-+        .with_db_cache_disabled()
-+        .with_seed(42)
-+        .build()
-+        .await
-+        .expect("failed to build db");
-+    let mut flush_time = Duration::ZERO;
-+    for source in 0..SOURCES {
-+        let mut batch = WriteBatch::new();
-+        for offset in 0..ROWS / SOURCES {
-+            // Interleave the key ranges so compaction must merge all sources.
-+            let index = offset * SOURCES + source;
-+            batch.put(key(index), value(index));
+@@ -528,15 +528,23 @@ impl Compactor {
+     ///
+     /// ## Returns
+     /// - `Ok(Ulid)` with the submitted compaction id.
+-    /// - `SlateDBError::InvalidDBState` if the compactions file doesn't exist.
+-    /// - `SlateDBError::InvalidCompaction` if a full compaction has no sorted run sources.
++    /// - `SlateDBError::InvalidDBState` if the compactions file does not exist or another
++    ///   compaction already uses the generated id.
++    /// - `SlateDBError::InvalidCompaction` if an L0 source follows a sorted run or the segment
++    ///   already has an active drain compaction.
++    /// - `SlateDBError::InvalidClockTick` if the generated id's timestamp is older than the
++    ///   newest stored compaction's. This happens with clock skew, or when a concurrent submit
++    ///   with a newer id wins the write. The id is never regenerated; callers may retry.
+     /// - `SlateDBError` if the compaction could not be persisted.
+     pub(crate) async fn submit(
+         spec: CompactionSpec,
+         compactions_store: Arc<CompactionsStore>,
+         rand: Arc<DbRand>,
+         system_clock: Arc<dyn SystemClock>,
+     ) -> Result<Ulid, Error> {
++        if !spec.has_valid_source_order() {
++            return Err(Error::from(SlateDBError::InvalidCompaction));
 +        }
-+        db.write(batch).await.expect("write failed");
-+        // Flush the WAL outside the timer.
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::Wal,
-+        })
-+        .await
-+        .expect("WAL flush failed");
-+        let start = clock.now();
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::MemTable,
-+        })
-+        .await
-+        .expect("memtable flush failed");
-+        flush_time += elapsed_since(clock, start);
-+        assert_eq!(db.manifest().l0().len(), (source + 1) as usize);
-+    }
-+    db.close().await.expect("close failed");
-+    flush_time
-+}
-+
-+/// Compacts the eight L0 SSTs into one sorted run and returns the time until the manifest
-+/// shows the result.
-+async fn compact(store: Arc<dyn ObjectStore>, clock: &DefaultSystemClock) -> Duration {
-+    let compactor = CompactorBuilder::new(PATH, store.clone())
-+        .with_options(CompactorOptions {
-+            poll_interval: Duration::from_millis(5),
-+            commit_compacted_interval: Duration::from_millis(5),
-+            max_concurrent_compactions: 1,
-+            scheduler_options: SizeTieredCompactionSchedulerOptions {
-+                min_compaction_sources: SOURCES as usize,
-+                max_compaction_sources: SOURCES as usize,
-+                ..Default::default()
+         let compaction_id = rand.rng().gen_ulid(system_clock.as_ref());
+         let compaction = Compaction::new(compaction_id, spec);
+         let mut stored_compactions =
+@@ -545,9 +553,29 @@ impl Compactor {
+                 None => return Err(Error::from(SlateDBError::InvalidDBState)),
+             };
+ 
++        let mut write_attempted = false;
++        // Retries keep `compaction_id`, so a lost write is never submitted twice under two ids.
+         loop {
++            // Succeed if our retried write persisted; reject an ID collision.
++            if let Some(existing) = stored_compactions.compactions().get(&compaction_id) {
++                if write_attempted && existing.spec() == compaction.spec() {
++                    return Ok(compaction_id);
++                }
++                return Err(Error::from(SlateDBError::InvalidDBState));
 +            }
-+            .into(),
-+            worker: Some(CompactionWorkerOptions {
-+                compactions_poll_interval: Du
+             let mut dirty = stored_compactions.prepare_dirty()?;
++            // Reject a drain compaction if another active drain targets the same segment.
++            if compaction.spec().is_drain()
++                && dirty.value.iter_active().any(|c| {
++                    c.id() != compaction_id
++                        && c.spec().is_drain()
++                        && c.spec().segment() == compaction.spec().segment()
++                })
++            {
++                return Err(Error::from(SlateDBError::InvalidCompaction));
++            }
+             dirty.value.insert(compaction.clone());
++            write_attempted = true;
+             match stored_compactions.update(dirty).await {
+                 Ok(()) => return Ok(compaction_id),
+                 Err(err) if err.is_sequenced_write_conflict() => {
+@@ -1184,6 +1212,7 @@ impl CompactorEventHandler {
+     /// - Compaction has sources
+     /// - Drain specs do not target the empty-prefix (root) segment
+     /// - The target segment exists in the manifest
++    /// - All L0 sources appear before all sorted runs
+     /// - All sources exist in the target segment's tree
+     /// - L0-only tiered compactions have a destination > highest SR id in their segment
+     /// - A tiered destination does not overwrite a committed SR in any tree unless the SR is among sources
+@@ -1198,6 +1227,13 @@ impl CompactorEventHandler {
+             warn!("submitted compaction is empty: {:?}", spec.sources());
+             return Err(SlateDBError::InvalidCompaction);
+         }
++        if !spec.has_valid_source_order() {
++            warn!(
++                "submitted compaction lists L0 sources after sorted runs: {:?}",
++                spec.sources()
++            );
++            return Err(SlateDBError::InvalidCompaction);
++        }
+ 
+         // Drain specs cannot target the empty-prefix segment (RFC-0024): the
+         // root-tree compatibility encoding is not retired by drain.
+@@ -1788,7 +1824,8 @@ mod tests {
+     use crate::sst_iter::{SstIterator, SstIteratorOptions};
+     use crate::tablestore::{TableStore, TableStoreKind};
+     use crate::test_utils::{
+-        assert_iterator, bounded_sst_view, FixedThreeBytePrefixExtractor, GatedObjectStore,
++        assert_iterator, bounded_sst_view, FixedThreeBytePrefixExtractor, FlakyObjectStore,
++        GatedObjectStore,
+     };
+     use crate::types::KeyValue;
+     use crate::types::RowEntry;
+@@ -4622,6 +4659,192 @@ mod tests {
+         assert_eq!(stored.status(), CompactionStatus::Submitted);
+     }
+ 
++    #[rstest]
++    #[case::drain(true)]
++    #[case::tiered(false)]
++    #[tokio::test]
++    async fn test_submit_returns_ok_when_conflict_retry_finds_own_id(#[case] drain: bool) {
++        let raw_os: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let (manifest_store, raw_compactions_stor
 ```
 
-**File**: `slatedb/src/retention_iterator.rs` (modified, +248/-95)
+**File**: `slatedb/src/compactor_state.rs` (modified, +44/-0)
 ```diff
-@@ -80,37 +80,10 @@ impl<T: RowEntryIterator> RetentionIterator<T> {
-     ) -> BTreeMap<Reverse<u64>, RowEntry> {
-         let mut filtered_versions = BTreeMap::new();
-         for (_, entry) in versions.into_iter() {
--            // filter out any expired entries -- eventually we can consider
--            // abstracting this away into generic, pluggable compaction filters
--            // but for now we do it inline
--            let is_merge = matches!(&entry.value, ValueDeletable::Merge(_));
--            let entry = match entry.expire_ts.as_ref() {
--                Some(expire_ts) if *expire_ts <= compaction_start_ts => {
--                    if is_merge {
--                        // just skip expired merge entries rather than write a tombstone
--                        // as earlier merges may still be un-expired
--                        if let Some(m) = metrics {
--                            m.expired_entries_purged_merge.increment(1);
--                        }
--                        continue;
--                    }
--                    // for values, insert a tombstone instead of just filtering out the
--                    // value in the iterator because this may otherwise "revive"
--                    // an older version of the KV pair that has a larger TTL in
--                    // a lower level of the LSM tree
--                    if let Some(m) = metrics {
--                        m.expired_entries_purged_value.increment(1);
--                    }
--                    RowEntry {
--                        key: entry.key,
--                        value: Tombstone,
--                        seq: entry.seq,
--                        expire_ts: None,
--                        create_ts: entry.create_ts,
--                    }
--                }
--                _ => entry,
-+            let Some(entry) = Self::apply_expiry(entry, compaction_start_ts, metrics) else {
-+                continue;
-             };
-+            let is_merge = matches!(&entry.value, ValueDeletable::Merge(_));
- 
-             let entry_seq = entry.seq;
- 
-@@ -156,6 +129,36 @@ impl<T: RowEntryIterator> RetentionIterator<T> {
- 
-         filtered_versions
+@@ -204,6 +204,16 @@ impl CompactionSpec {
+             .iter()
+             .any(|s| matches!(s, SourceId::SortedRun(_)))
      }
 +
-+    /// Applies the same expiry rules to single-version and multi-version keys.
-+    fn apply_expiry(
-+        entry: RowEntry,
-+        compaction_start_ts: i64,
-+        metrics: Option<&RetentionMetrics>,
-+    ) -> Option<RowEntry> {
-+        match entry.expire_ts {
-+            Some(expire_ts) if expire_ts <= compaction_start_ts => {
-+                if matches!(&entry.value, ValueDeletable::Merge(_)) {
-+                    if let Some(metrics) = metrics {
-+                        metrics.expired_entries_purged_merge.increment(1);
-+                    }
-+                    return None;
-+                }
-+                // A tombstone prevents an older value in another SST from becoming visible.
-+                if let Some(metrics) = metrics {
-+                    metrics.expired_entries_purged_value.increment(1);
-+                }
-+                Some(RowEntry {
-+                    key: entry.key,
-+                    value: Tombstone,
-+                    seq: entry.seq,
-+                    expire_ts: None,
-+                    create_ts: entry.create_ts,
-+                })
-+            }
-+            _ => Some(entry),
-+        }
++    /// Returns true if all L0 SST views appear before all sorted runs.
++    pub(crate) fn has_valid_source_order(&self) -> bool {
++        // Use an exhaustive match, not `matches!`, so a new `SourceId` variant requires an
++        // explicit order instead of defaulting to L0.
++        self.sources().is_sorted_by_key(|s| match s {
++            SourceId::SstView(_) => false,
++            SourceId::SortedRun(_) => true,
++        })
 +    }
  }
  
- #[async_trait]
-@@ -205,16 +208,31 @@ impl<T: RowEntryIterator> RowEntryIterator for RetentionIterator<T> {
-                     // Apply retention filtering to collected versions
-                     let compaction_start_ts = self.compaction_start_ts;
-                     let retention_min_seq = self.retention_min_seq;
--                    let metrics = self.metrics.clone();
--                    self.buffer.process_retention(|versions| {
--                        Self::apply_retention_filter(
--                            versions,
--                            compaction_start_ts,
--                            retention_min_seq,
--                            self.filter_tombstone,
--                            metrics.as_ref(),
--                        )
--                    })?;
-+                    let filter_tombstone = self.filter_tombstone;
-+                    let metrics = self.metrics.as_ref();
-+                    self.buffer.process_retention(|versions| match versions {
-+                        CurrentVersions::Empty => CurrentVersions::Empty,
-+                        // Skip `apply_retention_filter` for one version. It always keeps the
-+                        // newest version, so snapshot retention cannot drop this entry. Only
-+                        // expiry and tombstone filtering apply, with the same result.
-+                        CurrentVersions::Single(entry) => {
-+                            match Self::apply_expiry(entry, compaction_start_ts, metrics) {
-+                                Some(entry) if !filter_tombstone || !entry.value.is_tombstone() => {
-+                                    CurrentVersion
-```
-
----
-
-### Incident Patch 2: `32626700` (2026-12-01)
-**Commit Message**: Update VOUCHED.td (#2310)
-
-**File**: `.github/VOUCHED.td` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ jeromegn
- jrandolf
- kkould
- kumarujjawal
--luca-filipponi thanks for the report
-+luca-filipponi
- sgbalogh
- siddontang
- tsenart thanks!
+ impl Display for CompactionSpec {
+@@ -2918,4 +2928,38 @@ mod tests {
+         let state = CompactorState::new(stored_manifest.prepare_dirty().unwrap(), compactions);
+         (os, stored_manifest, state, system_clock, rand)
+     }
++
++    #[test]
++    fn test_compaction_spec_has_valid_source_order() {
++        let l0_a = SstView(Ulid::from_parts(1, 0));
++        let l0_b = SstView(Ulid::from_parts(2, 0));
++        let sr_a = SourceId::SortedRun(2);
++        let sr_b = SourceId::SortedRun(1);
++        let segment = Bytes::from_static(b"seg-a/");
++
++        for sources in [
++            vec![],
++            vec![l0_a, l0_b],
++            vec![sr_a, sr_b],
++            vec![l0_a, l0_b, sr_a, sr_b],
++        ] {
++            assert!(
++                CompactionSpec::for_segment(segment.clone(), sources.clone(), 1)
++                    .has_valid_source_order()
++            );
++            assert!(
++                CompactionSpec::drain_segment(segment.clone(), sources).has_valid_source_order()
++            );
++        }
++
++        for sources in [vec![sr_a, l0_a], vec![l0_a, sr_a, l0_b, sr_b]] {
++            assert!(
++                !CompactionSpec::for_segment(segment.clone(), sources.clone(), 1)
++                    .has_valid_source_order()
++            );
++            assert!(
++                !CompactionSpec::drain_segment(segment.clone(), sources).has_valid_source_order()
++            );
++        }
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
 - **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
+- **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
 - **PR #2295** (2026-11-25): site: add Supermetal to adopter listings (@kumarUjjawal)
 - **PR #2294** (2026-11-27): Defer WAL cuts on plain flushes so concurrent writes share a WAL file (@criccomini)
 - **PR #2292** (2026-11-25): Allow README.md PRs without vouching (@criccomini)
-- **PR #2291** (2026-11-25): Add Rivet to adopters (@NathanFlurry)
 
 ---
 
@@ -2685,35 +2694,56 @@ Signed-off-by: siddontang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid version maps for single-version retention keys
+## X. Reject duplicate active drain compactions in Compactor::submit
 
 **RULE**:
-When implementing operations in `slatedb/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/admin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4ef070b`: Avoid version maps for single-version retention keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5918e6f1`: Reject duplicate active drain compactions in Compactor::submit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/admin.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[bench]]
-name = "retention_throughput"
-harness = false
+    use crate::test_utils::{FlakyObjectStore, GatedObjectStore, StringConcatMergeOperator};
+    use slatedb_common::clock::{DefaultSystemClock, MockSystemClock, SystemClock};
+    #[tokio::test]
+    async fn test_admin_submit_compaction_rejects_duplicate_active_drain() {
+        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+        let path = Path::from("/tmp/test_admin_submit_compaction_duplicate_drain");
+        let compactions_store = Arc::new(CompactionsStore::new(&path, object_store.clone()));
+        StoredCompactions::create(compactions_store.clone(), 0)
+            .await
+            .unwrap();
 
-required-features = ["foyer"]
+        let admin = AdminBuilder::new(path.clone(), object_store).build();
+        let seg_a = bytes::Bytes::from_static(b"seg-a/");
+        let seg_b = bytes::Bytes::from_static(b"seg-b/");
+
+        // An active tiered compaction on seg-a/ still allows a drain on seg-a/.
+        let tiered = admin
+            .submit_compaction(CompactionSpec::for_segment(
+                seg_a.clone(),
+                vec![SourceId::SortedRun(10)],
+                10,
+            ))
+            .await
+            .unwrap();
+        assert_eq!(tiered.status(), CompactionStatus:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-required-features = ["foyer"]
+    use crate::test_utils::{FlakyObjectStore, StringConcatMergeOperator};
+    use slatedb_common::clock::DefaultSystemClock;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4ef070b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5918e6f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

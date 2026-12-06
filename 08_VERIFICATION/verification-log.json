@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-19BN",
-    "timestamp": "2026-12-04T21:59:54.227Z",
-    "repository": "emberstack/kubernetes-reflector",
-    "learningId": "learn-github-emberstack-kubernetes-reflector",
-    "contentHash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-1FHJ",
-    "timestamp": "2026-12-04T22:00:02.215Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "4e99bac8f072494944f99ba577cb90106759fb498954c3021e4879da11f55635",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-HP8L",
     "timestamp": "2026-12-04T22:12:41.349Z",
     "repository": "unsloth/Inkling-2-Mini-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "eb44442949031b75c51784ba13412b2aa769ca0b474de3fd5c3aadfa461257af",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-H8L4",
+    "timestamp": "2026-12-06T16:39:44.824Z",
+    "repository": "seo-skills/seo-audit-skill",
+    "learningId": "learn-github-seo-skills-seo-audit-skill",
+    "contentHash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-HG0Q",
+    "timestamp": "2026-12-06T16:39:54.458Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "0213853a",
+    "sourceVersion": "5918e6f1",
     "license": "Apache-2.0",
-    "contentHash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
-    "lastHarvestedAt": "2026-12-04T15:42:00.600Z",
+    "contentHash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
+    "lastHarvestedAt": "2026-12-06T16:39:54.462Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -12623,10 +12623,10 @@
     "repository": "seo-skills/seo-audit-skill",
     "platform": "github",
     "sourceUrl": "https://github.com/seo-skills/seo-audit-skill",
-    "sourceVersion": "f43ba12d",
+    "sourceVersion": "e4506d98",
     "license": "MIT",
-    "contentHash": "9431c5e425388678abfcc49b4b229936b0ca1afb9598d4ccd4f56e5cae070736",
-    "lastHarvestedAt": "2026-11-19T22:27:38.493Z",
+    "contentHash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
+    "lastHarvestedAt": "2026-12-06T16:39:44.828Z",
     "learningId": "learn-github-seo-skills-seo-audit-skill"
   },
   "hf-autotrust-autotrust-decider-pro-vision-27b": {

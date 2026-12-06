@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T16:22:56.807Z",
+  "last_updated": "2026-12-06T16:40:02.266Z",
   "total_verified_learnings": 9237,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31559,
+  "total_items": 31566,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -15452,8 +15452,8 @@
       "slug": "seo-skills-seo-audit-skill",
       "platform": "github",
       "source_url": "https://github.com/seo-skills/seo-audit-skill",
-      "source_version": "f43ba12d",
-      "content_hash": "9431c5e425388678abfcc49b4b229936b0ca1afb9598d4ccd4f56e5cae070736",
+      "source_version": "e4506d98",
+      "content_hash": "bc1c898d71da9f4ed8d747f9f9750660ecf5f02d300f04d6cae5b2269d49dbdf",
       "dossier_path": "07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
       "promoted_rules": [
@@ -15462,6 +15462,11 @@
           "number": 9459,
           "title": "the report opens on its score, then goes straight to the fix queue",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12639,
+          "title": "never run git in a skill folder; don't follow links; quote paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -15469,7 +15474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-19T22:27:38.326Z",
+      "verified_at": "2026-12-06T16:39:44.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220988,9 +220993,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad299f1da245da29608b722aaa6f505dbf9b53b9ab830cc59c6a898ef686a01",
+      "content_hash": "d16504da2f02605b1f5087ffa3dada90605eb037bcafbe49ccc9db8c4ab7c17b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T15:49:20.605Z"
+      "persisted_at": "2026-12-06T16:40:02.028Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221000,9 +221005,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "361cb65ce2c28d4a64d7486c090999569a17ab627035a78a19240fbe95d9ea9f",
+      "content_hash": "d4f043a8577694d2fe9564f23c06b3ce8d40803522131c5619ffa3498c189650",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:49:20.946Z"
+      "persisted_at": "2026-12-06T16:40:02.266Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -234151,8 +234156,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "0213853a",
-      "content_hash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
+      "source_version": "5918e6f1",
+      "content_hash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -234225,6 +234230,11 @@
           "number": 12238,
           "title": "Allow cross-segment compactions to commit out of order",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12640,
+          "title": "Reject duplicate active drain compactions in Compactor::submit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234232,7 +234242,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:42:00.287Z",
+      "verified_at": "2026-12-06T16:39:54.130Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234274,10 +234284,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "0213853a",
-      "content_hash": "00c7a645c7cce93b07601f350499747501251962fd2e8596ad32a15765cd2d89",
+      "source_version": "5918e6f1",
+      "content_hash": "be902b7b06aa4f73a56b729057794d02e7dae52f4652cb599c6a914ce3716326",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T15:42:01.307Z"
+      "persisted_at": "2026-12-06T16:39:54.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -234286,10 +234296,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "0213853a",
-      "content_hash": "9a46d7269f9889e65f9733442f5a55735c6382fca8bd8655a97d5fe4fd39ee27",
+      "source_version": "5918e6f1",
+      "content_hash": "b08cfbfa842f4be65374825e64a064faf0cc2ba9d0fa1aaf8eafdb6d9b1b8f2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:42:01.580Z"
+      "persisted_at": "2026-12-06T16:39:55.210Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -257229,10 +257239,10 @@
       "relative_path": "08_VERIFICATION/seo-skills-seo-audit-skill-verification-protocol-empirical-defect-shield-for-seo.md",
       "title": "Verification Protocol: Empirical Defect Shield for seo-skills/seo-audit-skill",
       "repository": "seo-skills/seo-audit-skill",
-      "source_version": "f43ba12d",
-      "content_hash": "da0449a6df5ccb2566fdf8bf21adb901fe37a06389832576f02c8d665395db65",
+      "source_version": "e4506d98",
+      "content_hash": "fcc02cc8fb5ea85a9b685bd877a42dac16a47d8309bc39db228e2e4677ed9b5a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T22:27:38.970Z"
+      "persisted_at": "2026-12-06T16:39:45.672Z"
     },
     "candidate_directive-cli-make-the-browser-render-opt-in-with-cwv": {
       "item_id": "candidate_directive-cli-make-the-browser-render-opt-in-with-cwv",
@@ -257266,9 +257276,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seo-skills-seo-audit-skill-learnings",
       "repository": "seo-skills-seo-audit-skill-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff1f184cdc693669d9e74f74a2ad312d2355eaf33743f9f4e7b38dda7ca24b4b",
+      "content_hash": "3f974b3aee75915c769bea461d89fdf20c63e74a3eb6150f31093bde63843434",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T22:28:14.896Z"
+      "persisted_at": "2026-12-06T16:39:59.889Z"
     },
     "learn-github-siteline-swiftui-introspect": {
       "learning_id": "learn-github-siteline-swiftui-introspect",
@@ -261139,9 +261149,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "77e503b35bba71974e7c708013ee379beacb503a3a817d99f88d71cee9f1002f",
+      "content_hash": "4c3300a60d45282f1b48aa41840c25a4ffa8f5076a63d3e9f9b5523959de7dac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:45:18.225Z"
+      "persisted_at": "2026-12-06T16:40:00.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -261151,9 +261161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e2ba7a2d91529454782f81d068354e8c94291eb14c92e0c8a01de408ed62e06",
+      "content_hash": "e6a3b99c1415d5c69e15c6e696a4483f09fe3c9dd653249ea468aa349f7b24dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:45:18.505Z"
+      "persisted_at": "2026-12-06T16:40:01.093Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -358579,13 +358589,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VMEK-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HLO1-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1b07f9a688b9b6b2f170ad021b14db8ec55ec1777ad8ba7686783378fea5dd0",
+      "content_hash": "e9ce6efe58812a981de88018b0bc90dd03bd49c1182b004512035120d93639b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T16:22:56.308Z"
+      "persisted_at": "2026-12-06T16:40:01.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -438291,6 +438301,94 @@
       "content_hash": "5f451b130b57cafcd80820e830390bd2dab047f7812ea5b9802bc712a1f67552",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T15:49:18.605Z"
+    },
+    "rule-12639": {
+      "learning_id": "rule-12639",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12639,
+      "title": "never run git in a skill folder; don't follow links; quote paths",
+      "source_url": "https://github.com/seo-skills/seo-audit-skill",
+      "source_version": "e4506d98",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T16:39:44.546Z"
+    },
+    "candidate_directive-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths": {
+      "item_id": "candidate_directive-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H8TF-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths.md",
+      "title": "never run git in a skill folder; don't follow links; quote paths",
+      "repository": "seo-skills/seo-audit-skill",
+      "source_version": "e4506d98",
+      "content_hash": "6e31c125c2a4d2c4b4d618060f4e84e03c5892ef3ea8362c194225fc934a8360",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T16:39:45.124Z"
+    },
+    "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-seo-skills-seo-audit-skill-content-information-intelligence-seo-skills-seo-audit.md",
+      "title": "Content & Information Intelligence: seo-skills/seo-audit-skill Core Invariants",
+      "repository": "seo-skills/seo-audit-skill",
+      "source_version": "e4506d98",
+      "content_hash": "34875c907a5819ce2ce18fd95e88e5ab235bf1a49044acc2a790935381133c23",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T16:39:45.439Z"
+    },
+    "rule-12640": {
+      "learning_id": "rule-12640",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12640,
+      "title": "Reject duplicate active drain compactions in Compactor::submit",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "5918e6f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T16:39:54.130Z"
+    },
+    "candidate_directive-reject-duplicate-active-drain-compactions-in-compactor-submit": {
+      "item_id": "candidate_directive-reject-duplicate-active-drain-compactions-in-compactor-submit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HKQK-reject-duplicate-active-drain-compactions-in-compactor-submit.md",
+      "title": "Reject duplicate active drain compactions in Compactor::submit",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "995b7442e2b7d8be643a6c9ae7b82b5518490fcea9952724e90aac09c293dded",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T16:40:00.578Z"
+    },
+    "candidate_directive-update-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths": {
+      "item_id": "candidate_directive-update-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HJUG-update-never-run-git-in-a-skill-folder-don-t-follow-links-quote-paths.md",
+      "title": "update): never run git in a skill folder; don't follow links; quote paths",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9f6f11cdd09128e859dc4dd6df975790f83c449d9cdd71de84be4db4b97986a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T16:39:59.416Z"
+    },
+    "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar": {
+      "item_id": "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-seo-skills-seo-audit-skill-learnings-content-information-intelligence-seo-skills.md",
+      "title": "Content & Information Intelligence: seo-skills-seo-audit-skill-learnings Core Invariants",
+      "repository": "seo-skills-seo-audit-skill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09520271f1c7a665b558e4a1e8e962d2b1219f78f20246dc3707dad423f004a2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T16:39:59.666Z"
     }
   },
   "ai-builder-brain": {
