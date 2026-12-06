@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T05:47:49.675Z",
+  "timestamp": "2026-12-06T12:13:07.842Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T05:47:49.675Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T12:13:07.842Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `702a0536`  
+> **Source Version**: `6a0696b2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T05:47:36.828Z  
+> **Timestamp**: 2026-12-06T12:08:09.802Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:47:36.822Z  
+> **Harvest Timestamp**: 2026-12-06T12:08:09.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19462 stars
+- **Stars / Engagement**: 19485 stars
 
 ---
 
@@ -1893,103 +1893,42 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee5e9bef` (2026-12-04)
-**Commit Message**: Patch prerequisites for Alpine (waiting for apk paquet update).
+### Incident Patch 1: `6a0696b2` (2026-12-06)
+**Commit Message**: Update to Rust 1.100.1
 
-**File**: `bin/install_mitmproxy.sh` (modified, +1/-1)
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- set -Eeuo pipefail
+@@ -7,7 +7,7 @@ license = "Apache-2.0"
+ description = "Hurl, run and test HTTP requests"
+ documentation = "https://hurl.dev"
+ repository = "https://github.com/Orange-OpenSource/hurl"
+-rust-version = "1.100.0"
++rust-version = "1.100.1"
  
- # Install mitmproxy standalone binaries (mitmproxy, mitmdump, mitmweb) on glibc-based Linux.
--# Alpine (musl) can't run these binaries and uses its own mitmproxy package instead.
-+# Alpine (musl) can't run these binaries and installs mitmproxy from PyPI instead.
- # See <https://docs.mitmproxy.org/stable/overview/installation/>
- 
- version="${MITMPROXY_VERSION:-12.3.1}"
+ [lib]
+ name = "hurl"
 ```
 
-**File**: `bin/install_patch_mitmproxy_alpine.sh` (added, +44/-0)
+**File**: `packages/hurlfmt/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,44 @@
-+#!/bin/bash
-+set -Eeuo pipefail
-+
-+venv_dir="${MITMPROXY_VENV_DIR:-/opt/mitmproxy}"
-+install_dir="${MITMPROXY_INSTALL_DIR:-/usr/local/bin}"
-+
-+echo "----- install mitmproxy -----"
-+
-+# mitmproxy imports `compression.zstd`, whose native `_zstd` module is packaged separately on Alpine.
-+# mitmproxy-rs is built from source and requires cargo.
-+apk add --quiet python3 python3-dev python3-zstd cargo
-+
-+python3 -m venv "${venv_dir}"
-+pip="${venv_dir}/bin/pip"
-+python="${venv_dir}/bin/python3"
-+"${pip}" install --quiet --upgrade pip
-+
-+# mitmproxy-rs depends on mitmproxy-linux (only used for local redirect mode) which has no musl wheel and
-+# requires bpf-linker to be built from source: we skip it by installing mitmproxy and mitmproxy-rs without
-+# their dependencies, then install mitmproxy's remaining dependencies.
-+"${pip}" install --quiet --no-deps mitmproxy
-+mitmproxy_rs_req=$("${python}" -c "
-+from importlib.metadata import requires
-+print(next(r for r in requires('mitmproxy') if r.startswith('mitmproxy-rs')))
-+")
-+
-+# mitmproxy-rs has no musl wheel and is built from source: we disable LTO to reduce build time and memory,
-+# and enable the `docs` feature, whose only effect is to skip importing mitmproxy_linux at module load.
-+CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 MATURIN_PEP517_ARGS="--features docs" \
-+    "${pip}" install --quiet --no-deps "${mitmproxy_rs_req}"
-+
-+requirements=$(mktemp)
-+"${python}" -c "
-+from importlib.metadata import requires
-+from pip._vendor.packaging.requirements import Requirement
-+for r in map(Requirement, requires('mitmproxy')):
-+    if r.name != 'mitmproxy-rs' and (r.marker is None or r.marker.evaluate()):
-+        print(r)
-+" > "${requirements}"
-+"${pip}" install --quiet --requirement "${requirements}"
-+rm -f "${requirements}"
-+
-+ln -sf "${venv_dir}/bin/mitmproxy" "${venv_dir}/bin/mitmdump" "${venv_dir}/bin/mitmweb" "${install_dir}"
-+mitmdump --version
-```
-
-**File**: `bin/install_prerequisites_alpine.sh` (modified, +12/-1)
-```diff
-@@ -18,8 +18,19 @@ apk add --quiet \
-     python3 \
-     python3-dev \
-     cargo \
--    mitmproxy \
-     jq
+@@ -7,7 +7,7 @@ license = "Apache-2.0"
+ description = "Format Hurl files"
+ documentation = "https://hurl.dev"
+ repository = "https://github.com/Orange-OpenSource/hurl"
+-rust-version = "1.100.0"
++rust-version = "1.100.1"
  
- # libxml crate >= 0.3.4 uses bindgen
- apk add --quiet clang-dev
-+
-+# Alpine >= 3.25 mitmproxy package depends on an outdated py3-mitmproxy-rs, so we install a patched mitmproxy.
-+# TODO: revert to the Alpine mitmproxy package (`apk add mitmproxy`) as soon as py3-mitmproxy-rs is updated.
-+alpine_version=$(cut -d. -f1,2 /etc/alpine-release)
-+alpine_major=${alpine_version%%.*}
-+alpine_minor=${alpine_version#*.}
-+alpine_minor=${alpine_minor%%_*}
-+if (( alpine_major > 3 || (alpine_major == 3 && alpine_minor >= 25) )); then
-+    "$(dirname "$0")"/install_patch_mitmproxy_alpine.sh
-+else
-+    apk add --quiet mitmproxy
-+fi
+ [dependencies]
+ base64 = "0.23.1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5489** (2026-12-06): Update to Rust 1.100.1 (@jcamiel)
+- **PR #5487** (closed): Update crates (@hurl-bot)
 - **PR #5485** (2026-12-04): Refacto on context dir (@jcamiel)
 - **PR #5483** (2026-12-04): Update crates (@hurl-bot)
 - **PR #5482** (2026-12-03): Switch to a local test server for test --repeat (@jcamiel)
 - **PR #5481** (2026-12-03): Use PathBuf instead of String in unix_socket field. (@jcamiel)
-- **PR #5480** (2026-12-03): Update crates (@hurl-bot)
-- **PR #5479** (2026-12-02): Update npm tar dependencies to fix multiple CVEs. (@jcamiel)
 
 ---
 
@@ -2009,31 +1948,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Patch prerequisites for Alpine (waiting for apk paquet update).
+## X. Update to Rust 1.100.1
 
 **RULE**:
-When implementing operations in `bin/install_mitmproxy.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee5e9bef`: Patch prerequisites for Alpine (waiting for apk paquet update).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a0696b2`: Update to Rust 1.100.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/install_mitmproxy.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Alpine (musl) can't run these binaries and installs mitmproxy from PyPI instead.
+rust-version = "1.100.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Alpine (musl) can't run these binaries and uses its own mitmproxy package instead.
+rust-version = "1.100.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee5e9bef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a0696b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

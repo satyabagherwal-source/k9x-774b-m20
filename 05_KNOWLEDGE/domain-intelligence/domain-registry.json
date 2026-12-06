@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T11:46:35.206Z",
-  "total_records": 3504,
+  "last_updated": "2026-12-06T12:13:42.986Z",
+  "total_records": 3507,
   "domains": {
     "A": {
       "total": 34,
@@ -2083,7 +2083,7 @@
       ]
     },
     "H": {
-      "total": 877,
+      "total": 880,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2961,7 +2961,10 @@
         "DOM-H-783DBB12",
         "DOM-H-99C35B7C",
         "DOM-H-72C72D78",
-        "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear"
+        "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear",
+        "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
+        "DOM-H-A2CC5A36",
+        "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-"
       ]
     },
     "I": {
@@ -31069,8 +31072,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "83909b3aea993368e0c5194797cce831bcc70adc3a964fccd6c817b99e9ceff4",
-      "created_at": "2026-12-05T12:19:03.531Z"
+      "content_hash": "0acdd5f8f15dc9b4abc3ce6530ee3702c89cdc834852aa61e30aabe150b692b2",
+      "created_at": "2026-12-06T12:08:24.721Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -31087,8 +31090,8 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-learnings-content-information-intelligence-risingwavel.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "651f13323b15edf6fe2913e4919f9b1a063185eb8028e63ba2eacbc4f4e16e78",
-      "created_at": "2026-12-05T12:19:08.125Z"
+      "content_hash": "7f07aed1692959cef22f1293c125f7a0560fa4c786c3bd7c0e8d70fac5849e83",
+      "created_at": "2026-12-06T12:13:42.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants",
@@ -31463,8 +31466,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "e64cde94e1599b0a21c04a9f6474508b5023ea45666fca213cdb536b0caedb8d",
-      "created_at": "2026-12-05T05:47:38.991Z"
+      "content_hash": "cb7a0ea2b874677d356e6cf6b26152defbc7ee0faac39dda0d9077fe0becfda9",
+      "created_at": "2026-12-06T12:08:11.933Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31481,8 +31484,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "f35e79c45eac89fd8a7dcbf1da7e12a7c3546667cbd87e8ca18ad44648d74daa",
-      "created_at": "2026-12-05T05:47:50.137Z"
+      "content_hash": "0ce7d2c102e44ab2ab19cb08294ed1025637c619b1576adc7f19b21ed6f67007",
+      "created_at": "2026-12-06T12:13:08.257Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -61047,6 +61050,58 @@
       "repository": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings",
       "content_hash": "aa21d031aa7e8cd10a28d379b9e75e7048ce22be51a0d9418b86d1a72bdd0633",
       "created_at": "2026-12-06T11:46:32.949Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-tencent-hy-memory-30b-a3b-technical-construction-intelligence-tencent-hy-memo.md",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "content_hash": "a304dcf85b3633eac0b384f1c29bdb918f8cd3ada34986a682655fc921564377",
+      "created_at": "2026-12-06T12:13:03.248Z"
+    },
+    "DOM-H-A2CC5A36": {
+      "record_id": "DOM-H-A2CC5A36",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Logit Scale Divergence in FP16 Routing Combine (BUG-HYV3-01)",
+      "content": "High-fanout MoE combinations ($K \\ge 8$) require FP32 accumulation registers to prevent numerical saturation when router scaling coefficients exceed $1.0$.",
+      "content_hash": "f2c0a3e078901c1685daa2e51da31414fc6b53bacc8c48787aa4db2aaf1a7ba5",
+      "summary": "The router scaling factor ($2.826$) expands the magnitude of the weighted expert outputs. In BF16/FP16 half-precision, summing 8 expert tens -> High-fanout MoE combinations ($K \\ge 8$) require FP32 accumulation registers to prevent numerical saturation when router scaling coefficient",
+      "provenance": {
+        "source_uri": "project://hf-tencent-hy-memory-30b-a3b/hf-tencent-hy-memory-30b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T12:13:08.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-tencent-hy-memory-30b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` exposes `\"enable_moe_fp32_combine\": true` and `\"router_scaling_factor\": 2.826`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T12:13:40.084Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-tencent-hy-memory-30b-a3b-learnings-technical-construction-intelligence-hf-te.md",
+      "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "content_hash": "8d3bfa07de30aef551a5194326b9486c512be906f08e81ff63b0ab18aa7c4103",
+      "created_at": "2026-12-06T12:13:41.444Z"
     }
   }
 }

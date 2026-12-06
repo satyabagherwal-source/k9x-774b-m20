@@ -16697,3 +16697,7 @@
 | `CYCLE-20261206-ZB7K` | `2026-12-06T11:45:52.256Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12614` | Yes (`36ee3095...`) |
 | `CYCLE-20261206-ZEAK` | `2026-12-06T11:45:56.252Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12615` | Yes (`444df486...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T11:46:32.389Z` | `hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E42602F1` [Domain D] | Yes (`efcd55ba...`) |
+| `CYCLE-20261206-S0G4` | `2026-12-06T12:08:11.332Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12616` | Yes (`2cd5ad10...`) |
+| `CYCLE-20261206-SACF` | `2026-12-06T12:08:24.159Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12617` | Yes (`8a8d1716...`) |
+| `CYCLE-20261206-Y95O` | `2026-12-06T12:13:02.556Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12618, Rule 12619, Rule 12620` | Yes (`c7ba6405...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T12:13:40.127Z` | `hf-tencent-hy-memory-30b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A2CC5A36` [Domain H] | Yes (`f2c0a3e0...`) |

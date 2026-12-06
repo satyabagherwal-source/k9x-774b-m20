@@ -16730,3 +16730,7 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `f59fabad` | Multi-dimensional audit evidence | 2026-12-06T11:45:52.261Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `07fad020` | Multi-dimensional audit evidence | 2026-12-06T11:45:56.257Z |
 | `learn-dom-d-e42602f1` | `project://hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | 2026-12-06T11:46:32.389Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `6a0696b2` | Multi-dimensional audit evidence | 2026-12-06T12:08:11.337Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `3eb33f53` | Multi-dimensional audit evidence | 2026-12-06T12:08:24.164Z |
+| `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-06T12:13:02.562Z |
+| `learn-dom-h-a2cc5a36` | `project://hf-tencent-hy-memory-30b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | 2026-12-06T12:13:40.127Z |

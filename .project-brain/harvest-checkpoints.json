@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T11:45:56.267Z",
+  "last_updated": "2026-12-06T12:13:02.571Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2751,14 +2751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "content_hash": "9701cab93c3cb03530dbb6df74a0e5d1c672da9d8de42703272d79c346ffcc2d",
-      "verified_at": "2026-12-02T12:22:06.538Z",
+      "content_hash": "c7ba640570d003efcbcc439b9aae9fc049cca85b2ae134999934e405049d166d",
+      "verified_at": "2026-12-06T12:13:02.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:22:06.538Z"
+      "last_updated": "2026-12-06T12:13:02.571Z"
     },
     "Addy0-com/free-open-technical-SEO-crawler": {
       "repository": "Addy0-com/free-open-technical-SEO-crawler",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "7f802a7bf169a327d312c1b4e570ac469d2ee24ba672f79634c890c5e5a3e134",
-      "verified_at": "2026-12-05T05:47:38.375Z",
+      "content_hash": "2cd5ad10fd4072832f4c5736156bc8e3e50db0da8d465b9a4a45389ec5f44edf",
+      "verified_at": "2026-12-06T12:08:11.346Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:47:38.375Z"
+      "last_updated": "2026-12-06T12:08:11.346Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "4b4573c489c572501f2453cbaa4fae8668466b23b16be8f9282e56440e83bde8",
-      "verified_at": "2026-12-05T12:19:02.990Z",
+      "content_hash": "8a8d1716f2954de17615985387ab2b280c5d5e0082a66fc8f52705c909fb261a",
+      "verified_at": "2026-12-06T12:08:24.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:19:02.990Z"
+      "last_updated": "2026-12-06T12:08:24.173Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",

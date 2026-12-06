@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T11:46:32.385Z",
+  "updated_at": "2026-12-06T12:13:40.123Z",
   "statistics": {
-    "total_nodes": 790,
+    "total_nodes": 791,
     "total_edges": 297,
     "domain_distribution": {
       "D": 439,
       "M": 1,
-      "H": 173,
+      "H": 174,
       "J": 25,
       "K": 60,
       "L": 14,
@@ -17623,6 +17623,28 @@
       ],
       "created_at": "2026-12-06T11:46:32.385Z",
       "updated_at": "2026-12-06T11:46:32.385Z"
+    },
+    "DOM-H-A2CC5A36": {
+      "id": "DOM-H-A2CC5A36",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Logit Scale Divergence in FP16 Routing Combine (BUG-HYV3-01)",
+      "summary": "The router scaling factor ($2.826$) expands the magnitude of the weighted expert outputs. In BF16/FP16 half-precision, summing 8 expert tens -> High-fanout MoE combinations ($K \\ge 8$) require FP32 accumulation registers to prevent numerical saturation when router scaling coefficient",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-tencent-hy-memory-30b-a3b/hf-tencent-hy-memory-30b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T12:13:08.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-tencent-hy-memory-30b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T12:13:40.123Z",
+      "updated_at": "2026-12-06T12:13:40.123Z"
     }
   },
   "edges": [

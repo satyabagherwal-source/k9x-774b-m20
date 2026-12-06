@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T11:46:34.842Z",
+  "last_updated": "2026-12-06T12:13:42.697Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114114,6 +114114,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-YDD1",
+      "directive_title": "Update to Rust 1.100.1",
+      "source_repo": "orange-opensource-hurl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YDD1-update-to-rust-1-100-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SAKY",
+      "directive_title": "close stale MySQL and MariaDB binlog connections non-gracefully by default",
+      "source_repo": "risingwavelabs/risingwave",
+      "source_commit": "3eb33f53",
+      "staged_file": "11_INBOX/candidate-directives/CD-SAKY-close-stale-mysql-and-mariadb-binlog-connections-non-gracefully-by-default.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-60DEAB",
+      "directive_title": "Update to Rust 1.100.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-60DEAB-update-to-rust-1-100-1.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-Z2GO",
+      "directive_title": "Extreme-Horizon RoPE Base Scaling Invariant",
+      "source_repo": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z2GO-extreme-horizon-rope-base-scaling-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Z2GP",
+      "directive_title": "MoE Independent Sigmoid Routing with Bias Normalization",
+      "source_repo": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z2GP-moe-independent-sigmoid-routing-with-bias-normalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Z44P",
+      "directive_title": "cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z44P-cdc-close-stale-mysql-and-mariadb-binlog-connections-non-gracefully-by-default.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
     }
   ]
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-797F",
-    "timestamp": "2026-12-04T20:12:35.547Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "6f891c68d708e0dd89d293740ed270fe236b8067a20687ca45fd56a58c9748b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-N02B",
-    "timestamp": "2026-12-04T20:24:50.195Z",
-    "repository": "tencent/Hy4",
-    "learningId": "learn-huggingface-tencent-hy4",
-    "contentHash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-N2JA",
-    "timestamp": "2026-12-04T20:24:53.398Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-N80X",
     "timestamp": "2026-12-04T20:25:00.513Z",
     "repository": "open-policy-agent/gatekeeper",
@@ -7492,6 +7447,51 @@
     "contentHash": "444df486b6e43edffc54d32dd4b9d5cb00e0bddcc6bb747f3018c49fd980cb6f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-S0G4",
+    "timestamp": "2026-12-06T12:08:11.332Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "2cd5ad10fd4072832f4c5736156bc8e3e50db0da8d465b9a4a45389ec5f44edf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-SACF",
+    "timestamp": "2026-12-06T12:08:24.159Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "8a8d1716f2954de17615985387ab2b280c5d5e0082a66fc8f52705c909fb261a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-Y95O",
+    "timestamp": "2026-12-06T12:13:02.556Z",
+    "repository": "tencent/Hy-Memory-30B-A3B",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "c7ba640570d003efcbcc439b9aae9fc049cca85b2ae134999934e405049d166d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

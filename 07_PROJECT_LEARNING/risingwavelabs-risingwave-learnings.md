@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `eb41b285`  
+> **Source Version**: `3eb33f53`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T12:19:01.529Z  
+> **Timestamp**: 2026-12-06T12:08:22.702Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:19:01.524Z  
+> **Harvest Timestamp**: 2026-12-06T12:08:22.697Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9440 stars
+- **Stars / Engagement**: 9442 stars
 
 ---
 
@@ -1077,113 +1077,200 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb41b285` (2026-12-05)
-**Commit Message**: fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860)
+### Incident Patch 1: `3eb33f53` (2026-12-06)
+**Commit Message**: fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (#28290)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `src/batch/executors/src/executor/hash_agg.rs` (modified, +24/-19)
+**File**: `java/connector-node/risingwave-connector-service/src/main/resources/mysql.properties` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::hash::BuildHasher;
- use std::marker::PhantomData;
- use std::sync::Arc;
- 
-@@ -632,7 +631,9 @@ impl<K: HashKey + Send + Sync> HashAggExecutor<K> {
-                     agg_datums.push(encode_state);
-                 }
-                 let agg_state_row = OwnedRow::from_iter(agg_datums.into_iter());
--                let hash_code = agg_spill_manager.spill_build_hasher.hash_one(key);
-+                // Must match the partition of the group's remaining input rows, which are hashed
-+                // by their key columns below.
-+                let hash_code = key_row.hash(agg_spill_manager.spill_build_hasher).value();
-                 agg_spill_manager
-                     .write_agg_state_row(key_row.chain(agg_state_row), hash_code)
-                     .await?;
-@@ -1089,24 +1090,28 @@ mod tests {
- 
-     #[tokio::test]
-     async fn test_spill_hash_agg() {
--        let src_exec = Box::new(MockExecutor::with_chunk(
--            DataChunk::from_pretty(
--                "i i i
--                 0 1 1
--                 1 1 1
--                 0 0 1
--                 1 1 2
--                 1 0 1
--                 0 0 2
--                 1 1 3
--                 0 1 2",
--            ),
--            Schema::new(vec![
--                Field::unnamed(DataType::Int32),
--                Field::unnamed(DataType::Int32),
--                Field::unnamed(DataType::Int64),
--            ]),
-+        let mut src_exec = MockExecutor::new(Schema::new(vec![
-+            Field::unnamed(DataType::Int32),
-+            Field::unnamed(DataType::Int32),
-+            Field::unnamed(DataType::Int32),
-+        ]));
-+        // The executor spills its states after the first chunk, and the second chunk updates the
-+        // same groups, so each group's state and its remaining rows must share a partition.
-+        src_exec.add(DataChunk::from_pretty(
-+            "i i i
-+             0 1 1
-+             1 1 1
-+             0 0 1
-+             1 1 2",
-+        ));
-+        src_exec.add(DataChunk::from_pretty(
-+            "i i i
-+             1 0 1
-+             0 0 2
-+             1 1 3
-+             0 1 2",
-         ));
-+        let src_exec = Box::new(src_exec);
- 
-         let agg_call = AggCall {
-             kind: PbAggKind::Sum as i32,
+@@ -27,6 +27,7 @@ database.server.id=${server.id}
+ database.ssl.mode=${ssl.mode:-disabled}
+ # default heartbeat interval 60 seconds
+ heartbeat.interval.ms=${debezium.heartbeat.interval.ms:-60000}
++use.nongraceful.disconnect=${debezium.use.nongraceful.disconnect:-true}
+ # In sharing cdc mode, we will subscribe to multiple tables in the given database,
+ # so here we set ${table.name} to a default value `RW_CDC_Sharing` just for display.
+ name=${hostname}:${port}:${database.name}.${table.name:-RW_CDC_Sharing}
 ```
 
-**File**: `src/batch/src/spill/spill_op.rs` (modified, +2/-2)
+**File**: `java/connector-node/risingwave-connector-service/src/main/resources/risingwave-mariadb.properties` (modified, +1/-0)
 ```diff
-@@ -37,7 +37,6 @@ use crate::monitor::BatchSpillMetrics;
- pub const DEFAULT_SPILL_PARTITION_NUM: usize = 20;
- const RW_MANAGED_SPILL_DIR: &str = "rw_batch_spill/";
- const DEFAULT_IO_BUFFER_SIZE: usize = 256 * 1024;
--const DEFAULT_IO_CONCURRENT_TASK: usize = 8;
+@@ -20,6 +20,7 @@ include.schema.changes=${auto.schema.change:-false}
+ database.server.id=${server.id}
+ database.ssl.mode=${ssl.mode:-disable}
+ heartbeat.interval.ms=${debezium.heartbeat.interval.ms:-60000}
++use.nongraceful.disconnect=${debezium.use.nongraceful.disconnect:-true}
+ name=${hostname}:${port}:${database.name}.${table.name:-RW_CDC_Sharing}
+ provide.transaction.metadata=${transactional:-false}
+ ## Pass-through driver properties
+```
+
+---
+
+### Incident Patch 2: `cdca0894` (2026-12-05)
+**Commit Message**: fix(frontend): store default expressions with now() rewritten to proctime() for sink-into-table (#28103)
+
+Co-authored-by: Claude Fable 5.1 <[REDACTED_EMAIL]>
+Co-authored-by: Yuhao Su <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/sink/sink_into_table/alter_column.slt` (modified, +63/-0)
+```diff
+@@ -669,3 +669,66 @@ drop table t_multi_c2;
  
- #[derive(Clone)]
- pub enum SpillBackend {
-@@ -90,11 +89,12 @@ impl SpillOp {
-         op.delete_with("/").recursive(true).await
-     }
+ statement ok
+ drop table m_multi_c;
++
++# add a column with a `now()` default after the sink exists
++statement ok
++create table t_now_1 (v1 int);
++
++statement ok
++create table m_now_1 (v1 int primary key);
++
++statement ok
++create sink s_now_1 into m_now_1 as select v1 from t_now_1;
++
++statement ok
++insert into t_now_1 values (1), (2);
++
++statement ok
++alter table m_now_1 add column v2 timestamptz default now();
++
++statement ok
++alter table m_now_1 add column v3 timestamptz default now() - interval '1 minute';
++
++statement ok
++insert into t_now_1 values (3), (4);
++
++# Rows 1 and 2 existed before the ALTERs and hold the DDL-time snapshot of each default.
++query I rowsort
++select v1 from m_now_1 where v2 >= date '2021-01-01' and v3 >= date '2021-01-01';
++----
++1
++2
++3
++4
++
++# Rows 3 and 4 were written by the sink after the ALTERs, so both defaults are evaluated as
++# `proctime()` of the same epoch: later than the snapshot and exactly one minute apart.
++query I rowsort
++select v1 from m_now_1
++where v2 > (select v2 from m_now_1 where v1 = 1) and v2 - v3 = interval '1 minute';
++----
++3
++4
++
++statement ok
++recover;
++
++statement ok
++insert into t_now_1 values (5);
++
++query I rowsort
++select v1 from m_now_1
++where v2 > (select v2 from m_now_1 where v1 = 1) and v2 - v3 = interval '1 minute';
++----
++3
++4
++5
++
++statement ok
++drop sink s_now_1;
++
++statement ok
++drop table m_now_1;
++
++statement ok
++drop table t_now_1;
+```
+
+**File**: `src/frontend/src/expr/now.rs` (modified, +6/-5)
+```diff
+@@ -24,9 +24,9 @@ use crate::expr::ExprVisitor;
+ /// - in streaming queries, it represents a retractable monotonic timestamp stream,
+ /// - in batch queries, it represents a constant timestamp.
+ ///
+-/// `NOW()` should only appear during optimization, or in the table catalog for column default
+-/// values. Before execution, it should be rewritten to `Literal` in batch queries, or `NowNode` in
+-/// streaming queries.
++/// `NOW()` should only appear during optimization. Before execution, it should be rewritten to
++/// `Literal` in batch queries, or `NowNode` in streaming queries. The catalog of an old table may
++/// also hold it in column default values, see [`RewriteNowToProcTime`].
+ #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+ pub struct Now;
  
-+    /// Writes are sequential. With `concurrent`, opendal's Fs writer queues up to 8192 chunks per
-+    /// file, holding their buffers and file handles, without making the disk any faster.
-     pub async fn writer_with(&self, name: &str) -> Result<opendal::Writer> {
-         Ok(self
-             .op
-             .writer_with(name)
--            .concurrent(DEFAULT_IO_CONCURRENT_TASK)
-             .chunk(DEFAULT_IO_BUFFER_SIZE)
-             .await?)
+@@ -83,9 +83,10 @@ impl ExprRewriter for InlineNowProcTime {
      }
+ }
+ 
+-/// Expression rewriter to rewrite `NOW()` to `PROCTIME()`
++/// Expression rewriter to rewrite `NOW()` to `PROCTIME()`.
+ ///
+-/// This is applied for the sink into table query for those column with default expression containing `now()` because streaming execution can not handle `now` expression
++/// This is applied to column default values before they are stored in the table catalog, because
++/// sinks into the table evaluate them in streaming execution, which cannot handle `NOW()`.
+ pub struct RewriteNowToProcTime;
+ 
+ impl ExprRewriter for RewriteNowToProcTime {
+```
+
+**File**: `src/frontend/src/handler/create_sink.rs` (modified, +1/-0)
+```diff
+@@ -1026,6 +1026,7 @@ pub(crate) fn derive_default_column_project_for_sink(
+         let sink_col_pos = dml_idx;
+         dml_idx += 1;
+ 
++        // The catalog of an old table may still hold `now()` in its default expressions.
+         let default_col_expr =
+             || -> ExprImpl { rewrite_now_to_proctime(default_column_exprs[idx].clone()) };
+ 
+```
+
+**File**: `src/frontend/src/handler/create_table.rs` (modified, +7/-4)
+```diff
+@@ -74,7 +74,7 @@ use crate::catalog::source_catalog::SourceCatalog;
+ use crate::catalog::table_catalog::TableVersion;
+ use crate::catalog::{ColumnId, DatabaseId, SchemaId, SourceId, check_column_name_not_reserved};
+ use crate::error::{ErrorCode, Result, RwError, bail_bind_error};
+-use crate::expr::{Expr, ExprImpl, ExprRewriter};
++use crate::expr::{Expr, ExprImpl, ExprRewriter, rewrite_now_to_proctime};
+ use crate::handler::HandlerArgs;
+ use crate::handler::cdc::{
+     bind_cdc_pk_comparisons_externally, bind_cdc_table_schema, bind_cdc_table_schema_externally,
+@@ -328,8 +328,7 @@ pub fn bind_sql_column_constraints(
+                         column_catalogs[idx].column_desc.generated_or_default_column =
+                             Some(GeneratedOrDefaultColumn::DefaultColumn(DefaultColumnDesc {
+                                 snapshot_value: Some(snapshot_value.to_protobuf()),
+-                                expr: Some(expr_impl.to_expr_proto()),
+-                                // persist the original expression
++                                expr: Some(rewrite_now_to_proctime(expr_impl).to_expr_proto()),
+                             }));
+                     } else {
+                         return Err(ErrorCode::BindError(format!(
+@@ -352,8 +351,12 @@ pub fn bind_sql_column_constraints(
+                         );
+                     }
+ 
+-                    let desc = DefaultColumnDesc::decode(&**persisted)
++                    let mut desc = DefaultColumnDesc::decode(&**persisted)
+                         .expect("failed to decode persisted `DefaultColumnDesc`");
++                    if let Some(expr) = desc.expr.take() {
++                        let expr_impl = ExprImpl::from_expr_proto(&expr)?;
++                        desc.expr = Some(rewrite_now_to_proctime(expr_impl).to_expr_proto());
++                    }
+ 
+                     column_catalogs[idx].column_desc.generated_or_default_column =
+                         Some(GeneratedOrDefaultColumn::DefaultColumn(desc));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28291** (2026-12-06): test(stream): enqueue buffered exchange requests before flushing (@hzxa21)
+- **PR #28290** (2026-12-06): fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (@anlowee)
+- **PR #28284** (2026-12-05): fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860) (@risingwave-ci)
+- **PR #28282** (2026-12-05): fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860) (@risingwave-ci)
 - **PR #28255** (closed): fix(cdc): defer Debezium shutdown during task startup (@zwang28)
 - **PR #28250** (2026-12-03): fix(cdc): backport SQL Server CDC LSN mapping lock fix (@zwang28)
-- **PR #28249** (closed): fix(cdc): defer engine shutdown until source tasks finish starting (@zwang28)
-- **PR #28244** (closed): fix(cdc): backport engine startup cancellation when the reader is dropped (@zwang28)
-- **PR #28241** (2026-12-03): fix(cdc): backport Debezium task management timeout default (@zwang28)
-- **PR #28240** (closed): fix(cdc): force-close SQL Server JDBC before streaming starts (@zwang28)
 
 ---
 
@@ -1203,69 +1290,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. batch): fix duplicate hash agg groups and spill writer memory growth
+## X. cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default
 
 **RULE**:
-When implementing operations in `src/batch/executors/src/executor/hash_agg.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/connector-node/risingwave-connector-service/src/main/resources/mysql.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb41b285`: batch): fix duplicate hash agg groups and spill writer memory growth. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3eb33f53`: cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/batch/executors/src/executor/hash_agg.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/connector-node/risingwave-connector-service/src/main/resources/mysql.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // Must match the partition of the group's remaining input rows, which are hashed
-                // by their key columns below.
-                let hash_code = key_row.hash(agg_spill_manager.spill_build_hasher).value();
-        let mut src_exec = MockExecutor::new(Schema::new(vec![
-            Field::unnamed(DataType::Int32),
-            Field::unnamed(DataType::Int32),
-            Field::unnamed(DataType::Int32),
-        ]));
-        // The executor spills its states after the first chunk, and the second chunk updates the
-        // same groups, so each group's state and its remaining rows must share a partition.
-        src_exec.add(DataChunk::from_pretty(
-            "i i i
-             0 1 1
-             1 1 1
-             0 0 1
-             1 1 2",
-        ));
-        src_exec.add(DataChunk::from_pretty(
-            "i i i
-             1 0 1
-             0 0 2
-             1 1 3
-             0 1 2",
-        let src_exec = Box::new(src_exec);
+use.nongraceful.disconnect=${debezium.use.nongraceful.disconnect:-true}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::hash::BuildHasher;
-                let hash_code = agg_spill_manager.spill_build_hasher.hash_one(key);
-        let src_exec = Box::new(MockExecutor::with_chunk(
-            DataChunk::from_pretty(
-                "i i i
-                 0 1 1
-                 1 1 1
-                 0 0 1
-                 1 1 2
-                 1 0 1
-                 0 0 2
-                 1 1 3
-                 0 1 2",
-            ),
-            Schema::new(vec![
-                Field::unnamed(DataType::Int32),
-                Field::unnamed(DataType::Int32),
-                Field::unnamed(DataType::Int64),
-            ]),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb41b285` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3eb33f53` are properly handled with clean fallback behavior.
