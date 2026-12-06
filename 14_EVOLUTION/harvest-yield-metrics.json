@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T23:34:00.274Z",
-  "total_cycles_completed": 15845,
-  "total_learnings_persisted": 15845,
-  "total_rules_promoted": 13719,
+  "last_updated": "2026-12-06T23:44:03.402Z",
+  "total_cycles_completed": 15847,
+  "total_learnings_persisted": 15847,
+  "total_rules_promoted": 13720,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:24:57.624Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T00:25:04.488Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:36:12.513Z",
       "repository": "argmaxinc/whisperkit-coreml",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T23:34:00.274Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T23:44:01.117Z",
+      "repository": "LumineResearch/Lumine2",
+      "learningId": "learn-huggingface-lumineresearch-lumine2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T23:44:03.402Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

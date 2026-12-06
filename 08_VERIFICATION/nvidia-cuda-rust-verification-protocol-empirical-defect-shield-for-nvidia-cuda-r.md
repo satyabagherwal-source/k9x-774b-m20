@@ -4,22 +4,22 @@
 {
   "source_repository": "NVIDIA/cuda-rust",
   "source_url": "https://github.com/NVIDIA/cuda-rust",
-  "source_version": "03b79fa0",
+  "source_version": "31fdcbcd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T15:26:50.728Z",
+  "timestamp": "2026-12-06T23:44:03.684Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nvidia-cuda-rust",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust) (Revision: `03b79fa0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T15:26:50.728Z`  
+> **Provenance**: Harvested from [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust) (Revision: `31fdcbcd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T23:44:03.684Z`  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NVIDIA/cuda-rust` (Commit: `03b79fa0`)
+- **Target Repository**: `NVIDIA/cuda-rust` (Commit: `31fdcbcd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:26:48.893Z  
+> **Harvest Timestamp**: 2026-12-06T23:44:01.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4153 stars
+- **Stars / Engagement**: 4162 stars
 
 ---
 
@@ -2289,745 +2289,165 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e597bee8` (2026-12-04)
-**Commit Message**: fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop (#1933)
-
-## What This PR Does
-
-Automatically provisions and caches the shared `cute-rs-preview/.venv`
-Python environment across all `cute-rs` CuTeDSL comparison examples,
-adds `python3` (`3.12`) + `uv` + manylinux wheel runtime libraries to
-`nix develop`, and aligns CuTeDSL version/AST checks with `4.8.1`:
-
-| Area | Change |
-|:-----|:-------|
-| `cute-rs-preview/setup_venv.py` | Lock-serialized (`fcntl.flock`),
-SHA-256-stamped `.venv` bootstrapper (`uv` or `venv` + `pip`) with
-CPU-only import/CUDA probe |
-| Comparison examples (6 binaries) | Auto-provisions
-`cute-rs-preview/.venv` on first run in `sm100_qkv_epilogue_cute`,
-`sm100_mla_decode_fp16_cute`, `sm100_fmha_prefill_cute`,
-`fmha_prefill_sm120a_cute`, `fmha_decode_sm120a_cute`, and repairs
-interrupted setups in `fp16_gemm_256x352_cute` |
-| `nix develop` (`flake.nix`) | Adds `pkgs.python312`, `pkgs.uv`, and
-`stdenv.cc.cc.lib` / `zlib` on `LD_LIBRARY_PATH` so PyPI `torch` /
-`nvidia-cutlass-dsl` wheels load cleanly |
-| CuTeDSL `4.8.1` guards | Accepts `4.8.1` alongside `4.7.0` in
-reference harnesses and scans `cutlass.memory` (where `TmemAl
-
-**File**: `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ pub fn run() -> Result<()> {
-             "{} [--seq-q 1] [--seq-k 1024] [--heads 8] [--noncausal]\n  \
-              [--input-scale 1|4|16] [--zero-query] [--device 0]\n  \
-              [--specialization auto|runtime|static]\n  \
--             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\n\
-+             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\n\
-              B=1, Sq=1, D=64, FP16, softmax scale=0.125, noncausal only.\n\
-              One 128-thread CTA per head/64-key split; one 32-thread merge CTA per head.\n\
-              KV length may be any positive value. Partial state and merge arithmetic are FP32.\n\
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/fmha_prefill_sm120a_cute/src/comparison.rs` (modified, +86/-24)
-```diff
-@@ -9,31 +9,77 @@ use crate::fixture::Shape;
- use std::{
-     error::Error,
-     path::{Path, PathBuf},
--    process::Command,
-+    process::{Command, Stdio},
- };
- 
- /// Host-side errors from comparison setup, paths, and process execution.
- type Result<T> = std::result::Result<T, Box<dyn Error>>;
- 
--/// Choose explicit, environment, local-venv, shared-venv, then PATH Python.
-+/// Return `cute-rs-preview/.venv/bin/python` when it is already populated and up to date.
-+/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
-+/// return `None` so `setup_venv.py` repairs or updates the shared environment.
-+fn prepared_shared_python(preview_dir: &Path) -> Option<PathBuf> {
-+    let venv = preview_dir.join(".venv");
-+    let python = venv.join("bin/python");
-+    if !python.is_file() {
-+        return None;
-+    }
-+    if !venv.join(".setup.lock").is_file() {
-+        return Some(python);
-+    }
-+    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
-+        .and_then(|m| m.modified())
-+        .ok()?;
-+    if let Ok(req_mtime) =
-+        std::fs::metadata(preview_dir.join("requirements.txt")).and_then(|m| m.modified())
-+        && req_mtime > stamp_mtime
-+    {
-+        return None;
-+    }
-+    Some(python)
-+}
-+
-+/// Choose explicit, environment, local-venv, or shared-venv Python; otherwise run `setup_venv.py`
-+/// to provision `cute-rs-preview/.venv` before starting GPU verification and timing.
- fn resolve_python(
-     directory: &Path,
-     explicit: Option<&PathBuf>,
-     environment: Option<PathBuf>,
--) -> PathBuf {
-+) -> Result<PathBuf> {
-+    if let Some(explicit) = explicit {
-+        return Ok(explicit.clone());
-+    }
-+    if let Some(environment) = environment {
-+        return Ok(environment);
-+    }
-     let local_python = directory.join(".venv/bin/python");
--    explicit.cloned().or(environment).unwrap_or_else(|| {
--        if local_python.is_file() {
--            local_python
--        } else {
--            directory
--                .parent()
--                .and_then(Path::parent)
--                .map(|cute_rs_preview| cute_rs_preview.join(".venv/bin/python"))
--                .filter(|shared_python| shared_python.is_file())
--                .unwrap_or_else(|| PathBuf::from("python3"))
--        }
--    })
-+    if local_python.is_file() {
-+        return Ok(local_python);
-+    }
-+    let preview_dir = directory
-+        .parent()
-+        .and_then(Path::parent)
-+        .ok_or("example directory has no cute-rs-preview root")?;
-+    if let Some(shared_python) = prepared_shared_python(preview_dir) {
-+        return Ok(shared_python);
-+    }
-+    let setup = preview_dir.join("setup_venv.py");
-+    if !setup.is_file() {
-+        return Err(format!("missing comparison setup helper: {}", setup.display()).into());
-+    }
-+    let output = Command::new("python3")
-+        .arg(&setup)
-+        .stderr(Stdio::inherit())
-+        .output()
-+        .map_err(|error| format!("could not start comparison setup with python3: {error}"))?;
-+    if !output.status.success() {
-+        return Err(format!("comparison environment setup failed ({})", output.status).into());
-+    }
-+    let python = PathBuf::from(String::from_utf8(output.stdout)?.trim());
-+    if !python.is_file() {
-+        return Err(format!("setup returned an unavailable Python: {}", python.display()).into());
-+    }
-+    Ok(python)
- }
- 
- /// Reject Python selection in standalone mode and raw output in comparison mode.
-@@ -90,7 +136,7 @@ pub fn run(
-         directory,
-         python,
-         std::env::var_os("CUDA_OXIDE_CUTE_PYTHON").map(PathBuf::from),
--    );
-+    )?;
-     // Dispatch before CUDA context creation; Python invokes this binary with --rust-only.
-     let mut command = Command::new(&python);
-     command
-@@ -190,27 +236,43 @@ mod tests {
-         let explicit = PathBuf::from("explicit-python");
-         let environment = PathBuf::from("environment-python");
-         assert_eq!(
--            resolve_python(&directory, Some(&explicit), Some(environment.clone())),
-+            resolve_python(&directory, Some(&explicit), Some(environment.clone())).unwrap(),
-             explicit
-         );
-         assert_eq!(
--            resolve_python(&directory, None, Some(environment.clone())),
-+            resolve_python(&directory, None, Some(environment.clone())).unwrap(),
-             environment
-         );
-     }
- 
--    /// Check the local-venv, shared-venv, and PATH fallback order.
-+    /// Check local-venv over shared-venv precedence and automatic `setup_venv.py` fallback.
-     #[test]
--    fn python_falls_back_from_local_to_shared_virtualenv_then_path() {
-+    fn python_prefers_local_then_shared_virtualenv_and_runs_setup_when_missing() {
-         let temp = TempDirectory::new();
-         let directory = temp.0.join("examples/fmha");
-+        std::fs::create_dir_all(&directory).unwrap();
-+        assert!(resolve_python(&directory, None, None).is_err());
-+
-+        let setup_script = te
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/fmha_prefill_sm120a_cute/src/runner.rs` (modified, +1/-1)
-```diff
-@@ -88,7 +88,7 @@ impl Args {
-                 "--help" | "-h" => {
-                     let mode = "Causal mode defaults to Sq=Sk=1024; --noncausal also permits Sq=1.";
-                     println!(
--                        "{} [--seq-q {}] [--seq-k 1024] [--heads 8]\n  [--causal | --noncausal] [--shape-mode runtime|static] [--input-scale 1|4|16] [--zero-query]\n  [--device 0] [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints a four-case runtime/static x causal/noncausal comparison table; requires Sq=Sk=1024, H=8.\nIt overrides the selected --shape-mode and mask; cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\nB=1, D=64, FP16, softmax scale=0.125, 64x64 tiles, 128 threads.\nEvery output is checked against a CPU FP64 oracle before timing.\n--input-scale scales Q/K only; --zero-query exercises uniform softmax.\n--iters 0 verifies two launches without timing.\n{mode}\nStatic shapes require Sq=Sk=1024 and H=8; runtime is the default.\nKV length must be a positive multiple of 64; causal mode requires Sq=Sk.\nDevice ordinal is after CUDA_VISIBLE_DEVICES remapping.",
-+                        "{} [--seq-q {}] [--seq-k 1024] [--heads 8]\n  [--causal | --noncausal] [--shape-mode runtime|static] [--input-scale 1|4|16] [--zero-query]\n  [--device 0] [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints a four-case runtime/static x causal/noncausal comparison table; requires Sq=Sk=1024, H=8.\nIt overrides the selected --shape-mode and mask; cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\nB=1, D=64, FP16, softmax scale=0.125, 64x64 tiles, 128 threads.\nEvery output is checked against a CPU FP64 oracle before timing.\n--input-scale scales Q/K only; --zero-query exercises uniform softmax.\n--iters 0 verifies two launches without timing.\n{mode}\nStatic shapes require Sq=Sk=1024 and H=8; runtime is the default.\nKV length must be a positive multiple of 64; causal mode requires Sq=Sk.\nDevice ordinal is after CUDA_VISIBLE_DEVICES remapping.",
-                         env!("CARGO_PKG_NAME"),
-                         1024,
-                     );
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/fp16_gemm_256x352_cute/public_reference/gemm.py` (modified, +2/-2)
-```diff
-@@ -313,8 +313,8 @@ def _dimensions(m, n, k):
- 
- def _version():
-     """Reject unvalidated API versions rather than silently changing code generation."""
--    if importlib.metadata.version('nvidia-cutlass-dsl') != '4.7.0':
--        raise RuntimeError('this reference requires nvidia-cutlass-dsl==4.7.0')
-+    if importlib.metadata.version('nvidia-cutlass-dsl') not in ('4.7.0', '4.8.1'):
-+        raise RuntimeError('this reference requires nvidia-cutlass-dsl 4.7.0 or 4.8.1')
- 
- 
- @functools.lru_cache(maxsize=128)
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/fp16_gemm_256x352_cute/src/python.rs` (modified, +26/-7)
-```diff
-@@ -45,14 +45,33 @@ pub(super) fn select(
-     Ok(python)
- }
- 
--/// The example's own `.venv`, then the shared `cute-rs-preview/.venv`.
-+/// The example's own `.venv`, then a complete shared `cute-rs-preview/.venv`.
-+/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
-+/// return `None` so `setup_reference.py` finishes or updates the shared environment.
- fn prepared(directory: &Path) -> Option<PathBuf> {
--    [
--        directory.join(".venv/bin/python"),
--        directory.join("../../.venv/bin/python"),
--    ]
--    .into_iter()
--    .find(|path| path.is_file())
-+    let local = directory.join(".venv/bin/python");
-+    if local.is_file() {
-+        return Some(local);
-+    }
-+    let preview = directory.join("../..");
-+    let venv = preview.join(".venv");
-+    let shared = venv.join("bin/python");
-+    if !shared.is_file() {
-+        return None;
-+    }
-+    if !venv.join(".setup.lock").is_file() {
-+        return Some(shared);
-+    }
-+    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
-+        .and_then(|m| m.modified())
-+        .ok()?;
-+    if let Ok(req_mtime) =
-+        std::fs::metadata(preview.join("requirements.txt")).and_then(|m| m.modified())
-+        && req_mtime > stamp_mtime
-+    {
-+        return None;
-+    }
-+    Some(shared)
- }
- 
- #[cfg(test)]
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/sm100_fmha_prefill_cute/compare.py` (modified, +2/-2)
-```diff
-@@ -192,8 +192,8 @@ def sm100_fmha_prefill_cutedsl(config, arrays):
-     import cuda.bindings.driver as cuda
-     import torch
-     from cutlass.cute.runtime import from_dlpack
--    if cutlass.__version__ != '4.7.0':
--        raise RuntimeError('reference requires pinned CUTLASS 4.7.0 runtime')
-+    if cutlass.__version__ not in ('4.7.0', '4.8.1'):
-+        raise RuntimeError('reference requires pinned CUTLASS 4.7.0 or 4.8.1 runtime')
-     verify_sources()
-     sys.path.insert(0, str(ROOT / 'reference'))
-     spec = importlib.util.spec_from_file_location('pinned_sm100_fmha', SOURCE)
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/sm100_fmha_prefill_cute/src/main.rs` (modified, +59/-12)
-```diff
-@@ -66,7 +66,7 @@ impl Args {
-             match key.as_str() {
-                 "--help" | "-h" => {
-                     println!(
--                        "sm100_fmha_prefill_cute [--shape B,Sq,Sk,Hq,Hkv] [--causal]\n  [--warmup 10] [--iters 100] [--windows 3] [--check-only] [--json FILE]\nDefault: compare the Rust cubin and pinned CuTeDSL on identical FP16 inputs.\nPrints CuTeDSL and CuTe-RS timings; --json saves the full report.\nD=128, top-left causal or dense, MHA/GQA, persistent schedule, SM100 required.\nAdapter interface: --input-dir DIR --oracle oracle.f32 --output o.f16 [--atol 0.1]\nPython: CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3."
-+                        "sm100_fmha_prefill_cute [--shape B,Sq,Sk,Hq,Hkv] [--causal]\n  [--warmup 10] [--iters 100] [--windows 3] [--check-only] [--json FILE]\nDefault: compare the Rust cubin and pinned CuTeDSL on identical FP16 inputs.\nPrints CuTeDSL and CuTe-RS timings; --json saves the full report.\nD=128, top-left causal or dense, MHA/GQA, persistent schedule, SM100 required.\nAdapter interface: --input-dir DIR --oracle oracle.f32 --output o.f16 [--atol 0.1]\nPython: CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically."
-                     );
-                     std::process::exit(0);
-                 }
-@@ -139,20 +139,67 @@ impl Args {
-     }
- }
- 
-+/// Return `cute-rs-preview/.venv/bin/python` when it is already populated and up to date.
-+/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
-+/// return `None` so `setup_venv.py` repairs or updates the shared environment.
-+fn prepared_shared_python(preview_dir: &std::path::Path) -> Option<PathBuf> {
-+    let venv = preview_dir.join(".venv");
-+    let python = venv.join("bin/python");
-+    if !python.is_file() {
-+        return None;
-+    }
-+    if !venv.join(".setup.lock").is_file() {
-+        return Some(python);
-+    }
-+    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
-+        .and_then(|m| m.modified())
-+        .ok()?;
-+    if let Ok(req_mtime) =
-+        std::fs::metadata(preview_dir.join("requirements.txt")).and_then(|m| m.modified())
-+        && req_mtime > stamp_mtime
-+    {
-+        return None;
-+    }
-+    Some(python)
-+}
-+
-+/// Select `CUDA_OXIDE_CUTE_PYTHON`, example `.venv`, or shared `cute-rs-preview/.venv`,
-+/// provisioning `cute-rs-preview/.venv` automatically when no prepared environment exists.
-+fn select_python(directory: &std::path::Path) -> Result<PathBuf> {
-+    if let Some(python) = std::env::var_os("CUDA_OXIDE_CUTE_PYTHON") {
-+        return Ok(PathBuf::from(python));
-+    }
-+    let local_python = directory.join(".venv/bin/python");
-+    if local_python.is_file() {
-+        return Ok(local_python);
-+    }
-+    let preview_dir = directory.join("../..");
-+    if let Some(shared_python) = prepared_shared_python(&preview_dir) {
-+        return Ok(shared_python);
-+    }
-+    let setup = preview_dir.join("setup_venv.py");
-+    if !setup.is_file() {
-+        return Err(format!("missing comparison setup helper: {}", setup.display()).into());
-+    }
-+    let output = std::process::Command::new("python3")
-+        .arg(&setup)
-+        .stderr(std::process::Stdio::inherit())
-+        .output()
-+        .map_err(|error| format!("could not start comparison setup with python3: {error}"))?;
-+    if !output.status.success() {
-+        return Err(format!("comparison environment setup failed ({})", output.status).into());
-+    }
-+    let python = PathBuf::from(String::from_utf8(output.stdout)?.trim());
-+    if !python.is_file() {
-+        return Err(format!("setup returned an unavailable Python: {}", python.display()).into());
-+    }
-+    Ok(python)
-+}
-+
- /// Run the pinned Python comparison harness, forwarding shape and timing options.
- fn compare(args: &Args) -> Result<()> {
-     let directory = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
--    let python = std::env::var_os("CUDA_OXIDE_CUTE_PYTHON")
--        .map(PathBuf::from)
--        .or_else(|| {
--            [
--                directory.join(".venv/bin/python"),
--                directory.join("../../.venv/bin/python"),
--            ]
--            .into_iter()
--            .find(|path| path.is_file())
--        })
--        .unwrap_or_else(|| PathBuf::from("python3"));
-+    let python = select_python(&directory)?;
-     let shape = args.shape.map(|n| n.to_string()).join(",");
-     let mut command = std::process::Command::new(&python);
-     command
-```
-
-**File**: `cuda-oxide/cute-rs-preview/examples/sm100_mla_decode_fp16_cute/cutedsl.py` (modified, +2/-2)
-```diff
-@@ -19,8 +19,8 @@ def __init__(self, cfg, data, clusters=None):
-         for name, digest in SOURCE_HASHES.items():
-             if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
-                 raise RuntimeError(f"pinned reference changed: {name}")
--        if importlib.metadata.version("nvidia-cutlass-dsl") != "4.7.0":
--            raise RuntimeError("this comparison requires nvidia-cutlass-dsl==4.7.0")
-+        if importlib.metadata.version("nvidia-cutlass-dsl") not in ("4.7.0", "4.8.1"):
-+            raise RuntimeError("this comparison requires nvidia-cutlass-dsl 4.7.0 or 4.8.1")
-         sys.path.insert(0, str(reference))
-         import torch
-         import cutlass
-```
-
----
-
-### Incident Patch 2: `03b79fa0` (2026-12-05)
-**Commit Message**: fix(cuda-core): wait for completion-event retirement (#1925)
-
-fix(cuda-core): wait for completion-event retirement before comparing
-context owners
+### Incident Patch 1: `31fdcbcd` (2026-12-06)
+**Commit Message**: fix(cutile): serialize and isolate the tile library persistence test from cache eviction (#1876)
 
 ## Summary
 
-The device_buffer ownership test compared an exact total `Context`
-strong count while a completed copy's temporary `Event` owner could
-still be on the host retirement queue, so it intermittently failed with
-`left: 3 / right: 4` even though allocation, context identity, stream
-ownership and data were all correct. The test now waits for the count to
-settle before comparing, keeping the exact assertions.
+Fix intermittent failures in
+`static_tilelib::global_accesses_after_a_foreign_call_execute`. The test
+expects a module-global value written by the first kernel launch to
+persist into the second launch. A concurrent test can clear the
+process-wide L1 kernel cache between those launches, causing the second
+launch to reload the module and read the initial value `0` instead of
+the expected `2`.
 
 ## Changes
 
-- `cuda-core/tests/device_buffer.rs`.
-- Add `wait_for_context_strong_count`: polls `Arc::strong_count` (5 ms
-interval, 5 s deadline, panics on expiry).
-- Derive `context_refs` from the pre-allocation sample (`+1`) and wait
-for convergence after `copy_from_host` before asserting.
+- Acquire the existing `common::cache_test_lock()` for both launches and
+their assertions. This prevents tests that clear the shared cache from
+interrupting the persistence check.
+- Preserve the existing launches and assertions.
 
 ## Testing
-Verified on B200,  Rust 1.98.0
 
-Signed-off-by: ruolingp <[REDACTED_EMAIL]>
+- A controlled L1 clear between launches reproduced the `0` versus `2`
+failure on the base commit. With the patch, the shared lock prevented
+the same clear and the original assertions passed.
+- Without the probe, the target test passed on its own and in both
+concurrent pairings, five runs per pairing. The full `cutile` GPU test
+binary passed three times. Each run reported 132 passed and 2 ignored.
 
-**File**: `cuda-core/tests/device_buffer.rs` (modified, +18/-1)
+- [ ] `just -f cuda-oxide/Justfile chec
+
+**File**: `cutile-rs/cutile/tests/common/mod.rs` (modified, +4/-0)
 ```diff
-@@ -18,6 +18,19 @@ fn lock_gated_test() -> MutexGuard<'static, ()> {
-         .unwrap_or_else(|poisoned| poisoned.into_inner())
- }
+@@ -44,6 +44,10 @@ pub fn supports_tile_ir(features: &[cutile_ir::requirements::Feature]) -> bool {
+ /// cache" must hold this lock for the whole measured window so no other test's
+ /// concurrent compile can move the counter between snapshots. All cache-state
+ /// tests (in `warmup.rs` and `warmup_bench.rs`) share this single lock.
++///
++/// Tests whose assertions depend on module-level state persisting across
++/// launches take it too: a cache clear or a default-tile-library change would
++/// otherwise reload the module and reset that state.
+ #[allow(dead_code)]
+ pub fn cache_test_lock() -> MutexGuard<'static, ()> {
+     static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+```
+
+**File**: `cutile-rs/cutile/tests/gpu.rs` (modified, +3/-3)
+```diff
+@@ -47,9 +47,6 @@ mod const_pointers;
+ #[path = "gpu/program_id.rs"]
+ mod program_id;
  
-+/// Waits until the context has exactly `expected` strong owners.
-+fn wait_for_context_strong_count(ctx: &Arc<CudaContext>, expected: usize) {
-+    let deadline = std::time::Instant::now() + Duration::from_secs(5);
-+    while Arc::strong_count(ctx) != expected {
-+        assert!(
-+            std::time::Instant::now() < deadline,
-+            "context strong count did not settle at {expected}: {}",
-+            Arc::strong_count(ctx)
-+        );
-+        std::thread::sleep(Duration::from_millis(5));
-+    }
-+}
-+
+-#[path = "gpu/launch_site.rs"]
+-mod launch_site;
+-
+ #[path = "gpu/add_refs.rs"]
+ mod add_refs;
+ 
+@@ -113,6 +110,9 @@ mod tensor_token;
+ // its stream Gates deadlock with any context-wide synchronize elsewhere in the
+ // same process (first-use module loads, eviction unloads), so it must not share
+ // a process with the rest of the suite. See that file's header.
++// `gpu/launch_site.rs` has its own binary (`tests/launch_site_suite.rs`): it
++// clears the process-global kernel cache, whose quiescence contract cannot hold
++// while other tests in the same process launch without the cache lock.
+ // 2026-08 codegen audit regressions, one module per fix; `audit_common`
+ // holds the shared compile/transfer/subprocess helpers.
+ // ---------------------------------------------------------------------------
+```
+
+**File**: `cutile-rs/cutile/tests/gpu/audit_short_circuit.rs` (modified, +3/-0)
+```diff
+@@ -97,6 +97,9 @@ fn logical_operators_lower_to_conditional_regions() {
  #[test]
- fn device_buffer_from_host_roundtrip() {
-     let _gated_test_guard = lock_gated_test();
-@@ -90,15 +103,19 @@ fn owned_wrapper_roundtrip_preserves_allocation_and_stream() {
- 
-     let ctx = CudaContext::new(0).unwrap();
-     let stream = ctx.new_stream().unwrap();
-+    // The live buffer adds exactly one context owner (its allocation) on top of
-+    // this context and its stream.
-+    let context_refs = Arc::strong_count(&ctx) + 1;
-     let values = [1_u32, 7, 42];
-     // SAFETY: the following blocking copy initializes the allocation before
-     // any read. All accesses use the allocation stream and finish before drop.
-     let mut words =
-         unsafe { DeviceBuffer::<u32>::uninitialized_async(&stream, values.len()) }.unwrap();
-     words.copy_from_host(&stream, &values).unwrap();
-+    wait_for_context_strong_count(&ctx, context_refs);
-     let ptr = words.cu_deviceptr();
-     let stream_refs = Arc::strong_count(&stream);
--    let context_refs = Arc::strong_count(&ctx);
-+    assert_eq!(Arc::strong_count(&ctx), context_refs);
- 
-     let counters = words.wrap_elem::<Counter>();
-     assert_eq!(counters.cu_deviceptr(), ptr);
+ fn logical_operators_short_circuit_on_the_device() {
+     common::with_test_stack(|| {
++        // HITS lives in the loaded module; keep it from reloading between
++        // these launches.
++        let _lock = common::cache_test_lock();
+         let and_launch = |flag: i32| {
+             let (out, _flag) = short_circuit_module::short_circuit_and(
+                 api::zeros::<i32>(&[1]).partition([1]),
 ```
 
----
-
-### Incident Patch 3: `fdf234ad` (2026-12-04)
-**Commit Message**: fix(cuda-oxide): reject direct calls to cute-rs placeholders that only lower inside another operation (#1915)
-
-## What This PR Does
-
-Rejects direct kernel/device calls to wrapper-only `cute-rs`
-placeholders (`Sm120EpilogueWarp128x128::store_atom` and
-`Mxf4TiledMma::gemm`) in `mir-importer` instead of letting their
-`unreachable!()` placeholder bodies inline into silent PTX `trap;`
-instructions:
-
-```text
-BEFORE:
-  epilogue.store_atom::<0, 0>(acc) / mma.gemm(...)
-    -> rustc inlined `unreachable!()` into a PTX `trap;`, dropping subsequent code
-
-AFTER:
-  #[inline(never)] stubs + canonical CuteFn classification in `mir-importer`
-    -> compile error naming `Sm120EpilogueWarp128x128::store_tile` / `Mxf4AccumulatorTile2x8::gemm`
-```
-
-## Verification
-
-* **GPU Execution (`RTX 5090`, `sm_120a`)**: `blockscale_gemm_cute`
-(`CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir`) runs bit-exact across all
-`4,194,304` FP16 outputs, while direct calls to `store_atom` and
-`Mxf4TiledMma::gemm` fail compilation with exact source spans.
-* **Tests & CI Gates**: `cargo test -p mir-importer -p cute-rs`,
-`rustc-codegen-cuda` unit tests, clippy (`-D warnings`), and
-`check-cute-layout-algebra.sh` pass.
-
-Closes #1913
-
---
-
-**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/classify.rs` (modified, +15/-1)
+**File**: `cutile-rs/cutile/tests/gpu/global_counter.rs` (modified, +6/-0)
 ```diff
-@@ -69,7 +69,7 @@ pub(super) fn classify_smem_mma_method_call(
-         .filter(|method| {
-             matches!(
-                 *method,
--                "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64"
-+                "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64" | "gemm"
-             )
-         })
-         .or_else(|| {
-@@ -143,6 +143,12 @@ pub(super) fn classify_smem_mma_method_call(
-         {
-             Some(CuteFn::TiledGemm)
-         }
-+        "gemm"
-+            if args.len() == 6
-+                && operand_ty(0).is_some_and(|ty| smem_mma::is_tiled_mma_receiver(&ty)) =>
-+        {
-+            Some(CuteFn::Mxf4TiledMmaGemmRejected)
-+        }
-         _ => None,
+@@ -44,6 +44,9 @@ mod atomic_counter_kernels {
+ #[test]
+ fn atomic_global_increments_are_unique_across_tile_programs() {
+     common::with_test_stack(|| {
++        // COUNTER lives in the loaded module; keep it from reloading between
++        // the two launches.
++        let _lock = common::cache_test_lock();
+         const N: usize = 1024;
+         let device = cuda_core::Context::new(0).expect("device");
+         let stream = device.new_stream().expect("stream");
+@@ -66,6 +69,9 @@ use global_kernels::update_counter_ordered;
+ #[test]
+ fn smoke_global_counter_ordered() {
+     common::with_test_stack(|| {
++        // COUNTER lives in the loaded module; keep it from reloading between
++        // the two launches.
++        let _lock = common::cache_test_lock();
+         let device = cuda_core::Context::new(0).expect("device");
+         let stream = device.new_stream().expect("stream");
+ 
+```
+
+**File**: `cutile-rs/cutile/tests/gpu/static_tilelib.rs` (modified, +3/-0)
+```diff
+@@ -1153,6 +1153,9 @@ fn global_accesses_after_a_foreign_call_execute() -> Result<(), Error> {
+     if !test_tilelib_available() {
+         return Ok(());
      }
- }
-@@ -186,6 +192,14 @@ pub(super) fn classify_epilogue_method_call(
-                 Some(CuteFn::EpilogueSyncReadyForTma)
-             }
-             "tma_half" if args.len() == 1 && tile_receiver => Some(CuteFn::EpilogueHalf),
-+            "store_atom"
-+                if args.len() == 2
-+                    && operand_ty(0).as_ref().is_some_and(|ty| {
-+                        epilogue::is_epilogue_warp_slice_receiver(ty).unwrap_or(false)
-+                    }) =>
-+            {
-+                Some(CuteFn::EpilogueStoreAtomRejected)
-+            }
-             _ => None,
-         };
-     }
++    // The counter lives in the loaded module. Keep other tests from evicting
++    // that module between launches.
++    let _guard = crate::common::cache_test_lock();
+     for launch in 0..2i32 {
+         let x = api::copy_host_vec_to_device(&Arc::new(iota()))
+             .sync()?
 ```
 
-**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/dispatch.rs` (modified, +14/-0)
+**File**: `cutile-rs/cutile/tests/launch_site_suite.rs` (added, +19/-0)
 ```diff
-@@ -520,6 +520,13 @@ pub(crate) fn try_translate_cute_call(
-             ctx, body, args, destination, target, block_ptr, prev_op, value_map, block_map,
-             loc.clone(),
-         ),
-+        CuteFn::Mxf4TiledMmaGemmRejected => input_err!(
-+            loc.clone(),
-+            TranslationErr::unsupported(
-+                "Mxf4TiledMma::gemm cannot be called directly: it is only lowered inside Mxf4AccumulatorTile2x8::gemm; call Mxf4AccumulatorTile2x8::gemm instead"
-+                    .to_owned()
-+            )
-+        ),
-         CuteFn::Nvfp4MmaAtom => smem_mma::emit::emit_nvfp4_mma_atom(
-             ctx, body, args, destination, target, block_ptr, prev_op, value_map, block_map,
-             loc.clone(),
-@@ -559,6 +566,13 @@ pub(crate) fn try_translate_cute_call(
-             block_map,
-             loc.clone(),
-         ),
-+        CuteFn::EpilogueStoreAtomRejected => input_err!(
-+            loc.clone(),
-+            TranslationErr::unsupported(
-+                "Sm120EpilogueWarp128x128::store_atom cannot be called directly: it is only lowered inside Sm120EpilogueWarp128x128::store_tile; call Sm120EpilogueWarp128x128::store_tile instead"
-+                    .to_owned()
-+            )
-+        ),
-         CuteFn::EpilogueSyncReusable => epilogue::emit::emit_sync(
-             ctx,
-             body,
-```
-
-**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/identity.rs` (modified, +14/-0)
-```diff
-@@ -538,6 +538,20 @@ mod canonical_path_tests {
-             ),
-             None
-         );
-+        assert_eq!(
-+            smem_mma_method_name_from_path(
-+                "cute_rs::nvgpu::warp::block_scaled::tiled::Mxf4TiledMma<...>>::gemm",
-+                "nvgpu::warp::block_scaled::tiled"
-+            ),
-+            Some("gemm")
-+        );
-+        assert_eq!(
-+            smem_mma_method_name_from_path(
-+                "cute_rs::nvgpu::warp::epilogue::Sm120EpilogueWarp128x128::store_atom",
-+                "nvgpu::warp::epilogue"
-+            ),
-+            Some("store_atom")
-+        );
-     }
- 
-     /// Check that epilogue matching requires each exact owner module.
-```
-
-**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/registry.rs` (modified, +4/-0)
-```diff
-@@ -101,6 +101,8 @@ pub(crate) enum CuteFn {
-     MmaPartitionB,
-     /// Accumulate a tiled MXF4 product using paired data and scale operands.
-     TiledGemm,
-+    /// Reject direct calls to `Mxf4TiledMma::gemm`, which only lowers inside `Mxf4AccumulatorTile2x8::gemm`.
-+    Mxf4TiledMmaGemmRejected,
-     /// Issue one 16x8x64 NVFP4 (E2M1 + E4M3, SF_VEC = 16) Tensor-Core MMA atom.
-     Nvfp4MmaAtom,
-     /// Overlay the fixed output layout on shared storage.
-@@ -109,6 +111,8 @@ pub(crate) enum CuteFn {
-     EpilogueWarpSlice,
-     /// Convert and scatter an accumulator fragment into shared FP16 output.
-     EpilogueStoreFragment,
-+    /// Reject direct calls to `Sm120EpilogueWarp128x128::store_atom`, which only lowers inside `store_tile`.
-+    EpilogueStoreAtomRejected,
-     /// Synchronize participating warps before output-buffer reuse.
-     EpilogueSyncReusable,
-     /// Publish shared output writes and synchronize before TMA stores.
-```
-
-**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/smem_mma/mod.rs` (modified, +10/-0)
-```diff
-@@ -191,6 +191,16 @@ pub(crate) fn decode_shared_tensor_receiver(ty: &Ty) -> Result<Option<SharedTens
-     behind_one_pointer(ty, decode_shared_tensor)
- }
- 
-+/// Recognize any `Mxf4TiledMma<SharedLayout>` receiver regardless of `SharedLayout` validity.
-+pub(crate) fn is_tiled_mma_receiver(ty: &Ty) -> bool {
-+    behind_one_pointer(ty, |inner| {
-+        Ok(adt(inner).filter(|(path, _)| path == TILED_MMA).map(|_| ()))
-+    })
-+    .ok()
-+    .flatten()
-+    .is_some()
-+}
+@@ -0,0 +1,19 @@
++/*
++ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++ * SPDX-License-Identifier: Apache-2.0
++ */
 +
- /// Recognize the tiled-MMA definition and decode its shared placement.
- pub(crate) fn decode_tiled_mma(ty: &Ty) -> Result<Option<TiledMmaRust>, String> {
-     let Some((path, args)) = adt(ty) else {
++//! Per-launch-site resolution tests, isolated in their own test binary.
++//!
++//! `cache_eviction_invalidates_hot_launch_sites` clears the process-global
++//! kernel cache, and the `unsafe` clear contract requires every stream that may
++//! run a cached kernel to be quiesced first. `cache_test_lock` only serializes
++//! cache-state tests, so while this module shared the `gpu` binary, a test that
++//! launched without the lock could have its module unloaded once the cleared
++//! site re-resolved. A separate integration-test target gives these tests their
++//! own process, where no other test can be launching.
++
++mod common;
++
++#[path = "gpu/launch_site.rs"]
++mod launch_site;
 ```
 
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs` (modified, +18/-7)
+**File**: `cutile-rs/scripts/run_gpu_tests.sh` (modified, +4/-0)
 ```diff
-@@ -358,15 +358,15 @@ fn is_cute_recognition_stub_identity(
-         CuteImplOwner::SharedTensor => method == "from_raw_parts",
-         CuteImplOwner::Mxf4TiledMma => matches!(
-             method,
--            "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64"
-+            "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64" | "gemm"
-         ),
-         CuteImplOwner::Mxf4AccumulatorTile2x8 => matches!(method, "zero" | "gemm"),
-         CuteImplOwner::Mxf4ScaleTile128 => method == "pairs_at_unchecked",
-         CuteImplOwner::Sm120Epilogue128x128 => matches!(
-             method,
-             "from_raw" | "get_slice" | "sync_reusable" | "sync_ready_for_tma" | "tma_half"
-         ),
--        CuteImplOwner::Sm120EpilogueWarp128x128 => method == "store_tile",
-+        CuteImplOwner::Sm120EpilogueWarp128x128 => matches!(method, "store_tile" | "store_atom"),
-         CuteImplOwner::PipelineTmaStore => {
-             matches!(
-                 method,
-@@ -3508,6 +3508,14 @@ mod tests {
-             "::nvgpu::warp::block_scaled::tiled::{impl#7}::load_a_128",
-             Some(CuteImplOwner::Mxf4TiledMma),
-         ));
-+        assert!(
-+            is_cute_recognition_stub_identity(
-+                "cute_rs",
-+                "::nvgpu::warp::block_scaled::tiled::{impl#7}::gemm",
-+                Some(CuteImplOwner::Mxf4TiledMma),
-+            ),
-+            "the rejected wrapper-only Mxf4TiledMma::gemm stub must not be body-translated"
-+        );
-         assert!(is_cute_recognition_stub_identity(
-             "cute_rs",
-             "::nvgpu::warp::block_scaled::fragments::{impl#4}::zero",
-@@ -3533,6 +3541,14 @@ mod tests {
-             "::nvgpu::warp::epilogue::{impl#9}::store_tile",
-             Some(CuteImplOwner::Sm120EpilogueWarp128x128),
-         ));
-+        assert!(
-+            is_cute_recognition_stub_identity(
-+                "cute_rs",
-+                "::nvgpu::warp::epilogue::{impl#3}::store_atom",
-+                Some(CuteImplOwner::Sm120EpilogueWarp128x128),
-+            ),
-+            "the rejected wrapper-only store_atom stub must not be body-translated"
-+        );
-         // Free functions with host-panicking bodies are recognized through the
-         // importer registry at their defining paths.
-         for path in [
-@@ -3614,11 +3630,6 @@ mod tests {
-             "::nvgpu::warp::block_scaled::tiled::{impl#7}::load_b_pair",
-             Some(CuteImplOwner::Mxf4TiledMma),
-         ));
--        assert!(!is_cute_recognition_stub_identity(
--            "cute_rs",
--            "::nvgpu::warp::epilogue::{impl#3}::store_atom",
--            Some(CuteImplOwner::Sm120EpilogueWarp128x128),
--        ));
-         assert!(!is_cute_recognition_stub_identity(
-             "other",
-             "::tensor::make_tensor_read",
-```
-
-**File**: `cuda-oxide/cute-rs-preview/cute-rs/src/nvgpu/warp/block_scaled/tiled.rs` (modified, +9/-2)
-```diff
-@@ -325,8 +325,12 @@ impl<SharedLayout> Mxf4TiledMma<SharedLayout> {
-     /// All 32 lanes must call this together. `a`, `b`, and `c` must use the
-     /// SM120 `m16n8k64` lane layout. Each scale pair must contain the first
-     /// K=32 scale followed by the second K=32 scale.
-+    ///
-+    /// This is a building block of
-+    /// [`Mxf4AccumulatorTile2x8::gemm`](crate::Mxf4AccumulatorTile2x8::gemm)
-+    /// and is only lowered as part of it: the compiler rejects a direct call.
-     #[must_use]
--    #[inline(always)]
-+    #[inline(never)]
-     pub unsafe fn gemm(
-         &self,
-         a: FragmentA,
-@@ -336,7 +340,10 @@ impl<SharedLayout> Mxf4TiledMma<SharedLayout> {
-         c: FragmentC,
-     ) -> FragmentC {
-         let _ = (self, a, scale_a, b, scale_b, c);
--        unreachable!("cute-rs block-scaled MMA executed outside recognized CuTe device compilation")
-+        unreachable!(
-+            "cute-rs `Mxf4TiledMma::gemm` executed outside recognized CuTe lowering; \
-+             call `Mxf4AccumulatorTile2x8::gemm` instead"
-+        )
-     }
+@@ -194,6 +194,10 @@ run_gpu_step \
+     "cutile GPU warmup and disk-cache tests" \
+     gpu_test tile cutile warmup_suite
  
-     /// Load this lane's `Float8E4M3FN` (`SF_VEC = 16`) scale quad for a 16-row A tile (`tile_m`).
-```
-
-**File**: `cuda-oxide/cute-rs-preview/cute-rs/src/nvgpu/warp/epilogue.rs` (modified, +8/-2)
-```diff
-@@ -298,15 +298,21 @@ impl Sm120EpilogueWarp128x128 {
-     /// the same control-flow path. This view must have been created with the
-     /// calling hardware warp and lane. No other warp may write the same atom
-     /// at the same time.
--    #[inline(always)]
-+    ///
-+    /// This is a building block of [`store_tile`](Self::store_tile) and is
-+    /// only lowered as part of it: the compiler rejects a direct call.
-+    #[inline(never)]
-     pub unsafe fn store_atom<const M_BAND: usize, const N_SLOT: usize>(&self, acc: FragmentC) {
-         const {
-             assert!(M_BAND < 2);
-             assert!(N_SLOT < 8);
-         }
- 
-         let _ = (self.base, self.warp_id, self.lane, acc);
--        unreachable!("cute-rs epilogue atom store executed outside recognized device compilation")
-+        unreachable!(
-+            "cute-rs `Sm120EpilogueWarp128x128::store_atom` executed outside recognized CuTe lowering; \
-+             call `Sm120EpilogueWarp128x128::store_tile` instead"
-+        )
-     }
- }
- 
++run_gpu_step \
++    "cutile GPU launch-site cache tests" \
++    gpu_test tile cutile launch_site_suite
++
+ run_gpu_step \
+     "reusable split-prefill and persistent RMSNorm kernels" \
+     gpu_test tile cutile-kernels gpu --ignored --serial
 ```
 
 #### Recent Merged Pull Requests:
@@ -3056,31 +2476,34 @@ Closes #1913
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix 
+## X. cutile): serialize and isolate the tile library persistence test from cache evic
 
 **RULE**:
-When implementing operations in `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cutile-rs/cutile/tests/common/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e597bee8`: cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31fdcbcd`: cutile): serialize and isolate the tile library persistence test from cache eviction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cutile-rs/cutile/tests/common/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\n\
+///
+/// Tests whose assertions depend on module-level state persisting across
+/// launches take it too: a cache clear or a default-tile-library change would
+/// otherwise reload the module and reset that state.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\n\
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e597bee8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31fdcbcd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

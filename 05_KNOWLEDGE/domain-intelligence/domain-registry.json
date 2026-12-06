@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T23:34:07.369Z",
+  "last_updated": "2026-12-06T23:44:15.859Z",
   "total_records": 3542,
   "domains": {
     "A": {
@@ -12270,8 +12270,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "08894d14c4e29916d5ad7f5dc760c9f87fe5780fe9790a701086e33ed04f3b6a",
-      "created_at": "2026-12-05T15:26:50.990Z"
+      "content_hash": "6a5499312ab84e75a49884f648ae46d28d8ef56c47728a077299c77b55d2e673",
+      "created_at": "2026-12-06T23:44:03.917Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12306,8 +12306,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "08279a9544528bdad9fc4acdd0b7d02b80bb719279de84250ef88386551592d0",
-      "created_at": "2026-12-05T15:27:01.153Z"
+      "content_hash": "ba91848607fd03402627be2a2cbbe1decc81135ef5641bbc591fdadb07009499",
+      "created_at": "2026-12-06T23:44:13.425Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -19192,8 +19192,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3dbf95bdc480a59701288e7eaac4a6ac5eb3382f89000b30bff6e858af0ea352",
-      "created_at": "2026-12-06T22:07:28.282Z"
+      "content_hash": "1427de8243805a49cb850dcb678f1866fd2dfe0437bb3651dd57e0a6f017338a",
+      "created_at": "2026-12-06T23:44:15.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -54998,8 +54998,8 @@
       "title": "Research & Knowledge Intelligence: LumineResearch/Lumine2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-research-knowledge-intelligence-lumineresearch-lumine2.md",
       "repository": "LumineResearch/Lumine2",
-      "content_hash": "e42b2b25df2138bcefa9532f6cd60526ad700a784d570cfa4dbebea8105c863d",
-      "created_at": "2026-12-02T19:56:42.752Z"
+      "content_hash": "a11fe5a7a47cdbe96104c111206e7eff97a46861e07292efd754163bb6b20533",
+      "created_at": "2026-12-06T23:44:01.389Z"
     },
     "DOM-D-886E13F0": {
       "record_id": "DOM-D-886E13F0",
@@ -55049,8 +55049,8 @@
       "title": "Research & Knowledge Intelligence: hf-lumineresearch-lumine2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-learnings-research-knowledge-intelligence-hf-lumineres.md",
       "repository": "hf-lumineresearch-lumine2-learnings",
-      "content_hash": "b858b7d599c5d1c157aac37cfa7c77484137d0cccb23115d75d3899589f8a3a8",
-      "created_at": "2026-12-02T19:57:40.574Z"
+      "content_hash": "b6647b6ab8a1a28769f7d245112896da2af88445f029dc8d520b8150013c5ce9",
+      "created_at": "2026-12-06T23:44:14.163Z"
     },
     "DOM-H-6B831FB8": {
       "record_id": "DOM-H-6B831FB8",

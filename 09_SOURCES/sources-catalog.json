@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "03b79fa0",
+    "sourceVersion": "31fdcbcd",
     "license": "Apache-2.0",
-    "contentHash": "ffdf34631b5ad044821696136daf1ee088797d75780fce72236c5bd66b77727d",
-    "lastHarvestedAt": "2026-12-05T15:26:50.403Z",
+    "contentHash": "3375014c5c09e5028bd1c5d4e638fa1f63d5ca0dd1220ac38a6a010e250d591e",
+    "lastHarvestedAt": "2026-12-06T23:44:03.397Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -13965,8 +13965,8 @@
     "sourceUrl": "https://huggingface.co/LumineResearch/Lumine2",
     "sourceVersion": "hf-lumineresearch-lumine2",
     "license": "Open-Source",
-    "contentHash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
-    "lastHarvestedAt": "2026-12-02T19:56:42.396Z",
+    "contentHash": "40630dbf8989b72d8a88859e38e2f377ae6df04f70e718c81e8a38bbee9a3248",
+    "lastHarvestedAt": "2026-12-06T23:44:01.111Z",
     "learningId": "learn-huggingface-lumineresearch-lumine2"
   },
   "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {
