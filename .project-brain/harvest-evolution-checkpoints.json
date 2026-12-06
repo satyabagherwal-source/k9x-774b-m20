@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T07:38:52.044Z",
+  "last_updated": "2026-12-06T07:49:18.526Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T07:38:50.439Z",
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-05T03:35:02.080Z",
+      "processed_at": "2026-12-06T07:49:14.640Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-05T21:40:16.728Z",
+      "processed_at": "2026-12-06T07:49:17.192Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2838,7 +2838,7 @@
       "staged_for_review": 0
     },
     "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md": {
-      "processed_at": "2026-12-02T09:39:13.078Z",
+      "processed_at": "2026-12-06T07:49:16.348Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4468,7 +4468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8277,
+  "total_dossiers_evaluated": 8280,
   "total_canonical_promoted": 765,
-  "total_staged_for_review": 6170
+  "total_staged_for_review": 6172
 }

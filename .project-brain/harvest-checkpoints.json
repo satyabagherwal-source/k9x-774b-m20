@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:38:43.802Z",
+  "last_updated": "2026-12-06T07:49:10.628Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2272,14 +2272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "content_hash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
-      "verified_at": "2026-12-02T09:39:08.374Z",
+      "content_hash": "a70d5e5cc9aa98f96e9bcf0579d93e84f2100837390bc7f41ebe7670780b3cbc",
+      "verified_at": "2026-12-06T07:48:58.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:39:08.374Z"
+      "last_updated": "2026-12-06T07:48:58.876Z"
     },
     "amplifthq/opentag": {
       "repository": "amplifthq/opentag",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
-      "verified_at": "2026-12-06T02:45:00.996Z",
+      "content_hash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
+      "verified_at": "2026-12-06T07:49:10.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:45:00.996Z"
+      "last_updated": "2026-12-06T07:49:10.627Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "1c04081bbbf94bf63389c44e55824daac747e28e25b79b25ff7b5d22385f615a",
-      "verified_at": "2026-12-05T03:34:52.778Z",
+      "content_hash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
+      "verified_at": "2026-12-06T07:49:00.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:34:52.778Z"
+      "last_updated": "2026-12-06T07:49:00.136Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",

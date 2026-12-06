@@ -16675,3 +16675,6 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `dea0de78` | Multi-dimensional audit evidence | 2026-12-06T07:28:31.836Z |
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-06T07:38:35.819Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `925c7d74` | Multi-dimensional audit evidence | 2026-12-06T07:38:43.792Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-06T07:48:58.866Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `d2204194` | Multi-dimensional audit evidence | 2026-12-06T07:49:00.125Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `680b00da` | Multi-dimensional audit evidence | 2026-12-06T07:49:10.617Z |

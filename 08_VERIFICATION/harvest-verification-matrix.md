@@ -16642,3 +16642,6 @@
 | `CYCLE-20261206-SDAU` | `2026-12-06T07:28:31.830Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12559` | Yes (`2c6769da...`) |
 | `CYCLE-20261206-5BC6` | `2026-12-06T07:38:35.814Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`3f160ce5...`) |
 | `CYCLE-20261206-5HHN` | `2026-12-06T07:38:43.787Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12560` | Yes (`f185bcd6...`) |
+| `CYCLE-20261206-IO31` | `2026-12-06T07:48:58.861Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`a70d5e5c...`) |
+| `CYCLE-20261206-IP1Z` | `2026-12-06T07:49:00.119Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12561` | Yes (`6f7e692c...`) |
+| `CYCLE-20261206-IX5G` | `2026-12-06T07:49:10.612Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12562` | Yes (`856a247d...`) |

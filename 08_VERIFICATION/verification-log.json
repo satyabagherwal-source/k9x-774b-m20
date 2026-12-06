@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-VCAI",
-    "timestamp": "2026-12-04T18:11:21.210Z",
-    "repository": "CrossPaste/crosspaste-desktop",
-    "learningId": "learn-github-crosspaste-crosspaste-desktop",
-    "contentHash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-VET0",
-    "timestamp": "2026-12-04T18:11:24.468Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "75be61748ca87cbdbf12ed9ce626493bebf1960dd223df55ae7654815dbcd431",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-VIDI",
-    "timestamp": "2026-12-04T18:11:29.094Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-D3QR",
     "timestamp": "2026-12-04T18:25:09.939Z",
     "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -7490,6 +7445,51 @@
     "repository": "storybookjs/storybook",
     "learningId": "learn-github-storybookjs-storybook",
     "contentHash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-IO31",
+    "timestamp": "2026-12-06T07:48:58.861Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "a70d5e5cc9aa98f96e9bcf0579d93e84f2100837390bc7f41ebe7670780b3cbc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-IP1Z",
+    "timestamp": "2026-12-06T07:49:00.119Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-IX5G",
+    "timestamp": "2026-12-06T07:49:10.612Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

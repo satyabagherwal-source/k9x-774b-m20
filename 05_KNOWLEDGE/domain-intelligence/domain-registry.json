@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T07:38:51.523Z",
+  "last_updated": "2026-12-06T07:49:17.968Z",
   "total_records": 3468,
   "domains": {
     "A": {
@@ -10834,8 +10834,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "9d1490e20fe3dfff5c16d4aabc578f8b11ca4a94be5c2702d28a7b77fd927bcf",
-      "created_at": "2026-12-06T02:45:01.595Z"
+      "content_hash": "22d38d1b713912da7479a37972f6f0a67f4222951230a637d083786c42c68f39",
+      "created_at": "2026-12-06T07:49:11.340Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10912,8 +10912,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "7a17a150b45d40c78d4f6ecea7bc369f82141af427bf6e0c32ed8339f415b79d",
-      "created_at": "2026-12-05T21:40:17.315Z"
+      "content_hash": "69cbdbbd8e7b8403341382941a5b44696ab67fc3e653a1203e90bbf855b1d7de",
+      "created_at": "2026-12-06T07:49:17.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -20457,8 +20457,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "02faf4fa1e73d406bdc9ef1c92faffb808802c5601ba030a43255f3a7c5c0801",
-      "created_at": "2026-12-05T03:34:53.310Z"
+      "content_hash": "6ebc0fbbef045fb40014f3959e3612e0d7dfcf12a182715f4ff2c78c578e3367",
+      "created_at": "2026-12-06T07:49:00.822Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -20484,8 +20484,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "fad7d4e821dba77636ba2c8d3d6b2591dae229f54871ff4691d5f64eb8c520ff",
-      "created_at": "2026-12-05T03:35:02.852Z"
+      "content_hash": "a69967ecf958db66b8722ff8e1d4c9c1c62c94199f630a4660bc50ab3609455e",
+      "created_at": "2026-12-06T07:49:15.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -20493,8 +20493,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "688022466def5ac3fb9b9b07bd325cefd124df1ff4411963e0236ab4ff3770fd",
-      "created_at": "2026-12-02T09:39:13.407Z"
+      "content_hash": "e4825957f59d7e9082980b2628e3ede5296cda9b1b523249ec9aa8585105baa9",
+      "created_at": "2026-12-06T07:49:16.734Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -34862,8 +34862,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "04b0651c3ed9ae452f6c339642569836842e4b41ce1099648c7ffefe951d1baa",
-      "created_at": "2026-12-02T09:39:08.672Z"
+      "content_hash": "a67423e03b150cd3e79008fb36108d301b084c5667477c8bd6f3d41a0df81630",
+      "created_at": "2026-12-06T07:48:59.212Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",

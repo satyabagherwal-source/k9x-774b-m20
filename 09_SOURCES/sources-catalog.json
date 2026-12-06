@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
-    "lastHarvestedAt": "2026-12-02T09:39:08.365Z",
+    "contentHash": "a70d5e5cc9aa98f96e9bcf0579d93e84f2100837390bc7f41ebe7670780b3cbc",
+    "lastHarvestedAt": "2026-12-06T07:48:58.866Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "42912e7a",
+    "sourceVersion": "680b00da",
     "license": "NOASSERTION",
-    "contentHash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
-    "lastHarvestedAt": "2026-12-06T02:45:00.988Z",
+    "contentHash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
+    "lastHarvestedAt": "2026-12-06T07:49:10.617Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "71934bea",
+    "sourceVersion": "d2204194",
     "license": "MIT",
-    "contentHash": "1c04081bbbf94bf63389c44e55824daac747e28e25b79b25ff7b5d22385f615a",
-    "lastHarvestedAt": "2026-12-05T03:34:52.770Z",
+    "contentHash": "6f7e692c4567b82dc90814e3987cb85e914fb40c204e5ed7767a828e71af16be",
+    "lastHarvestedAt": "2026-12-06T07:49:00.125Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {

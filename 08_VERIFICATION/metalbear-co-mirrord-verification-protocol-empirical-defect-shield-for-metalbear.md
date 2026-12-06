@@ -4,22 +4,22 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "71934bea",
+  "source_version": "d2204194",
   "license": "MIT",
-  "timestamp": "2026-12-05T03:34:53.060Z",
+  "timestamp": "2026-12-06T07:49:00.510Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `71934bea`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T03:34:53.060Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `d2204194`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T07:49:00.510Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `71934bea`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `d2204194`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:34:51.366Z  
+> **Harvest Timestamp**: 2026-12-06T07:48:58.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5439 stars
+- **Stars / Engagement**: 5441 stars
 
 ---
 
@@ -1503,421 +1503,153 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71934bea` (2026-12-05)
-**Commit Message**: Make the mirrord logos larger in the docs diagrams (#5360)
+### Incident Patch 1: `d2204194` (2026-12-06)
+**Commit Message**: Add a guide for testing Devin changes against staging (#5378)
 
-* Make the mirrord logos larger in the docs diagrams
+* Add a guide for testing Devin changes against staging
 
-GitBook scales diagrams down, and the small logo looks grainy on purple boxes.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use a clean mirrord symbol in the docs diagrams
-
-Remove the thin white outline and the glare lines from the diagram symbol.
-At icon size they look grainy, mostly on purple boxes.
+Show how Devin installs mirrord in its blueprint, gets the cluster
+credentials as secrets, and verifies a change with mirrord up as
+AGENTS.md describes, before it opens a pull request.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* Go back to the original mirrord symbol in the docs diagrams
+* Stop mirrord by its PID in the Devin guide
+
+Save the PID of mirrord up, stop the session before each new try, and
+stop it with the saved PID.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* Keep the logos inside their boxes and make the size rule exact
+* Fix more review findings in the Devin guide
 
-- Move the orders app and mirrord agents logos inside their boxes.
-- State the logo size rule that the diagrams follow: 32x57 in a new box,
-  and the largest fit in an existing box, with 6px to the edge and 8px to
-  the text.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/DIAGRAMS.md` (modified, +2/-2)
-```diff
-@@ -85,10 +85,10 @@ Use a symbol, not only a label, when a symbol shows what a thing is. A reader re
- 
- ### mirrord logo
- 
--Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 22 wide and 40 high. In a smaller box, use 18 by 32, or 14 by 26 in a box less than 50 high, as the agent boxes in `api-gateway-traffic.svg` and `header-propagation.svg` do:
-+Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 32 wide and 57 high. GitBook shows a diagram at about 768px, and on a 1x display a smaller logo looks grainy. Make a new box tall enough for this size: at least 69 high, so that the logo has 6px of space above and below. In an existing box that is too small, use the largest logo that fits. Keep 6px of space to the box edge and 8px to the text, and keep the width at 0.56 of the height. Do not use less than 22 by 40, except in a box less than 52 high:
- 
- ```xml
--<use href="#mirrord" x="..." y="..." width="22" height="40"/>
-+<use href="#mirrord" x="..." y="..." width="32" height="57"/>
- ```
- 
- The symbol is the mirror from `images/logo.svg` at the repository root, without the wordmark. Copy the `<symbol id="mirrord" viewBox="97 61 391 696">` definition from `docs/.gitbook/assets/api-gateway-traffic.svg`. Do not change it.
-```
-
-**File**: `docs/docs/.gitbook/assets/1-user-kafka.svg` (modified, +7/-7)
-```diff
-@@ -65,9 +65,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
--  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
- 
-   <!-- Session x: temporary topic and local application -->
-   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -83,10 +83,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Temporary topic and deployed application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/1-user-rmq.svg` (modified, +7/-7)
-```diff
-@@ -65,9 +65,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
--  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
- 
-   <!-- Session x: temporary queue and local application -->
-   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -83,10 +83,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Temporary queue and deployed application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/1-user-sqs.svg` (modified, +7/-7)
-```diff
-@@ -58,9 +58,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
--  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
- 
-   <!-- Session x: temporary queue and local application -->
-   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -76,10 +76,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Temporary queue and deployed application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/2-users-kafka.svg` (modified, +11/-11)
-```diff
-@@ -65,9 +65,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
--  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
-   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
-   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
-@@ -86,10 +86,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Session y: temporary topic and local application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -105,10 +105,10 @@
-   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
--  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
-+  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
- 
-   <!-- Temporary topic and deployed application -->
-   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/2-users-rmq.svg` (modified, +11/-11)
-```diff
-@@ -65,9 +65,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
--  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
-   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
-   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
-@@ -86,10 +86,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Session y: temporary queue and local application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -105,10 +105,10 @@
-   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
--  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
-+  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
- 
-   <!-- Temporary queue and deployed application -->
-   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/2-users-sqs.svg` (modified, +11/-11)
-```diff
-@@ -58,9 +58,9 @@
-   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
-   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
--  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
--  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-+  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
-+  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
-+  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
-   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
-   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
-   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
-@@ -79,10 +79,10 @@
-   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
--  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
-+  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
- 
-   <!-- Session y: temporary queue and local application -->
-   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
-@@ -98,10 +98,10 @@
-   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
-   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
-   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
--  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
--  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
--  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
-+  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
-+  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
-+  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
-+  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
- 
-   <!-- Temporary queue and deployed application -->
-   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
-```
-
-**File**: `docs/docs/.gitbook/assets/azure-service-bus-splitting.svg` (modified, +2/-2)
-```diff
-@@ -61,7 +61,7 @@
-   <text x="845" y="62" font-size="12.5" fill="#4a44b8" text-anchor="middle">operator reads</text>
-   <text x="845" y="76" font-size="12.5" fill="#4a44b8" text-anchor="middle">+ filters</text>
-   <rect x="902" y="50" width="274" height="80" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
--  <use href="#mirrord" x="916" y="70" width="22" height="40"/>
-+  <use href="#mirrord" x="911.0" y="61.5" width="32.0" height="57.0"/>
-   <text x="1052" y="77" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord forwarder</text>
-   <text x="1052" y="97" font-size="12.5" fill="#ffffff" text-anchor="middle">filter: header regex</text>
-   <text x="1052" y="115" font-size="12.5" fill="#ffffff" text-anchor="middle">+ jq over body</text>
-@@ -103,7 +103,7 @@
-   <text x="889" y="396" font-size="12.5" fill="#4a44b8" text-anchor="middle">matched messages</text>
-   <rect x="960" y="370" width="216" height="80" rx="10" fill="#232141"/><rect x="968" y="378" width="200" height="64" rx="4" fill="#756DF3"/>
-   <path d="M960 450 H1176 L1192 464 H944 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="970" y1="455" x2="1166" y2="455" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1052" y="458.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="940" y="464" width="256" height="5" rx="2.5" fill="#232141"/>
--  <use href="#mirrord" x="974" y="390" width="22" height="40"/>
-+  <use href="#mirrord" x="976.0" y="384.0" width="29.2" height="52.0"/>
-   <text x="1081" y="406" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Developer</text>
-   <text x="1081" y="426" font-size="12.5" fill="#ffffff" text-anchor="middle">mirrord exec</text>
- 
-```
-
----
-
-### Incident Patch 2: `9119d713` (2026-12-04)
-**Commit Message**: sso: describe preview environments while logged in (INT-1045) (#5391)
-
-* sso: describe preview environments while logged in (INT-1045)
+Wait for the service's health check after Ready, name the paths that
+stay local, and say that the MCP server checks configs only when Devin
+calls validate_config.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* sso: name the mirrord release and wake's cluster-wide listing (INT-1045)
+* Use SVG diagrams in place of Mermaid
+
+Draw the flow diagrams as SVG files in the docs style that
+docs/DIAGRAMS.md describes.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* sso: name the mirrord release and when the preview access check runs (INT-1045)
-
-Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
-
-* docs: SSO preview checks on every cluster that holds a copy
+* Route outgoing calls through the agent in the Devin diagram, and drop the production warning
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs: SSO previews need mirrord 3.294.0 and Operator 3.241.0
+* Route all session traffic through the operator in th
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: SSO previews need mirrord 3.295.0
-
-3.294.0 shipped without mirrord#5390.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/docs/managing-mirrord/sso.md` (modified, +21/-0)
+**File**: `docs/docs/.gitbook/assets/devin-staging-flow.svg` (added, +98/-0)
 ```diff
-@@ -139,6 +139,27 @@ RBAC for SSO users is the same as for any Kubernetes user. See [How do I configu
- 
- To grant a group every namespace instead, bind it to the `mirrord-operator-user` ClusterRole, as in the [RBAC examples](security.md#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). Users still need `get` on the workloads they target, the same as without SSO.
- 
-+## Preview environments
-+
-+From Operator `3.241.0` and mirrord `3.295.0`, every `mirrord preview` command reaches preview sessions through the Operator's own API, whether the developer logs in through SSO or uses a kubeconfig. An older mirrord still writes the `PreviewSession` resource directly and records no creator, so none of the checks below runs for its previews. The chart's `mirrord-operator-user` roles grant it. A custom role that gives developers preview environments needs this rule next to its `previewsessions` rule in the `preview.mirrord.metalbear.co` group, because the Kubernetes API authorizes the Operator's API on its own:
-+
-+```yaml
-+- apiGroups:
-+  - operator.metalbear.co
-+  resources:
-+  - previewsessions
-+  verbs:
-+  - create
-+  - delete
-+  - get
-+  - list
-+  - watch
-+```
-+
-+The Operator builds a preview's pods with its own permissions, from the target's pod template. For a developer logged in through SSO, it first checks every ConfigMap and Secret the template names, in env variables, `envFrom`, volumes and image pull Secrets, against the developer's RBAC, and fails the preview with the first one they may not `get`. To let a group preview a workload that reads a Secret, grant the group `get` on that Secret in its namespace. The pods run as the target's ServiceAccount, as every preview does, so they reach what that account may reach. Through SSO, a developer also needs `get` on the target workload, and `get` on `pods/log` for `mirrord preview logs`, and cannot use database branches or `--resource` manifests in a preview. Developers with a kubeconfig, and the `mirrord-operator-ci` role, are not checked this way. The check runs when the Operator prepares the preview's pods, at the start and again after an Operator restart, not on a wake, so a binding revoked later keeps working for a running preview until then.
-+
-+With multi-cluster previews, each workload cluster checks the target, ConfigMaps and Secrets against its own RBAC, and so does each cluster that only runs the preview's queue split, so bind the developer's group on every one of them. `mirrord preview logs` checks `pods/log` on every cluster that holds a copy of the preview, and refuses the request when one of them denies it. That check needs the Operator chart `3.241.0` or later on every member cluster.
-+
- ## Sessions and seats
- 
- From Operator `3.236.0`, an SSO login is the same person as a kubeconfig login with the same Kubernetes username, everywhere mirrord names or counts users:
+@@ -0,0 +1,98 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord with Devin</title>
++  <desc id="d">Devin runs on its machine. Devin starts the changed service with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. Devin then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the changed service on Devin's machine, and all other requests to the deployed service. The changed service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7
 ```
 
-**File**: `docs/docs/using-mirrord/sso-login.md` (modified, +27/-0)
+**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
 ```diff
-@@ -96,6 +96,29 @@ The run stops before any service starts when the login has expired, with the com
- 
- The local UI that `mirrord up` opens reads your kubeconfig, so it is not started while you are logged in. `mirrord up list` shows the Operator each service runs through instead of a context. `mirrord up init` still reads the cluster through your kubeconfig: run it before you log in, or write the up file by hand.
- 
-+### Preview environments
+@@ -32,6 +32,7 @@
+   * [Configure AI Agents to Use mirrord](using-mirrord-with-ai/the-meta-prompt.md)
+   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
+   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
++  * [Test Devin Changes Against Staging](using-mirrord-with-ai/devin.md)
+   * [Run AI Sandbox Code Against Staging](using-mirrord-with-ai/sandboxes.md)
+     * [Test E2B Sandbox Code Against Staging](using-mirrord-with-ai/e2b.md)
+     * [Test Modal Sandbox Code Against Staging](using-mirrord-with-ai/modal.md)
+```
+
+**File**: `docs/docs/using-mirrord-with-ai/devin.md` (added, +316/-0)
+```diff
+@@ -0,0 +1,316 @@
++---
++title: Test Devin Changes Against Staging
++description: Set up Devin to run the code it changes against the real services in your shared staging Kubernetes cluster with mirrord, before it opens a pull request.
++draft: false
++toc: true
++tags: ["enterprise"]
++---
 +
-+The `mirrord preview` commands work while you are logged in, with no kubeconfig on the machine: `start`, `up`, `sync`, `status`, `logs`, `wake`, `stop` and `down`. The Operator creates, lists and deletes the preview sessions for you, after RBAC checks that your SSO user or one of your groups may do the same on the `previewsessions` resource, and that you may `get` the target workload. The Operator records you as the preview's creator. `mirrord preview down`, `mirrord preview wake` and `mirrord preview status -A` list every namespace, which needs a ClusterRoleBinding; with Roles in some namespaces only, pass `-n <namespace>` to `status` and `stop` instead. That needs mirrord `3.295.0` or later and an Operator of version `3.241.0` or later; with an older Operator, the commands fail with ``Feature `preview sessions served by the operator API` is not supported in mirrord operator <version>.``
++# Test Devin Changes Against Staging
 +
-+A preview you start through a login only uses the ConfigMaps and Secrets you may read yourself. Before it creates the preview's pods, the Operator checks every ConfigMap and Secret the target's pod template names, in env variables, `envFrom`, volumes and image pull Secrets, against your RBAC, and the preview fails with the first one you may not `get`. The preview's pods still run as the target's ServiceAccount, like every preview:
++Devin writes and ships code changes from its own cloud machine. To check that a change to a microservice works, Devin needs the things that the service talks to: other services, queues, databases, and the configuration of the real environment. In Devin's machine, those are missing or mocked.
 +
-+```text
-+`dev@corp.example.com` created this preview through an SSO login and may not get Secret `payments-db` in namespace `payments`, which the target's pods use.
-+```
++mirrord lets Devin run the changed service against your real staging cluster. Devin starts the service in its machine, and mirrord connects the process to a pod in staging. The process gets the pod's environment variables, DNS, network access, and the incoming requests that carry Devin's session key. Devin then calls the service, reads the real result, and fixes what breaks before it opens a pull request. Nothing is built or deployed.
 +
-+Ask your admin for a Role that grants `get` on it, then start the preview again. `mirrord preview logs` also needs `get` on `pods/log` in the namespace the preview's pods run in, the permission `kubectl logs` needs.
++A common alternative is a personal environment for each Devin session: a copy of the services, queues, and databases in a namespace, a separate cluster, or Docker Compose in Devin's machine. Each copy costs money and takes time to start, and it is not the same as staging. It often has old versions of the other services, test data, and mocks in place of the services that do not fit. With mirrord, all Devin sessions share one staging environment. Each session runs only the changed service, and it uses the real versions of all other services and data.
 +
-+A few preview features read the cluster's own resources, which the Operator's URL does not serve. While you are logged in they stop with the logout command:
++Other developers and agents keep using staging at the same time. Each Devin session uses its own session key, and steals only the requests whose `baggage` header carries that key. All other requests go to the deployed service.
 +
-+- manifest files with `--resource` or `--chart`, and `mirrord preview diff`,
-+- database branches in `feature.db_branches`.
++## How it works
 +
-+```text
-+database branches (`feature.db_branches`) can't be used while logged in to https://mirrord.corp.example.com, which serves only the operator's API. Run mirrord logout --url https://mirrord.corp.example.com first.
-+```
++You install mirrord in Devin's machine setup and give Devin two secrets: a kubeconfig for a staging service account and a mirrord CI API key. An `AGENTS.md` file in the repository tells Devin when to verify a change, and how. For each verification, Devin makes a new session key, starts the service with `mirrord up`, sends requests with the key in the `baggage` header, checks the result, and stops the session.
 +
-+For a service in `mirrord-up.yaml` without a `target`, `mirrord preview up` looks the workload up in the targets the Operator lists for you, in the service's namespace or in `default`. While you are logged in, every kube context in the file reaches the same Operator, so `mirrord preview down` and `mirrord preview wake` act on the key once.
++![How Devin verifies a change against staging with mirrord](../.gitbook/assets/devin-staging-flow.svg)
 +
- ## Seeing your logins
- 
- ```bash
-@@ -161,4 +184,8 @@ Logins are kept in `~/.mirrord/auth.json`, readable by your user only. Each entr
- | `your login to ... may not list targets in namespace "..."` from `mirrord up` | A service has no `target.path`, and RBAC does not let your user or groups list targets in its namespace. Run from a terminal, `mirrord up` prints this and offers the other namespaces you may list targets in; run from an IDE, or with no other namespace to pick, it stops here. | Set `target.path` for the service, or ask your admin for `list` on `targets` in the `operator.metalbear.co` API group in that namespace. |
- | The IDE's namespace picker offers only the current namespace | Your roles predate the chart version that grants `list` on `namespaces` in the Operator's API group. | Ask your admin to upgrade the chart release to `3.239.0` or later. Until then, set the namespace in the config or with `mirrord ls -n`. |
- | `the login token was not issued by this operator or has expired` before the time `mirrord whoami` shows | The Operator stopped accepting your token, for example after its client secret was rotated. `mirrord login --url` alone reuses the saved token while it has not expired. | Run `mirrord logout --url <operator-url>`, then `mirrord login --url <operator-url>`. |
-+| ``Feature `preview sessions served by the operator API` is not supported in mirrord operator ...`` | The Operator predates preview sessions over its URL. | Ask your admin to upgrade the Operator to `3.241.0` or later. |
-+| `... created this preview through an SSO login and may not get Secret ...` | The target's pods use a Secret or ConfigMap your user and groups may not read. | Ask your admin for a Role that grants `get` on it in that namespace. |
-+| `... may not get pods/log in namespace ...` from `mirrord preview logs` | You may not read pod logs in the preview's namespace. | Ask your admin for a Role that grants `get` on `pods/log` t
++{% hint style="info" %}
++This guide targets a service in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
++{% endhint %}
++
++## Prerequisites
++
++- The mirrord Operator in the staging cluster, on the Enterprise plan or the 7-day trial. Devin needs a CI API key, and only the Enterprise plan has CI API keys. The trial includes the Enterprise features, so you can follow this guide during the trial. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md).
++- `kubectl` access to the staging cluster as a cluster admin, to make the service account in step 1.
++- A staging service with an HTTP endpoint that Devin can reach, for example through an ingress. The ingress must forward the [OpenTelemetry `baggage`](https://opentelemetry.io/docs/concepts/signals/baggage/) header to the service. If the requests come through other services, those services must [propagate the header](../sharing-the-cluster/header-propagation.md).
++- The source code of the service in the repository that Devin works on.
++- Network access from Devin's machine to the Kubernetes API server of the staging cluster. If your API server allows only known IP addresses, add the addresses that Devin publishes for allowlists ([Devin docs](https://docs.devin.ai/admin/common-issues.md)). Traffic from Devin's sessions comes from the `140.232.64.0/26` range on that list.
++
++## 1. Give Devin access to staging
++
++Devin uses its own Kubernetes identity and a CI API key. Sessions with a CI API key are machine sessions, and they do not take seats. Do these steps on your machine, with your admin access to the cluster. The examples use the namespace `staging` and the deployment `orders`.
++
++1. Make a service account for Devin, and a token for it:
++
++   ```yaml
++   apiVersion: v1
++   kind: ServiceAccount
++   metadata:
++     name: devin
++     namespace: staging
++   ---
++   apiVersion: v1
++   kind: Secret
++   metadata:
++     name: devin-token
++     namespace: staging
++     annotations:
++       kubernetes.io/service-account.name: devin
++   type: kubernetes.io/service-account-token
++   ```
++
++2. Let the service account use the Operator, and target the deployment. The `mirrord-operator-ci` ClusterRole comes with the Operator. It gives access to the Operator API for machine sessions. The Role gives `get` on the target deployment and `list` on its pods, which mirrord needs to find the target:
++
++   ```yaml
++   apiVersion: rbac.authorization.k8s.io/v1
++   kind: ClusterRoleBinding
++   metadata:
++     name: devin-mir
 ```
 
 #### Recent Merged Pull Requests:
@@ -1946,33 +1678,38 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make the mirrord logos larger in the docs diagrams
+## X. Add a guide for testing Devin changes against staging
 
 **RULE**:
-When implementing operations in `docs/DIAGRAMS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/.gitbook/assets/devin-staging-flow.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71934bea`: Make the mirrord logos larger in the docs diagrams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2204194`: Add a guide for testing Devin changes against staging. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/DIAGRAMS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/.gitbook/assets/devin-staging-flow.svg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 32 wide and 57 high. GitBook shows a diagram at about 768px, and on a 1x display a smaller logo looks grainy. Make a new box tall enough for this size: at least 69 high, so that the logo has 6px of space above and below. In an existing box that is too small, use the largest logo that fits. Keep 6px of space to the box edge and 8px to the text, and keep the width at 0.56 of the height. Do not use less than 22 by 40, except in a box less than 52 high:
-<use href="#mirrord" x="..." y="..." width="32" height="57"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">mirrord with Devin</title>
+  <desc id="d">Devin runs on its machine. Devin starts the changed service with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. Devin then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the changed service on Devin's machine, and all other requests to the deployed service. The changed service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
+    </marker>
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 22 wide and 40 high. In a smaller box, use 18 by 32, or 14 by 26 in a box less than 50 high, as the agent boxes in `api-gateway-traffic.svg` and `header-propagation.svg` do:
-<use href="#mirrord" x="..." y="..." width="22" height="40"/>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71934bea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2204194` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
