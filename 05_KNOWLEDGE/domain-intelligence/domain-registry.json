@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T00:25:11.207Z",
+  "last_updated": "2026-12-06T00:36:28.274Z",
   "total_records": 3459,
   "domains": {
     "A": {
@@ -10192,8 +10192,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "03fe6f348122d56bcba86b06ee89010c0f8d9d5e5e87794d4e8c595917e71cb4",
-      "created_at": "2026-12-05T23:07:52.526Z"
+      "content_hash": "ff77552a13219f9e5e2fd40eb018e20939e4dec523760f351fecb273397c1a12",
+      "created_at": "2026-12-06T00:36:28.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16886,8 +16886,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "af7bd94df81215701829a96c26ed3d66df3e703ba7b43eb4b31d8bd8325e9f2b",
-      "created_at": "2026-12-02T02:28:34.412Z"
+      "content_hash": "f1514418093e70647b2704d6127d61f67323648cc57834c78617ef07860fd94a",
+      "created_at": "2026-12-06T00:36:12.905Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -16937,8 +16937,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "94b117336c7d75bad4dc794bda4bc7c922077785aa2642d050d818fd131fec9e",
-      "created_at": "2026-12-02T02:28:48.764Z"
+      "content_hash": "6438649441048e036f27bee06855fb67ba2cd0dc0e273beda3c54d8a3b8a0b7a",
+      "created_at": "2026-12-06T00:36:27.006Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -25158,8 +25158,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "ff4a68248b16d21dcf5167a784f4ed27c4259b634907017b71303e93a1bf6f10",
-      "created_at": "2026-12-04T19:08:18.728Z"
+      "content_hash": "28c27c5ccd581f8908ecd53a159d67001728e99e6fa878010ee4e7ec10655c64",
+      "created_at": "2026-12-06T00:36:16.520Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25167,8 +25167,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "6da7f2847da20cc219d48ca8378e62a840dc9447a53194ec0fda555782724737",
-      "created_at": "2026-12-04T19:08:36.657Z"
+      "content_hash": "bf05849700cf19a1ccb19ef9b6b8a5ffd8728a8836c4e92e3f1411e3441ef0fd",
+      "created_at": "2026-12-06T00:36:25.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",

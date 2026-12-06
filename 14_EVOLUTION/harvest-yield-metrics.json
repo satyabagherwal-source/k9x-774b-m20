@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T00:25:04.488Z",
-  "total_cycles_completed": 15647,
-  "total_learnings_persisted": 15647,
+  "last_updated": "2026-12-06T00:36:15.723Z",
+  "total_cycles_completed": 15649,
+  "total_learnings_persisted": 15649,
   "total_rules_promoted": 13541,
   "history": [
-    {
-      "timestamp": "2026-12-05T07:02:34.034Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T07:02:36.618Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T07:14:05.177Z",
       "repository": "XingChen-AGI/TeleOCR",
@@ -1403,6 +1389,20 @@
       "repository": "skyhook-io/radar",
       "learningId": "learn-github-skyhook-io-radar",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T00:36:12.513Z",
+      "repository": "argmaxinc/whisperkit-coreml",
+      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T00:36:15.723Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-P7TA",
-    "timestamp": "2026-12-04T06:26:45.070Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-0EQ7",
-    "timestamp": "2026-12-04T06:35:27.247Z",
-    "repository": "Qwen/Qwen4-35B-A3B-FP8",
-    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-    "contentHash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-0GII",
     "timestamp": "2026-12-04T06:35:29.562Z",
     "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
@@ -7492,6 +7462,36 @@
     "contentHash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-24B9",
+    "timestamp": "2026-12-06T00:36:12.501Z",
+    "repository": "argmaxinc/whisperkit-coreml",
+    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+    "contentHash": "db18b820190ddd45245b363a1b57c4a0cc5cfc03ddf7e3f246bc4e4fe9bff635",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-26Q8",
+    "timestamp": "2026-12-06T00:36:15.632Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

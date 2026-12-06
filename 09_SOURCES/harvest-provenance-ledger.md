@@ -16568,3 +16568,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-06T00:24:54.980Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7c643f45` | Multi-dimensional audit evidence | 2026-12-06T00:24:57.620Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `952672f5` | Multi-dimensional audit evidence | 2026-12-06T00:25:04.483Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-06T00:36:12.506Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `123543c4` | Multi-dimensional audit evidence | 2026-12-06T00:36:15.637Z |

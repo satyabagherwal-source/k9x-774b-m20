@@ -16535,3 +16535,5 @@
 | `CYCLE-20261206-NLJ4` | `2026-12-06T00:24:54.976Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`299dd3a2...`) |
 | `CYCLE-20261206-NNKE` | `2026-12-06T00:24:57.614Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12499` | Yes (`4fa33f38...`) |
 | `CYCLE-20261206-NSV3` | `2026-12-06T00:25:04.479Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12500` | Yes (`a53abdca...`) |
+| `CYCLE-20261206-24B9` | `2026-12-06T00:36:12.501Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`db18b820...`) |
+| `CYCLE-20261206-26Q8` | `2026-12-06T00:36:15.632Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | Yes (`8eeb6136...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T00:25:11.619Z",
+  "last_updated": "2026-12-06T00:36:28.897Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T23:27:56.969Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-05T23:07:51.661Z",
+      "processed_at": "2026-12-06T00:36:27.387Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1448,7 +1448,7 @@
       "staged_for_review": 1
     },
     "astral-sh-ruff-learnings.md": {
-      "processed_at": "2026-12-04T19:08:35.391Z",
+      "processed_at": "2026-12-06T00:36:24.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2578,7 +2578,7 @@
       "staged_for_review": 0
     },
     "hf-argmaxinc-whisperkit-coreml-learnings.md": {
-      "processed_at": "2026-12-02T02:28:48.472Z",
+      "processed_at": "2026-12-06T00:36:26.587Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8157,
+  "total_dossiers_evaluated": 8160,
   "total_canonical_promoted": 762,
-  "total_staged_for_review": 6085
+  "total_staged_for_review": 6087
 }

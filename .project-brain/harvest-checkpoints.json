@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T00:25:04.491Z",
+  "last_updated": "2026-12-06T00:36:15.728Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1595,14 +1595,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "content_hash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
-      "verified_at": "2026-12-02T02:28:34.147Z",
+      "content_hash": "db18b820190ddd45245b363a1b57c4a0cc5cfc03ddf7e3f246bc4e4fe9bff635",
+      "verified_at": "2026-12-06T00:36:12.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:28:34.147Z"
+      "last_updated": "2026-12-06T00:36:12.517Z"
     },
     "Qwen/Qwen3-8B": {
       "repository": "Qwen/Qwen3-8B",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
-      "verified_at": "2026-12-04T19:08:18.232Z",
+      "content_hash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+      "verified_at": "2026-12-06T00:36:15.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:08:18.232Z"
+      "last_updated": "2026-12-06T00:36:15.727Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

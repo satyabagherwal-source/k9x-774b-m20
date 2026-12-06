@@ -1215,8 +1215,8 @@
     "sourceUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceVersion": "hf-argmaxinc-whisperkit-coreml",
     "license": "Open-Source",
-    "contentHash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
-    "lastHarvestedAt": "2026-12-02T02:28:34.138Z",
+    "contentHash": "db18b820190ddd45245b363a1b57c4a0cc5cfc03ddf7e3f246bc4e4fe9bff635",
+    "lastHarvestedAt": "2026-12-06T00:36:12.506Z",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml"
   },
   "hf-qwen-qwen3-8b": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "b5e6cc28",
+    "sourceVersion": "123543c4",
     "license": "MIT",
-    "contentHash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
-    "lastHarvestedAt": "2026-12-04T19:08:18.223Z",
+    "contentHash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+    "lastHarvestedAt": "2026-12-06T00:36:15.637Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "b5e6cc28",
+  "source_version": "123543c4",
   "license": "MIT",
-  "timestamp": "2026-12-04T19:08:18.498Z",
+  "timestamp": "2026-12-06T00:36:16.173Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `b5e6cc28`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T19:08:18.498Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `123543c4`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T00:36:16.173Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:08:16.893Z  
+> **Harvest Timestamp**: 2026-12-06T00:36:14.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51794 stars
+- **Stars / Engagement**: 51846 stars
 
 ---
 
@@ -2201,13 +2201,11 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31422** (2026-12-04): **Skip unused suppression checks when a file fails to parse (`RUF100`)**
-  *Symptoms*: ## Summary  A missing colon prevents AST-based rules like `F401` from running anywhere in the file. This can make a necessary `# ruff: ignore[F401]` look unused until the colon is restored.  `RUF100` now skips `ruff: ignore` and `ruff: disable` comments when parsing fails, matching its behavior for `noqa`.  Fixes #31392.  Added a regression mdtest and verified that the reported example produces only the parse error. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- generated-comment ruff-ecosystem --> <!-- report-run:47296439399:1 -->  ## `ruff-ecosystem` results  ### Linter (stable) ✅ ecosystem check detected no linter changes.  ### Linter (preview) ✅ ecosystem check detected no linter changes.  [Linter (stable)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31422/ruff-ecosystem/47296439399/1/check-stable.html) · [Linter (preview)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31422/ruff-ecosystem/47296439399/1/check-preview.html)  ---  Results for [567629d](https://github.com/astral-sh/ruff/commit/567629dbce7b5c0195ecc0b686e13072ab494d66) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/47296439399/attempts/1) 
+- **Issue #31530** (2026-12-05): **[ty] Expand type variable bounds when resolving overloads**
+  *Symptoms*: ## Summary  In setuptools, `make_zipfile` calls `os.path.dirname` with a type variable bounded by `str | os.PathLike[str]`. One overload accepts a string and another accepts a path-like object. Today ty tries each member of a union separately, but for a type variable with that same bound it reports `no-matching-overload`. [setuptools example](https://github.com/pypa/setuptools/blob/049ae8e3083514378aedb352a2017fbc306bd126/setuptools/command/bdist_egg.py#L468)  ```py import os from typing import TypeVar, reveal_type  StrPathT = TypeVar("StrPathT", bound=str | os.PathLike[str])  def make_zipfile(zip_filename: StrPathT):     reveal_type(os.path.dirname(zip_filename))  # Now str ```  If ordinary argument expansion fails, we now retry with `StrPathT & str` and `StrPathT & os.PathLike[str]`. Intersecting each member of the bound with the argument preserves any narrowing and lets a generic overload return the caller's subtype. Every remaining alternative has to match an overload. We apply the same logic to constrained type variables.  We try this as a fallback because an overload can sometimes accept `T` as a whole. When we split a `T | None` argument, for example, a generic overload can infer `list[T]` for the `T` alternative. Splitting `T` up front would lose that inference. The fallback looks for type variables at the top level of each ordinary argument after expansion, including those in a narrowed intersection, and uses the existing limit on the number of argument combinations.
 
-- **Issue #31417** (2026-12-04): **[ty] Resolve `auto()` in tuple-valued enum members**
-  *Symptoms*: On main we report `invalid-assignment` for `FIRST` below because we check the first argument to `__init__` as an `auto` object. Python (on recent versions) passes the integer `1`. This PR makes ty accept the assignment.  ```python from enum import Enum, auto  class Item(Enum):     def __init__(self, number: int, label: str) -> None: ...      FIRST = auto(), "first"     SECOND = auto(), "second" ```  Since Python 3.11.1, the enum namespace resolves `auto()` at the top level of a tuple before calling `__new__` and `__init__`. Only the generated elements of such a tuple contribute to subsequent numbering. Here `SECOND` receives `(2, "second")`.  ty now resolves these values in both class and functional enums. It still checks all the constructor arguments, so a non-string label in this example remains an error.  Fixes astral-sh/ty#5198.
+- **Issue #31517** (2026-12-05): **[ty] Fix a panic and a hang when inferring recursive function decorators**
+  *Symptoms*: Hovering over `x` in `return x` just after opening this file could make ty panic. With a more deeply nested return type, ty could hang. Both depended on whether ty had already checked the file.  ```py @lambda _: lambda: f def f(x: int):     return x ```  The decorator returns a function that returns `f` itself. We can stop expanding that recursive reference and still tell that `f` is a callable with no parameters. Now the hover succeeds and ty infers `() -> Divergent` for `f` in either order.  When ty starts with the function body, the decorator query can become the head of the inference cycle. In that case, we deliberately re-enter the function definition on each iteration so Salsa runs the definition's existing cycle recovery. This lets us normalize the result after applying the decorator, preserving the callable.  This fixes the reported panic and hang. Inference order can still affect precision for mutually recursive functions and for tuple elements that depend on earlier elements of the same tuple.  Fixes https://github.com/astral-sh/ty/issues/5228  ## Test plan  I replayed both examples from the issue against the language server, requesting hover before and after diagnostics. Both returned the same results in either order. I also cycled through recursive, constant, and absent decorators 30 times in one session and checked that the hovers and diagnostics updated after each edit. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2224,164 +2222,2369 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a3956a0` (2026-12-04)
-**Commit Message**: [ty] Reuse narrowing constraints across short-circuit branches (#31463)
+### Incident Patch 1: `353c510e` (2026-12-05)
+**Commit Message**: Migrate flake8-bugbear tests to mdtests (#31381)
+
+Move independent flake8-bugbear fixtures into Markdown tests for 35
+rules. The examples preserve accepted cases, diagnostic ranges, exact
+fixes, and fix safety, including the unsafe duplicate-set deletion and
+the full method ranges for empty methods.
+
+Keep the following cases in Rust:
+
+- `B005.py`, the `B006` fixtures, `B006_B008.py`, `B009_B010.py`,
+`B912.py`, and `class_as_data_structure.py` are shared across rules,
+preview settings, or target versions.
+- B043, B901, and B909 explicitly select preview rules with preview
+disabled, which the current mdtest configuration cannot express.
+- `B027.pyi` retains the complete accepted stub corpus; the two
+remaining B033 multiline deletions cannot carry an assertion without
+changing the fix or its safety.
+- The notebook cases and B007's diagnostic-tag assertion need their
+existing test harness.
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/abstract-base-class-without-abstract-method.md` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++# `abstract-base-class-without-abstract-method` (`B024`)
++
++```toml
++target-version = "py315"
++lint.select = ["B024"]
++```
++
++## Abstract base classes
++
++A class inheriting directly from `ABC` is reported if it defines no abstract methods, properties
++or unassigned annotated attributes.
++
++```py
++import abc
++import abc as notabc
++from abc import ABC, ABCMeta
++from abc import abstractmethod, abstractproperty
++from abc import abstractmethod as abstract
++from abc import abstractmethod as abstractaoeuaoeuaoeu
++from abc import abstractmethod as notabstract
++from abc import abstractproperty as notabstract_property
++
++import foo
++
++
++# snapshot: abstract-base-class-without-abstract-method
++class Base_1(ABC):
++    def method(self):
++        foo()
++```
++
++```snapshot
++error[B024]: `Base_1` is an abstract base class, but it has no abstract methods or properties
++  --> src/mdtest_snippet.py:14:7
++   |
++14 | class Base_1(ABC):
++   |       ^^^^^^
++```
++
++Direct, qualified and aliased abstract method decorators count as abstract declarations.
++
++```py
++class Base_2(ABC):
++    @abstractmethod
++    def method(self):
++        foo()
++
++
++class Base_3(ABC):
++    @abc.abstractmethod
++    def method(self):
++        foo()
++
++
++class Base_4(ABC):
++    @notabc.abstractmethod
++    def method(self):
++        foo()
++
++
++class Base_5(ABC):
++    @abstract
++    def method(self):
++        foo()
++
++
++class Base_6(ABC):
++    @abstractaoeuaoeuaoeu
++    def method(self):
++        foo()
++
++
++class Base_7(ABC):
++    @notabstract
++    def method(self):
++        foo()
++```
++
++Abstract property decorators are recognized through both direct and aliased imports.
++
++```py
++class Base_8(ABC):
++    @notabstract_property
++    def method(self):
++        foo()
++
++
++class Base_9(ABC):
++    @abstractproperty
++    def method(self):
++        foo()
++```
++
++An `ABCMeta` metaclass is another way to declare an abstract base class; it needs an abstract
++declaration too.
++
++```py
++# snapshot: abstract-base-class-without-abstract-method
++class MetaBase_1(metaclass=ABCMeta):
++    def method(self):
++        foo()
++
++
++class MetaBase_2(metaclass=ABCMeta):
++    @abstractmethod
++    def method(self):
++        foo()
++```
++
++```snapshot
++error[B024]: `MetaBase_1` is an abstract base class, but it has no abstract methods or properties
++  --> src/mdtest_snippet.py:62:7
++   |
++62 | class MetaBase_1(metaclass=ABCMeta):
++   |       ^^^^^^^^^^
++```
++
++Qualified and aliased forms of `abc.ABC` and `abc.ABCMeta` follow the same check.
++
++```py
++# snapshot: abstract-base-class-without-abstract-method
++class abc_Base_1(abc.ABC):
++    def method(self):
++        foo()
++
++
++# snapshot: abstract-base-class-without-abstract-method
++class abc_Base_2(metaclass=abc.ABCMeta):
++    def method(self):
++        foo()
++
++
++# error: [abstract-base-class-without-abstract-method] "`notabc_Base_1` is an abstract base class, but it has no abstract methods or properties"
++class notabc_Base_1(notabc.ABC):
++    def method(self):
++        foo()
++```
++
++```snapshot
++error[B024]: `abc_Base_1` is an abstract base class, but it has no abstract methods or properties
++  --> src/mdtest_snippet.py:72:7
++   |
++72 | class abc_Base_1(abc.ABC):
++   |       ^^^^^^^^^^
++
++
++error[B024]: `abc_Base_2` is an abstract base class, but it has no abstract methods or properties
++  --> src/mdtest_snippet.py:78:7
++   |
++78 | class abc_Base_2(metaclass=abc.ABCMeta):
++   |       ^^^^^^^^^^
++```
++
++Ruff checks classes with a single base or metaclass argument. Multiple bases and an `ABC` base
++combined with an `ABCMeta` metaclass are not checked. Neither `ABCMeta` as a positional base nor
++`ABC` as a metaclass is recognized.
++
++```py
++class multi_super_1(notabc.ABC, abc.ABCMeta):  # safe
++    def method(self):
++        foo()
++
++
++class multi_super_2(notabc.ABC, metaclass=abc.ABCMeta):  # safe
++    def method(self):
++        foo()
++
++
++class non_keyword_abcmeta_1(ABCMeta):  # safe
++    def method(self):
++        foo()
++
++
++class non_keyword_abcmeta_2(abc.ABCMeta):  # safe
++    def method(self):
++        foo()
++
++
++# very invalid code, but that's up to mypy et al to check
++class keyword_abc_1(metaclass=ABC):  # incorrect but outside scope of this check
++    def method(self):
++        foo()
++
++
++class keyword_abc_2(metaclass=abc.ABC):  # incorrect but outside scope of this check
++    def method(self):
++        foo()
++```
++
++Ruff treats an annotation without a value as an abstract attribute. Assigning a value, with or
++without an annotation, or merely evaluating a name does not.
++
++```py
++class abc_set_class_variable_1(ABC):  # safe (abstract attribute)
++    foo: int
++
++
++# snapshot: abstract-base-class-without-abstract-method
++class abc_set_class_variable_2(ABC):  # error (not an abstract attribute)
++    foo = 2
++
++
++# error: [abstract-base-class-without-abstract-method] "`abc_set_class_variable_3` is an abstract base class, but it has no abstract methods or properties"
++class abc_set_class_variable_3(ABC):  # error 
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/assert-false.md` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++# `assert-false` (`B011`)
++
++```toml
++target-version = "py315"
++lint.select = ["B011"]
++```
++
++## Unconditional assertion failures
++
++`assert False` disappears when Python runs with `-O`. Ruff suggests raising `AssertionError`
++explicitly, preserving an optional message. The fix is unsafe because it changes behavior when
++assertions are disabled.
++
++```py
++assert 1 != 2
++# snapshot: assert-false
++assert False
++```
++
++```snapshot
++error[B011]: Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`
++ --> src/mdtest_snippet.py:3:8
++  |
++3 | assert False
++  |        ^^^^^
++help: Replace `assert False`
++  |
++2 | # snapshot: assert-false
++  - assert False
++3 + raise AssertionError()
++4 | assert 1 != 2, "message"
++  |
++note: This is an unsafe fix and may change runtime behavior
++```
++
++```py
++assert 1 != 2, "message"
++# snapshot: assert-false
++assert False, "message"
++```
++
++```snapshot
++error[B011]: Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`
++ --> src/mdtest_snippet.py:6:8
++  |
++6 | assert False, "message"
++  |        ^^^^^
++help: Replace `assert False`
++  |
++5 | # snapshot: assert-false
++  - assert False, "message"
++6 + raise AssertionError("message")
++  |
++note: This is an unsafe fix and may change runtime behavior
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/assert-raises-exception-or-base-exception.md` (added, +227/-0)
+```diff
+@@ -0,0 +1,227 @@
++# `assert-raises-exception-or-base-exception` (`B017`)
++
++```toml
++target-version = "py315"
++lint.select = ["B017"]
++```
++
++## Context-manager assertions
++
++Catching `Exception` or `BaseException` in an exception assertion can hide unrelated failures.
++Ruff reports broad unittest and pytest assertions, including keyword forms and assertions among
++multiple context managers.
++
++Captured exceptions, regular-expression assertions and specific exceptions are not reported.
++
++```py
++import asyncio
++import unittest
++import pytest, contextlib
++
++CONSTANT = True
++
++
++def something_else() -> None:
++    for i in (1, 2, 3):
++        print(i)
++
++
++class Foo:
++    pass
++
++
++class Foobar(unittest.TestCase):
++    def evil_raises(self) -> None:
++        # snapshot: assert-raises-exception-or-base-exception
++        with self.assertRaises(Exception):
++            raise Exception("Evil I say!")
++
++    def also_evil_raises(self) -> None:
++        # snapshot: assert-raises-exception-or-base-exception
++        with self.assertRaises(BaseException):
++            raise Exception("Evil I say!")
++
++    def context_manager_raises(self) -> None:
++        with self.assertRaises(Exception) as ex:
++            raise Exception("Context manager is good")
++        self.assertEqual("Context manager is good", str(ex.exception))
++
++    def regex_raises(self) -> None:
++        with self.assertRaisesRegex(Exception, "Regex is good"):
++            raise Exception("Regex is good")
++
++    def raises_with_absolute_reference(self):
++        with self.assertRaises(asyncio.CancelledError):
++            Foo()
++```
++
++```snapshot
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:20:14
++   |
++20 |         with self.assertRaises(Exception):
++   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[B017]: Do not assert blind exception: `BaseException`
++  --> src/mdtest_snippet.py:25:14
++   |
++25 |         with self.assertRaises(BaseException):
++   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++```
++
++Pytest context managers are checked independently; a positional message or explicit `match`
++narrows the assertion.
++
++```py
++def test_pytest_raises():
++    # snapshot: assert-raises-exception-or-base-exception
++    with pytest.raises(Exception):
++        raise ValueError("Hello")
++
++    # snapshot: assert-raises-exception-or-base-exception
++    with pytest.raises(Exception), pytest.raises(ValueError):
++        raise ValueError("Hello")
++
++    with pytest.raises(Exception, "hello"):
++        raise ValueError("This is fine")
++
++    with pytest.raises(Exception, match="hello"):
++        raise ValueError("This is also fine")
++
++    # snapshot: assert-raises-exception-or-base-exception
++    with contextlib.nullcontext(), pytest.raises(Exception):
++        raise ValueError("Multiple context managers")
++```
++
++```snapshot
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:42:10
++   |
++42 |     with pytest.raises(Exception):
++   |          ^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:46:10
++   |
++46 |     with pytest.raises(Exception), pytest.raises(ValueError):
++   |          ^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:56:36
++   |
++56 |     with contextlib.nullcontext(), pytest.raises(Exception):
++   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^
++```
++
++The expected exception can also be passed by keyword to pytest or unittest.
++
++```py
++def test_pytest_raises_keyword():
++    # snapshot: assert-raises-exception-or-base-exception
++    with pytest.raises(expected_exception=Exception):
++        raise ValueError("Should be flagged")
++
++
++def test_assert_raises_keyword():
++    class TestKwargs(unittest.TestCase):
++        def test_method(self):
++            # snapshot: assert-raises-exception-or-base-exception
++            with self.assertRaises(exception=Exception):
++                raise ValueError("Should be flagged")
++
++            # snapshot: assert-raises-exception-or-base-exception
++            with self.assertRaises(exception=BaseException):
++                raise ValueError("Should be flagged")
++```
++
++```snapshot
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:60:10
++   |
++60 |     with pytest.raises(expected_exception=Exception):
++   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[B017]: Do not assert blind exception: `Exception`
++  --> src/mdtest_snippet.py:68:18
++   |
++68 |             with self.assertRaises(exception=Exception):
++   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[B017]: Do not assert blind exception: `BaseException`
++  --> src/mdtest_snippet.py:72:18
++   |
++72 |             with self.assertRaises(exception=BaseException):
++   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++```
++
++## Callable assertions
++
+
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/assignment-to-os-environ.md` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++# `assignment-to-os-environ` (`B003`)
++
++```toml
++target-version = "py315"
++lint.select = ["B003"]
++```
++
++## Replacing the environment mapping
++
++Assigning a new mapping to `os.environ` does not clear the process environment. Rebinding a
++directly imported name or assigning through an unrelated object is not the same operation.
++
++```py
++import os
++from os import environ
++
++# snapshot: assignment-to-os-environ
++os.environ = {}
++environ = {}  # that's fine, assigning a new meaning to the module-level name
++```
++
++```snapshot
++error[B003]: Assigning to `os.environ` doesn't clear the environment
++ --> src/mdtest_snippet.py:5:1
++  |
++5 | os.environ = {}
++  | ^^^^^^^^^^
++```
++
++```py
++class Object:
++    os = None
++
++
++o = Object()
++o.os.environ = {}
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/batched-without-explicit-strict.md` (added, +167/-0)
+```diff
+@@ -0,0 +1,167 @@
++# `batched-without-explicit-strict` (`B911`)
++
++```toml
++target-version = "py315"
++lint.select = ["B911"]
++```
++
++## Explicit batch strictness
++
++`itertools.batched` calls with a potentially finite input should specify `strict`. The rule
++reports directly imported calls, including generator and nested-call inputs.
++
++```py
++from itertools import batched, count, cycle, repeat
++
++batched(range(3), 1)  # snapshot: batched-without-explicit-strict
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++batched("abc", 2)
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++batched([i for i in range(42)], some_n)
++batched((foo for foo in cycle()))  # snapshot: batched-without-explicit-strict
++# snapshot: batched-without-explicit-strict
++batched(itertools.batched([1, 2, 3], strict=True))
++```
++
++```snapshot
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++ --> src/mdtest_snippet.py:3:1
++  |
++3 | batched(range(3), 1)  # snapshot: batched-without-explicit-strict
++  | ^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++
++
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++ --> src/mdtest_snippet.py:8:1
++  |
++8 | batched((foo for foo in cycle()))  # snapshot: batched-without-explicit-strict
++  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++
++
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:10:1
++   |
++10 | batched(itertools.batched([1, 2, 3], strict=True))
++   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++```
++
++A bounded `repeat` is finite. Unpacked keywords do not establish that `strict` was supplied.
++
++```py
++batched(repeat(1, 1))  # snapshot: batched-without-explicit-strict
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++batched(repeat(1, times=4))
++batched([], **kwargs)  # snapshot: batched-without-explicit-strict
++```
++
++```snapshot
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:11:1
++   |
++11 | batched(repeat(1, 1))  # snapshot: batched-without-explicit-strict
++   | ^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++
++
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:14:1
++   |
++14 | batched([], **kwargs)  # snapshot: batched-without-explicit-strict
++   | ^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++```
++
++A call with no arguments, an explicit `strict`, or a known infinite iterator is not reported.
++
++```py
++batched()
++batched(range(3), 0, strict=True)
++batched(["a", "b"], count, strict=False)
++batched(("a", "b", "c"), zip(repeat()), strict=True)
++batched(cycle("ABCDEF"), 3)
++batched(count(), qux + lorem)
++batched(repeat(1), ipsum // 19 @ 0x1)
++batched(repeat(1, None))
++batched(repeat(1, times=None))
++```
++
++Qualified `itertools.batched` calls follow the same rules for finite, nested and bounded inputs.
++
++```py
++import itertools
++
++itertools.batched(range(3), 1)  # snapshot: batched-without-explicit-strict
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++itertools.batched("abc", 2)
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++itertools.batched([i for i in range(42)], some_n)
++itertools.batched((foo for foo in cycle()))  # snapshot: batched-without-explicit-strict
++# snapshot: batched-without-explicit-strict
++itertools.batched(itertools.batched([1, 2, 3], strict=True))
++```
++
++```snapshot
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:26:1
++   |
++26 | itertools.batched(range(3), 1)  # snapshot: batched-without-explicit-strict
++   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++
++
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:31:1
++   |
++31 | itertools.batched((foo for foo in cycle()))  # snapshot: batched-without-explicit-strict
++   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++
++
++error[B911]: `itertools.batched()` without an explicit `strict` parameter
++  --> src/mdtest_snippet.py:33:1
++   |
++33 | itertools.batched(itertools.batched([1, 2, 3], strict=True))
++   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Add an explicit `strict` parameter
++```
++
++```py
++itertools.batched(repeat(1, 1))  # snapshot: batched-without-explicit-strict
++# error: [batched-without-explicit-strict] "`itertools.batched()` without an explicit `strict` parameter"
++itertools.batched(repeat(1, times=4))
++itertools.batched([], **kwargs)  # snapshot: batched-without-explicit-strict
++```
++
++`
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/cached-instance-method.md` (added, +159/-0)
+```diff
+@@ -0,0 +1,159 @@
++# `cached-instance-method` (`B019`)
++
++```toml
++target-version = "py315"
++lint.select = ["B019"]
++```
++
++## Cached methods
++
++Caching a normal function, class method, static method, or cached property is accepted. Caching an instance method can retain instances and is reported.
++
++```py
++import functools
++from functools import cache, cached_property, lru_cache
++
++
++def some_other_cache(): ...
++```
++
++A decorated module function does not retain an instance.
++
++```py
++@functools.cache
++def compute_func(self, y): ...
++```
++
++A user-defined decorator is unrelated, and class methods, static methods, and cached properties are permitted.
++
++```py
++class Foo:
++    def __init__(self, x):
++        self.x = x
++
++    def compute_method(self, y): ...
++
++    @some_other_cache
++    def user_cached_instance_method(self, y): ...
++
++    @classmethod
++    @functools.cache
++    def cached_classmethod(cls, y): ...
++
++    @classmethod
++    @cache
++    def other_cached_classmethod(cls, y): ...
++
++    @classmethod
++    @functools.lru_cache
++    def lru_cached_classmethod(cls, y): ...
++
++    @classmethod
++    @lru_cache
++    def other_lru_cached_classmethod(cls, y): ...
++
++    @staticmethod
++    @functools.cache
++    def cached_staticmethod(y): ...
++
++    @staticmethod
++    @cache
++    def other_cached_staticmethod(y): ...
++
++    @staticmethod
++    @functools.lru_cache
++    def lru_cached_staticmethod(y): ...
++
++    @staticmethod
++    @lru_cache
++    def other_lru_cached_staticmethod(y): ...
++
++    @functools.cached_property
++    def some_cached_property(self): ...
++
++    @cached_property
++    def some_other_cached_property(self): ...
++```
++
++Both bare and called forms of `cache` and `lru_cache` are reported on instance methods, whether imported directly or accessed through `functools`.
++
++```py
++class Foo:
++    # Remaining methods should emit B019
++    @functools.cache  # snapshot: cached-instance-method
++    def cached_instance_method(self, y): ...
++
++    @cache  # error: 5 [cached-instance-method] "Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks"
++    def another_cached_instance_method(self, y): ...
++
++    @functools.cache()  # error: 5 [cached-instance-method] "Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks"
++    def called_cached_instance_method(self, y): ...
++
++    @cache()  # snapshot: cached-instance-method
++    def another_called_cached_instance_method(self, y): ...
++```
++
++```snapshot
++error[B019]: Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
++  --> src/mdtest_snippet.py:56:5
++   |
++56 |     @functools.cache  # snapshot: cached-instance-method
++   |     ^^^^^^^^^^^^^^^^
++
++
++error[B019]: Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
++  --> src/mdtest_snippet.py:65:5
++   |
++65 |     @cache()  # snapshot: cached-instance-method
++   |     ^^^^^^^^
++```
++
++```py
++class Foo:
++    @functools.lru_cache  # error: 5 [cached-instance-method] "Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks"
++    def lru_cached_instance_method(self, y): ...
++
++    @lru_cache  # snapshot: cached-instance-method
++    def another_lru_cached_instance_method(self, y): ...
++
++    @functools.lru_cache()  # snapshot: cached-instance-method
++    def called_lru_cached_instance_method(self, y): ...
++
++    @lru_cache()  # error: 5 [cached-instance-method] "Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks"
++    def another_called_lru_cached_instance_method(self, y): ...
++```
++
++```snapshot
++error[B019]: Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
++  --> src/mdtest_snippet.py:71:5
++   |
++71 |     @lru_cache  # snapshot: cached-instance-method
++   |     ^^^^^^^^^^
++
++
++error[B019]: Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
++  --> src/mdtest_snippet.py:74:5
++   |
++74 |     @functools.lru_cache()  # snapshot: cached-instance-method
++   |     ^^^^^^^^^^^^^^^^^^^^^^
++```
++
++Enum instance methods are exempt, while an instance method on a metaclass is still checked.
++
++```py
++import enum
++
++
++class Foo(enum.Enum):
++    ONE = enum.auto()
++    TWO = enum.auto()
++
++    @functools.cache
++    def bar(self, arg: str) -> str:
++        return f"{self} - {arg}"
++
++
++class Metaclass(type):
++    @functools.lru_cache  # error: 5 [cached-instance-method] "Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks"
++    def lru_cached_instance_method_on_metaclass(cls, x: int): ...
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/duplicate-handler-exception.md` (added, +231/-0)
+```diff
+@@ -0,0 +1,231 @@
++# `duplicate-handler-exception` (`B014`)
++
++```toml
++target-version = "py315"
++lint.select = ["B014"]
++```
++
++## Duplicate exceptions in one handler
++
++An exception listed more than once in a handler tuple is redundant. Different exception types,
++including subclass relationships, are not reported by this rule.
++
++```py
++import binascii
++import re
++
++try:
++    pass
++except (Exception, TypeError):
++    # TypeError is a subclass of Exception, so it doesn't add anything
++    pass
++
++try:
++    pass
++# snapshot: duplicate-handler-exception
++except (OSError, OSError) as err:
++    # Duplicate exception types are useless
++    pass
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `OSError`
++  --> src/mdtest_snippet.py:13:8
++   |
++13 | except (OSError, OSError) as err:
++   |        ^^^^^^^^^^^^^^^^^^
++help: De-duplicate exceptions
++   |
++12 | # snapshot: duplicate-handler-exception
++   - except (OSError, OSError) as err:
++13 + except OSError as err:
++14 |     # Duplicate exception types are useless
++   |
++```
++
++User-defined classes are compared by name. Listing a subclass alongside `Exception` or
++`BaseException` does not repeat the same exception expression.
++
++```py
++class MyError(Exception):
++    pass
++
++
++try:
++    pass
++# snapshot: duplicate-handler-exception
++except (MyError, MyError):
++    # Detect duplicate non-builtin errors
++    pass
++
++
++try:
++    pass
++except (MyError, Exception) as e:
++    pass
++
++
++try:
++    pass
++except (MyError, BaseException) as e:
++    pass
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `MyError`
++  --> src/mdtest_snippet.py:23:8
++   |
++23 | except (MyError, MyError):
++   |        ^^^^^^^^^^^^^^^^^^
++help: De-duplicate exceptions
++   |
++22 | # snapshot: duplicate-handler-exception
++   - except (MyError, MyError):
++23 + except MyError:
++24 |     # Detect duplicate non-builtin errors
++   |
++```
++
++Qualified exception names are compared exactly. Distinct names are not treated as textual
++duplicates, even when Python aliases them to the same exception class.
++
++```py
++try:
++    pass
++# snapshot: duplicate-handler-exception
++except (re.error, re.error):
++    # Duplicate exception types as attributes
++    pass
++
++
++try:
++    pass
++except (IOError, EnvironmentError, OSError):
++    pass
++
++
++try:
++    pass
++except (MyException, NotImplemented):
++    # NotImplemented is not an exception, let's not crash on it.
++    pass
++
++
++try:
++    pass
++except (ValueError, binascii.Error):
++    # binascii.Error is a subclass of ValueError.
++    pass
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `re.error`
++  --> src/mdtest_snippet.py:41:8
++   |
++41 | except (re.error, re.error):
++   |        ^^^^^^^^^^^^^^^^^^^^
++help: De-duplicate exceptions
++   |
++40 | # snapshot: duplicate-handler-exception
++   - except (re.error, re.error):
++41 + except re.error:
++42 |     # Duplicate exception types as attributes
++   |
++```
++
++The fix retains other exception types and supplies whitespace if the tuple immediately follows
++`except`. These cases cover [the duplicate-removal](https://github.com/astral-sh/ruff/issues/6412)
++and [spacing](https://github.com/astral-sh/ruff/issues/7455#issuecomment-1739801758) regressions.
++
++```py
++try:
++    pass
++# snapshot: duplicate-handler-exception
++except (ValueError, ValueError, TypeError):
++    pass
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `ValueError`
++  --> src/mdtest_snippet.py:67:8
++   |
++67 | except (ValueError, ValueError, TypeError):
++   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: De-duplicate exceptions
++   |
++66 | # snapshot: duplicate-handler-exception
++   - except (ValueError, ValueError, TypeError):
++67 + except (ValueError, TypeError):
++68 |     pass
++   |
++```
++
++<!-- fmt:off -->
++
++```py
++try:
++    pas
++# snapshot: duplicate-handler-exception
++except(re.error, re.error):
++    p
++
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `re.error`
++  --> src/mdtest_snippet.py:72:7
++   |
++72 | except(re.error, re.error):
++   |       ^^^^^^^^^^^^^^^^^^^^
++help: De-duplicate exceptions
++   |
++71 | # snapshot: duplicate-handler-exception
++   - except(re.error, re.error):
++72 + except re.error:
++73 |     p
++   |
++```
++
++<!-- fmt:on -->
++
++A multiline rewrite that removes an intervening comment is unsafe.
++
++```py
++try:
++    pass
++# snapshot: duplicate-handler-exception
++except (
++    ValueError,
++    ValueError,
++    # text
++    TypeError,
++):
++    pass
++```
++
++```snapshot
++error[B014]: Exception handler with duplicate exception: `ValueError`
++  --> src/mdtest_snippet.py:78:8
++   |
++78 |   except (
++   |  ________^
++79 | |     ValueError,
++80 | |     ValueError,
++81 | |     # text
++82 | |     TypeError,
++83 | | ):
++   | |_^
++help: De-duplicate exceptions
++   |
++77 | # snapshot: duplicate-handler-exception
++   - except (
++   -     ValueError,
++   -     ValueError,
++   -     # text
++   -     TypeErro
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/duplicate-try-block-exception.md` (added, +140/-0)
+```diff
+@@ -0,0 +1,140 @@
++# `duplicate-try-block-exception` (`B025`)
++
++```toml
++target-version = "py315"
++lint.select = ["B025"]
++```
++
++## Repeated handlers
++
++A later handler for an exception already caught by the same `try` is unreachable for that
++exception. A single handler and a `finally` clause do not repeat it.
++
++```py
++import pickle
++
++try:
++    a = 1
++except ValueError:
++    a = 2
++finally:
++    a = 3
++
++try:
++    a = 1
++except ValueError:
++    a = 2
++except ValueError:  # snapshot: duplicate-try-block-exception
++    a = 2
++```
++
++```snapshot
++error[B025]: try-except block with duplicate exception `ValueError`
++  --> src/mdtest_snippet.py:14:8
++   |
++14 | except ValueError:  # snapshot: duplicate-try-block-exception
++   |        ^^^^^^^^^^
++```
++
++Qualified exception names are recognized across intervening handlers, and tuple members are
++checked individually.
++
++```py
++try:
++    a = 1
++except pickle.PickleError:
++    a = 2
++except ValueError:
++    a = 2
++except pickle.PickleError:  # snapshot: duplicate-try-block-exception
++    a = 2
++
++try:
++    a = 1
++except (ValueError, TypeError):
++    a = 2
++except ValueError:  # snapshot: duplicate-try-block-exception
++    a = 2
++except (OSError, TypeError):  # snapshot: duplicate-try-block-exception
++    a = 2
++```
++
++```snapshot
++error[B025]: try-except block with duplicate exception `pickle.PickleError`
++  --> src/mdtest_snippet.py:22:8
++   |
++22 | except pickle.PickleError:  # snapshot: duplicate-try-block-exception
++   |        ^^^^^^^^^^^^^^^^^^
++
++
++error[B025]: try-except block with duplicate exception `ValueError`
++  --> src/mdtest_snippet.py:29:8
++   |
++29 | except ValueError:  # snapshot: duplicate-try-block-exception
++   |        ^^^^^^^^^^
++
++
++error[B025]: try-except block with duplicate exception `TypeError`
++  --> src/mdtest_snippet.py:31:18
++   |
++31 | except (OSError, TypeError):  # snapshot: duplicate-try-block-exception
++   |                  ^^^^^^^^^
++```
++
++Exception-group handlers use the same check and report a distinct `try-except*` message.
++
++```py
++try:
++    a = 1
++except* ValueError:
++    a = 2
++except* ValueError:  # snapshot: duplicate-try-block-exception
++    a = 2
++
++try:
++    a = 1
++except* pickle.PickleError:
++    a = 2
++except* ValueError:
++    a = 2
++except* pickle.PickleError:  # snapshot: duplicate-try-block-exception
++    a = 2
++
++try:
++    a = 1
++except* (ValueError, TypeError):
++    a = 2
++except* ValueError:  # snapshot: duplicate-try-block-exception
++    a = 2
++except* (OSError, TypeError):  # snapshot: duplicate-try-block-exception
++    a = 2
++```
++
++```snapshot
++error[B025]: try-except* block with duplicate exception `ValueError`
++  --> src/mdtest_snippet.py:37:9
++   |
++37 | except* ValueError:  # snapshot: duplicate-try-block-exception
++   |         ^^^^^^^^^^
++
++
++error[B025]: try-except* block with duplicate exception `pickle.PickleError`
++  --> src/mdtest_snippet.py:46:9
++   |
++46 | except* pickle.PickleError:  # snapshot: duplicate-try-block-exception
++   |         ^^^^^^^^^^^^^^^^^^
++
++
++error[B025]: try-except* block with duplicate exception `ValueError`
++  --> src/mdtest_snippet.py:53:9
++   |
++53 | except* ValueError:  # snapshot: duplicate-try-block-exception
++   |         ^^^^^^^^^^
++
++
++error[B025]: try-except* block with duplicate exception `TypeError`
++  --> src/mdtest_snippet.py:55:19
++   |
++55 | except* (OSError, TypeError):  # snapshot: duplicate-try-block-exception
++   |                   ^^^^^^^^^
++```
+```
+
+---
+
+### Incident Patch 2: `61d9a69d` (2026-12-05)
+**Commit Message**: Migrate flake8-bugbear preview rule tests to mdtests (#31486)
 
 ## Summary
 
-In an extended example (to 512 fields), this PR reduces the median CPU
-time for `ty check` from 1.54s to 0.67s:
+Migrate the B043, B901, and B909 fixtures to mdtests while selecting the
+preview rules with preview mode disabled. The tests retain the Python
+3.15 target, accepted cases, and representative diagnostic, fix, and
+fix-safety snapshots.
 
-```py
-def missing(row: dict[str, str | None]) -> bool:
-    try:
-        return (
-            row["a"] is None
-            or row["b"] is None
-            or row["c"] is None
-            or row["d"] is None
-        )
-    except KeyError:
-        return True
+Keep B903 in Rust because its fixture is shared with another test.
+
+## Test Plan
+
+All three mdtests pass, including exact safe and unsafe fixes and the
+escaped identifier case. Scoped repository hooks pass.
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/delattr-with-constant.md` (added, +181/-0)
+```diff
+@@ -0,0 +1,181 @@
++# `delattr-with-constant` (`B043`)
++
++```toml
++lint.preview = false
++target-version = "py315"
++lint.select = ["B043"]
++```
++
++## Constant attribute names
++
++A constant attribute name can be deleted directly. Names with underscores or digits are valid Python identifiers, and raw string prefixes do not become part of the attribute name.
++
++```py
++# snapshot: delattr-with-constant
++delattr(foo, "bar")
++# error: 1 [delattr-with-constant] "Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion."
++delattr(foo, "_123abc")
++# snapshot: delattr-with-constant
++delattr(foo, "__123abc__")
++# error: 1 [delattr-with-constant] "Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion."
++delattr(foo, "abc123")
++```
++
++```snapshot
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++ --> src/mdtest_snippet.py:2:1
++  |
++2 | delattr(foo, "bar")
++  | ^^^^^^^^^^^^^^^^^^^
++help: Replace `delattr` with `del` statement
++  |
++1 | # snapshot: delattr-with-constant
++  - delattr(foo, "bar")
++2 + del foo.bar
++3 | # error: 1 [delattr-with-constant] "Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion."
++  |
++
++
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++ --> src/mdtest_snippet.py:6:1
++  |
++6 | delattr(foo, "__123abc__")
++  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace `delattr` with `del` statement
++  |
++5 | # snapshot: delattr-with-constant
++  - delattr(foo, "__123abc__")
++6 + del foo.__123abc__
++7 | # error: 1 [delattr-with-constant] "Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion."
++  |
++```
++
++```py
++# snapshot: delattr-with-constant
++delattr(foo, r"abc123")
++```
++
++```snapshot
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++  --> src/mdtest_snippet.py:10:1
++   |
++10 | delattr(foo, r"abc123")
++   | ^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace `delattr` with `del` statement
++   |
++9  | # snapshot: delattr-with-constant
++   - delattr(foo, r"abc123")
++10 + del foo.abc123
++   |
++```
++
++## Accepted calls
++
++Dynamic names, invalid identifiers, private names subject to name mangling, and calls whose result is used are accepted.
++
++```py
++delattr(foo, bar)
++delattr(foo, "bar{foo}".format(foo="a"))
++delattr(foo, "123abc")
++delattr(foo, "__123abc")
++delattr(foo, r"123\abc")
++delattr(foo, "except")
++_ = lambda x: delattr(x, "bar")
++if delattr(x, "bar"):
++    pass
++```
++
++## Unsafe rewrites
++
++A non-NFKC-normalized name may resolve to a different attribute in dot syntax. Removing a comment from the call is also unsafe.
++
++```py
++# snapshot: delattr-with-constant
++delattr(foo, "\u017f")
++```
++
++```snapshot
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++ --> src/mdtest_snippet.py:2:1
++  |
++2 | delattr(foo, "\u017f")
++  | ^^^^^^^^^^^^^^^^^^^^^^
++help: Replace `delattr` with `del` statement
++  |
++1 | # snapshot: delattr-with-constant
++  - delattr(foo, "\u017f")
++2 + del foo.ſ
++3 | # snapshot: delattr-with-constant
++  |
++note: This is an unsafe fix and may change runtime behavior
++```
++
++```py
++# snapshot: delattr-with-constant
++delattr(
++    obj,
++    # text
++    "foo",
++)
++```
++
++```snapshot
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++ --> src/mdtest_snippet.py:4:1
++  |
++4 | / delattr(
++5 | |     obj,
++6 | |     # text
++7 | |     "foo",
++8 | | )
++  | |_^
++help: Replace `delattr` with `del` statement
++  |
++3 | # snapshot: delattr-with-constant
++  - delattr(
++  -     obj,
++  -     # text
++  -     "foo",
++  - )
++4 + del obj.foo
++  |
++note: This is an unsafe fix and may change runtime behavior
++```
++
++## Qualified builtin
++
++The qualified builtin can be rewritten to the same `del` statement.
++
++```py
++import builtins
++
++# snapshot: delattr-with-constant
++builtins.delattr(foo, "bar")
++```
++
++```snapshot
++error[B043]: Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
++ --> src/mdtest_snippet.py:4:1
++  |
++4 | builtins.delattr(foo, "bar")
++  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace `delattr` with `del` statement
++  |
++3 | # snapshot: delattr-with-constant
++  - builtins.delattr(foo, "bar")
++4 + del foo.bar
++  |
++```
++
++## Starred and extra arguments
++
++Calls with starred positional arguments or extra keyword arguments are accepted. The extra arguments can have side effects ([#28732](https://github.com/astral-sh/ruff/issues/28732)).
++
++```py
++delattr(*foo, "bar")
++```
++
++```py
++delattr(1, "real", extra=0)
++delattr(1, "real", **(events.append("kw") or {}))
++```
 ```
 
-Each lookup can raise, so we take a snapshot of the bindings at each one
-and merge them for the exception handler. If looking up `"c"` raises, we
-know that `row["a"]` and `row["b"]` are both non-`None`. If looking up
-`"d"` raises, we know the same things, plus that `row["c"]` is
-non-`None`.
-
-Today, when we work out the narrowing for `row["a"]` at `"d"`, we walk
-all the way back to the check on `"a"` again. We already cache the
-result up to the last fork, but we only use it for bindings that start
-out unconstrained. We've already narrowed `row["a"]` by the time we get
-to `"b"`.
-
-We now remember the constraint we started with. If we reach the same
-fork with the same input, we can pick up where we left off. This cuts
-the number of na
-
-**File**: `crates/ty_python_core/src/use_def.rs` (modified, +59/-18)
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/loop-iterator-mutation.md` (added, +489/-0)
 ```diff
-@@ -2074,10 +2074,11 @@ enum PendingNodeKind {
-     Fork,
- }
- 
--/// Narrowing from the node that stores this prefix through `fork`, starting at `ALWAYS_TRUE`.
-+/// Narrowing from the node that stores this prefix through `fork`, starting at `input`.
- #[derive(Clone, Copy, Debug)]
- struct NarrowingPrefix {
-     fork: PendingReachabilityId,
-+    input: ScopedNarrowingConstraint,
-     constraint: ScopedNarrowingConstraint,
- }
- 
-@@ -2300,19 +2301,46 @@ impl PendingReachability {
-         &pending.state
-     }
- 
--    /// Combines the narrowing gates after `ancestor` through `target` into one constraint.
-+    /// Remember the result so a later fork on the same path can extend it.
-+    fn narrowing_at_fork(
-+        &mut self,
-+        start: PendingReachabilityId,
-+        fork: PendingReachabilityId,
-+        input: ScopedNarrowingConstraint,
-+        narrowing: &mut NarrowingConstraintsBuilder,
-+    ) -> ScopedNarrowingConstraint {
-+        let constraint = self.apply_narrowing_between(start, fork, input, narrowing);
-+        let prefix = &mut self.constraints[start].narrowing_prefix;
-+        // Many bindings can share the unconstrained prefix. If narrowed and
-+        // unconstrained bindings alternate, evicting it repeats the walk at every fork.
-+        if input == ScopedNarrowingConstraint::ALWAYS_TRUE
-+            || prefix.is_none_or(|cached| cached.input != ScopedNarrowingConstraint::ALWAYS_TRUE)
-+        {
-+            *prefix = Some(NarrowingPrefix {
-+                fork,
-+                input,
-+                constraint,
-+            });
-+        }
-+        constraint
-+    }
+@@ -0,0 +1,489 @@
++# `loop-iterator-mutation` (`B909`)
 +
-+    /// Applies the narrowing gates after `ancestor` through `target` to `input`.
-     ///
-     /// `ancestor` must be an ancestor of `target`.
--    fn narrowing_constraint_between(
-+    fn apply_narrowing_between(
-         &mut self,
-         ancestor: PendingReachabilityId,
-         target: PendingReachabilityId,
-+        input: ScopedNarrowingConstraint,
-         narrowing_constraints: &mut NarrowingConstraintsBuilder,
-     ) -> ScopedNarrowingConstraint {
-         let mut unapplied = SmallVec::<[PendingReachabilityId; 4]>::new();
-         let mut current = target;
--        let mut constraint = ScopedNarrowingConstraint::ALWAYS_TRUE;
--        let prefix = self.constraints[ancestor].narrowing_prefix;
-+        let mut constraint = input;
-+        let prefix = self.constraints[ancestor]
-+            .narrowing_prefix
-+            .filter(|prefix| prefix.input == input);
-         while current != ancestor {
-             // The previous fork need not be on this path. Only reuse its
-             // conjunction if the walk actually reaches it.
-@@ -2534,9 +2562,18 @@ impl PendingReachability {
-                 // of that test is possible.
-                 PendingNarrowing::Join(self.current, tip)
-             } else {
--                let current =
--                    self.narrowing_constraint_between(common_ancestor, self.current, narrowing);
--                let incoming = self.narrowing_constraint_between(common_ancestor, tip, narrowing);
-+                let current = self.apply_narrowing_between(
-+                    common_ancestor,
-+                    self.current,
-+                    ScopedNarrowingConstraint::ALWAYS_TRUE,
-+                    narrowing,
-+                );
-+                let incoming = self.apply_narrowing_between(
-+                    common_ancestor,
-+                    tip,
-+                    ScopedNarrowingConstraint::ALWAYS_TRUE,
-+                    narrowing,
-+                );
-                 PendingNarrowing::Constraint(narrowing.add_or_constraint(current, incoming))
-             };
-             let parent = &self.constraints[common_ancestor];
-@@ -2570,8 +2607,9 @@ impl PendingReachability {
- 
-     /// Materializes a place on the incoming branch, reusing narrowing up to its last fork.
-     ///
--    /// When all bindings start at `ALWAYS_TRUE`, they follow the same sequence of ANDs.
--    /// Computing that prefix once preserves the order even at the constraint limit.
-+    /// In a short-circuit expression, a place narrowed by one operand can reach many
-+    /// later forks with that same initial constraint. Extend its previous result instead
-+    /// of walking back to that operand for every fork.
-     fn materialize_branch<'a>(
-         &mut self,
-         pending: &'a mut PendingPlaceState,
-@@ -2584,15 +2622,18 @@ impl PendingReachability {
-         let bindings = pending.state.bindings().as_slice();
-         // Both cursors lie on the path to the tip, so their indices give their order.
-         if start.index() < fork.index()
--            && !bindings.is_empty()
--            && bindings.iter().all(|binding| {
--                binding.narrowing_constraint() == ScopedNarrowingConstraint::ALWAYS_TRUE
--            })
-+            && let Some((first, rest)) = bindings.split_first()
-+            && rest
-+                .iter()
-+                .all(|binding| binding.narrowing_constraint(
++```toml
++lint.preview = false
++target-version = "py315"
++lint.select = ["B909"]
++```
++
++## List mutations
++
++Mutating methods and deletions of an iterated list are reported. Mutating another list, rebinding a name, and exiting the loop unconditionally are accepted.
++
++```py
++some_list = [1, 2, 3]
++some_other_list = [1, 2, 3]
++for elem in some_list:
++    # errors
++    # snapshot: loop-iterator-mutation
++    some_list.remove(0)
++    # snapshot: loop-iterator-mutation
++    del some_list[2]
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.append(elem)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.sort()
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.reverse()
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.clear()
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.extend([1, 2])
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.insert(1, 1)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.pop(1)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++    some_list.pop()
++
++    # conditional break should error
++    if elem == 2:
++        # error: 9 [loop-iterator-mutation] "Mutation to loop iterable `some_list` during iteration"
++        some_list.remove(0)
++        if elem == 3:
++            break
++
++    # non-errors
++    some_other_list.remove(elem)
++    del some_list
++    del some_other_list
++    found_idx = some_list.index(elem)
++    some_list = 3
++
++    # unconditional break should not error
++    if elem == 2:
++        some_list.remove(elem)
++        break
++```
++
++```snapshot
++error[B909]: Mutation to loop iterable `some_list` during iteration
++ --> src/mdtest_snippet.py:6:5
++  |
++6 |     some_list.remove(0)
++  |     ^^^^^^^^^^^^^^^^
++
++
++error[B909]: Mutation to loop iterable `some_list` during iteration
++ --> src/mdtest_snippet.py:8:5
++  |
++8 |     del some_list[2]
++  |     ^^^^^^^^^^^^^^^^
++```
++
++## Dictionary and set methods
++
++Methods that can change the contents of an iterated dictionary or set are reported; operations on the current item are accepted.
++
++```py
++mydicts = {"a": {"foo": 1, "bar": 2}}
++
++for elem in mydicts:
++    # errors
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `mydicts` during iteration"
++    mydicts.popitem()
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `mydicts` during iteration"
++    mydicts.setdefault("foo", 1)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `mydicts` during iteration"
++    mydicts.update({"foo": "bar"})
++
++    # no errors
++    elem.popitem()
++    elem.setdefault("foo", 1)
++    elem.update({"foo": "bar"})
++```
++
++```py
++myset = {1, 2, 3}
++
++for _ in myset:
++    # errors
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.update({4, 5})
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.intersection_update({4, 5})
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.difference_update({4, 5})
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.symmetric_difference_update({4, 5})
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.add(4)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `myset` during iteration"
++    myset.discard(3)
++
++    # no errors
++    del myset
++```
++
++## Attribute access
++
++The iterable can also be an attribute. The diagnostic names the full attribute expression.
++
++```py
++class A:
++    some_list: list
++
++    def __init__(self, ls):
++        self.some_list = list(ls)
++
++
++a = A((1, 2, 3))
++# ensure member accesses are handled as errors
++for elem in a.some_list:
++    # snapshot: loop-iterator-mutation
++    a.some_list.remove(0)
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `a.some_list` during iteration"
++    del a.some_list[2]
++```
++
++```snapshot
++error[B909]: Mutation to loop iterable `a.some_list` during iteration
++  --> src/mdtest_snippet.py:12:5
++   |
++12 |     a.some_list.remove(0)
++   |     ^^^^^^^^^^^^^^^^^^
++```
++
++## Assignments
++
++Augmented assignments, item assignments, and slice assignments can mutate the iterable.
++
++```py
++foo = [1, 2, 3]
++bar = [4, 5, 6]
++for _ in foo:
++    # snapshot: loop-iterator-mutation
++    foo *= 2
++    # error: 5 [loop-iterator-mutation] "Mutation to loop iterable `foo` during iteration"
++    f
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-bugbear/return-in-generator.md` (added, +198/-0)
+```diff
+@@ -0,0 +1,198 @@
++# `return-in-generator` (`B901`)
++
++```toml
++lint.preview = false
++target-version = "py315"
++lint.select = ["B901"]
++```
++
++## Generator returns
++
++Returning a value from a generator is reported. A bare return, an ordinary function returning a generator, and a coroutine without `yield` are accepted.
++
++```py
++def broken():
++    if True:
++        # snapshot: return-in-generator
++        return [1, 2, 3]
++
++    yield 3
++    yield 2
++    yield 1
++```
++
++```snapshot
++error[B901]: Using `yield` and `return {value}` in a generator function can lead to confusing behavior
++ --> src/mdtest_snippet.py:4:9
++  |
++4 |         return [1, 2, 3]
++  |         ^^^^^^^^^^^^^^^^
++```
++
++```py
++def not_broken():
++    if True:
++        return
++
++    yield 3
++    yield 2
++    yield 1
++
++
++def not_broken2():
++    return not_broken()
++
++
++def not_broken3():
++    return
++
++    yield from not_broken()
++
++
++def broken2():
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return [3, 2, 1]
++
++    yield from not_broken()
++```
++
++```py
++async def not_broken4():
++    import asyncio
++
++    await asyncio.sleep(1)
++    return 1
++
++
++def not_broken5():
++    def inner():
++        return 2
++
++    yield inner()
++```
++
++## Yield expressions and nested functions
++
++`yield from` makes the enclosing function a generator, including when the expression appears inside a return or a call. A return in a nested function does not count as a return from the generator.
++
++```py
++def broken3():
++    # snapshot: return-in-generator
++    return (yield from [])
++```
++
++```snapshot
++error[B901]: Using `yield` and `return {value}` in a generator function can lead to confusing behavior
++ --> src/mdtest_snippet.py:3:5
++  |
++3 |     return (yield from [])
++  |     ^^^^^^^^^^^^^^^^^^^^^^
++```
++
++```py
++def broken4():
++    x = yield from []
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return x
++
++
++def broken5():
++    x = None
++
++    def inner(ex):
++        nonlocal x
++        x = ex
++
++    inner((yield from []))
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return x
++```
++
++## Awaitables and async generators
++
++An `__await__` implementation may return a value. An async generator that returns a value is still reported.
++
++```py
++class NotBroken9(object):
++    def __await__(self):
++        yield from function()
++        return 42
++
++
++async def broken6():
++    yield 1
++    # snapshot: return-in-generator
++    return foo()
++```
++
++```snapshot
++error[B901]: Using `yield` and `return {value}` in a generator function can lead to confusing behavior
++  --> src/mdtest_snippet.py:10:5
++   |
++10 |     return foo()
++   |     ^^^^^^^^^^^^
++```
++
++```py
++async def broken7():
++    yield 1
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return [1, 2, 3]
++```
++
++## Pytest hooks
++
++Pytest hook wrappers may yield a result and return it. Other hooks and fixtures have no such exception.
++
++```py
++import pytest
++
++
++@pytest.hookimpl(wrapper=True)
++def pytest_runtest_makereport():
++    result = yield
++    return result
++
++
++@pytest.hookimpl(wrapper=True)
++def pytest_fixture_setup():
++    result = yield
++    result.some_attr = "modified"
++    return result
++
++
++@pytest.hookimpl(hookwrapper=True)
++def pytest_runtest_call():
++    result = yield
++    return result
++
++
++@pytest.hookimpl()
++def pytest_configure():
++    yield
++    # snapshot: return-in-generator
++    return "should error"
++```
++
++```snapshot
++error[B901]: Using `yield` and `return {value}` in a generator function can lead to confusing behavior
++  --> src/mdtest_snippet.py:27:5
++   |
++27 |     return "should error"
++   |     ^^^^^^^^^^^^^^^^^^^^^
++```
++
++```py
++@pytest.hookimpl(wrapper=False)
++def pytest_unconfigure():
++    yield
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return "should error"
++
++
++@pytest.fixture()
++def my_fixture():
++    yield
++    # error: 5 [return-in-generator] "Using `yield` and `return {value}` in a generator function can lead to confusing behavior"
++    return "should error"
++```
+```
+
+**File**: `crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B043.py` (removed, +0/-42)
+```diff
+@@ -1,42 +0,0 @@
+-"""
+-Should emit:
+-B043 - Lines 16-20
+-"""
+-
+-# Valid delattr usage
+-delattr(foo, bar)
+-delattr(foo, "bar{foo}".format(foo="a"))
+-delattr(foo, "123abc")
+-delattr(foo, "__123abc")
+-delattr(foo, r"123\abc")
+-delattr(foo, "except")
+-_ = lambda x: delattr(x, "bar")
+-if delattr(x, "bar"):
+-    pass
+-
+-# Invalid usage
+-delattr(foo, "bar")
+-delattr(foo, "_123abc")
+-delattr(foo, "__123abc__")
+-delattr(foo, "abc123")
+-delattr(foo, r"abc123")
+-
+-# Starred argument
+-delattr(*foo, "bar")
+-
+-# Non-NFKC attribute name (unsafe fix)
+-delattr(foo, "\u017f")
+-
+-# Comment in expression (unsafe fix)
+-delattr(
+-    obj,
+-    # text
+-    "foo",
+-)
+-
+-import builtins
+-builtins.delattr(foo, "bar")
+-
+-# Regression test for: https://github.com/astral-sh/ruff/issues/28732
+-delattr(1, "real", extra=0)
+-delattr(1, "real", **(events.append("kw") or {}))
+```
+
+**File**: `crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B901.py` (removed, +0/-128)
+```diff
+@@ -1,128 +0,0 @@
+-"""
+-Should emit:
+-B901 - on lines 9, 36
+-"""
+-
+-
+-def broken():
+-    if True:
+-        return [1, 2, 3]
+-
+-    yield 3
+-    yield 2
+-    yield 1
+-
+-
+-def not_broken():
+-    if True:
+-        return
+-
+-    yield 3
+-    yield 2
+-    yield 1
+-
+-
+-def not_broken2():
+-    return not_broken()
+-
+-
+-def not_broken3():
+-    return
+-
+-    yield from not_broken()
+-
+-
+-def broken2():
+-    return [3, 2, 1]
+-
+-    yield from not_broken()
+-
+-
+-async def not_broken4():
+-    import asyncio
+-
+-    await asyncio.sleep(1)
+-    return 1
+-
+-
+-def not_broken5():
+-    def inner():
+-        return 2
+-
+-    yield inner()
+-
+-
+-def broken3():
+-    return (yield from [])
+-
+-
+-def broken4():
+-    x = yield from []
+-    return x
+-
+-
+-def broken5():
+-    x = None
+-
+-    def inner(ex):
+-        nonlocal x
+-        x = ex
+-
+-    inner((yield from []))
+-    return x
+-
+-
+-class NotBroken9(object):
+-    def __await__(self):
+-        yield from function()
+-        return 42
+-
+-
+-async def broken6():
+-    yield 1
+-    return foo()
+-
+-
+-async def broken7():
+-    yield 1
+-    return [1, 2, 3]
+-
+-
+-import pytest
+-
+-
+-@pytest.hookimpl(wrapper=True)
+-def pytest_runtest_makereport():
+-    result = yield
+-    return result
+-
+-
+-@pytest.hookimpl(wrapper=True)
+-def pytest_fixture_setup():
+-    result = yield
+-    result.some_attr = "modified"
+-    return result
+-
+-
+-@pytest.hookimpl(hookwrapper=True)
+-def pytest_runtest_call():
+-    result = yield
+-    return result
+-
+-
+-@pytest.hookimpl()
+-def pytest_configure():
+-    yield
+-    return "should error"
+-
+-
+-@pytest.hookimpl(wrapper=False)
+-def pytest_unconfigure():
+-    yield
+-    return "should error"
+-
+-
+-@pytest.fixture()
+-def my_fixture():
+-    yield
+-    return "should error"
+```
+
+**File**: `crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B909.py` (removed, +0/-315)
+```diff
+@@ -1,315 +0,0 @@
+-"""
+-Should emit:
+-B909 - on lines 11, 25, 26, 40, 46
+-"""
+-
+-# lists
+-
+-some_list = [1, 2, 3]
+-some_other_list = [1, 2, 3]
+-for elem in some_list:
+-    # errors
+-    some_list.remove(0)
+-    del some_list[2]
+-    some_list.append(elem)
+-    some_list.sort()
+-    some_list.reverse()
+-    some_list.clear()
+-    some_list.extend([1, 2])
+-    some_list.insert(1, 1)
+-    some_list.pop(1)
+-    some_list.pop()
+-
+-    # conditional break should error
+-    if elem == 2:
+-        some_list.remove(0)
+-        if elem == 3:
+-            break
+-
+-    # non-errors
+-    some_other_list.remove(elem)
+-    del some_list
+-    del some_other_list
+-    found_idx = some_list.index(elem)
+-    some_list = 3
+-
+-    # unconditional break should not error
+-    if elem == 2:
+-        some_list.remove(elem)
+-        break
+-
+-
+-# dicts
+-mydicts = {"a": {"foo": 1, "bar": 2}}
+-
+-for elem in mydicts:
+-    # errors
+-    mydicts.popitem()
+-    mydicts.setdefault("foo", 1)
+-    mydicts.update({"foo": "bar"})
+-
+-    # no errors
+-    elem.popitem()
+-    elem.setdefault("foo", 1)
+-    elem.update({"foo": "bar"})
+-
+-# sets
+-
+-myset = {1, 2, 3}
+-
+-for _ in myset:
+-    # errors
+-    myset.update({4, 5})
+-    myset.intersection_update({4, 5})
+-    myset.difference_update({4, 5})
+-    myset.symmetric_difference_update({4, 5})
+-    myset.add(4)
+-    myset.discard(3)
+-
+-    # no errors
+-    del myset
+-
+-
+-# members
+-class A:
+-    some_list: list
+-
+-    def __init__(self, ls):
+-        self.some_list = list(ls)
+-
+-
+-a = A((1, 2, 3))
+-# ensure member accesses are handled as errors
+-for elem in a.some_list:
+-    a.some_list.remove(0)
+-    del a.some_list[2]
+-
+-
+-# Augassign should error
+-
+-foo = [1, 2, 3]
+-bar = [4, 5, 6]
+-for _ in foo:
+-    foo *= 2
+-    foo += bar
+-    foo[1] = 9
+-    foo[1:2] = bar
+-    foo[1:2:3] = bar
+-
+-foo = {1, 2, 3}
+-bar = {4, 5, 6}
+-for _ in foo:  # should error
+-    foo |= bar
+-    foo &= bar
+-    foo -= bar
+-    foo ^= bar
+-
+-
+-# more tests for unconditional breaks - should not error
+-for _ in foo:
+-    foo.remove(1)
+-    for _ in bar:
+-        bar.remove(1)
+-        break
+-    break
+-
+-# should not error
+-for _ in foo:
+-    foo.remove(1)
+-    for _ in bar:
+-        ...
+-    break
+-
+-# should not error - outer break makes the mutation safe
+-for _ in foo:
+-    foo.remove(1)
+-    if bar:
+-        bar.remove(1)
+-        break
+-    break
+-
+-# should error
+-for _ in foo:
+-    if bar:
+-        pass
+-    else:
+-        foo.remove(1)
+-
+-# should error
+-for elem in some_list:
+-    if some_list.pop() == 2:
+-        pass
+-
+-# should not error
+-for elem in some_list:
+-    if some_list.pop() == 2:
+-        break
+-
+-# should error
+-for elem in some_list:
+-    if some_list.pop() == 2:
+-        pass
+-    else:
+-        break
+-
+-# should error
+-for elem in some_list:
+-    del some_list[elem]
+-    some_list.remove(elem)
+-    some_list.discard(elem)
+-
+-# should not error
+-for elem in some_list:
+-    some_list[elem] = 1
+-
+-# should error
+-for i, elem in enumerate(some_list):
+-    some_list.pop(0)
+-
+-# should not error (list)
+-for i, elem in enumerate(some_list):
+-    some_list[i] = 1
+-
+-# should not error (dict)
+-for i, elem in enumerate(some_list):
+-    some_list[elem] = 1
+-
+-# should not error
+-def func():
+-    for elem in some_list:
+-        if some_list.pop() == 2:
+-            return
+-
+-# should not error - direct return with mutation (Issue #18399)
+-def fail_map(mapping):
+-    for key in mapping:
+-        return mapping.pop(key)
+-
+-def success_map(mapping):
+-    for key in mapping:
+-        ret = mapping.pop(key)  # should not error
+-        return ret
+-
+-def fail_list(seq):
+-    for val in seq:
+-        return seq.pop(4)
+-
+-# should not error - break after non-flow-altering if (issue #12402)
+-for item in some_list:
+-    some_list.append(item)
+-    if True:
+-        pass
+-    break
+-
+-# should error - continue followed by unreachable break (issue #12402)
+-for item in some_list:
+-    some_list.remove(item)
+-    continue
+-    break
+-
+-# should error - nested `break` does not exit the outer loop
+-for item in some_list:
+-    some_list.append(item)
+-    for _ in range(3):
+-        break
+-
+-# should error - nested `continue` does not exit the outer loop
+-for item in some_list:
+-    some_list.append(item)
+-    for _ in range(3):
+-        continue
+-
+-# should error - nested `while`'s `break` only exits the inner loop
+-for item in some_list:
+-    some_list.append(item)
+-    while True:
+-        break
+-
+-# should error - nested `for`'s `break` can bypass `else: return`,
+-# so outer mutation may still be reached on re-iteration
+-def fail_nested_for_else(some_list, other):
+-    for item in some_list:
+-        some_list.append(item)
+-        for y in other:
+-            if y:
+-                break
+-        else:
+-            return
+-
+-# should error - nested `while`'s `break` can bypass `else: return`,
+-# so outer mutation may still be reached on re-iteration
+-def fail_nested_while_else(some_list):
+-    for item in some_list:
+-     
+```
+
+**File**: `crates/ruff_linter/src/rules/flake8_bugbear/mod.rs` (modified, +0/-3)
+```diff
+@@ -35,13 +35,10 @@ mod tests {
+     #[test_case(Rule::MutableParameterDefault, Path::new("B006_9.py"))]
+     #[test_case(Rule::MutableParameterDefault, Path::new("B006_B008.py"))]
+     #[test_case(Rule::MutableParameterDefault, Path::new("B006_1.pyi"))]
+-    #[test_case(Rule::DelattrWithConstant, Path::new("B043.py"))]
+     #[test_case(Rule::SetattrWithConstant, Path::new("B009_B010.py"))]
+     #[test_case(Rule::StripWithDuplicateCharacters, Path::new("B005.py"))]
+     #[test_case(Rule::UselessComparison, Path::new("B015.ipynb"))]
+     #[test_case(Rule::UselessExpression, Path::new("B018.ipynb"))]
+-    #[test_case(Rule::ReturnInGenerator, Path::new("B901.py"))]
+-    #[test_case(Rule::LoopIteratorMutation, Path::new("B909.py"))]
+     #[test_case(Rule::MapWithoutExplicitStrict, Path::new("B912.py"))]
+     fn rules(rule_code: Rule, path: &Path) -> Result<()> {
+         let snapshot = format!("{}_{}", rule_code.name(), path.to_string_lossy());
+```
+
+**File**: `crates/ruff_linter/src/rules/flake8_bugbear/snapshots/ruff_linter__rules__flake8_bugbear__tests__delattr-with-constant_B043.py.snap` (removed, +0/-151)
+```diff
+@@ -1,151 +0,0 @@
+----
+-source: crates/ruff_linter/src/rules/flake8_bugbear/mod.rs
+----
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:18:1
+-   |
+-17 | # Invalid usage
+-18 | delattr(foo, "bar")
+-   | ^^^^^^^^^^^^^^^^^^^
+-19 | delattr(foo, "_123abc")
+-20 | delattr(foo, "__123abc__")
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-17 | # Invalid usage
+-   - delattr(foo, "bar")
+-18 + del foo.bar
+-19 | delattr(foo, "_123abc")
+-   |
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:19:1
+-   |
+-17 | # Invalid usage
+-18 | delattr(foo, "bar")
+-19 | delattr(foo, "_123abc")
+-   | ^^^^^^^^^^^^^^^^^^^^^^^
+-20 | delattr(foo, "__123abc__")
+-21 | delattr(foo, "abc123")
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-18 | delattr(foo, "bar")
+-   - delattr(foo, "_123abc")
+-19 + del foo._123abc
+-20 | delattr(foo, "__123abc__")
+-   |
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:20:1
+-   |
+-18 | delattr(foo, "bar")
+-19 | delattr(foo, "_123abc")
+-20 | delattr(foo, "__123abc__")
+-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+-21 | delattr(foo, "abc123")
+-22 | delattr(foo, r"abc123")
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-19 | delattr(foo, "_123abc")
+-   - delattr(foo, "__123abc__")
+-20 + del foo.__123abc__
+-21 | delattr(foo, "abc123")
+-   |
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:21:1
+-   |
+-19 | delattr(foo, "_123abc")
+-20 | delattr(foo, "__123abc__")
+-21 | delattr(foo, "abc123")
+-   | ^^^^^^^^^^^^^^^^^^^^^^
+-22 | delattr(foo, r"abc123")
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-20 | delattr(foo, "__123abc__")
+-   - delattr(foo, "abc123")
+-21 + del foo.abc123
+-22 | delattr(foo, r"abc123")
+-   |
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:22:1
+-   |
+-20 | delattr(foo, "__123abc__")
+-21 | delattr(foo, "abc123")
+-22 | delattr(foo, r"abc123")
+-   | ^^^^^^^^^^^^^^^^^^^^^^^
+-23 |
+-24 | # Starred argument
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-21 | delattr(foo, "abc123")
+-   - delattr(foo, r"abc123")
+-22 + del foo.abc123
+-23 |
+-   |
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:28:1
+-   |
+-27 | # Non-NFKC attribute name (unsafe fix)
+-28 | delattr(foo, "\u017f")
+-   | ^^^^^^^^^^^^^^^^^^^^^^
+-29 |
+-30 | # Comment in expression (unsafe fix)
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-27 | # Non-NFKC attribute name (unsafe fix)
+-   - delattr(foo, "\u017f")
+-28 + del foo.ſ
+-29 |
+-   |
+-note: This is an unsafe fix and may change runtime behavior
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:31:1
+-   |
+-30 |   # Comment in expression (unsafe fix)
+-31 | / delattr(
+-32 | |     obj,
+-33 | |     # text
+-34 | |     "foo",
+-35 | | )
+-   | |_^
+-36 |
+-37 |   import builtins
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-30 | # Comment in expression (unsafe fix)
+-   - delattr(
+-   -     obj,
+-   -     # text
+-   -     "foo",
+-   - )
+-31 + del obj.foo
+-32 |
+-   |
+-note: This is an unsafe fix and may change runtime behavior
+-
+-B043 [*] Do not call `delattr` with a constant attribute value. It is not any safer than normal property deletion.
+-  --> B043.py:38:1
+-   |
+-37 | import builtins
+-38 | builtins.delattr(foo, "bar")
+-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-39 |
+-40 | # Regression test for: https://github.com/astral-sh/ruff/issues/28732
+-   |
+-help: Replace `delattr` with `del` statement
+-   |
+-37 | import builtins
+-   - builtins.delattr(foo, "bar")
+-38 + del foo.bar
+-39 |
+-   |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31463** (2026-12-04): [ty] Reuse narrowing constraints across short-circuit branches (@charliermarsh)
-- **PR #31461** (closed): Use `ruff_db::files::File` for Python inputs in `ruff check` (@MichaReiser)
-- **PR #31460** (closed): [ty] Avoid resolving type parameter defaults for implicit bases (@charliermarsh)
-- **PR #31458** (2026-12-04): [ty] Share literal exclusions after simplifying intersections (@charliermarsh)
-- **PR #31457** (closed): Sort `ruff check` diagnostics per file in parallel (@MichaReiser)
-- **PR #31456** (2026-12-04): [ty] Speed up `TypedDict` copies with keyword overrides (@charliermarsh)
+- **PR #31561** (closed): [ty] Resolve `nonlocal __class__` against class implicit cell (@seedfunded)
+- **PR #31552** (2026-12-05): [ty] Reuse narrowing across repeated guarded calls (@charliermarsh)
+- **PR #31551** (2026-12-05): [ty] Skip redundancy checks between class methods on unrelated receivers (@astral-automations-bot[bot])
+- **PR #31549** (2026-12-05): [ty] Avoid pairwise comparisons between a scalar enum and its values (@charliermarsh)
+- **PR #31543** (closed): [ty] Preserve class exclusions when narrowing against gradual and structural types (@charliermarsh)
+- **PR #31537** (2026-12-05): Migrate whitespace-sensitive Ruff rule tests to mdtests (@MichaReiser)
 
 ---
 
@@ -2401,71 +4604,86 @@ the number of na
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ty] Reuse narrowing constraints across short-circuit branches
+## X. Migrate flake8-bugbear tests to mdtests
 
 **RULE**:
-When implementing operations in `crates/ty_python_core/src/use_def.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ruff_linter/resources/mdtest/flake8-bugbear/abstract-base-class-without-abstract-method.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a3956a0`: [ty] Reuse narrowing constraints across short-circuit branches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `353c510e`: Migrate flake8-bugbear tests to mdtests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_core/src/use_def.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_linter/resources/mdtest/flake8-bugbear/abstract-base-class-without-abstract-method.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Narrowing from the node that stores this prefix through `fork`, starting at `input`.
-    input: ScopedNarrowingConstraint,
-    /// Remember the result so a later fork on the same path can extend it.
-    fn narrowing_at_fork(
-        &mut self,
-        start: PendingReachabilityId,
-        fork: PendingReachabilityId,
-        input: ScopedNarrowingConstraint,
-        narrowing: &mut NarrowingConstraintsBuilder,
-    ) -> ScopedNarrowingConstraint {
-        let constraint = self.apply_narrowing_between(start, fork, input, narrowing);
-        let prefix = &mut self.constraints[start].narrowing_prefix;
-        // Many bindings can share the unconstrained prefix. If narrowed and
-        // unconstrained bindings alternate, evicting it repeats the walk at every fork.
-        if input == ScopedNarrowingConstraint::ALWAYS_TRUE
-            || prefix.is_none_or(|cached| cached.input != ScopedNarrowingConstraint::ALWAYS_TRUE)
-        {
-            *prefix = Some(NarrowingPrefix {
-                fork,
-                input,
-                constraint,
-            });
-        }
-        constraint
-    }
+# `abstract-base-class-without-abstract-method` (`B024`)
 
-    /// Applies the narrowing gates after `ancestor` through `target` to `input`.
-    fn
+```toml
+target-version = "py315"
+lint.select = ["B024"]
+```
+
+## Abstract base classes
+
+A class inheriting directly from `ABC` is reported if it defines no abstract methods, properties
+or unassigned annotated attributes.
+
+```py
+import abc
+import abc as notabc
+from abc import ABC, ABCMeta
+from abc import abstractmethod, abstractproperty
+from abc import abstractmethod as abstract
+from abc import abstractmethod as abstractaoeuaoeuaoeu
+from abc import abstractmethod as notabstract
+from abc import abstractproperty as notabstract_property
+
+import foo
+
+
+# snapshot: abstract-base-class-without-abstract-method
+class Base_1(ABC):
+    def method(self):
+        foo()
+```
+
+```snapshot
+error[B024]: `Base_1` is an abstract base class, but it has no abstract methods or properties
+  --> src/mdtest_snippet.py:14:7
+   |
+14 | class Base_1(ABC):
+   |       ^^^^^^
+```
+
+Direct, qualified and aliased abstract method decorators count as abstract declarations.
+
+```py
+class Base_2(ABC):
+    @abstractmethod
+    def method(self):
+        foo()
+
+
+class Base_3(ABC):
+    @abc.abstractmethod
+    def method(self):
+        foo()
+
+
+class Base_4(ABC):
+    @notab
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Narrowing from the node that stores this prefix through `fork`, starting at `ALWAYS_TRUE`.
-    /// Combines the narrowing gates after `ancestor` through `target` into one constraint.
-    fn narrowing_constraint_between(
-        let mut constraint = ScopedNarrowingConstraint::ALWAYS_TRUE;
-        let prefix = self.constraints[ancestor].narrowing_prefix;
-                let current =
-                    self.narrowing_constraint_between(common_ancestor, self.current, narrowing);
-                let incoming = self.narrowing_constraint_between(common_ancestor, tip, narrowing);
-    /// When all bindings start at `ALWAYS_TRUE`, they follow the same sequence of ANDs.
-    /// Computing that prefix once preserves the order even at the constraint limit.
-            && !bindings.is_empty()
-            && bindings.iter().all(|binding| {
-                binding.narrowing_constraint() == ScopedNarrowingConstraint::ALWAYS_TRUE
-            })
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a3956a0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `353c510e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

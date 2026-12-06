@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T00:25:07.981Z",
-    "lastVerified": "2026-12-06T00:25:07.981Z",
+    "lastChecked": "2026-12-06T00:36:23.796Z",
+    "lastVerified": "2026-12-06T00:36:23.796Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -209,9 +209,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-05T19:30:41.980Z",
+    "lastChecked": "2026-12-06T00:36:18.928Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-05T19:30:41.980Z"
+    "lastVerified": "2026-12-06T00:36:18.928Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T23:49:25.523Z",
+    "lastChecked": "2026-12-06T00:36:23.782Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T23:49:25.523Z"
+    "lastVerified": "2026-12-06T00:36:23.782Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -318,9 +318,9 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-05T01:51:43.892Z",
+    "lastChecked": "2026-12-06T00:36:21.291Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-05T01:51:43.892Z"
+    "lastVerified": "2026-12-06T00:36:21.291Z"
   },
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
@@ -3436,8 +3436,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T03:25:05.876Z",
-    "lastVerified": "2026-12-05T03:25:05.876Z",
+    "lastChecked": "2026-12-06T00:36:16.710Z",
+    "lastVerified": "2026-12-06T00:36:16.710Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -6421,12 +6421,12 @@
     "officialUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T02:28:33.312Z",
-    "lastVerified": "2026-12-02T02:28:33.312Z",
+    "lastChecked": "2026-12-06T00:36:11.480Z",
+    "lastVerified": "2026-12-06T00:36:11.480Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
+    "contentHash": "db18b820190ddd45245b363a1b57c4a0cc5cfc03ddf7e3f246bc4e4fe9bff635",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -8368,14 +8368,14 @@
     "officialUrl": "https://github.com/astral-sh/ruff",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T19:08:16.893Z",
-    "lastVerified": "2026-12-04T19:08:16.893Z",
+    "lastChecked": "2026-12-06T00:36:14.735Z",
+    "lastVerified": "2026-12-06T00:36:14.735Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11696,9 +11696,9 @@
   "planetable-planet": {
     "name": "Planet",
     "officialUrl": "https://github.com/Planetable/Planet",
-    "lastChecked": "2026-12-03T10:19:36.936Z",
+    "lastChecked": "2026-12-06T00:36:14.070Z",
     "revisionIdentifier": "d5f852df",
-    "lastVerified": "2026-12-03T10:19:36.936Z"
+    "lastVerified": "2026-12-06T00:36:14.070Z"
   },
   "cypress-io-cypress": {
     "name": "cypress-io/cypress",
