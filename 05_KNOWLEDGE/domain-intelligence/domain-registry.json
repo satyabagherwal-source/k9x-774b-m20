@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T23:44:15.859Z",
+  "last_updated": "2026-12-06T23:56:46.838Z",
   "total_records": 3542,
   "domains": {
     "A": {
@@ -9438,8 +9438,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "8346e0b96aea4971db15a4042ec2a8f62bfc36adcd5838abd447a4cea5cb3aae",
-      "created_at": "2026-12-05T21:40:12.933Z"
+      "content_hash": "d13e46efe1a042e079e4e7eae970729db6daffb7f348c19196e438f9a7446d5c",
+      "created_at": "2026-12-06T23:56:40.079Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -15926,8 +15926,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "64ea7d1d9a4aba75f08d7da64a93ed0cbe29a6f5abd2d53901357e8d457ec591",
-      "created_at": "2026-12-05T02:14:54.815Z"
+      "content_hash": "f8d26f9b9201d783955503b219368f3664ce8fff06ceef31aea2e71408415db6",
+      "created_at": "2026-12-06T23:56:35.191Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -15986,8 +15986,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "601fea9f7bbf93311eddf49457c09a626b5f9bb78416cca9957aebfb0856bf05",
-      "created_at": "2026-12-05T02:15:06.226Z"
+      "content_hash": "aab0ca758f38c83b9b44d1f266f398073492fd91470a7de4c340ec1f46687668",
+      "created_at": "2026-12-06T23:56:45.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -19715,8 +19715,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "bb2dc16b6b2ceb545ebc39d5b31de4c8433c9b63d1021f10a2c68b4e3e2d8126",
-      "created_at": "2026-12-05T21:40:18.683Z"
+      "content_hash": "a9508616752714d4337ffd68c21c3fb7e26695bd820e7fb2749a9ae4f37e0460",
+      "created_at": "2026-12-06T23:56:46.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -30219,8 +30219,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "c88b43251e055720a6dee50c052b046d512abbe814d2298f0e9d864edd036f95",
-      "created_at": "2026-12-02T19:56:45.322Z"
+      "content_hash": "43953f5db214f6089e71f5535385de98327269d650af2906084f6f3cad251843",
+      "created_at": "2026-12-06T23:56:23.984Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -30246,8 +30246,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "8e069590e5f15b8ddf28c23de5da1d46f30a69c32cbe8f9c71950f898ddef0c2",
-      "created_at": "2026-12-02T19:57:41.333Z"
+      "content_hash": "b57bd68acf716e539ece56b350df774767152acc6c7d9de94c3df1699d3e9fb7",
+      "created_at": "2026-12-06T23:56:43.932Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",

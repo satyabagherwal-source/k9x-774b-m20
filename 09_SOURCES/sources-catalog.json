@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
-    "lastHarvestedAt": "2026-12-02T19:56:44.951Z",
+    "contentHash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
+    "lastHarvestedAt": "2026-12-06T23:56:23.613Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "feb11225",
+    "sourceVersion": "d159f818",
     "license": "AGPL-3.0",
-    "contentHash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
-    "lastHarvestedAt": "2026-12-05T02:14:54.042Z",
+    "contentHash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
+    "lastHarvestedAt": "2026-12-06T23:56:34.344Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "c3285b74",
+    "sourceVersion": "604c21e7",
     "license": "MIT",
-    "contentHash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
-    "lastHarvestedAt": "2026-12-05T21:40:12.379Z",
+    "contentHash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
+    "lastHarvestedAt": "2026-12-06T23:56:39.339Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

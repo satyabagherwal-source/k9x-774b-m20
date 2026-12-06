@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T23:44:15.859Z",
+  "last_updated": "2026-12-06T23:56:47.193Z",
   "total_verified_learnings": 9241,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31668,
+  "total_items": 31673,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "c3285b74",
-      "content_hash": "8346e0b96aea4971db15a4042ec2a8f62bfc36adcd5838abd447a4cea5cb3aae",
+      "source_version": "604c21e7",
+      "content_hash": "d13e46efe1a042e079e4e7eae970729db6daffb7f348c19196e438f9a7446d5c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:40:12.933Z"
+      "persisted_at": "2026-12-06T23:56:40.079Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "c3285b74",
-      "content_hash": "ae764d4af5fc4eecaaca68db1d13a8bd3533bd13ebb0e05e9efa26abe74049b6",
+      "source_version": "604c21e7",
+      "content_hash": "2a124bcbec0dee1b29a422b9b4e063d6e69073818543591545993abfb648c099",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:40:13.178Z"
+      "persisted_at": "2026-12-06T23:56:40.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -232117,8 +232117,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "feb11225",
-      "content_hash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
+      "source_version": "d159f818",
+      "content_hash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -232201,6 +232201,11 @@
           "number": 12342,
           "title": "add FastH3 video generation guide",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12673,
+          "title": "publish Knowledge Base fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232208,7 +232213,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:14:53.651Z",
+      "verified_at": "2026-12-06T23:56:33.950Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232236,10 +232241,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "feb11225",
-      "content_hash": "64ea7d1d9a4aba75f08d7da64a93ed0cbe29a6f5abd2d53901357e8d457ec591",
+      "source_version": "d159f818",
+      "content_hash": "f8d26f9b9201d783955503b219368f3664ce8fff06ceef31aea2e71408415db6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:14:54.815Z"
+      "persisted_at": "2026-12-06T23:56:35.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -232248,10 +232253,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "feb11225",
-      "content_hash": "9e4d93dd83044c0dae92e93aa6ae7c8a19daa7ff0bb34dcf01b5c8b0ee0bc681",
+      "source_version": "d159f818",
+      "content_hash": "9ab5a191b3d56dc4092c853077ae271c8c621032aceb4ece5c8a5012e86c4217",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:14:55.135Z"
+      "persisted_at": "2026-12-06T23:56:35.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -232285,9 +232290,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "601fea9f7bbf93311eddf49457c09a626b5f9bb78416cca9957aebfb0856bf05",
+      "content_hash": "aab0ca758f38c83b9b44d1f266f398073492fd91470a7de4c340ec1f46687668",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:15:06.226Z"
+      "persisted_at": "2026-12-06T23:56:45.228Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -232297,9 +232302,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdb61fc8fdfcdd3cfb5ee52baefe15f1e98f00707da82c6aa5e89e6ca85fae66",
+      "content_hash": "cf8dffb6dd61a46851e2fb7665d29dbf7c62c799637eaf58cdb282d9882fe648",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:15:06.572Z"
+      "persisted_at": "2026-12-06T23:56:45.527Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -246610,8 +246615,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "c3285b74",
-      "content_hash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
+      "source_version": "604c21e7",
+      "content_hash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -246704,6 +246709,11 @@
           "number": 12483,
           "title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12674,
+          "title": "Do not cache the bind data of the single-file readers across executions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246711,7 +246721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:40:12.066Z",
+      "verified_at": "2026-12-06T23:56:38.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246802,9 +246812,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb2dc16b6b2ceb545ebc39d5b31de4c8433c9b63d1021f10a2c68b4e3e2d8126",
+      "content_hash": "a9508616752714d4337ffd68c21c3fb7e26695bd820e7fb2749a9ae4f37e0460",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:40:18.683Z"
+      "persisted_at": "2026-12-06T23:56:46.838Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -246814,9 +246824,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c951713d312bdcb0a1eaeef9b905d09a78be2f756462eddfc83f4af38794282",
+      "content_hash": "d35d2c0eb7f82ec07057d6a9536dd9825330144e69633c9ba4376133e691cb29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:40:18.940Z"
+      "persisted_at": "2026-12-06T23:56:47.193Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -292258,7 +292268,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
+      "content_hash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -292283,7 +292293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:56:44.573Z",
+      "verified_at": "2026-12-06T23:56:23.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292300,9 +292310,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "c88b43251e055720a6dee50c052b046d512abbe814d2298f0e9d864edd036f95",
+      "content_hash": "43953f5db214f6089e71f5535385de98327269d650af2906084f6f3cad251843",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T19:56:45.322Z"
+      "persisted_at": "2026-12-06T23:56:23.984Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -292426,9 +292436,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e069590e5f15b8ddf28c23de5da1d46f30a69c32cbe8f9c71950f898ddef0c2",
+      "content_hash": "b57bd68acf716e539ece56b350df774767152acc6c7d9de94c3df1699d3e9fb7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T19:57:41.333Z"
+      "persisted_at": "2026-12-06T23:56:43.932Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -439901,6 +439911,70 @@
       "content_hash": "b3695837b44aafbf0db1d6d5dbae9180d33b3cdaab23dc2e862a8180c801ff01",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T23:44:13.173Z"
+    },
+    "rule-12673": {
+      "learning_id": "rule-12673",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12673,
+      "title": "publish Knowledge Base fixes",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "d159f818",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T23:56:33.950Z"
+    },
+    "candidate_directive-publish-knowledge-base-fixes": {
+      "item_id": "candidate_directive-publish-knowledge-base-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-30C1-publish-knowledge-base-fixes.md",
+      "title": "publish Knowledge Base fixes",
+      "repository": "beclab/Olares",
+      "source_version": "d159f818",
+      "content_hash": "2f57132193817509e2bd37d3ead78ee87eae3650d18bcc2803c813e0274188f7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T23:56:34.802Z"
+    },
+    "rule-12674": {
+      "learning_id": "rule-12674",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12674,
+      "title": "Do not cache the bind data of the single-file readers across executions",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "604c21e7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T23:56:38.922Z"
+    },
+    "candidate_directive-do-not-cache-the-bind-data-of-the-single-file-readers-across-executions": {
+      "item_id": "candidate_directive-do-not-cache-the-bind-data-of-the-single-file-readers-across-executions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-39BP-do-not-cache-the-bind-data-of-the-single-file-readers-across-executions.md",
+      "title": "Do not cache the bind data of the single-file readers across executions",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1b8bdf156d5871f1bfc201c52df9e638bea53b32574845adac0f948b33b1d1a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T23:56:46.460Z"
+    },
+    "candidate_directive-system-apps-publish-knowledge-base-fixes": {
+      "item_id": "candidate_directive-system-apps-publish-knowledge-base-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-384X-system-apps-publish-knowledge-base-fixes.md",
+      "title": "system-apps): publish Knowledge Base fixes",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fdf7aaca18ffeacf7e321498ed8d2fe1ada79df06c3b37fb76829af6c3e13b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T23:56:44.913Z"
     }
   },
   "ai-builder-brain": {

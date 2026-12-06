@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-IV2U",
-    "timestamp": "2026-12-05T00:05:34.038Z",
-    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-    "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-J2TQ",
-    "timestamp": "2026-12-05T00:05:44.078Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-UFGP",
-    "timestamp": "2026-12-05T00:14:33.673Z",
-    "repository": "Aleph-Alpha/Bienenelfe-1.1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-    "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-URCZ",
     "timestamp": "2026-12-05T00:14:49.091Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7445,51 @@
     "repository": "NVIDIA/cuda-rust",
     "learningId": "learn-github-nvidia-cuda-rust",
     "contentHash": "3375014c5c09e5028bd1c5d4e638fa1f63d5ca0dd1220ac38a6a010e250d591e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2RP4",
+    "timestamp": "2026-12-06T23:56:23.608Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2ZZ6",
+    "timestamp": "2026-12-06T23:56:34.338Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-33TY",
+    "timestamp": "2026-12-06T23:56:39.334Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

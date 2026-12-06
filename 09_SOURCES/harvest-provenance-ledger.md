@@ -16802,3 +16802,6 @@ Every entry in this ledger must capture:
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `8db2e207` | Multi-dimensional audit evidence | 2026-12-06T23:34:00.267Z |
 | `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2026-12-06T23:44:01.111Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `31fdcbcd` | Multi-dimensional audit evidence | 2026-12-06T23:44:03.397Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-06T23:56:23.613Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `d159f818` | Multi-dimensional audit evidence | 2026-12-06T23:56:34.344Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `604c21e7` | Multi-dimensional audit evidence | 2026-12-06T23:56:39.339Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T23:44:03.406Z",
+  "last_updated": "2026-12-06T23:56:39.351Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
-      "verified_at": "2026-12-02T19:56:44.962Z",
+      "content_hash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
+      "verified_at": "2026-12-06T23:56:23.623Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:56:44.962Z"
+      "last_updated": "2026-12-06T23:56:23.623Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
-      "verified_at": "2026-12-05T02:14:54.053Z",
+      "content_hash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
+      "verified_at": "2026-12-06T23:56:34.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:14:54.053Z"
+      "last_updated": "2026-12-06T23:56:34.356Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
-      "verified_at": "2026-12-05T21:40:12.387Z",
+      "content_hash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
+      "verified_at": "2026-12-06T23:56:39.350Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:40:12.387Z"
+      "last_updated": "2026-12-06T23:56:39.350Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",

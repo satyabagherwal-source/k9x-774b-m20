@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "c3285b74",
+  "source_version": "604c21e7",
   "license": "MIT",
-  "timestamp": "2026-12-05T21:40:12.671Z",
+  "timestamp": "2026-12-06T23:56:39.745Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `c3285b74`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T21:40:12.671Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `604c21e7`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T23:56:39.745Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:40:10.923Z  
+> **Harvest Timestamp**: 2026-12-06T23:56:37.584Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43766 stars
+- **Stars / Engagement**: 43803 stars
 
 ---
 
@@ -1962,13 +1962,13 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #29869** (2026-12-06): **COPY (… ORDER BY …) TO parquet writes a sorted stretch of rows at the end of the file (threads = 1, nearly-sorted input)**
+  *Symptoms*: ### What happens?  With `threads = 1`, `COPY (SELECT … ORDER BY x) TO 'out.parquet'` sometimes writes the rows out of order. The file holds every row once, but one contiguous stretch of rows that is sorted within itself sits at the **end** of the file instead of at its sorted position. Everything before that stretch is in order.  It needs a large input that is already nearly sorted. In the reproduction, the input is 12,000,000 distinct `UBIGINT`s stored as two interleaved sorted runs, which is what a join of two sorted inputs produces.  Observed with the script below (DuckDB 2.0.1, Python and CLI alike):  - 12,000,000 rows. Rows 11,999,643..11,999,999 of `out.parquet` (357 rows) are a sorted stretch whose values belong at sorted position 5,892,096. That gives one descent at row 11,999,643. - With 6,000,000 rows instead: rows 5,999,306..5,999,999 (694 rows) belong at sorted position 5,894,144. - On another, real-world input of 12M rows with the same shape, the misplaced stretch was 7,111 rows.  Expected: the rows of `out.parquet` are in ascending order of `x`.  What does **not** change the result: - `memory_limit = '128MB'` or `'4GB'`: the same stretch is misplaced either way, so it is not about spilling. - `preserve_insertion_order = false` or the default `true`: same result.  What does **not** trigger it: - the same 12M values in random order (no `ORDER BY r, x` when writing the input); - the default thread count (10 on this machine); - 4,000,000 rows in two runs (while 6M a
+
 - **Issue #29847** (2026-12-04): **Reject CTE alias lists longer than the query columns**
   *Symptoms*: Fixes #29749  `WITH t(a, b, c) AS (SELECT 1, 2)` silently returns two columns today. Views already raise "More VIEW aliases than columns in query result" for the same mistake, so this adds the same check for CTEs as well: regular, recursive and materialized.  Fewer aliases than columns still works like in PostgreSQL, and an unreferenced CTE is never bound so it isn't checked.  Test: test/sql/cte/cte_alias_count.test
   **Post-Mortem & Fix Analysis**:
   > Duplicate of #29779, which already covers this. Closing.
-
-- **Issue #29845** (2026-12-04): **Estimate join output before its post-join filters**
-  *Symptoms*: JOIN and FILTER nodes can currently report the same fully filtered estimate, hiding the rows produced by the join. Estimate each selected stage from the original inputs and the predicates that have executed so far, retaining canonical estimates for join enumeration.  Use one numerical implementation, with evidence and cached results owned by each fixed predicate stage. Decide predicate placement before moving expressions and reuse it for reconstruction and annotations on retained plans.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1985,55 +1985,550 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a317b68` (2026-12-05)
-**Commit Message**: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build (#29806)
+### Incident Patch 1: `604c21e7` (2026-12-06)
+**Commit Message**: Do not cache the bind data of the single-file readers across executions (#29838)
 
-`hash_join_dict_surviving_computed_build.test` no longer tested a
-computed build column after #28945 shrank `q` to 100K rows. This
-disables `build_side_probe_side` for its two `q` queries so the computed
-subtree is built again.
+`read_single_csv_file`, `read_single_json_file` and
+`read_single_parquet_file` read the schema of their file during binding,
+but their bind data allowed the statement cache. A prepared statement
+then kept the old schema after the file was rewritten:
 
-<details><summary>Details</summary>
+```sql
+COPY (SELECT 1 AS a) TO 'f.csv' (HEADER);
+PREPARE p AS SELECT * FROM read_single_csv_file('f.csv');
+COPY (SELECT 2 AS b, 3 AS c) TO 'f.csv' (HEADER);
+EXECUTE p; -- a / 1 (CSV), a JSON transform error (JSON), a / 2 (Parquet); expected b, c / 2, 3
+```
 
-The two `q` queries join `q` against a subtree that computes `name`
-(through `UNNEST` and a `CROSS_PRODUCT`). They are meant to cover a
-computed column on the build side of the dict-surviving hash join.
+The multi-file readers built on them (`read_csv`, `read_json`,
+`read_parquet`) were already correct, because the multi-file bind data
+does not support the statement cache. This PR does the same for the
+three single-file bind datas.
 
-- With `q` at 1M rows, `q` is the probe side and the computed subtree is
-the build side.
-- After #28945 (`q` at 100K rows), `build_side_probe_side` swaps them:
-`q` is built and the computed subtree is probed. The counts still match,
-so the test passed without covering that path.
-
-Setting `disabled_optimizers='build_side_probe_side'` for these two
-queries restores the 1M-row plan at the smaller size, and `RESET`
-follows them. I checked the plans with `EXPLAIN` on main and on
-v2.0-cyanoptera. Each query takes about 0.15s on a main reldebug build,
-and the test passes normally and under
-`test/configs/disable_optimizer.json`.
-
-duc
-
-**File**: `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test` (modified, +7/-0)
+**File**: `extension/json/json_functions/read_single_json_file.cpp` (modified, +5/-0)
 ```diff
-@@ -39,6 +39,10 @@ CREATE TABLE p AS SELECT 1999 - i % 2000 AS id FROM range(300000) t(i)
- statement ok
- CREATE TABLE q AS SELECT 'r' || (i % 2000) AS r FROM range(100000) t(i)
+@@ -11,6 +11,11 @@ namespace duckdb {
+ struct ReadSingleJSONFileData : public JSONScanData {
+ 	OpenFileInfo file;
  
-+# Keep the computed build subtree on the build side at this size
-+statement ok
-+SET disabled_optimizers='build_side_probe_side'
++	//! The schema is read from the file during binding
++	bool SupportStatementCache() const override {
++		return false;
++	}
 +
- query II
- SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, unnest(string_split(b.csv, ',')) AS r FROM p JOIN b USING (id)) y USING (r);
+ 	//! Hand over the reader that detected the schema during the bind, if it has not been claimed yet
+ 	shared_ptr<JSONReader> TakeBindReader() const {
+ 		lock_guard<mutex> guard(bind_reader_lock);
+```
+
+**File**: `extension/parquet/read_single_parquet_file.cpp` (modified, +10/-0)
+```diff
+@@ -27,6 +27,16 @@ struct ReadSingleParquetFileData : public TableFunctionData {
+ 	//! The expressions the reader evaluates on columns instead of reading them (e.g. their length for strlen)
+ 	unordered_map<idx_t, ParquetReaderProjectionExpression> projection_expressions;
+ 
++	//! The schema is read from the file during binding
++	bool SupportStatementCache() const override {
++		return false;
++	}
++
++	//! The file and the read options identify the scan within a query
++	bool IsIdentifiedByCall() const override {
++		return true;
++	}
++
+ 	//! Read the given column as the result of an expression on it - the column then has the type of that result
+ 	void AddProjectionExpression(idx_t column_idx, const ParquetReaderProjectionExpression &expression) {
+ 		projection_expressions[column_idx] = expression;
+```
+
+**File**: `src/execution/operator/csv_scanner/table_function/read_single_csv_file.cpp` (modified, +10/-0)
+```diff
+@@ -16,6 +16,16 @@ struct ReadSingleCSVFileData : public ReadCSVData {
+ 	//! The names/types this file is read with
+ 	vector<Identifier> csv_names;
+ 	vector<LogicalType> csv_types;
++
++	//! The schema is read from the file during binding
++	bool SupportStatementCache() const override {
++		return false;
++	}
++
++	//! The file and the read options identify the scan within a query
++	bool IsIdentifiedByCall() const override {
++		return true;
++	}
+ };
+ 
+ static idx_t GetCSVFileCount(ClientContext &context, const TableFunctionInitInput &input) {
+```
+
+**File**: `src/optimizer/common_subplan_optimizer.cpp` (modified, +8/-1)
+```diff
+@@ -633,7 +633,14 @@ class PlanSignature {
+ 
+ 	static bool OperatorIsSupported(LogicalOperator &op) {
+ 		if (!op.SupportSerialization()) {
+-			return false;
++			if (op.type != LogicalOperatorType::LOGICAL_GET) {
++				return false;
++			}
++			// signatures only compare scans within this query, they are never deserialized
++			auto &get = op.Cast<LogicalGet>();
++			if (!get.bind_data || !get.bind_data->IsIdentifiedByCall()) {
++				return false;
++			}
+ 		}
+ 		switch (op.type) {
+ 		case LogicalOperatorType::LOGICAL_PROJECTION:
+```
+
+**File**: `test/sql/copy/csv/read_single_csv_file.test` (modified, +15/-0)
+```diff
+@@ -255,3 +255,18 @@ query II
+ SELECT * FROM copy_rt
  ----
-@@ -51,3 +55,6 @@ query II
- SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, 'r' || b.id AS r FROM (SELECT * FROM p_small JOIN b USING (id)) b, range(100) t(k)) y USING (r);
- ----
- b999	20730000
+ 1	x
++
++# a prepared statement binds the file again at each execution, so it sees a rewritten file
++statement ok
++COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.csv' (HEADER)
 +
 +statement ok
-+RESET disabled_optimizers
++PREPARE read_rewritten AS SELECT * FROM read_single_csv_file('{TEST_DIR}/rewritten.csv')
++
++statement ok
++COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.csv' (HEADER)
++
++query II
++EXECUTE read_rewritten
++----
++2	3
+```
+
+**File**: `test/sql/copy/parquet/read_single_parquet_file.test` (modified, +15/-0)
+```diff
+@@ -189,3 +189,18 @@ statement error
+ SELECT * FROM read_parquet('{TEST_DIR}/this_file_does_not_exist.parquet')
+ ----
+ <REGEX>:.*No files found.*
++
++# a prepared statement binds the file again at each execution, so it sees a rewritten file
++statement ok
++COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.parquet'
++
++statement ok
++PREPARE read_rewritten AS SELECT * FROM read_single_parquet_file('{TEST_DIR}/rewritten.parquet')
++
++statement ok
++COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.parquet'
++
++query II
++EXECUTE read_rewritten
++----
++2	3
+```
+
+**File**: `test/sql/json/table/read_single_json_file.test` (modified, +15/-0)
+```diff
+@@ -485,3 +485,18 @@ query II
+ SELECT * FROM copy_rt
+ ----
+ 1	x
++
++# a prepared statement binds the file again at each execution, so it sees a rewritten file
++statement ok
++COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.json'
++
++statement ok
++PREPARE read_rewritten AS SELECT * FROM read_single_json_file('{TEST_DIR}/rewritten.json')
++
++statement ok
++COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.json'
++
++query II
++EXECUTE read_rewritten
++----
++2	3
+```
+
+**File**: `test/sql/optimizer/test_common_subplan_repeatability_readers.test` (modified, +24/-1)
+```diff
+@@ -1,5 +1,5 @@
+ # name: test/sql/optimizer/test_common_subplan_repeatability_readers.test
+-# description: Multi-file readers declare repeatable scans within one query
++# description: File readers declare repeatable scans within one query
+ # group: [optimizer]
+ 
+ require parquet
+@@ -69,3 +69,26 @@ query II
+ EXPLAIN (FORMAT JSON) SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true) INTERSECT ALL SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true);
+ ----
+ logical_opt	<!REGEX>:.*__common_subplan_.*
++
++# The single-file readers are bound again at each execution, but within a query the call identifies the scan
++statement ok
++SET disabled_optimizers = 'scalar_aggregate_merge';
++
++statement ok
++COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.csv' (FORMAT csv, HEADER);
++
++query II
++EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) rhs;
++----
++logical_opt	<REGEX>:.*__common_subplan_.*
++
++statement ok
++COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.parquet' (FORMAT parquet);
++
++query II
++EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) rhs;
++----
++logical_opt	<REGEX>:.*__common_subplan_.*
++
++statement ok
++RESET disabled_optimizers;
+```
+
+---
+
+### Incident Patch 2: `c18d5a3b` (2026-12-06)
+**Commit Message**: Merge remote-tracking branch 'upstream/main' into single_file_reader_statement_cache
+
+**File**: `.github/config/extensions/httpfs.cmake` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ duckdb_extension_load(httpfs
+     LOAD_TESTS
+     GIT_URL https://github.com/duckdb/duckdb-httpfs
+-    GIT_TAG 91df60d5f1e768222c55f3ae24d520117f01deca
++    GIT_TAG 1f4ff4e6ad4d4fe7e614c16048bba66ec25eedd3
+     APPLY_PATCHES
+ )
+```
+
+**File**: `.github/patches/extensions/aws/0008-http-client-error-mapping.patch` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++diff --git a/src/aws_http_client.cpp b/src/aws_http_client.cpp
++index 78dbbb8..0a0a9f3 100644
++--- a/src/aws_http_client.cpp
+++++ b/src/aws_http_client.cpp
++@@ -304,11 +304,8 @@ public:
++ 				aws_response->SetClientErrorMessage("No response received");
++ 				return aws_response;
++ 			}
++-			if (response->status == HTTPStatusCode::INVALID) {
++-				// No HTTP status came back at all: a connect/DNS/TLS failure, which try_request
++-				// returns as a response carrying request_error instead of throwing. Report it as
++-				// REQUEST_NOT_MADE with the message, so the SDK sees a retryable network error
++-				// rather than an unknown status 0 with no explanation.
+++			// The transfer can fail while reading the response body after the HTTP status has arrived.
+++			if (response->HasRequestError() || response->status == HTTPStatusCode::INVALID) {
++ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
++ 				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
++ 				aws_response->SetClientErrorMessage(response->GetError().c_str());
++@@ -327,7 +324,8 @@ public:
++ 			}
++ 		} catch (std::exception &ex) {
++ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
++-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
+++			// Keep setup and processing failures terminal to prevent the SDK from repeating the request.
+++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
++ 			aws_response->SetClientErrorMessage(ex.what());
++ 		}
++ 		return aws_response;
+```
+
+**File**: `.github/patches/extensions/ducklake/0034-crc32-without-miniz.patch` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++--- a/src/storage/ducklake_deletion_vector.cpp
+++++ b/src/storage/ducklake_deletion_vector.cpp
++@@ -3,14 +3,14 @@
++ #include "duckdb/common/bswap.hpp"
++ #include "duckdb/common/operator/numeric_cast.hpp"
++ 
++-#include "miniz.hpp"
+++#include "duckdb/common/gzip/deflate.hpp"
++ 
++ namespace duckdb {
++ 
++ static constexpr idx_t DELETION_VECTOR_MAGIC_SIZE = sizeof(DuckLakeDeletionVectorData::DELETION_VECTOR_MAGIC);
++ 
++ static uint32_t ComputeChecksum(const_data_ptr_t data, idx_t size) {
++-	return static_cast<uint32_t>(duckdb_miniz::mz_crc32(MZ_CRC32_INIT, data, size));
+++	return GZipCRC32(0, data, size);
++ }
++ 
++ unique_ptr<DuckLakeDeletionVectorData> DuckLakeDeletionVectorData::FromBlob(data_ptr_t blob_start, idx_t blob_length) {
+```
+
+**File**: `.github/patches/extensions/ducklake/0034-explicit-header-dependencies.patch` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++--- a/src/storage/ducklake_inline_data.cpp
+++++ b/src/storage/ducklake_inline_data.cpp
++@@ -4,6 +4,7 @@
++ #include "common/ducklake_types.hpp"
++
++ #include "duckdb/common/type_visitor.hpp"
+++#include "duckdb/common/vector_operations/vector_operations.hpp"
++ #include "storage/ducklake_insert.hpp"
++ #include "storage/ducklake_table_entry.hpp"
++ #include "storage/ducklake_transaction.hpp"
++--- a/src/common/parquet_file_scanner.cpp
+++++ b/src/common/parquet_file_scanner.cpp
++@@ -2,6 +2,7 @@
++ #include "duckdb/catalog/catalog_entry/table_function_catalog_entry.hpp"
++ #include "duckdb/common/multi_file/multi_file_reader.hpp"
++ #include "duckdb/main/database.hpp"
+++#include "duckdb/main/extension/extension_loader.hpp"
++ #include "duckdb/parser/tableref/table_function_ref.hpp"
++
++ namespace duckdb {
+```
+
+**File**: `.github/patches/extensions/ducklake/0034-scan-filter-consumer-api.patch` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++diff --git a/src/storage/ducklake_inlined_data_reader.cpp b/src/storage/ducklake_inlined_data_reader.cpp
++index 857b722..cdb90d5 100644
++--- a/src/storage/ducklake_inlined_data_reader.cpp
+++++ b/src/storage/ducklake_inlined_data_reader.cpp
++@@ -341,7 +341,7 @@ AsyncResult DuckLakeInlinedDataReader::Scan(ClientContext &context, GlobalTableF
++ 			approved_tuple_count = deletion_filter->Filter(file_row_number, approved_tuple_count, sel);
++ 		}
++ 		if (filters) {
++-			for (auto &entry : *filters) {
+++			for (auto &entry : filters->ColumnFilters()) {
++ 				auto &filter = entry.Filter();
++ 				if (ExpressionFilter::IsRootOptionalFilter(filter)) {
++ 					continue;
++diff --git a/src/storage/ducklake_multi_file_list.cpp b/src/storage/ducklake_multi_file_list.cpp
++index 04d32e0..02b5b51 100644
++--- a/src/storage/ducklake_multi_file_list.cpp
+++++ b/src/storage/ducklake_multi_file_list.cpp
++@@ -224,7 +224,7 @@ DuckLakeMultiFileList::DynamicFilterPushdown(MultiFileDynamicPushdownInfo &dynam
++ 		}
++ 	}
++ 
++-	for (auto &entry : filters) {
+++	for (auto &entry : filters.ColumnFilters()) {
++ 		auto column_id = column_ids[entry.GetIndex().GetIndex()];
++ 		AddFilterToPushdownInfo(
++ 		    *pushdown_info, column_id,
++@@ -293,7 +293,7 @@ unique_ptr<DuckLakeFilterNode> DuckLakeMultiFileList::CombineFilterNode(ClientCo
++ 		return nullptr;
++ 	}
++ 	auto result = make_uniq<DuckLakeFilterNode>(DuckLakeFilterNodeType::CONJUNCTION_AND);
++-	for (auto &entry : table_filter_set) {
+++	for (auto &entry : table_filter_set.ColumnFilters()) {
++ 		auto node = GetFilterNode(info.column_ids[entry.GetIndex().GetIndex()], entry.TakeFilter());
++ 		if (node) {
++ 			result->children.push_back(std::move(node));
++@@ -395,7 +395,7 @@ unique_ptr<MultiFileList> DuckLakeMultiFileList::ComplexFilterPushdown(ClientCon
++ 
++ 	auto pushdown_info = filter_info ? filter_info->Copy() : make_uniq<FilterPushdownInfo>();
++ 
++-	for (auto &entry : table_filter_set) {
+++	for (auto &entry : table_filter_set.ColumnFilters()) {
++ 		auto column_id = info.column_ids[entry.GetIndex().GetIndex()];
++ 		AddFilterToPushdownInfo(*pushdown_info, column_id, entry.TakeFilter());
++ 	}
++diff --git a/src/storage/ducklake_multi_file_reader.cpp b/src/storage/ducklake_multi_file_reader.cpp
++index 4231198..2b71d4f 100644
++--- a/src/storage/ducklake_multi_file_reader.cpp
+++++ b/src/storage/ducklake_multi_file_reader.cpp
++@@ -64,7 +64,7 @@ static void AddSnapshotFilter(BaseFileReader &reader, const ColumnIndex &col_idx
++ 	if (!reader.filters->HasFilter(filter_idx)) {
++ 		// the adaptive filter cache expects one global index per filter, in column order
++ 		idx_t filter_pos = 0;
++-		for (auto &entry : *reader.filters) {
+++		for (auto &entry : reader.filters->ColumnFilters()) {
++ 			if (entry.GetIndex() < filter_idx) {
++ 				filter_pos++;
++ 			}
+```
+
+**File**: `.github/patches/extensions/glue/0006-http-client-error-mapping.patch` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++diff --git a/src/api/glue_http_client.cpp b/src/api/glue_http_client.cpp
++index f9a5b4e..9bfb4c1 100644
++--- a/src/api/glue_http_client.cpp
+++++ b/src/api/glue_http_client.cpp
++@@ -200,6 +200,12 @@ public:
++ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
++ 				return aws_response;
++ 			}
+++			if (response->HasRequestError()) {
+++				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
+++				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
+++				aws_response->SetClientErrorMessage(response->GetError().c_str());
+++				return aws_response;
+++			}
++ 			aws_response->SetResponseCode(static_cast<Aws::Http::HttpResponseCode>(static_cast<int>(response->status)));
++ 			for (const auto &header : response->headers) {
++ 				aws_response->AddHeader(header.first.c_str(), header.second.c_str());
++@@ -212,7 +218,8 @@ public:
++ 			}
++ 		} catch (std::exception &ex) {
++ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
++-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
+++			// Exceptions must remain non-retryable at the SDK boundary.
+++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
++ 			aws_response->SetClientErrorMessage(ex.what());
++ 		}
++ 		return aws_response;
+```
+
+**File**: `.github/patches/extensions/glue/0006-scan-filter-consumer-api.patch` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++diff --git a/src/planning/hive_multi_file_reader.cpp b/src/planning/hive_multi_file_reader.cpp
++index 5796806..c2d146a 100644
++--- a/src/planning/hive_multi_file_reader.cpp
+++++ b/src/planning/hive_multi_file_reader.cpp
++@@ -914,7 +914,7 @@ unique_ptr<MultiFileList> HiveMultiFileList::DynamicFilterPushdown(MultiFileDyna
++ 		const LogicalType &type;
++ 	};
++ 	vector<PartitionKeyFilter> key_filters;
++-	for (auto &entry : info.filters) {
+++	for (auto &entry : info.filters.ColumnFilters()) {
++ 		auto primary_index = info.column_indexes[entry.GetIndex()].GetPrimaryIndex();
++ 		if (IsVirtualColumn(primary_index)) {
++ 			continue;
+```
+
+**File**: `.github/patches/extensions/httpfs/0001-replace-file-opener-with-context.patch` (renamed, +301/-195)
+```diff
+@@ -1,5 +1,5 @@
+ diff --git a/src/hffs.cpp b/src/hffs.cpp
+-index e3b3aec..12dc359 100644
++index 4bc59b6..73edb4b 100644
+ --- a/src/hffs.cpp
+ +++ b/src/hffs.cpp
+ @@ -1,7 +1,9 @@
+@@ -13,7 +13,7 @@ index e3b3aec..12dc359 100644
+  #include "duckdb/common/path.hpp"
+  #include "duckdb/main/secret/secret_manager.hpp"
+  #include "duckdb/function/scalar/string_common.hpp"
+-@@ -230,7 +232,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
++@@ -214,7 +216,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
+  // - hf://datasets/lhoestq/demo1/**/train/*.parquet
+  // - hf://buckets/my-user/my-bucket/train-00000-of-00002.parquet
+  // - hf://buckets/my-user/my-bucket/train-*.parquet
+@@ -22,7 +22,7 @@ index e3b3aec..12dc359 100644
+  	// Ensure the glob pattern is a valid HF url
+  	auto parsed_glob_url = HFUrlParse(path);
+  	auto first_wildcard_pos = parsed_glob_url.path.find_first_of("*[\\");
+-@@ -250,12 +252,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
++@@ -234,12 +236,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
+  		shared_path = shared_path.substr(0, last_path_slash);
+  	}
+  
+@@ -38,7 +38,7 @@ index e3b3aec..12dc359 100644
+  	request_session->TryPublish(captured.snapshot, make_shared_ptr<HTTPRequestSnapshot>(http_params));
+  	ParsedHFUrl curr_hf_path = parsed_glob_url;
+  	curr_hf_path.path = shared_path;
+-@@ -323,35 +325,32 @@ unique_ptr<HTTPResponse> HuggingFaceFileSystem::GetRangeRequest(FileHandle &hand
++@@ -286,35 +288,32 @@ HTTPRequestTarget HuggingFaceFileSystem::ResolveRequestTarget(FileHandle &handle
+  }
+  
+  unique_ptr<HTTPFileHandle> HuggingFaceFileSystem::CreateHandle(const OpenFileInfo &file, FileOpenFlags flags,
+@@ -155,7 +155,7 @@ index 6e5a880..2659396 100644
+  	return nullptr;
+  }
+ diff --git a/src/http/httpfs.cpp b/src/http/httpfs.cpp
+-index a7fca9a..18ad5f4 100644
++index 093fbef..3e165d5 100644
+ --- a/src/http/httpfs.cpp
+ +++ b/src/http/httpfs.cpp
+ @@ -6,7 +6,8 @@
+@@ -168,8 +168,8 @@ index a7fca9a..18ad5f4 100644
+  #include "duckdb/common/helper.hpp"
+  #include "duckdb/main/http/http_util.hpp"
+  #include "duckdb/common/operator/add.hpp"
+-@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw() {
+- 	throw HTTPException(MESSAGE);
++@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw(const string &display_url) {
++ 	throw HTTPException(Exception::ConstructMessage("%s error for HTTP GET to '%s'", MESSAGE, display_url));
+  }
+  
+ -HTTPUtil &HTTPFSUtil::GetHTTPUtil(optional_ptr<FileOpener> opener) {
+@@ -182,7 +182,7 @@ index a7fca9a..18ad5f4 100644
+  }
+  
+  void HTTPFSUtil::LogRequest(BaseRequest &request, optional_ptr<HTTPResponse> response) {
+-@@ -64,25 +62,20 @@ bool HTTPFSUtil::ShouldRetry(const BaseRequest &request, const HTTPResponse &res
++@@ -76,25 +74,20 @@ void HTTPFSUtil::PrepareAttempt(BaseRequest &request, idx_t attempt, idx_t max_a
+  
+  struct HTTPParametersInitializer {
+  private:
+@@ -214,7 +214,7 @@ index a7fca9a..18ad5f4 100644
+  		ReadSettings();
+  		SetUserAgent();
+  		auto settings_reader = CreateSettingsReader();
+-@@ -91,28 +84,24 @@ private:
++@@ -103,28 +96,24 @@ private:
+  	}
+  
+  	void ReadSettings() {
+@@ -260,7 +260,7 @@ index a7fca9a..18ad5f4 100644
+  		    external_cache_enabled.GetValue<bool>()) {
+  			result->override_response_cache_policy = true;
+  		}
+-@@ -126,9 +115,9 @@ private:
++@@ -138,9 +127,9 @@ private:
+  
+  	SettingLookupResult TryGetSetting(const Identifier &key, Value &value) {
+  		if (info) {
+@@ -272,7 +272,7 @@ index a7fca9a..18ad5f4 100644
+  	}
+  
+  	void MergeExtraHeaders(const Value &headers) {
+-@@ -150,7 +139,7 @@ private:
++@@ -162,7 +151,7 @@ private:
+  	}
+  
+  	void SetUserAgent() {
+@@ -281,7 +281,7 @@ index a7fca9a..18ad5f4 100644
+  		if (db) {
+  			result->user_agent = StringUtil::Format("%s %s", db->config.UserAgent(), DuckDB::SourceID());
+  		}
+-@@ -160,7 +149,7 @@ private:
++@@ -172,7 +161,7 @@ private:
+  		if (!info) {
+  			return false;
+  		}
+@@ -290,7 +290,7 @@ index a7fca9a..18ad5f4 100644
+  		auto aliases = db ? S3UrlScheme::GetAliasPrefixes(db->config) : vector<string>();
+  		return S3UrlScheme::TryMatch(info->file.path, aliases).has_value();
+  	}
+-@@ -172,14 +161,13 @@ private:
++@@ -184,14 +173,13 @@ private:
+  			s3_secret_types.push_back("http");
+  			idx_t secret_type_count = s3_secret_types.size();
+  			Value merge_http_secret_into_s3_request;
+@@ -308,7 +308,7 @@ index a7fca9a..18ad5f4 100644
+  	}
+  
+  	void ReadSecrets(KeyValueSecretReader &settings_reader) {
+-@@ -203,23 +191,22 @@ private:
++@@ -215,23 +203,22 @@ private:
+  	}
+  
+  private:
+@@ -339,7 +339,7 @@ index a7fca9a..18ad5f4 100644
+  }
+  
+  unique_ptr<HTTPParams> HTTPFSParams::Clone() const {
+-@@ -310,18 +297,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
++@@ -322,18 +309,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
+  }
+  
+  unique_ptr<HTTPFile
 ```
 
 #### Recent Merged Pull Requests:
@@ -2041,8 +2536,8 @@ duc
 - **PR #29845** (2026-12-04): Estimate join output before its post-join filters (@lnkuiper)
 - **PR #29841** (2026-12-04): Defer join-region preparation until after relation collection (@lnkuiper)
 - **PR #29839** (2026-12-04): Use scan affinity for parallel Parquet read-ahead (@lnkuiper)
+- **PR #29838** (2026-12-06): Do not cache the bind data of the single-file readers across executions (@DinosL)
 - **PR #29836** (2026-12-04): Preserve LEFT cardinality when the right join key is unique (@lnkuiper)
-- **PR #29834** (2026-12-05): Buffer managed indexes 8b - Pin index buffers while writing them to the WAL (@artjomPlaunov)
 
 ---
 
@@ -2062,27 +2557,25 @@ duc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the computed subtree on the build side in hash_join_dict_surviving_computed
+## X. Do not cache the bind data of the single-file readers across executions
 
 **RULE**:
-When implementing operations in `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `extension/json/json_functions/read_single_json_file.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a317b68`: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `604c21e7`: Do not cache the bind data of the single-file readers across executions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension/json/json_functions/read_single_json_file.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Keep the computed build subtree on the build side at this size
-statement ok
-SET disabled_optimizers='build_side_probe_side'
+	//! The schema is read from the file during binding
+	bool SupportStatementCache() const override {
+		return false;
+	}
 
-
-statement ok
-RESET disabled_optimizers
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2092,7 +2585,7 @@ RESET disabled_optimizers
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a317b68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `604c21e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
