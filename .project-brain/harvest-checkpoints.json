@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T17:17:03.503Z",
+  "last_updated": "2026-12-06T17:42:54.283Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
-      "verified_at": "2026-12-05T17:58:50.792Z",
+      "content_hash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
+      "verified_at": "2026-12-06T17:42:54.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:58:50.792Z"
+      "last_updated": "2026-12-06T17:42:54.282Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T17:29:35.277Z",
+  "last_updated": "2026-12-06T17:43:03.655Z",
   "total_records": 3528,
   "domains": {
     "A": {
@@ -10261,8 +10261,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "24f80016dae3526bf0c278bdc23b6fdaf4acbc4002219372276033de0537dd3d",
-      "created_at": "2026-12-06T17:29:35.277Z"
+      "content_hash": "69470aefce9d5498ba51ca46e71f77e7b5d2be300b5fe7dd02c2b7ecadad520c",
+      "created_at": "2026-12-06T17:43:03.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12919,8 +12919,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "313051f71be002f531c2fc88e5098d176cb5dd91eed884c1631133c8f07d40a0",
-      "created_at": "2026-12-06T17:29:34.136Z"
+      "content_hash": "1fc9ac4de169101e86eea3b33efcb01dc58e8a25c1df6ae7647b38a62e54804d",
+      "created_at": "2026-12-06T17:43:02.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -43589,8 +43589,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "ec8dc71f5c30f2598e5b4a81337e84d8d86978adc88bbc6c6ae114d653b244b4",
-      "created_at": "2026-12-05T17:58:51.353Z"
+      "content_hash": "e2ca415163a571a5bfcd0b9e9f1ca23ec39769e64f0d9d7478d653ce27937c02",
+      "created_at": "2026-12-06T17:42:54.830Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -43640,8 +43640,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "c38c2c254da977d5229971aa8b7b7b10f5aebe85a67606e008eaf2bfc11facf1",
-      "created_at": "2026-12-05T17:58:56.054Z"
+      "content_hash": "35c8e800114c0657093d23e55757cd3b4f64afe14a793731c80934e5b1ceb5ab",
+      "created_at": "2026-12-06T17:43:01.207Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",

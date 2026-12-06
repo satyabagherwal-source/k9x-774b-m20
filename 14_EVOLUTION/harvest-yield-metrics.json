@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T17:17:03.499Z",
-  "total_cycles_completed": 15814,
-  "total_learnings_persisted": 15814,
+  "last_updated": "2026-12-06T17:42:54.277Z",
+  "total_cycles_completed": 15815,
+  "total_learnings_persisted": 15815,
   "total_rules_promoted": 13690,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:01:27.438Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:11:19.267Z",
       "repository": "Ekam/Libra-TTS",
@@ -1403,6 +1396,13 @@
       "repository": "invertase/react-native-firebase",
       "learningId": "learn-github-invertase-react-native-firebase",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T17:42:54.277Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

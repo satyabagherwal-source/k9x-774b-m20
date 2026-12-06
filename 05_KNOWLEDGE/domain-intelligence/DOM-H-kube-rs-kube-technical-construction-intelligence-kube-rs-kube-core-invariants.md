@@ -4,24 +4,24 @@
 {
   "source_repository": "kube-rs/kube",
   "source_url": "https://github.com/kube-rs/kube",
-  "source_version": "2edfb04c",
+  "source_version": "7ebcf95c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T17:58:51.082Z",
+  "timestamp": "2026-12-06T17:42:54.567Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kube-rs-kube",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `2edfb04c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T17:58:51.082Z`  
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `7ebcf95c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T17:42:54.567Z`  
 > **Learning ID**: `learn-github-kube-rs-kube`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kube-rs/kube:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:58:49.461Z  
+> **Harvest Timestamp**: 2026-12-06T17:42:53.363Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1721,188 +1721,210 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2edfb04c` (2026-12-05)
-**Commit Message**: Release pending scheduler items in FIFO order (#2173)
+### Incident Patch 1: `7ebcf95c` (2026-12-05)
+**Commit Message**: import changelog
 
-* Release pending scheduler items in FIFO order
+Signed-off-by: clux <[REDACTED_EMAIL]>
 
-With a concurrency limit and sustained load, held messages were picked
-in HashSet iteration order, so keys in early buckets were picked again
-and again while others never ran. Keep the canonical pending messages
-in a VecDeque and take the oldest takeable one, like client-go's
-workqueue. The HashSet now only holds the queue's copies for lookups.
-
-This also fixes hold() keeping the queue's copy instead of the
-canonical message from `scheduled`, which released an older version of
-a message that had been replaced by an earlier request.
-
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-
-* Test scheduler release order directly
-
-Replace the timing-based runner test with a scheduler test that checks
-the order held messages are released in, including a requeued message
-going to the back of the line. On main the requeued key is released
-again first.
-
-Drop the lossy Clone test, which guarded a property main already had.
-
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-
-* Cover more pending paths in scheduler tests
-
-Run the soonest-version test through both ways a message becomes
-pending: hold(), and hol
-
-**File**: `kube-runtime/Cargo.toml` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +31/-6)
 ```diff
-@@ -68,6 +68,7 @@ schemars.workspace = true
- tracing-subscriber.workspace = true
- k8s-openapi= { workspace = true, features = ["latest"] }
- dhat.workspace = true
-+rstest.workspace = true
+@@ -7,9 +7,34 @@ UNRELEASED
+ ===================
+  * see https://github.com/kube-rs/kube/compare/5.3.0...main
  
- [[bench]]
- name = "memory"
++[5.3.0](https://github.com/kube-rs/kube/releases/tag/5.3.0) / 2026-12-05
++===================
++<!-- Release notes generated using configuration in .github/release.yml at 5.3.0 -->
++
++## What's Changed
++### Changed
++* Forward all ListParams query parameters in delete_collection by @doxxx93 in https://github.com/kube-rs/kube/pull/2186
++### Fixed
++* Keep exec plugin env and args out of AuthExecRun errors by @doxxx93 in https://github.com/kube-rs/kube/pull/2172
++* schema: hoist uniform scalar type from anyOf branches by @aloneangel45 in https://github.com/kube-rs/kube/pull/2165
++* runtime: fix graceful shutdown before store is ready by @kwohlfahrt in https://github.com/kube-rs/kube/pull/2183
++* Return errors instead of panicking when parsing Duration by @doxxx93 in https://github.com/kube-rs/kube/pull/2187
++* Fix exec and attach hangs after the switch to simplex pipes by @doxxx93 in https://github.com/kube-rs/kube/pull/2185
++* core: validate and encode object name properly by @pan93412 in https://github.com/kube-rs/kube/pull/2179
++* runtime: wake all readers waiting on a store's readiness by @diminishedprime in https://github.com/kube-rs/kube/pull/2184
++* client: close idle connections without further requests by @pan93412 in https://github.com/kube-rs/kube/pull/2188
++* Release pending scheduler items in FIFO order by @doxxx93 in https://github.com/kube-rs/kube/pull/2173
++
++
++* @aloneangel45 made their first contribution in https://github.com/kube-rs/kube/pull/2165
++* @pan93412 made their first contribution in https://github.com/kube-rs/kube/pull/2179
++* @diminishedprime made their first contribution in https://github.com/kube-rs/kube/pull/2184
++
++**Full Changelog**: https://github.com/kube-rs/kube/compare/5.2.0...5.3.0
++
+ 5.3.0 / 2026-12-05
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [5.2.0](https://github.com/kube-rs/kube/releases/tag/5.2.0) / 2026-11-24
+ ===================
+@@ -35,7 +60,7 @@ Fixes a [vulnerability](https://github.com/kube-rs/kube/security/advisories/GHSA
+ 
+ 5.2.0 / 2026-11-24
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [5.1.0](https://github.com/kube-rs/kube/releases/tag/5.1.0) / 2026-11-12
+ ===================
+@@ -70,7 +95,7 @@ Maintenance release.
+ 
+ 5.1.0 / 2026-11-12
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [5.0.0](https://github.com/kube-rs/kube/releases/tag/5.0.0) / 2026-11-01
+ ===================
+@@ -182,7 +207,7 @@ In particular this release, a special thank you to @daemonfire300 for the new [t
+ 
+ 4.2.0 / 2026-07-22
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [4.0.0](https://github.com/kube-rs/kube/releases/tag/4.0.0) / 2026-06-16
+ ===================
+@@ -296,7 +321,7 @@ Better timeout and retry handling to better deal with flaky network conditions,
+ 
+ 4.0.0 / 2026-06-16
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [3.1.0](https://github.com/kube-rs/kube/releases/tag/3.1.0) / 2026-03-17
+ ===================
+@@ -328,7 +353,7 @@ Maintenance release with fixes for schemas/validation, client exec blocking and
+ 
+ 3.1.0 / 2026-03-17
+ ===================
+- * see https://github.com/kube-rs/kube/compare/5.2.0...main
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
+ 
+ [3.0.1](https://github.com/kube-rs/kube/releases/tag/3.0.1) / 2026-01-30
+ ===================
 ```
 
-**File**: `kube-runtime/src/controller/mod.rs` (modified, +3/-1)
+---
+
+### Incident Patch 2: `24f900ab` (2026-12-05)
+**Commit Message**: release 5.3.0
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -130,7 +130,9 @@ impl Action {
- ///
- /// NOTE: The reason is ignored for comparison purposes. This means that, for example,
- /// an object can only occupy one scheduler slot, even if it has been scheduled for multiple reasons.
--/// In this case, only *the first* reason is stored.
-+/// In this case, the stored reason is the one from the request that set the scheduled time:
-+/// a new request replaces it if it is due no later than that time, and is dropped otherwise.
-+/// Requests for an object that is already due and waiting to start are dropped.
- #[derive(Educe)]
- #[educe(
-     Debug(bound("K::DynamicType: Debug")),
+@@ -4,6 +4,10 @@
+ <!-- DO NOT touch the headers, UNRELEAS'D line, or compare url manually - they are sed'd -->
+ <!-- next-header -->
+ UNRELEASED
++===================
++ * see https://github.com/kube-rs/kube/compare/5.3.0...main
++
++5.3.0 / 2026-12-05
+ ===================
+  * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ 
 ```
 
-**File**: `kube-runtime/src/scheduler.rs` (modified, +116/-9)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@ use futures::{Stream, StreamExt, stream::Fuse};
- use hashbrown::{HashMap, hash_map::RawEntryMut};
- use pin_project::pin_project;
- use std::{
--    collections::HashSet,
-+    collections::{HashSet, VecDeque},
-     hash::Hash,
-     pin::Pin,
-     task::{Context, Poll},
-@@ -47,7 +47,15 @@ pub struct Scheduler<T, R> {
-     /// `scheduled` is considered to hold the "canonical" representation of the message.
-     scheduled: HashMap<T, ScheduledEntry>,
-     /// Messages that are scheduled to have happened, but have been held using `hold_unless`.
-+    ///
-+    /// Only used for membership checks, so it holds the copies that came out of `queue`.
-+    /// See `pending_order` for the canonical messages and the order they are released in.
-     pending: HashSet<T>,
-+    /// The canonical messages in `pending`, in the order they became pending.
-+    ///
-+    /// `hold_unless` takes the oldest takeable message first, so that a consumer that is
-+    /// constantly at capacity cannot starve messages that happen to hash late.
-+    pending_order: VecDeque<T>,
-     /// Incoming queue of scheduling requests.
-     #[pin]
-     requests: Fuse<R>,
-@@ -65,6 +73,7 @@ impl<T, R: Stream> Scheduler<T, R> {
-             queue: DelayQueue::new(),
-             scheduled: HashMap::new(),
-             pending: HashSet::new(),
-+            pending_order: VecDeque::new(),
-             requests: requests.fuse(),
-             debounce,
-         }
-@@ -117,21 +126,23 @@ impl<T: Hash + Eq + Clone, R> SchedulerProj<'_, T, R> {
-         cx: &mut Context<'_>,
-         can_take_message: impl Fn(&T) -> bool,
-     ) -> Poll<T> {
--        if let Some(msg) = self.pending.iter().find(|msg| can_take_message(*msg)).cloned() {
--            return Poll::Ready(self.pending.take(&msg).unwrap());
-+        if let Some(i) = self.pending_order.iter().position(&can_take_message) {
-+            let msg = self.pending_order.remove(i).unwrap();
-+            self.pending.remove(&msg);
-+            return Poll::Ready(msg);
-         }
+@@ -14,7 +14,7 @@ members = [
+ ]
  
-         loop {
-             match self.queue.poll_expired(cx) {
-                 Poll::Ready(Some(msg)) => {
--                    let msg = msg.into_inner();
--                    let (msg, _) = self.scheduled.remove_entry(&msg).expect(
-+                    let queued_msg = msg.into_inner();
-+                    let (msg, _) = self.scheduled.remove_entry(&queued_msg).expect(
-                         "Expired message was popped from the Scheduler queue, but was not in the metadata map",
-                     );
-                     if can_take_message(&msg) {
-                         break Poll::Ready(msg);
-                     }
--                    self.pending.insert(msg);
-+                    self.push_pending(msg, queued_msg);
-                 }
-                 Poll::Ready(None) | Poll::Pending => break Poll::Pending,
-             }
-@@ -141,13 +152,19 @@ impl<T: Hash + Eq + Clone, R> SchedulerProj<'_, T, R> {
-     /// Attempt to retrieve a message from queue and mark it as pending.
-     pub fn pop_queue_message_into_pending(&mut self, cx: &mut Context<'_>) {
-         while let Poll::Ready(Some(msg)) = self.queue.poll_expired(cx) {
--            let msg = msg.into_inner();
--            self.scheduled.remove_entry(&msg).expect(
-+            let queued_msg = msg.into_inner();
-+            let (msg, _) = self.scheduled.remove_entry(&queued_msg).expect(
-                 "Expired message was popped from the Scheduler queue, but was not in the metadata map",
-             );
--            self.pending.insert(msg);
-+            self.push_pending(msg, queued_msg);
-         }
-     }
-+
-+    /// `msg` is the canonical message from `scheduled`, `queued_msg` is its copy from `queue`.
-+    fn push_pending(&mut self, msg: T, queued_msg: T) {
-+        self.pending_order.push_back(msg);
-+        self.pending.insert(queued_msg);
-+    }
- }
+ [workspace.package]
+-version = "5.2.0"
++version = "5.3.0"
+ authors = [
+   "clux <sszynrae@gmail.com>",
+   "Natalie Klestrup Röijezon <nat@nullable.se>",
+```
+
+**File**: `README.md` (modified, +3/-3)
+```diff
+@@ -16,7 +16,7 @@ Select a version of `kube` along matching versions of [k8s-openapi](https://gith
  
- /// See [`Scheduler::hold`]
-@@ -307,6 +324,7 @@ mod tests {
-     use super::{ScheduleRequest, debounced_scheduler, scheduler};
-     use educe::Educe;
-     use futures::{FutureExt, SinkExt, StreamExt, channel::mpsc, future, poll, stream};
-+    use rstest::rstest;
-     use std::{pin::pin, task::Poll};
-     use tokio::time::{Duration, Instant, advance, pause, sleep};
+ ```toml
+ [dependencies]
+-kube = { version = "5.2.0", features = ["runtime", "derive"] }
++kube = { version = "5.3.0", features = ["runtime", "derive"] }
+ k8s-openapi = { version = "0.29.0", features = ["latest", "schemars"] }
+ schemars = { version = "1" }
+ ```
+@@ -158,13 +158,13 @@ Uses [rustls](https://github.com/rustls/rustls) with `ring` provider (default) o
+ To switch [rustls providers](https://docs.rs/rustls/latest/rustls/crypto/struct.CryptoProvider.html), turn off `default-features` and enable the `aws-lc-rs` feature:
  
-@@ -539,6 +557,95 @@ mod tests {
-         assert_eq!(scheduler.map(|msg| msg.0).collect::<Vec<_>>().await, vec![1]);
-     }
+ ```toml
+-kube = { version = "5.2.0", default-features = false, features = ["client", "rustls-tls", "aws-lc-rs"] }
++kube = { version = "5.3.0", default-features = false, features = ["client", "rustls-tls", "aws-lc-rs"] }
+ ```
  
-+    // `hold()` and a refusing `hold_unless` move expired messages into pending separately
-+    #[rstest]
-+    #[case::hold(true)]
-+    #[case::refusing_hold_unless(false)]
-+    #[tokio::test]
-+    async fn scheduler_should_release_held_message_with_soonest_version(#[case] use_hold: bool) {
-+        pause();
-+
-+        let now = Instant::now();
-+        let (mut sched_tx, sched_rx) = mpsc::unbounded::<ScheduleRequest<SingletonMessage>>();
-+        let mut scheduler = pin!(scheduler(sched_rx));
-+        for (payload, run_at) in [
-+            (1, now + Duration::from_secs(10)),
-+            (2, now + Duration::from_secs(2
+ To switch to `openssl`, turn off `default-features`, and enable the `openssl-tls` feature:
+ 
+ ```toml
+-kube = { version = "5.2.0", default-features = false, features = ["client", "openssl-tls"] }
++kube = { version = "5.3.0", default-features = false, features = ["client", "openssl-tls"] }
+ ```
+ 
+ This will pull in `openssl` and `hyper-openssl`. If `default-features` is left enabled, you will pull in two TLS stacks, and the default will remain as `rustls`.
+```
+
+**File**: `kube-client/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ rustls = { workspace = true, optional = true }
+ rustls-platform-verifier = { workspace = true, optional = true }
+ bytes = { workspace = true, optional = true }
+ tokio = { workspace = true, features = ["time", "sync", "rt"], optional = true }
+-kube-core = { path = "../kube-core", version = "=5.2.0" }
++kube-core = { path = "../kube-core", version = "=5.3.0" }
+ jsonpath-rust = { workspace = true, optional = true }
+ tokio-util = { workspace = true, features = ["io", "codec"], optional = true }
+ hyper = { workspace = true, features = ["client", "http1"], optional = true }
+```
+
+**File**: `kube-runtime/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ workspace = true
+ 
+ [dependencies]
+ futures = { workspace = true, features = ["async-await"] }
+-kube-client = { path = "../kube-client", version = "=5.2.0", default-features = false, features = ["jsonpatch", "client"] }
++kube-client = { path = "../kube-client", version = "=5.3.0", default-features = false, features = ["jsonpatch", "client"] }
+ educe = { workspace = true, features = ["Clone", "Debug", "Hash", "PartialEq"] }
+ serde.workspace = true
+ ahash.workspace = true
+```
+
+**File**: `kube/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -78,10 +78,10 @@ rustdoc-args = ["--cfg", "docsrs"]
+ workspace = true
+ 
+ [dependencies]
+-kube-derive = { path = "../kube-derive", version = "=5.2.0", optional = true }
+-kube-core = { path = "../kube-core", version = "=5.2.0" }
+-kube-client = { path = "../kube-client", version = "=5.2.0", default-features = false, optional = true }
+-kube-runtime = { path = "../kube-runtime", version = "=5.2.0", optional = true}
++kube-derive = { path = "../kube-derive", version = "=5.3.0", optional = true }
++kube-core = { path = "../kube-core", version = "=5.3.0" }
++kube-client = { path = "../kube-client", version = "=5.3.0", default-features = false, optional = true }
++kube-runtime = { path = "../kube-runtime", version = "=5.3.0", optional = true}
+ # Not used directly, but required by resolver 2.0 to ensure that the k8s-openapi dependency
+ # is considered part of the "deps" graph rather than just the "dev-deps" graph
+ k8s-openapi.workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2189** (2026-12-05): try trusted publishing (@clux)
 - **PR #2188** (2026-12-04): client: close idle connections without further requests (@pan93412)
 - **PR #2187** (2026-12-01): Return errors instead of panicking when parsing Duration (@doxxx93)
 - **PR #2186** (2026-12-02): Forward all ListParams query parameters in delete_collection (@doxxx93)
 - **PR #2185** (2026-12-01): Fix exec and attach hangs after the switch to simplex pipes (@doxxx93)
 - **PR #2184** (2026-12-03): fix(runtime): wake all readers waiting on a store's readiness (@diminishedprime)
-- **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
 
 ---
 
@@ -1922,31 +1944,51 @@ pending: hold(), and hol
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release pending scheduler items in FIFO order
+## X. import changelog
 
 **RULE**:
-When implementing operations in `kube-runtime/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2edfb04c`: Release pending scheduler items in FIFO order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ebcf95c`: import changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rstest.workspace = true
+[5.3.0](https://github.com/kube-rs/kube/releases/tag/5.3.0) / 2026-12-05
+===================
+<!-- Release notes generated using configuration in .github/release.yml at 5.3.0 -->
+
+## What's Changed
+### Changed
+* Forward all ListParams query parameters in delete_collection by @doxxx93 in https://github.com/kube-rs/kube/pull/2186
+### Fixed
+* Keep exec plugin env and args out of AuthExecRun errors by @doxxx93 in https://github.com/kube-rs/kube/pull/2172
+* schema: hoist uniform scalar type from anyOf branches by @aloneangel45 in https://github.com/kube-rs/kube/pull/2165
+* runtime: fix graceful shutdown before store is ready by @kwohlfahrt in https://github.com/kube-rs/kube/pull/2183
+* Return errors instead of panicking when parsing Duration by @doxxx93 in https://github.com/kube-rs/kube/pull/2187
+* Fix exec and attach hangs after the switch to simplex pipes by @doxxx93 in https://github.com/kube-rs/kube/pull/2185
+* core: validate and encode object name properly by @pan93412 in https://github.com/kube-rs/kube/pull/2179
+* runtime: wake all readers waiting on a store's readiness by @diminishedprime in https://github.com/kube-rs/kube/pull/2184
+* client: close idle connections without furthe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2edfb04c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ebcf95c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

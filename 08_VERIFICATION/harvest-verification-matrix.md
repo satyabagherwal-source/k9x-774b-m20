@@ -16732,3 +16732,4 @@
 | `CYCLE-20261206-T7Y8` | `2026-12-06T17:17:03.488Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12642, Rule 12643, Rule 12644` | Yes (`dd5bf44a...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T17:17:40.824Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-87EBB5D4` [Domain H] | Yes (`2b0fc56f...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T17:18:21.284Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BCACC86A` [Domain K] | Yes (`8e827ad8...`) |
+| `CYCLE-20261206-QGHM` | `2026-12-06T17:42:54.202Z` | `kube-rs/kube` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kube-rs-kube-learnings.md` | Yes (`23b99c64...`) |

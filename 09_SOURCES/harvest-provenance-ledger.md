@@ -16765,3 +16765,4 @@ Every entry in this ledger must capture:
 | `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `a7d90e4d` | Multi-dimensional audit evidence | 2026-12-06T17:17:03.493Z |
 | `learn-dom-h-87ebb5d4` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-06T17:17:40.824Z |
 | `learn-dom-k-bcacc86a` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-06T17:18:21.284Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `7ebcf95c` | Multi-dimensional audit evidence | 2026-12-06T17:42:54.208Z |

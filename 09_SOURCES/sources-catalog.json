@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "2edfb04c",
+    "sourceVersion": "7ebcf95c",
     "license": "Apache-2.0",
-    "contentHash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
-    "lastHarvestedAt": "2026-12-05T17:58:50.783Z",
+    "contentHash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
+    "lastHarvestedAt": "2026-12-06T17:42:54.208Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
