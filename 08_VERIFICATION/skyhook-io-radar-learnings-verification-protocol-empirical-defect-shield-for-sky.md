@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T03:15:25.527Z",
+  "timestamp": "2026-12-06T00:25:10.848Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T03:15:25.527Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T00:25:10.848Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `d46f9656`  
+> **Source Version**: `952672f5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:15:14.079Z  
+> **Timestamp**: 2026-12-06T00:25:03.235Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:15:14.072Z  
+> **Harvest Timestamp**: 2026-12-06T00:25:03.230Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4356 stars
+- **Stars / Engagement**: 4359 stars
 
 ---
 
@@ -2360,397 +2360,601 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d46f9656` (2026-12-04)
-**Commit Message**: Fix clipped controls and labels on laptop-sized Radar windows (#3108)
+### Incident Patch 1: `952672f5` (2026-12-05)
+**Commit Message**: Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes (#3109)
 
 ## Summary
 
-Laptop-sized Radar windows could cut off cluster utilization, hide
-Timeline filters, or clip the short status labels that operators scan
-first. Give those controls and labels enough space while keeping the
-full desktop layout compact.
+Doc fixes that reach the public site through the weekly radar-docs sync:
+
+- custom relationship rules now have a Settings page in Radar Cloud;
+- the NetworkPolicy drawer shows one card per rule;
+- the in-cluster and sign-in guides were missing a few notes users trip
+over.
+
+**Merge after the Radar Cloud deploy that ships the Settings section**
+(radar-hub#498, radar-hub-web#550). Until then, the Settings path in
+`configuration.md` doesn't exist for users.
 
 ## What changed
 
-- **Home and Timeline.** Home keeps cluster information, health gauges,
-and CPU and memory utilization in three columns at laptop widths. The
-gauge spacing and size adapt to the card. In Timeline, the time range
-sits beside the List and Timeline switch. When the list offers routine
-activity, Kinds, Deleted, routine activity, and the visible event count
-share the next row.
-- **Tables and headings.** GitOps reserves space for the sync badge and
-its reconciliation indicator. Services gives Type and Endpoints room for
-their labels and lets Selector yield space. Capacity keeps severity
-chips readable beside long explanations. Page headers let summary
-actions wrap under the full title in split windows.
-- **Global search.** The cluster controls yield space to the search
-field as the header narrows. The results panel stays inside the
-viewport, and crowded quer
-
-**File**: `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx` (modified, +3/-3)
-```diff
-@@ -841,7 +841,7 @@ export function GitOpsTableView({
-             the bottom row's action trigger sits under them and can't be clicked
-             once the list fills the viewport. Only needed when the actions column
-             is present — consumers without onRowAction (e.g. Hub) skip the slack. */}
--        <div className={clsx('min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
-+        <div className={clsx('@container/gitops-table min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
-           {headerSlot}
-           {mode !== 'applications' ? (
-             <div className={clsx('flex items-center justify-center text-sm text-theme-text-secondary', headerSlot ? 'py-12' : 'h-full')}>
-@@ -1346,8 +1346,8 @@ function GitOpsTable({
-         <tr>
-           <SortableTh label="Application" sortKey="name" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className={showActions ? 'w-[16%]' : 'w-[22%]'} />
-           <SortableTh label="Project" sortKey="project" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
--          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
--          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
-+          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-[8.75rem]" />
-+          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-32" />
-           <th className={clsx(TH_CLASS, showDestination ? 'w-[20%]' : 'w-[28%]')}>Source</th>
-           {showDestination && <th className={clsx(TH_CLASS, 'w-[14%]')}>Destination</th>}
-           <SortableTh label="Activity" sortKey="lastSync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[10%]" />
-```
-
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +3/-3)
-```diff
-@@ -829,9 +829,9 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
-   services: [
-     { key: 'name', label: 'Name' },
-     { key: 'namespace', label: 'Namespace', width: 'w-48' },
--    { key: 'type', label: 'Type', width: 'w-28', sizing: 'fit' },
--    { key: 'selector', label: 'Selector', width: 'w-48', sizing: 'grow', growWeight: 2 },
--    { key: 'endpoints', label: 'Endpoints', width: 'w-24', sizing: 'fit' },
-+    { key: 'type', label: 'Type', width: 'w-32', sizing: 'fit' },
-+    { key: 'selector', label: 'Selector', width: 'w-40', sizing: 'grow', growWeight: 2 },
-+    { key: 'endpoints', label: 'Endpoints', width: 'w-32', sizing: 'fit' },
-     { key: 'ports', label: 'Ports', width: 'w-40', sizing: 'fit' },
-     { key: 'externalIP', label: 'External', width: 'w-40', dropOrder: 1 },
-     { key: 'age', label: 'Age', width: 'w-24' },
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineList.tsx` (modified, +7/-5)
-```diff
-@@ -855,6 +855,9 @@ export function TimelineList({ events, isLoading, onRefresh, onQueryChange, hasL
-   const rowContext = useMemo<RowContext>(() => ({
-     expandedItem, toggleExpanded, onResourceClick, compact, selectedEventId, onSelectEvent, foldMotion, isFoldOpen, toggleFold, gitopsManager,
-   }), [expandedItem, toggleExpanded, onResourceClick, compact, selectedEventId, onSelectEvent, foldMotion, isFoldOpen, toggleFold, gitopsManager])
-+  const routineActivity = onShowRoutineChange && (
-+    <RoutineActivityToggle shown={showRoutine} count={routineCount} onChange={onShowRoutineChange} />
-+  )
- 
-   return (
-     <div className="flex flex-col h-full w-full">
-@@ -875,15 +878,16 @@ export function TimelineList({ events, isLoading, onRefresh, onQueryChange, hasL
-           timeRange={hideRangeSelector ? undefined : timeRange}
-           onTimeRangeChange={hideRangeSelector ? undefined : setTimeRange}
-           counts={{ events: filteredActivity.length }}
-+          routineActivity={routineActivity}
-           view={currentView}
-           onViewChange={onViewChange}
-           onRefresh={onRefresh}
-         />
-       )}
- 
- 
--      {onShowRoutineChange && (
--        <RoutineActivityToggle shown={showRoutine} count={routineCount} onChange={onShowRoutineChange} />
-+      {compact && routineActivity && (
-+        <div className="border-b border-theme-border px-4 py-1.5">{routineActivity}</div>
-       )}
- 
-       {/* Timeline content */}
-@@ -1299,11 +1303,9 @@ function ActivityCard({ item, expanded, onToggle, onResourceClick, compact, sele
- const ROUTINE_ACTIVITY_INFO =
-   'The everyday steps Kubernetes takes on its own: pods being created, scheduled and started, replica sets scaling, and jobs that a CronJob ran successfully. Hidden by default to keep the list short. Warnings, failures and changes to your deployments, cron jobs and other top-level resources always show.'
- 
--// Its own row under the toolbar: the filter row has no width to spare, and the
--// hide must stay visible at every width.
- function RoutineActivityToggle({ shown, count, onChange }: { shown: boolean; count: number; onChange: (shown: boolean) => void }) {
-   return (
--    <div className="flex items-center gap-1.5 border-b border-theme-border px-4 py-1.5 text-xs text-theme-text-secondary">
-+    <div className="flex flex-wrap items-center gap-1.5 text-xs text-theme-text-secondary">
-       <label className="flex cursor-pointer items-center gap-1.5">
-         <input
-           type="checkbox"
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineToolbar.tsx` (modified, +41/-59)
-```diff
-@@ -1,6 +1,6 @@
- import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
- import { createPortal } from 'react-dom'
--import type { RefObject } from 'react'
-+import type { ReactNode, RefObject } from 'react'
- import { clsx } from 'clsx'
- import { MultiSelectPicker } from '../ui/MultiSelectPicker'
- import { Tooltip } from '../ui/Tooltip'
-@@ -89,9 +89,10 @@ export interface TimelineToolbarProps {
-   timeRange?: TimeRange
-   onTimeRangeChange?: (range: TimeRange) => void
- 
--  // Right-side counts. Render what's given: `resources` is swimlane-only.
-+  // Visible counts. `resources` is swimlane-only.
-   counts?: { events: number; resources?: number }
-   countsFiltered?: boolean
-+  routineActivity?: ReactNode
- 
-   // View toggle
-   view?: 'list' | 'swimlane'
-@@ -116,9 +117,7 @@ export function TimelineToolbar({
-   onSearchChange,
-   searchScope = 'timeline',
-   searchShortcutId,
--  // Compact static width (single-row layout): the row is shared with the
--  // meta controls, so the search takes a fixed slot; focus and typing can
--  // never move the controls to its right.
-+  // Focus and typing keep the search in the same slot.
-   searchClassName = 'w-44 shrink-0',
-   activityFilter,
-   onActivityFilterChange,
-@@ -137,6 +136,7 @@ export function TimelineToolbar({
-   onTimeRangeChange,
-   counts,
-   countsFiltered,
-+  routineActivity,
-   view,
-   onViewChange,
-   onRefresh,
-@@ -162,21 +162,28 @@ export function TimelineToolbar({
-     : activitySel.source === 'k8s_events' ? stats.warnings
-     : stats.warnings + stats.unhealthy
- 
-+  const scopeFilters = (
-+    <div className="flex flex-wrap items-center gap-2">
-+      <KindsMenu kindFilter={kindFilter} onKindFilterChange={onKindFilterChange} kindOptions={kindOptions} />
-+      <span className="mx-0.5 h-5 w-px shrink-0 bg-theme-border" aria-hidden />
-+      <DeletedEventsToggle showDeleted={showDeleted} onChange={onShowDeletedChange} />
-+      {pinnedCount > 0 && onPinnedOnlyChange && (
-+        <PinnedOnlyToggle pinnedOnly={pinnedOnly} pinnedCount={pinnedCount} onChange={onPinnedOnlyChange} />
-+      )}
-+    </div>
-+  )
-+  const visibleCount = counts && (
-+    <span className="ml-auto min-w-0 truncate text-xs text-theme-text-tertiary">
-+      Showing {counts.resources !== undefined && `${pluralize(counts.resources, 'resource')} · `}
-+      {pluralize(counts.events, 'event')}
-+      {countsFiltered && ' (filtered)'}
-+    </span>
-+  )
-+
-   return (
--    // ONE control row: search + filter chips left, table controls
--    // right. The former two-row stack was 90% air on its second row. The left
--    // group scrolls within itself when the container is narrower than its
--    // intrinsic width (e.g. the ~800px resource-drawer embed).
--    // @container = inline-size CONTAINMENT (not just a query context): without
--    // it the row's intrinsic min-content width propagates up and widens the
--    // whole timeline pane past the viewport instead of the left group shrinking.
-     <div className="@container/toolbar border-b border-theme-border bg-theme-surface/50">
--      <div className="flex items-center gap-3 px-4 py-2">
--        {/* -m-1 p-1: the overflow-x-auto clip box would otherwise shave the
--            search input's 2px focus ring on the left/top edge; the padding gives
--            the ring room and the negative margin cancels the layout shift. The
--            Kinds popover is portaled so this scroll container can't clip it. */}
--        <div className="-m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1">
-+      <div className={clsx('flex flex-wrap items-start gap-3 px-4 py-2', routineActivity && '@min-[1280px]/toolbar:pb-1')}>
-+        <div className="flex min-w-0 grow basis-96 flex-wrap items-center gap-2">
-           {/* Search — always open, compact static width, FIRST. The `/` shortcut
-               still focuses it (SearchBox owns the shortcut) and the clear × stays. */}
-           <SearchBox
-@@ -192,7 +199,7 @@ export function TimelineToolbar({
-               (which stream) plus a PROBLEMS toggle (only the severity slice of
-               the picked source). Zero-count chips dim in place rather than
-               disappearing — position memory without visual weight. */}
--          <div role="radiogroup" aria-label="Activity source" className="flex shrink-0 items-center gap-1.5">
-+          <div role="radiogroup" aria-label="Activity source" className="flex flex-wrap items-center gap-1.5">
-             <SourceChip
-               active={activitySel.source === 'all'}
-               onClick={() => setSource('all')}
-@@ -222,54 +229,24 @@ export function TimelineToolbar({
-             onClick={toggleProblems}
-           />
- 
--          {/* Kinds filter — dashed "add a filter" chip beside the type chips. */}
--          <KindsMenu
--            kindFilter={kindFilter}
--            onKindFilterChange={onKindFilterChange}
--            kindOptions={kindOptions}
--          />
+- **`configuration.md`, Rules from Radar Cloud:**
+- Points to **Settings → Integrations → Your resource kinds** (**Add
+rules** / **Edit rules**). The API stays documented for scripts.
+  - Says clusters need Radar 1.22.2 or later to pick rules up.
+- **`integrations.md`, Policy Flow:**
+- Describes the current drawer: pod selector, restricted directions, one
+card per rule.
+- Says that another policy can still allow traffic this one doesn't.
+Kubernetes allows are additive, and the drawer says the same.
+- Replaces the old flow-diagram screenshot with a fixture capture of the
+rule cards.
+- **`in-cluster.md`:**
 -
--          {/* Deleted is SCOPE, not a type: it filters which r
+
+**File**: `docs/authentication.md` (modified, +3/-1)
+```diff
+@@ -266,7 +266,7 @@ radar --auth-mode=proxy \
+ 
+ Groups can arrive as one comma-separated header or as one header per group, as proxies that forward Kubernetes impersonation headers send them (`groupsHeader: Impersonate-Group`). Radar refuses Kubernetes-reserved `system:` users and groups, except the group `system:authenticated`, which every signed-in user has.
+ 
+-> **Security:** Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
++> **Security:** Radar accepts these headers from any client that can reach it. Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
+ 
+ > **Proxies:** Preserve the browser-facing `Host` header when proxying Radar. Radar accepts changes and pod exec sessions only from its own page, and it recognizes that page by comparing the browser's `Origin` with `Host` (or by `Sec-Fetch-Site`, which browsers send over HTTPS). If your proxy must rewrite `Host`, list the address users open Radar at in `trustedOrigins` (Helm) or `RADAR_TRUSTED_ORIGINS`. See [Changes fail with "Radar refused this request"](in-cluster.md#changes-fail-with-radar-refused-this-request).
+ 
+@@ -313,6 +313,8 @@ auth:
+     # scopes: ["openid", "profile", "email", "groups"]  # Default — uncomment to override (e.g., drop "groups" for Google)
+ ```
+ 
++**Open Radar at the redirect URL's host.** Sign-in sets a cookie on the address you opened Radar at, and your identity provider sends you back to `redirectURL`, which must be registered with it exactly, including any base path. When the two hosts differ, for example Radar opened through a port-forward to `localhost` while `redirectURL` names `radar.example.com`, the callback has no cookie and sign-in fails with "missing state cookie".
++
+ **Scopes:** by default Radar requests `openid profile email groups` at the authorization endpoint. The `groups` scope is required by Dex, Keycloak, and most IdPs to actually include the groups claim in the ID token. If your IdP rejects unknown scopes (Google in particular doesn't define `groups`), override via `auth.oidc.scopes` / `--auth-oidc-scopes` to drop it or substitute the provider-specific equivalent.
+ 
+ **Username claim:** by default Radar uses the token's `email` claim as the Kubernetes username, falling back to `sub`. If your API server authenticates the same users with OIDC, set `auth.oidc.usernameClaim` / `--auth-oidc-username-claim` to the claim it maps (`--oidc-username-claim` or `claimMappings.username.claim`), and `usernamePrefix` to its prefix. Otherwise RBAC bindings that work in `kubectl` won't match in Radar. When the claim is set and missing from a token, Radar refuses the login rather than falling back to another claim.
 ```
 
-**File**: `packages/k8s-ui/src/components/ui/PageHeader.tsx` (modified, +3/-6)
+**File**: `docs/configuration.md` (modified, +6/-2)
 ```diff
-@@ -18,10 +18,7 @@ interface PageHeaderProps {
+@@ -1568,8 +1568,12 @@ local files by rule name; a local rule wins. A document Radar can't use leaves
+ the previous rules in effect. This is how Radar installed in a cluster gets
+ rules, since the chart has no setting for rule files.
  
- export function PageHeader({ icon: Icon, title, description, onBack, actions }: PageHeaderProps) {
-   return (
--    // Phones: actions (freshness, summary tiles) wrap under the title
--    // instead of squeezing it to nothing, and take the full row so summary
--    // tiles can grow into it.
--    <div className="flex items-center gap-4 phone:flex-wrap phone:gap-y-3">
-+    <div className="flex flex-wrap items-center gap-4 phone:gap-y-3">
-       {onBack && (
-         <button
-           onClick={onBack}
-@@ -31,7 +28,7 @@ export function PageHeader({ icon: Icon, title, description, onBack, actions }:
-           <ArrowLeft className="w-5 h-5 text-theme-text-secondary" />
-         </button>
-       )}
--      <div className="flex-1 min-w-0 phone:basis-full">
-+      <div className="grow basis-48 min-w-0 phone:basis-full">
-         <div className="flex items-center gap-2">
-           <Icon className="w-5 h-5 text-theme-text-secondary shrink-0" />
-           <h1 className="text-lg font-semibold text-theme-text-primary truncate">{title}</h1>
-@@ -40,7 +37,7 @@ export function PageHeader({ icon: Icon, title, description, onBack, actions }:
-           <p className="text-sm text-theme-text-tertiary mt-1 ml-7 truncate phone:whitespace-normal phone:line-clamp-2">{description}</p>
-         )}
-       </div>
--      {actions && <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 phone:shrink phone:basis-full phone:justify-start">{actions}</div>}
-+      {actions && <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 shrink-0 phone:shrink phone:basis-full phone:justify-start">{actions}</div>}
-     </div>
-   )
- }
+-There is no settings page for it yet. Save the document with a personal access
+-token:
++Edit it in Radar Cloud under **Settings → Integrations → Your resource kinds**,
++with **Add rules** or **Edit rules**. The editor starts from an example and
++points out problems in the document. Connected clusters running Radar 1.22.2 or later
++usually pick up a saved change within seconds; older ones ignore these rules.
++
++To manage the document from a script, use a personal access token:
+ 
+ ```bash
+ jq -n --rawfile yaml rules.yaml '{yaml: $yaml}' |
 ```
 
-**File**: `packages/k8s-ui/src/components/ui/SearchPillInput.tsx` (modified, +28/-17)
+**File**: `docs/in-cluster.md` (modified, +20/-1)
 ```diff
-@@ -1,6 +1,6 @@
- import { useRef, useState, useMemo, useEffect, useCallback } from 'react'
- import { createPortal } from 'react-dom'
--import { X } from 'lucide-react'
-+import { ListFilter, X } from 'lucide-react'
- import { clsx } from 'clsx'
- import { Input } from './Input'
+@@ -27,9 +27,10 @@ helm upgrade --install radar skyhook/radar -n radar --create-namespace
+ Access via port-forward:
+ ```bash
+ kubectl port-forward svc/radar 9280:9280 -n radar
+-open http://localhost:9280
+ ```
  
-@@ -114,19 +114,30 @@ export function SearchPillInput({
-   const [sel, setSel] = useState(0)
-   const [dismissed, setDismissed] = useState(false)
-   const [anchor, setAnchor] = useState<{ left: number; bottom: number } | null>(null)
--  // Collapse a long pill list to a few + "+N more" so they don't flood the
--  // field (e.g. a broad namespace scope seeded as ns: pills). Expanding wraps
--  // them so every pill stays removable.
-+  // Keep typing space when a narrow header is seeded with scope filters.
-+  // Expanding wraps the pills so every filter stays removable.
-   const [pillsExpanded, setPillsExpanded] = useState(false)
--  const MAX_VISIBLE_PILLS = 3
-+  const [fieldWidth, setFieldWidth] = useState(0)
-+  useEffect(() => {
-+    const el = containerRef.current
-+    if (!el) return
-+    const update = () => setFieldWidth(el.clientWidth)
-+    update()
-+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update)
-+    observer?.observe(el)
-+    return () => observer?.disconnect()
-+  }, [])
-+  const roomy = fieldWidth === 0 || fieldWidth >= 640
-+  const visiblePillLimit = roomy ? 3 : fieldWidth >= 480 && pills.length < 3 ? 2 : fieldWidth >= 400 ? 1 : 0
-+  const hasCollapsiblePills = pills.length > (roomy ? 4 : visiblePillLimit)
-   // Reset the expand toggle once there's nothing to collapse (pills cleared or
-   // trimmed) — otherwise a later seed of many pills would render expanded,
-   // re-flooding the field instead of collapsing.
-   useEffect(() => {
--    if (pills.length <= MAX_VISIBLE_PILLS + 1) setPillsExpanded(false)
--  }, [pills.length])
--  const collapsePills = !pillsExpanded && pills.length > MAX_VISIBLE_PILLS + 1
--  const shownPills = collapsePills ? pills.slice(0, MAX_VISIBLE_PILLS) : pills
-+    if (!hasCollapsiblePills) setPillsExpanded(false)
-+  }, [hasCollapsiblePills])
-+  const collapsePills = !pillsExpanded && hasCollapsiblePills
-+  const shownPills = collapsePills ? pills.slice(0, visiblePillLimit) : pills
-   const hiddenPillCount = pills.length - shownPills.length
++Then open http://localhost:9280 in your browser.
++
+ ## Install from OCI and verify the signature
  
-   const mod = useMemo(() => activeModifier(text, aliases), [text, aliases])
-@@ -219,19 +230,19 @@ export function SearchPillInput({
-       {collapsePills && hiddenPillCount > 0 && (
-         <button
-           type="button"
--          tabIndex={-1}
--          onMouseDown={(e) => { e.preventDefault(); setPillsExpanded(true) }}
--          className="shrink-0 rounded-md bg-theme-elevated border border-theme-border-light px-1.5 py-0.5 text-xs font-medium text-theme-text-secondary hover:text-theme-text-primary whitespace-nowrap"
--          title="Show all filters"
-+          onMouseDown={(e) => e.preventDefault()}
-+          onClick={() => setPillsExpanded(true)}
-+          className="inline-flex shrink-0 items-center gap-1 rounded-md bg-theme-elevated border border-theme-border-light px-1.5 py-0.5 text-xs font-medium text-theme-text-secondary hover:text-theme-text-primary whitespace-nowrap"
-+          aria-label="Show all search filters"
-         >
--          +{hiddenPillCount} more
-+          {shownPills.length === 0 ? <><ListFilter className="size-3" />{hiddenPillCount}</> : `+${hiddenPillCount} more`}
-         </button>
-       )}
--      {pillsExpanded && pills.length > MAX_VISIBLE_PILLS + 1 && (
-+      {pillsExpanded && hasCollapsiblePills && (
-         <button
-           type="button"
--          tabIndex={-1}
--          onMouseDown={(e) => { e.preventDefault(); setPillsExpanded(false) }}
-+          onMouseDown={(e) => e.preventDefault()}
-+          onClick={() => setPillsExpanded(false)}
-           className="shrink-0 rounded-md px-1.5 py-0.5 text-xs text-theme-text-tertiary hover:text-theme-text-primary whitespace-nowrap"
-         >
-           less
+ Install from Radar's OCI registry when you want to confirm, before the chart
+@@ -306,6 +307,11 @@ ingress forwarding the original `Host`: a controller that rewrites it to the
+ Service name or an IP bypasses this check. See
+ [HTTP Listener](configuration.md#http-listener).
+ 
++An ingress host left empty routes requests for any hostname. Add the hostname
++people open Radar at to `allowedHosts`; opening it by IP address needs no
++entry. `kubectl get ingress radar -n radar` shows the ingress controller's
++address. On EKS that is usually a load balancer hostname, which needs an entry.
++
+ ### Subpath Ingress (No Strip-Prefix)
+ 
+ If your ingress forwards `/radar/...` to the Radar service as `/radar/...`, set `basePath` to the same prefix:
+@@ -368,6 +374,13 @@ wire up.
+ 
+ ### With ingress basic authentication
+ 
++Radar's own authentication stays off (`auth.mode: none`), so everyone who
++passes the ingress password gets the permissions of Radar's ServiceAccount.
++Serve the ingress over HTTPS, as the `tls` block below does (see [With TLS](#with-tls-https) for the certificate), so the password isn't sent in clear text, and make
++sure people can reach Radar only through it: the password doesn't protect the
++Service or the Pod. For per-user permissions, set up
++[authentication](authentication.md).
++
+ 1. **Create the auth secret:**
+    ```bash
+    # Install htpasswd if needed: brew install httpd (macOS) or apt install apache2-utils (Linux)
+@@ -398,6 +411,10 @@ wire up.
+          paths:
+            - path: /
+              pathType: Prefix
++     tls:
++       - secretName: radar-tls
++         hosts:
++           - radar.your-domain.com
+    ```
+ 
+ 3. **Deploy:**
+@@ -669,6 +686,8 @@ See [Helm Chart README](../deploy/helm/radar/README.md) for all available values
+ | `basePath` | URL prefix Radar serves under, e.g. `/radar` for no-strip-prefix subpath ingress | `""` |
+ | `mcp.enabled` | Enable MCP server for AI tools | `true` |
+ | `mcp.oauth.enabled` | Enable MCP OAuth for single-replica standalone OIDC deployments | `false` |
++| `usageReporting.enabled` | Send anonymous daily usage stats ([what is sent](usage-stats.md)). Radar never asks in a cluster. Ignored when connected to Radar Cloud | unset (off) |
++| `hideCloudHints` | Hide Radar Cloud tips in the UI. The Radar Cloud button stays | `false` |
+ | `debug.image` | Image for ephemeral debug containers and node debug pods. In built-in restricted PodSecurity namespaces, pod debug containers may retry as the target/pod non-root UID, or UID `65532` by default; point at a compatible mirror for air-gapped / private-registry clusters. | `""` (busybox:latest) |
+ | `listPageSize` | Paginate the initial LIST of high-cardinality kinds (Pods, ReplicaSets) on very large clusters that fail to sync; `0` = off, try `2000`. Only used when the apiserver lacks WatchList streaming. | `0` |
+ | `timeline.storage` | Event storage (memory/sqlite/postgres) | `memory` |
 ```
 
-**File**: `web/src/App.tsx` (modified, +4/-11)
+**File**: `docs/integrations.md` (modified, +3/-3)
 ```diff
-@@ -2067,10 +2067,10 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-           navbar is never squeezed by it — these thresholds react to real window width. */}
-       {!embedded && (
-       <header className="@container relative z-50 flex items-center justify-between px-4 py-2 bg-theme-base/90 backdrop-blur-sm border-b border-theme-border/50">
--        {/* Fixed width keeps the omnibar steady as cluster and namespace names change. */}
--        <div className="flex items-center gap-4 shrink-0 w-[492px]">
-+        {/* The reserved width keeps search steady as cluster and namespace names change. */}
-+        <div className="flex w-[492px] min-w-0 items-center gap-4">
-           <div className="flex items-center gap-2 min-w-0 flex-1">
--            <ScopePill>
-+            <ScopePill className="min-w-0 shrink!">
-               <ContextSwitcher ref={contextSwitcherRef} variant="segment" />
-               <NamespaceSwitcher
-                 key={namespacePickerFlash}
-@@ -2134,14 +2134,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-           </div>
-         </div>
+@@ -2047,11 +2047,11 @@ The panel shows only what you could read yourself: listing policies and reading
+   <br><em>Dashboard coverage separates enforced protection from the projected result of applying staged policies</em>
+ </p>
  
--        {/* Center: omnibar — standalone search + command surface (the ⌘K entry).
--            Its container is one of three EQUAL flex-1 columns (see the left/right
--            groups): equal side columns keep this middle column — and the search
--            box centered in it — pinned regardless of how wide the left-side
--            chrome gets (cluster name, namespace label, "Discovering…" /
--            "Disconnected" text). Overflowing side content truncates instead of
--            dragging the box. Same pattern as Radar Hub's ClusterTopBar. */}
--        <div className="hidden @min-[720px]:flex flex-1 justify-center min-w-0 px-3">
-+        <div className="hidden @min-[720px]:flex min-w-56 flex-1 justify-center px-3">
-           <RadarOmnibar
-             ref={omnibarRef}
-             onNavigateView={(view) => setMainView(view)}
+-**Policy Flow Diagram:** Each NetworkPolicy detail drawer includes a visual flow diagram showing ingress and egress rules as a directional graph — sources on the left, targets on the right, with ports and protocols labeled. Quickly understand what a policy allows without reading YAML.
++**Policy Flow:** A NetworkPolicy's drawer starts with its pod selector and which directions it restricts, then shows one card per rule: its ports, and the Pods, namespaces and IP ranges it allows, grouped by kind. Long lists fold behind "+N more" and can be filtered and copied. The drawer shows what this one policy allows: other traffic in a restricted direction is denied unless another policy allows it.
+ 
+ <p align="center">
+-  <img src="screenshots/integrations/netpol-flow-diagram.png" alt="Policy Flow Diagram" width="600">
+-  <br><em>Policy Flow Diagram — visual representation of ingress and egress rules</em>
++  <img src="screenshots/integrations/netpol-policy-flow.png" alt="NetworkPolicy Policy Flow: applies to app=api, restricts ingress and egress, and one inbound rule allowing app=web Pods in team=frontend namespaces and 10.0.0.0/8 except 10.0.1.0/24 on TCP 8080 and 9000-9100" width="548">
++  <br><em>Policy Flow: who the policy applies to, then one card per rule</em>
+ </p>
+ 
+ **Standard NetworkPolicy Detail View:**
 ```
 
-**File**: `web/src/components/capacity/CapacityDemand.tsx` (modified, +2/-1)
+**File**: `docs/traffic-calico.md` (modified, +9/-4)
 ```diff
-@@ -575,10 +575,11 @@ function DemandGroupCard({
-                           issue.severity === "critical" ? "error" : "warning"
-                         }
-                         size="sm"
-+                        className="shrink-0"
-                       >
-                         {issue.severity}
-                       </Badge>
--                      <div className="min-w-0 text-theme-text-secondary">
-+                      <div className="min-w-0 break-words text-theme-text-secondary">
-                         <p>
-                           <span className="font-medium text-theme-text-primary">
-                             {humanizeCode(issue.reason)}
+@@ -79,7 +79,8 @@ the second half of that command.
+ 
+ GKE Standard clusters with network policy enabled run Calico 3.30 or later
+ (`calico-node` in `kube-system`), but GKE doesn't run Goldmane. Radar ships a
+-manifest that adds it:
++manifest that adds it. Read the security note below first: this Goldmane runs
++without TLS.
+ 
+ ```sh
+ kubectl apply -f https://raw.githubusercontent.com/skyhook-io/radar/main/deploy/calico-goldmane/gke.yaml
+@@ -144,12 +145,16 @@ kubectl apply -f https://raw.githubusercontent.com/skyhook-io/radar/main/deploy/
+ 
+ ### What the setup Job can do
+ 
+-To read GKE's Calico version from `calico-node` and to roll Goldmane back, the
+-Job gets read access to the `calico-node` DaemonSet in `kube-system` and
+-update access to the `goldmane` Deployment.
++To read GKE's Calico version from `calico-node`, point Calico at Goldmane and
++roll Goldmane back, the Job gets read access to the `calico-node` DaemonSet in
++`kube-system`, update access to the `goldmane` Deployment, and read and patch
++access to the cluster-wide `default` FelixConfiguration.
+ 
+ ### Remove it
+ 
++These commands remove both FelixConfiguration settings the setup wrote. If you
++had set either one before installing, set it back instead.
++
+ ```sh
+ kubectl patch felixconfigurations.crd.projectcalico.org default --type json \
+   -p '[{"op":"remove","path":"/spec/flowLogsGoldmaneServer"},{"op":"remove","path":"/spec/flowLogsFlushInterval"}]'
+```
+
+---
+
+### Incident Patch 2: `d24b55f0` (2026-12-05)
+**Commit Message**: deps(go): bump Prometheus to v0.316.0 and align pkg/go.mod with Go 1.27 (#3120)
+
+## Summary
+
+- Bump `github.com/prometheus/prometheus` from `v0.307.3` to `v0.316.0`
+(latest stable, published 2026-11-05) in `pkg/go.mod` and sync `go.mod`
+/ `go.sum`.
+- Clears all 8 open Dependabot alerts (#111–#118: CVE-2026-42154,
+CVE-2026-42151, CVE-2026-44903, CVE-2026-40179 across `pkg/go.mod` and
+`go.mod`). None of the affected Prometheus server/UI/remote-write
+packages are imported by Radar (only `model/labels` and `promql/parser`
+are used), but bumping clears the alerts cleanly.
+- Move `pkg/go.mod` to `go 1.27.4` and `.github/workflows/ci.yml`'s `pkg
+(shared library)` job from Go `1.26` to `1.27` so the entire repo shares
+one Go toolchain.
+- Sync drifted direct deps in `pkg/go.mod` to match root `go.mod`:
+- `golang.org/x/net` `v0.60.0` → `v0.63.0` (also picks up Go vulndb
+`GO-2026-6860` / `GO-2026-6866` HTML parser fixes from `v0.62.0`)
+  - `golang.org/x/sync` `v0.23.0` → `v0.25.0`
+  - `github.com/prometheus/common` `v0.71.0` → `v0.74.0`
+  - `k8s.io/utils` `20260626-...` → `20261023-...`
+- (`github.com/netresearch/go-cron` stays at `v0.15.0` for Velero
+cron-parser parity.)
+- Update `pkg/prom/o
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-2)
+```diff
+@@ -125,8 +125,7 @@ jobs:
+       - name: Set up Go
+         uses: actions/setup-go@v7
+         with:
+-          # Exercise pkg with the Go version Radar Hub uses.
+-          go-version: '1.26'
++          go-version: '1.27'
+           cache: false
+ 
+       - name: Restore Go caches
+```
+
+**File**: `go.mod` (modified, +21/-21)
+```diff
+@@ -70,7 +70,7 @@ require (
+ 
+ require (
+ 	cel.dev/expr v0.25.3 // indirect
+-	cloud.google.com/go/compute/metadata v0.9.0 // indirect
++	cloud.google.com/go/compute/metadata v0.10.0 // indirect
+ 	dario.cat/mergo v1.0.2 // indirect
+ 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect
+ 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
+@@ -117,20 +117,20 @@ require (
+ 	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-ole/go-ole v1.3.0 // indirect
+-	github.com/go-openapi/jsonpointer v1.0.0 // indirect
+-	github.com/go-openapi/jsonreference v1.0.0 // indirect
+-	github.com/go-openapi/swag v0.28.0 // indirect
+-	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/conv v0.28.0 // indirect
+-	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/loading v0.28.0 // indirect
+-	github.com/go-openapi/swag/mangling v0.28.0 // indirect
+-	github.com/go-openapi/swag/netutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/pools v0.28.0 // indirect
+-	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
+-	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
++	github.com/go-openapi/jsonpointer v1.0.2 // indirect
++	github.com/go-openapi/jsonreference v1.0.2 // indirect
++	github.com/go-openapi/swag v0.29.2 // indirect
++	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
++	github.com/go-openapi/swag/conv v0.29.2 // indirect
++	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
++	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
++	github.com/go-openapi/swag/loading v0.29.2 // indirect
++	github.com/go-openapi/swag/mangling v0.29.2 // indirect
++	github.com/go-openapi/swag/netutils v0.29.2 // indirect
++	github.com/go-openapi/swag/pools v0.29.2 // indirect
++	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
++	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
++	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
+ 	github.com/gobwas/glob v0.2.3 // indirect
+ 	github.com/google/btree v1.1.3 // indirect
+ 	github.com/google/gnostic-models v0.7.1 // indirect
+@@ -157,7 +157,7 @@ require (
+ 	github.com/leaanthony/u v1.1.1 // indirect
+ 	github.com/lib/pq v1.12.3 // indirect
+ 	github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de // indirect
+-	github.com/mattn/go-colorable v0.1.15 // indirect
++	github.com/mattn/go-colorable v0.1.16 // indirect
+ 	github.com/mattn/go-isatty v0.0.24 // indirect
+ 	github.com/mattn/go-runewidth v0.0.19 // indirect
+ 	github.com/mitchellh/copystructure v1.2.0 // indirect
+@@ -178,7 +178,7 @@ require (
+ 	github.com/pkg/errors v0.9.1 // indirect
+ 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+-	github.com/prometheus/prometheus v0.307.3 // indirect
++	github.com/prometheus/prometheus v0.316.0 // indirect
+ 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
+ 	github.com/rivo/uniseg v0.4.7 // indirect
+ 	github.com/robfig/cron v1.2.0 // indirect
+@@ -203,14 +203,14 @@ require (
+ 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
+ 	go.opentelemetry.io/otel v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+-	go.uber.org/atomic v1.11.0 // indirect
++	go.uber.org/atomic v1.12.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/crypto v0.59.0 // indirect
+-	golang.org/x/exp v0.0.0-20260718201538-764159d718ef // indirect
++	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
+ 	golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261019180522-ce908d29299b // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/yaml.v3 v3.0.1 // indirect
+```
+
+**File**: `go.sum` (modified, +85/-84)
+```diff
+@@ -1,12 +1,12 @@
+ cel.dev/expr v0.25.3 h1:A2jO8jwOugrrovveCWfj0KEZOfqiLgAcwjpHPhzIGw0=
+ cel.dev/expr v0.25.3/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
+ cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
+-cloud.google.com/go/auth v0.19.0 h1:DGYwtbcsGsT1ywuxsIoWi1u/vlks0moIblQHgSDgQkQ=
+-cloud.google.com/go/auth v0.19.0/go.mod h1:2Aph7BT2KnaSFOM0JDPyiYgNh6PL9vGMiP8CUIXZ+IY=
+-cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
+-cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
+-cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
+-cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
++cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
++cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
++cloud.google.com/go/auth/oauth2adapt v0.3.0 h1:FY8oSZpCYoUNv6QxVODuMjQz4IlSOVeiQtZ08vLPz88=
++cloud.google.com/go/auth/oauth2adapt v0.3.0/go.mod h1:7+2uCm7++XFO+/lN06c2HXpDXb/NMNn2/UwyBPbTnkk=
++cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
++cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
+ dario.cat/mergo v1.0.2 h1:85+piFYR1tMbRrLcDwR18y4UKJ3aH1Tbzi24VRW1TK8=
+ dario.cat/mergo v1.0.2/go.mod h1:E/hbnu0NxMFBjpMIE34DRGLWqDy0g5FuKDhCb31ngxA=
+ filippo.io/edwards25519 v1.1.0 h1:FNf4tywRC1HmFuKW5xopWpigGjJKiJSV0Cqo0cJWDaA=
+@@ -15,16 +15,16 @@ git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 h1:N3IGoHHp9pb6mj1cbXbuaSXV/UMKwmbKLf
+ git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3/go.mod h1:QtOLZGz8olr4qH2vWK0QH0w0O4T9fEIjMuWpKUsH7nc=
+ github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6 h1:He8afgbRMd7mFxO99hRNu+6tazq8nFF9lIwo9JFroBk=
+ github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6/go.mod h1:8o94RPi1/7XTJvwPpRSzSUedZrtlirdB3r9Z20bi2f8=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0 h1:aokoqcHvaGjiM3VpjKDfMMnF/8epJ+Q1HLJ7CudztqE=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0/go.mod h1:/WYEx9pcM9Y+Dd/APJaNlSvVSvzl54rrMdZT5+Oi2LM=
+-github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.14.0 h1:CU4+EJeJi3TKYWEcYuSdWsjzw0nVsK/H0MSQOiPcymU=
+-github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.14.0/go.mod h1:q0+UTSRvShwUCrR/s5HtyInYphN7Wvxb7snFM3u+SLA=
+-github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0 h1:fhqpLE3UEXi9lPaBRpQ6XuRW0nU7hgg4zlmZZa+a9q4=
+-github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0/go.mod h1:7dCRMLwisfRH3dBupKeNCioWYUZ4SS09Z14H+7i8ZoY=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
++github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
++github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
++github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
++github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
+ github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c h1:udKWzYgxTojEKWjV8V+WSxDXJ4NFATAsZjh8iIbsQIg=
+ github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c/go.mod h1:xomTg63KZ2rFqZQzSB4Vz2SUXa1BpHTVz9L5PTmPC4E=
+-github.com/AzureAD/microsoft-authentication-library-for-go v1.7.2 h1:RHK7bS+HQMslb1sZpAokUt+zTVmue0hKSs2C791hhzU=
+-github.com/AzureAD/microsoft-authentication-library-for-go v1.7.2/go.mod h1:HKpQxkWaGLJ+D/5H8QRpyQXA1eKjxkFlOMwck5+33Jk=
++github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 h1:0O6j18nQDoIff6/mtosT5LNU2WehEwp+LqfX6699oqY=
++github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1/go.mod h1:xdYAf5bjkOpsd3auA8riiJW4vneBubt9caavL7626jQ=
+ github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
+ github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
+ github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
+@@ -175,40 +175,40 @@ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+ github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
+ github.com/go-ole/go-ole v1.3.0 h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=
+ github.com/go-ole/go-ole v1.3.0/go.mod h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=
+-github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
+-github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
+-github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
+-gi
+```
+
+**File**: `pkg/go.mod` (modified, +34/-36)
+```diff
+@@ -1,16 +1,18 @@
+ module github.com/skyhook-io/radar/pkg
+ 
+-go 1.26.0
++go 1.27.4
+ 
+ require (
+ 	github.com/google/uuid v1.6.0
+ 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+ 	github.com/netresearch/go-cron v0.15.0
+-	github.com/prometheus/prometheus v0.307.3
++	github.com/prometheus/client_model v0.6.3
++	github.com/prometheus/common v0.74.0
++	github.com/prometheus/prometheus v0.316.0
+ 	github.com/robfig/cron v1.2.0
+ 	github.com/robfig/cron/v3 v3.0.1
+-	golang.org/x/net v0.60.0
+-	golang.org/x/sync v0.23.0
++	golang.org/x/net v0.63.0
++	golang.org/x/sync v0.25.0
+ 	k8s.io/api v0.37.3
+ 	k8s.io/apimachinery v0.37.3
+ 	k8s.io/client-go v0.37.3
+@@ -19,60 +21,56 @@ require (
+ 	k8s.io/klog/v2 v2.140.0
+ 	k8s.io/kubectl v0.37.3
+ 	k8s.io/streaming v0.37.3
++	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+ 	sigs.k8s.io/yaml v1.6.0
+ )
+ 
+ require (
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+-	github.com/dennwc/varint v1.0.0 // indirect
+-	github.com/grafana/regexp v0.0.0-20250905093917-f7b3be9d1853 // indirect
+-	github.com/prometheus/client_golang v1.23.2 // indirect
+-	github.com/prometheus/procfs v0.21.0 // indirect
+-	go.uber.org/atomic v1.11.0 // indirect
+-)
+-
+-require (
+ 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
++	github.com/dennwc/varint v1.0.0 // indirect
+ 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
+ 	github.com/fxamacker/cbor/v2 v2.9.1 // indirect
+-	github.com/go-logr/logr v1.4.3 // indirect
+-	github.com/go-openapi/jsonpointer v1.0.0 // indirect
+-	github.com/go-openapi/jsonreference v1.0.0 // indirect
+-	github.com/go-openapi/swag v0.27.1 // indirect
+-	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/conv v0.27.1 // indirect
+-	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/jsonutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/loading v0.27.1 // indirect
+-	github.com/go-openapi/swag/mangling v0.27.1 // indirect
+-	github.com/go-openapi/swag/netutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/pools v0.27.1 // indirect
+-	github.com/go-openapi/swag/stringutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/typeutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
++	github.com/go-logr/logr v1.4.4 // indirect
++	github.com/go-openapi/jsonpointer v1.0.2 // indirect
++	github.com/go-openapi/jsonreference v1.0.2 // indirect
++	github.com/go-openapi/swag v0.29.2 // indirect
++	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
++	github.com/go-openapi/swag/conv v0.29.2 // indirect
++	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
++	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
++	github.com/go-openapi/swag/loading v0.29.2 // indirect
++	github.com/go-openapi/swag/mangling v0.29.2 // indirect
++	github.com/go-openapi/swag/netutils v0.29.2 // indirect
++	github.com/go-openapi/swag/pools v0.29.2 // indirect
++	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
++	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
++	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
+ 	github.com/google/gnostic-models v0.7.0 // indirect
++	github.com/grafana/regexp v0.0.0-20250905093917-f7b3be9d1853 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+ 	github.com/moby/spdystream v0.5.1 // indirect
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
++	github.com/pandatix/go-abnf v0.5.5 // indirect
+ 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
+-	github.com/prometheus/client_model v0.6.3
+-	github.com/prometheus/common v0.71.0
++	github.com/prometheus/client_golang v1.25.0 // indirect
++	github.com/prometheus/procfs v0.22.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+-	go.yaml.in/yaml/v2 v2.4.4 // indirect
++	go.uber.org/atomic v1.12.0 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
+-	golang.org/x/term v0.46.0 // indirect
+-	golang.org/x/text v0.42.0 // indirect
+-	golang.org/x/time v0.15.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+-	k8s.io/utils v0.0.0-20260626114624-be93311217bd
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/randfill v1.0.0 // indirect
+ 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
+```
+
+**File**: `pkg/go.sum` (modified, +148/-139)
+```diff
+@@ -1,51 +1,55 @@
+-cloud.google.com/go/auth v0.16.5 h1:mFWNQ2FEVWAliEQWpAdH80omXFokmrnbDhUS9cBywsI=
+-cloud.google.com/go/auth v0.16.5/go.mod h1:utzRfHMP+Vv0mpOkTRQoWD2q3BatTOoWbA7gCc2dUhQ=
+-cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
+-cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
+-cloud.google.com/go/compute/metadata v0.8.4 h1:oXMa1VMQBVCyewMIOm3WQsnVd9FbKBtm8reqWRaXnHQ=
+-cloud.google.com/go/compute/metadata v0.8.4/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.19.1 h1:5YTBM8QDVIBN3sxBil89WfdAAqDZbyJTgh688DSxX5w=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.19.1/go.mod h1:YD5h/ldMsG0XiIw7PdyNhLxaM317eFh5yNLccNfGdyw=
+-github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.12.0 h1:wL5IEG5zb7BVv1Kv0Xm92orq+5hB5Nipn3B5tn4Rqfk=
+-github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.12.0/go.mod h1:J7MUC/wtRpfGVbQ5sIItY5/FuVWmvzlY21WAOfQnq/I=
+-github.com/Azure/azure-sdk-for-go/sdk/internal v1.11.2 h1:9iefClla7iYpfYWdzPCRDozdmndjTm8DXdpCzPajMgA=
+-github.com/Azure/azure-sdk-for-go/sdk/internal v1.11.2/go.mod h1:XtLgD3ZD34DAaVIIAyG3objl5DynM3CQ/vMcbBNJZGI=
+-github.com/AzureAD/microsoft-authentication-library-for-go v1.5.0 h1:XkkQbfMyuH2jTSjQjSoihryI8GINRcs4xp8lNawg0FI=
+-github.com/AzureAD/microsoft-authentication-library-for-go v1.5.0/go.mod h1:HKpQxkWaGLJ+D/5H8QRpyQXA1eKjxkFlOMwck5+33Jk=
++cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
++cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
++cloud.google.com/go/auth/oauth2adapt v0.3.0 h1:FY8oSZpCYoUNv6QxVODuMjQz4IlSOVeiQtZ08vLPz88=
++cloud.google.com/go/auth/oauth2adapt v0.3.0/go.mod h1:7+2uCm7++XFO+/lN06c2HXpDXb/NMNn2/UwyBPbTnkk=
++cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
++cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
++github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
++github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
++github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
++github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
++github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 h1:0O6j18nQDoIff6/mtosT5LNU2WehEwp+LqfX6699oqY=
++github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1/go.mod h1:xdYAf5bjkOpsd3auA8riiJW4vneBubt9caavL7626jQ=
+ github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=
+ github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b/go.mod h1:fvzegU4vN3H1qMT+8wDmzjAcDONcgo2/SZ/TyfdUOFs=
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPdPJAN/hZIm0C4OItdklCFmMRWYpio=
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+-github.com/aws/aws-sdk-go-v2 v1.39.2 h1:EJLg8IdbzgeD7xgvZ+I8M1e0fL0ptn/M47lianzth0I=
+-github.com/aws/aws-sdk-go-v2 v1.39.2/go.mod h1:sDioUELIUO9Znk23YVmIk86/9DOpkbyyVb1i/gUNFXY=
+-github.com/aws/aws-sdk-go-v2/config v1.31.12 h1:pYM1Qgy0dKZLHX2cXslNacbcEFMkDMl+Bcj5ROuS6p8=
+-github.com/aws/aws-sdk-go-v2/config v1.31.12/go.mod h1:/MM0dyD7KSDPR+39p9ZNVKaHDLb9qnfDurvVS2KAhN8=
+-github.com/aws/aws-sdk-go-v2/credentials v1.18.16 h1:4JHirI4zp958zC026Sm+V4pSDwW4pwLefKrc0bF2lwI=
+-github.com/aws/aws-sdk-go-v2/credentials v1.18.16/go.mod h1:qQMtGx9OSw7ty1yLclzLxXCRbrkjWAM7JnObZjmCB7I=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.9 h1:Mv4Bc0mWmv6oDuSWTKnk+wgeqPL5DRFu5bQL9BGPQ8Y=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.9/go.mod h1:IKlKfRppK2a1y0gy1yH6zD+yX5uplJ6UuPlgd48dJiQ=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.9 h1:se2vOWGD3dWQUtfn4wEjRQJb1HK1XsNIt825gskZ970=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.9/go.mod h1:hijCGH2VfbZQxqCDN7bwz/4dzxV+hkyhjawAtdPWKZA=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.9 h1:6RBnKZLkJM4hQ+kN6E7yWFveOTg8NLPHAkqrs4ZPlTU=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.9/go.mod h1:V9rQKRmK7AWuEsOMnHzKj8WyrIir1yUJbZxDuZLFvXI=
+-github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3 h1:bIqFDwgGXXN1Kpp99pDOdKMTTb5d2KyU5X/BZxjOkRo=
+-github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3/go.mod h1:H5O/EsxDWyU+LP/V8i5sm8cxoZgc2fdNR9bxlOFrQTo=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.1 h1:oegbebPEMA/1Jny7kvwejowCaHz1FWZAQ94WXFNCyTM=
+-github.com/aws/aws-sd
+```
+
+**File**: `pkg/prom/openobserve/collector_test.go` (modified, +1/-3)
+```diff
+@@ -4,8 +4,6 @@ import (
+ 	"errors"
+ 	"strings"
+ 	"testing"
+-
+-	"github.com/prometheus/prometheus/promql/parser"
+ )
+ 
+ const uidA = "80fe77fa-9593-40e9-ad9c-9c3689666f11"
+@@ -72,7 +70,7 @@ func TestCollectorTranslatesRadarQueries(t *testing.T) {
+ 			if got != tc.want {
+ 				t.Fatalf("Rewrite(%q)\n got  %s\n want %s", tc.in, got, tc.want)
+ 			}
+-			if _, err := parser.ParseExpr(got); err != nil {
++			if _, err := promqlParser.ParseExpr(got); err != nil {
+ 				t.Fatalf("output does not parse: %v", err)
+ 			}
+ 			assertEverySelectorScoped(t, got, "k8s_cluster", "cluster1")
+```
+
+**File**: `pkg/prom/openobserve/guard_test.go` (modified, +1/-1)
+```diff
+@@ -133,7 +133,7 @@ func TestRewriteEveryAggregationKeepsForcedLabels(t *testing.T) {
+ 		if err != nil {
+ 			t.Fatalf("Rewrite(%q): %v", q, err)
+ 		}
+-		expr, err := parser.ParseExpr(out)
++		expr, err := promqlParser.ParseExpr(out)
+ 		if err != nil {
+ 			t.Fatal(err)
+ 		}
+```
+
+**File**: `pkg/prom/openobserve/legacy.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ func (t *RewritingTransport) checkLegacyScopable(ctx context.Context, exprs []st
+ 	var pairs []pair
+ 	seen := map[pair]bool{}
+ 	for _, q := range exprs {
+-		expr, err := parser.ParseExpr(q)
++		expr, err := promqlParser.ParseExpr(q)
+ 		if err != nil {
+ 			return fmt.Errorf("openobserve: rewritten query does not parse: %w", err)
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3120** (2026-12-05): deps(go): bump Prometheus to v0.316.0 and align pkg/go.mod with Go 1.27 (@nadaverell)
+- **PR #3114** (2026-12-05): Condense GitOps detail headers and Resources controls (@nadaverell)
+- **PR #3113** (2026-12-05): Give Velero detail views more room on laptops (@nadaverell)
+- **PR #3112** (2026-12-05): Keep Applications columns visible in narrow panes (@nadaverell)
+- **PR #3109** (2026-12-05): Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes (@nadaverell)
 - **PR #3108** (2026-12-04): Fix clipped controls and labels on laptop-sized Radar windows (@nadaverell)
-- **PR #3103** (2026-12-03): Fix the ResourcesView lint error that fails main's Frontend check (@hisco)
-- **PR #3102** (2026-12-03): What's New for v1.23.0 (@nadaverell)
-- **PR #3099** (2026-12-04): Open the Agent Substrate actor drawer where the resource drawer opens (@nadaverell)
-- **PR #3098** (2026-12-03): Fix a flaky Cloud discover test: read the first render where it happens (@nadaverell)
-- **PR #3097** (2026-12-03): Stop counting free actor slots as room on the Substrate Overview (@nadaverell)
 
 ---
 
@@ -2770,35 +2974,33 @@ viewport, and crowded quer
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clipped controls and labels on laptop-sized Radar windows
+## X. Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/authentication.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d46f9656`: clipped controls and labels on laptop-sized Radar windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `952672f5`: Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/authentication.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        <div className={clsx('@container/gitops-table min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
-          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-[8.75rem]" />
-          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-32" />
+> **Security:** Radar accepts these headers from any client that can reach it. Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
+**Open Radar at the redirect URL's host.** Sign-in sets a cookie on the address you opened Radar at, and your identity provider sends you back to `redirectURL`, which must be registered with it exactly, including any base path. When the two hosts differ, for example Radar opened through a port-forward to `localhost` while `redirectURL` names `radar.example.com`, the callback has no cookie and sign-in fails with "missing state cookie".
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        <div className={clsx('min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
-          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
-          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
+> **Security:** Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d46f9656` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `952672f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

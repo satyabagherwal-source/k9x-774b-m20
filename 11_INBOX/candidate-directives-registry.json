@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T00:14:27.031Z",
+  "last_updated": "2026-12-06T00:25:10.974Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111816,6 +111816,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0D606F--bug-restart-the-recorder-microphone-whe.md",
       "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-NNRX",
+      "directive_title": "Fix memory leak from images in agent threads",
+      "source_repo": "zed-industries/zed",
+      "source_commit": "7c643f45",
+      "staged_file": "11_INBOX/candidate-directives/CD-NNRX-fix-memory-leak-from-images-in-agent-threads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NT2S",
+      "directive_title": "relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "952672f5",
+      "staged_file": "11_INBOX/candidate-directives/CD-NT2S-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NW1V",
+      "directive_title": "acp_thread: Fix memory leak from images in agent threads",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NW1V-acp_thread-fix-memory-leak-from-images-in-agent-threads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NXVC",
+      "directive_title": "Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXVC-docs-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
     }
   ]
 }

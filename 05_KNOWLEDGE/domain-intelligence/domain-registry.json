@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T00:14:27.323Z",
+  "last_updated": "2026-12-06T00:25:11.207Z",
   "total_records": 3459,
   "domains": {
     "A": {
@@ -16382,8 +16382,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "ad481e4f3eacab6994759aa7acb2a8af78d54c865d0b6147e183af0e7d8ae8cb",
-      "created_at": "2026-12-05T03:15:16.095Z"
+      "content_hash": "8fbe7ec4c2447aba60221fa580d4665c08b671e02d4e9daa76997225d0cc312d",
+      "created_at": "2026-12-06T00:25:04.983Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16493,8 +16493,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "fcd5b6c4de409fb379957d695390467b821ff5620e35267b48bc4aaf03727a2f",
-      "created_at": "2026-12-05T03:15:25.952Z"
+      "content_hash": "55212a8ab76ecb1a5653881c597977b52951ab0849b949af839e75e57f0b7e59",
+      "created_at": "2026-12-06T00:25:11.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -16781,8 +16781,8 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-research-knowledge-intelligence-intfloat-multi.md",
       "repository": "intfloat/multilingual-e5-small",
-      "content_hash": "288469d7e179b3b70fe21218390f6f8cbbe4737d487e3227c92579c9db92b9d3",
-      "created_at": "2026-12-02T02:18:53.807Z"
+      "content_hash": "ac44e1330bb0f4de0c2df8b939705d99a9fbf2aaedc6f3a1397a63231255a13c",
+      "created_at": "2026-12-06T00:24:55.247Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants",
@@ -16868,8 +16868,8 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-learnings-research-knowledge-intelligence-hf-i.md",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
-      "content_hash": "0da5009e629ce662c327902c254c16f84d0d6ca20987329825e7605f04567162",
-      "created_at": "2026-12-02T02:19:17.664Z"
+      "content_hash": "8d8e220b3618b16629f78e6ff668e685059c6f2b411310ac787b72eb11f45165",
+      "created_at": "2026-12-06T00:25:09.601Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -17804,8 +17804,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "c0b12072c6d254135a25f1c012959d01e05085d96fddb8f531179deb68722ea9",
-      "created_at": "2026-12-04T18:58:32.045Z"
+      "content_hash": "abd69951ed2b91736a73f7da7e1a8c0cdc25adbbc0e3030bb2484b6562215a4d",
+      "created_at": "2026-12-06T00:24:58.147Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -17813,8 +17813,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "b50486f101cc80a3ed736be3371e2ed79419ef2862be6ae5cb91e5ee4adf9a10",
-      "created_at": "2026-12-04T18:58:43.022Z"
+      "content_hash": "ef7ee238c2f785540ab09737c29564ec81a77000428faedf08392a86279449d6",
+      "created_at": "2026-12-06T00:25:08.890Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",

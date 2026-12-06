@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T00:14:27.830Z",
+  "last_updated": "2026-12-06T00:25:11.430Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31154,
+  "total_items": 31160,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233410,8 +233410,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "d46f9656",
-      "content_hash": "4e200683d0b1392732cd6006ca846a8e8201a0d76d126beebcf64972adf5a164",
+      "source_version": "952672f5",
+      "content_hash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -233519,6 +233519,11 @@
           "number": 12348,
           "title": "clipped controls and labels on laptop-sized Radar windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12500,
+          "title": "relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233526,7 +233531,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:15:15.203Z",
+      "verified_at": "2026-12-06T00:25:04.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233568,10 +233573,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "d46f9656",
-      "content_hash": "ad481e4f3eacab6994759aa7acb2a8af78d54c865d0b6147e183af0e7d8ae8cb",
+      "source_version": "952672f5",
+      "content_hash": "8fbe7ec4c2447aba60221fa580d4665c08b671e02d4e9daa76997225d0cc312d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T03:15:16.095Z"
+      "persisted_at": "2026-12-06T00:25:04.983Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -233580,10 +233585,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "d46f9656",
-      "content_hash": "2aed86141ac6d0868c82512ee781d4e685512b148d15c357070181b96cf74eba",
+      "source_version": "952672f5",
+      "content_hash": "26beb12c91312c9387427171c0774b3ccb6ee4e6a1d67e83bf89ed8c69b24c2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:15:16.346Z"
+      "persisted_at": "2026-12-06T00:25:05.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -233617,9 +233622,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcd5b6c4de409fb379957d695390467b821ff5620e35267b48bc4aaf03727a2f",
+      "content_hash": "55212a8ab76ecb1a5653881c597977b52951ab0849b949af839e75e57f0b7e59",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T03:15:25.952Z"
+      "persisted_at": "2026-12-06T00:25:11.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -233629,9 +233634,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "102361f553d12c88481ca58b6636d05e47717328c00c2f319edb6879111afffe",
+      "content_hash": "e61fc3319daa1f51903758044c2a8bb0279e02a49403f94f72a3806c56b4cc0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:15:26.192Z"
+      "persisted_at": "2026-12-06T00:25:11.430Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -235307,7 +235312,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
+      "content_hash": "299dd3a2e5d576efa124cb454d39d232f49cf773d322307b4619cd2d58775f69",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -235316,7 +235321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:18:53.243Z",
+      "verified_at": "2026-12-06T00:24:54.678Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235333,9 +235338,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "288469d7e179b3b70fe21218390f6f8cbbe4737d487e3227c92579c9db92b9d3",
+      "content_hash": "ac44e1330bb0f4de0c2df8b939705d99a9fbf2aaedc6f3a1397a63231255a13c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T02:18:53.807Z"
+      "persisted_at": "2026-12-06T00:24:55.247Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -235895,9 +235900,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "0da5009e629ce662c327902c254c16f84d0d6ca20987329825e7605f04567162",
+      "content_hash": "8d8e220b3618b16629f78e6ff668e685059c6f2b411310ac787b72eb11f45165",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T02:19:17.664Z"
+      "persisted_at": "2026-12-06T00:25:09.601Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -238886,8 +238891,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "f6b2faf8",
-      "content_hash": "111bdcb1bbd9fc23be6ac4cc61d73a1b0f346580f1be8b84c224233aba84949d",
+      "source_version": "7c643f45",
+      "content_hash": "4fa33f38522d88e3db27704d65791e7d631ed4f181a74fcb1dd8a8cfd38226e4",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -238975,6 +238980,11 @@
           "number": 12271,
           "title": "Fix memory leak from status toasts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12499,
+          "title": "Fix memory leak from images in agent threads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238982,7 +238992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:58:30.921Z",
+      "verified_at": "2026-12-06T00:24:57.299Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239024,10 +239034,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "f6b2faf8",
-      "content_hash": "c0b12072c6d254135a25f1c012959d01e05085d96fddb8f531179deb68722ea9",
+      "source_version": "7c643f45",
+      "content_hash": "abd69951ed2b91736a73f7da7e1a8c0cdc25adbbc0e3030bb2484b6562215a4d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T18:58:32.045Z"
+      "persisted_at": "2026-12-06T00:24:58.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -239036,10 +239046,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "f6b2faf8",
-      "content_hash": "cb5d5aca4366c2a14d94174f8bb62e8d9e2bf286e8e55fc1a7407738d8ca6bf2",
+      "source_version": "7c643f45",
+      "content_hash": "efcb5bdb3432195a7e850626a0432cf7130e4bc3a0d3859514a7e11855e6e246",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:58:32.371Z"
+      "persisted_at": "2026-12-06T00:24:58.357Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -239061,9 +239071,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "b50486f101cc80a3ed736be3371e2ed79419ef2862be6ae5cb91e5ee4adf9a10",
+      "content_hash": "ef7ee238c2f785540ab09737c29564ec81a77000428faedf08392a86279449d6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T18:58:43.022Z"
+      "persisted_at": "2026-12-06T00:25:08.890Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -239073,9 +239083,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d4addebc1d99f14d84d85d36908c156ba37c3f4a13ce34a6cc159d6b7ddc4d1",
+      "content_hash": "96ec6ba603d961492732b2cbabdfc373dcfbcf864e0d744c9fd9e7be0fd1d56e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:58:43.368Z"
+      "persisted_at": "2026-12-06T00:25:09.104Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -432352,6 +432362,82 @@
       "content_hash": "775fb534b352960a9a236b1d61e6ca7db4eadfee32cc2140f1d367d80cea4562",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T00:14:27.323Z"
+    },
+    "rule-12499": {
+      "learning_id": "rule-12499",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12499,
+      "title": "Fix memory leak from images in agent threads",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "7c643f45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T00:24:57.299Z"
+    },
+    "candidate_directive-fix-memory-leak-from-images-in-agent-threads": {
+      "item_id": "candidate_directive-fix-memory-leak-from-images-in-agent-threads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NNRX-fix-memory-leak-from-images-in-agent-threads.md",
+      "title": "Fix memory leak from images in agent threads",
+      "repository": "zed-industries/zed",
+      "source_version": "7c643f45",
+      "content_hash": "ebfa7ef5a5c98838dce13425fb6035965ed7bce0953b01211a15ad4400393f3c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T00:24:57.892Z"
+    },
+    "rule-12500": {
+      "learning_id": "rule-12500",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12500,
+      "title": "relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "952672f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T00:25:04.214Z"
+    },
+    "candidate_directive-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr": {
+      "item_id": "candidate_directive-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NT2S-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr.md",
+      "title": "relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+      "repository": "skyhook-io/radar",
+      "source_version": "952672f5",
+      "content_hash": "84b3c91966b781ba02e6bd822ccb143b93e392d3eae7d9627495d32b02ef46df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T00:25:04.763Z"
+    },
+    "candidate_directive-acp_thread-fix-memory-leak-from-images-in-agent-threads": {
+      "item_id": "candidate_directive-acp_thread-fix-memory-leak-from-images-in-agent-threads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NW1V-acp_thread-fix-memory-leak-from-images-in-agent-threads.md",
+      "title": "acp_thread: Fix memory leak from images in agent threads",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18fb3a14a55d8c97d459b5f36ecfc4d5494ef5dbabfb60d11c3aa35c2ae9d471",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T00:25:08.618Z"
+    },
+    "candidate_directive-docs-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr": {
+      "item_id": "candidate_directive-docs-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NXVC-docs-relationship-rules-in-settings-networkpolicy-rule-cards-sign-in-and-ingr.md",
+      "title": "Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6326807528c387b34bb44f0f113d8128bbe2c2ec32d16b5990ae95b783379bf6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T00:25:10.974Z"
     }
   },
   "ai-builder-brain": {

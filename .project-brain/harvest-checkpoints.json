@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T00:14:20.038Z",
+  "last_updated": "2026-12-06T00:25:04.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1580,14 +1580,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
-      "content_hash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
-      "verified_at": "2026-12-02T02:18:53.560Z",
+      "content_hash": "299dd3a2e5d576efa124cb454d39d232f49cf773d322307b4619cd2d58775f69",
+      "verified_at": "2026-12-06T00:24:54.987Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:18:53.560Z"
+      "last_updated": "2026-12-06T00:24:54.987Z"
     },
     "argmaxinc/whisperkit-coreml": {
       "repository": "argmaxinc/whisperkit-coreml",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "4e200683d0b1392732cd6006ca846a8e8201a0d76d126beebcf64972adf5a164",
-      "verified_at": "2026-12-05T03:15:15.529Z",
+      "content_hash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
+      "verified_at": "2026-12-06T00:25:04.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:15:15.529Z"
+      "last_updated": "2026-12-06T00:25:04.490Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "111bdcb1bbd9fc23be6ac4cc61d73a1b0f346580f1be8b84c224233aba84949d",
-      "verified_at": "2026-12-04T18:58:31.306Z",
+      "content_hash": "4fa33f38522d88e3db27704d65791e7d631ed4f181a74fcb1dd8a8cfd38226e4",
+      "verified_at": "2026-12-06T00:24:57.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:58:31.306Z"
+      "last_updated": "2026-12-06T00:24:57.627Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

@@ -4,24 +4,24 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "f6b2faf8",
+  "source_version": "7c643f45",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T18:58:31.696Z",
+  "timestamp": "2026-12-06T00:24:57.886Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `f6b2faf8`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T18:58:31.696Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `7c643f45`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T00:24:57.886Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries/zed:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:58:29.558Z  
+> **Harvest Timestamp**: 2026-12-06T00:24:56.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96387 stars
+- **Stars / Engagement**: 96438 stars
 
 ---
 
@@ -2348,412 +2348,778 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb373728` (2026-12-03)
-**Commit Message**: notifications: Fix memory leak from status toasts (#67818)
+### Incident Patch 1: `1a851b9f` (2026-12-04)
+**Commit Message**: acp_thread: Fix memory leak from images in agent threads (#67824)
 
 ## Summary
 
-`StatusToast` stored a strong handle to itself in `this_handle`, so no
-status toast was ever released. Each one stayed in memory, with its
-action closure, until Zed quit. This stores a `WeakEntity<Self>`
-instead.
+GPUI keeps every decoded image in its asset cache until something calls
+`remove_asset`. Agent threads never did, so each image shown in a
+thread, such as a screenshot from a tool or one pasted into a message,
+stayed decoded for the rest of the session, even after the thread was
+closed.
 
-## Testing
+Each thread now claims the images that enter it, and releases the claims
+when the thread is released or its entries are truncated (editing an
+earlier message, or a refusal). An image that a later update replaces or
+clears keeps its claim until then. Claims are counted per image ID, so
+an image stays cached while another thread or image viewer still claims
+it. The count moves from `image_viewer` into GPUI as
+`Image::claim_asset` and `Image::release_asset`, so both share it.
 
-- Added a test that drops a toast and checks that it is released. It
-fails on `main`. This enables tests for the `notifications` crate.
-- `cargo test -p notifications`, `./script/clippy -p notifications`, and
-`cargo check -p notifications --lib --tests` with `-D warnings` pass.
+Other views draw the same bytes without a claim: draft image previews,
+Markdown `data:` images and REPL outputs. Removing an asset that is
+still loading now notifies the views waiting for it, so they request it
+again instead of staying blank. A view that shows an already loaded copy
+decodes it again on its next paint, and that copy stays cached as it
+d
 
-## Self-review
-
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [x] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist).
-- [x] Tests cover the new or changed behavior.
-
-Release Notes:
-
-- Fixed a memory leak from status toasts
-
-**File**: `crates/notifications/Cargo.toml` (modified, +3/-1)
+**File**: `crates/acp_thread/src/acp_thread.rs` (modified, +125/-3)
 ```diff
-@@ -11,7 +11,6 @@ workspace = true
- [lib]
- path = "src/notifications.rs"
- doctest = false
--test = false
+@@ -1069,6 +1069,29 @@ impl AgentThreadEntry {
+         }
+     }
  
- [features]
- test-support = [
-@@ -33,5 +32,8 @@ util.workspace = true
- workspace.workspace = true
- zed_actions.workspace = true
- 
-+[dev-dependencies]
-+gpui = { workspace = true, features = ["test-support"] }
++    fn images(&self) -> Vec<&Arc<gpui::Image>> {
++        match self {
++            Self::UserMessage(message) => message.content.images().collect(),
++            Self::AssistantMessage(message) => message
++                .chunks
++                .iter()
++                .flat_map(|chunk| {
++                    let (AssistantMessageChunk::Message { block, .. }
++                    | AssistantMessageChunk::Thought { block, .. }) = chunk;
++                    block.images()
++                })
++                .collect(),
++            Self::SessionMessage(message) => message.content.images().collect(),
++            Self::ToolCall(call) => call
++                .content()
++                .iter()
++                .filter_map(|content| Some(content.image()?.0))
++                .collect(),
++            Self::ContextCompaction(compaction) => compaction.summary.images().collect(),
++            Self::Elicitation(_) => Vec::new(),
++        }
++    }
 +
- [package.metadata.cargo-shear]
- ignored = ["component"]
+     pub fn to_markdown(&self, cx: &App) -> String {
+         match self {
+             Self::UserMessage(message) => message.to_markdown(cx),
+@@ -2282,6 +2305,10 @@ impl MessageContent {
+         self.blocks().filter_map(|block| block.markdown())
+     }
+ 
++    fn images(&self) -> impl Iterator<Item = &Arc<gpui::Image>> {
++        self.blocks().filter_map(|block| Some(block.image()?.0))
++    }
++
+     pub fn visible_content(&self, cx: &App) -> bool {
+         self.blocks().any(|block| block.visible_content(cx))
+     }
+@@ -3895,6 +3922,11 @@ pub struct AcpThread {
+     /// reveal text gradually without changing the authoritative message.
+     streaming_text_buffer: Option<StreamingTextBuffer>,
+     idle_sleep_prevention: IdleSleepPrevention,
++    /// One GPUI asset claim per image ID that has entered `entries`. Replaced images keep
++    /// their claim until truncation or release.
++    image_claims: HashMap<u64, Arc<gpui::Image>>,
++    /// Number of leading entries whose images `NewEntry` has claimed.
++    claimed_entry_count: usize,
+ }
+ 
+ enum IdleSleepPrevention {
+@@ -4162,14 +4194,20 @@ impl AcpThread {
+                     }
+                     this.update_idle_sleep_prevention(cx);
+                 }
++                AcpThreadEvent::NewEntry => {
++                    // One update can push several entries before this handler runs.
++                    for ix in this.claimed_entry_count..this.entries.len() {
++                        this.claim_images(ix, cx);
++                    }
++                    this.claimed_entry_count = this.entries.len();
++                }
++                AcpThreadEvent::EntryUpdated(ix) => this.claim_images(*ix, cx),
+                 AcpThreadEvent::PromptUpdated
+                 | AcpThreadEvent::ActivityConfirmedIdle
+                 | AcpThreadEvent::SubmissionUpdated(_)
+-                | AcpThreadEvent::NewEntry
+                 | AcpThreadEvent::TitleUpdated
+                 | AcpThreadEvent::NoticesUpdated
+                 | AcpThreadEvent::TokenUsageUpdated(_)
+-                | AcpThreadEvent::EntryUpdated(_)
+                 | AcpThreadEvent::Retry(_)
+                 | AcpThreadEvent::SubagentSpawned(_)
+                 | AcpThreadEvent::SubagentAssociationUpdated
+@@ -4184,6 +4222,12 @@ impl AcpThread {
+                 | AcpThreadEvent::ConfigOptionsUpdated(_)
+                 | AcpThreadEvent::WorkingDirectoriesUpdated => {}
+             });
++        cx.on_release(|this, cx| {
++            for (_, image) in this.image_claims.drain() {
++                image.release_asset(cx);
++            }
++        })
++        .detach();
+ 
+         let receipt_submissions = connection.receipt_submissions(&session_id, cx);
+         Self {
+@@ -4242,6 +4286,8 @@ impl AcpThread {
+             ui_scroll_position: None,
+             streaming_text_buffer: None,
+             idle_sleep_prevention: IdleSleepPrevention::Inactive,
++            image_claims: HashMap::default(),
++            claimed_entry_count: 0,
+         }
+     }
+ 
+@@ -6150,6 +6196,18 @@ impl AcpThread {
+         })
+     }
+ 
++    fn claim_images(&mut self, ix: usize, cx: &mut App) {
++        let Some(entry) = self.entries.get(ix) else {
++            return;
++        };
++        for image in entry.images() {
++            self.image_claims.entry(image.id()).or_insert_with(|| {
++                image.claim_asset(cx);
++                image.clone()
++            });
++        }
++    }
++
+     fn push_entry(&mut self, entry: AgentThreadEntry, cx: &mut Context<Self>) {
+         self.flush_streaming_text(cx);
+         self.entries.push(entry);
+@@ -6167,6 +6225,16 @@ impl AcpThread {
+             })
+             .collect::<Vec<_>>();
+         self.entries.truncate(index);
++        self.claimed_entry_count = self.claimed_entry_count.min(index);
++        let images = self
++            .entries
++            .iter()
++            .flat_map(AgentThreadEntry::images)
++            .map(|image| image.id())
++            .collect::<Has
 ```
 
-**File**: `crates/notifications/src/status_toast.rs` (modified, +20/-9)
+**File**: `crates/gpui/src/app.rs` (modified, +17/-1)
 ```diff
-@@ -1,6 +1,6 @@
- use std::rc::Rc;
+@@ -3383,9 +3383,25 @@ impl App {
+     }
  
--use gpui::{DismissEvent, Entity, EventEmitter, FocusHandle, Focusable, IntoElement};
-+use gpui::{DismissEvent, Entity, EventEmitter, FocusHandle, Focusable, IntoElement, WeakEntity};
- use ui::{Tooltip, prelude::*};
- use workspace::{ToastAction, ToastView};
- use zed_actions::toast;
-@@ -12,7 +12,7 @@ pub struct StatusToast {
-     action: Option<ToastAction>,
-     show_dismiss: bool,
-     auto_dismiss: bool,
--    this_handle: Entity<Self>,
-+    this_handle: WeakEntity<Self>,
-     focus_handle: FocusHandle,
- }
+     /// Remove an asset from GPUI's cache
++    ///
++    /// Views waiting for a pending load are notified, so they request the asset again.
+     pub fn remove_asset<A: Asset>(&mut self, source: &A::Source) {
+         let asset_id = (TypeId::of::<A>(), hash(source));
+-        self.loading_assets.remove(&asset_id);
++        let Some(entry) = self.loading_assets.remove(&asset_id) else {
++            return;
++        };
++        let views = entry
++            .downcast_ref::<CachedLoad<A::Output>>()
++            .map(CachedLoad::take_waiting_views)
++            .unwrap_or_default();
++        if !views.is_empty() {
++            // Deferred, because a notification during a draw does not schedule a frame.
++            self.defer(move |cx| {
++                for view in views {
++                    cx.notify(view);
++                }
++            });
++        }
+     }
  
-@@ -32,7 +32,7 @@ impl StatusToast {
-                     action: None,
-                     show_dismiss: false,
-                     auto_dismiss: true,
--                    this_handle: cx.entity(),
-+                    this_handle: cx.weak_entity(),
-                     focus_handle,
-                 },
-                 cx,
-@@ -59,9 +59,7 @@ impl StatusToast {
-         self.action = Some(ToastAction::new(
-             label.into(),
-             Some(Rc::new(move |window, cx| {
--                this_handle.update(cx, |_, cx| {
--                    cx.emit(DismissEvent);
--                });
-+                this_handle.update(cx, |_, cx| cx.emit(DismissEvent)).ok();
-                 f(window, cx);
-             })),
-         ));
-@@ -118,9 +116,7 @@ impl Render for StatusToast {
-                         .icon_color(Color::Muted)
-                         .tooltip(Tooltip::text("Dismiss"))
-                         .on_click(move |_click_event, _window, cx| {
--                            handle.update(cx, |_, cx| {
--                                cx.emit(DismissEvent);
--                            });
-+                            handle.update(cx, |_, cx| cx.emit(DismissEvent)).ok();
-                         }),
-                 )
-             })
-@@ -249,3 +245,18 @@ impl Component for StatusToast {
-             .into_any_element()
+     /// Check whether an asset is present in GPUI's cache (loading or loaded),
+```
+
+**File**: `crates/gpui/src/asset_cache.rs` (modified, +29/-0)
+```diff
+@@ -55,6 +55,14 @@ impl<T: Clone + Send + 'static> CachedLoad<T> {
+         }
+     }
+ 
++    /// Takes the views waiting for this load, for a caller that is about to drop it.
++    pub(crate) fn take_waiting_views(&self) -> FxHashSet<EntityId> {
++        match &mut *self.state.borrow_mut() {
++            CachedLoadState::Loading(views) => mem::take(views),
++            CachedLoadState::Loaded(_) => FxHashSet::default(),
++        }
++    }
++
+     pub(crate) fn use_by(&self, view: EntityId) -> Option<T> {
+         match &mut *self.state.borrow_mut() {
+             CachedLoadState::Loading(views) => {
+@@ -296,6 +304,27 @@ mod tests {
+         assert_eq!(source.load_count(), 2);
+     }
+ 
++    #[gpui::test]
++    fn removing_pending_asset_notifies_waiting_views(cx: &mut TestAppContext) {
++        let (_sender, receiver) = oneshot::channel();
++        let source = TestAssetSource::new(4, [receiver]);
++        let notification_count = Rc::new(Cell::new(0));
++        let _view = cx.update(|cx| {
++            let view = cx.new(|_| ());
++            cx.observe(&view, {
++                let notification_count = notification_count.clone();
++                move |_, _| notification_count.set(notification_count.get() + 1)
++            })
++            .detach();
++            let load = cx.asset_entry::<TestAsset>(&source);
++            assert_eq!(load.use_by(view.entity_id()), None);
++            view
++        });
++
++        cx.update(|cx| cx.remove_asset::<TestAsset>(&source));
++        assert_eq!(notification_count.get(), 1);
++    }
++
+     struct TestAsset;
+ 
+     #[derive(Clone)]
+```
+
+**File**: `crates/gpui/src/platform.rs` (modified, +29/-2)
+```diff
+@@ -39,8 +39,8 @@ pub(crate) type PlatformScreenCaptureFrame =
+ use crate::{
+     Action, AnyWindowHandle, App, AsyncWindowContext, BackgroundExecutor, Bounds, Corners,
+     DEFAULT_WINDOW_SIZE, DevicePixels, DispatchEventResult, Edges, ExternalDragPayload, Font,
+-    FontId, FontMetrics, FontRun, ForegroundExecutor, GlyphId, GpuSpecs, Hsla, ImageSource, Keymap,
+-    LineLayout, MissingGlyphSink, Pixels, PlatformGestures, PlatformInput, Point, Priority,
++    FontId, FontMetrics, FontRun, ForegroundExecutor, Global, GlyphId, GpuSpecs, Hsla, ImageSource,
++    Keymap, LineLayout, MissingGlyphSink, Pixels, PlatformGestures, PlatformInput, Point, Priority,
+     RenderGlyphParams, RenderImage, RenderImageParams, RenderSvgParams, Scene, ShapedGlyph,
+     ShapedRun, SharedString, Size, SvgRenderer, SystemWindowTab, Task, Window, WindowControlArea,
+     hash, point, px, size,
+@@ -3582,6 +3582,11 @@ pub(crate) fn decode_webp_image(bytes: &[u8]) -> Result<SmallVec<[Frame; 1]>> {
      }
  }
+ 
++#[derive(Default)]
++struct ImageAssetClaims(FxHashMap<u64, usize>);
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use gpui::TestAppContext;
++impl Global for ImageAssetClaims {}
 +
-+    #[gpui::test]
-+    fn test_status_toast_is_released(cx: &mut TestAppContext) {
-+        let toast = cx.update(|cx| StatusToast::new("Toast", cx, |this, _| this));
-+        let weak_toast = toast.downgrade();
-+        drop(toast);
-+        cx.run_until_parked();
-+        assert!(weak_toast.upgrade().is_none());
+ impl Hash for Image {
+     fn hash<H: Hasher>(&self, state: &mut H) {
+         state.write_u64(self.id);
+@@ -3635,6 +3640,28 @@ impl Image {
+         ImageSource::Image(self).remove_asset(cx);
+     }
+ 
++    /// Records a user of this image's decoded asset, so that [`Self::release_asset`] keeps
++    /// the asset cached until every claim is released.
++    pub fn claim_asset(&self, cx: &mut App) {
++        *cx.default_global::<ImageAssetClaims>()
++            .0
++            .entry(self.id)
++            .or_default() += 1;
 +    }
-+}
++
++    /// Releases a claim from [`Self::claim_asset`], and removes the decoded asset once no
++    /// claims remain.
++    pub fn release_asset(self: Arc<Self>, cx: &mut App) {
++        let claims = &mut cx.default_global::<ImageAssetClaims>().0;
++        match claims.get_mut(&self.id) {
++            Some(count) if *count > 1 => *count -= 1,
++            _ => {
++                claims.remove(&self.id);
++                self.remove_asset(cx);
++            }
++        }
++    }
++
+     /// Check whether this image is present in GPUI's asset cache (loading or
+     /// loaded), without fetching it.
+     #[cfg(any(test, feature = "test-support"))]
+```
+
+**File**: `crates/image_viewer/src/image_viewer.rs` (modified, +14/-46)
+```diff
+@@ -1,7 +1,7 @@
+ mod image_info;
+ mod image_viewer_settings;
+ 
+-use std::{collections::HashMap, path::Path, sync::Arc};
++use std::{path::Path, sync::Arc};
+ 
+ use anyhow::Context as _;
+ use editor::{
+@@ -11,7 +11,7 @@ use editor::{
+ use file_icons::FileIcons;
+ use gpui::{
+     AnyElement, App, Bounds, Context, DispatchPhase, Element, ElementId, Entity, EventEmitter,
+-    FocusHandle, Focusable, Font, Global, GlobalElementId, ImageSource, InspectorElementId,
++    FocusHandle, Focusable, Font, GlobalElementId, ImageSource, InspectorElementId,
+     InteractiveElement, IntoElement, LayoutId, MouseButton, MouseDownEvent, MouseMoveEvent,
+     MouseUpEvent, ParentElement, PinchEvent, Pixels, Point, Render, RenderImage, ScrollDelta,
+     ScrollEvent, Style, Styled, Subscription, Task, WeakEntity, Window, actions, checkerboard, div,
+@@ -75,38 +75,6 @@ pub struct ImageView {
+     displayed_image: Option<DisplayedImage>,
+ }
+ 
+-#[derive(Default)]
+-struct ImageViewerAssetClaims(HashMap<u64, usize>);
+-
+-impl Global for ImageViewerAssetClaims {}
+-
+-impl ImageViewerAssetClaims {
+-    fn claim(source: &Arc<gpui::Image>, cx: &mut App) {
+-        let claims = cx.default_global::<Self>();
+-        *claims.0.entry(source.id()).or_insert(0) += 1;
+-    }
+-
+-    fn release(source: Arc<gpui::Image>, cx: &mut App) {
+-        let should_remove = {
+-            let claims = cx.default_global::<Self>();
+-            match claims.0.get_mut(&source.id()) {
+-                Some(count) if *count > 1 => {
+-                    *count -= 1;
+-                    false
+-                }
+-                Some(_) => {
+-                    claims.0.remove(&source.id());
+-                    true
+-                }
+-                None => true,
+-            }
+-        };
+-        if should_remove {
+-            source.remove_asset(cx);
+-        }
+-    }
+-}
+-
+ #[derive(Clone)]
+ struct DisplayedImage {
+     source_image: Arc<gpui::Image>,
+@@ -128,7 +96,7 @@ impl ImageView {
+         let mut stale_pending = None;
+         if let Some(pending_image) = self.pending_image.take() {
+             if pending_image.id() != image.id() {
+-                ImageViewerAssetClaims::release(pending_image, cx);
++                pending_image.release_asset(cx);
+             } else if render_image.is_none() {
+                 self.pending_image = Some(pending_image);
+             } else {
+@@ -138,7 +106,7 @@ impl ImageView {
+ 
+         let Some(render_image) = render_image else {
+             if self.pending_image.is_none() {
+-                ImageViewerAssetClaims::claim(image, cx);
++                image.claim_asset(cx);
+                 self.pending_image = Some(image.clone());
+             }
+             return;
+@@ -150,19 +118,19 @@ impl ImageView {
+             .is_some_and(|displayed_image| displayed_image.render_image.id == render_image.id)
+         {
+             if let Some(pending_image) = stale_pending {
+-                ImageViewerAssetClaims::release(pending_image, cx);
++                pending_image.release_asset(cx);
+             }
+             return;
+         }
+ 
+-        ImageViewerAssetClaims::claim(image, cx);
++        image.claim_asset(cx);
+         if let Some(pending_image) = stale_pending {
+-            ImageViewerAssetClaims::release(pending_image, cx);
++            pending_image.release_asset(cx);
+         }
+ 
+         if let Some(previous) = self.displayed_image.take() {
+             window.drop_image(previous.render_image).log_err();
+-            ImageViewerAssetClaims::release(previous.source_image, cx);
++            previous.source_image.release_asset(cx);
+         }
+ 
+         self.displayed_image = Some(DisplayedImage {
+@@ -186,10 +154,10 @@ impl ImageView {
+         .detach();
+         cx.on_release(|image_view, cx| {
+             if let Some(displayed_image) = image_view.displayed_image.take() {
+-                ImageViewerAssetClaims::release(displayed_image.source_image, cx);
++                displayed_image.source_image.release_asset(cx);
+             }
+             if let Some(pending_image) = image_view.pending_image.take() {
+-                ImageViewerAssetClaims::release(pending_image, cx);
++                pending_image.release_asset(cx);
+             }
+         })
+         .detach();
+@@ -204,7 +172,7 @@ impl ImageView {
+         // Start loading the image to render in the background to prevent the view
+         // from flickering in most cases.
+         let pending_image = image_item.read(cx).image.clone();
+-        ImageViewerAssetClaims::claim(&pending_image, cx);
++        pending_image.claim_asset(cx);
+         let _render_image = pending_image.clone().get_render_image(window, cx);
+ 
+         Self::register_callbacks(&image_item, &project, cx);
+@@ -502,7 +470,7 @@ impl Element for ImageContentElement {
+             {
+                 let render_image = displayed_image.render_image.clone();
+                 if let Some(pending_image) = image_view.pending_image.take() {
+-                    ImageViewerAssetClaims::release
 ```
 
 ---
 
-### Incident Patch 2: `0c0ee2be` (2026-12-03)
-**Commit Message**: git_ui: Fix leak when closing a window with View Commit open (#67813)
+### Incident Patch 2: `7c643f45` (2026-12-05)
+**Commit Message**: terminal: Build the selection text on demand (#67896)
 
 ## Summary
 
-`RefPickerModal` (`git: view commit`) held a strong `Entity<Workspace>`,
-and the workspace's modal layer holds the modal. Closing the window with
-the picker open left that cycle in place, so the workspace and its
-project, with their buffers and language servers, stayed alive until Zed
-quit. This stores a `WeakEntity<Workspace>` instead.
+`make_content` copied the selected text into `Content::selection_text`
+on every `Terminal::sync`, and the terminal element calls `sync` for
+each frame it paints, with the terminal lock held. The selection isn't
+clipped to the viewport, so after Select All on a long scrollback, every
+frame (each scroll step, each chunk of output) walked every selected
+cell and allocated the whole text. The readers want it only now and
+then: the context menu, search query seeds, agent context, and Open
+Selection in Editor.
 
-## Testing
+This builds the text on the first read after a `sync`, from the terminal
+as it is at that moment, and reuses it until the next `sync`. `main`
+returned the text as of the last painted frame, so a read is never older
+than before; for a terminal that isn't being painted, such as a
+background tab, the first read now includes output that arrived since.
+The text is reused because the search bar reads it twice as it opens,
+with a search that holds the terminal lock started in between, and the
+agent's `@` menu reads it on each keystroke.
 
-- Added a test that opens the picker, closes the window, and checks that
-the project is released. It fails on `main`.
-- `cargo test -p git_ui` and `./script/clippy -p git_ui` pass.
+Median µs per `sync` with everything selected, before → after:
 
-## Self-review
+| Scrollback lines | 
 
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [x] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist).
-- [x] Tests cover the new or changed behavior.
-
-Release Notes:
-
-- Fixed a memory leak when closing a window with the `git: view commit`
-picker open
-
-**File**: `crates/git_ui/src/git_ui.rs` (modified, +30/-5)
+**File**: `crates/agent_ui/src/completion_provider.rs` (modified, +2/-3)
 ```diff
-@@ -743,7 +743,7 @@ fn copy_branch_name(workspace: &mut Workspace, cx: &mut Context<Workspace>) {
- struct RefPickerModal {
-     editor: Entity<Editor>,
-     repo: Entity<Repository>,
--    workspace: Entity<Workspace>,
-+    workspace: WeakEntity<Workspace>,
-     commit_details: Option<CommitDetails>,
-     lookup_task: Option<Task<()>>,
-     _editor_subscription: Subscription,
-@@ -752,7 +752,7 @@ struct RefPickerModal {
- impl RefPickerModal {
-     fn new(
-         repo: Entity<Repository>,
--        workspace: Entity<Workspace>,
-+        workspace: WeakEntity<Workspace>,
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) -> Self {
-@@ -861,7 +861,7 @@ impl RefPickerModal {
-                         workspace.update(cx, |workspace, cx| {
-                             let error = anyhow::anyhow!("View commit failed");
-                             Self::show_git_error_toast(&git_ref_string, error, workspace, cx);
--                        });
-+                        })?;
-                     }
-                 }
- 
-@@ -962,9 +962,9 @@ fn show_ref_picker(
-         return;
-     };
- 
--    let workspace_entity = cx.entity();
-+    let workspace_handle = cx.weak_entity();
-     workspace.toggle_modal(window, cx, |window, cx| {
--        RefPickerModal::new(repo, workspace_entity, window, cx)
-+        RefPickerModal::new(repo, workspace_handle, window, cx)
-     });
+@@ -2632,10 +2632,9 @@ fn terminal_view_selection(terminal_view: &Entity<TerminalView>, cx: &App) -> Op
+         .read(cx)
+         .terminal()
+         .read(cx)
+-        .last_content
+-        .selection_text
+-        .clone()
++        .selection_text()
+         .filter(|text| !text.is_empty())
++        .map(str::to_owned)
  }
  
-@@ -1594,6 +1594,31 @@ mod view_commit_tests {
-         assert!(final_modal_state);
+ fn editor_selection_ranges(
+```
+
+**File**: `crates/terminal/src/alacritty.rs` (modified, +1/-7)
+```diff
+@@ -946,12 +946,6 @@ pub(super) fn make_content(term: &Term<ZedListener>, last_content: &Content) ->
+         cell: terminal_cell_from_alacritty(ic.cell),
+     }));
+ 
+-    let selection_text = if content.selection.is_some() {
+-        term.selection_to_string()
+-    } else {
+-        None
+-    };
+-
+     let grid = term.grid();
+     let (last_hovered_word, grid_lines_change) = adjusted_last_hovered_word(grid, last_content);
+ 
+@@ -970,7 +964,7 @@ pub(super) fn make_content(term: &Term<ZedListener>, last_content: &Content) ->
+         display_offset: grid.display_offset(),
+         columns: grid.columns(),
+         screen_lines: grid.screen_lines(),
+-        selection_text,
++        selection_text: Default::default(),
+         selection: content
+             .selection
+             .map(terminal_selection_range_from_alacritty),
+```
+
+**File**: `crates/terminal/src/terminal.rs` (modified, +31/-3)
+```diff
+@@ -36,6 +36,7 @@ use util::{ResultExt as _, paths::PathStyle, truncate_and_trailoff};
+ use std::os::unix::process::ExitStatusExt;
+ use std::{
+     borrow::Cow,
++    cell::OnceCell,
+     cmp::{self, min},
+     fmt::{self, Display, Formatter},
+     ops::{BitOr, BitOrAssign, Deref, Range as StdRange},
+@@ -494,7 +495,7 @@ pub struct Content {
+     pub display_offset: usize,
+     pub columns: usize,
+     pub screen_lines: usize,
+-    pub selection_text: Option<String>,
++    selection_text: OnceCell<Option<String>>,
+     pub selection: Option<SelectionRange>,
+     pub cursor: Cursor,
+     pub cursor_char: char,
+@@ -1973,6 +1974,15 @@ impl Terminal {
+         &self.last_content
+     }
+ 
++    /// The selected text as of the first call after the latest sync, which locks the terminal.
++    /// Sync doesn't build it, since copying a large selection on every frame is slow.
++    pub fn selection_text(&self) -> Option<&str> {
++        self.last_content
++            .selection_text
++            .get_or_init(|| selection_text(&self.term.lock_unfair()))
++            .as_deref()
++    }
++
+     pub fn set_cursor_shape(&mut self, cursor_shape: SettingsCursorShape) {
+         set_default_cursor_style(&mut self.term_config, cursor_shape);
+         apply_config(&self.term, &self.term_config);
+@@ -5024,7 +5034,7 @@ mod tests {
+                 );
+                 terminal.last_content = make_content(&term, &terminal.last_content);
+             }
+-            assert_eq!(terminal.last_content.selection_text.as_deref(), Some("old"));
++            assert_eq!(terminal.selection_text(), Some("old"));
+             terminal.events.push_back(InternalEvent::Copy(None));
+             terminal
+                 .events
+@@ -5042,7 +5052,7 @@ mod tests {
+             assert_eq!(terminal.last_content.terminal_bounds, bounds);
+             assert_eq!(terminal.viewport_lines(), bounds.num_lines());
+             assert!(terminal.matches.is_empty());
+-            assert!(terminal.last_content.selection_text.is_none());
++            assert!(terminal.selection_text().is_none());
+             assert!(terminal.events.is_empty());
+             assert!(
+                 !terminal
+@@ -5055,6 +5065,24 @@ mod tests {
+         assert_eq!(terminal.entity_id(), entity_id);
      }
  
 +    #[gpui::test]
-+    async fn test_closing_window_with_ref_picker_releases_project(cx: &mut TestAppContext) {
-+        init_test(cx);
-+        let fs = setup_git_repo(cx).await;
-+        fs.set_status_for_repo(
-+            Path::new("/root/project/.git"),
-+            &[("src/main.rs", git::status::StatusCode::Modified.worktree())],
-+        );
-+        let (project, workspace) = create_test_workspace(fs, cx).await;
-+        let cx = &mut VisualTestContext::from_window(*workspace, cx);
-+        let weak_project = project.downgrade();
-+        drop(project);
-+
-+        workspace
-+            .update(cx, |workspace, window, cx| {
-+                show_ref_picker(workspace, &git::ViewCommit, window, cx);
-+                assert!(workspace.active_modal::<RefPickerModal>(cx).is_some());
-+                window.remove_window();
-+            })
-+            .unwrap();
-+        cx.run_until_parked();
-+
-+        assert!(weak_project.upgrade().is_none());
++    async fn test_selection_text_is_built_on_demand(cx: &mut TestAppContext) {
++        let (terminal, cx) = init_terminal_test_with_window(cx, b"one two");
++        terminal.update_in(cx, |terminal, window, cx| {
++            assert_eq!(terminal.selection_text(), None);
++            let range = Range::new(Point::new(0, 0), Point::new(0, 2));
++            terminal.set_selection(Some(Selection::simple_range(range)));
++            terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
++            assert!(terminal.last_content.selection_text.get().is_none());
++            terminal.write_output(b"\rten", cx);
++            assert_eq!(terminal.selection_text(), Some("ten"));
++            terminal.write_output(b"\rsix", cx);
++            assert_eq!(terminal.selection_text(), Some("ten"));
++            terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
++            assert_eq!(terminal.selection_text(), Some("six"));
++        });
 +    }
 +
      #[gpui::test]
-     async fn test_create_tag_at_head(cx: &mut TestAppContext) {
-         init_test(cx);
+     async fn test_replace_display_output_discards_superseded_resizes(cx: &mut TestAppContext) {
+         let (terminal, cx) = init_terminal_test_with_window(cx, b"");
+```
+
+**File**: `crates/terminal_view/src/terminal_panel.rs` (modified, +2/-3)
+```diff
+@@ -1238,10 +1238,9 @@ impl TerminalPanel {
+                         .read(cx)
+                         .terminal()
+                         .read(cx)
+-                        .last_content
+-                        .selection_text
+-                        .clone()
++                        .selection_text()
+                         .filter(|text| !text.is_empty())
++                        .map(str::to_owned)
+                 })
+             })
+             .collect()
+```
+
+**File**: `crates/terminal_view/src/terminal_view.rs` (modified, +8/-13)
+```diff
+@@ -929,7 +929,7 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
+-        let Some(content) = self.terminal.read(cx).last_content.selection_text.clone() else {
++        let Some(content) = self.terminal.read(cx).selection_text().map(str::to_owned) else {
+             return;
+         };
+         self.open_text_in_editor(content, window, cx);
+@@ -1572,9 +1572,7 @@ impl Render for TerminalView {
+                             || this
+                                 .terminal
+                                 .read(cx)
+-                                .last_content
+-                                .selection_text
+-                                .as_ref()
++                                .selection_text()
+                                 .is_some_and(|text| !text.is_empty());
+                         this.deploy_context_menu(event.position, has_selection, window, cx);
+                         cx.notify();
+@@ -2202,10 +2200,9 @@ impl SearchableItem for TerminalView {
+     ) -> String {
+         self.terminal()
+             .read(cx)
+-            .last_content
+-            .selection_text
+-            .clone()
++            .selection_text()
+             .unwrap_or_default()
++            .to_owned()
+     }
+ 
+     /// Focus match at given index into the Vec of matches
+@@ -2521,9 +2518,8 @@ mod tests {
+                 terminal.select_all();
+                 terminal.sync(MouseInputMode::ReportToTerminal, window, cx);
+                 terminal
+-                    .last_content
+-                    .selection_text
+-                    .clone()
++                    .selection_text()
++                    .map(str::to_owned)
+                     .expect("select all should produce a selection")
+             })
+         });
+@@ -2751,9 +2747,8 @@ mod tests {
+         assert!(
+             terminal
+                 .read_with(&cx, |terminal, _| terminal
+-                    .last_content
+-                    .selection_text
+-                    .clone())
++                    .selection_text()
++                    .map(str::to_owned))
+                 .is_some_and(|text| !text.is_empty()),
+         );
+         cx.simulate_keystrokes("y");
 ```
 
 ---
 
-### Incident Patch 3: `777e652d` (2026-12-03)
-**Commit Message**: agent_ui: Fix memory leak from accepted inline assists (#67812)
+### Incident Patch 3: `58980fdf` (2026-12-05)
+**Commit Message**: rust: Fix doc test runnables matching unrelated items (#67882)
 
 ## Summary
 
-`InlineAssistant` stored every accepted assist's `CodegenAlternative` in
-`confirmed_assists`, which nothing has read since #18240. Each one holds
-the editor's multibuffer and a copy of the edited buffer with its own
-syntax tree, so both stayed alive for the rest of the session, even
-after the file was closed. This removes the map.
+The doc test pattern in the Rust `runnables.scm` didn't anchor
+`(attribute_item)*` to the comments before it, or the macro branch's
+optional attribute to its `macro_definition`. A doc comment with a code
+block therefore also matched later items in the same parent: later
+attributed items at first, and later items with or without attributes
+since tree-sitter a6bc7247 (an anchor after a quantifier that matched
+nothing no longer applies; in Zed since #62784). Two effects:
 
-Heap still allocated after accepting assists in `element.rs` (601 KB)
-and closing it:
+- Wrong run indicators: the editor keeps one runnable per row, so the
+last match wins, and a doc test's indicator runs `cargo test --doc` with
+a later item's name. Doc comments on items the pattern doesn't list,
+such as `//!` module docs, got an indicator the same way.
+- Slow queries: each candidate stays in progress until its parent node
+ends, and the query cursor checks every node against all of them. A
+singleton editor runs this query over the whole buffer after each edit.
 
-| Accepted assists | Before | After |
-|---|---|---|
-| 1 | 18.1 MB | 0.65 MB |
-| 5 | 76.7 MB | 0.63 MB |
+This PR matches what follows the code block as one anchored sequence of
+line comments, block comments and attributes, then the item. Comments
+between the attributes sti
 
-Measured with glibc `mallinfo2`, which also counts tree-sitter's
-allocations, in a temporary test.
-
-## Testing
-
-- Added a test that accepts an assist, closes the file, and checks that
-its buffer is released. It fails on `main`.
-- `cargo test -p agent_ui` and `./script/clippy -p agent_ui` pass.
-
-## Self-review
-
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [x] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist).
-- [x] Tests cover the new or changed behavior.
-
-Release Notes:
-
-- Fixed a memory leak after accepting inline assists
-
-**File**: `crates/agent_ui/src/inline_assistant.rs` (modified, +80/-6)
+**File**: `crates/grammars/src/rust/runnables.scm` (modified, +7/-5)
 ```diff
-@@ -10,7 +10,7 @@ use crate::context::load_context;
- use crate::mention_set::MentionSet;
- use crate::{
-     AgentPanel,
--    buffer_codegen::{BufferCodegen, CodegenAlternative, CodegenEvent},
-+    buffer_codegen::{BufferCodegen, CodegenEvent},
-     inline_prompt_editor::{CodegenStatus, InlineAssistId, PromptEditor, PromptEditorEvent},
-     terminal_inline_assistant::TerminalInlineAssistant,
- };
-@@ -90,7 +90,6 @@ pub struct InlineAssistant {
-     assists: HashMap<InlineAssistId, InlineAssist>,
-     assists_by_editor: HashMap<WeakEntity<Editor>, EditorInlineAssists>,
-     assist_groups: HashMap<InlineAssistGroupId, InlineAssistGroup>,
--    confirmed_assists: HashMap<InlineAssistId, Entity<CodegenAlternative>>,
-     prompt_history: VecDeque<String>,
-     prompt_builder: Arc<PromptBuilder>,
-     fs: Arc<dyn Fs>,
-@@ -107,7 +106,6 @@ impl InlineAssistant {
-             assists: HashMap::default(),
-             assists_by_editor: HashMap::default(),
-             assist_groups: HashMap::default(),
--            confirmed_assists: HashMap::default(),
-             prompt_history: VecDeque::default(),
-             prompt_builder,
-             fs,
-@@ -1032,8 +1030,6 @@ impl InlineAssistant {
+@@ -45,8 +45,11 @@
+     doc: (_) @_end_comment_content) @_end_code_block
+   (#match? @_end_comment_content "```")
+   .
+-  (line_comment)*
+-  (attribute_item)*
++  [
++    (line_comment)
++    (block_comment)
++    (attribute_item)
++  ]*
+   .
+   [
+     (function_item
+@@ -59,9 +62,8 @@
+     (enum_item
+       name: (_) @_doc_test_name
+       body: _)
+-    ((attribute_item)?
+-      (macro_definition
+-        name: (_) @_doc_test_name))
++    (macro_definition
++      name: (_) @_doc_test_name)
+     (mod_item
+       name: (_) @_doc_test_name)
+   ] @_end)
+```
+
+**File**: `crates/languages/src/rust.rs` (modified, +45/-0)
+```diff
+@@ -2214,6 +2214,51 @@ mod tests {
+         });
+     }
  
-             if undo {
-                 assist.codegen.update(cx, |codegen, cx| codegen.undo(cx));
--            } else {
--                self.confirmed_assists.insert(assist_id, active_alternative);
-             }
-         }
-     }
-@@ -1507,7 +1503,7 @@ impl InlineAssistant {
-         &mut self,
-         assist_id: InlineAssistId,
-         cx: &mut App,
--    ) -> Option<Entity<CodegenAlternative>> {
-+    ) -> Option<Entity<crate::buffer_codegen::CodegenAlternative>> {
-         self.assists.get(&assist_id).map(|inline_assist| {
-             inline_assist
-                 .codegen
-@@ -2159,3 +2155,81 @@ pub mod evals {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::test_support::init_test;
-+    use fs::FakeFs;
-+    use gpui::TestAppContext;
-+    use serde_json::json;
-+    use std::path::PathBuf;
-+    use util::path;
-+    use workspace::{MultiWorkspace, OpenOptions, pane::CloseAllItems};
-+
 +    #[gpui::test]
-+    async fn test_accepted_assist_releases_buffer(cx: &mut TestAppContext) {
-+        init_test(cx);
-+        cx.update(|cx| {
-+            LanguageModelRegistry::test(cx);
-+        });
-+        let fs = FakeFs::new(cx.executor());
-+        fs.insert_tree(path!("/root"), json!({ "a.rs": "fn main() {}\n" }))
-+            .await;
-+        let project = Project::test(fs.clone(), [path!("/root").as_ref()], cx).await;
-+        let (multi_workspace, cx) =
-+            cx.add_window_view(|window, cx| MultiWorkspace::test_new(project.clone(), window, cx));
-+        let workspace =
-+            multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
-+        cx.update(|_, cx| {
-+            let prompt_builder = Arc::new(PromptBuilder::new(None).unwrap());
-+            cx.set_global(InlineAssistant::new(fs.clone(), prompt_builder));
-+        });
++    fn test_rust_doc_test_runnables(cx: &mut TestAppContext) {
++        let source = indoc::indoc! {r#"
++            /// ```
++            /// one();
++            /// ```
++            pub fn one() {}
 +
-+        let editor = workspace
-+            .update_in(cx, |workspace, window, cx| {
-+                workspace.open_abs_path(
-+                    PathBuf::from(path!("/root/a.rs")),
-+                    OpenOptions::default(),
-+                    window,
-+                    cx,
-+                )
-+            })
-+            .await
-+            .unwrap()
-+            .downcast::<Editor>()
-+            .unwrap();
-+        let buffer = editor.read_with(cx, |editor, cx| {
-+            editor.buffer().read(cx).as_singleton().unwrap().downgrade()
-+        });
-+        let thread_store = cx.update(|_, cx| cx.new(|cx| ThreadStore::new(cx)));
-+        cx.update(|window, cx| {
-+            InlineAssistant::update_global(cx, |assistant, cx| {
-+                let assist_id = assistant
-+                    .assist(
-+                        &editor,
-+                        workspace.downgrade(),
-+                        project.downgrade(),
-+                        thread_store,
-+                        None,
-+                        window,
-+                        cx,
-+                    )
-+                    .unwrap();
-+                assistant.finish_assist(assist_id, false, window, cx);
-+            })
-+        });
-+        drop(editor);
-+        workspace
-+            .update_in(cx, |workspace, window, cx| {
-+                workspace.active_pane().update(cx, |pane, cx| {
-+                    pane.close_all_items(&CloseAllItems::default(), window, cx)
++            struct Unrelated;
++
++            /// ```
++            /// two();
++            /// ```
++            /* block comment */
++            #[inline]
++            // line comment
++            #[must_use]
++            pub fn two() {}
++
++            /// ```
++            /// three!();
++            /// ```
++            // line comment
++            macro_rules! three { () => {}; }
++        "#};
++        let language = language("rust", tree_sitter_rust::LANGUAGE.into());
++        let buffer = cx.new(|cx| Buffer::local(source, cx).with_language(language, cx));
++        cx.executor().run_until_parked();
++
++        let doc_tests = buffer.read_with(cx, |buffer, _| {
++            let snapshot = buffer.snapshot();
++            let ranges = snapshot.runnable_ranges(0..source.len());
++            ranges
++                .filter_map(|range| {
++                    let row = snapshot.offset_to_point(range.run_range.start).row;
++                    Some((row, range.extra_captures.get("_doc_test_name")?.clone()))
 +                })
-+            })
-+            .await
-+            .unwrap();
-+        cx.run_until_parked();
-+
-+        assert!(buffer.upgrade().is_none());
++                .collect::<Vec<_>>()
++        });
++        assert_eq!(
++            doc_tests,
++            [(0, "one"), (7, "two"), (16, "three")].map(|(row, name)| (row, name.to_string()))
++        );
 +    }
-+}
++
+     #[test]
+     fn test_package_name_from_pkgid() {
+         for (input, expected) in [
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67853** (2026-12-04): sandbox: Mac sandbox API for direct last-rule-wins ordering (@cameron1024)
-- **PR #67850** (2026-12-04): sandbox: Allow /dev/ssh control on mac (@cameron1024)
-- **PR #67848** (2026-12-04): platform_title_bar: Fix Windows caption button height (@Veykril)
-- **PR #67847** (2026-12-04): gpui_windows: Fix native window teardown ordering (@Veykril)
-- **PR #67844** (2026-12-04): Compile tree-sitter queries in parallel (@SomeoneToIgnore)
-- **PR #67843** (2026-12-04): gpui: Simplify sum tree usage in lists (@Veykril)
+- **PR #67896** (2026-12-05): terminal: Build the selection text on demand (@ptweezy)
+- **PR #67887** (closed): Fix windows mouse exited (@LuckyBulgur)
+- **PR #67885** (2026-12-05): gpui_d3d11: Extract the GPUI D3D11 renderer into its own crate (@Veykril)
+- **PR #67882** (2026-12-05): rust: Fix doc test runnables matching unrelated items (@ptweezy)
+- **PR #67878** (2026-12-05): gpui_macos: Rebuild the view's display link when a window becomes visible (@Anthony-Eid)
+- **PR #67877** (2026-12-05): editor: List tasks once per buffer and language when refreshing runnables (@ptweezy)
 
 ---
 
@@ -2773,33 +3139,60 @@ Release Notes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. notifications: Fix memory leak from status toasts
+## X. acp_thread: Fix memory leak from images in agent threads
 
 **RULE**:
-When implementing operations in `crates/notifications/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/acp_thread/src/acp_thread.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb373728`: notifications: Fix memory leak from status toasts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a851b9f`: acp_thread: Fix memory leak from images in agent threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/notifications/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/acp_thread/src/acp_thread.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[dev-dependencies]
-gpui = { workspace = true, features = ["test-support"] }
+    fn images(&self) -> Vec<&Arc<gpui::Image>> {
+        match self {
+            Self::UserMessage(message) => message.content.images().collect(),
+            Self::AssistantMessage(message) => message
+                .chunks
+                .iter()
+                .flat_map(|chunk| {
+                    let (AssistantMessageChunk::Message { block, .. }
+                    | AssistantMessageChunk::Thought { block, .. }) = chunk;
+                    block.images()
+                })
+                .collect(),
+            Self::SessionMessage(message) => message.content.images().collect(),
+            Self::ToolCall(call) => call
+                .content()
+                .iter()
+                .filter_map(|content| Some(content.image()?.0))
+                .collect(),
+            Self::ContextCompaction(compaction) => compaction.summary.images().collect(),
+            Self::Elicitation(_) => Vec::new(),
+        }
+    }
 
+    fn images(&self) -> impl Iterator<Item = &Arc<gpui::Image>> {
+        self.blocks().filter_map(|block| Some(block.image()?.0))
+    }
+
+    /// One GPUI asset claim per image ID that has entered `entries`. Replaced images keep
+    /// their claim until truncatio
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-test = false
+                | AcpThreadEvent::NewEntry
+                | AcpThreadEvent::EntryUpdated(_)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb373728` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a851b9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

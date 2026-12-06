@@ -16565,3 +16565,6 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `6586d515` | Multi-dimensional audit evidence | 2026-12-06T00:14:09.135Z |
 | `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `a3afa010` | Multi-dimensional audit evidence | 2026-12-06T00:14:13.360Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `70a572f7` | Multi-dimensional audit evidence | 2026-12-06T00:14:20.028Z |
+| `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-06T00:24:54.980Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7c643f45` | Multi-dimensional audit evidence | 2026-12-06T00:24:57.620Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `952672f5` | Multi-dimensional audit evidence | 2026-12-06T00:25:04.483Z |

@@ -16532,3 +16532,6 @@
 | `CYCLE-20261206-9R6Y` | `2026-12-06T00:14:09.130Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12496` | Yes (`916b772c...`) |
 | `CYCLE-20261206-9UGA` | `2026-12-06T00:14:13.354Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12497` | Yes (`71a4462b...`) |
 | `CYCLE-20261206-9ZLI` | `2026-12-06T00:14:20.022Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12498` | Yes (`de9022b4...`) |
+| `CYCLE-20261206-NLJ4` | `2026-12-06T00:24:54.976Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`299dd3a2...`) |
+| `CYCLE-20261206-NNKE` | `2026-12-06T00:24:57.614Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12499` | Yes (`4fa33f38...`) |
+| `CYCLE-20261206-NSV3` | `2026-12-06T00:25:04.479Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12500` | Yes (`a53abdca...`) |
