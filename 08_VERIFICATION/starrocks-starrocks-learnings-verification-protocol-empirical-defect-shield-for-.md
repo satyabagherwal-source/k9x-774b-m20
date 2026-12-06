@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T18:19:51.313Z",
+  "timestamp": "2026-12-06T19:58:18.206Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T18:19:51.313Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T19:58:18.206Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `e4a9ee7e`  
+> **Source Version**: `090824dc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T18:19:44.669Z  
+> **Timestamp**: 2026-12-06T19:58:12.081Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T18:19:44.664Z  
+> **Harvest Timestamp**: 2026-12-06T19:58:11.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12323 stars
+- **Stars / Engagement**: 12329 stars
 
 ---
 
@@ -1839,301 +1839,369 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4a9ee7e` (2026-12-05)
-**Commit Message**: [BugFix] Keep the filter when a self comparison meets a range on the same column (#84202)
+### Incident Patch 1: `3e8c1bfc` (2026-12-06)
+**Commit Message**: [BugFix] End the load jobs of an aborted explicit transaction and report the abort on COMMIT or ROLLBACK (#85850)
 
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java` (modified, +6/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/InsertLoadJob.java` (modified, +30/-0)
 ```diff
-@@ -161,6 +161,12 @@ public Void visitBinaryPredicate(BinaryPredicateOperator predicate, Void context
-             if (left.isConstant() || right.isConstant()) {
-                 return null;
-             }
-+            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
-+            // second descriptor whose source count includes v's range predicates again, so the conjuncts
-+            // look fully covered by the derived range and the caller drops `v > v` and the others.
-+            if (left.equals(right)) {
-+                return null;
-+            }
-             BinaryType binaryType = predicate.getBinaryType();
-             generateBound(left, binaryType, right);
-             generateBound(right, binaryType.commutative(), left);
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rewrite/ScalarOperatorRewriterTest.java` (modified, +20/-0)
-```diff
-@@ -46,6 +46,7 @@
+@@ -78,6 +78,8 @@ public class InsertLoadJob extends LoadJob {
+     private TLoadJobType loadType;
+     private Coordinator coordinator;
+     private InsertLoadTxnCallback txnCallback;
++    // Not persisted, like the coordinator: only the FE that runs the explicit transaction needs it.
++    private volatile boolean ofExplicitTransaction = false;
  
- import java.time.LocalDateTime;
- import java.util.Arrays;
-+import java.util.List;
- import java.util.stream.Collectors;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
-@@ -205,6 +206,25 @@ public void testRangeExtract() {
-         Assertions.assertEquals(expect, actual, actual);
+     // only for log replay
+     public InsertLoadJob() {
+@@ -146,9 +148,36 @@ boolean hasRunningStatement() {
+         }
      }
  
-+    // v > v AND v > 1 AND v IS NULL: the self comparison must not let the derived `v > 1` stand in for all three
-+    // conjuncts, which dropped `v > v` and `v IS NULL` and kept rows the filter rejects.
-+    @Test
-+    public void testRangeExtractSelfComparison() {
-+        for (BinaryType selfOp : new BinaryType[] {BinaryType.GT, BinaryType.GE, BinaryType.LT}) {
-+            ColumnRefOperator v = new ColumnRefOperator(1, IntegerType.INT, "v", false);
-+            ScalarOperator self = new BinaryPredicateOperator(selfOp, v, v);
-+            ScalarOperator range = new BinaryPredicateOperator(BinaryType.GT, v, ConstantOperator.createInt(1));
-+            ScalarOperator isNull = new IsNullPredicateOperator(false, v);
-+            ScalarOperator predicate = Utils.compoundAnd(self, range, isNull);
-+
-+            ScalarOperator result = new ScalarRangePredicateExtractor().rewriteAll(predicate);
-+            List<ScalarOperator> conjuncts = Utils.extractConjuncts(result);
-+            Assertions.assertTrue(conjuncts.contains(self), result.toString());
-+            Assertions.assertTrue(conjuncts.contains(isNull), result.toString());
-+            Assertions.assertTrue(conjuncts.contains(range), result.toString());
-+        }
++    // Marks a job whose statement of an explicit transaction (BEGIN ... COMMIT) has returned. A statement that succeeds
++    // keeps the coordinator set: the COMMIT or ROLLBACK of its transaction records the final state, through the
++    // transaction's explicit state. A statement that fails records the final state itself before it returns.
++    public void markOfExplicitTransaction() {
++        ofExplicitTransaction = true;
 +    }
 +
-     @Test
-     public void testDictMappingBothSidesInfiniteLoop() {
-         ColumnRefOperator dictColumn1 = new ColumnRefOperator(21, IntegerType.INT, "FIO_MANAGER_DICT", false);
++    boolean isOfExplicitTransaction() {
++        return ofExplicitTransaction;
++    }
++
+     public void setLoadFinishOrCancel(String failMsg, String trackingUrl) {
++        endLoad(failMsg, trackingUrl, false);
++    }
++
++    // Records the final state like setLoadFinishOrCancel, unless the job has already ended. The check is made under the
++    // write lock, which a caller holds until its final state is applied, so of two callers that end the job at the same
++    // time, such as a ROLLBACK and LoadMgr.endResidualInsertJobs, only the first records it. Returns whether this call
++    // recorded the final state.
++    boolean trySetLoadFinishOrCancel(String failMsg, String trackingUrl) {
++        return endLoad(failMsg, trackingUrl, true);
++    }
++
++    private boolean endLoad(String failMsg, String trackingUrl, boolean unlessEnded) {
+         writeLock();
+         try {
++            // The states in which LoadMgr.recordFinishedOrCancelledLoadJob refuses to end the job.
++            if (unlessEnded && (isCompleted() || (isTxnDone() && !Strings.isNullOrEmpty(failMsg)))) {
++                return false;
++            }
+             this.finishTimestamp = System.currentTimeMillis();
+             JobState finalState;
+             if (Strings.isNullOrEmpty(failMsg)) {
+@@ -168,6 +197,7 @@ public void setLoadFinishOrCancel(String failMsg, String trackingUrl) {
+                     wal -> {
+                         this.state = finalState;
+                     });
++            return true;
+         } finally {
+             writeUnlock();
+             GlobalStateMgr.getCurrentState().getGlobalTransactionMgr().getCallbackFactory().removeCallback(this.id);
 ```
 
-**File**: `test/sql/test_push_down_predicate/R/test_self_compare_range_derive` (added, +39/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/LoadMgr.java` (modified, +37/-6)
 ```diff
-@@ -0,0 +1,39 @@
-+-- name: test_self_compare_range_derive
-+CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
-+DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
-+-- result:
-+-- !result
-+SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
-+-- result:
-+-- !result
-+SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
-+-- result:
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
-+-- result:
-+0
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
-+-- result:
-+0
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
-+-- result:
-+1
-+-- !result
-+SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
-+-- result:
-+1
-+2
-+-- !result
-+SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
-+-- result:
-+2
-+3
-+-- !result
-+DROP TABLE t_self_${uuid0};
-+-- result:
-+-- !result
-\ No newline at end of file
-```
-
-**File**: `test/sql/test_push_down_predicate/T/test_self_compare_range_derive` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+-- name: test_self_compare_range_derive
-+-- `v > v` is never true. Range derivation must not let the derived `v > 1` stand in for the whole filter.
-+CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
-+DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
-+SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
-+SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
-+SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
-+SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
-+DROP TABLE t_self_${uuid0};
-```
-
----
-
-### Incident Patch 2: `0d8342e8` (2026-12-05)
-**Commit Message**: [UT] Update Iceberg logical metadata trace assertion (#85874)
-
-Signed-off-by: stephen <[REDACTED_EMAIL]>
-
-**File**: `test/sql/test_iceberg/R/test_iceberg_logical_metadata_table` (modified, +2/-2)
-```diff
-@@ -42,9 +42,9 @@ set enable_profile=true;
- set plan_mode=local;
- -- result:
- -- !result
--function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
-+trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
- -- result:
--None
-+[REGEX](?m)^.*ICEBERG\.ScanMetrics\..*\.ResultDataFiles: 1$
- -- !result
- drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
- -- result:
-```
-
-**File**: `test/sql/test_iceberg/T/test_iceberg_logical_metadata_table` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ select count(1) from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uui
- set enable_connector_incremental_scan_ranges=false;
- set enable_profile=true;
- set plan_mode=local;
--function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
-+trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
- 
- drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
- drop database iceberg_sql_test_${uuid0}.iceberg_db_${uuid0};
-```
-
----
-
-### Incident Patch 3: `d2e61593` (2026-12-05)
-**Commit Message**: [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (#85870)
-
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +9/-9)
-```diff
-@@ -422,10 +422,10 @@ public View getView(ConnectContext connectContext, String dbName, String viewNam
-         return delegate.getView(connectContext, dbName, viewName);
-     }
- 
--    private Map<String, Partition> loadPartitions(IcebergTableName key) {
--        ConnectContext context = new ConnectContext();
--        context.setOnlyReadIcebergCache(true);
--        Table nativeTable = getTable(context, key.dbName, key.tableName);
-+    // Loads from the caller's table, not from a fresh lookup by name: a background refresh may already have
-+    // replaced the cached table with a newer version whose metadata no longer has key's snapshot (expired, or
-+    // the table was dropped and re-created), and the planning query would then fail on its own snapshot.
-+    private Map<String, Partition> loadPartitions(IcebergTableName key, Table nativeTable) {
-         IcebergTable icebergTable =
-                 IcebergTable.builder()
-                         .setCatalogDBName(key.dbName)
-@@ -477,15 +477,15 @@ private String partitionLock(IcebergTableName table) {
-     }
- 
-     @SuppressWarnings("unchecked")
--    private Map<String, Partition> getCachedPartitions(IcebergTableName key) {
-+    private Map<String, Partition> getCachedPartitions(IcebergTableName key, Table nativeTable) {
-         Object cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
-         if (cached != null) {
-             return (Map<String, Partition>) cached;
+@@ -249,6 +249,20 @@ public void recordFinishedOrCancelledLoadJob(long jobId, EtlJobType jobType, Str
          }
-         synchronized (partitionLock(key)) {
-             cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
-             if (cached == null) {
--                cached = loadPartitions(key);
-+                cached = loadPartitions(key, nativeTable);
-                 partitionStore.put(cacheScope, Kind.PARTITIONS, key, cached);
-             }
-             return (Map<String, Partition>) cached;
-@@ -508,7 +508,7 @@ public Map<String, Partition> getPartitions(IcebergTable icebergTable, long snap
-                                                 ExecutorService executorService) {
-         IcebergTableName key =
-                 new IcebergTableName(icebergTable.getCatalogDBName(), icebergTable.getCatalogTableName(), snapshotId);
--        return getCachedPartitions(key);
-+        return getCachedPartitions(key, icebergTable.getNativeTable());
-     }
- 
-     @Override
-@@ -529,7 +529,7 @@ public List<String> listPartitionNames(IcebergTable icebergTable, ConnectorMetad
-                         try {
-                             backgroundExecutor.submit(() -> {
-                                 try {
--                                    getCachedPartitions(key);
-+                                    getCachedPartitions(key, icebergTable.getNativeTable());
-                                 } catch (Exception e) {
-                                     // nobody reads the future, so report the failure here
-                                     LOG.warn("Failed to load iceberg partitions of {}.{}.{} at snapshot {} in background",
-@@ -674,7 +674,7 @@ private boolean refreshTable(BaseTable currentTable, BaseTable updatedTable,
-         synchronized (partitionLock(baseIcebergTableName)) {
-             partitionStore.invalidate(cacheScope, Kind.PARTITIONS, baseIcebergTableName);
-         }
--        getCachedPartitions(updatedIcebergTableName);
-+        getCachedPartitions(updatedIcebergTableName, updatedTable);
- 
-         TableMetadata updatedTableMetadata = updatedTable.operations().current();
-         List<ManifestFile> manifestFiles = updatedTable.currentSnapshot().dataManifests(updatedTable.io()).stream()
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +36/-0)
-```diff
-@@ -297,6 +297,40 @@ public void testPartitionCacheCountedInEstimateSize(@Mocked IcebergCatalog icebe
-                 "partitionCache must be counted in estimateSize; before=" + before + " after=" + after);
      }
  
 +    /**
-+     * The partitions of a query's snapshot load from the query's own table. The cache may already hold a newer
-+     * version that lost the snapshot (expired, or the table was dropped and re-created), and loading from it
-+     * failed the query with "Cannot find snapshot".
++     * Records the final state of an INSERT job like {@link #recordFinishedOrCancelledLoadJob}, unless the job has
++     * already ended or is gone: a job is removed only after it ended. The check and the write are made under the job's
++     * lock, so of two callers that end a job at the same time, such as a ROLLBACK and {@link #endResidualInsertJobs},
++     * only the first records its final state.
++     *
++     * @return whether this call recorded the final state
 +     */
-+    @Test
-+    public void testPartitionsLoadFromTheCallersTable(@Mocked IcebergCatalog icebergCatalog) {
-+        Table queryTable = Mockito.mock(Table.class);
-+        Table newerTable = Mockito.mock(Table.class);
-+        AtomicReference<Table> loadedFrom = new AtomicReference<>();
-+        new Expectations() {
-+            {
-+                icebergCatalog.getTable((ConnectContext) any, "db", "test");
-+                result = newerTable;
-+                minTimes = 0;
-+                icebergCatalog.getPartitions((IcebergTable) any, 7L, null);
-+                result = new Delegate<Map<String, Partition>>() {
-+                    Map<String, Partition> getPartitions(IcebergTable table, long snapshotId,
-+                                                         ExecutorService executorService) {
-+                        loadedFrom.set(table.getNativeTable());
-+                        return Map.of("dt=1", new Partition(1L, 1L));
-+                    }
-+                };
-+            }
-+        };
-+        CachingIcebergCatalog cachingIcebergCatalog = new CachingIcebergCatalog(CATALOG_NAME, icebergCatalog,
-+                DEFAULT_CATALOG_PROPERTIES, Executors.newSingleThreadExecutor());
-+        IcebergTable table = IcebergTable.builder().setSrTableName("test")
-+                .setCatalogDBName("db").setCatalogTableName("test").setNativeTable(queryTable).build();
-+
-+        Assertions.assertEquals(1, cachingIcebergCatalog.getPartitions(table, 7L, null).size());
-+        Assertions.assertSame(queryTable, loadedFrom.get());
++    public boolean tryRecordFinishedOrCancelledInsertJob(long jobId, String failMsg, String trackingUrl) {
++        LoadJob loadJob = getLoadJob(jobId);
++        return loadJob instanceof InsertLoadJob
++                && ((InsertLoadJob) loadJob).trySetLoadFinishOrCancel(failMsg, trackingUrl);
 +    }
 +
-     @Test
-     public void testGetDB(@Mocked IcebergCatalog icebergCatalog, @Mocked Database db) {
-         new Expectations() {
-@@ -1555,8 +1589,10 @@ public void testLoadLargePartitionSetTriggersDiagnosticLog(@Mocked IcebergCatalo
-                 result = true;
-                 props.getIcebergMetaCacheTtlSec();
-                 result = 60L;
-+                // Read only by a table lookup; the partitions load from the caller's table.
-                 props.isEnableIcebergTableCache();
-                 result = true;
-+                minTimes = 0;
-                 props.getIcebergTableCacheMemoryUsageRatio();
-                 result = 1.0;
-                 props.getIcebergDataFileCacheMemoryUsageRatio();
+     public static class EstimateStats {
+         long estimateScanRows;
+         int estimateFileNum;
+@@ -437,7 +451,8 @@ private boolean isJobExpired(LoadJob job, long currentTimeMs) {
+ 
+     /**
+      * Ends the INSERT jobs whose statements will not record their final state, for example because the FE running a
+-     * statement stopped being the leader in the middle of it. Each such job ends the way its transaction did.
++     * statement stopped being the leader in the middle of it, or because the explicit transaction of a job was aborted
++     * and its state dropped. Each such job ends the way its transaction did.
+      */
+     public void endResidualInsertJobs() {
+         readLock();
+@@ -487,21 +502,37 @@ public void endResidualInsertJobs() {
+             // The statement that runs a job on this FE records the final state itself, with the load statistics and
+             // the tracking URL, possibly after the jobs were listed. A transaction is dropped long after it is
+             // aborted, so a statement that has not recorded the final state when its transaction is gone never will.
+-            if ((txnStatus != TransactionStatus.UNKNOWN && insertJob.hasRunningStatement()) || job.isCompleted()) {
++            if ((txnStatus != TransactionStatus.UNKNOWN && insertJob.hasRunningStatement()
++                    && !isAbandonedByExplicitTransaction(insertJob, txnStatus, txnMgr)) || job.isCompleted()) {
+                 continue;
+             }
+ 
+-            try {
+-                recordFinishedOrCancelledLoadJob(job.getId(), EtlJobType.INSERT, failMsg, "");
++            // A statement can end the job at the same time, for example a ROLLBACK whose explicit state the transaction
++            // timeout checker has just dropped. Only one of them records the final state.
++            if (tryRecordFinishedOrCancelledInsertJob(job.getId(), failMsg, "")) {
+                 LOG.warn("end residual insert job: {}-{}, transaction {} {}, {}", job.getLabel(), job.getId(),
+                         job.getTransactionId(), txnState == null ? "not found" : "is " + txnStatus,
+                         failMsg.isEmpty() ? "finished" : failMsg);
+-            } catch (StarRocksException e) {
+-                LOG.warn("failed to end residual insert job: {}", job.getLabel(), e);
+             }
+         }
+     }
+ 
++    /**
++     * Whether no statement will end this job of an aborted explicit transaction. The COMMIT or ROLLBACK of an explicit
++     * transaction records the final state of the jobs of its succeeded statements through the transaction's explicit
++     * state, which the transaction timeout checker, a closing session or a failed COMMIT drops. The job keeps its
++     * coordinator after that. A job is marked only once its statement has returned: a statement that is still running
++     * records its own failure, with its error and tracking URL. Only an aborted transaction counts: a COMMIT can still
++     * be waiting for its transaction to become visible when the timeout checker drops the state, and it records the
++     * final state itself. A ROLLBACK that has aborted the transaction can still be recording the final state when the
++     * timeout checker drops the state; it accepts a job that this cleanup ended.
++     */
++    private static boolean isAbandonedByExplicitTransaction(InsertLoadJob job, TransactionStatus txnStatus,
++                                                            GlobalTransactionMgr txnMgr) {
++        return txnStatus == TransactionStatus.ABORTED && job.isOfExplicitTransaction()
++                && txnMgr.getExplicitTxnState(job.getTransactionId()) == null;
++    }
++
+     public void removeOldLoadJob() {
+         // clean expired load job
+         long currentTimeMs = System.currentTimeMillis();
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/TransactionStmtExecutor.java` (modified, +48/-13)
+```diff
+@@ -277,11 +277,7 @@ public static void commitStmt(ConnectContext context, CommitStmt stmt) {
+         ExplicitTxnState explicitTxnState = globalTransactionMgr.getExplicitTxnState(context.getTxnId());
+         if (explicitTxnState == null) {
+             if (context.getTxnId() != 0) {
+-                // Transaction state was lost (e.g., FE leader switch). Report error instead of silent success.
+-                LOG.warn("explicit transaction state not found for txn {}, possibly lost due to FE leader switch",
+-                        context.getTxnId());
+-                context.setTxnId(0);
+-                context.getState().setError("Transaction state not found, possibly lost due to FE leader switch");
++                reportExplicitTxnStateNotFound(context);
+                 return;
+             }
+             // commit statement not after begin, do nothing
+@@ -405,11 +401,7 @@ public static void rollbackStmt(ConnectContext context, RollbackStmt stmt) {
+         ExplicitTxnState explicitTxnState = globalTransactionMgr.getExplicitTxnState(context.getTxnId());
+         if (explicitTxnState == null) {
+             if (context.getTxnId() != 0) {
+-                // Transaction state was lost (e.g., FE leader switch). Report error instead of silent success.
+-                LOG.warn("explicit transaction state not found for txn {}, possibly lost due to FE leader switch",
+-                        context.getTxnId());
+-                context.setTxnId(0);
+-                context.getState().setError("Transaction state not found, possibly lost due to FE leader switch");
++                reportExplicitTxnStateNotFound(context);
+                 return;
+             }
+             // rollback statement not after begin, do nothing
+@@ -472,8 +464,7 @@ public static void rollbackStmt(ConnectContext context, RollbackStmt stmt) {
+ 
+             for (ExplicitTxnState.ExplicitTxnStateItem item : explicitTxnStateItems) {
+                 if (item.getInsertLoadJobId() != -1) {
+-                    loadMgr.recordFinishedOrCancelledLoadJob(
+-                            item.getInsertLoadJobId(), EtlJobType.INSERT, USER_ROLLBACK_REASON, "");
++                    recordRolledBackLoadJob(loadMgr, item.getInsertLoadJobId());
+                 }
+             }
+ 
+@@ -491,6 +482,41 @@ public static void rollbackStmt(ConnectContext context, RollbackStmt stmt) {
+         }
+     }
+ 
++    /**
++     * Record the final state of a load job of the transaction that this ROLLBACK has aborted. While the ROLLBACK runs,
++     * the transaction timeout checker may drop the explicit state of a transaction past its timeout, and the residual
++     * cleanup then ends the jobs of the aborted transaction (LoadMgr.endResidualInsertJobs), possibly at the same time.
++     * Such a job ended with the abort of this ROLLBACK, and may even have been removed since, so it is not ended again
++     * and the ROLLBACK still succeeds.
++     */
++    private static void recordRolledBackLoadJob(LoadMgr loadMgr, long jobId) {
++        if (!loadMgr.tryRecordFinishedOrCancelledInsertJob(jobId, USER_ROLLBACK_REASON, "")) {
++            LOG.info("load job {} already ended before rollback recorded it", jobId);
++        }
++    }
++
++    /**
++     * Report a COMMIT or ROLLBACK whose explicit transaction state is gone as an error instead of a silent success.
++     * The transaction timeout checker aborts a transaction that timed out and drops its explicit state, so while the
++     * transaction manager still has the aborted transaction, the error names its abort reason. A transaction that no
++     * statement registered with a database, or whose state was lost on an FE leader switch, is not found there.
++     */
++    private static void reportExplicitTxnStateNotFound(ConnectContext context) {
++        long txnId = context.getTxnId();
++        String error = "Transaction state not found, possibly timed out or lost due to FE leader switch";
++        for (DatabaseTransactionMgr dbTxnMgr :
++                GlobalStateMgr.getCurrentState().getGlobalTransactionMgr().getAllDatabaseTransactionMgrs().values()) {
++            TransactionState txnState = dbTxnMgr.getTransactionState(txnId);
++            if (txnState != null && txnState.getTransactionStatus() == TransactionStatus.ABORTED) {
++                error = "Transaction " + txnId + " has been aborted: " + txnState.getReason();
++                break;
++            }
++        }
++        LOG.warn("explicit transaction state not found for txn {}: {}", txnId, error);
++        context.setTxnId(0);
++        context.getState().setError(error);
++    }
++
+     /**
+      * Abort the transaction in the database transaction manager it was registered with, if any. A transaction
+      * that already reached a final state (aborted by a failed load or by the timeout checker) is left alone.
+@@ -547,6 +573,7 @@ public static ExplicitTxnState.ExplicitTxnStateItem load(
+             ConnectContext context,
+             Coordinator coord) throws StarRo
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/loadv2/LoadMgrEditLogTest.java` (modified, +7/-0)
+```diff
+@@ -412,6 +412,12 @@ public void testEndResidualInsertJobs() throws Exception {
+                 mock(Coordinator.class), null);
+         replayTxnState(runningJob, TransactionStatus.COMMITTED);
+         replayTxnState(runningJob, TransactionStatus.VISIBLE);
++        // Also once its transaction is aborted: the statement records the failure itself.
++        InsertLoadJob runningAbortedJob = leaderLoadMgr.registerInsertLoadJob("running_aborted_label", dbName, tableId,
++                txnMgr.getTransactionIDGenerator().getNextTransactionId(), "load_id", "test_user", EtlJobType.INSERT,
++                System.currentTimeMillis(), new LoadMgr.EstimateStats(0L, 0, 0L), 3600L, 0L,
++                mock(Coordinator.class), null);
++        replayTxnState(runningAbortedJob, TransactionStatus.ABORTED);
+ 
+         leaderLoadMgr.endResidualInsertJobs();
+ 
+@@ -424,6 +430,7 @@ public void testEndResidualInsertJobs() throws Exception {
+         Assertions.assertEquals(JobState.CANCELLED, lostJob.getState());
+         Assertions.assertEquals("Cancelled since transaction status unknown", lostJob.failMsg.getMsg());
+         Assertions.assertEquals(JobState.LOADING, runningJob.getState());
++        Assertions.assertEquals(JobState.LOADING, runningAbortedJob.getState());
+         leaderLoadMgr.recordFinishedOrCancelledLoadJob(runningJob.getId(), EtlJobType.INSERT, "", "");
+         Assertions.assertEquals(JobState.FINISHED, runningJob.getState());
+ 
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/transaction/ExplicitTxnTest.java` (modified, +336/-0)
+```diff
+@@ -23,15 +23,21 @@
+ import com.starrocks.common.DdlException;
+ import com.starrocks.common.ErrorCode;
+ import com.starrocks.common.ErrorReportException;
++import com.starrocks.common.LoadException;
+ import com.starrocks.common.StarRocksException;
+ import com.starrocks.common.Status;
++import com.starrocks.common.jmockit.Deencapsulation;
+ import com.starrocks.common.util.concurrent.lock.LockTimeoutException;
++import com.starrocks.load.EtlStatus;
+ import com.starrocks.load.loadv2.JobState;
+ import com.starrocks.load.loadv2.LoadJob;
++import com.starrocks.load.loadv2.LoadJobFinalOperation;
+ import com.starrocks.load.loadv2.LoadMgr;
+ import com.starrocks.metric.MetricRepo;
+ import com.starrocks.mysql.MysqlChannel;
+ import com.starrocks.mysql.MysqlSerializer;
++import com.starrocks.persist.EditLog;
++import com.starrocks.persist.WALApplier;
+ import com.starrocks.qe.ConnectContext;
+ import com.starrocks.qe.ConnectProcessor;
+ import com.starrocks.qe.DefaultCoordinator;
+@@ -56,6 +62,7 @@
+ import com.starrocks.sql.parser.SqlParser;
+ import com.starrocks.sql.plan.ExecPlan;
+ import com.starrocks.task.LoadEtlTask;
++import com.starrocks.thrift.TStatusCode;
+ import com.starrocks.thrift.TUniqueId;
+ import com.starrocks.utframe.UtFrameUtils;
+ import mockit.Invocation;
+@@ -85,7 +92,11 @@
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicLong;
++import java.util.concurrent.atomic.AtomicReference;
+ 
++import static org.mockito.ArgumentMatchers.anyInt;
++import static org.mockito.Mockito.doAnswer;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+ 
+@@ -891,6 +902,331 @@ public VisibleStateWaiter retryCommitOnRateLimitExceeded(Invocation invocation,
+         }
+     }
+ 
++    private static DefaultCoordinator succeededLoadCoordinator() {
++        DefaultCoordinator coordinator = mock(DefaultCoordinator.class);
++        when(coordinator.isDone()).thenReturn(true);
++        when(coordinator.getExecStatus()).thenReturn(Status.OK);
++        when(coordinator.getLoadCounters()).thenReturn(Map.of(LoadEtlTask.DPP_NORMAL_ALL, "1"));
++        return coordinator;
++    }
++
++    private static ConnectContext newLoadContext() {
++        ConnectContext context = new ConnectContext();
++        context.setThreadLocalInfo();
++        context.setGlobalStateMgr(GlobalStateMgr.getCurrentState());
++        context.setQualifiedUser("u1");
++        context.setCurrentUserIdentity(new UserIdentity("u1", "%"));
++        return context;
++    }
++
++    // Begins an explicit transaction with this label and registers it the way the DML path does before it runs a
++    // statement of the transaction.
++    private static void beginAndRegister(ConnectContext context, String label) throws Exception {
++        GlobalStateMgr globalStateMgr = GlobalStateMgr.getCurrentState();
++        GlobalTransactionMgr txnMgr = globalStateMgr.getGlobalTransactionMgr();
++        Database database = globalStateMgr.getLocalMetastore().getDb("db1");
++        Table table = globalStateMgr.getLocalMetastore().getTable("db1", "tbl1");
++        TransactionStmtExecutor.beginStmt(context, new BeginStmt(NodePosition.ZERO, label));
++        long txnId = context.getTxnId();
++        context.setExecutionId(new TUniqueId(32, txnId));
++        txnMgr.registerExplicitTransactionState(txnId, database.getId());
++        txnMgr.activateExplicitTransactionTable(txnId, database.getId(), table.getId());
++    }
++
++    // Runs one DELETE of the explicit transaction of this context the way the DML path does.
++    private static ExplicitTxnState.ExplicitTxnStateItem runDelete(ConnectContext context, DefaultCoordinator coordinator)
++            throws Exception {
++        GlobalStateMgr globalStateMgr = GlobalStateMgr.getCurrentState();
++        Database database = globalStateMgr.getLocalMetastore().getDb("db1");
++        Table table = globalStateMgr.getLocalMetastore().getTable("db1", "tbl1");
++        DeleteStmt delete = (DeleteStmt) SqlParser.parseSingleStatement(
++                "delete from db1.tbl1 where c1 = 1", context.getSessionVariable().getSqlMode());
++        return TransactionStmtExecutor.load(
++                database, table, new ExecPlan(), delete, delete.getOrigStmt(), context, coordinator);
++    }
++
++    // Begins an explicit transaction with this label, runs one DELETE in it the way the DML path does, and returns the
++    // load job of the DELETE.
++    private static LoadJob beginWithLoad(ConnectContext context, String label, DefaultCoordinator coordinator)
++            throws Exception {
++        GlobalStateMgr globalStateMgr = GlobalStateMgr.getCurrentState();
++        beginAndRegister(context, label);
++        ExplicitTxnState.ExplicitTxnStateItem item = runDelete(context, coordinator);
++        globalStateMgr.getGlobalTransactionMgr().getExplicitTxnState(context.getTxnId()).addTransactionItem(item);
++        LoadJob job = globalS
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85875** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
-- **PR #85874** (2026-12-05): [UT] Update Iceberg logical metadata trace assertion (@stephen-shelby)
-- **PR #85873** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85872** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85871** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85870** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (@starrocks-bot[bot])
+- **PR #85911** (2026-12-06): [BugFix] Prevent FE zombie state when MySQL NIO threads exit on OOM (backport #85297) (backport #85651) (@mergify[bot])
+- **PR #85910** (2026-12-06): [BugFix] Descend the remain to the root path before merging a flat JSON subtree (backport #85349) (backport #85590) (@mergify[bot])
+- **PR #85909** (2026-12-06): [BugFix] Stop flat JSON from merging an integer path into a double (backport #85343) (backport #85585) (@mergify[bot])
+- **PR #85908** (2026-12-06): [BugFix] Keep the inner join when a semi join would lose the broadcast of a small side (backport #85617) (backport #85658) (@mergify[bot])
+- **PR #85907** (2026-12-06): [BugFix] Read a constant JSON cast to STRUCT or MAP as the many rows it claims (backport #85367) (backport #85502) (@mergify[bot])
+- **PR #85906** (2026-12-06): [BugFix] Restore subfield pushdown inside UNION branches (backport #85379) (backport #85545) (@mergify[bot])
 
 ---
 
@@ -2153,26 +2221,41 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Keep the filter when a self comparison meets a range on the same column
+## X. [BugFix] End the load jobs of an aborted explicit transaction and report the abo
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/loadv2/InsertLoadJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4a9ee7e`: [BugFix] Keep the filter when a self comparison meets a range on the same column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e8c1bfc`: [BugFix] End the load jobs of an aborted explicit transaction and report the abort on COMMIT or ROLLBACK. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/loadv2/InsertLoadJob.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
-            // second descriptor whose source count includes v's range predicates again, so the conjuncts
-            // look fully covered by the derived range and the caller drops `v > v` and the others.
-            if (left.equals(right)) {
-                return null;
-            }
+    // Not persisted, like the coordinator: only the FE that runs the explicit transaction needs it.
+    private volatile boolean ofExplicitTransaction = false;
+    // Marks a job whose statement of an explicit transaction (BEGIN ... COMMIT) has returned. A statement that succeeds
+    // keeps the coordinator set: the COMMIT or ROLLBACK of its transaction records the final state, through the
+    // transaction's explicit state. A statement that fails records the final state itself before it returns.
+    public void markOfExplicitTransaction() {
+        ofExplicitTransaction = true;
+    }
+
+    boolean isOfExplicitTransaction() {
+        return ofExplicitTransaction;
+    }
+
+        endLoad(failMsg, trackingUrl, false);
+    }
+
+    // Records the final state like setLoadFinishOrCancel, unless the job has already ended. The check is made under the
+    // write lock, which a caller holds until its final state is applied, so of two callers that end the job at the same
+    // time, such as a ROLLBACK and LoadMgr.endResidualInsertJobs, only the first records it. Returns whether this call
+    // recorded the final state.
+    boolean trySetLoadFinishOrCancel(String failMsg, String trackingUrl
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2182,7 +2265,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4a9ee7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e8c1bfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T19:46:07.763Z",
-  "total_cycles_completed": 15824,
-  "total_learnings_persisted": 15824,
-  "total_rules_promoted": 13699,
+  "last_updated": "2026-12-06T19:58:13.583Z",
+  "total_cycles_completed": 15825,
+  "total_learnings_persisted": 15825,
+  "total_rules_promoted": 13700,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:54:09.073Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:54:11.052Z",
       "repository": "agent-of-empires/agent-of-empires",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T19:46:07.763Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T19:58:13.583Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

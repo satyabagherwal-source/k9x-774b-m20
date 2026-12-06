@@ -16742,3 +16742,4 @@
 | `CYCLE-20261206-RVY5` | `2026-12-06T19:07:59.741Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12651` | Yes (`4ce87fcc...`) |
 | `CYCLE-20261206-BTH5` | `2026-12-06T19:23:29.657Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12652` | Yes (`c881f384...`) |
 | `CYCLE-20261206-4XDY` | `2026-12-06T19:46:07.750Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12653` | Yes (`7bcc4230...`) |
+| `CYCLE-20261206-KHFN` | `2026-12-06T19:58:13.571Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12654` | Yes (`3dc976eb...`) |

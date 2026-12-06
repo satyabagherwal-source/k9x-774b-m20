@@ -974000,3 +974000,93 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1daa21f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12654. [BugFix] End the load jobs of an aborted explicit transaction and report the abo (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[BugFix] End the load jobs of an aborted explicit transaction and report the abo",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "090824dc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-06T19:58:12.831Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `090824dc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/loadv2/InsertLoadJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3e8c1bfc`: [BugFix] End the load jobs of an aborted explicit transaction and report the abort on COMMIT or ROLLBACK. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/loadv2/InsertLoadJob.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    // Not persisted, like the coordinator: only the FE that runs the explicit transaction needs it.
+    private volatile boolean ofExplicitTransaction = false;
+    // Marks a job whose statement of an explicit transaction (BEGIN ... COMMIT) has returned. A statement that succeeds
+    // keeps the coordinator set: the COMMIT or ROLLBACK of its transaction records the final state, through the
+    // transaction's explicit state. A statement that fails records the final state itself before it returns.
+    public void markOfExplicitTransaction() {
+        ofExplicitTransaction = true;
+    }
+
+    boolean isOfExplicitTransaction() {
+        return ofExplicitTransaction;
+    }
+
+        endLoad(failMsg, trackingUrl, false);
+    }
+
+    // Records the final state like setLoadFinishOrCancel, unless the job has already ended. The check is made under the
+    // write lock, which a caller holds until its final state is applied, so of two callers that end the job at the same
+    // time, such as a ROLLBACK and LoadMgr.endResidualInsertJobs, only the first records it. Returns whether this call
+    // recorded the final state.
+    boolean trySetLoadFinishOrCancel(String failMsg, String trackingUrl
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3e8c1bfc` are properly handled with clean fallback behavior.

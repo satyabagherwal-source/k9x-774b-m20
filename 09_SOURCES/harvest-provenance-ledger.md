@@ -16775,3 +16775,4 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `996c426f` | Multi-dimensional audit evidence | 2026-12-06T19:07:59.747Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `2cdf8023` | Multi-dimensional audit evidence | 2026-12-06T19:23:29.663Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `1daa21f5` | Multi-dimensional audit evidence | 2026-12-06T19:46:07.756Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `090824dc` | Multi-dimensional audit evidence | 2026-12-06T19:58:13.577Z |

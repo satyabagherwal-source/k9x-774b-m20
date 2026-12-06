@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T19:46:16.107Z",
-  "total_records": 3532,
+  "last_updated": "2026-12-06T19:58:21.149Z",
+  "total_records": 3534,
   "domains": {
     "A": {
       "total": 34,
@@ -1520,7 +1520,7 @@
       ]
     },
     "G": {
-      "total": 565,
+      "total": 567,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2086,7 +2086,9 @@
         "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-",
         "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants",
-        "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants",
+        "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9347,8 +9349,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "101b7f4a35a532fbe04501b76cb0e0abff30e8c922b592fe156f77be8031a64a",
-      "created_at": "2026-12-06T19:46:16.107Z"
+      "content_hash": "7c222b160739ccf341dc6bce16d0d987d7d03577fb3c6b630013e875b3f9dfa1",
+      "created_at": "2026-12-06T19:58:21.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10265,8 +10267,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "762c873adfcca59f17b32281b617fb23aa3a4def0ace871ae980a22c717a66d7",
-      "created_at": "2026-12-06T19:46:14.453Z"
+      "content_hash": "5feca38f8b83eebfda7a45472f69dc4bb520489a7660d2cf6c7897903e7f25cd",
+      "created_at": "2026-12-06T19:58:19.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -61507,6 +61509,24 @@
       "repository": "zeromicro-go-zero-learnings",
       "content_hash": "9d93d33892be210ded8854aab7b9f06a84507d1c5f2ae123ace3db44399e8a03",
       "created_at": "2026-12-06T19:08:04.467Z"
+    },
+    "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: StarRocks/starrocks Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-starrocks-starrocks-architecture-intelligence-starrocks-starrocks-core-invariant.md",
+      "repository": "StarRocks/starrocks",
+      "content_hash": "26036d488e061faf56e542589a8f68f752b290a3b9386e919a2ad177d243a06d",
+      "created_at": "2026-12-06T19:58:14.150Z"
+    },
+    "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: starrocks-starrocks-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-starrocks-starrocks-learnings-architecture-intelligence-starrocks-starrocks-lear.md",
+      "repository": "starrocks-starrocks-learnings",
+      "content_hash": "8e9d721b1b1dff1f43b6ca9aa7c5aceac73a0051779de4e3e84eb26c72306b7c",
+      "created_at": "2026-12-06T19:58:18.632Z"
     }
   }
 }

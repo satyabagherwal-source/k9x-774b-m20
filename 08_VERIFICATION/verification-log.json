@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ZXDE",
-    "timestamp": "2026-12-04T22:54:51.314Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-C9S0",
     "timestamp": "2026-12-04T23:04:27.264Z",
     "repository": "Qwen/Qwen3-4B-Instruct-2507",
@@ -7490,6 +7475,21 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KHFN",
+    "timestamp": "2026-12-06T19:58:13.571Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "3dc976eb1cf172021f8fb5f3b86060f557cf8f16c562fc34433b10e92f19e46d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

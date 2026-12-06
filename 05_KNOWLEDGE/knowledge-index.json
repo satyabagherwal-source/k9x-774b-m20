@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T19:46:16.427Z",
+  "last_updated": "2026-12-06T19:58:21.394Z",
   "total_verified_learnings": 9238,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31608,
+  "total_items": 31612,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "101b7f4a35a532fbe04501b76cb0e0abff30e8c922b592fe156f77be8031a64a",
+      "content_hash": "7c222b160739ccf341dc6bce16d0d987d7d03577fb3c6b630013e875b3f9dfa1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:46:16.107Z"
+      "persisted_at": "2026-12-06T19:58:21.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e40a1364d5f616b21d1d12a243cfd477b362f19a0b0e3adc8496af9aadc444dd",
+      "content_hash": "c4b825db52e86c1d357cbad2a3f8553479e8fa5c5a5a6b21110686d0a51f7d13",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:46:16.427Z"
+      "persisted_at": "2026-12-06T19:58:21.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "762c873adfcca59f17b32281b617fb23aa3a4def0ace871ae980a22c717a66d7",
+      "content_hash": "5feca38f8b83eebfda7a45472f69dc4bb520489a7660d2cf6c7897903e7f25cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T19:46:14.453Z"
+      "persisted_at": "2026-12-06T19:58:19.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e968aa360889ad7fbc97511fcb3becb5e67d717b3e6d60ba0fb30d0324ed9e96",
+      "content_hash": "6c62db74b1c6e86e919b871f2bd73663eb5f04f60f3422d50338dd12689f05ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:46:14.776Z"
+      "persisted_at": "2026-12-06T19:58:20.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -239815,8 +239815,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "e4a9ee7e",
-      "content_hash": "c6dd346c922a378ce73b56bc28112f98ec6a22eebe1b3ba9ba2c2517e86a77e4",
+      "source_version": "090824dc",
+      "content_hash": "3dc976eb1cf172021f8fb5f3b86060f557cf8f16c562fc34433b10e92f19e46d",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -239929,6 +239929,11 @@
           "number": 12469,
           "title": "[BugFix] Keep the filter when a self comparison meets a range on the same column",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12654,
+          "title": "[BugFix] End the load jobs of an aborted explicit transaction and report the abo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239936,7 +239941,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:19:45.820Z",
+      "verified_at": "2026-12-06T19:58:13.259Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239990,10 +239995,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "e4a9ee7e",
-      "content_hash": "a5010e8d0ec6085f0dd3089846f557d1da8b990d674a2865aa33f9e7405b08ef",
+      "source_version": "090824dc",
+      "content_hash": "6a9b021c8ede4e2289dee01aa8ea16e8add27f541f8d1fbf3dbc7509db8c7366",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:19:46.943Z"
+      "persisted_at": "2026-12-06T19:58:14.403Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -240118,9 +240123,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "f73437261f0305deb16c4fd0e5bfef9aae2f1eff77d0be62bd6827d4554f093e",
+      "content_hash": "b6daa5250b9124dd61ae41a2445527162885dae78dc0d8d09f3e5d106cde4ef4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:19:52.002Z"
+      "persisted_at": "2026-12-06T19:58:18.900Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -369637,13 +369642,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-52A1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KM2Z-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "44b59ff8a0d41a4cbe5173602c47f5dee61860376e7c2c32c4a79bd1d9b166b5",
+      "content_hash": "ae941b97b43aec7b091bb9d6483b933470e23b53e8def6e97ddaf7d53ca1463b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T19:46:14.096Z"
+      "persisted_at": "2026-12-06T19:58:19.598Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437116,13 +437121,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-53KV-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KN34-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bcb58bc23d9ead81b56e8e3d3e5535dd4e2e706415a19eeebda01174914183f",
+      "content_hash": "23cd6d97329c4fcffb889dc844f696ab50eb19582873971e0077a25895fb713a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:46:15.776Z"
+      "persisted_at": "2026-12-06T19:58:20.896Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -439000,6 +439005,56 @@
       "content_hash": "1a44e8390a20c66c9f3b8c2130e2a2342a557264f18e96d2920d223c0a281e11",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T19:46:12.494Z"
+    },
+    "rule-12654": {
+      "learning_id": "rule-12654",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12654,
+      "title": "[BugFix] End the load jobs of an aborted explicit transaction and report the abo",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "090824dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T19:58:13.259Z"
+    },
+    "candidate_directive-bugfix-end-the-load-jobs-of-an-aborted-explicit-transaction-and-report-the-abo": {
+      "item_id": "candidate_directive-bugfix-end-the-load-jobs-of-an-aborted-explicit-transaction-and-report-the-abo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KL4X-bugfix-end-the-load-jobs-of-an-aborted-explicit-transaction-and-report-the-abo.md",
+      "title": "[BugFix] End the load jobs of an aborted explicit transaction and report the abo",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1f7c44a48c8c1079fd3a9b3bee85e58daf469c64a93bfcaedd66fbeb980a0f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T19:58:18.373Z"
+    },
+    "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-starrocks-starrocks-architecture-intelligence-starrocks-starrocks-core-invariant.md",
+      "title": "Architecture Intelligence: StarRocks/starrocks Core Invariants",
+      "repository": "StarRocks/starrocks",
+      "source_version": "090824dc",
+      "content_hash": "26036d488e061faf56e542589a8f68f752b290a3b9386e919a2ad177d243a06d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T19:58:14.150Z"
+    },
+    "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-starrocks-starrocks-learnings-architecture-intelligence-starrocks-starrocks-lear.md",
+      "title": "Architecture Intelligence: starrocks-starrocks-learnings Core Invariants",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e9d721b1b1dff1f43b6ca9aa7c5aceac73a0051779de4e3e84eb26c72306b7c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T19:58:18.632Z"
     }
   },
   "ai-builder-brain": {
