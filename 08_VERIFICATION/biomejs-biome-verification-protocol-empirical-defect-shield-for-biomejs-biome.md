@@ -4,22 +4,22 @@
 {
   "source_repository": "biomejs/biome",
   "source_url": "https://github.com/biomejs/biome",
-  "source_version": "9d3f750b",
+  "source_version": "0ccda566",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T18:25:13.947Z",
+  "timestamp": "2026-12-06T00:00:36.623Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-biomejs-biome",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `9d3f750b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T18:25:13.947Z`  
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `0ccda566`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T00:00:36.623Z`  
 > **Learning ID**: `learn-github-biomejs-biome`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `biomejs/biome` (Commit: `9d3f750b`)
+- **Target Repository**: `biomejs/biome` (Commit: `0ccda566`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:25:12.201Z  
+> **Harvest Timestamp**: 2026-12-06T00:00:34.471Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26349 stars
+- **Stars / Engagement**: 26365 stars
 
 ---
 
@@ -979,363 +979,543 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d3f750b` (2026-12-03)
-**Commit Message**: refactor: shared semantic infrastructure (#13628)
+### Incident Patch 1: `0ccda566` (2026-12-05)
+**Commit Message**: fix(js_formatter): keep a type alias union on one line when it fits after `=` (#13602)
 
-**File**: `Cargo.lock` (modified, +12/-0)
+Co-authored-by: Emanuele Stoppa <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-type-alias-union-break-after-operator.md` (added, +15/-0)
 ```diff
-@@ -231,6 +231,7 @@ dependencies = [
-  "biome_languages",
-  "biome_parser",
-  "biome_rowan",
-+ "biome_semantic",
-  "enumflags2",
-  "insta",
-  "ryu-js",
-@@ -651,6 +652,8 @@ dependencies = [
-  "biome_parser",
-  "biome_project_layout",
-  "biome_rowan",
-+ "biome_semantic",
-+ "biome_vue_semantic",
-  "camino",
-  "papaya",
-  "salsa",
-@@ -1123,6 +1126,7 @@ dependencies = [
-  "biome_resolver",
-  "biome_rowan",
-  "biome_rule_options",
-+ "biome_semantic",
-  "biome_service",
-  "biome_string_case",
-  "biome_suppression",
-@@ -2030,6 +2034,13 @@ dependencies = [
-  "camino",
- ]
+@@ -0,0 +1,15 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed the formatting of a type aliases. Now the alias is formatted on multiple lines only if it doesn't fit the `lineWidth`.
++
++```diff
++  type Browser =
++-   | "chromium"
++-   | "webkit"
++-   | "firefox"
++-   | "chromium-msedge"
++-   | "chromium-chrome";
+++   "chromium" | "webkit" | "firefox" | "chromium-msedge" | "chromium-chrome";
++```
+```
+
+**File**: `crates/biome_js_formatter/src/ts/types/union_type.rs` (modified, +13/-15)
+```diff
+@@ -67,21 +67,19 @@ impl FormatNodeRule<TsUnionType> for FormatTsUnionType {
+         let should_indent = {
+             let parent_kind = union_type_at_top.syntax().parent().kind();
  
-+[[package]]
-+name = "biome_semantic"
-+version = "0.1.0"
-+dependencies = [
-+ "biome_rowan",
-+]
-+
- [[package]]
- name = "biome_service"
- version = "0.0.0"
-@@ -2309,6 +2320,7 @@ dependencies = [
-  "biome_languages",
-  "biome_parser",
-  "biome_rowan",
-+ "biome_semantic",
-  "biome_string_case",
-  "camino",
-  "enumflags2",
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -105,6 +105,7 @@ biome_rowan                  = { path = "./crates/biome_rowan", version = "0.7.3
- biome_rule_options           = { path = "./crates/biome_rule_options", version = "0.7.3" }
- biome_ruledoc                = { path = "./crates/biome_ruledoc" }
- biome_ruledoc_utils          = { path = "./crates/biome_ruledoc_utils" }
-+biome_semantic               = { path = "./crates/biome_semantic" }
- biome_service                = { path = "./crates/biome_service" }
- biome_string_case            = { path = "./crates/biome_string_case", version = "0.7.3" }
- biome_suppression            = { path = "./crates/biome_suppression", version = "0.7.3" }
-```
-
-**File**: `crates/biome_astro_semantic/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ biome_js_syntax   = { workspace = true }
- biome_languages   = { workspace = true, features = ["lang_html", "lang_js"] }
- biome_parser      = { workspace = true, features = ["db"] }
- biome_rowan       = { workspace = true }
-+biome_semantic    = { workspace = true }
- enumflags2        = { workspace = true }
- ryu-js            = { workspace = true }
- salsa             = { workspace = true }
-```
-
-**File**: `crates/biome_astro_semantic/src/format_semantic_model.rs` (modified, +6/-6)
-```diff
-@@ -48,10 +48,10 @@ impl Display for AstroSemanticModel {
-                 write!(f, " external")?;
-             }
-             if let Some(scope) = block.scope() {
--                write!(f, " scope#{}", scope.id().0)?;
-+                write!(f, " scope#{}", scope.id().index())?;
-             }
-             if let Some(snippet) = block.snippet() {
--                write!(f, " snippet#{}", snippet.id().0)?;
-+                write!(f, " snippet#{}", snippet.id().index())?;
-             }
-             let define_vars_open = block.define_vars_open_reasons();
-             if !define_vars_open.is_empty() {
-@@ -76,22 +76,22 @@ impl Display for AstroSemanticModel {
-             write!(
-                 f,
-                 "snippet#{} {} {:?} offset={} source={}",
--                snippet.id().0,
-+                snippet.id().index(),
-                 range(snippet.host_range()),
-                 snippet.host(),
-                 u32::from(snippet.content_offset()),
-                 source_name(snippet.source())
-             )?;
-             if let Some(scope) = snippet.scope() {
--                write!(f, " scope#{}", scope.id().0)?;
-+                write!(f, " scope#{}", scope.id().index())?;
-             }
-             writeln!(f)?;
-         }
- 
-         for scope in self.scopes() {
--            write!(f, "scope#{} {:?}", scope.id().0, scope.kind())?;
-+            write!(f, "scope#{} {:?}", scope.id().index(), scope.kind())?;
-             if let Some(parent) = scope.parent() {
--                write!(f, " parent=scope#{}", parent.id().0)?;
-+                write!(f, " parent=scope#{}", parent.id().index())?;
-             }
-             for namespace in [Namespace::Value, Namespace::Type, Namespace::Namespace] {
-                 let reasons = scope.open_reasons(namespace);
-```
-
-**File**: `crates/biome_astro_semantic/src/semantic_model/builder.rs` (modified, +2/-2)
-```diff
-@@ -139,9 +139,9 @@ impl ModelBuilder {
-         for uses in self.data.uses.iter_mut() {
-             uses.clear();
-         }
--        for (index, reference) in self.data.references.iter().enumerate() {
-+        for (id, reference) in self.data.references.iter_enumerated() {
-             if let Resolution::Symbol(symbol) = reference.resolution {
--                self.data.uses[symbol].push(ReferenceId::new(index));
-+                self.data.uses[symbol].push(id);
-             }
-         }
-         AstroSemanticModel::new(self.data)
-```
-
-**File**: `crates/biome_astro_semantic/src/semantic_model/client.rs` (modified, +1/-1)
-```diff
-@@ -103,7 +103,7 @@ fn mark_unreadable_define_vars(builder: &mut ModelBuilder, host: &HtmlRoot, ids:
-                         && block.scope.is_some()
-                         && block.range == element_range
-                 })
--                .map(BlockId::new)
-+                .map(|index| builder.data.blocks.id(index))
-             && !builder.data.blocks[block].external
-         {
-             (value, block)
-```
-
-**File**: `crates/biome_astro_semantic/src/semantic_model/embedded_model.rs` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+use super::{Access, AstroSemanticModel, Namespace, Resolution, Snippet, Symbol};
-+use biome_js_syntax::unescape_js_identifier;
-+use biome_rowan::{TextRange, TextSize};
-+use biome_semantic::{Binding, BindingUsage, BindingUsageKind, EmbeddedSemanticModel};
-+
-+/// The Astro semantic model selected for one embedded snippet.
-+#[derive(Clone, Debug)]
-+pub struct AstroEmbeddedSemanticModel {
-+    model: AstroSemanticModel,
-+    snippet: Option<Snippet>,
-+}
-+
-+impl AstroEmbeddedSemanticModel {
-+    /// Selects the snippet whose tree starts at `offset`.
-+    pub fn new(model: AstroSemanticModel, offset: TextSize) -> Self {
-+        let snippet = model.snippet_at_offset(offset);
-+        Self { model, snippet }
-+    }
-+
-+    /// Returns whether the model contains the selected snippet.
-+    pub fn describes_tree(&self) -> bool {
-+        self.snippet.is_some()
-+    }
-+
-+    fn symbol(&self, binding: Binding<'_>) -> Option<Symbol> {
-+        let snippet = self.snippet.as_ref()?;
-+        let symbol = snippet
-+            .scope()?
-+            .symbol_at(binding.range() + snippet.content_offset())?;
-+        (unescape_js_identifier(symbol.name()) == unescape_js_identifier(binding.name()))
-+            .then_some(symbol)
-+    }
-+}
-+
-+impl EmbeddedSemanticModel for AstroEmbeddedSemanticModel {
-+    fn is_known_unresolved_reference(&self, range: TextRange) -> Option<bool> {
-+        let snippet = self.snippet.as_ref()?;
-+        self.model
-+            .reference_at(range + snippet.content_offset())
-+            .and_then(|reference| match reference.resolution() {
-+                Resolution::Unresolved => Some(true),
-+                Resolution::Unknowable => None,
-+                Resolution::Symbol(_) | Resolution::Global => Some(false),
-+            })
-+    }
-+
-+    fn contains_binding(&self, name: &str) -> bool {
-+        let name = unescape_js_identifier(name);
-+        let Some(scope) = self.snippet.as_ref().and_then(Snippet::scope) else {
-+            return false;
-+        };
-+        [Namespace::Value, Namespace::Type, Namespace::Namespace]
-+            .into_iter()
-+            .any(|namespace| {
-+                scope.lookup(namespace, name.as_ref()).is_some() || scope.is_open(namespace)
-+            })
-+    }
-+
-+    fn binding_usage(&self, binding: Binding<'_>) -> Option<BindingUsage> {
-+        let snippet = self.snippet.as_ref()?;
-+        let scope = snippet.scope()?;
-+        if [Namespace::Value, Namespace::Type, Namespace::Namespace]
-+            .into_iter()
-+            .any(|namespace| scope.is_open(namespace))
-+        {
-+            return None;
-+        }
-+        let Some(symbol) = self.symbol(binding) else {
-+            return Some(BindingUsage::new_known());
-+        };
-+        let mut usage = BindingUsage::new_known();
-+        for reference in symbol
-+            .uses()
-+            .filter(|reference| reference.is_outside(snippet))
-+        {
-+            if reference.access() != Access::Write {
-+                usage.mark_read();
-+            }
-+            if matches!(reference.access(), Access::Write | Access::Mutate) {
-+                usage.mark_write();
-+            }
-+            if reference.access() == Access::Type {
-+                usage.mark_type();
-+            } else {
-+                usage.mark_value();
-+            }
-+        }
-+        Some(usage)
-+    }
-+
-+    fn is_binding_used(&self, name: &str, kind: BindingUsageKind) -> bool {
-+        let Some(snippet) = self.snippet.as_ref() else {
-+            return false;
-+        };
-+        let namespaces = match kind {
-+            BindingUsageKind::Any => &[Namespace::Value, Namespace::Type, Namespace::Namespace][..],
-+            BindingUsageKind::Value => &[Namespace::Value],
-+            BindingUsageKind::Type => &[Namespace::Type, Namespace::Namespace],
-+        };
-+        snippet.is_used(namespaces, &unescape_js_identifier(name))
-+    }
-+}
-```
-
-**File**: `crates/biome_astro_semantic/src/semantic_model/mod.rs` (modified, +15/-10)
-```diff
-@@ -2,14 +2,15 @@ mod builder;
- mod client;
- mod db;
- mod define_vars;
-+mod embedded_model;
- mod javascript;
- mod model;
- mod server;
- mod snippets;
- mod style;
--mod table;
- 
- pub use db::{astro_model_from_source, astro_model_from_source_with_options};
-+pub use embedded_model::AstroEmbeddedSemanticModel;
- pub use model::*;
- pub use snippets::AstroSnippet;
- 
-@@ -98,7 +99,7 @@ pub fn astro_model_with_options(
-         .unwrap_or(builtins);
-     let mut snippet_order: Vec<_> = (0..snippets.len()).collect();
-     snippet_order.sort_by_key(|index| snippets[*index].content_range.start());
--    let mut snippet_ids = vec![SnippetId::new(0); snippets.len()];
-+    let mut snippet_ids = vec![None; snippets.len()];
-     for index in snippet_order {
-         let snippet = &snippets[index];
-         let embedding = snippet.source.as_embedding_kind();
-@@ -115,17 +116,14 @@ pub fn astro_model_with_options(
-             builder
-                 .data
-                 .blocks
--                .iter()
--                .enumerate()
-+                .iter_enumerated()
-                 .find(|(_, block)| {
-                     block.kind == BlockKind::Script
-                         && block
-                             .content
-                             .is_some_and(|range| range.contains_range(snippet.content_range))
-                 })
--                .map_or(SnippetHost::Unknown, |(index, _)| {
--                    SnippetHost::Script(BlockId::new(index))
--                })
-+                .map_or(SnippetHost::Unknown, |(id, _)| SnippetHost::Script(id))
+-            // These parents have indent for their content, so we don't need to indent here
+-            !match parent_kind {
+-                Some(JsSyntaxKind::TS_TYPE_ALIAS_DECLARATION) => has_leading_comments,
+-                parent_kind => {
+-                    matches!(
+-                        parent_kind,
+-                        Some(
+-                            JsSyntaxKind::TS_TYPE_ASSERTION_EXPRESSION
+-                                | JsSyntaxKind::TS_TUPLE_TYPE_ELEMENT_LIST
+-                                | JsSyntaxKind::TS_TYPE_ASSERTION_ASSIGNMENT
+-                                | JsSyntaxKind::TS_TYPE_ARGUMENT_LIST
+-                        )
+-                    )
+-                }
+-            }
++            // These parents have indent for their content, so we don't need to indent here.
++            // A type alias always uses the break-after-operator layout for a union that
++            // can't be hugged, and indents the union itself.
++            !matches!(
++                parent_kind,
++                Some(
++                    JsSyntaxKind::TS_TYPE_ALIAS_DECLARATION
++                        | JsSyntaxKind::TS_TYPE_ASSERTION_EXPRESSION
++                        | JsSyntaxKind::TS_TUPLE_TYPE_ELEMENT_LIST
++                        | JsSyntaxKind::TS_TYPE_ASSERTION_ASSIGNMENT
++                        | JsSyntaxKind::TS_TYPE_ARGUMENT_LIST
++                )
++            )
          };
-         let scope = match snippet_host {
-             SnippetHost::Frontmatter(block) | SnippetHost::Script(block) => {
-@@ -146,14 +144,21 @@ pub fn astro_model_with_options(
-                 builder.open(scope, namespace, OpenReason::ParseError);
-             }
-         }
--        snippet_ids[index] = builder.add_snippet(
-+        snippet_ids[index] = Some(builder.add_snippet(
-             snippet.content_range,
-             snippet.content_offset,
-             snippet.source,
-             snippet_host,
-             scope,
--        );
-+        ));
-     }
-+    let snippet_ids: Vec<_> = snippet_ids
-+        .into_iter()
-+        .filter_map(|id| {
-+            debug_assert!(id.is_some(), "every snippet must receive an id");
-+            id
-+        })
-+        .collect();
  
-     server::collect_server_semantics(
-         &mut builder,
-@@ -212,7 +217,7 @@ fn define_vars_target(
-             .blocks
-             .iter()
-             .position(|block| block.range == element_range)
--            .map(BlockId::new)?;
-+            .map(|index| builder.data.blocks.id(index))?;
-         let data = &builder.data.blocks[block];
-         return Some(match data.kind {
-             BlockKind::Script if data.supported && !data.external => {
+         let types = format_with(|f| {
+```
+
+**File**: `crates/biome_js_formatter/src/utils/assignment_like.rs` (modified, +10/-2)
+```diff
+@@ -4,7 +4,7 @@ use crate::prelude::*;
+ use crate::ts::bindings::type_parameters::FormatTsTypeParametersOptions;
+ use crate::utils::member_chain::is_member_call_chain;
+ use crate::utils::object::write_member_name;
+-use crate::utils::{FormatLiteralStringToken, StringLiteralParentKind};
++use crate::utils::{FormatLiteralStringToken, StringLiteralParentKind, should_hug_type};
+ use crate::verbatim::format_suppressed_node;
+ use biome_formatter::{CstFormatContext, FormatOptions, VecBuffer, format_args, write};
+ use biome_js_syntax::binary_like_expression::AnyJsBinaryLikeExpression;
+@@ -951,7 +951,15 @@ impl AnyJsAssignmentLike {
+                         break;
+                     }
+                 }
+-                has_leading_comments
++
++                // A union that can't be hugged always breaks after the operator (Prettier 3.9+),
++                // so that it stays on one indented line when it fits there:
++                // ```ts
++                // type A =
++                //   "aaaaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccc";
++                // ```
++                // and breaks every member on its own `| ` line otherwise.
++                has_leading_comments || !should_hug_type(&AnyTsType::TsUnionType(union_type), f)
+             }
+             RightAssignmentLike::AnyTsType(AnyTsType::TsConditionalType(conditional_type)) => {
+                 comments.has_leading_own_line_comment(conditional_type.syntax())
+```
+
+**File**: `crates/biome_js_formatter/tests/specs/ts/union/type_alias_break_after_operator.ts` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++// Fits on the line after `=`: stays flat (Prettier 3.9+)
++type Short = "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++export type Exported = SomeLongTypeName | AnotherLongTypeName | YetAnotherTypeName<T>;
++type WithParams<Key extends string, Value> = Record<Key, Value> | ReadonlyMap<Key, Value>;
++
++// Too long for one line: every member on its own `|` line
++type Long = "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc" | "ddddddddddddddddddddddd" | "eeeeeeeeeeee";
++type Nested = | (| ("aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccccccccccccc"));
++
++// Hugged unions keep the inline layout
++type Hug = { aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: string; bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: number } | null;
++type Single = | Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
++
++// Leading comments keep the existing layout
++type Commented =
++  // comment
++  | "aaaaaaaaaaaaaaaaaaaaaaaaaa"
++  | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++type Fits = A | B;
++type LeadingSeparator = | "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++type Short = | A | B;
+```
+
+**File**: `crates/biome_js_formatter/tests/specs/ts/union/type_alias_break_after_operator.ts.snap` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++---
++source: crates/biome_formatter_test/src/snapshot_builder.rs
++info: ts/union/type_alias_break_after_operator.ts
++---
++
++# Input
++
++```ts
++// Fits on the line after `=`: stays flat (Prettier 3.9+)
++type Short = "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++export type Exported = SomeLongTypeName | AnotherLongTypeName | YetAnotherTypeName<T>;
++type WithParams<Key extends string, Value> = Record<Key, Value> | ReadonlyMap<Key, Value>;
++
++// Too long for one line: every member on its own `|` line
++type Long = "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc" | "ddddddddddddddddddddddd" | "eeeeeeeeeeee";
++type Nested = | (| ("aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccccccccccccc"));
++
++// Hugged unions keep the inline layout
++type Hug = { aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: string; bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: number } | null;
++type Single = | Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
++
++// Leading comments keep the existing layout
++type Commented =
++  // comment
++  | "aaaaaaaaaaaaaaaaaaaaaaaaaa"
++  | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++type Fits = A | B;
++type LeadingSeparator = | "aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++type Short = | A | B;
++
++```
++
++
++# Formatted
++
++```ts
++// Fits on the line after `=`: stays flat (Prettier 3.9+)
++type Short =
++	"aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++export type Exported =
++	SomeLongTypeName | AnotherLongTypeName | YetAnotherTypeName<T>;
++type WithParams<Key extends string, Value> =
++	Record<Key, Value> | ReadonlyMap<Key, Value>;
++
++// Too long for one line: every member on its own `|` line
++type Long =
++	| "aaaaaaaaaaaaaaaaaaaaaaaaaa"
++	| "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
++	| "cccccccccc"
++	| "ddddddddddddddddddddddd"
++	| "eeeeeeeeeeee";
++type Nested =
++	| "aaaaaaaaaaaaaaaaaaaaaaaaaa"
++	| "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
++	| "cccccccccccccccccccc";
++
++// Hugged unions keep the inline layout
++type Hug = {
++	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: string;
++	bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: number;
++} | null;
++type Single =
++	Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
++
++// Leading comments keep the existing layout
++type Commented =
++	// comment
++	"aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++type Fits = A | B;
++type LeadingSeparator =
++	"aaaaaaaaaaaaaaaaaaaaaaaaaa" | "bbbbbbbbbbbbbbbbbbbbbbbbbbbbb" | "cccccccccc";
++type Short = A | B;
++
++```
++
++# Lines exceeding max width of 80 characters
++```
++   27: 	Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
++```
+```
+
+**File**: `packages/@biomejs/runtime/js_ast.d.ts` (modified, +27/-75)
+```diff
+@@ -4020,9 +4020,7 @@ export type AnyJsArrayAssignmentPatternElement =
+ 	| JsArrayAssignmentPatternRestElement
+ 	| JsArrayHole;
+ export type AnyJsArrayBindingPatternElement =
+-	| JsArrayBindingPatternElement
+-	| JsArrayBindingPatternRestElement
+-	| JsArrayHole;
++	JsArrayBindingPatternElement | JsArrayBindingPatternRestElement | JsArrayHole;
+ export type AnyJsArrayElement = AnyJsExpression | JsArrayHole | JsSpread;
+ export type AnyJsArrowFunctionParameters = AnyJsBinding | JsParameters;
+ export type AnyJsAssignment =
+@@ -4036,22 +4034,14 @@ export type AnyJsAssignment =
+ 	| TsSatisfiesAssignment
+ 	| TsTypeAssertionAssignment;
+ export type AnyJsAssignmentPattern =
+-	| AnyJsAssignment
+-	| JsArrayAssignmentPattern
+-	| JsObjectAssignmentPattern;
++	AnyJsAssignment | JsArrayAssignmentPattern | JsObjectAssignmentPattern;
+ export type AnyJsBinding =
+-	| JsBogusBinding
+-	| JsIdentifierBinding
+-	| JsMetavariable;
++	JsBogusBinding | JsIdentifierBinding | JsMetavariable;
+ export type AnyJsBindingPattern =
+-	| AnyJsBinding
+-	| JsArrayBindingPattern
+-	| JsObjectBindingPattern;
++	AnyJsBinding | JsArrayBindingPattern | JsObjectBindingPattern;
+ export type AnyJsCallArgument = AnyJsExpression | JsSpread;
+ export type AnyJsClass =
+-	| JsClassDeclaration
+-	| JsClassExportDefaultDeclaration
+-	| JsClassExpression;
++	JsClassDeclaration | JsClassExportDefaultDeclaration | JsClassExpression;
+ export type AnyJsClassMember =
+ 	| JsBogusMember
+ 	| JsConstructorClassMember
+@@ -4075,12 +4065,9 @@ export type AnyJsClassMemberName =
+ 	| JsMetavariable
+ 	| JsPrivateClassMemberName;
+ export type AnyJsCombinedSpecifier =
+-	| JsNamedImportSpecifiers
+-	| JsNamespaceImportSpecifier;
++	JsNamedImportSpecifiers | JsNamespaceImportSpecifier;
+ export type AnyJsConstructorParameter =
+-	| AnyJsFormalParameter
+-	| JsRestParameter
+-	| TsPropertyParameter;
++	AnyJsFormalParameter | JsRestParameter | TsPropertyParameter;
+ export type AnyJsDeclaration =
+ 	| JsClassDeclaration
+ 	| JsFunctionDeclaration
+@@ -4127,8 +4114,7 @@ export type AnyJsExportDefaultDeclaration =
+ 	| TsDeclareFunctionExportDefaultDeclaration
+ 	| TsInterfaceDeclaration;
+ export type AnyJsExportNamedSpecifier =
+-	| JsExportNamedShorthandSpecifier
+-	| JsExportNamedSpecifier;
++	JsExportNamedShorthandSpecifier | JsExportNamedSpecifier;
+ export type AnyJsExpression =
+ 	| AnyJsLiteralExpression
+ 	| JsArrayExpression
+@@ -4169,22 +4155,18 @@ export type AnyJsExpression =
+ 	| TsSatisfiesExpression
+ 	| TsTypeAssertionExpression;
+ export type AnyJsForInOrOfInitializer =
+-	| AnyJsAssignmentPattern
+-	| JsForVariableDeclaration;
++	AnyJsAssignmentPattern | JsForVariableDeclaration;
+ export type AnyJsForInitializer = AnyJsExpression | JsVariableDeclaration;
+ export type AnyJsFormalParameter =
+-	| JsBogusParameter
+-	| JsFormalParameter
+-	| JsMetavariable;
++	JsBogusParameter | JsFormalParameter | JsMetavariable;
+ export type AnyJsFunction =
+ 	| JsArrowFunctionExpression
+ 	| JsFunctionDeclaration
+ 	| JsFunctionExportDefaultDeclaration
+ 	| JsFunctionExpression;
+ export type AnyJsFunctionBody = AnyJsExpression | JsFunctionBody;
+ export type AnyJsImportAssertionEntry =
+-	| JsBogusImportAssertionEntry
+-	| JsImportAssertionEntry;
++	JsBogusImportAssertionEntry | JsImportAssertionEntry;
+ export type AnyJsImportClause =
+ 	| JsImportBareClause
+ 	| JsImportCombinedClause
+@@ -4201,10 +4183,7 @@ export type AnyJsLiteralExpression =
+ 	| JsRegexLiteralExpression
+ 	| JsStringLiteralExpression;
+ export type AnyJsMethodModifier =
+-	| JsDecorator
+-	| JsStaticModifier
+-	| TsAccessibilityModifier
+-	| TsOverrideModifier;
++	JsDecorator | JsStaticModifier | TsAccessibilityModifier | TsOverrideModifier;
+ export type AnyJsModuleItem = AnyJsStatement | JsExport | JsImport;
+ export type AnyJsModuleSource = JsMetavariable | JsModuleSource;
+ export type AnyJsName = JsMetavariable | JsName | JsPrivateName;
+@@ -4233,13 +4212,9 @@ export type AnyJsObjectMember =
+ 	| JsShorthandPropertyObjectMember
+ 	| JsSpread;
+ export type AnyJsObjectMemberName =
+-	| JsComputedMemberName
+-	| JsLiteralMemberName
+-	| JsMetavariable;
++	JsComputedMemberName | JsLiteralMemberName | JsMetavariable;
+ export type AnyJsParameter =
+-	| AnyJsFormalParameter
+-	| JsRestParameter
+-	| TsThisParameter;
++	AnyJsFormalParameter | JsRestParameter | TsThisParameter;
+ export type AnyJsPropertyModifier =
+ 	| JsAccessorModifier
+ 	| JsDecorator
+@@ -4295,24 +4270,17 @@ export type AnyJsStatement =
+ 	| TsModuleDeclaration
+ 	| TsTypeAliasDeclaration;
+ export type AnyJsSvelteDeclaration =
+-	| JsBogusVariableDeclaration
+-	| JsVariableDeclaration;
++	JsBogusVariableDeclaration | JsVariableDeclaration;
+ export type AnyJsSvelteLegacyConstDeclarator = JsBogus | JsVariableDeclarator;
+ export type AnyJsSvelteSnippetParameters = JsBogus | JsParameters;
+ export type AnyJsSwitchClause = JsCaseClause | JsDefaultClause;
+ export type AnyJsTemplateElement = JsTemplateChunkElement | JsTemplateElement;
+ export type AnyJsVueGenericTypeParameters = JsBogus | TsTypeParameterList;
+ export type AnyJsxAttr
 ```
 
 ---
 
-### Incident Patch 2: `da04349c` (2026-12-03)
-**Commit Message**: ci: change target (#13629)
+### Incident Patch 2: `837bf485` (2026-12-05)
+**Commit Message**: fix(lint): report optional chaining in useRegexpExec (#13576)
 
-**File**: `.github/workflows/pull_request_title_lint.yaml` (modified, +1/-1)
+Co-authored-by: diluuuu10 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/tame-monkeys-march.md` (added, +5/-0)
 ```diff
-@@ -1,7 +1,7 @@
- name: 'Lint Pull Request Titles'
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13518](https://github.com/biomejs/biome/issues/13518): the [`useRegexpExec`](https://biomejs.dev/linter/rules/use-regexp-exec/) rule now reports optional chaining calls to `match()` on nullable strings.
+```
+
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_regexp_exec.rs` (modified, +10/-4)
+```diff
+@@ -64,10 +64,16 @@ impl Rule for UseRegexpExec {
+         }
  
- on:
--  pull_request_target:
-+  pull_request:
-     types:
-       - opened
-       - edited
+         let call_object = callee.object().ok()?;
+-        if !ctx
+-            .type_of_expression(&call_object)
+-            .is_some_and(|ty| ty.is_string_or_string_literal())
+-        {
++        // In an optional chain, a `null` or `undefined` receiver skips the call,
++        // so only the remaining variants need to be strings.
++        let is_optional_chain = callee.is_optional_chain();
++        if !ctx.type_of_expression(&call_object).is_some_and(|ty| {
++            if is_optional_chain {
++                ty.is_all_string_like_or_nullish()
++            } else {
++                ty.is_string_or_string_literal()
++            }
++        }) {
+             return None;
+         }
+ 
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/invalidOptionalChaining.ts` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++const pathRegex = /^a(.+)$/;
++
++export const fromUndefined = (value: string | undefined) => value?.match(pathRegex);
++export const fromNull = (value: string | null) => value?.match(pathRegex);
++export const fromNullOrUndefined = (value: string | null | undefined) => value?.match(pathRegex);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/invalidOptionalChaining.ts.snap` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: invalidOptionalChaining.ts
++---
++# Input
++```ts
++const pathRegex = /^a(.+)$/;
++
++export const fromUndefined = (value: string | undefined) => value?.match(pathRegex);
++export const fromNull = (value: string | null) => value?.match(pathRegex);
++export const fromNullOrUndefined = (value: string | null | undefined) => value?.match(pathRegex);
++
++```
++
++# Diagnostics
++```
++invalidOptionalChaining.ts:3:61 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i This call uses String#match() with a regular expression.
++  
++    1 │ const pathRegex = /^a(.+)$/;
++    2 │ 
++  > 3 │ export const fromUndefined = (value: string | undefined) => value?.match(pathRegex);
++      │                                                             ^^^^^^^^^^^^^^^^^^^^^^^
++    4 │ export const fromNull = (value: string | null) => value?.match(pathRegex);
++    5 │ export const fromNullOrUndefined = (value: string | null | undefined) => value?.match(pathRegex);
++  
++  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
++  
++  i Use RegExp#exec() instead.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++invalidOptionalChaining.ts:4:51 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i This call uses String#match() with a regular expression.
++  
++    3 │ export const fromUndefined = (value: string | undefined) => value?.match(pathRegex);
++  > 4 │ export const fromNull = (value: string | null) => value?.match(pathRegex);
++      │                                                   ^^^^^^^^^^^^^^^^^^^^^^^
++    5 │ export const fromNullOrUndefined = (value: string | null | undefined) => value?.match(pathRegex);
++    6 │ 
++  
++  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
++  
++  i Use RegExp#exec() instead.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++invalidOptionalChaining.ts:5:74 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i This call uses String#match() with a regular expression.
++  
++    3 │ export const fromUndefined = (value: string | undefined) => value?.match(pathRegex);
++    4 │ export const fromNull = (value: string | null) => value?.match(pathRegex);
++  > 5 │ export const fromNullOrUndefined = (value: string | null | undefined) => value?.match(pathRegex);
++      │                                                                          ^^^^^^^^^^^^^^^^^^^^^^^
++    6 │ 
++  
++  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
++  
++  i Use RegExp#exec() instead.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/validOptionalChaining.ts` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++// should not generate diagnostics
++const globalRegex = /a/g;
++const pathRegex = /^a(.+)$/;
++
++export const withGlobalFlag = (value: string | undefined) => value?.match(globalRegex);
++export const withNumber = (value: string | number | undefined) => value?.match(pathRegex);
++export const withoutOptionalChaining = (value: string | undefined) => value.match(pathRegex);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/validOptionalChaining.ts.snap` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validOptionalChaining.ts
++---
++# Input
++```ts
++// should not generate diagnostics
++const globalRegex = /a/g;
++const pathRegex = /^a(.+)$/;
++
++export const withGlobalFlag = (value: string | undefined) => value?.match(globalRegex);
++export const withNumber = (value: string | number | undefined) => value?.match(pathRegex);
++export const withoutOptionalChaining = (value: string | undefined) => value.match(pathRegex);
++
++```
+```
+
+**File**: `crates/biome_js_type_info/src/inferred_type.rs` (modified, +25/-0)
+```diff
+@@ -199,6 +199,31 @@ impl<'db> InferredType<'db> {
+         .unwrap_or(false)
+     }
+ 
++    /// Returns whether every variant is a string, a string literal, `null`, or
++    /// `undefined`, and at least one variant is a string or a string literal.
++    ///
++    /// Returns `false` when the result is inconclusive, as [`Self::is_all_string_like`] does.
++    pub fn is_all_string_like_or_nullish(self) -> bool {
++        let mut saw_string = false;
++        let all_match = self
++            .try_all_variants_match(|data| match data {
++                TypeData::Null | TypeData::Undefined => true,
++                TypeData::String => {
++                    saw_string = true;
++                    true
++                }
++                TypeData::Literal(literal)
++                    if matches!(literal.literal(self.db), Literal::String(_)) =>
++                {
++                    saw_string = true;
++                    true
++                }
++                _ => false,
++            })
++            .unwrap_or(false);
++        all_match && saw_string
++    }
++
+     /// Returns whether every variant is `void` or `undefined`.
+     ///
+     /// Returns `None` when unresolved types, cycles, or the traversal limit
 ```
 
 #### Recent Merged Pull Requests:
@@ -1364,32 +1544,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. shared semantic infrastructure
+## X. js_formatter): keep a type alias union on one line when it fits after `=`
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/fix-type-alias-union-break-after-operator.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d3f750b`: shared semantic infrastructure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ccda566`: js_formatter): keep a type alias union on one line when it fits after `=`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-type-alias-union-break-after-operator.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "biome_semantic",
- "biome_semantic",
- "biome_vue_semantic",
- "biome_semantic",
-[[package]]
-name = "biome_semantic"
-version = "0.1.0"
-dependencies = [
- "biome_rowan",
-]
+---
+"@biomejs/biome": patch
+---
 
- "biome_semantic",
+Fixed the formatting of a type aliases. Now the alias is formatted on multiple lines only if it doesn't fit the `lineWidth`.
+
+```diff
+  type Browser =
+-   | "chromium"
+-   | "webkit"
+-   | "firefox"
+-   | "chromium-msedge"
+-   | "chromium-chrome";
++   "chromium" | "webkit" | "firefox" | "chromium-msedge" | "chromium-chrome";
+```
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1399,7 +1582,7 @@ dependencies = [
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d3f750b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ccda566` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

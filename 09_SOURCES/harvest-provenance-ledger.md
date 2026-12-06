@@ -16559,3 +16559,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T23:49:14.267Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `50b841d0` | Multi-dimensional audit evidence | 2026-12-05T23:49:16.175Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `5bab2a00` | Multi-dimensional audit evidence | 2026-12-05T23:49:25.807Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-06T00:00:31.878Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `0ccda566` | Multi-dimensional audit evidence | 2026-12-06T00:00:36.230Z |

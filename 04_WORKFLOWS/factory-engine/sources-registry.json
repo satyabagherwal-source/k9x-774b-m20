@@ -1,11 +1,11 @@
 {
   "apache-shardingsphere": {
-    "name": "apache/shardingsphere",
+    "name": "shardingsphere",
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-05T01:17:48.648Z",
-    "lastVerified": "2026-12-05T01:17:48.648Z",
+    "lastChecked": "2026-12-06T00:00:40.642Z",
+    "lastVerified": "2026-12-06T00:00:40.642Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
@@ -14,7 +14,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ac52459b"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
@@ -28,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T23:49:29.340Z",
-    "lastVerified": "2026-12-05T23:49:29.340Z",
+    "lastChecked": "2026-12-06T00:00:43.021Z",
+    "lastVerified": "2026-12-06T00:00:43.021Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +317,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T23:17:50.563Z",
-    "lastVerified": "2026-12-05T23:17:50.563Z",
+    "lastChecked": "2026-12-06T00:00:43.008Z",
+    "lastVerified": "2026-12-06T00:00:43.008Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2234,8 +2235,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T18:52:42.144Z",
-    "lastVerified": "2026-12-05T18:52:42.144Z",
+    "lastChecked": "2026-12-06T00:00:38.459Z",
+    "lastVerified": "2026-12-06T00:00:38.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3247,9 +3248,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-05T02:55:20.577Z",
+    "lastChecked": "2026-12-06T00:00:35.581Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-05T02:55:20.577Z"
+    "lastVerified": "2026-12-06T00:00:35.581Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -6224,12 +6225,12 @@
     "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T01:59:55.656Z",
-    "lastVerified": "2026-12-02T01:59:55.656Z",
+    "lastChecked": "2026-12-06T00:00:30.865Z",
+    "lastVerified": "2026-12-06T00:00:30.865Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-    "contentHash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
+    "contentHash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -8224,14 +8225,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T18:25:12.201Z",
-    "lastVerified": "2026-12-04T18:25:12.201Z",
+    "lastChecked": "2026-12-06T00:00:34.471Z",
+    "lastVerified": "2026-12-06T00:00:34.471Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
+    "contentHash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11586,9 +11587,9 @@
   "apple-sample-food-truck": {
     "name": "sample-food-truck",
     "officialUrl": "https://github.com/apple/sample-food-truck",
-    "lastChecked": "2026-12-03T09:40:40.698Z",
+    "lastChecked": "2026-12-06T00:00:33.439Z",
     "revisionIdentifier": "3954a769",
-    "lastVerified": "2026-12-03T09:40:40.698Z"
+    "lastVerified": "2026-12-06T00:00:33.439Z"
   },
   "typewhisper-typewhisper-mac": {
     "name": "TypeWhisper/typewhisper-mac",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T23:49:32.501Z",
+  "last_updated": "2026-12-06T00:00:47.463Z",
   "total_records": 3457,
   "domains": {
     "A": {
@@ -12848,8 +12848,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "1f50604d558eed7336905068a70e8ad80af429bcc8a2136d7f11fa7b737c130a",
-      "created_at": "2026-12-05T23:39:21.400Z"
+      "content_hash": "3ecea49e4bf577b8329e0892f799d6c88b3dabb769adf1f9d775d7ec87516ee2",
+      "created_at": "2026-12-06T00:00:47.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16614,8 +16614,8 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-research-knowledge-intelligence-nomic-ai-nomic.md",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "content_hash": "d322e9a1d5bb8bc7f2b82c85aafc5ebf5685dc5b86089f0954f8b949bfac0ed1",
-      "created_at": "2026-12-02T01:59:56.689Z"
+      "content_hash": "28c018acf60d93158d79ab51bcae8b6e72bb0dd5152afc5fe871fb681efd16a8",
+      "created_at": "2026-12-06T00:00:32.316Z"
     },
     "DOM-D-BFA5A06D": {
       "record_id": "DOM-D-BFA5A06D",
@@ -16665,8 +16665,8 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-learnings-research-knowledge-intelligence-hf-n.md",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
-      "content_hash": "c9eabbd8785b58d835881eede26c1c614c23459d0a43e09b9505fa1fb3e701b5",
-      "created_at": "2026-12-02T02:00:08.625Z"
+      "content_hash": "9c478007fc32593bcf4e4710ad19550404328b40b38d9a93065d0c760f782ccc",
+      "created_at": "2026-12-06T00:00:46.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants",
@@ -17472,8 +17472,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "77cc59ff49448d23cf6eef1cfdee3343e090f57276971f5b4542b512cbee9b8f",
-      "created_at": "2026-11-29T17:09:33.200Z"
+      "content_hash": "6ba8bf6763e63cb34d9ebb1f9f6e4fe32a0b79a66a5407d76a3db504f70c52d6",
+      "created_at": "2026-12-06T00:00:36.955Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -17532,8 +17532,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "df3d30021ce2217c116f18b8fd9cebb938e71aaf48d00a61cb8bbd2e9717d1d2",
-      "created_at": "2026-11-29T17:09:41.623Z"
+      "content_hash": "e520f1c1a39339cdc47cd17edd3626bc23117def594c526000ead396570ff7b2",
+      "created_at": "2026-12-06T00:00:45.043Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",

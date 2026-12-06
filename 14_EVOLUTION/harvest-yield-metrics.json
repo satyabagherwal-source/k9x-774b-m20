@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:49:25.813Z",
-  "total_cycles_completed": 15638,
-  "total_learnings_persisted": 15638,
-  "total_rules_promoted": 13535,
+  "last_updated": "2026-12-06T00:00:36.237Z",
+  "total_cycles_completed": 15640,
+  "total_learnings_persisted": 15640,
+  "total_rules_promoted": 13536,
   "history": [
-    {
-      "timestamp": "2026-12-05T06:40:40.468Z",
-      "repository": "moonshotai/Kimi-K3",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T06:40:51.105Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T06:40:55.179Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T23:49:25.813Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T00:00:31.886Z",
+      "repository": "nomic-ai/nomic-embed-text-v1.5",
+      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T00:00:36.237Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

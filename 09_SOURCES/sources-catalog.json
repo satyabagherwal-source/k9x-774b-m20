@@ -1165,8 +1165,8 @@
     "sourceUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceVersion": "hf-nomic-ai-nomic-embed-text-v1.5",
     "license": "Open-Source",
-    "contentHash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
-    "lastHarvestedAt": "2026-12-02T01:59:56.428Z",
+    "contentHash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
+    "lastHarvestedAt": "2026-12-06T00:00:31.878Z",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "9d3f750b",
+    "sourceVersion": "0ccda566",
     "license": "Apache-2.0",
-    "contentHash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
-    "lastHarvestedAt": "2026-12-04T18:25:13.646Z",
+    "contentHash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
+    "lastHarvestedAt": "2026-12-06T00:00:36.230Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
