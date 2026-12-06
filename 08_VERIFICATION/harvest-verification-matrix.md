@@ -16607,3 +16607,7 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T05:03:51.655Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B16AA299` [Domain H] | Yes (`48db3b9e...`) |
 | `CYCLE-20261206-12NE` | `2026-12-06T05:15:19.850Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`0a0efdaf...`) |
 | `CYCLE-20261206-19JJ` | `2026-12-06T05:15:28.783Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12541` | Yes (`3d741547...`) |
+| `CYCLE-20261206-CKHM` | `2026-12-06T05:24:16.186Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`c199fad3...`) |
+| `CYCLE-20261206-CM99` | `2026-12-06T05:24:18.477Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12542` | Yes (`4971f05b...`) |
+| `CYCLE-20261206-CQ3C` | `2026-12-06T05:24:23.448Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md` | Yes (`c2dbe075...`) |
+| `CYCLE-20261206-CW89` | `2026-12-06T05:24:31.401Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12543` | Yes (`fe0fd203...`) |

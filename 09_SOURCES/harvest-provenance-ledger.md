@@ -16640,3 +16640,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-b16aa299` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-06T05:03:51.655Z |
 | `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-06T05:15:19.855Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `92d641bd` | Multi-dimensional audit evidence | 2026-12-06T05:15:28.788Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-06T05:24:16.190Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `91e19f97` | Multi-dimensional audit evidence | 2026-12-06T05:24:18.481Z |
+| `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `a607301b` | Multi-dimensional audit evidence | 2026-12-06T05:24:23.452Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `7599b9cd` | Multi-dimensional audit evidence | 2026-12-06T05:24:31.405Z |

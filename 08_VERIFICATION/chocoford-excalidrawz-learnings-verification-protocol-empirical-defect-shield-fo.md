@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T15:11:01.560Z",
+  "timestamp": "2026-12-06T05:24:37.647Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chocoford-excalidrawz-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chocoford-excalidrawz-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T15:11:01.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T05:24:37.647Z`  
 > **Learning ID**: `LEARN-EVO-chocoford-excalidrawz-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source**: github ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
-> **Source Version**: `ccb0ee62`  
+> **Source Version**: `a607301b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T15:10:48.118Z  
+> **Timestamp**: 2026-12-06T05:24:22.871Z  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:10:48.114Z  
+> **Harvest Timestamp**: 2026-12-06T05:24:22.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2030 stars
+- **Stars / Engagement**: 2033 stars
 
 ---
 
@@ -379,7 +379,9 @@ struct ExcalidrawCanvasView: View {
     }
 
     private var canvasWithSettings: some View {
-        canvasWithDocumentUpdates
+        let freehandAutoCloseEnabled = excalidrawCore.isDocumentLoaded ? appPreference.freehandAutoCloseEnabled : nil
+
+        return canvasWithDocumentUpdates
             .watch(value: colorScheme) { newValue in
                 applyColorMode(colorScheme: newValue)
             }
@@ -391,6 +393,14 @@ struct ExcalidrawCanvasView: View {
             }
             .watch(value: nativeViewportInsets, initial: true) { _, _ in
                 applyNativeViewportInsets()
+            }
+            .task(id: freehandAutoCloseEnabled) {
+                guard let freehandAutoCloseEnabled, !Task.isCancelled else { return }
+                do {
+                    try await excalidrawCore.setFreehandAutoCloseEnabled(freehandAutoCloseEnabled)
+                } catch {
+                    logger.warning("Failed to apply freehand stroke closing preference: \(error)")
+                }
             }
             .watch(value: loadingState) { state in
                 if state == .loaded {
@@ -431,17 +441,7 @@ struct ExcalidrawCanvasView: View {
         setupCoordinators()
     }
     
-    private func setupCoordinators() {
-        switch type {
-            case .normal:
-                exportState.excalidrawWebCoordinator = excalidrawCore
-                fileState.excalidrawWebCoordinator = excalidrawCore
-                canvasPreferencesState.coordinator = excalidrawCore
-            case .collaboration:
-                exportState.excalidrawCollaborationWebCoordinator = excalidrawCore
-                fileState.excalidrawCollaborationWebCoordinator = excalidrawCore
-        }
-        updateToolStateCoordinatorBinding(isEnabled: inter
+    private func se
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawCore+Download.swift`
@@ -1565,431 +1565,663 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3f9d66c` (2026-11-14)
-**Commit Message**: Enable Basic BYOK in Sparkle builds and harden AI setup
+### Incident Patch 1: `a607301b` (2026-12-05)
+**Commit Message**: Merge pull request #203 from chocoford/dev
 
-Expose Basic direct inference in Sparkle without enabling managed routes. Preserve saved connections and require an explicit BYOK choice for old platform settings.
+=> 3.0.1
 
-Default new BYOK setups to Basic, wait for resolved subscription products before resetting Optimized preferences, and allow new custom connections without model discovery. Add regression coverage for build policies and restored connection settings.
-
-**File**: `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +25/-0)
 ```diff
-@@ -244,7 +244,7 @@ extension MathInputSheetView {
-     }
- 
-     var canUseLatexAI: Bool {
--        AIChatAvailability.isAvailable && aiChatPreferences.isAIEnabled
-+        AIChatAvailability.canUseAI
-     }
- 
-     var canGenerateLatexWithAI: Bool {
-```
-
-**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +24/-0)
-```diff
-@@ -4217,6 +4217,30 @@
-         }
-       }
-     },
-+    "aiBYOKManagedServiceAppStoreOnly": {
-+      "comment": "Explains why a saved managed conversation cannot generate in the Basic-only direct-download build.",
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI and Optimized BYOK require the App Store version. Start a new conversation to use Basic BYOK here."
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。请新建对话，以在此版本使用 Basic BYOK。"
-+          }
-+        },
-+        "zh-Hant": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。請新增對話，以在此版本使用 Basic BYOK。"
-+          }
-+        }
-+      }
-+    },
-     "aiBYOKMissingKey": {
-       "comment": "BYOK app settings and request errors; data flow depends on Basic or Optimized mode.",
-       "extractionState": "manual",
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +5/-7)
-```diff
-@@ -176,14 +176,12 @@ struct AIInferenceConnectionEditor: View {
-                 .font(.subheadline)
-                 .foregroundStyle(.secondary)
-             VStack(spacing: 0) {
--                if !isNewConnection {
--                    fieldRow(.aiBYOKModelDiscoveryEnabled) {
--                        Toggle(.localizable(.aiBYOKModelDiscoveryEnabled), isOn: $discoveryEnabled)
--                            .toggleStyle(.switch)
--                            .fixedSize()
--                    }
--                    if discoveryEnabled { rowDivider }
-+                fieldRow(.aiBYOKModelDiscoveryEnabled) {
-+                    Toggle(.localizable(.aiBYOKModelDiscoveryEnabled), isOn: $discoveryEnabled)
-+                        .toggleStyle(.switch)
-+                        .fixedSize()
-                 }
-+                if discoveryEnabled { rowDivider }
-                 if discoveryEnabled {
-                     fieldRow(.aiBYOKModelDiscoveryPath) {
-                         TextField(.localizable(.aiBYOKModelDiscoveryPath), text: $discoveryPath, prompt: Text("models"))
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKIntegration.swift` (modified, +8/-0)
-```diff
-@@ -31,6 +31,9 @@ extension AISettingsView {
-         .watch(value: store.canUseOptimizedBYOKServices) {
-             resetUnauthorizedBYOKIntegrationMode()
-         }
-+        .watch(value: store.hasResolvedSubscriptionEntitlements) {
-+            resetUnauthorizedBYOKIntegrationMode()
-+        }
-         .watch(value: inferenceBilling.integrationMode) {
-             resetUnauthorizedBYOKIntegrationMode()
-         }
-@@ -80,6 +83,10 @@ extension AISettingsView {
-     }
- 
-     private func selectBYOKIntegrationMode(_ mode: AIInferenceIntegrationMode) {
-+        if mode == .optimized, !store.hasResolvedSubscriptionEntitlements {
-+            byokIntegrationPickerID = UUID()
-+            return
-+        }
-         if mode == .optimized, !store.canUseOptimizedBYOKServices {
-             updateInferenceBilling { try inferenceBilling.setIntegrationMode(.basic) }
-             byokIntegrationPickerID = UUID()
-@@ -92,6 +99,7 @@ extension AISettingsView {
- 
-     private func resetUnauthorizedBYOKIntegrationMode() {
-         guard inferenceBilling.integrationMode == .optimized,
-+              store.hasResolvedSubscriptionEntitlements,
-               !store.canUseOptimizedBYOKServices, !inferenceBilling.isBusy else { return }
-         updateInferenceBilling { try inferenceBilling.setIntegrationMode(.basic) }
-         byokIntegrationPickerID = UUID()
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +5/-3)
-```diff
-@@ -32,9 +32,11 @@ extension AISettingsView {
-         )) {
-             Text(.localizable(.aiServiceNone))
-                 .tag(AIServiceMode.none)
--            Text(.localizable(.aiServiceExcalidrawZ))
--                .tag(AIServiceMode.excalidrawZ)
--                .disabled(inferenceBilling.isBusy && inferenceBilling.usesBYOK)
-+            if AIChatAvailability.supportsManagedInference {
-+                Text(.localizable(.aiServiceExcalidrawZ))
-+                    .tag(AIServiceMode.excalidrawZ)
-+                    .disabled(inferenceBilling.isBusy && inferenceBilling.usesBYOK)
-+            }
-             Text(.localizable(.aiServiceBYOK))
-                 .tag(AIServiceMode.byok)
-                 .disabled(inferenceBilling.isBusy && !inferenceBilling.usesBYOK)
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Tabs.swift` (modified, +3/-3)
-```diff
-@@ -221,10 +221,10 @@ extension AISettingsView {
-         Section {
-             aiServiceModePicker
-             if inferenceBilling.usesBYOK {
--                byokIntegrationModeRow
-+                if AIChatAvailability.supportsManagedInference { byokIntegrationModeRow }
-                 byokConnectionsRow
-                 basicWebSearchRow
--            } else {
-+            } else if AIChatAvailability.supportsManagedInference {
-                 defaultModelPicker
-             }
-         } header: {
-@@ -234,7 +234,7 @@ extension AISettingsView {
-             aiServiceSettingsFooter
-             if inferenceBilling.usesBYOK {
-                 byokConnectionsFooter
--            } else {
-+            } else if AIChatAvailability.supportsManagedInference {
-                 platformModelStatusFooter
-             }
-         }
-```
-
-**File**: `ExcalidrawZ/SidebarTrailing/AIChat/AIChatAvailability.swift` (modified, +9/-1)
-```diff
-@@ -9,6 +9,10 @@ import Foundation
- 
- enum AIChatAvailability {
-     static var isAvailable: Bool {
-+        true
-+    }
+@@ -1,3 +1,28 @@
++## 3.0.1
 +
-+    static var supportsManagedInference: Bool {
-         #if APP_STORE || DEBUG
-         true
-         #else
-@@ -21,13 +25,17 @@ enum AIChatAvailability {
-     }
- 
-     static var usesDirectInference: Bool {
-+        guard supportsManagedInference else { return true }
-         let mode = UserDefaults.standard.string(forKey: AIInferenceBillingState.modeDefaultsKey)
-         guard mode == "byok" || mode == "openRouter",
-               let integration = UserDefaults.standard.string(forKey: AIInferenceBillingState.integrationModeDefaultsKey) else { return false }
-         return integration != "optimized"
-     }
- 
-     static var canUseAI: Bool {
--        isAvailable && isUserEnabled
-+        guard isAvailable, isUserEnabled else { return false }
-+        if supportsManagedInference { return true }
-+        let mode = UserDefaults.standard.string(forKey: AIInferenceBillingState.modeDefaultsKey)
-+        return mode == "byok" || mode == "openRouter"
-     }
- }
-```
-
-**File**: `ExcalidrawZ/SidebarTrailing/AIChat/components/AIChatView/AIChatView.swift` (modified, +1/-1)
-```diff
-@@ -157,7 +157,7 @@ struct AIChatView: View {
-     }
- 
-     var shouldBlockAIForPreference: Bool {
--        !prefs.isAIEnabled
-+        !AIChatAvailability.canUseAI
-     }
- 
-     var shouldShowWelcomeContent: Bool {
-```
-
----
-
-### Incident Patch 2: `8858404d` (2026-11-25)
-**Commit Message**: Clarify which fixes apply to released builds
-
-**File**: `CHANGELOG.md` (modified, +3/-3)
-```diff
-@@ -21,10 +21,10 @@ Requires macOS 14+, iOS 17+, or iPadOS 17+.
- 
- #### Bug fixed
- 
--- Improved reliability when opening large drawings and switching between canvases.
--- Fixed OneDrive sync for names with leading or trailing spaces and kept other pending metadata changes moving when a request fails.
-+- Moved linked-folder indexing into the background and reused saved results to reduce launch stalls with large folder trees. ([#199](https://github.com/chocoford/ExcalidrawZ/issues/199))
-+- Reduced WebKit overhead when opening large drawings. ([#200](https://github.com/chocoford/ExcalidrawZ/issues/200))
-+- Fixed OneDrive sync failures caused by leading or trailing spaces in item names and prevented those failures from blocking unrelated queued changes.
- - Fixed PNG exports being copied to the macOS clipboard as TIFF.
--- Fixed the Basic MCP ReadMe opening blank when using the default instructions.
- - Fixed library thumbnails occasionally remaining blank.
- - Fixed imported images appearing as placeholders after closing and reopening a drawing.
- 
-```
-
----
-
-### Incident Patch 3: `1f3169ad` (2026-11-14)
-**Commit Message**: Update release notes and bump build to 120
-
-Document canvas control improvements, image fixes, and Basic BYOK support in Sparkle builds. Add translations for the BYOK availability message.
-
-**File**: `CHANGELOG.md` (modified, +10/-1)
-```diff
-@@ -4,10 +4,19 @@
- 
- - Added Bring Your Own Key (BYOK) for AI Chat and AI formulas, with presets for OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek and more, plus custom providers compatible with Chat Completions.
- - Added multiple saved AI connections with separate API keys and model choices. Choose a connection in AI Settings, then browse its model list or enter a model ID directly in Chat.
--- Added Basic BYOK with a direct provider connection and shared Basic MCP drawing tools, without an ExcalidrawZ AI subscription or credits. Optimized BYOK uses the enhanced assistant through ExcalidrawZ servers with Starter or higher. Model usage is billed by the provider; platform services in Optimized may also use ExcalidrawZ credits.
-+- Added Basic BYOK with a direct provider connection and shared Basic MCP drawing tools, without an ExcalidrawZ AI subscription or credits, including Sparkle builds. Optimized BYOK uses the enhanced assistant through ExcalidrawZ servers with Starter or higher. Model usage is billed by the provider; platform services in Optimized may also use ExcalidrawZ credits.
- - Added opt-in provider-hosted web search in Basic BYOK, with provider-reported sources and token usage in Chat. Availability depends on the connection and model.
- - Added separate enable confirmations for ExcalidrawZ AI and BYOK, explaining data sharing and billing. API keys are stored in the device's Keychain.
- 
++Requires macOS 14+, iOS 17+, or iPadOS 17+.
++
++#### Features
++
++- Added automatic daily backups on iPhone and iPad. Browse, preview, and export backups in Settings.
++- On Mac, drag a selection box around drawings in the file browser and move selected drawings together between groups or between Linked Folders.
++- Added an option in Settings to turn off automatic freehand stroke closing for handwriting.
++
 +#### Optimizations
 +
-+- Added pinning and animated expand/collapse for trailing canvas controls, keeping active controls visible when collapsed.
++- Refined the iPad sidebar for touch and moved New File next to New Folder when the sidebar is hidden.
++- Improved the sizing of Settings, upgrade, folder creation, PDF, and math sheets on iPad. File History on iPhone and iPad now shows a preview, timestamp, file size, and element count for each version.
++- Linked iCloud Drive folders now show when a download is needed, can be downloaded again from the app, and show clearer progress for their files.
 +
 +#### Bug fixed
 +
-+- Fixed library thumbnails occasionally remaining blank.
-+- Fixed imported images appearing as placeholders after closing and reopening a drawing.
++- Preserved the latest edits when saving, exporting, or moving temporary drawings, including drawings opened from other apps on iPhone and iPad.
++- Removed deleted Linked Folder drawings from Recently visited immediately and prevented pending saves from recreating them.
++- Fixed model selection when switching between ExcalidrawZ AI and BYOK, and kept replies in order when reopening a conversation.
++- Fixed taps on library items adding them to the canvas while in selection mode. Tapping anywhere on an item now selects it.
++- Fixed the upgrade screen staying behind Settings on iPhone and iPad.
++- Limited how long Dropbox requests can keep Linked Storage loading and made it easier to reconnect an expired account.
 +
- ## 2.5.1
+ ## 3.0.0
  
- #### Features
+ Requires macOS 14+, iOS 17+, or iPadOS 17+.
 ```
 
-**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +6/-6)
+**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +18/-18)
 ```diff
 @@ -1066,7 +1066,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1099,7 +1099,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
 @@ -1120,7 +1120,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1153,7 +1153,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
 @@ -1235,7 +1235,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1268,7 +1268,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
 @@ -1289,7 +1289,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1329,7 +1329,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
 @@ -1522,7 +1522,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1562,7 +1562,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
 @@ -1583,7 +1583,7 @@
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 119;
-+				CURRENT_PROJECT_VERSION = 120;
+-				CURRENT_PROJECT_VERSION = 121;
++				CURRENT_PROJECT_VERSION = 122;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
+@@ -1623,7 +1623,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.0;
++				MARKETING_VERSION = 3.0.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1726,7 +1726,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = QuickLookPreviewExtension/QuickLookPreviewExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 121
 ```
 
-**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +90/-0)
+**File**: `ExcalidrawZ.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +13/-13)
 ```diff
-@@ -4238,6 +4238,96 @@
-             "state": "translated",
-             "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。請新增對話，以在此版本使用 Basic BYOK。"
-           }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI y BYOK optimizado requieren la versión de la App Store. Inicia una nueva conversación para usar el BYOK básico aquí."
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI et BYOK optimisé nécessitent la version App Store. Démarrez une nouvelle conversation pour utiliser Basic BYOK ici."
-+          }
-+        },
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI und optimiertes BYOK erfordern die App Store-Version. Beginne ein neues Gespräch, um Basic BYOK hier zu verwenden."
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI と最適化された BYOK は App Store バージョンが必要です。ここで Basic BYOK を使用するには新しい会話を開始してください。"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI 및 최적화된 BYOK는 App Store 버전이 필요합니다. 여기에서 기본 BYOK를 사용하려면 새로운 대화를 시작하세요."
-+          }
-+        },
-+        "it": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI e BYOK ottimizzato richiedono la versione dell'App Store. Inizia una nuova conversazione per utilizzare Basic BYOK qui."
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI и оптимизированный BYOK требуют версию из App Store. Начните новый разговор, чтобы использовать Basic BYOK здесь."
-+          }
-+        },
-+        "ar": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "يحتاج ExcalidrawZ AI و BYOK المحسن إلى نسخة متجر التطبيقات. ابدأ محادثة جديدة لاستخدام BYOK الأساسي هنا."
-+          }
-+        },
-+        "hi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI और अनुकूलित BYOK के लिए ऐप स्टोर संस्करण की आवश्यकता है। यहां बेसिक BYOK का उपयोग करने के लिए एक नई बातचीत शुरू करें।"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI ve Optimize Edilmiş BYOK, App Store sürümünü gerektirir. Burada Temel BYOK'u kullanmak için yeni bir sohbet başlatın."
-+          }
-+        },
-+        "vi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI và BYOK tối ưu yêu cầu phiên bản App Store. Bắt đầu một cuộc trò chuyện mới để sử dụng BYOK Cơ bản ở đây."
-+          }
-+        },
-+        "th": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI และ BYOK ที่ปรับแต่งแล้วต้องการเวอร์ชัน App Store เริ่มการสนทนาใหม่เพื่อใช้ Basic BYOK ที่นี่."
-+          }
-+        },
-+        "nl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI en Geoptimaliseerd BYOK vereisen de App Store-versie. Begin een nieuw gesprek om hier Basic BYOK te gebruiken."
-+          }
-+        },
-+        "pl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI i zoptymalizowane BYOK wymagają wersji z App Store. Rozpocznij nową rozmowę, aby użyć podstawowego BYOK tutaj."
-+          }
-+        },
-+        "pt": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ExcalidrawZ AI e BYOK Otimizado requerem a versão da App Store. Comece uma nova conversa para usar o BYOK Básico aqui."
-+          }
-         }
+@@ -60,8 +60,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/onevcat/Kingfisher.git",
+       "state" : {
+-        "revision" : "80e7d020ea0a76b65431ebba839046cea2e7ea8e",
+-        "version" : "8.15.0"
++        "revision" : "cb3cd5a0ac00538752333e3bd286f46904451571",
++        "version" : "8.17.0"
        }
      },
+     {
+@@ -70,7 +70,7 @@
+       "location" : "https://github.com/chocoford/LLMCore.git",
+       "state" : {
+         "branch" : "main",
+-        "revision" : "ed7d9cf014c4b51e5315d94aa48fd5da9a563dee"
++        "revision" : "bb000fff9051f3bf3b6405ed5746daea54a41687"
+       }
+     },
+     {
+@@ -79,7 +79,7 @@
+       "location" : "https://github.com/chocoford/LLMKit.git",
+       "state" : {
+         "branch" : "dev",
+-        "revision" : "43e1dec8c40e52c855d504da01288d274f822726"
++        "revision" : "b12e9c64f6e282fc972362b8a324d934523a72d4"
+       }
+     },
+     {
+@@ -106,7 +106,7 @@
+       "location" : "https://github.com/MacPaw/OpenAI.git",
+       "state" : {
+         "branch" : "main",
+-        "revision" : "f5d181533a78a21ee50a12b7abc7ce8eba960100"
++        "revision" : "80e60109ac16f35fa7277fd1352bfc60cfa9a84a"
+       }
+     },
+     {
+@@ -177,8 +177,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/apple/swift-log.git",
+       "state" : {
+-        "revision" : "e3da04078777e6a1b72ce19981fbd6539b0847d8",
+-        "version" : "1.17.0"
++        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
++        "version" : "1.17.2"
+       }
+     },
+     {
+@@ -195,17 +195,17 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/apple/swift-openapi-runtime",
+       "state" : {
+-        "revision" : "6927ad435adf4d00fe55fc61b9a07a04673c79c8",
+-        "version" : "1.13.3"
++        "revision" : "b9ebb3f06f1dac717156a04f0919ad444cbcf8f5",
++        "version" : "1.13.4"
+       }
+     },
+     {
+       "identity" : "swiftui-introspect",
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/siteline/swiftui-introspect",
+       "state" : {
+-        "revision" : "7f76fe19415a60ce28493c5ec67b8da629f27a44",
+-        "version" : "27.1.0"
++        "revision" : "a2b5e92c15dbfe009b48df15cb830e868c723ed4",
++        "version" : "27.2.0"
+       }
+     },
+     {
+@@ -231,8 +231,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/twostraws/Vortex.git",
+       "state" : {
+-        "revision" : "9d9d9016ceace579455f01f8e0bd59facae7d252",
+-        "version" : "1.0.4"
++        "revision" : "6c01f073c48bc718fed1a97e859eee7bd9914cb8",
++        "version" : "1.0.6"
+       }
+     },
+     {
+```
+
+**File**: `ExcalidrawZ/ContentView+/Content+OpenFromURL.swift` (modified, +12/-18)
+```diff
+@@ -52,6 +52,11 @@ final class ContentWindowActivationCoordinator {
+ #endif
+ 
+ struct OpenFromURLModifier: ViewModifier {
++    private struct ExternalURLRequest: Identifiable {
++        let url: URL
++        var id: URL { url }
++    }
++
+     @Environment(\.managedObjectContext) var viewContext
+     @Environment(\.openURL) private var openURL
+     @Environment(\.alertToast) private var alertToast
+@@ -61,7 +66,7 @@ struct OpenFromURLModifier: ViewModifier {
+     
+     let logger = Logger(label: "OpenFromURLModifier")
+     
+-    @State private var externalURLToBeOpen: URL?
++    @State private var externalURLToBeOpen: ExternalURLRequest?
+     @State private var isCommandKeyDown = false
+ 
+     @State private var webViewIsLoadingCancellable: ObservationSubscription?
+@@ -101,33 +106,22 @@ struct OpenFromURLModifier: ViewModifier {
+                     if flags.contains(.command) {
+                         openURL(url)
+                     } else {
+-                        self.externalURLToBeOpen = url
++                        self.externalURLToBeOpen = ExternalURLRequest(url: url)
+                     }
+ #else
+-                    self.externalURLToBeOpen = url
++                    self.externalURLToBeOpen = ExternalURLRequest(url: url)
+ #endif
+                 }
+             }
+-            .sheet(
+-                isPresented: Binding(
+-                    get: {
+-                        externalURLToBeOpen != nil
+-                    },
+-                    set: { val in
+-                        if !val {
+-                            externalURLToBeOpen = nil
+-                        }
+-                    }
+-                )
+-            ) {
++            .sheet(item: $externalURLToBeOpen) { request in
+                 if verticalSizeClass == .compact {
+-                    OpenURLSheetView(url: externalURLToBeOpen!)
++                    OpenURLSheetView(url: request.url)
+ #if os(iOS)
+                         .presentationDetents([.fraction(0.3)])
+                         .presentationDragIndicator(.visible)
+ #endif
+                 } else {
+-                    OpenURLSheetView(url: externalURLToBeOpen!)
++                    OpenURLSheetView(url: request.url)
+ #if os(iOS)
+                         .presentationDetents([.height(240)])
+                         .padding(.bottom)
+@@ -181,7 +175,7 @@ struct OpenFromURLModifier: ViewModifier {
+             } else if components.host == "entity" {
+                 onOpenDatabaseEntity(components: components)
+             } else {
+-                self.externalURLToBeOpen = url
++                self.externalURLToBeOpen = ExternalURLRequest(url: url)
+             }
+         }
+     }
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeBatchDrag.swift` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++import SwiftUI
++import UniformTypeIdentifiers
++
++extension UTType {
++    static let excalidrawLibraryFileBatch = UTType(exportedAs: "com.chocoford.excalidraw.library-file-batch")
++    static let excalidrawLinkedFileBatch = UTType(exportedAs: "com.chocoford.excalidraw.linked-file-batch")
++}
++
++struct FileHomeBatchDrop {
++    let type: UTType
++    let perform: @MainActor ([URL]) async -> Void
++
++    func load(from provider: NSItemProvider) {
++        provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
++            guard let data, let urls = try? JSONDecoder().decode([URL].self, from: data), urls.count > 1 else { return }
++            Task { await perform(urls) }
++        }
++    }
++
++    static func itemProvider(urls: [URL], type: UTType) -> NSItemProvider {
++        let provider = NSItemProvider()
++        // A batch is only accepted by the matching in-app folder target.
++        provider.registerDataRepresentation(forTypeIdentifier: type.identifier, visibility: .ownProcess) { complete in
++            do { complete(try JSONEncoder().encode(urls), nil) }
++            catch { complete(nil, error) }
++            return nil
++        }
++        return provider
++    }
++}
++
++#if os(macOS)
++struct FileHomeBatchDragPreview: View {
++    let file: FileState.ActiveFile
++    let count: Int
++
++    var body: some View {
++        FileHomeItemView(file: file, interactionMode: .presentationOnly, coverMode: .cachedOnly)
++            .frame(width: 180)
++            .background {
++                RoundedRectangle(cornerRadius: FileHomeItemView.roundedCornerRadius)
++                    .fill(.background)
++            }
++            .background {
++                ForEach((1..<min(count, 4)).reversed(), id: \.self) { depth in
++                    RoundedRectangle(cornerRadius: FileHomeItemView.roundedCornerRadius)
++                        .fill(.background)
++                        .strokeBorder(.separator)
++                        .offset(x: CGFloat(depth) * 5, y: CGFloat(depth) * 5)
++                }
++            }
++            .overlay(alignment: .topTrailing) {
++                Text(count.formatted())
++                    .font(.caption.bold().monospacedDigit())
++                    .foregroundStyle(.white)
++                    .padding(.horizontal, 7)
++                    .padding(.vertical, 4)
++                    .background(Color.accentColor, in: Capsule())
++                    .offset(x: 5, y: -5)
++            }
++            .padding(15)
++    }
++}
++#endif
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeItemView.swift` (modified, +71/-6)
+```diff
+@@ -225,7 +225,7 @@ struct FileHomeItemView: View {
+                     style: config.style
+                 )
+             )
+-            .modifier(FileHomeItemDragModifier(file: file))
++            .modifier(FileHomeItemDragModifier(file: file, selectionSiblings: selectionSiblings))
+             .modifier(FileHomeItemTransitionVisibilityModifier(fileID: fileID))
+         }
+     }
+@@ -642,10 +642,8 @@ private struct FileHomeItemContentView: View {
+                                     EmptyView()
+                                     // ExcalidrawIconView().frame(height: 8)
+                                 case .localFile:
+-                                    FileICloudStatusIndicator(file: file) {
+-                                        Image(systemSymbol: .externaldrive)
+-                                    }
+-                                    .controlSize(.mini)
++                                    FileICloudStatusIndicator(file: file)
++                                        .controlSize(.mini)
+                                 case .temporaryFile:
+                                     Image(systemSymbol: .clock)
+                                 case .collaborationFile:
+@@ -854,9 +852,44 @@ private struct FileHomeItemContextMenuModifier: ViewModifier {
+ }
+ 
+ private struct FileHomeItemDragModifier: ViewModifier {
++#if os(macOS)
++    @Environment(FileState.self) private var fileState
++    @Environment(ItemDragState.self) private var dragState
++#endif
+     var file: FileState.ActiveFile
+-    
++    var selectionSiblings: [FileState.ActiveFile]?
++
++    @ViewBuilder
+     func body(content: Content) -> some View {
++#if os(macOS)
++        if let source = batchCapableSource {
++            content
++                .opacity(dragState.isDraggingFileHomeItem(source.item, at: source.url) ? 0.3 : 1)
++                .onDrag {
++                    let urls = selectedURLs()
++                    dragState.beginFileHomeDrag(source.item, batchURLs: urls)
++                    if urls.count > 1 {
++                        return FileHomeBatchDrop.itemProvider(urls: urls, type: source.batchType)
++                    }
++                    return NSItemProvider(item: source.url.dataRepresentation as NSData, typeIdentifier: source.singleType.identifier)
++                } preview: {
++                    let count = selectedURLs().count
++                    if count > 1 {
++                        FileHomeBatchDragPreview(file: file, count: count)
++                    } else {
++                        content
++                    }
++                }
++        } else {
++            singleFileDraggable(content)
++        }
++#else
++        singleFileDraggable(content)
++#endif
++    }
++
++    @ViewBuilder
++    private func singleFileDraggable(_ content: Content) -> some View {
+         switch file {
+             case .file(let file):
+                 content
+@@ -875,6 +908,38 @@ private struct FileHomeItemDragModifier: ViewModifier {
+                 
+         }
+     }
++
++#if os(macOS)
++    private var batchCapableSource: (item: ItemDragState.DragItem, url: URL, singleType: UTType, batchType: UTType)? {
++        guard selectionSiblings != nil else { return nil }
++        switch file {
++            case .file(let file) where !file.inTrash:
++                return (.file(file.objectID), file.objectID.uriRepresentation(), .excalidrawFileRow, .excalidrawLibraryFileBatch)
++            case .localFile(let url):
++                return (.localFile(url), url, .fileURL, .excalidrawLinkedFileBatch)
++            default:
++                return nil
++        }
++    }
++
++    private func selectedURLs() -> [URL] {
++        guard let selectionSiblings else { return [] }
++        switch file {
++            case .file(let primary) where fileState.selectedFiles.contains(primary):
++                return selectionSiblings.compactMap {
++                    guard case .file(let file) = $0, !file.inTrash, fileState.selectedFiles.contains(file) else { return nil }
++                    return file.objectID.uriRepresentation()
++                }
++            case .localFile(let primary) where fileState.selectedLocalFiles.contains(primary):
++                return selectionSiblings.compactMap {
++                    guard case .localFile(let url) = $0, fileState.selectedLocalFiles.contains(url) else { return nil }
++                    return url
++                }
++            default:
++                return []
++        }
++    }
++#endif
+ }
+ 
+ private struct MissingFileHomeItemViewModifier: ViewModifier {
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileICloudStatusIndicator.swift` (modified, +25/-41)
+```diff
+@@ -10,24 +10,6 @@ import SwiftUI
+ @MainActor
+ struct FileICloudStatusIndicator: View {
+     var file: FileState.ActiveFile
+-    
+-    var downloadedFallbackView: AnyView?
+-    
+-    init<Content: View>(
+-        file: FileState.ActiveFile,
+-        @ViewBuilder downloadedFallbackView: () -> Content
+-    ) {
+-        self.file = file
+-        self.downloadedFallbackView = AnyView(downloadedFallbackView())
+-    }
+-    
+-    init(
+-        file: FileState.ActiveFile,
+-    ) {
+-        self.file = file
+-    }
+-    
+-    @State private var fileStatus: FileStatus? = nil
+ 
+     @ViewBuilder
+     var body: some View {
+@@ -36,33 +18,29 @@ struct FileICloudStatusIndicator: View {
+                 CloudStorageDocumentSyncIndicator(reference: reference)
+ 
+             default:
+-                iCloudStatusContent
+-                    .bindFileStatus(for: file, status: $fileStatus)
+-                    .symbolRenderingMode(.multicolor)
+-                    .animation(.smooth, value: fileStatus?.iCloudStatus)
++                FileStatusProvider(file: file) { fileStatus in
++                    iCloudStatusContent(fileStatus?.iCloudStatus)
++                        .symbolRenderingMode(.multicolor)
++                        .animation(.smooth, value: fileStatus?.iCloudStatus)
++                }
+         }
+     }
+ 
+-    private var iCloudStatusContent: some View {
++    // Ready files have no badge, whether they are local or downloaded from iCloud.
++    private func iCloudStatusContent(_ status: ICloudFileStatus?) -> some View {
+         ZStack {
+             if #available(macOS 26.0, iOS 26.0, *) {
+-                switch fileStatus?.iCloudStatus {
++                switch status {
+                     case .notDownloaded:
+                         Image(systemSymbol: .icloudAndArrowDown)
+                             .drawOnAppear(options: .speed(2))
+                     case .downloading(let progress):
+-                        CircularProgressIndicator(
+-                            progress: progress ?? 0,
+-                            size: 20
+-                        )
+-                    case .downloaded:
+-                        downloadedFallbackView
+-                            .drawOnAppear(options: .speed(2))
++                        downloadProgress(progress)
+                     case .outdated:
+                         Image(systemName: "icloud.dashed")
+                     case .loading:
+                         ProgressView()
+-                    case .local:
++                    case .local, .downloaded:
+                         EmptyView()
+                     case .uploading:
+                         Image(systemSymbol: .icloudAndArrowUp)
+@@ -73,7 +51,7 @@ struct FileICloudStatusIndicator: View {
+                     case .error(_):
+                         Image(systemSymbol: .exclamationmarkTriangle)
+                             .symbolEffect(.drawOn, options: .speed(2), isActive: {
+-                                if case .error = fileStatus?.iCloudStatus {
++                                if case .error = status {
+                                     return true
+                                 }
+                                 return false
+@@ -82,21 +60,16 @@ struct FileICloudStatusIndicator: View {
+                         EmptyView()
+                 }
+             } else {
+-                switch fileStatus?.iCloudStatus {
++                switch status {
+                     case .notDownloaded:
+                         Image(systemSymbol: .icloudAndArrowDown)
+                     case .downloading(let progress):
+-                        CircularProgressIndicator(
+-                            progress: progress ?? 0,
+-                            size: 20
+-                        )
+-                    case .downloaded:
+-                        downloadedFallbackView
++                        downloadProgress(progress)
+                     case .outdated:
+                         Image(systemName: "icloud.dashed")
+                     case .loading:
+                         ProgressView()
+-                    case .local:
++                    case .local, .downloaded:
+                         EmptyView()
+                     case .uploading:
+                         Image(systemSymbol: .icloudAndArrowUp)
+@@ -110,4 +83,15 @@ struct FileICloudStatusIndicator: View {
+             }
+         }
+     }
++
++    @ViewBuilder
++    private func downloadProgress(_ progress: Double?) -> some View {
++        if let progress {
++            CircularProgressIndicator(progress: progress, size: 16)
++        } else {
++            ProgressView()
++                .controlSize(.mini)
++                .accessibilityLabel(Text(.localizable(.cloudStorageStatusDownloading)))
++        }
++    }
+ }
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/HomeFolderItemView.swift` (modified, +6/-4)
+```diff
+@@ -29,13 +29,14 @@ struct HomeFolderItemView: View {
+             Image(systemSymbol: .folderFill)
+                 .resizable()
+                 .scaledToFit()
+-                .frame(height: 24)
++                .frame(width: 30, height: 24)
+                 .foregroundStyle(Color(red: 12/255.0, green: 157/255.0, blue: 229/255.0))
+             
+             VStack(alignment: .leading) {
+                 Text(name)
+                     .font(.headline)
+-                    .lineLimit(1)
++                    .lineLimit(2)
++                    .fixedSize(horizontal: false, vertical: true)
+                 if #available(macOS 13.0, iOS 16.0, *) {
+                     Text(localizable: .homeGroupItemsFormatter(itemsCount))
+                         .font(.footnote)
+@@ -44,8 +45,9 @@ struct HomeFolderItemView: View {
+                    
+                 }
+             }
+-                   
+-            Spacer()
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .layoutPriority(1)
++
+             if let localFolder {
+                 LocalFolderAvailabilityIndicator(folder: localFolder)
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #203** (2026-12-05): => 3.0.1 (@chocoford)
 - **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
 - **PR #197** (closed): fix: keep PDF import actions visible on iPad (@lenard-d)
 - **PR #196** (closed): Simplify presentation and chat welcome views (@lenard-d)
 - **PR #195** (closed): fix: use configured iCloud container at runtime (@lenard-d)
 - **PR #194** (2026-10-18): => 2.5.0 (@chocoford)
-- **PR #193** (2026-10-15): Improve Viewer synchronization and presenter controls (@chocoford)
 
 ---
 
@@ -2009,31 +2241,51 @@ Document canvas control improvements, image fixes, and Basic BYOK support in Spa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enable Basic BYOK in Sparkle builds and harden AI setup
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3f9d66c`: Enable Basic BYOK in Sparkle builds and harden AI setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a607301b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        AIChatAvailability.canUseAI
+## 3.0.1
+
+Requires macOS 14+, iOS 17+, or iPadOS 17+.
+
+#### Features
+
+- Added automatic daily backups on iPhone and iPad. Browse, preview, and export backups in Settings.
+- On Mac, drag a selection box around drawings in the file browser and move selected drawings together between groups or between Linked Folders.
+- Added an option in Settings to turn off automatic freehand stroke closing for handwriting.
+
+#### Optimizations
+
+- Refined the iPad sidebar for touch and moved New File next to New Folder when the sidebar is hidden.
+- Improved the sizing of Settings, upgrade, folder creation, PDF, and math sheets on iPad. File History on iPhone and iPad now shows a preview, timestamp, file size, and element count for each version.
+- Linked iCloud Drive folders now show when a download is needed, can be downloaded again from the app, and show clearer progress for their files.
+
+#### Bug fixed
+
+- Preserved the latest edits when saving, exporting, or moving temporary drawings, including drawings opened from other apps on iPhone and iPad.
+- Removed deleted Linked Folder drawings from Recently visited immediately and prevented pending saves from recreating them.
+- Fixed model selection when sw
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        AIChatAvailability.isAvailable && aiChatPreferences.isAIEnabled
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3f9d66c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a607301b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

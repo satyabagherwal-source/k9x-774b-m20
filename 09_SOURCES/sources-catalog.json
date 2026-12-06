@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "66f02339fe4538238c10c9392dd82053425696d931285b4c92208c108dd3d462",
-    "lastHarvestedAt": "2026-12-02T06:54:14.358Z",
+    "contentHash": "c199fad32400059fd50c8c7b01dd5d98903e0afc7eb2da9c0f69c6000a9b7ead",
+    "lastHarvestedAt": "2026-12-06T05:24:16.190Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {
@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "ac59226a",
+    "sourceVersion": "91e19f97",
     "license": "Apache-2.0",
-    "contentHash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
-    "lastHarvestedAt": "2026-12-05T01:17:36.849Z",
+    "contentHash": "4971f05b40760e1e7f95e252b46bc564a3393ad705e56a5ece303765e1d4c272",
+    "lastHarvestedAt": "2026-12-06T05:24:18.481Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "252f8ddf",
+    "sourceVersion": "7599b9cd",
     "license": "Apache-2.0",
-    "contentHash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
-    "lastHarvestedAt": "2026-12-05T06:40:55.173Z",
+    "contentHash": "fe0fd20347b18f315c6eb3159c252a4806f84d43bd61edbb6f6e0da7adb6e7df",
+    "lastHarvestedAt": "2026-12-06T05:24:31.405Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -12643,10 +12643,10 @@
     "repository": "chocoford/ExcalidrawZ",
     "platform": "github",
     "sourceUrl": "https://github.com/chocoford/ExcalidrawZ",
-    "sourceVersion": "ccb0ee62",
+    "sourceVersion": "a607301b",
     "license": "MIT",
-    "contentHash": "aab33b98e75cedf7492ce0e2c92aa9236417fbaf21f9d7264ffcd873cae0ec21",
-    "lastHarvestedAt": "2026-12-03T15:10:49.466Z",
+    "contentHash": "c2dbe075ece15becb4c6bd2eb64624ca84b289b77e846d24cb34f61530eb9d63",
+    "lastHarvestedAt": "2026-12-06T05:24:23.452Z",
     "learningId": "learn-github-chocoford-excalidrawz"
   },
   "searchsolved-search-solved-public-seo": {

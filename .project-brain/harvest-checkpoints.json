@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:15:28.800Z",
+  "last_updated": "2026-12-06T05:24:31.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "66f02339fe4538238c10c9392dd82053425696d931285b4c92208c108dd3d462",
-      "verified_at": "2026-12-02T06:54:14.367Z",
+      "content_hash": "c199fad32400059fd50c8c7b01dd5d98903e0afc7eb2da9c0f69c6000a9b7ead",
+      "verified_at": "2026-12-06T05:24:16.196Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:54:14.367Z"
+      "last_updated": "2026-12-06T05:24:16.196Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
-      "verified_at": "2026-12-05T01:17:36.856Z",
+      "content_hash": "4971f05b40760e1e7f95e252b46bc564a3393ad705e56a5ece303765e1d4c272",
+      "verified_at": "2026-12-06T05:24:18.488Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:17:36.856Z"
+      "last_updated": "2026-12-06T05:24:18.488Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
-      "verified_at": "2026-12-05T06:40:55.181Z",
+      "content_hash": "fe0fd20347b18f315c6eb3159c252a4806f84d43bd61edbb6f6e0da7adb6e7df",
+      "verified_at": "2026-12-06T05:24:31.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:40:55.181Z"
+      "last_updated": "2026-12-06T05:24:31.411Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -19056,14 +19056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chocoford-excalidrawz",
-      "content_hash": "aab33b98e75cedf7492ce0e2c92aa9236417fbaf21f9d7264ffcd873cae0ec21",
-      "verified_at": "2026-12-03T15:10:49.475Z",
+      "content_hash": "c2dbe075ece15becb4c6bd2eb64624ca84b289b77e846d24cb34f61530eb9d63",
+      "verified_at": "2026-12-06T05:24:23.498Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:10:49.475Z"
+      "last_updated": "2026-12-06T05:24:23.498Z"
     },
     "searchsolved/search-solved-public-seo": {
       "repository": "searchsolved/search-solved-public-seo",

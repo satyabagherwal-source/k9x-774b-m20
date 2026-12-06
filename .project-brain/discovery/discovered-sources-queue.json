@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T04:51:21.192Z",
+  "updated_at": "2026-12-06T05:24:37.473Z",
   "stats": {
-    "total_discovered": 14807,
-    "approved_pending_harvest": 14074,
+    "total_discovered": 14816,
+    "approved_pending_harvest": 14083,
     "harvested_count": 0,
     "rejected_count": 733,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14074,
+      "COMMUNITY_AND_EXPERT": 14083,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -320653,6 +320653,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-291EA132A3A1": {
+      "id": "SRC-291EA132A3A1",
+      "url": "https://github.com/user-attachments/assets/4fa5730e-c93a-4a74-99c4-bb3cc8ba88ad",
+      "title": "https://github.com/user-attachments/assets/4fa5730e-c93a-4a74-99c4-bb3cc8ba88ad",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:35.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-CF87F71FBFA6": {
+      "id": "SRC-CF87F71FBFA6",
+      "url": "https://github.com/user-attachments/assets/44c66a90-9247-4d24-8a59-8acda9cc015c",
+      "title": "https://github.com/user-attachments/assets/44c66a90-9247-4d24-8a59-8acda9cc015c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:35.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-917A2B512148": {
+      "id": "SRC-917A2B512148",
+      "url": "https://github.com/onevcat/Kingfisher.git",
+      "title": "https://github.com/onevcat/Kingfisher.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:36.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-98C5D98F947E": {
+      "id": "SRC-98C5D98F947E",
+      "url": "https://github.com/chocoford/LLMCore.git",
+      "title": "https://github.com/chocoford/LLMCore.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-BEE9CA1298B0": {
+      "id": "SRC-BEE9CA1298B0",
+      "url": "https://github.com/chocoford/LLMKit.git",
+      "title": "https://github.com/chocoford/LLMKit.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-0F6FA789E3CC": {
+      "id": "SRC-0F6FA789E3CC",
+      "url": "https://github.com/MacPaw/OpenAI.git",
+      "title": "https://github.com/MacPaw/OpenAI.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.172Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-DF1C07B51917": {
+      "id": "SRC-DF1C07B51917",
+      "url": "https://github.com/apple/swift-log.git",
+      "title": "https://github.com/apple/swift-log.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-4EACFC2CD6B5": {
+      "id": "SRC-4EACFC2CD6B5",
+      "url": "https://github.com/apple/swift-openapi-runtime",
+      "title": "https://github.com/apple/swift-openapi-runtime",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-D69181D6F7AC": {
+      "id": "SRC-D69181D6F7AC",
+      "url": "https://github.com/twostraws/Vortex.git",
+      "title": "https://github.com/twostraws/Vortex.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:24:37.473Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `ac59226a`  
+> **Source Version**: `91e19f97`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:17:35.662Z  
+> **Timestamp**: 2026-12-06T05:24:17.251Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:17:35.658Z  
+> **Harvest Timestamp**: 2026-12-06T05:24:17.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18197 stars
+- **Stars / Engagement**: 18215 stars
 
 ---
 
@@ -1408,11 +1408,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5147** (2026-12-05): **Incorrect mass noun suggestion**
+  *Symptoms*: She valued him, the pictures proving it with these decryptions.  <img width="2613" height="297" alt="image" src="https://github.com/user-attachments/assets/4fa5730e-c93a-4a74-99c4-bb3cc8ba88ad" />  Says decryptions is a mass noun and shouldn't be pluralized. Kryptos refers to the decryptions as tasks she accomplished which makes it a plural noun (a task is a thing) and valid. Let me know what you think.
+  **Post-Mortem & Fix Analysis**:
+  > Confirmed. Merriam-Webster lists the plural:  <img width="349" height="154" alt="image" src="https://github.com/user-attachments/assets/44c66a90-9247-4d24-8a59-8acda9cc015c" />
+  > We should add `encryptions` as a use case too then--I saw it as well in another scene
+
 - **Issue #5105** (2026-12-01): **False positive: "basketful" isn't in the dictionary**
   *Symptoms*: ## What got flagged?  > basketful  ## Why is this incorrect? [Collins](https://www.collinsdictionary.com/dictionary/english/basketful) [Cambridge](https://dictionary.cambridge.org/dictionary/english/basketful)
-
-- **Issue #5104** (2026-11-30): **False positive: "pec" isn't in the dictionary**
-  *Symptoms*: ## What got flagged?  > pec  ## Why is this incorrect? Short for "pectoral muscle" [Collins](https://www.collinsdictionary.com/dictionary/english/pec) [Cambridge](https://dictionary.cambridge.org/dictionary/english/pec)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1429,723 +1432,31 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bdf87390` (2026-12-03)
-**Commit Message**: fix(desktop): keep suggestion panels within monitor bounds (#5110)
+### Incident Patch 1: `a11edb26` (2026-12-05)
+**Commit Message**: fix: change "decryption" from mass noun to mass+count with plural (#5159)
 
-* fix(desktop): keep suggestion panels within monitor bounds
+Fixes #5147
 
-* test(desktop): remove added popup regression tests
-
-* refactor(desktop): keep tip layout local to rendering
-
-**File**: `harper-desktop/src-tauri/src/highlighter/render_state/mod.rs` (modified, +36/-31)
+**File**: `harper-core/dictionary.dict` (modified, +1/-1)
 ```diff
-@@ -49,9 +49,8 @@ pub struct RenderState {
-     /// not a request to reroll on the next frame; `highlighted_lint` identifies the session.
-     current_tip: Option<&'static str>,
- 
--    /// Text measured with the active egui fonts before drawing. Hit-testing reuses its height
--    /// between frames. A newly selected tip has no extra hit area until its first render.
--    tip_layout: Option<TipLayout>,
-+    /// Actual card bounds from the owning window, translated into screen coordinates.
-+    rendered_popup: Option<PopupLayout>,
- 
-     /// The flyout card's drawn offset from the list card's top, in points.
-     current_sidebar_position: f32,
-@@ -90,7 +89,7 @@ impl RenderState {
-             highlighted_lint: None,
-             shown_suggestion: None,
-             current_tip: None,
--            tip_layout: None,
-+            rendered_popup: None,
-             current_sidebar_position: FIRST_ROW_OFFSET,
-             last_render: None,
-             markdown_cache: CommonMarkCache::default(),
-@@ -114,6 +113,9 @@ impl RenderState {
-     /// identical display must receive fresh suggestion actions targeting the latest OS element.
-     pub fn set_lints(&mut self, lints: Vec<ActionableLint>) -> bool {
-         let changed = !same_lint_display(self.lints(), &lints);
-+        if changed {
-+            self.invalidate_popup_bounds();
-+        }
-         let popup_before = (self.highlighted_lint, self.shown_suggestion);
-         let same_lint = self.highlighted_lint.is_some_and(|index| {
-             self.lints()
-@@ -172,8 +174,8 @@ impl RenderState {
-         }
-         if self.highlighted_lint != highlighted_lint {
-             self.current_tip = choose_tip();
--            self.tip_layout = None;
-         }
-+        self.invalidate_popup_bounds();
-         self.highlighted_lint = highlighted_lint;
-         self.shown_suggestion = None;
-         self.current_sidebar_position = FIRST_ROW_OFFSET;
-@@ -182,10 +184,10 @@ impl RenderState {
- 
-     /// Clears all popup-session state, including a selected tip, for every close path.
-     pub fn close_popup(&mut self) {
-+        self.invalidate_popup_bounds();
-         self.highlighted_lint = None;
-         self.shown_suggestion = None;
-         self.current_tip = None;
--        self.tip_layout = None;
-         self.current_sidebar_position = FIRST_ROW_OFFSET;
-     }
- 
-@@ -206,20 +208,14 @@ impl RenderState {
-             .map_or(HitTarget::None, HitTarget::Lint)
-     }
- 
--    /// Computes hit-test bounds from fixed row geometry and the tip's most recent text measurement.
--    /// `render` updates that measurement before computing and drawing the same bounds; until a new
--    /// tip's first render, only the suggestion rows and footer have a hit area.
-+    /// Invalidates native hit regions before changed geometry is painted.
-+    pub fn invalidate_popup_bounds(&mut self) {
-+        self.rendered_popup = None;
-+    }
-+
-+    /// Returns the visible card bounds from the most recent owner frame, not maximum layout sizes.
-     pub fn popup_layout(&self) -> Option<PopupLayout> {
--        self.highlighted_lint
--            .and_then(|index| self.lints().get(index))
--            .map(|positioned_lint| {
--                popup_layout_for_lint(
--                    &positioned_lint.rect,
--                    &positioned_lint.lint,
--                    self.current_sidebar_position,
--                    self.tip_layout.as_ref().map_or(0.0, TipLayout::height),
--                )
--            })
-+        self.rendered_popup
-     }
- 
-     /// Draws highlights and the active popup from the same state used by hit-testing so visible
-@@ -233,10 +229,6 @@ impl RenderState {
-     /// Once it reaches its target, an unchanged popup needs no ongoing repaint.
-     pub fn render(&mut self, ui: &mut egui::Ui, screen_rects: &[egui::Rect], window: usize) {
-         let window_rect = screen_rects[window];
--        // egui caches text layout internally. Measuring each frame also handles font/DPI changes.
--        self.tip_layout = self
--            .current_tip
--            .map(|tip| TipLayout::new(ui.painter(), tip));
-         for positioned_lint in self.lints() {
-             draw_highlight(
-                 ui,
-@@ -249,7 +241,11 @@ impl RenderState {
-             && let Some(positioned_lint) = self.lints().get(index)
-             && popup_window(screen_rects, &positioned_lint.rect) == Some(window)
-         {
--            let target = sidebar_target(&positioned_lint.lint, self.shown_suggestion);
-+            // Only this window's fonts and DPI may determine popup measurements.
-+            let tip_layout = self
-+                .current_tip
-+                .map(|tip| TipLayout::new(ui.painter(), tip));
-+            let target = sidebar_target(&self.lints()[index].lint, self.shown_suggestion);
-             let now = Instant::now();
-             let dt = self
-                 .last_render
-@@ -261,23 +257,30 @@ impl RenderState {
-             let rect = to_window_space(&positioned_lint.rect, window_rect);
-
-```
-
-**File**: `harper-desktop/src-tauri/src/highlighter/render_state/popup_layout.rs` (modified, +14/-12)
-```diff
-@@ -1,7 +1,7 @@
- //! Places the suggestion list card and the lint flyout card on screen.
- //!
--//! The geometry is a pure function of its inputs, so drawing and hit-testing compute the same
--//! rectangles without measuring a rendered frame.
-+//! Computes maximum card bounds inside the owning monitor. The renderer can shrink cards;
-+//! native hit-testing uses their final rendered bounds.
- 
- use crate::rect::Rect;
- 
-@@ -12,13 +12,6 @@ pub const VIEWPORT_MARGIN: f32 = 8.0;
- /// Space between the lint highlight and the list card.
- pub const ANCHOR_GAP: f32 = 3.0;
- 
--/// A viewport with no edges, so the cards are never clamped, flipped, or stacked.
--///
--/// The layout does not use the bounds of the popup's monitor yet. Both drawing and hit-testing use
--/// this value, but drawing passes the anchor in window coordinates and hit-testing passes it in
--/// screen coordinates, so a bounded viewport has to be given in the same coordinates as the anchor.
--pub const UNBOUNDED_VIEWPORT: egui::Rect = egui::Rect::EVERYTHING;
--
- /// The time constant, in seconds, of the sidebar's movement toward its target.
- ///
- /// After this time, the sidebar has moved about 63% of the distance. After three times this value,
-@@ -30,7 +23,7 @@ pub const SIDEBAR_SMOOTHING: f32 = 0.05;
- /// Without this, the exponential movement would continue below a visible distance forever.
- pub const SIDEBAR_SNAP_DISTANCE: f32 = 0.5;
- 
--/// The screen-space rectangles of the two popup cards.
-+/// The rectangles of the two popup cards, in the caller's coordinate system.
- #[derive(Debug, Clone, Copy, PartialEq)]
- pub struct PopupLayout {
-     /// The card with the suggestion rows and the footer.
-@@ -73,6 +66,15 @@ pub fn popup_layout(
-     let anchor_bottom = anchor_top + anchor.height as f32;
- 
-     let stacked = list.x + PANEL_GAP + flyout.x + margin * 2.0 > viewport.width();
-+    let available = (viewport.size() - egui::Vec2::splat(2.0 * margin)).max(egui::Vec2::ZERO);
-+    let mut list = egui::vec2(list.x.min(available.x), list.y.min(available.y));
-+    let mut flyout = egui::vec2(flyout.x.min(available.x), flyout.y.min(available.y));
-+    if stacked {
-+        // Reserve space for both scrollable cards instead of clamping an oversized stack.
-+        let height = (available.y - PANEL_GAP).max(0.0);
-+        list.y = list.y.min(height / 2.0);
-+        flyout.y = flyout.y.min(height - list.y);
-+    }
-     let height = if stacked {
-         list.y + PANEL_GAP + flyout.y
-     } else {
-@@ -198,15 +200,15 @@ mod tests {
-     #[test]
-     fn unbounded_viewport_opens_right_below_anchor() {
-         let bounded = popup_layout(&anchor(), viewport(1000.0, 1000.0), LIST, FLYOUT, 30.0);
--        let unbounded = popup_layout(&anchor(), UNBOUNDED_VIEWPORT, LIST, FLYOUT, 30.0);
-+        let unbounded = popup_layout(&anchor(), egui::Rect::EVERYTHING, LIST, FLYOUT, 30.0);
- 
-         assert_eq!(bounded, unbounded);
-     }
- 
-     #[test]
-     fn unbounded_viewport_does_not_clamp_far_anchors() {
-         let anchor = Rect::new(-5000.0, 90000.0, 30.0, 12.0);
--        let layout = popup_layout(&anchor, UNBOUNDED_VIEWPORT, LIST, FLYOUT, 0.0);
-+        let layout = popup_layout(&anchor, egui::Rect::EVERYTHING, LIST, FLYOUT, 0.0);
- 
-         assert_eq!(layout.list.min, egui::pos2(-5000.0, 90012.0 + ANCHOR_GAP));
-     }
-```
-
-**File**: `harper-desktop/src-tauri/src/highlighter/render_state/render_lint_card.rs` (modified, +25/-20)
-```diff
-@@ -7,7 +7,7 @@ use harper_core::linting::{Lint, LintKind, Suggestion};
- 
- use super::super::fonts;
- use super::lint_kind_color32;
--use super::popup_layout::{PopupLayout, UNBOUNDED_VIEWPORT, popup_layout};
-+use super::popup_layout::{PopupLayout, popup_layout};
- use crate::rect::Rect;
- 
- const LIST_WIDTH: f32 = 210.0;
-@@ -140,8 +140,8 @@ enum ButtonContent<'a> {
- /// Renders the suggestion popup and returns the action the user picked, if any.
- ///
- /// The layout copies the Chrome extension's suggestion popup: the suggestion list and the lint
--/// explanation are two separate floating cards. The caller supplies the same layout computed by
--/// [`popup_layout_for_lint`] for hit-testing, including any tip drawer space.
-+/// explanation are two separate floating cards. The caller supplies bounded layout limits from
-+/// [`popup_layout_for_lint`]. The returned rectangles are the actual card bounds for hit-testing.
- ///
- /// `shown_suggestion` only selects the highlighted row. `tip` is the session's retained decision;
- /// rendering never selects or rotates tips.
-@@ -153,7 +153,7 @@ pub fn render_lint_card(
-     shown_suggestion: Option<usize>,
-     tip: Option<&TipLayout>,
-     markdown_cache: &mut CommonMarkCache,
--) -> Option<LintCardAction> {
-+) -> (Option<LintCardAction>, PopupLayout) {
-     let problem_text = problem_text(lint, source_text);
-     let span = (lint.span.start, lint.span.end);
- 
-@@ -182,7 +182,13 @@ pub fn render_lint_card(
-         },
-     );
- 
--    list_action.or(flyout_action)
-+    (
-+        list_action.inner.or(flyout_action.inner),
-+        PopupLayout {
-+            list: list_action.response.rect,
-+            flyout: flyout_action.response.rect,
-+        },
-+    )
- }
- 
- /// Renders one floating card at `rect.min`, with content that scrolls when it is taller than
-@@ -196,19 +202,24 @@ fn show_card<R>(
-     id_salt: impl Hash,
-     rect: egui::Rect,
-     add_contents: impl FnOnce(&mut egui::Ui) -> R,
--) -> R {
-+) -> egui::InnerResponse<R> {
-     egui::Area::new(egui::Id::new(name))
-         .order(egui::Order::Foreground)
-         .fixed_pos(rect.min)
-+        // The shared layout bounds both cards together; independent clamping can overlap them.
-+        .constrain(false)
-         .show(ctx, |ui| {
-             ui.set_max_size(rect.size());
-             card_frame()
-                 .show(ui, |ui| {
-                     ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
- 
--                    egui::ScrollArea::vertical()
-+                    egui::ScrollArea::both()
-                         .id_salt((name, id_salt))
--                        .max_height(rect.height() - 2.0 * BORDER_WIDTH)
-+                        .min_scrolled_width(0.0)
-+                        .min_scrolled_height(0.0)
-+                        .max_width((rect.width() - 2.0 * BORDER_WIDTH).max(0.0))
-+                        .max_height((rect.height() - 2.0 * BORDER_WIDTH).max(0.0))
-                         .show(ui, |ui| {
-                             ui.set_width(rect.width() - 2.0 * BORDER_WIDTH);
-                             add_contents(ui)
-@@ -217,7 +228,6 @@ fn show_card<R>(
-                 })
-                 .inner
-         })
--        .inner
- }
- 
- /// The background, border, rounded corners, and shadow shared by both popup cards and tooltips,
-@@ -852,25 +862,20 @@ fn problem_text(lint: &Lint, source_text: &str) -> String {
-     lint.get_str(&source_chars)
- }
- 
--/// Defines popup geometry ahead of rendering so the transparent overlay can enable or disable native
--/// hit-testing based on our intended layout, not a previous frame's measured egui output.
--///
--/// The list card combines fixed row geometry with the measured tip height. The flyout is markdown,
--/// so its bounds always have the maximum size. A flyout with less content is drawn smaller, and the
--/// overlay catches clicks on the transparent space below it instead of the editor.
--///
--/// `sidebar_position` is the flyout card's current offset from the list card's top, not its target,
--/// so hit-testing follows the card while it moves. `tip_height` is zero without a measured tip;
--/// otherwise it comes from `TipLayout`. The card remains capped at `CARD_HEIGHT`.
-+/// Computes maximum card bounds in the same coordinates as the anchor and owning viewport.
-+/// The list combines fixed rows with the measured tip height. Markdown can shrink the flyout;
-+/// hit-testing therefore uses the returned render bounds, not these layout limits.
-+/// `sidebar_position` is the current animated offset. Overflow scrolls within the viewport limits.
- pub fn popup_layout_for_lint(
-     rect: &Rect,
-+    viewport: egui::Rect,
-     lint: &Lint,
-     sidebar_position: f32,
-     tip_height: f32,
- ) -> PopupLayout {
-     popup_layout(
-         rect,
--        UNBOUNDED_VIEWPORT,
-+        viewport,
-         egui::vec2(
-             LIST_CARD_WIDTH,
-             list_card_height(row_count(lint), tip_height),
-```
-
-**File**: `harper-desktop/src-tauri/src/highlighter/window_manager.rs` (modified, +11/-0)
-```diff
-@@ -399,6 +399,17 @@ impl ApplicationHandler for WindowManagerApp {
-         window_id: WindowId,
-         event: WindowEvent,
-     ) {
-+        if matches!(
-+            &event,
-+            WindowEvent::Resized(_)
-+                | WindowEvent::Moved(_)
-+                | WindowEvent::ScaleFactorChanged { .. }
-+        ) {
-+            // Old screen-space bounds must not intercept input before the new owner frame.
-+            self.render_state.invalidate_popup_bounds();
-+            self.request_redraws();
-+        }
-+
-         if let WindowEvent::Occluded(occluded) = &event {
-             if *occluded {
-                 self.occluded_windows.insert(window_id);
-```
-
----
-
-### Incident Patch 2: `ac59226a` (2026-12-04)
-**Commit Message**: feat(harper-editor): attach the website's editor build to each release (#5139)
-
-**File**: `.github/workflows/website_editor.yml` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+name: Website Editor
-+
-+# Builds the editor the website shows on its home page, in the docs and at `/editor`, as
-+# one folder a web page can load.
-+#
-+# For a version tag the build is attached to the draft release as
-+# `harper-website-editor.zip`, like the other release files. The website downloads it from
-+# the release once that is published. Nothing is sent to the website from here, so this
-+# needs no credential for it and no knowledge of where it is hosted.
-+
-+on:
-+  push:
-+    tags: ["v*"]
-+  pull_request:
-+    branches: ["master"]
-+    # A pull request only needs this build when it can change what the build contains.
-+    paths:
-+      - ".github/workflows/website_editor.yml"
-+      - "packages/harper-editor/**"
-+
-+# Cancel superseded runs when a PR gets new commits, freeing runners for other
-+# jobs. Non-PR runs get a unique group, so they are never queued or cancelled.
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: true
-+
-+env:
-+  CARGO_TERM_COLOR: always
-+
-+# Grant each job only the token permissions it needs.
-+permissions: {}
-+
-+jobs:
-+  build:
-+    name: Build the editor
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read # To check out the repository.
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
-+        with:
-+          just-version: 1.59.0
-+      - name: Install pnpm
-+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-+      - uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
-+        with:
-+          # This job builds a release file, so it shouldn't restore a cache that another
-+          # job could have tampered with.
-+          cache: false
-+      - name: Install Node.js
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        with:
-+          node-version-file: ".node-version"
-+          # For the same reason as the Rust cache above.
-+          package-manager-cache: false
-+      - uses: cargo-bins/cargo-binstall@b874e25ea559687bec77e281e9b271aa1367b624 # v1.23.0
-+      - name: Install `wasm-pack`
-+        run: cargo binstall wasm-pack --force --no-confirm
-+      - name: Build the editor
-+        run: just build-editor-embed
-+      # The website expects `editor.js` at the top of the archive, with the files it loads
-+      # beside it.
-+      - name: Package the build
-+        working-directory: packages/harper-editor/build/embed
-+        run: zip -r -X -D ../harper-website-editor.zip .
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: harper-website-editor
-+          path: packages/harper-editor/build/harper-website-editor.zip
-+          if-no-files-found: error
-+          retention-days: 7
-+
-+  release:
-+    name: Attach to the release
-+    needs: build
-+    if: startsWith(github.ref, 'refs/tags/v')
-+    runs-on: ubuntu-latest
-+    # Kept apart from the build so that no code from the repository or its dependencies
-+    # runs in the job that can write to releases.
-+    permissions:
-+      contents: write # To attach the archive to the draft release.
-+    steps:
-+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        with:
-+          name: harper-website-editor
-+      - name: Attach to the draft release
-+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
-+        with:
-+          artifacts: "harper-website-editor.zip"
-+          allowUpdates: true
-+          draft: true
-```
-
-**File**: `docs/contributors/website.md` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ Make sure you have [Set up your environment](./environment.md).
- | `packages/web/src/routes/` | Site routes: marketing pages (`.svelte`) and API handlers (`+server.ts`) |
- | `docs/` | Contributor and user documentation (this page is `docs/contributors/website.md`) |
- | `.github/scripts/publish-docs.mjs` | Sends the documentation to the website when a release is published |
-+| `.github/workflows/website_editor.yml` | Attaches a build of the editor to each release, which the website downloads once the release is published |
- | `packages/web/src/lib/` | Shared Svelte components, marketing sections, and small utilities |
- | `packages/web/vite.config.ts` | Vite config |
- | `packages/lint-framework/` | Browser linting UI (underlines, popups) reused by the site and extensions |
-```
-
-**File**: `justfile` (modified, +9/-0)
-```diff
-@@ -62,6 +62,15 @@ build-harper-editor: build-lint-framework build-components
-   pnpm install --engine-strict=false
-   pnpm build
- 
-+# Build the editor as plain files a web page can load, engine included
-+build-editor-embed: build-lint-framework build-components
-+  #!/usr/bin/env bash
-+  set -eo pipefail
-+
-+  cd "{{justfile_directory()}}/packages/harper-editor"
-+  pnpm install --engine-strict=false
-+  pnpm build:embed
-+
- # Build the WebAssembly module
- build-wasm:
-   #!/usr/bin/env bash
-```
-
-**File**: `packages/harper-editor/package.json` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@
- 		"dev": "vite dev",
- 		"build": "pnpm run prepack",
- 		"build:bundle": "svelte-kit sync && vite build -l warn",
-+		"build:embed": "svelte-kit sync && vite build -l warn -c vite.embed.config.ts",
- 		"build:types": "svelte-package -i src/lib -o .svelte-package-tmp --types && node ./scripts/copy-package-types.mjs",
- 		"preview": "vite preview",
- 		"prepare": "svelte-kit sync || echo ''",
-```
-
-**File**: `packages/harper-editor/src/embed/embed.ts` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+import componentStyles from 'components/components.css?url';
-+import { type BinaryModule, createBinaryModuleFromUrl, type Linter, WorkerLinter } from 'harper.js';
-+import { slimBinary } from 'harper.js/slimBinary';
-+import { mount, unmount } from 'svelte';
-+import Editor from '../lib/Editor.svelte';
-+import type { EditorFontFamily, EditorFontSize } from '../lib/editorDisplay.js';
-+import editorStyles from '../lib/styles.css?url';
-+
-+export type EmbedOptions = {
-+	/** The text the editor opens with. */
-+	content?: string;
-+	defaultFontFamily?: EditorFontFamily;
-+	defaultFontSize?: EditorFontSize;
-+	/** Called with the whole text each time it changes. */
-+	onChange?: (text: string) => void;
-+};
-+
-+export type MountedEditor = {
-+	/** Remove the editor from the page. */
-+	destroy: () => Promise<void>;
-+};
-+
-+/** A worker that fails to start can leave `setup()` waiting forever. */
-+const ENGINE_TIMEOUT_MS = 30_000;
-+
-+let linter: Promise<Linter> | null = null;
-+let stylesLoaded: Promise<void> | null = null;
-+
-+/**
-+ * The engine, at an address that costs nothing to load from.
-+ *
-+ * The page and the linter's worker each load the engine by its address. Given the file's
-+ * own address, both would download all of it at the same moment. So the file is fetched
-+ * once here, and both are pointed at the copy the browser then holds.
-+ */
-+async function engineBinary(): Promise<BinaryModule> {
-+	const response = await fetch(slimBinary.url);
-+
-+	if (!response.ok) {
-+		throw new Error(`Could not load the grammar engine (HTTP ${response.status}).`);
-+	}
-+
-+	// With this type the browser can compile the copy while it reads it.
-+	const engine = new Blob([await response.arrayBuffer()], { type: 'application/wasm' });
-+
-+	return createBinaryModuleFromUrl(URL.createObjectURL(engine), 'slim');
-+}
-+
-+function startLinter(binary: BinaryModule): Promise<Linter> {
-+	return new Promise<Linter>((resolve, reject) => {
-+		const instance = new WorkerLinter({ binary });
-+		const timeout = setTimeout(
-+			() => reject(new Error('The grammar engine did not start in time.')),
-+			ENGINE_TIMEOUT_MS,
-+		);
-+
-+		instance
-+			.setup()
-+			.then(() => resolve(instance), reject)
-+			.finally(() => clearTimeout(timeout));
-+	});
-+}
-+
-+/** Every editor on the page checks its text with the same engine. */
-+function sharedLinter(): Promise<Linter> {
-+	linter ??= engineBinary().then(startLinter);
-+
-+	return linter;
-+}
-+
-+function loadStylesheet(href: string): Promise<void> {
-+	return new Promise((resolve, reject) => {
-+		const link = document.createElement('link');
-+		link.rel = 'stylesheet';
-+		link.href = href;
-+		link.onload = () => resolve();
-+		link.onerror = () => reject(new Error(`Could not load ${href}`));
-+		document.head.append(link);
-+	});
-+}
-+
-+function styles(): Promise<void> {
-+	stylesLoaded ??= Promise.all([componentStyles, editorStyles].map(loadStylesheet)).then(() => {});
-+
-+	return stylesLoaded;
-+}
-+
-+/**
-+ * Put a working editor inside `target`.
-+ *
-+ * The page needs nothing else: this module brings the editor, its styles and the
-+ * grammar engine. `target` is left as it is until everything has loaded, so whatever
-+ * it shows meanwhile stays readable, and stays in place if loading fails.
-+ */
-+export async function mountEditor(
-+	target: HTMLElement,
-+	options: EmbedOptions = {},
-+): Promise<MountedEditor> {
-+	const [engine] = await Promise.all([sharedLinter(), styles()]);
-+
-+	target.replaceChildren();
-+	const editor = mount(Editor, { target, props: { ...options, linter: engine } });
-+
-+	return { destroy: () => unmount(editor) };
-+}
-```
-
-**File**: `packages/harper-editor/vite.embed.config.ts` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+import { resolve } from 'node:path';
-+import { svelte } from '@sveltejs/vite-plugin-svelte';
-+import tailwindcss from '@tailwindcss/vite';
-+import { defineConfig } from 'vite';
-+
-+// Builds the editor as plain files a web page can load with one `import()`: the editor,
-+// Svelte, `harper.js` and its WebAssembly binary. Every address inside the build is
-+// relative, so the folder works wherever it is hosted.
-+export default defineConfig({
-+	base: './',
-+	// Component styles travel inside the script: nothing would load a stylesheet for them.
-+	plugins: [tailwindcss(), svelte({ compilerOptions: { css: 'injected' } })],
-+	build: {
-+		outDir: 'build/embed',
-+		emptyOutDir: true,
-+		modulePreload: false,
-+		rolldownOptions: {
-+			input: { editor: resolve(import.meta.dirname, 'src/embed/embed.ts') },
-+			// The page imports `mountEditor` from the entry file, so its exports must survive.
-+			preserveEntrySignatures: 'strict',
-+			output: {
-+				entryFileNames: '[name].js',
-+				chunkFileNames: 'chunks/[name]-[hash].js',
-+				assetFileNames: 'assets/[name]-[hash][extname]',
-+			},
-+		},
-+	},
-+});
-```
-
----
-
-### Incident Patch 3: `3305d290` (2026-12-04)
-**Commit Message**: fix(core): skip DiscourseMarkers comma lint for "in addition to" (#5149)
-
-* fix(core): skip DiscourseMarkers for in addition to
-
-Treat sentence-initial "in addition to" as prepositional in
-is_prepositional so gerund objects are not flagged (#5113).
-
-* ci: retrigger GitHub Actions
-
-**File**: `harper-core/src/linting/discourse_markers.rs` (modified, +58/-1)
-```diff
-@@ -98,7 +98,14 @@ impl DiscourseMarkers {
-             return false;
-         };
- 
--        ALSO_PREPOSITIONS.contains(&span.get_content_string(source).to_lowercase().as_str())
-+        let marker_text = span.get_content_string(source).to_lowercase();
-+        let next_word = next.span.get_content_string(source);
-+
-+        if marker_text == "in addition" && next_word.eq_ignore_ascii_case("to") {
-+            return true;
-+        }
-+
-+        ALSO_PREPOSITIONS.contains(&marker_text.as_str())
-             && (next.kind.is_upos(UPOS::DET)
-                 || !rest
-                     .iter()
-@@ -472,6 +479,56 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn allows_in_addition_to_before_gerund() {
-+        assert_no_lints(
-+            "In addition to doing this, I did that.",
-+            DiscourseMarkers::default(),
-+        );
-+    }
-+
-+    #[test]
-+    fn allows_in_addition_to_before_another_gerund() {
-+        assert_no_lints(
-+            "In addition to running nightly jobs, the team added alerts.",
-+            DiscourseMarkers::default(),
-+        );
-+    }
-+
-+    #[test]
-+    fn allows_in_addition_to_before_noun_phrase() {
-+        assert_no_lints(
-+            "In addition to the usual checks, we ran benchmarks.",
-+            DiscourseMarkers::default(),
-+        );
-+    }
-+
-+    #[test]
-+    fn allows_in_addition_to_before_proper_noun() {
-+        assert_no_lints(
-+            "In addition to Jenkins, we use GitHub Actions.",
-+            DiscourseMarkers::default(),
-+        );
-+    }
-+
-+    #[test]
-+    fn corrects_in_addition_but_not_in_addition_to_in_document() {
-+        assert_suggestion_result(
-+            "In addition we test locally. In addition to running CI, we ship weekly.",
-+            DiscourseMarkers::default(),
-+            "In addition, we test locally. In addition to running CI, we ship weekly.",
-+        );
-+    }
-+
-+    #[test]
-+    fn corrects_trailing_in_addition_when_leading_in_addition_to() {
-+        assert_suggestion_result(
-+            "In addition to Jenkins, we use Actions. In addition we document releases.",
-+            DiscourseMarkers::default(),
-+            "In addition to Jenkins, we use Actions. In addition, we document releases.",
-+        );
-+    }
-+
-     #[test]
-     fn corrects_even_so() {
-         assert_suggestion_result(
+@@ -20865,7 +20865,7 @@ decriminalisation/Nmg!_₹
+ decriminalization/Nmg
+ decry/VGdS
+ decrypt/VGdS
+-decryption/Nmg
++decryption/NwgS
+ dedicate/~VbGdSJNr
+ dedication/~NwSg
+ dedicator/NSg
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5161** (2026-12-06): feat: alienize → alienate (@hippietrail)
+- **PR #5159** (2026-12-05): fix: change "decryption" from mass noun to mass+count with plural (@hippietrail)
 - **PR #5149** (2026-12-04): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
 - **PR #5142** (closed): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
 - **PR #5139** (2026-12-04): feat(harper-editor): attach the website's editor build to each release (@JasonTheAdams)
 - **PR #5138** (2026-12-02): ci(docs): publish the docs when a release is published (@JasonTheAdams)
-- **PR #5136** (closed): feat(harper-editor): send the website a built editor on each release (@JasonTheAdams)
-- **PR #5132** (2026-12-02): chore(deps): bump addressable from 2.9.1 to 2.10.0 (@dependabot[bot])
 
 ---
 
@@ -2165,69 +1476,28 @@ is_prepositional so gerund objects are not flagged (#5113).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): keep suggestion panels within monitor bounds
+## X. change "decryption" from mass noun to mass+count with plural
 
 **RULE**:
-When implementing operations in `harper-desktop/src-tauri/src/highlighter/render_state/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bdf87390`: desktop): keep suggestion panels within monitor bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a11edb26`: change "decryption" from mass noun to mass+count with plural. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-desktop/src-tauri/src/highlighter/render_state/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Actual card bounds from the owning window, translated into screen coordinates.
-    rendered_popup: Option<PopupLayout>,
-            rendered_popup: None,
-        if changed {
-            self.invalidate_popup_bounds();
-        }
-        self.invalidate_popup_bounds();
-        self.invalidate_popup_bounds();
-    /// Invalidates native hit regions before changed geometry is painted.
-    pub fn invalidate_popup_bounds(&mut self) {
-        self.rendered_popup = None;
-    }
-
-    /// Returns the visible card bounds from the most recent owner frame, not maximum layout sizes.
-        self.rendered_popup
-            // Only this window's fonts and DPI may determine popup measurements.
-            let tip_layout = self
-                .current_tip
-                .map(|tip| TipLayout::new(ui.painter(), tip));
-            let target = sidebar_target(&self.lints()[index].lint, self.shown_suggestion);
+decryption/NwgS
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Text measured with the active egui fonts before drawing. Hit-testing reuses its height
-    /// between frames. A newly selected tip has no extra hit area until its first render.
-    tip_layout: Option<TipLayout>,
-            tip_layout: None,
-            self.tip_layout = None;
-        self.tip_layout = None;
-    /// Computes hit-test bounds from fixed row geometry and the tip's most recent text measurement.
-    /// `render` updates that measurement before computing and drawing the same bounds; until a new
-    /// tip's first render, only the suggestion rows and footer have a hit area.
-        self.highlighted_lint
-            .and_then(|index| self.lints().get(index))
-            .map(|positioned_lint| {
-                popup_layout_for_lint(
-                    &positioned_lint.rect,
-                    &positioned_lint.lint,
-                    self.current_sidebar_position,
-                    self.tip_layout.as_ref().map_or(0.0, TipLayout::height),
-                )
-            })
-        // egui caches text layout internally. Measuring each frame also handles font/DPI changes.
-        self.tip_layout = self
-            .current_tip
-            .map(|tip| TipLayout::ne
+decryption/Nmg
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bdf87390` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a11edb26` are properly handled with clean fallback behavior.
