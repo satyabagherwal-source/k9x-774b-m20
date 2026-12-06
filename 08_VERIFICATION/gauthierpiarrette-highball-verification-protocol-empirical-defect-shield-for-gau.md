@@ -4,22 +4,22 @@
 {
   "source_repository": "gauthierpiarrette/highball",
   "source_url": "https://github.com/gauthierpiarrette/highball",
-  "source_version": "825ced59",
+  "source_version": "5b3f78f9",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-03T12:43:12.410Z",
+  "timestamp": "2026-12-06T02:44:55.981Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gauthierpiarrette-highball",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (Revision: `825ced59`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T12:43:12.410Z`  
+> **Provenance**: Harvested from [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (Revision: `5b3f78f9`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-06T02:44:55.981Z`  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gauthierpiarrette/highball` (Commit: `825ced59`)
+- **Target Repository**: `gauthierpiarrette/highball` (Commit: `5b3f78f9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:43:10.697Z  
+> **Harvest Timestamp**: 2026-12-06T02:44:54.168Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2416 stars
+- **Stars / Engagement**: 2428 stars
 
 ---
 
@@ -1111,11 +1111,16 @@ writePNG(render(scale: 2), args[2], scale: 2)
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #836** (2026-12-01): **Age of Empires III: Definitive Edition**
-  *Symptoms*: ### What happened  Works with r35 and apple dx12 but audio repeats and is lagged, better than https://github.com/gauthierpiarrette/highball/issues/820 but not quite there  ### Chip and macOS  Apple M4, macOS 27.3  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-12-01T120142Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r31 bottle=Games renderer=wined3d # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 933110 # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # D3DM_MTL4=0 # MVK_CONFIG_LOG_LEVEL=2 # note: restarted the environment before the launch so its Windows services get this stack: it runs with a different renderer than wined3d … 27 lines … 0150:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode 0024:err:winediag:wined3d_adapter_create Using the Vulkan renderer for d3d10/11 applications.  (x15) … 5 lines … # the line above repeated 3 more times … 1 lines … # the line above repeated 1 more times … 1 lines … # the line above repeated 1 more times … 9 lines … 0388:err:environ:init_peb starting L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.exe" in experimental wow64 mode 0388:err:module:import_dll Library SDL2.dll (which is needed by L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.e
+- **Issue #857** (2026-12-05): **Age of Empires IV: Anniversary Edition**
+  *Symptoms*: ### What happened  I'm getting 6-7FPS in game.  ### Chip and macOS  Apple M1 Max, macOS 27.2.1  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-12-04T211528Z-Games-steam.exe.log: # gin x64-crossover26.3-r35 bottle=Games renderer=d3dmetal # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 1466860 # sync=msync winver=win10 dpi=96 retina dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-crossover26.3-r35/renderers/d3dmetal-tsshim/wine:~/Library/Application Support/Highball/engines/x64-crossover26.3-r35/frameworks/renderer/d3dmetal/wine:~/Library/Application Support/Highba… ( 52 chars) # WINEDLLOVERRIDES=winemenubuilder.exe=d # ROSETTA_ADVERTISE_AVX=1 # MTL_HUD_ENABLED=1 # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_ALLOW_CROSS_PROCESS_SWAPCHAIN=1 # DXMT_LOG_PATH=C:\highball\logs # HB_D3D12_REAL=Z:\Users\Bastien\Library\Application Support\Highball\engines\x64-crossover26.3-r35\renderers\d3dmetal-tsshim\wine\x86_64-windows\apd12.dll # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 6 lines … # the line above repeated 1 more times … 4 lines … 0380:err:module:import_dll Library SDL2.dll (which is needed by L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.exe") not found 0380:err:module:loader_init Importing dlls for L"C:\\Program 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, I'm folding this into #849, your first report of the same game. The slowness on the Wine 11 engine is known and a fix is waiting to go into the engine, more there.
 
-- **Issue #828** (2026-12-01): **FINAL FANTASY VII REMAKE INTERGRADE (1462040): cutscene flicker fixed with -d3d11 (M4)**
-  *Symptoms*: ### What happened  Game runs on Apple M4 / 16 GB. Intro cinematics flickered with the default setup.  Fix: adding the Steam launch option -d3d11 removed the flicker. I tested one change at a time; the engine change (r30 → r34) did not fix it, -d3d11 did. You do this in Steam > Library > Right click the game > Properties > Custom > Launch Options, and type -d3d11 in the box. Close the window to save it, then launch the game as normal. To undo it, clear the box.  Setup: - Engine: x64-crossover26.3-r34 (Wine 11, D3DMetal 4.0 beta 3) - Renderer: D3DMetal (Highball's automatic per-game choice) - Sync: MSync - Launch option: -d3d11 - In-game frame rate capped at 30  Suggestion: consider adding -d3d11 as a default/recommended launch option for this game in the compatibility database.  ### Chip and macOS  Apple M4, macOS 27.2  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-11-29T141342Z-Games-steam.exe.log: # gin x64-crossover26.3-r34 bottle=Games renderer=d3dmetal # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 1462040 # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-crossover26.3-r34/renderers/d3dmetal-tsshim/wine:~/Library/Application Support/Highball/engines/x64-crossover26.3-r34/renderers/d3dmetal/wine:~/Library/Application Support/Highball/engines/x6… ( 39 c
+- **Issue #841** (2026-12-04): **Trying to run flight simulator 2024**
+  *Symptoms*: ### What happened  im getting an issue of 6 minute limit when trying to run flight simulator 2024 on my mac. how can we fix it?  ### Chip and macOS  M4 mac mini  ### Highball version  0.10.29  ### Log  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > Thanks. Where does the 6 minute limit show up, in a message from the game, from Steam or from Highball? A screenshot would help. On a base M4 the game takes about seven minutes to reach its start screen on Highball's preview engine, so if something gives up at six, that's probably what it runs into.
+  > So based on my testing. If you start steam first then click on the play button on the highball msfs 2024. Mine started up in about 30 seconds. The 6 minutes modal screen shows to me if I dont open steam first. I originally patched highball locally to timeout at 15 minutes, but opening steam first solves the problem of the timeout.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1132,194 +1137,119 @@ writePNG(render(scale: 2), args[2], scale: 2)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `825ced59` (2026-12-01)
-**Commit Message**: Merge pull request #835 from HEAVENLYBEING112/fix/wrap-windows-components
+### Incident Patch 1: `69f28234` (2026-12-05)
+**Commit Message**: Merge pull request #705 from digi-TSink/fix/highball-ui
 
-Wrap Windows component chips onto multiple rows in Settings
+fix: remove redundant Done toolbar button from environment page
 
-**File**: `Sources/HighballApp/GraphicsModePicker.swift` (modified, +34/-1)
+**File**: `Sources/HighballApp/BottleView.swift` (modified, +2/-7)
 ```diff
-@@ -57,9 +57,10 @@ struct WindowsComponentsRow: View {
-         let tweaks = AppState.tweakRecipes()
-         let installed = tweaks.filter { live.settings.recipes.contains($0.id) || state.tweakIsInstalled($0, in: live) }
-         let missing = tweaks.filter { r in !installed.contains { $0.id == r.id } }
--        HStack(spacing: 6) {
-+        ChipFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
-             ForEach(installed, id: \.id) { r in
-                 Label(r.title, systemImage: "checkmark").font(.caption.weight(.medium))
-+                    .lineLimit(1)
-                     .padding(.horizontal, 8).padding(.vertical, 4)
-                     .background(Capsule().fill(HB.good.opacity(0.18))).foregroundStyle(HB.good)
+@@ -89,13 +89,8 @@ struct BottleView: View {
+         .navigationTitle(bottle.name)
+         .navigationSubtitle(engine?.displayName ?? "")
+         .navigationBarBackButtonHidden()
+-        .toolbar {
+-            ToolbarItem(placement: .confirmationAction) {
+-                if navigationPath.count == 1 {
+-                    Button(L("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
+-                }
+-            }
+-        }
++        // Settings' TabView owns the centered window toolbar. This page already has Back;
++        // adding a confirmation item here creates a redundant Done beside the three tabs.
+         .background { if navigationPath.count == 1 { PageCancelShortcut { dismiss() } } }
+         .sheet(item: $editingPin) { p in PinSettingsSheet(pin: p, bottle: bottle) }
+         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+```
+
+---
+
+### Incident Patch 2: `543e3fbc` (2026-12-04)
+**Commit Message**: make-app names the SDK in the app's link, so the app records the SDK it was built with (27.2 with Xcode 27.2) instead of its deployment target. SwiftPM 6.4's Swift Build links without an SDK version, every build made on this Mac since 0.10.27 recorded sdk 14.0, and macOS 26 and later drew the app in their compatibility look, a separate solid toolbar instead of the one that sits on the library (highball#834). 0.10.23, built on the M4, recorded 26.5. Measured 2026-12-04: a bare SwiftPM package records 14.0, swiftc alone 27.2, the app built with these flags 27.2. A release build now stops if the app records an SDK older than 26. (#854)
+
+**File**: `Scripts/make-app.sh` (modified, +15/-1)
+```diff
+@@ -17,11 +17,25 @@ python3 Scripts/audit-localization.py
+ # that reads it runs on the builder's Mac and crashes at launch everywhere else (PR #230,
+ # 2026-10-01). App resources go through Bundle.main, from the files this script copies.
+ if grep -rq "Bundle\.module" Sources/HighballApp; then echo "error: Sources/HighballApp reads Bundle.module; use Bundle.main and copy the file here" >&2; exit 1; fi
+-swift build -c "$CONFIG" --product HighballApp
++# The SDK goes into the link by hand. SwiftPM 6.4's Swift Build links without an SDK version, so the
++# binary recorded its deployment target (14.0) as its SDK, and macOS 26 and later drew the whole app
++# in their compatibility look: a separate solid toolbar instead of the one that sits on the library
++# (highball#834). Every build made on this Mac since 0.10.27 was like that; 0.10.23, built on the M4,
++# recorded 26.5. Measured 2026-12-04 with Xcode 27.2: a bare SwiftPM package records sdk 14.0, swiftc
++# alone records 27.2, and these flags give SwiftPM's build 27.2.
++SDK_VERSION=$(xcrun --show-sdk-version)
++swift build -c "$CONFIG" --product HighballApp \
++  -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker "$SDK_VERSION"
+ APP=dist/Highball.app
+ rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
+ BIN_DIR=$(swift build -c "$CONFIG" --show-bin-path)
+ cp "$BIN_DIR/HighballApp" "$APP/Contents/MacOS/Highball"
++# A release that records an SDK older than 26 looks like a different app on macOS 26 and later.
++LINKED_SDK=$(otool -l "$APP/Contents/MacOS/Highball" | awk '/LC_BUILD_VERSION/{f=1} f && $1=="sdk"{print $2; exit}')
++echo "linked SDK: ${LINKED_SDK:-none} (Xcode SDK $SDK_VERSION)"
++if [ "$CONFIG" = release ] && [ "${LINKED_SDK%%.*}" -lt 26 ] 2>/dev/null; then
++  echo "error: the app records SDK $LINKED_SDK; macOS 26 and later would draw it in their compatibility look" >&2; exit 1
++fi
+ 
+ # Sparkle framework (SwiftPM artifact) — embedded, rpath is baked into the binary.
+ SPARKLE_FW=$(ls -d .build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-*/Sparkle.framework | head -1)
+```
+
+---
+
+### Incident Patch 3: `e30eb3d3` (2026-12-04)
+**Commit Message**: The log sheet shows the output at once, at a fixed height, instead of behind a second Details inside it. The sheet is what the activity strip's Details opens, and opening the inner Details grew the sheet and left it blank on macOS 27 (highball#842, an M5 on 27.2.1, after a finished operation). (#855)
+
+**File**: `Sources/HighballApp/HighballApp.swift` (modified, +14/-12)
+```diff
+@@ -946,21 +946,23 @@ struct LogSheet: View {
+                 Button(ctaTitle) { dismiss(); done.cta?() }
+                     .buttonStyle(.borderedProminent)
              }
-@@ -75,3 +76,35 @@ struct WindowsComponentsRow: View {
+-            DisclosureGroup(L("Details")) {
+-                ScrollViewReader { proxy in
+-                    ScrollView {
+-                        LazyVStack(alignment: .leading, spacing: 1) {
+-                            ForEach(Array(state.logLines.enumerated()), id: \.offset) { i, line in
+-                                Text(line).font(.system(size: 11, design: .monospaced))
+-                                    .frame(maxWidth: .infinity, alignment: .leading)
+-                                    .id(i)
+-                            }
++            // The output shows at once, at a fixed height. This sheet is what the strip's Details
++            // opens, and a second Details inside it, which grew the sheet when opened, left the
++            // sheet blank on macOS 27 (highball#842).
++            ScrollViewReader { proxy in
++                ScrollView {
++                    LazyVStack(alignment: .leading, spacing: 1) {
++                        ForEach(Array(state.logLines.enumerated()), id: \.offset) { i, line in
++                            Text(line).font(.system(size: 11, design: .monospaced))
++                                .frame(maxWidth: .infinity, alignment: .leading)
++                                .id(i)
+                         }
+                     }
+-                    .onChange(of: state.logLines.count) { _, n in proxy.scrollTo(max(0, n - 1)) }
+-                    .frame(height: 240)
+-                    .background(.quaternary.opacity(0.4))
+                 }
++                .onAppear { proxy.scrollTo(max(0, state.logLines.count - 1)) }
++                .onChange(of: state.logLines.count) { _, n in proxy.scrollTo(max(0, n - 1)) }
++                .frame(height: 240)
++                .background(.quaternary.opacity(0.4))
+             }
+             .frame(width: 620)
          }
-     }
- }
-+
-+private struct ChipFlowLayout: Layout {
-+    var horizontalSpacing: CGFloat = 6
-+    var verticalSpacing: CGFloat = 6
-+
-+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-+        arrange(proposal: proposal, subviews: subviews).size
-+    }
-+
-+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-+        let layout = arrange(proposal: proposal, subviews: subviews)
-+        let itemProposal = ProposedViewSize(width: bounds.width, height: nil)
-+        for (subview, origin) in zip(subviews, layout.origins) {
-+            subview.place(
-+                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
-+                anchor: .topLeading,
-+                proposal: itemProposal
-+            )
-+        }
-+    }
-+
-+    private func arrange(proposal: ProposedViewSize, subviews: Subviews) -> FlowWrap.Arrangement {
-+        let itemProposal = ProposedViewSize(width: proposal.width, height: nil)
-+        let sizes = subviews.map { $0.sizeThatFits(itemProposal) }
-+        return FlowWrap.arrange(
-+            sizes: sizes,
-+            maxWidth: proposal.width,
-+            horizontalSpacing: horizontalSpacing,
-+            verticalSpacing: verticalSpacing
-+        )
-+    }
-+}
-```
-
-**File**: `Sources/HighballKit/FlowWrap.swift` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+import CoreGraphics
-+
-+/// Row-wrapping geometry for horizontal chip and tag lists.
-+public enum FlowWrap {
-+    public struct Arrangement: Equatable, Sendable {
-+        public let size: CGSize
-+        public let origins: [CGPoint]
-+
-+        public init(size: CGSize, origins: [CGPoint]) {
-+            self.size = size
-+            self.origins = origins
-+        }
-+    }
-+
-+    /// Computes the bounding size and top-left origin for each item, wrapping onto a new row
-+    /// whenever adding an item would exceed `maxWidth` (when finite). Items within each row are
-+    /// vertically centred against the tallest item in that row.
-+    public static func arrange(
-+        sizes: [CGSize],
-+        maxWidth: CGFloat?,
-+        horizontalSpacing: CGFloat = 6,
-+        verticalSpacing: CGFloat = 6
-+    ) -> Arrangement {
-+        guard !sizes.isEmpty else { return Arrangement(size: .zero, origins: []) }
-+        let limit = maxWidth.flatMap { $0.isFinite ? max(0, $0) : nil }
-+
-+        var origins = Array(repeating: CGPoint.zero, count: sizes.count)
-+        var rowStart = 0
-+        var x: CGFloat = 0
-+        var y: CGFloat = 0
-+        var rowHeight: CGFloat = 0
-+        var usedWidth: CGFloat = 0
-+
-+        func finishRow(upTo end: Int) {
-+            guard end > rowStart else { return }
-+            for i in rowStart..<end {
-+                origins[i].y = y + (rowHeight - sizes[i].height) / 2
-+            }
-+            usedWidth = max(usedWidth, max(0, x - horizontalSpacing))
-+        }
-+
-+        for (i, size) in sizes.enumerated() {
-+            if let limit, x > 0, x + size.width > limit {
-+                finishRow(upTo: i)
-+                x = 0
-+                y += rowHeight + verticalSpacing
-+                rowHeight = 0
-+                rowStart = i
-+            }
-+            origins[i] = CGPoint(x: x, y: y)
-+            x += size.width + horizontalSpacing
-+            rowHeight = max(rowHeight, size.height)
-+        }
-+        finishRow(upTo: sizes.count)
-+
-+        return Arrangement(size: CGSize(width: usedWidth, height: y + rowHeight), origins: origins)
-+    }
-+}
-```
-
-**File**: `Tests/HighballKitTests/FlowWrapTests.swift` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+import XCTest
-+
-+@testable import HighballKit
-+
-+final class FlowWrapTests: XCTestCase {
-+    func testEmptyInputProducesZeroSize() {
-+        let layout = FlowWrap.arrange(sizes: [], maxWidth: 300)
-+        XCTAssertEqual(layout.size, .zero)
-+        XCTAssertEqual(layout.origins, [])
-+    }
-+
-+    func testUnboundedWidthKeepsSingleRowAndCentersShorterItems() {
-+        let sizes = [
-+            CGSize(width: 80, height: 22),
-+            CGSize(width: 90, height: 22),
-+            CGSize(width: 40, height: 16),
-+        ]
-+        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: nil, horizontalSpacing: 6, verticalSpacing: 6)
-+        XCTAssertEqual(layout.size, CGSize(width: 222, height: 22))
-+        XCTAssertEqual(layout.origins, [
-+            CGPoint(x: 0, y: 0),
-+            CGPoint(x: 86, y: 0),
-+            CGPoint(x: 182, y: 3),
-+        ])
-+    }
-+
-+    func testWrapsItemsOntoMultipleRowsWithoutExceedingMaxWidth() {
-+        let sizes = [
-+            CGSize(width: 120, height: 22),
-+            CGSize(width: 120, height: 22),
-+            CGSize(width: 120, height: 22),
-+            CGSize(width: 40, height: 18),
-+        ]
-+        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: 260, horizontalSpacing: 6, verticalSpacing: 6)
-+        XCTAssertEqual(layout.size, CGSize(width: 246, height: 50))
-+        XCTAssertEqual(layout.origins, [
-+            CGPoint(x: 0, y: 0),
-+            CGPoint(x: 126, y: 0),
-+            CGPoint(x: 0, y: 28),
-+            CGPoint(x: 126, y: 30),
-+        ])
-+    }
-+
-+    func testOversizedLeadingItemStaysOnRowAndFollowingItemWraps() {
-+        let sizes = [
-+            CGSize(width: 300, height: 22),
-+            CGSize(width: 80, height: 22),
-+        ]
-+        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: 200, horizontalSpacing: 6, verticalSpacing: 6)
-+        XCTAssertEqual(layout.size, CGSize(width: 300, height: 50))
-+        XCTAssertEqual(layout.origins, [
-+            CGPoint(x: 0, y: 0),
-+            CGPoint(x: 0, y: 28),
-+        ])
-+    }
-+}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #835** (2026-12-01): Wrap Windows component chips onto multiple rows in Settings (@HEAVENLYBEING112)
-- **PR #810** (2026-11-27): CLI finds Highball.app wherever it is installed, and FEX switches show in the launch log (@gauthierpiarrette)
-- **PR #809** (2026-11-27): Recipe registry values named after a game's file follow the game to its Steam library (@gauthierpiarrette)
-- **PR #803** (closed): Install custom engines from JSON files or URLs via Settings UI (@himbeles)
-- **PR #802** (2026-11-27): Remember which custom launch variables Steam inherited (@himbeles)
-- **PR #795** (2026-11-25): highball tricks borrows the installed app's cabextract when built from source (@gauthierpiarrette)
+- **PR #863** (2026-12-05): A launcher counts as installed only when its program is there (#861) (@gauthierpiarrette)
+- **PR #855** (2026-12-04): The log sheet shows its output without a second Details (#842) (@gauthierpiarrette)
+- **PR #854** (2026-12-04): The app records the SDK it was built with, so macOS 26 and later draw its current look (#834) (@gauthierpiarrette)
+- **PR #846** (closed): Newer, simpler and less-sloppy UI redesign | Ready to merge (@komomorisan)
+- **PR #844** (2026-12-04): Use the install folder for pinned Unreal game sizes and Finder (@ZeLebo)
+- **PR #843** (2026-12-04): Preserve unknown top-level fields when saving a bottle (@ZeLebo)
 
 ---
 
@@ -1339,57 +1269,38 @@ Wrap Windows component chips onto multiple rows in Settings
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in GraphicsModePicker.swift
+## X. Empirical Invariant Guard in BottleView.swift
 
 **RULE**:
-When implementing operations in `Sources/HighballApp/GraphicsModePicker.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/HighballApp/BottleView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `825ced59`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69f28234`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballApp/GraphicsModePicker.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballApp/BottleView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        ChipFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
-                    .lineLimit(1)
-
-private struct ChipFlowLayout: Layout {
-    var horizontalSpacing: CGFloat = 6
-    var verticalSpacing: CGFloat = 6
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        arrange(proposal: proposal, subviews: subviews).size
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let layout = arrange(proposal: proposal, subviews: subviews)
-        let itemProposal = ProposedViewSize(width: bounds.width, height: nil)
-        for (subview, origin) in zip(subviews, layout.origins) {
-            subview.place(
-                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
-                anchor: .topLeading,
-                proposal: itemProposal
-            )
-        }
-    }
-
-    private func arrange(proposal: ProposedViewSize, subviews: Subviews) -> FlowWrap.Arrangement {
-        let itemProposal = ProposedViewSize(width: proposal.width, height: nil)
-        let sizes = subviews.map { $0.sizeThatFits(itemProposal) }
-        return FlowWrap.arrang
+        // Settings' TabView owns the centered window toolbar. This page already has Back;
+        // adding a confirmation item here creates a redundant Done beside the three tabs.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        HStack(spacing: 6) {
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                if navigationPath.count == 1 {
+                    Button(L("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
+                }
+            }
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `825ced59` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69f28234` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T02:32:45.095Z",
+  "last_updated": "2026-12-06T02:45:10.020Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -9846,8 +9846,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "20521b55829650d8dd424d736183d9a3bd13f4a57c5132077225fc326bed33a3",
-      "created_at": "2026-12-03T12:43:12.641Z"
+      "content_hash": "5fbd4cc0f85bdc8a3570265378b8d797e37d939a926ec323addf60866d445e3c",
+      "created_at": "2026-12-06T02:44:56.248Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -9924,8 +9924,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "90f25a8c4e268c5d23190c17c32571a6fc67983c522cb41fcc1a372e9c65ebb8",
-      "created_at": "2026-12-03T12:43:57.089Z"
+      "content_hash": "b477eab04b8505941e071476b3e4202e960f55dbc751fba781fd4ee7ef09e30b",
+      "created_at": "2026-12-06T02:45:10.020Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -10827,8 +10827,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "6cd6fb6b953e7e7b3e9095ed3fcddf9583a1c2fedc72ae93d17711e066f3254a",
-      "created_at": "2026-12-05T21:40:10.363Z"
+      "content_hash": "9d1490e20fe3dfff5c16d4aabc578f8b11ca4a94be5c2702d28a7b77fd927bcf",
+      "created_at": "2026-12-06T02:45:01.595Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -15508,8 +15508,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "14949fb1f4e45cc6f885ee9aa6c33d3ab86c5a4fd1a97da897047549b64ae840",
-      "created_at": "2026-12-03T14:19:19.713Z"
+      "content_hash": "ace9a2673766f8c7f502dc941d6829c1be7d0897709f30b55d2c3fe044d898dd",
+      "created_at": "2026-12-06T02:44:50.392Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -15577,8 +15577,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "d5bc7404d676bb6ef896f160a1d425550d987320fc001e23e220dc9ca6963807",
-      "created_at": "2026-12-03T14:19:30.947Z"
+      "content_hash": "2a308ecc44e0b0d7908a946af9a1079bea23f638ad6c04ac7310193288d7388b",
+      "created_at": "2026-12-06T02:45:07.956Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -18031,8 +18031,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "75dfc6ec0289ecd313304b9a0ae93201ff5dd650701f23b351e9d0f4ec2f18ec",
-      "created_at": "2026-12-02T04:23:57.699Z"
+      "content_hash": "96e4aa9e64afb47d5a9cf1c06361ce5134022535a53da621f5ac916fdb587122",
+      "created_at": "2026-12-06T02:44:48.075Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -18091,8 +18091,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "8ed11fa34ac8bb1ede9b2ee11450d86c1960abaaf930c8c8cc97c2b7213b9ee3",
-      "created_at": "2026-12-02T04:24:21.942Z"
+      "content_hash": "2a5d8ea6b6c939ac5620d19b5c26d2e1d5b9106bb8ec6358da778f2e1dd01c61",
+      "created_at": "2026-12-06T02:45:09.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",

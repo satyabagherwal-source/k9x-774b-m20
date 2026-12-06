@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T02:32:38.970Z",
+  "last_updated": "2026-12-06T02:45:02.045Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
-      "verified_at": "2026-12-05T21:40:09.808Z",
+      "content_hash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
+      "verified_at": "2026-12-06T02:45:00.996Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:40:09.808Z"
+      "last_updated": "2026-12-06T02:45:00.996Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
-      "verified_at": "2026-12-05T22:11:34.411Z",
+      "content_hash": "08a8fe72a48cfc223ea150c1125c840304b084795ad2e86ceb6595f657488664",
+      "verified_at": "2026-12-06T02:45:02.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:11:34.411Z"
+      "last_updated": "2026-12-06T02:45:02.045Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -15876,14 +15876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gauthierpiarrette-highball",
-      "content_hash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
-      "verified_at": "2026-12-03T12:43:12.143Z",
+      "content_hash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
+      "verified_at": "2026-12-06T02:44:55.684Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:43:12.143Z"
+      "last_updated": "2026-12-06T02:44:55.684Z"
     },
     "MiniMaxAI/MiniMax-M3.1-Flash": {
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
@@ -17931,14 +17931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matthart1983-netwatch",
-      "content_hash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
-      "verified_at": "2026-12-03T14:19:19.247Z",
+      "content_hash": "4fc3c417f1de8dd4a8c315e57d55aa531b7c30e80c13d72bb9f92589f1719739",
+      "verified_at": "2026-12-06T02:44:49.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:19:19.247Z"
+      "last_updated": "2026-12-06T02:44:49.823Z"
     },
     "PrunaAI/P-H3-Image-Comfy": {
       "repository": "PrunaAI/P-H3-Image-Comfy",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
-      "verified_at": "2026-12-04T13:56:46.200Z",
+      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
+      "content_hash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
+      "verified_at": "2026-12-06T02:44:47.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:56:46.201Z"
+      "last_updated": "2026-12-06T02:44:47.795Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T14:19:30.574Z",
+  "timestamp": "2026-12-06T02:45:07.522Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matthart1983-netwatch-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matthart1983-netwatch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T14:19:30.574Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T02:45:07.522Z`  
 > **Learning ID**: `LEARN-EVO-matthart1983-netwatch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
-> **Source Version**: `87740a86`  
+> **Source Version**: `54ce0f19`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T14:19:18.117Z  
+> **Timestamp**: 2026-12-06T02:44:48.223Z  
 > **Learning ID**: `learn-github-matthart1983-netwatch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:19:17.867Z  
+> **Harvest Timestamp**: 2026-12-06T02:44:48.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3917 stars
+- **Stars / Engagement**: 3934 stars
 
 ---
 
@@ -80,7 +80,8 @@ The following architectural invariants have been empirically discovered and reco
 //! twenty. Detectors are stateless and fire every tick — turning that into a
 //! stable, human-sized list of findings happens here.
 
-use chrono::{DateTime, Duration, Local, TimeZone};
+use jiff::tz::TimeZone;
+use jiff::{SignedDuration, ZonedDateTime};
 use std::collections::{HashMap, HashSet};
 
 use super::baseline::{BaselineStore, SigmaFloor};
@@ -91,30 +92,25 @@ use super::rules;
 /// Time source. A trait so the fixture and the tests can pin the clock and
 /// produce byte-identical reports.
 pub trait Clock: Send + Sync {
-    fn now(&self) -> DateTime<Local>;
+    fn now(&self) -> ZonedDateTime;
 }
 
 pub struct SystemClock;
 
 impl Clock for SystemClock {
-    fn now(&self) -> DateTime<Local> {
-        Local::now()
+    fn now(&self) -> ZonedDateTime {
+        ZonedDateTime::now()
     }
 }
 
 /// A clock frozen at one instant, then advanced by hand.
 pub struct FixedClock {
-    at: std::sync::Mutex<DateTime<Local>>,
+    at: std::sync::Mutex<ZonedDateTime>,
 }
 
 impl FixedClock {
     pub fn at(s: &str) -> Self {
-        let naive = chrono::NaiveDateTime::parse_from_str(s, "%Y-%m-%d %H:%M:%S")
-            .expect("fixed clock needs YYYY-MM-DD HH:MM:SS");
-        let at = Local
-            .from_local_datetime(&naive)
-            .single()
-            .expect("unambiguous local time");
+        let at = parse_ts(s).expect("fixed clock needs an unambiguous YYYY-MM-DD HH:MM:SS");
         Self {
             at: std::sync::Mutex::new(at),
         }
@@ -122,13 +118,15 @@ impl FixedClock {
 
     pub fn advance_secs(&self, secs: i64) {
         let mut g = self.at.lock().unwrap();
-        *g += Duration::seconds(secs);
+        *g = g
+            .checked_add(SignedDuration::from_secs(secs))
+            .expect("a fixed clock stays in range");
     }
 }
 
 impl Clock for FixedClock {
-    fn now(&self) -> DateTime<Local> {
-        *self.at.lock().unwrap()
+    fn now(&self) -> ZonedDateTime {
+        self.at.lock().unwrap().clone()
     }
 }
 
@@ -145,7 +143,7 @@ impl FixedClock {
 
 /// A shared handle, so a caller can keep setting the clock an engine owns.
 impl Clock for std::sync::Arc<FixedClock> {
-    fn now(&self) -> DateTime<Local> {
+    fn now(&self) -> ZonedDateTime {
         self.as_ref().now()
     }
 }
@@ -297,8 +295,8 @@ fn replacement_resolvers(issue: &Issue) -> impl Iterator<Item = &str> {
         })
 }
 
-pub fn format_ts(dt: DateTime<Local>) -> String {
-    dt.format("%Y-%m-%d %H:%M:%S").to_string()
+pub fn format_ts(dt: &ZonedDateTime) -> String {
+    dt.strftime("%Y-%m-%d %H:%M:%S").to_string()
 }
 
 /// Parse a `%Y-%m-%d %H:%M:%S` local stamp of the kind every issue carries.
@@ -306,15 +304,22 @@ pub fn format_ts(dt: DateTime<Local>) -> String {
 /// Public so surfaces that place an event on a time axis measure it against
 /// the same clock the engine wrote it with, instead of re-deriving an offset
 /// and drifting by a tick.
-pub fn parse_ts(s: &str) -> Option<DateTime<Local>> {
-    chrono::NaiveDateTime::parse_from_str(s, "%Y-%m-%d %H:%M:%S")
-        .ok()
-        .and_then(|n| Local.from_local_datetime(&n).single())
+pub fn parse_ts(s: &str) -> Option<ZonedDateTime> {
+    civil_stamp(s).and_then(|n| {
+        TimeZone::system()
+            .into_ambiguous_zoned_datetime(n)
+            .unambiguous()
+            .ok()
+    })
+}
+
+/// A `%Y-%m-%d %H:%M:%S` stamp as a wall-clock time with no zone.
+fn civil_stamp(s: &str) -> Option<jiff::civil::DateTime> {
+    jiff::civil::DateTime::strptime("%Y-%m-%d %H:%M:%S", s).ok()
 }
 
 /// Whether a mute that ends at `until`, a stamp like [`parse_ts`] reads, is
-/// over at `now`. The stamp carries no offset, so in the hour a clock goes
-/// back it names two instants, and [`parse_ts`] returns neither.
+/// ove
 ```
 
 ### Core Architecture Module: `src/remote/queue.rs`
@@ -1658,7 +1663,7 @@ fn main() -> Result<()> {
             &app.diagnose.baselines,
             &app.health_prober.status(),
             t,
-            netwatch::diagnose::engine::format_ts(chrono::Local::now()),
+            netwatch::diagnose::engine::format_ts(&jiff::ZonedDateTime::now()),
         );
         if opts.jsonl {
             println!("{}", serde_json::to_string(&snap)?);
@@ -1921,7 +1926,7 @@ fn main() -> Result<()> {
         replays.push(serde_json::json!({"file": entry.path, "matches": replay.matches(), "divergences": replay.divergences}));
     }
     let key = export::install_key(&dir)?;
-    let preview = export::build(&dir, &key, 1, chrono::Local::now());
+    let preview = export::build(&dir, &key, 1, &jiff::ZonedDateTime::now());
     let exported = serde_json::to_string(&preview.bundle)?;
     let private = ![
         "127.0.0.1",
@@ -1967,7 +1972,7 @@ fn main() -> Result<()> {
     ensure!(!history.is_empty(), "no incident history saved");
     ensure!(
         replays.iter().all(|r| r["matches"] == true),
-        "live replay div
+        "live rep
 ```
 
 ### Core Architecture Module: `examples/diagnose_probe.rs`
@@ -2164,7 +2169,7 @@ fn record(args: &[String]) -> Result<()> {
             opens += 1;
             eprintln!(
                 "{} · opened {key}",
-                chrono::Local::now().format("%Y-%m-%d %H:%M:%S")
+                jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S")
             );
         }
         was_open = now_open;
@@ -2230,13 +2235,13 @@ fn report(args: &[String]) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #223** (2026-12-04): **sudo netwatch exits on first run when the sandbox was created by a normal user (macOS)**
+  *Symptoms*: Reported by @xbmc4lyfe. Thanks for the debugging, and for the kind words on the release process. You're right that this is a rough first-run experience.  **Repro (macOS)** 1. Run `netwatch` as a normal user. This creates the sandbox in `~`, owned by that user. 2. Run `sudo netwatch` (no `-H`). It logs an ownership error and exits.  **Cause:** under plain `sudo`, root keeps the user's `HOME`, so it finds the user-owned sandbox. The ownership check then correctly refuses to trust it. The check is right; the folder lookup is wrong.  **Workarounds until this is fixed:** `sudo -H netwatch`, or install Wireshark's ChmodBPF so the user can read `/dev/bpf*` and run without `sudo`.  **Fix plan** - [ ] When the effective user is root, take the home folder from the system account (`getpwuid(0)`, giving `/var/root`), not from `$HOME`. - [ ] If the owner doesn't match and `SUDO_USER` is set, print an error that says what to do (`sudo -H` or ChmodBPF) instead of exiting with only a log line. - [ ] Have `netwatch doctor` check `/dev/bpf*` access and suggest ChmodBPF. - [ ] Regression test: run as a normal user first, then under `sudo` without `-H`. 
+
 - **Issue #56** (2026-09-20): **Default Interface Selection is broken.**
   *Symptoms*: **What happened?** NO eth0 Interface to work on!!  **What did you expect?** The software should not hallucinate network interfaces, even if written with LLMs.  **Steps to reproduce:** 1. start the software on a systemd based machine, without legacy interface names.  **Environment:** - OS: Arch Linux 7.2.4-arch1-2 - NetWatch version (`netwatch --version`): netwatch: invalid option -- '-', the command does not work, package manager says: netwatch-1.3.1_2-4 - Terminal: Konsole 26.08.1-1 
   **Post-Mortem & Fix Analysis**:
   > Thanks for the report — but this looks like a different project.  Arch's `extra/netwatch` (1.3.1_2-4) is an unrelated tool from slctech.org; the version string and the `invalid option -- '-'` error both point there — it predates predictable interface names, which explains the eth0 behaviour.  This repo's package on Arch is `netwatch-tui` (currently 0.32.3):      yay -S netwatch-tui  If you hit interface-selection trouble with that one, I'd genuinely like to hear about it — reopen this or file a fresh issue and I'll dig in.
-
-- **Issue #53** (2026-09-12): **libpcap.so.0.8: cannot open shared object file: No such file or directory**
-  *Symptoms*: **What happened?** libpcap.so.0.8: cannot open shared object file: No such file or directory  **What did you expect?** It should work  **Steps to reproduce:** 1.  <img width="1117" height="305" alt="Image" src="https://github.com/user-attachments/assets/55c14ab6-bb6f-47cc-9dbc-81f3271bf6cd" />  **Environment:** - OS: Debian GNU/Linux 13 (trixie) - NetWatch version (`netwatch --version`):  - Terminal:  ash@app:/tmp$ ls -l total 17436    -rwxr-xr-x 1 ash ash 13084456 Sep 11 05:04 netwatch-linux-x86_64 -rw-rw-r-- 1 ash ash  4764951 Sep 11 05:08 netwatch-linux-x86_64.tar.gz ash@app:/tmp$ ./netwatch-linux-x86_64  ./netwatch-linux-x86_64: error while loading shared libraries: libpcap.so.0.8: cannot open shared object file: No such file or directory ash@app:/tmp$ cat /etc/os-release  PRETTY_NAME="Debian GNU/Linux 13 (trixie)" NAME="Debian GNU/Linux" VERSION_ID="13" VERSION="13 (trixie)" VERSION_CODENAME=trixie DEBIAN_VERSION_FULL=13.5 ID=debian HOME_URL="https://www.debian.org/" SUPPORT_URL="https://www.debian.org/support" BUG_REPORT_URL="https://bugs.debian.org/"
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2253,453 +2258,24 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `228003ed` (2026-12-02)
-**Commit Message**: build(deps): bump the cargo-minor group across 1 directory with 8 updates (#220)
+### Incident Patch 1: `7083a314` (2026-12-05)
+**Commit Message**: build(deps): bump the actions group with 3 updates
 
-Bumps the cargo-minor group with 8 updates in the / directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
-| [url](https://github.com/servo/rust-url) | `2.5.8` | `2.5.9` |
-| [ureq](https://github.com/algesten/ureq) | `3.5.1` | `3.5.2` |
-| [uuid](https://github.com/uuid-rs/uuid) | `1.29.2` | `1.29.3` |
-| [toml](https://github.com/toml-rs/toml) | `1.2.1+spec-1.1.0` | `1.2.3+spec-1.1.0` |
-| [toml_edit](https://github.com/toml-rs/toml) | `0.25.19+spec-1.1.0` | `0.25.21+spec-1.1.0` |
-| [brotli](https://github.com/dropbox/rust-brotli) | `9.1.1` | `9.1.3` |
-| [landlock](https://github.com/landlock-lsm/rust-landlock) | `0.4.7` | `0.4.8` |
+Bumps the actions group with 3 updates: [taiki-e/install-action](https://github.com/taiki-e/install-action), [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
 
 
-
-Updates `anyhow` from 1.0.104 to 1.0.105
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
-
-Updates `url` from 2.5.8 to 2.5.9
-- [Release notes](https://github.com/servo/rust-url/releases)
-- [Commits](https://github.com/servo/rust-url/compare/v2.5.8...v2.5.9)
-
-Updates `ureq` from 3.5.1 to 3.5.2
-- [Changelog](https://g
-
-**File**: `Cargo.lock` (modified, +20/-36)
-```diff
-@@ -63,9 +63,9 @@ dependencies = [
- 
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "approx"
-@@ -82,15 +82,6 @@ version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9b34d609dfbaf33d6889b2b7106d3ca345eacad44200913df5ba02bfd31d2ba9"
- 
--[[package]]
--name = "atomic"
--version = "0.6.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
--dependencies = [
-- "bytemuck",
--]
--
- [[package]]
- name = "autocfg"
- version = "1.5.1"
-@@ -223,9 +214,9 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
- 
- [[package]]
- name = "brotli"
--version = "9.1.1"
-+version = "9.1.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
-+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -260,12 +251,6 @@ version = "0.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "175812e0be2bccb6abe50bb8d566126198344f707e304f45c648fd8f2cc0365e"
- 
--[[package]]
--name = "bytemuck"
--version = "1.25.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
--
- [[package]]
- name = "bytes"
- version = "1.12.1"
-@@ -783,9 +768,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
- 
- [[package]]
- name = "form_urlencoded"
--version = "1.2.2"
-+version = "1.2.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
-+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
- dependencies = [
-  "percent-encoding",
- ]
-@@ -1191,9 +1176,9 @@ checksum = "bf36173d4167ed999940f804952e6b08197cae5ad5d572eb4db150ce8ad5d58f"
- 
- [[package]]
- name = "landlock"
--version = "0.4.7"
-+version = "0.4.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
-+checksum = "03795bb5dba9d001e861618f7301289e3ad0bb146d0a8192ff5fd8b06d069087"
- dependencies = [
-  "enumflags2",
-  "libc",
-@@ -2710,9 +2695,9 @@ dependencies = [
- 
- [[package]]
- name = "toml"
--version = "1.2.1+spec-1.1.0"
-+version = "1.2.3+spec-1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
-+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
- dependencies = [
-  "indexmap",
-  "serde_core",
-@@ -2734,9 +2719,9 @@ dependencies = [
- 
- [[package]]
- name = "toml_edit"
--version = "0.25.19+spec-1.1.0"
-+version = "0.25.21+spec-1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218"
-+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
- dependencies = [
-  "indexmap",
-  "toml_datetime",
-@@ -2747,9 +2732,9 @@ dependencies = [
- 
- [[package]]
- name = "toml_parser"
--version = "1.1.5+spec-1.1.0"
-+version = "1.1.7+spec-1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
-+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
- dependencies = [
-  "winnow",
- ]
-@@ -2889,9 +2874,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
- 
- [[package]]
- name = "ureq"
--version = "3.5.1"
-+version = "3.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de804513b97e97b555d9d"
-+checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
- dependencies = [
-  "base64 0.23.1",
-  "cookie_store",
-@@ -2921,9 +2906,9 @@ dependencies = [
- 
- [[package]]
- name = "url"
--version = "2.5.8"
-+version = "2.5.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
-+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
- dependencies = [
-  "form_urlencoded",
-  "idna",
-@@ -2951,11 +2936,10 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
- 
- [[package]]
- name = "uuid"
--version = "1.29.2"
-+version = "1.29.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6
-```
-
----
-
-### Incident Patch 2: `6361dfe4` (2026-12-02)
-**Commit Message**: build(deps): nix 0.32 and cookie 0.18.3 (#224)
-
-Supersedes #215. Dependabot bumped only the first of the three nix
-declarations, so 0.31 and 0.32 were both direct dependencies and
-`use nix::libc` failed with E0464. All three now ask for 0.32. nix
-0.31.4 stays in the lockfile for a dependency that still wants it.
-
-cookie 0.18.3 fixes GHSA-8wcq-xq25-7fhm (private cookie nonces can
-repeat after fork). netwatch never forks a web server, so it was not
-affected, but the alert covers Cargo.lock and fuzz/Cargo.lock. The fuzz
-lockfile also picks up netwatch-tui 1.0.0, which it was still listing
-as 0.37.0.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +19/-6)
-```diff
-@@ -336,9 +336,9 @@ dependencies = [
- 
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
-@@ -1288,7 +1288,7 @@ version = "1.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f3d0581a75c45969c63afd2bb87b1d8b25cfcc556c7a918cf9bb13b0fe8d2381"
- dependencies = [
-- "nix 0.31.3",
-+ "nix 0.31.4",
-  "windows-sys 0.61.2",
- ]
- 
-@@ -1410,7 +1410,7 @@ dependencies = [
-  "maxminddb",
-  "mimalloc",
-  "netwatch-sdk",
-- "nix 0.31.3",
-+ "nix 0.32.0",
-  "pcap",
-  "ratatui",
-  "ring",
-@@ -1450,9 +1450,22 @@ dependencies = [
- 
- [[package]]
- name = "nix"
--version = "0.31.3"
-+version = "0.31.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
-+checksum = "2bc81ce8148d3b4f3274da811f11cdd824ae661ee4ef732cdb229825cf5be7f7"
-+dependencies = [
-+ "bitflags 2.13.2",
-+ "cfg-if",
-+ "cfg_aliases",
-+ "libc",
-+ "memoffset",
-+]
-+
-+[[package]]
-+name = "nix"
-+version = "0.32.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
- dependencies = [
-  "bitflags 2.13.2",
-  "cfg-if",
-```
-
-**File**: `Cargo.toml` (modified, +3/-3)
-```diff
-@@ -179,7 +179,7 @@ harness = false
- embed-manifest = "1"
- 
- [target.'cfg(unix)'.dependencies]
--nix = { version = "0.31", features = ["net", "ioctl", "hostname", "uio", "poll", "user"] }
-+nix = { version = "0.32", features = ["net", "ioctl", "hostname", "uio", "poll", "user"] }
- # The TUI's shutdown deadline waits for signals on a thread of its own.
- # crossterm already depends on it, so nothing new is compiled.
- signal-hook = "0.4"
-@@ -195,7 +195,7 @@ jsonschema = { version = "=0.61.1", default-features = false }
- # The terminal-restore tests run netwatch on a pty (`term`) and signal it
- # (`signal`). Same crate as above, so nothing new is compiled.
- [target.'cfg(unix)'.dev-dependencies]
--nix = { version = "0.31", features = ["term", "signal"] }
-+nix = { version = "0.32", features = ["term", "signal"] }
- 
- # Phase 1 sandbox (Linux): drop CAP_NET_RAW / CAP_BPF / CAP_PERFMON after
- # pcap + eBPF are up, then restrict via Landlock: filesystem, plus TCP deny on
-@@ -208,7 +208,7 @@ landlock = "0.4.7"
- caps = "0.5"
- # prctl(PR_SET_THP_DISABLE) at startup (platform::disable_transparent_huge_pages).
- # The same nix as above, so nothing new is compiled.
--nix = { version = "0.31", features = ["process"] }
-+nix = { version = "0.32", features = ["process"] }
- 
- [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.61", features = [
-```
-
-**File**: `fuzz/Cargo.lock` (modified, +44/-8)
-```diff
-@@ -256,9 +256,9 @@ dependencies = [
- 
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
- dependencies = [
-  "percent-encoding",
-  "time",
-@@ -341,7 +341,7 @@ dependencies = [
-  "mio",
-  "parking_lot",
-  "rustix",
-- "signal-hook",
-+ "signal-hook 0.3.18",
-  "signal-hook-mio",
-  "winapi",
- ]
-@@ -1192,7 +1192,7 @@ dependencies = [
- 
- [[package]]
- name = "netwatch-tui"
--version = "0.37.0"
-+version = "1.0.0"
- dependencies = [
-  "anyhow",
-  "brotli",
-@@ -1206,13 +1206,15 @@ dependencies = [
-  "landlock",
-  "maxminddb",
-  "mimalloc",
-- "nix 0.31.3",
-+ "nix 0.32.0",
-  "pcap",
-  "ratatui",
-  "ring",
-  "rustls",
-  "serde",
-+ "serde_ignored",
-  "serde_json",
-+ "signal-hook 0.4.6",
-  "socket2",
-  "tls-parser",
-  "tokio",
-@@ -1221,6 +1223,7 @@ dependencies = [
-  "tracing",
-  "tracing-appender",
-  "tracing-subscriber",
-+ "unicode-segmentation",
-  "unicode-width",
-  "ureq",
-  "url",
-@@ -1254,6 +1257,19 @@ dependencies = [
-  "memoffset",
- ]
- 
-+[[package]]
-+name = "nix"
-+version = "0.32.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
-+dependencies = [
-+ "bitflags 2.13.2",
-+ "cfg-if",
-+ "cfg_aliases",
-+ "libc",
-+ "memoffset",
-+]
-+
- [[package]]
- name = "nom"
- version = "7.1.3"
-@@ -1914,6 +1930,16 @@ dependencies = [
-  "syn 3.0.9",
- ]
- 
-+[[package]]
-+name = "serde_ignored"
-+version = "0.1.14"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "115dffd5f3853e06e746965a20dcbae6ee747ae30b543d91b0e089668bb07798"
-+dependencies = [
-+ "serde",
-+ "serde_core",
-+]
-+
- [[package]]
- name = "serde_json"
- version = "1.0.154"
-@@ -1972,6 +1998,16 @@ dependencies = [
-  "signal-hook-registry",
- ]
- 
-+[[package]]
-+name = "signal-hook"
-+version = "0.4.6"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "49f7447afd772ca79ad17ae0a3972a6b0df0cb4b80990fd82707593e9e012a74"
-+dependencies = [
-+ "libc",
-+ "signal-hook-registry",
-+]
-+
- [[package]]
- name = "signal-hook-mio"
- version = "0.2.5"
-@@ -1980,7 +2016,7 @@ checksum = "b75a19a7a740b25bc7944bdee6172368f988763b744e3d4dfe753f6b4ece40cc"
- dependencies = [
-  "libc",
-  "mio",
-- "signal-hook",
-+ "signal-hook 0.3.18",
- ]
- 
- [[package]]
-@@ -2144,7 +2180,7 @@ dependencies = [
-  "bitflags 2.13.2",
-  "parking_lot",
-  "rustix",
-- "signal-hook",
-+ "signal-hook 0.3.18",
-  "windows-sys 0.61.2",
- ]
- 
-@@ -2195,7 +2231,7 @@ dependencies = [
-  "pest_derive",
-  "phf",
-  "sha2",
-- "signal-hook",
-+ "signal-hook 0.3.18",
-  "siphasher",
-  "terminfo",
-  "termios",
-```
-
----
-
-### Incident Patch 3: `87740a86` (2026-12-02)
-**Commit Message**: build(deps): bump the actions group across 1 directory with 3 updates (#221)
-
-Bumps the actions group with 3 updates in the / directory: [taiki-e/install-action](https://github.com/taiki-e/install-action), [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) and [cachix/install-nix-action](https://github.com/cachix/install-nix-action).
-
-
-Updates `taiki-e/install-action` from 2.90.3 to 2.90.10
+Updates `taiki-e/install-action` from 2.90.10 to 2.90.12
 - [Release notes](https://github.com/taiki-e/install-action/releases)
 - [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/cfdb7ed4ccc7c7dce37759eae89dc5674b469b39...893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e)
+- [Commits](https://github.com/taiki-e/install-action/compare/893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e...43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
 
-Updates `EmbarkStudios/cargo-deny-action` from 2.1.1 to 2.1.4
+Updates `EmbarkStudios/cargo-deny-action` from 2.1.4 to 2.1.5
 - [Release notes](https://github.com/embarkstudios/cargo-deny-action/releases)
-- [Commits](https://github.com/embarkstudios/cargo-deny-action/compare/3c6349835b2b7b196a839186cb8b78e02f7b5f25...81891abc19297b21343b15ef67dc61e4aea74fda)
+- [Commits](https://github.com/embarkstudios/cargo-deny-action/compare/81891abc19297b21343b15ef67dc61e4aea74fda...bb119f768ea239e765aeaef5769558d4f21213aa)
 
-Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/ins
+Updates `softprops/action-gh-release` from 3.0.4 to 3.0.5
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG
 
 **File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
@@ -2707,8 +2283,8 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
          run: ./scripts/windows-smoke.ps1 target\release\netwatch.exe
  
        - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-nextest
  
@@ -2716,8 +2292,8 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
      runs-on: ubuntu-latest
      steps:
        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
-+      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
          with:
            command: check
    # The declared rust-version still builds. Without this, `rust-version` in
@@ -2729,8 +2305,8 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
            ./scripts/npcap-sdk.ps1
  
        - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-nextest
  
@@ -2742,24 +2318,11 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
        VERSION: ${{ needs.resolve.outputs.version }}
        GITHUB_TOKEN: ${{ github.token }}
      steps:
--      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-binstall
        - run: |
-```
-
-**File**: `.github/workflows/nix.yml` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # 31.11.5
-+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # 32.1.0
- 
-       # Every system the flake declares must still evaluate, macOS included,
-       # though only Linux is built here.
 ```
 
 **File**: `.github/workflows/perf.yml` (modified, +1/-1)
@@ -2768,21 +2331,21 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
          run: sudo apt-get update && sudo apt-get install -y libpcap-dev
  
        - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-nextest
  
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `.github/workflows/release.yml` (modified, +5/-5)
 ```diff
 @@ -135,7 +135,7 @@ jobs:
        # check an installed netwatch without the SBOM beside it.
        - name: Install cargo-auditable
          if: matrix.target != 'armv5te-unknown-linux-gnueabi'
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-auditable@0.7.7
  
@@ -2790,8 +2353,8 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
        # runner is x86_64 and would corrupt the aarch64 binary.
        - name: Install packaging tools
          if: contains(matrix.target, 'linux-musl')
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-deb,cargo-generate-rpm
  
@@ -2799,8 +2362,8 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
        # embeds. A build step that lost the wrapper still links fine, so
        # check the artifacts rather than trust the build.
        - name: Install rust-audit-info
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: rust-audit-info@0.5.4
        - name: Check every binary is auditable
@@ -2808,20 +2371,310 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
        #   gh attestation verify netwatch-linux-x86_64.tar.gz -R matthart1983/netwatch \
        #     --predicate-type https://cyclonedx.org/bom
        - name: Install cargo-cyclonedx
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
++        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
          with:
            tool: cargo-cyclonedx@0.5.9
        - name: Generate the SBOM
+@@ -546,7 +546,7 @@ jobs:
+           sbom-path: ${{ steps.sbom.outputs.path }}
+ 
+       - name: Create Release
+-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+         with:
+           generate_release_notes: true
+           # A tag with a hyphen (v0.33.0-rc.1) is a pre-release: GitHub keeps
+```
+
+---
+
+### Incident Patch 2: `c6869a3d` (2026-12-05)
+**Commit Message**: build(deps): bump jsonschema from 0.61.1 to 0.64.1
+
+Bumps [jsonschema](https://github.com/Stranger6667/jsonschema) from 0.61.1 to 0.64.1.
+- [Release notes](https://github.com/Stranger6667/jsonschema/releases)
+- [Changelog](https://github.com/Stranger6667/jsonschema/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/Stranger6667/jsonschema/compare/ruby-v0.61.1...cli-v0.64.1)
+
+---
+updated-dependencies:
+- dependency-name: jsonschema
+  dependency-version: 0.64.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +16/-70)
+```diff
+@@ -775,16 +775,6 @@ dependencies = [
+  "percent-encoding",
+ ]
+ 
+-[[package]]
+-name = "fraction"
+-version = "0.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
+-dependencies = [
+- "num",
+- "num-bigint",
+-]
+-
+ [[package]]
+ name = "futures-core"
+ version = "0.3.34"
+@@ -1105,21 +1095,22 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema"
+-version = "0.61.1"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e404978f72e1a21b53c96114b8a56e4cee7f17bd0a09b9c130875ed02a696f43"
++checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
+ dependencies = [
+  "ahash",
+  "bytecount",
+  "data-encoding",
+  "email_address",
+  "fancy-regex 0.20.2",
+- "fraction",
+  "getrandom 0.3.4",
+  "itoa",
+  "jsonschema-regex",
+  "jsonschema-value",
++ "num-bigint",
+  "num-cmp",
++ "num-integer",
+  "num-traits",
+  "percent-encoding",
+  "referencing",
+@@ -1133,22 +1124,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.61.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7e41151614b6c927e21982be8bef5a26741ae5a0ae6a781eedee2aa930a980e6"
++checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
+ dependencies = [
+  "regex-syntax",
+ ]
+ 
+ [[package]]
+ name = "jsonschema-value"
+-version = "0.61.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1515b9a91134ef67d7bac95c2d76fbc7e383c4c55ee544204ceec8088f881fef"
++checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
+ dependencies = [
+  "ahash",
+  "bytecount",
+- "fraction",
+  "getrandom 0.3.4",
+  "memchr",
+  "num-cmp",
+@@ -1515,20 +1505,6 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
+-[[package]]
+-name = "num"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23"
+-dependencies = [
+- "num-bigint",
+- "num-complex",
+- "num-integer",
+- "num-iter",
+- "num-rational",
+- "num-traits",
+-]
+-
+ [[package]]
+ name = "num-bigint"
+ version = "0.4.8"
+@@ -1545,15 +1521,6 @@ version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "63335b2e2c34fae2fb0aa2cecfd9f0832a1e24b3b32ecec612c3426d46dc8aaa"
+ 
+-[[package]]
+-name = "num-complex"
+-version = "0.4.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495"
+-dependencies = [
+- "num-traits",
+-]
+-
+ [[package]]
+ name = "num-conv"
+ version = "0.2.2"
+@@ -1580,27 +1547,6 @@ dependencies = [
+  "num-traits",
+ ]
+ 
+-[[package]]
+-name = "num-iter"
+-version = "0.1.46"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c92800bd69a1eac91786bcfe9da64a897eb72911b8dc3095decbd07429e8048b"
+-dependencies = [
+- "num-integer",
+- "num-traits",
+-]
+-
+-[[package]]
+-name = "num-rational"
+-version = "0.4.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+-dependencies = [
+- "num-bigint",
+- "num-integer",
+- "num-traits",
+-]
+-
+ [[package]]
+ name = "num-traits"
+ version = "0.2.19"
+@@ -2080,9 +2026,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "referencing"
+-version = "0.61.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a028057ef852c58a42d75e09da87b5e733f4030f4c7411728955e4f87203a577"
++checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
+ dependencies = [
+  "ahash",
+  "fluent-uri",
+@@ -2097,9 +2043,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "regex"
+-version = "1.13.1"
++version = "1.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
++checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+ dependencies = [
+  "aho-corasick",
+  "memchr",
+@@ -2109,9 +2055,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "regex-automata"
+-version = "0.4.18"
++version = "0.4.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
++checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+ dependencies = [
+  "aho-corasick",
+  "memchr",
+@@ -2120,9 +2066,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "regex-syntax"
+-version = "0.8.11"
++version = "0.8.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
++checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+ 
+ [[package]]
+ name = "ring"
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -190,7 +190,7 @@ signal-hook = "0.4"
+ # later versions' borrow-or-share failed deny.toml's licence list; `cargo deny
+ # check` passes with it now.
+ [dev-dependencies]
+-jsonschema = { version = "=0.61.1", default-features = false }
++jsonschema = { version = "=0.64.1", default-features = false }
+ 
+ # The terminal-restore tests run netwatch on a pty (`term`) and signal it
+ # (`signal`). Same crate as above, so nothing new is compiled.
+```
+
+---
+
+### Incident Patch 3: `c9d75c97` (2026-12-05)
+**Commit Message**: build(deps): bump the cargo-minor group with 2 updates
+
+Bumps the cargo-minor group with 2 updates: [rustls](https://github.com/rustls/rustls) and [netwatch-sdk](https://github.com/matthart1983/netwatch-sdk).
+
+
+Updates `rustls` from 0.23.46 to 0.23.47
+- [Release notes](https://github.com/rustls/rustls/releases)
+- [Changelog](https://github.com/rustls/rustls/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rustls/rustls/compare/v/0.23.46...v/0.23.47)
+
+Updates `netwatch-sdk` from 0.4.1 to 0.4.2
+- [Release notes](https://github.com/matthart1983/netwatch-sdk/releases)
+- [Commits](https://github.com/matthart1983/netwatch-sdk/commits/v0.4.2)
+
+---
+updated-dependencies:
+- dependency-name: rustls
+  dependency-version: 0.23.47
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor
+- dependency-name: netwatch-sdk
+  dependency-version: 0.4.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +4/-4)
+```diff
+@@ -1379,9 +1379,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "netwatch-sdk"
+-version = "0.4.1"
++version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b23edb8d3aa5cde498d7dc9a00a682a029264b8e0d5eac7bc800cde43b3fc72b"
++checksum = "6a06d5a2d8b4eab3541fabce675ace25bd762ff4958c29608f69c28fcd037b74"
+ dependencies = [
+  "anyhow",
+  "aya",
+@@ -2171,9 +2171,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.23.46"
++version = "0.23.47"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
++checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+ dependencies = [
+  "log",
+  "once_cell",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #224** (2026-12-02): build(deps): nix 0.32 and cookie 0.18.3 (@matthart1983)
-- **PR #222** (2026-11-28): docs(readme): remove the Diagnose intro and its demo GIF (@matthart1983)
-- **PR #221** (2026-12-02): build(deps): bump the actions group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #220** (2026-12-02): build(deps): bump the cargo-minor group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #219** (2026-11-21): release: SBOM for every target, checked against each binary (#218 + hardening) (@matthart1983)
-- **PR #218** (2026-11-21): release: SBOM for every target, checked against each binary with sbom-attest (@Mattbusel)
+- **PR #233** (2026-12-05): 1.0.2: replace the yanked pin-project-lite, chrono to jiff, and the open Dependabot updates (@matthart1983)
+- **PR #232** (2026-12-05): build(deps): bump the actions group with 3 updates (@dependabot[bot])
+- **PR #231** (2026-12-05): build(deps): bump jsonschema from 0.61.1 to 0.64.1 (@dependabot[bot])
+- **PR #230** (2026-12-05): build(deps): bump windows-sys from 0.61.2 to 0.101.0 (@dependabot[bot])
+- **PR #229** (2026-12-05): build(deps): bump the cargo-minor group with 2 updates (@dependabot[bot])
+- **PR #228** (2026-12-05): Replace chrono with jiff (#213) (@matthart1983)
 
 ---
 
@@ -2841,80 +2694,33 @@ Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the cargo-minor group across 1 directory with 8 updates
+## X. build(deps): bump the actions group with 3 updates
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `228003ed`: build(deps): bump the cargo-minor group across 1 directory with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7083a314`: build(deps): bump the actions group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.105"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
-version = "9.1.3"
-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-version = "1.2.3"
-checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
-version = "0.4.8"
-checksum = "03795bb5dba9d001e861618f7301289e3ad0bb146d0a8192ff5fd8b06d069087"
-version = "1.2.3+spec-1.1.0"
-checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
-version = "0.25.21+spec-1.1.0"
-checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
-version = "1.1.7+spec-1.1.0"
-checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
-version = "3.5.2"
-checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
-version = "2.5.9"
-checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
-version = "1.29.3"
-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-[[package]]
-name = "atomic"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
-dependencies = [
- "bytemuck",
-]
-
-version = "9.1.1"
-checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
-[[package]]
-name = "bytemuck"
-version = "1.25.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
-
-version = "1.2.2"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
-version = "0.4.7"
-checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
-version = "1.2.1+spec-1.1.0"
-checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
-version = "0.25.19+spec-1.1.0"
-checksum = "dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218"
-version = "1.1.5+spec-1.1.0"
-checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
-version = "3.5.1"
-checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de8
+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `228003ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7083a314` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "4faa5c61874195034ecea32265358b1a1e60eca7f0f0d18ddfeb618d065155b2",
-    "lastHarvestedAt": "2026-12-02T04:23:57.446Z",
+    "contentHash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
+    "lastHarvestedAt": "2026-12-06T02:44:47.786Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "a57bdca7",
+    "sourceVersion": "42912e7a",
     "license": "NOASSERTION",
-    "contentHash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
-    "lastHarvestedAt": "2026-12-05T21:40:09.800Z",
+    "contentHash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
+    "lastHarvestedAt": "2026-12-06T02:45:00.988Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "287d936f",
+    "sourceVersion": "0cda97cf",
     "license": "MIT",
-    "contentHash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
-    "lastHarvestedAt": "2026-12-05T03:56:08.517Z",
+    "contentHash": "08a8fe72a48cfc223ea150c1125c840304b084795ad2e86ceb6595f657488664",
+    "lastHarvestedAt": "2026-12-06T02:45:02.036Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -10563,10 +10563,10 @@
     "repository": "gauthierpiarrette/highball",
     "platform": "github",
     "sourceUrl": "https://github.com/gauthierpiarrette/highball",
-    "sourceVersion": "825ced59",
+    "sourceVersion": "5b3f78f9",
     "license": "GPL-3.0",
-    "contentHash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
-    "lastHarvestedAt": "2026-12-03T12:43:12.135Z",
+    "contentHash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
+    "lastHarvestedAt": "2026-12-06T02:44:55.673Z",
     "learningId": "learn-github-gauthierpiarrette-highball"
   },
   "hf-minimaxai-minimax-m3.1-flash": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "87740a86",
+    "sourceVersion": "54ce0f19",
     "license": "MIT",
-    "contentHash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
-    "lastHarvestedAt": "2026-12-03T14:19:19.240Z",
+    "contentHash": "4fc3c417f1de8dd4a8c315e57d55aa531b7c30e80c13d72bb9f92589f1719739",
+    "lastHarvestedAt": "2026-12-06T02:44:49.814Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {

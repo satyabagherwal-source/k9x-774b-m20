@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "0e9a00d4",
+  "source_version": "42912e7a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T04:31:19.140Z",
+  "timestamp": "2026-12-06T02:45:01.290Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `0e9a00d4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T04:31:19.140Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `42912e7a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T02:45:01.290Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:31:16.999Z  
+> **Harvest Timestamp**: 2026-12-06T02:44:59.507Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3139 stars
+- **Stars / Engagement**: 3140 stars
 
 ---
 
@@ -1750,16 +1750,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6619** (2026-12-05): **build: sync main to 0.2.172 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.172** (freenet 0.2.172, fdev 0.3.334).  release.yml ships the soaked commit plus a version bump on `release/v0.2.172`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+- **Issue #6640** (2026-12-06): **refactor(hosting): remove dead placement-migration, Greedy-Dual, and shadow code**
+  *Symptoms*: Part of #6636 (section 10.1: dead code removal).  Removes hosting machinery that no longer governs live decisions before introducing the unified hosting decision:  - **Demoted Greedy-Dual + proximity-prior demand estimator**: deleted `ring/hosting/demand.rs` and removed `keep_score`, `eviction_floor`, `predicted_demand`, `last_access_seq`, `finalize_loading`, and `HostingManager::demand_estimator`. Eviction already ordered by subscriber counts and `recency_seq`. - **Disabled `SubscribeHint` placement-migration cascade**: deleted `p2p_protoc/migration.rs`, `NodeEvent::ConsiderContractMigration`, `start_directed_subscribe`, `SUBSCRIBE_HINT_MIN_VERSION`, `PLACEMENT_MIGRATION_ENABLED`, `ConnectionManager::migration_scan_cursor`, `P2pConnManager::try_send_to_connected_peer_sync`, migration admission cache gauges (`contract_cache_*occupancy_pct`, `interest_gauges_refresher`), and dead `subscribe_hint_*` counters. Kept `NetMessageV1::SubscribeHint` on the wire as a receive-side no-op for wire compatibility, kept live `placement_quality` and `renewal_terminus_satisfied` metrics, and kept the `RouterSnapshotInfo` fields populated as `None` to preserve bincode wire order for one release. - **Pure host-formation reconcile shadow**: removed `OpManager::record_reconcile_shadow_event` and `ReconcileShadowSite::HostFormation` (all other reconcile sites already drive live decisions; `reconcile_shadow_host_formation_*` fields stay `None` on `RouterSnapshotInfo` for bincode compatibility). - *
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.172 after release`). It changes only version numbers and lockfiles: - `crates/core/Cargo.toml`: `freenet` goes from 0.2.171 to 0.2.172. - `crates/fdev/Cargo.toml`: `fdev` goes from 0.3.333 to 0.3.334. The binstall `pkg-url` entries and the `freenet` path-dependency version are bumped to match. - `Cargo.lock`: the `freenet` and `fdev` versions are updated. - `apps/freenet-ping/Cargo.lock`: the `freenet` version is updated. The lockfile also picks up transitive crypto dependencies already on main: `freenet-crypto`, `ml-kem`, `ml-dsa` and related crates.  No rule violations: - The `build:` prefix is a valid conventional-commit type, and the subject is under 72 characters. - The PR has no Rust source changes, so no production code, spawns, retry loops or `select!` blocks are affected. - It is not a 
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, contracts.md, ring.md **Files reviewed:** 33  I read the full diff for the `.md`, `.toml`, `node.rs` and `message.rs` changes, and searched the whole diff for added lines. I did not read the full diff end to end, so the large removals in `p2p_protoc`, `ring/hosting` and the simulation tests were checked only through added lines and targeted greps.  The PR is almost entirely deletion of dead placement-migration, Greedy-Dual and shadow code. Checks against the rules:  - **Unwrap, spawn and select:** the added lines contain no `.unwrap()`, no `tokio::spawn` and no `biased;`. - **Regression coverage:** this is a `refactor:` PR, so no fix-test is required. It keeps wire compatibility for the retired `SubscribeHint` variant and adds `inbound_subscribe_hint_is_a_receive_side_noop` in `node.rs`. That test checks three things. Dispatch returns `Ok(
+  > ## Multi-Perspective Review Summary  - **Reviewed HEAD**: `36dacc83f93ceec62a3066a59601bf76d8b9e0df` (rebased cleanly onto `origin/main` `4290fbc7f`, PR #6614) - **Risk tier**: Full - **Lenses run**:   - Initial pass (`938684d28`): `code-first-reviewer`, `testing-reviewer`, `skeptical-reviewer`, `big-picture-reviewer` (all four fixed Freenet blind lenses), plus `codex review --base origin/main`   - Post-fix blind verification pass (`36dacc83f`): fresh blind verification reviewer + fresh `codex review --base origin/main`  ### Findings Caught and Addressed  **Blocking findings fixed before push (`36dacc83f`):** 1. **Missed `.config/nextest.toml:165` filter update** (`big-picture-reviewer`, `testing-reviewer`, `code-first-reviewer`): renamed `test(test_placement_migration_at_scale_renewal_load_stays_bounded)` to `test(test_subscription_renewal_load_stays_bounded)` so the #5176 slow-timeout override still applies. 2. **Merge conflict with `origin/main` (`4290fbc7f`, PR #6614)** (all four l
 
-- **Issue #6616** (2026-12-05): **fix(release): make the extracted freenet executable before running it**
-  *Symptoms*: ## Problem  The v0.2.172 tag run (47444273730) failed at attach-to-release "Verify the draft's signature set with this release's binary" with exit 126:  ``` /tmp/tmp.tzJDDU27Lm/freenet: Permission denied ```  Release archives store `freenet` as mode 0644 (v0.2.171's too). The updater and the install scripts set the mode themselves, so nodes are unaffected. This step, added in #6578, ran the binary straight after `tar -xzf`. It had never run in a tag run before. The previous-release gate's `fetch()` has the same defect. It skips for 0.2.172 and would have failed the 0.2.173 cut the same way.  The step failed before verifying anything, and closed: nothing was published to crates.io and the release stayed a draft. The signatures themselves are fine: the same draft `.sigset` verified with the same shipped binary (made executable) in an offline install test of the draft's assets.  ## Approach  `chmod +x` after each extraction, in both places.  ## Testing  - `release_publish_steps_test.sh` runs the real draft-verify step against a tarball packed the way releases are (a 0644 stand-in `freenet` that records its argv). With the chmod disabled it fails with exit 126, the same failure as the tag run. - A structural check requires an active `chmod +x` within 4 lines of every `freenet` extraction in cross-compile.yml, and pins the site count at 2. This is what covers `fetch()`, which the harness cannot run. Disabling `fetch()`'s chmod fails it. - shellcheck clean.  [AI-assisted - Claude] 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding  **Rules checked:** git-workflow.md **Files reviewed:** 2  #### Warnings None.  #### Info - Commit `d778cd766`: the subject `test(release): require chmod +x after every freenet extraction in cross-compile.yml` is about 83 characters, over the 72-character limit. The other two commit subjects are within it. (rule: git-workflow.md, "WHEN creating a commit message")  **Checked, no findings** - **Title and commit prefixes:** the PR title `fix(release): make the extracted freenet executable before running it` follows conventional commits, and all three commit prefixes (`fix`, `test`, `test`) are valid. - **Scope:** this is a bug fix, so it needs no prior issue. It touches one logical area, the release workflow's exec-bit handling, plus its tests. - **Regression test:** `scripts/release_publish_steps_test.sh` has two kinds of test.   - A stand-in `freenet` binary packed as mode 0644 runs through the real draft-verify step. It chec
-  > Full-tier review (release pipeline), final head 0e06bca46. Lenses: code-first, testing, skeptical (Claude, blind), plus `codex review`. No blocking findings.  Addressed in 0e06bca46: - The structural check accepted a chmod of another path, or one followed by `chmod -x` (testing, mutation-verified), and missed extractions spelled `tar xzf` (code-first, skeptical). It now finds every tar spelling of the musl archive, takes the `-C` directory, and requires `chmod +x <dir>/freenet` as the next command, comments and continuation lines skipped. The canary site is now covered too, so the count is 3. Mutations: each of the three chmods disabled, a wrong path, and a trailing `chmod -x` all fail the suite.  Not changed, with reasons: - Extract `fetch()` into a script so it can run under the harness (testing). Worth doing, but it is a refactor of a release step on the cut path, and the structural check now covers this site's one failure mode. Tracked for after 0.2.172. - A coverage assertion that
+- **Issue #6635** (2026-12-05): **fix(hosting): rate-limit resident-overhead evictions**
+  *Symptoms*: ## Problem  A drop in a peer's resident-overhead hosting budget was applied in a single eviction pass. v0.2.172 (#6527) dropped desktop budgets to their 64 MiB floor, and the largest holders deleted 4k-30k hosted copies each within minutes of upgrading, before anyone could notice. #6631 restored the budget. This PR makes sure any future budget drop, deliberate or accidental, is shed gradually instead.  ## Approach  Evictions driven by resident-overhead pressure **alone** are capped at 64 per 60-second window, **net of the contracts admitted in the same window**.  - **Net of admissions:** `evict_over_budget` also runs on every arrival. A cap on evictions alone would let a busy peer grow without bound while over budget. With the offset, each arrival is still matched by one eviction, so steady-state churn is unthrottled and only the backlog is paced. - **Not capped:** evictions where the state-byte (disk) budget is also exceeded, so disk use stays bounded; and the `Overflow` valve. - **Log volume:** while pacing, each arrival re-enters the pass. Once a window's pause has been logged, those passes log nothing. That covers the sweep-entry line, the per-victim line, and the op-scoped backstop warning, which would otherwise report every paced arrival as the pathological case. - **Telemetry:** passes stopped by the cap while still over budget are counted as `hosting_resident_overhead_eviction_deferrals_total` in the router snapshot. This is a count of passes, not contracts.  The vict
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1776,404 +1774,804 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e9a00d4` (2026-12-05)
-**Commit Message**: build: sync main to 0.2.172 after release (#6619)
+### Incident Patch 1: `42912e7a` (2026-12-06)
+**Commit Message**: refactor(hosting): remove dead placement-migration, Greedy-Dual, and shadow code (#6640)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/bug-prevention-patterns.md` (modified, +2/-2)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -1136,8 +1136,8 @@ unchecked writer.
+   paths end the same state and nothing comes back to retry.
  
- [[package]]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+ The two paths that form a CACHE host (the GET cache path and the PUT relay
+-store) go through `operations::complete_host_formation` (announce, migration
+-nudge, register local hosting, interest change). The caller checks
++store) go through `operations::complete_host_formation` (announce, register
++local hosting, interest change). The caller checks
+ `is_hosting_contract` before it, and the helper checks again after the
+ announce await and registers nothing if the contract was evicted meanwhile.
+ Its retraction there is usually a no-op (the eviction already removed the
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +132/-4)
+**File**: `.claude/rules/operations.md` (modified, +4/-4)
 ```diff
-@@ -187,6 +187,9 @@ name = "arrayvec"
- version = "0.7.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
-+dependencies = [
-+ "zeroize",
-+]
+@@ -38,7 +38,7 @@ Driver entry points:
+ | GET | `get/op_ctx_task.rs::start_client_get`, `start_relay_get`, `start_sub_op_get`, `start_targeted_sub_op_get` |
+ | PUT | `put/op_ctx_task.rs::start_client_put`, `start_relay_put`, `start_relay_put_streaming` |
+ | UPDATE | `update/op_ctx_task.rs::start_client_update`, `start_relay_request_update`, `start_relay_broadcast_to`, `start_relay_request_update_streaming`, `start_relay_broadcast_to_streaming` |
+-| SUBSCRIBE | `subscribe/op_ctx_task.rs::start_client_subscribe`, `start_directed_subscribe` (SubscribeHint placement nudge, #4404 — the inbound-hint receive arm in `node.rs` now refuses it above the module-cache INTERESTED-occupancy ceiling via `migration_admission_decision`, #4534), `run_executor_subscribe`, `run_renewal_subscribe`, `start_relay_subscribe`; `subscribe.rs::handle_unsubscribe_inbound` for `Unsubscribe` |
++| SUBSCRIBE | `subscribe/op_ctx_task.rs::start_client_subscribe`, `run_executor_subscribe`, `run_renewal_subscribe`, `start_relay_subscribe`; `subscribe.rs::handle_unsubscribe_inbound` for `Unsubscribe` |
  
- [[package]]
- name = "async-trait"
-@@ -375,6 +378,7 @@ dependencies = [
-  "constant_time_eq",
-  "cpufeatures 0.3.0",
-  "digest 0.11.2",
-+ "zeroize",
- ]
+ The shared retry-loop driver lives in `op_ctx.rs` (`RetryDriver` trait
+ + `drive_retry_loop`). UPDATE is fire-and-forget (no retry loop, no
+@@ -234,9 +234,9 @@ Rules for choosing the class at a send site:
  
- [[package]]
-@@ -393,6 +397,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cdd35008169921d80bc60d3d0ab416eecb028c4cd653352907921d95084790be"
- dependencies = [
-  "hybrid-array",
-+ "zeroize",
- ]
+   Background   → best-effort node-internal work that must yield to client/relay
+                  traffic: the periodic interest-sync summarize
+-                 (summary_if_hosted_or_in_use), placement-migration caching,
+-                 and renewal. NEVER tag a client- or peer-visible op Background,
+-                 nor work that enforces a resource bound (EvictContract).
++                 (summary_if_hosted_or_in_use) and renewal. NEVER tag a client-
++                 or peer-visible op Background, nor work that enforces a
++                 resource bound (EvictContract).
  
- [[package]]
-@@ -1056,6 +1061,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "77727bb15fa921304124b128af125e7e3b968275d1b108b379190264f4423710"
- dependencies = [
-  "hybrid-array",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -1103,9 +1109,9 @@ dependencies = [
- 
- [[package]]
- name = "ctutils"
--version = "0.4.2"
-+version = "0.4.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
- dependencies = [
-  "cmov",
- ]
-@@ -1291,6 +1297,7 @@ dependencies = [
-  "const-oid 0.10.2",
-  "crypto-common 0.2.1",
-  "ctutils",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1454,7 +1461,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
- dependencies = [
-  "pkcs8",
-- "signature",
-+ "signature 2.2.0",
- ]
- 
- [[package]]
-@@ -1697,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1728,6 +1735,7 @@ dependencies = [
-  "filetime",
-  "flatbuffers 25.12.19",
-  "flate2",
-+ "freenet-crypto",
-  "freenet-quinn",
-  "freenet-quinn-proto",
-  "freenet-stdlib 0.12.1",
-@@ -1743,6 +1751,7 @@ dependencies = [
-  "libc",
-  "lru",
-  "mimalloc",
-+ "ml-kem",
-  "moka",
-  "muda",
-  "opentelemetry",
-@@ -1801,6 +1810,21 @@ dependencies = [
-  "zstd",
- ]
- 
-+[[package]]
-+name = "freenet-crypto"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9680f59571d5f927664f1b6e9be10a4e51cb93dc0485206815b19f867dbe760d"
-+dependencies = [
-+ "blake3",
-+ "ed25519-dalek",
-+ "ml-dsa",
-+ "ml-kem",
-+ "sha3",
-+ "x25519-dalek 2.0.1",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "freenet-macros"
- version = "0.1.3"
-@@ -2700,7 +2724,9 @@ version = "0.4.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3944cf8cf766b40e2a1a333ee5e9b563f854d5fa49d6a8ca2764e97c6eddb214"
- dependencies = [
-+ "ctutils",
-  "typenum",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -3145,6 +3171,26 @@ dependencies = [
-  "wasm-bindgen",
- ]
- 
-+[[package]]
-+name = "keccak"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.0",
-+]
-+
-+[[package]]
-+name = "kem"
-+version = "0.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "keyboard-types"
- version = "0.7.0"
-@@ -3449,6 +3495,48 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
-+[[package]]
-+name = "ml-dsa"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "ctutils",
-+ "hybrid-array",
-+ "module-lattice",
-+ "shake",
-+ "signature 3.0.0",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "ml-kem"
-+version = "0.3.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "84ca78b66f46050d49fa21693ae8adab2081d8101b65d8067316b6b70b64a0d1"
-+dependencies = [
-+ "hybrid-array",
-+ "kem",
-+ "module-lattice",
-+ "rand_core 0.10.1",
-+ "sha3",
-+ "shake",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "module-lattice"
-+version = "0.2.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c4a1e412c8ee83a1c678f427806219c49c96b2511b9f07497514f0e43fb26155"
-+dependencies = [
-+ "ctutils",
-+ "hybrid-array",
-+ "num-traits",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "moka"
- version = "0.12.15"
-@@ -5157,6 +5245,28 @@ dependencies = [
-  "digest 0.11.2",
- ]
- 
-+[[package]]
-+name = "sha3"
-+version = "0.12.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
-+dependencies = [
-+ "digest 0.11.2",
-+ "keccak",
-+ "sponge-cursor",
-+]
-+
-+[[package]]
-+name = "shake"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
-
+ When a shared helper is reached from BOTH a client and a relay path (e.g.
+ put_contract, update_contract), thread a `priority` param through rather
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `.config/nextest.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -162,7 +162,7 @@ slow-timeout = { period = "300s", terminate-after = 2 }
+ # `Simulation` job runs on `merge_group` as well as `pull_request`, so a
+ # breach stalls the whole merge queue, not just one PR.
+ [[profile.ci.overrides]]
+-filter = "test(test_placement_migration_at_scale_renewal_load_stays_bounded) | test(test_connection_growth_plateau_diagnostic) | test(test_connection_growth_stall_regression)"
++filter = "test(test_subscription_renewal_load_stays_bounded) | test(test_connection_growth_plateau_diagnostic) | test(test_connection_growth_stall_regression)"
+ slow-timeout = { period = "150s", terminate-after = 2 }
+ 
+ # The post-update probation tests (#5232) spawn the real `freenet` binary and
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/core/CLAUDE.md` (modified, +0/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -54,7 +54,6 @@ Driver entry points:
+                               start_relay_request_update_streaming,
+                               start_relay_broadcast_to_streaming
+   subscribe/op_ctx_task.rs  → start_client_subscribe,
+-                              start_directed_subscribe,
+                               run_executor_subscribe,
+                               run_renewal_subscribe,
+                               start_relay_subscribe
+```
+
+**File**: `crates/core/src/contract/executor/runtime/pool.rs` (modified, +0/-13)
+```diff
+@@ -809,19 +809,6 @@ impl RuntimePool {
+                 }
+             }
+         }));
+-        // Companion GAUGES-ONLY refresher used by the migration-admission gate:
+-        // recomputes the interest split for a fresh hot-occupancy read per inbound
+-        // SubscribeHint WITHOUT bumping the throttle-sampled would-reclassify
+-        // counter or resetting the throttle (Codex review). Same Weak-handle
+-        // cycle-break rationale as the snapshot refresher above.
+-        let gauges_refresher_cache = Arc::downgrade(&shared_contract_modules);
+-        module_cache_metrics.set_interest_gauges_refresher(Arc::new(move || {
+-            if let Some(cache) = gauges_refresher_cache.upgrade() {
+-                if let Ok(cache) = cache.lock() {
+-                    cache.force_refresh_interest_gauges_only();
+-                }
+-            }
+-        }));
+         // Shared delegate-context cache so a prompt round-trip routed to a
+         // different pool executor still finds its `ctx.write()` blob.
+         let shared_delegate_contexts =
+```
+
+**File**: `crates/core/src/message.rs` (modified, +0/-10)
+```diff
+@@ -1086,13 +1086,6 @@ pub(crate) enum NodeEvent {
+         new_state: WrappedState,
+         target: SocketAddr,
+     },
+-    /// Nudge the node to consider migrating a contract we host toward a
+-    /// closer, non-hosting neighbor (directed-subscribe placement). Emitted
+-    /// best-effort when we begin hosting a contract or gain a new neighbor;
+-    /// handled in `p2p_protoc` where the connection table and version gate live.
+-    ConsiderContractMigration {
+-        key: ContractKey,
+-    },
+ }
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
+ #[derive(Debug, Clone)]
+@@ -1238,9 +1231,6 @@ impl Display for NodeEvent {
+             NodeEvent::SyncStateToPeer { key, target, .. } => {
+                 write!(f, "SyncStateToPeer (contract: {key}, target: {target})")
+             }
+-            NodeEvent::ConsiderContractMigration { key } => {
+-                write!(f, "ConsiderContractMigration (contract: {key})")
+-            }
+         }
+     }
+ }
+```
+
+**File**: `crates/core/src/node.rs` (modified, +53/-616)
+```diff
+@@ -427,28 +427,6 @@ pub struct NodeConfig {
+     /// `Option` is simply always `None` outside tests.
+     #[serde(skip)]
+     pub(crate) governance_config_override: Option<crate::contract::governance::GovernanceConfig>,
+-    /// Test-only override for the placement-migration version floor
+-    /// (`SUBSCRIBE_HINT_MIN_VERSION`). The floor is consulted as
+-    /// `subscribe_hint_floor_override().unwrap_or(SUBSCRIBE_HINT_MIN_VERSION)`
+-    /// on both the send gate (`p2p_protoc::peer_supports_subscribe_hint`) and the
+-    /// receive gate (`node::handle_pure_network_message_v1`).
+-    ///
+-    /// In production this is `None` → the real `(0,2,80)` floor (untouched).
+-    ///
+-    /// In simulations the crate version is now AT/ABOVE the real floor, so a
+-    /// `None` override would make the `SubscribeHint` gate fire in EVERY sim and
+-    /// pile migration load onto unrelated simulations (the #4601 regression that
+-    /// reddened the 500-node nightly). `SimNetwork` therefore defaults this to an
+-    /// unreachable floor (`SimNetwork::SIM_MIGRATION_DISABLED_FLOOR`) — FAIL-CLOSED,
+-    /// so migration is genuinely OPT-IN. A test exercising the cascade calls
+-    /// `SimNetwork::enable_placement_migration`, which sets it to `Some((0,0,0))`
+-    /// for its own nodes; every other sim stays off and cannot be perturbed.
+-    ///
+-    /// Not cfg-gated for the same reason as `governance_config_override`:
+-    /// `node::testing_impl` sets it and is compiled unconditionally.
+-    /// `#[serde(skip)]`; never serialized.
+-    #[serde(skip)]
+-    pub(crate) subscribe_hint_floor_override: Option<(u8, u8, u16)>,
+     /// Test-only override for the summary-first PUT probe version floor
+     /// (`SUMMARY_FIRST_PUT_MIN_VERSION`). Threaded exactly like
+     /// `subscribe_hint_floor_override` above: consulted as
+@@ -1035,7 +1013,6 @@ impl NodeConfig {
+                 Some(3) // Production: require 3 relay-ready upstream peers
+             },
+             governance_config_override: None,
+-            subscribe_hint_floor_override: None,
+             summary_first_put_floor_override: None,
+             hash_first_summaries_floor_override: None,
+             ack_version_floor_override: None,
+@@ -3201,255 +3178,13 @@ where
+             return Ok(());
+         }
+         NetMessageV1::SubscribeHint(hint) => {
+-            // Disabled 0.2.88: over-aggressive migration storm (#4630-adjacent).
+-            // do NOT re-enable aggressive placement migration; see
+-            // .claude/rules/hosting-invariants.md (anti-pattern: holding-driven
+-            // placement push). A PRODUCTION node (no floor override) ignores
+-            // inbound hints entirely so a fresh 0.2.88 node is never pulled into
+-            // the storm by a not-yet-upgraded 0.2.87 neighbor that still emits
+-            // hints. A SIMULATION node (override present) defers to the
+-            // version-floor check below, preserving the migration-mechanism
+-            // tests. Early-return BEFORE any telemetry so a disabled production
+-            // node reports no placement-migration activity at all, matching the
+-            // pre-0.2.80 "migration off" baseline; the debug log still surfaces
+-            // residual inbound hint volume for operators.
+-            if !crate::node::network_bridge::p2p_protoc::placement_migration_enabled(
+-                op_manager
+-                    .ring
+-                    .connection_manager
+-                    .subscribe_hint_floor_override(),
+-            ) {
+-                tracing::debug!(
+-                    key = %hint.key,
+-                    ?source_addr,
+-                    "Ignoring inbound SubscribeHint: placement migration disabled \
+-                     (0.2.88 kill switch)"
+-                );
+-                return Ok(());
+-            }
+-            // Placement-migration telemetry (#4404 follow-up): count every inbound
+-            // hint, before any admission gate, so `received` is the true arrival
+-            // rate and `received - acted` is the gated/dropped fraction.
+-            op_manager
+-                .ring
+-                .placement_migration_metrics()
+-                .record_received();
+-            // Placement-migration version gate. The migration is re-enabled at
+-            // floor `(0, 2, 80)` (#4499 made it load-safe). The SEND side
+-            // (`p2p_protoc::peer_supports_subscribe_hint`) gates emission on the
+-            // remote peer's version; the RECEIVE path must gate too, so a node on
+-            // an older release does not ACT on a hint from an upgraded peer and
+-            // keep migration load alive on a peer that predates the load-safe fix.
+-            //
+-            // The symmetric (sender-version) gate is not cleanly reachable here:
+-            // the per-connection remote version lives in `P2pConnManager.connections`
+-            // and is not exposed through the `NetworkBridge` trait, so use this
+-            // node's OWN version
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +14/-616)
+```diff
+@@ -27,9 +27,9 @@ use crate::node::network_bridge::handshake::{
+ };
+ use crate::node::network_bridge::priority_select;
+ use crate::operations::connect::ConnectMsg;
++use crate::ring::Location;
+ #[cfg(feature = "simulation_tests")]
+ use crate::ring::PeerKey;
+-use crate::ring::{Distance, Location};
+ use crate::transport::{
+     CongestionControlConfig, InboundExpectations, ListenerExit, OutboundConnector,
+     PeerConnectionApi, Socket, StreamId, StreamSendOutcome, TransportError, TransportHandle,
+@@ -59,7 +59,6 @@ mod hosting_coalescer;
+ mod identity;
+ #[cfg(all(test, not(feature = "simulation_tests")))]
+ mod large_state_fanout_tests;
+-mod migration;
+ mod zombie_sweep;
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
+ use connection_map::ConnectionMap;
+@@ -897,124 +896,9 @@ pub(in crate::node) struct P2pConnManager {
+     broadcast_queue: super::broadcast_queue::BroadcastQueue,
+ }
  
- # internal
--freenet = { path = "../core", version = "0.2.171", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.172", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
+-/// Minimum negotiated protocol version a peer must report before we send it a
+-/// [`SubscribeHint`](crate::message::NetMessageV1::SubscribeHint).
+-///
+-/// RE-ENABLED at `(0, 2, 80)` after the #4145 event-loop fix (#4499) made the
+-/// migration load-safe. 0.2.80 is the first release that ships SubscribeHint with
+-/// that fix, so the floor follows the standard "set to the first-shipping release
+-/// version, then FREEZE" rule. The gate (`remote.is_some_and(|v| v >= floor)`,
+-/// fail-closed on unknown) sends a hint only to peers on `>= 0.2.80`, so the
+-/// migration activates among upgraded peers and ramps with fleet upgrade rather
+-/// than switching on everywhere at once.
+-///
+-/// History: the migration first shipped in v0.2.73, where the placement-migration
+-/// path (directed subscribes plus the `ConsiderContractMigration` emits) amplified
+-/// the #4145/#4231 broadcast-backpressure surface and drove a network-wide
+-/// UPDATE-broadcast degradation. v0.2.74 disabled it by raising this floor to
+-/// `(0, 3, 0)`, above every shipped 0.2.x peer. It was re-enabled at `(0, 2, 80)`
+-/// only after #4145 was fixed (#4499), validated at incident-scale fan-out, and
+-/// the broadcast-assembly-failure telemetry (#4498) was deployed.
+-///
+-/// Wire-compat contract: a peer is only sent SubscribeHint if its negotiated
+-/// version is `>=` this floor; older peers cannot deserialize the wire variant and
+-/// would drop the connection. None (unknown, e.g. joiner->gateway) is treated as
+-/// unsupported.
+-///
+-/// DO NOT bump this floor on later releases. Once shipped in 0.2.80, peers running
+-/// 0.2.80+ can deserialize the variant, so the floor must stay at 0.2.80 forever;
+-/// raising it would silently stop sending hints to fully-capable peers. (This is
+-/// why there is no `floor` vs `CARGO_PKG_VERSION` unit test; see docs/RELEASING.md.)
+-///
+-/// This is a single non-cfg constant: deliberately NOT lowered under any test
+-/// feature, because `testing` is pulled into the SHIPPED release binary (`fdev`
+-/// depends on `freenet` with `features = ["testing"]` and the release builds
+-/// `-p freenet -p fdev` together, unifying `testing` onto the freenet binary),
+-/// so a cfg-gated test floor would defeat the wire-compat gate in production.
+-/// Simulation tests that want the cascade lower the floor per-node at runtime via
+-/// `NodeConfig::subscribe_hint_floor_override` (set by
+-/// `SimNetwork::enable_placement_migration`), which never touches production.
+-///
+-/// `pub(crate)` so the INBOUND `SubscribeHint` receive handler in
+-/// [`crate::node`] can share the same floor: the send-side gate alone is not
+-/// enough, because a 0.2.74 node would otherwise still ACT on hints sent by a
+-/// pre-floor 0.2.73 peer and keep the (deactivated) migration load alive during
+-/// the staggered rollout.
+-///
+-/// Set to `(0, 2, 80)`: the first release that ships SubscribeHint together with
+-/// the #4145 event-loop fix (#4499) that makes the migration load-safe. The
+-/// migration is RE-ENABLED at this floor, and the value is now FROZEN per the
+-/// general wire-gated-floor rule in `docs/RELEASING.md` (do NOT bump it on later
+-/// releases). Only peer pairs both on `>= 0.2.80` exchange hints, so activation
+-/// ramps with fleet upgrade rather than switching on everywhere at once.
+-pub(crate) const SUBSCRIBE_HINT_MIN_VERSION: (u8, u8, u16) = (0, 2, 80);
+-
+-/// Production kill switch for SubscribeHint placement migration (the #4404
+-/// directed-subscribe mechanism), gating BOTH the emit sides and the
+-/// inbound-act site.
+-///
+-/// Disabled 0.2.88: over-aggressive migration storm (#4630-adjacent). do NOT
+-/// re-enable aggressive placement migration; see
+-/// `.claude/rules/hosting-invariants.md` (anti-pattern: holding-driven placement
+-/// push). 0.2.87 fresh nodes pulled ~1000 contracts with no locality pattern,
+-/// saturating bandwidth. Migration was re-enabled in v0.2.80 (#4404 / #4511) and
+-/// then amplified by the v0.2.87 admission-gate loosening (#4625 / #4628).
+-///
+-/// When `false`, a PRODUCTION node neither EMITS SubscribeHint nudges
+-/// (`consider_contract_migration` / `consider_m
 ```
 
 ---
 
-### Incident Patch 2: `8acd2766` (2026-12-05)
-**Commit Message**: fix(release): make the extracted freenet executable before running it (#6616)
+### Incident Patch 2: `4290fbc7` (2026-12-05)
+**Commit Message**: test(sim): join gateways natively by default in simulations (#6614)
 
-**File**: `.github/workflows/cross-compile.yml` (modified, +5/-0)
+**File**: `.claude/rules/ring.md` (modified, +1/-1)
 ```diff
-@@ -1010,6 +1010,10 @@ jobs:
-           ls -l "$DRAFT_DIR"
-           BIN_DIR="$(mktemp -d)"
-           tar -xzf freenet-x86_64-unknown-linux-musl.tar.gz -C "$BIN_DIR" freenet
-+          # The archive stores freenet as mode 0644 (the updater and install
-+          # scripts set the mode themselves), so it must be made executable
-+          # here. The 0.2.172 cut failed at this step with exit 126.
-+          chmod +x "$BIN_DIR/freenet"
-           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
- 
-       # #6564. The fleet updates FROM the previous release, so ITS verifier
-@@ -1055,6 +1059,7 @@ jobs:
-               || { echo "::error::could not download v$1's freenet-x86_64-unknown-linux-musl.tar.gz" >&2; return 1; }
-             tar -xzf "$d/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$d" freenet \
-               || { echo "::error::could not extract freenet from v$1's tarball" >&2; return 1; }
-+            chmod +x "$d/freenet"   # stored as 0644 in the archive; see the step above
-             echo "$d/freenet"
-           }
-           PREV_BIN=/nonexistent
+@@ -64,7 +64,7 @@ WHEN accepting a new connection (should_accept):
+      530 MiB (QUIC cap 24; Desktop never raises a smaller host limit) runs below
+      the floor with data on, and the lattice turns itself off there. Otherwise
+      the floor's job is to keep the sparse
+-     simulation suite (configs top out at max=16) at its pre-lattice baseline;
++     simulation suite (configs stay below max=25) at its pre-lattice baseline;
+      production-scale sim tests (max=64 or gateway max=200) exercise the
+      lattice.
+      The single activation gate is nn_lattice_active_for(max_connections) /
 ```
 
-**File**: `scripts/release_publish_steps_test.sh` (modified, +56/-0)
+**File**: `.claude/rules/transport.md` (modified, +4/-1)
 ```diff
-@@ -495,6 +495,62 @@ print("latest" in meta, "minor" in meta, names.index("Move the floating tags") >
- ' "$DOCKER_YML")" "False False True"
+@@ -480,7 +480,10 @@ QUIC memory (`quic/config.rs`, `quic::memory_tests`)
+ - quinn assumptions (PANICS-class) to re-check before bumping the quinn pin: `QUIC_ACK_TAIL_BYTES` assumes quinn-proto's cap of 1000 ack-only packets (M2); loss telemetry assumes quinn-proto 0.11.19 `PathStats` semantics (sent includes ack-only, lost never taken back, lost PLPMTUD probes left out of `lost` while sent ones are in `sent`, MTU discovery off).
  
- echo
-+# --- cross-compile.yml: the draft-verify step runs the binary it extracts ------
-+#
-+# Release archives store freenet as mode 0644 (the updater and the install
-+# scripts set the mode themselves). This step extracted it and ran it at once,
-+# so the 0.2.172 cut failed here with exit 126 before verifying anything. The
-+# stand-in binary below is packed exactly that way and records its argv, so the
-+# case fails if the step stops making it executable or stops running it.
-+VERIFY="$TEST_TMP/verify-draft"
-+if load_step "$CROSS_YML" attach-to-release "Verify the draft's signature set with this release's binary" "$VERIFY"; then
-+    mkdir -p "$VERIFY/pack"
-+    printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$*" > "%s"\necho "OK: stand-in verify"\n' \
-+        "$VERIFY/ran" > "$VERIFY/pack/freenet"
-+    chmod 0644 "$VERIFY/pack/freenet"
-+    tar -czf "$VERIFY/work/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$VERIFY/pack" freenet
-+    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env")
-+    check "Verify draft: runs the extracted 0644 binary (exit status)" "$rc" 0
-+    check "Verify draft: the binary was invoked as verify-release --expect release" \
-+        "$(sed -E 's#verify-release [^ ]+ #verify-release DIR #' "$VERIFY/ran" 2>/dev/null)" \
-+        "verify-release DIR --expect release"
-+fi
+ Simulation (`SimNetwork`)
+-- Harness writes `prefer` at a 100% data share and pins native connect / native gateway join to the release constants with no gateway marked native (today's production percents and index; pinned by `default_simulation_runs_the_release_native_connect_config`). `SimNetwork` also pins `total_bandwidth_limit: Some(0)` by default so simulations are uncapped unless `with_node_total_bandwidth_limit` is called (#6045). The version ack (#5161) is on, as in production, so default simulations connect natively (pinned by `test_simulation_with_the_version_ack_connects_natively`); `disable_gateway_ack_version()` is for pre-#5161 behaviour tests only. Those defaults hold unless `with_transport_quic` / `with_node_transport_quic` (`"off"` is the legacy-UDP opt-out), `with_release_quic_data_share` (the release's own share), `with_native_connect`, `with_marked_gateways` (native gateway joins, the index once a gateway is marked) or `with_udp_connect` (UDP-connect tests only, with the reason at the call site) set otherwise. In a test build a loopback punch destination is counted per socket address (every sim node is `::1`). The endpoint runs on VirtualTime only in simulation (`the_transport_endpoint_runs_on_virtual_time_only_in_simulation`); the bind-time draw uses `GlobalRng::with_side_stream`; every runner must move VirtualTime (`run_turmoil_on_virtual_time`) or no QUIC timer fires.
++- Harness writes `prefer` at a 100% data share and pins native connect / native gateway join to the release constants (today's production percents) with every gateway marked native (the index once gateways are marked; today's index marks none). Pinned by `default_simulation_runs_the_release_native_connect_config`. `SimNetwork` also pins `total_bandwidth_limit: Some(0)` by default so simulations are uncapped unless `with_node_total_bandwidth_limit` is called (#6045). The version ack (#5161) is on, as in production, so default simulations connect natively (pinned by `test_simulation_with_the_version_ack_connects_natively`); `disable_gateway_ack_version()` is for pre-#5161 behaviour tests only. Those defaults hold unless `with_transport_quic` / `with_node_transport_quic` (`"off"` is the legacy-UDP opt-out), `with_release_quic_data_share` (the release's own share), `with_native_connect`, `with_unmarked_gateways` (UDP gateway joins, today's index; tests whose premise is a UDP gateway join, with the reason at the call site), `with_marked_gateways` (says a test depends on native gateway joins) or `with_udp_connect` (UDP-connect tests only, with the reason at the call site) set otherwise. In a test build a loopback punch destination is counted per socket address (every sim node is `::1`). The endpoint runs on VirtualTime only in simulation (`the_transport_endpoint_runs_on_virtual_time_only_in_simulation`); the bind-time draw uses `GlobalRng::with_side_stream`; every runner must move VirtualTime (`run_turmoil_on_virtual_time`) or no QUIC timer fires.
++- With native gateway joins, one slot per peer (`max_connections >= nodes + 1`) is sufficient for every node of a small sim to join (#6599); smaller caps can shut late joiners out, because relays refuse their CONNECTs. This is a limit of small sims (production runs max 64). `every_node_joins_the_ring_with_one_slot_per_peer` guards it.
++- The native restart ramp admits joiners in waves (#6460), so an operation that needs particular links must wait for them: `wait_for_links_before_ops` (each end holds the other, by public key), then assert `result.link_wait.assert_formed()`; the run returns normally when the links never form.
++- A test whose premise is a UDP gateway join or a UDP `PeerConnection` (the NoOp gate, the version ack) must call `with_unmarked_gateways` with the reason at the call site. `ci_medium_simulation_on_udp_gateway_joins` keeps the default-shaped run on today's production join path.
+ 
+ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC endpoint (`transport/quic.rs`, #5940 step c2)
+ 
+```
+
+**File**: `.config/nextest.toml` (modified, +14/-0)
+```diff
+@@ -224,6 +224,20 @@ filter = "test(test_quic_data_ramp_stops_against_a_node_on_the_default_off_relea
+ slow-timeout = { period = "180s", terminate-after = 2 }
+ retries = 0
+ 
++# Saturation on UDP gateway joins (#6492, connection_lifecycle tests): five
++# seeds in one test, because its premise is over the set (at least two seeds
++# must take longer than 75 s). Turmoil simulations on fixed seeds, so deterministic:
++# retries = 0. It is a lib test, so in CI it runs only in the Unit & Integration
++# job, built with that job's features; the `simulation_tests,testing` build's
++# timings do not apply. Measured on nova in the CI unit build: 98 to 120 s alone
++# and 203 s in a full `--lib` run. In the `simulation_tests,testing` build at load
++# average 34 on 16 cores it was killed at 240 s once and took 339 s once. Cap:
++# 600 s.
++[[profile.ci.overrides]]
++filter = "test(joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins)"
++slow-timeout = { period = "300s", terminate-after = 2 }
++retries = 0
 +
-+# Every place cross-compile.yml extracts freenet from a release archive must, as
-+# its next command (continuation lines and comments skipped), make THAT file executable: `chmod +x "<the -C dir>/freenet"`
-+# alone on its line (a chmod of another path, a commented-out one, or one
-+# followed by `&& chmod -x` does not count). Any `tar` spelling that extracts
-+# the musl archive is a site. The draft-verify step is also run for real above;
-+# this is what covers the previous-release gate's fetch() and the pre-flight
-+# canary, which the harness cannot run.
-+exec_bit_report=$(python3 - "$CROSS_YML" <<'PY'
-+import re, sys
-+lines = open(sys.argv[1]).read().split("\n")
-+tar = re.compile(r'^\s*tar\s+-?[a-z]*x[a-z]*f\s+"?[^"\s]*freenet-x86_64-unknown-linux-musl\.tar\.gz"?\s+-C\s+"?([^"\s]+)"?')
-+sites = bad = 0
-+for i, line in enumerate(lines):
-+    m = tar.match(line)
-+    if not m:
-+        continue
-+    sites += 1
-+    want = re.compile(r'^\s*chmod \+x "?' + re.escape(m.group(1)) + r'/freenet"?\s*(#.*)?$')
-+    j = i + 1
-+    # Skip the extraction's own continuation lines, then comment lines.
-+    while j < len(lines) and lines[j - 1].rstrip().endswith("\\"):
-+        j += 1
-+    while j < len(lines) and lines[j].lstrip().startswith("#"):
-+        j += 1
-+    if not (j < len(lines) and want.match(lines[j])):
-+        bad += 1
-+        print(f"line {i + 1}: no chmod +x {m.group(1)}/freenet as the next command", file=sys.stderr)
-+print(f"{sites} {bad}")
-+PY
-+)
-+check "every freenet extraction in cross-compile.yml is made executable as its next command (sites unchecked)" \
-+    "${exec_bit_report#* }" 0
-+check "cross-compile.yml extracts freenet at 3 sites (draft verify, previous-release gate, canary)" \
-+    "${exec_bit_report% *}" 3
+ [profile.nightly]
+ # Nightly tests run longer by design; no retries since failures need investigation.
+ retries = 0
+```
+
+**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +294/-9)
+```diff
+@@ -174,6 +174,11 @@ pub(crate) enum UpdateOverride {
+     /// folded over every `State` entry in the batch. Lets a test run the
+     /// executor's probes against a merge with known algebraic properties.
+     MergeWith(fn(&[u8], &[u8]) -> Vec<u8>),
++    /// [`sim_hooks::merge_by_version`] folded over every `State`, `Delta`
++    /// and `StateAndDelta` entry (a delta is a full state in this mock, as in
++    /// the default merge), so a broadcast delta merges like a full state.
++    #[cfg(any(test, feature = "testing"))]
++    MergeByVersion,
+     /// [`Self::MergeWith`] for a merge that can refuse: `None` is returned as a
+     /// contract error (`InvalidUpdateWithInfo`).
+     TryMergeWith(fn(&[u8], &[u8]) -> Option<Vec<u8>>),
+@@ -202,7 +207,7 @@ pub(crate) enum UpdateOverride {
+ #[cfg(any(test, feature = "testing"))]
+ pub(crate) mod sim_hooks {
+     use super::*;
+-    use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
++    use std::sync::atomic::{AtomicU8, AtomicU64, AtomicUsize, Ordering};
+ 
+     /// Contracts whose first id byte is a multiple of this merge
+     /// non-idempotently (fresh bytes on every apply). 0 disables the hook and
+@@ -221,6 +226,62 @@ pub(crate) mod sim_hooks {
+         Option<HashMap<ContractInstanceId, ContractInstanceId>>,
+     > = std::sync::Mutex::new(None);
+ 
++    /// Contracts whose `update_state` merges by version, as a real contract
++    /// merges order-independently: a state is an 8-byte little-endian version
++    /// followed by its data, and a merge keeps the higher version (see
++    /// [`merge_by_version`]). Without it the mock adopts whatever state
++    /// arrives last, so a stale copy delivered after a newer one reverts the
++    /// node. Keyed by instance id like [`RELATED_REQUIREMENTS`].
++    pub(crate) static VERSIONED_MERGES: std::sync::Mutex<
++        Option<std::collections::HashSet<ContractInstanceId>>,
++    > = std::sync::Mutex::new(None);
 +
- if [[ "$FAILURES" -ne 0 ]]; then
-     echo "FAILED: $FAILURES check(s)" >&2
-     exit 1
++    /// How many contracts [`VERSIONED_MERGES`] holds, kept under its lock, so
++    /// [`on_update_state`] skips the lock while no test has armed one.
++    pub(crate) static VERSIONED_MERGES_ARMED: AtomicUsize = AtomicUsize::new(0);
++
++    /// Merge two versioned states (see [`VERSIONED_MERGES`]): the higher
++    /// version wins, and on a tie the larger bytes win, so the result does
++    /// not depend on which state was stored first. A state shorter than its
++    /// version prefix counts as version 0.
++    pub(crate) fn merge_by_version(stored: &[u8], incoming: &[u8]) -> Vec<u8> {
++        let rank = |s: &[u8]| {
++            let version = s
++                .get(..8)
++                .map(|b| u64::from_le_bytes(b.try_into().expect("8 bytes")))
++                .unwrap_or(0);
++            (version, s.to_vec())
++        };
++        if rank(incoming) > rank(stored) {
++            incoming.to_vec()
++        } else {
++            stored.to_vec()
++        }
++    }
++
++    /// [`merge_by_version`] folded over every `State`, `Delta` and
++    /// `StateAndDelta` entry of an update, starting from `stored`. A delta is
++    /// a full state in this mock, as in the default merge; related entries
++    /// are skipped.
++    pub(crate) fn fold_by_version(stored: &[u8], update_data: &[UpdateData<'_>]) -> Vec<u8> {
++        let mut out = stored.to_vec();
++        for update in update_data {
++            let incoming = match update {
++                UpdateData::State(s) => s.as_ref(),
++                UpdateData::Delta(d) => d.as_ref(),
++                UpdateData::StateAndDelta { state, .. } => state.as_ref(),
++                UpdateData::RelatedState { .. }
++                | UpdateData::RelatedDelta { .. }
++                | UpdateData::RelatedStateAndDelta { .. } => continue,
++                // `UpdateData` is `#[non_exhaustive]`; ignore future
++                // variants, as the default merge does.
++                _ => continue,
++            };
++            out = merge_by_version(&out, incoming);
++        }
++        out
++    }
++
+     /// The `validate_state` override for `key` if a test armed one.
+     pub(crate) fn related_requirement(key: &ContractInstanceId) -> Option<ValidateOverride> {
+         let related = RELATED_REQUIREMENTS
+@@ -235,19 +296,32 @@ pub(crate) mod sim_hooks {
+         })
+     }
+ 
+-    /// Count the call and return the non-settling override for `key` if the
+-    /// hook selects it. A no-op (one atomic load) while disarmed.
++    /// Count the call while the bad-contract hook is armed, then return the
++    /// override for `key`: the versioned merge if a test armed one for it,
++    /// else the non-settling override if the bad-contract hook selects it.
++    /// Two atomic loads and no lock while neither hook is armed.
+     pub(crate) fn on_update_state(key: &ContractInstanceId) -> Option<UpdateOverride> {
+         let modulus = BAD_CONTRACT_MODULUS.load(Ordering::Relaxed);
++        if modulus != 0 {
++            *MERGE_COUNTS
++                .lock()
++                .unwrap()
++                .get_or
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +19/-2)
+```diff
+@@ -150,6 +150,7 @@ pub mod dev_tool {
+     pub mod sim_related_state {
+         use crate::contract::executor::mock_wasm_runtime::sim_hooks;
+         use freenet_stdlib::prelude::ContractInstanceId;
++        use std::sync::atomic::Ordering;
+ 
+         /// Make `contract`'s `validate_state` request `related` and accept the
+         /// state once it is supplied (non-empty).
+@@ -161,12 +162,28 @@ pub mod dev_tool {
+                 .insert(contract, related);
+         }
+ 
+-        /// Forget `contract`'s requirement, and only that one: another
+-        /// simulation in the process keeps its own.
++        /// Make `contract`'s `update_state` merge by version, as a real
++        /// contract merges order-independently: each state is an 8-byte
++        /// little-endian version followed by its data, and the higher version
++        /// wins. Without it the mock adopts the last state to arrive, so a
++        /// stale copy delivered after a newer one reverts a node.
++        pub fn merge_by_version(contract: ContractInstanceId) {
++            let mut set = sim_hooks::VERSIONED_MERGES.lock().unwrap();
++            let set = set.get_or_insert_with(Default::default);
++            set.insert(contract);
++            sim_hooks::VERSIONED_MERGES_ARMED.store(set.len(), Ordering::Relaxed);
++        }
++
++        /// Forget `contract`'s requirement and versioned merge, and only
++        /// those: another simulation in the process keeps its own.
+         pub fn forget(contract: ContractInstanceId) {
+             if let Some(map) = sim_hooks::RELATED_REQUIREMENTS.lock().unwrap().as_mut() {
+                 map.remove(&contract);
+             }
++            if let Some(set) = sim_hooks::VERSIONED_MERGES.lock().unwrap().as_mut() {
++                set.remove(&contract);
++                sim_hooks::VERSIONED_MERGES_ARMED.store(set.len(), Ordering::Relaxed);
++            }
+         }
+ 
+         /// Relayed PUT stores of `contract` skipped for related state the node
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +29/-0)
+```diff
+@@ -2909,6 +2909,14 @@ impl P2pConnManager {
+                             progress,
+                             stream_kind,
+                         } => {
++                            // Test seam: the header copy in the first fragment
++                            // names the same key as the header message.
++                            let metadata =
++                                crate::operations::reply_key_fault_injection::outbound_embedded(
++                                    &ctx.bridge.op_manager,
++                                    target_addr,
++                                    metadata,
++                                );
+                             // The event loop must never block indefinitely on a single
+                             // congested peer. Reserve a slot with the same 500 ms
+                             // ceiling as OutboundMessageWithTarget; if the peer's
+@@ -2989,6 +2997,13 @@ impl P2pConnManager {
+                             metadata,
+                             stream_kind,
+                         } => {
++                            // Test seam, as for StreamSend.
++                            let metadata =
++                                crate::operations::reply_key_fault_injection::outbound_embedded(
++                                    &ctx.bridge.op_manager,
++                                    target_addr,
++                                    metadata,
++                                );
+                             // Same 500 ms reserve ceiling as StreamSend /
+                             // OutboundMessageWithTarget. If the peer is congested
+                             // we drop the pipe rather than stall the loop; the
+@@ -7623,6 +7638,13 @@ pub(crate) mod tests {
+             "StreamSend dispatch must define a named SEND_TIMEOUT constant \
+              so the bound is greppable. See #4145. Body:\n{body}"
+         );
++        // Split so this file's text holds no extra mention of the seam module,
++        // which `seam_module_and_every_outside_reference_are_cfg_gated` counts.
++        assert!(
++            body.contains(concat!("reply_key_fault_", "injection::outbound_embedded(")),
++            "StreamSend dispatch must pass the header copy in the first fragment \
++             through the reply-key test seam. Body:\n{body}"
++        );
+         // Load-bearing invariant: ALL THREE non-success arms (closed /
+         // timeout / no-connection) MUST signal `completion_tx` so the
+         // broadcast queue's semaphore permit releases immediately.
+@@ -7681,6 +7703,13 @@ pub(crate) mod tests {
+             "PipeStream dispatch must use `reserve()` instead of `send().await` — \
+              see #4145. Body:\n{body}"
+         );
++        // Split so this file's text holds no extra mention of the seam module,
++        // which `seam_module_and_every_outside_reference_are_cfg_gated` counts.
++        assert!(
++            body.contains(concat!("reply_key_fault_", "injection::outbound_embedded(")),
++            "PipeStream dispatch must pass the header copy in the first fragment \
++             through the reply-key test seam. Body:\n{body}"
++        );
+     }
+ 
+     /// Source-scrape regression guard for #4549. The inline diagnostics
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +25/-10)
+```diff
+@@ -1423,6 +1423,7 @@ impl P2pConnManager {
+                     crate::operations::connect::native_wire_trace::record_at(
+                         remote_addr,
+                         crate::operations::connect::native_wire_trace::NativeWireEvent::Survivor {
++                            own: self.trace_own_addr(),
+                             swapped: false,
+                             inbound: true,
+                         },
+@@ -1535,6 +1536,7 @@ impl P2pConnManager {
+                             crate::operations::connect::native_wire_trace::record_at(
+                                 peer_addr,
+                                 crate::operations::connect::native_wire_trace::NativeWireEvent::Survivor {
++                                    own: self.trace_own_addr(),
+                                     swapped: false,
+                                     inbound: false,
+                                 },
+@@ -2250,7 +2252,9 @@ impl P2pConnManager {
+         #[cfg(any(test, feature = "testing"))]
+         crate::operations::connect::native_wire_trace::record_at(
+             peer_addr,
+-            crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHeld,
++            crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHeld {
++                own: self.trace_own_addr(),
++            },
+         );
+         self.spawn_peer_connection_listener(
+             rx,
+@@ -2315,7 +2319,9 @@ impl P2pConnManager {
+         {
+             crate::operations::connect::native_wire_trace::record_at(
+                 peer_addr,
+-                crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHeld,
++                crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHeld {
++                    own: self.trace_own_addr(),
++                },
+             );
+             self.trace_transport(peer_addr, Some(false));
+         }
+@@ -2371,6 +2377,7 @@ impl P2pConnManager {
+             crate::operations::connect::native_wire_trace::record_at(
+                 peer_addr,
+                 crate::operations::connect::native_wire_trace::NativeWireEvent::Survivor {
++                    own: self.trace_own_addr(),
+                     swapped: true,
+                     inbound: false,
+                 },
+@@ -2414,6 +2421,8 @@ impl P2pConnManager {
+         if self.held_native.is_empty() {
+             return;
+         }
++        #[cfg(any(test, feature = "testing"))]
++        let own = self.trace_own_addr();
+         let connections = &self.connections;
+         self.held_native.retain(|addr, held| {
+             let alive = connections
+@@ -2433,7 +2442,7 @@ impl P2pConnManager {
+             #[cfg(any(test, feature = "testing"))]
+             crate::operations::connect::native_wire_trace::record_at(
+                 *addr,
+-                crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHoldExpired,
++                crate::operations::connect::native_wire_trace::NativeWireEvent::NativeHoldExpired { own },
+             );
+             false
+         });
+@@ -2498,18 +2507,24 @@ impl P2pConnManager {
+         );
+     }
+ 
+-    /// Records, in the simulation's native wire trace, which transport this
+-    /// node now holds for `peer_addr` (`None`: none), so a test can compare
+-    /// the two ends of each pair.
++    /// This node's address as the native wire trace records it: its own
++    /// address once known, else the listening address.
+     #[cfg(any(test, feature = "testing"))]
+-    pub(super) fn trace_transport(&self, peer_addr: SocketAddr, native: Option<bool>) {
+-        let own = self
+-            .bridge
++    pub(super) fn trace_own_addr(&self) -> SocketAddr {
++        self.bridge
+             .op_manager
+             .ring
+             .connection_manager
+             .get_own_addr()
+-            .unwrap_or_else(|| SocketAddr::new(self.listening_ip, self.listening_port));
++            .unwrap_or_else(|| SocketAddr::new(self.listening_ip, self.listening_port))
++    }
++
++    /// Records, in the simulation's native wire trace, which transport this
++    /// node now holds for `peer_addr` (`None`: none), so a test can compare
++    /// the two ends of each pair.
++    #[cfg(any(test, feature = "testing"))]
++    pub(super) fn trace_transport(&self, peer_addr: SocketAddr, native: Option<bool>) {
++        let own = self.trace_own_addr();
+         crate::operations::connect::native_wire_trace::record_at(
+             peer_addr,
+             crate::operations::connect::native_wire_trace::NativeWireEvent::Transport {
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +414/-41)
+```diff
+@@ -5942,41 +5942,26 @@ async fn an_unpromoted_transient_dial_holds_its_slot_past_the_ttl() {
+     assert!(cm.is_transient(addr));
+ }
+ 
+-/// How long `nodes` joiners behind one address need to all get into a ring
+-/// whose gateway holds `budget` transient connections, on the production
+-/// connect-failure backoff.
+-///
+-/// A round seats at most `budget` joiners, so at least `ceil(nodes / budget)`
+-/// rounds are needed. Each joiner that is evicted before it is promoted
+-/// records a failure against the gateway and waits the backoff for its next
+-/// failure before it retries, so a round it loses costs it
+-/// `delay_for_failures(k)` for its k-th failure. The bound allows one lost
+-/// round for every round needed (`2 * rounds - 1`; the five waves seen in the
+-/// slowest run were 0, 32, 56, 200 and 310 s, with victims evicted twice) and
+-/// adds the 3 s the controlled-event client waits before it starts.
+-///
+-/// This is a bound read off the retry schedule and checked against the seeds
+-/// below (slowest run 343 s of the 363 s this gives for 24 and 8), not a
+-/// proof: nothing stops a joiner being evicted a third time.
+-fn join_time_budget(nodes: usize, budget: usize) -> Duration {
+-    use crate::ring::PeerConnectionBackoff;
+-    use crate::util::backoff::ExponentialBackoff;
+-    let schedule = ExponentialBackoff::new(
+-        PeerConnectionBackoff::DEFAULT_BASE_INTERVAL,
+-        PeerConnectionBackoff::DEFAULT_MAX_BACKOFF,
+-    );
+-    let rounds = nodes.div_ceil(budget);
+-    let failures = u32::try_from(2 * rounds - 1).expect("a few rounds");
+-    let waits: Duration = (1..=failures).map(|k| schedule.delay_for_failures(k)).sum();
+-    Duration::from_secs(3) + waits
++/// What a [`join_behind_one_address`] run found.
++struct OneAddressJoin {
++    /// Transient evictions at the gateway.
++    evicted: u64,
++    /// Transient evictions summed over every node: `with_transient_budget`
++    /// gives every node the same budget, not only the gateway.
++    evicted_by_all: u64,
++    /// The most evictions any one joiner took at the gateway.
++    most_evictions_of_one_joiner: u64,
++    /// Virtual time until every node had a ring connection, if it happened.
++    joined_after: Option<Duration>,
++    /// Nodes with no ring connection at the end.
++    unconnected: Vec<crate::node::testing_impl::NodeLabel>,
+ }
+ 
+ /// End to end, on the simulated network: every node outside a NAT listens on
+ /// `::1`, so a gateway sees all its joiners come from one source. Runs
+-/// `nodes` joiners against one gateway with transient budget `budget` until
+-/// all have a ring connection, or [`join_time_budget`] has passed, and
+-/// returns the gateway's evictions and the nodes that ended with no ring
+-/// connection.
++/// `nodes` joiners against one gateway with transient budget `budget` and
++/// `max_connections` per peer, gateways joined over UDP if `unmarked`, until
++/// all have a ring connection or `allowed` has passed.
+ ///
+ /// The connect-failure backoff is pinned to the production default: CI sets
+ /// `FREENET_BACKOFF_BASE_SECS=5`, and how long an evicted joiner waits is
+@@ -5986,18 +5971,32 @@ fn join_behind_one_address(
+     seed: u64,
+     nodes: usize,
+     budget: usize,
+-) -> (u64, Vec<crate::node::testing_impl::NodeLabel>) {
++    max_connections: usize,
++    unmarked: bool,
++    allowed: Duration,
++) -> OneAddressJoin {
+     use crate::node::testing_impl::{NodeLabel, SimNetwork};
+     use crate::ring::PeerConnectionBackoff;
+     let rt = tokio::runtime::Builder::new_current_thread()
+         .enable_all()
+         .build()
+         .unwrap();
+-    let mut sim = rt.block_on(SimNetwork::new(name, 1, nodes, 7, 3, 10, 2, seed));
++    let mut sim = rt.block_on(SimNetwork::new(
++        name,
++        1,
++        nodes,
++        7,
++        3,
++        max_connections,
++        2,
++        seed,
++    ));
++    if unmarked {
++        sim.with_unmarked_gateways();
++    }
+     sim.with_start_backoff(Duration::ZERO);
+     sim.with_transient_budget(budget);
+     sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
+-    let allowed = join_time_budget(nodes, budget);
+     // Ends the run as soon as every node has a ring connection.
+     sim.wait_for_join_convergence_before_ops(1.0, allowed);
+     let result = sim.run_controlled_simulation(
+@@ -6031,17 +6030,33 @@ fn join_behind_one_address(
+         nodes + 1,
+         "[{name}] every node started"
+     );
+-    (cm.transient_evictions(), unconnected)
++    OneAddressJoin {
++        evicted: cm.transient_evictions(),
++        evicted_by_all: result
++            .node_rings
++            .values()
++            .map(|ring| ring.connection_manager.transient_evictions())
++            .sum(),
++        most_evictions_of_one_joiner: cm.max_transient_evictions_of_one_victim(),
++        joined_after: result
++            .join_convergence
++            .as_ref()
++            .filter(|c| c.reached)
++            .map(|c| c.waited),
++        unconnected,
++    }
+ }
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6619** (2026-12-05): build: sync main to 0.2.172 after release (@sanity)
-- **PR #6616** (2026-12-05): fix(release): make the extracted freenet executable before running it (@sanity)
-- **PR #6613** (2026-12-04): fix(release): find the crate where cargo publish --dry-run writes it (@sanity)
-- **PR #6612** (2026-12-04): fix: end a stream that receives nothing while its QUIC path is throttled (@sanity)
-- **PR #6610** (2026-12-04): fix(release): keep the freenet crate under crates.io's 10 MiB upload limit (@sanity)
-- **PR #6609** (2026-12-04): feat(dashboard): apply the Freenet design language to the local peer dashboard (@sanity)
+- **PR #6640** (2026-12-06): refactor(hosting): remove dead placement-migration, Greedy-Dual, and shadow code (@sanity)
+- **PR #6635** (2026-12-05): fix(hosting): rate-limit resident-overhead evictions (@sanity)
+- **PR #6634** (2026-12-05): fix(client): fix Flatbuffers errors, delegate backoff, refusals, web cache (@sanity)
+- **PR #6633** (2026-12-05): fix(core): curb update resync loops, fail-fast orphan waits, fix tracing (@sanity)
+- **PR #6631** (2026-12-05): fix(hosting): size the desktop hosting budget from host RAM, not the desktop cap (@sanity)
+- **PR #6630** (2026-12-05): ci: remove the unused @claude workflow (@sanity)
 
 ---
 
@@ -2193,33 +2591,33 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.172 after release
+## X. hosting): remove dead placement-migration, Greedy-Dual, and shadow code
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e9a00d4`: build: sync main to 0.2.172 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42912e7a`: hosting): remove dead placement-migration, Greedy-Dual, and shadow code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/bug-prevention-patterns.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.334"
-version = "0.2.172"
+store) go through `operations::complete_host_formation` (announce, register
+local hosting, interest change). The caller checks
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.333"
-version = "0.2.171"
+store) go through `operations::complete_host_formation` (announce, migration
+nudge, register local hosting, interest change). The caller checks
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e9a00d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42912e7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

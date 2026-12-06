@@ -16594,3 +16594,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-06T02:32:25.004Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `0cb38a8a` | Multi-dimensional audit evidence | 2026-12-06T02:32:26.897Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `63a80af7` | Multi-dimensional audit evidence | 2026-12-06T02:32:38.961Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T02:44:47.786Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `54ce0f19` | Multi-dimensional audit evidence | 2026-12-06T02:44:49.814Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `5b3f78f9` | Multi-dimensional audit evidence | 2026-12-06T02:44:55.673Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `42912e7a` | Multi-dimensional audit evidence | 2026-12-06T02:45:00.988Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `0cda97cf` | Multi-dimensional audit evidence | 2026-12-06T02:45:02.036Z |

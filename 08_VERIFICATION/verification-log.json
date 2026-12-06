@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-FXCQ",
-    "timestamp": "2026-12-04T09:35:28.922Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "679a91f246172bdce5efbe7f1611353c9f1ddc4bfb8fdd8997411586f3309392",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-G8IE",
-    "timestamp": "2026-12-04T09:35:43.382Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "52a06b1502e8cd33d5b3212dbda58665c0c004448411ae860e929a95d0a2dfaf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-LMUW",
-    "timestamp": "2026-12-04T09:39:55.256Z",
-    "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-    "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-    "contentHash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-D67U",
-    "timestamp": "2026-12-04T10:01:20.058Z",
-    "repository": "thinkingmachines/Inkling-2-Small",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-    "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-ZFD7",
-    "timestamp": "2026-12-04T10:18:38.347Z",
-    "repository": "meituan-longcat/LongCat-2.5",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-    "contentHash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZKV3",
     "timestamp": "2026-12-04T10:18:45.471Z",
     "repository": "amir1376/ab-download-manager",
@@ -7492,6 +7417,81 @@
     "contentHash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NHGL",
+    "timestamp": "2026-12-06T02:44:47.781Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+    "contentHash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NJ0X",
+    "timestamp": "2026-12-06T02:44:49.809Z",
+    "repository": "matthart1983/netwatch",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "4fc3c417f1de8dd4a8c315e57d55aa531b7c30e80c13d72bb9f92589f1719739",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NNJO",
+    "timestamp": "2026-12-06T02:44:55.668Z",
+    "repository": "gauthierpiarrette/highball",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NRNB",
+    "timestamp": "2026-12-06T02:45:00.983Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NSGE",
+    "timestamp": "2026-12-06T02:45:02.030Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "08a8fe72a48cfc223ea150c1125c840304b084795ad2e86ceb6595f657488664",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

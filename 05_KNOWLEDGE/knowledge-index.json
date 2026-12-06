@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T02:32:45.354Z",
+  "last_updated": "2026-12-06T02:45:10.287Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31191,
+  "total_items": 31197,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113253,10 +113253,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "825ced59",
-      "content_hash": "20521b55829650d8dd424d736183d9a3bd13f4a57c5132077225fc326bed33a3",
+      "source_version": "5b3f78f9",
+      "content_hash": "5fbd4cc0f85bdc8a3570265378b8d797e37d939a926ec323addf60866d445e3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T12:43:12.641Z"
+      "persisted_at": "2026-12-06T02:44:56.248Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball",
@@ -113265,10 +113265,10 @@
       "relative_path": "08_VERIFICATION/gauthierpiarrette-highball-verification-protocol-empirical-defect-shield-for-gau.md",
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette/highball",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "825ced59",
-      "content_hash": "3e7eb4cd50fbbbccc77b99c32836d435a68961a55c418a3e3183e8b6001efd60",
+      "source_version": "5b3f78f9",
+      "content_hash": "8567d0bccc6176c1e8463ce253072d58155af3821ee72cc8896cf369f8c5d070",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:43:12.865Z"
+      "persisted_at": "2026-12-06T02:44:56.504Z"
     },
     "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733": {
       "item_id": "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733",
@@ -113338,9 +113338,9 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "90f25a8c4e268c5d23190c17c32571a6fc67983c522cb41fcc1a372e9c65ebb8",
+      "content_hash": "b477eab04b8505941e071476b3e4202e960f55dbc751fba781fd4ee7ef09e30b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T12:43:57.089Z"
+      "persisted_at": "2026-12-06T02:45:10.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea",
@@ -113350,9 +113350,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette-highball-learnings",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "eeb83906cfd468f6afdeeb3baaaa5824ea6853ee591ce13da7e3b3c1c37f1437",
+      "content_hash": "cd863239005221fe471050b1b7c51af2a136e6451fdf5a53a5ec7587494cfd99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:43:57.314Z"
+      "persisted_at": "2026-12-06T02:45:10.287Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "a57bdca7",
-      "content_hash": "6cd6fb6b953e7e7b3e9095ed3fcddf9583a1c2fedc72ae93d17711e066f3254a",
+      "source_version": "42912e7a",
+      "content_hash": "9d1490e20fe3dfff5c16d4aabc578f8b11ca4a94be5c2702d28a7b77fd927bcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:40:10.363Z"
+      "persisted_at": "2026-12-06T02:45:01.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a57bdca7",
-      "content_hash": "d5c014673a91bc29082d71765e536e9c5c3eef9fd1cd9b28ccd3e18b642cc625",
+      "source_version": "42912e7a",
+      "content_hash": "15d8242189354bf207489222676fcda8a370a6e75b960740d05ceaf3b849b602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:40:10.826Z"
+      "persisted_at": "2026-12-06T02:45:02.309Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -222822,8 +222822,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "a57bdca7",
-      "content_hash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
+      "source_version": "42912e7a",
+      "content_hash": "7a3d5f2baea436c82c8ae62d0cf845d857cf61fdc05cc9c8b230c43ec44449f1",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223201,6 +223201,11 @@
           "number": 12482,
           "title": "curb update resync loops, fail-fast orphan waits, fix tracing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12515,
+          "title": "remove dead placement-migration, Greedy-Dual, and shadow code",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223208,7 +223213,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:40:09.486Z",
+      "verified_at": "2026-12-06T02:45:00.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230753,8 +230758,8 @@
       "slug": "matthart1983-netwatch",
       "platform": "github",
       "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "87740a86",
-      "content_hash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
+      "source_version": "54ce0f19",
+      "content_hash": "4fc3c417f1de8dd4a8c315e57d55aa531b7c30e80c13d72bb9f92589f1719739",
       "dossier_path": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "promoted_rules": [
@@ -230787,6 +230792,11 @@
           "number": 12019,
           "title": "build(deps): bump the cargo-minor group across 1 directory with 8 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12513,
+          "title": "build(deps): bump the actions group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230794,7 +230804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:19:19.004Z",
+      "verified_at": "2026-12-06T02:44:49.489Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230836,10 +230846,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "87740a86",
-      "content_hash": "14949fb1f4e45cc6f885ee9aa6c33d3ab86c5a4fd1a97da897047549b64ae840",
+      "source_version": "54ce0f19",
+      "content_hash": "ace9a2673766f8c7f502dc941d6829c1be7d0897709f30b55d2c3fe044d898dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:19:19.713Z"
+      "persisted_at": "2026-12-06T02:44:50.392Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -230848,10 +230858,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "87740a86",
-      "content_hash": "c9c03f89fb8540a4b5d74499999546b572e84050932fa09ae9ff5949dcf918e9",
+      "source_version": "54ce0f19",
+      "content_hash": "2682868480ec520cdfd0cde1351d4a7dace0233be3ec5623313781a65307c14d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:19:19.908Z"
+      "persisted_at": "2026-12-06T02:44:50.646Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -230860,10 +230870,10 @@
       "relative_path": "08_VERIFICATION/matthart1983-netwatch-verification-protocol-empirical-defect-shield-for-matthart.md",
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983/netwatch",
       "repository": "matthart1983/netwatch",
-      "source_version": "87740a86",
-      "content_hash": "c81a83fd599ccbdc2427ffea35b47a39b3b68ff3a31a4fdde00bd23c9a8b7b9d",
+      "source_version": "54ce0f19",
+      "content_hash": "704ebcf5b4419b94aa2ccf91fc4c48e506f6fd53686bb4a733f7d896a1c2ed0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:19:20.092Z"
+      "persisted_at": "2026-12-06T02:44:50.876Z"
     },
     "learn-github-kgateway-dev-kgateway": {
       "learning_id": "learn-github-kgateway-dev-kgateway",
@@ -231208,9 +231218,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5bc7404d676bb6ef896f160a1d425550d987320fc001e23e220dc9ca6963807",
+      "content_hash": "2a308ecc44e0b0d7908a946af9a1079bea23f638ad6c04ac7310193288d7388b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:19:30.947Z"
+      "persisted_at": "2026-12-06T02:45:07.956Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -231220,9 +231230,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "471c0be70cc057855db44c33e63f24edfc02006c958c6893a5d01d303778f00a",
+      "content_hash": "9238341768eb716ba061ad5452e7139ed63c6142f051b2f958fd5c30e9306461",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:19:31.138Z"
+      "persisted_at": "2026-12-06T02:45:08.204Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -231232,9 +231242,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983-netwatch-learnings",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c3e3bfea22ac4134dacd0f713ad1406458071c69d46c5c1196e9869c79b5404",
+      "content_hash": "1dd40e3a3746e8e0989f56288c9179b8ec3943ec28e948bdaf9186ed15f30b58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:19:31.311Z"
+      "persisted_at": "2026-12-06T02:45:08.425Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin",
@@ -239769,7 +239779,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "4faa5c61874195034ecea32265358b1a1e60eca7f0f0d18ddfeb618d065155b2",
+      "content_hash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -239794,7 +239804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:23:57.156Z",
+      "verified_at": "2026-12-06T02:44:47.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239811,9 +239821,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "75dfc6ec0289ecd313304b9a0ae93201ff5dd650701f23b351e9d0f4ec2f18ec",
+      "content_hash": "96e4aa9e64afb47d5a9cf1c06361ce5134022535a53da621f5ac916fdb587122",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:23:57.699Z"
+      "persisted_at": "2026-12-06T02:44:48.075Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -239859,9 +239869,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ed11fa34ac8bb1ede9b2ee11450d86c1960abaaf930c8c8cc97c2b7213b9ee3",
+      "content_hash": "2a5d8ea6b6c939ac5620d19b5c26d2e1d5b9106bb8ec6358da778f2e1dd01c61",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:24:21.942Z"
+      "persisted_at": "2026-12-06T02:45:09.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -279198,8 +279208,8 @@
       "slug": "gauthierpiarrette-highball",
       "platform": "github",
       "source_url": "https://github.com/gauthierpiarrette/highball",
-      "source_version": "825ced59",
-      "content_hash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
+      "source_version": "5b3f78f9",
+      "content_hash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
       "dossier_path": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "promoted_rules": [
@@ -279232,6 +279242,11 @@
           "number": 11996,
           "title": "Empirical Invariant Guard in GraphicsModePicker.swift",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12514,
+          "title": "Empirical Invariant Guard in BottleView.swift",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279239,7 +279254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:43:11.829Z",
+      "verified_at": "2026-12-06T02:44:55.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287428,10 +287443,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "0e9a00d4",
-      "content_hash": "1cee72dd779b5aa2b2e5ec67b4784424295a7b4ba79f958f01871aeac9c398a9",
+      "source_version": "42912e7a",
+      "content_hash": "db2442fc1e1bc020ebe699d494eccb25bb9d7157ea7176230122a1f4e2d64013",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:31:19.769Z"
+      "persisted_at": "2026-12-06T02:45:02.074Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -341566,10 +341581,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a57bdca7",
-      "content_hash": "9a6e0c73600a3f5a9e5799d3878fa4f742cfc0a45a1abbc10654963de195ec21",
+      "source_version": "42912e7a",
+      "content_hash": "0afa2f19c28f672196beb358fe1cb3cb7100ddc452b6859b2d9326b488b72a08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:40:10.608Z"
+      "persisted_at": "2026-12-06T02:45:01.850Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -432894,6 +432909,84 @@
       "content_hash": "50856380e6afe84aee39996019270614cac3b3a1fc246bf65ec648af916dbdd9",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T02:32:44.844Z"
+    },
+    "rule-12513": {
+      "learning_id": "rule-12513",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12513,
+      "title": "build(deps): bump the actions group with 3 updates",
+      "source_url": "https://github.com/matthart1983/netwatch",
+      "source_version": "54ce0f19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T02:44:49.489Z"
+    },
+    "candidate_directive-build-deps-bump-the-actions-group-with-3-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-actions-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NWTF-build-deps-bump-the-actions-group-with-3-updates.md",
+      "title": "build(deps): bump the actions group with 3 updates",
+      "repository": "matthart1983-netwatch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2d8d506832a6c97e145e5412e2766c3cc24e5363a9d703f3518b8cc9f84fd41",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T02:45:07.687Z"
+    },
+    "rule-12514": {
+      "learning_id": "rule-12514",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12514,
+      "title": "Empirical Invariant Guard in BottleView.swift",
+      "source_url": "https://github.com/gauthierpiarrette/highball",
+      "source_version": "5b3f78f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T02:44:55.351Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-bottleview-swift": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-bottleview-swift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NYEW-empirical-invariant-guard-in-bottleview-swift.md",
+      "title": "Empirical Invariant Guard in BottleView.swift",
+      "repository": "gauthierpiarrette-highball-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc6f57d8235388d3a6d0c021dffdab2bc210a409051e0101e356deeb68da1561",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T02:45:09.756Z"
+    },
+    "rule-12515": {
+      "learning_id": "rule-12515",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12515,
+      "title": "remove dead placement-migration, Greedy-Dual, and shadow code",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "42912e7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T02:45:00.675Z"
+    },
+    "candidate_directive-remove-dead-placement-migration-greedy-dual-and-shadow-code": {
+      "item_id": "candidate_directive-remove-dead-placement-migration-greedy-dual-and-shadow-code",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NRVQ-remove-dead-placement-migration-greedy-dual-and-shadow-code.md",
+      "title": "remove dead placement-migration, Greedy-Dual, and shadow code",
+      "repository": "freenet/freenet-core",
+      "source_version": "42912e7a",
+      "content_hash": "9510b457045a1f3e19ad2a9391eced634b320827d6bc2c9e338609c95f02e94d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T02:45:01.291Z"
     }
   },
   "ai-builder-brain": {

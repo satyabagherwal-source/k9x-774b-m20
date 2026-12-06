@@ -16561,3 +16561,8 @@
 | `CYCLE-20261206-7KBQ` | `2026-12-06T02:32:24.998Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`1986e6ab...`) |
 | `CYCLE-20261206-7LSB` | `2026-12-06T02:32:26.891Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12511` | Yes (`a565810a...`) |
 | `CYCLE-20261206-7V3F` | `2026-12-06T02:32:38.955Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12512` | Yes (`63f5d261...`) |
+| `CYCLE-20261206-NHGL` | `2026-12-06T02:44:47.781Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`5c781feb...`) |
+| `CYCLE-20261206-NJ0X` | `2026-12-06T02:44:49.809Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12513` | Yes (`4fc3c417...`) |
+| `CYCLE-20261206-NNJO` | `2026-12-06T02:44:55.668Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12514` | Yes (`826d0b84...`) |
+| `CYCLE-20261206-NRNB` | `2026-12-06T02:45:00.983Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12515` | Yes (`7a3d5f2b...`) |
+| `CYCLE-20261206-NSGE` | `2026-12-06T02:45:02.030Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | Yes (`08a8fe72...`) |

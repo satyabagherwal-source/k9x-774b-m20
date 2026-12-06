@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T02:01:00.488Z",
+  "updated_at": "2026-12-06T02:45:07.319Z",
   "stats": {
-    "total_discovered": 14733,
-    "approved_pending_harvest": 14001,
+    "total_discovered": 14744,
+    "approved_pending_harvest": 14012,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14000,
+      "COMMUNITY_AND_EXPERT": 14011,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -319032,6 +319032,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
         "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-BE87EF948C52": {
+      "id": "SRC-BE87EF948C52",
+      "url": "https://github.com/taiki-e/install-action/compare/893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e...43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+      "title": "https://github.com/taiki-e/install-action/compare/893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e...43dc658ea8a4fa76c68a84c0acd17c34169b6e2a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:05.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-511D567AF2B2": {
+      "id": "SRC-511D567AF2B2",
+      "url": "https://github.com/embarkstudios/cargo-deny-action/compare/81891abc19297b21343b15ef67dc61e4aea74fda...bb119f768ea239e765aeaef5769558d4f21213aa",
+      "title": "https://github.com/embarkstudios/cargo-deny-action/compare/81891abc19297b21343b15ef67dc61e4aea74fda...bb119f768ea239e765aeaef5769558d4f21213aa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:05.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-55888B447424": {
+      "id": "SRC-55888B447424",
+      "url": "https://github.com/softprops/action-gh-release/blob/master/CHANGELOG",
+      "title": "https://github.com/softprops/action-gh-release/blob/master/CHANGELOG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.052Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-745A71D1BE75": {
+      "id": "SRC-745A71D1BE75",
+      "url": "https://github.com/Stranger6667/jsonschema",
+      "title": "https://github.com/Stranger6667/jsonschema",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-4400E998E562": {
+      "id": "SRC-4400E998E562",
+      "url": "https://github.com/Stranger6667/jsonschema/releases",
+      "title": "https://github.com/Stranger6667/jsonschema/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-39D1F762E1C4": {
+      "id": "SRC-39D1F762E1C4",
+      "url": "https://github.com/Stranger6667/jsonschema/blob/master/CHANGELOG.md",
+      "title": "https://github.com/Stranger6667/jsonschema/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.501Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-984812061CE4": {
+      "id": "SRC-984812061CE4",
+      "url": "https://github.com/Stranger6667/jsonschema/compare/ruby-v0.61.1...cli-v0.64.1",
+      "title": "https://github.com/Stranger6667/jsonschema/compare/ruby-v0.61.1...cli-v0.64.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-AA94E58D37D8": {
+      "id": "SRC-AA94E58D37D8",
+      "url": "https://github.com/matthart1983/netwatch-sdk",
+      "title": "https://github.com/matthart1983/netwatch-sdk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:06.848Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-02D579D23EBB": {
+      "id": "SRC-02D579D23EBB",
+      "url": "https://github.com/rustls/rustls/compare/v/0.23.46...v/0.23.47",
+      "title": "https://github.com/rustls/rustls/compare/v/0.23.46...v/0.23.47",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:07.070Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-AF65380E8E37": {
+      "id": "SRC-AF65380E8E37",
+      "url": "https://github.com/matthart1983/netwatch-sdk/releases",
+      "title": "https://github.com/matthart1983/netwatch-sdk/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:07.194Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-2B1D51B61D99": {
+      "id": "SRC-2B1D51B61D99",
+      "url": "https://github.com/matthart1983/netwatch-sdk/commits/v0.4.2",
+      "title": "https://github.com/matthart1983/netwatch-sdk/commits/v0.4.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:45:07.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
       }
     }
   }

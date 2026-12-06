@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T02:32:44.844Z",
+  "last_updated": "2026-12-06T02:45:09.756Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112235,6 +112235,57 @@
       "source_repo": "clockworklabs-spacetimedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-21B6C3-pr-template-call-out-module-api-changes-.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-NWTF",
+      "directive_title": "build(deps): bump the actions group with 3 updates",
+      "source_repo": "matthart1983-netwatch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NWTF-build-deps-bump-the-actions-group-with-3-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NYEW",
+      "directive_title": "Empirical Invariant Guard in BottleView.swift",
+      "source_repo": "gauthierpiarrette-highball-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NYEW-empirical-invariant-guard-in-bottleview-swift.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NRVQ",
+      "directive_title": "remove dead placement-migration, Greedy-Dual, and shadow code",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "42912e7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-NRVQ-remove-dead-placement-migration-greedy-dual-and-shadow-code.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E00F28",
+      "directive_title": "build(deps): bump the actions group with 3 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "matthart1983-netwatch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E00F28-build-deps-bump-the-actions-group-with-3.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-FBB40F",
+      "directive_title": "Empirical Invariant Guard in BottleView.swift",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gauthierpiarrette-highball",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FBB40F-empirical-invariant-guard-in-bottleview-.md",
       "staged_date": "2026-12-06"
     }
   ]
