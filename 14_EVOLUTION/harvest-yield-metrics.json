@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:24:31.409Z",
-  "total_cycles_completed": 15721,
-  "total_learnings_persisted": 15721,
-  "total_rules_promoted": 13587,
+  "last_updated": "2026-12-06T05:36:27.560Z",
+  "total_cycles_completed": 15725,
+  "total_learnings_persisted": 15725,
+  "total_rules_promoted": 13590,
   "history": [
-    {
-      "timestamp": "2026-12-05T13:36:00.937Z",
-      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T13:36:11.837Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T13:49:18.731Z",
-      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:10:09.321Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T14:10:17.055Z",
       "repository": "open-policy-agent/opa",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-06T05:24:31.409Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:36:18.376Z",
+      "repository": "FrancisRing/Prism",
+      "learningId": "learn-huggingface-francisring-prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:36:19.430Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:36:25.504Z",
+      "repository": "MetrolistGroup/Metrolist",
+      "learningId": "learn-github-metrolistgroup-metrolist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:36:27.560Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

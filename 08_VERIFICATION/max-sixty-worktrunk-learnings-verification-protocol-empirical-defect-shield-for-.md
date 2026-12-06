@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:34:12.759Z",
+  "timestamp": "2026-12-06T05:36:32.493Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:34:12.759Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T05:36:32.493Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `d3e00a74`  
+> **Source Version**: `0cf5d8c6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:33:54.504Z  
+> **Timestamp**: 2026-12-06T05:36:17.474Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:33:54.497Z  
+> **Harvest Timestamp**: 2026-12-06T05:36:17.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12915 stars
+- **Stars / Engagement**: 12953 stars
 
 ---
 
@@ -871,6 +871,7 @@ fn is_command_log_file(name: &str) -> bool {
 
 /// A hook-output log file discovered by walking the per-branch subtree.
 struct HookOutputEntry {
+    path: PathBuf,
     /// Path relative to `wt_logs_dir()`, used for display and JSON output.
     /// Always forward-slashed for cross-platform stability.
     relative_display: String,
@@ -918,6 +919,7 @@ fn walk_branch_dir(
             let relative = path.strip_prefix(log_dir).unwrap_or(&path);
             out.push(HookOutputEntry {
                 relative_display: relative.to_slash_lossy().into_owned(),
+                path,
                 metadata,
             });
         }
@@ -963,8 +965,7 @@ fn list_trash_entries(repo: &Repository) -> anyhow::Result<Vec<TrashEntry>> {
     }
 
     let mut out: Vec<TrashEntry> = std::fs::read_dir(&trash_dir)?
-        .filter_map(|entry| entry.ok())
-        .filter_
+        .filter
 ```
 
 ### Core Architecture Module: `src/commands/hook_announcement.rs`
@@ -1205,6 +1206,7 @@ mod tests {
             name: name.map(String::from),
             template: template.to_string(),
             context: worktrunk::config::TemplateContext::default(),
+            hook_head: None,
             template_name: label.clone(),
             label,
         }
@@ -1230,7 +1232,7 @@ mod tests {
     fn test_format_pipeline_summary_unnamed() {
         let steps = vec![
             make_sourced_step(PreparedStep::Single(make_cmd(None, "npm install"))),
-            make_sourced_step(PreparedStep::Single(make_cmd(None, "npm run b
+            make_sourced_step(PreparedStep::Sin
 ```
 
 ### Core Architecture Module: `src/commands/hook_commands.rs`
@@ -1883,7 +1885,7 @@ use super::command_executor::{
     execute_pipeline_foreground, hook_error_wrapper, prepare_steps,
 };
 use super::hook_announcement::{SourcedStep, format_pipeline_summary};
-use crate::commands::process::{HookLog, spawn_detached_exec};
+use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
 use crate::output::DirectivePassthrough;
 
 use super::hook_filter::{ParsedFilter, selected_hook_configs};
@@ -2009,7 +2011,7 @@ fn no_matching_commands_error(
     for (source, config) in sources {
         let Some(config) = config else { continue };
         // Include this source if any filter matches it
-        if !parsed_filters.iter().any(|f| f.matches_so
+        if !parsed_filters.iter().any(|f| f
 ```
 
 
@@ -2041,359 +2043,253 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `075a57ae` (2026-12-03)
-**Commit Message**: chore: remove unused ProjectListConfig::is_configured and fix stale references (#4977)
+### Incident Patch 1: `1975e717` (2026-12-06)
+**Commit Message**: fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (#4987)
 
-Small cleanups from tonight's nightly survey. None of them changes
-behavior.
+Deleting a directory inside a linked worktree that still exists, then
+running `wt switch` from the shell that was in it, was handled as if the
+whole worktree had been removed. Recovery matched any path under a
+worktree, so `rm -rf target` from inside `target/debug` printed `Current
+worktree was removed, recovering...` and passed `is_recovered = true` to
+the switch. That skips pre-switch hooks and blanks `{{ base }}` / `{{
+base_worktree_path }}`
+([`switch.rs`](https://github.com/max-sixty/worktrunk/blob/699cbf3c0082b01b1da1950a067c542d855ae3e1/src/commands/worktree/switch.rs#L1989-L2013)),
+even though the source worktree is intact.
 
-- **Dead code:** `ProjectListConfig::is_configured`
-(`src/config/project.rs`) was called only by two assertions in its own
-unit tests. Both are removed; the tests still check `list.url` directly.
-- **`src/commands/merge.rs`:** a comment named `prepare_merge_removal`
-as the authoritative removal guard. No function by that name exists in
-the tree or its history. The guards are in `finish_after_merge`
-(`src/commands/worktree/finish.rs`), and the comment now says so.
-- **`src/commands/picker/progressive_handler.rs`:** the
-`stashed_warnings` field doc said lines are kept in arrival order.
-`stash_warning` also drops repeats, so the doc now says distinct lines.
-- **`.config/clawpatch/features/feat_custom_hook_logs.json`:** its
-context file `src/commands/hook_commands.rs` and test file
-`tests/integration_tests/hook_show.rs` never touch log paths. They're
-replaced with `src/commands/run_pipeline.rs`, where `command_log_name`
-and `HookLog::hook` produce the names written to log paths, and
-`tests/integration_tests/config_state.rs
+Recovery now finds the deepest worktree containing the deleted path. If
+that is a linked worktree that still exists and isn't prunable, the
+repository is reopened at its root and the switch runs as an ordinary
+one, with this notice:
 
-**File**: `.config/clawpatch/features/feat_custom_hook_logs.json` (modified, +4/-4)
-```diff
-@@ -30,8 +30,8 @@
-   ],
-   "contextFiles": [
-     {
--      "path": "src/commands/hook_commands.rs",
--      "reason": "hook command resolution that produces the names written to log paths"
-+      "path": "src/commands/run_pipeline.rs",
-+      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
-     }
-   ],
-   "tests": [
-@@ -40,8 +40,8 @@
-       "command": "cargo test --test integration user_hooks"
-     },
-     {
--      "path": "tests/integration_tests/hook_show.rs",
--      "command": "cargo test --test integration hook_show"
-+      "path": "tests/integration_tests/config_state.rs",
-+      "command": "cargo test --test integration config_state"
-     }
-   ],
-   "tags": [
+```
+○ Current directory was removed; running from worktree root @ ~/repo.feat
 ```
 
-**File**: `src/commands/merge.rs` (modified, +2/-2)
+Every other match keeps the existing recovery path and message. That
+includes a match on the main worktree, which is ambiguous: `wt remove`
+an
+
+**File**: `src/commands/picker/mod.rs` (modified, +29/-16)
 ```diff
-@@ -305,8 +305,8 @@ fn merge_in(
-     };
+@@ -2298,7 +2298,7 @@ pub fn handle_picker(
+         let query = out.query.trim().to_string();
+         let identifier = resolve_identifier(&action, query, selected_name)?;
  
-     // Quick check for command approval: will removal be attempted?
--    // The authoritative guard is prepare_merge_removal (shared with wt remove),
--    // but we need a lightweight answer here to decide whether to include
-+    // The authoritative guards are in `finish_after_merge`, which shares
-+    // `wt remove`'s checks, but we need a lightweight answer here to decide whether to include
-     // pre-remove/post-remove hooks in the batch approval prompt.
-     let on_target = current_branch == target_branch;
-     let remove_requested = remove && !on_target;
-```
-
-**File**: `src/commands/picker/progressive_handler.rs` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@ pub(super) struct PickerHandler {
-     pub(super) summary_hint: Option<String>,
-     /// Pre-formatted warning lines stashed by `collect::collect` while skim
-     /// owns the terminal. The picker drains and emits these to stderr after
--    /// `Skim::run_with` returns. Lines are kept in arrival order.
-+    /// `Skim::run_with` returns. Distinct lines are kept in arrival order.
-     pub(super) stashed_warnings: Arc<Mutex<Vec<String>>>,
-     /// Items captured at `on_skeleton` and consumed at `on_collect_complete`
-     /// to fan out the bulk preview pre-compute for items 1..N. Set once
-```
-
-**File**: `src/config/project.rs` (modified, +0/-9)
-```diff
-@@ -123,13 +123,6 @@ pub struct ProjectForgeConfig {
-     pub hostname: Option<String>,
- }
- 
--impl ProjectListConfig {
--    /// Returns true if any list configuration is set.
--    pub fn is_configured(&self) -> bool {
--        self.url.is_some()
+-        let repo = switch_pipeline_repo(&repo, is_recovered)?;
++        let repo = switch_pipeline_repo(&repo)?;
+         // Clone user config out — `SwitchPipeline` takes `&mut UserConfig` (the
+         // bare-repo path-fix offer and the shell-integration offer record onto
+         // it). Project config is loaded on demand inside the pipeline.
+@@ -2662,16 +2662,12 @@ fn resolve_identifier(
+ /// caches were primed at picker startup and never invalidated, same
+ /// discipline `spawn`'s `rebuild_repo` doc explains): an in-picker alt-x/alt-r
+ /// during this session can have removed or added worktrees/branches since.
+-/// `Repository::current()` re-discovers from cwd, which fails after a
+-/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
+-/// on the already-recovered discovery path instead of reusing the stale
+-/// startup snapshot.
+-fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
+-    if is_recovered {
+-        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+-    } else {
+-        Repository::current().context("Failed to switch worktree")
 -    }
--}
--
- impl ProjectConfig {
-     /// The configured forge platform, checking `[forge]` first then `[ci]`.
-     pub fn forge_platform(&self) -> Option<&str> {
-@@ -377,7 +370,6 @@ url = "http://localhost:{{ branch | hash_port }}"
-             config.list.url.as_deref(),
-             Some("http://localhost:{{ branch | hash_port }}")
-         );
--        assert!(config.list.is_configured());
-     }
- 
-     #[test]
-@@ -387,7 +379,6 @@ url = "http://localhost:{{ branch | hash_port }}"
- "#;
-         let config: ProjectConfig = toml::from_str(contents).unwrap();
-         assert!(config.list.url.is_none());
--        assert!(!config.list.is_configured());
-     }
- 
-     #[test]
-```
-
----
-
-### Incident Patch 2: `d3e00a74` (2026-12-03)
-**Commit Message**: fix(config): don't point at wt config update for object-store project config (#4976)
-
-In a bare repo whose default branch is checked out in no worktree,
-project config is read from the object store (`main:.config/wt.toml`,
-#3461). From the bare root, a deprecated key in that config printed the
-deprecation warning and `To see details, run wt config show; to apply
-updates, run wt config update`. Following the hint does nothing: `wt
-config update` from the same place finds no on-disk file and reports `No
-deprecated settings found`.
-
-`ProjectConfig::load` gated the warning only on "current worktree is not
-linked". The bare root passes that gate. The object-store branch of
-`load` now marks the config as not actionable, the same treatment a
-linked worktree's config already gets. That restores the invariant in
-`AGENTS.md`: deprecation warnings fire exactly when `wt config update`
-would change the file. The config still loads and is migrated in memory,
-so hooks are unaffected. `wt config show` reads the same object-store
-copy and also hinted `wt config update`; it now lists the deprecations
-and the proposed diff with a hint to commit them to `.config/wt.toml` on
-the default branch. The nei
-
-**File**: `src/commands/config/show.rs` (modified, +24/-6)
-```diff
-@@ -877,7 +877,7 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
- 
-     // Match ProjectConfig::load's on-disk then object-store source order.
-     let on_disk = repo.project_config_path()?;
--    let (config_path, contents) = match &on_disk {
-+    let (config_path, contents, from_object_store) = match &on_disk {
-         Some(path) if path.exists() => {
-             let source = format!("@ {}", format_path_for_display(path));
-             write_heading_and_identifier(out, repo, &source)?;
-@@ -888,13 +888,13 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
-                     return Ok(true);
-                 }
-             };
--            (path.clone(), contents)
-+            (path.clone(), contents, false)
-         }
-         _ => match repo.default_branch_project_config_content() {
-             Some((object_store_contents, spec)) => {
-                 let source = format!("@ {} (from object store)", spec.to_string_lossy());
-                 write_heading_and_identifier(out, repo, &source)?;
--                (spec, object_store_contents)
-+                (spec, object_store_contents, true)
-             }
-             None => {
-                 let Some(path) = on_disk else {
-@@ -932,9 +932,27 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
-     ) {
-         Ok(result) => {
-             if let Some(info) = result.info {
--                out.push_str(&worktrunk::config::format_deprecation_details(
--                    &info, &contents,
--                ));
-+                if from_object_store {
-+                    // No file on disk for `wt config update` to rewrite: the
-+                    // fix is a commit to the default branch's copy.
-+                    out.push_str(&worktrunk::config::format_deprecation_warnings(&info));
-+                    let branch = repo.default_branch().unwrap_or_default();
-+                    let _ = writeln!(
-+                        out,
-+                        "{}",
-+                        hint_message(cformat!(
-+                            "To apply these updates, commit them to <underline>.config/wt.toml</> on <underline>{branch}</>"
-+                        ))
-+                    );
-+                    let migrated = worktrunk::config::compute_migrated_content(&contents);
-+                    out.push_str(&worktrunk::config::format_migration_diff_block(
-+                        &contents, &migrated, "wt.toml",
-+                    ));
-+                } else {
-+                    out.push_str(&worktrunk::config::format_deprecation_details(
-+                        &info, &contents,
-+                    ));
-+                }
-                 true
-             } else {
-                 false
-```
-
-**File**: `src/config/project.rs` (modified, +9/-8)
-```diff
-@@ -242,7 +242,7 @@ impl ProjectConfig {
-     /// via [`crate::git::Repository::warn_if_project_config_unloadable`]) can
-     /// split the file it names from the parser's complaint.
-     pub fn load(repo: &crate::git::Repository, write_hints: bool) -> anyhow::Result<Option<Self>> {
--        let (contents, config_path) = match repo
-+        let (contents, config_path, on_disk) = match repo
-             .project_config_path()
-             .map_err(|e| ConfigError::Message(format!("Failed to get config path: {}", e)))?
-         {
-@@ -255,7 +255,7 @@ impl ProjectConfig {
-                         crate::path::format_path_for_display(&path)
-                     ))
-                 })?;
--                (contents, path)
-+                (contents, path, true)
-             }
-             // No config resolved on disk. In a bare layout with the default
-             // branch checked out in no worktree, the parked primary worktree's
-@@ -264,20 +264,21 @@ impl ProjectConfig {
-             // config and every project hook (#3461). `config_path` is then a
-             // display-only revision spec, used only for diagnostics.
-             _ => match repo.default_branch_project_config_content() {
--                Some((contents, display_path)) => (contents, display_path),
-+                Some((contents, display_path)) => (contents, display_path, false),
-                 None => return Ok(None),
-             },
-         };
- 
-         // Check for deprecated patterns. They are actionable only from the main
--        // worktree, where `wt config update` rewrites the file.
-+        // worktree, where `wt config update` rewrites the file — and only when
-+        // there is a file: the object-store copy above has none to rewrite.
-         // emit_inline_warnings=true: print per-kind warnings inline during config load
--        let is_main_worktree = !repo.current_worktree().is_linked().unwrap_or(true);
-+        let actionable = on_disk && !repo.current_worktree().is_linked().unwrap_or(true);
-         let repo_for_hints = if write_hints { Some(repo) } else { None };
-         let migrated = super::deprecation::check_and_migrate(
-             &config_path,
-             &contents,
--            is_main_worktree,
-+            actionable,
-             super::ConfigFileKind::Project,
-             repo_for_hints,
-             true, // emit_inline_warnings
-@@ -287,10 +288,10 @@ impl ProjectConfig {
- 
-         // Warn about unknown fields, from every worktree. Unlike the
-         // deprecation channel above — whose message points at `wt config
--        // update`, which needs the primary worktree — this one just reports
-+        // update`, which needs the main worktree — this one just reports
-         // that a key is being ignored, and its fix (edit the tracked file, or
-         // move the key to user config) is available from any worktree. Gating
--        // it on the primary hid it from the commands the keys govern: `wt
-+        // it on the main worktree hid it from the commands the keys govern: `wt
-         // merge` runs from the feature worktree, so a project `[merge]`
-         // section was silently dropped with nothing said (#4144).
-         //
-```
-
-**File**: `tests/integration_tests/bare_repository.rs` (modified, +79/-0)
-```diff
-@@ -1249,6 +1249,85 @@ fn test_bare_repo_no_project_config_when_primary_off_branch_and_none_present() {
-     );
++/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
++/// after `current_or_recover` handled a deleted CWD, that path is the
++/// recovered location, while the process CWD no longer resolves. This holds
++/// whether the whole worktree or only a subdirectory of it was removed.
++fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
++    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
  }
  
-+#[test]
-+fn test_bare_repo_object_store_config_deprecation_not_pointed_at_config_update() {
-+    // In the #3461 state the project config is read from the object store, so
-+    // there is no file for `wt config update` to rewrite. A deprecated key in
-+    // that config must not produce the warning and its "run `wt config
-+    // update`" hint from the bare root, which otherwise counts as the main
-+    // worktree: following the hint would change nothing.
-+    let test = BareRepoTest::new();
+ #[cfg(test)]
+@@ -2903,13 +2899,13 @@ pub mod tests {
+         assert!(result.unwrap_err().to_string().contains("no branch name"));
+     }
+ 
+-    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
++    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
+     /// added after `repo`'s `OnceCell` list is primed must be visible through
+     /// the returned `Repository`, and not through the stale one — proving the
+     /// fix actually observes post-mutation state instead of just "not
+     /// panicking".
+     #[test]
+-    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
++    fn test_switch_pipeline_repo_rebuilds_fresh() {
+         let test = worktrunk::testing::TestRepo::with_initial_commit();
+         let stale_repo = worktrunk::git::Repository::at(test.path()).unwrap();
+         // Prime the worktree-list cache before the mutation, same as the
+@@ -2931,11 +2927,10 @@ pub mod tests {
+             ])
+             .unwrap();
+ 
+-        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
++        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
+         assert!(
+             fresh_repo.worktree_for_branch("feature").unwrap().is_some(),
+-            "recovered arm must rebuild fresh so a worktree added after the \
+-             startup snapshot was primed is visible"
++            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
+         );
+         assert!(
+             stale_repo.worktree_for_branch("feature").unwrap().is_none(),
+@@ -2944,6 +2939,24 @@ pub mod tests {
+         );
+     }
+ 
++    /// After `current_or_recover` reopens the repository at a live linked
++    /// worktree's root (a subdirectory of it was deleted under the CWD),
++    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
++    /// rediscover from the process CWD, which no longer resolves.
++    #[test]
++    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
++        let mut test = worktrunk::testing::TestRepo::with_initial_commit();
++        let wt_path = test.add_worktree("feature");
++        let recovered = worktrunk::git::Repository::at(&wt_path).unwrap();
 +
-+    let main_worktree = test.create_worktree("main", "main");
-+    test.commit_in(&main_worktree, "Initial commit");
++        let rebuilt = switch_pipeline_repo(&recovered).unwrap();
++        assert_eq!(rebuilt.discovery_path(), wt_path.as_path());
++        assert_eq!(
++            dunce::canonicalize(rebuilt.current_worktree().root().unwrap()).unwrap(),
++            dunce::canonicalize(&wt_path).unwrap()
++        );
++    }
 +
-+    // `main_worktree` is a deprecated template variable (renamed to `repo`).
-+    let config_dir = main_worktree.join(".config");
-+    fs::create_dir_all(&config_dir).unwrap();
-+    fs::write(
-+        config_dir.join("wt.toml"),
-+        "pre-start = \"echo {{ main_worktree }}\"\n",
-+    )
-+    .unwrap();
-+    let output = test
-+        .git_command(&main_worktree)
-+        .args(["add", ".config/wt.toml"])
-+        .run()
-+        .unwrap();
-+    assert!(output.status.success());
-+    test.commit_in(&main_worktree, "Add project config");
-+
-+    // Park the primary off the default branch, so `main` is checked out nowhere.
-+    let output = test
-+        .git_command(&main_worktree)
-+        .args(["checkout", "-b", "feature-x"])
-+        .run()
-+        .unwrap();
-+    assert!(
-+        output.status.success(),
-+        "checkout -b feature-x failed: {}",
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-+
-+    let mut cmd = test.wt_command();
-+    cmd.arg("list").current_dir(test.bare_repo_path());
-+    let output = cmd.output().unwrap();
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert!(output.status.success(), "stderr: {stderr}");
-+    assert!(
-+        !stderr.contains("wt config update") && !stderr.contains("deprecated"),
-+        "deprecation in the object-store config must not point at `wt config update`, got: {stderr}"
-+    );
-+
-+    // `wt config show` still lists the deprecation, but points at the commit
-+    // that fixes it rather than at `wt config update`.
-+    let mut show = test.wt_command();
-+    show.args(["config", "show"])
-+        .current_dir(test.bare_repo_path());
-+    let show_out = show.output().unwrap();
-+    let show_stdout = String::from_utf8_lossy(&show_out.stdout);
-+    assert!(show_out.status.success(), "stdout: {show_stdout}");
-+    assert!(
-+        show_stdout.contains("deprecated")
-+            && show_stdout.contains("commit them to")
-+            && !show_stdout.contains("wt config update"),
-+        "expected `wt config show` to point at a commit on main, got: {show_stdout}"
-+    );
-+
-+    // And indeed `wt config update` has nothing to rewrite from here.
-+    let mut update = test.wt_command();
-+    update
-+        .args(["config", "update", "--yes"])
-+        .current_dir(test.bare_repo_path());
-+    let update_out = update.output().unwrap();
-+    let update_stderr = String::from_utf8_lossy(&update_out.stderr);
-+    assert!(update_out.status.success(), "stderr: {update_stderr}");
-+    assert!(
-+        update_stderr.contains("No deprecated settings found"),
-+        "expected `wt config update` to find nothing to update, got: {update_stderr}"
-+    );
+     /// The parser rejects tokens that carry no usable target: a blank or
+     /// whitespace-only signal, and a bare `worktree-path:` prefix with no path
+     /// after it. A non-empty branch token and a prefixed path both parse.
+```
+
+**File**: `src/git/recover.rs` (modified, +223/-33)
+```diff
+@@ -4,22 +4,38 @@
+ //! terminal) while a shell is still in that directory, `Repository::current()` fails
+ //! because git can't resolve the CWD. This module provides recovery by finding the
+ //! parent repository from `$PWD` (which shells preserve after directory deletion).
++//!
++//! The same lookup also covers a deleted subdirectory of a linked worktree that
++//! still exists (`rm -rf target` from inside `target/debug`). That worktree is
++//! still the command's source: recovery reopens the repository at its root and
++//! reports no recovery, so `wt switch` runs pre-switch hooks and binds
++//! `{{ base }}` as usual.
++//!
++//! A match on the live main worktree is ambiguous and keeps the removed-worktree
++//! path. `wt remove` and `git worktree remove` prune a linked worktree's admin
++//! entry with its directory, so in a nested layout (`.worktrees/<branch>` inside
++//! the main checkout) a removed worktree leaves only the main worktree as a
++//! prefix match — indistinguishable from a deleted directory of the main
++//! checkout itself.
+ 
+ use std::path::{Path, PathBuf};
+ 
+ use color_print::cformat;
+ 
+-use crate::path::canonicalize_with_parents;
++use crate::path::{canonicalize_with_parents, format_path_for_display};
+ use crate::styling::eprintln;
+ 
+-use super::{Repository, is_bare_repo_dir};
++use super::{Repository, WorktreeInfo, is_bare_repo_dir};
+ 
+ /// Try to get the current repository, recovering from a deleted CWD if possible.
+ ///
+-/// Returns `(Repository, recovered)` where `recovered` is `true` if the CWD was
+-/// deleted and we recovered by finding the parent repository.
++/// Returns `(Repository, recovered)` where `recovered` is `true` if the
++/// worktree holding the CWD was deleted and we recovered by finding the parent
++/// repository. When only a directory inside a live linked worktree was deleted,
++/// the repository is reopened at that worktree's root and `recovered` is
++/// `false`.
+ ///
+-/// Prints an info message when recovery occurs.
++/// Prints an info message when either recovery occurs.
+ pub fn current_or_recover() -> anyhow::Result<(Repository, bool)> {
+     or_recover(Repository::current(), recover_from_deleted_cwd)
+ }
+@@ -34,23 +50,49 @@ fn or_recover<F>(
+     recover: F,
+ ) -> anyhow::Result<(Repository, bool)>
+ where
+-    F: FnOnce() -> Option<Repository>,
++    F: FnOnce() -> Option<Recovered>,
+ {
+     match current {
+         Ok(repo) => Ok((repo, false)),
+         Err(err) => match recover() {
+-            Some(repo) => {
++            Some(Recovered::WorktreeRemoved(repo)) => {
+                 eprintln!(
+                     "{}",
+                     crate::styling::info_message("Current worktree was removed, recovering...")
+                 );
+                 Ok((repo, true))
+             }
++            Some(Recovered::DirectoryRemoved { repo, worktree }) => {
++                let worktree = format_path_for_display(&worktree);
++                let message = crate::styling::info_message(format!(
++                    "Current directory was removed; running from worktree root @ {worktree}"
++                ));
++                eprintln!("{message}");
++                Ok((repo, false))
++            }
+             None => Err(err),
+         },
+     }
+ }
+ 
++/// What deleted-CWD recovery found.
++enum Recovered {
++    /// The worktree holding the CWD is gone; the repository is its owner,
++    /// opened from wherever the ancestor walk found it.
++    WorktreeRemoved(Repository),
++    /// Only a directory inside a live linked worktree is gone; the repository
++    /// is opened at that worktree's root, so it remains the current worktree.
++    DirectoryRemoved { repo: Repository, worktree: PathBuf },
 +}
 +
- #[test]
- fn test_bare_repo_committed_config_does_not_supersede_override() {
-     // Companion to the #3461 fix: the object-store fallback must never
++impl Recovered {
++    fn into_repo(self) -> Repository {
++        match self {
++            Recovered::WorktreeRemoved(repo) | Recovered::DirectoryRemoved { repo, .. } => repo,
++        }
++    }
++}
++
+ /// Determine the hint to show when the user's CWD has been removed.
+ ///
+ /// Tries to find the parent repository and checks if `wt switch ^` would work
+@@ -60,7 +102,7 @@ where
+ pub fn cwd_removed_hint() -> Option<String> {
+     let repo = Repository::current()
+         .ok()
+-        .or_else(recover_from_deleted_cwd)?;
++        .or_else(|| recover_from_deleted_cwd().map(Recovered::into_repo))?;
+     Some(hint_for_repo(&repo))
+ }
+ 
+@@ -85,13 +127,13 @@ fn hint_for_repo(repo: &Repository) -> String {
+ 
+ /// Attempt to recover a repository when the current directory has been deleted.
+ ///
+-/// Returns `Some(Repository)` if:
++/// Returns `Some` if:
+ /// 1. `std::env::current_dir()` fails or returns a non-existent path (CWD is gone)
+ /// 2. `$PWD` points to a path whose ancestor contains a git repository
+-/// 3. The deleted path was actually a worktree of that repository
++/// 3. The deleted path was, or was inside, a worktree of that repository
+ ///
+ /// Returns `None` if CWD is fine or recovery fails at any step.
+-fn recover_from_deleted_cwd() -> Option<Repository> {
++fn recover_from_del
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4977** (2026-12-03): chore: remove unused ProjectListConfig::is_configured and fix stale references (@worktrunk-bot)
-- **PR #4976** (2026-12-03): fix(config): don't point at wt config update for object-store project config (@worktrunk-bot)
-- **PR #4975** (2026-12-02): skills(running-tend): stop claiming the statusline renders on every redraw (@worktrunk-bot)
-- **PR #4973** (2026-12-02): test(helpers): remove unused fixtures and placeholder filters no snapshot uses (@worktrunk-bot)
-- **PR #4972** (2026-12-02): docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (@worktrunk-bot)
-- **PR #4969** (2026-12-01): docs(readme): refresh status month to December 2026 (@worktrunk-bot)
+- **PR #4992** (2026-12-06): docs(agents): set expectations for LLM-written contributions (@max-sixty)
+- **PR #4991** (2026-12-06): feat(list): add --minimal for a fast worktree listing (@max-sixty)
+- **PR #4989** (closed): fix: name the default branch when --base matches no ref (@zachbornheimer)
+- **PR #4988** (closed): perf(list): add a lightweight JSON worktree inventory (@nachogea)
+- **PR #4987** (2026-12-06): fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (@worktrunk-bot)
+- **PR #4986** (2026-12-04): chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (@worktrunk-bot)
 
 ---
 
@@ -2413,37 +2309,63 @@ the default branch. The nei
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove unused ProjectListConfig::is_configured and fix stale references
+## X. recover): keep a live worktree as the source when only a subdirectory of it was 
 
 **RULE**:
-When implementing operations in `.config/clawpatch/features/feat_custom_hook_logs.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/commands/picker/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `075a57ae`: remove unused ProjectListConfig::is_configured and fix stale references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1975e717`: recover): keep a live worktree as the source when only a subdirectory of it was deleted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/clawpatch/features/feat_custom_hook_logs.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/picker/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "path": "src/commands/run_pipeline.rs",
-      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
-      "path": "tests/integration_tests/config_state.rs",
-      "command": "cargo test --test integration config_state"
+        let repo = switch_pipeline_repo(&repo)?;
+/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
+/// after `current_or_recover` handled a deleted CWD, that path is the
+/// recovered location, while the process CWD no longer resolves. This holds
+/// whether the whole worktree or only a subdirectory of it was removed.
+fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
+    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
+    fn test_switch_pipeline_repo_rebuilds_fresh() {
+        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
+            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
+    /// After `current_or_recover` reopens the repository at a live linked
+    /// worktree's root (a subdirectory of it was deleted under the CWD),
+    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
+    /// rediscover from the process CWD, which no longer resolves.
+    #[test]
+    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
+        let mut 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "path": "src/commands/hook_commands.rs",
-      "reason": "hook command resolution that produces the names written to log paths"
-      "path": "tests/integration_tests/hook_show.rs",
-      "command": "cargo test --test integration hook_show"
+        let repo = switch_pipeline_repo(&repo, is_recovered)?;
+/// `Repository::current()` re-discovers from cwd, which fails after a
+/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
+/// on the already-recovered discovery path instead of reusing the stale
+/// startup snapshot.
+fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
+    if is_recovered {
+        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+    } else {
+        Repository::current().context("Failed to switch worktree")
+    }
+    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
+    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
+        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
+            "recovered arm must rebuild fresh so a worktree added after the \
+             startup snapshot was primed is visible"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `075a57ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1975e717` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

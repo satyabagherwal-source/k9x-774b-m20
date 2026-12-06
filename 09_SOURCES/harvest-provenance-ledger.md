@@ -16644,3 +16644,7 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `91e19f97` | Multi-dimensional audit evidence | 2026-12-06T05:24:18.481Z |
 | `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `a607301b` | Multi-dimensional audit evidence | 2026-12-06T05:24:23.452Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `7599b9cd` | Multi-dimensional audit evidence | 2026-12-06T05:24:31.405Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-06T05:36:18.369Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `0cf5d8c6` | Multi-dimensional audit evidence | 2026-12-06T05:36:19.422Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `4d0cc506` | Multi-dimensional audit evidence | 2026-12-06T05:36:25.493Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `a75e30b4` | Multi-dimensional audit evidence | 2026-12-06T05:36:27.552Z |

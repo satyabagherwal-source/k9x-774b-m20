@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T05:24:37.968Z",
+  "last_updated": "2026-12-06T05:36:35.650Z",
   "total_records": 3463,
   "domains": {
     "A": {
@@ -9341,8 +9341,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "8723681698f9b80312d8e5059db0ff23ad98db2040ba1063e3b24a27feb16ae0",
-      "created_at": "2026-12-05T08:45:27.776Z"
+      "content_hash": "79a722b31a7b1805e77e1bff18d7da1724c515f62e38ccf6647be5d633f51e32",
+      "created_at": "2026-12-06T05:36:28.331Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -19420,8 +19420,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "b77fbf8df40520978170f3bdf2dcb9811c74e41dc465fd4fd49268c2e79ea682",
-      "created_at": "2026-12-05T01:30:00.847Z"
+      "content_hash": "daedb18f6aa8bf7e17e1cf57dc72226b93461bf7445f3cc68de633b3484cdf4b",
+      "created_at": "2026-12-06T05:36:20.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19429,8 +19429,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "fd73473f4890e27bec3aa5f55646e647a736f32d02c1fe49c6b30c5e6306a1d4",
-      "created_at": "2026-12-05T01:30:56.655Z"
+      "content_hash": "e2c5d8df4add3acd68a28e7cab7867058c9f35037fb988f70f7efe88160e43e5",
+      "created_at": "2026-12-06T05:36:33.060Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -19489,8 +19489,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "42b3a313cfb5d8948e6e9c4d312806f3e4843bf980bd8b09468c677b6eaa29e8",
-      "created_at": "2026-12-02T07:03:28.681Z"
+      "content_hash": "917dd09c50d417df4ec10145c2d2f50b2a9c42e0076c8a59ef2ce139155e0c5c",
+      "created_at": "2026-12-06T05:36:18.748Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -19549,8 +19549,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "b4ae3ba613985cfe37e8101e4433e8348414cbb5addedbf57ded5bb10d7c397c",
-      "created_at": "2026-12-02T07:03:44.571Z"
+      "content_hash": "6f54a99ee2bd9cd50650eab575dce1cb00e3480ecaa13a68daf9ac2af7795d05",
+      "created_at": "2026-12-06T05:36:34.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",
@@ -24208,8 +24208,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "201c0bd17d2761d449be034b2f2239ab7cadacfe6178642036e1afb46b81a90f",
-      "created_at": "2026-12-03T15:25:53.557Z"
+      "content_hash": "42c066634bd75a7b95f872745d2868a6f4c8574bba64b61045a31c69147528b3",
+      "created_at": "2026-12-06T05:36:26.275Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -24235,8 +24235,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "aca77ccc9ad0ee1ad5aab9c7ccd174749e54e25dd91ea0c87e737089ec271af9",
-      "created_at": "2026-12-03T15:26:05.238Z"
+      "content_hash": "a3f976c7fd8da0bc1cba29e6c1fad63e8dc6c09f3d07172208b01fdeb575e009",
+      "created_at": "2026-12-06T05:36:35.650Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",

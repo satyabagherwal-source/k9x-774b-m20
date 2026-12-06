@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:24:31.412Z",
+  "last_updated": "2026-12-06T05:36:27.565Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
-      "verified_at": "2026-12-02T07:03:28.416Z",
+      "content_hash": "bbfd28ab3fc08cd8e0f8946ab071dc1d65d307b9bf982faf454a868955d773e1",
+      "verified_at": "2026-12-06T05:36:18.380Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:03:28.416Z"
+      "last_updated": "2026-12-06T05:36:18.380Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "67826c9eb58b9b50f15f9a2d43b3d32f98caaa7813fc8d4c3a0651bf2ef8f0a5",
-      "verified_at": "2026-12-05T01:30:00.428Z",
+      "content_hash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
+      "verified_at": "2026-12-06T05:36:19.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:30:00.428Z"
+      "last_updated": "2026-12-06T05:36:19.434Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
-      "verified_at": "2026-12-05T08:45:26.832Z",
+      "content_hash": "4cbaed0f4c1500605ec67393ad2214cfd93d33292aa2c6e04151a573f3519549",
+      "verified_at": "2026-12-06T05:36:27.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:45:26.832Z"
+      "last_updated": "2026-12-06T05:36:27.564Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
-      "verified_at": "2026-12-03T15:25:52.797Z",
+      "content_hash": "bf34961f6a636f8eb507083ac5810548227245b88882356767d02cbbba1491b3",
+      "verified_at": "2026-12-06T05:36:25.508Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:25:52.797Z"
+      "last_updated": "2026-12-06T05:36:25.508Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",

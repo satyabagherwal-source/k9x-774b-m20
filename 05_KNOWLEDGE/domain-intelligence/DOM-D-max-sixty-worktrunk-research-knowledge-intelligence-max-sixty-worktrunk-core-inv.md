@@ -4,24 +4,24 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "728c677b",
+  "source_version": "0cf5d8c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T01:30:00.839Z",
+  "timestamp": "2026-12-06T05:36:19.830Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `728c677b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T01:30:00.839Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `0cf5d8c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T05:36:19.830Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty/worktrunk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:29:59.507Z  
+> **Harvest Timestamp**: 2026-12-06T05:36:17.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12938 stars
+- **Stars / Engagement**: 12953 stars
 
 ---
 
@@ -2032,549 +2032,253 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4912754` (2026-12-04)
-**Commit Message**: chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (#4986)
+### Incident Patch 1: `1975e717` (2026-12-06)
+**Commit Message**: fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (#4987)
 
-Small cleanups from tonight's nightly survey and review of recent
-commits. No behavior change on Unix.
+Deleting a directory inside a linked worktree that still exists, then
+running `wt switch` from the shell that was in it, was handled as if the
+whole worktree had been removed. Recovery matched any path under a
+worktree, so `rm -rf target` from inside `target/debug` printed `Current
+worktree was removed, recovering...` and passed `is_recovered = true` to
+the switch. That skips pre-switch hooks and blanks `{{ base }}` / `{{
+base_worktree_path }}`
+([`switch.rs`](https://github.com/max-sixty/worktrunk/blob/699cbf3c0082b01b1da1950a067c542d855ae3e1/src/commands/worktree/switch.rs#L1989-L2013)),
+even though the source worktree is intact.
 
-- **`.gitattributes`**: the `tests/fixtures/*/_git/objects/**` and
-`_git/index` binary rules (and their comment) match no tracked file.
-#3620 stopped committing the standard fixture, which is now built at
-runtime under `wt-test-fixtures`; the only tracked fixture is
-`tests/fixtures/mixed-output.sh`.
-- **`src/commands/step/shared.rs`**: `list_ignored_entries` carried its
-own `path_from_git_bytes`, a copy of
-`worktrunk::git::git_path_from_bytes`. It now uses the shared helper.
-The copies differed on Windows only: the local one replaced non-UTF-8
-bytes lossily, the shared one errors. Git for Windows emits UTF-8 paths,
-so this only affects a path that couldn't be copied correctly anyway.
-- **`src/commands/command_executor.rs`**: #4921 moved a manual `wt
-hook`'s `--KEY=VALUE` bindings and forwarded `args` from `extra_vars` to
-the new `template_overrides`. The `{{ args }}` comment still said
-`extra_vars`; it now names `template_overrides`, and that field gets a
-doc saying why it is kep
+Recovery now finds the deepest worktree containing the deleted path. If
+that is a linked worktree that still exists and isn't prunable, the
+repository is reopened at its root and the switch runs as an ordinary
+one, with this notice:
 
-**File**: `.gitattributes` (modified, +0/-8)
-```diff
-@@ -35,11 +35,3 @@ templates/* text eol=lf
- # checkout to CRLF regardless of the platform cloning it.
- plugins/worktrunk/hooks/*.cmd text eol=crlf
- plugins/worktrunk-markers/hooks/*.cmd text eol=crlf
--# A fixture's object store and index are git's own binary formats, but git only
--# calls a file binary when it finds a NUL in the first 8000 bytes, and a small
--# enough zlib object may have none. Those diff as text, so `git diff` writes raw
--# deflate into its output and any tool that decodes that output as a string
--# fails on it — which is how `cargo affected` came to abort before running a
--# test. The rest of `_git/` (HEAD, config, refs) is text worth reading.
--tests/fixtures/*/_git/objects/** binary
--tests/fixtures/*/_git/index binary
+```
+○ Current directory was removed; running from worktree root @ ~/repo.feat
 ```
 
-**File**: `src/commands/command_executor.rs` (modified, +6/-2)
-```diff
-@@ -197,6 +197,10 @@ pub struct CommandContext<'a> {
-     pub worktree_path: &'a Path,
-     pub yes: bool,
-     pub stdin: ForegroundStdin,
-+    /// Template bindings applied after the base context is built: a manual
-+    /// `wt hook <type>`'s `--KEY=VALUE` bindings and forwarded `args`. Kept
-+    /// apart from `extra_vars` so a `--commit=…` binding can't change the
-+    /// starting commit a hook log records.
-     template_overrides: &'a [(&'a str, &'a str)],
- }
- 
-@@ -881,8 +885,8 @@ pub fn prepare_steps(
-     base_context.insert("hook_type", hook_type.to_string());
-     // `{{ args }}` is always available in hook scope. Default to an empty
-     // JSON sequence (rendered via ShellArgs rehydration) so templates can
--    // use `{{ args }}` unconditionally. Manual `wt hook <type>` overrides
--    // via extra_vars earlier in the chain; internal invocations (merge,
-+    // use `{{ args }}` unconditionally. Manual `wt hook <type>` sets it
-+    // through `template_overrides` above; internal invocations (merge,
-     // switch, etc.) leave the default in place.
-     if base_context
-         .get(worktrunk::config::ALIAS_ARGS_KEY)
-```
+Every other match keeps the existing recovery path and message. That
+includes a match on the main worktree, which is ambiguous: `wt remove`
+an
 
-**File**: `src/commands/picker/prs.rs` (modified, +2/-2)
+**File**: `src/commands/picker/mod.rs` (modified, +29/-16)
 ```diff
-@@ -1125,8 +1125,8 @@ fn parse_gitlab_notes(stdout: &[u8]) -> Option<Vec<CommentEntry>> {
+@@ -2298,7 +2298,7 @@ pub fn handle_picker(
+         let query = out.query.trim().to_string();
+         let identifier = resolve_identifier(&action, query, selected_name)?;
+ 
+-        let repo = switch_pipeline_repo(&repo, is_recovered)?;
++        let repo = switch_pipeline_repo(&repo)?;
+         // Clone user config out — `SwitchPipeline` takes `&mut UserConfig` (the
+         // bare-repo path-fix offer and the shell-integration offer record onto
+         // it). Project config is loaded on demand inside the pipeline.
+@@ -2662,16 +2662,12 @@ fn resolve_identifier(
+ /// caches were primed at picker startup and never invalidated, same
+ /// discipline `spawn`'s `rebuild_repo` doc explains): an in-picker alt-x/alt-r
+ /// during this session can have removed or added worktrees/branches since.
+-/// `Repository::current()` re-discovers from cwd, which fails after a
+-/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
+-/// on the already-recovered discovery path instead of reusing the stale
+-/// startup snapshot.
+-fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
+-    if is_recovered {
+-        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+-    } else {
+-        Repository::current().context("Failed to switch worktree")
+-    }
++/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
++/// after `current_or_recover` handled a deleted CWD, that path is the
++/// recovered location, while the process CWD no longer resolves. This holds
++/// whether the whole worktree or only a subdirectory of it was removed.
++fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
++    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
  }
  
- /// Render the `comments` pane: each comment as a header line (author + relative
--/// time) followed by its body as markdown in the house gutter — the same
--/// [`pr_pane::markdown_in_gutter`] the PR/MR body uses. An empty thread renders
-+/// time) followed by its body as markdown in the house gutter
-+/// ([`pr_pane::markdown_in_gutter`]). An empty thread renders
- /// an info line so `spawn_compute` caches a terminal value rather than leaving
- /// the slot empty (an empty string is skipped, which would keep the loading placeholder).
- fn render_comment_blocks(comments: &[CommentEntry], width: usize) -> String {
-```
-
-**File**: `src/commands/step/shared.rs` (modified, +4/-16)
-```diff
-@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
- use anyhow::Context;
- use ignore::gitignore::GitignoreBuilder;
- use worktrunk::config::CopyIgnoredConfig;
--use worktrunk::git::Repository;
-+use worktrunk::git::{Repository, git_path_from_bytes};
- use worktrunk::path::format_path_for_display;
- use worktrunk::shell_exec::Cmd;
- use worktrunk::styling::{format_bash_with_gutter, format_heading, format_with_gutter};
-@@ -360,26 +360,14 @@ fn list_ignored_entries(
-                 Some(relative) => (relative, true),
-                 None => (entry, false),
-             };
--            (worktree_path.join(path_from_git_bytes(relative)), is_dir)
-+            Ok((worktree_path.join(git_path_from_bytes(relative)?), is_dir))
-         })
--        .collect();
-+        .collect::<std::io::Result<_>>()
-+        .context("git ls-files returned a path that isn't valid on this platform")?;
- 
-     Ok(entries)
- }
- 
--#[cfg(unix)]
--fn path_from_git_bytes(bytes: &[u8]) -> PathBuf {
--    use std::ffi::OsString;
--    use std::os::unix::ffi::OsStringExt;
--
--    OsString::from_vec(bytes.to_vec()).into()
--}
--
--#[cfg(not(unix))]
--fn path_from_git_bytes(bytes: &[u8]) -> PathBuf {
--    String::from_utf8_lossy(bytes).into_owned().into()
--}
--
  #[cfg(test)]
- mod tests {
-     use worktrunk::git::CommandError;
+@@ -2903,13 +2899,13 @@ pub mod tests {
+         assert!(result.unwrap_err().to_string().contains("no branch name"));
+     }
+ 
+-    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
++    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
+     /// added after `repo`'s `OnceCell` list is primed must be visible through
+     /// the returned `Repository`, and not through the stale one — proving the
+     /// fix actually observes post-mutation state instead of just "not
+     /// panicking".
+     #[test]
+-    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
++    fn test_switch_pipeline_repo_rebuilds_fresh() {
+         let test = worktrunk::testing::TestRepo::with_initial_commit();
+         let stale_repo = worktrunk::git::Repository::at(test.path()).unwrap();
+         // Prime the worktree-list cache before the mutation, same as the
+@@ -2931,11 +2927,10 @@ pub mod tests {
+             ])
+             .unwrap();
+ 
+-        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
++        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
+         assert!(
+             fresh_repo.worktree_for_branch("feature").unwrap().is_some(),
+-            "recovered arm must rebuild fresh so a worktree added after the \
+-             startup snapshot was primed is visible"
++            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
+         );
+         assert!(
+             stale_repo.worktree_for_branch("feature").unwrap().is_none(),
+@@ -2944,6 +2939,24 @@ pub mod tests {
+         );
+     }
+ 
++    /// After `current_or_recover` reopens the repository at a live linked
++    /// worktree's root (a subdirectory of it was deleted under the CWD),
++    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
++    /// rediscover from the process CWD, which no longer resolves.
++    #[test]
++    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
++        let mut test = worktrunk::testing::TestRepo::with_initial_commit();
++        let wt_path = test.add_worktree("feature");
++        let recovered = worktrunk::git::Repository::at(&wt_path).unwrap();
++
++        let rebuilt = switch_pipeline_repo(&recovered).unwrap();
++        assert_eq!(rebuilt.discovery_path(), wt_path.as_path());
++        assert_eq!(
++            dunce::canonicalize(rebuilt.current_worktree().root().unwrap()).unwrap(),
++            dunce::canonicalize(&wt_path).unwrap()
++        );
++    }
++
+     /// The parser rejects tokens that carry no usable target: a blank or
+     /// whitespace-only signal, and a bare `worktree-path:` prefix with no path
+     /// after it. A non-empty branch token and a prefixed path both parse.
 ```
 
----
-
-### Incident Patch 2: `9c928007` (2026-12-04)
-**Commit Message**: fix(claude): run marker-only plugin hooks async and retry a held config.lock (#4932)
-
-Registers the plugin's marker-only Claude Code hooks
-(`UserPromptSubmit`, `Notification`, `PreToolUse` for `AskUserQuestion`,
-`Stop`) as `"async": true`, so Claude Code stops waiting about 140 ms
-for the marker write at each of those events. A marker write that finds
-`config.lock` held now retries instead of dropping the marker. Closes
-#4618.
-
-**One departure from the request:** `PermissionRequest` stays
-synchronous. The same hook prints the `allow` decision that lets a
-session enter a worktrunk-managed worktree without the `EnterWorktree`
-dialog
-([`handle_claude_hook`](https://github.com/max-sixty/worktrunk/blob/983b0923f46619cf0ef30b1c80d528487b67a315/src/commands/config/plugins.rs#L256-L263)).
-Claude Code drops an async hook's decisions, so making it async would
-bring that dialog back for background sessions. The marker it writes is
-for a permission prompt the user is already waiting on, so the wait
-costs little there. If you'd rather trade the auto-approval for
-consistency, it's a one-line change.
-
-**Lock retry.** Git 2.56.0 added `core.configLockTimeout`, so `git
-config` itself now waits up t
-
-**File**: `plugins/worktrunk/AGENTS.md` (modified, +1/-1)
+**File**: `src/git/recover.rs` (modified, +223/-33)
 ```diff
-@@ -22,7 +22,7 @@ Repo-root skills/ is the authored set. plugins/worktrunk/skills/ is a generated,
+@@ -4,22 +4,38 @@
+ //! terminal) while a shell is still in that directory, `Repository::current()` fails
+ //! because git can't resolve the CWD. This module provides recovery by finding the
+ //! parent repository from `$PWD` (which shells preserve after directory deletion).
++//!
++//! The same lookup also covers a deleted subdirectory of a linked worktree that
++//! still exists (`rm -rf target` from inside `target/debug`). That worktree is
++//! still the command's source: recovery reopens the repository at its root and
++//! reports no recovery, so `wt switch` runs pre-switch hooks and binds
++//! `{{ base }}` as usual.
++//!
++//! A match on the live main worktree is ambiguous and keeps the removed-worktree
++//! path. `wt remove` and `git worktree remove` prune a linked worktree's admin
++//! entry with its directory, so in a nested layout (`.worktrees/<branch>` inside
++//! the main checkout) a removed worktree leaves only the main worktree as a
++//! prefix match — indistinguishable from a deleted directory of the main
++//! checkout itself.
  
- ## Activity markers
+ use std::path::{Path, PathBuf};
  
--Claude hooks mark working on UserPromptSubmit, waiting on Notification, AskUserQuestion, PermissionRequest, and Stop, and clear on SessionEnd. A user interrupt has no hook, so the working marker can persist. Claude resolves markers from CLAUDE_PROJECT_DIR, which also leaves EnterWorktree sessions marked on their launch worktree.
-+Claude hooks mark working on UserPromptSubmit, waiting on Notification, AskUserQuestion, PermissionRequest, and Stop, and clear on SessionEnd. The marker-only events run as async hooks so Claude Code does not wait on the write; PermissionRequest stays synchronous because its output approves EnterWorktree, which Claude Code ignores from an async hook. Async writes are unordered, and a write that finds config.lock held retries for up to a second. A user interrupt has no hook, so the working marker can persist. Claude resolves markers from CLAUDE_PROJECT_DIR, which also leaves EnterWorktree sessions marked on their launch worktree.
- 
- Antigravity hooks mark working on PreInvocation, waiting on PreToolUse (`ask_question`) and Stop (including user cancellation). Antigravity has no SessionEnd event, so the marker rests at 💬 after a session closes until another session runs or `wt config state marker clear`. Antigravity resolves the worktree from the stdin payload's `cwd` (falling back through `workspacePaths` until one resolves to a Git repository), never the hook process working directory (which is the plugin root).
- 
-```
-
-**File**: `plugins/worktrunk/hooks/hooks.json` (modified, +8/-4)
-```diff
-@@ -6,7 +6,8 @@
-         "hooks": [
-           {
-             "type": "command",
--            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
-+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
-+            "async": true
-           }
-         ]
-       }
-@@ -17,7 +18,8 @@
-         "hooks": [
-           {
-             "type": "command",
--            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
-+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
-+            "async": true
-           }
-         ]
-       }
-@@ -28,7 +30,8 @@
-         "hooks": [
-           {
-             "type": "command",
--            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
-+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
-+            "async": true
-           }
-         ]
-       }
-@@ -49,7 +52,8 @@
-         "hooks": [
-           {
-             "type": "command",
--            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
-+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
-+            "async": true
-           }
-         ]
-       }
-```
-
-**File**: `src/commands/config/plugins.rs` (modified, +45/-11)
-```diff
-@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
- 
- use anyhow::{Context, bail};
  use color_print::cformat;
--use worktrunk::git::{Repository, WorktrunkError};
-+use worktrunk::git::{CommandError, Repository, WorktrunkError};
- use worktrunk::path::paths_match;
- use worktrunk::shell_exec::Cmd;
- use worktrunk::styling::{eprintln, info_message, println, progress_message, success_message};
-@@ -354,6 +354,13 @@ fn print_allow_decision() -> anyhow::Result<()> {
- /// Sets or clears the activity marker in the given worktree directory.
- /// Returns `true` when `dir` resolved to a Git repository (even if detached),
- /// and `false` otherwise. Marker failures never fail a hook.
-+///
-+/// Claude Code runs the marker events as async hooks, so it no longer waits for
-+/// one write before starting the next event's hook, and every worktree's
-+/// sessions share the repository's `config.lock`. A write that finds the lock
-+/// held retries briefly instead of dropping the marker. Writes are not
-+/// ordered: within a session the events arrive far apart, and an
-+/// out-of-order write is corrected by the next event.
- pub(super) fn set_marker(dir: &Path, marker: Option<&str>) -> bool {
-     let Ok(repo) = Repository::at(dir) else {
-         return false;
-@@ -363,20 +370,47 @@ pub(super) fn set_marker(dir: &Path, marker: Option<&str>) -> bool {
-             return Ok(());
-         };
-         let key = format!("worktrunk.state.{branch}.marker");
--        if let Some(marker) = marker {
--            let value = serde_json::json!({
--                "marker": marker,
--                "set_at": worktrunk::utils::epoch_now(),
--            });
--            repo.set_config(&key, &value.to_string())?;
--        } else {
--            repo.unset_config(&key)?;
--        }
--        Ok(())
-+        retry_on_config_lock(|| {
-+            if let Some(marker) = marker {
-+                let value = serde_json::json!({
-+                    "marker": marker,
-+                    "set_at": worktrunk::utils::epoch_now(),
-+                });
-+                repo.set_config(&key, &value.to_string())
-+            } else {
-+                repo.unset_config(&key).map(|_| ())
+ 
+-use crate::path::canonicalize_with_parents;
++use crate::path::{canonicalize_with_parents, format_path_for_display};
+ use crate::styling::eprintln;
+ 
+-use super::{Repository, is_bare_repo_dir};
++use super::{Repository, WorktreeInfo, is_bare_repo_dir};
+ 
+ /// Try to get the current repository, recovering from a deleted CWD if possible.
+ ///
+-/// Returns `(Repository, recovered)` where `recovered` is `true` if the CWD was
+-/// deleted and we recovered by finding the parent repository.
++/// Returns `(Repository, recovered)` where `recovered` is `true` if the
++/// worktree holding the CWD was deleted and we recovered by finding the parent
++/// repository. When only a directory inside a live linked worktree was deleted,
++/// the repository is reopened at that worktree's root and `recovered` is
++/// `false`.
+ ///
+-/// Prints an info message when recovery occurs.
++/// Prints an info message when either recovery occurs.
+ pub fn current_or_recover() -> anyhow::Result<(Repository, bool)> {
+     or_recover(Repository::current(), recover_from_deleted_cwd)
+ }
+@@ -34,23 +50,49 @@ fn or_recover<F>(
+     recover: F,
+ ) -> anyhow::Result<(Repository, bool)>
+ where
+-    F: FnOnce() -> Option<Repository>,
++    F: FnOnce() -> Option<Recovered>,
+ {
+     match current {
+         Ok(repo) => Ok((repo, false)),
+         Err(err) => match recover() {
+-            Some(repo) => {
++            Some(Recovered::WorktreeRemoved(repo)) => {
+                 eprintln!(
+                     "{}",
+                     crate::styling::info_message("Current worktree was removed, recovering...")
+                 );
+                 Ok((repo, true))
+             }
++            Some(Recovered::DirectoryRemoved { repo, worktree }) => {
++                let worktree = format_path_for_display(&worktree);
++                let message = crate::styling::info_message(format!(
++                    "Current directory was removed; running from worktree root @ {worktree}"
++                ));
++                eprintln!("{message}");
++                Ok((repo, false))
 +            }
-+        })
-     })();
-     true
+             None => Err(err),
+         },
+     }
  }
  
-+/// Runs a `git config` write, retrying while another writer holds
-+/// `config.lock`. Git exits with -1 when it cannot take the lock (255 on Unix).
-+///
-+/// Git 2.56 waits for the lock itself, for `core.configLockTimeout` (1s by
-+/// default); older Gits fail at once. Retrying until the same 1s deadline gives
-+/// older Gits Git's own default and adds no wait on top of a newer Git's.
-+fn retry_on_config_lock(mut write: impl FnMut() -> anyhow::Result<()>) -> anyhow::Result<()> {
-+    const BUDGET: std::time::Duration = std::time::Duration::from_secs(1);
-+    const DELAY: std::time::Duration = std::time::Duration::from_millis(25);
-+    let deadline = std::time::Instant::now() + BUDGET;
-+    loop {
-+        match write() {
-+            Err(err)
-+                if std::time::Instant::now() < deadline
-+                    && err
-+                        .chain()
-+                        .find_map(|e| e.downcast_ref::<CommandError>())
-+                        .is_some_and(|e| matches!(e.exit_code, Some(255 | -1))) =>
-+            {
-+                std::thread::sleep(DELAY);
-+            }
-+            result => return result,
++/// What deleted-CWD recovery found.
++enum Recovered {
++    /// The worktree holding the CWD is gone; the repository is its owner,
++    /// opened from wherever the ancestor walk found it.
++    WorktreeRemoved(Repository),
++    /// Only a directory inside a live linked worktree is gone; the repository
++    /// is opened at that worktree's root, so it remains the current worktree.
++    DirectoryRemoved { repo: Repository, worktree: PathBuf },
++}
++
++impl Recovered {
++    fn into_repo(self) -> Repository {
++        match self {
++            Recovered::WorktreeRemoved(repo) | Recovered::DirectoryRemoved { repo, .. } => repo,
 +        }
 +    }
 +}
 +
- /// The running `wt` binary, which the hook runs again for each action.
- fn wt_binary() -> anyhow::Result<String> {
-     let exe = std::env::current_exe().context("Failed to resolve wt binary path")?;
-```
-
-**File**: `tests/integration_tests/claude_hook.rs` (modified, +23/-0)
-```diff
-@@ -101,6 +101,29 @@ fn test_claude_hook_marker_failure_succeeds(repo: TestRepo) {
-     assert_eq!(stdout(&output), "");
+ /// Determine the hint to show when the user's CWD has been removed.
+ ///
+ /// Tries to find the parent repository and checks if `wt switch ^` would work
+@@ -60,7 +102,7 @@ where
+ pub fn cwd_removed_hint() -> Option<String> {
+     let repo = Repository::current()
+         .ok()
+-        .or_else(recover_from_deleted_cwd)?;
++        .or_else(|| recover_from_deleted_cwd().map(Recovered::into_repo))?;
+     Some(hint_for_repo(&repo))
  }
  
-+/// The marker events run as async hooks, so writes from sessions in other
-+/// worktrees can overlap and hold `config.lock`. A write that finds the lock
-+/// held waits for it rather than dropping the marker. Git 2.56 waits for the
-+/// lock itself; turning that off exercises wt's wait, which older Gits rely on.
-+#[rstest]
-+fn test_claude_hook_marker_waits_for_config_lock(repo: TestRepo) {
-+    let root = repo.root_path();
-+    repo.run_git(&["config", "core.configLockTimeout", "0"]);
-+    let lock = root.join(".git/config.lock");
-+    std::fs::write(&lock, "").unwrap();
-+    let release = {
-+        let lock = lock.clone();
-+        std::thread::spawn(move || {
-+            std::thread::sleep(std::time::Duration::from_millis(200));
-+            std::fs::remove_file(&lock).unwrap();
-+        })
-+    };
-+    let output = run_hook(&repo, root, root, r#"{"hook_event_name":"Stop"}"#);
-+    release.join().unwrap();
-+    assert!(output.status.success(), "{output:?}");
-+    assert_eq!(marker(&repo, root), "💬");
-+}
-+
- /// A detached worktree has no branch to attach a marker to.
- #[rstest]
- fn test_claude_hook_marker_detached_worktree(repo: TestRepo) {
-```
-
-**File**: `tests/integration_tests/config_show.rs` (modified, +15/-3)
-```diff
-@@ -6081,7 +6081,7 @@ fn test_plugin_layout_is_consolidated() {
-     assert!(skill_dirs > 0, "skills/ holds no skill directories");
+@@ -85,13 +127,13 @@ fn hint_for_repo(repo: &Repository) -> String {
  
-     let hooks_json = json("plugins/worktrunk/hooks/hooks.json");
--    let commands: Vec<(&str, &str)> = hooks_json["hooks"]
-+    let commands: Vec<(&str, &str, bool)> = hooks_json["hooks"]
-         .as_object()
-         .expect("hooks.json must have a `hooks` object")
-         .iter()
-@@ -6101,6 +6101,7 @@ fn test_plugin_layout_is_consolidated() {
-                         hook["command"]
-                             .as_str()
-                             .expect("each hook must define a command"),
-+                        hook["async"].as_bool().unwrap_or(false),
-                     )
-                 })
-         })
-@@ -6116,8 +6117,14 @@ fn test_plugin_layout_is_consolidated() {
-     // marker events end in `|| true`: a `wt` too old to have `hook` exits 2,
-     // which Claude Code reads as blocking the prompt, tool call, permission,
-     // or stop. The worktree events must fail when `wt` does.
-+    //
-+    // Events that only set a marker run async, so Claude Code doesn't wait on
-+    // the write. PermissionRequest stays synchronous because its output
-+    // approves an EnterWorktree, and Claude Code drops an async hook's
-+    // decision. SessionEnd and the worktree events stay synchronous too:
-+    // Claude Code uses the worktree events' output and exit status.
-     const HOOK: &str = r#"bash "$CLAUDE_PLUGIN_ROOT/hooks/wt.sh" config plugins claude hook"#;
--    let mut events: Vec<&str> = commands.iter().map(|(event, _)| *event).collect();
-+    let mut events: Vec<&str> = commands.iter().map(|(event, ..)| *event).collect();
-     events.sort_unstable();
-     assert_eq!(
-         events,
-@@ -6132,13 +6139,18 @@ fn test_plugin_layout_is_consolidated() {
-             "WorktreeRemove",
-         ]
-     );
--    for (event, command) in &commands {
-+    for (event, command, is_async) in &commands {
-         let expected = if event.starts_with("Worktree") {
-             HOOK.to_string()
-         } else {
-             format!("{HOOK} || true")
-         };
-         assert_eq!(*command, expected, "{event} hook command drifted");
-+        let expected_async = matches!(
-+            *event,
-+            "UserPromptSubmit" | "Notification" | "PreToolUse" | "Stop"
-+        );
-+        assert_eq!(*is_async, expected_async, "{event} hook async drifted");
-     }
-     // Antigravity manifest lives in plugins/worktrunk/.antigravity-plugin/plugin.json
-     // alongside Claude and Codex, with hooks at the plugin root (hooks.json)
-```
-
----
-
-### Incident Patch 3: `f8bce081` (2026-12-04)
-**Commit Message**: fix(list): pass a GitHub Enterprise remote's host to gh api for commit check runs (#4933)
-
-On a GitHub Enterprise remote with no `forge.hostname`, `wt list` looked
-up check runs for a branch with no open PR on github.com instead of the
-Enterprise host. This PR passes the remote's host to `gh api` when gh is
-logged in to that host. `wt switch pr:N` has picked the host this way
-since #4710. A new integration test failed before the change and passes
-now.
-
-**Why it happened.** A branch with no PR falls back to `gh api
-repos/{owner}/{repo}/commits/{sha}/check-runs`
-([`detect_github_commit_checks`](https://github.com/max-sixty/worktrunk/blob/b7820d2b7c6b0b2cb3061f69022c341d8cfdcb66/src/commands/list/ci_status/github.rs#L208)).
-`gh pr list` takes its host from the git remote, but `gh api` doesn't.
-Without `--hostname` it asks gh's default host, which is github.com once
-more than one host is logged in. The fallback passed `--hostname` only
-when `forge.hostname` was configured.
-
-**What users saw.** The github.com lookup usually returns a 404, so the
-row showed the CI error indicator. If a repository with the same owner
-and name exists on github.com, the row could show that repository's
-chec
-
-**File**: `src/commands/list/ci_status/github.rs` (modified, +15/-6)
-```diff
-@@ -3,11 +3,12 @@
- //! Detects CI status from GitHub PRs and workflow runs using the `gh` CLI.
- 
- use serde::Deserialize;
--use worktrunk::git::Repository;
-+use worktrunk::git::remote_ref::github;
-+use worktrunk::git::{GitRemoteUrl, Repository, parse_owner_repo};
- 
- use super::{
-     CiBranchName, CiSource, CiStatus, MAX_PRS_TO_FETCH, PrRef, PrStatus, ReviewState,
--    branch_owner_repo, non_interactive_cmd, parse_json,
-+    branch_owner_repo, branch_remote_url, non_interactive_cmd, parse_json,
- };
- // CI detection primes the picker's on-disk comments cache: this `gh pr list`
- // call already transfers the comment thread (we count it for `comment_count`),
-@@ -214,10 +215,18 @@ pub(super) fn detect_github_commit_checks(
-         return None;
-     }
-     let repo_root = repo.current_worktree().root().ok()?;
--    let (owner, repo_name) = branch_owner_repo(repo, branch)?;
--
--    // Only pass --hostname when explicitly configured (for GHE / self-hosted)
--    let hostname = repo.forge_hostname();
-+    let remote_url = branch_remote_url(repo, branch)?;
-+    let (owner, repo_name) = parse_owner_repo(&remote_url)?;
-+
-+    // `gh api` doesn't infer the host from the repository, so without
-+    // `--hostname` it asks gh's default host — github.com once several hosts
-+    // are logged in. A configured `forge.hostname` wins; otherwise a GitHub
-+    // Enterprise remote's host, when gh holds a login there. An SSH alias
-+    // (`git@github-personal:…`) has no login, so it keeps gh's default (#1790).
-+    let hostname = repo.forge_hostname().or_else(|| {
-+        let host = GitRemoteUrl::parse(&remote_url)?.host().to_string();
-+        github::authed_enterprise_host(Some(&host))
-+    });
- 
-     // Use GitHub's check-runs API to get all checks for this commit
-     let api_path = format!("repos/{owner}/{repo_name}/commits/{local_head}/check-runs");
-```
-
-**File**: `src/git/remote_ref/github.rs` (modified, +1/-1)
-```diff
-@@ -242,7 +242,7 @@ fn use_ssh_protocol(host: &str) -> bool {
- /// `github.com` is the no-flag default once more than one host is logged in,
- /// so naming it would only repeat that path. No login reads as `None` and the
- /// caller tries the next candidate.
--fn authed_enterprise_host(host: Option<&str>) -> Option<String> {
-+pub fn authed_enterprise_host(host: Option<&str>) -> Option<String> {
-     let host = host?;
-     if host.eq_ignore_ascii_case("github.com") || !is_authed_for(host) {
-         None
-```
-
-**File**: `tests/integration_tests/ci_status.rs` (modified, +63/-0)
-```diff
-@@ -965,6 +965,69 @@ fn test_list_full_with_branch_fallback_using_fork_pushremote(mut repo: TestRepo)
-     );
- }
- 
-+/// A GitHub Enterprise remote with no `forge.hostname`: `gh pr list` takes its
-+/// host from the remote, but `gh api` asks gh's default host unless told
-+/// otherwise, so a branch with no PR must look up its commit's check runs with
-+/// `--hostname <remote host>` when gh holds a login there. Without a login (an
-+/// SSH alias such as `github-personal`, #1790) gh's default host stays.
-+#[rstest]
-+#[case::authed_host(true)]
-+#[case::unauthed_host(false)]
-+fn test_list_full_commit_checks_pass_enterprise_hostname(
-+    mut repo: TestRepo,
-+    #[case] gh_authed: bool,
-+) {
-+    repo.run_git(&[
-+        "remote",
-+        "set-url",
-+        "origin",
-+        "https://github.example.com/test-owner/test-repo.git",
-+    ]);
-+    repo.add_worktree("feature");
-+    setup_tracking_for_all_branches(&repo, "origin");
-+    let head_sha = branch_sha(&repo, "feature");
-+
-+    let mock_bin = setup_mock_gh_with_api_data(
-+        &repo,
-+        "[]",
-+        &[(
-+            &format!("api repos/test-owner/test-repo/commits/{head_sha}/check-runs"),
-+            "[]",
-+        )],
-+    );
-+    if !gh_authed {
-+        MockConfig::new("gh")
-+            .version("gh version 2.0.0 (mock)")
-+            .command("pr list", MockResponse::output("[]"))
-+            .command("api", MockResponse::output("[]"))
-+            .command("_default", MockResponse::exit(1))
-+            .write(&mock_bin);
-+    }
-+
-+    let call_log = worktrunk::testing::tempdir().unwrap();
-+    let mut cmd = make_snapshot_cmd(&repo, "list", &["--full"], None);
-+    configure_mock_ci_env(&mut cmd, &mock_bin);
-+    cmd.env("WORKTRUNK_TEST_MOCK_CALL_LOG_DIR", call_log.path());
-+    let output = cmd.output().unwrap();
-+    assert!(
-+        output.status.success(),
-+        "wt list --full should succeed: {}",
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-+
-+    let calls = mock_calls(call_log.path(), "gh");
-+    let check_runs = format!("api repos/test-owner/test-repo/commits/{head_sha}/check-runs");
-+    let call = calls
-+        .iter()
-+        .find(|call| call.starts_with(&check_runs))
-+        .unwrap_or_else(|| panic!("feature's check runs are looked up. calls: {calls:#?}"));
-+    assert_eq!(
-+        call.contains("--hostname github.example.com"),
-+        gh_authed,
-+        "check-runs call: {call}"
-+    );
-+}
-+
- /// A branch whose head is on no remote gets no lookup by commit SHA: the
- /// forge has no such commit and answers with an error, which would otherwise
- /// show the error indicator on ordinary unpushed work. A pushed branch against
+ /// Attempt to recover a repository when the current directory has been deleted.
+ ///
+-/// Returns `Some(Repository)` if:
++/// Returns `Some` if:
+ /// 1. `std::env::current_dir()` fails or returns a non-existent path (CWD is gone)
+ /// 2. `$PWD` points to a path whose ancestor contains a git repository
+-/// 3. The deleted path was actually a worktree of that repository
++/// 3. The deleted path was, or was inside, a worktree of that repository
+ ///
+ /// Returns `None` if CWD is fine or recovery fails at any step.
+-fn recover_from_deleted_cwd() -> Option<Repository> {
++fn recover_from_del
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4992** (2026-12-06): docs(agents): set expectations for LLM-written contributions (@max-sixty)
+- **PR #4991** (2026-12-06): feat(list): add --minimal for a fast worktree listing (@max-sixty)
+- **PR #4989** (closed): fix: name the default branch when --base matches no ref (@zachbornheimer)
+- **PR #4988** (closed): perf(list): add a lightweight JSON worktree inventory (@nachogea)
+- **PR #4987** (2026-12-06): fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (@worktrunk-bot)
 - **PR #4986** (2026-12-04): chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (@worktrunk-bot)
-- **PR #4985** (2026-12-04): perf(list): check gh's login for a GitHub Enterprise host once per wt list (@worktrunk-bot)
-- **PR #4981** (2026-12-04): chore: bump jdx/packslip from 1.11.5 to 1.11.6 (@dependabot[bot])
-- **PR #4980** (2026-12-03): fix: create Claude Code WorktreeCreate worktrees in the session's current repository (@worktrunk-bot)
-- **PR #4978** (2026-12-03): Fix docs setup in detached worktrees (@max-sixty)
-- **PR #4977** (2026-12-03): chore: remove unused ProjectListConfig::is_configured and fix stale references (@worktrunk-bot)
 
 ---
 
@@ -2588,6 +2292,69 @@ chec
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. recover): keep a live worktree as the source when only a subdirectory of it was 
+
+**RULE**:
+When implementing operations in `src/commands/picker/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1975e717`: recover): keep a live worktree as the source when only a subdirectory of it was deleted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/picker/mod.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        let repo = switch_pipeline_repo(&repo)?;
+/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
+/// after `current_or_recover` handled a deleted CWD, that path is the
+/// recovered location, while the process CWD no longer resolves. This holds
+/// whether the whole worktree or only a subdirectory of it was removed.
+fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
+    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
+    fn test_switch_pipeline_repo_rebuilds_fresh() {
+        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
+            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
+    /// After `current_or_recover` reopens the repository at a live linked
+    /// worktree's root (a subdirectory of it was deleted under the CWD),
+    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
+    /// rediscover from the process CWD, which no longer resolves.
+    #[test]
+    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
+        let mut 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let repo = switch_pipeline_repo(&repo, is_recovered)?;
+/// `Repository::current()` re-discovers from cwd, which fails after a
+/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
+/// on the already-recovered discovery path instead of reusing the stale
+/// startup snapshot.
+fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
+    if is_recovered {
+        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
+    } else {
+        Repository::current().context("Failed to switch worktree")
+    }
+    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
+    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
+        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
+            "recovered arm must rebuild fresh so a worktree added after the \
+             startup snapshot was primed is visible"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1975e717` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

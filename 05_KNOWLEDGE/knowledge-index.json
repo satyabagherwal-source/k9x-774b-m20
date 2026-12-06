@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T05:24:38.239Z",
+  "last_updated": "2026-12-06T05:36:36.028Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31260,
+  "total_items": 31268,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112365,10 +112365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "ed9ea017",
-      "content_hash": "8723681698f9b80312d8e5059db0ff23ad98db2040ba1063e3b24a27feb16ae0",
+      "source_version": "a75e30b4",
+      "content_hash": "79a722b31a7b1805e77e1bff18d7da1724c515f62e38ccf6647be5d633f51e32",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T08:45:27.776Z"
+      "persisted_at": "2026-12-06T05:36:28.331Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112389,10 +112389,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "ed9ea017",
-      "content_hash": "ce9075279857edba232f61ae986b5039a86b04f45f894dc83b9cb5bffa8fb891",
+      "source_version": "a75e30b4",
+      "content_hash": "20114c8b86008ecb07497302e9610b3cf5c1158b534fdb3337a9be11bae066e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T08:45:28.208Z"
+      "persisted_at": "2026-12-06T05:36:28.682Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -245588,8 +245588,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "728c677b",
-      "content_hash": "67826c9eb58b9b50f15f9a2d43b3d32f98caaa7813fc8d4c3a0651bf2ef8f0a5",
+      "source_version": "0cf5d8c6",
+      "content_hash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -245682,6 +245682,11 @@
           "number": 12055,
           "title": "remove unused ProjectListConfig::is_configured and fix stale references",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12544,
+          "title": "keep a live worktree as the source when only a subdirectory of it was",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245689,7 +245694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:30:00.041Z",
+      "verified_at": "2026-12-06T05:36:18.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245731,10 +245736,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "728c677b",
-      "content_hash": "b77fbf8df40520978170f3bdf2dcb9811c74e41dc465fd4fd49268c2e79ea682",
+      "source_version": "0cf5d8c6",
+      "content_hash": "daedb18f6aa8bf7e17e1cf57dc72226b93461bf7445f3cc68de633b3484cdf4b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:30:00.847Z"
+      "persisted_at": "2026-12-06T05:36:20.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -245743,10 +245748,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "d3e00a74",
-      "content_hash": "7162bd2adf4b1fcac8ede9409532cf15413951f3f8664baf201f9a34bae79138",
+      "source_version": "0cf5d8c6",
+      "content_hash": "b9e6681e66a9fa959c170e5b2cfcc9dc52170a83b3a4ef26cabcf92a856959b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:33:56.733Z"
+      "persisted_at": "2026-12-06T05:36:20.699Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -245768,9 +245773,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd73473f4890e27bec3aa5f55646e647a736f32d02c1fe49c6b30c5e6306a1d4",
+      "content_hash": "e2c5d8df4add3acd68a28e7cab7867058c9f35037fb988f70f7efe88160e43e5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:30:56.655Z"
+      "persisted_at": "2026-12-06T05:36:33.060Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -245780,9 +245785,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ec3ea261eb9855985038d96efde6d3d43c32f7667ae6b126c82f5b0d4932e4f",
+      "content_hash": "692c4c8e82aab424f8aa0616209ec1a795878c29ee5eed80823974cf94204716",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:34:13.388Z"
+      "persisted_at": "2026-12-06T05:36:33.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -245805,7 +245810,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
+      "content_hash": "bbfd28ab3fc08cd8e0f8946ab071dc1d65d307b9bf982faf454a868955d773e1",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [],
@@ -245814,7 +245819,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:03:28.034Z",
+      "verified_at": "2026-12-06T05:36:17.881Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246189,9 +246194,9 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4ae3ba613985cfe37e8101e4433e8348414cbb5addedbf57ded5bb10d7c397c",
+      "content_hash": "6f54a99ee2bd9cd50650eab575dce1cb00e3480ecaa13a68daf9ac2af7795d05",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:03:44.571Z"
+      "persisted_at": "2026-12-06T05:36:34.191Z"
     },
     "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails": {
       "item_id": "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails",
@@ -261776,8 +261781,8 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "3a454ea1",
-      "content_hash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
+      "source_version": "4d0cc506",
+      "content_hash": "bf34961f6a636f8eb507083ac5810548227245b88882356767d02cbbba1491b3",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
@@ -261810,6 +261815,11 @@
           "number": 12035,
           "title": "draw the crash logs screen on a themed surface",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12545,
+          "title": "show full listening history in lifetime activity chart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261817,7 +261827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:25:52.407Z",
+      "verified_at": "2026-12-06T05:36:25.051Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261859,10 +261869,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "3a454ea1",
-      "content_hash": "201c0bd17d2761d449be034b2f2239ab7cadacfe6178642036e1afb46b81a90f",
+      "source_version": "4d0cc506",
+      "content_hash": "42c066634bd75a7b95f872745d2868a6f4c8574bba64b61045a31c69147528b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:25:53.557Z"
+      "persisted_at": "2026-12-06T05:36:26.275Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -262167,9 +262177,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "aca77ccc9ad0ee1ad5aab9c7ccd174749e54e25dd91ea0c87e737089ec271af9",
+      "content_hash": "a3f976c7fd8da0bc1cba29e6c1fad63e8dc6c09f3d07172208b01fdeb575e009",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:26:05.238Z"
+      "persisted_at": "2026-12-06T05:36:35.650Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -262179,9 +262189,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ac65ad799483ea855975325c23c16da4d2b2b35e1d23aac139cc152576c36db",
+      "content_hash": "0b4aa0ce8577d41abc7b0ef5c9192bd495f35f223e84ebb37c4e8ee57ee826ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:26:05.552Z"
+      "persisted_at": "2026-12-06T05:36:36.028Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -345237,8 +345247,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "ed9ea017",
-      "content_hash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
+      "source_version": "a75e30b4",
+      "content_hash": "4cbaed0f4c1500605ec67393ad2214cfd93d33292aa2c6e04151a573f3519549",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -345271,6 +345281,11 @@
           "number": 12393,
           "title": "WHATWG Forbidden Response Header Guard in Code Generators",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12546,
+          "title": "runtimes/go: read call metadata on a gateway from verified callers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -345278,7 +345293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T08:45:26.483Z",
+      "verified_at": "2026-12-06T05:36:27.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -433944,6 +433959,108 @@
       "content_hash": "9533b3c54a91314d19947c7eb2fc2ab2d6e38e537bd4d350366f0017609a7c3a",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T05:24:31.697Z"
+    },
+    "rule-12544": {
+      "learning_id": "rule-12544",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12544,
+      "title": "keep a live worktree as the source when only a subdirectory of it was",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "0cf5d8c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:36:18.988Z"
+    },
+    "candidate_directive-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was": {
+      "item_id": "candidate_directive-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S2UT-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was.md",
+      "title": "keep a live worktree as the source when only a subdirectory of it was",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "0cf5d8c6",
+      "content_hash": "2a7d103df5db9768aa9bd1d7872db91a9891bd05008b10e44caaf9e69ccccfb6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T05:36:19.834Z"
+    },
+    "rule-12545": {
+      "learning_id": "rule-12545",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12545,
+      "title": "show full listening history in lifetime activity chart",
+      "source_url": "https://github.com/MetrolistGroup/Metrolist",
+      "source_version": "4d0cc506",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:36:25.051Z"
+    },
+    "candidate_directive-show-full-listening-history-in-lifetime-activity-chart": {
+      "item_id": "candidate_directive-show-full-listening-history-in-lifetime-activity-chart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7J6-show-full-listening-history-in-lifetime-activity-chart.md",
+      "title": "show full listening history in lifetime activity chart",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "4d0cc506",
+      "content_hash": "8b0f88eca74ace8e107ecdc3a329155f77881a7c6fe8b8ac33d8667d5950eeb1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T05:36:25.891Z"
+    },
+    "rule-12546": {
+      "learning_id": "rule-12546",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12546,
+      "title": "runtimes/go: read call metadata on a gateway from verified callers",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "a75e30b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:36:27.132Z"
+    },
+    "candidate_directive-runtimes-go-read-call-metadata-on-a-gateway-from-verified-callers": {
+      "item_id": "candidate_directive-runtimes-go-read-call-metadata-on-a-gateway-from-verified-callers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S94I-runtimes-go-read-call-metadata-on-a-gateway-from-verified-callers.md",
+      "title": "runtimes/go: read call metadata on a gateway from verified callers",
+      "repository": "encoredev/encore",
+      "source_version": "a75e30b4",
+      "content_hash": "f99e2c9820297dbd1c5cb6e0fd74525d5ef9b3029829f5e9feab42e06120ccf1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T05:36:27.955Z"
+    },
+    "candidate_directive-recover-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was": {
+      "item_id": "candidate_directive-recover-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SCRY-recover-keep-a-live-worktree-as-the-source-when-only-a-subdirectory-of-it-was.md",
+      "title": "recover): keep a live worktree as the source when only a subdirectory of it was",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac6c0932b7cc63b1406cbca3f9f7b7553d69c001d68959b6f22eaeb09ddda5ac",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T05:36:32.692Z"
+    },
+    "candidate_directive-statistics-show-full-listening-history-in-lifetime-activity-chart": {
+      "item_id": "candidate_directive-statistics-show-full-listening-history-in-lifetime-activity-chart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SERH-statistics-show-full-listening-history-in-lifetime-activity-chart.md",
+      "title": "statistics): show full listening history in lifetime activity chart",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16d2b856c888030c923bdcf3ab2029f2a09f71bbfffab20939e2424f906d171f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T05:36:35.266Z"
     }
   },
   "ai-builder-brain": {

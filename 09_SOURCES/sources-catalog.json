@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
-    "lastHarvestedAt": "2026-12-02T07:03:28.408Z",
+    "contentHash": "bbfd28ab3fc08cd8e0f8946ab071dc1d65d307b9bf982faf454a868955d773e1",
+    "lastHarvestedAt": "2026-12-06T05:36:18.369Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "728c677b",
+    "sourceVersion": "0cf5d8c6",
     "license": "Apache-2.0",
-    "contentHash": "67826c9eb58b9b50f15f9a2d43b3d32f98caaa7813fc8d4c3a0651bf2ef8f0a5",
-    "lastHarvestedAt": "2026-12-05T01:30:00.416Z",
+    "contentHash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
+    "lastHarvestedAt": "2026-12-06T05:36:19.422Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "ed9ea017",
+    "sourceVersion": "a75e30b4",
     "license": "MPL-2.0",
-    "contentHash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
-    "lastHarvestedAt": "2026-12-05T08:45:26.767Z",
+    "contentHash": "4cbaed0f4c1500605ec67393ad2214cfd93d33292aa2c6e04151a573f3519549",
+    "lastHarvestedAt": "2026-12-06T05:36:27.552Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -12663,10 +12663,10 @@
     "repository": "MetrolistGroup/Metrolist",
     "platform": "github",
     "sourceUrl": "https://github.com/MetrolistGroup/Metrolist",
-    "sourceVersion": "3a454ea1",
+    "sourceVersion": "4d0cc506",
     "license": "GPL-3.0",
-    "contentHash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
-    "lastHarvestedAt": "2026-12-03T15:25:52.784Z",
+    "contentHash": "bf34961f6a636f8eb507083ac5810548227245b88882356767d02cbbba1491b3",
+    "lastHarvestedAt": "2026-12-06T05:36:25.493Z",
     "learningId": "learn-github-metrolistgroup-metrolist"
   },
   "ganymedenil-document.ai": {
