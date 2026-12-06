@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-PLVZ",
-    "timestamp": "2026-12-04T15:18:56.015Z",
-    "repository": "nex-agi/Nex-N2.6",
-    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-PRR9",
-    "timestamp": "2026-12-04T15:19:03.621Z",
-    "repository": "JetBrains/kotlinconf-app",
-    "learningId": "learn-github-jetbrains-kotlinconf-app",
-    "contentHash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-J4T6",
-    "timestamp": "2026-12-04T15:41:53.562Z",
-    "repository": "Tencent-TDS/KuiklyUI",
-    "learningId": "learn-github-tencent-tds-kuiklyui",
-    "contentHash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-J8XJ",
-    "timestamp": "2026-12-04T15:41:58.903Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-JA8J",
     "timestamp": "2026-12-04T15:42:00.595Z",
     "repository": "slatedb/slatedb",
@@ -7492,6 +7432,66 @@
     "contentHash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-J338",
+    "timestamp": "2026-12-06T05:01:20.612Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "c32c10e0c7edacd3a0988c403af6b119b1d869ae20290758503900e1bdd3b81b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-J4HW",
+    "timestamp": "2026-12-06T05:01:22.436Z",
+    "repository": "saltstack/salt",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "55d160ba7df1e13ddf4033cde401edc3341d55bcb412b4f64fda0e4720f0fd83",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-J8EF",
+    "timestamp": "2026-12-06T05:01:27.495Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KR0U",
+    "timestamp": "2026-12-06T05:02:38.286Z",
+    "repository": "Qwen/Qwen-Image-2.1-Turbo",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "59c02bc99056a09dcf1c2884705db15bb38af12e1ddf6e3922d2ad2ab7152077",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

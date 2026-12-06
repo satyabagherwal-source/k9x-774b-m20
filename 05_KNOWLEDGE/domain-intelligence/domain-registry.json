@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T04:51:23.274Z",
-  "total_records": 3461,
+  "last_updated": "2026-12-06T05:03:55.775Z",
+  "total_records": 3463,
   "domains": {
     "A": {
       "total": 34,
@@ -2070,7 +2070,7 @@
       ]
     },
     "H": {
-      "total": 853,
+      "total": 854,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2924,7 +2924,8 @@
         "DOM-H-4F509766",
         "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i",
+        "DOM-H-B16AA299"
       ]
     },
     "I": {
@@ -3209,7 +3210,7 @@
       ]
     },
     "K": {
-      "total": 260,
+      "total": 261,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3470,7 +3471,8 @@
         "DOM-K-0724AE3F",
         "DOM-K-6422A774",
         "DOM-K-74213EFA",
-        "DOM-K-98572027"
+        "DOM-K-98572027",
+        "DOM-K-225C7595"
       ]
     },
     "L": {
@@ -19156,8 +19158,8 @@
       "title": "Technical Construction Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-turbo-technical-construction-intelligence-qwen-qwen-image.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "e007520d1fc06bcee9429efb4a6285db7fceac171e022e916e0d68c66c0ec569",
-      "created_at": "2026-11-14T20:35:49.522Z"
+      "content_hash": "1589c109cbf235ad42da3f41163531f4cbd3b88b5f9eaa6d1f176fdb34c1d0fb",
+      "created_at": "2026-12-06T05:02:38.978Z"
     },
     "DOM-H-ADE4819D": {
       "record_id": "DOM-H-ADE4819D",
@@ -19199,8 +19201,8 @@
       "title": "Technical Construction Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-turbo-learnings-technical-construction-intelligence-hf-qw.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "047aee5f1f1f7e6934e19d003ca3b332005840d26ab6edaa4dec155dd31b3857",
-      "created_at": "2026-11-14T20:36:22.694Z"
+      "content_hash": "ac1c50ad8e30cdecd2c61124314a05e6829360fc9945667c1ea53bb57c8e7537",
+      "created_at": "2026-12-06T05:03:53.002Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants",
@@ -22277,8 +22279,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "a19bddf1cda7213b256f907ed708e7476ce56f4f98ddb5e74151248b648b7f17",
-      "created_at": "2026-12-05T06:20:47.510Z"
+      "content_hash": "bfdc56b26be5f9e7d1ff0a9fa79201f7a4d3038c9fae2f4b877a64fa5aa82306",
+      "created_at": "2026-12-06T05:01:28.065Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -24536,8 +24538,8 @@
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "repository": "saltstack/salt",
-      "content_hash": "fc6cec54ee88f052eaed9e6421749f233a19ac8e60da7ca5f839096fb3faf482",
-      "created_at": "2026-11-26T01:17:59.993Z"
+      "content_hash": "fb367df530a08132e61cc78f518c5d8113cc56e50f97d5137bae370c5f7ead17",
+      "created_at": "2026-12-06T05:01:23.000Z"
     },
     "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants",
@@ -24605,8 +24607,8 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-learnings-architecture-intelligence-saltstack-salt-learnings-core.md",
       "repository": "saltstack-salt-learnings",
-      "content_hash": "51be2d7c925df47cf66fffd0867a3d3c0dfb99a16fefa2437070aa41c7c417c9",
-      "created_at": "2026-11-26T01:18:09.688Z"
+      "content_hash": "39bd93f8dfccb2e920ffa392c2e92be5110720e00ec4e06ecfb9416f6c5a275c",
+      "created_at": "2026-12-06T05:03:55.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants",
@@ -55898,8 +55900,8 @@
       "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "f3a0aba329c1b66bbb0362133748463312d1f22f08259006a3f094e83752f281",
-      "created_at": "2026-12-03T14:50:49.305Z"
+      "content_hash": "6756ae0530693fa4b103c249c95c462aa97a50a68b063eef8651ce3cd5d80335",
+      "created_at": "2026-12-06T05:01:21.252Z"
     },
     "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
@@ -55907,8 +55909,8 @@
       "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-learnings-architecture-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "4dcd1e4a0653f94ffdad371e2987970cebf8a243d39bd1f2fe1c0315813e0e25",
-      "created_at": "2026-12-03T14:50:58.744Z"
+      "content_hash": "4da03df1020afdf1a679a5f173e13d5cafaa1c26d7bc19f0b5fc22cf9ebe029b",
+      "created_at": "2026-12-06T05:03:54.355Z"
     },
     "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants",
@@ -59971,6 +59973,74 @@
       "repository": "software-mansion-react-native-screens-learnings",
       "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
       "created_at": "2026-12-06T01:40:49.203Z"
+    },
+    "DOM-K-225C7595": {
+      "record_id": "DOM-K-225C7595",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Sigma Schedule Override Regression (Diffusers PR #14950 Dependency) (BUG-DIFF-SIGMA-01)",
+      "content": "Fast-inference distilled models cannot rely on standard scheduler abstractions; the checkpoint config must be the single source of truth for the sampling trajectory.",
+      "content_hash": "b9045b6333db2d141a9ecdae242559bca561c5fde34aa0f8f05616687db29ea0",
+      "summary": "The scheduler base class `SchedulerMixin` lacked a contract to inspect and prioritize `model_config` / `pipeline_config` embedded sigmas ove -> Fast-inference distilled models cannot rely on standard scheduler abstractions; the checkpoint config must be the single source of truth for",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T05:02:42.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "README mandates: *\"This checkpoint requires Diffusers with support for pipeline-configured sampling sigmas, added in PR #14950.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T05:03:15.149Z"
+    },
+    "DOM-H-B16AA299": {
+      "record_id": "DOM-H-B16AA299",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Incompatible Batch Doubling Memory Spike under CFG=1 (BUG-QWEN-CFG1-02)",
+      "content": "Gate all batch duplications behind a strict `do_classifier_free_guidance` boolean predicate before any memory allocations.",
+      "content_hash": "48db3b9eef6ca7c80de82845c3d4cf028b9a583da26e9a3610ba7b8fb838ed21",
+      "summary": "Pipelines designed for standard stable diffusion defaulted to unconditional branching unconditionally at pipeline entry before checking the  -> Gate all batch duplications behind a strict `do_classifier_free_guidance` boolean predicate before any memory allocations.",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T05:02:42.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "README states: *\"Generation uses CFG=1 by default, and prefix KV caching reuses the text and reference-image context across denoising steps.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T05:03:51.616Z"
     }
   }
 }

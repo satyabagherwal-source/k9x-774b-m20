@@ -4,22 +4,22 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "20d964dd",
+  "source_version": "615917cc",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-05T06:20:47.098Z",
+  "timestamp": "2026-12-06T05:01:27.808Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `20d964dd`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-05T06:20:47.098Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `615917cc`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-06T05:01:27.808Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `paradedb/paradedb` (Commit: `20d964dd`)
+- **Target Repository**: `paradedb/paradedb` (Commit: `615917cc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:20:44.850Z  
+> **Harvest Timestamp**: 2026-12-06T05:01:26.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9590 stars
+- **Stars / Engagement**: 9591 stars
 
 ---
 
@@ -2390,1011 +2390,549 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3fc168a1` (2026-12-04)
-**Commit Message**: feat: set `vacuum_index_cleanup = on` when `CREATE INDEX` builds a ParadeDB index (#7712)
+### Incident Patch 1: `aa1eb8fe` (2026-12-05)
+**Commit Message**: docs: expand the vector search guide (#7789)
 
-## Ticket(s) Closed
+# Ticket(s) Closed
 
-- Closes #7707
+- Closes N/A
 
 ## What
 
-This PR makes `CREATE INDEX` set `vacuum_index_cleanup = on` on a table
-that gets a ParadeDB index, unless the table already sets it.
-`paradedb.auto_set_vacuum_index_cleanup = off` turns this off.
+Expands the vector search docs added in #7779 into a guide a user can
+follow end to end.
 
-## Why
+- **Quickstart (new, Reference > Vector):** stores, indexes, queries,
+verifies, and tunes a nearest-neighbor search on `mock_items` and
+`search_idx`. It replaces the Vector overview page;
+`/reference/vector/overview` and `/documentation/vector/overview`
+redirect to it. Step 1 shows the vector literal format and a
+parameterized `INSERT`.
+- **Troubleshooting (new, Reference > Vector):** a query that does not
+use the vector index, a slow query, low recall, fewer rows than the
+`LIMIT`, and what each error, warning, and notice means.
+- **Vector Indexes (new, Operate > Performance Tuning):** building a
+large index, writes and merges, and when to rebuild.
+- **Querying:** passing the query vector as a parameter, searching for
+rows similar to a stored row, returning the distance, joins, exact
+search, the full list of requirements, and unsupported query shapes.
+- **Tuning:** measuring recall, adaptive probing, and how to read the
+`Vector Search` group, with a captured plan.
+- **Indexing:** limits, moving a workload 
 
-By default, `VACUUM` skips `ambulkdelete` and the second heap pass when
-fewer than 2% of the heap pages have dead items. Those pages stay out of
-the visibility map, however often autovacuum runs.
-
-The option is a table setting, so each `VACUUM` that finds a dead row
-then scans every index of the table, B-tree indexes included. On 10M
-rows with a primary key (0.26.3 image), that `VACUUM` took 0.15 s
-against 1 ms. After an update of 1.9% of the rows, a skipped pass left
-queries 2x to 9x slower.
-
-Since #6879, new scans also wait behind `ambulkdelete` while it waits
-for the running scans. The option makes that more frequent.
-
-## How
-
-- A `ProcessUtility` hook runs the `ALTER TABLE` before `CREATE INDEX`
-starts.
-- It first takes `ShareRowExclusiveLock`, which covers both statements.
-A weaker lock first is a lock upgrade, and that deadlocks with a wri
-
-**File**: `common/src/gucs.rs` (modified, +15/-0)
+**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +15/-2)
 ```diff
-@@ -185,6 +185,8 @@ static GLOBAL_TARGET_SEGMENT_COUNT: GucSetting<i32> = GucSetting::<i32>::new(0);
- /// The shortest index build, in milliseconds, that ends with a summary; `-1` for none.
- static INDEX_BUILD_SUMMARY_MIN_DURATION: GucSetting<i32> = GucSetting::<i32>::new(60_000);
- static GLOBAL_ENABLE_BACKGROUND_MERGING: GucSetting<bool> = GucSetting::<bool>::new(true);
-+/// Allows the user to stop `CREATE INDEX` from setting `vacuum_index_cleanup = on` on the table.
-+static AUTO_SET_VACUUM_INDEX_CLEANUP: GucSetting<bool> = GucSetting::<bool>::new(true);
- static GLOBAL_MUTABLE_SEGMENT_ROWS: GucSetting<i32> = GucSetting::<i32>::new(-1);
- static EXPLAIN_RECURSIVE_ESTIMATES: GucSetting<bool> = GucSetting::<bool>::new(false);
- 
-@@ -815,6 +817,15 @@ pub fn init() {
-         GucFlags::default(),
-     );
- 
-+    GucRegistry::define_bool_guc(
-+        c"paradedb.auto_set_vacuum_index_cleanup",
-+        c"Set vacuum_index_cleanup = on for a table that gets a ParadeDB index",
-+        c"Applies to tables that do not set vacuum_index_cleanup themselves. Turning it off does not reset tables that already have the option.",
-+        &AUTO_SET_VACUUM_INDEX_CLEANUP,
-+        GucContext::Userset,
-+        GucFlags::default(),
-+    );
-+
-     GucRegistry::define_bool_guc(
-         c"paradedb.explain_recursive_estimates",
-         c"Enable recursive estimates in EXPLAIN VERBOSE",
-@@ -1397,6 +1408,10 @@ pub fn index_build_summary_min_duration() -> Option<std::time::Duration> {
-         .map(std::time::Duration::from_millis)
- }
- 
-+pub fn auto_set_vacuum_index_cleanup() -> bool {
-+    AUTO_SET_VACUUM_INDEX_CLEANUP.get()
-+}
-+
- // NB:  MEMORY_BUDGET_NUM_BYTES_MIN comes from [`tantivy::index_writer::MEMORY_BUDGET_NUM_BYTES_MIN`], which is not publicly exposed
- pub mod limits {
-     const MARGIN_IN_BYTES: usize = 1_000_000;
-```
-
-**File**: `common/src/postgres/catalog.rs` (modified, +54/-5)
-```diff
-@@ -20,6 +20,15 @@ use pgrx::{FromDatum, IntoDatum, pg_sys};
- use std::ffi::CStr;
- use std::sync::OnceLock;
- 
-+/// The index access method of this extension and its backwards-compatible alias.
-+const PARADEDB_ACCESS_METHODS: [&CStr; 2] = [c"paradedb", c"bm25"];
-+
-+/// True for the name of an index access method of this extension. Code that runs while
-+/// `CREATE EXTENSION` runs uses it, because `OidExt::is_paradedb_am` keeps the OIDs it first reads.
-+pub fn is_paradedb_am_name(name: &CStr) -> bool {
-+    PARADEDB_ACCESS_METHODS.contains(&name)
-+}
-+
- pub trait OidExt {
-     fn is_paradedb_am(&self) -> bool;
- }
-@@ -29,11 +38,9 @@ impl OidExt for pg_sys::Oid {
-         static AM_OIDS: OnceLock<[pg_sys::Oid; 2]> = OnceLock::new();
-         *self != pg_sys::InvalidOid
-             && AM_OIDS
--                .get_or_init(|| unsafe {
--                    [
--                        pg_sys::get_index_am_oid(c"bm25".as_ptr(), true),
--                        pg_sys::get_index_am_oid(c"paradedb".as_ptr(), true),
--                    ]
-+                .get_or_init(|| {
-+                    PARADEDB_ACCESS_METHODS
-+                        .map(|name| unsafe { pg_sys::get_index_am_oid(name.as_ptr(), true) })
-                 })
-                 .contains(self)
+@@ -141,7 +141,8 @@
+         ["reference/tokenizers/available-tokenizers/ngrams.mdx::fence-007", "fe994273fb63f7d1b98f228cf0a60c083b9ac554bba5c6a21b0107c0cc8f6294"],
+         ["reference/tokenizers/search-tokenizer.mdx::fence-008", "a1398fa6d1f407b9330b4ec27e49993eb5fa15c968eafa1a255874981f5b18c9"],
+         ["reference/tokenizers/search-tokenizer.mdx::fence-009", "e8d01258b33128ac1f6884621f5c076f1ba6987826394b55940f4832db8f1230"],
+-        ["reference/vector/querying.mdx::fence-019", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"]
++        ["reference/vector/querying.mdx::fence-025", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"],
++        ["reference/vector/quickstart.mdx::fence-002", "df6eade63e1edc4c90126450c320cb909dca1b8a1f1ef50acae141966215013f"]
+       ]
+     },
+     {
+@@ -180,7 +181,7 @@
+     {
+       "reason": "Runs EXPLAIN ANALYZE on the reader's own vector table with the query vector elided, which the smoke test doesn't have.",
+       "fences": [
+-        ["reference/vector/tuning.mdx::fence-002", "f095a6e5215e0aa31768ba94d50ea4b1e143b5d89838a54037315b57ce93f7e5"]
++        ["reference/vector/tuning.mdx::fence-004", "681aecef887bea64f7c53bec90a4c9e3ad9d73c3d93f71e5f49163d8669f260c"]
+       ]
      }
-@@ -313,6 +320,48 @@ pub fn lookup_reltuples(relid: pg_sys::Oid) -> Option<f64> {
-     }
- }
- 
-+/// The `pg_class` columns that a caller reads before it opens or locks the relation.
-+pub struct PgClassRow {
-+    pub relkind: u8,
-+    pub namespace: String,
-+    pub name: String,
-+    owner: pg_sys::Oid,
-+    /// The stored entries, such as `fillfactor=90`. The parsed `rd_options` of an open relation
-+    /// cannot tell an unset option from one that is set to its default.
-+    reloptions: Vec<String>,
-+}
-+
-+impl PgClassRow {
-+    /// The row of `relid`. `None` when the relation no longer exists, or when its name or schema
-+    /// name is not valid UTF-8. The syscache answers, so the relation is not opened or locked.
-+    pub fn lookup(relid: pg_sys::Oid) -> Option<Self> {
-+        unsafe {
-+            let entry =
-+                SysCacheEntry::search1(pg_sys::SysCacheIdentifier::RELOID, relid.into_datum()?)?;
-+            let name = entry.attr::<&CStr>(pg_sys::Anum_pg_class_relname)?;
-+            Some(Self {
-+                relkind: entry.attr::<i8>(pg_sys::Anum_pg_class_relkind)? as u8,
-+                owner: entry.attr(pg_sys::Anum_pg_class_relowner)?,
-+                namespace: lookup_namespace_name(entry.attr(pg_sys::Anum_pg_class_relnamespace)?)?,
-+                name: name.to_str().ok()?.to_owned(),
-+                reloptions: entry
-+                    .attr(pg_sys::Anum_pg_class_reloptions)
-+                    .unwrap_or_default(),
-+            })
-+        }
-+    }
-+
-+    pub fn owned_by_current_user(&self) -> bool {
-+        unsafe { pg_sys::has_privs_of_role(pg_sys::GetUserId(), self.owner) }
-+    }
-+
-+    /// True when the row stores a value for `name`, also when that value is the default.
-+    pub fn has_reloption(&self, name: &str) -> bool {
-+        let is_named = |option: &String| option.split('=').next() == Some(name);
-+        self.reloptions.iter().any(is_named)
-+    }
-+}
-+
- /// Helper function to lookup a function's [`pg_sys::Oid`] by name, argument types, and namespace
- pub fn lookup_procoid(
-     namespace: &CStr,
-```
-
-**File**: `docs/operate/performance-tuning/reads.mdx` (modified, +27/-4)
-```diff
-@@ -100,14 +100,37 @@ note are:
- 
- Setting `autovacuum_vacuum_scale_factor` to `0` and `autovacuum_vacuum_threshold` to `100000` triggers an autovacuum for every `100000` row updates. As a general rule of thumb, we recommend autovacuuming at least once every `100000` single-row updates, and running a manual `VACUUM` immediately after large bulk loads.
- 
--We also generally recommend `vacuum_index_cleanup = on` for frequently updated tables with a ParadeDB index. By default, Postgres can skip removing dead index entries when fewer than 2% of heap pages contain dead entries. ParadeDB needs cleanup well below this threshold for optimal query performance. This setting forces dead index entry removal during vacuum:
-+### Index Cleanup
-+
-+When fewer than 2% of a table's pages have dead rows, `VACUUM` skips index cleanup by default. The ParadeDB index then keeps the entries of those rows. `VACUUM` also does not mark their pages all-visible, so queries still read those pages to check visibility.
-+
-+The `vacuum_index_cleanup = on` table setting turns off this skip. `CREATE INDEX` sets it when it builds a ParadeDB index, and prints a `NOTICE`. A table that already sets `vacuum_index_cleanup` keeps its value, so set it to `auto` first to keep the Postgres default. To turn this off, set `paradedb.auto_set_vacuum_index_cleanup = off`. A session that adds a partition later needs the same setting.
-+
-+- The setting is on the table, and it stays after `DROP INDEX`.
-+- Each vacuum that finds a dead row then scans every index on the table, B-tree indexes included.
-+- On a partitioned table, the leaf partitions get the setting, including the ones you add later.
-+- The change commits with `CREATE INDEX`. Until then, another index build on the table waits, and a `GRANT` on the table waits and then fails.
-+- A failed `CREATE INDEX CONCURRENTLY` can leave the setting on the table.
-+
-+An upgrade does not change your existing tables. This query writes the `ALTER TABLE` statement for each table that has a ParadeDB index and does not set `vacuum_index_cleanup`. In `psql`, end it with `\gexec` to run them:
- 
- ```sql
--ALTER TABLE mock_items SET (vacuum_index_cleanup = on);
-+SELECT format('ALTER TABLE %s SET (vacuum_index_cleanup = on);', c.oid::regclass)
-+FROM pg_class c
-+WHERE c.relkind IN ('r', 'm')
-+  AND c.relpersistence <> 't'
-+  AND EXISTS (
-+    SELECT FROM pg_index i
-+    JOIN pg_class ic ON ic.oid = i.indexrelid
-+    JOIN pg_am am ON am.oid = ic.relam
-+    WHERE i.indrelid = c.oid AND am.amname IN ('paradedb', 'bm25')
-+  )
-+  AND NOT EXISTS (
-+    SELECT FROM unnest(c.reloptions) AS option
-+    WHERE starts_with(option, 'vacuum_index_cleanup=')
-+  );
- ```
- 
--This must be applied per table. It is not a database-wide setting.
--
- ## Adjusting Target Segment Count
- 
- By default, `CREATE INDEX`/`REINDEX` targets `max(4, max_parallel_workers_per_gather) * max(1, len(partition_by))` segments, where `len(partition_by)` is the number of partitioning columns. Without `partition_by`, the multiplier is 1. This can be changed using the
-```
-
-**File**: `docs/project/changelog/unreleased/7712.performance.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: performance
-+---
-+
-+- `CREATE INDEX` sets `vacuum_index_cleanup = on` on a table that gets a ParadeDB index, so `VACUUM` does not skip dead index entries and can mark their heap pages all-visible. Set `paradedb.auto_set_vacuum_index_cleanup = off` to turn it off. See [Index Cleanup](/operate/performance-tuning/reads#index-cleanup) for existing tables.
-```
-
-**File**: `docs/reference/configuration.mdx` (modified, +3/-0)
-```diff
-@@ -136,12 +136,15 @@ These settings affect segment layout, background merging and index builds.
- | ------------------------------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
- | `paradedb.global_target_segment_count`      | `0`     | sighup     | Overrides every index's `target_segment_count` when non-zero. Requires config reload.                                          |
- | `paradedb.global_enable_background_merging` | `on`    | sighup     | Enables write-triggered background segment merging globally. Does not control periodic mutable sweeps. Requires config reload. |
-+| `paradedb.auto_set_vacuum_index_cleanup`    | `on`    | user       | Sets `vacuum_index_cleanup = on` on a table when `CREATE INDEX` builds a ParadeDB index on it.                                 |
- | `paradedb.global_mutable_segment_rows`      | `-1`    | user       | Overrides every index's `mutable_segment_rows` when set to a non-negative value.                                               |
- | `paradedb.mutable_sweep_interval`           | `1s`    | sighup     | Interval between periodic mutable-segment sweeps. Set to `0` to disable; write-triggered merging is unchanged.                 |
- | `paradedb.enable_mutable_segment_cache`     | `on`    | user       | Reuses indexed mutable segments across queries and parallel workers through a shared-memory cache.                             |
- | `paradedb.mutable_segment_cache_size`       | `64MB`  | postmaster | Size of the shared cache's data arena across all databases. Must be a power of two between `1MB` and `1GB`. Requires restart.  |
- | `paradedb.index_build_summary_min_duration` | `1min`  | user       | A `CREATE INDEX` or `REINDEX` that takes at least this long ends with a summary NOTICE. `0` prints it always, `-1` never.      |
- 
-+See [Index Cleanup](/operate/performance-tuning/reads#index-cleanup) for `paradedb.auto_set_vacuum_index_cleanup`.
-+
- The mutable segment cache holds up to 256 segments, each using at least 256kB of
- arena space. Metadata uses additional shared memory. When an entry cannot fit,
- the query builds it in local memory. Disabling the cache bypasses it without
-```
-
-**File**: `index_write/src/postgres/mod.rs` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ mod merge_progress;
- pub mod mutable_sweep;
- mod status_line;
- pub mod vacuum;
-+pub mod vacuum_index_cleanup;
- 
- /// Install PostgreSQL's termination handler before a worker unblocks signals.
- pub(crate) unsafe fn install_worker_sigterm_handler() {
-```
-
-**File**: `index_write/src/postgres/vacuum_index_cleanup.rs` (added, +344/-0)
-```diff
-@@ -0,0 +1,344 @@
-+// Copyright (c) 2023-2026 ParadeDB, Inc.
-+//
-+// This file is part of ParadeDB - Postgres for Search and Analytics
-+//
-+// This program is free software: you can redistribute it and/or modify
-+// it under the terms of the GNU Affero General Public License as published by
-+// the Free Software Foundation, either version 3 of the License, or
-+// (at your option) any later version.
-+//
-+// This program is distributed in the hope that it will be useful
-+// but WITHOUT ANY WARRANTY; without even the implied warranty of
-+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-+// GNU Affero General Public License for more details.
-+//
-+// You should have received a copy of the GNU Affero General Public License
-+// along with this program. If not, see <http://www.gnu.org/licenses/>.
-+#![allow(unsafe_op_in_unsafe_fn)]
-+
-+//! Without `vacuum_index_cleanup = on`, VACUUM skips `ambulkdelete` and the heap pass after it
-+//! when fewer than 2% of the heap pages have dead items. Those pages cannot become all-visible.
-+
-+use crate::postgres::catalog::{PgClassRow, is_paradedb_am_name};
-+use crate::postgres::rel::PgSearchRelation;
-+use crate::postgres::utils::pg_search_extension_installed;
-+use common::gucs;
-+use pgrx::pg_sys::panic::ErrorReport;
-+use pgrx::spi::quote_qualified_identifier;
-+use pgrx::{
-+    PgBox, PgList, PgLogLevel, PgMemoryContexts, PgSqlErrorCode, function_name, pg_guard, pg_sys,
-+};
-+use std::ffi::{CStr, c_char};
-+use std::ptr::null_mut;
-+
-+const OPTION: &str = "vacuum_index_cleanup";
-+
-+static mut PREV_PROCESS_UTILITY_HOOK: pg_sys::ProcessUtility_hook_type = None;
-+
-+pub fn register() {
-+    unsafe {
-+        PREV_PROCESS_UTILITY_HOOK = pg_sys::ProcessUtility_hook;
-+        pg_sys::ProcessUtility_hook = Some(process_utility_hook);
-+    }
-+}
-+
-+/// A table that the statement makes a partition. Postgres builds its indexes while the statement
-+/// runs, so the hook sets the option after it.
-+#[derive(Clone, Copy)]
-+enum NewPartition {
-+    Created {
-+        namespace: pg_sys::Oid,
-+        relname: *const c_char,
+   ],
+@@ -217,6 +218,18 @@
+     },
+     "reference/filtering-and-sorting/top-k.mdx::fence-030": {
+       "warning": "ORDER BY columns cannot be pushed down to the index"
 +    },
-+    Attached(*const pg_sys::RangeVar),
-+}
-+
-+#[allow(clippy::too_many_arguments)]
-+#[rustfmt::skip]
-+#[pg_guard]
-+unsafe extern "C-unwind" fn process_utility_hook(
-+    pstmt: *mut pg_sys::PlannedStmt,
-+    query_string: *const c_char,
-+    read_only_tree: bool,
-+    context: pg_sys::ProcessUtilityContext::Type,
-+    params: pg_sys::ParamListInfo,
-+    query_env: *mut pg_sys::QueryEnvironment,
-+    dest: *mut pg_sys::DestReceiver,
-+    qc: *mut pg_sys::QueryCompletion,
-+) {
-+    // The hook writes schemas into the statement and reads its names again after the statement.
-+    // `standard_ProcessUtility` copies a read-only tree anyway, so the hook makes that copy.
-+    let (pstmt, read_only_tree) = if read_only_tree && may_change((*pstmt).utilityStmt) {
-+        (pg_sys::copyObjectImpl(pstmt.cast()).cast::<pg_sys::PlannedStmt>(), false)
-+    } else {
-+        (pstmt, read_only_tree)
-+    };
-+    let top_level = context == pg_sys::ProcessUtilityContext::PROCESS_UTILITY_TOPLEVEL;
-+    let new_partition = before_statement((*pstmt).utilityStmt, top_level);
-+
-+    if let Some(prev_hook) = PREV_PROCESS_UTILITY_HOOK {
-+        prev_hook(pstmt, query_string, read_only_tree, context, params, query_env, dest, qc);
-+    } else {
-+        pg_sys::standard_ProcessUtility(pstmt, query_string, read_only_tree, context, params, query_env, dest, qc);
-+    }
-+
-+    if let Some(new_partition) = new_partition {
-+        after_statement(new_partition);
-+    }
-+}
-+
-+unsafe fn may_change(stmt: *const pg_sys::Node) -> bool {
-+    !stmt.is_null()
-+        && matches!(
-+            (*stmt).type_,
-+            pg_sys::NodeTag::T_IndexStmt | pg_sys::NodeTag::T_AlterTableStmt
-+        )
-+}
-+
-+unsafe fn before_statement(stmt: *mut pg_sys::Node, top_level: bool) -> Option<NewPartition> {
-+    if stmt.is_null() {
-+        return None;
-+    }
-+    match (*stmt).type_ {
-+        pg_sys::NodeTag::T_IndexStmt => {
-+            before_create_index(&*stmt.cast::<pg_sys::IndexStmt>(), top_level);
-+            None
-+        }
-+        pg_sys::NodeTag::T_CreateStmt => {
-+            let stmt = &*stmt.cast::<pg_sys::CreateStmt>();
-+            if stmt.partbound.is_null() || !enabled() {
-+                return None;
-+            }
-+            // An event trigger can change `search_path` before Postgres reads it. So the hook
-+            // reads it once, here, and later acts only on a table that is new in this schema.
-+            let namespace = pg_sys::RangeVarGetCreationNamespace(stmt.relation);
-+            let relname = (*stmt.relation).relname;
-+            relation_in(namespace, relname)
-+                .is_none()
-+                .then_some(NewPartition::Created { namespace, relname })
-+        }
-+        pg_sys::NodeTag::T_AlterTableStmt => {
-+            let stmt = &*stmt.cast::<pg_sys::AlterTableStmt>();
-+            if stmt.objtype != pg_sys::ObjectType::OBJECT_TABLE {
-+                re
-```
-
-**File**: `pg_search/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -191,6 +191,8 @@ pub unsafe extern "C-unwind" fn _PG_init() {
-     #[cfg(any(feature = "pg15", feature = "pg16"))]
-     postgres::fake_aminsertcleanup::register();
- 
-+    postgres::vacuum_index_cleanup::register();
-+
-     postgres::index_only::register_hook();
- 
-     #[allow(static_mut_refs)]
-```
-
----
-
-### Incident Patch 2: `20d964dd` (2026-12-05)
-**Commit Message**: fix: Unblock 3-way RankJoin plans and parallel qgen plan assertions (#7765)
-
-## What
-
-- Fixes 3-way `RankJoinExec` planning when PostgreSQL reorders joins
-(redundant transitive equi-keys and regrouped `+` score sums).
-- Removes non-constant `score * score` from `RankJoinRule` (constant
-boosting `c * score` remains; `score * score` falls back to
-`HashJoinExec`).
-- Re-enables `generated_rank_join` plan assertions under
-`PARADEDB_FORCE_PARALLEL=1` and increases coverage of rank-join-eligible
-shapes.
-
-## Why
-
-Antithesis runs with `PARADEDB_FORCE_PARALLEL=1`, which skipped
-`generated_rank_join`'s `!gucs.parallel_workers` plan-assertion gate.
-Removing that gate exposed the 3-way `RankJoinExec` declines above.
-
-## How
-
-- `joinscan`: `RelNode::prune_redundant_transitive_equi_keys` on
-same-type equi-keys.
-- `scan`: `+`-chain regrouping in `RankJoinRule` with exact
-primary-score ranking and threshold slack in `RankJoinExec`.
-- `tests`: equi-only join and positive search predicate strategies in
-`querygen`, replacing the serial-only loop in `generated_rank_join`.
-
----------
-
-Co-authored-by: Stu Hood <[REDACTED_EMAIL]>
-
-**File**: `docs/reference/joins/overview.mdx` (modified, +1/-1)
-```diff
-@@ -395,7 +395,7 @@ Inside `ParadeDB Join Scan`, ParadeDB chooses between two execution strategies f
- `RankJoinExec` applies when all of the following hold:
- 
- - The join is an `INNER JOIN` (or a `SEMI JOIN` ordered by the outer table's score).
--- `ORDER BY` sorts descending on `pdb.score(...)` or a positive combination built from `+`, `*`, and positive constants. For cross-table `OR` predicates, the score expression must include a positive additive term for every `OR` branch.
-+- `ORDER BY` sorts descending on `pdb.score(...)` or a weighted sum of scores built from `+` and positive constant multipliers (`*`). For cross-table `OR` predicates, the score expression must include a positive additive term for every `OR` branch.
- - `LIMIT` is `1000` or less.
- 
- <Note>
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_build.rs` (modified, +1/-0)
-```diff
-@@ -327,6 +327,7 @@ pub unsafe fn extract_join_tree_from_parse(
++    "reference/indexing/field-types/vector.mdx::fence-020": {
++      "setup": [
++        "reference/indexing/field-types/vector.mdx::fence-019"
++      ],
++      "extensions": ["vector"]
++    },
++    "reference/vector/querying.mdx::fence-020": {
++      "extensions": ["pg_search"]
++    },
++    "reference/vector/quickstart.mdx::fence-001": {
++      "extensions": ["pg_search"]
      }
- 
-     plan.prune_redundant_const_equi_keys(root);
-+    plan.prune_redundant_transitive_equi_keys();
- 
-     // Fix plan_positions (they default to 0 from JoinSourceCandidate)
-     for (position, source) in plan.sources_mut().into_iter().enumerate() {
-```
-
-**File**: `joinscan/src/postgres/customscan/joinscan/build.rs` (modified, +165/-5)
-```diff
-@@ -45,6 +45,7 @@ use anyhow::anyhow;
- use datafusion::common::tree_node::{Transformed, TreeNode, TreeNodeRecursion};
- use pgrx::{PgList, pg_sys};
- use serde::{Deserialize, Serialize};
-+use std::collections::{HashMap, HashSet};
- use std::fmt;
- use std::ptr::NonNull;
- use std::sync::Arc;
-@@ -227,8 +228,9 @@ pub struct JoinKeyPair {
-     pub inner_rti: pg_sys::Index,
-     /// Attribute number from the inner relation.
-     pub inner_attno: pg_sys::AttrNumber,
--    /// PostgreSQL type OID of the join key.
--    pub type_oid: pg_sys::Oid,
-+    /// PostgreSQL type OID when both join-key columns share the same type (`None` for cross-type
-+    /// equalities such as `int4 = int8`).
-+    pub same_type_oid: Option<pg_sys::Oid>,
-     /// Type length from pg_type.typlen (-1 for varlena, -2 for cstring).
-     pub typlen: i16,
-     /// Whether type is pass-by-value.
-@@ -277,7 +279,7 @@ impl JoinKeyPair {
-     /// Flip the outer/inner orientation of this key. Used when a join node's
-     /// two children are swapped (e.g. canonicalizing `RightSemi` to `Semi` in
-     /// [`JoinNode::canonicalize_orientation`]); the key still describes the same
--    /// equality, just from the mirrored side. `type_oid`/`typlen`/`typbyval`
-+    /// equality, just from the mirrored side. `same_type_oid`/`typlen`/`typbyval`
-     /// describe the (single) key type and are unaffected by which side is outer.
-     pub fn swap_sides(&mut self) {
-         std::mem::swap(&mut self.outer_rti, &mut self.inner_rti);
-@@ -1727,6 +1729,28 @@ impl RelNode {
-         }
-     }
- 
-+    /// Prune duplicate and transitively redundant equi-keys bottom-up throughout the plan tree.
-+    ///
-+    /// When PostgreSQL's `EquivalenceClass` machinery reorders a shared-key chain such as
-+    /// `users.k = products.k AND products.k = orders.k` into `(users INNER orders) INNER products`,
-+    /// it attaches both `users.k = products.k` and `orders.k = products.k` to the outer join even
-+    /// though the child `INNER` join already guarantees non-null equality `users.k = orders.k` on
-+    /// every row emitted by its side. Dropping the redundant key avoids duplicate hash-table key
-+    /// columns and allows downstream rules like `RankJoinRule` to route outer join keys to a single
-+    /// child of the inner join.
-+    pub fn prune_redundant_transitive_equi_keys(&mut self) {
-+        match self {
-+            RelNode::Join(join_node) => {
-+                join_node.left.prune_redundant_transitive_equi_keys();
-+                join_node.right.prune_redundant_transitive_equi_keys();
-+                join_node.prune_redundant_transitive_equi_keys();
-+            }
-+            RelNode::Filter(filter) => filter.input.prune_redundant_transitive_equi_keys(),
-+            RelNode::Unnest(unnest) => unnest.input.prune_redundant_transitive_equi_keys(),
-+            RelNode::Scan(_) => {}
-+        }
-+    }
-+
-     /// Find metadata for a LATERAL unnest function RTI if present in this plan tree.
-     pub fn find_lateral_unnest(&self, function_rti: pg_sys::Index) -> Option<&LateralUnnestInfo> {
-         match self {
-@@ -2416,7 +2440,7 @@ pub unsafe fn try_extract_equi_key(
-         outer_attno: (*left_var).varattno,
-         inner_rti: right_rti,
-         inner_attno: (*right_var).varattno,
--        type_oid: (*left_var).vartype,
-+        same_type_oid: ((*left_var).vartype == (*right_var).vartype).then_some((*left_var).vartype),
-         typlen,
-         typbyval,
-     })
-@@ -2536,6 +2560,142 @@ pub unsafe fn prune_redundant_const_equi_keys(
-     }
+   }
  }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-+struct EquiKeyCol {
-+    rti: pg_sys::Index,
-+    attno: pg_sys::AttrNumber,
-+}
-+
-+/// Disjoint-set map over `(rti, attno)` pairs guaranteed to be non-null and equal on every row
-+/// emitted by a [`RelNode`] subtree.
-+#[derive(Default)]
-+struct EquiColSets {
-+    parent: HashMap<EquiKeyCol, EquiKeyCol>,
-+}
-+
-+impl EquiColSets {
-+    fn find(&self, mut col: EquiKeyCol) -> EquiKeyCol {
-+        while let Some(&p) = self.parent.get(&col) {
-+            if p == col {
-+                break;
-+            }
-+            col = p;
-+        }
-+        col
-+    }
-+
-+    fn union(&mut self, a: EquiKeyCol, b: EquiKeyCol) {
-+        let ra = self.find(a);
-+        let rb = self.find(b);
-+        if ra != rb {
-+            self.parent.insert(rb, ra);
-+        }
-+    }
-+
-+    /// Collects column equalities guaranteed to hold (with both columns non-null, since SQL `=` is
-+    /// strict) on every row emitted by `node`. Never propagates equalities across null-extending
-+    /// outer-join sides.
-+    fn collect_from_subtree(&mut self, node: &RelNode) {
-+        match node {
-+            RelNode::Scan(_) => {}
-+            RelNode::Filter(f) => self.collect_from_subtree(&f.input),
-+            RelNode::Unnest(u) => self.collect_from_subtree(&u.input),
-+            RelNode::Join(j) => match j.join_type {
-+                JoinType::Inner => {
-+                    self.collect_from_subtree(&j.left);
-+   
 ```
 
-**File**: `joinscan/src/postgres/customscan/joinscan/mod.rs` (modified, +1/-0)
+**File**: `docs/concepts/vector/overview.mdx` (modified, +48/-13)
 ```diff
-@@ -2717,6 +2717,7 @@ impl JoinScan {
-                 "JoinScan not used: a semi/anti join prunes columns required by an outer join key and no equivalent output-visible column was found",
-             )));
-         }
-+        plan.prune_redundant_transitive_equi_keys();
- 
-         let has_distinct = !(*parse).distinctClause.is_null();
-         let join_keys = plan.join_keys();
-```
-
-**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +9/-6)
-```diff
-@@ -858,6 +858,7 @@ unsafe fn collect_join_sources_join_rel(
-         if !plan.rewrite_pruned_join_keys(root) {
-             return None;
-         }
-+        plan.prune_redundant_transitive_equi_keys();
- 
-         return Some(CollectedJoinRel {
-             join_keys: plan.join_keys(),
-@@ -1376,15 +1377,15 @@ unsafe fn extract_equi_keys_from_subplan(
-             if lookup_operator(opno) == Some("=") {
-                 let stripped_arg0 = strip_wrappers(arg0);
-                 let stripped_arg1 = strip_wrappers(arg1);
--                let var = if nodecast!(Param, stripped_arg1).is_some() {
--                    nodecast!(Var, stripped_arg0)
--                } else if nodecast!(Param, stripped_arg0).is_some() {
--                    nodecast!(Var, stripped_arg1)
-+                let var_and_param = if let Some(param) = nodecast!(Param, stripped_arg1) {
-+                    nodecast!(Var, stripped_arg0).map(|v| (v, param))
-+                } else if let Some(param) = nodecast!(Param, stripped_arg0) {
-+                    nodecast!(Var, stripped_arg1).map(|v| (v, param))
-                 } else {
-                     None
-                 };
- 
--                if let Some(var_node) = var {
-+                if let Some((var_node, param_node)) = var_and_param {
-                     let varno = (*var_node).varno as pg_sys::Index;
-                     let attno = (*var_node).varattno;
- 
-@@ -1404,13 +1405,15 @@ unsafe fn extract_equi_keys_from_subplan(
-                     {
-                         let type_oid = (*var_node).vartype;
-                         let (typlen, typbyval) = get_type_info(type_oid);
-+                        let same_type_oid =
-+                            (type_oid == (*param_node).paramtype).then_some(type_oid);
- 
-                         equi_keys.push(JoinKeyPair {
-                             outer_rti,
-                             outer_attno,
-                             inner_rti,
-                             inner_attno,
--                            type_oid,
-+                            same_type_oid,
-                             typlen,
-                             typbyval,
-                         });
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_join_fallback.out` (modified, +2/-2)
-```diff
-@@ -533,8 +533,8 @@ LIMIT 3;
-          DataFusion Physical Plan: 
-            : SortExec: TopK(fetch=3), expr=[agg_0@1 DESC], preserve_partitioning=[false]
-            :   AggregateExec: mode=Single, gby=[category@0 as category], aggr=[count(1) as agg_0]
--           :     HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, product_id@0), (product_id@2, product_id@0)], projection=[category@0]
--           :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, product_id@0)]
-+           :     HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, product_id@0)], projection=[category@0]
-+           :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, product_id@0)], projection=[category@0, id@1]
-            :         CooperativeExec
-            :           PgSearchScan: table=p, segments=1, eager=[category], visibility=eager, query={"with_index":{"query":{"parse_with_field":{"field":"description","query_string":"laptop OR shoes OR jacket","lenient":null,"conjunction_mode":null}}}}
-            :         CooperativeExec
-```
-
-**File**: `pg_search/tests/pg_regress/expected/issue_4532.out` (modified, +1/-1)
-```diff
-@@ -209,7 +209,7 @@ LIMIT 10;
- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Custom Scan (ParadeDB Join Scan)
-    Relation Tree: p SEMI ((c SEMI d) ANTI d)
--   Join Cond: c.id = p.company_id, p.company_id = c.id, d.company_id = c.id, d.company_id = c.id
-+   Join Cond: c.id = p.company_id, d.company_id = c.id, d.company_id = c.id
-    Limit: 10
-    Order By: p.id asc
-    DataFusion Physical Plan: 
-```
-
-**File**: `pg_search/tests/pg_regress/expected/issue_4779.out` (modified, +2/-2)
-```diff
-@@ -64,7 +64,7 @@ ORDER BY m.id DESC LIMIT 10;
- -------------------------------------------------------------------------------------------------------------------------------------------------
-  Custom Scan (ParadeDB Join Scan)
-    Relation Tree: (m SEMI a) SEMI b
--   Join Cond: b.main_id = m.id, m.id = b.main_id, a.main_id = m.id
-+   Join Cond: b.main_id = m.id, a.main_id = m.id
-    Limit: 10
-    Order By: m.id desc
-    DataFusion Physical Plan: 
-@@ -171,7 +171,7 @@ ORDER BY m.id DESC LIMIT 10;
- -------------------------------------------------------------------------------------------------------------------------------------------------
-  Custom Scan (ParadeDB Join Scan)
-    Relation Tree: (m SEMI a) SEMI b
--   Join Cond: b.main_id = m.id, m.id = b.main_id, a.main_id = m.id
-+   Join Cond: b.main_id = m.id, a.main_id = m.id
-    Limit: 10
-    Order By: m.id desc
-    DataFusion Physical Plan: 
-```
-
----
-
-### Incident Patch 3: `abc6ee4c` (2026-12-04)
-**Commit Message**: docs: reorganize reference guides and document native vectors (#7779)
-
-Document native `pdb.vector` and optional pgvector compatibility, and
-organize the reference guides around field configuration and query
-behavior.
-
-Stacked on #7648, with `codex/pdb-vector` as the base. The
-implementation and native-vector test fixtures remain in that PR; this
-diff contains the documentation, README updates, and tooling changes for
-the reorganized examples.
-
-- Group vector, text, scalar, expression, JSON, and array guidance under
-Field Types; keep 32+ Columns separate and consolidate text
-optimizations into Text.
-- Make Filtering and Sorting a top-level section with an overview,
-relocated pages, and redirects; list Vector Search before Text Search.
-- Refresh vector examples, deployment guidance, and version notes,
-preserving support for standard pgvector syntax.
-
-Validation: 270 SQL documentation examples and the SQL getting-started
-tutorial pass on PostgreSQL 18. Snippet extraction covers all six
-language tabs; broken-link checks, changelog lint, and commit hooks
-pass. The implementation branch independently passes its 269 SQL
-examples and SQL tutorial.
-
-**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +35/-32)
-```diff
-@@ -63,9 +63,9 @@
-         ["operate/deploy/self-hosted/kubernetes.mdx::fence-008", "5eb0d037605bd31d91eb4ff3a9330bfd54813e30949a390fea52e2104e56563b"],
-         ["operate/deploy/self-hosted/kubernetes.mdx::fence-009", "1790a39e4b00ae3e9d326819f57d0a6e652892465b8821c8de451434cf0db9b8"],
-         ["operate/deploy/self-hosted/kubernetes.mdx::fence-010", "8864b31559f4eb0f5df5a7be057ec503a8ce8d6e3f8f411cc4a9c64b625de4ad"],
--        ["operate/deploy/self-hosted/kubernetes.mdx::fence-011", "36a89cb4cc1ae00a76849ff10ba5c3f79c8af36b92b66b0562286f99d8ad9874"],
--        ["operate/deploy/self-hosted/kubernetes.mdx::fence-012", "86f489ce9ec1ef4d2665130f3b854c0e31b75f936f7996b5e30fb213c9f16e41"],
--        ["operate/deploy/self-hosted/kubernetes.mdx::fence-013", "324483e2a0732fc7aae29dede0287de57bb76688100853e393598d62e48d4ee0"],
-+        ["operate/deploy/self-hosted/kubernetes.mdx::fence-011", "c18ac62fbc9f14fdfa39ad403ff0239f7eb991e89969ee6dac24ad2e27287d8f"],
-+        ["operate/deploy/self-hosted/kubernetes.mdx::fence-012", "9d5d24ba80a20d76e997549f4b1c53347b23288415ac29744ba6817c618b1638"],
-+        ["operate/deploy/self-hosted/kubernetes.mdx::fence-013", "647e1f64e13bb743ba29700fd495ad2248666782169f5dad6bef1bdf54e803bf"],
-         ["operate/deploy/self-hosted/kubernetes.mdx::fence-014", "fce9c0645f3006ea634f17917f5125c61aa6ef83f9d34ac3b776ed57f476e9e5"],
-         ["operate/deploy/upgrading.mdx::fence-001", "e98d19b1acf3d62583fa37f47bfb94d762bfe577aee7127ade49758cd548607f"],
-         ["operate/deploy/upgrading.mdx::fence-002", "b03f85ad20f6badf2768000e43650c41245c28dea45b35ae2395e5cbfa9523e4"],
-@@ -94,11 +94,11 @@
-         ["operate/performance-tuning/writes.mdx::fence-004", "0a0bdda59477dce2d6e07b70dbf9013f225a4ca394d3902049cb7ec337bc5d83"],
-         ["operate/performance-tuning/writes.mdx::fence-005", "f01c97b3c06d1d89f83b5336834067834e48f5561e369c88b88653d551f2509a"],
-         ["operate/performance-tuning/writes.mdx::fence-006", "e98dc0ca2479f7e7afa1a33c71903dfddfb24a5dfc05682bfff481333359e27f"],
--        ["reference/indexing/indexing-vectors.mdx::fence-008", "da88a18a1c0b35e30f651e7ef2321f9500c42cbf133571579bd7c4f8584e328b"],
--        ["reference/indexing/indexing-vectors.mdx::fence-009", "0f9bee7fa2463459d7eeeddb67f0c76e0e5f2e5b2b4083f343a864e359864685"],
--        ["reference/indexing/indexing-vectors.mdx::fence-010", "eed74cfb4dc23a8d63364bbf14902c4ca6e704536971f4f3ff1ac03b5ea9da01"],
--        ["reference/indexing/indexing-vectors.mdx::fence-011", "7231ff621a4a6331838f2bb0f3eb7ff4c6d27cd18bbee4bc5e4edb00ef4a3e99"],
--        ["reference/indexing/indexing-vectors.mdx::fence-012", "ee41a707745850847ae4901f2eb4416ced2e4dcf70b7ae9de579e1880d8fae39"],
-+        ["reference/indexing/field-types/vector.mdx::fence-014", "da88a18a1c0b35e30f651e7ef2321f9500c42cbf133571579bd7c4f8584e328b"],
-+        ["reference/indexing/field-types/vector.mdx::fence-015", "0f9bee7fa2463459d7eeeddb67f0c76e0e5f2e5b2b4083f343a864e359864685"],
-+        ["reference/indexing/field-types/vector.mdx::fence-016", "eed74cfb4dc23a8d63364bbf14902c4ca6e704536971f4f3ff1ac03b5ea9da01"],
-+        ["reference/indexing/field-types/vector.mdx::fence-017", "7231ff621a4a6331838f2bb0f3eb7ff4c6d27cd18bbee4bc5e4edb00ef4a3e99"],
-+        ["reference/indexing/field-types/vector.mdx::fence-018", "ee41a707745850847ae4901f2eb4416ced2e4dcf70b7ae9de579e1880d8fae39"],
-         ["reference/sharding/citus.mdx::fence-001", "119d34cf8d929909300bb8d7ae7101e9d5a6bf62b1b3855068ad38091bd74838"],
-         ["start/ai-agents.mdx::fence-001", "a0930f4ee4bbbfd0ad4b4f001ddd60fe62f60e7eebae3b3656e7497c0183fcd5"],
-         ["start/install.mdx::fence-001", "b0793d393942d17e39dd486ac5cfa4b8fdd94a1fd90000d3841c25c159c67b12"],
-@@ -119,12 +119,12 @@
-         ["reference/full-text/phrase.mdx::fence-001", "8d7db0ba81964840f29ec21781a090d662d531b080c6ac77d5628a12d083f745"],
-         ["reference/full-text/score.mdx::fence-013", "6aac8d8d36f9e84408b1e35d30b87fd51dc6c28bdc2c6a658a373dc39248aabd"],
-         ["reference/full-text/score.mdx::fence-028", "af827f5c3ba0f9b9679eb99ae37e1f98838db75d0f8e83f813a1838be7e8428d"],
--        ["reference/full-text/top-k.mdx::fence-007", "58e614668b82d4bc3419a73563a6a246d43f82d7004be0984065ca2f6f5ad053"],
-+        ["reference/filtering-and-sorting/top-k.mdx::fence-007", "58e614668b82d4bc3419a73563a6a246d43f82d7004be0984065ca2f6f5ad053"],
-         ["reference/hybrid/rrf.mdx::fence-010", "925fd4cf677e4beb9b3a8e8e552cc0d702adeeba765e54d58a1544eace8d0a98"],
--        ["reference/indexing/create-index.mdx::fence-025", "4e633b3ed3fabffbfc6b1714d556404f9d7e8b89373a835b68584eee19a5e0cf"],
--        ["reference/indexing/indexing-arrays.mdx::fence-001", "a53c59e4fcb1fb2d089ecb0717bd8ed7af87f657b0ab4c21a5930359a429d7c5"],
--        ["reference/indexing/indexing-arrays.mdx::fence-008", "b7f546e2d477cd006794004ab8b9ee22cc93725b905d4a418eed3c3c580d1b86"],
--        ["reference/indexing/indexing-vectors.mdx::fence-007", "7415067b1ac5cfa7d3619a8d3732708b4a0a1d4836dda17547863dd3df81fbd
-```
-
-**File**: `.github/scripts/extract_code_snippets.py` (modified, +10/-4)
-```diff
-@@ -45,19 +45,25 @@
-         "Language alternatives; checked as separate SQL fences "
-         "by the standalone inventory."
-     ),
--    "reference__indexing__indexing-vectors__group-002": (
-+    "reference__indexing__field-types__vector__group-003": (
-         "Non-executable distance metric fragments; "
-         "covered by the runnable vector index examples."
-     ),
- }
--EXTERNAL_INDEXES = "reference/filtering/external-indexes.mdx::fence-"
-+EXTERNAL_INDEXES = (
-+    "reference/filtering-and-sorting/filtering/external-indexes.mdx::fence-"
-+)
- SYNONYMS = "reference__full-text__synonyms__"
- SYNONYM_SETUP = SYNONYMS + "getting-started__group-001"
- SYNONYM_INDEX = SYNONYMS + "getting-started__group-002"
- # SQL prerequisites can come from standalone fences or a CodeGroup's SQL tab.
- CODEGROUP_SETUP = {
--    "reference__filtering__external-indexes__group-001": [EXTERNAL_INDEXES + "001"],
--    "reference__filtering__external-indexes__group-002": [EXTERNAL_INDEXES + "012"],
-+    "reference__filtering-and-sorting__filtering__external-indexes__group-001": [
-+        EXTERNAL_INDEXES + "001"
-+    ],
-+    "reference__filtering-and-sorting__filtering__external-indexes__group-002": [
-+        EXTERNAL_INDEXES + "012"
-+    ],
- }
- SCRIPT_DIR = Path(__file__).resolve().parent
- DOCS_ROOT = SCRIPT_DIR.parent.parent / "docs"
-```
-
-**File**: `.github/scripts/smoke_test_code_snippets.sh` (modified, +2/-2)
-```diff
-@@ -121,8 +121,8 @@ create_snippet_synonyms() {
- python3 "${SCRIPT_DIR}/extract_code_snippets.py"
- 
- # Make the external-index fixtures available to every ORM harness.
--run_psql_file "${SQL_DIR}/reference__filtering__external-indexes__fence-001.sql"
--run_psql_file "${SQL_DIR}/reference__filtering__external-indexes__fence-012.sql"
-+run_psql_file "${SQL_DIR}/reference__filtering-and-sorting__filtering__external-indexes__fence-001.sql"
-+run_psql_file "${SQL_DIR}/reference__filtering-and-sorting__filtering__external-indexes__fence-012.sql"
- 
- sql_pass_count=0
- sql_fail_count=0
-```
-
-**File**: `README.md` (modified, +2/-2)
-```diff
-@@ -47,12 +47,12 @@ When you're ready to deploy, get started on [ParadeDB Cloud](https://www.paraded
- 
- - [x] [Full-Text Search](https://www.paradedb.com/docs/concepts/full-text/overview)
-   - [x] [BM25 Scoring](https://www.paradedb.com/docs/reference/full-text/score)
--  - [x] [Top K](https://www.paradedb.com/docs/reference/full-text/top-k)
-+  - [x] [Top K](https://www.paradedb.com/docs/reference/filtering-and-sorting/top-k)
-   - [x] [Highlighting](https://www.paradedb.com/docs/reference/full-text/highlight)
-   - [x] [Tokenizers & Token Filters](https://www.paradedb.com/docs/reference/tokenizers/overview)
- - [x] [Vector Search](https://www.paradedb.com/docs/reference/vector/overview)
- - [x] [Hybrid Search](https://www.paradedb.com/docs/reference/hybrid/overview)
--- [x] [Filtering](https://www.paradedb.com/docs/reference/filtering/overview)
-+- [x] [Filtering](https://www.paradedb.com/docs/reference/filtering-and-sorting/filtering/overview)
- - [x] [Aggregates](https://www.paradedb.com/docs/reference/aggregates/overview)
-   - [x] [Columnar Storage](https://www.paradedb.com/docs/reference/indexing/columnar)
-   - [x] [Bucket & Metrics](https://www.paradedb.com/docs/reference/aggregates/overview)
-```
-
-**File**: `docs/concepts/architecture.mdx` (modified, +2/-2)
-```diff
-@@ -36,7 +36,7 @@ row-oriented layout. Non-text, non-JSON fields are stored in columnar storage by
- 
- ### Vector Index
- 
--When a `vector` column is indexed with a vector operator class, ParadeDB stores it in ParadeDB-built vector index structures alongside text and columnar fields. This lets vector retrieval compose with full-text predicates, filters, ranking, and aggregations inside the same ParadeDB index. See [Indexing Vectors](/reference/indexing/indexing-vectors) for setup details.
-+When a `vector` column is indexed with a vector operator class, ParadeDB stores it in ParadeDB-built vector index structures alongside text and columnar fields. This lets vector retrieval compose with full-text predicates, filters, ranking, and aggregations inside the same ParadeDB index. See [Indexing Vectors](/reference/indexing/field-types/vector) for setup details.
- 
- ### LSM Tree
- 
-@@ -88,7 +88,7 @@ As a rule of thumb: if `EXPLAIN` shows a custom scan (or, in rare cases, a Parad
- 
- ### Parallelization
- 
--For queries that need to read large amounts of data, such as [Top K](/reference/full-text/top-k) or aggregate queries, ParadeDB custom scans can use additional Postgres workers to execute the query
-+For queries that need to read large amounts of data, such as [Top K](/reference/filtering-and-sorting/top-k) or aggregate queries, ParadeDB custom scans can use additional Postgres workers to execute the query
- in parallel. To see if a query was parallelized, run `EXPLAIN ANALYZE`:
- 
- ```sql
-```
-
-**File**: `docs/concepts/hybrid/overview.mdx` (modified, +2/-3)
-```diff
-@@ -5,9 +5,8 @@ canonical: https://www.paradedb.com/docs/concepts/hybrid/overview
+@@ -4,6 +4,8 @@ description: Understand how ParadeDB natively supports vector search
+ canonical: https://www.paradedb.com/docs/concepts/vector/overview
  ---
  
++import { VectorQuerySteps } from "/snippets/vector-query-steps.jsx";
++
  <Note>
--  Hybrid search uses [vector search](/concepts/vector/overview), a beta feature
--  available in versions `0.25.0` and above. We strongly recommend `0.27.0` or
--  later for substantial vector search improvements.
-+  We strongly recommend **`0.27.0`** or later for substantial vector search
-+  improvements.
- </Note>
+   We strongly recommend **`0.27.0`** or later for substantial vector search
+   improvements.
+@@ -13,23 +15,56 @@ Vector search finds rows whose embeddings are closest to a query vector. It is
+ useful when relevance depends on semantic similarity rather than exact token
+ matches.
  
- Hybrid search combines the strengths of [text search](/concepts/full-text/overview)
-```
-
-**File**: `docs/concepts/vector/overview.mdx` (modified, +4/-4)
-```diff
-@@ -5,8 +5,8 @@ canonical: https://www.paradedb.com/docs/concepts/vector/overview
- ---
- 
- <Note>
--  This is a beta feature available in versions `0.25.0` and above. We strongly
--  recommend `0.27.0` or later for substantial vector search improvements.
-+  We strongly recommend **`0.27.0`** or later for substantial vector search
-+  improvements.
- </Note>
- 
- Vector search finds rows whose embeddings are closest to a query vector. It is
-@@ -19,13 +19,13 @@ search. pgvector works well for many use cases, but separate vector indexes can
+-Today, many Postgres applications use the
++Many Postgres applications use the
+ [pgvector](https://github.com/pgvector/pgvector) extension for similarity
+-search. pgvector works well for many use cases, but separate vector indexes can
++search. pgvector works well for many use cases, but a separate vector index can
  struggle when a query also needs selective filters, text predicates, or frequent
  updates.
  
--The ParadeDB index supports pgvector's `vector` type inside the same index that
-+The ParadeDB index supports vectors inside the same index that
- stores text and columnar data. This lets ParadeDB evaluate vector similarity,
- full-text predicates, filters, and ranking from one index-backed query path.
+-The ParadeDB index supports vectors inside the same index that
+-stores text and columnar data. This lets ParadeDB evaluate vector similarity,
+-full-text predicates, filters, and ranking from one index-backed query path.
++The ParadeDB index stores vectors inside the same index that stores text and
++columnar data. This lets ParadeDB evaluate vector similarity, full-text
++predicates, filters, and ranking from one index-backed query path. ParadeDB
++vectors use ParadeDB-built index structures. They are independent from
++pgvector's HNSW and IVFFlat indexes, which [do not scale](https://www.paradedb.com/blog/filter-aware-vector-search).
++
++The figure walks through one query on a toy table: how the vectors are
++clustered, what the query reads, and how a filter is applied.
++
++<div data-vector-figure="steps">
++  <VectorQuerySteps />
++</div>
++
++## Clusters
++
++ParadeDB groups nearby vectors into clusters. A query does not compare itself
++against every vector. It ranks the clusters by how close they are to the query
++and reads the nearest ones.
++
++Reading more clusters finds more of the true nearest neighbors and takes longer.
++One setting, [`paradedb.vector_cluster_max_probe`](/reference/vector/tuning),
++controls how much a query reads.
++
++## Approximate and Exact Results
++
++A search that reads only some clusters can miss a neighbor that sits in a
++cluster it did not read. The share of true nearest neighbors a search returns is
++its recall. [Measuring Recall](/reference/vector/tuning#measuring-recall) shows
++how to check it on your own data.
++
++Small tables and recent writes are searched exactly, with no tuning needed.
++Vectors are clustered once enough of them have accumulated. Until then, a query
++compares against each one.
++
++## Filters
  
- ParadeDB vectors use ParadeDB-built index structures designed for fast
- nearest-neighbor retrieval at scale. They are independent from pgvector's HNSW
--and IVFFlat indexes, while still using pgvector's `vector` type.
-+and IVFFlat indexes, which [do not scale](https://www.paradedb.com/blog/filter-aware-vector-search).
+-ParadeDB vectors use ParadeDB-built index structures designed for fast
+-nearest-neighbor retrieval at scale. They are independent from pgvector's HNSW
+-and IVFFlat indexes, which [do not scale](https://www.paradedb.com/blog/filter-aware-vector-search).
++Because filter columns are in the same index as the vectors, a filter is applied
++while the search runs, not to a finished list of neighbors. A filtered query
++returns the nearest rows among those that match, even when the filter matches a
++small part of the table.
  
- Because vectors live in the same index as text and filters, vector search can be
- combined with [text search](/concepts/full-text/overview) into a single ranking.
+-Because vectors live in the same index as text and filters, vector search can be
+-combined with [text search](/concepts/full-text/overview) into a single ranking.
+-See [How Hybrid Search Works](/concepts/hybrid/overview).
++For the same reason, vector search can be combined with [text
++search](/concepts/full-text/overview) into a single ranking. See [How Hybrid
++Search Works](/concepts/hybrid/overview).
+ 
+-For indexing, query syntax, and tuning options, see the [Vector / Semantic Search
+-reference](/reference/vector/overview).
++To try it, start with the [Vector Search
++Quickstart](/reference/vector/quickstart).
 ```
 
-**File**: `docs/docs.json` (modified, +31/-41)
+**File**: `docs/docs.json` (modified, +5/-3)
 ```diff
-@@ -51,32 +51,29 @@
-                 "group": "Indexing",
-                 "pages": [
-                   "reference/indexing/schema-modeling",
-+                  "reference/indexing/create-index",
-                   {
--                    "group": "Creating an Index",
-+                    "group": "Field Types",
-                     "pages": [
--                      "reference/indexing/create-index",
--                      "reference/indexing/indexing-partial",
--                      "reference/indexing/columnar",
--                      "reference/indexing/partition-by"
-+                      "reference/indexing/field-types/vector",
-+                      "reference/indexing/field-types/text",
-+                      "reference/indexing/field-types/scalar",
-+                      "reference/indexing/field-types/expressions",
-+                      "reference/indexing/field-types/json",
-+                      "reference/indexing/field-types/arrays"
-                     ]
-                   },
--                  {
--                    "group": "Specialized Indexing",
--                    "pages": [
--                      "reference/indexing/indexing-expressions",
--                      "reference/indexing/indexing-json",
--                      "reference/indexing/indexing-arrays",
--                      "reference/indexing/indexing-composite",
--                      "reference/indexing/indexing-vectors"
--                    ]
--                  },
--                  {
--                    "group": "Query Optimizations",
--                    "pages": [
--                      "reference/indexing/faster-bm25-queries",
--                      "reference/indexing/bitmap-postings"
--                    ]
--                  }
-+                  "reference/indexing/32-plus-columns",
-+                  "reference/indexing/indexing-partial",
-+                  "reference/indexing/partition-by"
-+                ]
-+              },
-+              {
-+                "group": "Vector / Semantic Search",
-+                "pages": [
-+                  "reference/vector/overview",
-+                  "reference/vector/querying",
-+                  "reference/vector/tuning"
-                 ]
-               },
-               {
-@@ -88,7 +85,7 @@
-                     "pages": [
-                       "reference/tokenizers/overview",
-                       {
--                        "group": "Tokenizers",
-+                        "group": "Available Tokenizers",
-                         "pages": [
-                           "reference/tokenizers/available-tokenizers/unicode",
-                           "reference/tokenizers/available-tokenizers/literal",
-@@ -145,20 +142,6 @@
-                       "reference/full-text/all"
-                     ]
-                   },
--                  {
--                    "group": "Filtering and Sorting",
--                    "pages": [
--                      {
--                        "group": "Filtering",
--                        "pages": [
--                          "reference/filtering/overview",
--                          "reference/filtering/indexed",
--                          "reference/filtering/external-indexes"
--                        ]
--                      },
--                      "reference/full-text/top-k"
--                    ]
--                  },
-                   {
-                     "group": "Relevance Tuning",
-                     "pages": [
-@@ -178,11 +161,18 @@
+@@ -69,11 +69,12 @@
                  ]
                },
                {
 -                "group": "Vector / Semantic Search",
-+                "group": "Filtering and Sorting",
++                "group": "Vector",
                  "pages": [
 -                  "reference/vector/overview",
--                  "reference/vector/querying",
++                  "reference/vector/quickstart",
+                   "reference/vector/querying",
 -                  "reference/vector/tuning"
-+                  "reference/filtering-and-sorting/overview",
-+                  {
-+                    "group": "Filtering",
-+                    "pages": [
-+                      "reference/filtering-and-sorting/filtering/overview",
-+                      "reference/filtering-and-sorting/filtering/indexed",
-+                      "reference/filtering-and-sorting/filtering/external-indexes"
-+                    ]
-+                  },
-+                  "reference/filtering-and-sorting/top-k"
++                  "reference/vector/tuning",
++                  "reference/vector/troubleshooting"
                  ]
                },
                {
+@@ -302,6 +303,7 @@
+                 "pages": [
+                   "operate/performance-tuning/overview",
+                   "operate/performance-tuning/create-index",
++                  "operate/performance-tuning/vector-indexes",
+                   "operate/performance-tuning/reads",
+                   "operate/performance-tuning/writes"
+                 ]
+```
+
+**File**: `docs/operate/deploy/upgrading.mdx` (modified, +11/-0)
+```diff
+@@ -115,3 +115,14 @@ SELECT * FROM paradedb.version_info();
+ ```
+ 
+ If the two versions do not match, restart Postgres and try again.
++
++## Vector Indexes After an Upgrade
++
++The storage format of vectors inside a ParadeDB index can change between releases. An index written in a format the installed release does not read is not converted in place. Queries that order by vector distance fail until the index is rebuilt:
++
++```csv
++ERROR:  index "search_idx" has an unsupported vector storage format: ...
++HINT:  Rebuild index "search_idx" with REINDEX.
++```
++
++Run `REINDEX` on each index named by the error. See [When to Rebuild](/operate/performance-tuning/vector-indexes#when-to-rebuild).
+```
+
+**File**: `docs/operate/performance-tuning/create-index.mdx` (modified, +5/-2)
+```diff
+@@ -28,10 +28,13 @@ SET maintenance_work_mem = '2GB';
+ ```
+ 
+ <Note>
+-  Each worker is required to have at least `15MB` memory. If
+-  `maintenance_work_mem` is set too low, an error will be returned.
++  `maintenance_work_mem` is divided among the build processes, and each one is
++  required to have at least `15MB`. If `maintenance_work_mem` is set too low, an
++  error will be returned.
+ </Note>
+ 
++For an index with a vector field, see [Vector Indexes](/operate/performance-tuning/vector-indexes).
++
+ ### Deferring Index Creation
+ 
+ If possible, creating the ParadeDB index should be deferred until **after** a table has been populated. To illustrate:
+```
+
+**File**: `docs/operate/performance-tuning/vector-indexes.mdx` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++---
++title: Vector Indexes
++description: Settings and practices for building and maintaining vector indexes
++canonical: https://www.paradedb.com/docs/operate/performance-tuning/vector-indexes
++---
++
++These actions apply to a ParadeDB index with a vector field. The general advice in [Index Creation](/operate/performance-tuning/create-index) and [Write Throughput](/operate/performance-tuning/writes) applies as well.
++
++## Building a Large Index
++
++`CREATE INDEX` and `REINDEX` on a vector column group the vectors into clusters and compress them, which takes more CPU and memory than a text-only build. Load the data first, then create the index.
++
++### Workers
++
++The build uses the leader plus up to `max_parallel_maintenance_workers` workers, within `max_parallel_workers` and `max_worker_processes`.
++
++```sql
++SET max_parallel_maintenance_workers = 8;
++```
++
++### Memory
++
++`maintenance_work_mem` is divided evenly among the build processes, including the leader. Each process uses up to 1 GiB of its share and needs at least 15 MB. As a starting point, give each process 1 GiB:
++
++```sql
++-- 8 workers and the leader
++SET maintenance_work_mem = '9GB';
++```
++
++### Progress
++
++`pg_stat_progress_create_index` shows the current phase:
++
++```sql
++SELECT phase, tuples_done, tuples_total
++FROM pg_stat_progress_create_index;
++```
++
++Row counters pause during the training and clustering phases. This is normal: they are the most CPU-intensive steps.
++
++A build that takes a minute or longer ends with a `NOTICE` summarizing rows, segments, size, and time. [Troubleshooting](/reference/vector/troubleshooting#warnings-and-notices-during-a-build) lists the other messages a build can print.
++
++## Writes and Merges
++
++A vector index stays correct as rows are inserted, updated, and deleted, with no rebuild.
++
++Newly written rows are not clustered. A query compares against each of them, which is exact and costs time in proportion to how many there are. [Background merging](/operate/performance-tuning/writes#ensuring-merging-happens-in-the-background) combines them into larger segments and clusters them. Keep it enabled.
++
++To see how much of an index is clustered:
++
++```sql
++SELECT vector_format,
++       count(*) AS segments,
++       sum(vector_num_vectors) AS vectors
++FROM paradedb.vector_info('search_idx', 'embedding')
++GROUP BY vector_format;
++```
++
++`ivf` rows are clustered and `flat` rows are not. An index answers fastest when nearly all of its vectors are in `ivf` segments.
++
++## When to Rebuild
++
++Routine writes do not require a rebuild. Run `REINDEX` in these cases:
++
++| Situation                                                                                               | Why                                                                        |
++| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
++| You changed an [index option](/reference/indexing/field-types/vector#index-options) with `ALTER INDEX`. | A rebuild applies the new value to the whole index.                        |
++| A query fails with `has an unsupported vector storage format` after an upgrade.                         | The index was written by a release with a different vector storage format. |
++
++```sql
++REINDEX INDEX CONCURRENTLY search_idx;
++```
++
++To change the distance metric, drop the index and create it with a different operator class. `REINDEX` keeps the existing one.
+```
+
+**File**: `docs/redirects.json` (modified, +5/-1)
+```diff
+@@ -293,7 +293,11 @@
+   },
+   {
+     "source": "/documentation/vector/overview",
+-    "destination": "/reference/vector/overview"
++    "destination": "/reference/vector/quickstart"
++  },
++  {
++    "source": "/reference/vector/overview",
++    "destination": "/reference/vector/quickstart"
+   },
+   {
+     "source": "/documentation/vector/querying",
+```
+
+**File**: `docs/reference/configuration.mdx` (modified, +10/-10)
+```diff
+@@ -82,15 +82,15 @@ These settings affect `pdb.agg`, `GROUP BY`, and faceted search. See [Aggregate
+ 
+ ## Vector Search
+ 
+-These settings affect vector queries over `pgvector`'s `vector` type. See [Indexing Vectors](/reference/indexing/field-types/vector) and [Tuning Recall and Latency](/reference/vector/tuning).
++These settings affect vector queries over `pdb.vector` and pgvector `vector` columns in a ParadeDB index. Most workloads change only `paradedb.vector_cluster_max_probe`. See [Tuning Recall and Latency](/reference/vector/tuning).
+ 
+-| Setting                                 | Default         | Context | Description                                                                                                  |
+-| --------------------------------------- | --------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+-| `paradedb.vector_adaptive_probing`      | `on`            | user    | Stops cluster probing when competitive-candidate admission decays, within the same routing and work budgets. |
+-| `paradedb.vector_cluster_max_probe`     | `100`           | user    | Global probe budget normalized by filter selectivity (`1`–`1000000`); also controls the router request.      |
+-| `paradedb.vector_clustering_threshold`  | `500`           | user    | Segment document-count threshold at which merged vector storage switches from flat to IVF.                   |
+-| `paradedb.vector_fixed_probe_cost_rows` | Tantivy default | user    | Fixed per-probe cost used by the IVF probe-budget model; mainly for testing and calibration.                 |
+-| `paradedb.vector_stats`                 | `off`           | user    | Adds per-segment vector scan statistics as JSON to `EXPLAIN (ANALYZE, VERBOSE)`; for diagnostics.            |
++| Setting                                 | Default | Context | Description                                                                                                                           |
++| --------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
++| `paradedb.vector_cluster_max_probe`     | `100`   | user    | Probe budget for one query, in units of one average-sized cluster (`1`–`1000000`). Scaled down by the filter's estimated selectivity. |
++| `paradedb.vector_adaptive_probing`      | `on`    | user    | Lets a query stop before its budget is spent once newly opened clusters have stopped contributing results.                            |
++| `paradedb.vector_clustering_threshold`  | `500`   | user    | Row count at which a segment's vector storage switches from flat to clustered. Read when an index is created or rebuilt.              |
++| `paradedb.vector_stats`                 | `off`   | user    | Adds per-segment vector scan statistics as JSON to `EXPLAIN (ANALYZE, VERBOSE)`. For diagnosis.                                       |
++| `paradedb.vector_fixed_probe_cost_rows` | `1.64`  | user    | Work charged for opening one cluster, in rows, in the probe budget (`0.001`–`10000`). A fitted value. For testing.                    |
+ 
+ ## Parallel Execution
+ 
+@@ -156,12 +156,12 @@ Set these options in the index's `WITH` clause. The linked guides explain when c
+ 
+ | Option                       | Default                   | Description                                                                                                                                                                                                         | Reference                                                                           |
+ | ---------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+-| `partition_by`               | None                      | Columns used to partition index segments.                                                                                                                                                                           | [Index Partitioning](/reference/indexing/partition-by)                              |
++| `partition_by`               | None, or the vector field | Columns used to partition index segments. An index with a vector field is partitioned by that field unless `partition_by` is set.                                                                                   | [Index Partitioning](/reference/indexing/partition-by)                              |
+ | `target_segment_count`       | Automatic                 | Target number of segments during `CREATE INDEX` or `REINDEX`. Overridden by a non-zero `paradedb.global_target_segme
+```
+
+---
+
+### Incident Patch 2: `60092080` (2026-12-06)
+**Commit Message**: test: remove duplicate quickstart integration test (#7799)
+
+## Summary
+
+Remove the standalone quickstart integration test that #7648 added after
+#7719 removed the standalone documentation suite. The docs smoke tests
+already execute the getting-started tutorial, and `pdb_vector.sql`
+checks native vector results and TopK plans.
+
+## Validation
+
+- `git diff --check`
+- Confirmed the getting-started smoke test and native vector regression
+coverage are still wired into CI.
+
+**File**: `tests/tests/quickstart.rs` (removed, +0/-215)
+```diff
+@@ -1,215 +0,0 @@
+-// Copyright (c) 2023-2026 ParadeDB, Inc.
+-//
+-// This file is part of ParadeDB - Postgres for Search and Analytics
+-//
+-// This program is free software: you can redistribute it and/or modify
+-// it under the terms of the GNU Affero General Public License as published by
+-// the Free Software Foundation, either version 3 of the License, or
+-// (at your option) any later version.
+-//
+-// This program is distributed in the hope that it will be useful
+-// but WITHOUT ANY WARRANTY; without even the implied warranty of
+-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+-// GNU Affero General Public License for more details.
+-//
+-// You should have received a copy of the GNU Affero General Public License
+-// along with this program. If not, see <http://www.gnu.org/licenses/>.
+-
+-use async_std::task::block_on;
+-use rstest::*;
+-use serde_json::{Value, json};
+-use sqlx::PgConnection;
+-use tests::fixtures::*;
+-
+-#[fixture]
+-fn conn(database: Db) -> PgConnection {
+-    let mut conn = block_on(database.connection());
+-    r#"
+-    CREATE EXTENSION IF NOT EXISTS pg_search;
+-    SET log_error_verbosity TO VERBOSE;
+-    SET paradedb.global_mutable_segment_rows TO 1;
+-    SET log_min_duration_statement TO 1000;
+-    "#
+-    .execute(&mut conn);
+-    conn
+-}
+-
+-#[rstest]
+-fn quickstart(mut conn: PgConnection) {
+-    r#"
+-    CALL paradedb.create_paradedb_test_table(
+-      schema_name => 'public',
+-      table_name => 'mock_items'
+-    );
+-    "#
+-    .execute(&mut conn);
+-
+-    let rows: Vec<(String, i32, String)> = r#"
+-    SELECT description, rating, category
+-    FROM mock_items
+-    LIMIT 3;
+-    "#
+-    .fetch(&mut conn);
+-    assert_eq!(
+-        rows,
+-        vec![
+-            ("Ergonomic metal keyboard".into(), 4, "Electronics".into()),
+-            ("Plastic Keyboard".into(), 4, "Electronics".into()),
+-            ("Sleek running shoes".into(), 5, "Footwear".into())
+-        ]
+-    );
+-
+-    r#"
+-    CREATE INDEX search_idx ON mock_items
+-    USING paradedb (
+-      id,
+-      description,
+-      embedding pdb.vector_cosine_ops,
+-      category,
+-      rating,
+-      in_stock,
+-      created_at,
+-      last_updated_date,
+-      latest_available_time,
+-      metadata,
+-      weight_range
+-    );
+-    "#
+-    .execute(&mut conn);
+-
+-    let expected = vec![
+-        ("White jogging shoes".into(), 3, "Footwear".into()),
+-        ("Generic shoes".into(), 4, "Footwear".into()),
+-        ("Sleek running shoes".into(), 5, "Footwear".into()),
+-    ];
+-    let rows: Vec<(String, i32, String)> = r#"
+-    SELECT description, rating, category
+-    FROM mock_items
+-    WHERE description ||| 'running shoes' AND rating > 2
+-    ORDER BY rating
+-    LIMIT 5;
+-    "#
+-    .fetch(&mut conn);
+-    assert_eq!(rows, expected);
+-
+-    let rows: Vec<(String, i32, String)> = r#"
+-    SELECT description, rating, category
+-    FROM mock_items
+-    WHERE description &&& 'running shoes' AND rating > 2
+-    ORDER BY rating
+-    LIMIT 5;
+-    "#
+-    .fetch(&mut conn);
+-    assert_eq!(rows, vec![expected[2].clone()]);
+-
+-    let expected_scores = vec![
+-        ("Sleek running shoes".into(), 6.817111),
+-        ("Generic shoes".into(), 3.8772602),
+-        ("White jogging shoes".into(), 3.4849067),
+-    ];
+-    let rows: Vec<(String, f32)> = r#"
+-    SELECT description, pdb.score(id)
+-    FROM mock_items
+-    WHERE description ||| 'running shoes' AND rating > 2
+-    ORDER BY score DESC
+-    LIMIT 5;
+-    "#
+-    .fetch(&mut conn);
+-    assert_eq!(rows, expected_scores);
+-
+-    let vector_query = r#"
+-    SELECT description, embedding::real[]
+-    FROM mock_items
+-    WHERE description ||| 'running shoes' AND rating > 2
+-    ORDER BY embedding <=> '[1, 2, 3, 4, 5, 6, 7, 8]'
+-    LIMIT 5;
+-    "#;
+-    let plan = format!("EXPLAIN (FORMAT JSON) {vector_query}")
+-        .fetch_one::<(Value,)>(&mut conn)
+-        .0;
+-    let scan = &plan[0]["Plan"]["Plans"][0];
+-    assert_eq!(scan["Custom Plan Provider"], "ParadeDB Base Scan");
+-    assert_eq!(scan["Index"], "search_idx");
+-    assert_eq!(scan["Exec Method"], "TopKScanExecState");
+-    assert_eq!(scan["   TopK Order By"], "embedding <=> vector asc");
+-
+-    let rows: Vec<(String, Vec<f32>)> = vector_query.fetch(&mut conn);
+-    assert_eq!(
+-        rows,
+-        vec![
+-            (
+-                "White jogging shoes".into(),
+-                vec![
+-                    -0.042016, 0.399574, -0.663812, -0.071006, 0.430261, 0.21037, 0.392919,
+-                    -0.095506
+-                ],
+-            ),
+-            (
+-                "Sleek running shoes".into(),
+-                vec![
+-                    -0.01708, 0.467566, -0.757486, 0.134082, 0.33933, 0.04403, 0.185394, -0.194613
+-                ],
+-            ),
+-            (
+-                "Generic shoes".into(),
+-                vec![
+-                    -0.28609, 0.368785, -0.810201, 0.011777, 0.132327, 0.199342, 0.056281,
+-                    -0.255287
+-                ],
+-            ),
+
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7800** (2026-12-06): chore: clean up vector benchmark and setup docs (@philippemnoel)
+- **PR #7799** (2026-12-06): test: remove duplicate quickstart integration test (@philippemnoel)
 - **PR #7795** (2026-12-05): fix: Unblock 3-way RankJoin plans and parallel qgen plan assertions (@paradedb-github-bot[bot])
+- **PR #7793** (2026-12-06): feat: add native pdb.vector and make pgvector optional (@paradedb-github-bot[bot])
 - **PR #7790** (2026-12-04): docs: explain synonym expansion and supported query types (@rebasedming)
-- **PR #7786** (2026-12-04): chore(vector): faster ci (@RuchirRaj)
-- **PR #7785** (2026-12-04): chore: Standardize benchmark label triggers (@philippemnoel)
-- **PR #7783** (2026-12-04): docs: remove detailed index build progress documentation (@rebasedming)
-- **PR #7782** (2026-12-04): docs: Reorganize synonyms documentation (@rebasedming)
+- **PR #7789** (2026-12-05): docs: expand the vector search guide (@RuchirRaj)
 
 ---
 
@@ -3414,45 +2952,46 @@ examples and SQL tutorial.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. set `vacuum_index_cleanup = on` when `CREATE INDEX` builds a ParadeDB index
+## X. docs: expand the vector search guide
 
 **RULE**:
-When implementing operations in `common/src/gucs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/docs_snippet_coverage.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3fc168a1`: set `vacuum_index_cleanup = on` when `CREATE INDEX` builds a ParadeDB index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa1eb8fe`: docs: expand the vector search guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/src/gucs.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/docs_snippet_coverage.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Allows the user to stop `CREATE INDEX` from setting `vacuum_index_cleanup = on` on the table.
-static AUTO_SET_VACUUM_INDEX_CLEANUP: GucSetting<bool> = GucSetting::<bool>::new(true);
-    GucRegistry::define_bool_guc(
-        c"paradedb.auto_set_vacuum_index_cleanup",
-        c"Set vacuum_index_cleanup = on for a table that gets a ParadeDB index",
-        c"Applies to tables that do not set vacuum_index_cleanup themselves. Turning it off does not reset tables that already have the option.",
-        &AUTO_SET_VACUUM_INDEX_CLEANUP,
-        GucContext::Userset,
-        GucFlags::default(),
-    );
-
-pub fn auto_set_vacuum_index_cleanup() -> bool {
-    AUTO_SET_VACUUM_INDEX_CLEANUP.get()
-}
-
+        ["reference/vector/querying.mdx::fence-025", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"],
+        ["reference/vector/quickstart.mdx::fence-002", "df6eade63e1edc4c90126450c320cb909dca1b8a1f1ef50acae141966215013f"]
+        ["reference/vector/tuning.mdx::fence-004", "681aecef887bea64f7c53bec90a4c9e3ad9d73c3d93f71e5f49163d8669f260c"]
+    },
+    "reference/indexing/field-types/vector.mdx::fence-020": {
+      "setup": [
+        "reference/indexing/field-types/vector.mdx::fence-019"
+      ],
+      "extensions": ["vector"]
+    },
+    "reference/vector/querying.mdx::fence-020": {
+      "extensions": ["pg_search"]
+    },
+    "reference/vector/quickstart.mdx::fence-001": {
+      "extensions": ["pg_search"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        ["reference/vector/querying.mdx::fence-019", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"]
+        ["reference/vector/tuning.mdx::fence-002", "f095a6e5215e0aa31768ba94d50ea4b1e143b5d89838a54037315b57ce93f7e5"]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3fc168a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa1eb8fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

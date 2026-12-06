@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T23:39:19.068Z",
+  "updated_at": "2026-12-06T05:03:51.651Z",
   "statistics": {
-    "total_nodes": 766,
+    "total_nodes": 768,
     "total_edges": 293,
     "domain_distribution": {
       "D": 436,
       "M": 1,
-      "H": 160,
+      "H": 161,
       "J": 23,
-      "K": 59,
+      "K": 60,
       "L": 12,
       "G": 1,
       "F": 44,
@@ -17091,6 +17091,50 @@
       ],
       "created_at": "2026-12-05T23:39:19.068Z",
       "updated_at": "2026-12-05T23:39:19.068Z"
+    },
+    "DOM-K-225C7595": {
+      "id": "DOM-K-225C7595",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Sigma Schedule Override Regression (Diffusers PR #14950 Dependency) (BUG-DIFF-SIGMA-01)",
+      "summary": "The scheduler base class `SchedulerMixin` lacked a contract to inspect and prioritize `model_config` / `pipeline_config` embedded sigmas ove -> Fast-inference distilled models cannot rely on standard scheduler abstractions; the checkpoint config must be the single source of truth for",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T05:02:42.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-06T05:03:15.194Z",
+      "updated_at": "2026-12-06T05:03:15.194Z"
+    },
+    "DOM-H-B16AA299": {
+      "id": "DOM-H-B16AA299",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Incompatible Batch Doubling Memory Spike under CFG=1 (BUG-QWEN-CFG1-02)",
+      "summary": "Pipelines designed for standard stable diffusion defaulted to unconditional branching unconditionally at pipeline entry before checking the  -> Gate all batch duplications behind a strict `do_classifier_free_guidance` boolean predicate before any memory allocations.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T05:02:42.565Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T05:03:51.651Z",
+      "updated_at": "2026-12-06T05:03:51.651Z"
     }
   },
   "edges": [

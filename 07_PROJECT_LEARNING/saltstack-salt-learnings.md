@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source**: github ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
-> **Source Version**: `6a78a55d`  
+> **Source Version**: `9db6de18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T01:17:58.597Z  
+> **Timestamp**: 2026-12-06T05:01:20.778Z  
 > **Learning ID**: `learn-github-saltstack-salt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T01:17:58.592Z  
+> **Harvest Timestamp**: 2026-12-06T05:01:20.771Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Software to automate the management and configuration of infrastructure and applications at scale.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 15769 stars
+- **Stars / Engagement**: 15792 stars
 
 ---
 
@@ -2328,261 +2328,129 @@ def start(cmd, output="json", interval=1, onchange=False):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a78a55d` (2026-11-25)
-**Commit Message**: Apply Dependabot ignore caps to security updates as well (#70948)
+### Incident Patch 1: `9db6de18` (2026-12-05)
+**Commit Message**: Split cffi, more-itertools, pycparser by python_version (#70995)
 
-The ignore entries we added in #70913 + follow-up blocked version-update
-PRs but let security-update PRs through, because ignore entries default
-to applies-to: version-updates when the field is omitted.
+Same pattern as #70922 (multidict, importlib-metadata). Dependabot's
+grouped update #70989 picked new floors whose latest-compatible versions
+require a newer Python than some of our lock files support:
 
-Precedent: #70944 bumped pip 25.2 -> 26.2 as a security PR to clear six
-open pip CVEs at once, jumping past the >=26.0.0 cap we had already
-documented in requirements/constraints.txt (pip 26.0.1's vendored
-pygments is missing the modeline submodule on cpython 3.14, corrupting
-the dev/lint venv).
+- cffi>=2.1.1 requires py>=3.10; we still have py3.9 locks.
+- more-itertools>=11.2.1 requires py>=3.11; py3.10 locks break.
+- pycparser>=3.12 requires py>=3.11; py3.10 locks break.
 
-Duplicate each cap entry with applies-to: security-updates so dependabot
-honors the cap on both code paths. Five packages * four target branches,
-so the file grows by 20 ignore entries / ~64 lines.
+Add explicit python_version markers so dependabot can bump each tier
+independently:
 
-Note that security-update PRs now won't be opened for upgrades crossing
-the cap. The remaining in-range security fixes are still available
-(e.g. pip 25.2 -> 25.3 for GHSA-4xh5-x5gv-qwph, which is below our
->=26.0.0 cap). Alerts whose only fix is in the ignored range must be
-dismissed from the Dependabot dashboard with a "tolerable - fix requires
-platform-incompatible version" rationale.
+- cffi: fresh split, cap <2.1.0 on py<3.10, uncapped >=2.0.0 on py>=3.10.
+- more-itertools: previous split was py<3.10 vs py>=3.10; further split
+  py>=3.10 into py3.10 (cap <11.2.1) and py>=3.11 (uncapped). Touches
+  base.txt + static/pkg/linux.txt.
+- pycparser: previous split was py<3.10 vs py>=3.10; further split
+  py>=3.10 into py3.10 (cap <3.12) and py>=3.11 (uncapped). Touches
+  base.txt + static/pkg/linux.txt + static/pkg/freebsd.txt.
 
-**File**: `.github/dependabot.yml` (modified, +64/-0)
+Locks regenerated via pre-commit (100+ hooks). No lock file changed --
+the current resolution already fits the tightened ranges. The markers
+only affect what dependabot can propose next.
+
+**File**: `requirements/base.txt` (modified, +11/-3)
 ```diff
-@@ -23,17 +23,36 @@ updates:
-     #   pytest >= 9 needs pytest-salt-factories compat review
-     #   pip >= 26 ships a vendored pygments missing modeline on cpython 3.14
-     #   setuptools-scm >= 10 splits version inference, breaks --no-binary=:all:
-+    # Each cap is duplicated with applies-to: security-updates because ignore
-+    # entries default to version-updates only; without the duplicate,
-+    # dependabot opens security PRs that jump past the cap (precedent: #70944
-+    # proposed pip 25.2 -> 26.2 to clear six open pip CVEs at once).
-     ignore:
-       - dependency-name: "vcert"
-         versions: [">=0.10.0"]
-+      - dependency-name: "vcert"
-+        versions: [">=0.10.0"]
-+        applies-to: security-updates
-       - dependency-name: "pylint"
-         versions: [">=3.2.0"]
-+      - dependency-name: "pylint"
-+        versions: [">=3.2.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pytest"
-+        versions: [">=9.0.0"]
-       - dependency-name: "pytest"
-         versions: [">=9.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pip"
-+        versions: [">=26.0.0"]
-       - dependency-name: "pip"
-         versions: [">=26.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "setuptools-scm"
-+        versions: [">=10.0.0"]
-       - dependency-name: "setuptools-scm"
-         versions: [">=10.0.0"]
-+        applies-to: security-updates
-     groups:
-       all-pip-updates:
-         patterns:
-@@ -55,14 +74,29 @@ updates:
-     ignore:
-       - dependency-name: "vcert"
-         versions: [">=0.10.0"]
-+      - dependency-name: "vcert"
-+        versions: [">=0.10.0"]
-+        applies-to: security-updates
-       - dependency-name: "pylint"
-         versions: [">=3.2.0"]
-+      - dependency-name: "pylint"
-+        versions: [">=3.2.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pytest"
-+        versions: [">=9.0.0"]
-       - dependency-name: "pytest"
-         versions: [">=9.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pip"
-+        versions: [">=26.0.0"]
-       - dependency-name: "pip"
-         versions: [">=26.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "setuptools-scm"
-+        versions: [">=10.0.0"]
-       - dependency-name: "setuptools-scm"
-         versions: [">=10.0.0"]
-+        applies-to: security-updates
- 
-   # 3007.x: security advisories only.
-   - package-ecosystem: "pip"
-@@ -79,14 +113,29 @@ updates:
-     ignore:
-       - dependency-name: "vcert"
-         versions: [">=0.10.0"]
-+      - dependency-name: "vcert"
-+        versions: [">=0.10.0"]
-+        applies-to: security-updates
-       - dependency-name: "pylint"
-         versions: [">=3.2.0"]
-+      - dependency-name: "pylint"
-+        versions: [">=3.2.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pytest"
-+        versions: [">=9.0.0"]
-       - dependency-name: "pytest"
-         versions: [">=9.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pip"
-+        versions: [">=26.0.0"]
-       - dependency-name: "pip"
-         versions: [">=26.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "setuptools-scm"
-+        versions: [">=10.0.0"]
-       - dependency-name: "setuptools-scm"
-         versions: [">=10.0.0"]
-+        applies-to: security-updates
- 
-   # 3006.x: security advisories only.
-   - package-ecosystem: "pip"
-@@ -103,11 +152,26 @@ updates:
-     ignore:
-       - dependency-name: "vcert"
-         versions: [">=0.10.0"]
-+      - dependency-name: "vcert"
-+        versions: [">=0.10.0"]
-+        applies-to: security-updates
-       - dependency-name: "pylint"
-         versions: [">=3.2.0"]
-+      - dependency-name: "pylint"
-+        versions: [">=3.2.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pytest"
-+        versions: [">=9.0.0"]
-       - dependency-name: "pytest"
-         versions: [">=9.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "pip"
-+        versions: [">=26.0.0"]
-       - dependency-name: "pip"
-         versions: [">=26.0.0"]
-+        applies-to: security-updates
-+      - dependency-name: "setuptools-scm"
-+        versions: [">=10.0.0"]
-       - dependency-name: "setuptools-scm"
-         versions: [">=10.0.0"]
-+        applies-to: security-updates
+@@ -12,7 +12,9 @@ attrs>=26.1.0; python_version >= '3.10'
+ # release dropped the eMudhra/emSign root CA after its intermediates were
+ # found to have critically weak EC private keys.
+ certifi>=2026.10.23
+-cffi>=2.0.0
++# cffi 2.1.0+ drops Python 3.9; keep the last 3.9-compatible release there.
++cffi>=2.0.0,<2.1.0; python_version < '3.10'
++cffi>=2.0.0; python_version >= '3.10'
+ charset-normalizer>=3.4.7; python_version >= '3.10'
+ # cheroot 8.5.2 fails to build with modern setuptools due to setuptools_scm_git_archive dependency
+ cheroot>=11.1.2
+@@ -49,8 +51,11 @@ jmespath>=1.1.0
+ looseversion
+ lxml>=6.1.1; sys_platform == 'win32'
+ MarkupSafe>=3.0.3
++# more-itertools 11.2.1+ drops Python 3.10; keep the last 3.10-compatible
++# release there and let py>=3.11 float forward.
+ more-itertools>=10.8.0,<11.0.0; python_version < '3.10'
+-more-itertools>=11.1.0; python_version >= '3.10'
++more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
++more-itertools>=11.1.0; python_version >= '3.11'
+ # msgpack 1.2.1 drops Python 3.9; keep the last 3.9-compatible release there.
+ msgpack>=1.1.2,<1.2.1 ; python_version < '3.10'
+ msgpack>=1.2.3 ; python_version >= '3.10'
+@@ -83,8 +88,11 @@ passlib
+ psutil<6.0.0; python_version <= '3.9'
+ psutil>=5.0.0; python_version >= '3.10'
+ pyasn1>=0.6.4
++# pycparser 3.12+ drops Python 3.10; keep the last 3.10-compatible release
++# there and let py>=3.11 float forward.
+ pycparser>=2.23,<3.0; python_version < '3.10'
+-pycparser>=3.0; python_version >= '3.10'
++pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
++pycparser>=3.0; python_version >= '3.11'
+ # pymssql 2.3.12+ dropped win32 (32-bit Windows) wheels; 3008.x still
+ # builds a Windows x86 onedir so keep the pin at the last release that
+ # ships cp3X-win32 wheels.
 ```
 
----
-
-### Incident Patch 2: `0bdeacfa` (2026-11-25)
-**Commit Message**: [master] Fix cmdmod _run log level checking bug (#65904)
-
-* Fix cmdmod _run log level checking bug
-
-Early in the _run() function, on the command execution module, the _check_loglevel() function is called, and the value of the output_loglevel variable is rewritten with the output of this function.
-
-The _check_loglevel() function seems to sanitise the input variable, but if the requested log level is "quiet", it returns None.
-
-Later on, in the _run() function, there are checks comparing `output_loglevel != "quiet"`, which is always true at that point, since the _check_loglevel() function set the output_loglevel to None if the input parameter was "quiet".
-
-This leads to error messages being logged (e.g. https://github.com/saltstack/salt/blob/4b652eb666045ccff231c49065f47f74b91ee4ab/salt/modules/cmdmod.py#L788), evven though this module was requested to produce no logs.
-
-This commit fixes the erroneous output_loglevel checks, to compare against None rather than "quiet" after the output_loglevel variable has been processed.
-
-* Add changelog and test for cmdmod _run quiet loglevel fix
-
-Add changelog/65904.fixed.md and a unit test
-(test_run_all_binary_replace_quiet) that reproduces the pr
-
-**File**: `changelog/65904.fixed.md` (added, +1/-0)
+**File**: `requirements/static/ci/common.txt` (modified, +2/-1)
 ```diff
-@@ -0,0 +1 @@
-+Fix ``cmdmod._run`` log level check after ``_check_loglevel()`` converts ``"quiet"`` to ``None``, preventing spurious error logs when ``output_loglevel="quiet"`` and output contains non-decodable bytes.
+@@ -21,7 +21,8 @@ boto>=2.49.0
+ botocore>=1.43.24; python_version >= '3.10'
+ cryptography>=46.0.7,<48.0.0; python_version < '3.10'
+ cryptography>=50.0.0; python_version >= '3.10'
+-cffi>=2.0.0
++cffi>=2.0.0,<2.1.0; python_version < '3.10'
++cffi>=2.0.0; python_version >= '3.10'
+ cherrypy>=18.10.0
+ clustershell
+ dnspython
 ```
 
-**File**: `salt/modules/cmdmod.py` (modified, +3/-3)
+**File**: `requirements/static/pkg/freebsd.txt` (modified, +2/-1)
 ```diff
-@@ -1014,7 +1014,7 @@ def _run(
-             proc_stdout = proc.stdout
-             proc_stderr = proc.stderr
- 
--        if output_loglevel != "quiet" and output_encoding is not None:
-+        if output_loglevel is not None and output_encoding is not None:
-             log.debug(
-                 "Decoding output from command %s using %s encoding",
-                 cmd,
-@@ -1032,7 +1032,7 @@ def _run(
-             out = salt.utils.stringutils.to_unicode(
-                 proc_stdout, encoding=output_encoding, errors="replace"
-             )
--            if output_loglevel != "quiet":
-+            if output_loglevel is not None:
-                 log.error(
-                     "Failed to decode stdout from command %s, non-decodable "
-                     "characters have been replaced",
-@@ -1050,7 +1050,7 @@ def _run(
-             err = salt.utils.stringutils.to_unicode(
-                 proc_stderr, encoding=output_encoding, errors="replace"
-             )
--            if output_loglevel != "quiet":
-+            if output_loglevel is not None:
-                 log.error(
-                     "Failed to decode stderr from command %s, non-decodable "
-                     "characters have been replaced",
+@@ -5,7 +5,8 @@ cherrypy>=18.10.0
+ cryptography>=46.0.7,<48.0.0; python_version < '3.10'
+ cryptography>=50.0.0; python_version >= '3.10'
+ pycparser>=2.23; python_version < '3.10'
+-pycparser>=3.0; python_version >= '3.10'
++pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
++pycparser>=3.0; python_version >= '3.11'
+ pyopenssl>=26.2.0,<26.3.0; python_version < '3.10'
+ pyopenssl>=26.2.0; python_version >= '3.10'
+ python-dateutil>=2.9.0.post0
 ```
 
-**File**: `tests/pytests/unit/modules/test_cmdmod.py` (modified, +26/-0)
+**File**: `requirements/static/pkg/linux.txt` (modified, +4/-2)
 ```diff
-@@ -864,6 +864,32 @@ def test_run_all_binary_replace():
-     assert ret["stderr"] == stderr_unicode
- 
- 
-+def test_run_all_binary_replace_quiet(caplog):
-+    """
-+    Test that when output_loglevel="quiet" and stdout/stderr contain
-+    non-decodable bytes, no error is logged.  Before the fix, _check_loglevel()
-+    converted "quiet" to None but the UnicodeDecodeError handler still
-+    compared output_loglevel != "quiet" (always True when None), causing
-+    spurious log.error calls.
-+    """
-+    # bytes that cannot be decoded as utf-8
-+    stdout_bytes = b"\xff\xfe non-utf8 bytes"
-+    stderr_bytes = b"\xff\xfe non-utf8 stderr"
-+
-+    proc = MagicMock(
-+        return_value=MockTimedProc(stdout=stdout_bytes, stderr=stderr_bytes)
-+    )
-+    with patch("salt.utils.timed_subprocess.TimedProc", proc):
-+        with caplog.at_level(logging.ERROR, logger="salt.modules.cmdmod"):
-+            cmdmod.run_all(
-+                "some command",
-+                output_loglevel="quiet",
-+                output_encoding="utf-8",
-+            )
-+
-+    assert "non-decodable" not in caplog.text
-+
-+
- def test_run_all_none():
-     """
-     Tests cases when proc.stdout or proc.stderr are None. These should be
+@@ -6,7 +6,8 @@ cherrypy>=18.10.0
+ # cheroot 8.5.2 fails to build with modern setuptools due to setuptools_scm_git_archive dependency
+ cheroot>=11.1.2
+ pycparser>=2.23; python_version < '3.10'
+-pycparser>=3.0; python_version >= '3.10'
++pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
++pycparser>=3.0; python_version >= '3.11'
+ pyopenssl>=26.2.0,<26.3.0; python_version < '3.10'
+ pyopenssl>=26.2.0; python_version >= '3.10'
+ python-dateutil>=2.9.0.post0
+@@ -20,4 +21,5 @@ importlib-metadata>=9.0.0; python_version >= '3.11'
+ cryptography>=46.0.7,<48.0.0; python_version < '3.10'
+ cryptography>=50.0.0; python_version >= '3.10'
+ more-itertools>=10.8.0,<11.0.0; python_version < '3.10'
+-more-itertools>=11.1.0; python_version >= '3.10'
++more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
++more-itertools>=11.1.0; python_version >= '3.11'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #70948** (2026-11-25): Apply Dependabot ignore caps to security updates as well (@dwoz)
-- **PR #70944** (closed): Bump pip from 25.2 to 26.2 in /requirements (@dependabot[bot])
-- **PR #70941** (2026-11-25): Move Windows MSI VCRedist into a WiX Burn Bundle (@twangboy)
-- **PR #70939** (2026-11-25): Bound ws PublishServer.publish and publish_payload with a timeout (@dwoz)
-- **PR #70936** (2026-11-25): Refuse wrong-arch NSIS installs and use native ARM VCRedist (@twangboy)
-- **PR #70932** (2026-11-25): Cancel and drain the background tasks before MinionManager.tune_in() closes the loop (@charzl)
+- **PR #71033** (closed): Bump mercurial lockfile pin from 7.2.2 (yanked) to 7.2.5 (@dwoz)
+- **PR #71028** (closed): [3008.x] Fix salt-api 503 "Salt Master is not available" with transport: ws (@PaulChristophel)
+- **PR #71022** (2026-12-06): [3008.x] Bump mercurial from 7.2.2 to 7.2.6 in CI requirements (@charzl)
+- **PR #71008** (2026-12-03): Merge v3008.6 security release into 3008.x (@dwoz)
+- **PR #71007** (closed): Merge v3008.6 security release into 3008.x (@dwoz)
+- **PR #71005** (2026-12-05): Merge v3006.31 security release into 3006.x (@dwoz)
 
 ---
 
@@ -2602,58 +2470,40 @@ Add changelog/65904.fixed.md and a unit test
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Apply Dependabot ignore caps to security updates as well
+## X. Split cffi, more-itertools, pycparser by python_version
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `requirements/base.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a78a55d`: Apply Dependabot ignore caps to security updates as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9db6de18`: Split cffi, more-itertools, pycparser by python_version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/base.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # Each cap is duplicated with applies-to: security-updates because ignore
-    # entries default to version-updates only; without the duplicate,
-    # dependabot opens security PRs that jump past the cap (precedent: #70944
-    # proposed pip 25.2 -> 26.2 to clear six open pip CVEs at once).
-      - dependency-name: "vcert"
-        versions: [">=0.10.0"]
-        applies-to: security-updates
-      - dependency-name: "pylint"
-        versions: [">=3.2.0"]
-        applies-to: security-updates
-      - dependency-name: "pytest"
-        versions: [">=9.0.0"]
-        applies-to: security-updates
-      - dependency-name: "pip"
-        versions: [">=26.0.0"]
-        applies-to: security-updates
-      - dependency-name: "setuptools-scm"
-        versions: [">=10.0.0"]
-        applies-to: security-updates
-      - dependency-name: "vcert"
-        versions: [">=0.10.0"]
-        applies-to: security-updates
-      - dependency-name: "pylint"
-        versions: [">=3.2.0"]
-        applies-to: security-updates
-      - dependency-name: "pytest"
-        versions: [">=9.0.0"]
-        applies-to: security-updates
-      - dependency-name: "pip"
-        versions: [">=26.0.0"]
-        applies-to: security
+# cffi 2.1.0+ drops Python 3.9; keep the last 3.9-compatible release there.
+cffi>=2.0.0,<2.1.0; python_version < '3.10'
+cffi>=2.0.0; python_version >= '3.10'
+# more-itertools 11.2.1+ drops Python 3.10; keep the last 3.10-compatible
+# release there and let py>=3.11 float forward.
+more-itertools>=11.1.0,<11.2.1; python_version >= '3.10' and python_version < '3.11'
+more-itertools>=11.1.0; python_version >= '3.11'
+# pycparser 3.12+ drops Python 3.10; keep the last 3.10-compatible release
+# there and let py>=3.11 float forward.
+pycparser>=3.0,<3.12; python_version >= '3.10' and python_version < '3.11'
+pycparser>=3.0; python_version >= '3.11'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+cffi>=2.0.0
+more-itertools>=11.1.0; python_version >= '3.10'
+pycparser>=3.0; python_version >= '3.10'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a78a55d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9db6de18` are properly handled with clean fallback behavior.

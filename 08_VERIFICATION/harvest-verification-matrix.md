@@ -16599,3 +16599,9 @@
 | `CYCLE-20261206-5VV4` | `2026-12-06T04:51:04.720Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`ede3d3e6...`) |
 | `CYCLE-20261206-61ZU` | `2026-12-06T04:51:12.666Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12533` | Yes (`ade8da27...`) |
 | `CYCLE-20261206-63N0` | `2026-12-06T04:51:14.796Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12534` | Yes (`21f3a7fc...`) |
+| `CYCLE-20261206-J338` | `2026-12-06T05:01:20.612Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12535` | Yes (`c32c10e0...`) |
+| `CYCLE-20261206-J4HW` | `2026-12-06T05:01:22.436Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12536` | Yes (`55d160ba...`) |
+| `CYCLE-20261206-J8EF` | `2026-12-06T05:01:27.495Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12537` | Yes (`b5f1496a...`) |
+| `CYCLE-20261206-KR0U` | `2026-12-06T05:02:38.286Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12538, Rule 12539, Rule 12540` | Yes (`59c02bc9...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T05:03:15.198Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-225C7595` [Domain K] | Yes (`b9045b63...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T05:03:51.655Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B16AA299` [Domain H] | Yes (`48db3b9e...`) |

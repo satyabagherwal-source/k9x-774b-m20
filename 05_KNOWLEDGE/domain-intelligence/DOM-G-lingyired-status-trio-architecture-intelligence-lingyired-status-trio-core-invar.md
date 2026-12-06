@@ -4,24 +4,24 @@
 {
   "source_repository": "lingyired/status-trio",
   "source_url": "https://github.com/lingyired/status-trio",
-  "source_version": "ddc7798d",
+  "source_version": "cc99c129",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T14:50:49.056Z",
+  "timestamp": "2026-12-06T05:01:20.915Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lingyired-status-trio",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `ddc7798d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:50:49.056Z`  
+> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `cc99c129`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T05:01:20.915Z`  
 > **Learning ID**: `learn-github-lingyired-status-trio`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lingyired/status-trio:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:50:47.872Z  
+> **Harvest Timestamp**: 2026-12-06T05:01:18.936Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2255 stars
+- **Stars / Engagement**: 2280 stars
 
 ---
 
@@ -462,6 +462,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func handleDockMenuSettings() {
         environment?.settingsWindowController.show()
+    }
+
+    /// AppKit warns when a state-restorable app does not opt in. The app keeps
+    /// no custom secure state to decode, so the standard behavior is safe.
+    public func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
+        true
     }
 }
 
@@ -1408,990 +1414,616 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6ff34bb` (2026-12-02)
-**Commit Message**: perf(render): publish only when a periodic reading changed
+### Incident Patch 1: `db13cc70` (2026-12-03)
+**Commit Message**: fix(quick-actions): sync appearance switches and rename the tile to Dark Mode
 
-An @Published write notifies every observer even for an identical value, so a
-poller that assigns unconditionally re-renders the panel, the icon or a settings
-page once per tick. Guard the periodic publishers:
+- re-broadcast AppleInterfaceThemeChangedNotification after a write and
+  re-read once before reporting a failure, so a slow system settle no
+  longer rolls the tile back while the system has already moved
+- draw the appearance tile with a neutral contrast wash instead of indigo
+- rename the action to Dark Mode, with On / Off / Automatic in its
+  context menu, across all 12 languages
 
-- Apple device discovery: keep the last candidates on screen through a cycle
-  instead of emptying them (that was the list flashing once a minute), and only
-  publish a result that differs.
-- Mobile battery snapshots/failures, nearby BLE rows/failures and scanning state,
-  the live audio-input reading, and the panel brightness summary only publish
-  on change.
-- Document the rule in .agents/rules/performance.md: compare first, publish once,
-  and never empty a surface as a loading state.
-
-**File**: `.agents/rules/performance.md` (modified, +24/-0)
+**File**: `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift` (modified, +46/-8)
 ```diff
-@@ -6,6 +6,30 @@ and windows are closed.
+@@ -13,6 +13,11 @@ enum SystemAppearanceMode: String, CaseIterable, Identifiable, Sendable {
+     case automatic
  
- - Keep the app low-power at rest. Stop demand-driven work when its surface,
-   permission, or device disappears, and bound caches and retry loops.
+     var id: Self { self }
 +
-+## Publish only on change
-+
-+An `@Published` write notifies every observer even when the value is identical, so
-+an unconditional assignment in a poller re-renders the menu bar icon, the panel,
-+or a settings page once per tick for no change. Every periodic reader must
-+compare before it writes:
-+
-+```swift
-+let next = panelState(from: snapshot)
-+if battery != next { battery = next }
-+```
-+
-+- Build the value into a local `next` first, then publish it only when `!=`
-+  says so. Do this for scalars, lists, level maps and summary structs alike.
-+- The dedupe belongs at the publisher, not at each subscriber: a guard in
-+  `SystemStatusStore.publish(_:)` or a panel `publish…` helper covers every view.
-+- A periodic round must not empty a surface as a "loading" state. Keep the last
-+  answer on screen and replace it whole when the new one lands; clearing first
-+  is what makes a list flash once per cycle
-+  (`AppleDeviceDiscoveryController.startDiscovery`).
-+- Values whose meaning is a timestamp (`batteryLevelsUpdatedAt`,
-+  `nextRefreshAt`) may still publish when re-confirmed. The rule is about values
-+  a view renders.
- - Reuse the existing measurement scripts rather than inventing a benchmark:
-   `scripts/measure-menu-bar-charging-cpu.sh`,
-   `scripts/measure-dock-charging-cpu.sh`, and `scripts/measure-memory.py`.
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/AppleDeviceDiscoveryController.swift` (modified, +17/-12)
-```diff
-@@ -124,20 +124,24 @@ final class AppleDeviceDiscoveryController: ObservableObject {
-     private var isActive: Bool { isEnabled && !claims.isEmpty }
- 
-     private func updateLifecycle() {
--        if isActive { startDiscovery() }
-+        if isActive { startDiscovery(clearingPrevious: true) }
-         else { stopDiscovery(clearCandidates: false) }
-     }
- 
--    private func startDiscovery() {
-+    /// `clearingPrevious` is only true when a new active period starts. A
-+    /// periodic cycle keeps the previous answer on screen and replaces it whole
-+    /// when it lands: clearing here emptied the Apple-device rows for the length
-+    /// of every cycle, which read as the list flashing every minute.
-+    private func startDiscovery(clearingPrevious: Bool = false) {
-         guard isActive else { return }
-         refreshTask?.cancel()
-         refreshTask = nil
-         generation &+= 1
-         let currentGeneration = generation
-         discoveryGeneration = currentGeneration
--        candidates = []
-+        if clearingPrevious, !candidates.isEmpty { candidates = [] }
-         task?.cancel()
--        isDiscovering = true
-+        if !isDiscovering { isDiscovering = true }
-         let reader = self.reader
-         task = Task { [weak self, reader] in
-             do {
-@@ -164,22 +168,23 @@ final class AppleDeviceDiscoveryController: ObservableObject {
-     ) {
-         guard generation == currentGeneration, isActive else { return }
-         let sorted = values.sorted { $0.id.rowID < $1.id.rowID }
--        candidates = sorted
--        isDiscovering = false
-+        if candidates != sorted { candidates = sorted }
-+        if isDiscovering { isDiscovering = false }
-         task = nil
-         // Only a cycle that finished without any failure is evidence about which
-         // devices exist. A failed or partially failed cycle leaves the previous
-         // answer in place: a device that lived only on the failed route must not
-         // look absent.
-         if failureCategory == nil, (routeDiagnostics?.failedRouteCount ?? 0) == 0 {
--            lastSuccessfulCandidateIDs = Set(sorted.map(\.id))
-+            let ids = Set(sorted.map(\.id))
-+            if lastSuccessfulCandidateIDs != ids { lastSuccessfulCandidateIDs = ids }
-         }
-         let diagnostics = AppleDeviceDiscoveryDiagnostics.make(
-             from: sorted,
-             failureCategory: failureCategory,
-             routeDiagnostics: routeDiagnostics
-         )
--        discoveryDiagnostics = diagnostics
-+        if discoveryDiagnostics != diagnostics { discoveryDiagnostics = diagnostics }
-         logIfChanged(diagnostics, candidates: sorted)
-         if isActive {
-             scheduleRefresh()
-@@ -274,14 +279,14 @@ final class AppleDeviceDiscoveryController: ObservableObject {
-         task = nil
-         refreshTask?.cancel()
-         refreshTask = nil
--        isDiscovering = false
-+        if isDiscovering { isDiscovering = false }
-         if clearCandidates {
--            candidates = []
-+            if !candidates.isEmpty { candidates = [] }
-             // No cycle has completed for this new active period yet. Keeping an
-             // old answer would make the first frames treat "not discovered yet"
-             // as "gone" and hide rows until the first cycle lands.
--            lastSuccessfulCandidateIDs = nil
--            discoveryDiagnostics = nil
-+            if lastSuccessfulCandidateIDs != nil { lastSuccessfulCandidateIDs = nil }
-+            if discoveryDiagnostics != nil { discoveryDiagnostics = nil }
-             lastLoggedDiagnostics = nil
-         }
-     }
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +18/-15)
-```diff
-@@ -1106,8 +1106,8 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBatteryDevices.removeAll { hiddenIDs.contains($0.id) }
-         nearbyBLEReadFailures.subtract(hiddenIDs)
-         if !enabled {
--            nearbyBatteryDevices = []
--            nearbyBLEReadFailures = []
-+            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
-+            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
-             nearbyBLECandidates = []
-         }
-         scheduleNearbyRowExpiry()
-@@ -1131,8 +1131,8 @@ final class BluetoothDeviceController: ObservableObject {
-             updateNearbyBatteryScanner()
-         }
-         if !keepingResults, nearbyBLEDiscoveryRequests.isEmpty {
--            nearbyBatteryDevices = []
--            nearbyBLEReadFailures = []
-+            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
-+            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
-             nearbyBLECandidates = []
-         }
-     }
-@@ -1184,7 +1184,7 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBLESystemSleeping = sleeping
-         if sleeping {
-             nearbyBatteryScanner?.stop()
--            isDiscoveringNearbyBLEDevices = false
-+            if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
-         } else {
-             updateNearbyBatteryScanner()
-         }
-@@ -1200,7 +1200,7 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBLEDisplaySleeping = sleeping
-         if sleeping {
-             nearbyBatteryScanner?.stop()
--            isDiscoveringNearbyBLEDevices = false
-+            if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
-         } else {
-             updateNearbyBatteryScanner()
-         }
-@@ -1695,8 +1695,8 @@ final class BluetoothDeviceController: ObservableObject {
-             if nearbyBatteryScanner.isRunning || nearbyScannerCallbackIsInstalled {
-                 stopNearbyBatteryScanner(clearResults: !nearbyBLEEnabled)
-             } else if !nearbyBLEEnabled {
--                nearbyBatteryDevices = []
--                nearbyBLEReadFailures = []
-+                if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
-+                if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
-                 nearbyBLECandidates = []
-             }
-             return
-@@ -1769,11 +1769,12 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBatteryScanner.onIsScanningChanged = { [weak self] scanning in
-             Task { @MainActor [weak self] in
-                 guard let self, generation == self.nearbyScannerGeneration else { return }
--                self.isDiscoveringNearbyBLEDevices = scanning
-+                if self.isDiscoveringNearbyBLEDevices != scanning { self.isDiscoveringNearbyBLEDevices = scanning }
-             }
-         }
-         nearbyBatteryScanner.start()
--        isDiscoveringNearbyBLEDevices = nearbyBatteryScanner.isScanning
-+        let scanning = nearbyBatteryScanner.isScanning
-+        if isDiscoveringNearbyBLEDevices != scanning { isDiscoveringNearbyBLEDevices = scanning }
-         if !nearbyBatteryScanner.isRunning {
-             nearbyBatteryScanner.onDevicesChanged = nil
-             nearbyBatteryScanner.onCandidatesChanged = nil
-@@ -1805,10 +1806,10 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBLEReadTokens = [:]
-         nearbyBLEInitialReadTokens = [:]
-         nearbyScannerCallbackIsInstalled = false
--        isDiscoveringNearbyBLEDevices = false
-+        if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
-         if clearResults {
--            nearbyBatteryDevices = []
--            nearbyBLEReadFailures = []
-+            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
-+            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
-             nearbyBLECandidates = []
-         } else {
-             scheduleNearbyBatteryCacheExpiration()
-@@ -1838,8 +1839,10 @@ final class BluetoothDeviceController: ObservableObject {
-                 && now.timeIntervalSince(device.lastUpdated) <= nearbyBatteryCacheLifetime {
-             devicesByID[device.id] = device
-         }
--        nearbyBatteryDevices = devicesByID.values.sorted { $0.id.uuidString < $1.id.uuidString }
--        nearbyBLEReadFailures.subtract(accepted.map(\.id))
-+        let ordered = devicesByID.values.sorted { $0.id.uuidString < $1.id.uuidString }
-+        if nearbyBatteryDevices != ordered { nearbyBatteryDevices = ordered }
-+        let remainingFailures = nearbyBLEReadFailures.subtracting(accepted.map(\.id))
-+        if nearbyBLEReadFailures != remainingFailures { nearbyBLEReadFailures = remainingFailures }
-         scheduleNearbyBatteryCacheExpiration()
-     }
- 
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/MobileBatteryController.swift` (modified, +15/-13)
-```diff
-@@ -61,8 +61,8 @@ final class MobileBatteryController: ObservableObject {
-         if claims.isEmpty {
-             updateLifecycle()
-             if !keepingResults && !isBackgroundRefreshEnabled {
--                snapshots = []
--                failures = []
-+                if !snapshots.isEmpty { snapshots = [] }
-+                if !failures.isEmpty { failures = [] }
-             }
-         }
-     }
-@@ -118,8 +118,8 @@ final class MobileBatteryController: ObservableObject {
-             cancelActiveWork()
-             expiryTask?.cancel()
-             expiryTask = nil
--            snapshots = []
--            failures = []
-+            if !snapshots.isEmpty { snapshots = [] }
-+            if !failures.isEmpty { failures = [] }
-             return
-         }
-         updateLifecycle()
-@@ -149,9 +149,9 @@ final class MobileBatteryController: ObservableObject {
-         cancelActiveWork()
-         expiryTask?.cancel()
-         expiryTask = nil
--        snapshots = []
--        failures = []
--        isRefreshing = false
-+        if !snapshots.isEmpty { snapshots = [] }
-+        if !failures.isEmpty { failures = [] }
-+        if isRefreshing { isRefreshing = false }
-     }
- 
-     private var isEnabled: Bool { isReadingEnabled && isSurfaceVisible && !claims.isEmpty && !authorizedDeviceIDs.isEmpty }
-@@ -185,7 +185,7 @@ final class MobileBatteryController: ObservableObject {
-         readTask?.cancel()
-         readTask = nil
-         activeReadDemandIDs = []
--        isRefreshing = false
-+        if isRefreshing { isRefreshing = false }
-         refreshTask?.cancel()
-         refreshTask = nil
-     }
-@@ -207,7 +207,7 @@ final class MobileBatteryController: ObservableObject {
-         let selectedIDs = requestedIDs ?? effectiveReadIDs
-         guard !selectedIDs.isEmpty else { return }
-         activeReadDemandIDs = effectiveReadIDs
--        isRefreshing = true
-+        if !isRefreshing { isRefreshing = true }
-         readTask = Task { [weak self, reader] in
-             do {
-                 let result = try await reader.read(selectedIDs: selectedIDs)
-@@ -235,18 +235,20 @@ final class MobileBatteryController: ObservableObject {
-         let snapshots = result.snapshots.filter { requestedIdentities.contains($0.identity) }
-         readTask = nil
-         activeReadDemandIDs = []
--        isRefreshing = false
--        failures = result.failures.filter { failure in
-+        if isRefreshing { isRefreshing = false }
-+        let acceptedFailures = result.failures.filter { failure in
-             guard let deviceID = failure.deviceID else { return false }
-             return acceptedReadIDs.contains { $0.matchesHelperIdentifier(deviceID) }
-         }
-+        if failures != acceptedFailures { failures = acceptedFailures }
- 
-         if !snapshots.isEmpty {
-             var byIdentity = Dictionary(uniqueKeysWithValues: self.snapshots.map { ($0.identity, $0) })
-             for snapshot in snapshots {
-                 byIdentity[snapshot.identity] = snapshot
-             }
--            self.snapshots = byIdentity.values.sorted { $0.identity < $1.identity }
-+            let ordered = byIdentity.values.sorted { $0.identity < $1.identity }
-+            if self.snapshots != ordered { self.snapshots = ordered }
-         }
-         for snapshot in snapshots {
-             guard let parentID = snapshot.parentID else { continue }
-@@ -345,7 +347,7 @@ final class MobileBatteryController: ObservableObject {
-     private func pruneExpiredSnapshots() {
-         let now = clock()
-         let fresh = snapshots.filter { now < $0.observedAt.addingTimeInterval(Self.cacheLifetime) }
--        if fresh.count != snapshots.count { snapshots = fresh }
-+        if fresh != snapshots { snapshots = fresh }
-     }
- 
++    /// Right-click menu order: the on/off switch first, then the policy. The
++    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
++    /// as Off; Automatic only changes what happens over time.
++    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
  }
-```
-
-**File**: `Sources/StatusTrioCore/Presentation/Panel/StatusPanelViewModel.swift` (modified, +2/-1)
-```diff
-@@ -1506,11 +1506,12 @@ final class StatusPanelViewModel: ObservableObject {
-             publishAudioInput(mapInput(store.liveInput))
-         }
-         if isVisible(.brightness) {
--            brightness = BrightnessPanelMapper.map(
-+            let next = BrightnessPanelMapper.map(
-                 store.popupSnapshot.brightness,
-                 localization: localization,
-                 hiddenDisplayIDs: settings.hiddenBrightnessDisplayIDs
-             )
-+            if brightness != next { brightness = next }
-         }
-         if isVisible(.inputSource) {
-             publishInputSource(
-```
-
-**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +2/-2)
-```diff
-@@ -1965,11 +1965,11 @@ final class SystemStatusStore: ObservableObject {
-                 // user is currently scrolling.
-                 var reconciled = value
-                 reconciled.scalar = pending
--                liveInput = reconciled
-+                if liveInput != reconciled { liveInput = reconciled }
-                 return
-             }
-         }
--        liveInput = value
-+        if liveInput != value { liveInput = value }
+ 
+ struct SystemAppearanceSnapshot: Equatable, Sendable {
+@@ -94,13 +99,31 @@ final class SkyLightAppearanceAccess: SystemAppearanceAccessing {
+         // manual choice first pins the policy to manual.
+         setAutomaticFunction(false)
+         setDarkFunction(dark)
+-        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
++        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
++        Self.reannounceThemeChange()
++        return applied
      }
  
-     /// Starts and stops the wired link read.
-```
-
-**File**: `Tests/StatusTrioCoreTests/AppleDeviceDiscoveryControllerTests.swift` (modified, +27/-1)
-```diff
-@@ -35,6 +35,30 @@ final class AppleDeviceDiscoveryControllerTests: XCTestCase {
-         await reader.finishAll()
-     }
- 
-+    /// A periodic cycle must not empty the rows while it runs: the panel read
-+    /// that as the Apple-device list flashing once a minute.
-+    func testPeriodicCycleKeepsTheRowsUntilItsResultLands() async {
-+        let reader = ControlledMobileBatteryReader()
-+        let controller = AppleDeviceDiscoveryController(reader: reader)
-+        controller.request("foreground-summary")
-+        controller.setEnabled(true)
-+        await waitUntil { await reader.discoveryCount == 1 }
-+        await reader.completeDiscovery(0, with: [candidate(id: "phone-1", model: "iPhone18,1")])
-+        await waitUntil { controller.candidates.count == 1 }
-+
-+        controller.refresh()
-+        await waitUntil { await reader.discoveryCount == 2 }
-+        XCTAssertEqual(
-+            controller.candidates.count, 1,
-+            "A periodic cycle keeps the last answer on screen until the new one lands"
-+        )
-+        await reader.completeDiscovery(1, with: [candidate(id: "phone-1", model: "iPhone18,1")])
-+        await waitUntil { !controller.isDiscovering }
-+        XCTAssertEqual(controller.candidates.count, 1)
-+        controller.stop()
-+        await reader.finishAll()
+     func setAutomatic(_ automatic: Bool) -> Bool {
+         guard isAvailable, let setAutomaticFunction else { return false }
+         setAutomaticFunction(automatic)
+-        return read()?.isAutomatic == automatic
++        let applied = read()?.isAutomatic == automatic
++        Self.reannounceThemeChange()
++        return applied
 +    }
 +
-     func testForegroundClaimRequiresEnabledMasterAndNeverReadsBattery() async {
-         let reader = ControlledMobileBatteryReader()
-         let controller = AppleDeviceDiscoveryController(reader: reader)
-@@ -102,7 +126,9 @@ final class AppleDeviceDiscoveryControllerTests: XCTestCase {
-         controller.refresh()
++    /// Re-broadcasts the system's appearance-change notification after a write.
++    ///
++    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
++    /// receiving app that reads `effectiveAppearance` while the bridge is still
++    /// settling keeps painting the old theme until the *next* change. Posting
++    /// once more makes those apps re-read the settled value, which is what the
++    /// Appearance settings pane's own switch effectively does.
++    private static func reannounceThemeChange() {
++        DistributedNotificationCenter.default().post(
++            name: Notification.Name("AppleInterfaceThemeChangedNotification"),
++            object: nil
++        )
+     }
  
-         XCTAssertGreaterThan(controller.discoveryGeneration, firstGeneration)
--        XCTAssertTrue(controller.candidates.isEmpty)
-+        // The rows stay up until the new cycle lands: emptying them here made
-+        // the Apple-device list flash on every periodic cycle.
-+        XCTAssertEqual(controller.candidates.count, 1)
-         controller.setEnabled(false)
-         controller.stop()
-         await reader.finishAll()
-```
-
----
-
-### Incident Patch 2: `4fe39649` (2026-12-02)
-**Commit Message**: fix(bluetooth): publish the report and the accessory levels as one map
-
-A level read published the report first and let the accessory power source add
-the levels it carries a few milliseconds later. For a device the report cannot
-describe (the mouse whose 45% only the accessory source knows) that took the
-level off its row and put it back — a flash at panel-open speed, and one that
-also fed the battery-first row ranking.
-
-The read now asks the second source first and publishes once: the merged map when
-it answers, the report alone when it does not. A 250 ms deadline keeps a stuck
-accessory read from holding the list back, a superseded read drops its pending
-merge, and a failed report still publishes its failure line.
-
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +95/-57)
-```diff
-@@ -312,6 +312,7 @@ final class CoreBluetoothStateMonitor: NSObject, @preconcurrency CBCentralManage
- }
+     private static func resolve<T>(_ handle: UnsafeMutableRawPointer, _ name: String) -> T? {
+@@ -119,6 +142,8 @@ final class SystemAppearanceController: ObservableObject {
+     @Published private(set) var lastError: String?
  
+     private let access: any SystemAppearanceAccessing
++    /// A re-read that is still waiting for the system to settle after a write.
++    private var pendingConfirmation: DispatchWorkItem?
  
-+
- @MainActor
- final class BluetoothDeviceController: ObservableObject {
-     @Published private(set) var devices: [BluetoothDevice] = []
-@@ -398,6 +399,12 @@ final class BluetoothDeviceController: ObservableObject {
-     /// described. A demand inside the throttle window is skipped only while both
-     /// still match what is on screen: a device that joined or left is something
-     /// that read cannot vouch for.
-+    /// Identifies the accessory merge in flight so its answer, its deadline, and
-+    /// a newer read cannot publish each other's maps.
-+    private var accessoryMergeID: UInt64 = 0
-+    /// How long a level read waits for the second source before publishing what
-+    /// the report carries on its own.
-+    private let accessoryMergeDeadline: Duration
-     private var lastBatteryReadCompletedAt: Date?
-     private var lastBatteryReadConnectedAddresses: Set<String> = []
-     /// Whether that read ran with the summary surface on screen. The summary is
-@@ -634,6 +641,7 @@ final class BluetoothDeviceController: ObservableObject {
-         nearbyBatteryScanner: (any BluetoothLEBatteryScanning)? = nil,
-         batteryLevelCacheLifetime: TimeInterval = BluetoothDeviceController.defaultBatteryLevelCacheLifetime,
-         batteryReadThrottle: TimeInterval = BluetoothDeviceController.defaultBatteryReadThrottle,
-+        accessoryMergeDeadline: Duration = .milliseconds(250),
-         now: @escaping @Sendable () -> Date = Date.init,
-     ) {
-         self.worker = worker
-@@ -648,6 +656,7 @@ final class BluetoothDeviceController: ObservableObject {
-         self.safetyNetSleep = safetyNetSleep
-         self.batteryLevelCacheLifetime = batteryLevelCacheLifetime
-         self.batteryReadThrottle = batteryReadThrottle
-+        self.accessoryMergeDeadline = accessoryMergeDeadline
-         self.now = now
-         // The default bag reaches the same centers the controller was given, so
-         // an injected `NotificationCenter` keeps driving the controller.
-@@ -1414,28 +1423,32 @@ final class BluetoothDeviceController: ObservableObject {
-                 // state from a report that carries no level for any device: the
-                 // panel reports it once instead of staying silent.
-                 let connectedLevels = levels.map { self.connectedBatteryLevels($0) }
--                let failed = levels == nil
--                if self.batteryLevelsReadFailed != failed {
--                    self.batteryLevelsReadFailed = failed
--                }
--                let published = connectedLevels ?? [:]
--                if self.batteryLevels != published {
--                    self.batteryLevels = published
--                }
--                self.batteryLevelsUpdatedAt = failed ? nil : self.now()
--                self.hasCompletedBatteryRead = true
--                if levels == nil {
--                    // A failed read proves the cache is not what the system
--                    // currently reports, so it must not be drawn on the next open.
--                    self.invalidateBatteryLevelCache()
-+                // Publish once. The report lands in two parts for the devices
-+                // it cannot describe — the primary levels, then the accessory
-+                // power source's — and publishing the first part alone took a
-+                // level off a row for a few frames before the second part put it
-+                // back. The second source is asked first instead, with a short
-+                // deadline so a source that never answers cannot hold the list
-+                // back.
-+                let needsAccessory = self.accessoryBatteryReader != nil
-+                    && BluetoothBatteryLevelFallback.isNeeded(
-+                        levels: connectedLevels,
-+                        devices: self.devices,
-+                        needsChargingState: self.hasBluetoothSummarySurface
-+                    )
-+                if needsAccessory {
-+                    self.startAccessoryMerge(
-+                        request: request,
-+                        primary: connectedLevels,
-+                        readFailed: levels == nil
-+                    )
-                 } else {
--                    self.recordBatteryLevelCache(connectedLevels)
--                    self.recordBatteryReadCompletion()
-+                    self.publishBatteryRead(
-+                        connectedLevels,
-+                        readFailed: levels == nil,
-+                        observedAt: self.now()
-+                    )
-                 }
--                // The primary source is published first and on its own. The
--                // second source is an addition to it, never a precondition for
--                // it, so a read that never answers cannot hold the list back.
--                self.readAccessoryLevelsIfNeeded(request: request, levels: connectedLevels)
-             }
+     init(access: any SystemAppearanceAccessing = SkyLightAppearanceAccess()) {
+         self.access = access
+@@ -154,6 +179,8 @@ final class SystemAppearanceController: ObservableObject {
+             refresh()
+             return
          }
-   
-```
-
-**File**: `docs/bluetooth-status.md` (modified, +15/-0)
-```diff
-@@ -277,6 +277,21 @@ report keeps its line under the list unless the second source actually supplied
- level, so a report that failed outright is never quietly replaced by a partial
- answer.
- 
-+### The report and the second source are published together
-+
-+A level read used to publish the report first and let the second source add what
-+it carried a few milliseconds later. For a device the report cannot describe — the
-+mouse whose reading only the accessory source has — that briefly took the level
-+off a row and put it back: at panel-open speed it read as a flash, and the
-+battery-first row ranking moved the row with it. The read now asks the second
-+source first and publishes one map when it answers.
-+
-+The wait is bounded (`BluetoothDeviceController`'s 250 ms accessory-merge
-+deadline): a second source that never answers publishes the report on its own, so
-+a stuck accessory read still cannot hold the list back. A read that is superseded
-+by a newer one drops its pending merge, and a failed report still publishes its
-+failure line.
-+
- ## Levels refresh on the system's own notifications
- 
- Every monitored connection event advances the connection generation before
-```
-
----
-
-### Incident Patch 3: `4d7f3d30` (2026-12-02)
-**Commit Message**: fix(bluetooth): keep the last rows and levels through a close and a connection event
-
-Reopening the panel blanked the battery rows until a fresh read landed. The log
-showed why: the connection notification that registering fires advanced the
-event handler straight after the open, and that handler cleared the levels, while
-the store's demand reconcile ran a release right after the claim and cleared the
-rows again.
-
-- A released claim, a stopped monitoring session, and a connection event no
-  longer take the reading off screen. They stop and invalidate the read (the gate
-  still drops a completion from the previous snapshot) but keep what is drawn:
-  the reopened panel would redraw exactly that. The rows are kept the same way,
-  so nothing is dropped only to be rebuilt from the cache.
-- What a surface may draw is now aged at draw time
-  (`displayableBatteryLevels`, thirty minutes) instead of by clearing the stored
-  map. A failed read still withdraws it.
-- Turning "show battery levels" off is a display policy: the view passes an empty
-  map and stops claiming, while the reading stays for the next time it is on.
-- Docs and the tests that pinned the old clear-on-claim rule follow the n
-
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +31/-9)
-```diff
-@@ -368,7 +368,6 @@ final class BluetoothDeviceController: ObservableObject {
-     /// draws its cached device rows with this, so a row and its level arrive in
-     /// the same paint instead of the level trailing the row by a frame or a read.
-     var displayableBatteryLevels: [String: BluetoothBatteryLevel] {
--        guard batteryLevels.isEmpty else { return batteryLevels }
-         guard !batteryLevelsReadFailed else { return [:] }
-         switch availability {
-         case .idle, .initializing, .available:
-@@ -377,6 +376,12 @@ final class BluetoothDeviceController: ObservableObject {
-              .poweredOff, .unavailable, .failed:
-             return [:]
++        pendingConfirmation?.cancel()
++        pendingConfirmation = nil
+         isApplying = true
+         lastError = nil
+         let applied: Bool
+@@ -164,12 +191,23 @@ final class SystemAppearanceController: ObservableObject {
+             applied = access.setDark(mode == .dark)
          }
-+        if !batteryLevels.isEmpty {
-+            // The published map outlives the claim that read it, so it is aged
-+            // against the same window as the remembered one.
-+            guard let observedAt = batteryLevelsUpdatedAt,
-+                  now().timeIntervalSince(observedAt) <= batteryLevelCacheLifetime else { return [:] }
+         snapshot = access.read()
+-        if !applied || snapshot?.mode != mode {
+-            // Never leave a fabricated switch state: re-read whichever theme the
+-            // system actually settled on and surface the failure.
+-            snapshot = access.read()
+-            lastError = "The system appearance did not change."
++        guard !applied || snapshot?.mode != mode else {
++            isApplying = false
++            return
 +        }
-         guard let readAt = cachedBatteryLevelsReadAt,
-               now().timeIntervalSince(readAt) <= batteryLevelCacheLifetime else { return [:] }
-         let connected = connectedAddressesForRead
-@@ -865,11 +870,16 @@ final class BluetoothDeviceController: ObservableObject {
++        // The system can apply the write a beat after the bridge reads it back.
++        // Re-read once before reporting a failure, otherwise the tile rolls
++        // back to the old theme while the system has already moved on.
++        let work = DispatchWorkItem { [weak self] in
++            guard let self else { return }
++            self.pendingConfirmation = nil
++            self.snapshot = self.access.read()
++            if self.snapshot?.mode != mode {
++                self.lastError = "The system appearance did not change."
++            }
++            self.isApplying = false
          }
-         invalidateDeviceRead()
-         stopNearbyBatteryScanner(clearResults: true)
--        clearBatteryLevels()
-+        // The level stays: it is the same in-memory reading the reopened panel
-+        // would draw a moment later, and blanking here is what made every
-+        // reopen wait for a fresh read. `displayableBatteryLevels` ages it.
-+        invalidateBatteryReadKeepingLevels()
-         clearDeviceActions()
--        devices = []
--        hasLoadedDevices = false
--        batteryLevelsReadFailed = false
-+        // The rows stay too. They are the same in-memory list the reopened panel
-+        // would draw, and dropping them only to redraw an identical list from the
-+        // cache is what made the section flash on every reopen. The next read
-+        // replaces them only if it differs, and a radio that went away still
-+        // clears them below (`receiveSystemState`).
-         nearbyBLEDiscoveryRequests.removeAll()
-         visibleNearbyBLERequests.removeAll()
-         nearbyBatteryCacheExpirationTask?.cancel()
-@@ -1261,8 +1271,11 @@ final class BluetoothDeviceController: ObservableObject {
-             return
+-        isApplying = false
++        pendingConfirmation = work
++        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(150), execute: work)
+     }
+ }
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "قائمة الإجراءات السريعة";
+ "settings.quickActions.listHint" = "حدّد إجراءً لإظهاره في لوحة الحالة. اسحب لإعادة الترتيب.";
+ "quickActions.category.system" = "النظام";
+-"quickActions.action.appearanceMode" = "المظهر";
+-"quickActions.action.appearanceMode.short" = "المظهر";
+-"quickActions.action.appearanceMode.description" = "يبدّل النظام بين الفاتح والداكن. انقر بالزر الأيمن لاختيار تلقائي.";
++"quickActions.action.appearanceMode" = "الوضع الداكن";
++"quickActions.action.appearanceMode.short" = "الوضع الداكن";
++"quickActions.action.appearanceMode.description" = "يشغّل وضع النظام الداكن أو يوقفه. انقر بالزر الأيمن لاختيار تلقائي.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "يقلّل الضوء الأزرق. يتحكم بمفتاح Night Shift في النظام.";
+-"quickActions.appearance.light" = "فاتح";
+-"quickActions.appearance.dark" = "داكن";
++"quickActions.appearance.light" = "إيقاف";
++"quickActions.appearance.dark" = "تشغيل";
+ "quickActions.appearance.automatic" = "تلقائي";
+-"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الفاتح/الداكن · النقر الأيمن يختار تلقائي";
++"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الوضع الداكن · النقر الأيمن يختار تلقائي";
+ "quickActions.tile.helpNightShift" = "النقر الأيسر يشغّل/يوقف Night Shift.";
+ "quickActions.action.lockScreen" = "قفل الشاشة";
+ "quickActions.action.lockScreen.short" = "قفل";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "Liste der Schnellaktionen";
+ "settings.quickActions.listHint" = "Häkchen setzen, um die Aktion im Statusfenster anzuzeigen. Zum Sortieren ziehen.";
+ "quickActions.category.system" = "System";
+-"quickActions.action.appearanceMode" = "Erscheinungsbild";
+-"quickActions.action.appearanceMode.short" = "Erscheinungsbild";
+-"quickActions.action.appearanceMode.description" = "Wechselt das System zwischen Hell und Dunkel. Rechtsklick wählt Automatisch.";
++"quickActions.action.appearanceMode" = "Dunkelmodus";
++"quickActions.action.appearanceMode.short" = "Dunkelmodus";
++"quickActions.action.appearanceMode.description" = "Schaltet den Dunkelmodus des Systems ein oder aus. Rechtsklick wählt Automatisch.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "Reduziert blaues Licht. Steuert den System-Schalter „Night Shift“.";
+-"quickActions.appearance.light" = "Hell";
+-"quickActions.appearance.dark" = "Dunkel";
++"quickActions.appearance.light" = "Aus";
++"quickActions.appearance.dark" = "Ein";
+ "quickActions.appearance.automatic" = "Automatisch";
+-"quickActions.tile.helpAppearance" = "Linksklick wechselt Hell/Dunkel · Rechtsklick wählt Automatisch";
++"quickActions.tile.helpAppearance" = "Linksklick schaltet den Dunkelmodus · Rechtsklick wählt Automatisch";
+ "quickActions.tile.helpNightShift" = "Linksklick schaltet Night Shift um.";
+ "quickActions.action.lockScreen" = "Bildschirm sperren";
+ "quickActions.action.lockScreen.short" = "Sperren";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1727,16 +1727,16 @@
+ "settings.quickActions.list" = "Quick action list";
+ "settings.quickActions.listHint" = "Tick an action to show it in the status panel. Drag to reorder.";
+ "quickActions.category.system" = "System";
+-"quickActions.action.appearanceMode" = "Appearance";
+-"quickActions.action.appearanceMode.short" = "Appearance";
+-"quickActions.action.appearanceMode.description" = "Switch the system between Light and Dark. Right-click to choose Automatic.";
++"quickActions.action.appearanceMode" = "Dark Mode";
++"quickActions.action.appearanceMode.short" = "Dark Mode";
++"quickActions.action.appearanceMode.description" = "Turn the system dark mode on or off. Right-click to choose Automatic.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "Reduce blue light. Controls the system Night Shift switch.";
+-"quickActions.appearance.light" = "Light";
+-"quickActions.appearance.dark" = "Dark";
++"quickActions.appearance.light" = "Off";
++"quickActions.appearance.dark" = "On";
+ "quickActions.appearance.automatic" = "Automatic";
+-"quickActions.tile.helpAppearance" = "Left-click toggles Light/Dark · Right-click chooses Automatic";
++"quickActions.tile.helpAppearance" = "Left-click toggles Dark Mode · Right-click chooses Automatic";
+ "quickActions.tile.helpNightShift" = "Left-click toggles Night Shift.";
+ "quickActions.action.lockScreen" = "Lock Screen";
+ "quickActions.action.lockScreen.short" = "Lock";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/es.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "Lista de acciones rápidas";
+ "settings.quickActions.listHint" = "Marca una acción para mostrarla en el panel de estado. Arrastra para reordenar.";
+ "quickActions.category.system" = "Sistema";
+-"quickActions.action.appearanceMode" = "Apariencia";
+-"quickActions.action.appearanceMode.short" = "Apariencia";
+-"quickActions.action.appearanceMode.description" = "Cambia el sistema entre claro y oscuro. Clic derecho para elegir Automático.";
++"quickActions.action.appearanceMode" = "Modo oscuro";
++"quickActions.action.appearanceMode.short" = "Modo oscuro";
++"quickActions.action.appearanceMode.description" = "Activa o desactiva el modo oscuro del sistema. Clic derecho para elegir Automático.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "Reduce la luz azul. Controla el interruptor Night Shift del sistema.";
+-"quickActions.appearance.light" = "Claro";
+-"quickActions.appearance.dark" = "Oscuro";
++"quickActions.appearance.light" = "Desactivado";
++"quickActions.appearance.dark" = "Activado";
+ "quickActions.appearance.automatic" = "Automático";
+-"quickActions.tile.helpAppearance" = "Clic izquierdo alterna claro/oscuro · Clic derecho elige Automático";
++"quickActions.tile.helpAppearance" = "Clic izquierdo alterna el modo oscuro · Clic derecho elige Automático";
+ "quickActions.tile.helpNightShift" = "Clic izquierdo activa/desactiva Night Shift.";
+ "quickActions.action.lockScreen" = "Bloquear pantalla";
+ "quickActions.action.lockScreen.short" = "Bloquear";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/fr.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "Liste des actions rapides";
+ "settings.quickActions.listHint" = "Cochez une action pour l’afficher dans le panneau d’état. Faites glisser pour réordonner.";
+ "quickActions.category.system" = "Système";
+-"quickActions.action.appearanceMode" = "Apparence";
+-"quickActions.action.appearanceMode.short" = "Apparence";
+-"quickActions.action.appearanceMode.description" = "Bascule le système entre clair et sombre. Clic droit pour choisir Automatique.";
++"quickActions.action.appearanceMode" = "Mode sombre";
++"quickActions.action.appearanceMode.short" = "Mode sombre";
++"quickActions.action.appearanceMode.description" = "Active ou désactive le mode sombre du système. Clic droit pour choisir Automatique.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "Réduit la lumière bleue. Contrôle l’interrupteur Night Shift du système.";
+-"quickActions.appearance.light" = "Clair";
+-"quickActions.appearance.dark" = "Sombre";
++"quickActions.appearance.light" = "Désactivé";
++"quickActions.appearance.dark" = "Activé";
+ "quickActions.appearance.automatic" = "Automatique";
+-"quickActions.tile.helpAppearance" = "Clic gauche bascule clair/sombre · Clic droit choisit Automatique";
++"quickActions.tile.helpAppearance" = "Clic gauche bascule le mode sombre · Clic droit choisit Automatique";
+ "quickActions.tile.helpNightShift" = "Clic gauche active/désactive Night Shift.";
+ "quickActions.action.lockScreen" = "Verrouiller l’écran";
+ "quickActions.action.lockScreen.short" = "Verrouiller";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/it.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "Elenco azioni rapide";
+ "settings.quickActions.listHint" = "Seleziona un’azione per mostrarla nel pannello di stato. Trascina per riordinare.";
+ "quickActions.category.system" = "Sistema";
+-"quickActions.action.appearanceMode" = "Aspetto";
+-"quickActions.action.appearanceMode.short" = "Aspetto";
+-"quickActions.action.appearanceMode.description" = "Passa il sistema tra chiaro e scuro. Clic destro per scegliere Automatico.";
++"quickActions.action.appearanceMode" = "Modalità scura";
++"quickActions.action.appearanceMode.short" = "Modalità scura";
++"quickActions.action.appearanceMode.description" = "Attiva o disattiva la modalità scura del sistema. Clic destro per scegliere Automatico.";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "Riduce la luce blu. Controlla l’interruttore Night Shift di sistema.";
+-"quickActions.appearance.light" = "Chiaro";
+-"quickActions.appearance.dark" = "Scuro";
++"quickActions.appearance.light" = "Disattivata";
++"quickActions.appearance.dark" = "Attivata";
+ "quickActions.appearance.automatic" = "Automatico";
+-"quickActions.tile.helpAppearance" = "Clic sinistro alterna chiaro/scuro · Clic destro sceglie Automatico";
++"quickActions.tile.helpAppearance" = "Clic sinistro attiva la modalità scura · Clic destro sceglie Automatico";
+ "quickActions.tile.helpNightShift" = "Clic sinistro attiva/disattiva Night Shift.";
+ "quickActions.action.lockScreen" = "Blocca schermo";
+ "quickActions.action.lockScreen.short" = "Blocca";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ja.lproj/Localizable.strings` (modified, +6/-6)
+```diff
+@@ -1728,16 +1728,16 @@
+ "settings.quickActions.list" = "クイック操作一覧";
+ "settings.quickActions.listHint" = "チェックした項目がステータスパネルに表示されます。ドラッグで並べ替えできます。";
+ "quickActions.category.system" = "システム";
+-"quickActions.action.appearanceMode" = "外観モード";
+-"quickActions.action.appearanceMode.short" = "外観";
+-"quickActions.action.appearanceMode.description" = "システムのライト/ダーク外観を切り替えます。右クリックで自動を選択。";
++"quickActions.action.appearanceMode" = "ダークモード";
++"quickActions.action.appearanceMode.short" = "ダークモード";
++"quickActions.action.appearanceMode.description" = "システムのダークモードを切り替えます。右クリックで自動を選択。";
+ "quickActions.action.nightShift" = "Night Shift";
+ "quickActions.action.nightShift.short" = "Night Shift";
+ "quickActions.action.nightShift.description" = "ブルーライトを抑えます。システムの Night Shift スイッチを操作します。";
+-"quickActions.appearance.light" = "ライト";
+-"quickActions.appearance.dark" = "ダーク";
++"quickActions.appearance.light" = "オフ";
++"quickActions.appearance.dark" = "オン";
+ "quickActions.appearance.automatic" = "自動";
+-"quickActions.tile.helpAppearance" = "左クリックでライト/ダーク切替 · 右クリックで自動を選択";
++"quickActions.tile.helpAppearance" = "左クリックでダークモード切替 · 右クリックで自動を選択";
+ "quickActions.tile.helpNightShift" = "左クリックで Night Shift を切替。";
+ "quickActions.action.lockScreen" = "画面をロック";
+ "quickActions.action.lockScreen.short" = "ロック";
+```
+
+---
+
+### Incident Patch 2: `4f2bfb2b` (2026-12-04)
+**Commit Message**: fix(panel): 厂商耳机读取结束后不再保留空胶囊占位
+
+- 音量输出行的胶囊骨架只在厂商控制"还在读"时显示：HUAWEI / Redmi /
+  OPPO 的首次读取一旦结束（成功或失败），对应地址标记为已结束，
+  不再声称控制即将出现。
+- OPPO Enco Air4（新声版）读不到控制时，行下原本永久保留三颗空胶囊；
+  现在读取结束后直接收起。
+- 设备断开重连时清除该标记，重连后仍有一次占位，布局不跳。
+
+**File**: `Sources/StatusTrioCore/Audio/BluetoothListeningModeController.swift` (modified, +24/-3)
+```diff
+@@ -184,6 +184,16 @@ final class BluetoothListeningModeController: ObservableObject {
+     private var oppoRefreshTasks: [String: Task<Void, Never>] = [:]
+     private var oppoReadTokens: [String: DeviceOperationToken] = [:]
+ 
++    /// Vendor addresses (HUAWEI / Redmi / OPPO) whose discovery attempt has
++    /// finished at least once since the device connected. The volume row draws a
++    /// one-line capsule skeleton only while the first read can still produce a
++    /// control; once a read settles without one (no profile, no answer, or a
++    /// model we cannot drive), the row must stop claiming a control is coming.
++    /// Without this a headset that never answers keeps three empty capsules
++    /// forever. Cleared when the device leaves the eligible set, so a reconnect
++    /// gets one fresh placeholder.
++    private var settledVendorAddresses: Set<String> = []
++
+     init(
+         hal: BluetoothListeningModeHAL = BluetoothListeningModeHAL(),
+         endpointProvider: any CoreAudioBluetoothEndpointProviding = CoreAudioBluetoothListeningModeEndpointProvider(),
+@@ -355,6 +365,7 @@ final class BluetoothListeningModeController: ObservableObject {
+             retireChangeToken(for: address)
+             presentations[address] = nil
+             resolvedEndpoints[address] = nil
++            settledVendorAddresses.remove(address)
          }
-         batteryLevelsEnabled = enabled
--        // Levels read for a released claim must not outlive it.
--        clearBatteryLevels()
-+        // The last level stays on screen through a released claim. It is the same
-+        // in-memory reading the panel is about to redraw, and blanking it here is
-+        // what made every reopen wait for a fresh read. `displayableBatteryLevels`
-+        // ages it; a device that left is pruned by the next device list.
-+        invalidateBatteryReadKeepingLevels()
-         // The registration follows the claim: it is only worth holding while a
-         // surface is actually showing levels.
-         updateAccessoryBatteryEvents()
-@@ -1510,6 +1523,16 @@ final class BluetoothDeviceController: ObservableObject {
+         huaweiAddresses = addresses
+ 
+@@ -377,6 +388,7 @@ final class BluetoothListeningModeController: ObservableObject {
+                     if self.huaweiReadTokens[address] == token {
+                         self.huaweiRefreshTasks[address] = nil
+                         self.huaweiReadTokens[address] = nil
++                        self.settledVendorAddresses.insert(address)
+                     }
+                 }
+                 let delays = self.presentations[address] == nil
+@@ -438,6 +450,7 @@ final class BluetoothListeningModeController: ObservableObject {
+             retireChangeToken(for: address)
+             presentations[address] = nil
+             resolvedEndpoints[address] = nil
++            settledVendorAddresses.remove(address)
+             // Drop the persistent RFCOMM session for a device that disconnected
+             // or left the eligible set.
+             redmiTransport.close(address: address)
+@@ -465,6 +478,7 @@ final class BluetoothListeningModeController: ObservableObject {
+                     if self.redmiReadTokens[address] == token {
+                         self.redmiRefreshTasks[address] = nil
+                         self.redmiReadTokens[address] = nil
++                        self.settledVendorAddresses.insert(address)
+                     }
+                 }
+                 do {
+@@ -512,6 +526,7 @@ final class BluetoothListeningModeController: ObservableObject {
+             retireChangeToken(for: address)
+             presentations[address] = nil
+             resolvedEndpoints[address] = nil
++            settledVendorAddresses.remove(address)
+             oppoTransport.close(address: address)
          }
+         oppoAddresses = addresses
+@@ -532,6 +547,7 @@ final class BluetoothListeningModeController: ObservableObject {
+                     if self.oppoReadTokens[address] == token {
+                         self.oppoRefreshTasks[address] = nil
+                         self.oppoReadTokens[address] = nil
++                        self.settledVendorAddresses.insert(address)
+                     }
+                 }
+                 do {
+@@ -817,10 +833,14 @@ final class BluetoothListeningModeController: ObservableObject {
+ 
+ 
+     /// Whether this endpoint belongs to a vendor headset (HUAWEI / Redmi / OPPO)
+-    /// whose listening-mode control is still being read. The volume row holds a
+-    /// one-line placeholder instead of growing a row when the read settles.
++    /// whose listening-mode control is still being read for the first time. The
++    /// volume row holds a one-line placeholder instead of growing a row when the
++    /// read settles. A read that has already settled without a control (or with
++    /// one we cannot drive) is not "still being read": the row must draw nothing
++    /// instead of holding three empty capsules forever.
+     func expectsVendorControl(forEndpoint endpoint: AudioDeviceID) -> Bool {
+-        guard let address = address(forEndpoint: endpoint) else { return false }
++        guard let address = address(forEndpoint: endpoint),
++              !settledVendorAddresses.contains(address) else { return false }
+         return huaweiAddresses.contains(address)
+             || redmiAddresses.contains(address)
+             || oppoAddresses.contains(address)
+@@ -946,6 +966,7 @@ final class BluetoothListeningModeController: ObservableObject {
+         redmiAddresses.removeAll()
+         oppoTransport.closeAll()
+         oppoAddresses.removeAll()
++        settledVendorAddresses.removeAll()
      }
  
-+    /// Advances the read gate so a completion from the previous snapshot cannot
-+    /// publish, without taking the level off screen. A connection change is the
-+    /// system's cue to re-read, not a reason to blank the rows while it does:
-+    /// the fresh device list decides which levels still apply, and a device that
-+    /// really left is pruned by the connected filter on the way through.
-+    private func invalidateBatteryReadKeepingLevels() {
-+        _ = batteryRequestGate.advance()
-+        if batteryLevelsReadFailed { batteryLevelsReadFailed = false }
+     // MARK: - External `lstm` changes
+```
+
+**File**: `Tests/StatusTrioCoreTests/HuaweiListeningModeTests.swift` (modified, +58/-0)
+```diff
+@@ -551,6 +551,64 @@ final class HuaweiListeningModeControllerTests: XCTestCase {
+         )
+     }
+ 
++    /// A vendor read that settles without a control must stop claiming one is
++    /// coming. The reported OPPO Enco Air4 (新声版) keeps three empty capsules
++    /// forever because the placeholder was keyed on the address alone, not on
++    /// the read still being in flight.
++    func testVendorPlaceholderStopsAfterReadSettlesWithoutControl() async throws {
++        let transport = FakeTransport()
++        transport.failure = .timeout
++        let controller = makeController(transport)
++        defer { controller.stop() }
++        controller.refresh(devices: [device()])
++        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
++
++        await waitUntil { transport.stateCallsFinished > 0 }
++        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
++        XCTAssertNil(controller.control(forEndpoint: endpointID))
++
++        let suiteName = "HuaweiListeningModeControllerTests.\(UUID().uuidString)"
++        let defaults = UserDefaults(suiteName: suiteName)!
++        addTeardownBlock { TestUserDefaults.removeSuite(named: suiteName) }
++        let localization = Localization(defaults: defaults, preferredLanguages: ["en"])
++        let output = AudioOutputDevice(
++            id: endpointID, name: "HUAWEI FreeBuds 6i", uid: "A8-37-59-F1-77-3D:output",
++            isCurrent: true, transport: .bluetooth
++        )
++        let status = VolumeStatus(
++            scalar: 0.5, isMuted: false, deviceName: "HUAWEI FreeBuds 6i",
++            currentDevice: output, outputDevices: [output], canSetVolume: true, canMute: true
++        )
++        let row = try XCTUnwrap(
++            AudioPanelMapper.volume(
++                status, controllerAvailable: true, listeningModes: controller,
++                localization: localization
++            ).rows.first
++        )
++        XCTAssertNil(row.listeningMode)
++        XCTAssertFalse(row.expectsBluetoothListeningControl)
++        XCTAssertEqual(
++            VolumeDeviceRowMetrics.estimatedHeight(for: row),
++            VolumeDeviceRowMetrics.singleLineHeight
++        )
 +    }
 +
-     private func clearBatteryLevels() {
-         let stack = Thread.callStackSymbols.prefix(4).joined(separator: " | ")
-         BluetoothBatteryRepaintDiagnostics.log("clear published=\(batteryLevels.count) cache=\(cachedBatteryLevels.count) stack=\(stack)")
-@@ -2200,8 +2223,7 @@ final class BluetoothDeviceController: ObservableObject {
-         // a second event in one burst must still clear, and a warm claim must not
-         // restart a read against the pre-change device list.
-         connectionGeneration &+= 1
--        clearBatteryLevels()
--        invalidateBatteryLevelCache()
-+        invalidateBatteryReadKeepingLevels()
-         // The system just said the device set changed; the read that follows the
-         // debounce is not a redundant reopen, so the throttle window is not its to obey.
-         forcesNextBatteryRead = true
++    /// A device that reconnects is discovered again, so it gets one fresh
++    /// placeholder while the new read is in flight.
++    func testVendorPlaceholderReturnsAfterReconnect() async throws {
++        let transport = FakeTransport()
++        transport.failure = .timeout
++        let controller = makeController(transport)
++        defer { controller.stop() }
++        controller.refresh(devices: [device()])
++        await waitUntil { transport.stateCallsFinished > 0 }
++        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
++
++        controller.refresh(devices: [])
++        controller.refresh(devices: [device()])
++        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
++    }
++
+     private func waitUntil(
+         timeout: Duration = .seconds(2),
+         _ condition: () -> Bool
 ```
 
-**File**: `Sources/StatusTrioCore/UI/BluetoothStatusView.swift` (modified, +13/-2)
+**File**: `Tests/StatusTrioCoreTests/OppoListeningModeTests.swift` (modified, +17/-0)
 ```diff
-@@ -311,7 +311,7 @@ struct BluetoothStatusView: View {
-                 } else {
-                     BluetoothDeviceList(
-                         devices: displayedDevices,
--                        batteryLevels: controller.displayableBatteryLevels.merging(appleProjection.batteryLevels, uniquingKeysWith: { _, apple in apple }),
-+                        batteryLevels: rowBatteryLevels,
-                         nearbyReadingsByID: Dictionary(controller.nearbyBatteryDevices.map { ($0.id, $0) }, uniquingKeysWith: { old, new in
-                             new.lastUpdated >= old.lastUpdated ? new : old
-                         }),
-@@ -610,11 +610,22 @@ struct BluetoothStatusView: View {
-         return "\(showsBatteryLevels)-\(controller.hasLoadedDevices)-\(controller.availability)-\(names)"
+@@ -435,6 +435,23 @@ final class OppoControllerTests: XCTestCase {
+         XCTAssertTrue(controller.huaweiBluetoothRowPresentations.isEmpty)
      }
  
-+    /// The levels the rows draw. The setting is a display policy, not a data
-+    /// policy: the controller keeps the last reading in memory so a reopen does
-+    /// not wait on a read, and switching it off empties the rows here.
-+    private var rowBatteryLevels: [String: BluetoothBatteryLevel] {
-+        guard showsBatteryLevels else { return [:] }
-+        return controller.displayableBatteryLevels.merging(
-+            appleProjection.batteryLevels,
-+            uniquingKeysWith: { _, apple in apple }
++    /// The reported OPPO Enco Air4 (新声版) case: the vendor read settles with no
++    /// drivable control, so the volume row must drop its capsule skeleton
++    /// instead of holding three empty slots forever.
++    func testOppoPlaceholderStopsAfterReadSettlesWithoutControl() async {
++        let transport = FakeOppoTransport()
++        transport.stateError = OppoListeningModeError.unsupportedModel
++        let controller = makeController(transport, endpoint: 77)
++        defer { controller.stop() }
++        controller.refresh(devices: [device(name: "OPPO Enco Air4 (新声版)")])
++        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: 77))
++
++        await waitUntil { !transport.stateCalls.isEmpty }
++        await waitUntil { !controller.expectsVendorControl(forEndpoint: 77) }
++
++        XCTAssertNil(controller.control(forEndpoint: 77))
++    }
++
+     func testOppoSetModeRoutesThroughTransportAndConfirms() async {
+         let transport = FakeOppoTransport()
+         transport.setModeResult = OppoNoiseState(listeningMode: .transparency)
+```
+
+---
+
+### Incident Patch 3: `830de5c4` (2026-12-04)
+**Commit Message**: fix(settings): keep the menu-bar instance switch reachable at any width
+
+- Clamp an existing Settings window to the minimum content size on every
+  show, not only when it is created, so a frame restored or resized by any
+  path still shows the instance list.
+- Put the per-instance on/off checkbox in the compact chooser bar used when
+  the detail column is narrow; previously only the master list carried it.
+- Cover the size clamp with a headless unit test.
+
+**File**: `Sources/StatusTrioCore/UI/Settings/MenuBarInstancesSectionView.swift` (modified, +16/-0)
+```diff
+@@ -163,6 +163,22 @@ struct MenuBarInstancesSectionView: View {
+                     .font(.system(size: 11.5))
+                     .foregroundStyle(.secondary)
+             } else {
++                // The master list is what normally carries the per-instance
++                // on/off switch. Keep that control here too: a narrow window
++                // must not make it impossible to put an instance in the menu
++                // bar.
++                if let selected = listModel.instances.first(where: { $0.id == selectedID }) {
++                    Toggle("", isOn: Binding(
++                        get: { selected.isEnabled },
++                        set: { listModel.setEnabled($0, id: selected.id) }
++                    ))
++                    .toggleStyle(.checkbox)
++                    .controlSize(.small)
++                    .labelsHidden()
++                    .help(L(.menuBarEditorShowInMenuBar))
++                    .accessibilityLabel(L(.menuBarEditorShowInMenuBar))
++                }
++
+                 Picker("", selection: $selectedID) {
+                     ForEach(listModel.instances) { instance in
+                         Text(MenuBarInstanceNaming.displayName(
+```
+
+**File**: `Sources/StatusTrioCore/UI/Settings/SettingsWindowController.swift` (modified, +19/-4)
+```diff
+@@ -162,6 +162,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
+         dockActivationLogger.notice("Settings.show existing=\(self.window != nil)")
+         let window = window ?? makeWindow()
+         self.window = window
++        // A window restored or resized by any path other than creation (state
++        // restoration, a stale frame from a previous version, or an external
++        // resize) must still respect the minimum that keeps the menu-bar
++        // instance switches visible.
++        if !backgroundUITesting.isEnabled {
++            Self.enforceMinimumContentSize(on: window)
++        }
+         // A freshly created window has not seen the subscription yet.
+         appAppearance?.applyCurrent()
+         statusStore.setSettingsVisible(true)
+@@ -262,10 +269,18 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
+     /// window's current size when it is already large enough.
+     static func enforceMinimumContentSize(on window: NSWindow) {
+         let current = window.contentRect(forFrameRect: window.frame).size
+-        let width = max(current.width, SettingsView.minimumWidth)
+-        let height = max(current.height, SettingsView.minimumHeight)
+-        guard width != current.width || height != current.height else { return }
+-        window.setContentSize(NSSize(width: width, height: height))
++        let clamped = contentSizeClampedToMinimum(current)
++        guard clamped != current else { return }
++        window.setContentSize(clamped)
++    }
++
++    /// Pure size policy behind `enforceMinimumContentSize`, so the clamp can be
++    /// verified without creating a window.
++    static func contentSizeClampedToMinimum(_ size: NSSize) -> NSSize {
++        NSSize(
++            width: max(size.width, SettingsView.minimumWidth),
++            height: max(size.height, SettingsView.minimumHeight)
++        )
+     }
+ 
+     private func makeWindow() -> NSWindow {
+```
+
+**File**: `Tests/StatusTrioCoreTests/SettingsWindowMinimumSizeTests.swift` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++import AppKit
++import XCTest
++@testable import StatusTrioCore
++
++@MainActor
++final class SettingsWindowMinimumSizeTests: XCTestCase {
++    func testContentSizeBelowTheMinimumIsRaised() {
++        XCTAssertEqual(
++            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 700, height: 520)),
++            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
 +        )
 +    }
 +
-     private var summaryPresentation: BluetoothSummary {
-         BluetoothSummary.presentation(
-             availability: effectiveAvailability,
-             devices: displayedDevices,
--            batteryLevels: controller.displayableBatteryLevels
-+            batteryLevels: rowBatteryLevels
-         )
-     }
- 
-```
-
-**File**: `Tests/StatusTrioCoreTests/BluetoothBatteryControllerTests.swift` (modified, +27/-26)
-```diff
-@@ -36,7 +36,9 @@ struct BluetoothBatteryControllerTests {
-         #expect(batteryReader.readCount == 1)
- 
-         controller.releaseBatteryLevels("test")
--        #expect(controller.batteryLevels.isEmpty)
-+        // The assertion that mattered is that the read stops; the level it
-+        // already published stays on screen and ages out on its own.
-+        #expect(controller.batteryLevels.count == 1)
-         #expect(batteryReader.readCount == 1)
- 
-         controller.deactivate()
-@@ -132,7 +134,9 @@ struct BluetoothBatteryControllerTests {
- 
-         controller.releaseBatteryLevels("test")
- 
--        #expect(controller.batteryLevels.isEmpty)
-+        // The claim release stops the read; the level it published stays for the
-+        // next surface that shows the row (the display ages it, not the claim).
-+        #expect(controller.batteryLevels.count == 1)
-         #expect(batteryReader.readCount == 1)
-     }
- 
-@@ -505,7 +509,7 @@ struct BluetoothBatteryLevelCacheTests {
- 
-         controller.releaseBatteryLevels("summary")
-         controller.releaseTransientState()
--        #expect(controller.batteryLevels.isEmpty)
-+        #expect(controller.batteryLevels.count == 1, "The close keeps the level it just drew")
-         #expect(controller.cachedBatteryLevels.count == 1)
- 
-         clock.advance(by: 5 * 60)
-@@ -517,12 +521,11 @@ struct BluetoothBatteryLevelCacheTests {
-         #expect(batteryReader.readCount == 2)
-         #expect(controller.batteryLevelsUpdatedAt != clock.now, "The painted date is the cached read's")
- 
--        // The device read landing starts its own level read; let it own the
--        // pending completion before answering, or the answer is superseded.
--        await waitUntil { controller.hasLoadedDevices && controller.devices.count == 1 }
-+        // The level is already on screen; the reopen's read only refreshes it.
-+        await waitUntil { batteryReader.readCount >= 2 }
-         batteryReader.finish(with: makeLevels())
--        await waitUntil { controller.batteryLevelsUpdatedAt == clock.now }
--        #expect(controller.batteryLevels[key]?.right == 80)
-+        await waitUntil { controller.batteryLevels[key]?.right == 80 }
-+        #expect(controller.hasCompletedBatteryRead)
-     }
- 
-     /// Closing the panel stops monitoring, and the reopened panel's claim arrives
-@@ -545,7 +548,7 @@ struct BluetoothBatteryLevelCacheTests {
-         controller.releaseBatteryLevels("summary")
-         controller.releaseTransientState()
-         #expect(controller.cachedBatteryLevels.count == 1)
--        #expect(!controller.batteryLevels.isEmpty == false)
-+        #expect(controller.batteryLevels.count == 1, "The close keeps the level it drew")
- 
-         // The claim arrives first; activation only follows the next device read.
-         controller.requestBatteryLevels("summary")
-@@ -556,9 +559,9 @@ struct BluetoothBatteryLevelCacheTests {
- 
-     /// The popover's content view is retained after close, so its disappear hook
-     /// can be skipped and the battery claim survives the reopen with another
--    /// activation keeping the controller on. The repaint must not depend on the
--    /// claim count dropping to zero: that path never runs here.
--    @Test func aClaimThatSurvivedTheCloseStillPaintsTheCache() async {
-+    /// activation keeping the controller on. A close must not take the level
-+    /// off screen in the first place: that leave was the blank on every reopen.
-+    @Test func aCloseKeepsTheLevelItJustDrew() async {
-         let batteryReader = BlockingBluetoothBatteryReader()
-         let clock = BluetoothBatteryTestClock()
-         let controller = makeController(
-@@ -580,14 +583,15 @@ struct BluetoothBatteryLevelCacheTests {
- 
-         controller.releaseVisibleSurface(BluetoothDeviceController.bluetoothSummarySurfaceToken)
-         controller.releaseTransientState()
--        #expect(controller.batteryLevels.isEmpty)
--        #expect(controller.cachedBatteryLevels.count == 1, "cache kept across the close")
--        #expect(controller.cachedBatteryLevelsReadAt != nil)
-+        // The level is not taken off screen by the close: it is the same
-+        // in-memory reading the reopened panel would draw a moment later.
-+        #expect(controller.batteryLevels[key]?.left == 85, "The close keeps the level it just drew")
-+        #expect(controller.cachedBatteryLevels.count == 1)
-         #expect(controller.isBatteryLevelsRequested, "The skipped disappear hook left the claim set")
- 
-         controller.holdVisibleSurface(BluetoothDeviceController.bluetoothSummarySurfaceToken)
-         controller.requestBatteryLevels("summary")
--        #expect(controller.batteryLevels[key]?.left == 85, "The reopen paints the last read at once")
-+        #expect(controller.batteryLevels[key]?.left == 85, "The reopen has nothing to wait for")
-         #expect(controller.hasCompletedBatteryRead)
-         controller.deactivate()
-         controller.releaseActivation("settings")
-@@ -643,9 +647,9 @@ str
-```
-
-**File**: `Tests/StatusTrioCoreTests/BluetoothBatteryLevelHandoffTests.swift` (modified, +7/-7)
-```diff
-@@ -64,9 +64,10 @@ final class BluetoothBatteryLevelHandoffTests: XCTestCase {
- 
-     /// The setting can change while the summary stays on screen, and then the
-     /// row's `onDisappear` never runs. The claim has to be dropped where the
--    /// change arrives: otherwise the read keeps running and the level the user
--    /// just switched off stays on screen until they visit another page and come
--    /// back.
-+    /// change arrives: otherwise the read keeps running for a row that is no
-+    /// longer showing levels. The reading itself stays in memory — the row hides
-+    /// it here (the view's `rowBatteryLevels`), so switching the setting back on
-+    /// does not wait for a read.
-     func testTurningTheSettingOffReleasesTheSummaryClaimImmediately() async {
-         let batteryReader = HandoffBatteryReader()
-         let controller = BluetoothDeviceController(
-@@ -97,10 +98,9 @@ final class BluetoothBatteryLevelHandoffTests: XCTestCase {
-             controller.isBatteryLevelsRequested,
-             "the row kept reading after the setting was switched off"
-         )
--        XCTAssertTrue(
--            controller.batteryLevels.isEmpty,
--            "levels outlived the claim that asked for them"
--        )
-+        // Withdrawn from the row rather than from memory: the view returns an
-+        // empty map when the setting is off, and the next open is instant.
-+        XCTAssertEqual(controller.batteryLevels.count, 1)
- 
-         // Back on: the row claims again, so the level returns without a detour
-         // through the detail page.
-```
-
-**File**: `Tests/StatusTrioCoreTests/BluetoothConnectionEventTests.swift` (modified, +7/-4)
-```diff
-@@ -54,7 +54,9 @@ final class BluetoothConnectionEventTests: XCTestCase {
-         rig.events.emit()
-         let received = await rig.sleeper.waitForCallCount(1, timeout: .seconds(2))
-         XCTAssertTrue(received)
--        XCTAssertTrue(rig.controller.batteryLevels.isEmpty)
-+        // The event re-reads; it no longer blanks the row it already drew. Only
-+        // the read gate is invalidated, so a late completion cannot publish.
-+        XCTAssertFalse(rig.controller.batteryLevels.isEmpty)
-         let reads = rig.battery.readCount
-         rig.controller.requestBatteryLevels("battery")
-         XCTAssertEqual(rig.battery.readCount, reads, "old devices must not warm a new battery read")
-@@ -107,9 +109,10 @@ final class BluetoothConnectionEventTests: XCTestCase {
-         await waitUntil { !rig.controller.batteryLevels.isEmpty }
- 
-         rig.events.emit()
--        // Clearing is synchronous in the event handler; the wait only lets the
--        // MainActor task that carries the notification run.
--        await waitUntil { rig.controller.batteryLevels.isEmpty }
-+        // The event handler advances the read gate on the MainActor task that
-+        // carries the notification; the level it drew stays on screen.
-+        await settle()
-+        XCTAssertFalse(rig.controller.batteryLevels.isEmpty)
-         let reads = rig.battery.readCount
-         rig.controller.requestBatteryLevels("battery")
-         XCTAssertEqual(rig.battery.readCount, reads, "the second event must invalidate even while a refresh is scheduled")
-```
-
-**File**: `Tests/StatusTrioCoreTests/BluetoothDemandLifecycleTests.swift` (modified, +18/-8)
-```diff
-@@ -390,8 +390,10 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
-         let preferencesBefore = serializedPreferences(fixture.suite.defaults)
- 
-         fixture.settings.setBluetoothNetworkIconDevice(address: nil, symbolName: nil)
--        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
-+        await waitUntil { fixture.stateMonitor.stopCount == 1 }
- 
-+        // The rows are kept for the next open; only the monitoring stops.
-+        XCTAssertEqual(fixture.store.bluetoothDevices.devices.count, 1)
-         XCTAssertEqual(fixture.stateMonitor.stopCount, 1)
-         XCTAssertEqual(fixture.cache.storedEntryCount, 0)
-         XCTAssertTrue(
-@@ -408,9 +410,9 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
-             )
-         ]))
-         await settle()
--        XCTAssertTrue(
--            fixture.store.bluetoothDevices.devices.isEmpty,
--            "a completion from the released read must not repopulate cleared state"
-+        XCTAssertFalse(
-+            fixture.store.bluetoothDevices.devices.contains { $0.id == "STALE" },
-+            "a completion from the released read must not repopulate state"
-         )
-         fixture.store.stop()
-     }
-@@ -434,14 +436,19 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
-         XCTAssertEqual(fixture.store.bluetoothDevices.cachedDevices, [device])
- 
-         fixture.store.setPopoverVisible(false)
--        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
-+        await waitUntil { fixture.stateMonitor.stopCount == 1 }
- 
-         XCTAssertEqual(
-             fixture.store.bluetoothDevices.cachedDevices,
-             [device],
-             "The last read stays in memory so a reopen can draw its rows immediately"
-         )
--        XCTAssertFalse(fixture.store.bluetoothDevices.hasLoadedDevices)
++    func testContentSizeAtOrAboveTheMinimumIsUnchanged() {
 +        XCTAssertEqual(
-+            fixture.store.bluetoothDevices.devices,
-+            [device],
-+            "and the rows themselves stay on screen instead of being dropped and redrawn"
++            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 1200, height: 800)),
++            NSSize(width: 1200, height: 800)
 +        )
-+        XCTAssertTrue(fixture.store.bluetoothDevices.hasLoadedDevices)
-         fixture.store.stop()
-     }
- 
-@@ -572,8 +579,11 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
-         XCTAssertEqual(fixture.store.bluetoothDevices.devices.count, 1)
- 
-         fixture.store.setIconBluetoothDemand(false)
--        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
--        XCTAssertEqual(fixture.store.bluetoothDevices.availability, .idle)
-+        await waitUntil { fixture.store.bluetoothDevices.availability == .idle }
 +        XCTAssertEqual(
-+            fixture.store.bluetoothDevices.devices.count, 1,
-+            "The rows stay for the next open; only the demand stops"
++            SettingsWindowController.contentSizeClampedToMinimum(
++                NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
++            ),
++            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
 +        )
-         fixture.store.stop()
-     }
- 
-```
-
-**File**: `docs/bluetooth-status.md` (modified, +40/-30)
-```diff
-@@ -279,15 +279,21 @@ answer.
- 
- ## Levels refresh on the system's own notifications
- 
--Every monitored connection event immediately clears battery levels and advances
--the connection generation, before checking the debounce latch. A device read
--captures this generation when it starts; battery reads, including repeated warm
--claims, resume only after a device snapshot from the current generation arrives.
--An older profiler completion can settle the existing read latch but cannot
--restore battery reads. Bursts still share the existing debounced device refresh;
--no additional polling or concurrent profiler process is introduced. Because a
--connection notification carries no address, other devices can briefly lose their
--battery display while the fresh snapshot is pending.
-+Every monitored connection event advances the connection generation before
-+checking the debounce latch, and invalidates the battery read gate so a late
-+completion from the pre-change snapshot cannot publish. It does not take the
-+existing levels off screen: the levels that were drawn stay drawn while the fresh
-+snapshot and report land, and a device that really left is pruned by the
-+connected filter on the way through. Blanking first was what made every reopen
-+wait for a read, because registering the connection notification fires one of
-+these events on the way in.
-+
-+A device read captures the generation when it starts; battery reads, including
-+repeated warm claims, resume only after a device snapshot from the current
-+generation arrives. An older profiler completion can settle the existing read
-+latch but cannot restore battery reads. Bursts still share the existing debounced
-+device refresh; no additional polling or concurrent profiler process is
-+introduced.
- 
- The safety-net poll stays, and is still deliberately slow, but a level that changes
- is now re-read within a few seconds. While a surface is showing levels the
-@@ -318,27 +324,31 @@ wait for one) does observe them, so only a real accessory event exercises this p
- ## A reopened panel paints the last read
- 
- Reading levels means running `system_profiler`, which takes a second or two. The
--device rows already stand in their last read while that read runs; the levels do
--the same. The controller keeps the last completed level map in memory only, and
--publishing it is still bound to the claim: releasing the claim clears what the
--rows show. A reopened panel therefore paints the remembered levels at once and
--starts the fresh read behind them.
--
--The memory is bounded by half an hour (`BluetoothDeviceController
--.defaultBatteryLevelCacheLifetime`). Past it the row waits for the fresh read
--rather than present a level from another state of use as current. Only what
--actually contradicts the reading drops it: a connect/disconnect notification or a
--level read that failed. A radio state report does not — reopening the panel
--resolves through `.initializing` on every activation, and discarding a good level
--there was what blanked the first second of every reopen. The restore refuses to
--paint while the radio is known unreachable, so keeping the level is safe. The
--restored map is filtered by the connected rows before it is published, so a
--device that left while the panel was closed never gets its old level painted
--back.
--
--Clearing the published levels when the claim is released is what keeps the
--half-hour window from showing up anywhere except the moment after a reopen. There
--is no background refresh: while no surface claims levels, nothing reads them.
-+device rows and their levels both stay in memory across a close, so a reopened
-+panel draws the section it drew a moment ago and starts the fresh read behind it.
-+Nothing is cleared when the claim is released or the monitoring stops: the same
-+reading is what the reopened panel would draw anyway, and clearing it was the
-+blank on every reopen. The claim still decides whether a read runs; it no longer
-+decides whether the last reading may be shown.
-+
-+What a surface may draw is bounded by half an hour
-+(`BluetoothDeviceController.defaultBatteryLevelCacheLifetime`): past it
-+`displayableBatteryLevels` returns nothing and the row waits for the fresh read
-+rather than present a level from another state of use as current. The bound is
-+applied at draw time, not by clearing the stored reading.
-+
-+Only a level read that failed withdraws what is drawn: the report could not be
-+read, which is a different statement from "this device has no level". A radio
-+state report does not — reopening the panel resolves through `.initializing` on
-+every activation. The draw refuses while the radio is known unreachable, so
-+keeping the level is safe. Levels are filtered by the connected rows before they
-+are drawn, so a device that left while the panel closed never shows its old
-+level. Turning the level setting off is a display policy: the row is passed an
-+empty map and stops claiming the read, while the reading stays in memory for the
-+next time it 
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2420,54 +2052,60 @@ rows again.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. render): publish only when a periodic reading changed
+## X. quick-actions): sync appearance switches and rename the tile to Dark Mode
 
 **RULE**:
-When implementing operations in `.agents/rules/performance.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6ff34bb`: render): publish only when a periodic reading changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db13cc70`: quick-actions): sync appearance switches and rename the tile to Dark Mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/rules/performance.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
 
-## Publish only on change
+    /// Right-click menu order: the on/off switch first, then the policy. The
+    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
+    /// as Off; Automatic only changes what happens over time.
+    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
+        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
+        Self.reannounceThemeChange()
+        return applied
+        let applied = read()?.isAutomatic == automatic
+        Self.reannounceThemeChange()
+        return applied
+    }
 
-An `@Published` write notifies every observer even when the value is identical, so
-an unconditional assignment in a poller re-renders the menu bar icon, the panel,
-or a settings page once per tick for no change. Every periodic reader must
-compare before it writes:
-
-```swift
-let next = panelState(from: snapshot)
-if battery != next { battery = next }
-```
-
-- Build the value into a local `next` first, then publish it only when `!=`
-  says so. Do this for scalars, lists, level maps and summary structs alike.
-- The dedupe belongs at the publisher, not at each subscriber: a guard in
-  `SystemStatusStore.publish(_:)` or a panel `publish…` helper covers every view.
-- A periodic round must not empty a surface as a "loading" state. Keep the last
-  answer on screen and replace it whole when the new one lands; clearing first
-  is what makes a list flash once per cycle
-  (`AppleDeviceDiscoveryController.startDiscovery`).
-- Values whose meaning is a timestamp (`batteryLevelsUpdatedAt`,
-  `nextRefreshAt`) may still publish when re-confirmed. The rule is about values
-  a view renders.
+    /// Re-broadcasts the system's appearance-change notification after a write.
+    ///
+    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
+    /// receiving app that reads `effectiveAppearance` while the bridge is still
+    /// settling keeps painting the old theme until the *next* change. Posting
+    /// once more makes those apps re-read the settled value, which is what the
+    /// Appearance settings pane's own switch effectively does.
+    private static func reannounceThemeChange() {
+        DistributedNotificationCenter.default().post(
+            name: Notification.Name("AppleInterf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
+        return read()?.isAutomatic == automatic
+        if !applied || snapshot?.mode != mode {
+            // Never leave a fabricated switch state: re-read whichever theme the
+            // system actually settled on and surface the failure.
+            snapshot = access.read()
+            lastError = "The system appearance did not change."
+        isApplying = false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6ff34bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db13cc70` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

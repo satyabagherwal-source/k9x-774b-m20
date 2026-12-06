@@ -16632,3 +16632,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-06T04:51:04.725Z |
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `cd4f0811` | Multi-dimensional audit evidence | 2026-12-06T04:51:12.671Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `80b2ea98` | Multi-dimensional audit evidence | 2026-12-06T04:51:14.801Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `cc99c129` | Multi-dimensional audit evidence | 2026-12-06T05:01:20.618Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `9db6de18` | Multi-dimensional audit evidence | 2026-12-06T05:01:22.442Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `615917cc` | Multi-dimensional audit evidence | 2026-12-06T05:01:27.501Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T05:02:38.291Z |
+| `learn-dom-k-225c7595` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-06T05:03:15.198Z |
+| `learn-dom-h-b16aa299` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-06T05:03:51.655Z |

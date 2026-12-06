@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T04:51:14.810Z",
+  "last_updated": "2026-12-06T05:02:38.300Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1820,14 +1820,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "content_hash": "80bc00093401177b39a90da02d991ff5f38161c6065dcd86adb201a771144db0",
-      "verified_at": "2026-12-02T06:35:03.556Z",
+      "content_hash": "59c02bc99056a09dcf1c2884705db15bb38af12e1ddf6e3922d2ad2ab7152077",
+      "verified_at": "2026-12-06T05:02:38.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:35:03.556Z"
+      "last_updated": "2026-12-06T05:02:38.299Z"
     },
     "Phocinae/Phocinae-Largha-150M-v1": {
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -7266,14 +7266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saltstack-salt",
-      "content_hash": "8867786e5b2aecdb30b36af542501511878f1b5dc5a6ab1fd87141968586d595",
-      "verified_at": "2026-11-26T01:17:59.554Z",
+      "content_hash": "55d160ba7df1e13ddf4033cde401edc3341d55bcb412b4f64fda0e4720f0fd83",
+      "verified_at": "2026-12-06T05:01:22.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:17:59.554Z"
+      "last_updated": "2026-12-06T05:01:22.451Z"
     },
     "etcd-io/etcd": {
       "repository": "etcd-io/etcd",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "cdf5d982d0bff5dddecc9dd99358d8a294d326526fe82d409218b26bd53678dc",
-      "verified_at": "2026-12-05T06:20:46.738Z",
+      "content_hash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
+      "verified_at": "2026-12-06T05:01:27.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:20:46.738Z"
+      "last_updated": "2026-12-06T05:01:27.509Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -18831,14 +18831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingyired-status-trio",
-      "content_hash": "d67f365745cfb3bcede9c87f45c7b23efedc5340cfc34de8399f7151dbfc38ee",
-      "verified_at": "2026-12-03T14:50:48.777Z",
+      "content_hash": "c32c10e0c7edacd3a0988c403af6b119b1d869ae20290758503900e1bdd3b81b",
+      "verified_at": "2026-12-06T05:01:20.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:50:48.777Z"
+      "last_updated": "2026-12-06T05:01:20.627Z"
     },
     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
