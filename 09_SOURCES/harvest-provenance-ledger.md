@@ -16607,3 +16607,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-06T03:15:26.423Z |
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `9474530f` | Multi-dimensional audit evidence | 2026-12-06T03:15:28.019Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `6e70a971` | Multi-dimensional audit evidence | 2026-12-06T03:15:34.174Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-06T03:25:33.705Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `cd835764` | Multi-dimensional audit evidence | 2026-12-06T03:25:36.097Z |

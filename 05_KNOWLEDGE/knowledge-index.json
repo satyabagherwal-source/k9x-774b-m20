@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T03:15:43.160Z",
+  "last_updated": "2026-12-06T03:25:48.055Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31209,
+  "total_items": 31212,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232953,9 +232953,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "163af3fed03df81129237feb4036cd4998595ab6939947105ab585c069c03424",
+      "content_hash": "1d3d6a962b0fa36b48616c8393a480fb7012f3d43338e906ee6750b737f89530",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:30:16.449Z"
+      "persisted_at": "2026-12-06T03:25:47.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232965,9 +232965,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dba9069a034b37277c126f1076e2fb873bb623257bca1f778a68fe6dcd4441c2",
+      "content_hash": "66fbd2e6ddd9921900704b5fc1f61c5f803dba5f335b0c1729e4063e5ceedab5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:30:16.694Z"
+      "persisted_at": "2026-12-06T03:25:48.055Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -241146,7 +241146,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "1a3c9b229122c65241c1cdc0ad084d0f03ef6e829ca539dbdf64835baeae217b",
+      "content_hash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "promoted_rules": [],
@@ -241155,7 +241155,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:02:20.236Z",
+      "verified_at": "2026-12-06T03:25:33.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241172,9 +241172,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "repository": "unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "0fa87a2002ae817b59e96c2578d873ff977078f7cf71d9ba85a938da4293b151",
+      "content_hash": "0a02bf74e50dd290f26f8262fbe0ea6e82ab983d07a843dbfa46c33a1d4c6c4e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:02:20.813Z"
+      "persisted_at": "2026-12-06T03:25:33.982Z"
     },
     "learn-github-apache-arrow": {
       "learning_id": "learn-github-apache-arrow",
@@ -241551,9 +241551,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3441ff7de2c695618598ac7da6f5dcf22fcf77113a7952a391fc5996ec978945",
+      "content_hash": "6bb2b68b24ccf8d6ebcc4ea3238d705364e0081424c0f58cc876069a6865858c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:02:39.655Z"
+      "persisted_at": "2026-12-06T03:25:46.701Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -303747,8 +303747,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "f5cf6b30",
-      "content_hash": "086dd70de46884e9291d905543954c2e8775fe9174ece0b9aa53f22b55263e26",
+      "source_version": "cd835764",
+      "content_hash": "4b0063212965f4e214ea1fad39426035f97308208da08b63e1bfe0cf660515ee",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -303816,6 +303816,11 @@
           "number": 12314,
           "title": "count os.Getpid and os.Getuid as environment reads, and time.Until as a cloc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12521,
+          "title": "count TimeProvider.System as reading the clock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -303823,7 +303828,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:14:44.868Z",
+      "verified_at": "2026-12-06T03:25:35.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303877,10 +303882,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "f5cf6b30",
-      "content_hash": "eb72482cd0deb9a65ce57c847d8f817699d5fe56a4cc35e6524b07ee7713e8b7",
+      "source_version": "cd835764",
+      "content_hash": "8be58933939e4b9df346677b3a1f9c4d545591311606a41d7f90b1e6f9f33912",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:14:46.016Z"
+      "persisted_at": "2026-12-06T03:25:36.902Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -303928,9 +303933,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e205a4ba28dbdc011d2edc9e6519bd67270360f339fa957e21e6a0d44ca10f2",
+      "content_hash": "60151feba2499de2fcee5e21554f0246289310f9e4e6609160149c8ca39cce4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:15:04.055Z"
+      "persisted_at": "2026-12-06T03:25:46.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -337215,10 +337220,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "440f8535",
-      "content_hash": "7d0c37fe951e4ab07afdfcf72ade5cf60420eb29a1a677108496b31723b9778e",
+      "source_version": "cd835764",
+      "content_hash": "a205d7cf863eaf64d5f4fbf46821af6b0a3a3604fad07e5cbfea3cd8b169a14e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T12:22:10.765Z"
+      "persisted_at": "2026-12-06T03:25:36.652Z"
     },
     "rule-10031": {
       "learning_id": "rule-10031",
@@ -337292,9 +337297,9 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "849f4d05b3842a24f10364dfe3425f4fea28a1e75a6f6dfca9d7538cf266025d",
+      "content_hash": "d801d6b40afad0297f0564d8b5e4da4b1e123c0575044ea3a2c6d023b853acb9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T12:22:26.903Z"
+      "persisted_at": "2026-12-06T03:25:45.893Z"
     },
     "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7": {
       "item_id": "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7",
@@ -358028,13 +358033,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-073I-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-47FB-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a90cdc94164fd57df9e391bb74c8b69fe4d8cdad8a45ccdcc4d3ec8408fcff54",
+      "content_hash": "5d5aa960e29c6a577c6343329c47a37cfcc730921f1b89cd299ab175e9290323",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T01:30:42.031Z"
+      "persisted_at": "2026-12-06T03:25:47.544Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -433166,6 +433171,44 @@
       "content_hash": "9e10dbbe07c1a9cdb73c7611016545cf1c2b96db9a0aeb93a3de7b960728e1e8",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T03:15:42.541Z"
+    },
+    "rule-12521": {
+      "learning_id": "rule-12521",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12521,
+      "title": "count TimeProvider.System as reading the clock",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "cd835764",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T03:25:35.787Z"
+    },
+    "candidate_directive-count-timeprovider-system-as-reading-the-clock": {
+      "item_id": "candidate_directive-count-timeprovider-system-as-reading-the-clock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3YTM-count-timeprovider-system-as-reading-the-clock.md",
+      "title": "count TimeProvider.System as reading the clock",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "cd835764",
+      "content_hash": "7159464f39d354a3a80352fe1fa7cfac11691f14d8055dcc1e857681535d2799",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T03:25:36.395Z"
+    },
+    "candidate_directive-csharp-count-timeprovider-system-as-reading-the-clock": {
+      "item_id": "candidate_directive-csharp-count-timeprovider-system-as-reading-the-clock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45YA-csharp-count-timeprovider-system-as-reading-the-clock.md",
+      "title": "csharp): count TimeProvider.System as reading the clock",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fed72ebdac71c6e464da554e2540824a8faca1b12181a6110389e36da6255025",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T03:25:45.638Z"
     }
   },
   "ai-builder-brain": {

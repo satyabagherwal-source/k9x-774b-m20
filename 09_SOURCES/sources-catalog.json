@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "1a3c9b229122c65241c1cdc0ad084d0f03ef6e829ca539dbdf64835baeae217b",
-    "lastHarvestedAt": "2026-12-02T05:02:20.549Z",
+    "contentHash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
+    "lastHarvestedAt": "2026-12-06T03:25:33.705Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "f5cf6b30",
+    "sourceVersion": "cd835764",
     "license": "MIT",
-    "contentHash": "086dd70de46884e9291d905543954c2e8775fe9174ece0b9aa53f22b55263e26",
-    "lastHarvestedAt": "2026-12-04T23:14:45.205Z",
+    "contentHash": "4b0063212965f4e214ea1fad39426035f97308208da08b63e1bfe0cf660515ee",
+    "lastHarvestedAt": "2026-12-06T03:25:36.097Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

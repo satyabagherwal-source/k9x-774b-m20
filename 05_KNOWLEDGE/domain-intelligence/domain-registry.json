@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T03:15:42.891Z",
+  "last_updated": "2026-12-06T03:25:47.815Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -16252,8 +16252,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "163af3fed03df81129237feb4036cd4998595ab6939947105ab585c069c03424",
-      "created_at": "2026-12-05T21:30:16.449Z"
+      "content_hash": "1d3d6a962b0fa36b48616c8393a480fb7012f3d43338e906ee6750b737f89530",
+      "created_at": "2026-12-06T03:25:47.815Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18430,8 +18430,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "0fa87a2002ae817b59e96c2578d873ff977078f7cf71d9ba85a938da4293b151",
-      "created_at": "2026-12-02T05:02:20.813Z"
+      "content_hash": "0a02bf74e50dd290f26f8262fbe0ea6e82ab983d07a843dbfa46c33a1d4c6c4e",
+      "created_at": "2026-12-06T03:25:33.982Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -18508,8 +18508,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "3441ff7de2c695618598ac7da6f5dcf22fcf77113a7952a391fc5996ec978945",
-      "created_at": "2026-12-02T05:02:39.655Z"
+      "content_hash": "6bb2b68b24ccf8d6ebcc4ea3238d705364e0081424c0f58cc876069a6865858c",
+      "created_at": "2026-12-06T03:25:46.701Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -41342,8 +41342,8 @@
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "7d0c37fe951e4ab07afdfcf72ade5cf60420eb29a1a677108496b31723b9778e",
-      "created_at": "2026-12-02T12:22:10.765Z"
+      "content_hash": "a205d7cf863eaf64d5f4fbf46821af6b0a3a3604fad07e5cbfea3cd8b169a14e",
+      "created_at": "2026-12-06T03:25:36.652Z"
     },
     "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants",
@@ -41351,8 +41351,8 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-learnings-architecture-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "849f4d05b3842a24f10364dfe3425f4fea28a1e75a6f6dfca9d7538cf266025d",
-      "created_at": "2026-12-02T12:22:26.903Z"
+      "content_hash": "d801d6b40afad0297f0564d8b5e4da4b1e123c0575044ea3a2c6d023b853acb9",
+      "created_at": "2026-12-06T03:25:45.893Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-2B1Y",
-    "timestamp": "2026-12-04T12:12:51.190Z",
-    "repository": "laion/clap-htsat-fused",
-    "learningId": "learn-huggingface-laion-clap-htsat-fused",
-    "contentHash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-2JZ5",
-    "timestamp": "2026-12-04T12:13:02.753Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-PGGW",
     "timestamp": "2026-12-04T12:30:51.296Z",
     "repository": "adventists-ai/Sophon-Realtime-v1",
@@ -7490,6 +7460,36 @@
     "repository": "makecindy/cindy",
     "learningId": "learn-github-makecindy-cindy",
     "contentHash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-3WQS",
+    "timestamp": "2026-12-06T03:25:33.700Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-3YL7",
+    "timestamp": "2026-12-06T03:25:36.091Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "4b0063212965f4e214ea1fad39426035f97308208da08b63e1bfe0cf660515ee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

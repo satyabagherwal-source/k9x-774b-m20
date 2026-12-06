@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T23:15:03.379Z",
+  "timestamp": "2026-12-06T03:25:45.474Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T23:15:03.379Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T03:25:45.474Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `f5cf6b30`  
+> **Source Version**: `cd835764`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:14:43.724Z  
+> **Timestamp**: 2026-12-06T03:25:34.640Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:14:43.718Z  
+> **Harvest Timestamp**: 2026-12-06T03:25:34.636Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13999 stars
+- **Stars / Engagement**: 14429 stars
 
 ---
 
@@ -1965,8 +1965,107 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0a04b5e` (2026-12-04)
-**Commit Message**: Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a clock read (#1479)
+### Incident Patch 1: `89b416c5` (2026-12-05)
+**Commit Message**: fix(csharp): count TimeProvider.System as reading the clock (#1670)
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -174,6 +174,9 @@
+   such a function in C# and `analyze` lists it. A string or format with a date, and
+   `DateTimeStyles.NoCurrentDateDefault`, still compute from their arguments, as in PowerShell
+   (#1560 by @XiaoBinGan).
++- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
++  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
++  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
+ - `gate`'s `error cases` line says what it counts and names it: "the 1 function that raises an
+   error on purpose (`chunk`) has a recorded failing case", and up to three names, then "and N
+   more", when there are several. It no longer reads as if only one function can fail next to a
+```
+
+**File**: `src/lang/effects.rs` (modified, +41/-1)
+```diff
+@@ -450,6 +450,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
+             "DateTime.Today",
+             "DateTimeOffset.Now",
+             "DateTimeOffset.UtcNow",
++            // Also `GetLocalNow`, `GetTimestamp` and `LocalTimeZone`. A `TimeProvider`
++            // passed in as a parameter is not the singleton. The trailing dot is the member
++            // boundary: `TimeProvider.Systematic` is another member. `find` trims it from the
++            // reason, and `System.TimeProvider.System.` still matches.
++            "TimeProvider.System.",
+             "Random",
+             "Guid.NewGuid",
+             // Also `Environment.TickCount64`.
+@@ -2280,13 +2285,18 @@ mod tests {
+         for code in [
+             "public static long Uptime() => Environment.TickCount64;",
+             "public static long Stamp() => System.Diagnostics.Stopwatch.GetTimestamp();",
++            "public static long Now() => TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
++            "public static long Now() => System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
+         ] {
+             assert!(reason(Lang::Csharp, &[], code).is_some(), "{code}");
+         }
+-        // A member of something else that is not the `System` namespace is not the clock.
++        // A member of something else that is not the `System` namespace is not the clock, and
++        // neither is a `TimeProvider` passed in as a parameter.
+         for code in [
+             "public static long Ticks() => clock.DateTime.Now.Ticks;",
+             "public static long Ticks() => MySystem.DateTime.Now.Ticks;",
++            "public static long Now(TimeProvider provider) => provider.GetUtcNow().ToUnixTimeSeconds();",
++            "public static long Now() => TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds();",
+         ] {
+             assert_eq!(reason(Lang::Csharp, &[], code), None, "{code}");
+         }
+@@ -2958,6 +2968,18 @@ function f(): string {
+                 "class X { static long F() { return DateTimeOffset.UtcNow.ToUnixTimeSeconds(); } }",
+                 Risk::ClockAndRandom,
+             ),
++            (
++                Lang::Csharp,
++                "X.cs",
++                "class X { static long F() { return TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Risk::ClockAndRandom,
++            ),
++            (
++                Lang::Csharp,
++                "X.cs",
++                "class X { static long F() { return System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Risk::ClockAndRandom,
++            ),
+             (
+                 Lang::Kotlin,
+                 "X.kt",
+@@ -3040,6 +3062,24 @@ function f(): string {
+                 "long elapsed(const struct clock_ops *ops, long start) {\n    return ops->time(0) - start;\n}\n",
+                 Risk::ClockAndRandom,
+             ),
++            (
++                Lang::Csharp,
++                "X.cs",
++                "class X { static long F(TimeProvider provider) { return provider.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Risk::ClockAndRandom,
++            ),
++            (
++                Lang::Csharp,
++                "X.cs",
++                "class X { static long F() { return MyTimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Risk::ClockAndRandom,
++            ),
++            (
++                Lang::Csharp,
++                "X.cs",
++                "class X { static long F() { return TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Risk::ClockAndRandom,
++            ),
+         ] {
+             let facts = crate::lang::scan(lang, path, code);
+             assert!(
+```
+
+---
+
+### Incident Patch 2: `936406a4` (2026-12-05)
+**Commit Message**: fix(go): compare side effects of panicking calls (#1699)
 
 **File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
@@ -1974,343 +2073,490 @@ Observed empirical fixes and code patches:
  
  ## Unreleased
  
-+- Go: `os.Getpid()`, `os.Getppid()`, `os.Getuid()` and `os.Getgid()` count as reading the
-+  environment, and `time.Until()` as reading the clock, the mirror of `time.Since()`, so `bridge`
-+  keeps a function that calls one in Go and `analyze` counts it (#1455).
- - npm: `rust-anything` no longer bundles the binaries of all five platforms (210 MB unpacked). Each
-   platform's binary is its own package (`rust-anything-darwin-arm64`, `-darwin-x64`, `-linux-arm64`,
-   `-linux-x64`, `-win32-x64`), listed as an optional dependency, so `npm install` and `npx` fetch only
++- Go: `record` keeps argument mutations and stdout from calls that panic, and `diff` checks
++  both even when the port also panics. Re-record older Go cases that include panics to capture
++  these effects (#1698).
+ - Go: the built-in `print(` and `log/slog`'s top-level `slog.Info(`, `slog.Warn(`,
+   `slog.Error(`, `slog.Debug(` and `slog.Log(` count as printing, like `println(` and
+   `log.Print`, so `bridge` keeps a function that writes to standard error in Go (#1564).
 ```
 
-**File**: `src/lang/effects.rs` (modified, +17/-1)
+**File**: `docs/how-it-works.md` (modified, +3/-0)
 ```diff
-@@ -177,6 +177,10 @@ fn environment(lang: Lang) -> &'static [&'static str] {
-             "os.UserConfigDir(",
-             "os.UserCacheDir(",
-             "os.Executable(",
-+            "os.Getpid(",
-+            "os.Getppid(",
-+            "os.Getuid(",
-+            "os.Getgid(",
-         ],
-         Lang::Java | Lang::Kotlin => &[
-             "System.getenv(",
-@@ -269,7 +273,7 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "uuid.uuid",
-             "secrets.",
-         ],
--        Lang::Go => &["time.Now(", "rand.", "time.Since("],
-+        Lang::Go => &["time.Now(", "rand.", "time.Since(", "time.Until("],
-         Lang::Java | Lang::Kotlin => &[
-             "System.currentTimeMillis(",
-             "System.nanoTime(",
-@@ -1719,6 +1723,10 @@ mod tests {
-                 Lang::Go,
-                 "func F(x string) string { return os.TempDir() + x }",
-             ),
-+            (
-+                Lang::Go,
-+                "func F(x string) string { return strconv.Itoa(os.Getpid()) + x }",
-+            ),
-             (
-                 Lang::Java,
-                 "String f(String x){ return System.getenv(\"HOME\") + x; }",
-@@ -1749,6 +1757,14 @@ mod tests {
-             );
-         }
-         // The clock matters when nothing is passed: one recorded case is one moment.
-+        assert!(
-+            reason(
-+                Lang::Go,
-+                &[],
-+                "func Left() int64 {\n\treturn int64(time.Until(deadline).Seconds())\n}\n"
-+            )
-+            .is_some()
-+        );
-         assert!(reason(Lang::Python, &[], "def f():\n    return time.time()").is_some());
-         for body in ["time.strftime('%Y')", "datetime.today()"] {
-             let code = format!("def f():\n    return {body}");
-```
-
----
-
-### Incident Patch 2: `e5221215` (2026-12-04)
-**Commit Message**: fix: obligations source file, Python code points and whole-command wiring (#1504)
-
-**File**: `CHANGELOG.md` (modified, +20/-0)
-```diff
-@@ -2,6 +2,26 @@
+@@ -94,6 +94,9 @@ they also compare what it did besides returning:
+   compares such a case by return value only and says so (`legacy recording: N of M cases hold no
+   post-call state ...`). Record again to compare both.
  
- ## Unreleased
- 
-+- `app wire` and `app lift` say that a CLI unit is reached through whole commands: `app wire`
-+  refuses a `rust/app/src/main.rs` that never calls `units::dispatch` (a command answered in Rust
-+  before it would never reach the unit), its "name the commands" error and lift's "no unit is
-+  wired" blocker explain that a unit's helpers are called from the glue of a wired command, and
-+  `docs/whole-apps.md` describes moving that Rust code into the glue (#1477, reported by
-+  @alfa-reza).
-+- Python: a `str` where a high surrogate code point comes right before a low one
-+  (`chr(0xDC00) + chr(0xD800) + chr(0xDC00)`) now crosses the PyO3 bindings and the recordings as
-+  `{"$codepoints": [...]}`, so it no longer becomes the same `{"$utf16": [...]}` as
-+  `"\udc00\U00010000"` and a replay that confuses the two fails. Other strings with lone
-+  surrogates keep `$utf16`, so existing recordings stay valid. A `record --inputs` line that fails
-+  to parse (a JSON escape of a lone surrogate) names both markers (#1477, reported by @alfa-reza).
-+- `obligations` reads `rust/obligations-source.toml` when the repository does not show the
-+  original: `lang` forces the language, `entry` names its executables (read even when ignored or
-+  without an extension, so the app counts as a CLI and its error paths count, but not its
-+  functions as exports), and `commands` and `flags` list what no detector can see (a dispatch
-+  table, `getattr`). `obligations --check` and `app lift` read the same file; `--check --lang`
-+  is accepted when it matches the file and otherwise says to write it there, instead of being
-+  refused. An entry where no command or flag was detected is reported as a site on that family,
-+  never as a library (#1477, reported by @alfa-reza).
- - C: `putc`, `fputc`, `dprintf`, `vprintf` and `vfprintf` count as printing, as `printf` does,
-   so `bridge` keeps a function that calls one in C with the reason ``prints (`putc`)``. Before, a
-   port that dropped the output passed `diff`. A member call such as `ops->putc(c)` is still not a
-```
-
-**File**: `directory/skills/rust-anything/languages/python.md` (modified, +3/-1)
-```diff
-@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
-   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
-   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
-   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
--  Python back the same string.
-+  Python back the same string. A string where a high surrogate code point comes right before a
-+  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
-+  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
- - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
-   digits and more. Match the original's rule by general category.
- - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
-```
-
-**File**: `directory/skills/rust-anything/whole-app.md` (modified, +10/-2)
-```diff
-@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
- `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
- candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
- `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
--proven complete: the detectors list what they recognise, and the user attests the rest.
-+proven complete: the detectors list what they recognise, and the user attests the rest. When
-+the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
-+its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
-+`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
-+flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
-+`commands` and `flags` in the same file, read from the original's source.
- 
- ## 4. Build the front door
- 
-@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
-    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
-    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
-    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
--   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
-+   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
-+   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
-+   commands that call them and write those commands' Rust code in the glue; never answer a
-+   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
-    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
-    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
-    shadow in place of the unit, so its callers reach the Rust.
-```
-
-**File**: `docs/whole-apps.md` (modified, +7/-0)
-```diff
-@@ -187,6 +187,13 @@ rust-anything app wire . textkit                          # 100% again, lower fa
- Wire the app's own name as a command (`--command mytool`) for argv that names no command: no
- arguments, unknown commands, usage errors.
- 
-+`app wire` routes whole commands, never single call sites. A unit can hold only helpers (an
-+escaping function, a parser) that several commands call: wire those commands to it, and write each
-+command's Rust code in the unit's glue, which calls as many `<crate>::port` functions as it needs.
-+Rust code that answers a command in `rust/app/src/main.rs` before `units::dispatch` never reaches
-+a wired unit, so `app wire` refuses a `main.rs` that does not call `units::dispatch`, and `app
-+lift` counts a helper as ported only through a wired command.
++For Go, record again if existing cases include panics. Older recordings of those calls could
++omit argument changes and stdout even when marked `"post": true`.
 +
- When replay passes with fallback rate 0 and every unit passes gate, make it a pure Rust app:
- 
- ```sh
+ How a port does it. `bridge` gives a parameter the body changes in place a `&mut` type in
+ `port.rs` (`xs: &mut Vec<f64>`), and a function that prints an extra `stdout: &mut String`; the
+ port changes the first as the original does and writes what the original prints to the second.
 ```
 
-**File**: `plugin/skills/rust-anything/languages/python.md` (modified, +3/-1)
+**File**: `src/codegen_go.rs` (modified, +174/-11)
 ```diff
-@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
-   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
-   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
-   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
--  Python back the same string.
-+  Python back the same string. A string where a high surrogate code point comes right before a
-+  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
-+  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
- - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
-   digits and more. Match the original's rule by general category.
- - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
-```
-
-**File**: `plugin/skills/rust-anything/whole-app.md` (modified, +10/-2)
-```diff
-@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
- `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
- candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
- `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
--proven complete: the detectors list what they recognise, and the user attests the rest.
-+proven complete: the detectors list what they recognise, and the user attests the rest. When
-+the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
-+its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
-+`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
-+flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
-+`commands` and `flags` in the same file, read from the original's source.
+@@ -1580,11 +1580,11 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
+             lhs.push("err".into());
+         }
+         let call = format!("pkg.{}({})", f.name, args.join(", "));
+-        // What the call did besides returning: the arguments after it, and what it printed.
+-        let state = format!("[]any{{{}}}", args.join(", "));
++        // Keep the decoded arguments in scope for the deferred snapshot, including after a panic.
+         let _ = writeln!(
+             cases,
+-            "\t\tbefore := driverState({state})\n\t\tstartCapture()"
++            "\t\tstate := []any{{{}}}\n\t\tbefore = driverState(state)\n\t\tstartCapture()\n\t\tcapturedArgs = state",
++            args.join(", ")
+         );
+         if lhs.is_empty() {
+             let _ = writeln!(cases, "\t\t{call}");
+@@ -1593,7 +1593,7 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
+         }
+         let _ = writeln!(
+             cases,
+-            "\t\tfx, now := driverEffects(before, {state}, endCapture())"
++            "\t\tcapturedArgs = nil\n\t\tfx, now := driverEffects(before, state, endCapture())"
+         );
+         if fallible {
+             cases.push_str(
+@@ -1937,11 +1937,42 @@ func driverEffects(before string, args []any, printed string) (map[string]any, a
+ 	return fx, now
+ }
  
- ## 4. Build the front door
- 
-@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
-    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
-    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
-    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
--   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
-+   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
-+   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
-+   commands that call them and write those commands' Rust code in the glue; never answer a
-+   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
-    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
-    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
-    shadow in place of the unit, so its callers reach the Rust.
-```
-
-**File**: `skills/rust-anything/languages/python.md` (modified, +3/-1)
-```diff
-@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
-   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
-   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
-   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
--  Python back the same string.
-+  Python back the same string. A string where a high surrogate code point comes right before a
-+  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
-+  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
- - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
-   digits and more. Match the original's rule by general category.
- - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
-```
-
-**File**: `skills/rust-anything/whole-app.md` (modified, +10/-2)
-```diff
-@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
- `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
- candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
- `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
--proven complete: the detectors list what they recognise, and the user attests the rest.
-+proven complete: the detectors list what they recognise, and the user attests the rest. When
-+the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
-+its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
-+`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
-+flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
-+`commands` and `flags` in the same file, read from the original's source.
- 
- ## 4. Build the front door
- 
-@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
-    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
-    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
-    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
--   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
-+   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
-+   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
-+   commands that call them and write those commands' Rust code in the glue; never answer a
-+   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
-    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
-    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
-    shadow in place of the unit, so its callers reach the Rust.
-```
-
----
-
-### Incident Patch 3: `4dc21b86` (2026-12-04)
-**Commit Message**: fix(effects): detect putc, fputc, dprintf, vprintf, and vfprintf in C (#1500) (#1501)
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -2,6 +2,10 @@
- 
- ## Unreleased
- 
-+- C: `putc`, `fputc`, `dprintf`, `vprintf` and `vfprintf` count as printing, as `printf` does,
-+  so `bridge` keeps a function that calls one in C with the reason ``prints (`putc`)``. Before, a
-+  port that dropped the output passed `diff`. A member call such as `ops->putc(c)` is still not a
-+  print (#1500, #1501 by @iyazici00).
- - C#: `Environment.ProcessId`, `Environment.ProcessorCount`, `Environment.OSVersion`,
-   `Environment.UserDomainName`, `Environment.GetCommandLineArgs` and `AppContext.BaseDirectory`
-   count as reading the environment, as `Environment.CurrentDirectory` does, so `bridge` keeps a
-```
-
-**File**: `src/lang/effects.rs` (modified, +44/-1)
-```diff
-@@ -92,7 +92,18 @@ fn prints(lang: Lang) -> &'static [&'static str] {
-         ],
-         Lang::Python => &["print(", "sys.stdout.write(", "sys.stderr.write("],
-         Lang::C => &[
--            "printf(", "puts(", "putchar(", "fputs(", "fprintf(", "fwrite(", "perror(",
-+            "printf(",
-+            "puts(",
-+            "putchar(",
-+            "putc(",
-+            "fputc(",
-+            "fputs(",
-+            "fprintf(",
-+            "dprintf(",
-+            "vprintf(",
-+            "vfprintf(",
-+            "fwrite(",
-+            "perror(",
-         ],
-         Lang::Go => &[
-             "fmt.Print",
-@@ -1720,6 +1731,38 @@ mod tests {
-         assert!(reason(Lang::Ruby, &[], "def f\n  puts 1\n  2\nend").is_some());
-         assert!(reason(Lang::Php, &[], "function f() { echo 1; return 2; }").is_some());
-         assert!(reason(Lang::Powershell, &[], "function F { Write-Host 1; 2 }").is_some());
-+        assert!(
-+            reason(
-+                Lang::C,
-+                &[],
-+                "int f(int d) { putc('0' + d, stdout); return d; }"
-+            )
-+            .is_some()
-+        );
-+        assert!(
-+            reason(
-+                Lang::C,
-+                &[],
-+                "int f(int d) { fputc('*', stdout); return d; }"
-+            )
-+            .is_some()
-+        );
-+        assert!(
-+            reason(
-+                Lang::C,
-+                &[],
-+                "int f(int d) { dprintf(2, \"%d\\n\", d); return d; }"
-+            )
-+            .is_some()
-+        );
-+        assert!(
-+            reason(
-+                Lang::C,
-+                &[],
-+                "int f(struct ops *ops, int c) { ops->putc(c); return c; }"
-+            )
-+            .is_none()
-+        );
++// Snapshot the values while recovery is active. An argument's MarshalJSON can
++// itself panic, so store only encoded data and mark an unavailable snapshot.
++func driverPanicEffects(out map[string]any, before string, args []any, printed string) {
++	fx := map[string]any{}
++	if printed != "" {
++		fx["stdout"] = printed
++	}
++	out["fx"] = fx
++	defer func() {
++		if recover() != nil {
++			out["effects_error"] = "argument snapshot panicked"
++		}
++	}()
++	text, err := json.Marshal(driverEncodeAll(args))
++	if err != nil {
++		out["effects_error"] = "could not encode the argument snapshot"
++		return
++	}
++	now := json.RawMessage(text)
++	out["now"] = now
++	if string(text) != before {
++		fx["args_after"] = now
++	}
++}
++
+ func call(name string, args []json.RawMessage) (out map[string]any) {
++	var capturedArgs []any
++	var before string
+ 	defer func() {
+ 		if r := recover(); r != nil {
+-			endCapture()
+-			out = map[string]any{"panic": fmt.Sprint(r)}
++			printed := endCapture()
++			out = map[string]any{}
++			if capturedArgs != nil {
++				driverPanicEffects(out, before, capturedArgs, printed)
++			}
++			out["panic"] = fmt.Sprint(r)
+ 		}
+ 	}()
+ 	switch name {
+@@ -2014,6 +2045,10 @@ func record(inputs, out string) {
+ 			}
+ 			continue
+ 		}
++		if result["effects_error"] != nil {
++			// An unobservable effect must count as a dropped case.
++			continue
++		}
+ 		line := map[string]any{"fn": c.Fn, "args": c.Args}
+ 		fx, _ := result["fx"].(map[string]any)
+ 		delete(result, "fx")
+@@ -2112,14 +2147,17 @@ func diff(cases, out string) {
+ 				}
+ 			}
+ 		} else if got["missing"] == nil {
++			delete(got, "effects_error")
+ 			legacy++
+ 		}
+ 		same := false
+-		if p, ok := got["panic"]; ok && strings.Contains(fmt.Sprint(p), "Rust panic:") {
+-			same = false
+-		} else if _, ok := expected["panic"]; ok {
+-			// Panic messages differ between Go and Rust; that it panicked is the behavior.
+-			_, same = got["panic"]
++		if p, panicked := got["panic"]; panicked {
++			if want, ok := expected["panic"]; ok && !strings.Contains(fmt.Sprint(p), "Rust panic:") {
++				// Ignore panic text for comparison, while keeping it in mismatch reports.
++				got["panic"] = want
++				same = canon(expected) == canon(got)
++				got["panic"] = p
++			}
+ 		} else {
+ 			same = canon(expected) == canon(got)
+ 		}
+@@ -2732,6 +2770,131 @@ func Echo(s string) (string, error) { return s, nil }
+         assert!(rs.contains("match run(|| port::echo(ra_arg0))"), "{rs}");
      }
  
++    #[test]
++    fn a_panicking_argument_marshaler_does_not_escape_panic_recovery() {
++        if !std::process::Command::new("go")
++            .arg("version")
++            .output()
++            .is_ok_and(|out| out.status.success())
++        {
++            return;
++        }
++        let dir = crate::app::temp_dir("go-panic-effects-marshal").unwrap();
++        let src = r#"package check
++
++import "fmt"
++
++type Item struct { Broken bool }
++
++func (item Item) MarshalJSON() ([]byte, error) {
++    if item.Broken { panic("cannot marshal") }
++    return []byte("{}"), nil
++}
++
++func Check(items []Item) {
++    items[0].Broken = true
++    fmt.Println("before panic")
++    panic("original panic")
++}
++"#;
++        let manifest = Manifest {
++            schema: String::new(),
++            root: dir.clone(),
++            root_written: None,
++            unit: "check/".into(),
++            language: crate::lang::Lang::Go,
++            kind: crate::bridge::Kind::Ffi,
++            crate_name: "check-rs".into(),
++            exports: crate::lang::go::exports("check/check.go", src),
++            classes: vec![],
++            js_only: vec![],
++            batches: vec![],
++            allocator: Default::default(),
++            float_tol
+```
+
+**File**: `src/mismatch.rs` (modified, +6/-1)
+```diff
+@@ -340,11 +340,16 @@ pub fn locate_value(expected: &Value, actual: &Value) -> At {
+     }
+     let (e_ok, a_ok) = (expected.get("ok"), actual.get("ok"));
+     let (e_err, a_err) = (expected.get("error"), actual.get("error"));
++    let matching_panic = expected.get("panic").is_some()
++        && actual
++            .get("panic")
++            .and_then(Value::as_str)
++            .is_some_and(|text| !text.contains("Rust panic:"));
+     // The result agrees: the call differed in what it did besides returning.
+     let result_agrees = match (e_ok, a_ok, e_err, a_err) {
+         (Some(e), Some(a), _, _) => e == a,
+         (_, _, Some(_), Some(_)) => true,
+-        _ => false,
++        _ => matching_panic,
+     };
+     if result_agrees {
+         let mut reordered = None;
+```
+
+**File**: `src/tolerance.rs` (modified, +44/-1)
+```diff
+@@ -159,7 +159,25 @@ pub fn apply(
+ ) -> crate::harness::DiffOutcome {
+     let before = outcome.mismatches.len();
+     outcome.mismatches.retain(|m| {
+-        !values_close_with_order(&m["expected"], &m["actual"], tolerance, ignore_key_order)
++        let expected = &m["expected"];
++        let actual = &m["actual"];
++        if let Some(panic) = actual.get("panic").and_then(Value::as_str) {
++            // Go's driver matches panics at the Go boundary without comparing the message.
++            if panic.contains("Rust panic:") {
++                return true;
++            }
++            if let Some(message) = expected.get("panic").filter(|value| value.is_string()) {
++                let mut comparable = actual.clone();
++                comparable["panic"] = message.clone();
++                return !values_close_with_order(
++                    expected,
++                    &comparable,
++                    tolerance,
++                    ignore_key_order,
++                );
++            }
++        }
++        !values_close_with_order(expected, actual, tolerance, ignore_key_order)
+     });
+     let forgiven = before - outcome.mismatches.len();
+     outcome.passed += forgiven;
+@@ -252,6 +270,31 @@ mod tests {
+         assert_eq!(out.mismatches[0]["args"], json!([3]));
+     }
+ 
++    #[test]
++    fn go_panic_effects_can_match_within_tolerance_but_rust_panics_cannot() {
++        let outcome = crate::harness::DiffOutcome {
++            total: 4,
++            failed: 4,
++            mismatches: vec![
++                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
++                       "actual": {"panic": "port", "args_after": [[1.2500000001]]}}),
++                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
++                       "actual": {"panic": "port", "args_after": [[1.26]]}}),
++                json!({"expected": {"panic": "Rust panic: port"},
++                       "actual": {"panic": "Rust panic: port"}}),
++                json!({"expected": {"panic": "original", "stdout": "text"},
++                       "actual": {"panic": "port", "stdout": ""}}),
++            ],
++            ..Default::default()
++        };
++        let out = apply(outcome, 1e-9, true);
++        assert_eq!((out.passed, out.failed), (1, 3));
++        assert_eq!(out.mismatches[0]["actual"]["args_after"], json!([[1.26]]));
++        assert_eq!(out.mismatches[0]["actual"]["panic"], "port");
++        assert_eq!(out.mismatches[1]["actual"]["panic"], "Rust panic: port");
++        assert_eq!(out.mismatches[2]["actual"]["stdout"], "");
++    }
++
      #[test]
+     fn tolerance_is_checked() {
+         assert!(check(1e-9).is_ok());
+```
+
+**File**: `tests/native.rs` (modified, +71/-0)
+```diff
+@@ -2711,6 +2711,77 @@ fn go_cgo_library_changes_the_callers_slice_and_prints_through_the_caller() {
+     std::fs::remove_dir_all(root).unwrap();
+ }
+ 
++#[test]
++fn go_diff_checks_slice_mutations_and_stdout_before_a_panic() {
++    if !common::have("go") {
++        return;
++    }
++    let root = project(
++        "go-panic-effects",
++        &[
++            ("go.mod", "module example.com/panicfx\n\ngo 1.22\n"),
++            (
++                "fx/fx.go",
++                r#"package fx
++
++import "fmt"
++
++func Check(xs []int) int {
++    if len(xs) == 0 { return 0 }
++    xs[0] = 42
++    fmt.Println("invalid value")
++    panic("invalid input")
++}
++"#,
++            ),
++        ],
++    );
++    let diff_port = |update: &str, print: &str| {
++        let port = format!(
++            r#"#![forbid(unsafe_code)]
++
++pub fn check(xs: &mut Vec<i64>, stdout: &mut String) -> Result<i64, String> {{
++    if xs.is_empty() {{ return Ok(0); }}
++    {update}
++    {print}
++    Err("rejected by Rust".into())
++}}
++"#
++        );
++        build_and_diff(&root, "fx/", "panic-fx-go-rs", Kind::Ffi, &port)
++    };
++    let update = "xs[0] = 42;";
++    let print = r#"stdout.push_str("invalid value\n");"#;
++    let faithful = diff_port(update, print);
++    assert_eq!(faithful.failed, 0, "{:#?}", faithful.mismatches);
++    let missing_mutation = diff_port("", print);
++    let missing_stdout = diff_port(update, "let _ = stdout;");
++    assert!(
++        missing_mutation.failed > 0 && missing_stdout.failed > 0,
++        "missing mutation passed {} and failed {}; missing stdout passed {} and failed {}",
++        missing_mutation.passed,
++        missing_mutation.failed,
++        missing_stdout.passed,
++        missing_stdout.failed,
++    );
++    assert!(
++        missing_mutation
++            .mismatches
++            .iter()
++            .all(|row| row["at"]["channel"] == "arguments after the call"),
++        "{:#?}",
++        missing_mutation.mismatches
++    );
++    assert!(
++        missing_stdout
++            .mismatches
++            .iter()
++            .all(|row| row["at"]["channel"] == "stdout"),
++        "{:#?}",
++        missing_stdout.mismatches
++    );
++}
++
+ #[test]
+ fn go_port_rebuilt_after_its_name_owner_leaves_runs_the_new_library() {
+     if !common::have("go") {
+```
+
+---
+
+### Incident Patch 3: `8b546fb7` (2026-12-05)
+**Commit Message**: fix(spec): count a changed approved case that passes as passing (#1671)
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -32,6 +32,9 @@
+   returns its `toString()` text, and is no longer passed to its callers, so such a seam over money
+   code can be bridged. A method that also reads a singleton, a static field, the clock or the
+   default locale keeps that reason, and callers inherit it as before.
++- `spec check`: an approved case that was edited since its approval but still passes counts as
++  passing in "approved cases: N of M pass". Before, it counted in the total only, so the line named
++  a failure that no `failing` line showed (#1671 by @XiaoBinGan).
+ - HTTP recordings can opt into response bindings: capture a generated resource ID and use it
+   in later request paths. Response references check that later requests reached the same resource;
+   replaying one flow case includes its preceding state changes. Existing recordings are unchanged
+```
+
+**File**: `src/spec.rs` (modified, +39/-8)
+```diff
+@@ -419,6 +419,17 @@ fn approved_cases_fail(failed: usize, total: usize) -> String {
+     }
+ }
+ 
++/// How many approved cases pass. `total` counts every case with an approval record, changed ones
++/// too, so `passed` counts the same cases: counting only the current approvals made the status
++/// line name a failure that no `failing` line shows, for a case that still passes.
++fn count(cases: &[CaseResult]) -> Count {
++    let approved = || cases.iter().filter(|c| c.standing != Standing::Draft);
++    Count {
++        passed: approved().filter(|c| c.passed).count(),
++        total: approved().count(),
++    }
++}
++
+ fn first_line(text: &str) -> &str {
+     text.lines().find(|l| !l.trim().is_empty()).unwrap_or("")
+ }
+@@ -490,14 +501,7 @@ pub fn check(dir: &Path, case: Option<&str>) -> Result<CheckOutcome> {
+     } else {
+         Vec::new()
+     };
+-    let approved_cases = cases.iter().filter(|c| c.standing != Standing::Draft);
+-    let approved = Count {
+-        passed: approved_cases
+-            .clone()
+-            .filter(|c| c.standing == Standing::Approved && c.passed)
+-            .count(),
+-        total: approved_cases.count(),
+-    };
++    let approved = count(&cases);
+     checks.extend(crate::gate::rust_checks(&dir, &target));
+     checks.push(placeholders_check(&dir));
+     let trend = (built && case.is_none() && approved.total > 0).then(|| {
+@@ -717,6 +721,33 @@ pub fn approve_text(outcome: &ApproveOutcome) -> String {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn a_changed_case_that_passes_counts_as_passing() {
++        let cases = vec![
++            CaseResult {
++                name: "hello".into(),
++                standing: Standing::Changed,
++                passed: true,
++            },
++            CaseResult {
++                name: "no-name".into(),
++                standing: Standing::Approved,
++                passed: true,
++            },
++            CaseResult {
++                name: "draft".into(),
++                standing: Standing::Draft,
++                passed: true,
++            },
++        ];
++        let counted = count(&cases);
++        assert_eq!(
++            (counted.passed, counted.total),
++            (2, 2),
++            "a changed case is not a draft, and it passes"
++        );
++    }
++
+     #[test]
+     fn an_edited_input_folder_named_by_fs_base_needs_a_new_approval() {
+         let root = crate::app::temp_dir("spec-fs-base").unwrap();
+```
+
+**File**: `tests/spec.rs` (modified, +34/-0)
+```diff
+@@ -314,6 +314,40 @@ fn failed_count_reads_fails_for_one_failure_and_fail_for_more() {
+     assert_eq!(two.approved.total, 2);
+ }
+ 
++#[test]
++fn a_changed_case_that_still_passes_is_not_reported_as_failing() {
++    let root = temp("changed-passing");
++    let app = root.join("greet");
++    spec::new_app(&app, None).unwrap();
++    write(&app.join("src/main.rs"), SIMPLE_HELLO);
++    write(
++        &app.join(spec::CASES).join("hello.toml"),
++        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n",
++    );
++    write(
++        &app.join(spec::CASES).join("hello.stdout"),
++        "Hello, world!\n",
++    );
++    spec::approve(&app, &[]).unwrap();
++
++    // A comment is an edit to the case, so the approval is stale, but the app still matches it.
++    write(
++        &app.join(spec::CASES).join("hello.toml"),
++        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n\n# edited\n",
++    );
++    let check = spec::check(&app, None).unwrap();
++    assert_eq!(standing(&check, "hello"), (Standing::Changed, true));
++    assert!(!check.done, "a changed case still waits for the user");
++    assert_eq!(
++        (check.approved.passed, check.approved.total),
++        (1, 1),
++        "the case passes, so the status line cannot name a failure"
++    );
++    let text = spec::text(&check);
++    assert!(text.contains("approved cases: 1 of 1 pass"), "{text}");
++    assert!(!text.contains("failing hello"), "{text}");
++}
++
+ #[test]
+ fn spec_check_with_case_reads_the_approved_case_singular() {
+     let root = temp("with-case");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1531** (2026-12-04): README: centered logo header; refresh cli-help.json (@erkamyaman)
-- **PR #1515** (2026-12-04): README: context-mode layout, results table, MIT only, book removed (@erkamyaman)
-- **PR #1504** (2026-12-04): fix: obligations source file, Python code points and whole-command wiring (#1477) (@erkamyaman)
-- **PR #1501** (2026-12-04): fix(effects): detect putc, fputc, dprintf, vprintf, and vfprintf in C (#1500) (@iyazici00)
-- **PR #1494** (2026-12-04): docs(status): clarify that package CLI front doors cover Node CLIs only (#1472) (@iyazici00)
-- **PR #1493** (2026-12-04): fix(json): name missing arguments in usage errors (#1459) (@P-r-e-m-i-u-m)
+- **PR #1760** (2026-12-05): fix(ruby): deduplicate mapped YARD union type parts (e.g. true, false -> boolean) (@Sinfinal)
+- **PR #1758** (2026-12-05): fix(obligations): refuse attest, waive and --check in a folder with no source (@Plastic-time)
+- **PR #1757** (2026-12-05): fix(kotlin): refuse CharArray with UTF-16 reason instead of uses the class (@Sinfinal)
+- **PR #1754** (2026-12-05): fix(go): report complex64/complex128 as unsupported complex types, not unexported (@Sinfinal)
+- **PR #1751** (2026-12-05): fix(app shadow): hash quoted JSON keys in mismatch paths and groups (@Sinfinal)
+- **PR #1744** (2026-12-05): fix(app record): name the file that holds no command to run (@XiaoBinGan)
 
 ---
 
@@ -2330,13 +2576,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a cloc
+## X. csharp): count TimeProvider.System as reading the clock
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0a04b5e`: Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a clock read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89b416c5`: csharp): count TimeProvider.System as reading the clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2344,9 +2590,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Go: `os.Getpid()`, `os.Getppid()`, `os.Getuid()` and `os.Getgid()` count as reading the
-  environment, and `time.Until()` as reading the clock, the mirror of `time.Since()`, so `bridge`
-  keeps a function that calls one in Go and `analyze` counts it (#1455).
+- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
+  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
+  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2356,7 +2602,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0a04b5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89b416c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

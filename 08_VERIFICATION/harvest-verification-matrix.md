@@ -16574,3 +16574,5 @@
 | `CYCLE-20261206-QW5U` | `2026-12-06T03:15:26.418Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`46bdf496...`) |
 | `CYCLE-20261206-QXE6` | `2026-12-06T03:15:28.014Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12519` | Yes (`b4142900...`) |
 | `CYCLE-20261206-R255` | `2026-12-06T03:15:34.170Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12520` | Yes (`5dd20a2b...`) |
+| `CYCLE-20261206-3WQS` | `2026-12-06T03:25:33.700Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`464adc73...`) |
+| `CYCLE-20261206-3YL7` | `2026-12-06T03:25:36.091Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12521` | Yes (`4b006321...`) |
