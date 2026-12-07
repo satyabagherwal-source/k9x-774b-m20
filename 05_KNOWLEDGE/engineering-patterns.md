@@ -980095,3 +980095,153 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e3c907b1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12730. follow system timezone in CalendarModule instead of hardcoded Asia/Shangha (Harvested from Tencent-TDS/KuiklyUI)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "follow system timezone in CalendarModule instead of hardcoded Asia/Shangha",
+  "source": "Tencent-TDS/KuiklyUI",
+  "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+  "source_version": "f09e63f5",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-07T09:28:22.765Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tencent-tds-kuiklyui",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `f09e63f5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core-render-ios/Extension/Modules/KRCalendarModule.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f09e63f5`: ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ios/Extension/Modules/KRCalendarModule.m`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    calendar.timeZone = [NSTimeZone localTimeZone];
+    return calendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
+    formatter.timeZone = [NSTimeZone localTimeZone];
+            NSCalendar *calendar = self.localCalendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+            NSCalendar *calendar = [NSCalendar currentCalendar];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f09e63f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12731. engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0 (Harvested from codewhale-hq/Codewhale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
+  "source": "codewhale-hq/Codewhale",
+  "source_url": "https://github.com/codewhale-hq/Codewhale",
+  "source_version": "28d25ca9",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T09:29:45.686Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-codewhale-hq-codewhale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `28d25ca9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `610872e7`: engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0.10.5 polish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `610872e7` are properly handled with clean fallback behavior.

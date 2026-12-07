@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T09:12:10.447Z",
-  "total_cycles_completed": 15911,
-  "total_learnings_persisted": 15911,
-  "total_rules_promoted": 13781,
+  "last_updated": "2026-12-07T09:29:46.417Z",
+  "total_cycles_completed": 15913,
+  "total_learnings_persisted": 15913,
+  "total_rules_promoted": 13783,
   "history": [
-    {
-      "timestamp": "2026-12-06T05:01:20.624Z",
-      "repository": "lingyired/status-trio",
-      "learningId": "learn-github-lingyired-status-trio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T05:01:22.448Z",
-      "repository": "saltstack/salt",
-      "learningId": "learn-github-saltstack-salt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:01:27.507Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T09:12:10.447Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T09:28:23.504Z",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "learningId": "learn-github-tencent-tds-kuiklyui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T09:29:46.417Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

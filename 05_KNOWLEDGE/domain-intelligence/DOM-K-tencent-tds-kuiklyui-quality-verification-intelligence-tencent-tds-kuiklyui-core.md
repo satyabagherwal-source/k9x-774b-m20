@@ -4,23 +4,23 @@
 {
   "source_repository": "Tencent-TDS/KuiklyUI",
   "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-  "source_version": "b53b6c4c",
+  "source_version": "f09e63f5",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-15T01:32:45.062Z",
+  "timestamp": "2026-12-07T09:28:23.800Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tencent-tds-kuiklyui",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `b53b6c4c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-15T01:32:45.062Z`  
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `f09e63f5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-07T09:28:23.800Z`  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T01:32:44.497Z  
+> **Harvest Timestamp**: 2026-12-07T09:28:21.043Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3637 stars
+- **Stars / Engagement**: 3661 stars
 
 ---
 
@@ -770,11 +770,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1898** (2026-11-13): **feat(ohos): add support for  kotlin 2.4.21**
-  *Symptoms*: 
+- **Issue #1945** (2026-12-07): **fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai**
+  *Symptoms*: - all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone  - replace the hardcoded timezone with NSTimeZone.localTimeZone, which always tracks the current system time zone on iOS 11+, including changes made while the app is running (defaultTimeZone falls back to the cached systemTimeZone snapshot and does not refresh automatically); localCalendar also sets its timeZone explicitly to the same NSTimeZone.localTimeZone so calendar-based operations (dateByAddingComponents, rangeOfUnit) stay in sync with the formatters  - localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android 
 
-- **Issue #1895** (2026-11-13): **fix(touch): preserve pressed state for multi-touch events**
-  *Symptoms*: Carry per-pointer pressed flags through core event params and Android/iOS/OHOS/Web renderers so releasing one finger does not flip other live pointers. Add a diagnostics demo, unit tests and view event documentation.
+- **Issue #1944** (2026-12-04): **fix(android): long duration setTimeout memory leak**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -791,739 +791,434 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71e4bcf9` (2026-11-12)
-**Commit Message**: docs: add Compose DSL coroutine and thread switching guide (#1891)
+### Incident Patch 1: `f09e63f5` (2026-12-07)
+**Commit Message**: fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (#1945)
 
-* docs: add Compose DSL coroutine and thread switching guide
+* fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai
 
-Add content to docs/Compose/thread-and-coroutines.md covering:
-- ComposeDispatcher mechanism for automatic Kuikly thread dispatching
-- LaunchedEffect and rememberCoroutineScope usage
-- Page-layer kotlinx coroutines with Dispatchers.Kuikly for thread switching
+- all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone
 
-Co-Authored-By: Claude Opus 4.6 <[REDACTED_EMAIL]>
+- replace the hardcoded timezone with NSTimeZone.defaultTimeZone, which updates automatically when the device timezone changes, aligning iOS with the other platforms
 
-* docs: simplify Compose coroutine guide, remove internal details
+- localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android
 
----------
+* fix(ios): use localTimeZone to track device timezone changes while the app runs
 
-Co-authored-by: KuiklyAI <[REDACTED_EMAIL]>
+- NSTimeZone.defaultTimeZone falls back to the cached systemTimeZone snapshot when no default time zone is set, so it
 
-**File**: `docs/Compose/thread-and-coroutines.md` (modified, +64/-1)
+**File**: `core-render-ios/Extension/Modules/KRCalendarModule.m` (modified, +7/-5)
 ```diff
-@@ -1,5 +1,68 @@
- # 多线程与协程
+@@ -19,21 +19,23 @@ @implementation KRCalendarModule
  
--持续更新中
-+## Compose 中的协程调用
  
-+Compose 管理的协程（`LaunchedEffect`、`rememberCoroutineScope()` 等）默认在 **Kuikly 线程** 执行，可以直接修改 `mutableStateOf` 状态，无需手动切换线程。
+ - (NSCalendar *)localCalendar {
+-    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
++    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
++    calendar.timeZone = [NSTimeZone localTimeZone];
++    return calendar;
+ }
  
-+```kotlin
-+@Composable
-+fun MyContent() {
-+    var data by remember { mutableStateOf("") }
-+
-+    LaunchedEffect(Unit) {
-+        // 在 Kuikly 线程中执行
-+        data = fetchData()
-+    }
-+
-+    Text(text = data, fontSize = 24.sp)
-+}
-+```
-+
-+也可以通过 `rememberCoroutineScope()` 响应用户交互时启动协程：
-+
-+```kotlin
-+@Composable
-+fun MyContent() {
-+    var data by remember { mutableStateOf("") }
-+    val scope = rememberCoroutineScope()
-+
-+    Button(onClick = {
-+        scope.launch {
-+            // 在 Kuikly 线程中执行
-+            data = fetchData()
-+        }
-+    }) {
-+        Text("加载数据")
-+    }
-+}
-+```
-+
-+## Page 层使用 kotlinx 协程库
-+
-+在 `ComposeContainer` 的 Page 生命周期方法（如 `created()`、`willInit()` 等）中，可以使用 `kotlinx.coroutines` 库配合 `Dispatchers.Kuikly` 进行线程切换：
-+
-+```kotlin
-+@Page("MyComposePage")
-+class MyComposePage : ComposeContainer() {
-+
-+    override fun created() {
-+        super.created()
-+        val ctx = this
-+        GlobalScope.launch(Dispatchers.Kuikly[ctx]) {
-+            val data = withContext(Dispatchers.IO) {
-+                kmpFetchData()
-+            }
-+            // 回到 Kuikly 线程，安全更新 UI
-+        }
-+    }
-+
-+    override fun willInit() {
-+        super.willInit()
-+        setContent {
-+            MyContent()
-+        }
-+    }
-+}
-+```
-+
-+依赖配置参考 [协程和多线程编程指引](../DevGuide/thread-and-coroutines.md#接入方式) 中的 kotlinx 协程库和 kuiklyx 协程库接入方式。
-\ No newline at end of file
+ - (NSDate *)dateFromString:(NSString *)dateString format:(NSString *)format {
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = format;
+     return [formatter dateFromString:dateString];
+ }
+ 
+ - (NSString *)stringFromDate:(NSDate *)date format:(NSString *)format {
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = format;
+     return [formatter stringFromDate:date];
+ }
+@@ -194,7 +196,7 @@ - (NSString *)method_get_field:(NSDictionary *)args {
+             return [self stringFromDate:date format:@"D"];
+         }
+         case 7: { // dayOfWeek
+-            NSCalendar *calendar = [NSCalendar currentCalendar];
++            NSCalendar *calendar = self.localCalendar;
+             NSDateComponents *components = [calendar components:NSCalendarUnitWeekday fromDate:date];
+             NSInteger dayOfWeek = [components weekday];
+             return [NSString stringWithFormat:@"%ld", (long)dayOfWeek];
+@@ -230,7 +232,7 @@ - (NSString *)method_format:(NSDictionary *)args {
+     NSDictionary *params = [args[KR_PARAM_KEY] kr_stringToDictionary];
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = params[@"format"];
+     NSTimeInterval mills = [params[@"timeMillis"] integerValue] / 1000.0;
+     NSDate *date = mills == 0 ? [NSDate date] :  [NSDate dateWithTimeIntervalSince1970:mills];
 ```
 
 ---
 
-### Incident Patch 2: `b53b6c4c` (2026-11-13)
-**Commit Message**: fix(touch): preserve pressed state for remaining pointers in multi-touch events (#1895)
+### Incident Patch 2: `8c83f652` (2026-12-07)
+**Commit Message**: fix(compose): derive Path bounds from bezier extrema instead of control points (#1825)
 
-Carry per-pointer pressed flags through core event params and Android/iOS/OHOS/Web renderers so releasing one finger does not flip other live pointers. Add a diagnostics demo, unit tests and view event documentation.
+* fix(compose): derive Path bounds from bezier extrema instead of control points
 
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/container/SuperTouchManager.kt` (modified, +30/-15)
+KuiklyPath expanded its bounds with the control points of quadratic and
+cubic segments. Control points generally lie off the curve, and a bezier
+is always contained in the convex hull of its control points, so
+getBounds() reported a rect larger than the drawn shape.
+
+Resolve the analytic extrema of each segment, a root of B'(t) = 0 per
+axis, and expand with those points plus the endpoints. expandArc already
+worked this way for arcs, so this closes the same gap for curves and
+matches what the platform paths report.
+
+The two FIXMEs on those lines are removed.
+
+* fix(compose): reset subpath start on moveTo/arcTo and shift the current point on translate
+
+review 意见（iPel）：极值实现把 currentX/currentY 当作 p0，而这两个值在两种场景下本来就是错的，
+用它们算绝对坐标曲线的边界会偏小（实测 133.3 而实际峰值 150）。
+
+- moveTo 每次都更新 startX/startY：多子路径下 close() 应回到当前子路径起点，而不是第一个子路径起点。
+- arcTo 在 forceMoveTo || isEmpty 时更新为圆弧起点：forceMoveTo 同样会新起子路径。
+- translate 同步平移 currentX/currentY/startX/startY：画笔位置已被平移，后续曲线实际从平移后的点开始画。
+- cubicBezierExtrema 改用稳定求根（q = -0.5 * (b + sign(b) * root)），
+
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +122/-8)
 ```diff
-@@ -72,10 +72,12 @@ class SuperTouchManager {
-     internal fun DivEvent.setTouchUp(isSync: Boolean) {
-         touchUp(isSync) {
-             touchesDelegate.onTouchesEvent(it.touches, PointerEventType.Release, it.timestamp, it.consumed)
--            TouchActivityTracker.onTouchEnd(container.getPager().pageData, touchActivityOwner)
--            if (container.getViewAttr().getProp(StyleConst.PREVENT_TOUCH) == true) {
--                container.getViewAttr().preventTouch(false)
--                container.getViewEvent().setTouchMove(true)
-+            if (!it.touches.hasPressedPointers()) {
-+                TouchActivityTracker.onTouchEnd(container.getPager().pageData, touchActivityOwner)
-+                if (container.getViewAttr().getProp(StyleConst.PREVENT_TOUCH) == true) {
-+                    container.getViewAttr().preventTouch(false)
-+                    container.getViewEvent().setTouchMove(true)
+@@ -35,6 +35,7 @@ import kotlin.math.max
+ import kotlin.math.min
+ import kotlin.math.sign
+ import kotlin.math.sin
++import kotlin.math.sqrt
+ import kotlin.math.tan
+ 
+ private typealias CanvasOp = PathApi.() -> Unit
+@@ -245,6 +246,109 @@ class KuiklyPath : Path {
+                 expandRect(rect)
+             }
+         }
++
++        /**
++         * 二次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
++         *
++         * 控制点通常不在曲线上，用控制点扩展包围盒会得到偏大的结果；
++         * 只有曲线自身的极值点（外加两个端点）才能给出紧确的包围盒。
++         */
++        private inline fun quadraticBezierExtrema(
++            p0: Float,
++            p1: Float,
++            p2: Float,
++            action: (Float) -> Unit
++        ) {
++            val denominator = p0 - 2f * p1 + p2
++            if (denominator == 0f) return
++            val t = (p0 - p1) / denominator
++            if (t > 0f && t < 1f) action(t)
++        }
++
++        /**
++         * 三次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
++         * 导数是一元二次方程，退化为一元一次时按一次求解。
++         */
++        private inline fun cubicBezierExtrema(
++            p0: Float,
++            p1: Float,
++            p2: Float,
++            p3: Float,
++            action: (Float) -> Unit
++        ) {
++            val a = -p0 + 3f * p1 - 3f * p2 + p3
++            val b = 2f * (p0 - 2f * p1 + p2)
++            val c = p1 - p0
++            if (a == 0f) {
++                if (b != 0f) {
++                    val t = -c / b
++                    if (t > 0f && t < 1f) action(t)
 +                }
-             }
-         }
-     }
-@@ -165,15 +167,7 @@ class SuperTouchManager {
-                 val pageDensity = container.getPager().pagerDensity()
-                 return scene.sendPointerEvent(
-                     eventType = type,
--                    pointers = touches.map { touch ->
--                        val position = Offset(touch.x * pageDensity, touch.y * pageDensity)
--                        ComposeScenePointer(
--                            id = PointerId(touch.pointerId),
--                            position = position,
--                            pressed = (type != PointerEventType.Release),
--                            type = PointerType.Touch,
--                        )
--                    },
-+                    pointers = touches.toComposeScenePointers(pageDensity, type),
-                     timeMillis = timestamp,
-                     nativeEvent = if (isConsumeByNative) {
-                         "cancel"
-@@ -185,5 +179,26 @@ class SuperTouchManager {
-             }
-         }
-     }
--
--}
-\ No newline at end of file
-+}
++                return
++            }
++            val discriminant = b * b - 4f * a * c
++            if (discriminant < 0f) return
++            val root = sqrt(discriminant)
++            // 稳定写法：a 很小时 (-b ± root) 会出现相消误差，q 用同号相加避免丢精度。
++            val q = -0.5f * (b + (if (b >= 0f) root else -root))
++            if (q == 0f) return
++            val t1 = q / a
++            val t2 = c / q
++            if (t1 > 0f && t1 < 1f) action(t1)
++            if (t2 > 0f && t2 < 1f) action(t2)
++        }
 +
-+/**
-+ * 优先使用渲染层为每个触点上报的 [Touch.pressed] 状态。多指操作中某个触点抬起时，其他触点仍保持按下；
-+ * 这与 androidx `MotionEventAdapter` 根据 `actionIndex` 确定本次抬起触点的规则一致。
-+ *
-+ * `null` 表示渲染层版本低于 2.32.0 或渲染层无法确定该状态。此时根据事件类型推断本次事件中所有触点的状态，
-+ * 无法准确处理多指操作。
-+ */
-+internal fun List<Touch>.hasPressedPointers(): Boolean = any { it.pressed == true }
++        private fun quadraticBezierAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
++            val mt = 1f - t
++            return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
++        }
 +
-+@OptIn(ExperimentalComposeUiApi::class)
-+internal fun List<Touch>.toComposeScenePointers(
-+    pageDensity: Float,
-+    eventType: PointerEventType,
-+): List<ComposeScenePointer> = map { touch ->
-+    ComposeScenePointer(
-+        id = PointerId(touch.pointerId),
-+        position = Offset(touch.x * pageDensity, touch.y * pageDensity),
-+        pressed = touch.pressed ?: (eventType != PointerEventType.Release),
-+        type = PointerType.Touch,
-+    )
-+}
-```
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/ScaleWithDensity.kt` (modified, +3/-1)
-```diff
-@@ -29,7 +29,9 @@ fun Touch.scaleWithDensity(density: Float): Touch {
-         pageX = pageX * density,
-         pageY = pageY * density,
-         hash = hash,
--        pointerId = pointerId
-+        pointerId = pointerId,
-+        // 若不传递该状态，缩放后的触点将改为根据事件类型推断按下状态。
-+        pressed = pressed
-     )
- }
- 
-```
-
-**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/container/MultiTouchPointerPressedTest.kt` (added, +126/-0)
-```diff
-@@ -0,0 +1,126 @@
-+/*
-+ * Tencent is pleased to support the open source community by making KuiklyUI
-+ * available.
-+ * Copyright (C) 2026 Tencent. All rights reserved.
-+ * Licensed under the License of KuiklyUI;
-+ * you may not use this file except in compliance with the License.
-+ */
++        private fun cubicBezierAt(p0: Float, p1: Float, p2: Float, p3: Float, t: Float): Float {
++            val mt = 1f - t
++            return mt * mt * mt * p0 + 3f * mt * mt * t * p1 +
++                3f * mt * t * t * p2 + t * t * t * p3
++        }
 +
-+package com.tencent.kuikly.compose.container
++        /**
++         * 按曲线极值点扩展包围盒。两个端点在调用方已扩展，这里只补曲线自身的极值点。
++         * x、y 两个方向的极值点参数互相独立，因此分别求解。
++         */
++        private fun MutableRect.expandQuadraticBezier(
++            x0: Float,
++            y0: Float,
++            x1: Float,
++            y1: Float,
++            x2: Float,
++            y2: Float
++        ) {
++            fun expandAt(t: Float) {
++                expandPoint(quadraticBezierAt(x0, x1, x2, t), quadraticBezierAt(y0, y1, y2, t))
++            }
++            // x、y 的极值点参数互相独立，但落到的都是同一条曲线上的点，扩展逻辑完全一致。
++            quadraticBezierExtrema(x0, x1, x2) { expandAt(it) }
++            quadraticBezierExtrema(y0, y1, y2) { expandAt(it) }
++        }
 +
-+import com.tencent.kuikly.compose.ui.ExperimentalComposeUiApi
-+import com.tencent.kuikly.compose.ui.geometry.Offset
-+import com.tencent.kuikly.compose.ui.input.pointer.PointerEventType
-+import com.tencent.kuikly.compose.ui.input.pointer.PointerInputEvent
-+import com.tencent.kuikly.compose.ui.input.pointer.SyntheticEventSender
-+import com.tencent.kuikly.core.base.event.Touch
-+import com.tencent.kuikly.compose.ui.scene.PointerInputEvent as scenePointerInputEvent
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertTrue
-+
-+/**
-+ * 按以下顺序模拟多指操作：id=0 按下、id=1 按下、id=1 抬起（id=0 仍按下）、id=0 移动、id=0 抬起，
-+ * 验证渲染层上报每个触点的 `pressed` 状态后 Compose 输入处理的结果，以及缺失该状态时的推断逻辑。
-+ */
-+@OptIn(ExperimentalComposeUiApi::class)
-+class MultiTouchPointerPressedTest {
-+
-+    @Test
-+    fun perPointerPressedKeepsRemainingFingerDown() {
-+        val frames = feed(physicalSequence())
-+
-+        assertTrue(
-+            frames.any { it.type == PointerEventType.Release && it.down == mapOf(0L to true, 1L to false) },
-+            "抬起 id=1 时，id=0 应仍处于按下状态",
-+        )
-+        assertTrue(
-+            frames.any { it.type == PointerEventType.Release && it.down[0L] == false },
-+            "id=0 最终应收到抬起状态",
-+        )
-+    }
-+
-+    /** 未提供 pressed 状态时，单指点击仍应依据事件类型正确处理。 */
-+    @Test
-+    fun singleTapWorksWithoutPressed() {
-+        val frames = feed(
-+            listOf(
-+                PressFrame(PointerEventType.Press, listOf(touch(0, null))),
-+                PressFrame(PointerEventType.Release, listOf(touch(0, null))),
-+            )
-+        )
-+        assertTrue(frames.any { it.type == PointerEventType.Press && it.down[0L] == true })
-+        assertTrue(frames.any { it.type == PointerEventType.Release && it.down[0L] == false })
-+    }
-+
-+    @Test
-+    fun touchActivityEndsOnlyAfterLastPointerIsReleased() {
-+        assertTrue(listOf(touch(0, false), touch(1, true)).hasPressedPointers())
-+        assertTrue(!listOf(touch(0, false), touch(1, null)).hasPressedPointers())
-+        assertTrue(!listOf(touch(0, null)).hasPressedPointers())
-+    }
-+
-+    /** 同一事件中的部分触点未提供 pressed 状态时，各触点应分别使用上报值或事件类型推断。 */
-+    @Test
-+    fun missingPressedIsInferredForEachTouch() {
-+        val release = listOf(touch(0, true), touch(1, null))
-+            .toComposeScenePointers(PAGE_DENSITY, PointerEventType.Release)
-+        assertEquals(listOf(true, false), release.map { it.pressed })
-+
-+        val move = listOf(touch(0, null), touch(1, false))
-+            .toComposeScenePointers(PAGE_DENSITY, PointerEventType.Move)
-+        assertEquals(listOf(true, false), move.map { it.pressed })
-+    }
-+
-+    // ---- 测试辅助方法 ----
-+
-+    private class PressFrame(val type: PointerEventType, val touches: List<Touch>)
-+
-+    private class SentFrame(val type: PointerEventType, val down: Map<Long, Boolean>)
-+
-+    private fun touch(pointerId: Long, pressed: Boolean?): Touch = Touch(
-+        x = pointerId * 100f,
-+        y = pointerId * 100f,
-+        pageX = pointerId * 100f,
-+        pageY = pointerId * 100f,
-+        hash = pointerId.toFloat(),
-+        pointerId = pointerId,
-+        pressed = pressed,
-+    )
-+
-+    private fun physicalSequence(): List<PressFrame> = listOf(
-+        PressFrame(PointerEventType.Press, listOf(touch(0, true))),
-+        PressFrame(PointerEventType.Press, listOf(touch(0, true), touch(1, true))),
-+        PressFrame(PointerEventType.Release, listOf(touch(0, true), touch(1, false))),
-+        PressFrame(PointerEventType.Move, listOf(touch(0, true))),
-+        PressFrame(PointerEventType.Release, listOf(touch(0, false))),
-+    )
-+
-+    private fun feed(frames: List<PressFrame>): List<SentFrame> {
-+        val sent = mutableListOf<PointerInputEvent>()
-+        val syntheticEventSender = SyntheticEventSender { sent.add(it) }
-+        var timeMillis = 1_000L
-+        frames.forEach { frame ->
-+            timeMillis += FRAME_INTERVAL_MILLIS
-+            syntheticEventSender.send(
-+                scenePointerInputEvent(
-+                    eventType = frame.type,
-+                    pointers = frame.touches.toComposeScenePointers(PAGE_DENSITY, frame.type),
-+                    timeMillis = timeMillis,
-+                    nativeEvent = null,
-+                    scrollDelta = Offset.Zero,
-+                    changedButton = null,
-+                    rootNode = null,
++        private fun MutableRect.expandCubicBezier(
++            x0: Float,
++            y0: Float,
++            x1: Float,
++            y1: Float,
++            x2: Float,
++            y2: Float,
++            x3: Float,
++            y3: Float
++        ) {
++            fun expandAt(t: Float) {
++                expandPoint(
++                    cubicBezierAt(x0, x1, x2, x3, t),
++                    cubicBezierAt(y0, y1, y2, y3, t)
 +                )
-+            )
++            }
++            // 同二次曲线：两个方向的极值点落在同一条曲线上，扩展逻辑一致。
++            cubicBezierExtrema(x0, x1, x2, x3) { expandAt(it) }
++            cubicBezierExtrema(y0, y1, y2, y3) { expandAt(it) }
 +        }
-+        return sent.map { event ->
-+            SentFrame(event.eventType, event.pointers.associate { it.id.value to it.down })
-+        }
-+    }
-+
-+    private companion object {
-+        const val PAGE_DENSITY = 2f
-+        const val FRAME_INTERVAL_MILLIS = 16L
-+    }
-+}
+     }
+ 
+     private val ops = mutableListOf<CanvasOp>()
+@@ -277,10 +381,10 @@ class KuiklyPath : Path {
+         get() = ops.isEmpty()
+ 
+     override fun moveTo(x: Float, y: Float) {
+-        if (isEmpty) {
+-            startX = x
+-            startY = y
+-        }
++        // moveTo 总是开始一个新的子路径，close() 应当回到这个子路径的起点，
++        // 而不是第一个子路径的起点（多子路径下会算错后续曲线的起点）。
++        startX = x
++        startY = y
+         currentX = x
+         currentY = y
+         bounds.expandPoint(x, y)
+@@ -303,9 +407,11 @@ class KuiklyPath : Path {
+     }
+ 
+     override fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float) {
++        val x0 = currentX
++        val y0 = currentY
+         currentX = x2
+         currentY = y2
+-        bounds.expandPoint(x1, y1) // FIXME: 直接用控制点坐标是不对的，应该换算为解析式的极值点
++        bounds.expandQuadraticBezier(x0, y0, x1, y1, x2, y2)
+         bounds.expandPoint(x2, y2)
+         ops += {
+             quadraticCurveTo(
+@@ -322,10 +428,11 @@ class KuiklyPath : Path {
+     }
+ 
+     override fun cubicTo(x1: Float, y1: Float, x2: Float, y2: Float, x3: Float, y3: Float) {
++        val x0 = currentX
++        val y0 = currentY
+         currentX = x3
+         currentY = y3
+-        bounds.expandPoint(x1, y
 ```
 
-**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/container/TouchCompatTest.kt` (added, +79/-0)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (added, +208/-0)
 ```diff
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,208 @@
 +/*
 + * Tencent is pleased to support the open source community by making KuiklyUI
 + * available.
 + * Copyright (C) 2026 Tencent. All rights reserved.
 + * Licensed under the License of KuiklyUI;
 + * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
 + */
 +
-+package com.tencent.kuikly.compose.container
++package com.tencent.kuikly.compose.ui
 +
-+import com.tencent.kuikly.compose.ui.scaleWithDensity
-+import com.tencent.kuikly.core.base.event.Touch
-+import com.tencent.kuikly.core.nvi.serialization.json.JSONObject
++import com.tencent.kuikly.compose.ui.geometry.Offset
 +import kotlin.test.Test
 +import kotlin.test.assertEquals
-+import kotlin.test.assertNotEquals
-+import kotlin.test.assertNull
 +import kotlin.test.assertTrue
 +
 +/**
-+ * [Touch] 改为普通类后的行为测试，包括为兼容旧代码保留的六参数构造方法、copy 和解构操作。
++ * 贝塞尔曲线的包围盒必须由曲线自身的解析极值点决定，而不是控制点：
++ * 控制点一般不在曲线上，用它们扩展只会得到偏大的结果。
 + */
-+class TouchCompatTest {
++class KuiklyPathBoundsTest {
 +
-+    @Suppress("DEPRECATION")
 +    @Test
-+    fun legacyMembersRemainUsable() {
-+        val legacy = Touch(1f, 2f, 3f, 4f, 5f, 6L)
-+        assertNull(legacy.pressed)
-+        val (x, y, pageX, pageY, hash, pointerId) = legacy
-+        assertEquals(listOf(1f, 2f, 3f, 4f, 5f), listOf(x, y, pageX, pageY, hash))
-+        assertEquals(6L, pointerId)
-+        assertEquals(false, Touch(1f, 2f, 3f, 4f, 5f, 6L, false).copy(x = 9f).pressed)
++    fun quadraticBezierBoundsIgnoreControlPointHeight() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 控制点 y = 100，曲线最高点只有 50
++        path.quadraticBezierTo(50f, 100f, 100f, 0f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(0f, bounds.left)
++        assertEquals(100f, bounds.right)
++        assertEquals(0f, bounds.top)
++        assertEquals(50f, bounds.bottom)
 +    }
 +
 +    @Test
-+    fun pressedIsExplicitAndNullable() {
-+        assertEquals(true, Touch(1f, 2f, 3f, 4f, 5f, 6L, true).pressed)
-+        assertEquals(false, Touch(1f, 2f, 3f, 4f, 5f, 6L, false).pressed)
-+        assertNull(Touch(1f, 2f, 3f, 4f, 5f, 6L, null).pressed)
++    fun cubicBezierBoundsUseCurveExtremum() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // x 方向单调递增，y 方向在 t = 0.42265 处取到极值 57.735
++        path.cubicTo(10f, 100f, 20f, 50f, 30f, 0f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(0f, bounds.left)
++        assertEquals(30f, bounds.right)
++        assertEquals(0f, bounds.top)
++        assertEquals(57.735f, bounds.bottom, 0.01f)
 +    }
 +
 +    @Test
-+    fun equalityCoversAllFields() {
-+        val base = Touch(1f, 2f, 3f, 4f, 5f, 6L, true)
-+        assertEquals(base, Touch(1f, 2f, 3f, 4f, 5f, 6L, true))
-+        assertEquals(base.hashCode(), Touch(1f, 2f, 3f, 4f, 5f, 6L, true).hashCode())
-+        assertNotEquals(base, Touch(1f, 2f, 3f, 4f, 5f, 6L, false))
-+        assertNotEquals(base, Touch(1f, 2f, 3f, 4f, 5f, 6L, null))
-+        // 与 data class 生成的 equals 语义一致：Float 按 compare 比较
-+        assertEquals(
-+            Touch(Float.NaN, 0f, 0f, 0f, 0f, 0L, null),
-+            Touch(Float.NaN, 0f, 0f, 0f, 0f, 0L, null)
-+        )
-+    }
++    fun boundsContainEverySampledCubicPoint() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        path.cubicTo(30f, 120f, 70f, -60f, 100f, 40f)
 +
-+    @Test
-+    fun decodeDistinguishesMissingAndFalse() {
-+        assertNull(Touch.decode(JSONObject().put("pointerId", 1)).pressed)
-+        assertNull(Touch.decode(JSONObject().put("pointerId", 1).put("pressed", null)).pressed)
-+        assertNull(Touch.decode(JSONObject().put("pointerId", 1).put("pressed", "unknown")).pressed)
-+        assertEquals(false, Touch.decode(JSONObject().put("pointerId", 1).put("pressed", false)).pressed)
-+        assertEquals(true, Touch.decode(JSONObject().put("pointerId", 1).put("pressed", true)).pressed)
-+        assertEquals(false, Touch.decode(JSONObject().put("pointerId", 1).put("pressed", 0)).pressed)
-+        assertEquals(true, Touch.decode(JSONObject().put("pointerId", 1).put("pressed", 1)).pressed)
-+    }
++        val bounds = path.getBounds()
 +
-+    @Test
-+    fun scaleWithDensityKeepsPressed() {
-+        assertEquals(false, Touch(1f, 2f, 3f, 4f, 5f, 6L, false).scaleWithDensity(2f).pressed)
-+        assertEquals(true, Touch(1f, 2f, 3f, 4f, 5f, 6L, true).scaleWithDensity(2f).pressed)
-+        assertNull(Touch(1f, 2f, 3f, 4f, 5f, 6L, null).scaleWithDensity(2f).pressed)
-+    }
-+
-+    @Test
-+    fun toStringContainsPressed() {
-+        assertTrue(Touch(1f, 2f, 3f, 4f, 5f, 6L, false).toString().contains("pressed:false"))
-+    }
-+}
-```
-
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/KRView.kt` (modified, +20/-3)
-```diff
-@@ -382,9 +382,8 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
-         krRootView.getLocationInWindow(rootViewRect)
-         val currentViewRect = IntArray(2)
-         getLocationInWindow(currentViewRect)
--        val x = motionEvent.x
--        val y = motionEvent.y
-         val touches = arrayListOf<Map<String, Any>>()
-+        val pressedStates = resolvePressedStates(motionEvent, eventName)
-         // 遍历所有触摸点
-         for (i in 0 until motionEvent.pointerCount) {
-             // 获取触摸点的ID和坐标
-@@ -397,7 +396,8 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
-                 KRViewConst.Y to kuiklyRenderContext.toDpF(y),
-                 PAGE_X to kuiklyRenderContext.toDpF((currentViewRect[0] - rootViewRect[0] + x)),
-                 PAGE_Y to kuiklyRenderContext.toDpF(currentViewRect[1] - rootViewRect[1] + y),
--                POINTER_ID to pointerId
-+                POINTER_ID to pointerId,
-+                POINTER_PRESSED to pressedStates[i]
-             ))
-         }
-         return (touches.first() ?: mapOf()).toMutableMap().apply {
-@@ -414,6 +414,22 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
-         }
-     }
- 
-+    /**
-+     * `ACTION_POINTER_UP` 会在 MotionEvent 中保留刚抬起的手指，并由 `actionIndex` 指明对应触点。
-+     * 若不单独识别该触点，会把本次事件中的所有触点都标记为已抬起；取消事件则将全部触点标记为未按下。
-+     */
-+    private fun resolvePressedStates(motionEvent: MotionEvent, eventName: String): BooleanArray {
-+        val pointerCount = motionEvent.pointerCount
-+        if (eventName == EVENT_TOUCH_CANCEL) {
-+            return BooleanArray(pointerCount)
++        for (step in 1 until 100) {
++            val t = step / 100f
++            val x = cubicAt(0f, 30f, 70f, 100f, t)
++            val y = cubicAt(0f, 120f, -60f, 40f, t)
++            assertTrue(
++                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
++                "sampled x at t=$t escaped bounds: $x not in $bounds"
++            )
++            assertTrue(
++                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
++                "sampled y at t=$t escaped bounds: $y not in $bounds"
++            )
 +        }
-+        return when (motionEvent.actionMasked) {
-+            MotionEvent.ACTION_POINTER_UP -> BooleanArray(pointerCount) { it != motionEvent.actionIndex }
-+            MotionEvent.ACTION_UP -> BooleanArray(pointerCount)
-+            else -> BooleanArray(pointerCount) { true }
++
++        // 采样只证明「没有算小」，这里补一条「确实算紧了」：控制点包围盒（y 从 -60 到 120）
++        // 明显大于曲线自身范围。
++        assertTrue(bounds.bottom < 120f, "control point height must not inflate bounds: $bounds")
++        assertTrue(bounds.top > -60f, "control point dip must not inflate bounds: $bounds")
++    }
++
++    @Test
++    fun boundsContainEverySampledQuadraticPoint() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        path.quadraticBezierTo(120f, -80f, 40f, 90f)
++
++        val bounds = path.getBounds()
++
++        for (step in 1 until 100) {
++            val t = step / 100f
++            val x = quadraticAt(0f, 120f, 40f, t)
++            val y = quadraticAt(0f, -80f, 90f, t)
++            assertTrue(
++                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
++                "sampled x at t=$t escaped bounds: $x not in $bounds"
++            )
++            assertTrue(
++                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
++                "sampled y at t=$t escaped bounds: $y not in $bounds"
++            )
 +        }
++
++        // 控制点包围盒是 x∈[0, 120]、y∈[-80, 90]，曲线自身范围严格更小
++        assertTrue(bounds.right < 120f, "control point width must not inflate bounds: $bounds")
++        assertTrue(bounds.top > -80f, "control point dip must not inflate bounds: $bounds")
 +    }
 +
-     override fun onDetachedFromWindow() {
-         resetTextSelector()
-         super.onDetachedFromWindow()
-@@ -518,6 +534,7 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
-         private const val PAGE_Y = "pageY"
-         private const val TOUCHES = "touches"
-         private const val POINTER_ID = "pointerId"
-+        private const val POINTER_PRESSED = "pressed"
-         private const val SCREEN_FRAME_PAUSE = "screenFramePause"
-         private const val TIMESTAMP = "timestamp"
-         private const val CONSUMED = "consumed"
++    @Test
++    fun collinearCubicFallsBackToEndpoints() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 控制点共线，导数的二次项与一次项同时为零，曲线即直线
++        path.cubicTo(1f, 1f, 2f, 2f, 3f, 3f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(0f, bounds.left)
++        assertEquals(0f, bounds.top)
++        assertEquals(3f, bounds.right)
++        assertEquals(3f, bounds.bottom)
++    }
++
++    @Test
++    fun relativeCubicMeasuresFromCurrentPoint() {
++        val path = KuiklyPath()
++        path.moveTo(10f, 10f)
++        path.relativeCubicTo(0f, 100f, 0f, 100f, 100f, 0f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(10f, bounds.left)
++        assertEquals(10f, bounds.top)
++        assertEquals(110f, bounds.right)
++        // y 的极值在 t = 0.5 处取到：(10 + 3 * 110 + 3 * 110 + 10) / 8 = 85
++        assertEquals(85f, bounds.bottom, 0.01f)
++    }
++
++    @Test
++    fun lineSegmentsStillProduceExactBounds() {
++        val path = KuiklyPath()
++        path.moveTo(10f, 20f)
+
 ```
 
-**File**: `core-render-ios/Extension/Components/KRComposeGesture.m` (modified, +6/-0)
+**File**: `docs/Compose/canvas-drawing.md` (modified, +8/-0)
 ```diff
-@@ -274,12 +274,15 @@ - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer {
- // 从触摸事件生成参数
- - (NSDictionary *)generateParamsWithTouches:(NSSet<UITouch *> *)touches event:(UIEvent *)event eventName:(NSString *)eventName {
-     NSMutableArray *touchesParam = [NSMutableArray new];
-+    // 取消事件按事件名称将全部触点标记为未按下，不依赖各触点的 phase。
-+    BOOL isCancel = [eventName isEqualToString:@"touchCancel"];
-     
- #if !TARGET_OS_OSX // [macOS]
-     // 处理所有触摸点
-     for (UITouch *touch in touches) {
-         CGPoint locationInSelf = [touch locationInView:self.containerView];
-         CGPoint locationInRootView = [touch locationInView:(UIView *)[self.containerView hr_rootView]];
-+        BOOL pressed = !isCancel && touch.phase != UITouchPhaseEnded && touch.phase != UITouchPhaseCancelled;
-                         
-         [touchesParam addObject:@{
-             @"x" : @(locationInSelf.x),
-@@ -288,6 +291,7 @@ - (NSDictionary *)generateParamsWithTouches:(NSSet<UITouch *> *)touches event:(U
-             @"pageY" : @(locationInRootView.y),
-             @"hash" : @(touch.hash),
-             @"pointerId" : @(touch.hash),  // 使用 touch.hash 作为唯一的 pointerId
-+            @"pressed" : @(pressed),
-         }];
-     }
- #else // [macOS
-@@ -305,6 +309,7 @@ - (NSDictionary *)generateParamsWithTouches:(NSSet<UITouch *> *)touches event:(U
-             // manually flipped the y-coordinate if rootView does not flip coordinate system.
-             locationInRootView.y = rootView.bounds.size.height - locationInRootView.y;
-         }
-+        BOOL pressed = !isCancel && ![eventName isEqualToString:@"touchUp"];
-         
-         [touchesParam addObject:@{
-             @"x" : @(locationInSelf.x),
-@@ -313,6 +318,7 @@ - (NSDictionary *)generateParamsWithTouches:(NSSet<UITouch *> *)touches event:(U
-             @"pageY" : @(locationInRootView.y),
-             @"hash" : @(kMacMousePointerId),
-             @"pointerId" : @(kMacMousePointerId),
-+            @"pressed" : @(pressed),
-         }];
-     }
- #endif // macOS]
-```
-
-**File**: `core-render-ios/Extension/Components/KRView+Compose.m` (modified, +18/-8)
-```diff
-@@ -26,6 +26,16 @@ @interface KRView ()
- 
- @end
- 
-+/// 参数中是否仍有按下的触点，与 Kotlin 侧依据每个触点 pressed 判断的逻辑一致。
-+static BOOL KRHasPressedTouch(NSDictionary *params) {
-+    for (NSDictionary *touch in params[@"touches"]) {
-+        if ([touch[@"pressed"] boolValue]) {
-+            return YES;
-+        }
-+    }
-+    return NO;
-+}
+@@ -161,3 +161,11 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+ - `intervals` 必须是偶数个（≥ 2）非负数，且不全为 0，否则抛 `IllegalArgumentException`。
+ - `colorFilter`、`blendMode` 仍未开放，依赖它们的绘制逻辑需改用其他方式实现。
+ ::::
 +
- @implementation KRView (Compose)
- 
- - (KRComposeGestureRecognizer *)composeGesture {
-@@ -89,19 +99,19 @@ - (void)setCss_superTouch:(NSNumber *)css_superTouch {
-                         }
-                         break;
-                     case TouchesEventKindEnd:
-+                    case TouchesEventKindCancel: {
-+                        NSString *eventName = phase == TouchesEventKindEnd ? @"touchUp" : @"touchCancel";
-+                        NSDictionary *params = [weakSelf.composeGesHandler generateParamsWithTouches:touches event:event eventName:eventName];
-                         if (weakSelf.css_touchUp) {
--                            NSDictionary *params = [weakSelf.composeGesHandler generateParamsWithTouches:touches event:event eventName:@"touchUp"];
-                             weakSelf.css_touchUp(params);
-                         }
--                        weakSelf.composeGesHandler.enableNativeGesture = YES;
--                        break;
--                    case TouchesEventKindCancel:
--                        if (weakSelf.css_touchUp) {
--                            NSDictionary *params = [weakSelf.composeGesHandler generateParamsWithTouches:touches event:event eventName:@"touchCancel"];
--                            weakSelf.css_touchUp(params);
-+                        // 仍有触点按下时保持原生手势禁用，与 Kotlin 侧"最后一根手指抬起才结束触摸"保持一致，
-+                        // 避免一边拦截触摸、一边被原生滚动接管。
-+                        if (!KRHasPressedTouch(params)) {
-+                            weakSelf.composeGesHandler.enableNativeGesture = YES;
-                         }
--                        weakSelf.composeGesHandler.enableNativeGesture = YES;
-                         break;
-+                    }
-                     default:
-                         break;
-                 }
-```
-
-**File**: `core-render-ios/Extension/Components/KRView.m` (modified, +9/-2)
-```diff
-@@ -302,13 +302,20 @@ - (NSDictionary *)p_generateBaseParamsWithEvent:(UIEvent *)event eventName:(NSSt
- #if !TARGET_OS_OSX // [macOS]
-     NSSet<UITouch *> *touches = [event allTouches];
-     NSMutableArray *touchesParam = [NSMutableArray new];
-+    // 取消事件按事件名称将全部触点标记为未按下，不依赖各触点的 phase。
-+    BOOL isCancel = [eventName isEqualToString:@"touchCancel"];
-     [touches enumerateObjectsUsingBlock:^(UITouch * _Nonnull touchObj, BOOL * _Nonnull stop) {
--        [touchesParam addObject:[self p_generateTouchParamWithTouch:touchObj]];
-+        NSMutableDictionary *touchParam = [[self p_generateTouchParamWithTouch:touchObj] mutableCopy];
-+        BOOL pressed = !isCancel && touchObj.phase != UITouchPhaseEnded && touchObj.phase != UITouchPhaseCancelled;
-+        touchParam[@"pressed"] = @(pressed);
-+        [touchesParam addObject:touchParam];
-     }];
-     __block NSMutableDictionary *result = [([touchesParam firstObject] ?: @{}) mutableCopy];
- #else // [macOS
-     // macOS uses NSEvent (single mouse event) instead of multi-touch UITouch
--    NSDictionary *touchParam = [self p_generateTouchParamWithTouch:event];
-+    NSMutableDictionary *touchParam = [[self p_generateTouchParamWithTouch:event] mutableCopy];
-+    BOOL pressed = !([eventName isEqualToString:@"touchUp"] || [eventName isEqualToString:@"touchCancel"]);
-+    touchParam[@"pressed"] = @(pressed);
-     NSArray *touchesParam = @[touchParam];
-     NSMutableDictionary *result = [touchParam mutableCopy];
- #endif // macOS]
-```
-
----
-
-### Incident Patch 3: `fbe81659` (2026-11-13)
-**Commit Message**: fix(ios): use KRTapGestureRecognizer with TouchUpInside semantics (#1893)
-
-Replace the system tap recognizer so a click fires when the finger lifts inside the view bounds plus a 10pt inset. Scroll pan still cancels the tap, matching UITapGestureRecognizer.
-
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `core-render-ios/Extension/Category/UIView+CSS.m` (modified, +123/-4)
-```diff
-@@ -16,6 +16,9 @@
- #import "UIView+CSS.h"
- #import "UIView+CSSDebug.h"
- #import <objc/runtime.h>
-+#if !TARGET_OS_OSX
-+#import <UIKit/UIGestureRecognizerSubclass.h>
-+#endif
- #import "KRConvertUtil.h"
- #import "KRView.h"
- #import "KuiklyRenderBridge.h"
-@@ -63,6 +66,20 @@ - (void)addKeyframeWithRelativeStartTime:(double)frameStartTime relativeDuration
- 
- @end
- 
-+#if !TARGET_OS_OSX
-+/**
-+ * 自定义点击手势识别器（TouchUpInside 语义）
-+ * 在非滚动状态下，只要手指在视图 bounds（含容差外扩）内抬起即可触发点击。
-+ * 与 ScrollView 的关系对齐系统 UITapGestureRecognizer：滚动手势可以阻止点击，二者不同时识别。
-+ */
-+@interface KRTapGestureRecognizer : UIGestureRecognizer
++:::: warning Path 行为变更（2.34.0 及以上）
++2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
 +
-+/// 视图边界向外扩展的点击有效容差（默认 10pt）
-+@property (nonatomic, assign) CGFloat allowableBoundsInset;
-+
-+@end
-+#endif
-+
- @interface CSSTransform : NSObject
- 
- 
-@@ -94,7 +111,7 @@ @interface UIView() <KuiklyRenderViewLifyCycleProtocol>
- @property (nonatomic, strong) CSSLazyAnimationImp *css_lazyAnimationImp;
- @property (nonatomic, strong) CSSGradientLayer *css_gradientLayer;
- @property (nonatomic, strong) CSSBorderLayer *css_borderLayer;
--@property (nonatomic, strong) UITapGestureRecognizer *css_tapGR;
-+@property (nonatomic, strong) UIGestureRecognizer *css_tapGR;
- @property (nonatomic, strong) UITapGestureRecognizer *css_doubleTapGR;
- @property (nonatomic, strong) UILongPressGestureRecognizer *css_longPressGR;
- @property (nonatomic, strong) UIPanGestureRecognizer *css_panGR;
-@@ -889,11 +906,11 @@ - (void)p_limitMaxBorderRadisuIfNeed {
- }
- 
- 
--- (UITapGestureRecognizer *)css_tapGR {
-+- (UIGestureRecognizer *)css_tapGR {
-     return objc_getAssociatedObject(self, @selector(css_tapGR));
- }
- 
--- (void)setCss_tapGR:(UITapGestureRecognizer *)css_tapGR {
-+- (void)setCss_tapGR:(UIGestureRecognizer *)css_tapGR {
-     objc_setAssociatedObject(self, @selector(css_tapGR), css_tapGR, OBJC_ASSOCIATION_RETAIN);
- }
- 
-@@ -933,11 +950,13 @@ - (void)setCss_click:(KuiklyRenderCallback)css_click {
-             self.css_tapGR = nil;
-         }
-         if (css_click != nil) {
-+            #if TARGET_OS_OSX // [macOS]
-             self.css_tapGR = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(css_onClickTapWithSender:)];
-             [self addGestureRecognizer:self.css_tapGR];
--            #if TARGET_OS_OSX // [macOS]
-             // macOS NSGestureRecognizer 无 requireGestureRecognizerToFail 方法，使用 delegate 方式处理手势依赖
-             #else
-+            self.css_tapGR = [[KRTapGestureRecognizer alloc] initWithTarget:self action:@selector(css_onClickTapWithSender:)];
-+            [self addGestureRecognizer:self.css_tapGR];
-             if (self.css_doubleTapGR) {
-                 [self.css_tapGR requireGestureRecognizerToFail:self.css_doubleTapGR];
-             }
-@@ -2429,3 +2448,103 @@ - (BOOL)performAnimationWithKey:(NSString *)animationKey withView:(UIView *)view
- }
- 
- @end
-+
-+#if !TARGET_OS_OSX
-+@implementation KRTapGestureRecognizer {
-+    UITouch *_trackedTouch;
-+}
-+
-+- (instancetype)initWithTarget:(id)target action:(SEL)action {
-+    self = [super initWithTarget:target action:action];
-+    if (self) {
-+        _allowableBoundsInset = 10.0;
-+    }
-+    return self;
-+}
-+
-+- (BOOL)isTouchInsideView:(UITouch *)touch {
-+    if (!self.view) {
-+        return NO;
-+    }
-+    CGPoint loc = [touch locationInView:self.view];
-+    CGRect hitBounds = CGRectInset(self.view.bounds, -self.allowableBoundsInset, -self.allowableBoundsInset);
-+    return CGRectContainsPoint(hitBounds, loc);
-+}
-+
-+- (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-+    [super touchesBegan:touches withEvent:event];
-+    NSSet<UITouch *> *allTouches = [event touchesForGestureRecognizer:self];
-+    if (touches.count > 1 || allTouches.count > 1 || (_trackedTouch && ![touches containsObject:_trackedTouch])) {
-+        self.state = UIGestureRecognizerStateFailed;
-+        return;
-+    }
-+    UITouch *touch = [touches anyObject];
-+    if (!touch || !self.view) {
-+        self.state = UIGestureRecognizerStateFailed;
-+        return;
-+    }
-+    _trackedTouch = touch;
-+    if (![self isTouchInsideView:touch]) {
-+        self.state = UIGestureRecognizerStateFailed;
-+    }
-+}
-+
-+- (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-+    [super touchesMoved:touches withEvent:event];
-+    if (self.state != UIGestureRecognizerStatePossible) {
-+        return;
-+    }
-+    if (!_trackedTouch || ![touches containsObject:_trackedTouch]) {
-+        return;
-+    }
-+    if (![self isTouchInsideView:_trackedTouch]) {
-+        self.state = UIGestureRecognizerStateFailed;
-+    }
-+}
-+
-+- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-+    [super touchesEnded:touches withEvent:event];
-+    if (self.state != UIGestureRecognizerStatePossible) {
-+        return;
-+    }
-+    if (!_trackedTouch || ![touches containsObject:_trackedTouch]) {
-+        self.state = UIGestureRecognizerStateFailed;
-+        return;
-+    }
-+    if (![self isTouchInsideView:_trackedTouch]) {
-+        self.state = UIGestureRecognizerStateFailed;
-+  
++- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
++- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
++- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
++::::
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1898** (2026-11-13): feat(ohos): add support for  kotlin 2.4.21 (@ruifanyuan)
-- **PR #1895** (2026-11-13): fix(touch): preserve pressed state for multi-touch events (@iPel)
-- **PR #1893** (2026-11-13): fix(ios): use KRTapGestureRecognizer with TouchUpInside semantics (@ruifanyuan)
-- **PR #1892** (2026-11-13): 处理与宿主的联合滚动 (@ruzhuxiaogu)
-- **PR #1891** (2026-11-12): docs: add Compose DSL coroutine and thread switching guide (@KuiklyAI)
-- **PR #1890** (closed): fix(ios): respect parent lock in nested scroll coordination (@ruzhuxiaogu)
+- **PR #1945** (2026-12-07): fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (@RoeKun)
+- **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
+- **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
+- **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
+- **PR #1937** (closed): docs: clarify Modifier order affects clickable hit area (@KuiklyAI)
+- **PR #1934** (2026-12-01): fix(ohos): keep modal content in dialog wrapper layout (@ruifanyuan)
 
 ---
 
@@ -1543,83 +1238,41 @@ Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add Compose DSL coroutine and thread switching guide
+## X. ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shangha
 
 **RULE**:
-When implementing operations in `docs/Compose/thread-and-coroutines.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-ios/Extension/Modules/KRCalendarModule.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71e4bcf9`: docs: add Compose DSL coroutine and thread switching guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f09e63f5`: ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Compose/thread-and-coroutines.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ios/Extension/Modules/KRCalendarModule.m`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-## Compose 中的协程调用
-Compose 管理的协程（`LaunchedEffect`、`rememberCoroutineScope()` 等）默认在 **Kuikly 线程** 执行，可以直接修改 `mutableStateOf` 状态，无需手动切换线程。
-```kotlin
-@Composable
-fun MyContent() {
-    var data by remember { mutableStateOf("") }
-
-    LaunchedEffect(Unit) {
-        // 在 Kuikly 线程中执行
-        data = fetchData()
-    }
-
-    Text(text = data, fontSize = 24.sp)
-}
-```
-
-也可以通过 `rememberCoroutineScope()` 响应用户交互时启动协程：
-
-```kotlin
-@Composable
-fun MyContent() {
-    var data by remember { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
-
-    Button(onClick = {
-        scope.launch {
-            // 在 Kuikly 线程中执行
-            data = fetchData()
-        }
-    }) {
-        Text("加载数据")
-    }
-}
-```
-
-## Page 层使用 kotlinx 协程库
-
-在 `ComposeContainer` 的 Page 生命周期方法（如 `created()`、`willInit()` 等）中，可以使用 `kotlinx.coroutines` 库配合 `Dispatchers.Kuikly` 进行线程切换：
-
-```kotlin
-@Page("MyComposePage")
-class MyComposePage : ComposeContainer() {
-
-    override fun created() {
-        super.created()
-        val ctx = this
-        GlobalScope.launch(Dispatchers.Kuikly[ctx]) {
-            val data = withContext(Dispatchers.IO) {
-                kmpFetchData()
-            }
-            // 回到 Kuikly 线程，安全更新 UI
-        }
-  
+    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    calendar.timeZone = [NSTimeZone localTimeZone];
+    return calendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
+    formatter.timeZone = [NSTimeZone localTimeZone];
+            NSCalendar *calendar = self.localCalendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-持续更新中
+    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+            NSCalendar *calendar = [NSCalendar currentCalendar];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71e4bcf9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f09e63f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

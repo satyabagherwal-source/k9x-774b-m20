@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "cdcf9941",
+    "sourceVersion": "f09e63f5",
     "license": "NOASSERTION",
-    "contentHash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
-    "lastHarvestedAt": "2026-12-04T15:41:53.567Z",
+    "contentHash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
+    "lastHarvestedAt": "2026-12-07T09:28:23.497Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "50b841d0",
+    "sourceVersion": "28d25ca9",
     "license": "MIT",
-    "contentHash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
-    "lastHarvestedAt": "2026-12-05T23:49:16.175Z",
+    "contentHash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
+    "lastHarvestedAt": "2026-12-07T09:29:46.411Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

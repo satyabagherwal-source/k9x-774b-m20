@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T09:12:10.452Z",
+  "last_updated": "2026-12-07T09:29:46.420Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
-      "verified_at": "2026-12-06T06:31:15.964Z",
+      "content_hash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
+      "verified_at": "2026-12-07T09:29:46.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:31:15.964Z"
+      "last_updated": "2026-12-07T09:29:46.420Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
-      "verified_at": "2026-12-04T15:41:53.577Z",
+      "content_hash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
+      "verified_at": "2026-12-07T09:28:23.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T15:41:53.577Z"
+      "last_updated": "2026-12-07T09:28:23.507Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",

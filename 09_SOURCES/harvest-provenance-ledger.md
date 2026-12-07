@@ -16869,3 +16869,5 @@ Every entry in this ledger must capture:
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d148d34c` | Multi-dimensional audit evidence | 2026-12-07T08:44:04.588Z |
 | `learn-github-rehypejs-rehype` | `https://github.com/rehypejs/rehype` | `f144d7f7` | Multi-dimensional audit evidence | 2026-12-07T09:09:49.947Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `e3c907b1` | Multi-dimensional audit evidence | 2026-12-07T09:12:10.440Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `f09e63f5` | Multi-dimensional audit evidence | 2026-12-07T09:28:23.497Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `28d25ca9` | Multi-dimensional audit evidence | 2026-12-07T09:29:46.411Z |

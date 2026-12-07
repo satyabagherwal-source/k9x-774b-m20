@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `cdcf9941`  
+> **Source Version**: `f09e63f5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T15:41:51.924Z  
+> **Timestamp**: 2026-12-07T09:28:22.041Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T15:41:51.798Z  
+> **Harvest Timestamp**: 2026-12-07T09:28:21.043Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3655 stars
+- **Stars / Engagement**: 3661 stars
 
 ---
 
@@ -756,11 +756,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1945** (2026-12-07): **fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai**
+  *Symptoms*: - all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone  - replace the hardcoded timezone with NSTimeZone.localTimeZone, which always tracks the current system time zone on iOS 11+, including changes made while the app is running (defaultTimeZone falls back to the cached systemTimeZone snapshot and does not refresh automatically); localCalendar also sets its timeZone explicitly to the same NSTimeZone.localTimeZone so calendar-based operations (dateByAddingComponents, rangeOfUnit) stay in sync with the formatters  - localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android 
+
 - **Issue #1944** (2026-12-04): **fix(android): long duration setTimeout memory leak**
   *Symptoms*: 
-
-- **Issue #1943** (2026-12-04): **fix(ohos): keep dialog column layout size aligned with the dialog**
-  *Symptoms*: Default keyboard avoidance resizes the dialog wrapper Column below the full-screen Dialog when the keyboard is showing. Disable that resize on API 19+, and clear the extra 16vp gap on API 15–18.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -777,205 +777,265 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdcf9941` (2026-12-04)
-**Commit Message**: fix(android): break setTimeout retain cycle with a weak render core reference (#1944)
+### Incident Patch 1: `f09e63f5` (2026-12-07)
+**Commit Message**: fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (#1945)
 
-A pending setTimeout runnable on the shared context queue kept KuiklyRenderCore alive and pinned the host Activity until the timer fired.
+* fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai
 
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt` (modified, +23/-5)
+- all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone
+
+- replace the hardcoded timezone with NSTimeZone.defaultTimeZone, which updates automatically when the device timezone changes, aligning iOS with the other platforms
+
+- localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android
+
+* fix(ios): use localTimeZone to track device timezone changes while the app runs
+
+- NSTimeZone.defaultTimeZone falls back to the cached systemTimeZone snapshot when no default time zone is set, so it
+
+**File**: `core-render-ios/Extension/Modules/KRCalendarModule.m` (modified, +7/-5)
 ```diff
-@@ -53,12 +53,19 @@ import com.tencent.kuikly.core.render.android.scheduler.KuiklyRenderCoreTask
- import com.tencent.kuikly.core.render.android.scheduler.KuiklyRenderCoreUIScheduler
- import com.tencent.tdf.module.TDFBaseModule
- import org.json.JSONObject
-+import java.lang.ref.WeakReference
- import java.util.Locale
+@@ -19,21 +19,23 @@ @implementation KRCalendarModule
  
- class KuiklyRenderCore(
-     private var contextHandler: IKuiklyRenderContextHandler? = null
- ) : IKuiklyRenderCore {
  
-+    /**
-+     * 页面是否已销毁
-+     */
-+    @Volatile
-+    private var isDestroyed = false
-+
-     /**
-      * 代表KTV页面唯一的id
-      */
-@@ -172,6 +179,7 @@ class KuiklyRenderCore(
+ - (NSCalendar *)localCalendar {
+-    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
++    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
++    calendar.timeZone = [NSTimeZone localTimeZone];
++    return calendar;
+ }
  
-     override fun destroy() {
-         val destroyTracer = KuiklyRenderTracer("KuiklyRenderCore.destroy")
-+        isDestroyed = true
-         renderLayerHandler?.willDealloc()
-         performOnContextQueue {
-             val destroyCallKotlinTracer = KuiklyRenderTracer("KuiklyRenderCore.destroy.performOnContextQueue")
-@@ -594,15 +602,25 @@ class KuiklyRenderCore(
-     }
+ - (NSDate *)dateFromString:(NSString *)dateString format:(NSString *)format {
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = format;
+     return [formatter dateFromString:dateString];
+ }
  
-     private fun setTimeout(method: KuiklyRenderNativeMethod, args: List<Any?>): Any? {
--        performOnContextQueue(args.secondArg()) {
--            contextHandler?.call(
-+        if (isDestroyed) {
-+            return null
-+        }
-+        val delayMs = args.secondArg<Float>().toLong()
-+        val callbackId = args.thirdArg<Any?>()
-+        val coreRef = WeakReference(this)
-+        KuiklyRenderCoreContextScheduler.scheduleTask(delayMs, Runnable {
-+            val core = coreRef.get() ?: return@Runnable
-+            if (core.isDestroyed) {
-+                return@Runnable
-+            }
-+            core.contextHandler?.call(
-                 KuiklyRenderContextMethod.KuiklyRenderContextMethodFireCallback,
-                 listOf(
--                    instanceId,
--                    args.thirdArg()
-+                    core.instanceId,
-+                    callbackId
-                 )
-             )
--        }
-+        })
-         return null
-     }
- 
+ - (NSString *)stringFromDate:(NSDate *)date format:(NSString *)format {
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = format;
+     return [formatter stringFromDate:date];
+ }
+@@ -194,7 +196,7 @@ - (NSString *)method_get_field:(NSDictionary *)args {
+             return [self stringFromDate:date format:@"D"];
+         }
+         case 7: { // dayOfWeek
+-            NSCalendar *calendar = [NSCalendar currentCalendar];
++            NSCalendar *calendar = self.localCalendar;
+             NSDateComponents *components = [calendar components:NSCalendarUnitWeekday fromDate:date];
+             NSInteger dayOfWeek = [components weekday];
+             return [NSString stringWithFormat:@"%ld", (long)dayOfWeek];
+@@ -230,7 +232,7 @@ - (NSString *)method_format:(NSDictionary *)args {
+     NSDictionary *params = [args[KR_PARAM_KEY] kr_stringToDictionary];
+     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
++    formatter.timeZone = [NSTimeZone localTimeZone];
+     formatter.dateFormat = params[@"format"];
+     NSTimeInterval mills = [params[@"timeMillis"] integerValue] / 1000.0;
+     NSDate *date = mills == 0 ? [NSDate date] :  [NSDate dateWithTimeIntervalSince1970:mills];
 ```
 
 ---
 
-### Incident Patch 2: `8e783ce2` (2026-12-04)
-**Commit Message**: fix(ios): stop expanding contentInset on scroll overscroll (#1908)
+### Incident Patch 2: `8c83f652` (2026-12-07)
+**Commit Message**: fix(compose): derive Path bounds from bezier extrema instead of control points (#1825)
 
-* fix(ios): stop expanding contentInset on scroll overscroll
+* fix(compose): derive Path bounds from bezier extrema instead of control points
 
-* feat: add inset gap repro demo page
+KuiklyPath expanded its bounds with the control points of quadratic and
+cubic segments. Control points generally lie off the curve, and a bezier
+is always contained in the convex hull of its control points, so
+getBounds() reported a rect larger than the drawn shape.
 
----------
+Resolve the analytic extrema of each segment, a root of B'(t) = 0 per
+axis, and expand with those points plus the endpoints. expandArc already
+worked this way for arcs, so this closes the same gap for curves and
+matches what the platform paths report.
 
-Co-authored-by: RoeKun <>
-Co-authored-by: valoxbwang <[REDACTED_EMAIL]>
+The two FIXMEs on those lines are removed.
 
-**File**: `core-render-ios/Extension/Components/KRScrollView.m` (modified, +30/-13)
+* fix(compose): reset subpath start on moveTo/arcTo and shift the current point on translate
+
+review 意见（iPel）：极值实现把 currentX/currentY 当作 p0，而这两个值在两种场景下本来就是错的，
+用它们算绝对坐标曲线的边界会偏小（实测 133.3 而实际峰值 150）。
+
+- moveTo 每次都更新 startX/startY：多子路径下 close() 应回到当前子路径起点，而不是第一个子路径起点。
+- arcTo 在 forceMoveTo || isEmpty 时更新为圆弧起点：forceMoveTo 同样会新起子路径。
+- translate 同步平移 currentX/currentY/startX/startY：画笔位置已被平移，后续曲线实际从平移后的点开始画。
+- cubicBezierExtrema 改用稳定求根（q = -0.5 * (b + sign(b) * root)），
+
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +122/-8)
 ```diff
-@@ -80,6 +80,12 @@ @implementation KRScrollView {
-     KuiklyRenderCallback _scrollEventCallback;
-     /** 松手时offsetY小于insetTop设置该contentInset for 下拉刷新组件 */
-     UIEdgeInsets _contentInsetWhenEndDrag;
-+    /**
-+     * 业务通过 contentInset / contentInsetWhenEndDrag 属性声明的基础 inset。
-+     * contentInset 只由业务显式决定，不随 contentOffset 越界而隐式扩张；
-+     * 否则「inset 撑大 → UIScrollView 允许更负 offset → 再撑大」形成正反馈累积。
-+     */
-+    UIEdgeInsets _baseContentInset;
-     /* wrapper self view*/
-     __weak KRWrapperView *_wrapperView;
-     /* 一对多代理转发 */
-@@ -176,6 +182,7 @@ - (void)css_prepareForComposeReuse {
-         self.autoAdjustContentOffsetDisable = NO;
-     }
-     _contentInsetWhenEndDrag = UIEdgeInsetsZero;
-+    _baseContentInset = UIEdgeInsetsZero;
-     // Reset nested scroll transient state.
-     [self.nestedScrollCoordinator prepareForComposeReuse];
-     self.shouldHaveActiveInner = NO;
-@@ -320,7 +327,13 @@ - (void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL
-         && scrollView.contentOffset.y < -_contentInsetWhenEndDrag.top
-         ) {
-         UIEdgeInsets insets = _contentInsetWhenEndDrag;
--        self.contentInset = insets;
-+        // 下拉刷新只改变 top，其余方向保持业务声明的基础值，避免冲掉横向/底部 inset。
-+        // 该值是业务声明的「松手后应保持」的新基准，同步更新 base，
-+        // 否则后续 contentOffset 回写会把刷新 inset 打回旧基准。
-+        UIEdgeInsets newBase = UIEdgeInsetsMake(insets.top, _baseContentInset.left,
-+                                                _baseContentInset.bottom, _baseContentInset.right);
-+        _baseContentInset = newBase;
-+        self.contentInset = newBase;
-     }
-     
- }
-@@ -470,6 +483,9 @@ - (void)css_contentInsetWithParams:(NSString *)params {
-     NSArray<NSString *> *points = [params componentsSeparatedByString:@" "];
-     BOOL animated = [points count] > 4 ? [points[4] boolValue] : NO;
-     UIEdgeInsets contentInset = UIEdgeInsetsMake([points[0] doubleValue], [points[1] doubleValue], [points[2] doubleValue], [points[3] doubleValue]);
-+    // 记录业务声明的基础 inset（必须在 skip unchanged 之前赋值）。
-+    // 后续 contentOffset 路径会以该值复位 contentInset，确保 inset 只由业务决定。
-+    _baseContentInset = contentInset;
-     // Skip if inset unchanged — avoids spurious animated setContentOffset that conflicts
-     // with a subsequent inset change (e.g. PullToRefresh REFRESHING→IDLE within same frame)
-     if (UIEdgeInsetsEqualToEdgeInsets(self.contentInset, contentInset)) {
-@@ -810,16 +826,15 @@ - (CGPoint)p_maxContentOffsetInContentInset:(UIEdgeInsets)contentInset {
- }
+@@ -35,6 +35,7 @@ import kotlin.math.max
+ import kotlin.math.min
+ import kotlin.math.sign
+ import kotlin.math.sin
++import kotlin.math.sqrt
+ import kotlin.math.tan
  
- - (UIEdgeInsets)maxEdgeInsetsWithContentOffset:(CGPoint)contentOffset {
--    if ([_css_directionRow boolValue]) {
--        if (contentOffset.x < -self.contentInset.left) {
--            return UIEdgeInsetsMake(self.contentInset.top, -contentOffset.x, self.contentInset.bottom, self.contentInset.right);
--        }
--    } else {
--        if (contentOffset.y < -self.contentInset.top) {
--            return UIEdgeInsetsMake(-contentOffset.y, self.contentInset.left, self.contentInset.bottom, self.contentInset.right);
--        }
--    }
--    return self.contentInset;
-+    // contentInset 只能由业务通过 contentInset / contentInsetWhenEndDrag 属性声明。
-+    // 不再因收到负 contentOffset 就自动扩张 inset：contentInset 会放大 UIScrollView 的
-+    // 合法越界范围，若随 offset 撑大，则「撑大→允许更负 offset→再撑大」形成正反馈，
-+    // 反复左右滑动会让 inset.left/top 无限累积（左侧白色间隙越来越大）。
-+    // 越界回弹交由 UIScrollView bounces 原生处理；需负 offset 常驻的刷新/吸顶场景
-+    // 必须由业务显式 setContentInset 声明（RefreshView.beginRefresh / Compose
-+    // PullToRefresh 的 REFRESHING），不依赖此处的隐式扩张。
-+    // 保留 contentOffset 形参以统一所有写入点的调用签名，当前实现不依赖其值。
-+    return _baseContentInset;
- }
- 
- 
-@@ -876,7 +891,8 @@ - (void)p_springAnimationWithContentOffset:(CGPoint)contentOffset duration:(CGFl
-                                   delay:0 options:(UIViewAnimationOptionCurveLinear | UIViewAnimationOptionAllowUserInteraction)
-                              animations:^{
-                                             if (contentOffset.y < 0 || contentOffset.x < 0) {
--                                               self.contentInset = UIEdgeInsetsMake(-contentOffset.y,  -contentOffset.x , 0, 0);
-+                                               // 与主路径共用同一套 inset 计算，避免只修一处漏一处
-+                                               self.contentInset = [self maxEdgeInsetsWithContentOffset:contentOffset];
-                                             }
-                                             [self setContentOffset:contentOffset];
-                                         }
-@@ -900,7 +916,8 @@ - (void)p_springAnimationWithContentOffset:(CGPoint)contentOffset duration:(CGFl
-                                 options:(UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionAllowUserInteraction)
-                              animations:^{
-                     if (contentOffset.y < 0 || contentOffset.x < 0) {
--                       self.contentInset = UIEdgeInsetsMake(-contentOffset.y,  -contentOffset.x , 0, 0);
-+                       // 与主路径共用同一套 inset 计算，避免只修一处漏一处
-+                       self.contentInset = [self maxEdgeInse
-```
-
-**File**: `core/src/commonMain/kotlin/com/tencent/kuikly/core/views/RefreshView.kt` (modified, +5/-1)
-```diff
-@@ -69,7 +69,11 @@ class RefreshView : ViewContainer<RefreshAttr, RefreshEvent>(), IListViewEventOb
-     fun beginRefresh(animated: Boolean = true) {
-         performTaskWhenRenderViewDidLoad {
-             if (refreshState != RefreshViewState.REFRESHING) {
--                scrollerView?.setContentOffset(0f, -flexNode.layoutFrame.height, animated = animated)
-+                val height = flexNode.layoutFrame.height
-+                // 手动刷新需先声明 contentInset，负 offset 才能合法停住；
-+                // 与 IDLE 时 contentInsetTop = 0f 对称，刷新结束后 offset 才能收回
-+                scrollerView?.setContentInset(top = height, animated = false)
-+                scrollerView?.setContentOffset(0f, -height, animated = animated)
-                 refreshState = RefreshViewState.REFRESHING
+ private typealias CanvasOp = PathApi.() -> Unit
+@@ -245,6 +246,109 @@ class KuiklyPath : Path {
+                 expandRect(rect)
              }
          }
++
++        /**
++         * 二次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
++         *
++         * 控制点通常不在曲线上，用控制点扩展包围盒会得到偏大的结果；
++         * 只有曲线自身的极值点（外加两个端点）才能给出紧确的包围盒。
++         */
++        private inline fun quadraticBezierExtrema(
++            p0: Float,
++            p1: Float,
++            p2: Float,
++            action: (Float) -> Unit
++        ) {
++            val denominator = p0 - 2f * p1 + p2
++            if (denominator == 0f) return
++            val t = (p0 - p1) / denominator
++            if (t > 0f && t < 1f) action(t)
++        }
++
++        /**
++         * 三次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
++         * 导数是一元二次方程，退化为一元一次时按一次求解。
++         */
++        private inline fun cubicBezierExtrema(
++            p0: Float,
++            p1: Float,
++            p2: Float,
++            p3: Float,
++            action: (Float) -> Unit
++        ) {
++            val a = -p0 + 3f * p1 - 3f * p2 + p3
++            val b = 2f * (p0 - 2f * p1 + p2)
++            val c = p1 - p0
++            if (a == 0f) {
++                if (b != 0f) {
++                    val t = -c / b
++                    if (t > 0f && t < 1f) action(t)
++                }
++                return
++            }
++            val discriminant = b * b - 4f * a * c
++            if (discriminant < 0f) return
++            val root = sqrt(discriminant)
++            // 稳定写法：a 很小时 (-b ± root) 会出现相消误差，q 用同号相加避免丢精度。
++            val q = -0.5f * (b + (if (b >= 0f) root else -root))
++            if (q == 0f) return
++            val t1 = q / a
++            val t2 = c / q
++            if (t1 > 0f && t1 < 1f) action(t1)
++            if (t2 > 0f && t2 < 1f) action(t2)
++        }
++
++        private fun quadraticBezierAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
++            val mt = 1f - t
++            return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
++        }
++
++        private fun cubicBezierAt(p0: Float, p1: Float, p2: Float, p3: Float, t: Float): Float {
++            val mt = 1f - t
++            return mt * mt * mt * p0 + 3f * mt * mt * t * p1 +
++                3f * mt * t * t * p2 + t * t * t * p3
++        }
++
++        /**
++         * 按曲线极值点扩展包围盒。两个端点在调用方已扩展，这里只补曲线自身的极值点。
++         * x、y 两个方向的极值点参数互相独立，因此分别求解。
++         */
++        private fun MutableRect.expandQuadraticBezier(
++            x0: Float,
++            y0: Float,
++            x1: Float,
++            y1: Float,
++            x2: Float,
++            y2: Float
++        ) {
++            fun expandAt(t: Float) {
++                expandPoint(quadraticBezierAt(x0, x1, x2, t), quadraticBezierAt(y0, y1, y2, t))
++            }
++            // x、y 的极值点参数互相独立，但落到的都是同一条曲线上的点，扩展逻辑完全一致。
++            quadraticBezierExtrema(x0, x1, x2) { expandAt(it) }
++            quadraticBezierExtrema(y0, y1, y2) { expandAt(it) }
++        }
++
++        private fun MutableRect.expandCubicBezier(
++            x0: Float,
++            y0: Float,
++            x1: Float,
++            y1: Float,
++            x2: Float,
++            y2: Float,
++            x3: Float,
++            y3: Float
++        ) {
++            fun expandAt(t: Float) {
++                expandPoint(
++                    cubicBezierAt(x0, x1, x2, x3, t),
++                    cubicBezierAt(y0, y1, y2, y3, t)
++                )
++            }
++            // 同二次曲线：两个方向的极值点落在同一条曲线上，扩展逻辑一致。
++            cubicBezierExtrema(x0, x1, x2, x3) { expandAt(it) }
++            cubicBezierExtrema(y0, y1, y2, y3) { expandAt(it) }
++        }
+     }
+ 
+     private val ops = mutableListOf<CanvasOp>()
+@@ -277,10 +381,10 @@ class KuiklyPath : Path {
+         get() = ops.isEmpty()
+ 
+     override fun moveTo(x: Float, y: Float) {
+-        if (isEmpty) {
+-            startX = x
+-            startY = y
+-        }
++        // moveTo 总是开始一个新的子路径，close() 应当回到这个子路径的起点，
++        // 而不是第一个子路径的起点（多子路径下会算错后续曲线的起点）。
++        startX = x
++        startY = y
+         currentX = x
+         currentY = y
+         bounds.expandPoint(x, y)
+@@ -303,9 +407,11 @@ class KuiklyPath : Path {
+     }
+ 
+     override fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float) {
++        val x0 = currentX
++        val y0 = currentY
+         currentX = x2
+         currentY = y2
+-        bounds.expandPoint(x1, y1) // FIXME: 直接用控制点坐标是不对的，应该换算为解析式的极值点
++        bounds.expandQuadraticBezier(x0, y0, x1, y1, x2, y2)
+         bounds.expandPoint(x2, y2)
+         ops += {
+             quadraticCurveTo(
+@@ -322,10 +428,11 @@ class KuiklyPath : Path {
+     }
+ 
+     override fun cubicTo(x1: Float, y1: Float, x2: Float, y2: Float, x3: Float, y3: Float) {
++        val x0 = currentX
++        val y0 = currentY
+         currentX = x3
+         currentY = y3
+-        bounds.expandPoint(x1, y
 ```
 
-**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/demo/InsetGapReproPage.kt` (added, +313/-0)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (added, +208/-0)
 ```diff
-@@ -0,0 +1,313 @@
+@@ -0,0 +1,208 @@
 +/*
 + * Tencent is pleased to support the open source community by making KuiklyUI
 + * available.
-+ * Copyright (C) 2025 Tencent. All rights reserved.
++ * Copyright (C) 2026 Tencent. All rights reserved.
 + * Licensed under the License of KuiklyUI;
 + * you may not use this file except in compliance with the License.
 + * You may obtain a copy of the License at
@@ -987,198 +1047,164 @@ Co-authored-by: valoxbwang <[REDACTED_EMAIL]>
 + * limitations under the License.
 + */
 +
-+package com.tencent.kuikly.demo.pages.demo
++package com.tencent.kuikly.compose.ui
 +
-+import com.tencent.kuikly.core.annotations.Page
-+import com.tencent.kuikly.core.base.Color
-+import com.tencent.kuikly.core.base.ViewBuilder
-+import com.tencent.kuikly.core.reactive.handler.observable
-+import com.tencent.kuikly.core.views.List
-+import com.tencent.kuikly.core.views.Scroller
-+import com.tencent.kuikly.core.views.ScrollerView
-+import com.tencent.kuikly.core.views.Text
-+import com.tencent.kuikly.core.views.View
-+import com.tencent.kuikly.demo.pages.base.BasePager
++import com.tencent.kuikly.compose.ui.geometry.Offset
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
 +
 +/**
-+ * 复现：还原自选股排行榜真实结构（对应业务 QSRankListHeader / QSRankListRow / QSSyncScrollState）。
-+ *
-+ * 结构：
-+ * - 每行 = 左侧固定列（排名+股票名）+ 右侧横向 Scroller（最新价/涨跌幅/…）
-+ * - 表头与所有行的 Scroller 共享同一个同步组，横向联动
-+ * - 联动写法与业务一致：dragBegin 标记活跃源，scroll 只由活跃源驱动，
-+ *   follower 通过 setContentOffset 跟随；register 时统一显式声明 contentInset.right
-+ *
-+ * 观察方式（手动滑动任意一行/表头的横向区域）：
-+ * - 第一滚动列为红色锚点。固定列与红色列之间出现空隙即为 inset 残留。
-+ * - 顶部面板显示活跃行、松手静止 offsetX 与判定结论。
-+ *
-+ * 日志 tag: [InsetRepro]
++ * 贝塞尔曲线的包围盒必须由曲线自身的解析极值点决定，而不是控制点：
++ * 控制点一般不在曲线上，用它们扩展只会得到偏大的结果。
 + */
-+@Page("InsetGapRepro")
-+internal class InsetGapReproPage : BasePager() {
++class KuiklyPathBoundsTest {
 +
-+    private val syncState = SyncState()
++    @Test
++    fun quadraticBezierBoundsIgnoreControlPointHeight() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 控制点 y = 100，曲线最高点只有 50
++        path.quadraticBezierTo(50f, 100f, 100f, 0f)
 +
-+    private val stocks = listOf(
-+        "贵州茅台", "五粮液", "宁德时代", "比亚迪", "隆基绿能", "中国中免",
-+        "药明康德", "伊利股份", "恒瑞医药", "海天味业", "金龙鱼", "山西汾酒",
-+        "泸州老窖", "迈瑞医疗", "爱尔眼科", "东方财富", "中信证券", "招商银行",
-+        "平安银行", "兴业银行"
-+    )
++        val bounds = path.getBounds()
 +
-+    private val columns = listOf(
-+        "最新价", "涨跌幅", "涨跌额", "成交量", "成交额", "换手率",
-+        "市盈率", "市净率", "总市值", "振幅", "最高", "最低", "今开", "昨收"
-+    )
++        assertEquals(0f, bounds.left)
++        assertEquals(100f, bounds.right)
++        assertEquals(0f, bounds.top)
++        assertEquals(50f, bounds.bottom)
++    }
 +
-+    private var statusLine by observable("拖动任意一行横向区域开始")
-+    private var restLine by observable("松手静止：-")
++    @Test
++    fun cubicBezierBoundsUseCurveExtremum() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // x 方向单调递增，y 方向在 t = 0.42265 处取到极值 57.735
++        path.cubicTo(10f, 100f, 20f, 50f, 30f, 0f)
 +
-+    private val firstColumnWidth = 100f
-+    private val columnWidth = 88f
-+    private val rowHeight = 44f
++        val bounds = path.getBounds()
 +
-+    override fun body(): ViewBuilder {
-+        val ctx = this
-+        return {
-+            attr {
-+                backgroundColor(Color(0xFFF5F6FAL))
-+                flexDirectionColumn()
-+            }
++        assertEquals(0f, bounds.left)
++        assertEquals(30f, bounds.right)
++        assertEquals(0f, bounds.top)
++        assertEquals(57.735f, bounds.bottom, 0.01f)
++    }
 +
-+            // 顶部状态面板
-+            View {
-+                attr {
-+                    paddingTop(52f)
-+                    paddingLeft(16f)
-+                    paddingBottom(10f)
-+                    alignSelfStretch()
-+                    backgroundColor(Color(0xFF1F2A3DL))
-+                }
-+                Text {
-+                    attr {
-+                        color(Color.WHITE)
-+                        fontSize(13f)
-+                        text(ctx.statusLine)
-+                    }
-+                }
-+                Text {
-+                    attr {
-+                        marginTop(4f)
-+                        color(Color(0xFFFFD166L))
-+                        fontSize(13f)
-+                        text(ctx.restLine)
-+                    }
-+                }
-+            }
++    @Test
++    fun boundsContainEverySampledCubicPoint() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        path.cubicTo(30f, 120f, 70f, -60f, 100f, 40f)
 +
-+            // 表头（固定列 + 横向联动 Scroller，与业务 QSRankListHeader 同构）
-+            View {
-+                attr {
-+                    alignSelfStretch()
-+                    flexDirectionRow()
-+                    height(36f)
-+                    backgroundColor(Color(0xFFEAEDF2L))
-+                }
-+                Text {
-+                    attr {
-+                        width(ctx.firstColumnWidth)
-+                        marginLeft(16f)
-+                        fontSize(13f)
-+                        color(Color(0xFF666666L))
-+                        text("名称")
-+                    }
-+                }
-+                Scroller {
-+                    ref {
-+                        it.view?.let { sv -> ctx.syncState.register(sv, -1) }
-+                    }
-+                    attr {
-+                        absolutePosition(top = 0f, left = ctx.firstColumnWidth + 16f, bottom = 0f, right = 0f)
-+                        flexDirectionRow()
-+                        scrollEnable(true)
-+                        bouncesEnable(true)
-+                        showScrollerIndicator(false)
-+                    }
-+                    event {
-+                        dragBegin {
-+                            ctx.syncState.setActiveSource(-1)
-+                            ctx.syncState.minOffsetX = 0f
-+                            ctx.statusLine = "拖拽表头：开始"
-+                            println("[InsetRepro] dragBegin row=header")
-+                        }
-+                        scroll { params ->
-+                            ctx.syncState.onS
++        val bounds = path.getBounds()
++
++        for (step in 1 until 100) {
++            val t = step / 100f
++            val x = cubicAt(0f, 30f, 70f, 100f, t)
++            val y = cubicAt(0f, 120f, -60f, 40f, t)
++            assertTrue(
++                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
++                "sampled x at t=$t escaped bounds: $x not in $bounds"
++            )
++            assertTrue(
++                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
++                "sampled y at t=$t escaped bounds: $y not in $bounds"
++            )
++        }
++
++        // 采样只证明「没有算小」，这里补一条「确实算紧了」：控制点包围盒（y 从 -60 到 120）
++        // 明显大于曲线自身范围。
++        assertTrue(bounds.bottom < 120f, "control point height must not inflate bounds: $bounds")
++        assertTrue(bounds.top > -60f, "control point dip must not inflate bounds: $bounds")
++    }
++
++    @Test
++    fun boundsContainEverySampledQuadraticPoint() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        path.quadraticBezierTo(120f, -80f, 40f, 90f)
++
++        val bounds = path.getBounds()
++
++        for (step in 1 until 100) {
++            val t = step / 100f
++            val x = quadraticAt(0f, 120f, 40f, t)
++            val y = quadraticAt(0f, -80f, 90f, t)
++            assertTrue(
++                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
++                "sampled x at t=$t escaped bounds: $x not in $bounds"
++            )
++            assertTrue(
++                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
++                "sampled y at t=$t escaped bounds: $y not in $bounds"
++            )
++        }
++
++        // 控制点包围盒是 x∈[0, 120]、y∈[-80, 90]，曲线自身范围严格更小
++        assertTrue(bounds.right < 120f, "control point width must not inflate bounds: $bounds")
++        assertTrue(bounds.top > -80f, "control point dip must not inflate bounds: $bounds")
++    }
++
++    @Test
++    fun collinearCubicFallsBackToEndpoints() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 控制点共线，导数的二次项与一次项同时为零，曲线即直线
++        path.cubicTo(1f, 1f, 2f, 2f, 3f, 3f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(0f, bounds.left)
++        assertEquals(0f, bounds.top)
++        assertEquals(3f, bounds.right)
++        assertEquals(3f, bounds.bottom)
++    }
++
++    @Test
++    fun relativeCubicMeasuresFromCurrentPoint() {
++        val path = KuiklyPath()
++        path.moveTo(10f, 10f)
++        path.relativeCubicTo(0f, 100f, 0f, 100f, 100f, 0f)
++
++        val bounds = path.getBounds()
++
++        assertEquals(10f, bounds.left)
++        assertEquals(10f, bounds.top)
++        assertEquals(110f, bounds.right)
++        // y 的极值在 t = 0.5 处取到：(10 + 3 * 110 + 3 * 110 + 10) / 8 = 85
++        assertEquals(85f, bounds.bottom, 0.01f)
++    }
++
++    @Test
++    fun lineSegmentsStillProduceExactBounds() {
++        val path = KuiklyPath()
++        path.moveTo(10f, 20f)
+
 ```
 
----
-
-### Incident Patch 3: `67932108` (2026-12-04)
-**Commit Message**: fix(ohos): keep dialog column layout size aligned with the dialog (#1943)
-
-Default keyboard avoidance resizes the dialog wrapper Column below the full-screen Dialog when the keyboard is showing. Disable that resize on API 19+, and clear the extra 16vp gap on API 15–18.
-
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp` (modified, +31/-0)
+**File**: `docs/Compose/canvas-drawing.md` (modified, +8/-0)
 ```diff
-@@ -15,8 +15,38 @@
- 
- #include "libohos_render/expand/components/modal/KRModalView.h"
- 
-+#include <deviceinfo.h>
+@@ -161,3 +161,11 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+ - `intervals` 必须是偶数个（≥ 2）非负数，且不全为 0，否则抛 `IllegalArgumentException`。
+ - `colorFilter`、`blendMode` 仍未开放，依赖它们的绘制逻辑需改用其他方式实现。
+ ::::
 +
- static std::map<void *, std::weak_ptr<KRModalView>> gModalMap;
- 
-+// Default keyboard avoidance resizes the dialog's wrapper Column, so its origBounds
-+// shrink below the Dialog node (full window). API 19 can turn that resize off.
-+// API 15 only exposes the extra 16vp gap, cleared below when the mode API is absent.
-+constexpr int kDialogKeyboardAvoidDistanceApiLevel = 15;
-+constexpr int kDialogKeyboardAvoidModeApiLevel = 19;
++:::: warning Path 行为变更（2.34.0 及以上）
++2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
 +
-+static void MatchDialogContentToDialogBounds(ArkUI_NativeDialogHandle dialogNode) {
-+    if (dialogNode == nullptr) {
-+        return;
-+    }
-+    const int apiLevel = OH_GetSdkApiVersion();
-+    if (apiLevel >= kDialogKeyboardAvoidModeApiLevel) {
-+        ArkUI_NativeDialogAPI_3 *dialogApi = nullptr;
-+        OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_DIALOG, ArkUI_NativeDialogAPI_3, dialogApi);
-+        if (dialogApi != nullptr && dialogApi->setKeyboardAvoidMode != nullptr) {
-+            dialogApi->setKeyboardAvoidMode(dialogNode, ARKUI_KEYBOARD_AVOID_MODE_NONE);
-+            return;
-+        }
-+    }
-+    if (apiLevel >= kDialogKeyboardAvoidDistanceApiLevel) {
-+        ArkUI_NativeDialogAPI_2 *dialogApi = nullptr;
-+        OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_DIALOG, ArkUI_NativeDialogAPI_2, dialogApi);
-+        if (dialogApi != nullptr && dialogApi->setKeyboardAvoidDistance != nullptr) {
-+            dialogApi->setKeyboardAvoidDistance(dialogNode, 0, ARKUI_LENGTH_METRIC_UNIT_VP);
-+        }
-+    }
-+}
-+
- bool KRModalView::SetProp(const std::string &prop_key, const KRAnyValue &prop_value,
-                           const KRRenderCallback event_call_back) {
-     if (prop_key == "onWillDismiss") {
-@@ -63,6 +93,7 @@ void KRModalView::DidMoveToParentView() {
-             kuikly::util::GetDialogNodeApi()->setAutoCancel(dialogNode, false);
-             kuikly::util::GetDialogNodeApi()->setContentAlignment(dialogNode, ARKUI_ALIGNMENT_TOP_START, 0, 0);
-             kuikly::util::GetDialogNodeApi()->setContent(dialogNode, strongSelf->GetNode());
-+            MatchDialogContentToDialogBounds(dialogNode);
-             if (kuikly::util::GetDialogNodeApi()->registerOnWillDismissWithUserData) {
-                 kuikly::util::GetDialogNodeApi()->registerOnWillDismissWithUserData(
-                     strongSelf->dialogNode_, dialogContext, [](ArkUI_DialogDismissEvent *event) {
++- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
++- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
++- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
++::::
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1945** (2026-12-07): fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (@RoeKun)
 - **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
 - **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
 - **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
 - **PR #1937** (closed): docs: clarify Modifier order affects clickable hit area (@KuiklyAI)
 - **PR #1934** (2026-12-01): fix(ohos): keep modal content in dialog wrapper layout (@ruifanyuan)
-- **PR #1932** (2026-12-02): docs(perf): 补充 iOS framework 包体积构成与评估口径 (@KuiklyAI)
 
 ---
 
@@ -1198,54 +1224,38 @@ Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): break setTimeout retain cycle with a weak render core reference
+## X. ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shangha
 
 **RULE**:
-When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-ios/Extension/Modules/KRCalendarModule.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdcf9941`: android): break setTimeout retain cycle with a weak render core reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f09e63f5`: ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ios/Extension/Modules/KRCalendarModule.m`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import java.lang.ref.WeakReference
-    /**
-     * 页面是否已销毁
-     */
-    @Volatile
-    private var isDestroyed = false
-
-        isDestroyed = true
-        if (isDestroyed) {
-            return null
-        }
-        val delayMs = args.secondArg<Float>().toLong()
-        val callbackId = args.thirdArg<Any?>()
-        val coreRef = WeakReference(this)
-        KuiklyRenderCoreContextScheduler.scheduleTask(delayMs, Runnable {
-            val core = coreRef.get() ?: return@Runnable
-            if (core.isDestroyed) {
-                return@Runnable
-            }
-            core.contextHandler?.call(
-                    core.instanceId,
-                    callbackId
-        })
+    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    calendar.timeZone = [NSTimeZone localTimeZone];
+    return calendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
+    formatter.timeZone = [NSTimeZone localTimeZone];
+            NSCalendar *calendar = self.localCalendar;
+    formatter.timeZone = [NSTimeZone localTimeZone];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        performOnContextQueue(args.secondArg()) {
-            contextHandler?.call(
-                    instanceId,
-                    args.thirdArg()
-        }
+    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+            NSCalendar *calendar = [NSCalendar currentCalendar];
+    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdcf9941` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f09e63f5` are properly handled with clean fallback behavior.

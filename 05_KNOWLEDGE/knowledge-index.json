@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T09:12:20.708Z",
+  "last_updated": "2026-12-07T09:29:54.563Z",
   "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31842,
+  "total_items": 31847,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "db867524c75cccf5c1ee59fd2143b4cf45f0abec21028677e69fee5570a5203e",
+      "content_hash": "264b1cf7703b3e1567dbc9cdc97c4b6d48a3d6c9528f5adf5f0394fa92a5480e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:10:26.177Z"
+      "persisted_at": "2026-12-07T09:29:54.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "92f8148cb2fae49a22fd60a1d229b424b73ab4221f72f3181e6707be724e2e11",
+      "content_hash": "10cb292019f4e38bc91540ec96cf03630fd0c8bef274f4facd28d2de1ad77239",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:10:26.473Z"
+      "persisted_at": "2026-12-07T09:29:54.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237031,13 +237031,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "c3d9af26",
-      "content_hash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "28d25ca9",
+      "content_hash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -237198,6 +237198,11 @@
           "number": 12552,
           "title": "config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12731,
+          "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237205,7 +237210,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T06:31:15.647Z",
+      "verified_at": "2026-12-07T09:29:46.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237244,37 +237249,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c3d9af26",
-      "content_hash": "94815d476053bab4e6a2cdd6aa9f61d93414d2ffd92c114388651184d5a8b2cd",
+      "source_version": "28d25ca9",
+      "content_hash": "8d2a80d3d0efe19b1e3630155a4ecb20737e8f8a2884353d7c7a4445d47b6c87",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:16.579Z"
+      "persisted_at": "2026-12-07T09:29:46.996Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c3d9af26",
-      "content_hash": "de9220aee3c0fafceb7e85d8d0f69416ab6d6a78b7705cb60534303fa01833a5",
+      "source_version": "28d25ca9",
+      "content_hash": "ff7ff5a46bd6762ba2156bea26e00a0a2db51a4d13929baf8fe226af9c42d5c1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:16.817Z"
+      "persisted_at": "2026-12-07T09:29:47.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c3d9af26",
-      "content_hash": "3ca340f08e0d7bad2ab4717e274f0dc5ef103ec744b0cb2a7ec8d3b9efdc5f39",
+      "source_version": "28d25ca9",
+      "content_hash": "ad92984d03dc4df81c624a8a39586417d460d5531d22f8e519b93e2dd4c8a2a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:31:17.024Z"
+      "persisted_at": "2026-12-07T09:29:47.456Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -237296,9 +237301,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f35d95d8db2b14fb1fd3e788307f4636e9c7b210a072cd7923d14404325a5ec",
+      "content_hash": "81920be4b69411cf8c96d5104d9fdc8a7a934688836f92c6c9c0e530b05f318a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:30.458Z"
+      "persisted_at": "2026-12-07T09:29:51.172Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -237308,9 +237313,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "2aef1012d8e93d25646e4b78c180316b6fb1ccd299f01e37f76e0771d2c6fb71",
+      "content_hash": "f9c760c3daffe4b2bb9872e5d2eb0cf3cd2cb47116ba646af905df82a3fde75d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:30.700Z"
+      "persisted_at": "2026-12-07T09:29:51.417Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -237320,9 +237325,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "628a7adadc969e33d4c7ea1f1a20062c679253ba8e2682d1d761c5c8134fd566",
+      "content_hash": "66ebfc024b73a4bac13a39449fadc72b5dc5284da43b8d358f6b8f130833ac4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:49:30.914Z"
+      "persisted_at": "2026-12-07T09:29:51.635Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -249476,8 +249481,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "cdcf9941",
-      "content_hash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
+      "source_version": "f09e63f5",
+      "content_hash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -249515,6 +249520,11 @@
           "number": 12236,
           "title": "break setTimeout retain cycle with a weak render core reference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12730,
+          "title": "follow system timezone in CalendarModule instead of hardcoded Asia/Shangha",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249522,7 +249532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:41:53.222Z",
+      "verified_at": "2026-12-07T09:28:23.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249550,10 +249560,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tencent-tds-kuiklyui-quality-verification-intelligence-tencent-tds-kuiklyui-core.md",
       "title": "Quality & Verification Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "b53b6c4c",
-      "content_hash": "6c6965487daaaccbf473ba4cded1229b168a3d0fc279eed311071a798f2f6922",
+      "source_version": "f09e63f5",
+      "content_hash": "4e3c98629184f363a12b204fd47ba76f3ba4bbdf3af8e4c0d0b08887fbe70e0b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T01:32:45.162Z"
+      "persisted_at": "2026-12-07T09:28:24.062Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-tds-kuiklyui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-tds-kuiklyui",
@@ -249562,10 +249572,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "cdcf9941",
-      "content_hash": "a5b2d367f6bf2689887c388094adeed60e66d32c7336385abac5804a731e0691",
+      "source_version": "f09e63f5",
+      "content_hash": "b75aa8f615753dc8848645bfeaa0c3012755b95202f74f22091cb54b5e74a7ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:41:54.505Z"
+      "persisted_at": "2026-12-07T09:28:24.323Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -249635,9 +249645,9 @@
       "title": "Quality & Verification Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "d90851f41c9d24a6c5799f0357baf74007bf84a9419f4bc9d49ea3528c710446",
+      "content_hash": "6fc26f080df2b6360fb11e56beec580298a3036c06cbadd825ac994d5bfea76b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T01:33:21.307Z"
+      "persisted_at": "2026-12-07T09:29:52.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-tds-kuiklyui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-tds-kuiklyui-learnings",
@@ -249647,9 +249657,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "768ffebb7bf0d03b764d1239494e573cb57cde983ee280f832211462cf2905c8",
+      "content_hash": "82792074b70cf504a9b7db50c89249b182a7b41aa807d73ab7830f65bd3a9344",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:47:17.403Z"
+      "persisted_at": "2026-12-07T09:29:52.838Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -309153,9 +309163,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3ed56db2e01d3eb3e6226b9dd458a41d17603f0aa18e0bc2851fea7bbdab61a",
+      "content_hash": "e7c7e5dfcefa671ea24e797e34c47bada8850be542db0b663cc68030400c045f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:10:25.826Z"
+      "persisted_at": "2026-12-07T09:29:54.091Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -441424,13 +441434,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FRYE-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAST-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1ecc4546d9b980cd7e3f04b1c5bc944585cb6c1f1bdaba4b4ac37ef33fb6426",
+      "content_hash": "8fd9270be981025f07a00cc68488b18242d8c7949142bdabb26c5becc0a36713",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:10:25.478Z"
+      "persisted_at": "2026-12-07T09:29:53.838Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -442486,6 +442496,70 @@
       "content_hash": "a29380bd7bbb810a8728cc61845001dea335c5b44be30a7f4666741b2d2e4c65",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T09:12:18.383Z"
+    },
+    "rule-12730": {
+      "learning_id": "rule-12730",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12730,
+      "title": "follow system timezone in CalendarModule instead of hardcoded Asia/Shangha",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "f09e63f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:28:23.183Z"
+    },
+    "candidate_directive-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha": {
+      "item_id": "candidate_directive-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IDBS-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha.md",
+      "title": "follow system timezone in CalendarModule instead of hardcoded Asia/Shangha",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "f09e63f5",
+      "content_hash": "3cbd1c9b38e70a178affe3b8acc0dcc222f33ef5a9f09b54df7486607f9089ce",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T09:28:23.801Z"
+    },
+    "rule-12731": {
+      "learning_id": "rule-12731",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12731,
+      "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "28d25ca9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:29:46.109Z"
+    },
+    "candidate_directive-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0": {
+      "item_id": "candidate_directive-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K8J8-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0.md",
+      "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b33cc36a53438b25b602793ca708f175b3b68e25ef442d1ebaf75977c1a944e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T09:29:50.904Z"
+    },
+    "candidate_directive-ios-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha": {
+      "item_id": "candidate_directive-ios-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K9MY-ios-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha.md",
+      "title": "ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shangha",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cf8cf5b8ce633c5c48821c9dbd1a81465761fbadc74d5d6b89b0f7f200d445c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T09:29:52.331Z"
     }
   },
   "ai-builder-brain": {
