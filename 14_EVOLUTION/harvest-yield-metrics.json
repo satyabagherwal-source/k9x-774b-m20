@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:42:17.055Z",
-  "total_cycles_completed": 15889,
-  "total_learnings_persisted": 15889,
-  "total_rules_promoted": 13760,
+  "last_updated": "2026-12-07T06:51:39.720Z",
+  "total_cycles_completed": 15891,
+  "total_learnings_persisted": 15891,
+  "total_rules_promoted": 13762,
   "history": [
-    {
-      "timestamp": "2026-12-06T03:35:36.628Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T03:47:03.521Z",
-      "repository": "LiquidAI/d1-3B",
-      "learningId": "learn-huggingface-liquidai-d1-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T03:47:06.558Z",
       "repository": "apache/maka",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T06:42:17.055Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T06:51:30.139Z",
+      "repository": "zenbu-labs/terminal-browser",
+      "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T06:51:39.720Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

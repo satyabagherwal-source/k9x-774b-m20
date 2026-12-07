@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T06:42:17.058Z",
+  "last_updated": "2026-12-07T06:51:39.723Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
-      "verified_at": "2026-12-04T19:55:19.904Z",
+      "content_hash": "203fececc984a24cc9a1ce73082937a36e10f0a00b1519159ab99c31f25d8b87",
+      "verified_at": "2026-12-07T06:51:39.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:55:19.904Z"
+      "last_updated": "2026-12-07T06:51:39.722Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
-      "verified_at": "2026-12-05T22:22:04.787Z",
+      "content_hash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
+      "verified_at": "2026-12-07T06:51:30.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:22:04.787Z"
+      "last_updated": "2026-12-07T06:51:30.142Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

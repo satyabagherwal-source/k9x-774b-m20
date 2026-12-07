@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T06:42:24.897Z",
+  "last_updated": "2026-12-07T06:51:48.159Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31782,
+  "total_items": 31788,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233228,9 +233228,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "03cc8fbd107db5a6460ce47ce4af421342f4f1de6ff5eca39e8c0f9aa12925ce",
+      "content_hash": "d3426ae2ad20280e4e8efb3e3041426138b3ca2faf5d4950da20e3ab6b88cd33",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:32:15.772Z"
+      "persisted_at": "2026-12-07T06:51:47.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233240,9 +233240,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8191d6d2df3f30f70d89d1958a78f9f8468804b1bf336d75efe649bda9109af",
+      "content_hash": "ab5029ee31f4fa1bbeeb6056e4724906ad8a90ac4505f2bded8dda2fd6b2f151",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:32:16.015Z"
+      "persisted_at": "2026-12-07T06:51:48.159Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -233990,8 +233990,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "1ec02060",
-      "content_hash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
+      "source_version": "e98f2923",
+      "content_hash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -234069,6 +234069,11 @@
           "number": 12486,
           "title": "profiler only records fresh renders",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12710,
+          "title": "render only what changed, scroll by moving pixels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234076,7 +234081,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:22:04.460Z",
+      "verified_at": "2026-12-07T06:51:29.755Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234118,10 +234123,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "1ec02060",
-      "content_hash": "86331cb0a70ccf4418c3ff9d1e6ff93f3ee4b3e5d0f1e1f5ca3a94695705b2b8",
+      "source_version": "e98f2923",
+      "content_hash": "347795b9f2543d84819b2165f7b52bca6031a06e78b7907bf320aef494bc9ccb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T22:22:05.331Z"
+      "persisted_at": "2026-12-07T06:51:30.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -234130,10 +234135,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "1ec02060",
-      "content_hash": "37c258887679ad17d06c2d3cfa39496f7e6f1a56458ec7e49443af0a1bbf8117",
+      "source_version": "e98f2923",
+      "content_hash": "e3ae23667b7b8a894b6dcfd991684ce3acfe1fdcb040a2beb022c22946e07472",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:22:05.579Z"
+      "persisted_at": "2026-12-07T06:51:30.943Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -235032,9 +235037,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e01d95ed780a9f15b5f5d2374dd0e8cb80f980c94279d9f7dab562a83817f7e",
+      "content_hash": "07d28bf010f41ca25cc2f3ad858b01791bf4ae0dbc3f63cd618ec58277273b4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T22:22:23.256Z"
+      "persisted_at": "2026-12-07T06:51:44.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -235044,9 +235049,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a78b3452781ae29f3d28562a05f1f2f731e915336137ce6f7e4d2ec69e90d41",
+      "content_hash": "01f3a5c21d159a1fa8f085b23cad5cb1b89379da3a511369ee21972e23098c4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:22:23.502Z"
+      "persisted_at": "2026-12-07T06:51:44.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -235978,8 +235983,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "a716951f",
-      "content_hash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
+      "source_version": "077c6693",
+      "content_hash": "203fececc984a24cc9a1ce73082937a36e10f0a00b1519159ab99c31f25d8b87",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -236127,6 +236132,11 @@
           "number": 12282,
           "title": "run workflows on standard runners",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12711,
+          "title": "bump the modules group with 5 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236134,7 +236144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:55:19.649Z",
+      "verified_at": "2026-12-07T06:51:39.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236176,10 +236186,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "a716951f",
-      "content_hash": "394ac3adc37be90367952111fc2a45980b8ae3a349cc05da55a46a27f11b495b",
+      "source_version": "077c6693",
+      "content_hash": "a8e31af75fbca8fa4cd8e52a3fa1f1474bd7037077737d715b2795457fb45a83",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T19:55:20.426Z"
+      "persisted_at": "2026-12-07T06:51:40.242Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -236188,10 +236198,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "a716951f",
-      "content_hash": "d512aabc9bad700c0e63c98a06d31406fa3bdb0330d43dc5e2317d37b3f3f90f",
+      "source_version": "077c6693",
+      "content_hash": "eeba0dea69ffb83db0751b0b59b5cd4144f478d150725bf0dbc29b9926de83de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:55:20.635Z"
+      "persisted_at": "2026-12-07T06:51:40.475Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -253163,9 +253173,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "a20c348b9d1ce3df9a645654dd2480b045c2bd795c821dabaae2708c8518c9ec",
+      "content_hash": "600775995ffe504f3569f8f03a0ce8fc0c8fdec88325a378de390a5806b88492",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T13:06:46.992Z"
+      "persisted_at": "2026-12-07T06:51:46.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -253175,9 +253185,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "81114677c7f7f2544eb44fd2d63fa7db42ce33994738e7e3372cd54eb0eb2bd7",
+      "content_hash": "5212db2e463694575dcfe8b5e0326e7b53d0b6123262f878af50b29022bad26f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:06:47.228Z"
+      "persisted_at": "2026-12-07T06:51:46.780Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -358894,13 +358904,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7USH-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZ7H-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaff7f948fb2af571a9cd0dc902cf723edf31fd7efd2baed976587a0ed621756",
+      "content_hash": "424aa877c3e4784584216279d46f7443f977ee19d89132200154ed26c365b0ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:32:15.522Z"
+      "persisted_at": "2026-12-07T06:51:47.645Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -441602,6 +441612,82 @@
       "content_hash": "c457e54105ef0c892420f81ca34d8175c582b283f70013b9a287bdf30c1834d1",
       "domain_letter": "F",
       "persisted_at": "2026-12-07T06:42:22.747Z"
+    },
+    "rule-12710": {
+      "learning_id": "rule-12710",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12710,
+      "title": "render only what changed, scroll by moving pixels",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "e98f2923",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:51:29.755Z"
+    },
+    "candidate_directive-render-only-what-changed-scroll-by-moving-pixels": {
+      "item_id": "candidate_directive-render-only-what-changed-scroll-by-moving-pixels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WLXK-render-only-what-changed-scroll-by-moving-pixels.md",
+      "title": "render only what changed, scroll by moving pixels",
+      "repository": "zenbu-labs/terminal-browser",
+      "source_version": "e98f2923",
+      "content_hash": "57a947c40dce95fb2069fcd49990cc6163b585563ac2ed4be3bae1de3cf3d70e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:51:30.447Z"
+    },
+    "rule-12711": {
+      "learning_id": "rule-12711",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12711,
+      "title": "bump the modules group with 5 updates",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "077c6693",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T06:51:39.384Z"
+    },
+    "candidate_directive-bump-the-modules-group-with-5-updates": {
+      "item_id": "candidate_directive-bump-the-modules-group-with-5-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTBA-bump-the-modules-group-with-5-updates.md",
+      "title": "bump the modules group with 5 updates",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "077c6693",
+      "content_hash": "4d72b8bf4def64976052716f8c71d0070bf5eb7eb98e187610adbf51021d8939",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:51:40.013Z"
+    },
+    "candidate_directive-pixel-render-only-what-changed-scroll-by-moving-pixels": {
+      "item_id": "candidate_directive-pixel-render-only-what-changed-scroll-by-moving-pixels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WWFR-pixel-render-only-what-changed-scroll-by-moving-pixels.md",
+      "title": "pixel: render only what changed, scroll by moving pixels",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6623f1dc79556a1dbcc9199eb382f6580db1bda92664b13bdab6fc57c0244e71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:51:44.062Z"
+    },
+    "candidate_directive-deps-bump-the-modules-group-with-5-updates": {
+      "item_id": "candidate_directive-deps-bump-the-modules-group-with-5-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WY5F-deps-bump-the-modules-group-with-5-updates.md",
+      "title": "deps): bump the modules group with 5 updates",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bba909546142a229b536b2c2721b3490f13c5ee7b9fa8a8998e0be4bc8d916d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T06:51:46.282Z"
     }
   },
   "ai-builder-brain": {

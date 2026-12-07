@@ -16813,3 +16813,5 @@
 | `CYCLE-20261207-KHJ7` | `2026-12-07T06:42:04.867Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12707` | Yes (`0e636894...`) |
 | `CYCLE-20261207-KOVB` | `2026-12-07T06:42:14.375Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12708` | Yes (`2a93c166...`) |
 | `CYCLE-20261207-KQXE` | `2026-12-07T06:42:17.042Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12709` | Yes (`8d127198...`) |
+| `CYCLE-20261207-WLOX` | `2026-12-07T06:51:30.129Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12710` | Yes (`f81b073c...`) |
+| `CYCLE-20261207-WT2N` | `2026-12-07T06:51:39.695Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12711` | Yes (`203fecec...`) |

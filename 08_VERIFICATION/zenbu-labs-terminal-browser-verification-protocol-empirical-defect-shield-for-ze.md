@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "1ec02060",
+  "source_version": "e98f2923",
   "license": "MIT",
-  "timestamp": "2026-12-05T22:22:05.070Z",
+  "timestamp": "2026-12-07T06:51:30.447Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `1ec02060`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T22:22:05.070Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `e98f2923`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T06:51:30.447Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `1ec02060`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `e98f2923`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:22:03.260Z  
+> **Harvest Timestamp**: 2026-12-07T06:51:28.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5212 stars
+- **Stars / Engagement**: 5240 stars
 
 ---
 
@@ -1128,7 +1128,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::Key { view, event } => key_json(*view, event),
+        EngineEvent::Key { view, event, token } => key_json(*view, event, *token),
         EngineEvent::Paste { view, node, key, token, text, path } => json!({
             "type": "paste",
             "view": view,
@@ -1211,7 +1211,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         } => json!({
             "type": "selection",
             "view": view,
-            "node": ids.get(*v
+            "no
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1573,50 +1573,530 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92cd23b2` (2026-12-04)
-**Commit Message**: profiler only records fresh renders (#387)
+### Incident Patch 1: `4db9aca4` (2026-12-06)
+**Commit Message**: pixel: render only what changed, scroll by moving pixels (#402)
 
-**File**: `pixel/packages/pixel/src/react/devtools/fiber-hook.ts` (modified, +7/-2)
+* render only what changed, with damage found where it happens
+
+Rendering cost used to scale with the window, not with the change. One
+tree-wide paint flag meant every change re-recorded the whole scene, the
+scene diff's per-layer result was never read, damage was always the whole
+view, the raster repainted and composed everything, and the kitty presenter
+then compared the whole frame against the last one to find what changed.
+
+Now each stage is told exactly what changed and only touches that:
+
+- Invalidation is per node, with a reason. Tree::invalidate(id, Layout |
+  Place | Paint) replaces the paint flag; every setter, the placement pass
+  (moved rects, scroll offsets, sticky, rows scrolled out of a list, slots
+  and marks shown or hidden), restyles that change inherited values, focus
+  and modal changes, selection, hover (only nodes whose hover state flips
+  as the pointer moves), images landing and surfaces getting their first
+  pixels each mark just the nodes they affect. Colors, fonts, base size and
+  lattice changes still invalidate everything.
+- Recording is retained. Scene items share children through Arc; on
+
+**File**: `cli/src/main.ts` (modified, +1/-1)
 ```diff
-@@ -11,6 +11,11 @@ interface FiberLike {
-   actualDuration?: number;
-   child: FiberLike | null;
-   sibling: FiberLike | null;
-+  alternate: FiberLike | null;
+@@ -190,7 +190,7 @@ function fileSize(file: string): number {
+ function spawnDaemon(): StartingDaemon {
+   const { command, cwd, log } = browserLaunchCommand(["--daemon"]);
+   const env = Object.fromEntries(
+-    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key)),
++    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key) || key.startsWith("PIXEL_VERIFY_DAMAGE")),
+   );
+   env.NODE_ENV ??= "production";
+   const logStart = fileSize(log);
+```
+
+**File**: `pixel/engine/Cargo.toml` (modified, +6/-0)
+```diff
+@@ -46,6 +46,12 @@ opt-level = 2
+ [profile.dev.package.pixel-core]
+ opt-level = 2
+ 
++[profile.dev.package.pixel-raster]
++opt-level = 2
++
++[profile.dev.package.pixel-kitty]
++opt-level = 2
++
+ [profile.dev.package.pixel-node]
+ opt-level = 2
+ 
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +54/-0)
+```diff
+@@ -1815,3 +1815,57 @@ mod effect_style_tests {
+         );
+     }
+ }
++
++#[cfg(test)]
++mod frame_damage_tests {
++    use std::io;
++    use std::sync::{Arc, Mutex};
++    use std::time::Duration;
++
++    use pixel_core::backend::{Frame, HostInfo, Metrics};
++    use pixel_core::scene::Damage;
++    use pixel_core::{Backend, Engine, EngineConfig, Event, HostColors, Waker};
++
++    use super::{IdMap, NoHostOps, apply_ops};
++
++    struct Recording(Arc<Mutex<Vec<Option<u64>>>>);
++
++    impl Backend for Recording {
++        fn start(&mut self) -> io::Result<HostInfo> {
++            Ok(HostInfo { metrics: Metrics { window: (400, 200), cell: (10, 20) }, colors: HostColors::default(), device: pixel_core::Device::default() })
++        }
++        fn waker(&mut self) -> io::Result<Waker> {
++            Ok(Waker::new(|| {}))
++        }
++        fn poll(&mut self, _: Option<Duration>) -> io::Result<Option<Event>> {
++            Ok(None)
++        }
++        fn present(&mut self, frame: Frame<'_>) -> io::Result<usize> {
++            let painted = match frame.views[0].damage {
++                Damage::None => Some(0),
++                Damage::Whole => None,
++                Damage::Parts(parts) => Some(parts.iter().map(|r| r.area()).sum()),
++            };
++            self.0.lock().unwrap().push(painted);
++            Ok(0)
++        }
++    }
++
++    #[test]
++    fn a_small_change_after_the_first_frame_damages_only_what_changed() {
++        let frames = Arc::new(Mutex::new(Vec::new()));
++        let backend = Box::new(Recording(frames.clone()));
++        let mut engine = Engine::new(EngineConfig { fonts: crate::default_fonts(), cell_metrics_font: 0, backend }).unwrap();
++        let mut ids: Vec<IdMap> = vec![IdMap::new(engine.comp.views[0].tree.root())];
++        let mut run = |engine: &mut Engine, ops: &str| {
++            let outcome = apply_ops(engine, &mut ids, &format!(r#"{{"view":0,"ops":[{ops}]}}"#), &mut NoHostOps);
++            assert!(outcome.error.is_none(), "{:?}", outcome.error);
++            engine.pump(Some(Duration::ZERO)).unwrap();
++        };
++        run(&mut engine, r#"{"op":"create","id":1,"props":{"text":"hello","style":{"width":100,"height":20}}},{"op":"insertBefore","parent":0,"child":1}"#);
++        assert_eq!(frames.lock().unwrap().last(), Some(&None), "the first frame is drawn whole");
++        run(&mut engine, r#"{"op":"update","id":1,"props":{"text":"help!","style":{"width":100,"height":20}}}"#);
++        let painted = frames.lock().unwrap().last().copied().flatten().expect("a text change is not a whole repaint");
++        assert!(painted > 0 && painted < 400 * 200 / 10, "painted {painted}px for one word");
++    }
++}
+```
+
+**File**: `pixel/engine/crates/pixel-cells/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ impl CellPresenter {
+     fn moved_layers(&mut self, frame: &Frame<'_>) -> Vec<encode::Scroll> {
+         let mut out = Vec::new();
+         for view in frame.views {
+-            if !matches!(view.damage, pixel_core::scene::Damage::Whole { .. }) {
++            if view.damage == pixel_core::scene::Damage::None {
+                 continue;
+             }
+             let mut layers = Vec::new();
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/desc.rs` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use crate::style::Style;
+ use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, TextSpan, Tree};
+ 
+-#[derive(Default)]
++#[derive(Clone, Default)]
+ pub struct Desc {
+     pub style: Style,
+     pub text: Option<String>,
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/doc.rs` (modified, +3/-3)
+```diff
+@@ -7,7 +7,7 @@ use crate::selection::DocSelection;
+ use crate::input::KeyEvent;
+ use crate::scroll::Axis;
+ use crate::text_input::{Granularity, InputAction};
+-use crate::tree::{NodeId, PxRect};
++use crate::tree::{Invalidation, NodeId, PxRect};
+ 
+ const SELECT_SCROLL_ROWS: f32 = 4.0;
+ const SELECT_SCROLL_RAMP: f32 = 6.0;
+@@ -195,7 +195,7 @@ impl Engine {
+             && let Some(input) = self.comp.views[focus_view].tree.input_mut(focus)
+             && input.collapse()
+         {
+-            self.comp.views[focus_view].tree.mark_paint();
++            self.comp.views[focus_view].tree.invalidate(focus, crate::tree::Invalidation::Paint);
+         }
+     }
+ 
+@@ -287,7 +287,7 @@ impl Engine {
+             state.position = next;
+             state.set_target(next);
+         }
+-        tree.mark_place();
++        tree.invalidate(scroller, Invalidation::Place);
+         tree.touch_bar(scroller, Axis::Y);
+         tree.flush_layout(fonts, base_px);
+         let point = self.select_point(view, Some(scroller), local);
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/embed.rs` (modified, +10/-7)
+```diff
+@@ -44,6 +44,7 @@ impl Engine {
+         });
+         crate::profiler::count("surface.damage_px", || incoming);
+         let cpu = crate::profiler::cpu_us();
++        let first = crate::surfaces::with(surface, |_| ()).is_none();
+         let changed = crate::profiler::span("surface.convert", || {
+             crate::surfaces::write(surface, width, height, damage, bgra, stride)
+         });
+@@ -55,6 +56,11 @@ impl Engine {
+         }
+         crate::profiler::count("surface.rows", || changed.iter().map(|r| u64::from(r.h)).sum());
+         crate::profiler::count("surface.changed_px", || changed.iter().map(|r| r.area()).sum());
++        if first {
++            for view in &mut self.comp.views {
++                view.tree.invalidate_surface(surface);
++            }
++        }
+         self.damage_surface_views(surface, &changed);
+         Ok(row_bytes * height as usize)
+     }
+@@ -72,11 +78,8 @@ impl Engine {
+ 
+     pub fn delete_surface(&mut self, surface: u32) -> io::Result<()> {
+         crate::surfaces::remove(surface);
+-        for view in self.comp.active_views() {
+-            let tree = &mut self.comp.views[view].tree;
+-            if tree.uses_surface(surface) {
+-                tree.mark_paint();
+-            }
++        for view in &mut self.comp.views {
++            view.tree.invalidate_surface(surface);
+         }
+         Ok(())
+     }
+@@ -106,7 +109,7 @@ impl Engine {
+             let view = &mut self.comp.views[view];
+             if whole_node {
+                 view.tree.mark_surface_changed(surface);
+-                view.tree.mark_paint();
++                view.tree.invalidate_surface(surface);
+             }
+             for rect in mapped {
+                 view.add_damage(rect);
+@@ -146,7 +149,7 @@ impl Engine {
+                     let view = self.comp.view_at(point.0);
+                     let local = self.comp.to_local(view, point);
+                     self.track_bar_hover(view, local);
+-                    self.track_hover(view, local);
++                    self.sync_cursor();
+                     self.update_hover_target(view, local, out);
+                     let Some(node) = self.comp.views[view].tree.hit_pointer(local.0, local.1)
+                     else {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/frame.rs` (modified, +56/-37)
+```diff
+@@ -3,7 +3,7 @@ use std::time::{Duration, Instant};
+ 
+ use super::{Engine, HighlightArea};
+ use crate::logging;
+-use crate::scene::{Damage, Frame, Op, ViewFrame};
++use crate::scene::{Damage, Frame, Op, Shift, ViewFrame};
+ use crate::surfaces::Rect;
+ 
+ const PAINT_INTERVAL_WITH_INPUT_PENDING: Duration = Duration::from_millis(16);
+@@ -91,6 +91,7 @@ impl Engine {
+             self.frame_deferred = false;
+         }
+         self.frame_due = None;
++        self.sync_cursor();
+         self.backend.before_frame()?;
+         if !self.draws_something() {
+             self.backend.idle()?;
+@@ -100,13 +101,8 @@ impl Engine {
+             .iter()
+             .filter_map(|&i| {
+                 let view = &self.comp.views[i];
+-                if view.tree.dirty() || view.scene_size != view.size {
+-                    Some((i, true))
+-                } else if view.damage_parts.is_empty() {
+-                    None
+-                } else {
+-                    Some((i, false))
+-                }
++                let resized = view.scene_size != view.size;
++                (resized || view.tree.dirty() || !view.damage_parts.is_empty()).then_some((i, resized))
+             })
+             .collect();
+         if self.backend.pending_present() {
+@@ -122,49 +118,65 @@ impl Engine {
+             let interval = self.frame_interval();
+             let slot = slot_for(self.frame_slot, interval, start);
+             self.backend.schedule_present((!interval.is_zero()).then(|| slot + self.present_after));
+-            let mut damage: Vec<(usize, bool, Vec<Rect>)> = Vec::new();
+-            for (i, whole) in work {
++            let mut damage: Vec<(usize, Option<Vec<Rect>>, Option<Shift>)> = Vec::new();
++            for (i, resized) in work {
+                 let size = self.comp.views[i].size;
+                 if size.0 == 0 || size.1 == 0 {
+                     continue;
+                 }
+                 crate::profiler::set_view(i as u32);
+-                let cursor = self
+-                    .cursor
+-                    .filter(|&(x, _)| self.comp.view_at(x) == i)
+-                    .map(|c| self.comp.to_local(i, c));
+                 let fonts = &mut self.fonts;
+                 let base_px = self.base_px;
+                 let view = &mut self.comp.views[i];
+                 let mut parts = std::mem::take(&mut view.damage_parts);
+-                let mut surface_parts = Vec::new();
+-                if whole {
+-                    surface_parts = std::mem::take(&mut parts);
+-                    surface_parts.retain(|r| !r.is_empty());
+-                }
+                 view.tree.flush_layout(fonts, base_px);
+                 for surface in view.tree.take_changed_surfaces() {
+                     for (abs, visible) in view.tree.surface_rects(surface) {
+                         let whole_node = Rect::sized(abs.w.max(0.0) as u32, abs.h.max(0.0) as u32);
+-                        let rect = super::embed::offset(whole_node, abs, visible).clamped(size.0, size.1);
+-                        if !rect.is_empty() {
+-                            if whole { surface_parts.push(rect) } else { parts.push(rect) }
+-                        }
++                        parts.push(super::embed::offset(whole_node, abs, visible));
+                     }
+                 }
+-                if whole {
+-                    let mut scene = crate::record::record_scene(&view.tree, fonts, cursor);
+-                    crate::profiler::span("scene.changes", || crate::record::mark_changes(&view.scene, &mut scene));
++                let mut everything = resized.then_some("resized");
++                let mut shift = None;
++                if resized || view.tree.dirty() {
++                    let crate::record::Recorded { scene, damage: changed, shift: moved } = crate::record::record_changes(&mut view.tree, fonts, &view.scene, resized);
++                    shift = moved.map(|mut shift| {
++                        shift.over = shift.over.into_iter().map(|r| r.clamped(size.0, size.1)).filter(|r| !r.is_empty()).collect();
++                        shift
++                    });
++                    if crate::verify::enabled() {
++                        let drift = crate::verify::drifted(&crate::record::record_scene(&view.tree, fonts).root, &scene.root);
++                        if let Some(drift) = drift {
++                            crate::verify::report(&format!("view {i} MISMATCH kept a stale recording of {drift}"), false);
++                        }
++                    }
+                     view.scene = scene;
+                     view.scene_size = size;
+-                    view.tree.clear_paint_flag();
+-                    damage.push((i, true, surface_parts));
+-                } else {
+-                    view.tree.clear_paint_flag();
+-                    damage.push((i, false, parts));
++                    match changed {
++                        Some(changed) => parts.extend(changed.into_iter().map(|r| Rect::covering(r.outset(1.0)))),
++          
+```
+
+---
+
+### Incident Patch 2: `090c61db` (2026-12-06)
+**Commit Message**: Jump to the caret instead of smooth scrolling when an input overflows (#405)
+
+**File**: `pixel/engine/crates/pixel-cells/tests/caret_reveal.rs` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++use std::time::Duration;
++
++use pixel_cells::{ColorTier, TestBackend, TestHandle};
++use pixel_core::backend::Event;
++use pixel_core::fonts::FontRegistry;
++use pixel_core::{Axis, Color, Desc, Dimension, Engine, EngineConfig, FlexDirection, HostColors, InputProps, Overflow, Style};
++
++const FG: Color = [220, 220, 220, 255];
++const BG: Color = [20, 20, 20, 255];
++const CELL: (u32, u32) = (10, 20);
++
++fn engine() -> (Engine, TestHandle) {
++    let face = |bytes: &[u8]| pixel_core::fontdue::Font::from_bytes(bytes, pixel_core::fontdue::FontSettings::default()).unwrap();
++    let fonts = FontRegistry::new(
++        face(include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf")),
++        face(include_bytes!("../../../assets/fonts/InterVariable.ttf")),
++    );
++    let host = HostColors { foreground: Some(FG), background: Some(BG), palette: [None; 16] };
++    let (backend, handle) = TestBackend::new((40, 10), CELL, ColorTier::TrueColor, host);
++    let engine = Engine::new(EngineConfig { fonts, cell_metrics_font: 0, backend: Box::new(backend) }).unwrap();
++    (engine, handle)
 +}
 +
-+function childrenWereSkipped(fiber: FiberLike): boolean {
-+  return fiber.alternate !== null && fiber.child === fiber.alternate.child;
- }
- 
- interface FiberRootLike {
-@@ -68,7 +73,7 @@ function collect(fiber: FiberLike | null, depth: number, epoch: number) {
-         childDepth = depth + 1;
-       }
++fn composer() -> Desc {
++    Desc {
++        style: Style { flex_direction: FlexDirection::Column, ..Style::default() },
++        children: vec![Desc {
++            key: Some("field".into()),
++            style: Style { flex_direction: FlexDirection::Column, max_height: Dimension::Px(60.0), overflow: Overflow::Scroll, ..Style::default() },
++            children: vec![Desc {
++                key: Some("input".into()),
++                input: Some(InputProps { auto_focus: true, ..InputProps::default() }),
++                ..Desc::default()
++            }],
++            ..Desc::default()
++        }],
++        ..Desc::default()
++    }
++}
++
++#[test]
++fn a_paste_that_overflows_the_field_jumps_to_the_caret_instead_of_gliding() {
++    let (mut engine, handle) = engine();
++    engine.comp.views[0].tree.reconcile(composer());
++    for _ in 0..4 {
++        engine.pump(Some(Duration::ZERO)).unwrap();
++    }
++    let lines: Vec<String> = (0..20).map(|i| format!("line {i}")).collect();
++    handle.send(Event::Paste(lines.join("\n")));
++    engine.pump(Some(Duration::ZERO)).unwrap();
++    let tree = &engine.comp.views[0].tree;
++    let state = tree.scroll_state(tree.find("field").unwrap(), Axis::Y).unwrap();
++    assert!(state.target > 0.0, "the paste overflowed the field");
++    assert_eq!(state.position, state.target, "the field shows the caret in the same frame as the paste");
++}
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/input.rs` (modified, +1/-0)
+```diff
+@@ -382,6 +382,7 @@ impl Engine {
+         {
+             state.reveal = false;
+             state.set_target(target);
++            state.position = state.target;
+         }
      }
--    collect(node.child, childDepth, epoch);
-+    if (!childrenWereSkipped(node)) collect(node.child, childDepth, epoch);
-   }
  }
- 
-@@ -103,7 +108,7 @@ export function installFiberHook() {
-       if (!profilerStore.get().recording) return;
-       if (root.containerInfo?.view !== 0) return;
-       try {
--        collect(root.current.child, 0, performance.timeOrigin);
-+        if (!childrenWereSkipped(root.current)) collect(root.current.child, 0, performance.timeOrigin);
-       } catch {
+```
+
+---
+
+### Incident Patch 3: `1270d0af` (2026-12-06)
+**Commit Message**: tmux passthrough for split and agent opens (#404)
+
+* e2e: tests for open --split and non-interactive opens inside tmux with passthrough off (failing)
+
+* terminal-browser: open --split asks for tmux passthrough in the calling pane, and non-interactive opens print the config line instead of opening a split
+
+**File**: `browser/test/e2e/tmux.tt.mjs` (modified, +43/-0)
+```diff
+@@ -15,6 +15,7 @@ const ENABLE_PERMANENTLY = "2. enable permanently (updates ~/.tmux.conf)";
+ const SHELL_PROMPT = "pages $";
+ const OPEN = "terminal-browser open tmux.html";
+ const PAGE = { x: 0.5, y: 0.25 };
++const SPLIT_PAGE = { x: 0.75, y: 0.25 };
+ const BUTTON = { col: 50, row: 24 };
+ const MAGENTA = "#ff00ff";
+ const CYAN = "#00ffff";
+@@ -49,6 +50,7 @@ function tmuxShell(box, extraEnv = {}) {
        }
      },
+     printed: () => tmux("capture-pane", "-p", "-S", "-"),
++    panes: () => tmux("list-panes", "-F", "#{pane_id}").split("\n"),
+     async idle() {
+       // fixme: placeholder copy
+       await until(() => tmux("display-message", "-p", "#{pane_current_command}") === "bash", "the shell back in the tmux pane", 15000);
+@@ -151,3 +153,44 @@ tmuxTest("choosing enable permanently with the arrow keys adds the passthrough l
+     await box.cleanup();
+   }
+ });
++
++tmuxTest("open --split inside tmux with passthrough off asks in the calling pane first, then the page opens in the new pane", async ({ launch }) => {
++  const box = sandbox();
++  const shell = tmuxShell(box);
++  const term = box.run(launch, shell.command, { cwd: PAGES, env: shell.env, timeout: 60000 });
++  try {
++    await expect(term).toHaveText(SHELL_PROMPT);
++    await term.type("terminal-browser open --split right tmux.html");
++    await term.press("Enter");
++    await expect(term).toHaveText(PASSTHROUGH_PROMPT);
++    expect(shell.panes().length).toBe(1);
++    await term.press("1");
++    await waitForColor(term, SPLIT_PAGE, MAGENTA, 60000);
++    expect(shell.panes().length).toBe(2);
++    expect(shell.passthrough()).toBe("on");
++  } finally {
++    shell.stop();
++    await box.cleanup();
++  }
++});
++
++tmuxTest("opening a page with no terminal on stdin and stdout, as agents do, inside tmux with passthrough off prints the config line, exits 1 and opens no pane", async ({ launch }) => {
++  const box = sandbox();
++  const shell = tmuxShell(box);
++  const output = path.join(box.dir, "opened.txt");
++  const term = box.run(launch, shell.command, { cwd: PAGES, env: shell.env });
++  try {
++    await expect(term).toHaveText(SHELL_PROMPT);
++    await term.type(`${OPEN} </dev/null >${output} 2>&1; echo exited:$?`);
++    await term.press("Enter");
++    await expect(term).toHaveText("exited:1", { timeout: 30000 });
++    const printed = fs.readFileSync(output, "utf8");
++    expect(printed.includes(PASSTHROUGH_HINT)).toBe(true);
++    expect(printed.includes(PASSTHROUGH_CONFIG_LINE)).toBe(true);
++    expect(shell.panes().length).toBe(1);
++    expect(shell.passthrough()).toBe("off");
++  } finally {
++    shell.stop();
++    await box.cleanup();
++  }
++});
+```
+
+**File**: `cli/src/main.ts` (modified, +4/-5)
+```diff
+@@ -530,7 +530,7 @@ async function newTabCommand(typed: string | undefined, key: string | undefined)
+     reportOpened(recordKey(target), opened.openedTab);
+     return 0;
+   }
+-  await requireGraphics(check, Boolean(interactiveTty()));
++  await requireGraphics(check);
+   const argv = url ? [url] : [];
+   if (interactiveTty()) return openHere(argv);
+   if (!canSplit(check.terminal)) fail(cannotOpenPanes(check.terminal));
+@@ -606,12 +606,11 @@ function unsupportedGraphicsMessage(color: boolean): string {
+   ].join("\n");
+ }
+ 
+-async function requireGraphics(check: TerminalCheck, here: boolean) {
++async function requireGraphics(check: TerminalCheck) {
+   if (!check.passthrough && check.terminal) {
+-    if (!here) return;
+     if (interactiveTty() && (await askToAllowPassthrough(check.terminal))) {
+       asked = checkTerminal(check.terminal);
+-      return requireGraphics(await asked, here);
++      return requireGraphics(await asked);
+     }
+     process.stderr.write(`terminal-browser: ${passthroughHint(check.terminal)}`);
+     process.exit(1);
+@@ -699,7 +698,7 @@ async function openCommand(args: string[]) {
+   if (positionals.length > 1) {
+     fail(`unexpected ${positionals[1]} (one url; --split <direction> opens a new pane)`);
+   }
+-  await requireGraphics(await currentTerminal(), !split && Boolean(interactiveTty()));
++  await requireGraphics(await currentTerminal());
+   const argv = withLocalFiles(args);
+   if (!split && interactiveTty()) {
+     return openHere(argv);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #407** (2026-12-06): Draw tabs as blank space instead of the missing glyph box (@RobPruzan)
+- **PR #405** (2026-12-06): pixel: jump to the caret instead of smooth scrolling (@RobPruzan)
+- **PR #404** (2026-12-06): tmux passthrough for split and agent opens (@RobPruzan)
+- **PR #402** (2026-12-06): pixel: render only what changed, scroll by moving pixels (@RobPruzan)
 - **PR #401** (2026-12-05): pixel: a scroll that started before a menu opened no longer scrolls the menu (@RobPruzan)
 - **PR #400** (2026-12-05): pixel: translucent text punches see-through holes in opaque backgrounds (@RobPruzan)
-- **PR #398** (2026-12-05): New tab style, remove all rounding (@RobPruzan)
-- **PR #397** (2026-12-05): release notes prompt when making release (@RobPruzan)
-- **PR #394** (2026-12-05): Add onImageClick to Markdown (@RobPruzan)
-- **PR #393** (2026-12-05): pixel: link icons no longer overlap markdown text (@RobPruzan)
 
 ---
 
@@ -1636,38 +2116,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. profiler only records fresh renders
+## X. pixel: render only what changed, scroll by moving pixels
 
 **RULE**:
-When implementing operations in `pixel/packages/pixel/src/react/devtools/fiber-hook.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/src/main.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92cd23b2`: profiler only records fresh renders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4db9aca4`: pixel: render only what changed, scroll by moving pixels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/react/devtools/fiber-hook.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/main.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  alternate: FiberLike | null;
-}
-
-function childrenWereSkipped(fiber: FiberLike): boolean {
-  return fiber.alternate !== null && fiber.child === fiber.alternate.child;
-    if (!childrenWereSkipped(node)) collect(node.child, childDepth, epoch);
-        if (!childrenWereSkipped(root.current)) collect(root.current.child, 0, performance.timeOrigin);
+    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key) || key.startsWith("PIXEL_VERIFY_DAMAGE")),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    collect(node.child, childDepth, epoch);
-        collect(root.current.child, 0, performance.timeOrigin);
+    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key)),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92cd23b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4db9aca4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

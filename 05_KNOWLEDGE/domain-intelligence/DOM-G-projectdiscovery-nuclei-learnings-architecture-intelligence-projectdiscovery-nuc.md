@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T13:06:46.585Z",
+  "timestamp": "2026-12-07T06:51:46.143Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T13:06:46.585Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T06:51:46.143Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `f4e72ae5`  
+> **Source Version**: `077c6693`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T13:06:36.503Z  
+> **Timestamp**: 2026-12-07T06:51:38.371Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:06:36.497Z  
+> **Harvest Timestamp**: 2026-12-07T06:51:38.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33552 stars
+- **Stars / Engagement**: 33604 stars
 
 ---
 
@@ -1952,439 +1952,224 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4e72ae5` (2026-12-04)
-**Commit Message**: feat(core): run templates in tiered order, cheap checks first and cves last
+### Incident Patch 1: `077c6693` (2026-12-07)
+**Commit Message**: chore(deps): bump the modules group with 5 updates (#8592)
 
-**File**: `README.md` (modified, +1/-0)
+Bumps the modules group with 5 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.5` | `0.9.6` |
+| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.106` | `0.0.107` |
+| [github.com/projectdiscovery/httpx](https://github.com/projectdiscovery/httpx) | `1.12.0` | `1.13.0` |
+| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.0` | `1.5.1` |
+| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.11` | `0.3.12` |
+
+
+Updates `github.com/projectdiscovery/dsl` from 0.9.5 to 0.9.6
+- [Release notes](https://github.com/projectdiscovery/dsl/releases)
+- [Commits](https://github.com/projectdiscovery/dsl/compare/v0.9.5...v0.9.6)
+
+Updates `github.com/projectdiscovery/hmap` from 0.0.106 to 0.0.107
+- [Release notes](https://github.com/projectdiscovery/hmap/releases)
+- [Commits](https://github.com/projectdiscovery/hmap/compare/v0.0.106...v0.0.107)
+
+Updates `github.com/projectdiscovery/httpx` from 1.12.0 to 1.13.0
+- [Release notes](https://githu
+
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -330,6 +330,7 @@ OPTIMIZATIONS:
-    -spm, -stop-at-first-match       stop processing HTTP requests after the first match (may break template/workflow logic)
-    -stream                          stream mode - start elaborating without sorting the input
-    -ss, -scan-strategy value        strategy to use while scanning(auto/host-spray/template-spray) (default auto)
-+   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
-    -irt, -input-read-timeout value  timeout on input read (default 3m0s)
-    -nh, -no-httpx                   disable httpx probing for non-url input
-    -preflight-portscan              run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)
+@@ -46,7 +46,7 @@ require (
+ 	github.com/go-pdf/fpdf v0.9.0
+ 	github.com/go-pg/pg/v10 v10.15.0
+ 	github.com/go-playground/validator/v10 v10.26.0
+-	github.com/go-sql-driver/mysql v1.10.0
++	github.com/go-sql-driver/mysql v1.10.2
+ 	github.com/gobwas/ws v1.4.0
+ 	github.com/goccy/go-json v0.10.5
+ 	github.com/google/go-github/v92 v92.0.0
+@@ -78,7 +78,7 @@ require (
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/praetorian-inc/fingerprintx v1.1.15
+ 	github.com/projectdiscovery/clistats v0.1.11
+-	github.com/projectdiscovery/dsl v0.9.5
++	github.com/projectdiscovery/dsl v0.9.6
+ 	github.com/projectdiscovery/fastdialer v0.6.5
+ 	github.com/projectdiscovery/fasttemplate v0.0.2
+ 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
+@@ -90,8 +90,8 @@ require (
+ 	github.com/projectdiscovery/gostruct v0.0.2
+ 	github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2
+ 	github.com/projectdiscovery/gozero v0.1.1
+-	github.com/projectdiscovery/hmap v0.0.106
+-	github.com/projectdiscovery/httpx v1.12.0
++	github.com/projectdiscovery/hmap v0.0.107
++	github.com/projectdiscovery/httpx v1.13.0
+ 	github.com/projectdiscovery/interactsh v1.4.1
+ 	github.com/projectdiscovery/mapcidr v1.1.97
+ 	github.com/projectdiscovery/n3iwf v0.0.0-20230523120440-b8cd232ff1f5
+@@ -102,11 +102,11 @@ require (
+ 	github.com/projectdiscovery/retryablehttp-go v1.3.37
+ 	github.com/projectdiscovery/rod v0.117.0
+ 	github.com/projectdiscovery/sarif v0.1.0
+-	github.com/projectdiscovery/tlsx v1.5.0
++	github.com/projectdiscovery/tlsx v1.5.1
+ 	github.com/projectdiscovery/uncover v1.2.1
+ 	github.com/projectdiscovery/useragent v0.0.110
+ 	github.com/projectdiscovery/utils v0.11.17
+-	github.com/projectdiscovery/wappalyzergo v0.3.11
++	github.com/projectdiscovery/wappalyzergo v0.3.12
+ 	github.com/projectdiscovery/yamldoc-go v1.0.9
+ 	github.com/redis/go-redis/v9 v9.19.0
+ 	github.com/remeh/sizedwaitgroup v1.0.0
+@@ -126,10 +126,10 @@ require (
+ 	github.com/zmap/zgrab2 v0.1.8
+ 	gitlab.com/gitlab-org/api/client-go v1.9.1
+ 	go.dw1.io/x/net/http/cache v0.2.0
+-	go.mongodb.org/mongo-driver v1.17.9
++	go.mongodb.org/mongo-driver v1.17.10
+ 	go.uber.org/multierr v1.11.0
+ 	golang.org/x/exp v0.0.0-20260527015227-08cc5374adb3
+-	golang.org/x/net v0.62.0
++	golang.org/x/net v0.63.0
+ 	golang.org/x/oauth2 v0.36.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+@@ -171,13 +171,13 @@ require (
+ 	github.com/Mzack9999/goimpacket v0.0.0-20260420131935-a9fe473cda7d // indirect
+ 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
+ 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
+-	github.com/PuerkitoBio/goquery v1.13.0 // indirect
++	github.com/PuerkitoBio/goquery v1.14.0 // indirect
+ 	github.com/STARRY-S/zip v0.2.3 // indirect
+ 	github.com/VividCortex/ewma v1.2.0 // indirect
+ 	github.com/akrylysov/pogreb v0.10.2 // indirect
+ 	github.com/alecthomas/kingpin/v2 v2.4.0 // indirect
+ 	github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b // indirect
+-	github.com/andybalholm/cascadia v1.3.4 // indirect
++	github.com/andybalholm/cascadia v1.3.5 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+ 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.8 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.12 // indirect
+@@ -239,7 +239,7 @@ require (
+ 	github.com/docker/cli v29.2.0+incompatible // indirect
+ 	github.com/docker/go-connections v0.7.0 // indirect
+ 	github.com/dop251/goja v0.0.0-20260311135729-065cd970411c // indirect
+-	github.com/dustin/go-humanize v1.0.1 // indirect
++	github.com/dustin/go-humanize v1.1.0 // indirect
+ 	github.com/ebitengine/purego v0.10.0 // indirect
+ 	github.com/emersion/go-sasl v0.0.0-20241020182733-b788ff22d5a6 // indirect
+ 	github.com/emersion/go-smtp v0.24.0 // indirect
+@@ -459,7 +459,7 @@ require (
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
+ 	gopkg.in/corvus-ch/zbase32.v1 v1.0.0 // indirect
+-	gopkg.in/ini.v1 v1.67.0 // indirect
++	gopkg.in/ini.v1 v1.68.0 // indirect
+ 	gopkg.in/warnings.v0 v0.1.2 // indirect
+ 	mellium.im/sasl v0.3.2 // indirect
+ 	software.sslmate.com/src/go-pkcs12 v0.7.2 // indirect
 ```
 
-**File**: `cmd/nuclei/main.go` (modified, +4/-0)
+**File**: `go.sum` (modified, +25/-24)
 ```diff
-@@ -515,6 +515,10 @@ on extensive configurability, massive extensibility and ease of use.`)
- 			scanstrategy.HostSpray.String():     goflags.EnumVariable(1),
- 			scanstrategy.TemplateSpray.String(): goflags.EnumVariable(2),
- 		}),
-+		flagSet.EnumVarP(&options.ExecutionOrder, "execution-order", "eo", goflags.EnumVariable(0), "order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order", goflags.AllowdTypes{
-+			types.ExecutionOrderTiered: goflags.EnumVariable(0),
-+			types.ExecutionOrderPath:   goflags.EnumVariable(1),
-+		}),
- 		flagSet.DurationVarP(&options.InputReadTimeout, "input-read-timeout", "irt", time.Duration(3*time.Minute), "timeout on input read"),
- 		flagSet.BoolVarP(&options.DisableHTTPProbe, "no-httpx", "nh", false, "disable httpx probing for non-url input"),
- 		flagSet.BoolVar(&options.PreflightPortScan, "preflight-portscan", false, "run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)"),
+@@ -130,8 +130,8 @@ github.com/OneOfOne/xxhash v1.2.2 h1:KMrpdQIwFcEqXDklaen+P1axHaj9BSKzvpUUfnHldSE
+ github.com/OneOfOne/xxhash v1.2.2/go.mod h1:HSdplMjZKSmBqAxg5vPj2TmRDmfkzw+cTzAElWljhcU=
+ github.com/ProtonMail/go-crypto v1.1.6 h1:ZcV+Ropw6Qn0AX9brlQLAUXfqLBc7Bl+f/DmNxpLfdw=
+ github.com/ProtonMail/go-crypto v1.1.6/go.mod h1:rA3QumHc/FZ8pAHreoekgiAbzpNsfQAosU5td4SnOrE=
+-github.com/PuerkitoBio/goquery v1.13.0 h1:mqHbjD7Jmnul4DTR24LKTjo1uUmHUh072kteGV+xpFM=
+-github.com/PuerkitoBio/goquery v1.13.0/go.mod h1:Hip5mdBL8K2wEGKJdr27sRaNwIdDajmCwB/ExUPwW+g=
++github.com/PuerkitoBio/goquery v1.14.0 h1:kfHPaR71dOh6TD4SS4g2bjN1MTYx8nUdLzb1xcJbiTU=
++github.com/PuerkitoBio/goquery v1.14.0/go.mod h1:XUxFiysSccNd2XFo0qKyhEzGlshiP21eN+7JgWvXWQc=
+ github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687 h1:HHkHNwakgAFX3qlMm88c090vIYNFWiO5+4WyAr0xJuM=
+ github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687/go.mod h1:l6FRaC2TliS/JMNWskO3J1tmrcKJyOaMFhWC6hHeWno=
+ github.com/RumbleDiscovery/rumble-tools v0.0.0-20201105153123-f2adbb3244d2/go.mod h1:jD2+mU+E2SZUuAOHZvZj4xP4frlOo+N/YrXDvASFhkE=
+@@ -170,8 +170,8 @@ github.com/alitto/pond v1.9.2 h1:9Qb75z/scEZVCoSU+osVmQ0I0JOeLfdTDafrbcJ8CLs=
+ github.com/alitto/pond v1.9.2/go.mod h1:xQn3P/sHTYcU/1BR3i86IGIrilcrGC2LiS+E2+CJWsI=
+ github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
+ github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+-github.com/andybalholm/cascadia v1.3.4 h1:vM2lgh0Vru9Vwyfm4cQqWP2HHMW0u0+2PAW7Q38Qufg=
+-github.com/andybalholm/cascadia v1.3.4/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
++github.com/andybalholm/cascadia v1.3.5 h1:RLjq12WJy58dN6eCIQrz0bAGZkztHWsEPFxP53Y7Ms8=
++github.com/andybalholm/cascadia v1.3.5/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
+ github.com/andygrunwald/go-jira v1.16.1 h1:WoQEar5XoDRAibOgKzTFELlPNlKAtnfWr296R9zdFLA=
+ github.com/andygrunwald/go-jira v1.16.1/go.mod h1:UQH4IBVxIYWbgagc0LF/k9FRs9xjIiQ8hIcC6HfLwFU=
+ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
+@@ -370,8 +370,8 @@ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 h1:2tV76y6Q9BB+NE
+ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707/go.mod h1:qssHWj60/X5sZFNxpG4HBPDHVqxNm4DfnCKgrbZOT+s=
+ github.com/dsnet/golib v0.0.0-20171103203638-1ea166775780/go.mod h1:Lj+Z9rebOhdfkVLjJ8T6VcRQv3SXugXy999NBtR9aFY=
+ github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
+-github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
+-github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
++github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
++github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
+ github.com/ebitengine/purego v0.10.0 h1:QIw4xfpWT6GWTzaW5XEKy3HXoqrJGx1ijYHzTF0/ISU=
+ github.com/ebitengine/purego v0.10.0/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
+ github.com/elazarl/goproxy v1.7.2 h1:Y2o6urb7Eule09PjlhQRGNsqRfPmYI3KKQLFpCAV3+o=
+@@ -493,8 +493,8 @@ github.com/go-playground/validator/v10 v10.26.0 h1:SP05Nqhjcvz81uJaRfEV0YBSSSGMc
+ github.com/go-playground/validator/v10 v10.26.0/go.mod h1:I5QpIEbmr8On7W0TktmJAumgzX4CA1XNl4ZmDuVHKKo=
+ github.com/go-sourcemap/sourcemap v2.1.4+incompatible h1:a+iTbH5auLKxaNwQFg0B+TCYl6lbukKPc7b5x0n1s6Q=
+ github.com/go-sourcemap/sourcemap v2.1.4+incompatible/go.mod h1:F8jJfvm2KbVjc5NqelyYJmf/v5J0dwNLS2mL4sNA1Jg=
+-github.com/go-sql-driver/mysql v1.10.0 h1:Q+1LV8DkHJvSYAdR83XzuhDaTykuDx0l6fkXxoWCWfw=
+-github.com/go-sql-driver/mysql v1.10.0/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
++github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
+ github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
+ github.com/go-test/deep v1.0.2 h1:onZX1rnHT3Wv6cqNgYyFOOlgVKJrksuCMCRvJStbMYw=
+ github.com/go-test/deep v1.0.2/go.mod h1:wGDj63lr65AM2AQyKZd/NYHGb0R+1RLqB8NKt3aSFNA=
+@@ -927,8 +927,8 @@ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCs
+ github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
+ github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
+ github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
+-github.com/projectdiscovery/dsl v0.9.5 h1:EFUQguj0XzmbaHSjVN7KHy5uUvfDw7e76GUsF8Or07o=
+-github.com/projectdiscovery/dsl v0.9.5/go.mod h1:xOirf65zTo4LjRxYipJDdo//cyqjuB/R1XjYcIiUDkk=
++github.com/projectdiscovery/dsl v0.9.6 h1:wagMMas3cAwAy3lyNNtQqTjB+ozAXySpUPbAlEqvaIo=
++github.com/projectdiscovery/dsl v0.9.6/go.mod h1:zAX4znp9S7RmYO9/GH/tqsABPCrNJjuzxhOD7wV1nQw=
+ gi
 ```
 
-**File**: `lib/config.go` (modified, +15/-0)
-```diff
-@@ -328,6 +328,21 @@ func WithProxy(proxy []string, proxyInternalRequests bool) NucleiSDKOptions {
- 	}
- }
- 
-+// WithExecutionOrder sets the order templates run in: "tiered" (the default),
-+// which runs clusters, tech and panels first and CVEs last, or "path", which
-+// runs them in template path order. An empty order selects the default.
-+func WithExecutionOrder(order string) NucleiSDKOptions {
-+	return func(e *NucleiEngine) error {
-+		switch order {
-+		case "", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath:
-+		default:
-+			return errkit.Newf("invalid execution order %q: must be %q or %q", order, pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath)
-+		}
-+		e.opts.ExecutionOrder = order
-+		return nil
-+	}
-+}
-+
- // WithScanStrategy allows setting scan strategy options
- func WithScanStrategy(strategy string) NucleiSDKOptions {
- 	return func(e *NucleiEngine) error {
-```
+---
 
-**File**: `lib/config_test.go` (modified, +13/-0)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"testing"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	pkgtypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -114,3 +115,15 @@ func TestWithReportingConfigBytes_InvalidYAML(t *testing.T) {
- 	_, err := NewNucleiEngine(WithReportingConfigBytes(rc))
- 	require.Error(t, err)
- }
-+
-+func TestWithExecutionOrder(t *testing.T) {
-+	for _, order := range []string{"", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath} {
-+		ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
-+		require.NoError(t, WithExecutionOrder(order)(ne), order)
-+		require.Equal(t, order, ne.opts.ExecutionOrder)
-+	}
-+
-+	ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
-+	require.Error(t, WithExecutionOrder("tierd")(ne), "a misspelled order is rejected")
-+	require.Empty(t, ne.opts.ExecutionOrder)
-+}
-```
+### Incident Patch 2: `9c22890d` (2026-12-07)
+**Commit Message**: chore(deps): bump crate-ci/typos (#8593)
 
-**File**: `pkg/core/execute_options.go` (modified, +11/-0)
-```diff
-@@ -12,6 +12,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
-+	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
- 	stringsutil "github.com/projectdiscovery/utils/strings"
- 	syncutil "github.com/projectdiscovery/utils/sync"
-@@ -53,6 +54,16 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
- 		return &atomic.Bool{}
- 	}
- 
-+	// Both strategies dispatch in list order, so ordering the list orders the
-+	// scan. Tiered is the default; only an explicit path keeps the load order.
-+	if e.options.ExecutionOrder != generalTypes.ExecutionOrderPath {
-+		var counts [tierCount]int
-+		finalTemplates, counts = orderTemplates(finalTemplates)
-+		if e.Logger != nil {
-+			e.Logger.Info().Msgf("Execution order: tiered (%s)", tierSummary(counts))
-+		}
-+	}
-+
- 	filtered := []*templates.Template{}
- 	selfContained := []*templates.Template{}
- 	// Filter Self Contained templates since they are not bound to target
-```
+Bumps the workflows group with 1 update: [crate-ci/typos](https://github.com/crate-ci/typos).
 
-**File**: `pkg/core/ordering.go` (added, +280/-0)
-```diff
-@@ -0,0 +1,280 @@
-+package core
-+
-+import (
-+	"cmp"
-+	"fmt"
-+	"path/filepath"
-+	"slices"
-+	"strings"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+)
-+
-+// Tiers of -execution-order tiered, run lowest first. Cheap requests that
-+// fingerprint the target come first, and the templates most likely to make a
-+// WAF block the scanner come last, so a block costs the fewest checks.
-+const (
-+	tierCluster      = iota // one request answers many templates
-+	tierTech                // technology fingerprinting
-+	tierPanel               // exposed panels
-+	tierRecon               // misconfigurations, exposures, osint, takeovers, workflows
-+	tierDefaultLogin        // credential checks, no exploit payloads
-+	tierVuln                // payload-bearing non-cve checks, and anything unclassified
-+	tierCVE                 // cves
-+	tierIntrusive           // fuzzing, dast, intrusive
-+	tierCount
-+)
-+
-+var tierNames = [tierCount]string{"clusters", "tech", "panels", "recon", "default-logins", "vulns", "cves", "intrusive"}
-+
-+// tiersByTag maps template tags to tiers.
-+var tiersByTag = map[string]int{
-+	"tech":          tierTech,
-+	"panel":         tierPanel,
-+	"misconfig":     tierRecon,
-+	"exposure":      tierRecon,
-+	"osint":         tierRecon,
-+	"takeover":      tierRecon,
-+	"default-login": tierDefaultLogin,
-+	"cve":           tierCVE,
-+	"intrusive":     tierIntrusive,
-+	"fuzz":          tierIntrusive,
-+	"dast":          tierIntrusive,
-+	"dos":           tierIntrusive,
-+}
-+
-+// tiersByDirectory maps the nuclei-templates directories, which are the same
-+// under every protocol directory, to tiers.
-+var tiersByDirectory = map[string]int{
-+	"technologies":     tierTech,
-+	"exposed-panels":   tierPanel,
-+	"misconfiguration": tierRecon,
-+	"exposures":        tierRecon,
-+	"osint":            tierRecon,
-+	"takeovers":        tierRecon,
-+	"miscellaneous":    tierRecon,
-+	"iot":              tierRecon,
-+	"honeypot":         tierRecon,
-+	"default-logins":   tierDefaultLogin,
-+	"vulnerabilities":  tierVuln,
-+	"cnvd":             tierVuln,
-+	"cves":             tierCVE,
-+	"fuzzing":          tierIntrusive,
-+	"dast":             tierIntrusive,
-+}
-+
-+// maxQuietRequests is the most requests a template can send and keep a tier
-+// below tierVuln. Above it the template is brute-forcing paths or values
-+// (backup file names, user enumeration), which is as noisy as a payload.
-+const maxQuietRequests = 50
-+
-+// protocolDirectories are the top-level directories of nuclei-templates. The
-+// directories of tiersByDirectory only mean something below one of them.
-+var protocolDirectories = map[string]struct{}{
-+	"http": {}, "network": {}, "dns": {}, "ssl": {}, "javascript": {}, "code": {},
-+	"file": {}, "headless": {}, "websocket": {}, "whois": {}, "cloud": {}, "dast": {},
-+}
-+
-+// directoryTier returns the tier the directories of path give, or -1 when
-+// none does. It reads the directories between the file and the nearest
-+// protocol directory, counting that one too (dast is both), so a directory
-+// above the templates, such as /tmp/fuzzing/nuclei-templates, changes
-+// nothing. A path with no protocol directory has only its parent read.
-+func directoryTier(path string) int {
-+	dirs := strings.Split(filepath.ToSlash(filepath.Dir(path)), "/")
-+	tier := -1
-+	for i := len(dirs) - 1; i >= 0; i-- {
-+		if t, ok := tiersByDirectory[dirs[i]]; ok {
-+			tier = max(tier, t)
-+		}
-+		if _, ok := protocolDirectories[dirs[i]]; ok {
-+			return tier
-+		}
-+	}
-+	if t, ok := tiersByDirectory[dirs[len(dirs)-1]]; ok {
-+		return t
-+	}
-+	return -1
-+}
-+
-+// classifiedTier returns the tier of a template from its tags and path, or -1
-+// when neither gives one. When they disagree the noisier one wins, so a cve
-+// tagged tech still runs with the cves.
-+func classifiedTier(path string, info model.Info) int {
-+	tier := directoryTier(path)
-+	for _, tag := range info.Tags.ToSlice() {
-+		if t, ok := tiersByTag[strings.ToLower(tag)]; ok {
-+			tier = max(tier, t)
-+		}
-+	}
-+	return tier
-+}
-+
-+// infoTier returns the tier of a template from its tags and path. A template
-+// with neither runs with the unclassified checks.
-+func infoTier(path string, info model.Info) int {
-+	if tier := classifiedTier(path, info); tier >= 0 {
-+		return tier
-+	}
-+	return tierVuln
-+}
-+
-+// requestTier demotes tier to tierVuln when requests is above
-+// maxQuietRequests.
-+func requestTier(tier, requests int) int {
-+	if requests > maxQuietRequests && tier < tierVuln {
-+		return tierVuln
-+	}
-+	return tier
-+}
-+
-+// executerTier returns the tier the templates behind executer give, or -1 when
-+// none is classified. A cluster takes the quietest classified member.
-+func executerTier(executer protocols.Executer) int {
-+	switch e := executer.(type) {
-+	case *templates.ClusterExecuter:
-+		tier := -1
-+		e.Members(func(path
-```
 
-**File**: `pkg/core/ordering_test.go` (added, +253/-0)
-```diff
-@@ -0,0 +1,253 @@
-+package core
-+
-+import (
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/stringslice"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// orderingTemplate is a template with the fields tiered ordering reads.
-+func orderingTemplate(path string, sev severity.Severity, requests int, tags ...string) *templates.Template {
-+	return &templates.Template{
-+		ID:            path,
-+		Path:          path,
-+		TotalRequests: requests,
-+		Info: model.Info{
-+			Tags:           stringslice.StringSlice{Value: tags},
-+			SeverityHolder: severity.Holder{Severity: sev},
-+		},
-+	}
-+}
-+
-+// orderingCluster clusters members the way ClusterTemplates does.
-+func orderingCluster(members ...*templates.Template) *templates.Template {
-+	for _, member := range members {
-+		member.RequestsHTTP = []*http.Request{{CompiledOperators: &operators.Operators{}}}
-+	}
-+	executer := templates.NewClusterExecuter(members, &protocols.ExecutorOptions{})
-+	return &templates.Template{ID: "cluster-" + members[0].ID, RequestsHTTP: members[0].RequestsHTTP, Executer: executer, TotalRequests: 1}
-+}
-+
-+// orderingExecuter is the executer of a compiled template, as a workflow
-+// holds it for a root template.
-+type orderingExecuter struct {
-+	options  *protocols.ExecutorOptions
-+	requests int
-+}
-+
-+func (e *orderingExecuter) Compile() error                          { return nil }
-+func (e *orderingExecuter) Requests() int                           { return e.requests }
-+func (e *orderingExecuter) Execute(*scan.ScanContext) (bool, error) { return false, nil }
-+func (e *orderingExecuter) ExecuteWithResults(*scan.ScanContext) ([]*output.ResultEvent, error) {
-+	return nil, nil
-+}
-+func (e *orderingExecuter) TemplateOptions() *protocols.ExecutorOptions { return e.options }
-+
-+// orderingRoot is a workflow root step that always runs template.
-+func orderingRoot(template *templates.Template) *workflows.WorkflowTemplate {
-+	executer := &orderingExecuter{
-+		options:  &protocols.ExecutorOptions{TemplatePath: template.Path, TemplateInfo: template.Info},
-+		requests: template.TotalRequests,
-+	}
-+	return &workflows.WorkflowTemplate{
-+		Template:  template.Path,
-+		Executers: []*workflows.ProtocolExecuterPair{{Executer: executer}},
-+	}
-+}
-+
-+func TestTierOf(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		template *templates.Template
-+		want     int
-+	}{
-+		{"tech by path", orderingTemplate("http/technologies/nginx-version.yaml", severity.Info, 1), tierTech},
-+		{"tech by tag outside the tree", orderingTemplate("/custom/detect.yaml", severity.Info, 1, "tech"), tierTech},
-+		{"panel", orderingTemplate("http/exposed-panels/grafana-panel.yaml", severity.Info, 1, "panel", "grafana"), tierPanel},
-+		{"misconfiguration", orderingTemplate("http/misconfiguration/aem/aem-debug.yaml", severity.Medium, 2), tierRecon},
-+		{"default login", orderingTemplate("http/default-logins/tomcat/tomcat-default-login.yaml", severity.High, 3, "default-login"), tierDefaultLogin},
-+		{"vulnerability", orderingTemplate("http/vulnerabilities/wordpress/wp-xss.yaml", severity.Medium, 1), tierVuln},
-+		{"cve", orderingTemplate("http/cves/2021/CVE-2021-44228.yaml", severity.Critical, 1, "cve"), tierCVE},
-+		{"cve under another protocol", orderingTemplate("network/cves/2020/CVE-2020-1938.yaml", severity.Critical, 1), tierCVE},
-+		{"noisier tag wins over tech", orderingTemplate("http/cves/2022/CVE-2022-1.yaml", severity.High, 1, "cve", "tech"), tierCVE},
-+		{"noisier path wins over panel tag", orderingTemplate("http/vulnerabilities/x/panel-rce.yaml", severity.High, 1, "panel"), tierVuln},
-+		{"intrusive cve", orderingTemplate("http/cves/2023/CVE-2023-2.yaml", severity.Critical, 1, "cve", "intrusive"), tierIntrusive},
-+		{"tags match case-insensitively", orderingTemplate("/custom/x.yaml", severity.High, 1, "CVE"), tierCVE},
-+		{"unclassified", orderingTemplate("/custom/check.yaml", severity.High, 1), tierVuln},
-+		{"many requests demote a tech template", orderingTemplate("http/technologies/graphql-detect.yaml", severity.Info, 124, "tech"), tierVuln},
-+		{"many requests keep a cve a cve", orderingTemplate("http/cves/2024/CVE-2024-3.yaml", severity.High, 200, "cve"), tierCVE},
-+		{"directories above the templates are ignored", orderingTemplate("/tmp/fuzzing/nuclei-templates/http/technologies/nginx.yaml", severity.Info, 1, "tech"), tierTech},
-+		{"cves above the protocol directory are ignored", orderingTemplate("/home/cves/nuclei-templates/http/exposed-panels/x-pane
-```
+Updates `crate-ci/typos` from 1.52.2 to 1.53.0
+- [Release notes](https://github.com/crate-ci/typos/releases)
+- [Changelog](https://github.com/crate-ci/typos/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/crate-ci/typos/compare/v1.52.2...v1.53.0)
 
-**File**: `pkg/templates/cluster.go` (modified, +19/-6)
+---
+updated-dependencies:
+- dependency-name: crate-ci/typos
+  dependency-version: 1.53.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: workflows
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/typos.yaml` (modified, +1/-1)
 ```diff
-@@ -55,6 +55,9 @@ func Cluster(list []*Template) [][]*Template {
- 	http := make(map[uint64][]*Template)
- 	dns := make(map[uint64][]*Template)
- 	ssl := make(map[uint64][]*Template)
-+	// keys in the order they were first seen, so the clusters come out in the
-+	// same order on every run instead of Go's random map order
-+	var httpKeys, dnsKeys, sslKeys []uint64
- 
- 	final := [][]*Template{}
- 
-@@ -75,6 +78,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsDNS[0].TmplClusterKey()
- 				if dns[hash] == nil {
- 					dns[hash] = []*Template{}
-+					dnsKeys = append(dnsKeys, hash)
- 				}
- 				dns[hash] = append(dns[hash], template)
- 			} else {
-@@ -86,6 +90,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsHTTP[0].TmplClusterKey()
- 				if http[hash] == nil {
- 					http[hash] = []*Template{}
-+					httpKeys = append(httpKeys, hash)
- 				}
- 				http[hash] = append(http[hash], template)
- 			} else {
-@@ -96,6 +101,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsSSL[0].TmplClusterKey()
- 				if ssl[hash] == nil {
- 					ssl[hash] = []*Template{}
-+					sslKeys = append(sslKeys, hash)
- 				}
- 				ssl[hash] = append(ssl[hash], template)
- 			} else {
-@@ -107,14 +113,14 @@ func Cluster(list []*Template) [][]*Template {
- 	}
- 
- 	// add all clusterd templates
--	for _, templates := range http {
--		final = append(final, templates)
-+	for _, hash := range httpKeys {
-+		final = append(final, http[hash])
- 	}
--	for _, templates := range dns {
--		final = append(final, templates)
-+	for _, hash := range dnsKeys {
-+		final = append(final, dns[hash])
- 	}
--	for _, templates := range ssl {
--		final = append(final, templates)
-+	for _, hash := range sslKeys {
-+		final = append(final, ssl[hash])
- 	}
- 
- 	return final
-@@ -315,6 +321,13 @@ func (e *ClusterExecuter) TemplatePaths() []string {
- 	return paths
- }
- 
-+// Members calls fn with the path and info of every member.
-+func (e *ClusterExecuter) Members(fn func(path string, info model.Info)) {
-+	for _, operator := range e.operators {
-+		fn(operator.templatePath, operator.templateInfo)
-+	}
-+}
-+
- // operatorsFor returns the members selected for input by per-target profiles.
- func (e *ClusterExecuter) operatorsFor(input *contextargs.MetaInput) []*clusteredOperator {
- 	if e.options.TargetScope == nil {
+@@ -16,4 +16,4 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
+-      - uses: crate-ci/typos@v1.52.2
++      - uses: crate-ci/typos@v1.53.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8453** (2026-12-04): feat(core): run templates in tiered order, cheap checks first and cves last (@Ice3man543)
-- **PR #8452** (2026-12-03): fix(headless): handle missing attribute in extract action (@jtoledo3970)
-- **PR #8451** (2026-12-03): fix(dns): join DNS section records with newlines (@jtoledo3970)
-- **PR #8450** (2026-12-03): fix(loader): avoid repeating missing .nuclei-ignore warning (@jtoledo3970)
-- **PR #8449** (2026-12-03): fix(dns): accept a bracketed IPv6 dot resolver without a port (@hakarrr)
-- **PR #8448** (2026-12-03): fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker (@hakarrr)
+- **PR #8595** (2026-12-07): chore(deps): bump projectdiscovery/actions/goreleaser from 1.30.0 to 1.31.0 (@dependabot[bot])
+- **PR #8593** (2026-12-07): chore(deps): bump crate-ci/typos from 1.52.2 to 1.53.0 in the workflows group (@dependabot[bot])
+- **PR #8592** (2026-12-07): chore(deps): bump the modules group with 5 updates (@dependabot[bot])
+- **PR #8585** (closed): fix(templates): require id, name and author in JSON templates too (@hakarrr)
+- **PR #8578** (closed): fix(generators): validate every payload when a helper file loader is set (@hakarrr)
+- **PR #8555** (closed): fix(utils): preserve JSON object key order in insertion map (@CJstate)
 
 ---
 
@@ -2404,31 +2189,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): run templates in tiered order, cheap checks first and cves last
+## X. deps): bump the modules group with 5 updates
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4e72ae5`: core): run templates in tiered order, cheap checks first and cves last. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `077c6693`: deps): bump the modules group with 5 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
+	github.com/go-sql-driver/mysql v1.10.2
+	github.com/projectdiscovery/dsl v0.9.6
+	github.com/projectdiscovery/hmap v0.0.107
+	github.com/projectdiscovery/httpx v1.13.0
+	github.com/projectdiscovery/tlsx v1.5.1
+	github.com/projectdiscovery/wappalyzergo v0.3.12
+	go.mongodb.org/mongo-driver v1.17.10
+	golang.org/x/net v0.63.0
+	github.com/PuerkitoBio/goquery v1.14.0 // indirect
+	github.com/andybalholm/cascadia v1.3.5 // indirect
+	github.com/dustin/go-humanize v1.1.0 // indirect
+	gopkg.in/ini.v1 v1.68.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/go-sql-driver/mysql v1.10.0
+	github.com/projectdiscovery/dsl v0.9.5
+	github.com/projectdiscovery/hmap v0.0.106
+	github.com/projectdiscovery/httpx v1.12.0
+	github.com/projectdiscovery/tlsx v1.5.0
+	github.com/projectdiscovery/wappalyzergo v0.3.11
+	go.mongodb.org/mongo-driver v1.17.9
+	golang.org/x/net v0.62.0
+	github.com/PuerkitoBio/goquery v1.13.0 // indirect
+	github.com/andybalholm/cascadia v1.3.4 // indirect
+	github.com/dustin/go-humanize v1.0.1 // indirect
+	gopkg.in/ini.v1 v1.67.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4e72ae5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `077c6693` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

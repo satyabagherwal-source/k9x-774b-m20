@@ -16846,3 +16846,5 @@ Every entry in this ledger must capture:
 | `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `ae48ca9a` | Multi-dimensional audit evidence | 2026-12-07T06:42:04.873Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `d1fb1be5` | Multi-dimensional audit evidence | 2026-12-07T06:42:14.381Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `98dbc9e0` | Multi-dimensional audit evidence | 2026-12-07T06:42:17.049Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `e98f2923` | Multi-dimensional audit evidence | 2026-12-07T06:51:30.134Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `077c6693` | Multi-dimensional audit evidence | 2026-12-07T06:51:39.709Z |

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T06:10:14.645Z",
+    "lastChecked": "2026-12-07T06:51:38.706Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T06:10:14.645Z"
+    "lastVerified": "2026-12-07T06:51:38.706Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T06:42:20.703Z",
-    "lastVerified": "2026-12-07T06:42:20.703Z",
+    "lastChecked": "2026-12-07T06:51:43.317Z",
+    "lastVerified": "2026-12-07T06:51:43.317Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1889,8 +1889,8 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-06T03:57:12.868Z",
-    "lastVerified": "2026-12-06T03:57:12.868Z",
+    "lastChecked": "2026-12-07T06:51:36.317Z",
+    "lastVerified": "2026-12-07T06:51:36.318Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
@@ -2056,22 +2056,21 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:21:49.462Z",
-    "lastVerified": "2026-12-07T01:21:49.462Z",
+    "lastChecked": "2026-12-07T06:51:38.366Z",
+    "lastVerified": "2026-12-07T06:51:38.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
+    "contentHash": "203fececc984a24cc9a1ce73082937a36e10f0a00b1519159ab99c31f25d8b87",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a716951f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -5250,12 +5249,12 @@
     "lastVerified": "2026-12-07T01:41:12.792Z"
   },
   "encoredev-encore": {
-    "name": "encoredev/encore",
+    "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T05:36:25.484Z",
-    "lastVerified": "2026-12-06T05:36:25.484Z",
+    "lastChecked": "2026-12-07T06:51:31.583Z",
+    "lastVerified": "2026-12-07T06:51:31.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
@@ -5264,7 +5263,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a75e30b4"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -6909,9 +6909,9 @@
   "iconoir-icons-iconoir": {
     "name": "iconoir",
     "officialUrl": "https://github.com/iconoir-icons/iconoir",
-    "lastChecked": "2026-12-04T13:06:27.604Z",
+    "lastChecked": "2026-12-07T06:51:28.705Z",
     "revisionIdentifier": "39834e3f",
-    "lastVerified": "2026-12-04T13:06:27.604Z"
+    "lastVerified": "2026-12-07T06:51:28.705Z"
   },
   "linkerd-linkerd2": {
     "name": "linkerd2",
@@ -7989,14 +7989,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T22:22:03.260Z",
-    "lastVerified": "2026-12-05T22:22:03.260Z",
+    "lastChecked": "2026-12-07T06:51:28.541Z",
+    "lastVerified": "2026-12-07T06:51:28.541Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
+    "contentHash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10829,9 +10829,9 @@
   "buriy-python-readability": {
     "name": "python-readability",
     "officialUrl": "https://github.com/buriy/python-readability",
-    "lastChecked": "2026-12-03T02:08:41.014Z",
+    "lastChecked": "2026-12-07T06:51:26.194Z",
     "revisionIdentifier": "3e7a8321",
-    "lastVerified": "2026-12-03T02:08:41.014Z"
+    "lastVerified": "2026-12-07T06:51:26.194Z"
   },
   "revenuecat-purchases-ios": {
     "name": "RevenueCat/purchases-ios",

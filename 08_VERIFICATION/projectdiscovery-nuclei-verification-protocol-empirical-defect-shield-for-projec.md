@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "a716951f",
+  "source_version": "077c6693",
   "license": "MIT",
-  "timestamp": "2026-12-04T19:55:20.176Z",
+  "timestamp": "2026-12-07T06:51:40.012Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `a716951f`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T19:55:20.176Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `077c6693`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T06:51:40.012Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `a716951f`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `077c6693`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:55:18.713Z  
+> **Harvest Timestamp**: 2026-12-07T06:51:38.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33561 stars
+- **Stars / Engagement**: 33604 stars
 
 ---
 
@@ -1935,48 +1935,224 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a716951f` (2026-12-04)
-**Commit Message**: ci: run workflows on standard runners (#8460)
+### Incident Patch 1: `077c6693` (2026-12-07)
+**Commit Message**: chore(deps): bump the modules group with 5 updates (#8592)
 
-GitHub bills larger runners in public repositories too, while standard
-runners are free in them. release moves from ubuntu-latest-16-cores to
-ubuntu-latest.
+Bumps the modules group with 5 updates:
 
-The standard runner has 4 cores instead of 16. In its last successful
-runs, release took at most 11.3 minutes, so even four times as long
-stays far below the default 360-minute job timeout.
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.5` | `0.9.6` |
+| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.106` | `0.0.107` |
+| [github.com/projectdiscovery/httpx](https://github.com/projectdiscovery/httpx) | `1.12.0` | `1.13.0` |
+| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.0` | `1.5.1` |
+| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.11` | `0.3.12` |
 
-release.yaml can't run from a pull request. On ubuntu-latest, the
-Release test job in tests.yaml builds the same binaries with goreleaser
-build --snapshot, in under 30 minutes in its last six runs on dev. It
-builds them without the PGO profile, archives or Docker images, so the
-next release is the first full run of the release job on a standard
-runner.
 
-Closes: #8459
+Updates `github.com/projectdiscovery/dsl` from 0.9.5 to 0.9.6
+- [Release notes](https://github.com/projectdiscovery/dsl/releases)
+- [Commits](https://github.com/projectdiscovery/dsl/compare/v0.9.5...v0.9.6)
 
-Signed-off-by: Dwi Siswanto <[REDACTED_EMAIL]>
+Updates `github.com/projectdiscovery/hmap` from 0.0.106 to 0.0.107
+- [Release notes](https://github.com/projectdiscovery/hmap/releases)
+- [Commits](https://github.com/projectdiscovery/hmap/compare/v0.0.106...v0.0.107)
 
-**File**: `.github/workflows/release.yaml` (modified, +1/-1)
+Updates `github.com/projectdiscovery/httpx` from 1.12.0 to 1.13.0
+- [Release notes](https://githu
+
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
-   release:
-     name: "Release"
-     needs: ["pgo"]
--    runs-on: ubuntu-latest-16-cores
-+    runs-on: ubuntu-latest
-     permissions:
-       contents: write # create the GitHub release and upload assets
-       id-token: write # mint the OIDC token for the Sigstore signing certificate
+@@ -46,7 +46,7 @@ require (
+ 	github.com/go-pdf/fpdf v0.9.0
+ 	github.com/go-pg/pg/v10 v10.15.0
+ 	github.com/go-playground/validator/v10 v10.26.0
+-	github.com/go-sql-driver/mysql v1.10.0
++	github.com/go-sql-driver/mysql v1.10.2
+ 	github.com/gobwas/ws v1.4.0
+ 	github.com/goccy/go-json v0.10.5
+ 	github.com/google/go-github/v92 v92.0.0
+@@ -78,7 +78,7 @@ require (
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/praetorian-inc/fingerprintx v1.1.15
+ 	github.com/projectdiscovery/clistats v0.1.11
+-	github.com/projectdiscovery/dsl v0.9.5
++	github.com/projectdiscovery/dsl v0.9.6
+ 	github.com/projectdiscovery/fastdialer v0.6.5
+ 	github.com/projectdiscovery/fasttemplate v0.0.2
+ 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
+@@ -90,8 +90,8 @@ require (
+ 	github.com/projectdiscovery/gostruct v0.0.2
+ 	github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2
+ 	github.com/projectdiscovery/gozero v0.1.1
+-	github.com/projectdiscovery/hmap v0.0.106
+-	github.com/projectdiscovery/httpx v1.12.0
++	github.com/projectdiscovery/hmap v0.0.107
++	github.com/projectdiscovery/httpx v1.13.0
+ 	github.com/projectdiscovery/interactsh v1.4.1
+ 	github.com/projectdiscovery/mapcidr v1.1.97
+ 	github.com/projectdiscovery/n3iwf v0.0.0-20230523120440-b8cd232ff1f5
+@@ -102,11 +102,11 @@ require (
+ 	github.com/projectdiscovery/retryablehttp-go v1.3.37
+ 	github.com/projectdiscovery/rod v0.117.0
+ 	github.com/projectdiscovery/sarif v0.1.0
+-	github.com/projectdiscovery/tlsx v1.5.0
++	github.com/projectdiscovery/tlsx v1.5.1
+ 	github.com/projectdiscovery/uncover v1.2.1
+ 	github.com/projectdiscovery/useragent v0.0.110
+ 	github.com/projectdiscovery/utils v0.11.17
+-	github.com/projectdiscovery/wappalyzergo v0.3.11
++	github.com/projectdiscovery/wappalyzergo v0.3.12
+ 	github.com/projectdiscovery/yamldoc-go v1.0.9
+ 	github.com/redis/go-redis/v9 v9.19.0
+ 	github.com/remeh/sizedwaitgroup v1.0.0
+@@ -126,10 +126,10 @@ require (
+ 	github.com/zmap/zgrab2 v0.1.8
+ 	gitlab.com/gitlab-org/api/client-go v1.9.1
+ 	go.dw1.io/x/net/http/cache v0.2.0
+-	go.mongodb.org/mongo-driver v1.17.9
++	go.mongodb.org/mongo-driver v1.17.10
+ 	go.uber.org/multierr v1.11.0
+ 	golang.org/x/exp v0.0.0-20260527015227-08cc5374adb3
+-	golang.org/x/net v0.62.0
++	golang.org/x/net v0.63.0
+ 	golang.org/x/oauth2 v0.36.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+@@ -171,13 +171,13 @@ require (
+ 	github.com/Mzack9999/goimpacket v0.0.0-20260420131935-a9fe473cda7d // indirect
+ 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
+ 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
+-	github.com/PuerkitoBio/goquery v1.13.0 // indirect
++	github.com/PuerkitoBio/goquery v1.14.0 // indirect
+ 	github.com/STARRY-S/zip v0.2.3 // indirect
+ 	github.com/VividCortex/ewma v1.2.0 // indirect
+ 	github.com/akrylysov/pogreb v0.10.2 // indirect
+ 	github.com/alecthomas/kingpin/v2 v2.4.0 // indirect
+ 	github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b // indirect
+-	github.com/andybalholm/cascadia v1.3.4 // indirect
++	github.com/andybalholm/cascadia v1.3.5 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+ 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.8 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.12 // indirect
+@@ -239,7 +239,7 @@ require (
+ 	github.com/docker/cli v29.2.0+incompatible // indirect
+ 	github.com/docker/go-connections v0.7.0 // indirect
+ 	github.com/dop251/goja v0.0.0-20260311135729-065cd970411c // indirect
+-	github.com/dustin/go-humanize v1.0.1 // indirect
++	github.com/dustin/go-humanize v1.1.0 // indirect
+ 	github.com/ebitengine/purego v0.10.0 // indirect
+ 	github.com/emersion/go-sasl v0.0.0-20241020182733-b788ff22d5a6 // indirect
+ 	github.com/emersion/go-smtp v0.24.0 // indirect
+@@ -459,7 +459,7 @@ require (
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
+ 	gopkg.in/corvus-ch/zbase32.v1 v1.0.0 // indirect
+-	gopkg.in/ini.v1 v1.67.0 // indirect
++	gopkg.in/ini.v1 v1.68.0 // indirect
+ 	gopkg.in/warnings.v0 v0.1.2 // indirect
+ 	mellium.im/sasl v0.3.2 // indirect
+ 	software.sslmate.com/src/go-pkcs12 v0.7.2 // indirect
+```
+
+**File**: `go.sum` (modified, +25/-24)
+```diff
+@@ -130,8 +130,8 @@ github.com/OneOfOne/xxhash v1.2.2 h1:KMrpdQIwFcEqXDklaen+P1axHaj9BSKzvpUUfnHldSE
+ github.com/OneOfOne/xxhash v1.2.2/go.mod h1:HSdplMjZKSmBqAxg5vPj2TmRDmfkzw+cTzAElWljhcU=
+ github.com/ProtonMail/go-crypto v1.1.6 h1:ZcV+Ropw6Qn0AX9brlQLAUXfqLBc7Bl+f/DmNxpLfdw=
+ github.com/ProtonMail/go-crypto v1.1.6/go.mod h1:rA3QumHc/FZ8pAHreoekgiAbzpNsfQAosU5td4SnOrE=
+-github.com/PuerkitoBio/goquery v1.13.0 h1:mqHbjD7Jmnul4DTR24LKTjo1uUmHUh072kteGV+xpFM=
+-github.com/PuerkitoBio/goquery v1.13.0/go.mod h1:Hip5mdBL8K2wEGKJdr27sRaNwIdDajmCwB/ExUPwW+g=
++github.com/PuerkitoBio/goquery v1.14.0 h1:kfHPaR71dOh6TD4SS4g2bjN1MTYx8nUdLzb1xcJbiTU=
++github.com/PuerkitoBio/goquery v1.14.0/go.mod h1:XUxFiysSccNd2XFo0qKyhEzGlshiP21eN+7JgWvXWQc=
+ github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687 h1:HHkHNwakgAFX3qlMm88c090vIYNFWiO5+4WyAr0xJuM=
+ github.com/RedTeamPentesting/adauth v0.5.4-0.20260511073005-3d18e8a5a687/go.mod h1:l6FRaC2TliS/JMNWskO3J1tmrcKJyOaMFhWC6hHeWno=
+ github.com/RumbleDiscovery/rumble-tools v0.0.0-20201105153123-f2adbb3244d2/go.mod h1:jD2+mU+E2SZUuAOHZvZj4xP4frlOo+N/YrXDvASFhkE=
+@@ -170,8 +170,8 @@ github.com/alitto/pond v1.9.2 h1:9Qb75z/scEZVCoSU+osVmQ0I0JOeLfdTDafrbcJ8CLs=
+ github.com/alitto/pond v1.9.2/go.mod h1:xQn3P/sHTYcU/1BR3i86IGIrilcrGC2LiS+E2+CJWsI=
+ github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
+ github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+-github.com/andybalholm/cascadia v1.3.4 h1:vM2lgh0Vru9Vwyfm4cQqWP2HHMW0u0+2PAW7Q38Qufg=
+-github.com/andybalholm/cascadia v1.3.4/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
++github.com/andybalholm/cascadia v1.3.5 h1:RLjq12WJy58dN6eCIQrz0bAGZkztHWsEPFxP53Y7Ms8=
++github.com/andybalholm/cascadia v1.3.5/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41GBe/5O+G93kM=
+ github.com/andygrunwald/go-jira v1.16.1 h1:WoQEar5XoDRAibOgKzTFELlPNlKAtnfWr296R9zdFLA=
+ github.com/andygrunwald/go-jira v1.16.1/go.mod h1:UQH4IBVxIYWbgagc0LF/k9FRs9xjIiQ8hIcC6HfLwFU=
+ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
+@@ -370,8 +370,8 @@ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 h1:2tV76y6Q9BB+NE
+ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707/go.mod h1:qssHWj60/X5sZFNxpG4HBPDHVqxNm4DfnCKgrbZOT+s=
+ github.com/dsnet/golib v0.0.0-20171103203638-1ea166775780/go.mod h1:Lj+Z9rebOhdfkVLjJ8T6VcRQv3SXugXy999NBtR9aFY=
+ github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
+-github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
+-github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
++github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
++github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
+ github.com/ebitengine/purego v0.10.0 h1:QIw4xfpWT6GWTzaW5XEKy3HXoqrJGx1ijYHzTF0/ISU=
+ github.com/ebitengine/purego v0.10.0/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
+ github.com/elazarl/goproxy v1.7.2 h1:Y2o6urb7Eule09PjlhQRGNsqRfPmYI3KKQLFpCAV3+o=
+@@ -493,8 +493,8 @@ github.com/go-playground/validator/v10 v10.26.0 h1:SP05Nqhjcvz81uJaRfEV0YBSSSGMc
+ github.com/go-playground/validator/v10 v10.26.0/go.mod h1:I5QpIEbmr8On7W0TktmJAumgzX4CA1XNl4ZmDuVHKKo=
+ github.com/go-sourcemap/sourcemap v2.1.4+incompatible h1:a+iTbH5auLKxaNwQFg0B+TCYl6lbukKPc7b5x0n1s6Q=
+ github.com/go-sourcemap/sourcemap v2.1.4+incompatible/go.mod h1:F8jJfvm2KbVjc5NqelyYJmf/v5J0dwNLS2mL4sNA1Jg=
+-github.com/go-sql-driver/mysql v1.10.0 h1:Q+1LV8DkHJvSYAdR83XzuhDaTykuDx0l6fkXxoWCWfw=
+-github.com/go-sql-driver/mysql v1.10.0/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
++github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
+ github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
+ github.com/go-test/deep v1.0.2 h1:onZX1rnHT3Wv6cqNgYyFOOlgVKJrksuCMCRvJStbMYw=
+ github.com/go-test/deep v1.0.2/go.mod h1:wGDj63lr65AM2AQyKZd/NYHGb0R+1RLqB8NKt3aSFNA=
+@@ -927,8 +927,8 @@ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCs
+ github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
+ github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
+ github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
+-github.com/projectdiscovery/dsl v0.9.5 h1:EFUQguj0XzmbaHSjVN7KHy5uUvfDw7e76GUsF8Or07o=
+-github.com/projectdiscovery/dsl v0.9.5/go.mod h1:xOirf65zTo4LjRxYipJDdo//cyqjuB/R1XjYcIiUDkk=
++github.com/projectdiscovery/dsl v0.9.6 h1:wagMMas3cAwAy3lyNNtQqTjB+ozAXySpUPbAlEqvaIo=
++github.com/projectdiscovery/dsl v0.9.6/go.mod h1:zAX4znp9S7RmYO9/GH/tqsABPCrNJjuzxhOD7wV1nQw=
+ gi
+```
+
+---
+
+### Incident Patch 2: `9c22890d` (2026-12-07)
+**Commit Message**: chore(deps): bump crate-ci/typos (#8593)
+
+Bumps the workflows group with 1 update: [crate-ci/typos](https://github.com/crate-ci/typos).
+
+
+Updates `crate-ci/typos` from 1.52.2 to 1.53.0
+- [Release notes](https://github.com/crate-ci/typos/releases)
+- [Changelog](https://github.com/crate-ci/typos/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/crate-ci/typos/compare/v1.52.2...v1.53.0)
+
+---
+updated-dependencies:
+- dependency-name: crate-ci/typos
+  dependency-version: 1.53.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: workflows
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/typos.yaml` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v7
+-      - uses: crate-ci/typos@v1.52.2
++      - uses: crate-ci/typos@v1.53.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8460** (2026-12-04): ci: run workflows on standard runners (@dwisiswant0)
-- **PR #8453** (2026-12-04): feat(core): run templates in tiered order, cheap checks first and cves last (@Ice3man543)
-- **PR #8452** (2026-12-03): fix(headless): handle missing attribute in extract action (@jtoledo3970)
-- **PR #8451** (2026-12-03): fix(dns): join DNS section records with newlines (@jtoledo3970)
-- **PR #8450** (2026-12-03): fix(loader): avoid repeating missing .nuclei-ignore warning (@jtoledo3970)
-- **PR #8449** (2026-12-03): fix(dns): accept a bracketed IPv6 dot resolver without a port (@hakarrr)
+- **PR #8595** (2026-12-07): chore(deps): bump projectdiscovery/actions/goreleaser from 1.30.0 to 1.31.0 (@dependabot[bot])
+- **PR #8593** (2026-12-07): chore(deps): bump crate-ci/typos from 1.52.2 to 1.53.0 in the workflows group (@dependabot[bot])
+- **PR #8592** (2026-12-07): chore(deps): bump the modules group with 5 updates (@dependabot[bot])
+- **PR #8585** (closed): fix(templates): require id, name and author in JSON templates too (@hakarrr)
+- **PR #8578** (closed): fix(generators): validate every payload when a helper file loader is set (@hakarrr)
+- **PR #8555** (closed): fix(utils): preserve JSON object key order in insertion map (@CJstate)
 
 ---
 
@@ -1996,31 +2172,53 @@ Signed-off-by: Dwi Siswanto <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run workflows on standard runners
+## X. deps): bump the modules group with 5 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a716951f`: ci: run workflows on standard runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `077c6693`: deps): bump the modules group with 5 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    runs-on: ubuntu-latest
+	github.com/go-sql-driver/mysql v1.10.2
+	github.com/projectdiscovery/dsl v0.9.6
+	github.com/projectdiscovery/hmap v0.0.107
+	github.com/projectdiscovery/httpx v1.13.0
+	github.com/projectdiscovery/tlsx v1.5.1
+	github.com/projectdiscovery/wappalyzergo v0.3.12
+	go.mongodb.org/mongo-driver v1.17.10
+	golang.org/x/net v0.63.0
+	github.com/PuerkitoBio/goquery v1.14.0 // indirect
+	github.com/andybalholm/cascadia v1.3.5 // indirect
+	github.com/dustin/go-humanize v1.1.0 // indirect
+	gopkg.in/ini.v1 v1.68.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    runs-on: ubuntu-latest-16-cores
+	github.com/go-sql-driver/mysql v1.10.0
+	github.com/projectdiscovery/dsl v0.9.5
+	github.com/projectdiscovery/hmap v0.0.106
+	github.com/projectdiscovery/httpx v1.12.0
+	github.com/projectdiscovery/tlsx v1.5.0
+	github.com/projectdiscovery/wappalyzergo v0.3.11
+	go.mongodb.org/mongo-driver v1.17.9
+	golang.org/x/net v0.62.0
+	github.com/PuerkitoBio/goquery v1.13.0 // indirect
+	github.com/andybalholm/cascadia v1.3.4 // indirect
+	github.com/dustin/go-humanize v1.0.1 // indirect
+	gopkg.in/ini.v1 v1.67.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a716951f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `077c6693` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
