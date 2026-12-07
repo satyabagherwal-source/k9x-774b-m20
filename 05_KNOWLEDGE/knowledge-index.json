@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T00:07:04.690Z",
-  "total_verified_learnings": 9241,
+  "last_updated": "2026-12-07T00:18:46.033Z",
+  "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31675,
+  "total_items": 31682,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a77200c378bf78361d38c79dbab10b80e50fa10eff7306bd8c98428a425a839",
+      "content_hash": "02b94ff78969c844fe2a8c033ca1a53546889e76693d56fbb9f8ec162d79b47a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T00:07:04.442Z"
+      "persisted_at": "2026-12-07T00:18:45.694Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f9fd37912b28cefc2915e4d019bb16871ba6220ef6a88162a30f961df30902e",
+      "content_hash": "3d78e912fd6051b7108d39ccd7348df08c73761e2a98944c53665d34d2a121c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:07:04.690Z"
+      "persisted_at": "2026-12-07T00:18:46.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "94a7e47f888062b6720ec5fcee4c8ed6989634c40715741da4ad900b4f881d63",
+      "content_hash": "352e4ca6f62c577a51b305c6f107fdef8998c98364bd4168bb35e786499d93b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:07:03.199Z"
+      "persisted_at": "2026-12-07T00:18:44.016Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f15be0e393dd69e0c90e489cca2b1bcd0560206ed800ebfa7a1a1dde05fb9a4b",
+      "content_hash": "557f8bf281c654312eb298ef6e308f59ae565ba02ae997523be975b2b41d75f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:07:03.444Z"
+      "persisted_at": "2026-12-07T00:18:44.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -369727,13 +369727,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GGZY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHP6-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e57fea46dfd45fb62ca024cee1efe290ae0cb297e994640b528508901754b6d",
+      "content_hash": "cf460e2d9b5cb97acd81173f9d65c8d8d5f031f6423366f9320eb1f1226f7649",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:07:02.929Z"
+      "persisted_at": "2026-12-07T00:18:43.681Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437211,13 +437211,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GHZ1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIZR-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "31cd89fced474f82b639a8722ec32773308c757697eecae32e4b010213447df8",
+      "content_hash": "27bc59663720171f30116ba0c3171391a3ab87ca77fb420deef9583eca2f3349",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T00:07:04.190Z"
+      "persisted_at": "2026-12-07T00:18:45.352Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -440006,6 +440006,113 @@
       "content_hash": "38d944e25d8605391ac2e528679dae6f05a12ac9413d6fc446e94d2f74f3b1da",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T00:07:01.717Z"
+    },
+    "learn-github-tursodatabase-libsql": {
+      "learning_id": "learn-github-tursodatabase-libsql",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "tursodatabase/libsql",
+      "repository": "tursodatabase/libsql",
+      "slug": "libsql-libsql",
+      "platform": "github",
+      "source_url": "https://github.com/libsql/libsql",
+      "source_version": "9abc89c6",
+      "content_hash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
+      "dossier_path": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12676,
+          "title": "Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T00:18:36.696Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12676": {
+      "learning_id": "rule-12676",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12676,
+      "title": "Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen",
+      "source_url": "https://github.com/libsql/libsql",
+      "source_version": "9abc89c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T00:18:36.696Z"
+    },
+    "candidate_directive-merge-ci-fix-extension-and-go-binding-jobs-from-jordan-mcqueen": {
+      "item_id": "candidate_directive-merge-ci-fix-extension-and-go-binding-jobs-from-jordan-mcqueen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VGG3-merge-ci-fix-extension-and-go-binding-jobs-from-jordan-mcqueen.md",
+      "title": "Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f7ba7d916d52699f7ef7ba7fdab75303a72818882091b8e353a04d88375ce96",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T00:18:42.052Z"
+    },
+    "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-architecture-intelligence-tursodatabase-libsql-core-invariants.md",
+      "title": "Architecture Intelligence: tursodatabase/libsql Core Invariants",
+      "repository": "tursodatabase/libsql",
+      "source_version": "9abc89c6",
+      "content_hash": "430433c121d6cf91e440ae672f5af3f90722fe793fde4a7d8e20a918664a4ebc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T00:18:37.838Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-libsql": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-libsql",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/libsql-libsql-verification-protocol-empirical-defect-shield-for-tursodatabase-li.md",
+      "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/libsql",
+      "repository": "tursodatabase/libsql",
+      "source_version": "9abc89c6",
+      "content_hash": "fae0619a774e86843f4519169558dc5bc05dda9f8a785b5625664539eefe0dab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T00:18:38.165Z"
+    },
+    "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-learnings-architecture-intelligence-libsql-libsql-learnings-core-i.md",
+      "title": "Architecture Intelligence: libsql-libsql-learnings Core Invariants",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c0407052f6b7669fe9bd0626578ac884c1874e697dce6658a6f0f63ddce3989",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T00:18:42.413Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-libsql-libsql-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-libsql-libsql-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/libsql-libsql-learnings-verification-protocol-empirical-defect-shield-for-libsql.md",
+      "title": "Verification Protocol: Empirical Defect Shield for libsql-libsql-learnings",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "494c82b78a8f598a4ff094ae54ae11738443a32213c2858c91ce9defdf341c68",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T00:18:42.737Z"
     }
   },
   "ai-builder-brain": {

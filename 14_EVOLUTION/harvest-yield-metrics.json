@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T00:06:56.635Z",
-  "total_cycles_completed": 15851,
-  "total_learnings_persisted": 15851,
-  "total_rules_promoted": 13723,
+  "last_updated": "2026-12-07T00:18:37.094Z",
+  "total_cycles_completed": 15852,
+  "total_learnings_persisted": 15852,
+  "total_rules_promoted": 13724,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:57:22.583Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:57:34.228Z",
       "repository": "milvus-io/milvus",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T00:06:56.635Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T00:18:37.094Z",
+      "repository": "tursodatabase/libsql",
+      "learningId": "learn-github-tursodatabase-libsql",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

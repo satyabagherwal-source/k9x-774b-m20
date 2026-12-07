@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T00:07:00.214Z",
-    "lastVerified": "2026-12-07T00:07:00.214Z",
+    "lastChecked": "2026-12-07T00:18:41.048Z",
+    "lastVerified": "2026-12-07T00:18:41.048Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T23:33:56.281Z",
-    "lastVerified": "2026-12-06T23:33:56.281Z",
+    "lastChecked": "2026-12-07T00:18:29.877Z",
+    "lastVerified": "2026-12-07T00:18:29.877Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1600,9 +1600,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-06T18:19:05.717Z",
+    "lastChecked": "2026-12-07T00:18:24.975Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-06T18:19:05.717Z"
+    "lastVerified": "2026-12-07T00:18:24.975Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3179,9 +3179,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-05T23:38:34.611Z",
+    "lastChecked": "2026-12-07T00:18:22.413Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-05T23:38:34.611Z"
+    "lastVerified": "2026-12-07T00:18:22.413Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -4777,9 +4777,9 @@
   "zseven-w-openpencil": {
     "name": "openpencil",
     "officialUrl": "https://github.com/ZSeven-W/openpencil",
-    "lastChecked": "2026-12-04T04:34:23.435Z",
+    "lastChecked": "2026-12-07T00:18:19.898Z",
     "revisionIdentifier": "638fd3b6",
-    "lastVerified": "2026-12-04T04:34:23.435Z"
+    "lastVerified": "2026-12-07T00:18:19.898Z"
   },
   "openyurtio-openyurt": {
     "name": "openyurt",
@@ -6000,12 +6000,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ntex-rs-ntex": {
-    "name": "ntex-rs/ntex",
+    "name": "ntex",
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:04:00.377Z",
-    "lastVerified": "2026-12-05T16:04:00.377Z",
+    "lastChecked": "2026-12-07T00:18:14.997Z",
+    "lastVerified": "2026-12-07T00:18:14.997Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
@@ -6014,7 +6014,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e450c9bc"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -7261,11 +7262,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "libsql-libsql": {
-    "name": "libsql",
+    "name": "tursodatabase/libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-05T22:01:36.605Z",
-    "revisionIdentifier": "a1d031cb",
-    "lastVerified": "2026-12-05T22:01:36.605Z"
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-07T00:18:34.956Z",
+    "lastVerified": "2026-12-07T00:18:34.956Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tursodatabase-libsql",
+    "contentHash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -10102,9 +10113,9 @@
   "mitrovicsinisaa-schemaorg-rs": {
     "name": "schemaorg-rs",
     "officialUrl": "https://github.com/mitrovicsinisaa/schemaorg-rs",
-    "lastChecked": "2026-12-02T20:16:34.302Z",
+    "lastChecked": "2026-12-07T00:18:17.362Z",
     "revisionIdentifier": "34463033",
-    "lastVerified": "2026-12-02T20:16:34.302Z"
+    "lastVerified": "2026-12-07T00:18:17.362Z"
   },
   "rickclephas-kmp-nativecoroutines": {
     "name": "rickclephas/KMP-NativeCoroutines",

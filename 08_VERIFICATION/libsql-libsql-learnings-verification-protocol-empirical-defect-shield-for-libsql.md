@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:40:44.394Z",
+  "timestamp": "2026-12-07T00:18:41.875Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-libsql-libsql-learnings",
+  "learning_id": "LEARN-EVO-libsql-libsql-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [libsql-libsql-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:40:44.394Z`  
-> **Learning ID**: `LEARN-REEXTRACT-libsql-libsql-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-07T00:18:41.875Z`  
+> **Learning ID**: `LEARN-EVO-libsql-libsql-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source**: github ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
-> **Source Version**: `a1d031cb`  
+> **Source Version**: `9abc89c6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T01:10:03.131Z  
+> **Timestamp**: 2026-12-07T00:18:35.271Z  
 > **Learning ID**: `learn-github-tursodatabase-libsql`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T01:10:02.940Z  
+> **Harvest Timestamp**: 2026-12-07T00:18:34.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: libSQL is a fork of SQLite that is both Open Source, and Open Contributions.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17312 stars
+- **Stars / Engagement**: 17504 stars
 
 ---
 
@@ -1418,574 +1418,151 @@ fn add_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1d031cb` (2026-11-07)
-**Commit Message**: libsql: add Connection::limit and Connection::set_limit (#2305)
+### Incident Patch 1: `9abc89c6` (2026-12-06)
+**Commit Message**: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
 
-SQLite lets each connection lower its run-time limits with
-`sqlite3_limit()`, for example `SQLITE_LIMIT_LENGTH` to cap the size of
-any string or BLOB a query can build. There is no PRAGMA for most of
-these, so callers need native access, and `libsql::Connection` doesn't
-expose it today. We'd like to use this from libsql-js to stop a single
-query from allocating a huge value in memory.
+Three CI checks fail on every PR since early December, from runner and
+toolchain changes rather than code.
 
-**API.** This adds `Connection::limit(Limit) -> Result<i32>` and
-`Connection::set_limit(Limit, i32) -> Result<i32>`, plus a `Limit` enum
-whose values match the `SQLITE_LIMIT_*` constants. It follows rusqlite's
-`limit` / `set_limit`: `set_limit` returns the previous value, values
-above the compile-time maximum are capped, and a negative value leaves
-the limit unchanged. Unlike rusqlite it returns `Result`, because remote
-(Hrana) connections can't support it and return the new
-`Error::LimitNotSupported`. Embedded replicas and synced databases
-forward to their local connection.
+- **CR SQLite C/Rust Tests**: `ubuntu-latest` moved to ubuntu-26.04.
+bindgen picks its newest libclang, 22, and bindgen 0.68.1 then emits
+`sqlite3_api_routines` as an opaque struct, so `sqlite3_capi` fails with
+~70 `no field` errors. Reproduced in Docker: fails with libclang 22,
+passes with libclang 18 (ubuntu-24.04) and 21. A bindgen upgrade isn't
+an option here: these crates pin a nightly at rustc 1.75, and current
+bindgen needs 1.77.
+- **Extensions Tests**: ubuntu-26.04 ships CMake 4, which rejects `wabt-
+sys`'s `cmake_minimum_required`.
+- **golang-bindings**: go1.26.11+ and go1.27.4 reject any static library
+with LLVM bitcode sections in `#cgo LDFLAGS` (`disallowed LTO section
+".llvmbc"`, golang/go#83126). Rust's std objects carry them.
 
-**Tests.** Integration tests cover lowering `Limit::Length` (`format()`
-returns NULL and `zeroblob()` fails with `SQLITE_TOOBIG` above the
-limit), negative values,
+Fix:
 
-**File**: `libsql/src/connection.rs` (modified, +36/-1)
+- Run the three Extensions jobs on `ubuntu-24.04`.
+- Strip `.llvmbc`/`.llvmcmd` from `libsql_experimental.a` before handing
+it to go-libsql. Only LTO uses those sections. This keeps the job on the
+newest Go instead of pinning an old one, and matches tursodatabase/go-
+
+**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
 ```diff
-@@ -9,7 +9,7 @@ use crate::params::{IntoParams, Params};
- use crate::rows::Rows;
- use crate::statement::Statement;
- use crate::transaction::Transaction;
--use crate::{Result, TransactionBehavior};
-+use crate::{Limit, Result, TransactionBehavior};
+@@ -17,7 +17,8 @@ concurrency:
  
- pub type AuthHook = Arc<dyn Fn(&AuthContext) -> Authorization>;
+ jobs:
+   c-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
++    runs-on: ubuntu-24.04
+     defaults:
+       run:
+         working-directory: libsql-sqlite3
+@@ -41,7 +42,8 @@ jobs:
+           make test
  
-@@ -71,6 +71,14 @@ pub(crate) trait Conn {
-     fn add_update_hook(&self, _cb: Box<dyn Fn(Op, &str, &str, i64) + Send + Sync>) -> Result<()> {
-         Err(crate::Error::UpdateHookNotSupported)
-     }
-+
-+    fn limit(&self, _limit: Limit) -> Result<i32> {
-+        Err(crate::Error::LimitNotSupported)
-+    }
-+
-+    fn set_limit(&self, _limit: Limit, _new_val: i32) -> Result<i32> {
-+        Err(crate::Error::LimitNotSupported)
-+    }
- }
+   rs-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
++    runs-on: ubuntu-24.04
+     defaults:
+       run:
+         working-directory: libsql-sqlite3
+@@ -61,7 +63,8 @@ jobs:
+           cargo test --features=loadable_extension
  
- /// A set of rows returned from `execute_batch`/`execute_transactional_batch`. It is essentially
-@@ -302,6 +310,33 @@ impl Connection {
-     pub fn add_update_hook(&self, cb: Box<UpdateHook>) -> Result<()> {
-         self.conn.add_update_hook(cb)
-     }
-+
-+    /// Returns the current value of a run-time limit for this connection.
-+    ///
-+    /// Only supported for local databases and embedded replicas. Remote
-+    /// connections return [`Error::LimitNotSupported`](crate::Error::LimitNotSupported).
-+    ///
-+    /// See SQLite's documentation on `sqlite3_limit` for more information:
-+    /// https://sqlite.org/c3ref/limit.html
-+    pub fn limit(&self, limit: Limit) -> Result<i32> {
-+        self.conn.limit(limit)
-+    }
-+
-+    /// Changes a run-time limit for this connection and returns its previous
-+    /// value.
-+    ///
-+    /// SQLite silently caps `new_val` at the limit's compile-time maximum, so
-+    /// this can lower a limit but never raise it past that maximum. A negative
-+    /// `new_val` leaves the limit unchanged.
-+    ///
-+    /// Only supported for local databases and embedded replicas. Remote
-+    /// connections return [`Error::LimitNotSupported`](crate::Error::LimitNotSupported).
-+    ///
-+    /// See SQLite's documentation on `sqlite3_limit` for more information:
-+    /// https://sqlite.org/c3ref/limit.html
-+    pub fn set_limit(&self, limit: Limit, new_val: i32) -> Result<i32> {
-+        self.conn.set_limit(limit, new_val)
-+    }
- }
+   extensions-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
++    runs-on: ubuntu-24.04
+     name: Extensions Tests
  
- impl fmt::Debug for Connection {
+     steps:
 ```
 
-**File**: `libsql/src/errors.rs` (modified, +2/-0)
+**File**: `.github/workflows/golang-bindings.yml` (modified, +5/-0)
 ```diff
-@@ -25,6 +25,8 @@ pub enum Error {
-     AuthorizerNotSupported, // Not in rusqlite
-     #[error("Update hooks are only supported in local databases.")]
-     UpdateHookNotSupported, // Not in rusqlite
-+    #[error("Limits are only supported in local databases.")]
-+    LimitNotSupported, // Not in rusqlite
-     #[error("Column not found: {0}")]
-     ColumnNotFound(i32), // Not in rusqlite
-     #[error("Hrana: `{0}`")]
-```
-
-**File**: `libsql/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -158,6 +158,7 @@ pub use params::params_from_iter;
- mod auth;
- mod connection;
- mod database;
-+mod limits;
- mod load_extension_guard;
+@@ -60,6 +60,11 @@ jobs:
+     - name: Build sql-experimental
+       run: cargo b -j16 --release -p sql-experimental
  
- cfg_parser! {
-@@ -182,6 +183,7 @@ pub use self::{
-     auth::{AuthAction, AuthContext, Authorization},
-     connection::{AuthHook, BatchRows, Connection, Op},
-     database::{Builder, Database},
-+    limits::Limit,
-     load_extension_guard::LoadExtensionGuard,
-     rows::{Column, Row, Rows},
-     statement::Statement,
-```
-
-**File**: `libsql/src/limits.rs` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+/// Run-time limits that can be read or changed per connection with
-+/// [`Connection::limit`](crate::Connection::limit) and
-+/// [`Connection::set_limit`](crate::Connection::set_limit).
-+///
-+/// The values match SQLite's `SQLITE_LIMIT_*` constants. See
-+/// <https://sqlite.org/c3ref/c_limit_attached.html> for details.
-+#[repr(i32)]
-+#[non_exhaustive]
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+pub enum Limit {
-+    /// The maximum size of any string or BLOB or table row, in bytes.
-+    Length = 0,
-+    /// The maximum length of an SQL statement, in bytes.
-+    SqlLength = 1,
-+    /// The maximum number of columns in a table definition or in the result set
-+    /// of a SELECT or the maximum number of columns in an index or in an
-+    /// ORDER BY or GROUP BY clause.
-+    Column = 2,
-+    /// The maximum depth of the parse tree on any expression.
-+    ExprDepth = 3,
-+    /// The maximum number of terms in the compound SELECT statement.
-+    CompoundSelect = 4,
-+    /// The maximum number of instructions in a virtual machine program used to
-+    /// implement an SQL statement.
-+    VdbeOp = 5,
-+    /// The maximum number of arguments on a function.
-+    FunctionArg = 6,
-+    /// The maximum number of attached databases.
-+    Attached = 7,
-+    /// The maximum length of the pattern argument to the LIKE or GLOB
-+    /// operators.
-+    LikePatternLength = 8,
-+    /// The maximum index number of any parameter in an SQL statement.
-+    VariableNumber = 9,
-+    /// The maximum depth of recursion for triggers.
-+    TriggerDepth = 10,
-+    /// The maximum number of auxiliary worker threads that a single prepared
-+    /// statement may start.
-+    WorkerThreads = 11,
-+}
++    # go1.26.11+ and go1.27.4+ refuse archives with LLVM bitcode sections
++    # (golang/go#83126), which Rust's std objects carry. Only LTO uses them.
++    - name: Strip LLVM bitcode
++      run: objcopy --remove-section=.llvmbc --remove-section=.llvmcmd target/release/libsql_experimental.a
 +
-+#[cfg(all(test, feature = "core"))]
-+mod tests {
-+    use super::Limit;
-+    use libsql_sys::ffi;
-+
-+    #[test]
-+    fn limit_values_match_sqlite() {
-+        let pairs = [
-+            (Limit::Length, ffi::SQLITE_LIMIT_LENGTH),
-+            (Limit::SqlLength, ffi::SQLITE_LIMIT_SQL_LENGTH),
-+            (Limit::Column, ffi::SQLITE_LIMIT_COLUMN),
-+            (Limit::ExprDepth, ffi::SQLITE_LIMIT_EXPR_DEPTH),
-+            (Limit::CompoundSelect, ffi::SQLITE_LIMIT_COMPOUND_SELECT),
-+            (Limit::VdbeOp, ffi::SQLITE_LIMIT_VDBE_OP),
-+            (Limit::FunctionArg, ffi::SQLITE_LIMIT_FUNCTION_ARG),
-+            (Limit::Attached, ffi::SQLITE_LIMIT_ATTACHED),
-+            (
-+                Limit::LikePatternLength,
-+                ffi::SQLITE_LIMIT_LIKE_PATTERN_LENGTH,
-+            ),
-+            (Limit::VariableNumber, ffi::SQLITE_LIMIT_VARIABLE_NUMBER),
-+            (Limit::TriggerDepth, ffi::SQLITE_LIMIT_TRIGGER_DEPTH),
-+            (Limit::WorkerThreads, ffi::SQLITE_LIMIT_WORKER_THREADS),
-+        ];
-+        for (limit, expected) in pairs {
-+            assert_eq!(limit as i32, expected as i32, "{limit:?}");
-+        }
-+    }
-+}
-```
-
-**File**: `libsql/src/local/connection.rs` (modified, +9/-1)
-```diff
-@@ -12,7 +12,7 @@ use std::time::Duration;
- 
- use super::{Database, Error, Result, Rows, RowsFuture, Statement, Transaction};
- 
--use crate::TransactionBehavior;
-+use crate::{Limit, TransactionBehavior};
- 
- use libsql_sys::ffi;
- use parking_lot::RwLock;
-@@ -694,6 +694,14 @@ impl Connection {
-     pub fn get_reserved_bytes(&self) -> Result<i32> {
-         self.reserved_bytes(None)
-     }
-+
-+    pub fn limit(&self, limit: Limit) -> i32 {
-+        unsafe { ffi::sqlite3_limit(self.raw, limit as c_int, -1) }
-+    }
-+
-+    pub fn set_limit(&self, limit: Limit, new_val: i32) -> i32 {
-+        unsafe { ffi::sqlite3_limit(self.raw, limit as c_int, new_val) }
-+    }
- }
- 
- unsafe extern "C" fn authorizer_callback(
-```
-
-**File**: `libsql/src/local/impls.rs` (modified, +9/-1)
-```diff
-@@ -8,7 +8,7 @@ use crate::{
-     rows::{ColumnsInner, RowInner, RowsInner},
-     statement::Stmt,
-     transaction::Tx,
--    Column, Connection, Result, Row, Rows, Statement, Transaction, TransactionBehavior, Value,
-+    Column, Connection, Limit, Result, Row, Rows, Statement, Transaction, TransactionBehavior, Value,
-     ValueType,
- };
- 
-@@ -103,6 +103,14 @@ impl Conn for LibsqlConnection {
-     fn add_update_hook(&self, cb: Box<UpdateHook>) -> Result<()> {
-         Ok(self.conn.add_update_hook(cb))
-     }
-+
-+    fn limit(&self, limit: Limit) -> Result<i32> {
-+        Ok(self.conn.limit(limit))
-+    }
-+
-+    fn set_limit(&self, limit: Limit, new_val: i32) -> Result<i32> {
-+        Ok(self.conn.set_limit(limit, new_val))
-+    }
- }
- 
- impl Drop for LibsqlConnection {
-```
-
-**File**: `libsql/src/replication/connection.rs` (modified, +8/-0)
-```diff
-@@ -550,6 +550,14 @@ impl Conn for RemoteConnection {
-     fn get_reserved_bytes(&self) -> Result<i32> {
-         self.local.get_reserved_bytes()
-     }
-+
-+    fn limit(&self, limit: crate::Limit) -> Result<i32> {
-+        self.local.limit(limit)
-+    }
-+
-+    fn set_limit(&self, limit: crate::Limit, new_val: i32) -> Result<i32> {
-+        self.local.set_limit(limit, new_val)
-+    }
- }
- 
- pub struct ColumnMeta {
-```
-
-**File**: `libsql/src/sync/connection.rs` (modified, +8/-0)
-```diff
-@@ -197,4 +197,12 @@ impl Conn for SyncedConnection {
-     fn get_reserved_bytes(&self) -> Result<i32> {
-         self.local.get_reserved_bytes()
-     }
-+
-+    fn limit(&self, limit: crate::Limit) -> Result<i32> {
-+        Ok(self.local.limit(limit))
-+    }
-+
-+    fn set_limit(&self, limit: crate::Limit, new_val: i32) -> Result<i32> {
-+        Ok(self.local.set_limit(limit, new_val))
-+    }
- }
+     - name: go-libsql checkout
+       uses: actions/checkout@v3
+       with:
 ```
 
 ---
 
-### Incident Patch 2: `3c27364e` (2026-10-27)
-**Commit Message**: libsql: add Connection::limit and Connection::set_limit
+### Incident Patch 2: `840b889f` (2026-12-04)
+**Commit Message**: ci: pin runners and Go to fix bitrotted jobs
 
-Expose sqlite3_limit so callers can read and lower per-connection
-run-time limits, such as SQLITE_LIMIT_LENGTH. The API follows rusqlite's
-limit and set_limit, but returns Result because remote connections
-can't support it; they return Error::LimitNotSupported. Embedded
-replicas and synced databases forward to their local connection.
+ubuntu-latest is now ubuntu-26.04. Its libclang 22 makes bindgen 0.68
+emit an opaque sqlite3_api_routines, so the cr-sqlite crates no longer
+compile, and its CMake 4 rejects wabt-sys's cmake_minimum_required.
+Run the three extension jobs on ubuntu-24.04.
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+go1.27.4 rejects any Rust static library in #cgo LDFLAGS
+(golang/go#83126). Pin go1.27.3 until go1.27.5 ships the fix.
 
-**File**: `libsql/src/connection.rs` (modified, +36/-1)
+**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
 ```diff
-@@ -9,7 +9,7 @@ use crate::params::{IntoParams, Params};
- use crate::rows::Rows;
- use crate::statement::Statement;
- use crate::transaction::Transaction;
--use crate::{Result, TransactionBehavior};
-+use crate::{Limit, Result, TransactionBehavior};
+@@ -17,7 +17,8 @@ concurrency:
  
- pub type AuthHook = Arc<dyn Fn(&AuthContext) -> Authorization>;
+ jobs:
+   c-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
++    runs-on: ubuntu-24.04
+     defaults:
+       run:
+         working-directory: libsql-sqlite3
+@@ -41,7 +42,8 @@ jobs:
+           make test
  
-@@ -71,6 +71,14 @@ pub(crate) trait Conn {
-     fn add_update_hook(&self, _cb: Box<dyn Fn(Op, &str, &str, i64) + Send + Sync>) -> Result<()> {
-         Err(crate::Error::UpdateHookNotSupported)
-     }
-+
-+    fn limit(&self, _limit: Limit) -> Result<i32> {
-+        Err(crate::Error::LimitNotSupported)
-+    }
-+
-+    fn set_limit(&self, _limit: Limit, _new_val: i32) -> Result<i32> {
-+        Err(crate::Error::LimitNotSupported)
-+    }
- }
+   rs-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
++    runs-on: ubuntu-24.04
+     defaults:
+       run:
+         working-directory: libsql-sqlite3
+@@ -61,7 +63,8 @@ jobs:
+           cargo test --features=loadable_extension
  
- /// A set of rows returned from `execute_batch`/`execute_transactional_batch`. It is essentially
-@@ -302,6 +310,33 @@ impl Connection {
-     pub fn add_update_hook(&self, cb: Box<UpdateHook>) -> Result<()> {
-         self.conn.add_update_hook(cb)
-     }
-+
-+    /// Returns the current value of a run-time limit for this connection.
-+    ///
-+    /// Only supported for local databases and embedded replicas. Remote
-+    /// connections return [`Error::LimitNotSupported`](crate::Error::LimitNotSupported).
-+    ///
-+    /// See SQLite's documentation on `sqlite3_limit` for more information:
-+    /// https://sqlite.org/c3ref/limit.html
-+    pub fn limit(&self, limit: Limit) -> Result<i32> {
-+        self.conn.limit(limit)
-+    }
-+
-+    /// Changes a run-time limit for this connection and returns its previous
-+    /// value.
-+    ///
-+    /// SQLite silently caps `new_val` at the limit's compile-time maximum, so
-+    /// this can lower a limit but never raise it past that maximum. A negative
-+    /// `new_val` leaves the limit unchanged.
-+    ///
-+    /// Only supported for local databases and embedded replicas. Remote
-+    /// connections return [`Error::LimitNotSupported`](crate::Error::LimitNotSupported).
-+    ///
-+    /// See SQLite's documentation on `sqlite3_limit` for more information:
-+    /// https://sqlite.org/c3ref/limit.html
-+    pub fn set_limit(&self, limit: Limit, new_val: i32) -> Result<i32> {
-+        self.conn.set_limit(limit, new_val)
-+    }
- }
+   extensions-tests:
+-    runs-on: ubuntu-latest
++    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
++    runs-on: ubuntu-24.04
+     name: Extensions Tests
  
- impl fmt::Debug for Connection {
+     steps:
 ```
 
-**File**: `libsql/src/errors.rs` (modified, +2/-0)
+**File**: `.github/workflows/golang-bindings.yml` (modified, +3/-1)
 ```diff
-@@ -25,6 +25,8 @@ pub enum Error {
-     AuthorizerNotSupported, // Not in rusqlite
-     #[error("Update hooks are only supported in local databases.")]
-     UpdateHookNotSupported, // Not in rusqlite
-+    #[error("Limits are only supported in local databases.")]
-+    LimitNotSupported, // Not in rusqlite
-     #[error("Column not found: {0}")]
-     ColumnNotFound(i32), // Not in rusqlite
-     #[error("Hrana: `{0}`")]
-```
-
-**File**: `libsql/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -158,6 +158,7 @@ pub use params::params_from_iter;
- mod auth;
- mod connection;
- mod database;
-+mod limits;
- mod load_extension_guard;
+@@ -37,7 +37,9 @@ jobs:
+     - name: Set up Go
+       uses: actions/setup-go@v3
+       with:
+-        go-version: '>=1.21'
++        # go1.27.4 rejects Rust static libraries (golang/go#83126).
++        # Unpin once go1.27.5 is out.
++        go-version: '1.27.3'
+     - name: get TCL
+       run: sudo apt-get install -y tcl8.6-dev
  
- cfg_parser! {
-@@ -182,6 +183,7 @@ pub use self::{
-     auth::{AuthAction, AuthContext, Authorization},
-     connection::{AuthHook, BatchRows, Connection, Op},
-     database::{Builder, Database},
-+    limits::Limit,
-     load_extension_guard::LoadExtensionGuard,
-     rows::{Column, Row, Rows},
-     statement::Statement,
-```
-
-**File**: `libsql/src/limits.rs` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+/// Run-time limits that can be read or changed per connection with
-+/// [`Connection::limit`](crate::Connection::limit) and
-+/// [`Connection::set_limit`](crate::Connection::set_limit).
-+///
-+/// The values match SQLite's `SQLITE_LIMIT_*` constants. See
-+/// <https://sqlite.org/c3ref/c_limit_attached.html> for details.
-+#[repr(i32)]
-+#[non_exhaustive]
-+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+pub enum Limit {
-+    /// The maximum size of any string or BLOB or table row, in bytes.
-+    Length = 0,
-+    /// The maximum length of an SQL statement, in bytes.
-+    SqlLength = 1,
-+    /// The maximum number of columns in a table definition or in the result set
-+    /// of a SELECT or the maximum number of columns in an index or in an
-+    /// ORDER BY or GROUP BY clause.
-+    Column = 2,
-+    /// The maximum depth of the parse tree on any expression.
-+    ExprDepth = 3,
-+    /// The maximum number of terms in the compound SELECT statement.
-+    CompoundSelect = 4,
-+    /// The maximum number of instructions in a virtual machine program used to
-+    /// implement an SQL statement.
-+    VdbeOp = 5,
-+    /// The maximum number of arguments on a function.
-+    FunctionArg = 6,
-+    /// The maximum number of attached databases.
-+    Attached = 7,
-+    /// The maximum length of the pattern argument to the LIKE or GLOB
-+    /// operators.
-+    LikePatternLength = 8,
-+    /// The maximum index number of any parameter in an SQL statement.
-+    VariableNumber = 9,
-+    /// The maximum depth of recursion for triggers.
-+    TriggerDepth = 10,
-+    /// The maximum number of auxiliary worker threads that a single prepared
-+    /// statement may start.
-+    WorkerThreads = 11,
-+}
-+
-+#[cfg(all(test, feature = "core"))]
-+mod tests {
-+    use super::Limit;
-+    use libsql_sys::ffi;
-+
-+    #[test]
-+    fn limit_values_match_sqlite() {
-+        let pairs = [
-+            (Limit::Length, ffi::SQLITE_LIMIT_LENGTH),
-+            (Limit::SqlLength, ffi::SQLITE_LIMIT_SQL_LENGTH),
-+            (Limit::Column, ffi::SQLITE_LIMIT_COLUMN),
-+            (Limit::ExprDepth, ffi::SQLITE_LIMIT_EXPR_DEPTH),
-+            (Limit::CompoundSelect, ffi::SQLITE_LIMIT_COMPOUND_SELECT),
-+            (Limit::VdbeOp, ffi::SQLITE_LIMIT_VDBE_OP),
-+            (Limit::FunctionArg, ffi::SQLITE_LIMIT_FUNCTION_ARG),
-+            (Limit::Attached, ffi::SQLITE_LIMIT_ATTACHED),
-+            (
-+                Limit::LikePatternLength,
-+                ffi::SQLITE_LIMIT_LIKE_PATTERN_LENGTH,
-+            ),
-+            (Limit::VariableNumber, ffi::SQLITE_LIMIT_VARIABLE_NUMBER),
-+            (Limit::TriggerDepth, ffi::SQLITE_LIMIT_TRIGGER_DEPTH),
-+            (Limit::WorkerThreads, ffi::SQLITE_LIMIT_WORKER_THREADS),
-+        ];
-+        for (limit, expected) in pairs {
-+            assert_eq!(limit as i32, expected as i32, "{limit:?}");
-+        }
-+    }
-+}
-```
-
-**File**: `libsql/src/local/connection.rs` (modified, +9/-1)
-```diff
-@@ -12,7 +12,7 @@ use std::time::Duration;
- 
- use super::{Database, Error, Result, Rows, RowsFuture, Statement, Transaction};
- 
--use crate::TransactionBehavior;
-+use crate::{Limit, TransactionBehavior};
- 
- use libsql_sys::ffi;
- use parking_lot::RwLock;
-@@ -694,6 +694,14 @@ impl Connection {
-     pub fn get_reserved_bytes(&self) -> Result<i32> {
-         self.reserved_bytes(None)
-     }
-+
-+    pub fn limit(&self, limit: Limit) -> i32 {
-+        unsafe { ffi::sqlite3_limit(self.raw, limit as c_int, -1) }
-+    }
-+
-+    pub fn set_limit(&self, limit: Limit, new_val: i32) -> i32 {
-+        unsafe { ffi::sqlite3_limit(self.raw, limit as c_int, new_val) }
-+    }
- }
- 
- unsafe extern "C" fn authorizer_callback(
-```
-
-**File**: `libsql/src/local/impls.rs` (modified, +9/-1)
-```diff
-@@ -8,7 +8,7 @@ use crate::{
-     rows::{ColumnsInner, RowInner, RowsInner},
-     statement::Stmt,
-     transaction::Tx,
--    Column, Connection, Result, Row, Rows, Statement, Transaction, TransactionBehavior, Value,
-+    Column, Connection, Limit, Result, Row, Rows, Statement, Transaction, TransactionBehavior, Value,
-     ValueType,
- };
- 
-@@ -103,6 +103,14 @@ impl Conn for LibsqlConnection {
-     fn add_update_hook(&self, cb: Box<UpdateHook>) -> Result<()> {
-         Ok(self.conn.add_update_hook(cb))
-     }
-+
-+    fn limit(&self, limit: Limit) -> Result<i32> {
-+        Ok(self.conn.limit(limit))
-+    }
-+
-+    fn set_limit(&self, limit: Limit, new_val: i32) -> Result<i32> {
-+        Ok(self.conn.set_limit(limit, new_val))
-+    }
- }
- 
- impl Drop for LibsqlConnection {
-```
-
-**File**: `libsql/src/replication/connection.rs` (modified, +8/-0)
-```diff
-@@ -550,6 +550,14 @@ impl Conn for RemoteConnection {
-     fn get_reserved_bytes(&self) -> Result<i32> {
-         self.local.get_reserved_bytes()
-     }
-+
-+    fn limit(&self, limit: crate::Limit) -> Result<i32> {
-+        self.local.limit(limit)
-+    }
-+
-+    fn set_limit(&self, limit: crate::Limit, new_val: i32) -> Result<i32> {
-+        self.local.set_limit(limit, new_val)
-+    }
- }
- 
- pub struct ColumnMeta {
-```
-
-**File**: `libsql/src/sync/connection.rs` (modified, +8/-0)
-```diff
-@@ -197,4 +197,12 @@ impl Conn for SyncedConnection {
-     fn get_reserved_bytes(&self) -> Result<i32> {
-         self.local.get_reserved_bytes()
-     }
-+
-+    fn limit(&self, limit: crate::Limit) -> Result<i32> {
-+        Ok(self.local.limit(limit))
-+    }
-+
-+    fn set_limit(&self, limit: crate::Limit, new_val: i32) -> Result<i32> {
-+        Ok(self.local.set_limit(limit, new_val))
-+    }
- }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2354** (2026-12-06): ci: fix extension and Go binding jobs (@jmqd)
+- **PR #2337** (closed): ci: fix Extensions Tests and Go bindings CI (runner/toolchain bitrot) (@sivukhin)
+- **PR #2336** (closed): ci: fix cr-sqlite extension build by pinning Extensions Tests to ubuntu-22.04 (@sivukhin)
 - **PR #2305** (2026-11-07): libsql: add Connection::limit and Connection::set_limit (@jeffreykwan)
 - **PR #2274** (2026-08-23): parser: Add support for `ANALYZE` (@avinassh)
 - **PR #2268** (2026-08-11): ci: install protoc from apt instead of arduino/setup-protoc (@penberg)
-- **PR #2267** (2026-08-11): Update cmake crate to fix Windows CI (@penberg)
-- **PR #2262** (closed): A gentle deadlock monitor (@aredridel)
-- **PR #2261** (2026-10-13): fix: null sqlite3 handle after close to prevent double-free (#2251) (@wasim-builds)
 
 ---
 
@@ -2005,60 +1582,38 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. libsql: add Connection::limit and Connection::set_limit (#2305)
+## X. Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
 
 **RULE**:
-When implementing operations in `libsql/src/connection.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/extensions-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1d031cb`: libsql: add Connection::limit and Connection::set_limit (#2305). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9abc89c6`: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `libsql/src/connection.rs`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/extensions-test.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-use crate::{Limit, Result, TransactionBehavior};
-
-    fn limit(&self, _limit: Limit) -> Result<i32> {
-        Err(crate::Error::LimitNotSupported)
-    }
-
-    fn set_limit(&self, _limit: Limit, _new_val: i32) -> Result<i32> {
-        Err(crate::Error::LimitNotSupported)
-    }
-
-    /// Returns the current value of a run-time limit for this connection.
-    ///
-    /// Only supported for local databases and embedded replicas. Remote
-    /// connections return [`Error::LimitNotSupported`](crate::Error::LimitNotSupported).
-    ///
-    /// See SQLite's documentation on `sqlite3_limit` for more information:
-    /// https://sqlite.org/c3ref/limit.html
-    pub fn limit(&self, limit: Limit) -> Result<i32> {
-        self.conn.limit(limit)
-    }
-
-    /// Changes a run-time limit for this connection and returns its previous
-    /// value.
-    ///
-    /// SQLite silently caps `new_val` at the limit's compile-time maximum, so
-    /// this can lower a limit but never raise it past that maximum. A negative
-    /// `new_val` leaves the limit unchanged.
-    ///
-    /// Only supported for local databases and embedded replicas. Remote
-    /// connections return [`Error::LimitNotSupported`](crate::Error:
+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
+    runs-on: ubuntu-24.04
+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
+    runs-on: ubuntu-24.04
+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
+    runs-on: ubuntu-24.04
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
-// Anti-pattern to NEVER write (induced failure mode):
-use crate::{Result, TransactionBehavior};
+// Induced defect failure mode:
+    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1d031cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9abc89c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

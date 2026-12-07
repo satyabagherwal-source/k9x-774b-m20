@@ -16773,3 +16773,4 @@
 | `CYCLE-20261206-2ZZ6` | `2026-12-06T23:56:34.338Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12673` | Yes (`42a9ef7c...`) |
 | `CYCLE-20261206-33TY` | `2026-12-06T23:56:39.334Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12674` | Yes (`ec70eaec...`) |
 | `CYCLE-20261207-GC4V` | `2026-12-07T00:06:56.623Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12675` | Yes (`2d4b09c8...`) |
+| `CYCLE-20261207-VCM1` | `2026-12-07T00:18:37.081Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12676` | Yes (`1fef28f7...`) |

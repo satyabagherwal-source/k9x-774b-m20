@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T00:07:01.361Z",
+  "updated_at": "2026-12-07T00:18:41.578Z",
   "stats": {
-    "total_discovered": 15135,
-    "approved_pending_harvest": 14387,
+    "total_discovered": 15137,
+    "approved_pending_harvest": 14389,
     "harvested_count": 0,
     "rejected_count": 748,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14380,
+      "COMMUNITY_AND_EXPERT": 14382,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -327764,6 +327764,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
         "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-F265A3210879": {
+      "id": "SRC-F265A3210879",
+      "url": "https://github.com/libsql/libsql",
+      "title": "https://github.com/libsql/libsql",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:18:41.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/libsql-libsql-learnings.md",
+        "fileName": "libsql-libsql-learnings.md"
+      }
+    },
+    "SRC-B1D3AE7F4337": {
+      "id": "SRC-B1D3AE7F4337",
+      "url": "https://github.com/tursodatabase/libsql/issues/2122",
+      "title": "https://github.com/tursodatabase/libsql/issues/2122",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:18:41.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/libsql-libsql-learnings.md",
+        "fileName": "libsql-libsql-learnings.md"
       }
     }
   }

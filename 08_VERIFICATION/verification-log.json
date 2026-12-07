@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-92T9",
-    "timestamp": "2026-12-05T00:25:57.117Z",
-    "repository": "baidu/ERNIE-5.5-Flash-Preview",
-    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-    "contentHash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-98GT",
     "timestamp": "2026-12-05T00:26:04.445Z",
     "repository": "github/CopilotForXcode",
@@ -7490,6 +7475,21 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VCM1",
+    "timestamp": "2026-12-07T00:18:37.081Z",
+    "repository": "tursodatabase/libsql",
+    "learningId": "learn-github-tursodatabase-libsql",
+    "contentHash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

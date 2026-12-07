@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T00:07:04.442Z",
-  "total_records": 3542,
+  "last_updated": "2026-12-07T00:18:45.694Z",
+  "total_records": 3544,
   "domains": {
     "A": {
       "total": 34,
@@ -1522,7 +1522,7 @@
       ]
     },
     "G": {
-      "total": 569,
+      "total": 571,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2092,7 +2092,9 @@
         "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants",
         "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants",
-        "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
+        "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9357,8 +9359,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "2a77200c378bf78361d38c79dbab10b80e50fa10eff7306bd8c98428a425a839",
-      "created_at": "2026-12-07T00:07:04.442Z"
+      "content_hash": "02b94ff78969c844fe2a8c033ca1a53546889e76693d56fbb9f8ec162d79b47a",
+      "created_at": "2026-12-07T00:18:45.694Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10275,8 +10277,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "94a7e47f888062b6720ec5fcee4c8ed6989634c40715741da4ad900b4f881d63",
-      "created_at": "2026-12-07T00:07:03.199Z"
+      "content_hash": "352e4ca6f62c577a51b305c6f107fdef8998c98364bd4168bb35e786499d93b3",
+      "created_at": "2026-12-07T00:18:44.016Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -61723,6 +61725,24 @@
       "repository": "midudev-preguntas-entrevista-react-learnings",
       "content_hash": "5fae03a726bbbfc42975c9d8070c80150df7f9d727faeb59f923f5ade8edb09f",
       "created_at": "2026-12-06T22:46:42.740Z"
+    },
+    "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: tursodatabase/libsql Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-architecture-intelligence-tursodatabase-libsql-core-invariants.md",
+      "repository": "tursodatabase/libsql",
+      "content_hash": "430433c121d6cf91e440ae672f5af3f90722fe793fde4a7d8e20a918664a4ebc",
+      "created_at": "2026-12-07T00:18:37.838Z"
+    },
+    "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: libsql-libsql-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-libsql-libsql-learnings-architecture-intelligence-libsql-libsql-learnings-core-i.md",
+      "repository": "libsql-libsql-learnings",
+      "content_hash": "0c0407052f6b7669fe9bd0626578ac884c1874e697dce6658a6f0f63ddce3989",
+      "created_at": "2026-12-07T00:18:42.413Z"
     }
   }
 }

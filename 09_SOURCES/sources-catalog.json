@@ -6223,10 +6223,10 @@
     "repository": "tursodatabase/libsql",
     "platform": "github",
     "sourceUrl": "https://github.com/libsql/libsql",
-    "sourceVersion": "a1d031cb",
+    "sourceVersion": "9abc89c6",
     "license": "MIT",
-    "contentHash": "41a5b01530847b924912dcea8e5dbe70e32a675300f2b69f0bf4b5feac68ff0e",
-    "lastHarvestedAt": "2026-11-08T01:10:04.449Z",
+    "contentHash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
+    "lastHarvestedAt": "2026-12-07T00:18:37.087Z",
     "learningId": "learn-github-tursodatabase-libsql"
   },
   "yvgude-lean-ctx": {
