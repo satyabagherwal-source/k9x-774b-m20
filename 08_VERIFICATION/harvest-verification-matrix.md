@@ -16856,3 +16856,7 @@
 | `CYCLE-20261207-1T0Y` | `2026-12-07T12:03:28.690Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`0678fa93...`) |
 | `CYCLE-20261207-H0AQ` | `2026-12-07T12:15:17.954Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12747` | Yes (`1c313759...`) |
 | `CYCLE-20261207-H7PK` | `2026-12-07T12:15:27.560Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12748` | Yes (`65b48831...`) |
+| `CYCLE-20261207-WX92` | `2026-12-07T12:27:40.502Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12749` | Yes (`9d67e4ca...`) |
+| `CYCLE-20261207-WXFW` | `2026-12-07T12:27:40.748Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12750` | Yes (`eaf5cbb4...`) |
+| `CYCLE-20261207-WZR7` | `2026-12-07T12:27:43.747Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12751` | Yes (`05f533d4...`) |
+| `CYCLE-20261207-X5NM` | `2026-12-07T12:27:51.394Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`a4d3660f...`) |

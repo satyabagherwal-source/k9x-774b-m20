@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-HXI5",
-    "timestamp": "2026-12-05T06:08:45.533Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-HZ90",
-    "timestamp": "2026-12-05T06:08:47.796Z",
-    "repository": "asciinema/asciinema",
-    "learningId": "learn-github-asciinema-asciinema",
-    "contentHash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-I97T",
-    "timestamp": "2026-12-05T06:09:00.713Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-X23T",
-    "timestamp": "2026-12-05T06:20:31.337Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-XDZ4",
     "timestamp": "2026-12-05T06:20:46.720Z",
     "repository": "paradedb/paradedb",
@@ -7490,6 +7430,66 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WX92",
+    "timestamp": "2026-12-07T12:27:40.502Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "9d67e4ca98a65178af1fb5265b9bdbe9beeb47028d436c9acabb20ed710577a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WXFW",
+    "timestamp": "2026-12-07T12:27:40.748Z",
+    "repository": "aio-libs/aiohttp",
+    "learningId": "learn-github-aio-libs-aiohttp",
+    "contentHash": "eaf5cbb4c08c04275c9cc1593ee8ec29dc453b8faba0bacaa5f43c0b7c3f39af",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WZR7",
+    "timestamp": "2026-12-07T12:27:43.747Z",
+    "repository": "microsoft/react-native-windows",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "05f533d4a17500d4acc889ae512f7fa062c7b43872f2665b32d4b423487b5493",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-X5NM",
+    "timestamp": "2026-12-07T12:27:51.394Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

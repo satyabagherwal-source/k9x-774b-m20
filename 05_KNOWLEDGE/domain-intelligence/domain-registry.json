@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T12:15:36.227Z",
+  "last_updated": "2026-12-07T12:28:02.170Z",
   "total_records": 3563,
   "domains": {
     "A": {
@@ -18664,8 +18664,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "20b9e6df1125b57cafe030ba389aa134533fa435aa6a4979203c2c330a84940b",
-      "created_at": "2026-12-06T01:40:47.249Z"
+      "content_hash": "76d9ca8e8424b1c2a03735ff2d34e6f8692ce6f32280a3f0ddc960a04a2fd6b3",
+      "created_at": "2026-12-07T12:27:56.754Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -21116,8 +21116,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "674735aad1e0774cc061b7bbe0e5436c1ae81e599c30b7c018227bc958731528",
-      "created_at": "2026-12-04T17:52:20.035Z"
+      "content_hash": "a1ff8089bab54526af56eacebe537f6548100db2225e72636bec2df3b2ab1ac8",
+      "created_at": "2026-12-07T12:27:44.555Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -21218,8 +21218,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "1b4c8add50e5acc007d40951f2994c4d93190d6e9110e8b75208a17fafbfc59a",
-      "created_at": "2026-12-04T17:52:34.658Z"
+      "content_hash": "f4aca5397ce28310a7e4448ecc3b2a29fc3d8fd7e5f741a095a0236d09583852",
+      "created_at": "2026-12-07T12:28:02.170Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -26412,8 +26412,8 @@
       "title": "Technical Construction Intelligence: aio-libs/aiohttp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-technical-construction-intelligence-aio-libs-aiohttp-core-invar.md",
       "repository": "aio-libs/aiohttp",
-      "content_hash": "4cd1217949b1d320789b325ae80ef3342bf1f7e88f0ab49ff37545e43ee17732",
-      "created_at": "2026-12-03T05:25:07.432Z"
+      "content_hash": "1bff7626a7df4b82cc205436ffe99e127c488d1ff3b2d2b56fc145cc4fb00334",
+      "created_at": "2026-12-07T12:27:41.533Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants",
@@ -26439,8 +26439,8 @@
       "title": "Technical Construction Intelligence: aio-libs-aiohttp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-learnings-technical-construction-intelligence-aio-libs-aiohttp-.md",
       "repository": "aio-libs-aiohttp-learnings",
-      "content_hash": "33f6561fa881cb3b5bfc876a7dd98342b39fb4027f90618ab4071700feab137c",
-      "created_at": "2026-12-03T05:25:21.719Z"
+      "content_hash": "7e881f0e1a0b8e8b09018579da3b0680d04dbef5a0e92b7d913f5a6baa2145d2",
+      "created_at": "2026-12-07T12:27:59.568Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants",
@@ -33007,8 +33007,8 @@
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "82fba55661f087caf707913865aec7dca57b9e371dde22ae3dee242619c50484",
-      "created_at": "2026-12-01T04:01:35.981Z"
+      "content_hash": "96241bcdcbe4d39377d2552c4a73f2d4593bf50fbb5127dbf94c11830c06445c",
+      "created_at": "2026-12-07T12:27:52.155Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T12:15:27.577Z",
+  "last_updated": "2026-12-07T12:27:51.411Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "16eed2697147ace806f7bb7420f4c1efb81cb849a0bfd0258544e4537e9443cb",
-      "verified_at": "2026-12-05T08:58:31.884Z",
+      "content_hash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
+      "verified_at": "2026-12-07T12:27:51.410Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:58:31.884Z"
+      "last_updated": "2026-12-07T12:27:51.410Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -11346,14 +11346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-react-native-windows",
-      "content_hash": "e5d933f3fa207c81bb77d09615c54c1b70680476f291aa2ba3f3970e3a688d7f",
-      "verified_at": "2026-12-04T17:52:19.525Z",
+      "content_hash": "05f533d4a17500d4acc889ae512f7fa062c7b43872f2665b32d4b423487b5493",
+      "verified_at": "2026-12-07T12:27:43.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:52:19.525Z"
+      "last_updated": "2026-12-07T12:27:43.764Z"
     },
     "paradedb/paradedb": {
       "repository": "paradedb/paradedb",
@@ -14556,14 +14556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aio-libs-aiohttp",
-      "content_hash": "a9cfc1ce9950471c2c72269a380991d660e87864d99dd1aa2e0cef3280c6f375",
-      "verified_at": "2026-12-03T05:25:06.911Z",
+      "content_hash": "eaf5cbb4c08c04275c9cc1593ee8ec29dc453b8faba0bacaa5f43c0b7c3f39af",
+      "verified_at": "2026-12-07T12:27:40.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:25:06.911Z"
+      "last_updated": "2026-12-07T12:27:40.767Z"
     },
     "iPlug2/iPlug2": {
       "repository": "iPlug2/iPlug2",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
-      "verified_at": "2026-12-06T01:40:38.291Z",
+      "content_hash": "9d67e4ca98a65178af1fb5265b9bdbe9beeb47028d436c9acabb20ed710577a5",
+      "verified_at": "2026-12-07T12:27:40.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:40:38.291Z"
+      "last_updated": "2026-12-07T12:27:40.526Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

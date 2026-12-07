@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:25:21.328Z",
+  "timestamp": "2026-12-07T12:27:58.971Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aio-libs-aiohttp-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aio-libs-aiohttp-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:25:21.328Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T12:27:58.971Z`  
 > **Learning ID**: `LEARN-EVO-aio-libs-aiohttp-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md`  
 > **Source**: github ([https://github.com/aio-libs/aiohttp](https://github.com/aio-libs/aiohttp))  
-> **Source Version**: `b5acd437`  
+> **Source Version**: `7496f903`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:25:05.536Z  
+> **Timestamp**: 2026-12-07T12:27:38.730Z  
 > **Learning ID**: `learn-github-aio-libs-aiohttp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aio-libs/aiohttp](https://github.com/aio-libs/aiohttp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:25:05.377Z  
+> **Harvest Timestamp**: 2026-12-07T12:27:38.723Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Asynchronous HTTP client/server framework for asyncio and Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 16630 stars
+- **Stars / Engagement**: 16629 stars
 
 ---
 
@@ -1862,687 +1862,191 @@ class WebSocketReader:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dea24897` (2026-11-28)
-**Commit Message**: Fix drain waiter cancellation (#14510)
+### Incident Patch 1: `2f710a99` (2026-12-07)
+**Commit Message**: Fix compressed multipart part corruption after a cancelled write (#14594)
 
-**File**: `CHANGES/14451.bugfix.rst` (added, +3/-0)
+**File**: `CHANGES/14594.bugfix.rst` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
-+Fixed a write that was cancelled while waiting for the peer to read (e.g. by
-+a timeout) causing later and concurrent writes on the same connection to
-+raise ``asyncio.CancelledError`` -- by :user:`Dreamsorcerer`.
-```
-
-**File**: `aiohttp/base_protocol.py` (modified, +22/-25)
-```diff
-@@ -21,7 +21,7 @@ class BaseProtocol(asyncio.Protocol):
-         "_loop",
-         "_paused",
-         "_parser",
--        "_drain_waiter",
-+        "_drain_waiters",
-         "_connection_lost",
-         "_reading_paused",
-         "_buffer_paused",
-@@ -34,7 +34,8 @@ def __init__(
-     ) -> None:
-         self._loop: asyncio.AbstractEventLoop = loop
-         self._paused = False
--        self._drain_waiter: asyncio.Future[None] | None = None
-+        # Dict used as an ordered set.
-+        self._drain_waiters: dict[asyncio.Future[None], None] = {}
-         self._reading_paused = False
-         self._buffer_paused = False
-         self._parser = parser
-@@ -59,9 +60,7 @@ def resume_writing(self) -> None:
-         assert self._paused
-         self._paused = False
- 
--        waiter = self._drain_waiter
--        if waiter is not None:
--            self._drain_waiter = None
-+        for waiter in self._drain_waiters:
-             if not waiter.done():
-                 waiter.set_result(None)
- 
-@@ -125,32 +124,30 @@ def connection_made(self, transport: asyncio.BaseTransport) -> None:
-         self.transport = tr
- 
-     def connection_lost(self, exc: BaseException | None) -> None:
--        # Wake up the writer if currently paused.
-+        # Wake up the writers if currently paused.
-         self.transport = None
-         if not self._paused:
-             return
--        waiter = self._drain_waiter
--        if waiter is None:
--            return
--        self._drain_waiter = None
--        if waiter.done():
--            return
--        if exc is None:
--            waiter.set_result(None)
--        else:
--            set_exception(
--                waiter,
--                ConnectionError("Connection lost"),
--                exc,
--            )
-+        for waiter in self._drain_waiters:
-+            if waiter.done():
-+                continue
-+            if exc is None:
-+                waiter.set_result(None)
-+            else:
-+                set_exception(
-+                    waiter,
-+                    ConnectionError("Connection lost"),
-+                    exc,
-+                )
- 
-     async def _drain_helper(self) -> None:
-         if self.transport is None:
-             raise ClientConnectionResetError("Connection lost")
-         if not self._paused:
-             return
--        waiter = self._drain_waiter
--        if waiter is None:
--            waiter = self._loop.create_future()
--            self._drain_waiter = waiter
--        await waiter
-+        waiter = self._loop.create_future()
-+        self._drain_waiters[waiter] = None
-+        try:
-+            await waiter
-+        finally:
-+            del self._drain_waiters[waiter]
-```
-
-**File**: `tests/test_base_protocol.py` (modified, +78/-18)
-```diff
-@@ -69,7 +69,7 @@ async def test_resume_writing_waiter_done() -> None:
-     loop = asyncio.get_running_loop()
-     pr = BaseProtocol(loop=loop)
-     waiter = mock.Mock(done=mock.Mock(return_value=True))
--    pr._drain_waiter = waiter
-+    pr._drain_waiters[waiter] = None
-     pr._paused = True
-     pr.resume_writing()
-     assert not pr._paused
-@@ -113,10 +113,9 @@ async def test_connection_lost_waiter_done() -> None:
-     pr = BaseProtocol(loop=loop)
-     pr._paused = True
-     waiter = mock.Mock(done=mock.Mock(return_value=True))
--    pr._drain_waiter = waiter
-+    pr._drain_waiters[waiter] = None
-     pr.connection_lost(None)
--    assert pr._drain_waiter is None
--    assert waiter.mock_calls == [mock.call.done()]  # type: ignore[unreachable]
-+    assert waiter.mock_calls == [mock.call.done()]
- 
- 
- async def test_drain_lost() -> None:
-@@ -134,9 +133,9 @@ async def test_drain_not_paused() -> None:
-     pr = BaseProtocol(loop=loop)
-     tr = mock.Mock()
-     pr.connection_made(tr)
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
-     await pr._drain_helper()
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_resume_drain_waited() -> None:
-@@ -149,10 +148,10 @@ async def test_resume_drain_waited() -> None:
-     t = loop.create_task(pr._drain_helper())
-     await asyncio.sleep(0)
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 1
-     pr.resume_writing()
-     await t
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_lost_drain_waited_ok() -> None:
-@@ -165,10 +164,10 @@ async def test_lost_drain_waited_ok() -> None:
-     t = loop.create_task(pr._drain_helper())
-     await asyncio.sleep(0)
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 1
-     pr.connection_lost(None)
-     await t
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_lost_drain_waited_exception() -> None:
-@@ -181,13 +180,13 @@ async def test_lost_drain_waited_exception() -> None:
-     t = loop.create_task(pr._drain_helper())
-     await asyncio.sleep(0)
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 1
-     exc = RuntimeError()
-     pr.connection_lost(exc)
-     with pytest.raises(ConnectionError, match=r"^Connection lost$") as cm:
-         await t
-     assert cm.value.__cause__ is exc
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_lost_drain_cancelled() -> None:
-@@ -207,11 +206,11 @@ async def wait() -> None:
-     await fut
-     t.cancel()
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 1
-     pr.connection_lost(None)
-     with suppress(asyncio.CancelledError):
-         await t
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_resume_drain_cancelled() -> None:
-@@ -231,11 +230,11 @@ async def wait() -> None:
-     await fut
-     t.cancel()
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 1
-     pr.resume_writing()
-     with suppress(asyncio.CancelledError):
-         await t
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
- 
- 
- async def test_parallel_drain_race_condition() -> None:
-@@ -250,7 +249,68 @@ async def test_parallel_drain_race_condition() -> None:
-         0
-     ], "All draining tasks must be pending"
- 
--    assert pr._drain_waiter is not None
-+    assert len(pr._drain_waiters) == 5
-     pr.resume_writing()
-     await asyncio.gather(*ts)
--    assert pr._drain_waiter is None
-+    assert not pr._drain_waiters
-+
-+
-+async def test_drain_after_drain_cancelled() -> None:
-+    loop = asyncio.get_running_loop()
-+    pr = BaseProtocol(loop=loop)
-+    tr = mock.create_autospec(asyncio.Transport, spec_set=True, instance=True)
-+    pr.connection_made(tr)
-+    pr.pause_writing()
-+
-+    t = asyncio.create_task(pr._drain_helper())
-+    await asyncio.sleep(0)
-+    t.cancel()
-+    with pytest.raises(asyncio.CancelledError):
-+        await t
-+
-+    # Writing is still paused, so the next drain has to wait for it to resume.
-+    t = asyncio.create_task(pr._drain_helper())
-+    await asyncio.sleep(0)
-+    assert not t.done()
-+    pr.resume_writing()
-+    await t
-+    assert not pr._drain_waiters
-+
-+
-+async def test_parallel_drain_cancelled() -> None:
-+    loop = asyncio.get_running_loop()
-+    pr = BaseProtocol(loop=loop)
-+    tr = mock.create_autospec(asyncio.Transport, spec_set=True, instance=True)
-+    pr.connection_made(tr)
-+    pr.pause_writing()
-+
-+    ts = [asyncio.create_task(pr._drain_helper()) for _ in range(3)]
-+    await asyncio.sleep(0)
-+    ts[1].cancel()
-+    with pytest.raises(asyncio.CancelledError):
-+        await ts[1]
-+
-+    assert not ts[0].done()
-+    assert not ts[2].done()
-+    pr.resume_writing()
-+    await asyncio.gather(ts[0], ts[2])
-+    assert not pr._drain_waiters
-+
-+
-+async def test_parallel_drain_lost_exception() -> None:
-+
-```
-
-**File**: `tests/test_web_server.py` (modified, +29/-11)
-```diff
-@@ -211,28 +211,43 @@ async def handler(request: web.BaseRequest) -> MyResponse:
-     logger.debug.assert_called_with("Ignored premature client disconnection")
- 
- 
-+@pytest.mark.parametrize(
-+    "compressed", (True, False), ids=("compressed", "uncompressed")
-+)
- @pytest.mark.parametrize("keeps_writing", (True, False))
--async def test_compressed_write_cancelled_in_handler(
-+async def test_write_cancelled_in_handler(
-+    compressed: bool,
-     keeps_writing: bool,
-     aiohttp_client: AiohttpClient,
-     slow_executor: ThreadPoolExecutor,
- ) -> None:
-+    sent = 0
-     transports: list[asyncio.Transport | None] = []
- 
-     async def handler(request: web.Request) -> web.StreamResponse:
-+        nonlocal sent
-         transports.append(request.transport)
-         resp = web.StreamResponse()
--        resp.enable_compression(web.ContentCoding.gzip)
-+        if compressed:
-+            resp.enable_compression(web.ContentCoding.gzip)
-         writer = await resp.prepare(request)
--        assert isinstance(writer, StreamWriter)
--        assert writer._compress is not None
--        writer._compress._executor = slow_executor
-+        if compressed:
-+            assert isinstance(writer, StreamWriter)
-+            assert writer._compress is not None
-+            writer._compress._executor = slow_executor
-+        chunk = os.urandom(65536)
-         with suppress(TimeoutError):
-             async with asyncio.timeout(0):
--                await resp.write(os.urandom(65536))
-+                # Compression yields to the executor straight away. Without it,
-+                # nothing yields to the event loop until writing is paused.
-+                while True:
-+                    sent += len(chunk)
-+                    await resp.write(chunk)
-         if keeps_writing:
-             with suppress(ConnectionResetError):
--                await resp.write(b"more")
-+                # Large enough to need another drain.
-+                sent += len(chunk) * 2
-+                await resp.write(chunk * 2)
-         return resp
- 
-     async def ping(request: web.Request) -> web.Response:
-@@ -247,13 +262,16 @@ async def ping(request: web.Request) -> web.Response:
- 
-     async with cli.get("/") as resp:
-         assert resp.status == 200
--        with pytest.raises(client.ClientPayloadError):
--            await resp.read()
-+        if compressed:
-+            with pytest.raises(client.ClientPayloadError):
-+                await resp.read()
-+        else:
-+            assert len(await resp.read()) == sent
-     async with cli.get("/ping") as resp:
-         assert resp.status == 200
- 
--    cancelled, reconnected = transports
--    assert cancelled is not reconnected
-+    cancelled, following = transports
-+    assert (cancelled is following) is not compressed
- 
- 
- async def test_raw_server_not_http_exception_debug(
-```
-
----
-
-### Incident Patch 2: `33df6189` (2026-12-01)
-**Commit Message**: Fix FileResponse sending the file again on a repeated prepare() (#14533)
-
-**File**: `CHANGES/4647.bugfix.rst` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Fixed ``web.FileResponse`` failing with an ``AssertionError`` or sending the
-+file a second time when a handler awaited ``prepare()`` and then returned the
-+response -- by :user:`Dreamsorcerer`.
-```
-
-**File**: `aiohttp/web_fileresponse.py` (modified, +22/-0)
-```diff
-@@ -85,6 +85,8 @@ class _FileResponseResult(Enum):
- class FileResponse(StreamResponse):
-     """A response object can be used to send files."""
- 
-+    _preparing = False
-+
-     def __init__(
-         self,
-         path: PathLike,
-@@ -148,6 +150,10 @@ async def _sendfile(
-                 await loop.sendfile(transport, fobj, offset, count)  # type: ignore[unreachable]
-         except NotImplementedError:
-             return await self._sendfile_fallback(writer, fobj, offset, count)
-+        except BaseException:
-+            # An aiofastnet transport keeps sending from fobj after a cancellation.
-+            transport.abort()
-+            raise
- 
-         await super().write_eof()
-         return writer
-@@ -254,6 +260,22 @@ def _get_file_path_stat_encoding(
-         return file_path if S_ISREG(st.st_mode) else None, st, None
- 
-     async def prepare(self, request: "BaseRequest") -> AbstractStreamWriter | None:
-+        if self.prepared:
-+            if self._preparing:
-+                # The earlier call was interrupted after starting the response.
-+                transport = request.transport
-+                if transport is not None:
-+                    transport.close()
-+                raise ConnectionResetError(
-+                    "Cannot prepare after an earlier prepare() was interrupted"
-+                )
-+            return await super().prepare(request)
-+        self._preparing = True
-+        writer = await self._prepare(request)
-+        self._preparing = False
-+        return writer
-+
-+    async def _prepare(self, request: "BaseRequest") -> AbstractStreamWriter | None:
-         loop = asyncio.get_running_loop()
-         # Encoding comparisons should be case-insensitive
-         # https://www.rfc-editor.org/rfc/rfc9110#section-8.4.1
-```
-
-**File**: `tests/test_web_sendfile.py` (modified, +107/-0)
-```diff
-@@ -4,6 +4,8 @@
- from stat import S_IFREG, S_IRUSR, S_IWUSR
- from unittest import mock
- 
-+import pytest
-+
- from aiohttp import hdrs
- from aiohttp.http_writer import StreamWriter
- from aiohttp.test_utils import make_mocked_request
-@@ -197,3 +199,108 @@ async def capture_write(data: bytes) -> None:
- 
-     assert bytes(written) == b"A" * 100
-     assert len(written) == 100
-+
-+
-+async def test_prepare_twice(tmp_path: Path) -> None:
-+    filepath = tmp_path / "logo.png"
-+    filepath.write_bytes(b"data")
-+    writer = mock.create_autospec(StreamWriter, spec_set=True, instance=True)
-+    request = make_mocked_request("GET", "http://python.org/logo.png", writer=writer)
-+    file_sender = FileResponse(filepath)
-+
-+    with (
-+        mock.patch.object(
-+            file_sender, "_sendfile_fallback", autospec=True, spec_set=True
-+        ) as sendfile_fallback,
-+        mock.patch("aiohttp.web_fileresponse.NOSENDFILE", True),
-+    ):
-+        sendfile_fallback.return_value = writer
-+        await file_sender.prepare(request)
-+        assert await file_sender.prepare(request) is writer
-+        await file_sender.write_eof()
-+        assert await file_sender.prepare(request) is None
-+
-+    sendfile_fallback.assert_called_once()
-+
-+
-+async def test_prepare_after_interrupted_before_start(tmp_path: Path) -> None:
-+    filepath = tmp_path / "logo.png"
-+    filepath.write_bytes(b"data")
-+    writer = mock.create_autospec(StreamWriter, spec_set=True, instance=True)
-+    request = make_mocked_request("GET", "http://python.org/logo.png", writer=writer)
-+    file_sender = FileResponse(filepath)
-+
-+    with mock.patch.object(
-+        file_sender, "_make_response", autospec=True, spec_set=True
-+    ) as make_response:
-+        make_response.side_effect = RuntimeError
-+        with pytest.raises(RuntimeError):
-+            await file_sender.prepare(request)
-+
-+    with (
-+        mock.patch.object(
-+            file_sender, "_sendfile_fallback", autospec=True, spec_set=True
-+        ) as sendfile_fallback,
-+        mock.patch("aiohttp.web_fileresponse.NOSENDFILE", True),
-+    ):
-+        sendfile_fallback.return_value = writer
-+        assert await file_sender.prepare(request) is writer
-+
-+    sendfile_fallback.assert_called_once()
-+
-+
-+@pytest.mark.parametrize("connection_lost", (False, True))
-+@pytest.mark.parametrize(
-+    ("method", "interrupted"),
-+    (("GET", "_sendfile_fallback"), ("HEAD", "_write_headers")),
-+)
-+async def test_prepare_after_interrupted(
-+    tmp_path: Path, method: str, interrupted: str, connection_lost: bool
-+) -> None:
-+    filepath = tmp_path / "logo.png"
-+    filepath.write_bytes(b"data")
-+    writer = mock.create_autospec(StreamWriter, spec_set=True, instance=True)
-+    request = make_mocked_request(method, "http://python.org/logo.png", writer=writer)
-+    transport = request.transport
-+    assert transport is not None
-+    file_sender = FileResponse(filepath)
-+
-+    with (
-+        mock.patch.object(
-+            file_sender, interrupted, autospec=True, spec_set=True
-+        ) as interrupted_call,
-+        mock.patch("aiohttp.web_fileresponse.NOSENDFILE", True),
-+    ):
-+        interrupted_call.side_effect = TimeoutError
-+        with pytest.raises(TimeoutError):
-+            await file_sender.prepare(request)
-+        if connection_lost:
-+            request.protocol.transport = None
-+        with pytest.raises(ConnectionResetError, match="was interrupted"):
-+            await file_sender.prepare(request)
-+
-+    interrupted_call.assert_called_once()
-+    assert transport.close.called is not connection_lost  # type: ignore[attr-defined]
-+
-+
-+async def test_interrupted_sendfile_aborts_transport(tmp_path: Path) -> None:
-+    filepath = tmp_path / "logo.png"
-+    filepath.write_bytes(b"data")
-+    writer = mock.create_autospec(StreamWriter, spec_set=True, instance=True)
-+    request = make_mocked_request("GET", "http://python.org/logo.png", writer=writer)
-+    transport = request.transport
-+    assert transport is not None
-+    file_sender = FileResponse(filepath)
-+
-+    with (
-+        mock.patch.object(
-+            request._loop, "sendfile", autospec=True, spec_set=True
-+        ) as sendfile,
-+        mock.patch("aiohttp.web_fileresponse.NOSENDFILE", False),
-+    ):
-+        sendfile.side_effect = BaseException
-+        with pytest.raises(BaseException):
-+            await file_sender.prepare(request)
-+
-+    sendfile.assert_called_once()
-+    transport.abort.assert_called_once_with()  # type: ignore[attr-defined]
-```
-
----
-
-### Incident Patch 3: `63ef1d29` (2026-11-30)
-**Commit Message**: Fix a payload body being restarted by a repeated write_eof() (#14525)
-
-**File**: `CHANGES/14525.bugfix.rst` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Fixed the payload body of a ``web.Response`` being started again when
-+``write_eof()`` was interrupted while writing it and then called again
++Fixed a compressed multipart part being corrupted when a write was cancelled
++during compression and the caller continued writing
 +-- by :user:`Dreamsorcerer`.
 ```
 
-**File**: `aiohttp/web_response.py` (modified, +19/-0)
+**File**: `aiohttp/multipart.py` (modified, +19/-1)
 ```diff
-@@ -31,6 +31,7 @@
-     validate_etag_value,
- )
- from .http import SERVER_SOFTWARE, HttpVersion10, HttpVersion11
-+from .multipart import MultipartWriter
- from .payload import Payload
- from .typedefs import JSONBytesEncoder, JSONEncoder, LooseHeaders
+@@ -1,3 +1,4 @@
++import asyncio
+ import base64
+ import binascii
+ import builtins
+@@ -22,6 +23,7 @@
+ from multidict import CIMultiDict
  
-@@ -547,6 +548,7 @@ class Response(StreamResponse):
+ from .abc import AbstractStreamWriter
++from .client_exceptions import ClientConnectionResetError
+ from .compression_utils import ZLibCompressor, ZLibDecompressor
+ from .hdrs import (
+     CONTENT_DISPOSITION,
+@@ -1336,6 +1338,7 @@ def __init__(
+         self._buffer = buffer
+         self._encoding: str | None = None
+         self._compress: ZLibCompressor | None = None
++        self._compress_cancelled = False
+         self._encoding_buffer: bytearray | None = None
  
-     _compressed_body: bytes | None = None
-     _send_headers_immediately = False
-+    _body_restarts = False
-     _body_written = False
+     async def _write_chunk(self, chunk: bytes) -> None:
+@@ -1364,6 +1367,10 @@ def enable_compression(
  
-     def __init__(
-@@ -705,9 +707,26 @@ async def write_eof(self, data: bytes = b"") -> None:
-         if body is None or self._must_be_empty_body:
-             await super().write_eof()
-         elif isinstance(self._body, Payload):
-+            if self._body_restarts and self._payload_writer.length == 0:
-+                # The interrupted write had reached the content length.
-+                self._body_written = True
-             if not self._body_written:
-+                if self._body_restarts:
-+                    transport = self._req.transport
-+                    if transport is not None:
-+                        transport.close()
-+                    raise ConnectionResetError(
-+                        "Cannot write after a payload write was interrupted"
-+                    )
-                 try:
-                     await self._body.write(self._payload_writer)
-+                except BaseException:
-+                    # A payload that is not consumed can be replayed.
-+                    # A multipart writer always repeats its boundaries.
-+                    self._body_restarts = not self._body.consumed or isinstance(
-+                        self._body, MultipartWriter
-+                    )
+     async def write_eof(self) -> None:
+         if self._compress is not None:
++            if self._compress_cancelled:
++                raise ClientConnectionResetError(
++                    "Cannot write after a compressed write was cancelled"
++                )
+             chunk = self._compress.flush()
+             if chunk:
+                 self._compress = None
+@@ -1380,8 +1387,19 @@ async def write_eof(self) -> None:
+ 
+     async def write(self, chunk: bytes) -> None:
+         if self._compress is not None:
++            if self._compress_cancelled:
++                raise ClientConnectionResetError(
++                    "Cannot write after a compressed write was cancelled"
++                )
+             if chunk:
+-                chunk = await self._compress.compress(chunk)
++                try:
++                    chunk = await self._compress.compress(chunk)
++                except asyncio.CancelledError:
++                    # The executor can't be interrupted, so the compressor may have
++                    # consumed a chunk whose output was dropped. Nothing written
++                    # after that would decompress, so the part can't be completed.
++                    self._compress_cancelled = True
 +                    raise
-                 finally:
-                     await self._body.close()
-                 self._body_written = True
+                 if not chunk:
+                     return
+ 
 ```
 
-**File**: `tests/test_web_response.py` (modified, +85/-0)
+**File**: `tests/test_multipart.py` (modified, +35/-0)
 ```diff
-@@ -1383,6 +1383,91 @@ async def test_write_eof_repeated_after_payload_written() -> None:
-     assert writer.write_eof.call_count == 2
+@@ -7,6 +7,7 @@
+ import pathlib
+ import sys
+ from collections.abc import AsyncIterator
++from concurrent.futures import ThreadPoolExecutor
+ from types import TracebackType
+ from typing import Self
+ from unittest import mock
+@@ -1418,6 +1419,40 @@ def test_writer_serialize_with_content_encoding_unknown(
+         writer.append("Time to Relax!", {CONTENT_ENCODING: "snappy"})
  
  
-+@pytest.mark.parametrize("connection_lost", (False, True))
-+async def test_write_eof_repeated_after_payload_interrupted(
-+    connection_lost: bool,
++@pytest.mark.parametrize("keeps_writing", (True, False))
++async def test_writer_compressed_part_write_cancelled(
++    keeps_writing: bool,
++    buf: bytearray,
++    stream: AbstractStreamWriter,
++    writer: aiohttp.MultipartWriter,
++    slow_executor: ThreadPoolExecutor,
 +) -> None:
-+    writer = mock.create_autospec(AbstractStreamWriter, spec_set=True, instance=True)
-+    writer.write.side_effect = asyncio.CancelledError
-+    req = make_request("GET", "/", writer=writer)
-+    transport = req.transport
-+    assert transport is not None
-+    resp = web.Response(body=BytesPayload(b"data"))
++    """Cancelling compress() loses its output, so the part must not continue."""
 +
-+    await resp.prepare(req)
-+    with pytest.raises(asyncio.CancelledError):
-+        await resp.write_eof()
-+    if connection_lost:
-+        req.protocol.transport = None
-+    with pytest.raises(ConnectionResetError, match="payload write was interrupted"):
-+        await resp.write_eof()
++    class CancelledWritePayload(payload.BytesPayload):
++        async def write(self, writer: AbstractStreamWriter) -> None:
++            with pytest.raises(TimeoutError):
++                async with asyncio.timeout(0):
++                    await writer.write(self._value)
++            if keeps_writing:
++                await writer.write(b"more")
 +
-+    writer.write.assert_called_once_with(b"data")
-+    assert transport.close.called is not connection_lost  # type: ignore[attr-defined]
-+    assert not writer.write_eof.called
++    asyncio.get_running_loop().set_default_executor(slow_executor)
++    writer.append_payload(
++        CancelledWritePayload(b"data" * 4096, headers={CONTENT_ENCODING: "deflate"})
++    )
 +
-+
-+async def test_write_eof_repeated_after_multipart_interrupted() -> None:
-+    writer = mock.create_autospec(AbstractStreamWriter, spec_set=True, instance=True)
-+    writer.write.side_effect = (None, None, asyncio.CancelledError)
-+    req = make_request("GET", "/", writer=writer)
-+    transport = req.transport
-+    assert transport is not None
-+
-+    async def gen() -> AsyncIterator[bytes]:
-+        yield b"data"
-+
-+    body = MultipartWriter()
-+    body.append(gen())
-+    resp = web.Response(body=body)
-+
-+    await resp.prepare(req)
-+    with pytest.raises(asyncio.CancelledError):
-+        await resp.write_eof()
-+    with pytest.raises(ConnectionResetError, match="payload write was interrupted"):
-+        await resp.write_eof()
-+
-+    assert writer.write.call_count == 3
-+    transport.close.assert_called_once_with()  # type: ignore[attr-defined]
-+    assert not writer.write_eof.called
++    with pytest.raises(
++        aiohttp.ClientConnectionResetError, match="compressed write was cancelled"
++    ):
++        await writer.write(stream)
++    assert bytes(buf) == (
++        b"--:\r\n"
++        b"Content-Type: application/octet-stream\r\n"
++        b"Content-Encoding: deflate\r\n\r\n"
++    )
 +
 +
-+async def test_write_eof_repeated_after_payload_reached_length() -> None:
-+    writer = mock.create_autospec(AbstractStreamWriter, spec_set=True, instance=True)
-+    writer.write.side_effect = asyncio.CancelledError
-+    req = make_request("GET", "/", writer=writer)
-+    resp = web.Response(body=BytesPayload(b"data"))
+ async def test_writer_with_content_transfer_encoding_base64(
+     buf: bytearray, stream: AbstractStreamWriter, writer: aiohttp.MultipartWriter
+ ) -> None:
+```
+
+---
+
+### Incident Patch 2: `bf68d01e` (2026-12-04)
+**Commit Message**: Fix Python parser ignoring close followed by whitespace (#14590)
+
+**File**: `CHANGES/14590.bugfix.rst` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++Fixed the Python parser not closing the connection when ``close`` in a
++``Connection`` header was followed by whitespace and further content
++(e.g. ``Connection: close foo``), matching the C parser after the upgrade
++to llhttp 9.5.0 -- by :user:`Dreamsorcerer`.
+```
+
+**File**: `aiohttp/http_parser.py` (modified, +4/-1)
+```diff
+@@ -90,6 +90,9 @@
+ VERSRE: Final[Pattern[str]] = re.compile(r"HTTP/(\d)\.(\d)", re.ASCII)
+ DIGITS: Final[Pattern[str]] = re.compile(r"\d+", re.ASCII)
+ HEXDIGITS: Final[Pattern[bytes]] = re.compile(rb"[0-9a-fA-F]+")
++_CONNECTION_CLOSE_RE: Final[Pattern[str]] = re.compile(
++    r"(?:^|,)[ \t]*close(?![^ \t,])", re.ASCII | re.IGNORECASE
++)
+ 
+ 
+ def _has_authority(target: str) -> bool:
+@@ -673,7 +676,7 @@ def parse_headers(
+                 if token and token.isascii()
+             }
+ 
+-            if "close" in conn_tokens:
++            if _CONNECTION_CLOSE_RE.search(conn_values):
+                 close_conn = True
+             elif "keep-alive" in conn_tokens:
+                 close_conn = False
+```
+
+**File**: `tests/test_http_parser.py` (modified, +9/-0)
+```diff
+@@ -1002,6 +1002,15 @@ def test_conn_close_multiple_headers(parser: HttpRequestParser) -> None:
+     assert msg.should_close
+ 
+ 
++def test_conn_close_followed_by_whitespace(parser: HttpRequestParser) -> None:
++    # Not a valid connection option, but llhttp still honours a close that is
++    # followed by whitespace, as failing to close is the riskier mistake.
++    text = b"GET /test HTTP/1.1\r\nHost: a\r\nconnection: close foo\r\n\r\n"
++    messages, upgrade, tail = parser.feed_data(text)
++    msg = messages[0][0]
++    assert msg.should_close is True
 +
-+    await resp.prepare(req)
-+    with pytest.raises(asyncio.CancelledError):
-+        await resp.write_eof()
-+    writer.length = 0
-+    await resp.write_eof()
 +
-+    writer.write.assert_called_once_with(b"data")
-+    writer.write_eof.assert_called_once_with(b"")
-+
-+
-+async def test_write_eof_repeated_continues_consumed_payload() -> None:
-+    writer = mock.create_autospec(AbstractStreamWriter, spec_set=True, instance=True)
-+    writer.write.side_effect = (asyncio.CancelledError, None)
-+    req = make_request("GET", "/", writer=writer)
-+
-+    async def gen() -> AsyncIterator[bytes]:
-+        yield b"a"
-+        yield b"b"
-+
-+    resp = web.Response(body=gen())
-+
-+    await resp.prepare(req)
-+    with pytest.raises(asyncio.CancelledError):
-+        await resp.write_eof()
-+    await resp.write_eof()
-+
-+    assert writer.write.call_args_list == [mock.call(b"a"), mock.call(b"b")]
-+    writer.write_eof.assert_called_once_with(b"")
-+
-+
- def test_set_text_with_content_type() -> None:
-     resp = web.Response()
-     resp.content_type = "text/html"
+ def test_conn_other_1_0(parser: HttpRequestParser) -> None:
+     text = b"GET /test HTTP/1.0\r\nconnection: test\r\n\r\n"
+     messages, upgrade, tail = parser.feed_data(text)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14572** (2026-12-02): [PR #14566/b5acd437 backport][3.14] Reset writer before preparing a response (@patchback[bot])
-- **PR #14571** (2026-12-02): [PR #14566/b5acd437 backport][3.15] Reset writer before preparing a response (@patchback[bot])
-- **PR #14570** (2026-12-02): [PR #14568/9817ce7b backport][3.14] Encode the brackets in the digest auth uri test (@patchback[bot])
-- **PR #14569** (2026-12-02): [PR #14568/9817ce7b backport][3.15] Encode the brackets in the digest auth uri test (@patchback[bot])
-- **PR #14568** (2026-12-02): Encode the brackets in the digest auth uri test (@asvetlov)
-- **PR #14566** (2026-12-02): Reset writer before preparing a response (@Dreamsorcerer)
+- **PR #14628** (2026-12-07): Bump idna from 3.20 to 3.21 (@dependabot[bot])
+- **PR #14627** (2026-12-07): Bump cryptography from 50.0.2 to 51.0.1 (@dependabot[bot])
+- **PR #14623** (2026-12-07): Bump idna from 3.20 to 3.21 (@dependabot[bot])
+- **PR #14622** (2026-12-07): Bump CodSpeedHQ/action from 5.8.0 to 5.8.1 (@dependabot[bot])
+- **PR #14620** (2026-12-07): Bump CodSpeedHQ/action from 5.8.0 to 5.8.1 (@dependabot[bot])
+- **PR #14619** (2026-12-07): Bump snowballstemmer from 3.1.1 to 3.2.1 (@dependabot[bot])
 
 ---
 
@@ -2562,23 +2066,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drain waiter cancellation
+## X. compressed multipart part corruption after a cancelled write
 
 **RULE**:
-When implementing operations in `CHANGES/14451.bugfix.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aio-libs/aiohttp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES/14594.bugfix.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aio-libs/aiohttp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dea24897`: drain waiter cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f710a99`: compressed multipart part corruption after a cancelled write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES/14451.bugfix.rst`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES/14594.bugfix.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Fixed a write that was cancelled while waiting for the peer to read (e.g. by
-a timeout) causing later and concurrent writes on the same connection to
-raise ``asyncio.CancelledError`` -- by :user:`Dreamsorcerer`.
+Fixed a compressed multipart part being corrupted when a write was cancelled
+during compression and the caller continued writing
+-- by :user:`Dreamsorcerer`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2588,7 +2092,7 @@ raise ``asyncio.CancelledError`` -- by :user:`Dreamsorcerer`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dea24897` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f710a99` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

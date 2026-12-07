@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "0a7c3cb2",
+    "sourceVersion": "b2d1a6af",
     "license": "NOASSERTION",
-    "contentHash": "16eed2697147ace806f7bb7420f4c1efb81cb849a0bfd0258544e4537e9443cb",
-    "lastHarvestedAt": "2026-12-05T08:58:31.877Z",
+    "contentHash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
+    "lastHarvestedAt": "2026-12-07T12:27:51.400Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "a2a56f05",
+    "sourceVersion": "45ccee75",
     "license": "NOASSERTION",
-    "contentHash": "e5d933f3fa207c81bb77d09615c54c1b70680476f291aa2ba3f3970e3a688d7f",
-    "lastHarvestedAt": "2026-12-04T17:52:19.517Z",
+    "contentHash": "05f533d4a17500d4acc889ae512f7fa062c7b43872f2665b32d4b423487b5493",
+    "lastHarvestedAt": "2026-12-07T12:27:43.753Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "e19fa130",
+    "sourceVersion": "173128ba",
     "license": "Apache-2.0",
-    "contentHash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
-    "lastHarvestedAt": "2026-12-06T01:40:38.282Z",
+    "contentHash": "9d67e4ca98a65178af1fb5265b9bdbe9beeb47028d436c9acabb20ed710577a5",
+    "lastHarvestedAt": "2026-12-07T12:27:40.510Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -9673,10 +9673,10 @@
     "repository": "aio-libs/aiohttp",
     "platform": "github",
     "sourceUrl": "https://github.com/aio-libs/aiohttp",
-    "sourceVersion": "b5acd437",
+    "sourceVersion": "7496f903",
     "license": "Apache-2.0",
-    "contentHash": "a9cfc1ce9950471c2c72269a380991d660e87864d99dd1aa2e0cef3280c6f375",
-    "lastHarvestedAt": "2026-12-03T05:25:06.903Z",
+    "contentHash": "eaf5cbb4c08c04275c9cc1593ee8ec29dc453b8faba0bacaa5f43c0b7c3f39af",
+    "lastHarvestedAt": "2026-12-07T12:27:40.754Z",
     "learningId": "learn-github-aio-libs-aiohttp"
   },
   "iplug2-iplug2": {

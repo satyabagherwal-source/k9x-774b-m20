@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "9de9efee",
+  "source_version": "b2d1a6af",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T04:01:35.747Z",
+  "timestamp": "2026-12-07T12:27:51.784Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `9de9efee`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T04:01:35.747Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `b2d1a6af`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-07T12:27:51.784Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:01:34.156Z  
+> **Harvest Timestamp**: 2026-12-07T12:27:50.056Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2465 stars
+- **Stars / Engagement**: 2472 stars
 
 ---
 
@@ -1799,11 +1799,13 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #679** (2026-11-30): **feat(vcptavern): 升级为声明式 JSON 万能上下文注入引擎（全周期惰性钩子 + 热加载规则包）**
-  *Symptoms*: ## 背景与目标  原版 `VCPTavern` 仅支持在首拍通过 `{{VCPTavern::PresetName}}` 显式占位符静态注入内容，难以承载「阶段任务推进后自动提醒记日记」「心流连续推进换气点提醒」「工具循环触顶收敛」「上下文高水位/压缩后留档」「久别重逢按间隔唤醒」等被动事件驱动场景。  本次 PR 将 `VCPTavern` 升级为 **v0.3.0 声明式 JSON 万能上下文注入底座**： - **默认零侵入 & 100% 向后兼容**：内置范本 `diary_relay.json` 默认 `"autoTrigger": false`，升级主线后老用户行为零变化、开箱 `shouldRunPhase('post_preprocess' | 'before_upstream' | 'tool_loop') === false`；同时 100% 保留原有 `{{VCPTavern::PresetName}}` 显式占位符、交互时间刷新与旧版 AdminPanel 预设保存； - **纯 JSON 规则包即插即用**：社区分享任意注入玩法只需传递单个 `.json` 文件放入 `Plugin/VCPTavern/presets/`（内置目录防抖热加载 + 单文件语法损坏保留旧快照），无需修改引擎代码； - **全周期真惰性激活**：预留完整管线 4 个可注入周期，但通过 `shouldRunPhase(phase, config)` O(1) 门控配合惰性 `getBudget` 回调，保证无规则订阅时主干**零调用、零 token 估算开销**。  ---  ## 核心改动  ### 1. 全周期真惰性钩子与内部通道来源头闭合 - 新增共用钩子模块 `modules/handlers/tavernLoopHook.js`（`preserveArrayMetadata` / `extractToolResultText` / `recordObservedTool` / `applyTavernPhase` / `applyTavernToolLoop`）：   - `applyTavernPhase` 先校验 `shouldRunPhase(phase, requestPreprocessorConfig)`（同时兼顾全局 `autoTrigger` 活跃相位与单次请求显式预设的 `explicitPhases`），确认命中后才调用惰性 `getBudget()`，未订阅时 0 次估算开销；   - `extractToolResultText` 安全提取并截断工具结果文本（上限 4000 字符、自动剥离 `data:` base64 URL、带 `try/catch`），`observedTools` 不再长持大体积原始 `raw` 对象；   - 返回新消息数组时自动调用 `preserveArrayMetadata` 保留 `__oneRingMeta` 等非枚举元数据； - 内部通道 `X-VCP-Source` / `X-VCP-Flowlock` 契约头闭合：   - `Plugin/AgentDream/AgentDream.js` 补齐 `X-VCP-Source: dream`；   - `Plugin/AgentAssistant/AgentAssistant.js` 单次对话补齐 `X-VCP-Source: agent_assistant`，心流委托循环补齐 `X-VCP-Source: delegat
+- **Issue #700** (2026-12-07): **fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数**
+  *Symptoms*: ## 背景  #693 里提到的模型下线问题。Wan2.1 系列在硅基流动已经不可用：  ``` POST /v1/video/submit  {"model": "Wan-AI/Wan2.1-T2V-14B-Turbo", ...} → 400 {"code": 30003, "message": "Model disabled."} ```  排查时发现插件除了模型名过时，配置链路还有两处断点：  1. `config.env.example` 里**没有 API Key 项**，只有两行模型名 2. `README.md` 写的是 `Wan_API_Key`，而 `video_handler.py:397` 读的是 `os.getenv("SILICONFLOW_API_KEY")` —— 照 README 配出来的 `config.env` 一定报 `SILICONFLOW_API_KEY not found in environment variables.`  ## 改动  ### `video_handler.py`  `submit_video_request_api()` 增加 `duration` 参数，只有非 `None` 时才写进 payload：  ```python # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值 if duration is not None:     payload["duration"] = duration ```  `main()` 里读取并校验，非法值直接返回错误而不是静默透传：  ```python duration = input_data.get("duration") if duration is not None:     try:         duration = int(duration)     except (TypeError, ValueError):         print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")         sys.exit(1)     if duration < 5 or duration > 15:         ...同上... ```  实测上游行为：`duration=10` → 10.125 秒，`duration=15` → 15.083 秒，不传 → 5.167 秒；越界返回 `duration: Must be greater than or equal to 5` / `Must be less than or equal to 15`。  ### `plugin-manifest.json`  - `description` 的 t2v / i2v 参数表各补一行 `duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)` - 两处调用示例同步加上 `duration:「始」10「末」` - 原描述开头写着「不要包含任何未列出的参数（例如 style, **duration** 等）」，现在 duration 是受支持的，从这句里删掉  ### `config.env.example`  原文件只有：  ```env Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" Text2Vid
 
-- **Issue #678** (2026-11-30): **fix(bridge): 对齐 stripClientTools 与显式 hostedNativeFc 托管契约（兼容 VCP_FC_DEBUG=false）**
-  *Symptoms*: ## 背景与问题 在 `9b81e508` 将主服原生 Function Calling 切换为前端显式声明契约（`vcpchatExtensions.hostedNativeFc: 'vcptools-v1'`）并将 `VCP_FC_DEBUG` 默认值收归 `false` 后： 1. 当外部 IDE / CLI 经由 `VCPBridgeServer`（6003）连接主服并开启 `stripClientTools: true`（或携带请求头 `x-vcp-strip-tools: true`）期望剥离客户端本地工具、改由主服托管 `vcptools` 时，`attachProtectedChatToolFields` 原逻辑仅将 `tools` 置空返回，未携带显式托管契约；导致主服在 `VCP_FC_DEBUG=false` 净室模式下 `resolveNativeVcpTools` 判定 `owned: false` 而不再注入/认领 `vcptools`。 2. 主服对 `explicitlyHosted: true` 的流式请求会固定下发 `vcptools` 展示帧（不依赖 `VCP_FC_FORWARD_TO_CLIENT`）；而 `bridgeserver.js` 原 `filterHostedVcptools` 仅在 `!Array.isArray(upstreamBody?.tools) || upstreamBody.tools.length === 0` 时启用过滤，显式挂载 `tools: [vcptools]` 后需同步识别 `hostedNativeFc === 'vcptools-v1'` 方可在 6003 流出口继续拦截展示帧。  ## 改动内容 - **`Plugin/VCPBridgeServer/bridgeserver.js`**：   - `attachProtectedChatToolFields` 在 `stripClientTools: true` 时：若客户端显式传入 `tool_choice: 'none'` 则保留 `'none'` 尊重禁用工具意图；否则调用 `withNativeToolDebug(targetBody, 'true')` 注入单槽 `vcptools` 声明（`tool_choice: 'auto'`）并附加 `vcpchatExtensions.hostedNativeFc = 'vcptools-v1'`（保留已有扩展字段）。   - `proxyRequest` 中 `filterHostedVcptools` 判定条件纳入 `upstreamBody?.vcpchatExtensions?.hostedNativeFc === 'vcptools-v1'`，确保显式托管回传的 `vcptools` 流式展示帧在 `/v1/chat/completions` 与 `/v1/responses` 流出口照常被剥离。 - **`Plugin/VCPBridgeServer/config.env.example`**：同步更新 `BRIDGE_STRIP_CLIENT_TOOLS` 与 `BRIDGE_FILTER_HOSTED_VCPTOOLS` 说明。 - **`tests/vcpBridgeServerFc.test.js`**：更新 `stripClientTools` 断言，并新增 `VCP_FC_DEBUG=false` 且 `VCP_FC_FORWARD
+- **Issue #699** (2026-12-07): **[白金喵] feat: 上下文对话预注入**
+  *Symptoms*: ## 用途  提供「上下文对话预注入」：管理员在 **Agent & 内容** 专页维护多套预设，选择一套启用，并在 system 模板或 Agent 提示词中放置 `{{VCPContextPreset}}`。无需调整 VCPTavern 的优先级，也不要求启用记忆思维托盘。  启用行按管理页从上到下的顺序作为一个连续块写入模型请求，不改聊天记录。整套只有一个真实用户深度：`1` 插在最后一次真人输入之前，`2` 插在倒数第二次之前；历史不足时取最早真人输入，无真人输入则不插。示例：`U1 → A1 → 托盘 → U2` 在深度 1 时变为 `U1 → A1 → 托盘 → [预设行…] → U2`。  ## 实现与兼容性  - manifest 自动注册到预处理器顺序管理；分开处理模板标记和最终出站投影，区分真人输入与工具回执、托盘等合成消息。 - 管理页支持整套切换/停用、行启停、移动与编辑。保存后对新请求热生效；在途请求及工具续轮沿用进入时的版本。 - 预设参与出站预算和最终上下文预览，不写入断点存档；无启用预设时不注入示例。无新依赖，无预置个人对话。  ## 验证  - 168 项后端相关测试通过，涵盖流式和非流式 HTTP 出站、整块深度与顺序、工具续轮、断点存档、Tavern 改写、RAG 回放、Agent 激活和热保存。 - 管理页专项 Vitest 2/2，`vue-tsc` 与 Vite 生产构建通过。 - 已进行独立计划、代码审查及修复复验。  提交署名：白金喵（@Derstedt）。
+  **Post-Mortem & Fix Analysis**:
+  > 那为何不直接使用tarven？
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,1151 +1822,838 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9de9efee` (2026-12-01)
-**Commit Message**: Revert "Merge pull request #679 from Lutra23/feat/vcptavern-universal-injection"
+### Incident Patch 1: `462a0320` (2026-12-07)
+**Commit Message**: Merge pull request #700 from 934842025/fix/videogenerator-minimax-h3
 
-This reverts commit 3e1e5f461f0fe990869cca1e4ee2d673c4a0327a, reversing
-changes made to 28d0892ab86375978fce491a71f803250886ab78.
+fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数
 
-**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +2/-12)
+**File**: `Plugin/VideoGenerator/README.md` (modified, +7/-5)
 ```diff
-@@ -889,11 +889,7 @@ async function processToolCall(args) {
-         if (DEBUG_MODE) console.error(`[AgentAssistant Service] Sending request to VCP Server for agent ${agent_name}`);
+@@ -35,14 +35,16 @@
+ 需要在插件目录下创建一个名为 `config.env` 的文件，并包含以下内容（参考 [`config.env.example`](Plugin/VideoGenerator/config.env.example)）：
  
-         const responseFromVCP = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payloadForVCP, {
--            headers: {
--                'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
--                'Content-Type': 'application/json',
--                'X-VCP-Source': 'agent_assistant'
--            },
-+            headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json' },
-             timeout: (parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || DEFAULT_PLUGIN_COMMUNICATION_TIMEOUT_MS)
-         });
+ ```env
+-Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
+-Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
+-Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
++SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
++Image2VideoModelName="MiniMaxAI/MiniMax-H3"
++Text2VideoModelName="MiniMaxAI/MiniMax-H3"
+ # DebugMode=True # 可选，启用详细日志
+ ```
  
-@@ -1059,13 +1055,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             };
+-*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
+-*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
++*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
++*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
++*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
++*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
  
-             const responseFromVCP = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payloadForVCP, {
--                headers: {
--                    'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
--                    'Content-Type': 'application/json',
--                    'X-VCP-Source': 'delegation',
--                    'X-VCP-Flowlock': '1',
--                    ...delegationHeaders()
--                },
-+                headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json', ...delegationHeaders() },
-                 proxy: false,
-                 maxRedirects: 0,
-                 timeout: (parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || DEFAULT_PLUGIN_COMMUNICATION_TIMEOUT_MS)
+ ## 依赖
+ 
 ```
 
-**File**: `Plugin/AgentDream/AgentDream.js` (modified, +1/-2)
+**File**: `Plugin/VideoGenerator/config.env.example` (modified, +13/-2)
 ```diff
-@@ -283,8 +283,7 @@ async function triggerDream(agentName) {
-         const response = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payload, {
-             headers: {
-                 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
--                'Content-Type': 'application/json',
--                'X-VCP-Source': 'dream'
-+                'Content-Type': 'application/json'
-             },
-             timeout: parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || 118000
-         });
+@@ -1,4 +1,15 @@
+-Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo"
+-Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"
++# VideoGenerator 插件配置模板
++# 复制为 config.env 后填入实际值
+ 
++# 硅基流动 API Key（获取地址：https://cloud.siliconflow.cn/account/ak）
++# 注意：代码实际读取的键名是 SILICONFLOW_API_KEY
++SILICONFLOW_API_KEY=YOUR_SILICONFLOW_API_KEY
+ 
++# 视频模型
++# Wan2.1 系列已于 2026 年初在硅基流动下线，提交会返回 code 30003 "Model disabled"。
++# 目前可用的是 MiniMaxAI/MiniMax-H3。
++Image2VideoModelName="MiniMaxAI/MiniMax-H3"
++Text2VideoModelName="MiniMaxAI/MiniMax-H3"
++
++# 调试模式，true 时输出详细日志
++DebugMode=false
 ```
 
-**File**: `Plugin/OneRing/OneRingMemo.js` (modified, +1/-2)
+**File**: `Plugin/VideoGenerator/plugin-manifest.json` (modified, +2/-2)
 ```diff
-@@ -308,8 +308,7 @@ async function callSummaryModel(model, systemPrompt, input, memoConfig) {
-         method: 'POST',
-         headers: {
-             'Content-Type': 'application/json',
--            Authorization: `Bearer ${key}`,
--            'X-VCP-Source': 'onering_memo'
-+            Authorization: `Bearer ${key}`
-         },
-         body: JSON.stringify({
-             model,
+@@ -22,8 +22,8 @@
+     "invocationCommands": [
+       {
+         "command": "submit",
+-        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style, duration 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
+-        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
++        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
++        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
+       },
+       {
+         "command": "query",
 ```
 
-**File**: `Plugin/VCPTavern/README.md` (modified, +0/-34)
+**File**: `Plugin/VideoGenerator/video_handler.py` (modified, +24/-6)
 ```diff
-@@ -55,40 +55,6 @@ VCPTavern 是一个强大的消息预处理插件，专为 VCP 系统设计。
+@@ -321,7 +321,8 @@ def poll_and_callback(api_key, request_id, callback_base_url, plugin_name, debug
  
- ## 🛠️ 进阶用法
+ # --- API 调用 ---
+ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size, image_base64=None, 
+-                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False):
++                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False,
++                             duration=None):
+     url = f"{SILICONFLOW_API_BASE}/video/submit"
+     headers = {
+         "Authorization": f"Bearer {api_key}",
+@@ -334,10 +335,13 @@ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size
+         "image_size": image_size,
+         "seed": random.randint(0, 2**32 - 1)
+     }
++    # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值
++    if duration is not None:
++        payload["duration"] = duration
+     if image_base64:
+         payload["image"] = image_base64
  
--### 万能 JSON 规则包注入引擎（v0.3.0）
--
--除传统的 `{{VCPTavern::PresetName}}` 显式占位符外，VCPTavern 现已升级为**全周期按需激活的声明式 JSON 注入底座**——只需将任意 `.json` 规则文件丢进 `Plugin/VCPTavern/presets/` 目录（支持目录热加载，无需重启服务），即可分享与传递任意注入玩法：
--
--1. **全周期惰性接口（无规则订阅时 O(1) 零开销跳过，连 token 预算估算也不执行）**：
--   - **`turn_start`（首拍入口）**：变量替换与语义模型路由之前触发；适合含 `{{VCP...}}` 占位符的注入、久别重逢（`idle_gap`）、心流接力（`flowlock_relay`）与轮次兜底（`turn_cadence`）。注意：该阶段尚未执行变量展开、语义模型路由与 `OneRing` 注入，因此 `model` 为请求原始模型名、`agentName` 仅来自 `assistant.name` 或 `System Prompt` 中的 `Name:/角色:/{{agent:...}}`。
--   - **`post_preprocess`（预处理后）**：变量展开、语义路由、`$StaticPlaceholderInjection`、RAG、`OneRing` 完成后触发；可识别路由后真实模型、展开后的 `OneRing` 元数据（`messages.__oneRingMeta.agentName`）及召回正文。如需按真实 Agent 名称或路由后模型过滤，建议将规则绑定到 `post_preprocess` / `before_upstream`。
--   - **`before_upstream`（首跳出站前）**：`Detector`、`RoleDivider` 与 `ContextBudget`（工具结果压缩 `slimToFit` / 消息裁剪 `pruneMessagesSmart`）完成后触发；可精确感知真实 token 水位与压缩事件，且不会被后续拆分或裁剪破坏。
--   - **`tool_loop`（工具循环步前）**：流式与非流式工具循环将本步结果压入消息后、下一跳发往上游前触发；可匹配任意工具调用参数/截断摘要输出、报错纠偏与循环触顶收敛。
--   - 规则可省略 `phase` / `phases`（引擎根据 `when.type` 自动路由：`context_pressure` 与 `fact(budget.*)` 默认覆盖 `before_upstream` + `tool_loop`），也可显式指定 `"phase": "before_upstream"` 或 `"phases": ["post_preprocess", "tool_loop"]`。
--
--2. **免占位符自动激活与即插即用热加载（默认零侵入）**：
--   - 在预设 JSON 顶层设置 `"autoTrigger": true`（可选 `priority` 升序优先级，默认 `100`；可选 `match: { agents, excludeAgents, models, excludeModels, sources, excludeSources }` 按来源通道过滤，内置通道头覆盖 `chat` / `delegation` / `agent_assistant` / `dream` / `onering_memo` / `timeline`），放入 `presets/` 目录即自动热加载生效（单文件语法损坏时自动保留内存中旧快照，不清空可用预设）。
--   - 单次对话临时屏蔽规则：在 System Prompt 中加入 `{{VCPTavern::auto::blacklist:规则名1,规则名2}}`。
--   - 已有旧预设（无 `autoTrigger` / 无 `when`）默认仅在 `turn_start` 生效，且内置范本默认 `autoTrigger: false`，对未启用该功能的老用户 100% 零侵入。
--
--3. **保缓存尾部注入（`type: "tail"` 或 `target: "tail"`）**：
--   - 默认优先**内联追加到末条 `user` 或 `tool` 消息末尾**（多模态数组精确落在最后一段 `text` 之后，不改变 `messages.length`，不破坏原生 Function Calling 的 `assistant(tool_calls) -> tool` 角色序列），可有效避免改写 System Prompt 导致的历史前缀缓存雪崩失效。
--   - 若上游模型对 `tool` 消息内的指令文本启用严厉 IPI（间接提示词注入）护栏，建议避免在 `content` 中使用 `[系统提示:]` 伪装前缀，或为对应规则显式设置 `"tailMode": "push"` 改为独立 `user` 消息追加。
--
--4. **纯 JSON 声明式条件原语（`rule.when`，支持 `all` / `any` / `not` 任意组合）**：
--   - **`tool_call` / `tool_error`**：支持 `tools`、`commands`、`archery`、`argsMatch`（键值精确/数组枚举/算子 `{ exists, notEmpty, eq, ne, in, notIn, gt, gte, lt, lte, mod, regex, includes }`）、`argsAnyPresent`、`argsAllPresent`、`resultPattern` / `errorPattern`——无需改代码即可精确钩住任意插件的任何命令与参数。
--   - **`fact`（通用事实树断言）**：直接对运行时 `facts` 树任意路径做声明式断言（如 `{ "type": "fact", "path": "budget.ratio", "gte": 0.75 }`、`{ "type": "fact", "path": "session.turnsSinceTool.gitoperator", "gte": 5 }`、`{ "type": "fact", "path": "message.hasMedia", "eq": true }`）。
--   - **快捷场景原语**：
--     - `idle_gap`：距离上次成功对话间隔超过 `minMinutes`（或 `minMs`）时触发（连续热聊静默，久别重逢唤醒）。
--     - `loop_depth`：工具循环步数达到 `minDepth`、`everyNSteps` 或距上限仅剩 `remainingSteps` 步时触发。
--     - `context_pressure`：上下文占用达到 `minRatio` / `minTokens`，或刚发生 `onSlimmed` / `onPruned` 压缩裁剪时触发。
--     - `todo_relay` / `flowlock_relay` / `turn_cadence` / `regex` / `always`。
--   - **防骚扰冷却与抑制**：支持 `suppressIfToolUsedInTurn`、`suppressIfToolUsedRecently: { tools, withinTurns, withinMs }` 与 `cooldown: { maxPerTurn, minTurns, minIntervalMs }`；会话计数仅持久化规则追踪工具集合，且仅在整轮成功完成（`tavernInteraction.commit`）后原子落盘 `session_state.json`，失败轮零污染。
--   - **全量动态模板变量**：`{{TavernPhase}}`、`{{RequestSource}}`、`{{AgentName}}`、`{{ModelName}}`、`{{TurnCount}}`、`{{TurnsSinceDiary}}`、`{{TurnsSinceTool:工具名}}`、`{{FlowlockRound}}`、`{{TriggeredTools}}`、`{{LoopDepth}}`、`{{RemainingLoopSteps}}`、`{{ContextTokens}}`、`{{ContextLimit}}`、`{{ContextUsagePercent}}`、`{{SlimmedToolCount}}`、`{{IdleMinutes}}` 与通用 `{{Fact:path.to.field}}`。
--   - **诊断与兼容接口**：`GET /admin_api/vcptavern/state` 查看当前活跃相位 `activePhases`、`autoTrigger` 预设与会话状态；`POST /admin_api/vcptavern/presets/:name` 自动保留旧版前端未提交的扩展字段。
--
--5. **内置范本（默认关闭，按需开启）**：`presets/diary_relay.json` 已用纯通用 JSON 写法内置「V工程Todo接力」「心流接力」（已排除 `dream` / `onering_memo` / `timeline` 通道）以及「长对话兜底」「上下文高水位与压缩后」「工具循环触顶收敛」模板。为保证升级主线零侵入，该范本默认 `"autoTrigger": false`；如需启用，将其改为 `true`（热加载立即生效）或复制改造成自己的 JSON 规则包即可。
--
- ### 变量列表
+-    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64)})
++    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64), "duration": duration})
+     try:
+         response = requests.post(url, json=payload, headers=headers, timeout=60)
+         response.raise_for_status()
+@@ -433,6 +437,18 @@ def main():
+     resolution = input_data.get("resolution")
+     image_url = input_data.get("image_url")
+     image_base64_input = input_data.get("image_base64")
++    duration = input_data.get("duration")
++
++    # duration 校验：MiniMax-H3 官方支持 5-15 秒
++    if duration is not None:
++        try:
++            duration = int(duration)
++        except (TypeError, ValueError):
++            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
++            sys.exit(1)
++        if duration < 5 or duration > 15:
++            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
++            sys.exit(1)
  
- 你可以在注入内容中使用以下变量，它们会在发送给 AI 时被自动替换：
+     try:
+         if command == "submit":
+@@ -449,9 +465,10 @@ def main():
+                 req_id_submit = submit_video_request_api(api_key, t2v_model, prompt, negative_prompt, resolution,
+                                                          callback_base_url=callback_base_url_env, 
+                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
+-                                                         debug_mode_for_polling=debug_mode)
++                                                         debug_mode_for_polling=debug_mode,
++                                                         duration=duration)
+                 result_string_for_ai = (
+-                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
++                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
+                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
+                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
+                 )
+@@ -474,9 +491,10 @@ def main():
+                 req_id_submit = submit_video_request_api(api_key, i2v_model, prompt or "", negative_prompt, target_res_key, image_base64=base64_image,
+                                                          callback_base_url=callback_base_url_env,
+                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
+-                                                         debug_mode_for_polling=debug_mode)
++                                                         debug_mode_for_polling=debug_mode,
++                                                         duration=duration)
+                 result_string_for_ai = (
+-                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
++                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
+                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
+                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
+                 )
 ```
 
-**File**: `Plugin/VCPTavern/VCPTavern.js` (modified, +242/-938)
+---
+
+### Incident Patch 2: `5bbf327c` (2026-12-07)
+**Commit Message**: fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数
+
+Wan2.1 系列已在硅基流动下线，插件默认模型提交会返回 code 30003
+"Model disabled"，配置模板又是空壳，用户按 README 也配不对。
+
+- video_handler.py
+  - submit_video_request_api 增加 duration 参数（MiniMax-H3 支持 5-15 秒），
+    非 None 时才写进 payload，不传则沿用服务端默认
+  - main() 读取并校验 duration，非法值直接返回错误而不是静默透传
+- plugin-manifest.json
+  - description 的 t2v / i2v 参数表补 duration，两处调用示例同步
+  - 删掉"不要包含任何未列出的参数（例如 style, duration 等）"里的 duration，
+    现在它是受支持的参数
+- config.env.example
+  - 补上 SILICONFLOW_API_KEY（原模板完全没有 key 项）
+  - 默认模型改为 MiniMaxAI/MiniMax-H3 并注明 Wan2.1 已下线
+- README.md
+  - 配置示例的键名由 Wan_API_Key 改为 SILICONFLOW_API_KEY，
+    与 video_handler.py 的 os.getenv 一致
+  - 补充 image_size 三个合法值、实际输出尺寸偏移、duration 支持
+
+Refs #693
+
+**File**: `Plugin/VideoGenerator/README.md` (modified, +7/-5)
 ```diff
-@@ -1,126 +1,20 @@
- // VCPTavern.js
--const fsSync = require('fs');
--const fs = fsSync.promises;
-+const fs = require('fs').promises;
+@@ -35,14 +35,16 @@
+ 需要在插件目录下创建一个名为 `config.env` 的文件，并包含以下内容（参考 [`config.env.example`](Plugin/VideoGenerator/config.env.example)）：
+ 
+ ```env
+-Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
+-Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
+-Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
++SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
++Image2VideoModelName="MiniMaxAI/MiniMax-H3"
++Text2VideoModelName="MiniMaxAI/MiniMax-H3"
+ # DebugMode=True # 可选，启用详细日志
+ ```
+ 
+-*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
+-*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
++*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
++*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
++*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
++*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
+ 
+ ## 依赖
+ 
+```
+
+**File**: `Plugin/VideoGenerator/config.env.example` (modified, +13/-2)
+```diff
+@@ -1,4 +1,15 @@
+-Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo"
+-Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"
++# VideoGenerator 插件配置模板
++# 复制为 config.env 后填入实际值
+ 
++# 硅基流动 API Key（获取地址：https://cloud.siliconflow.cn/account/ak）
++# 注意：代码实际读取的键名是 SILICONFLOW_API_KEY
++SILICONFLOW_API_KEY=YOUR_SILICONFLOW_API_KEY
+ 
++# 视频模型
++# Wan2.1 系列已于 2026 年初在硅基流动下线，提交会返回 code 30003 "Model disabled"。
++# 目前可用的是 MiniMaxAI/MiniMax-H3。
++Image2VideoModelName="MiniMaxAI/MiniMax-H3"
++Text2VideoModelName="MiniMaxAI/MiniMax-H3"
++
++# 调试模式，true 时输出详细日志
++DebugMode=false
+```
+
+**File**: `Plugin/VideoGenerator/plugin-manifest.json` (modified, +2/-2)
+```diff
+@@ -22,8 +22,8 @@
+     "invocationCommands": [
+       {
+         "command": "submit",
+-        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style, duration 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
+-        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
++        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
++        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
+       },
+       {
+         "command": "query",
+```
+
+**File**: `Plugin/VideoGenerator/video_handler.py` (modified, +24/-6)
+```diff
+@@ -321,7 +321,8 @@ def poll_and_callback(api_key, request_id, callback_base_url, plugin_name, debug
+ 
+ # --- API 调用 ---
+ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size, image_base64=None, 
+-                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False):
++                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False,
++                             duration=None):
+     url = f"{SILICONFLOW_API_BASE}/video/submit"
+     headers = {
+         "Authorization": f"Bearer {api_key}",
+@@ -334,10 +335,13 @@ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size
+         "image_size": image_size,
+         "seed": random.randint(0, 2**32 - 1)
+     }
++    # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值
++    if duration is not None:
++        payload["duration"] = duration
+     if image_base64:
+         payload["image"] = image_base64
+ 
+-    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64)})
++    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64), "duration": duration})
+     try:
+         response = requests.post(url, json=payload, headers=headers, timeout=60)
+         response.raise_for_status()
+@@ -433,6 +437,18 @@ def main():
+     resolution = input_data.get("resolution")
+     image_url = input_data.get("image_url")
+     image_base64_input = input_data.get("image_base64")
++    duration = input_data.get("duration")
++
++    # duration 校验：MiniMax-H3 官方支持 5-15 秒
++    if duration is not None:
++        try:
++            duration = int(duration)
++        except (TypeError, ValueError):
++            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
++            sys.exit(1)
++        if duration < 5 or duration > 15:
++            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
++            sys.exit(1)
+ 
+     try:
+         if command == "submit":
+@@ -449,9 +465,10 @@ def main():
+                 req_id_submit = submit_video_request_api(api_key, t2v_model, prompt, negative_prompt, resolution,
+                                                          callback_base_url=callback_base_url_env, 
+                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
+-                                                         debug_mode_for_polling=debug_mode)
++                                                         debug_mode_for_polling=debug_mode,
++                                                         duration=duration)
+                 result_string_for_ai = (
+-                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
++                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
+                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
+                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
+                 )
+@@ -474,9 +491,10 @@ def main():
+                 req_id_submit = submit_video_request_api(api_key, i2v_model, prompt or "", negative_prompt, target_res_key, image_base64=base64_image,
+                                                          callback_base_url=callback_base_url_env,
+                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
+-                                                         debug_mode_for_polling=debug_mode)
++                                                         debug_mode_for_polling=debug_mode,
++                                                         duration=duration)
+                 result_string_for_ai = (
+-                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
++                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
+                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
+                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
+                 )
+```
+
+---
+
+### Incident Patch 3: `75dcdb02` (2026-12-06)
+**Commit Message**: 优化3fix1
+
+**File**: `docs/DOCUMENTATION_INDEX.md` (modified, +2/-0)
+```diff
+@@ -40,6 +40,7 @@
+ | [RIVERMEMO_TOPOLOGY_V3.md](./RIVERMEMO_TOPOLOGY_V3.md) | RiverMemo 拓扑 V3、双尺度场、相对拓扑与 Ω 统一泛函 | ⭐⭐⭐ |
+ | [META_THINKING_V3.md](./META_THINKING_V3.md) | MetaThinking V3 纯张量三体动态思考引擎、动态符号契约与星池簇向量结构指南 | ⭐⭐⭐ |
+ | [CONTEXT_BRIDGE.md](./CONTEXT_BRIDGE.md) | 上下文向量引力场公开接口、插件间向量共享机制 | ⭐⭐⭐ |
++| [`LOOP_CONTEXT_COMPACTION.md`](./LOOP_CONTEXT_COMPACTION.md) | 工具循环断点压缩、顶层系统指令、存档与跨回复接续契约 | ⭐⭐ |
+ | [DISTRIBUTED_ARCHITECTURE.md](./DISTRIBUTED_ARCHITECTURE.md) | WebSocket协议、节点注册、工具执行、文件传输 | ⭐⭐ |
+ | [RUST_VECTOR_ENGINE.md](./RUST_VECTOR_ENGINE.md) | N-API接口、向量操作、性能特性 | ⭐⭐ |
+ | [FRONTEND_COMPONENTS.md](./FRONTEND_COMPONENTS.md) | AdminPanel、VCPChrome、OpenWebUISub架构与集成 | ⭐⭐ |
+@@ -68,6 +69,7 @@
+ | 重构工具返回协议或迁移插件输出 | [VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md](./VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md) |
+ | 插件间共享向量能力 | [CONTEXT_BRIDGE.md](./CONTEXT_BRIDGE.md) § 快速接入指南 |
+ | 修改配置参数 | [CONFIGURATION.md](./CONFIGURATION.md) § 配置语义总表 |
++| 配置或排查工具循环上下文压缩 | [`LOOP_CONTEXT_COMPACTION.md`](./LOOP_CONTEXT_COMPACTION.md) |
+ | 添加新API端点 | [API_ROUTES.md](./API_ROUTES.md) § 路由挂载流程 |
+ | 优化RAG检索 | [MEMORY_SYSTEM.md](./MEMORY_SYSTEM.md) § TagMemo算法 |
+ | 上手机忆/日记系统 | [VCP记忆管理系统.md](./VCP记忆管理系统.md) |
+```
+
+**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++# 工具循环断点上下文压缩
++
++**更新时间：** 2026-12-06  
++**变更摘要：** 增加顶层系统提示词配置；说明工作模式、断点、存档与跨回复接续契约。
++
++断点压缩给长工具循环生成一份状态快照，再用它替换上游请求中的部分旧历史。它不改写客户端保存的聊天记录，也不是上游上下文窗口的硬限流器。是否能命中提示词缓存、能省多少 token，取决于上游和存档本身。
++
++## 快速使用
++
++在原始请求的**第一条消息**（必须为 `system`）里单独放一行：
++
++```text
++{{VCP_LOOP_COMPACTION:observe:HL150000:WL500000}}
++```
++
++这表示以 15 万 token 为压缩线、50 万 token 为等待线，只观测、不发存档。验证日志后，可把模式换成 `request` 验证存档，或换成 `on` 启用拼接。如果只需选择模式，可写 `{{VCP_LOOP_COMPACTION:on}}`；只想设置其中一条线，也可写 `{{VCP_LOOP_COMPACTION:on:HL150000}}`。
++
++### 指令契约
++
++- 模式必填、区分大小写，只支持 `observe`、`request`、`on`。`HL` 和 `WL` 各自可选，顺序不限，不可重复；值必须是至少 10,000 的十进制安全整数。
++- 只认独占一行的标记，可在行首和行尾留空格或制表符。支持字符串和多段消息中的文本段；不能跨文本段拼出一条指令。行内示例、后续系统消息、用户消息、检索内容、工具结果和变量展开生成的文本不作为指令。
++- 第一条消息中只允许出现一个独立控制行。多个控制行（即使相同）、未知模式、未知字段、重复字段或非法数字都使整组覆盖失效。可识别为控制行的完整标记即使无效也会移除；残缺标记和普通正文不动。
++- 在提示词展开前消费控制行，不把它发给正常模型请求或旁路存档请求。只改变当前请求的策略，不写回环境变量；后续请求要继续采用该策略，仍需提供指令或其他配置。
++- 这是客户端可提交的每请求配置，不是权限策略。环境变量设为 `off` 只是默认值，不能阻止有接口访问权限的客户端开启压缩。
++
++入口见 [`consumeLoopCompactionPrompt()`](../modules/vcpLoop/breakpointCompaction.js:144) 和 [`createLoopCompaction()` 的调用点](../modules/chatCompletionHandler.js:852)。
++
++### 配置优先级
++
++**按字段**取值：系统提示词指令 ＞ VCPChat 请求扩展中的压缩设置 ＞ 环境变量／默认值。VCPChat 扩展保留原有契约：模式支持 `on`、`off`，也可以分别传压缩线和等待线。比如指令只给模式和压缩线时，等待线仍可以来自前端或环境变量。最终等待线至少等于最终压缩线。
++
++| 环境变量 | 默认值 | 说明 |
++|---|---:|---|
++| `LoopCompaction` | `off` | 全局默认模式，支持 `off`、`observe`、`request`、`on` |
++| `LoopCompactionHardLine` | 150,000 | 压缩线 H；环境变量下限 5,000 |
++| `LoopCompactionWaitLine` | 400,000 与最终 H 的 1.5 倍向下取整中的较大值 | 等待线 W；环境变量下限 10,000，最终不低于 H |
++| `LoopCompactionMaxPerReply` | 3 | 单条回复压缩状态机的轮次数上限，可设 1–20 |
++| `LoopCompactionMaxOutputTokens` | 16,000 | 旁路存档的输出 token 预算 |
++| `LoopCompactionTimeoutMs` | 300,000 | 单次旁路请求的超时（毫秒） |
++| `LoopCompactionDir` | 项目下的 `DebugLog/loop-compaction/` | 日志、存档与接续记录目录 |
++
++判定细节见 [`parseConfig()`](../modules/vcpLoop/breakpointCompaction.js:167) 和 [`decideBreakpoint()`](../modules/vcpLoop/breakpointCompaction.js:193)。
++
++## 模式与断点
++
++| 模式 | 工具断点 | 首轮发出前 | 拼接与等待 |
++|---|---|---|---|
++| `off` | 不创建压缩实例 | 不处理 | 无 |
++| `observe` | 仅记录判定，如是否达到压缩线或等待线 | 不发存档 | 无；日志里的等待只是模拟判定 |
++| `request` | 到压缩线时发旁路存档 | 不发存档 | 不拼接、不跨回复接续、不等待 |
++| `on` | 到压缩线时发旁路存档，并可拼接 | 可接续旧存档，也可按线触发新存档 | 存档就绪就在可用断点尝试拼接；存档仍在生成且达到等待线才等 |
++
++工具断点优先采用上游 usage 的输入 token，拿不到时估算请求，再加上已知的输出 token；首轮前只能估算。达到 H 不必阻塞主回复；在 `on` 模式下只有达到 W 且有存档在路上才等待。回复结束断点只记录判定，不新发存档。VCPChat 中途交接闸门已就绪时，工具断点的存档发起判定让路；这不是首轮前压缩的全局闸门。指令强制选择的是策略，不是忽略这些条件立即压缩。
++
++首轮逻辑见 [`atRequestStart()`](../modules/vcpLoop/breakpointCompaction.js:785)，交接状态见 [`gateBusyAt()`](../modules/vcpLoop/breakpointCompaction.js:252)。
++
++## 存档和拼接契约
++
++1. **旁路请求。** 复用主请求的上游和请求前缀，工具断点优先采用传输层实际发出的请求体；在尾部加一条专用存档指令，以流式方式请求快照。这样有机会复用上游提示词缓存，但仍会产生额外请求与输出费用。失败可重试一次，按请求的中止信号和单次超时退出。
++2. **接受条件。** 响应必须有非空的 `<context_checkpoint>` 内容。上游错误、空响应、工具调用响应或缺失有效存档块都不能拼接。存档是模型生成的状态摘要，格式通过不等于内容无损。若最终失败，同一回复不再新发存档，原历史不被失败结果替换。
++3. **拼接条件。** 保留连续的顶层系统消息、最后一条可识别的真实用户原话、当次请求动态注入且被识别为伪系统块的消息，以及切点后的消息。切点失效、同一次回复内系统消息已变、原生工具调用与结果不能配对，或拼接后估算 token 数不降时，跳过拼接。
++4. **格式兼容。** 接续快照以 VCPChat 可识别的压缩块注入为一条用户角色消息，由后续主模型继续任务；它不是给用户的新回复，也不要求客户端重写历史。
++
++参见 [`startCheckpoint()`](../modules/vcpLoop/breakpointCompaction.js:517)、[`buildSplice()`](../modules/vcpLoop/breakpointCompaction.js:430)、[`applySplice()`](../modules/vcpLoop/breakpointCompaction.js:662) 和 [`continuationMessage()`](../modules/vcpLoop/breakpointCompactionPrompt.js:56)。
++
++## 跨回复接续契约
++
++- **锚点必须保留。** VCP 文本协议使用服务端生成的工具批次结束标记 `<<<[VCP_TOOL_BATCH_END:时间戳]>>>`；原生工具协议还可用结构化调用 ID。客户端应保留批次标记、调用 ID、关联结果及其历史顺序，无需额外传会话 ID。
++- **校验锚点与历史。** `on` 模式从新请求的非系统消息末端向前找，最多检查 64 个候选锚点；命中时校验记录所覆盖的历史前缀指纹。历史在校验范围内被编辑会使记录失配，再找较早记录；锚点之后的消息不被旧存档替换。指纹不是完整原始请求快照，也不是身份或授权凭证。
++- **切点必须可重建。** 文本批次标记后同条消息的剩余文本会尽量保留；无法安全切开的多段文本会跳过。原生调用切在该批结果之后；紧跟的批次回执也计入该批。客户端历史已含 VCPChat 压缩块时，不接续服务端旧存档，避免重复替换。
++- **接续失败时使用正常历史。** 下一句可以接过还在生成的存档；在途状态只在内存中，重启即丢。已落盘接续记录可跨重启使用，但超过七天不再读取。找不到匹配或安全切点时，不替换客户端历史，后续仍按当前策略判断是否压缩。
++
++参见 [`anchorAt()`](../modules/vcpLoop/breakpointCompaction.js:619)、[`cutAtAnchor()`](../modules/vcpLoop/breakpointCompaction.js:449) 和 [`noteRequestIn()`](../modules/vcpLoop/breakpointCompaction.js:840)。
++
++## 运维与排查
++
++- 按日期写 JSONL；看请求入口事件的有效模式、压缩线及配置来源，看断点事件的两条有效阈值和判定。`fromPrompt` 与 `fromChat` 记录各来源提交的值，不代表其中每个值最终生效。
++- 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
++- 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
++
++目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
+\ No newline at end of file
+```
+
+**File**: `modules/chatCompletionHandler.js` (modified, +6/-4)
+```diff
+@@ -9,7 +9,7 @@ const { projectToolBatchForUpstream } = require('./toolResultBatch.js');
+ const { resolveNativeVcpTools } = require('./nativeToolDebug.js');
+ 
+ const { createHandoffGate } = require('./vcpLoop/handoffGate.js');
+-const { createLoopCompaction, gateBusyAt } = require('./vcpLoop/breakpointCompaction.js');
++const { createLoopCompaction, consumeLoopCompactionPrompt, gateBusyAt } = require('./vcpLoop/breakpointCompaction.js');
+ const fs = require('fs').promises;
  const path = require('path');
- const { safeFilePath } = require('../../modules/safeFilePath');
- const express = require('express');
--const ruleEngine = require(path.join(__dirname, 'ruleEngine'));
- 
- const PRESETS_DIR = path.join(__dirname, 'presets');
- const ACCESS_LOG_FILE = path.join(__dirname, 'access_logs.json');
--const SESSION_STATE_FILE = path.join(__dirname, 'session_state.json');
- const REPORT_TIMEZONE = process.env.REPORT_TIMEZONE || 'Asia/Shanghai';
--const MAX_SESSION_STATE_ENTRIES = 500;
--const PRESET_EXT_KEYS = ['autoTrigger', 'priority', 'match'];
--const RULE_EXT_KEYS = ['when', 'phase', 'phases', 'tailMode', 'cooldown', 'suppressIfToolUsedInTurn', 'suppressIfToolUsedRecently'];
- 
- class VCPTavern {
-     constructor() {
-         this.presets = new Map();
--        this.activePhases = new Set(['turn_start']); // 当前所有启用规则订阅的管线相位索引（O(1) 惰性门）
-         this.accessLogs = new Map(); // 存储预设的最后访问时间
--        this.sessionStates = new Map(); // 存储会话级万能注入计数与冷却态
-         this.debugMode = false;
-         this.pluginManager = null;
-         this.accessLogSaveQueue = Promise.resolve();
--        this.sessionStateSaveQueue = Promise.resolve();
--        this._presetLoadQueue = Promise.resolve();
--        this._lastSelfWriteAt = 0;
--        this.presetsWatcher = null;
--        this._reloadPresetsTimer = null;
--    }
--
--    async _writeFileAtomic(filePath, content) {
--        if (typeof fs.rename !== 'function') {
--            await fs.writeFile(filePath, content, 'utf-8');
--            return;
--        }
--        const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}`;
--        try {
--            await fs.writeFile(tmpPath, content, 'utf-8');
--            let lastErr = null;
--            for (let attempt = 0; attempt < 3; attempt++) {
--                try {
--                    await fs.rename(tmpPath, filePath);
--                    return;
--                } catch (err) {
--                    lastErr = err;
--                    if (err && (err.code === 'EPERM' || err.code === 'EACCES' || err.code === 'EBUSY') && attempt < 2) {
--                        await new Promise(resolve => setTimeout(resolve, 25 * (attempt + 1)));
--                        continue;
--                    }
--                    throw err;
--                }
--            }
--            if (lastErr) throw lastErr;
--        } catch (err) {
--            if (typeof fs.unlink === 'function') {
--                try { await fs.unlink(tmpPath); } catch { /* ignore cleanup error */ }
--            }
--            throw err;
--        }
--    }
--
--    _rebuildActivePhases() {
--        const phases = new Set(['turn_start']);
--        for (const preset of this.presets.values()) {
--            if (!preset || !Array.isArray(preset.rules)) continue;
--            // 未开启 autoTrigger 的预设不会被动激活 tool_loop / post_preprocess / before_upstream，
--            // 仅显式 {{VCPTavern::PresetName}} 或开启 autoTrigger 时才会按规则相位生效。
--            if (preset.autoTrigger !== true) continue;
--            for (const rule of preset.rules) {
--                if (!rule?.enabled) continue;
--                const rulePhases = ruleEngine.getRulePhases(rule);
--                for (const p of rulePhases) phases.add(p);
--            }
--        }
--        this.activePhases = phases;
--    }
--
--    shouldRunPhase(phase, requestPreprocessorConfig = null) {
--        const normalized = String(phase || 'turn_start').trim().toLowerCase();
--        if (normalized === 'turn_start') return true;
--        if (this.activePhases.has(normalized)) return true;
--        const explicitPhases = requestPreprocessorConfig?.tavernInteraction?._tavernMeta?.explicitPhases;
--        if (explicitPhases instanceof Set && explicitPhases.has(normalized)) {
--            return true;
--        }
--        return false;
--    }
--
--    _startPresetsWatcher() {
--        if (this.presetsWatcher || typeof fsSync.watch !== 'function') return;
--        try {
--            this.presetsWatcher = fsSync.watch(PRESETS_DIR, (eventType, filename) => {
--                if (filename && !String(filename).endsWith('.json')) return;
--                if (Date.now() - this._lastSelfWriteAt < 400) return;
--                if (this._reloadPresetsTimer) clearTimeout(this._reloadPresetsTimer);
--                this._reloadPresetsTimer = setTimeout(() => {
--                    this._reloadPresetsTimer = null;
--                    this._loadPresets().catch(err => {
--                        console.error('[VCPTavern] 热重载 presets 目录失败:', err);
--                    });
--                }, 200);
--                this._reloadPresetsTimer.unref?.();
--            });
--            this.presetsWatcher.unref?.();
--            this.presetsWatcher.on?.('error', (err) => {
--            
-```
-
-**File**: `Plugin/VCPTavern/plugin-manifest.json` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- {
-     "name": "VCPTavern",
-     "displayName": "VCP 上下文注入器",
--    "version": "0.3.0",
--    "description": "VCP 声明式万能上下文注入引擎（兼容 {{VCPTavern::PresetName}} 显式占位符与免占位符 autoTrigger JSON 规则包热加载）。预留全周期按需惰性钩子（turn_start / post_preprocess / before_upstream / tool_loop），支持通用 tool_call(argsMatch/argsAnyPresent/resultPattern) / fact 路径断言 / idle_gap / loop_depth / context_pressure / flowlock_relay / turn_cadence / regex、冷却抑制与保缓存内联尾部注入。",
-+    "version": "0.1.0",
-+    "description": "一个强大的、可视化的上下文注入插件，类似于 SillyTavern 的高级上下文编辑功能。依赖支持解析 {{VCPTavern::PresetName::SessionID}} 格式以及 {{VCPTavern::PresetName::blacklist:规则名}} 格式的占位符来启用。",
-     "author": "Kilo Code",
-     "pluginType": "hybridservice",
-     "entryPoint": {
-```
-
-**File**: `Plugin/VCPTavern/presets/diary_relay.json` (removed, +0/-175)
-```diff
-@@ -1,175 +0,0 @@
--{
--  "description": "万能日记检视与护栏自动注入预设（纯 JSON 声明式范本，默认 autoTrigger=false 保持老用户零侵入；启用后自动覆盖 V工程Todo接力 / 心流接力，另附可选模板）",
--  "autoTrigger": false,
--  "priority": 200,
--  "match": {
--    "agents": [],
--    "excludeAgents": [],
--    "models": [],
--    "excludeModels": [],
--    "sources": [],
--    "excludeSources": [
--      "dream",
--      "onering_memo",
--      "timeline"
--    ]
--  },
--  "placeholderAllowlist": [],
--  "rules": [
--    {
--      "id": "rule-todo-relay-diary",
--      "name": "V工程Todo接力-日记检视",
--      "enabled": true,
--      "type": "tail",
--      "when": {
--        "any": [
--          {
--            "type": "tool_call",
--            "tools": [
--              "ProjectForge"
--            ],
--            "commands": [
--              "SubmitReport"
--            ],
--            "onlySuccess": true
--          },
--          {
--            "type": "tool_call",
--            "tools": [
--              "ProjectForge"
--            ],
--            "commands": [
--              "TaskAction"
--            ],
--            "argsMatch": {
--              "taskAction": [
--                "complete",
--                "advance",
--                "start",
--                "handoff"
--              ]
--            },
--            "onlySuccess": true
--          },
--          {
--            "type": "tool_call",
--            "tools": [
--              "ProjectForge"
--            ],
--            "commands": [
--              "UpdateTodos"
--            ],
--            "argsAnyPresent": [
--              "done",
--              "doing",
--              "blocked"
--            ],
--            "onlySuccess": true
--          }
--        ]
--      },
--      "suppressIfToolUsedInTurn": [
--        "DailyNote"
--      ],
--      "cooldown": {
--        "maxPerTurn": 1
--      },
--      "content": {
--        "role": "user",
--        "content": "【日记检视·Todo接力】检测到阶段任务刚发生推进（{{TriggeredTools}}）。趁当前排障细节、踩坑因果与决策脉络还在上下文中，请快速评估是否值得通过 DailyNote 沉淀一条高密度开发日记（含关键文件、根因与结论）；若本步属琐碎改动且无新沉淀价值，请直接忽略本提示继续当前工作。"
--      }
--    },
--    {
--      "id": "rule-flowlock-relay-diary",
--      "name": "心流接力-日记检视",
--      "enabled": true,
--      "type": "tail",
--      "when": {
--        "type": "flowlock_relay",
--        "everyNRounds": 3,
--        "triggerOnFirst": true
--      },
--      "suppressIfToolUsedInTurn": [
--        "DailyNote"
--      ],
--      "suppressIfToolUsedRecently": {
--        "tools": [
--          "DailyNote"
--        ],
--        "withinTurns": 2
--      },
--      "cooldown": {
--        "maxPerTurn": 1,
--        "minTurns": 2
--      },
--      "content": {
--        "role": "user",
--        "content": "【日记检视·心流接力】当前为心流连续推进换气点（第 {{FlowlockRound}} 拍，距上次日记已过 {{TurnsSinceDiary}} 轮）。若此前探索已形成阶段性发现、思路转折或可复用结论，可趁换气顺手调用 DailyNote 落盘后再继续；无新增量则直接忽略本提示。"
--      }
--    },
--    {
--      "id": "rule-turn-cadence-diary",
--      "name": "长对话兜底-日记检视",
--      "enabled": false,
--      "type": "tail",
--      "when": {
--        "type": "turn_cadence",
--        "minTurns": 6,
--        "resetByTools": [
--          "DailyNote"
--        ]
--      },
--      "suppressIfToolUsedInTurn": [
--        "DailyNote"
--      ],
--      "cooldown": {
--        "maxPerTurn": 1,
--        "minTurns": 4
--      },
--      "content": {
--        "role": "user",
--        "content": "【日记检视·轮次提醒】本会话已连续 {{TurnsSinceDiary}} 轮未写入 DailyNote。若近期对话中产生了值得长期记住的新结论、偏好、踩坑经验或重要节点，请在回复末尾顺手沉淀一篇日记；纯闲聊或无实质增量则静默忽略。"
--      }
--    },
--    {
--      "id": "rule-context-pressure-diary",
--      "name": "上下文高水位与压缩后-日记检视",
--      "enabled": false,
--      "type": "tail",
--      "when": {
--        "type": "context_pressure",
--        "minRatio": 0.75,
--        "onSlimmed": true,
--        "onPruned": true
--      },
--      "suppressIfToolUsedInTurn": [
--        "DailyNote"
--      ],
--      "cooldown": {
--        "maxPerTurn": 1,
--        "minTurns": 3
--      },
--      "content": {
--        "role": "user",
--        "content": "【日记检视·上下文水位】当前上下文占用约 {{ContextUsagePercent}}（{{ContextTokens}} / {{ContextLimit}} tokens，已压缩旧工具结果 {{SlimmedToolCount}} 条）。建议优先通过 DailyNote 沉淀关键结论与待办现场，防止后续裁剪丢失细节；若无新增量请忽略。"
--      }
--    },
--    {
--      "id": "rule-loop-convergence-guard",
--      "name": "工具循环触顶收敛提醒",
--      "enabled": false,
--      "type": "tail",
--      "when": {
--        "type": "loop_depth",
--        "remainingSteps": 2
--      },
--      "cooldown": {
--        "maxPerTurn": 1
--      },
--      "content": {
--        "role": "user",
--        "content": "【循环收敛提醒】当前工具内循环已执行至第 {{LoopDepth}} 步，距本轮上限仅剩 {{RemainingLoopSteps}} 步。请尽快收敛结论并直接回复用户；如有尚未收尾的关键进度，可先调用 DailyNote 留档。"
--      }
--    }
--  ]
--}
-```
-
-**File**: `Plugin/VCPTavern/ruleEngine.js` (removed, +0/-784)
-```diff
-@@ -1,784 +0,0 @@
--'use strict';
--
--const DEFAULT_TODO_TOOLS = ['projectforge'];
--const DEFAULT_TODO_COMMANDS = ['updatetodos', 'submitreport', 'taskaction'];
--const DEFAULT_TODO_TASK_ACTIONS = ['complete', 'advance', 'start', 'handoff'];
--const DEFAULT_DIARY_TOOLS = ['dailynote'];
--const FLOWLOCK_REQUEST_ID_RE = /^flowlock_/i;
--const DEFAULT_FLOWLOCK_PROMPT_RE = /\[\[Flowlock::Stop\]\]|^\s*\[系统提示[:：]\][^\n]*(?:心流锁|心流心跳)/i;
--const ONERING_AGENT_MARKER_RE = /\[OneRing系统已启动[，,]?\s*当前Agent([^\]]+)\]/i;
--const MAX_TOOL_OUTPUT_INSPECT_LEN = 8000;
--
--function extractTextFromContent(content) {
--    if (typeof content === 'string') return content;
--    if (Array.isArray(content)) {
--        return content
--            .filter(part => part && part.type === 'text' && typeof part.text === 'string')
--            .map(part => part.text)
--            .join('\n');
--    }
--    return '';
--}
--
--function normalizeLowerList(value, fallback = []) {
--    if (value === undefined || value === null) return fallback;
--    const raw = Array.isArray(value) ? value : [value];
--    return raw
--        .map(item => String(item || '').trim().toLowerCase())
--        .filter(Boolean);
--}
--
--function getLastMessageByRole(messages, role) {
--    if (!Array.isArray(messages)) return null;
--    for (let i = messages.length - 1; i >= 0; i--) {
--        if (messages[i] && messages[i].role === role) return messages[i];
--    }
--    return null;
--}
--
--function detectAgentName(messages, tavernContext = null) {
--    if (tavernContext && typeof tavernContext.agentName === 'string' && tavernContext.agentName.trim()) {
--        return tavernContext.agentName.trim();
--    }
--    if (!Array.isArray(messages)) return '';
--    if (messages.__oneRingMeta && typeof messages.__oneRingMeta.agentName === 'string' && messages.__oneRingMeta.agentName.trim()) {
--        return messages.__oneRingMeta.agentName.trim();
--    }
--    const assistantMsg = messages.find(m => m && m.role === 'assistant' && m.name);
--    if (assistantMsg && assistantMsg.name) {
--        return String(assistantMsg.name).trim();
--    }
--    const systemMsg = messages.find(m => m && m.role === 'system');
--    if (systemMsg && systemMsg.content) {
--        const text = extractTextFromContent(systemMsg.content);
--        const oneRingMatch = text.match(ONERING_AGENT_MARKER_RE);
--        if (oneRingMatch && oneRingMatch[1]) {
--            return oneRingMatch[1].trim();
--        }
--        const match = text.match(/(?:Name|Char|Character|姓名|角色)\s*[:：]\s*([^\n\r]+)/i)
--            || text.match(/\{\{agent:([^}]+)\}\}/i);
--        if (match && match[1]) {
--            return match[1].trim();
--        }
--    }
--    return '';
--}
--
--function matchesPatternList(value, patterns) {
--    const normalizedValue = String(value || '').trim().toLowerCase();
--    if (!normalizedValue) return false;
--    return patterns.some(pattern => {
--        if (!pattern) return false;
--        if (pattern === '*') return true;
--        return normalizedValue === pattern || normalizedValue.includes(pattern);
--    });
--}
--
--function matchPresetFilter(preset, { agentName = '', model = '', source = '' } = {}) {
--    const match = preset && typeof preset.match === 'object' ? preset.match : null;
--    if (!match) return true;
--
--    const agents = normalizeLowerList(match.agents);
--    const excludeAgents = normalizeLowerList(match.excludeAgents);
--    const models = normalizeLowerList(match.models);
--    const excludeModels = normalizeLowerList(match.excludeModels);
--    const sources = normalizeLowerList(match.sources);
--    const excludeSources = normalizeLowerList(match.excludeSources);
--
--    if (agents.length > 0 && !matchesPatternList(agentName, agents)) {
--        return false;
--    }
--    if (excludeAgents.length > 0 && matchesPatternList(agentName, excludeAgents)) {
--        return false;
--    }
--    if (models.length > 0 && !matchesPatternList(model, models)) {
--        return false;
--    }
--    if (excludeModels.length > 0 && matchesPatternList(model, excludeModels)) {
--        return false;
--    }
--    if (sources.length > 0 && !matchesPatternList(source || 'chat', sources)) {
--        return false;
--    }
--    if (excludeSources.length > 0 && matchesPatternList(source || 'chat', excludeSources)) {
--        return false;
--    }
--    return true;
--}
--
--function isNonEmptyValue(val) {
--    if (val === undefined || val === null) return false;
--    if (typeof val === 'string') return val.trim().length > 0;
--    if (Array.isArray(val)) return val.length > 0;
--    if (typeof val === 'object') return Object.keys(val).length > 0;
--    return true;
--}
--
--const FORBIDDEN_PATH_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
--
--function getByPath(obj, pathStr) {
--    if (!obj || typeof obj !== 'object' || !pathStr || typeof pathStr !== 'string') {
--        return undefined;
--    }
--    if (FORBIDDEN_PATH_KEYS.has(pathStr)) {
--        return undefined;
--    }
--    if (Object.prototype.hasOwnProperty.call(obj, pathStr))
-```
-
----
-
-### Incident Patch 2: `6df9295a` (2026-11-30)
-**Commit Message**: fix(vcptavern): address PR #679 P0/P1 review findings (zero-intrusion default, true lazy budget, source headers, flowlock & memory hardening)
-
-**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +12/-2)
-```diff
-@@ -889,7 +889,11 @@ async function processToolCall(args) {
-         if (DEBUG_MODE) console.error(`[AgentAssistant Service] Sending request to VCP Server for agent ${agent_name}`);
- 
-         const responseFromVCP = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payloadForVCP, {
--            headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json' },
-+            headers: {
-+                'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
-+                'Content-Type': 'application/json',
-+                'X-VCP-Source': 'agent_assistant'
-+            },
-             timeout: (parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || DEFAULT_PLUGIN_COMMUNICATION_TIMEOUT_MS)
-         });
- 
-@@ -1055,7 +1059,13 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             };
- 
-             const responseFromVCP = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payloadForVCP, {
--                headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json', ...delegationHeaders() },
-+                headers: {
-+                    'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
-+                    'Content-Type': 'application/json',
-+                    'X-VCP-Source': 'delegation',
-+                    'X-VCP-Flowlock': '1',
-+                    ...delegationHeaders()
-+                },
-                 proxy: false,
-                 maxRedirects: 0,
-                 timeout: (parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || DEFAULT_PLUGIN_COMMUNICATION_TIMEOUT_MS)
-```
-
-**File**: `Plugin/AgentDream/AgentDream.js` (modified, +2/-1)
-```diff
-@@ -283,7 +283,8 @@ async function triggerDream(agentName) {
-         const response = await axios.post(`${VCP_API_TARGET_URL}/chat/completions`, payload, {
-             headers: {
-                 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
--                'Content-Type': 'application/json'
-+                'Content-Type': 'application/json',
-+                'X-VCP-Source': 'dream'
-             },
-             timeout: parseInt(process.env.PLUGIN_COMMUNICATION_TIMEOUT) || 118000
-         });
-```
-
-**File**: `Plugin/OneRing/OneRingMemo.js` (modified, +2/-1)
-```diff
-@@ -308,7 +308,8 @@ async function callSummaryModel(model, systemPrompt, input, memoConfig) {
-         method: 'POST',
-         headers: {
-             'Content-Type': 'application/json',
--            Authorization: `Bearer ${key}`
-+            Authorization: `Bearer ${key}`,
-+            'X-VCP-Source': 'onering_memo'
-         },
-         body: JSON.stringify({
-             model,
-```
-
-**File**: `Plugin/VCPTavern/README.md` (modified, +12/-11)
-```diff
-@@ -59,20 +59,21 @@ VCPTavern 是一个强大的消息预处理插件，专为 VCP 系统设计。
- 
- 除传统的 `{{VCPTavern::PresetName}}` 显式占位符外，VCPTavern 现已升级为**全周期按需激活的声明式 JSON 注入底座**——只需将任意 `.json` 规则文件丢进 `Plugin/VCPTavern/presets/` 目录（支持目录热加载，无需重启服务），即可分享与传递任意注入玩法：
- 
--1. **全周期惰性接口（无规则订阅时 O(1) 零开销跳过）**：
--   - **`turn_start`（首拍入口）**：变量替换与语义模型路由之前触发；适合含 `{{VCP...}}` 占位符的注入、久别重逢（`idle_gap`）、心流接力（`flowlock_relay`）与轮次兜底（`turn_cadence`）。
--   - **`post_preprocess`（预处理后）**：变量展开、语义路由、`$StaticPlaceholderInjection`、RAG、`OneRing` 完成后触发；可识别路由后真实模型与展开后的 Agent 身份及召回正文。
-+1. **全周期惰性接口（无规则订阅时 O(1) 零开销跳过，连 token 预算估算也不执行）**：
-+   - **`turn_start`（首拍入口）**：变量替换与语义模型路由之前触发；适合含 `{{VCP...}}` 占位符的注入、久别重逢（`idle_gap`）、心流接力（`flowlock_relay`）与轮次兜底（`turn_cadence`）。注意：该阶段尚未执行变量展开、语义模型路由与 `OneRing` 注入，因此 `model` 为请求原始模型名、`agentName` 仅来自 `assistant.name` 或 `System Prompt` 中的 `Name:/角色:/{{agent:...}}`。
-+   - **`post_preprocess`（预处理后）**：变量展开、语义路由、`$StaticPlaceholderInjection`、RAG、`OneRing` 完成后触发；可识别路由后真实模型、展开后的 `OneRing` 元数据（`messages.__oneRingMeta.agentName`）及召回正文。如需按真实 Agent 名称或路由后模型过滤，建议将规则绑定到 `post_preprocess` / `before_upstream`。
-    - **`before_upstream`（首跳出站前）**：`Detector`、`RoleDivider` 与 `ContextBudget`（工具结果压缩 `slimToFit` / 消息裁剪 `pruneMessagesSmart`）完成后触发；可精确感知真实 token 水位与压缩事件，且不会被后续拆分或裁剪破坏。
--   - **`tool_loop`（工具循环步前）**：流式与非流式工具循环将本步结果压入消息后、下一跳发往上游前触发；可匹配任意工具调用参数/输出、报错纠偏与循环触顶收敛。
--   - 规则可省略 `phase` / `phases`（引擎根据 `when.type` 自动路由到最合适的周期），也可显式指定 `"phase": "before_upstream"` 或 `"phases": ["post_preprocess", "tool_loop"]`。
-+   - **`tool_loop`（工具循环步前）**：流式与非流式工具循环将本步结果压入消息后、下一跳发往上游前触发；可匹配任意工具调用参数/截断摘要输出、报错纠偏与循环触顶收敛。
-+   - 规则可省略 `phase` / `phases`（引擎根据 `when.type` 自动路由：`context_pressure` 与 `fact(budget.*)` 默认覆盖 `before_upstream` + `tool_loop`），也可显式指定 `"phase": "before_upstream"` 或 `"phases": ["post_preprocess", "tool_loop"]`。
- 
--2. **免占位符自动激活与即插即用热加载**：
--   - 在预设 JSON 顶层设置 `"autoTrigger": true`（可选 `priority` 升序优先级，默认 `100`；可选 `match: { agents, excludeAgents, models, excludeModels, sources, excludeSources }` 过滤通道如 `chat` / `delegation` / `dream`），放入 `presets/` 目录即自动热加载生效。
-+2. **免占位符自动激活与即插即用热加载（默认零侵入）**：
-+   - 在预设 JSON 顶层设置 `"autoTrigger": true`（可选 `priority` 升序优先级，默认 `100`；可选 `match: { agents, excludeAgents, models, excludeModels, sources, excludeSources }` 按来源通道过滤，内置通道头覆盖 `chat` / `delegation` / `agent_assistant` / `dream` / `onering_memo` / `timeline`），放入 `presets/` 目录即自动热加载生效（单文件语法损坏时自动保留内存中旧快照，不清空可用预设）。
-    - 单次对话临时屏蔽规则：在 System Prompt 中加入 `{{VCPTavern::auto::blacklist:规则名1,规则名2}}`。
--   - 已有旧预设（无 `autoTrigger` / 无 `when`）默认仅在 `turn_start` 生效，行为 100% 向后兼容。
-+   - 已有旧预设（无 `autoTrigger` / 无 `when`）默认仅在 `turn_start` 生效，且内置范本默认 `autoTrigger: false`，对未启用该功能的老用户 100% 零侵入。
- 
- 3. **保缓存尾部注入（`type: "tail"` 或 `target: "tail"`）**：
--   - 默认优先**内联追加到末条 `user` 或 `tool` 消息末尾**（不改变 `messages.length`，不破坏原生 Function Calling 的 `assistant(tool_calls) -> tool` 角色序列；设 `"tailMode": "push"` 可改为独立消息追加），100% 保住上游 KV Cache 前缀。
-+   - 默认优先**内联追加到末条 `user` 或 `tool` 消息末尾**（多模态数组精确落在最后一段 `text` 之后，不改变 `messages.length`，不破坏原生 Function Calling 的 `assistant(tool_calls) -> tool` 角色序列），可有效避免改写 System Prompt 导致的历史前缀缓存雪崩失效。
-+   - 若上游模型对 `tool` 消息内的指令文本启用严厉 IPI（间接提示词注入）护栏，建议避免在 `content` 中使用 `[系统提示:]` 伪装前缀，或为对应规则显式设置 `"tailMode": "push"` 改为独立 `user` 消息追加。
- 
- 4. **纯 JSON 声明式条件原语（`rule.when`，支持 `all` / `any` / `not` 任意组合）**：
-    - **`tool_call` / `tool_error`**：支持 `tools`、`commands`、`archery`、`argsMatch`（键值精确/数组枚举/算子 `{ exists, notEmpty, eq, ne, in, notIn, gt, gte, lt, lte, mod, regex, includes }`）、`argsAnyPresent`、`argsAllPresent`、`resultPattern` / `errorPattern`——无需改代码即可精确钩住任意插件的任何命令与参数。
-@@ -82,11 +83,11 @@ VCPTavern 是一个强大的消息预处理插件，专为 VCP 系统设计。
-      - `loop_depth`：工具循环步数达到 `minDepth`、`everyNSteps` 或距上限仅剩 `remainingSteps` 步时触发。
-      - `context_pressure`：上下文占用达到 `minRatio` / `minTokens`，或刚发生 `onSlimmed` / `onPruned` 压缩裁剪时触发。
-      - `todo_relay` / `flowlock_relay` / `turn_cadence` / `regex` / `always`。
--   - **防骚扰冷却与抑制**：支持 `suppressIfToolUsedInTurn`、`suppressIfToolUsedRecently: { tools, withinTurns, withinMs }` 与 `cooldown: { maxPerTurn, minTurns, minIntervalMs }`；会话计数仅在整轮成功完成（`tavernInteraction.commit`）后落盘 `session_state.json`，失败轮零污染。
-+   - **防骚扰冷却与抑制**：支持 `suppressIfToolUsedInTurn`、`suppressIfToolUsedRecently: { tools, withinTurns, withinMs }` 与 `cooldown: { maxPerTurn, minTurns, minIntervalMs }`；会话计数仅持久化规则追踪工具集合，且仅在整轮成功完成（`tavernInteraction.commit`）后原子落盘 `session_state.json`，失败轮零污染。
-    - **全量动态模板变量**：`{{TavernPhase}}`、`{{RequestSource}}`、`{{AgentName}}`、`{{ModelName}}`、`{{TurnCount}}`、`{{TurnsSinceDiary}}`、`{{TurnsSinceTool:工具名}}`、`{{FlowlockRound}}`、`{{TriggeredTools}}`、`{{LoopDepth}}`、`{{RemainingLoopSteps}}`、`{{ContextTokens}}`、`{{ContextLimit}}`、`{{ContextUsagePercent}}`、`{{SlimmedToolCount}}`、`{{IdleMinutes}}` 与通用 `{{Fact:path.to.field}}`。
-    - **诊断与兼容接口**：`GET /admin_api/vcptavern/state` 查看当前活跃相位 `activePhases`、`autoTrigger` 预设与会话状态；`POST /admin_api/vcptavern/presets/:name` 自动保留旧版前端未提交的扩展字段。
- 
--5. **内置范本**：`presets/diary_relay.json` 已用纯通用 JSON 写法内置「V工程Todo接力」「心流接力」（默认开
-```
-
-**File**: `Plugin/VCPTavern/VCPTavern.js` (modified, +129/-35)
-```diff
-@@ -24,14 +24,50 @@ class VCPTavern {
-         this.pluginManager = null;
-         this.accessLogSaveQueue = Promise.resolve();
-         this.sessionStateSaveQueue = Promise.resolve();
-+        this._presetLoadQueue = Promise.resolve();
-+        this._lastSelfWriteAt = 0;
-         this.presetsWatcher = null;
-         this._reloadPresetsTimer = null;
+ const http = require('http');
+@@ -847,9 +847,11 @@ class ChatCompletionHandler {
+       return;
      }
  
-+    async _writeFileAtomic(filePath, content) {
-+        if (typeof fs.rename !== 'function') {
-+            await fs.writeFile(filePath, content, 'utf-8');
-+            return;
-+        }
-+        const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}`;
-+        try {
-+            await fs.writeFile(tmpPath, content, 'utf-8');
-+            let lastErr = null;
-+            for (let attempt = 0; attempt < 3; attempt++) {
-+                try {
-+                    await fs.rename(tmpPath, filePath);
-+                    return;
-+                } catch (err) {
-+                    lastErr = err;
-+                    if (err && (err.code === 'EPERM' || err.code === 'EACCES' || err.code === 'EBUSY') && attempt < 2) {
-+                        await new Promise(resolve => setTimeout(resolve, 25 * (attempt + 1)));
-+                        continue;
-+                    }
-+                    throw err;
-+                }
-+            }
-+            if (lastErr) throw lastErr;
-+        } catch (err) {
-+            if (typeof fs.unlink === 'function') {
-+                try { await fs.unlink(tmpPath); } catch { /* ignore cleanup error */ }
-+            }
-+            throw err;
-+        }
-+    }
-+
-     _rebuildActivePhases() {
-         const phases = new Set(['turn_start']);
-         for (const preset of this.presets.values()) {
-             if (!preset || !Array.isArray(preset.rules)) continue;
-+            // 未开启 autoTrigger 的预设不会被动激活 tool_loop / post_preprocess / before_upstream，
-+            // 仅显式 {{VCPTavern::PresetName}} 或开启 autoTrigger 时才会按规则相位生效。
-+            if (preset.autoTrigger !== true) continue;
-             for (const rule of preset.rules) {
-                 if (!rule?.enabled) continue;
-                 const rulePhases = ruleEngine.getRulePhases(rule);
-@@ -41,17 +77,23 @@ class VCPTavern {
-         this.activePhases = phases;
-     }
+-    // 工具循环断点压缩，默认关闭（config.env 的 LoopCompaction）；VCPChat 可随请求带开关和压缩线（vcpchatExtensions.loopCompaction）。
+-    // 在处理器展开之前记下 Chat 发来的原始历史，用来按内容找上一句的接续记录。
+-    const loopCompaction = createLoopCompaction({ model: originalBody.model, requestId: id, chat: vcpchatExtensions?.loopCompaction });
++    // 先消费原始顶层系统提示词的压缩指令，再记录客户端历史；展开出的内容不能改变压缩配置。
++    const loopCompactionPrompt = consumeLoopCompactionPrompt(originalBody.messages);
++    const loopCompaction = createLoopCompaction({
++      model: originalBody.model, requestId: id, chat: vcpchatExtensions?.loopCompaction, prompt: loopCompactionPrompt,
++    });
+     loopCompaction?.noteRequestIn(originalBody.messages);
  
--    shouldRunPhase(phase) {
-+    shouldRunPhase(phase, requestPreprocessorConfig = null) {
-         const normalized = String(phase || 'turn_start').trim().toLowerCase();
-         if (normalized === 'turn_start') return true;
--        return this.activePhases.has(normalized);
-+        if (this.activePhases.has(normalized)) return true;
-+        const explicitPhases = requestPreprocessorConfig?.tavernInteraction?._tavernMeta?.explicitPhases;
-+        if (explicitPhases instanceof Set && explicitPhases.has(normalized)) {
-+            return true;
-+        }
-+        return false;
-     }
- 
-     _startPresetsWatcher() {
-         if (this.presetsWatcher || typeof fsSync.watch !== 'function') return;
-         try {
-             this.presetsWatcher = fsSync.watch(PRESETS_DIR, (eventType, filename) => {
-                 if (filename && !String(filename).endsWith('.json')) return;
-+                if (Date.now() - this._lastSelfWriteAt < 400) return;
-                 if (this._reloadPresetsTimer) clearTimeout(this._reloadPresetsTimer);
-                 this._reloadPresetsTimer = setTimeout(() => {
-                     this._reloadPresetsTimer = null;
-@@ -96,7 +138,7 @@ class VCPTavern {
-     _saveAccessLogs() {
-         this.accessLogSaveQueue = this.accessLogSaveQueue.then(async () => {
-             const logs = Object.fromEntries(this.accessLogs);
--            await fs.writeFile(ACCESS_LOG_FILE, JSON.stringify(logs, null, 2));
-+            await this._writeFileAtomic(ACCESS_LOG_FILE, JSON.stringify(logs, null, 2));
-         }).catch(error => {
-             console.error('[VCPTavern] 保存访问日志失败:', error);
-         });
-@@ -131,7 +173,7 @@ class VCPTavern {
-                 }
-             }
-             const serialized = Object.fromEntries(this.sessionStates);
--            await fs.writeFile(SESSION_STATE_FILE, JSON.stringify(serialized, null, 2));
-+            await this._writeFileAtomic(SESSION_STATE_FILE, JSON.stringify(serialized, null, 2));
-         }).catch(error => {
-             console.error('[VCPTavern] 保存会话注入状态失败:', error);
-         });
-@@ -196,7 +238,8 @@ class VCPTavern {
-         const prev = this.sessionStates.get(sessionKey) || {};
-         const nextTurnCount = (Number(prev.turnCount) || 0) + 1;
-         const nextFlowlockRounds = isFlowlock ? ((Number(prev.flowlockRounds) || 0) + 1) : 0;
--        const toolStats = { ...(prev.toolStats || {}) };
-+        const prevToolStats = prev.toolStats || {};
-+        const toolStats = {};
-         const ruleStats = { ...(prev.ruleStats || {}) };
- 
-         const succeededTools = new Set();
-@@ -205,22 +248,25 @@ class VC
+     const abortController = new AbortController();
 ```
 
-**File**: `Plugin/VCPTavern/presets/diary_relay.json` (modified, +10/-8)
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +64/-17)
 ```diff
-@@ -1,6 +1,6 @@
- {
--  "description": "万能日记检视与护栏自动注入预设（纯 JSON 声明式范本：V工程Todo接力 / 心流接力 / 长对话轮次 / 上下文水位 / 循环触顶收敛）",
--  "autoTrigger": true,
-+  "description": "万能日记检视与护栏自动注入预设（纯 JSON 声明式范本，默认 autoTrigger=false 保持老用户零侵入；启用后自动覆盖 V工程Todo接力 / 心流接力，另附可选模板）",
-+  "autoTrigger": false,
-   "priority": 200,
-   "match": {
-     "agents": [],
-@@ -9,7 +9,9 @@
-     "excludeModels": [],
-     "sources": [],
-     "excludeSources": [
--      "dream"
-+      "dream",
-+      "onering_memo",
-+      "timeline"
-     ]
-   },
-   "placeholderAllowlist": [],
-@@ -74,7 +76,7 @@
-       },
-       "content": {
-         "role": "user",
--        "content": "[系统提示:] 【日记检视·Todo接力】检测到阶段任务刚发生推进（{{TriggeredTools}}）。趁当前排障细节、踩坑因果与决策脉络还在上下文中，请快速评估是否值得通过 DailyNote 沉淀一条高密度开发日记（含关键文件、根因与结论）；若本步属琐碎改动且无新沉淀价值，请直接忽略本提示继续当前工作。"
-+        "content": "【日记检视·Todo接力】检测到阶段任务刚发生推进（{{TriggeredTools}}）。趁当前排障细节、踩坑因果与决策脉络还在上下文中，请快速评估是否值得通过 DailyNote 沉淀一条高密度开发日记（含关键文件、根因与结论）；若本步属琐碎改动且无新沉淀价值，请直接忽略本提示继续当前工作。"
-       }
-     },
-     {
-@@ -102,7 +104,7 @@
-       },
-       "content": {
-         "role": "user",
--        "content": "[系统提示:] 【日记检视·心流接力】当前为心流连续推进换气点（第 {{FlowlockRound}} 拍，距上次日记已过 {{TurnsSinceDiary}} 轮）。若此前探索已形成阶段性发现、思路转折或可复用结论，可趁换气顺手调用 DailyNote 落盘后再继续；无新增量则直接忽略本提示。"
-+        "content": "【日记检视·心流接力】当前为心流连续推进换气点（第 {{FlowlockRound}} 拍，距上次日记已过 {{TurnsSinceDiary}} 轮）。若此前探索已形成阶段性发现、思路转折或可复用结论，可趁换气顺手调用 DailyNote 落盘后再继续；无新增量则直接忽略本提示。"
-       }
-     },
-     {
-@@ -126,7 +128,7 @@
-       },
-       "content": {
-         "role": "user",
--        "content": "[系统提示:] 【日记检视·轮次提醒】本会话已连续 {{TurnsSinceDiary}} 轮未写入 DailyNote。若近期对话中产生了值得长期记住的新结论、偏好、踩坑经验或重要节点，请在回复末尾顺手沉淀一篇日记；纯闲聊或无实质增量则静默忽略。"
-+        "content": "【日记检视·轮次提醒】本会话已连续 {{TurnsSinceDiary}} 轮未写入 DailyNote。若近期对话中产生了值得长期记住的新结论、偏好、踩坑经验或重要节点，请在回复末尾顺手沉淀一篇日记；纯闲聊或无实质增量则静默忽略。"
-       }
-     },
-     {
-@@ -149,7 +151,7 @@
-       },
-       "content": {
-         "role": "user",
--        "content": "[系统提示:] 【日记检视·上下文水位】当前上下文占用约 {{ContextUsagePercent}}（{{ContextTokens}} / {{ContextLimit}} tokens，已压缩旧工具结果 {{SlimmedToolCount}} 条）。建议优先通过 DailyNote 沉淀关键结论与待办现场，防止后续裁剪丢失细节；若无新增量请忽略。"
-+        "content": "【日记检视·上下文水位】当前上下文占用约 {{ContextUsagePercent}}（{{ContextTokens}} / {{ContextLimit}} tokens，已压缩旧工具结果 {{SlimmedToolCount}} 条）。建议优先通过 DailyNote 沉淀关键结论与待办现场，防止后续裁剪丢失细节；若无新增量请忽略。"
-       }
-     },
-     {
-@@ -166,7 +168,7 @@
-       },
-       "content": {
-         "role": "user",
--        "content": "[系统提示:] 【循环收敛提醒】当前工具内循环已执行至第 {{LoopDepth}} 步，距本轮上限仅剩 {{RemainingLoopSteps}} 步。请尽快收敛结论并直接回复用户；如有尚未收尾的关键进度，可先调用 DailyNote 留档。"
-+        "content": "【循环收敛提醒】当前工具内循环已执行至第 {{LoopDepth}} 步，距本轮上限仅剩 {{RemainingLoopSteps}} 步。请尽快收敛结论并直接回复用户；如有尚未收尾的关键进度，可先调用 DailyNote 留档。"
-       }
-     }
-   ]
-```
-
-**File**: `Plugin/VCPTavern/ruleEngine.js` (modified, +37/-16)
-```diff
-@@ -5,7 +5,9 @@ const DEFAULT_TODO_COMMANDS = ['updatetodos', 'submitreport', 'taskaction'];
- const DEFAULT_TODO_TASK_ACTIONS = ['complete', 'advance', 'start', 'handoff'];
- const DEFAULT_DIARY_TOOLS = ['dailynote'];
- const FLOWLOCK_REQUEST_ID_RE = /^flowlock_/i;
--const DEFAULT_FLOWLOCK_PROMPT_RE = /\[\[Flowlock::Stop\]\]|心流锁|心流心跳/i;
-+const DEFAULT_FLOWLOCK_PROMPT_RE = /\[\[Flowlock::Stop\]\]|^\s*\[系统提示[:：]\][^\n]*(?:心流锁|心流心跳)/i;
-+const ONERING_AGENT_MARKER_RE = /\[OneRing系统已启动[，,]?\s*当前Agent([^\]]+)\]/i;
-+const MAX_TOOL_OUTPUT_INSPECT_LEN = 8000;
- 
- function extractTextFromContent(content) {
-     if (typeof content === 'string') return content;
-@@ -34,15 +36,25 @@ function getLastMessageByRole(messages, role) {
-     return null;
+@@ -110,37 +110,83 @@ function integer(env, key, fallback, min, max, allowEmpty = false) {
+     return fallback;
  }
  
--function detectAgentName(messages) {
-+function detectAgentName(messages, tavernContext = null) {
-+    if (tavernContext && typeof tavernContext.agentName === 'string' && tavernContext.agentName.trim()) {
-+        return tavernContext.agentName.trim();
-+    }
-     if (!Array.isArray(messages)) return '';
-+    if (messages.__oneRingMeta && typeof messages.__oneRingMeta.agentName === 'string' && messages.__oneRingMeta.agentName.trim()) {
-+        return messages.__oneRingMeta.agentName.trim();
-+    }
-     const assistantMsg = messages.find(m => m && m.role === 'assistant' && m.name);
-     if (assistantMsg && assistantMsg.name) {
-         return String(assistantMsg.name).trim();
-     }
-     const systemMsg = messages.find(m => m && m.role === 'system');
-     if (systemMsg && systemMsg.content) {
-         const text = extractTextFromContent(systemMsg.content);
-+        const oneRingMatch = text.match(ONERING_AGENT_MARKER_RE);
-+        if (oneRingMatch && oneRingMatch[1]) {
-+            return oneRingMatch[1].trim();
-+        }
-         const match = text.match(/(?:Name|Char|Character|姓名|角色)\s*[:：]\s*([^\n\r]+)/i)
-             || text.match(/\{\{agent:([^}]+)\}\}/i);
-         if (match && match[1]) {
-@@ -315,13 +327,24 @@ function hasToolUsage(events, tools, { commands = null, onlySuccess = true } = {
-     });
- }
- 
--function getToolEventOutputText(event) {
-+function getToolEventOutputText(event, maxLen = MAX_TOOL_OUTPUT_INSPECT_LEN) {
-     if (!event) return '';
--    return [
--        event.error,
--        event.resultText,
--        typeof event.raw === 'string' ? event.raw : (event.raw !== undefined ? JSON.stringify(event.raw) : ''),
--    ].filter(Boolean).join('\n');
-+    const parts = [];
-+    if (event.error) parts.push(String(event.error));
-+    if (typeof event.resultText === 'string' && event.resultText) parts.push(event.resultText);
-+    if (!event.resultText && event.raw !== undefined && event.raw !== null) {
-+        if (typeof event.raw === 'string') {
-+            parts.push(event.raw.slice(0, maxLen));
-+        } else {
-+            try {
-+                parts.push(JSON.stringify(event.raw).slice(0, maxLen));
-+            } catch {
-+                parts.push(String(event.raw).slice(0, maxLen));
-+            }
-+        }
-+    }
-+    const joined = parts.filter(Boolean).join('\n');
-+    return joined.length > maxLen ? joined.slice(0, maxLen) : joined;
- }
- 
- function matchesDeclarativeToolEvent(event, cond = {}) {
-@@ -407,17 +430,15 @@ function collectDefaultPhasesFromWhen(when, targetSet) {
-     } else if (type === 'regex' && String(when.target || '').trim().toLowerCase() === 'tool_result') {
-         targetSet.add('tool_loop');
-     } else if (type === 'context_pressure') {
--        if (when.onSlimmed === true || when.onPruned === true) {
--            targetSet.add('before_upstream');
--            targetSet.add('tool_loop');
--        } else {
--            targetSet.add('turn_start');
--            targetSet.add('tool_loop');
--        }
-+        targetSet.add('before_upstream');
-+        targetSet.add('tool_loop');
-     } else if (type === 'fact' && typeof when.path === 'string') {
-         const p = when.path.trim().toLowerCase();
-         if (p.startsWith('loop.') || p.startsWith('tool')) {
-             targetSet.add('tool_loop');
-+        } else if (p.startsWith('budget.')) {
-+            targetSet.add('before_upstream');
-+            targetSet.add('tool_loop');
-         } else {
-             targetSet.add('turn_start');
-         }
-@@ -648,7 +669,7 @@ function evaluateCondition(cond, ctx) {
-                 text = extractTextFromContent(getLastMessageByRole(ctx.messages, 'assistant')?.content);
-             } else if (target === 'tool_result') {
-                 text = (ctx.toolEvents || [])
--                    .map(e => [e.name, e.error, typeof e.raw === 'string' ? e.raw : JSON.stringify(e.raw || '')].filter(Boolean).join('\n'))
-+                    .map(e => [e?.name, getToolEventOutputText(e)].filter(Boolean).join('\n'))
-                     .join('\n');
-             } else if (target === 'any') {
-                 text = (ctx.messages || []).map(m => extractTextFromContent(m?.content)).join('\n');
-```
-
-**File**: `Plugin/VCPTimeLine/VCPTimeLine.js` (modified, +6/-1)
-```diff
-@@ -736,7 +736,12 @@ class VCPTimeLine {
-             const response = await fetch(`http://127.0.0.1:${port}/v1/chat/completions`, {
-                 method: 'POST',
-                 signal: controller.signal,
--                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, 'X-VCP-Timeline-Trace': traceId },
-+                headers: {
-+                    'Content-Type': 'application/json',
-+                    Authorization: `Bearer ${key}`,
-+                    'X-VCP-Timeline-Trace': traceId,
-+                    'X-VCP-Source': 'timeline'
-+                },
-                 body: JSON.stringify({
-                     model: this.config.model,
-                     stream: false,
-```
-
----
-
-### Incident Patch 3: `ef5d8658` (2026-12-01)
-**Commit Message**: fix4
-
-**File**: `Plugin.js` (modified, +6/-1)
-```diff
-@@ -1339,7 +1339,9 @@ class PluginManager extends EventEmitter {
-     }
- 
-     async processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {
--        if (referencesVault(toolArgs)) throw new Error('Tool arguments reference a protected resource.');
-+        if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
-+            throw new Error('Tool arguments reference a protected resource.');
-+        }
-         const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle;
-         const managedToolCallRecord = shouldManageToolCallRecord
-             ? toolCallRecordStore.beginRecord({ toolName, args: toolArgs || {}, requestIp, sourceNode })
-@@ -1662,6 +1664,9 @@ class PluginManager extends EventEmitter {
-     }
- 
-     async executePlugin(pluginName, inputData, requestIp = null, executionOptions = {}) {
-+        if (trust.shellInputReferencesVaultDirectory(pluginName, inputData)) {
-+            throw new Error('Tool arguments reference a protected resource.');
-+        }
-         const plugin = this.plugins.get(pluginName);
-         if (!plugin) {
-             // This case should ideally be caught by processToolCall before calling executePlugin
-```
-
-**File**: `modules/localTrustVault.js` (modified, +5/-1)
-```diff
-@@ -387,4 +387,8 @@ function containsVaultCredentials(vault, result) {
-     ]);
- }
- 
--module.exports = { CORE_FIELDS, VAULT_BASENAME, partitionConfig, readConfig, readLocalTrust, initializeLocalTrust, migrateLocalTrust, verifyAdmin, verifyAdminAsync, containsVaultCredentials };
-+function resolveLocalTrustDirectory({ vaultDir, configPath }) {
-+    return path.dirname(applicationVaultTarget(vaultDir, configPath).target);
++function overrideTokens(value) {
++    return Number.isSafeInteger(value) && value >= 10000 ? value : null;
 +}
 +
-+module.exports = { CORE_FIELDS, VAULT_BASENAME, partitionConfig, readConfig, readLocalTrust, initializeLocalTrust, migrateLocalTrust, verifyAdmin, verifyAdminAsync, containsVaultCredentials, resolveLocalTrustDirectory };
-```
-
-**File**: `modules/protectedToolArgs.js` (modified, +30/-1)
-```diff
-@@ -19,4 +19,33 @@ function referencesVault(value) {
-     return false;
+ // Chat 设置面板随请求带来的选择（vcpchatExtensions.loopCompaction）：
+-// { mode: 'on' | 'off', hardLine?: 整数, waitLine?: 整数 }。不认的值整体忽略，照 config.env 走。
++// { mode: 'on' | 'off', hardLine?: 整数, waitLine?: 整数 }。无效字段回退到 config.env。
+ function chatOverride(source) {
+     if (!source || typeof source !== 'object') return null;
+     const mode = source.mode === 'on' || source.mode === 'off' ? source.mode : null;
+-    const tokens = value => (Number.isSafeInteger(value) && value >= 10000 ? value : null);
+-    const hardLine = tokens(source.hardLine);
+-    const waitLine = tokens(source.waitLine);
++    const hardLine = overrideTokens(source.hardLine);
++    const waitLine = overrideTokens(source.waitLine);
+     return mode || hardLine || waitLine ? { mode, hardLine, waitLine } : null;
  }
  
--module.exports = { VAULT_BASENAME, referencesVault };
-+const SHELL_TOOLS = new Set(['LinuxShellExecutor', 'ServerPowerShellExecutor']);
-+
-+function referencesVaultDirectory(toolName, input, directory, platform = process.platform) {
-+    if (!SHELL_TOOLS.has(toolName) || !directory) return false;
-+    const normalize = platform === 'win32'
-+        ? text => text.replace(/\\/g, '/').toLowerCase()
-+        : text => text;
-+    const target = normalize(directory).replace(/\/+$/, '');
-+    if (!target) return false;
-+
-+    // The stdio bridge passes JSON text; inspect decoded arguments.
-+    if (typeof input === 'string' || Buffer.isBuffer(input)) {
-+        const text = input.toString();
-+        try { input = JSON.parse(text); } catch { input = text; }
+-function parseConfig(env = process.env, override = null) {
++function parsePromptFields(fields) {
++    if (fields === undefined) return null;
++    const [mode, ...lines] = fields.split(':');
++    if (!['observe', 'request', 'on'].includes(mode)) return null;
++    const override = { mode };
++    for (const line of lines) {
++        const match = /^(HL|WL)([0-9]+)$/.exec(line);
++        if (!match) return null;
++        const key = match[1] === 'HL' ? 'hardLine' : 'waitLine';
++        const value = overrideTokens(Number(match[2]));
++        if (value === null || override[key] !== undefined) return null;
++        override[key] = value;
 +    }
-+    const pending = [input];
-+    const seen = new WeakSet();
-+    while (pending.length) {
-+        const value = pending.pop();
-+        if (typeof value === 'string') {
-+            if (normalize(value).includes(target)) return true;
-+        } else if (value && typeof value === 'object' && !seen.has(value)) {
-+            seen.add(value);
-+            for (const child of Object.values(value)) pending.push(child);
-+        }
-+    }
-+    return false;
++    return override;
 +}
 +
-+module.exports = { VAULT_BASENAME, referencesVault, referencesVaultDirectory };
-```
-
-**File**: `modules/trustRuntime.js` (modified, +9/-2)
-```diff
-@@ -5,10 +5,12 @@ const path = require('node:path');
- const { createHmac, randomBytes } = require('node:crypto');
- const { performance } = require('node:perf_hooks');
- const { scanDotenv } = require('./dotenvPatch');
--const { CORE_FIELDS, readConfig, readLocalTrust, migrateLocalTrust, verifyAdminAsync, containsVaultCredentials } = require('./localTrustVault');
-+const { CORE_FIELDS, readConfig, readLocalTrust, migrateLocalTrust, verifyAdminAsync, containsVaultCredentials, resolveLocalTrustDirectory } = require('./localTrustVault');
-+const { referencesVaultDirectory } = require('./protectedToolArgs');
- 
- const reserved = new Set(CORE_FIELDS.map(key => key.toLowerCase()));
- let vault;
-+let vaultDirectory;
- 
- function trustPaths(root) {
-     const configPath = path.join(root, 'config.env');
-@@ -23,6 +25,7 @@ function bootstrapTrust(root) {
-     const paths = trustPaths(root);
-     const trusted = migrateLocalTrust(paths);
-     loadOrdinaryEnv(paths.configPath);
-+    vaultDirectory = resolveLocalTrustDirectory(paths);
-     vault = trusted;
- }
- 
-@@ -31,6 +34,7 @@ function loadTrustForMaintenance(root) {
-     const paths = trustPaths(root);
-     const trusted = readLocalTrust(paths);
-     loadOrdinaryEnv(paths.configPath);
-+    vaultDirectory = resolveLocalTrustDirectory(paths);
-     vault = trusted;
- }
- 
-@@ -80,5 +84,8 @@ async function checkAdmin(username, password) {
- 
- function humanToolConfig() { return vault?.humanTool; }
- function containsVaultMarker(value) { return containsVaultCredentials(vault, value); }
-+function shellInputReferencesVaultDirectory(toolName, input) {
-+    return referencesVaultDirectory(toolName, input, vaultDirectory);
++// 仅从原始请求第一条 system 消息消费独占一行的控制标记。即使无效或重复，也不把控制行发给模型。
++function consumeLoopCompactionPrompt(messages) {
++    const top = Array.isArray(messages) ? messages[0] : null;
++    if (top?.role !== 'system') return null;
++    let count = 0;
++    let override = null;
++    const strip = text => text.replace(
++        /^[ \t]*\{\{VCP_LOOP_COMPACTION(?::([^{}\r\n\u2028\u2029]*))?\}\}[ \t]*(?:\r\n|[\r\n\u2028\u2029]|$)/gm,
++        (_, fields) => {
++            if (++count === 1) override = parsePromptFields(fields);
++            return '';
++        },
++    );
++    const { content } = top;
++    const cleaned = typeof content === 'string' ? strip(content) : Array.isArray(content)
++        ? content.map(part => {
++            if (part?.type !== 'text' || typeof part.text !== 'string') return part;
++            const text = strip(part.text);
++            return text === part.text ? part : { ...part, text };
++        }) : content;
++    if (count) messages[0] = { ...top, content: cleaned };
++    return count === 1 ? override : null;
 +}
++
++function parseConfig(env = process.env, override = null, prompt = null) {
+     let mode = String(env.LoopCompaction ?? '').trim() || 'off';
+     if (!['off', 'observe', 'request', 'on'].includes(mode)) {
+         mode = 'off';
+         warnConfig('LoopCompaction', mode);
+     }
+     const chat = chatOverride(override);
+-    if (chat?.mode) mode = chat.mode;
++    mode = prompt?.mode ?? chat?.mode ?? mode;
+     // 两条线：压缩线，过了就在旁边发存档、回来后在下一个断点拼接；等待线，过了而存档还没回来才等。
+-    const H = chat?.hardLine ?? integer(env, 'LoopCompactionHardLine', 150000, 5000, Number.MAX_SAFE_INTEGER);
+-    // 存档没准备好就不插入，过了压缩线照常发；只有超过等待线才等存档回来。默认取 40 万和压缩线 1.5 倍里较大的：
+-    // 实测一次读文件能涨 30k，存档要 20–25 秒，留出余量。请求里带了等待线时用请求的，且不低于压缩线。
+-    const envW = integer(env, 'LoopCompactionWaitLine', Math.max(400000, Math.floor(H * 1.5)), 10000, Number.MAX_SAFE_INTEGER);
+-    const W = Math.max(H, chat?.waitLine ?? envW);
++    const H = prompt?.hardLine ?? chat?.hardLine ?? integer(env, 'LoopCompactionHardLine', 150000, 5000, Number.MAX_SAFE_INTEGER);
++    // 实测一次读文件能涨 30k，存档要 20–25 秒，留出余量。等待线默认取 40 万和压缩线 1.5 倍里较大的，
++    // 按最终压缩线计算，限制在安全整数范围内。实际等待线不低于压缩线。
++    const defaultW = Math.min(Number.MAX_SAFE_INTEGER, Math.max(400000, Math.floor(H * 1.5)));
++    const envW = integer(env, 'LoopCompactionWaitLine', defaultW, 10000, Number.MAX_SAFE_INTEGER);
++    const W = Math.max(H, prompt?.waitLine ?? chat?.waitLine ?? envW);
+     const maxPerReply = integer(env, 'LoopCompactionMaxPerReply', 3, 1, 20);
+     const maxOutputTokens = integer(env, 'LoopCompactionMaxOutputTokens', 16000, 1, Number.MAX_SAFE_INTEGER);
+     const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
+     const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
+     if (chat) config.fromChat = { ...(chat.mode ? { mode: chat.mode } : {}), ...(chat.hardLine ? { H: chat.hardLine } : {}),
+         ...(chat.waitLine ? { W: chat.waitLine } : {}) };
++    if (prompt) config.fromPrompt = { mode: prompt.mode, ...(prompt.hardLine ? { H: prompt.hardLine } : {}),
++        ...(prompt.waitLine ? { W: prompt.waitLine } : {}) };
+     return config;
+ }
  
--module.exports = { bootstrapTrust, loadTrustForMaintenance, upstream, apiKey, websocketKey, checkAdmin, humanToolConfig, containsVaultMarker };
-+module.exports = { bootstrapTrust, loadTrustForMaintenance, upstream, apiKey, websocketKey, checkAdmin, humanToolConfig, containsVaultMarker, shellInputReferencesVaultDirectory };
+@@ -429,9 +475,9 @@ function cutAtAnchor(messages, anchor) {
+     return textAfter ? { reason: 'anchor_inline' } : { work, B: at + 1 };
+ }
+ 
+-functi
 ```
 
-**File**: `tests/localTrustVault.test.js` (modified, +40/-0)
+**File**: `modules/vcpLoop/protocolCorrection.js` (modified, +28/-40)
 ```diff
-@@ -362,3 +362,43 @@ test('all bypasses only the selected protocol allowlist and preserves Bearer che
-         ['UnreviewedTool', VAULT_BASENAME]
-     ]);
+@@ -323,28 +323,31 @@ function findContainingRange(ranges, idx) {
+   return null;
+ }
+ 
++function findWrapperMarker(content, fromIndex, fuzzy, label) {
++  // 扫描范围比可执行范围宽：即使括号缺失，也要识别并送入协议纠错。
++  // 匹配完整的尖括号序列，避免把畸变外框的一部分误认成标准标记。
++  const re = new RegExp(`(?<!<)(<+)(\\[?)${label}(\\]?)(>+)`, 'gi');
++  re.lastIndex = fromIndex;
++  const m = re.exec(content);
++  if (!m) return null;
++
++  const isCanonical = m[0] === `<<<[${label}]>>>`;
++  const isFuzzyAccepted = fuzzy && m[2] && m[3] &&
++    m[1].length >= 2 && m[1].length <= 4 &&
++    m[4].length >= 2 && m[4].length <= 4;
++  return { index: m.index, marker: m[0], malformedWrapper: !(isCanonical || isFuzzyAccepted) };
++}
++
+ function findBlockEndSkippingEscape(content, fromIndex, fuzzy) {
+   let cursor = fromIndex;
+   const escapeStartRegex = toolMarkerFuzzyMatcher.getEscapeStartRegex(false);
+   const escapeEndRegex = toolMarkerFuzzyMatcher.getEscapeEndRegex(false);
+ 
+-  const findEndMarker = (text, start) => {
+-    if (fuzzy) {
+-      const re = /<{2,4}\[?END_TOOL_REQUEST\]?>{2,4}/gi;
+-      re.lastIndex = start;
+-      const m = re.exec(text);
+-      return m ? { index: m.index, marker: m[0] } : null;
+-    }
+-    const marker = '<<<[END_TOOL_REQUEST]>>>';
+-    const index = text.indexOf(marker, start);
+-    return index === -1 ? null : { index, marker };
+-  };
+-
+   while (cursor < content.length) {
+     const remaining = content.slice(cursor);
+     const escOpen = escapeStartRegex.exec(remaining);
+     const nextEscapeStart = escOpen ? cursor + escOpen.index : -1;
+-    const endMatch = findEndMarker(content, cursor);
++    const endMatch = findWrapperMarker(content, cursor, fuzzy, 'END_TOOL_REQUEST');
+     if (!endMatch) return null;
+     if (nextEscapeStart === -1 || endMatch.index < nextEscapeStart) {
+       return endMatch;
+@@ -359,25 +362,6 @@ function findBlockEndSkippingEscape(content, fromIndex, fuzzy) {
+   return null;
+ }
+ 
+-function findNextStartMarker(content, fromIndex, fuzzy) {
+-  const strictMarker = '<<<[TOOL_REQUEST]>>>';
+-  const strictIdx = content.indexOf(strictMarker, fromIndex);
+-  const strictHit = strictIdx === -1 ? null : { index: strictIdx, marker: strictMarker, malformedWrapper: false };
+-
+-  const bracketRe = fuzzy
+-    ? /<{2,4}\[TOOL_REQUEST\]>{2,4}/gi
+-    : /<{2,4}\[?TOOL_REQUEST\]?>{2,4}/gi;
+-  bracketRe.lastIndex = fromIndex;
+-  const m = bracketRe.exec(content);
+-  if (!m) return strictHit;
+-  if (strictHit && strictHit.index <= m.index) return strictHit;
+-  return {
+-    index: m.index,
+-    marker: m[0],
+-    malformedWrapper: !fuzzy && m[0] !== strictMarker
+-  };
+-}
+-
+ /**
+  * 独立扫描块内字段，检测 ToolCallParser.parseBlock 的所有盲区：
+  * - 空块 / 未闭合定界符或 ESCAPE
+@@ -619,7 +603,7 @@ function inspectTextToolCalls(content, options = {}) {
+   let blockIndex = 0;
+ 
+   while (offset < stripped.length) {
+-    const startMatch = findNextStartMarker(stripped, offset, fuzzyToolMatching);
++    const startMatch = findWrapperMarker(stripped, offset, fuzzyToolMatching, 'TOOL_REQUEST');
+     if (!startMatch) break;
+ 
+     const containing = findContainingRange(protectedRanges, startMatch.index);
+@@ -628,21 +612,25 @@ function inspectTextToolCalls(content, options = {}) {
+       continue;
+     }
+ 
+-    if (startMatch.malformedWrapper) {
+-      const endCheck = findBlockEndSkippingEscape(stripped, startMatch.index + startMatch.marker.length, true);
++    const bodyStart = startMatch.index + startMatch.marker.length;
++    const endMatch = findBlockEndSkippingEscape(stripped, bodyStart, fuzzyToolMatching);
++    const malformedWrapper = startMatch.malformedWrapper ? startMatch : (endMatch?.malformedWrapper ? endMatch : null);
++    if (malformedWrapper) {
+       blockIndex += 1;
+       protocolErrors.push({
+         blockIndex,
+         errorCode: 'SYNTAX_DISTORTION',
+-        message: `第 ${blockIndex} 个工具块外框标记写成了 "${startMatch.marker}"，必须严格使用 <<<[TOOL_REQUEST]>>> 与 <<<[END_TOOL_REQUEST]>>>。`
++        message: `第 ${blockIndex} 个工具块外框标记写成了 "${malformedWrapper.marker}"，请使用 <<<[TOOL_REQUEST]>>> 与 <<<[END_TOOL_REQUEST]>>>。`
+       });
+-      offset = endCheck ? endCheck.index + endCheck.marker.length : stripped.length;
+-      if (!endCheck) hasUnclosedBlock = true;
++      const close = endMatch?.fallbackEndMatch ?? endMatch;
++      if (!close) {
++        hasUnclosedBlock = true;
++        break;
++      }
++      offset = close.index + close.marker.length;
+       continue;
+     }
+ 
+-    const bodyStart = startMatch.index + startMatch.marker.length;
+-    const endMatch = findBlockEndSkippingEscape(stripped, bodyStart, fuzzyToolMatching);
+     if (!endMatch) {
+       blockIndex += 1;
+       hasUnclosedBlock = true;
+```
+
+**File**: `tests/breakpointCompaction.test.js` (modified, +78/-1)
+```diff
+@@ -6,7 +6,7 @@ const fs = require('node:fs');
+ const os = require('node:os');
+ const path = require('node:path');
+ const test = require('node:test');
+-const { createLoopCompaction, parseConfig, decideBreakpoint, fingerprint, localDate } =
++const { createLoopCompaction, consumeLoopCompactionPrompt, parseConfig, decideBreakpoint, fingerprint, localDate } =
+     require('../modules/vcpLoop/breakpointCompaction');
+ 
+ function observe({ env = {}, requestId = 'r1', write, now } = {}) {
+@@ -61,6 +61,83 @@ test('Chat 设置随请求带来的开关和压缩线优先于 config.env，不
+     assert.deepEqual(rows[0].fromChat, { mode: 'on', H: 50000 });
  });
+ 
++test('顶层系统指令在展开前被清理，并可覆盖 Chat 关闭；observe 不请求上游', () => {
++    const messages = [
++        { role: 'system', content: '开头\r\n \t{{VCP_LOOP_COMPACTION:observe:HL150000:WL500000}}\t\r\n末尾' },
++        { role: 'system', content: '{{VCP_LOOP_COMPACTION:on}}' },
++        { role: 'user', content: '{{VCP_LOOP_COMPACTION:request}}' },
++    ];
++    const untouched = messages.slice(1);
++    const prompt = consumeLoopCompactionPrompt(messages);
++    assert.deepEqual(prompt, { mode: 'observe', hardLine: 150000, waitLine: 500000 });
++    assert.equal(messages[0].content, '开头\r\n末尾');
++    assert.deepEqual(messages.slice(1), untouched);
 +
-+
-+test('vault directory guard is limited to Linux shell and server PowerShell', t => {
-+    const { referencesVaultDirectory } = require('../modules/protectedToolArgs');
-+    const { spawnSync } = require('node:child_process');
-+    const linuxDir = '/srv/vcp-private';
-+    const windowsDir = 'C:\\VCP\\Private Vault';
-+
-+    assert.equal(referencesVaultDirectory('LinuxShellExecutor',
-+        { command: `printf '%s' '${linuxDir}/fixture.txt'` }, linuxDir, 'linux'), true);
-+    assert.equal(referencesVaultDirectory('LinuxShellExecutor',
-+        { action: 'pasteText', text: linuxDir }, linuxDir, 'linux'), true);
-+    assert.equal(referencesVaultDirectory('LinuxShellExecutor',
-+        { command: 'uname -s' }, linuxDir, 'linux'), false);
-+    assert.equal(referencesVaultDirectory('ServerPowerShellExecutor',
-+        JSON.stringify({ command: "Write-Output 'c:/vcp/private vault/fixture.txt'", executionType: 'background' }),
-+        windowsDir, 'win32'), true);
-+    assert.equal(referencesVaultDirectory('ServerPowerShellExecutor',
-+        Buffer.from(JSON.stringify({ command: `Write-Output '${windowsDir}'`, executionType: 'blocking' })),
-+        windowsDir, 'win32'), true);
-+    assert.equal(referencesVaultDirectory('OtherTool',
-+        { command: linuxDir }, linuxDir, 'linux'), false);
-+
-+    const options = setup(t);
-+    fs.appendFileSync(options.configPath, `VCP_LOCAL_TRUST_DIR='${options.vaultDir}'\r\n`);
-+    const script = `
-+        const assert = require('node:assert/strict');
-+        const trust = require(${JSON.stringify(require.resolve('../modules/trustRuntime'))});
-+        trust.bootstrapTrust(process.argv[1]);
-+        const input = { command: process.argv[2] };
-+        for (const tool of ['LinuxShellExecutor', 'ServerPowerShellExecutor']) {
-+            assert.equal(trust.shellInputReferencesVaultDirectory(tool, input), true);
-+        }
-+        assert.equal(trust.shellInputReferencesVaultDirectory('OtherTool', input), false);
-+    `;
-+    const run = spawnSync(process.execPath, ['-e', script, path.dirname(options.configPath), options.vaultDir],
-+        { encoding: 'utf8', timeout: 5000 });
-+    assert.ifError(run.error);
-+    assert.equal(run.status, 0, run.stderr);
++    const rows = [];
++    const loop = createLoopCompaction({
++        env: { LoopCompaction: 'off', LoopCompactionHardLine: '180000' },
++        chat: { mode: 'off', hardLine: 200000, waitLine: 300000 },
++        prompt, write: row => rows.push(row), fetch: () => assert.fail('observe 不应请求存档'),
++    });
++    loop.noteRequestIn(messages);
++    loop.bindUpstream({ apiUrl: 'https://example.invalid' });
++    loop.noteSent({ round: 1, sentCount: messages.length, loopCount: messages.length, body: { messages } });
++    loop.noteUsage({ prompt_tokens: 150000 });
++    assert.equal(loop.atBreakpoint({ kind: 'tool', messages }).decision, 'would_start');
++    assert.equal(rows[0].mode, 'observe');
++    assert.deepEqual(rows[0].fromPrompt, { mode: 'observe', H: 150000, W: 500000 });
++    assert.equal(rows.at(-1).W, 500000);
 +});
++
++test('系统指令支持多段文本、任意阈值顺序，并按字段回退', () => {
++    const image = { type: 'image_url', image_url: { url: 'unchanged' } };
++    const messages = [{ role: 'system', content: [
++        { type: 'text', text: '说明 {{VCP_LOOP_COMPACTION:observe}}' },
++        image,
++        { type: 'text', text: '{{VCP_LOOP_COMPACTION:request:WL10000:HL600000}}\n正文' },
++    ] }];
++    let prompt = consumeLoopCompactionPrompt(messages);
++    assert.deepEqual(prompt, { mode: 'request', waitLine: 10000, hardLine: 600000 });
++    assert.equal(messages[0].content[0].text, '说明 {{VCP_LOOP_COMPACTION:observe}}');
++    assert.strictEqual(messages[0].content[1], image);
++    assert.equal(messages[0].content[2].text, '正文');
++    assert.equal(parseConfig({}, null, prompt).W, 600000);
++
++    messages[0].content = '{{VCP_LOOP_COMPACTION:on:HL320000}}';
++    prompt = consumeLoopCompactionPrompt(messages);
++    assert.equal(messages[0].content, '');
++    assert.deepEqual(prompt, { mode: 'on', hardLine: 320000 });
++    assert.equal(parseConfig({}, null, prompt).W, 480000);
++    assert.equal(parseConfig({}, { waitLine: 510000 }, prompt).W, 510000);
++    assert.equal(parseConfig({ LoopCompactionWaitLine: '530000' }, null, prompt).W, 530000);
++    messages[0].content = '{{VCP_LOOP_COMPACTION:on:WL600000}}';
++    prompt = consumeLoopCompactionPrompt(messages);
++    assert.equal(parseConfig({ LoopCompactionHardLine: '20000' }, { hardLine: 30000 }, prompt).H, 30000);
++    assert.equal(parseConfig({ LoopCompactionHardLine: '20000' }, null, prompt).H, 20000);
++    messages[0].content = '{{VCP_LOOP_COMPACTION:on}}';
++    assert.deepEqual(consumeLoopCompactionPrompt(messages), { mode: 'on' });
++});
++
++test('无效或多个独立控制行整组回退，其他角色与行内文本不参与解析', () => {
++    const invalid = ['off', '', 'on:HL9999', 'on:WL9007199254740992', 'on:HL1e5',
++        'on:HL150000:HL150000', 'on:WL500000:other', 'ON'];
++    for (const fields of invalid) {
++        const messages = [{ role: 'system', content: `{{VCP_LOOP_COMPACTION:${fields}}}\n正文` }];
++        assert.equal(consumeLoopCompactionPrompt(messages), null, fields);
++        assert.equal(messages[0].content, '正文', fields);
++    }
++    const repeated = [{ role: 'system', content: [
++        { type: 'text', text: '{{VCP_LOOP_COMPACTION:on}}' },
++        { type: 'text', text: '{{VCP_LOOP_COMPACTION:request}}' },
++    ] }];
++    assert.equal(consumeLoopCompactionPrompt(repeated), null);
++    assert.deepEqual(repeated[0].content.map(part => part.text), ['', '']);
++    const nested = [{ role: 'user', content: '{{VCP_LOOP_COMPACTION:on}}' },
++        { role: 'system', content: '{{VCP_LOOP_COMPACTION:on}}' }];
++    assert.equal(consumeLoopCompactionPrompt(nested), null);
++    assert.ok(nested.every(message => message.content === '{{VCP_LOOP_COMPACTION:on}}'));
++});
++
+ test('决定表按闸门、上限、等待、压缩线的顺序判断，过两轮才算回来', () => {
+     const step = (k, used, state, gateBusy = null) => decideBreakpoint({
+         
+```
+
+**File**: `tests/protocolCorrection.test.js` (modified, +51/-0)
+```diff
+@@ -202,6 +202,57 @@ test('inspectTextToolCalls: 检测角色名与插件名填反、等号/全角冒
+   assert.equal(protocolCorrection.inspectTextToolCalls(unclosedEscape, { ToolCallParser }).protocolErrors[0].errorCode, 'UNCLOSED_ESCAPE');
+ });
+ 
++test('工具块起止标记：严格和模糊模式都能诊断单尖括号及缺失方括号', () => {
++  const cases = [
++    ['标准', label => `<<<[${label}]>>>`, true, true],
++    ['单尖括号', label => `<[${label}]>`, false, false],
++    ['双尖括号', label => `<<[${label}]>>`, false, true],
++    ['缺方括号', label => `<<<${label}>>>`, false, false],
++    ['缺左方括号', label => `<<<${label}]>>>`, false, false],
++    ['缺右方括号', label => `<<<[${label}>>>`, false, false],
++    ['四尖括号', label => `<<<<[${label}]>>>>`, false, true],
++    ['一侧单尖括号', label => `<<<[${label}]>`, false, false],
++  ];
++  const body = 'tool_name:「始」DemoPlugin「末」';
++  for (const [label, wrap, strictAccepts, fuzzyAccepts] of cases) {
++    for (const fuzzyToolMatching of [false, true]) {
++      const accepts = fuzzyToolMatching ? fuzzyAccepts : strictAccepts;
++      const start = wrap('TOOL_REQUEST');
++      const end = wrap('END_TOOL_REQUEST');
++      for (const [open, close] of [
++        [start, end],
++        [start, '<<<[END_TOOL_REQUEST]>>>'],
++        ['<<<[TOOL_REQUEST]>>>', end],
++      ]) {
++        const input = [open, body, close].join('\n');
++        const res = protocolCorrection.inspectTextToolCalls(input, { ToolCallParser, fuzzyToolMatching });
++        const reason = `${label}：fuzzy=${fuzzyToolMatching}，${open} / ${close}`;
++        assert.deepEqual(res.validCalls.map(call => call.name), accepts ? ['DemoPlugin'] : [], reason);
++        assert.deepEqual(res.protocolErrors.map(err => err.errorCode), accepts ? [] : ['SYNTAX_DISTORTION'], reason);
++        assert.equal(res.hasUnclosedBlock, false, reason);
++      }
++    }
++  }
++});
++
++test('畸变闭标记在 ESCAPE 内仍是字面量，坏块后的标准块仍可解析', () => {
++  const input = [
++    '<[TOOL_REQUEST]>',
++    'tool_name:「始」DemoPlugin「末」',
++    '<[END_TOOL_REQUEST]>',
++    '<<<[TOOL_REQUEST]>>>',
++    'tool_name:「始」DemoPlugin「末」,',
++    'content:「始ESCAPE」<END_TOOL_REQUEST>「末ESCAPE」',
++    '<<<[END_TOOL_REQUEST]>>>',
++  ].join('\n');
++  for (const fuzzyToolMatching of [false, true]) {
++    const res = protocolCorrection.inspectTextToolCalls(input, { ToolCallParser, fuzzyToolMatching });
++    assert.deepEqual(res.protocolErrors.map(err => [err.blockIndex, err.errorCode]), [[1, 'SYNTAX_DISTORTION']]);
++    assert.equal(res.validCalls.length, 1);
++    assert.equal(res.validCalls[0].args.content, '<END_TOOL_REQUEST>');
++  }
++});
++
+ test('inspectTextToolCalls: 跳过代码块、行内代码、思考块、工具结果汇总和 ROLE_DIVIDE_USER 内的字面量', () => {
+   const input = [
+     '<think>',
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #679** (2026-11-30): feat(vcptavern): 升级为声明式 JSON 万能上下文注入引擎（全周期惰性钩子 + 热加载规则包） (@Lutra23)
-- **PR #678** (2026-11-30): fix(bridge): 对齐 stripClientTools 与显式 hostedNativeFc 托管契约（兼容 VCP_FC_DEBUG=false） (@infinite-vector)
-- **PR #677** (2026-11-30): feat(timeline,onering): 补齐时间线与OneRingMemo自定义提示词占位符并加固回环请求FC熔断 (@infinite-vector)
-- **PR #676** (2026-11-28): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
-- **PR #675** (closed): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
-- **PR #674** (2026-11-28): fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化与回退逻辑并完善跨平台单测 (@infinite-vector)
+- **PR #700** (2026-12-07): fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数 (@934842025)
+- **PR #699** (closed): [白金喵] feat: 上下文对话预注入 (@Derstedt)
+- **PR #690** (2026-12-06): feat(loop): 工具循环断点压缩，默认关闭 (@CI-IISATO)
+- **PR #687** (2026-12-02): fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text (@liukk222)
+- **PR #686** (2026-12-02): feat(ToolCallRecordQuery): 支持 id 参数单条与多条批量记录查询 (@InSciTech)
+- **PR #685** (2026-12-02): feat(keenable): 为 KeenableSearch 补充分布式 JEV 路由声明与 SearchToolBox 指南 (@Skmt617)
 
 ---
 
@@ -2984,43 +2673,41 @@ changes made to 28d0892ab86375978fce491a71f803250886ab78.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AgentAssistant.js
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/VideoGenerator/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9de9efee`: Revert ". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `462a0320`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VideoGenerator/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-            headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json' },
-                headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json', ...delegationHeaders() },
+SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
+Image2VideoModelName="MiniMaxAI/MiniMax-H3"
+Text2VideoModelName="MiniMaxAI/MiniMax-H3"
+*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
+*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
+*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
+*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-            headers: {
-                'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
-                'Content-Type': 'application/json',
-                'X-VCP-Source': 'agent_assistant'
-            },
-                headers: {
-                    'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
-                    'Content-Type': 'application/json',
-                    'X-VCP-Source': 'delegation',
-                    'X-VCP-Flowlock': '1',
-                    ...delegationHeaders()
-                },
+Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
+Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
+Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
+*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
+*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9de9efee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `462a0320` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

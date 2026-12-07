@@ -16889,3 +16889,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `bfb1eeb3` | Multi-dimensional audit evidence | 2026-12-07T12:03:28.697Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `5c3d4c4a` | Multi-dimensional audit evidence | 2026-12-07T12:15:17.959Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `7dd21b83` | Multi-dimensional audit evidence | 2026-12-07T12:15:27.565Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `173128ba` | Multi-dimensional audit evidence | 2026-12-07T12:27:40.510Z |
+| `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `7496f903` | Multi-dimensional audit evidence | 2026-12-07T12:27:40.754Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `45ccee75` | Multi-dimensional audit evidence | 2026-12-07T12:27:43.753Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `b2d1a6af` | Multi-dimensional audit evidence | 2026-12-07T12:27:51.400Z |

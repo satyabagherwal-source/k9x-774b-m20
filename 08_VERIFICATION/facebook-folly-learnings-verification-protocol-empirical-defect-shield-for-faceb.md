@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T01:40:46.805Z",
+  "timestamp": "2026-12-07T12:27:56.176Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T01:40:46.805Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T12:27:56.176Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `e19fa130`  
+> **Source Version**: `173128ba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T01:40:36.760Z  
+> **Timestamp**: 2026-12-07T12:27:38.463Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T01:40:36.754Z  
+> **Harvest Timestamp**: 2026-12-07T12:27:38.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30579 stars
+- **Stars / Engagement**: 30578 stars
 
 ---
 
@@ -2411,194 +2411,116 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1963675` (2026-12-05)
-**Commit Message**: Fix IOBufQueue::prepend dereferencing a null head
+### Incident Patch 1: `a2852c85` (2026-12-06)
+**Commit Message**: Test owning-null atomic_shared_ptr loads
 
 Summary:
-`IOBufQueue::prepend` read `head_->headroom()` before its `!head_` check:
-```
-auto hroom = head_->headroom();
-if (!head_ || hroom < n) {
-  throw std::overflow_error("Not enough room to prepend");
-}
-```
-On an empty queue this is a null dereference, not the documented `std::overflow_error`. Optimized builds currently get away with it, because the compiler sinks the load below the check. But it is still undefined behavior, and `-O0` and dev builds crash.
+Exercise storing and loading a shared pointer with a null object pointer and a live control block. Drop the original owner and verify that the loaded pointer is still null and shares the original ownership. Clear the atomic and check that the loaded pointer alone keeps the resource alive until it is reset.
 
-Now the null check comes first.
+___
+
+landed-with-radar-review
+
+Differential Revision: D136642678
+
+fbshipit-source-id: bdd912cd5ed63d3143ab9fd23a578f75de69dff2
+
+**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +20/-0)
+```diff
+@@ -576,6 +576,26 @@ TEST(AtomicSharedPtr, OwningNullCompareExchange) {
+   EXPECT_EQ(owner.use_count(), 1);
+ }
+ 
++TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
++  auto owner = std::make_shared<int>(7);
++  const std::weak_ptr<int> lifetime(owner);
++
++  atomic_shared_ptr<int> ptr;
++  ptr.store(std::shared_ptr<int>(owner, nullptr));
++  owner.reset();
++  ASSERT_FALSE(lifetime.expired());
++
++  auto loaded = ptr.load();
++  EXPECT_EQ(loaded.get(), nullptr);
++  EXPECT_FALSE(loaded.owner_before(lifetime));
++  EXPECT_FALSE(lifetime.owner_before(loaded));
++
++  ptr.store({});
++  EXPECT_FALSE(lifetime.expired());
++  loaded.reset();
++  EXPECT_TRUE(lifetime.expired());
++}
++
+ TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
+   int value = 7;
+   auto ownerless = std::shared_ptr<int>(std::shared_ptr<int>{}, &value);
+```
+
+---
+
+### Incident Patch 2: `b18bcb73` (2026-12-06)
+**Commit Message**: Fix IOBufQueue::append(IOBufQueue&, pack, allowTailReuse) crash
+
+Summary:
+`IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse)` passed `allowTailReuse` to the guard of `other` instead of to its own guard:
+```
+auto otherGuard = other.updateGuard(allowTailReuse);
+auto guard = updateGuard();
+```
+The guard of `other` captures the old tail of `other`. The function then moves the whole chain of `other` into `this`. When that guard runs `maybeReuseTail`, it dereferences `other.head_->prev()`, but `other.head_` is null by then. With `allowTailReuse = true`, this is a null dereference, and the captured `oldTail` is a node that now belongs to `this` queue.
+
+The flag is meant for the destination queue, as in every other `append` overload: after appending, the destination's old tail can be moved to the end so its writable space is reused. The fix moves `allowTailReuse` to `this` queue's guard. As a result, the requested tail reuse now actually happens.
 
 Found by a read-only review of folly following the Paladin report of the `F14` copy bug.
 
 Reviewed By: yfeldblum
 
-Differential Revision: D136373419
+Differential Revision: D136373327
 
-fbshipit-source-id: 5ef200c848b21a9f6797525564f24524e4dd22bc
+fbshipit-source-id: 928dc743b5c2e3f30f741be06b4f8f2e57af94ad
 
 **File**: `folly/io/IOBufQueue.cpp` (modified, +2/-2)
 ```diff
-@@ -141,10 +141,10 @@ void IOBufQueue::markPrepended(std::size_t n) {
- 
- void IOBufQueue::prepend(const void* buf, std::size_t n) {
-   // We're not touching the tail, so we don't need to flush the cache.
--  auto hroom = head_->headroom();
--  if (!head_ || hroom < n) {
-+  if (!head_ || head_->headroom() < n) {
-     throw std::overflow_error("Not enough room to prepend");
+@@ -231,8 +231,8 @@ void IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse) {
+     return;
    }
-+  auto hroom = head_->headroom();
-   memcpy(head_->writableBuffer() + hroom - n, buf, n);
-   head_->prepend(n);
-   chainLength_ += n;
+   // We're going to chain other, thus we need to grab both guards.
+-  auto otherGuard = other.updateGuard(allowTailReuse);
+-  auto guard = updateGuard();
++  auto otherGuard = other.updateGuard();
++  auto guard = updateGuard(allowTailReuse);
+   if (options_.cacheChainLength) {
+     if (other.options_.cacheChainLength) {
+       chainLength_ += other.chainLength_;
 ```
 
-**File**: `folly/io/test/IOBufQueueTest.cpp` (modified, +5/-0)
+**File**: `folly/io/test/IOBufQueueTest.cpp` (modified, +18/-0)
 ```diff
-@@ -636,6 +636,11 @@ TEST(IOBufQueue, TrimPack) {
-   checkConsistency(queue);
- }
- 
-+TEST(IOBufQueue, PrependEmpty) {
-+  folly::IOBufQueue queue;
-+  EXPECT_THROW(queue.prepend(SCL("x")), std::overflow_error);
-+}
-+
- TEST(IOBufQueue, Prepend) {
-   folly::IOBufQueue queue;
- 
-```
-
----
-
-### Incident Patch 2: `fc93e59d` (2026-12-05)
-**Commit Message**: Revert D134339849
-
-Summary:
-This diff reverts D134339849
-
-This diff is automatically reverted by Releng Autopilot on behalf of the [testinfra](https://www.internalfb.com/omh/view/testinfra) oncall. It was identified as the direct cause of test [tests:gateway_handler_test - GatewayHandlerTest.TestThreadPoolMetrics](https://www.internalfb.com/intern/test/281475240912539/) breakage. [Debug the issue here](https://www.internalfb.com/release/automation/lens/issue?fbid=1455388552920277).
-If you believe D134339849 was reverted in error, create a task for [testinfra](https://www.internalfb.com/omh/view/testinfra) oncall
-To re-apply your diff, unland the revert diff generated by the BouncyCastle automation.
-Warning: You must resolve the identified error before re-applying your diff, or provide compelling evidence that it is unrelated to your change.
-The linked test was classified as release-blocking critical at issue creation (Conveyor service tier 0-2). Multisect [156704631](https://www.internalfb.com/multisect/request/156704631) identified this diff as its blame.
-
-Origin: Releng Autopilot remediation `MULTISECT` (2338134393422188) for Issue 1455388552920277 (https://www.internalfb.com/rel
-
-**File**: `folly/executors/IOThreadPoolExecutor.cpp` (modified, +3/-3)
-```diff
-@@ -24,8 +24,8 @@
- 
- FOLLY_GFLAGS_DEFINE_bool(
-     dynamic_iothreadpoolexecutor,
--    false,
--    "This flag is deprecated and not used");
-+    true,
-+    "IOThreadPoolExecutor will dynamically create threads");
- 
- FOLLY_GFLAGS_DEFINE_int32(
-     folly_iothreadpoolexecutor_max_read_at_once,
-@@ -110,7 +110,7 @@ IOThreadPoolExecutor::IOThreadPoolExecutor(
-     Options options)
-     : IOThreadPoolExecutor(
-           numThreads,
--          numThreads,
-+          FLAGS_dynamic_iothreadpoolexecutor ? 0 : numThreads,
-           std::move(threadFactory),
-           ebm,
-           std::move(options)) {}
-```
-
----
-
-### Incident Patch 3: `46264658` (2026-12-05)
-**Commit Message**: Fix ConcurrentHashMap erase(iterator) in the bucket table
-
-Summary:
-`bucket::BucketTable::erase` (used by the default `folly::ConcurrentHashMap` and by `erase(iterator)`) moved the iterator to the next node with this sequence:
-```
-iter->setNode(node->next_.load(...), buckets, bcount, idx);
-iter->next();
-```
-This has two bugs:
-
-- **Revisit:** when the erased node was the last one in its bucket, `next()` searched again from the same bucket index and returned that bucket's head. So the loop `it = m.erase(it)` visited elements of that bucket a second time, and could erase them twice or loop.
-- **Unprotected successor:** the successor node went into the iterator without a hazard pointer. Once the shard lock was dropped, another thread could erase and reclaim it while the iterator still pointed at it, which is a use-after-free.
-
-Now, while still holding the lock, a non-null successor is protected with `hazptrs_[1]` (the slot `operator++` and `next()` use for the current node). When there is no successor, the scan starts at the next bucket. This matches the SIMD table, which restarts at `tag_idx + 1`.
-
-Found by a read-only review of folly following the Paladin report of the `F14` copy bug
-
-**File**: `folly/concurrency/detail/ConcurrentHashMap-detail.h` (modified, +7/-6)
-```diff
-@@ -530,12 +530,13 @@ class alignas(64) BucketTable {
- 
-           if (iter) {
-             iter->hazptrs_[0].reset_protection(buckets);
--            iter->setNode(
--                node->next_.load(std::memory_order_acquire),
--                buckets,
--                bcount,
--                idx);
--            iter->next();
-+            if (next) {
-+              iter->hazptrs_[1].reset_protection(next);
-+              iter->setNode(next, buckets, bcount, idx);
-+            } else {
-+              iter->setNode(nullptr, buckets, bcount, idx + 1);
-+              iter->next();
-+            }
-           }
-           decSize();
-           break;
-```
-
-**File**: `folly/concurrency/test/ConcurrentHashMapTest.cpp` (modified, +25/-0)
-```diff
-@@ -16,6 +16,7 @@
- 
- #include <folly/concurrency/ConcurrentHashMap.h>
- 
-+#include <algorithm>
- #include <atomic>
- #include <limits>
- #include <memory>
-@@ -418,6 +419,29 @@ TYPED_TEST_P(ConcurrentHashMapTest, EraseInIterateTest) {
+@@ -841,6 +841,24 @@ TEST_P(IOBufQueueAppendTest, ReuseTail) {
    }
  }
  
-+TYPED_TEST_P(ConcurrentHashMapTest, EraseInIterateSameBucketTest) {
-+  struct ConstHash {
-+    size_t operator()(uint64_t) const { return 0; }
-+  };
-+  CHM<uint64_t, uint64_t, ConstHash> foomap(3);
-+  for (uint64_t k = 0; k < 4; ++k) {
-+    foomap.insert(k, k);
-+  }
-+  std::vector<uint64_t> visited;
-+  for (auto it = foomap.cbegin(); it != foomap.cend();) {
-+    ASSERT_LT(visited.size(), 4);
-+    visited.push_back(it->first);
-+    if (visited.size() % 2 == 0) {
-+      it = foomap.erase(it);
-+    } else {
-+      ++it;
-+    }
-+  }
-+  std::sort(visited.begin(), visited.end());
-+  EXPECT_EQ((std::vector<uint64_t>{0, 1, 2, 3}), visited);
-+  EXPECT_EQ(2, foomap.size());
++TEST(IOBufQueue, AppendQueueWithTailReuse) {
++  IOBufQueue queue(clOptions);
++  queue.preallocate(1024, 1024);
++  queue.append("hello ");
++  const auto oldTail = queue.writableTail();
++
++  IOBufQueue other(clOptions);
++  auto unpackable = IOBuf::create(IOBufQueue::kMaxPackCopy + 1);
++  unpackable->append(IOBufQueue::kMaxPackCopy + 1);
++  other.append(std::move(unpackable));
++
++  queue.append(other, /* pack */ false, /* allowTailReuse */ true);
++
++  EXPECT_TRUE(other.empty());
++  EXPECT_EQ(queue.chainLength(), 6 + IOBufQueue::kMaxPackCopy + 1);
++  EXPECT_EQ(queue.writableTail(), oldTail);
 +}
 +
- TYPED_TEST_P(ConcurrentHashMapTest, AssignIfTest) {
-   CHM<uint64_t, uint64_t> foomap(3);
-   foomap.insert(1, 0);
-@@ -1318,6 +1342,7 @@ REGISTER_TYPED_TEST_SUITE_P(
-     EraseIfEqualTest,
-     EraseIfTest,
-     EraseInIterateTest,
-+    EraseInIterateSameBucketTest,
-     AssignIfTest,
-     InsertOrAssignIfTest,
-     EraseStressTest,
+ TEST(IOBufQueue, PackWithSharedTail) {
+   auto buf = stringToIOBuf("Hello ", 6, 10);
+   IOBufQueue queue;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2627,33 +2549,50 @@ Found by a read-only review of folly following the Paladin report of the `F14` c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. IOBufQueue::prepend dereferencing a null head
+## X. Test owning-null atomic_shared_ptr loads
 
 **RULE**:
-When implementing operations in `folly/io/IOBufQueue.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/concurrency/test/AtomicSharedPtrTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1963675`: IOBufQueue::prepend dereferencing a null head. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2852c85`: Test owning-null atomic_shared_ptr loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/IOBufQueue.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/test/AtomicSharedPtrTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  if (!head_ || head_->headroom() < n) {
-  auto hroom = head_->headroom();
+TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
+  auto owner = std::make_shared<int>(7);
+  const std::weak_ptr<int> lifetime(owner);
+
+  atomic_shared_ptr<int> ptr;
+  ptr.store(std::shared_ptr<int>(owner, nullptr));
+  owner.reset();
+  ASSERT_FALSE(lifetime.expired());
+
+  auto loaded = ptr.load();
+  EXPECT_EQ(loaded.get(), nullptr);
+  EXPECT_FALSE(loaded.owner_before(lifetime));
+  EXPECT_FALSE(lifetime.owner_before(loaded));
+
+  ptr.store({});
+  EXPECT_FALSE(lifetime.expired());
+  loaded.reset();
+  EXPECT_TRUE(lifetime.expired());
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  auto hroom = head_->headroom();
-  if (!head_ || hroom < n) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1963675` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2852c85` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

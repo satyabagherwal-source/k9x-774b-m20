@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T12:15:33.730Z",
+  "updated_at": "2026-12-07T12:28:01.327Z",
   "stats": {
-    "total_discovered": 15290,
-    "approved_pending_harvest": 14534,
+    "total_discovered": 15292,
+    "approved_pending_harvest": 14536,
     "harvested_count": 0,
     "rejected_count": 756,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14532,
+      "COMMUNITY_AND_EXPERT": 14534,
       "OFFICIAL_DOCUMENTATION": 435,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -331118,6 +331118,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-978E5253A3CB": {
+      "id": "SRC-978E5253A3CB",
+      "url": "https://github.com/moxystudio/node-cross-spawn/blob/v6.0.7/CHANGELOG.md",
+      "title": "https://github.com/moxystudio/node-cross-spawn/blob/v6.0.7/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T12:28:01.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-D338216EE107": {
+      "id": "SRC-D338216EE107",
+      "url": "https://github.com/moxystudio/node-cross-spawn/compare/v6.0.6...v6.0.7",
+      "title": "https://github.com/moxystudio/node-cross-spawn/compare/v6.0.6...v6.0.7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T12:28:01.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
       }
     }
   }
