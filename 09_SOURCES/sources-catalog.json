@@ -5213,10 +5213,10 @@
     "repository": "goss-org/goss",
     "platform": "github",
     "sourceUrl": "https://github.com/goss-org/goss",
-    "sourceVersion": "4a57a5f9",
+    "sourceVersion": "cd4bf48f",
     "license": "Apache-2.0",
-    "contentHash": "2fc344936d1f5b4f60eab9c846f84e2a76682edc6c570700eabef0e561217b3d",
-    "lastHarvestedAt": "2026-11-30T15:18:56.951Z",
+    "contentHash": "9a503d4e7fa0c54cdde0bbae64eb621554dd30cb7b9396fead0c47cde2b438b4",
+    "lastHarvestedAt": "2026-12-07T08:43:53.392Z",
     "learningId": "learn-github-goss-org-goss"
   },
   "starrocks-starrocks": {
@@ -7123,10 +7123,10 @@
     "repository": "necolas/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "d91d7c08",
+    "sourceVersion": "d148d34c",
     "license": "MIT",
-    "contentHash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
-    "lastHarvestedAt": "2026-12-04T15:08:50.167Z",
+    "contentHash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
+    "lastHarvestedAt": "2026-12-07T08:44:04.588Z",
     "learningId": "learn-github-necolas-react-native-web"
   },
   "zvec-ai-zvec-grep": {

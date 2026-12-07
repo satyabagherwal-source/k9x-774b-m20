@@ -16832,3 +16832,5 @@
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T07:51:31.460Z` | `hf-sc117-qwen4-35b-a3b-abliterated-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3998706F` [Domain D] | Yes (`8401d9ab...`) |
 | `CYCLE-20261207-Z4O9` | `2026-12-07T08:17:26.889Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12724` | Yes (`598d8104...`) |
 | `CYCLE-20261207-ZFN8` | `2026-12-07T08:17:41.108Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12725` | Yes (`1863c17a...`) |
+| `CYCLE-20261207-X4TM` | `2026-12-07T08:43:53.386Z` | `goss-org/goss` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12726` | Yes (`9a503d4e...`) |
+| `CYCLE-20261207-XDGM` | `2026-12-07T08:44:04.582Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12727` | Yes (`73c66d10...`) |

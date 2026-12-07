@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-62SJ",
-    "timestamp": "2026-12-05T04:07:34.051Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-LSS1",
-    "timestamp": "2026-12-05T04:19:47.569Z",
-    "repository": "ibm-granite/granite-docling-v2-2b",
-    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-    "contentHash": "cf9c4a5da97397b270f35d6b312f7b01a072f0f2b94c724c578b3d2e3b073705",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-LUJL",
     "timestamp": "2026-12-05T04:19:49.857Z",
     "repository": "flox/flox",
@@ -7490,6 +7460,36 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-X4TM",
+    "timestamp": "2026-12-07T08:43:53.386Z",
+    "repository": "goss-org/goss",
+    "learningId": "learn-github-goss-org-goss",
+    "contentHash": "9a503d4e7fa0c54cdde0bbae64eb621554dd30cb7b9396fead0c47cde2b438b4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-XDGM",
+    "timestamp": "2026-12-07T08:44:04.582Z",
+    "repository": "necolas/react-native-web",
+    "learningId": "learn-github-necolas-react-native-web",
+    "contentHash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

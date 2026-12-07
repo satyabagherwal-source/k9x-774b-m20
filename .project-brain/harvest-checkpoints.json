@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T08:17:41.122Z",
+  "last_updated": "2026-12-07T08:44:04.597Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7941,14 +7941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goss-org-goss",
-      "content_hash": "2fc344936d1f5b4f60eab9c846f84e2a76682edc6c570700eabef0e561217b3d",
-      "verified_at": "2026-11-30T15:18:56.960Z",
+      "content_hash": "9a503d4e7fa0c54cdde0bbae64eb621554dd30cb7b9396fead0c47cde2b438b4",
+      "verified_at": "2026-12-07T08:43:53.401Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:18:56.960Z"
+      "last_updated": "2026-12-07T08:43:53.401Z"
     },
     "StarRocks/starrocks": {
       "repository": "StarRocks/starrocks",
@@ -10731,14 +10731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-necolas-react-native-web",
-      "content_hash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
-      "verified_at": "2026-12-04T15:08:50.177Z",
+      "content_hash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
+      "verified_at": "2026-12-07T08:44:04.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T15:08:50.177Z"
+      "last_updated": "2026-12-07T08:44:04.597Z"
     },
     "zvec-ai/zvec-grep": {
       "repository": "zvec-ai/zvec-grep",

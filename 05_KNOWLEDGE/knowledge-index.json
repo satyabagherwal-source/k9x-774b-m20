@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T08:17:51.059Z",
+  "last_updated": "2026-12-07T08:44:12.482Z",
   "total_verified_learnings": 9246,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31828,
+  "total_items": 31832,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "424203caf5e293308afd6e73ceb801119cc04f13b0bebbd1a33c2ce0e6ccb609",
+      "content_hash": "b67dc265f79b9596b65f54dd7d74476109c8183e8f228b8c32264ac235801a4c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:39:14.760Z"
+      "persisted_at": "2026-12-07T08:44:12.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a53e7353583b23c7e86410ce33f236de780886a6e24886e72fb01a89367b995e",
+      "content_hash": "aa9e374fd971bc943db26409dcb61634b07b76d17a861ced0f14d2d6065caa6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:39:15.086Z"
+      "persisted_at": "2026-12-07T08:44:12.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248666,8 +248666,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "d91d7c08",
-      "content_hash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
+      "source_version": "d148d34c",
+      "content_hash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -248710,6 +248710,11 @@
           "number": 12234,
           "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12727,
+          "title": "typos in comments and docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248717,7 +248722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:08:49.869Z",
+      "verified_at": "2026-12-07T08:44:04.270Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248759,10 +248764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-necolas-react-nativ.md",
       "title": "Technical Construction Intelligence: necolas/react-native-web Core Invariants",
       "repository": "necolas/react-native-web",
-      "source_version": "d91d7c08",
-      "content_hash": "c119312e1186ae0cb54e2a2b7c2869698d7205f9b458c1d4f08e45ec7fee2a9c",
+      "source_version": "d148d34c",
+      "content_hash": "426c9f05ada560927fcc7af32eea5cfac82196e5c67ad9938c50c592486cfb4a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T15:08:50.823Z"
+      "persisted_at": "2026-12-07T08:44:05.181Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web",
@@ -248771,10 +248776,10 @@
       "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-necol.md",
       "title": "Verification Protocol: Empirical Defect Shield for necolas/react-native-web",
       "repository": "necolas/react-native-web",
-      "source_version": "d91d7c08",
-      "content_hash": "eaa5f61922a83f2a5cf4620820989907830fdbb4e242c880cb507c9e7c3d45bb",
+      "source_version": "d148d34c",
+      "content_hash": "a534103320008f60df87d4e5c02ee9a89015dbb13eb104dcaf67e6edffdf5eda",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:08:51.087Z"
+      "persisted_at": "2026-12-07T08:44:05.433Z"
     },
     "learn-github-volcengine-openviking": {
       "learning_id": "learn-github-volcengine-openviking",
@@ -248978,9 +248983,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b8a4ea1444b6cc11fa9d5fab3d14daa916e163ba606b7d40d02bf8e8a9886c8",
+      "content_hash": "659d8f4e63a6ea908d326a406b8695fc3868a2315f66f79f3c801f8103a9d05f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T15:08:55.593Z"
+      "persisted_at": "2026-12-07T08:44:09.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -248990,9 +248995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecffa21eab64584d4c7178108ac0b7ca0b438495610516f1011070f4d5bc5652",
+      "content_hash": "3c3397f3f98009b7001f514aaedacadf326d50648d940a5cdf068f6aa738fda3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:08:55.905Z"
+      "persisted_at": "2026-12-07T08:44:09.427Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -369962,13 +369967,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LZRV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJ5M-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b53154becb11e955acb9e8bcd7fb3723cc37466eeb316d0af482f4b0f2bdd2d",
+      "content_hash": "e11faea3e4fd1570d1275d845b5edb3aad2b83c974e6a724c56030f09f0fbd70",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:39:14.402Z"
+      "persisted_at": "2026-12-07T08:44:11.966Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -391449,14 +391454,19 @@
       "slug": "goss-org-goss",
       "platform": "github",
       "source_url": "https://github.com/goss-org/goss",
-      "source_version": "4a57a5f9",
-      "content_hash": "2fc344936d1f5b4f60eab9c846f84e2a76682edc6c570700eabef0e561217b3d",
+      "source_version": "cd4bf48f",
+      "content_hash": "9a503d4e7fa0c54cdde0bbae64eb621554dd30cb7b9396fead0c47cde2b438b4",
       "dossier_path": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "promoted_rules": [
         {
           "number": 11384,
           "title": "build(deps): bump github/codeql-action from 4.39.1 to 4.39.3",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12726,
+          "title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.5",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -391465,7 +391475,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:18:56.673Z",
+      "verified_at": "2026-12-07T08:43:53.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -391507,10 +391517,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "repository": "goss-org/goss",
-      "source_version": "4a57a5f9",
-      "content_hash": "46e62915abfd0ccc44312cc59666ddf737f36ff4116475b02cec9d2a2f5634ba",
+      "source_version": "cd4bf48f",
+      "content_hash": "9b3566fd407d55722540218e870c4268dc7b923a10cf1eebb06f5f923a9bfa95",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:18:57.476Z"
+      "persisted_at": "2026-12-07T08:43:53.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss",
@@ -391519,10 +391529,10 @@
       "relative_path": "08_VERIFICATION/goss-org-goss-verification-protocol-empirical-defect-shield-for-goss-org-goss.md",
       "title": "Verification Protocol: Empirical Defect Shield for goss-org/goss",
       "repository": "goss-org/goss",
-      "source_version": "4a57a5f9",
-      "content_hash": "1a542e4b0da11ec9be118b6cad314fa76f838091435c86befa477db2105c7040",
+      "source_version": "cd4bf48f",
+      "content_hash": "e1452d0002101c6200a66eb40756c902e332d679e07392c4e04a3b11f20275af",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:18:57.715Z"
+      "persisted_at": "2026-12-07T08:43:54.245Z"
     },
     "rule-11385": {
       "learning_id": "rule-11385",
@@ -391570,9 +391580,9 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "f968d9ec4b44df4407bb511f9d8fd9855f48781d06384b6a7916762bec1b945f",
+      "content_hash": "15e4928d7deedd46d6541879811dec57809d331f79affa1277a1fb95e20d2b68",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:19:08.382Z"
+      "persisted_at": "2026-12-07T08:44:11.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings",
@@ -391582,9 +391592,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goss-org-goss-learnings",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a575857dd34b90da7834fdd249df8f1fc5b989a8b34520c949bd5d5659efc77",
+      "content_hash": "d0a5f44c453649909a83c0006d95dc20c015bb8b0fdaa021bddb36c0cd696462",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:19:08.595Z"
+      "persisted_at": "2026-12-07T08:44:11.280Z"
     },
     "rule-11386": {
       "learning_id": "rule-11386",
@@ -442274,6 +442284,58 @@
       "content_hash": "4ea1ac47a64ce57140d6827466a25e81f6cfc1599a1fac7ea0de71bb77a7a700",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T08:17:48.947Z"
+    },
+    "rule-12726": {
+      "learning_id": "rule-12726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12726,
+      "title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.5",
+      "source_url": "https://github.com/goss-org/goss",
+      "source_version": "cd4bf48f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T08:43:53.066Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-3-to-4-39-5": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-3-to-4-39-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XI7Z-build-deps-bump-github-codeql-action-from-4-39-3-to-4-39-5.md",
+      "title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.5",
+      "repository": "goss-org-goss-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5229a699cf43c57f523956680f2d6e4ea1beb7d6cb17488b861e1001dd33320a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T08:44:10.752Z"
+    },
+    "rule-12727": {
+      "learning_id": "rule-12727",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12727,
+      "title": "typos in comments and docs",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "d148d34c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T08:44:04.270Z"
+    },
+    "candidate_directive-typos-in-comments-and-docs": {
+      "item_id": "candidate_directive-typos-in-comments-and-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XGST-typos-in-comments-and-docs.md",
+      "title": "typos in comments and docs",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c1a2c61faeafc8b2615cf8ed09b82283e96b695726c847889cd6cc80ce95834",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T08:44:08.910Z"
     }
   },
   "ai-builder-brain": {

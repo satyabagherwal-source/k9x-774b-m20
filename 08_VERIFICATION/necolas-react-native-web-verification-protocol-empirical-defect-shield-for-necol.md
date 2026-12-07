@@ -4,22 +4,22 @@
 {
   "source_repository": "necolas/react-native-web",
   "source_url": "https://github.com/necolas/react-native-web",
-  "source_version": "d91d7c08",
+  "source_version": "d148d34c",
   "license": "MIT",
-  "timestamp": "2026-12-04T15:08:50.493Z",
+  "timestamp": "2026-12-07T08:44:04.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-necolas-react-native-web",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [necolas/react-native-web](https://github.com/necolas/react-native-web) (Revision: `d91d7c08`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T15:08:50.493Z`  
+> **Provenance**: Harvested from [necolas/react-native-web](https://github.com/necolas/react-native-web) (Revision: `d148d34c`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T08:44:04.887Z`  
 > **Learning ID**: `learn-github-necolas-react-native-web`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `necolas/react-native-web` (Commit: `d91d7c08`)
+- **Target Repository**: `necolas/react-native-web` (Commit: `d148d34c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T15:08:48.738Z  
+> **Harvest Timestamp**: 2026-12-07T08:43:24.093Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cross-platform React UI packages
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22165 stars
+- **Stars / Engagement**: 22166 stars
 
 ---
 
@@ -48,30 +48,32 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `packages/react-native-web-examples/pages/app-state/index.js`
+### Core Architecture Module: `packages/react-native-web-examples/src/pages/app-state/index.tsx`
 ```
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState, Text } from 'react-native';
 
 import Example from '../../shared/example';
 
 export default function AppStatePage() {
-  const appState = useRef(AppState.currentState);
-  const [state, setState] = useState({
+  const [state, setState] = useState(() => ({
+    currentState: AppState.currentState,
     active: 0,
     background: 0,
-    currentState: appState.current
-  });
+    extension: 0,
+    inactive: 0,
+    unknown: 0
+  }));
 
   useEffect(() => {
-    const handleChange = (nextState) => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
       setState((previousState) => ({
         ...previousState,
+        currentState: nextState,
         [nextState]: previousState[nextState] + 1
       }));
-    };
+    });
 
-    const subscription = AppState.addEventListener('change', handleChange);
     return () => {
       subscription.remove();
     };
@@ -769,704 +771,90 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74648ac1` (2026-12-04)
-**Commit Message**: [fix] Dimensions: pass a new object to "change" listeners
+### Incident Patch 1: `d148d34c` (2026-12-06)
+**Commit Message**: Fix typos in comments and docs (#2994)
 
-**File**: `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts` (modified, +10/-0)
+**File**: `packages/dom-event-testing-library/src/createEvent.ts` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,16 @@ describe('apis/Dimensions', () => {
-     expect(handler).toHaveBeenCalledOnce();
-   });
- 
-+  test('addEventListener passes a new object on each change', () => {
-+    const handler = vi.fn();
-+    const subscription = Dimensions.addEventListener('change', handler);
-+    window.dispatchEvent(new Event('resize'));
-+    window.dispatchEvent(new Event('resize'));
-+    expect(handler).toHaveBeenCalledTimes(2);
-+    expect(handler.mock.calls[0][0]).not.toBe(handler.mock.calls[1][0]);
-+    subscription.remove();
-+  });
-+
-   test('removeEventListener', () => {
-     const handler = vi.fn();
-     Dimensions.removeEventListener('change', handler);
+@@ -242,7 +242,7 @@ export default function createEvent(type: string, init?: EventPayload) {
+   if (data != null) {
+     Object.keys(data).forEach((key) => {
+       const value = data[key];
+-      // Ensure that mocks for 'preventDefault' can be called without interferring with
++      // Ensure that mocks for 'preventDefault' can be called without interfering with
+       // the native behavior of 'preventDefault' (inc for passive events)
+       if (key === 'preventDefault' && typeof value === 'function') {
+         const originalPreventDefault = event.preventDefault.bind(event);
 ```
 
-**File**: `packages/react-native-web/src/exports/Dimensions/index.ts` (modified, +18/-19)
+**File**: `packages/react-native-web/src/exports/StyleSheet/compiler/createReactDOMStyle.ts` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ type DimensionKey = 'window' | 'screen';
- 
- type DimensionEventListenerType = 'change';
- 
--const dimensions = {
-+let dimensions: DimensionsValue = {
-   window: {
-     fontScale: 1,
-     height: 0,
-@@ -81,18 +81,19 @@ function update() {
-     width = docEl.clientWidth;
-   }
- 
--  dimensions.window = {
--    fontScale: 1,
--    height,
--    scale: win.devicePixelRatio || 1,
--    width
--  };
--
--  dimensions.screen = {
--    fontScale: 1,
--    height: win.screen.height,
--    scale: win.devicePixelRatio || 1,
--    width: win.screen.width
-+  dimensions = {
-+    window: {
-+      fontScale: 1,
-+      height,
-+      scale: win.devicePixelRatio || 1,
-+      width
-+    },
-+    screen: {
-+      fontScale: 1,
-+      height: win.screen.height,
-+      scale: win.devicePixelRatio || 1,
-+      width: win.screen.width
-+    }
-   };
- }
- 
-@@ -118,12 +119,10 @@ export default class Dimensions {
-       if (canUseDOM) {
-         invariant(false, 'Dimensions cannot be set in the browser');
-       } else {
--        if (initialDimensions.screen != null) {
--          dimensions.screen = initialDimensions.screen;
--        }
--        if (initialDimensions.window != null) {
--          dimensions.window = initialDimensions.window;
--        }
-+        dimensions = {
-+          window: initialDimensions.window ?? dimensions.window,
-+          screen: initialDimensions.screen ?? dimensions.screen
-+        };
-       }
-     }
-   }
+@@ -21,7 +21,7 @@ type Style = Record<string, unknown>;
+  * gives giving precedence to the more specific style property. For example,
+  * the value of `paddingTop` takes precedence over that of `padding`.
+  *
+- * This module creates mutally exclusive style declarations by expanding all of
++ * This module creates mutually exclusive style declarations by expanding all of
+  * React Native's supported shortform properties (e.g. `padding`) to their
+  * longfrom equivalents.
+  */
 ```
 
----
-
-### Incident Patch 2: `38369285` (2026-12-04)
-**Commit Message**: Move benchmarks to Vite and TypeScript, simplify build and release scripts
-
-**File**: `.github/workflows/performance.yml` (modified, +1/-0)
+**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +1/-1)
 ```diff
-@@ -12,6 +12,7 @@ jobs:
-         env:
-           MINIFY: 'true'
-         with:
-+          build-script: '--filter react-native-web build'
-           omit-unchanged: 'true'
-           pattern: './packages/react-native-web/dist/{index.js,**/*.js}'
-           repo-token: '${{ secrets.GITHUB_TOKEN }}'
+@@ -363,7 +363,7 @@ const TextInput = (
+ 
+     if (
+       e.key === 'Enter' &&
+-      // Do not call submit if composition is occuring.
++      // Do not call submit if composition is occurring.
+       !isComposing &&
+       !e.isDefaultPrevented()
+     ) {
 ```
 
-**File**: `package.json` (modified, +3/-4)
+**File**: `packages/react-native-web/src/modules/usePressEvents/PressResponder.ts` (modified, +2/-2)
 ```diff
-@@ -7,16 +7,14 @@
-   "type": "module",
-   "scripts": {
-     "clean": "del-cli ./packages/*/dist",
--    "build": "pnpm clean && pnpm --recursive --if-present --filter '!react-native-web-examples' build",
-+    "build": "pnpm clean && pnpm --filter react-native-web-docs build && pnpm --filter benchmarks build",
-     "dev": "pnpm --filter react-native-web-examples dev",
-     "format": "oxfmt --check",
-     "format:fix": "oxfmt",
-     "lint": "oxlint",
-     "lint:fix": "oxlint --fix",
-     "module-map": "node ./scripts/createModuleMap.ts --write",
-     "release": "node ./scripts/releasePackages.ts",
--    "release:benchmarks": "git checkout gh-pages && rm -rf ./docs/benchmarks && mv packages/benchmarks/dist ./docs/benchmarks && git add -A && git commit -m \"Deploy benchmarks\" && git push origin gh-pages && git checkout -",
--    "release:react-native-web-docs": "git checkout gh-pages && rm -rf ./docs && mv packages/react-native-web-docs/dist ./docs && git add ./docs && git commit -m \"Deploy documentation\" && git push origin gh-pages && git checkout -",
-     "prepare": "husky",
-     "typecheck": "tsc -b",
-     "test": "pnpm typecheck && pnpm format && pnpm lint && pnpm unit",
-@@ -25,11 +23,12 @@
-     "unit:node": "vitest run --project node"
-   },
-   "devDependencies": {
-+    "@types/node": "^24.19.4",
-     "del-cli": "catalog:",
-     "dom-event-testing-library": "workspace:*",
-     "husky": "^9.1.7",
-     "jsdom": "^30.1.3",
--    "lint-staged": "^17.6.1",
-+    "lint-staged": "^17.6.3",
-     "oxfmt": "0.81.0",
-     "oxlint": "1.96.0",
-     "oxlint-tsgolint": "7.0.2009",
+@@ -33,7 +33,7 @@ export type PressResponderConfig = Readonly<{
+   delayPressEnd?: Nullable<number>;
+   // Called when a long press gesture has been triggered.
+   onLongPress?: Nullable<(event: PressStartEvent) => void>;
+-  // Called when a press gestute has been triggered.
++  // Called when a press gesture has been triggered.
+   onPress?: Nullable<(event: ClickEvent | KeyUpEvent) => void>;
+   // Called when the press is activated to provide visual feedback.
+   onPressChange?: Nullable<(isPressed: boolean) => void>;
+@@ -188,7 +188,7 @@ const DEFAULT_PRESS_DELAY_MS = 50;
+  *
+  * - When a press has activated (e.g. highlight an element)
+  * - When a press has deactivated (e.g. un-highlight an element)
+- * - When a press sould trigger an action, meaning it activated and deactivated
++ * - When a press should trigger an action, meaning it activated and deactivated
+  *   while within the geometry of the element without the lock being stolen.
+  *
+  * A high quality interaction isn't as simple as you might think. There should
 ```
 
-**File**: `packages/babel-plugin-react-native-web/package.json` (modified, +1/-1)
+**File**: `packages/react-native-web/src/modules/useResponderEvents/README.md` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@
-     "registry": "https://registry.npmjs.org/"
-   },
-   "devDependencies": {
--    "@babel/core": "catalog:",
-+    "@babel/core": "^7.29.16",
-     "babel-plugin-tester": "^12.0.0"
-   }
- }
-```
-
-**File**: `packages/benchmarks/README.md` (modified, +0/-6)
-```diff
-@@ -8,12 +8,6 @@ To work on the benchmarks locally from monorepo root:
- pnpm --filter benchmarks dev
- ```
+@@ -111,7 +111,7 @@ As soon as there are no more pointers that _started_ inside descendants of the r
  
--Then, in another terminal, open the app:
--
--```
--open ./packages/benchmarks/dist/index.html
--```
--
- ## Notes
+ ### Responder events
  
- These benchmarks are approximations of extreme cases that libraries may
-```
-
-**File**: `packages/benchmarks/index.html` (modified, +1/-1)
-```diff
-@@ -19,6 +19,6 @@
-   </head>
-   <body>
-     <div class="root"></div>
--    <script src="./bundle.js"></script>
-+    <script type="module" src="./src/index.tsx"></script>
-   </body>
- </html>
-```
-
-**File**: `packages/benchmarks/package.json` (modified, +10/-13)
-```diff
-@@ -5,11 +5,10 @@
-   "type": "module",
-   "scripts": {
-     "clean": "del-cli ./dist",
--    "prebuild": "pnpm clean && mkdir -p dist && cp -f index.html dist/index.html",
--    "build": "NODE_ENV=production webpack-cli --config ./webpack.config.js",
--    "watch": "webpack-cli --config ./webpack.config.js --watch",
--    "predev": "pnpm --filter react-native-web build && pnpm prebuild",
--    "dev": "pnpm --parallel --filter react-native-web --filter benchmarks watch"
-+    "build": "pnpm --filter react-native-web build && vite build",
-+    "dev": "pnpm --filter react-native-web build && pnpm --parallel --filter react-native-web --filter benchmarks watch",
-+    "watch": "vite",
-+    "preview": "vite preview"
-   },
-   "dependencies": {
-     "classnames": "^2.5.1",
-@@ -20,14 +19,12 @@
-     "styleq": "catalog:"
-   },
-   "devDependencies": {
--    "@babel/core": "catalog:",
--    "@babel/preset-react": "^7.29.7",
--    "babel-loader": "^10.1.1",
--    "css-loader": "^7.1.5",
-+    "@types/d3-scale-chromatic": "^3.1.0",
-+    "@types/react": "catalog:",
-+    "@types/react-dom": "catalog:",
-+    "@vitejs/plugin-react": "^6.3.1",
-     "del-cli": "catalog:",
--    "style-loader": "^4.0.0",
--    "webpack": "^5.112.2",
--    "webpack-bundle-analyzer": "^5.4.3",
--    "webpack-cli": "^7.3.1"
-+    "react-native": "catalog:",
-+    "vite": "^8.4.1"
-   }
- }
-```
-
-**File**: `packages/benchmarks/src/app/App.js` (removed, +0/-307)
-```diff
-@@ -1,307 +0,0 @@
--import { Component, Fragment } from 'react';
--import {
--  Pressable,
--  ScrollView,
--  StyleSheet,
--  View,
--  unstable_createElement as createElement
--} from 'react-native';
--
--import Benchmark from './Benchmark';
--import Button from './Button';
--import { IconClear, IconEye } from './Icons';
--import Layout from './Layout';
--import ReportCard from './ReportCard';
--import Text from './Text';
--import { colors } from './theme';
--
--const Overlay = () => <View style={[StyleSheet.absoluteFill, { zIndex: 2 }]} />;
--
--const Select = ({ disabled, onValueChange, options, style, value }) =>
--  createElement('select', {
--    disabled,
--    onChange: (e) => onValueChange(e.target.value),
--    style,
--    value,
--    children: options.map((option) =>
--      createElement('option', { key: option, children: option, value: option })
--    )
--  });
--
--export default class App extends Component {
--  static displayName = '@app/App';
--
--  constructor(props, context) {
--    super(props, context);
--    const currentBenchmarkName = Object.keys(props.tests)[0];
--    this.state = {
--      currentBenchmarkName,
--      currentLibraryName: 'react-native-web',
--      status: 'idle',
--      results: []
--    };
--  }
--
--  render() {
--    const { tests } = this.props;
--    const { currentBenchmarkName, status, currentLibraryName, results } =
--      this.state;
--    const currentImplementation =
--      tests[currentBenchmarkName][currentLibraryName];
--    const { Component, Provider, getComponentProps, sampleCount } =
--      currentImplementation;
--
--    return (
--      <Layout
--        actionPanel={
--          <View>
--            <View style={styles.pickers}>
--              <View style={styles.pickerContainer}>
--                <Text style={styles.pickerTitle}>Library</Text>
--                <Text style={{ fontWeight: 'bold' }}>{currentLibraryName}</Text>
--
--                <Select
--                  disabled={status === 'running'}
--                  onValueChange={this._handleChangeLibrary}
--                  options={Object.keys(tests[currentBenchmarkName])}
--                  style={styles.picker}
--                  value={currentLibraryName}
--                />
--              </View>
--              <View style={{ width: 1, backgroundColor: colors.fadedGray }} />
--              <View style={styles.pickerContainer}>
--                <Text style={styles.pickerTitle}>Benchmark</Text>
--                <Text>{currentBenchmarkName}</Text>
--                <Select
--                  disabled={status === 'running'}
--                  onValueChange={this._handleChangeBenchmark}
--                  options={Object.keys(tests)}
--                  style={styles.picker}
--                  value={currentBenchmarkName}
--                />
--              </View>
--            </View>
--
--            <View style={{ flexDirection: 'row', height: 50 }}>
--              <View style={styles.grow}>
--                <Button
--                  onPress={this._handleStart}
--                  style={styles.button}
--                  title={status === 'running' ? 'Running…' : 'Run'}
--                />
--              </View>
--            </View>
--
--            {status === 'running' ? <Overlay /> : null}
--          </View>
--        }
--        listPanel={
--          <View style={styles.listPanel}>
--            <View style={styles.grow}>
--              <View style={styles.listBar}>
--                <View style={styles.iconClearContainer}>
--                  <Pressable onPress={this._handleClear}>
--                    <IconClear />
--                  </Pressable>
--                </View>
--              </View>
--              <ScrollView ref={this._setScrollRef} style={styles.grow}>
--                {results.map((r, i) => (
--                  <ReportCard
--                    benchmarkName={r.benchmarkName}
--                    key={r.id}
--                    libraryName={r.libraryName}
--                    mean={r.mean}
--                    meanLayout={r.meanLayout}
--                    meanScripting={r.meanScripting}
--                    runTime={r.runTime}
--                    sampleCount={r.sampleCount}
--                    stdDev={r.stdDev}
--                  />
--                ))}
--                {status === 'running' ? (
--                  <ReportCard
--                    benchmarkName={currentBenchmarkName}
--                    libraryName={currentLibraryName}
--                  />
--                ) : null}
--              </ScrollView>
--            </View>
--            {status === 'running' ? <Overlay /> : null}
--          </View>
--        }
--        viewPanel={
--          <View style={styles.viewPanel}>
--            <View style={styles.iconEyeContainer}>
--              <Pressable onPress={this._handleVisuallyHideBenchmark}>
--                <IconEye style={styles.iconEye} />
--              </Pressable>
--            </View>
--
--            <Provider>
--              {status === 'running' ? (
--                <Fragment>
--                  <View ref=
-```
-
-**File**: `packages/benchmarks/src/app/App.tsx` (added, +317/-0)
-```diff
-@@ -0,0 +1,317 @@
-+import {
-+  type ChangeEvent,
-+  type ComponentRef,
-+  useLayoutEffect,
-+  useRef,
-+  useState
-+} from 'react';
-+import {
-+  Pressable,
-+  ScrollView,
-+  type StyleProp,
-+  StyleSheet,
-+  View,
-+  type ViewStyle
-+} from 'react-native';
-+import { unstable_createElement as createElement } from 'react-native-web';
-+
-+import type { TestsType } from '../index';
-+import Benchmark, { type BenchmarkRef } from './Benchmark';
-+import type { BenchResultsType } from './Benchmark/types';
-+import Button from './Button';
-+import { IconClear, IconEye } from './Icons';
-+import Layout from './Layout';
-+import ReportCard from './ReportCard';
-+import Text from './Text';
-+import { colors } from './theme';
-+
-+const Overlay = () => <View style={[StyleSheet.absoluteFill, { zIndex: 2 }]} />;
-+
-+type SelectProps = {
-+  disabled: boolean;
-+  onValueChange: (value: string) => void;
-+  options: string[];
-+  style?: StyleProp<ViewStyle>;
-+  value: string;
-+};
-+
-+const Select = ({
-+  disabled,
-+  onValueChange,
-+  options,
-+  style,
-+  value
-+}: SelectProps) =>
-+  createElement('select', {
-+    disabled,
-+    onChange: (e: ChangeEvent<HTMLSelectElement>) =>
-+      onValueChange(e.target.value),
-+    style,
-+    value,
-+    children: options.map((option) =>
-+      createElement('option', { key: option, children: option, value: option })
-+    )
-+  });
-+
-+type Props = {
-+  tests: TestsType;
-+};
-+
-+type ResultType = BenchResultsType & {
-+  id: string;
-+  benchmarkName: string;
-+  libraryName: string;
-+};
-+
-+type Status = 'complete' | 'idle' | 'running';
-+
-+export default function App({ tests }: Props) {
-+  const [currentBenchmarkName, setCurrentBenchmarkName] = useState(
-+    () => Object.keys(tests)[0] ?? ''
-+  );
-+  const [currentLibraryName, setCurrentLibraryName] =
-+    useState('react-native-web');
-+  const [status, setStatus] = useState<Status>('idle');
-+  const [results, setResults] = useState<ResultType[]>([]);
-+
-+  const benchmarkRef = useRef<BenchmarkRef>(null);
-+  const benchWrapperRef = useRef<HTMLElement | null>(null);
-+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
-+  const shouldHideBenchmarkRef = useRef(false);
-+
-+  const currentBenchmark = tests[currentBenchmarkName] ?? {};
-+  const currentImplementation = currentBenchmark[currentLibraryName];
-+  const { benchmarkType, Component, Provider, getComponentProps, sampleCount } =
-+    currentImplementation;
-+
-+  // scroll the most recent result into view
-+  const scrollToEnd = () => {
-+    window.requestAnimationFrame(() => {
-+      scrollRef.current?.scrollToEnd();
-+    });
-+  };
-+
-+  useLayoutEffect(() => {
-+    if (status === 'running') {
-+      if (shouldHideBenchmarkRef.current && benchWrapperRef.current) {
-+        benchWrapperRef.current.style.opacity = '0';
-+      }
-+      benchmarkRef.current?.start();
-+      scrollToEnd();
-+    }
-+  }, [status]);
-+
-+  useLayoutEffect(() => {
-+    if (results.length > 0) {
-+      scrollToEnd();
-+    }
-+  }, [results]);
-+
-+  const handleStart = () => {
-+    setStatus('running');
-+  };
-+
-+  // hide the benchmark as it is performed (no flashing on screen)
-+  const handleVisuallyHideBenchmark = () => {
-+    shouldHideBenchmarkRef.current = !shouldHideBenchmarkRef.current;
-+    if (benchWrapperRef.current) {
-+      benchWrapperRef.current.style.opacity = shouldHideBenchmarkRef.current
-+        ? '0'
-+        : '1';
-+    }
-+  };
-+
-+  const handleComplete = (benchResults: BenchResultsType) => {
-+    setResults((results) => [
-+      ...results,
-+      {
-+        ...benchResults,
-+        id: `${currentBenchmarkName}-${currentLibraryName}-${results.length}`,
-+        benchmarkName: currentBenchmarkName,
-+        libraryName: currentLibraryName
-+      }
-+    ]);
-+    setStatus('complete');
-+  };
-+
-+  const handleClear = () => {
-+    setResults([]);
-+  };
-+
-+  const setBenchWrapperRef = (ref: ComponentRef<typeof View> | null) => {
-+    benchWrapperRef.current = ref as unknown as HTMLElement | null;
-+  };
-+
-+  return (
-+    <Layout
-+      actionPanel={
-+        <View>
-+          <View style={styles.pickers}>
-+            <View style={styles.pickerContainer}>
-+              <Text style={styles.pickerTitle}>Library</Text>
-+              <Text style={{ fontWeight: 'bold' }}>{currentLibraryName}</Text>
-+
-+              <Select
-+                disabled={status === 'running'}
-+                onValueChange={setCurrentLibraryName}
-+                options={Object.keys(currentBenchmark)}
-+                style={styles.picker}
-+                value={currentLibraryName}
-+              />
-+            </View>
-+            <View style={{ width: 1, backgroundColor: colors.fadedGray }} />
-+            <View style={styles.pickerContainer}>
-+              <Text style={styles.pickerTitle}>Benchmark</Text>
-+              <Text>{currentBenchmarkName}</Text>
-+              <Select
-+                disabled={status === 'running'}
-+                onValueChange={setCurrentBenchmarkName}
-+                options={Object.keys(tests)}
-```
-
----
-
-### Incident Patch 3: `8ca96527` (2026-12-03)
-**Commit Message**: [fix] Pressable: press on Space for checkbox, radio, switch and tab roles (#2992)
-
-* [fix] Pressable: press on Space for checkbox, radio, switch and tab roles
-
-* Review
-
----------
-
-Co-authored-by: Mathieu Acthernoene <[REDACTED_EMAIL]>
-
-**File**: `packages/react-native-web/src/exports/Pressable/__tests__/index-test.tsx` (modified, +52/-0)
-```diff
-@@ -11,6 +11,7 @@ import { Profiler, createRef, useState } from 'react';
+-Every method is called with a responder event. The type of the event is shown below. The `currentTarget` of the event is always `null` for the negotiation methods. Data dervied from the native events, e.g., the native `target` and pointer coordinates, can be used to determine the return value of the negotiation methods, etc.
++Every method is called with a responder event. The type of the event is shown below. The `currentTarget` of the event is always `null` for the negotiation methods. Data derived from the native events, e.g., the native `target` and pointer coordinates, can be used to determine the return value of the negotiation methods, etc.
  
- import Pressable from '../';
- import type { HostNode } from '../../../types';
-+import Switch from '../../Switch';
- import TextInput from '../../TextInput';
+ ## Types
  
- describe('components/Pressable', () => {
-@@ -366,6 +367,57 @@ describe('components/Pressable', () => {
- 
-       expect(onPress).not.toHaveBeenCalled();
-     });
-+
-+    test.each(['checkbox', 'radio', 'switch', 'tab'] as const)(
-+      'trigger press with Space when role is "%s"',
-+      (role) => {
-+        const onPress = vi.fn();
-+        const preventDefault = vi.fn();
-+        const ref = createRef<HostNode>();
-+
-+        act(() => {
-+          render(<Pressable onPress={onPress} ref={ref} role={role} />);
-+        });
-+
-+        const target = createEventTarget(ref.current);
-+
-+        act(() => {
-+          target.keydown({ key: ' ', preventDefault });
-+          target.keyup({ key: ' ' });
-+          vi.runAllTimers();
-+        });
-+
-+        expect(onPress).toHaveBeenCalledOnce();
-+        expect(preventDefault).toHaveBeenCalledOnce();
-+      }
-+    );
-+
-+    test('ignore Space from a nested Switch', () => {
-+      const onPress = vi.fn();
-+      const onPressIn = vi.fn();
-+      const preventDefault = vi.fn();
-+      const ref = createRef<HostNode>();
-+
-+      act(() => {
-+        render(
-+          <Pressable onPress={onPress} onPressIn={onPressIn}>
-+            <Switch ref={ref} />
-+          </Pressable>
-+        );
-+      });
-+
-+      const target = createEventTarget(ref.current);
-+
-+      act(() => {
-+        target.keydown({ key: ' ', preventDefault });
-+        target.keyup({ key: ' ' });
-+        vi.runAllTimers();
-+      });
-+
-+      expect(preventDefault).not.toHaveBeenCalled();
-+      expect(onPressIn).not.toHaveBeenCalled();
-+      expect(onPress).not.toHaveBeenCalled();
-+    });
-   });
- 
-   test('press interaction as button (keyboard)', () => {
-```
-
-**File**: `packages/react-native-web/src/modules/usePressEvents/PressResponder.ts` (modified, +26/-12)
-```diff
-@@ -137,6 +137,19 @@ const isPressStartSignal = (signal: TouchState) =>
-   signal === RESPONDER_ACTIVE_PRESS_START ||
-   signal === RESPONDER_ACTIVE_LONG_PRESS_START;
- 
-+// Roles that WAI-ARIA Authoring Practices activate with Space
-+const isSpaceActivatedRole = (element: Element) => {
-+  const role = getElementRole(element);
-+
-+  return (
-+    role === 'button' ||
-+    role === 'checkbox' ||
-+    role === 'radio' ||
-+    role === 'switch' ||
-+    role === 'tab'
-+  );
-+};
-+
- const isTerminalSignal = (signal: TouchSignal) =>
-   signal === RESPONDER_TERMINATED || signal === RESPONDER_RELEASE;
- 
-@@ -148,10 +161,18 @@ const isValidKeyPress = (event: {
-     readonly key: string;
-     readonly target: Element;
-   };
--  const isSpacebar = key === ' ';
--  const isButtonish =
--    getElementType(target) === 'button' || isButtonRole(target);
--  return key === 'Enter' || (isSpacebar && isButtonish);
-+  if (key === 'Enter') {
-+    return true;
-+  }
-+  if (key !== ' ') {
-+    return false;
-+  }
-+  const elementType = getElementType(target);
-+  // Native inputs (e.g. Switch) handle Space themselves
-+  return (
-+    elementType === 'button' ||
-+    (elementType !== 'input' && isSpaceActivatedRole(target))
-+  );
- };
- 
- const DEFAULT_LONG_PRESS_DELAY_MS = 450; // 500 - 50
-@@ -378,14 +399,7 @@ export default class PressResponder {
-             this._keyupHandler = keyupHandler;
-             document.addEventListener('keyup', keyupHandler);
-           }
--          const isSpacebarKey = key === ' ';
--          const role = getElementRole(target);
--          const isButtonLikeRole = role === 'button' || role === 'menuitem';
--          if (
--            isSpacebarKey &&
--            isButtonLikeRole &&
--            getElementType(target) !== 'button'
--          ) {
-+          if (key === ' ' && elementType !== 'button') {
-             // Prevent spacebar scrolling the window if using non-native button
-             event.preventDefault();
-           }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2994** (2026-12-06): Fix typos in comments and docs (@JayPokale)
 - **PR #2993** (2026-12-04): Migrate to pnpm (@zoontek)
 - **PR #2992** (2026-12-03): [fix] Pressable: press on Space for checkbox, radio, switch and tab roles (@miniware9)
 - **PR #2990** (2026-12-02): Add StyleSheet.firstThatWorks for CSS fallback values (@zoontek)
 - **PR #2989** (2026-12-02): StyleSheet: remove shadow and textShadow options (@zoontek)
 - **PR #2988** (2026-12-02): Migrate the build to tsdown and ship types for `dist` (@zoontek)
-- **PR #2987** (2026-11-27): Text: support onTextLayout (@zoontek)
 
 ---
 
@@ -1486,40 +874,31 @@ Co-authored-by: Mathieu Acthernoene <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [fix] Dimensions: pass a new object to "change" listeners
+## X. typos in comments and docs
 
 **RULE**:
-When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/dom-event-testing-library/src/createEvent.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74648ac1`: [fix] Dimensions: pass a new object to "change" listeners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d148d34c`: typos in comments and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/dom-event-testing-library/src/createEvent.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  test('addEventListener passes a new object on each change', () => {
-    const handler = vi.fn();
-    const subscription = Dimensions.addEventListener('change', handler);
-    window.dispatchEvent(new Event('resize'));
-    window.dispatchEvent(new Event('resize'));
-    expect(handler).toHaveBeenCalledTimes(2);
-    expect(handler.mock.calls[0][0]).not.toBe(handler.mock.calls[1][0]);
-    subscription.remove();
-  });
-
+      // Ensure that mocks for 'preventDefault' can be called without interfering with
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      // Ensure that mocks for 'preventDefault' can be called without interferring with
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74648ac1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d148d34c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

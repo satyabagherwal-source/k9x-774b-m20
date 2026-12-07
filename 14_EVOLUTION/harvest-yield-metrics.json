@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T08:17:41.119Z",
-  "total_cycles_completed": 15907,
-  "total_learnings_persisted": 15907,
-  "total_rules_promoted": 13777,
+  "last_updated": "2026-12-07T08:44:04.594Z",
+  "total_cycles_completed": 15909,
+  "total_learnings_persisted": 15909,
+  "total_rules_promoted": 13779,
   "history": [
-    {
-      "timestamp": "2026-12-06T04:41:12.657Z",
-      "repository": "wquguru/cicada",
-      "learningId": "learn-github-wquguru-cicada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T04:51:04.731Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T04:51:12.678Z",
       "repository": "sceneview/sceneview",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T08:17:41.119Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T08:43:53.398Z",
+      "repository": "goss-org/goss",
+      "learningId": "learn-github-goss-org-goss",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T08:44:04.594Z",
+      "repository": "necolas/react-native-web",
+      "learningId": "learn-github-necolas-react-native-web",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

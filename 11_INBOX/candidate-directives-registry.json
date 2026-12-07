@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T08:17:50.431Z",
+  "last_updated": "2026-12-07T08:44:11.966Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-LZRV",
+      "id": "CD-XJ5M",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LZRV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XJ5M-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -117669,6 +117669,55 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C4A0B8-bump-version-number.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-XI7Z",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.5",
+      "source_repo": "goss-org-goss-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XI7Z-build-deps-bump-github-codeql-action-from-4-39-3-to-4-39-5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XGST",
+      "directive_title": "typos in comments and docs",
+      "source_repo": "necolas-react-native-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XGST-typos-in-comments-and-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-89FFA2",
+      "directive_title": "typos in comments and docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "necolas-react-native-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-89FFA2-typos-in-comments-and-docs.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-36AB33",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.5",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goss-org-goss",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-36AB33-build-deps-bump-github-codeql-action-fro.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-BE58F0",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BE58F0-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-07"
     }
   ]

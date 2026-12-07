@@ -16865,3 +16865,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-3998706f` | `project://hf-sc117-qwen4-35b-a3b-abliterated-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | 2026-12-07T07:51:31.460Z |
 | `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `2b9cf23c` | Multi-dimensional audit evidence | 2026-12-07T08:17:26.894Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `49160838` | Multi-dimensional audit evidence | 2026-12-07T08:17:41.112Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `cd4bf48f` | Multi-dimensional audit evidence | 2026-12-07T08:43:53.392Z |
+| `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d148d34c` | Multi-dimensional audit evidence | 2026-12-07T08:44:04.588Z |
