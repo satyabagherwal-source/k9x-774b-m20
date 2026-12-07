@@ -16920,3 +16920,6 @@
 | `CYCLE-20261207-W1GM` | `2026-12-07T16:10:56.230Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12797` | Yes (`6aa0d2f1...`) |
 | `CYCLE-20261207-W56R` | `2026-12-07T16:11:01.059Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12798` | Yes (`57760d95...`) |
 | `CYCLE-20261207-NH7C` | `2026-12-07T16:32:16.344Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12799` | Yes (`34de9258...`) |
+| `CYCLE-20261207-4E1Q` | `2026-12-07T16:45:25.406Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12800` | Yes (`3076b4fb...`) |
+| `CYCLE-20261207-4FLV` | `2026-12-07T16:45:27.427Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12801` | Yes (`45925941...`) |
+| `CYCLE-20261207-4NUV` | `2026-12-07T16:45:38.119Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12802` | Yes (`cce3a91a...`) |

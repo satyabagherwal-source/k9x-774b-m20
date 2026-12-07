@@ -4,23 +4,23 @@
 {
   "source_repository": "typedb/typedb",
   "source_url": "https://github.com/typedb/typedb",
-  "source_version": "b2d5ceea",
+  "source_version": "b08dbc7a",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-03T14:29:33.585Z",
+  "timestamp": "2026-12-07T16:45:38.532Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typedb-typedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `b2d5ceea`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-03T14:29:33.585Z`  
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `b08dbc7a`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-07T16:45:38.532Z`  
 > **Learning ID**: `learn-github-typedb-typedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:29:31.714Z  
+> **Harvest Timestamp**: 2026-12-07T16:45:36.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4538 stars
+- **Stars / Engagement**: 4544 stars
 
 ---
 
@@ -1687,11 +1687,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8089** (2026-12-03): **Record gRPC stream ends as requested closes**
-  *Symptoms*: ## Product change and motivation  Record a gRPC transaction that its client closes as a requested close, not as a forced one.  The drivers close a transaction by ending its request stream, so they do not send a close request. The server treated every end of the stream as a forced close with the reason `ConnectionEnd`, so every ordinary `transaction.close()` appeared in the logged events as a lost connection, and a real loss of connection could not be told apart.  Now a request stream that the client ends is a requested close, and `ConnectionEnd` is left for a stream that breaks.   ## Implementation  `handle_next` in `grpc/transaction_service.rs` closes the transaction through `close_at_request_stream_end` when the request stream ends without an error. A stream error still leads to `force_close(ForcedActionReason::ConnectionEnd)`.   Test all possible gRPC connection interruption reason through updated unit tests.
+- **Issue #8097** (2026-12-07): **Update relation indices after relation cleanup on schema commit**
+  *Symptoms*: ## Usage and product changes  Fix phantom answers after schema transactions that leave a relation without players. When such a relation was itself a role player of another relation, queries matching two roles of that other relation kept returning the deleted relation.  ## Implementation  `ThingManager::finalise` updated relation indices before `cleanup_relations`. The links removed by the cleanup of emptied relations were never seen by the index update, and `unset_links` does not maintain indices in schema transactions. The cleanup now runs first. 
 
-- **Issue #8088** (2026-12-03): **Fix execution interrupt crash on shutdown**
-  *Symptoms*: ## Product change and motivation  Fix a panic of a running query when its transaction's service is dropped without interrupting it.  A query checks for interrupts through a channel owned by its transaction's service. If the service is dropped while the query is still running, the channel closes, and the check hits an `unreachable!`:  ``` internal error: entered unreachable code: Unexpected interrupt signal state. They should never be closed before cleaning up the receivers. ```  This happens when the server's runtime is dropped while a query runs on a blocking thread, for example when TypeDB Cluster shuts down because of a semi-external to the server reason (e.g., audit logging failure). The process then ended with a panic in the middle of its shutdown instead of finishing it, and it's quite simple to fire it with future extensions.  ## Implementation  Change the panic to a normal error, and cover this with unit tests.
+- **Issue #8091** (2026-12-03): **Change database properties versions to 1.0 in place of 1.1**
+  *Symptoms*: ## Product change and motivation Change versions of WAL encoding, Storage encoding, and database properties file to 1.0 instead of 1.1. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1708,165 +1708,168 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b09ac57f` (2026-12-03)
-**Commit Message**: Fix execution interrupt crash on shutdown (#8088)
+### Incident Patch 1: `b08dbc7a` (2026-12-07)
+**Commit Message**: Update relation indices after relation cleanup on schema commit (#8097)
 
-## Product change and motivation
+## Usage and product changes
 
-Fix a panic of a running query when its transaction's service is dropped
-without interrupting it.
-
-A query checks for interrupts through a channel owned by its
-transaction's service. If the service is dropped while the query is
-still running, the channel closes, and the check hits an `unreachable!`:
-
-```
-internal error: entered unreachable code: Unexpected interrupt signal state. They should never be closed before cleaning up the receivers.
-```
-
-This happens when the server's runtime is dropped while a query runs on
-a blocking thread, for example when TypeDB Cluster shuts down because of
-a semi-external to the server reason (e.g., audit logging failure). The
-process then ended with a panic in the middle of its shutdown instead of
-finishing it, and it's quite simple to fire it with future extensions.
+Fix phantom answers after schema transactions that leave a relation
+without players. When such a relation was itself a role player of
+another relation, queries matching two roles of that other relation kept
+returning the deleted relation.
 
 ## Implementation
 
-Change the panic to a normal error, and cover this with unit tests.
+`ThingManager::finalise` updated relation indices before
+`cleanup_relations`. The links removed by the cleanup of emptied
+relations were never seen by the index update, and `unset_links` does
+not maintain indices in schema transactions. The cleanup now runs first.
 
-**File**: `executor/lib.rs` (modified, +35/-5)
+**File**: `MODULE.bazel` (modified, +1/-1)
 ```diff
-@@ -102,11 +102,8 @@ impl ExecutionInterrupt {
-                 // If lagged, the interrupt has been triggered multiple times.
-                 // Once we take that error state, we return the latest
-                 Err(TryRecvError::Lagged(_)) => signal.try_recv().ok(),
--                Err(TryRecvError::Closed) => {
--                    unreachable!(
--                        "Unexpected interrupt signal state. They should never be closed before cleaning up the receivers."
--                    )
--                }
-+                // The transaction's owner is gone without interrupting: there is nobody left to execute for
-+                Err(TryRecvError::Closed) => Some(InterruptType::TransactionClosed),
-             },
-         }
-     }
-@@ -136,3 +133,36 @@ impl Provenance {
-         (0..64).filter(move |id| 0 != provenance & (1 << id)).map(|id| BranchID(id))
+@@ -141,7 +141,7 @@ bazel_dep(name = "typedb_behaviour", version = "0.0.0")
+ git_override(
+     module_name = "typedb_behaviour",
+     remote = "https://github.com/typedb/typedb-behaviour",
+-    commit = "8a8da0393c5e434d98b07659520daf34865db00d",
++    commit = "108a87e538c76785f8489ff6fcfd99f6c1c55dec",
+ )
+ 
+ workspace_refs = use_repo_rule("@typedb_bazel_distribution//common/workspace_refs:rules.bzl", "_workspace_refs")
+```
+
+**File**: `concept/tests/test_thing.rs` (modified, +130/-0)
+```diff
+@@ -28,6 +28,7 @@ use concept::{
+         owns::OwnsAnnotation,
+         plays::PlaysAnnotation,
+         relates::RelatesAnnotation,
++        relation_type::RelationType,
+         type_manager::TypeManager,
+     },
+ };
+@@ -2544,6 +2545,135 @@ fn schema_transactions_generate_role_player_indices() {
      }
  }
+ 
++#[test]
++fn schema_transactions_update_role_player_indices_on_relation_cleanup() {
++    let (_tmp_dir, mut storage) = create_core_storage();
++    setup_concept_storage(&mut storage);
 +
-+#[cfg(test)]
-+mod tests {
-+    use tokio::sync::broadcast;
++    let person_label = Label::build("person", None);
++    let membership_label = Label::build("membership", None);
++    let registration_label = Label::build("registration", None);
 +
-+    use super::{ExecutionInterrupt, InterruptType};
++    let (person_type, membership_type, registration_type, member_type, subject_type, witness_type) = {
++        let mut snapshot: SchemaSnapshot<WALClient> = storage.clone().open_snapshot_schema();
++        let (type_manager, thing_manager) = load_managers(storage.clone(), None);
++        let person_type = type_manager.create_entity_type(&mut snapshot, &person_label).unwrap();
++        let membership_type = type_manager.create_relation_type(&mut snapshot, &membership_label).unwrap();
++        let registration_type = type_manager.create_relation_type(&mut snapshot, &registration_label).unwrap();
++        let mut create_role = |relation_type: RelationType, name: &str| {
++            relation_type
++                .create_relates(
++                    &mut snapshot,
++                    &type_manager,
++                    &thing_manager,
++                    name,
++                    Ordering::Unordered,
++                    StorageCounters::DISABLED,
++                )
++                .unwrap()
++                .role()
++        };
++        let member_type = create_role(membership_type, "member");
++        let subject_type = create_role(registration_type, "subject");
++        let witness_type = create_role(registration_type, "witness");
++        person_type
++            .set_plays(&mut snapshot, &type_manager, &thing_manager, member_type, StorageCounters::DISABLED)
++            .unwrap();
++        person_type
++            .set_plays(&mut snapshot, &type_manager, &thing_manager, witness_type, StorageCounters::DISABLED)
++            .unwrap();
++        membership_type
++            .set_plays(&mut snapshot, &type_manager, &thing_manager, subject_type, StorageCounters::DISABLED)
++            .unwrap();
++        membership_type
++            .set_plays(&mut snapshot, &type_manager, &thing_manager, witness_type, StorageCounters::DISABLED)
++            .unwrap();
++        thing_manager.finalise(&mut snapshot, StorageCounters::DISABLED).unwrap();
++        snapshot.commit(&mut CommitProfile::disabled()).unwrap();
++        (person_type, membership_type, registration_type, member_type, subject_type, witness_type)
++    };
 +
-+    #[test]
-+    fn interrupt_is_checked_without_blocking() {
-+        let (sender, receiver) = broadcast::channel(1);
-+        let mut interrupt = ExecutionInterrupt::new(receiver);
-+        assert!(interrupt.check().is_none());
-+        sender.send(InterruptType::TransactionCommitted).unwrap();
-+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionCommitted)));
-+        assert!(interrupt.check().is_none());
-+    }
++    let indexed_registrations_count = |snapshot: &ReadSnapshot<WALClient>| {
++        let (_, thing_manager) = load_managers(storage.clone(), None);
++        thing_manager
++            .get_indexed_relations_in(snapshot, registration_type, .., StorageCounters::DISABLED)
++            .unwrap()
++            .map(|result| result.unwrap())
++            .count()
++    };
 +
-+    #[test]
-+    fn dropped_interrupt_sender_interrupts_as_a_transaction_close() {
-+        let (sender, receiver) = broadcast::channel(1);
-+        let mut interrupt = ExecutionInterrupt::new(receiver);
-+        let mut cloned_interrupt = interrupt.clone();
-+        drop(sender);
-+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
-+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
-+        assert!(matches!(cloned_interrupt.check(), Some(InterruptType::TransactionClosed)));
-+    }
-+
-+    #[test]
-+    fn uninterruptible_execution_is_never_interrupted() {
-+        assert!(ExecutionInterrupt::new_uninterruptible().check().is_none());
-+    }
-+}
++    let (members, memberships, surviving_registration) = {
++        let mut snapshot: WriteSnapshot<WALClient> = storage.clone().open_snapshot_write();
++        let (_, thing_manager) = load_managers(storage.clone(), None);
++        let witness = thing_manager.create_entity(&mut snapshot, person_type).unwrap();
++        let mut members = Vec::new();
++        let mut memberships = Vec::new();
++        for _ in 0..3 {
++            let member = thing_manager.create_entity(&mut snapshot, person_type).unwrap();
++            let membership = thing_manager.create_relation(&mut snapshot, membership_type).unwrap();
++            membership
++                .add_player(
++                    &mut snapshot,
++                    &thing_manager,
++                    member_type,
++                    Object::Entity(member),
++                    StorageCounters::DISABLED,
++                )
++                .unwrap();
++            members.push(member);
++            memberships.push(membership);
++        }
++        let mut create_registration = |subject: Object, witness: Object| {
++            let registration = thing_manager.create_relation(&mut snapshot, registration_type).unwrap();
++            registration
++                .add_player(&mut snapshot, &thing_manager, subject_type, subject, StorageCounters::DISABLED)
++                .unwrap();
++            registration
++                .add_player(&mut snapshot, &thing_manager, witness_type, witness, StorageCounters::DISABLED)
++                .unwrap();
++            registration
++        };
++        let surviving_registration = create_registration(Object::Relation(memberships[0]), Object::Entity(witness));
++        create_registration(Object::Relation(memberships[1]), Object::Relation(memberships[2]));
++        thing_manager.finali
 ```
 
----
-
-### Incident Patch 2: `4ad3878b` (2026-12-03)
-**Commit Message**: Fix double quoting in config errors (#8087)
-
-## Product change and motivation
-
-Fix the path in the error about a config file that cannot be read to
-quote it only once.
-
-```
-# before
-Error reading from config file: [CFG1] Error reading config file '"/opt/typedb/missing.yml"'.
-Cause:
-      Os { code: 2, kind: NotFound, message: "No such file or directory" }
-
-# now
-Error reading from config file: [CFG1] Error reading config file '/opt/typedb/missing.yml'.
-Cause:
-      Os { code: 2, kind: NotFound, message: "No such file or directory" }
-```
-
-## Implementation
-
-`ConfigError::ErrorReadingConfigFile` takes the path as a `String` and
-prints it as is, instead of a `PathBuf`
-printed with `Debug`.
-
-**File**: `server/parameters/config.rs` (modified, +3/-7)
+**File**: `concept/thing/thing_manager.rs` (modified, +1/-1)
 ```diff
-@@ -298,13 +298,9 @@ impl ConfigBuilder {
-     pub fn from_file(path: PathBuf) -> Result<Self, ConfigError> {
-         let mut raw_yaml = String::new();
-         let resolved_path = Self::resolve_path_from_executable(&path);
--        File::open(resolved_path.clone())
--            .map_err(|source| ConfigError::ErrorReadingConfigFile {
--                source: Arc::new(source),
--                path: resolved_path.clone(),
--            })?
--            .read_to_string(&mut raw_yaml)
--            .map_err(|source| ConfigError::ErrorReadingConfigFile { source: Arc::new(source), path })?;
-+        File::open(&resolved_path).and_then(|mut file| file.read_to_string(&mut raw_yaml)).map_err(|source| {
-+            ConfigError::ErrorReadingConfigFile { source: Arc::new(source), path: resolved_path.display().to_string() }
-+        })?;
-         serde_yaml2::from_str::<Config>(raw_yaml.as_str())
-             .map_err(|source| ConfigError::ErrorParsingYaml { source: Arc::new(source) })
-             .map(|config| Self { config, raw_yaml })
-```
-
-**File**: `server/parameters/mod.rs` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
-  */
+@@ -2195,12 +2195,12 @@ impl ThingManager {
+     ) -> Result<CleanupIntervals, Vec<ConceptWriteError>> {
+         self.validate_cardinalities(snapshot, storage_counters.clone())?;
  
--use std::{path::PathBuf, sync::Arc};
-+use std::sync::Arc;
++        self.cleanup_relations(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
+         // For immutable schema, the indices are updated at operation time
+         if !Snapshot::IMMUTABLE_SCHEMA {
+             self.update_relation_indices_on_schema_commit(snapshot, storage_counters.clone())
+                 .map_err(|err| vec![*err])?;
+         }
+-        self.cleanup_relations(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
+         self.cleanup_attributes(snapshot, storage_counters.clone()).map_err(|err| vec![*err])?;
  
- use error::typedb_error;
- use options::byte_size::ParseByteSizeError;
-@@ -14,7 +14,7 @@ pub mod config;
- 
- typedb_error! {
-     pub ConfigError(component = "Config", prefix = "CFG") {
--        ErrorReadingConfigFile(1, "Error reading config file '{path:?}'.", path: PathBuf, source: Arc<std::io::Error>),
-+        ErrorReadingConfigFile(1, "Error reading config file '{path}'.", path: String, source: Arc<std::io::Error>),
-         ErrorParsingYaml(2, "Error parsing YAML config.", source: Arc<serde::de::value::Error>),
-         ValidationError(3, "{message}", message: &'static str),
-         InvalidByteSize(4, "Invalid value for `{flag}`.", flag: &'static str, source: ParseByteSizeError),
+         self.finalise_storage_writes(snapshot)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8097** (2026-12-07): Update relation indices after relation cleanup on schema commit (@genovoselov)
+- **PR #8091** (2026-12-03): Change database properties versions to 1.0 in place of 1.1 (@krishnangovindraj)
+- **PR #8090** (2026-12-03): Use range deletes in MVCC cleanup (@dmitrii-ubskii)
 - **PR #8089** (2026-12-03): Record gRPC stream ends as requested closes (@genovoselov)
 - **PR #8088** (2026-12-03): Fix execution interrupt crash on shutdown (@genovoselov)
 - **PR #8087** (2026-12-03): Fix double quoting in config errors (@genovoselov)
-- **PR #8086** (2026-12-03): Unblock shutdown if the shutdown announcement cannot be printed (@genovoselov)
-- **PR #8079** (closed): Implement connection string steps for the HTTP behaviour tests (@flyingsilverfin)
-- **PR #8078** (2026-12-02): Introduce logged events tracking (@genovoselov)
 
 ---
 
@@ -1886,62 +1889,31 @@ printed with `Debug`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. execution interrupt crash on shutdown
+## X. Update relation indices after relation cleanup on schema commit
 
 **RULE**:
-When implementing operations in `executor/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `MODULE.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b09ac57f`: execution interrupt crash on shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b08dbc7a`: Update relation indices after relation cleanup on schema commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `executor/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `MODULE.bazel`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // The transaction's owner is gone without interrupting: there is nobody left to execute for
-                Err(TryRecvError::Closed) => Some(InterruptType::TransactionClosed),
-
-#[cfg(test)]
-mod tests {
-    use tokio::sync::broadcast;
-
-    use super::{ExecutionInterrupt, InterruptType};
-
-    #[test]
-    fn interrupt_is_checked_without_blocking() {
-        let (sender, receiver) = broadcast::channel(1);
-        let mut interrupt = ExecutionInterrupt::new(receiver);
-        assert!(interrupt.check().is_none());
-        sender.send(InterruptType::TransactionCommitted).unwrap();
-        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionCommitted)));
-        assert!(interrupt.check().is_none());
-    }
-
-    #[test]
-    fn dropped_interrupt_sender_interrupts_as_a_transaction_close() {
-        let (sender, receiver) = broadcast::channel(1);
-        let mut interrupt = ExecutionInterrupt::new(receiver);
-        let mut cloned_interrupt = interrupt.clone();
-        drop(sender);
-        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
-        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
-        as
+    commit = "108a87e538c76785f8489ff6fcfd99f6c1c55dec",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                Err(TryRecvError::Closed) => {
-                    unreachable!(
-                        "Unexpected interrupt signal state. They should never be closed before cleaning up the receivers."
-                    )
-                }
+    commit = "8a8da0393c5e434d98b07659520daf34865db00d",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b09ac57f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b08dbc7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

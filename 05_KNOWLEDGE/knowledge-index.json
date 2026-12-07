@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T16:32:26.125Z",
+  "last_updated": "2026-12-07T16:45:48.520Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32046,
+  "total_items": 32054,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232554,8 +232554,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "2b9509fa",
-      "content_hash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
+      "source_version": "b08dbc7a",
+      "content_hash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -232613,6 +232613,11 @@
           "number": 12230,
           "title": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12802,
+          "title": "Update relation indices after relation cleanup on schema commit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232620,7 +232625,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:56:50.102Z",
+      "verified_at": "2026-12-07T16:45:37.713Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232662,10 +232667,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "b2d5ceea",
-      "content_hash": "e10ef752d0281acc6dccde2d0cfdc983d22124002341d786bf3a8f9634f6f683",
+      "source_version": "b08dbc7a",
+      "content_hash": "4da356981300a8a07537c08a867c329938c35a18997209ed99414744aaeb2790",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:29:33.854Z"
+      "persisted_at": "2026-12-07T16:45:38.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -232674,10 +232679,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "2b9509fa",
-      "content_hash": "0766648858e724f8f5f715b8485ffa8c2ca4fc26613bd0226b2e77b9efbcc1c2",
+      "source_version": "b08dbc7a",
+      "content_hash": "55b04154cfa9adb9030cf039934fb2770c5eb36d190ef78ddf3de0b432c91d6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:56:51.776Z"
+      "persisted_at": "2026-12-07T16:45:39.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -232711,9 +232716,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9616592794708ae34516f6ee849321ef9ca1c23d01f16ce7d68992ff94adc5d1",
+      "content_hash": "9b7afff7d1b480ae037c9c425b75a2405cdad9f62b89f44eddd5663da2e80876",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:48:56.941Z"
+      "persisted_at": "2026-12-07T16:45:48.179Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -232723,9 +232728,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "49448de6c35e7ac53442497e55df118da9157cd7b19ae0531cf817e51de1f24c",
+      "content_hash": "e9982f1ef565d3405efe615122f2327889f25d97c121eb4d5dab6849bbb4aaf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:57:59.170Z"
+      "persisted_at": "2026-12-07T16:45:48.520Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -245093,8 +245098,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "0c4e78ad",
-      "content_hash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
+      "source_version": "06a8c1f1",
+      "content_hash": "3076b4fba2cb30e4ef3cfd536cf26eeb1367b9fe7273fe3784e53021224a82af",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -245152,6 +245157,11 @@
           "number": 12333,
           "title": "worker namespace selection during reconnect replay",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12800,
+          "title": "don't warn while an observer waits for its source",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245159,7 +245169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:08:06.788Z",
+      "verified_at": "2026-12-07T16:45:24.993Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245201,10 +245211,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "0c4e78ad",
-      "content_hash": "7a756d986aad1976f04276bb8082193eb0a8e8e6917e61603123d71c28f3f528",
+      "source_version": "06a8c1f1",
+      "content_hash": "b8cf05f991f51f66b058b101587d83ad78f07b85f6bdaae3b18df90921a714de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:08:08.018Z"
+      "persisted_at": "2026-12-07T16:45:26.212Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -245213,10 +245223,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/iii-hq-iii-agent-contract-iii-hq-iii-autonomous-specialist-persona.md",
       "title": "Agent Contract: iii-hq/iii Autonomous Specialist Persona",
       "repository": "iii-hq/iii",
-      "source_version": "0c4e78ad",
-      "content_hash": "4553e509709ff93b05db0f388f688f24b99ced1e5831cde5e11d025a797552eb",
+      "source_version": "06a8c1f1",
+      "content_hash": "8f72b2615dd640cf3b568d72400a70be1280f76d12e9eb3c91b3430383e0506f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:08:08.359Z"
+      "persisted_at": "2026-12-07T16:45:26.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii",
@@ -245453,9 +245463,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "1082c497a1a86e2f05959f8335621b1dfef419b916bb9b6c856b88c691416a60",
+      "content_hash": "3275e1b82684ff56a19a37be232d7dddb9ef1c38c71e48258b3424036996f0b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:08:25.095Z"
+      "persisted_at": "2026-12-07T16:45:43.895Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -245465,9 +245475,9 @@
       "title": "Agent Contract: iii-hq-iii-learnings Autonomous Specialist Persona",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d421f6c664aa76b0b50034489ebbc00ca5e8eac0fc9a4e515b89d6f647df30e",
+      "content_hash": "40f6643d21c68f8de30609e60302fe51f76c89096b636637dfc065003be68f40",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:08:25.460Z"
+      "persisted_at": "2026-12-07T16:45:44.224Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings",
@@ -245477,9 +245487,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3121ad1732d396111b7a97e934a3c8503f425de9be487b8d5eea89896941701",
+      "content_hash": "50308226be1d2c5d79d849d6d19e3629a12011ed25fe5f130549f014db322334",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:08:25.771Z"
+      "persisted_at": "2026-12-07T16:45:44.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -280186,8 +280196,8 @@
       "slug": "tanstack-query",
       "platform": "github",
       "source_url": "https://github.com/TanStack/query",
-      "source_version": "72bd5125",
-      "content_hash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
+      "source_version": "d03679b8",
+      "content_hash": "459259414b2745b311e10157ed0290c9f0adb2197bd1ff6db2d96e98878dea9d",
       "dossier_path": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "promoted_rules": [
@@ -280215,6 +280225,11 @@
           "number": 11959,
           "title": "coalesce query and mutation cache events per microtask so 'clea",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12801,
+          "title": "use setTimeout instead of notifyManager.schedule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280222,7 +280237,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:27:20.379Z",
+      "verified_at": "2026-12-07T16:45:27.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280264,10 +280279,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "repository": "TanStack/query",
-      "source_version": "72bd5125",
-      "content_hash": "a0aa90351e1a66f1bef33c45db543ad5664d9f769578ab47770acded77631a68",
+      "source_version": "d03679b8",
+      "content_hash": "d669716eb0cc5d6d313eb3e70b3b5b543a50f1b5b80d318296412d1dd92cebc8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:27:21.152Z"
+      "persisted_at": "2026-12-07T16:45:28.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query",
@@ -280276,10 +280291,10 @@
       "relative_path": "08_VERIFICATION/tanstack-query-verification-protocol-empirical-defect-shield-for-tanstack-query.md",
       "title": "Verification Protocol: Empirical Defect Shield for TanStack/query",
       "repository": "TanStack/query",
-      "source_version": "72bd5125",
-      "content_hash": "f4782c4feaa12be00a3625808979644842cfdb1830bc4630ba7e9cb67d43601f",
+      "source_version": "d03679b8",
+      "content_hash": "c7e46c023b5029a6e1f9539d347d81ecb1aa847ea095af9dcfe39e930ab3cdf8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:27:21.381Z"
+      "persisted_at": "2026-12-07T16:45:28.563Z"
     },
     "learn-github-gauthierpiarrette-highball": {
       "learning_id": "learn-github-gauthierpiarrette-highball",
@@ -280404,9 +280419,9 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "12a521406643ef4565db0f14864904af51eee586bee828637fbc10c055b6a859",
+      "content_hash": "8b9ec27b567ae559eadef6cddf875b1f4bd68c933cbf8e6e5150012e2840b3b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:27:36.409Z"
+      "persisted_at": "2026-12-07T16:45:46.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings",
@@ -280416,9 +280431,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tanstack-query-learnings",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "64989dbe06b1e270d71d3887f78ec6efb6daeabae179c7bafd7d9a7acf273903",
+      "content_hash": "843e92e8b06f7fb3821aaf092657b70c429fd352a624fb1ff230072e19eabd54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:27:36.666Z"
+      "persisted_at": "2026-12-07T16:45:46.810Z"
     },
     "learn-github-preactjs-preact": {
       "learning_id": "learn-github-preactjs-preact",
@@ -445494,6 +445509,108 @@
       "content_hash": "7e8220d7ed96c6e5337e7ce5311b1142e2d457124be3a702888bed8e7ef64117",
       "domain_letter": "D",
       "persisted_at": "2026-12-07T16:32:22.964Z"
+    },
+    "rule-12800": {
+      "learning_id": "rule-12800",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12800,
+      "title": "don't warn while an observer waits for its source",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "06a8c1f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T16:45:24.993Z"
+    },
+    "candidate_directive-don-t-warn-while-an-observer-waits-for-its-source": {
+      "item_id": "candidate_directive-don-t-warn-while-an-observer-waits-for-its-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4EE0-don-t-warn-while-an-observer-waits-for-its-source.md",
+      "title": "don't warn while an observer waits for its source",
+      "repository": "iii-hq/iii",
+      "source_version": "06a8c1f1",
+      "content_hash": "1b674623a37ca40bb82579faf5aad14b13feaaccb8b2fb6632ccbe84b28dd7c7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T16:45:25.853Z"
+    },
+    "rule-12801": {
+      "learning_id": "rule-12801",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12801,
+      "title": "use setTimeout instead of notifyManager.schedule",
+      "source_url": "https://github.com/TanStack/query",
+      "source_version": "d03679b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T16:45:27.021Z"
+    },
+    "candidate_directive-use-settimeout-instead-of-notifymanager-schedule": {
+      "item_id": "candidate_directive-use-settimeout-instead-of-notifymanager-schedule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4FYS-use-settimeout-instead-of-notifymanager-schedule.md",
+      "title": "use setTimeout instead of notifyManager.schedule",
+      "repository": "TanStack/query",
+      "source_version": "d03679b8",
+      "content_hash": "fb9c6c99ec81a86c5350147d6e87df28bc968f25d7aab7cf9778bfd93c0f791f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T16:45:27.897Z"
+    },
+    "rule-12802": {
+      "learning_id": "rule-12802",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12802,
+      "title": "Update relation indices after relation cleanup on schema commit",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "b08dbc7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T16:45:37.713Z"
+    },
+    "candidate_directive-update-relation-indices-after-relation-cleanup-on-schema-commit": {
+      "item_id": "candidate_directive-update-relation-indices-after-relation-cleanup-on-schema-commit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4VCT-update-relation-indices-after-relation-cleanup-on-schema-commit.md",
+      "title": "Update relation indices after relation cleanup on schema commit",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c62318ad8d2c9527e55856b26347eaa298793e0bf01f7c0600d9ec923b69cff",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T16:45:47.842Z"
+    },
+    "candidate_directive-engine-don-t-warn-while-an-observer-waits-for-its-source": {
+      "item_id": "candidate_directive-engine-don-t-warn-while-an-observer-waits-for-its-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4S0Y-engine-don-t-warn-while-an-observer-waits-for-its-source.md",
+      "title": "engine): don't warn while an observer waits for its source",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a446f0df14f15e1ba11e0966b39fe00402ac7d1ba55b498fa5299cfd46a1116f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T16:45:43.528Z"
+    },
+    "candidate_directive-query-persist-client-core-use-settimeout-instead-of-notifymanager-schedule": {
+      "item_id": "candidate_directive-query-persist-client-core-use-settimeout-instead-of-notifymanager-schedule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4U12-query-persist-client-core-use-settimeout-instead-of-notifymanager-schedule.md",
+      "title": "query-persist-client-core): use setTimeout instead of notifyManager.schedule",
+      "repository": "tanstack-query-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e6b25fca3b2903d7ac5bdbc65f47a140716976db4e7174afe9983d24f02b39d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T16:45:46.123Z"
     }
   },
   "ai-builder-brain": {

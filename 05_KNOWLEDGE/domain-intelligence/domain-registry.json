@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T16:32:25.865Z",
+  "last_updated": "2026-12-07T16:45:48.179Z",
   "total_records": 3584,
   "domains": {
     "A": {
@@ -16046,8 +16046,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "e10ef752d0281acc6dccde2d0cfdc983d22124002341d786bf3a8f9634f6f683",
-      "created_at": "2026-12-03T14:29:33.854Z"
+      "content_hash": "4da356981300a8a07537c08a867c329938c35a18997209ed99414744aaeb2790",
+      "created_at": "2026-12-07T16:45:38.877Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -16106,8 +16106,8 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-learnings-technical-construction-intelligence-typedb-typedb-learni.md",
       "repository": "typedb-typedb-learnings",
-      "content_hash": "9616592794708ae34516f6ee849321ef9ca1c23d01f16ce7d68992ff94adc5d1",
-      "created_at": "2026-12-02T17:48:56.941Z"
+      "content_hash": "9b7afff7d1b480ae037c9c425b75a2405cdad9f62b89f44eddd5663da2e80876",
+      "created_at": "2026-12-07T16:45:48.179Z"
     },
     "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants",
@@ -19358,8 +19358,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "7a756d986aad1976f04276bb8082193eb0a8e8e6917e61603123d71c28f3f528",
-      "created_at": "2026-12-05T01:08:08.018Z"
+      "content_hash": "b8cf05f991f51f66b058b101587d83ad78f07b85f6bdaae3b18df90921a714de",
+      "created_at": "2026-12-07T16:45:26.212Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19367,8 +19367,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "1082c497a1a86e2f05959f8335621b1dfef419b916bb9b6c856b88c691416a60",
-      "created_at": "2026-12-05T01:08:25.095Z"
+      "content_hash": "3275e1b82684ff56a19a37be232d7dddb9ef1c38c71e48258b3424036996f0b9",
+      "created_at": "2026-12-07T16:45:43.895Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -27422,8 +27422,8 @@
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "repository": "TanStack/query",
-      "content_hash": "a0aa90351e1a66f1bef33c45db543ad5664d9f769578ab47770acded77631a68",
-      "created_at": "2026-12-03T09:27:21.152Z"
+      "content_hash": "d669716eb0cc5d6d313eb3e70b3b5b543a50f1b5b80d318296412d1dd92cebc8",
+      "created_at": "2026-12-07T16:45:28.240Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants",
@@ -27431,8 +27431,8 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-learnings-technical-construction-intelligence-tanstack-query-lear.md",
       "repository": "tanstack-query-learnings",
-      "content_hash": "12a521406643ef4565db0f14864904af51eee586bee828637fbc10c055b6a859",
-      "created_at": "2026-12-03T09:27:36.409Z"
+      "content_hash": "8b9ec27b567ae559eadef6cddf875b1f4bd68c933cbf8e6e5150012e2840b3b0",
+      "created_at": "2026-12-07T16:45:46.463Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants",

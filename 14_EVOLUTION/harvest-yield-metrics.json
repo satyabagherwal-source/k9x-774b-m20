@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:32:16.355Z",
-  "total_cycles_completed": 15988,
-  "total_learnings_persisted": 15988,
-  "total_rules_promoted": 13855,
+  "last_updated": "2026-12-07T16:45:38.132Z",
+  "total_cycles_completed": 15991,
+  "total_learnings_persisted": 15991,
+  "total_rules_promoted": 13858,
   "history": [
-    {
-      "timestamp": "2026-12-06T12:41:11.753Z",
-      "repository": "rlaope/oh-my-hermes",
-      "learningId": "learn-github-rlaope-oh-my-hermes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T12:41:14.593Z",
-      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T12:41:22.390Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T13:05:23.444Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T16:32:16.355Z",
       "repository": "TanStack/router",
       "learningId": "learn-github-tanstack-router",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:45:25.420Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:45:27.441Z",
+      "repository": "TanStack/query",
+      "learningId": "learn-github-tanstack-query",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:45:38.132Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

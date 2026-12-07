@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T16:32:16.359Z",
+  "last_updated": "2026-12-07T16:45:38.137Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
-      "verified_at": "2026-12-05T01:08:07.210Z",
+      "content_hash": "3076b4fba2cb30e4ef3cfd536cf26eeb1367b9fe7273fe3784e53021224a82af",
+      "verified_at": "2026-12-07T16:45:25.424Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:08:07.210Z"
+      "last_updated": "2026-12-07T16:45:25.424Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
-      "verified_at": "2026-12-04T13:56:50.390Z",
+      "content_hash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
+      "verified_at": "2026-12-07T16:45:38.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:56:50.390Z"
+      "last_updated": "2026-12-07T16:45:38.136Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -15126,14 +15126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tanstack-query",
-      "content_hash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
-      "verified_at": "2026-12-03T09:27:20.650Z",
+      "content_hash": "459259414b2745b311e10157ed0290c9f0adb2197bd1ff6db2d96e98878dea9d",
+      "verified_at": "2026-12-07T16:45:27.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:27:20.650Z"
+      "last_updated": "2026-12-07T16:45:27.445Z"
     },
     "apple/sample-food-truck": {
       "repository": "apple/sample-food-truck",

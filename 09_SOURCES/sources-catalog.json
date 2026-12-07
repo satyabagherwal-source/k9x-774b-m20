@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "0c4e78ad",
+    "sourceVersion": "06a8c1f1",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
-    "lastHarvestedAt": "2026-12-05T01:08:07.196Z",
+    "contentHash": "3076b4fba2cb30e4ef3cfd536cf26eeb1367b9fe7273fe3784e53021224a82af",
+    "lastHarvestedAt": "2026-12-07T16:45:25.412Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "2b9509fa",
+    "sourceVersion": "b08dbc7a",
     "license": "MPL-2.0",
-    "contentHash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
-    "lastHarvestedAt": "2026-12-04T13:56:50.382Z",
+    "contentHash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
+    "lastHarvestedAt": "2026-12-07T16:45:38.125Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -10053,10 +10053,10 @@
     "repository": "TanStack/query",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/query",
-    "sourceVersion": "72bd5125",
+    "sourceVersion": "d03679b8",
     "license": "MIT",
-    "contentHash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
-    "lastHarvestedAt": "2026-12-03T09:27:20.643Z",
+    "contentHash": "459259414b2745b311e10157ed0290c9f0adb2197bd1ff6db2d96e98878dea9d",
+    "lastHarvestedAt": "2026-12-07T16:45:27.433Z",
     "learningId": "learn-github-tanstack-query"
   },
   "apple-sample-food-truck": {

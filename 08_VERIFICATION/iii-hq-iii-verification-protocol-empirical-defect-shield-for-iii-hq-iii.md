@@ -4,22 +4,22 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "0c4e78ad",
+  "source_version": "06a8c1f1",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-05T01:08:07.625Z",
+  "timestamp": "2026-12-07T16:45:25.852Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `0c4e78ad`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-05T01:08:07.625Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `06a8c1f1`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-07T16:45:25.852Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iii-hq/iii` (Commit: `0c4e78ad`)
+- **Target Repository**: `iii-hq/iii` (Commit: `06a8c1f1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:08:05.237Z  
+> **Harvest Timestamp**: 2026-12-07T16:45:23.237Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18977 stars
+- **Stars / Engagement**: 18988 stars
 
 ---
 
@@ -2243,977 +2243,734 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c4e78ad` (2026-12-04)
-**Commit Message**: Fix worker namespace selection during reconnect replay (#2652)
+### Incident Patch 1: `e59c40ea` (2026-12-07)
+**Commit Message**: fix(engine): don't warn while an observer waits for its source (#2682)
 
 Co-authored-by: iii harness (codex/gpt-6.2-astra) <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `engine/src/observer/registry.rs` (modified, +10/-19)
 ```diff
-@@ -1877,6 +1877,7 @@ version = "0.28.0-rc.2"
- dependencies = [
-  "arc-swap",
+@@ -559,26 +559,17 @@ impl ObserverRegistry {
+             None => Filter::match_all(),
+         };
+ 
+-        // What depends on the function's registration is checked now when it
+-        // is registered, and when it registers otherwise.
+-        let mut warnings = Vec::new();
+         let formats = self.function_formats(&function);
+-        match &formats {
+-            Some((request_format, response_format)) => {
+-                let options = self.function_entry(&function).and_then(|e| e.options());
+-                check_options(options.as_ref(), &function, &args)?;
+-                warnings = filter
+-                    .check_schema_paths(request_format.as_ref(), response_format.as_ref())
+-                    .map_err(|err| reject(err.code.as_str(), err.message))?;
+-            }
+-            None => {
+-                warnings.push(format!(
+-                    "`{}` is not registered yet: its args and filter paths are checked when it \
+-                     registers",
+-                    function.1
+-                ));
+-            }
+-        }
++        let warnings = if let Some((request_format, response_format)) = &formats {
++            let options = self.function_entry(&function).and_then(|e| e.options());
++            check_options(options.as_ref(), &function, &args)?;
++            filter
++                .check_schema_paths(request_format.as_ref(), response_format.as_ref())
++                .map_err(|err| reject(err.code.as_str(), err.message))?
++        } else {
++            // A missing source is a pending state. Validation runs when it registers.
++            Vec::new()
++        };
+ 
+         let config = self.config();
+         let owned = self
+```
+
+**File**: `engine/tests/observe_routed_e2e.rs` (modified, +6/-6)
+```diff
+@@ -2067,14 +2067,15 @@ async fn the_per_function_cap() {
+     assert_eq!(second["error"]["code"], "LIMIT_EXCEEDED");
+ }
+ 
+-/// What `observe` could not check because the function was not registered yet
+-/// is checked when it registers: the observer goes `error` with the code.
++/// A missing source leaves observers pending without warnings. Registration
++/// activates valid observers and reports validation failures on the others.
+ #[tokio::test]
+ async fn a_function_registering_later_is_checked_then() {
+     let t = spawn_engine(ObserversConfig::default()).await;
+     let _sink = host(&t, "sink", true, &["sink::x"]).await;
+     let mut watcher = connect(&t, "watcher", true).await;
+     for (id, source) in [
++        ("late-valid", json!({ "function_id": "late::valid" })),
+         (
+             "late-args",
+             json!({ "function_id": "late::plain", "args": { "x": 1 } }),
+@@ -2087,13 +2088,12 @@ async fn a_function_registering_later_is_checked_then() {
+     ] {
+         let result = watcher.observe(observer(id, source, "sink::x")).await;
+         assert_eq!(result["state"], "pending", "{id}: {result}");
+-        assert!(
+-            !result["warnings"].as_array().unwrap().is_empty(),
+-            "not verified yet"
+-        );
++        assert!(result.get("warnings").is_none(), "{id}: {result}");
+     }
+ 
+     let mut later = connect(&t, "later", true).await;
++    later.register_function("late::valid").await;
++    watcher.state_becomes("late-valid", "active").await;
+     later.register_function("late::plain").await;
+     later
+         .register_function_with(json!({ "type": "registerfunction", "id": "late::private", "observe": { "allow": false } }))
+```
+
+---
+
+### Incident Patch 2: `86f82e16` (2026-12-07)
+**Commit Message**: feat(cli): one iii CLI for iii cloud: iii cloud login|whoami|deploy (sends the folder, as iii-cloud deploy) and iii build --publish (#2650)
+
+**File**: `AGENTS.md` (modified, +13/-4)
+```diff
+@@ -33,10 +33,19 @@ pnpm dev:docs                     # docs dev server (Mintlify)
+ pnpm dev:website                  # website dev server
+ 
+ # Cloud
+-iii cloud deploy --config <path>  # deploy to iii Cloud
+-iii cloud list                    # list deployments
+-iii cloud update <deployment-id>  # update a deployment
+-iii cloud delete <deployment-id>  # delete a deployment
++iii cloud login                   # sign in to iii cloud (device code; in CI set III_TOKEN to an API key, iii_...,
++                                  # or in GitHub Actions give the job id-token: write: GitHub's OIDC token)
++iii cloud whoami [--json]         # who is signed in and their teams; with III_TOKEN, what the key is for
++iii cloud logout                  # forget the saved session (~/.iii/cloud.toml)
++iii build [-f <compose>] [--publish]
++                                  # pack path:// containers as bundles; --publish: private registry workers
++                                  # + .iii/cloud/worker-compose.yaml and .lock
++iii cloud deploy [--env <name>] [--dir <path> | --commit <sha>] [--wait [--timeout <dur>]] [--confirm] [--json]
++                                  # sends the folder's code (uploads.create; .gitignore/.iiicloudignore, 100 MB,
++                                  # .iii/cloud/ files in place of their sources) or deploys a commit (--commit),
++                                  # with the CI run; with an API key (III_TOKEN) the key names the environment.
++                                  # Exit: 0 live, 1 failed/canceled/replaced, 2 usage, code refused or key,
++                                  # 3 needs action, 4 --wait timed out
+ ```
+ 
+ ## Project Map
+```
+
+**File**: `Cargo.lock` (modified, +44/-0)
+```diff
+@@ -300,6 +300,16 @@ version = "0.2.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
+ 
++[[package]]
++name = "bstr"
++version = "1.14.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
++dependencies = [
++ "memchr",
++ "serde_core",
++]
++
+ [[package]]
+ name = "bumpalo"
+ version = "3.20.2"
+@@ -1291,6 +1301,19 @@ version = "0.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
+ 
++[[package]]
++name = "globset"
++version = "0.4.22"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
++dependencies = [
++ "aho-corasick",
++ "bstr",
++ "log",
++ "regex-automata",
++ "regex-syntax",
++]
++
+ [[package]]
+ name = "h2"
+ version = "0.4.19"
+@@ -1480,6 +1503,7 @@ dependencies = [
+  "hyper",
+  "hyper-util",
+  "rustls",
++ "rustls-native-certs",
+  "tokio",
+  "tokio-rustls",
+  "tower-service",
+@@ -1655,6 +1679,22 @@ dependencies = [
+  "icu_properties",
+ ]
+ 
++[[package]]
++name = "ignore"
++version = "0.4.35"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "df0a7d5f105e76bda602bed0a44af048542d3c9af12ec35aaf16f106c6f34270"
++dependencies = [
++ "crossbeam-deque",
++ "globset",
++ "log",
++ "memchr",
++ "regex-automata",
++ "same-file",
++ "walkdir",
++ "winapi-util",
++]
++
+ [[package]]
+ name = "iii"
+ version = "0.28.0-rc.2"
+@@ -1664,6 +1704,7 @@ dependencies = [
   "async-trait",
-+ "base64",
-  "bytes",
-  "criterion",
-  "ctor",
+  "axum",
+  "base64",
++ "bytes",
+  "clap",
+  "clap-help",
+  "colored",
+@@ -1681,6 +1722,7 @@ dependencies = [
+  "hyper",
+  "hyper-util",
+  "iana-time-zone",
++ "ignore",
+  "iii",
+  "iii-clap-docs",
+  "iii-compose",
+@@ -1725,6 +1767,7 @@ dependencies = [
+  "thiserror 2.0.18",
+  "tokio",
+  "tokio-tungstenite 0.28.0",
++ "toml",
+  "tower",
+  "tracing",
+  "tracing-opentelemetry",
+@@ -3304,6 +3347,7 @@ dependencies = [
+  "pin-project-lite",
+  "quinn",
+  "rustls",
++ "rustls-native-certs",
+  "rustls-pki-types",
+  "serde",
+  "serde_json",
 ```
 
-**File**: `docs/next/reference/engine-protocol.mdx` (modified, +6/-3)
+**File**: `crates/iii-compose/src/build_step.rs` (modified, +107/-0)
 ```diff
-@@ -203,9 +203,12 @@ Rules:
-   client: the connected engine does not support `observe.capture`, legacy `on` semantics are
-   deprecated and will be removed in a future version, and the engine must be upgraded. Support for
-   engines without `observe.capture` will be removed in a future release.
--- If the namespace grace timer drains before `engine::workers::register` arrives, the connection is
--  treated as legacy until it does; the engine then sends `FunctionRegistered` for the functions the
--  connection already registered. An `Observe` registered in that window gets the 0.25 semantics.
-+- On a connection without a namespace header or query parameter, the grace timer can expire before
-+  `engine::workers::register` arrives. The engine then uses `default` and legacy features. An
-+  `Observe` registered in that window gets the 0.25 semantics. A late registration confirming
-+  `default` triggers `FunctionRegistered` for already registered functions; a conflicting namespace
-+  closes the connection. With an explicit declaration, registrations wait for matching authorized
-+  metadata and admission of the worker name instead of falling back on timeout.
- 
- ## Message types
- 
-```
-
-**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +6/-3)
-```diff
-@@ -201,9 +201,12 @@ Rules:
-   client: the connected engine does not support `observe.capture`, legacy `on` semantics are
-   deprecated and will be removed in a future version, and the engine must be upgraded. Support for
-   engines without `observe.capture` will be removed in a future release.
--- If the namespace grace timer drains before `engine::workers::register` arrives, the connection is
--  treated as legacy until it does; the engine then sends `FunctionRegistered` for the functions the
--  connection already registered. An `Observe` registered in that window gets the 0.25 semantics.
-+- On a connection without a namespace header or query parameter, the grace timer can expire before
-+  `engine::workers::register` arrives. The engine then uses `default` and legacy features. An
-+  `Observe` registered in that window gets the 0.25 semantics. A late registration confirming
-+  `default` triggers `FunctionRegistered` for already registered functions; a conflicting namespace
-+  closes the connection. With an explicit declaration, registrations wait for matching authorized
-+  metadata and admission of the worker name instead of falling back on timeout.
- 
- ## Message types
- 
-```
-
-**File**: `docs/next/understanding-iii/namespaces.mdx` (modified, +10/-6)
-```diff
-@@ -94,20 +94,24 @@ reclaim the same worker name.
- 
- ## How a connection gets its namespace
- 
--A worker declares its namespace in the `engine::workers::register` call. The engine starts a
--namespace timer when the WebSocket connection opens. The default timeout is `5000 ms`.
-+A worker can declare its namespace when it opens the WebSocket: native SDKs use the
-+`x-iii-worker-namespace` header, and browser workers use the `iii_worker_namespace` query parameter.
-+The declaration does not grant access. Registrations wait until `engine::workers::register` confirms
-+the same authorized namespace and the engine admits the worker name. There is no timer fallback.
- 
- A client can send registration messages before `engine::workers::register`. The engine holds
- `RegisterFunction`, `UnregisterFunction`, `RegisterService`, `Observe`, and `Unobserve` messages
- until it knows the namespace. It does not register them in `default` and move them later.
- 
--If `engine::workers::register` arrives first, the engine sets the declared namespace. An absent
--value selects `default`. The engine then processes the held messages in arrival order.
-+On a legacy connection without either declaration, the engine starts a timer (default `5000 ms`). If
-+`engine::workers::register` arrives first, the engine sets the declared namespace. An absent value
-+selects `default`. The engine then processes the held messages in arrival order.
- 
- If the timer expires first, the engine sets the connection namespace to `default` and processes the
--held messages. A later worker registration cannot change that namespace.
-+held messages. A later announcement of a different namespace closes the connection and removes its
-+registrations.
- 
--To change the timeout, use `registration_namespace_grace_ms` or `III_NAMESPACE_GRACE_MS`. See
-+To change the legacy timeout, use `registration_namespace_grace_ms` or `III_NAMESPACE_GRACE_MS`. See
- [Registration namespace timeout](../using-iii/configuration#registration-namespace-timeout).
- 
- ## Use namespaces
-```
-
-**File**: `docs/next/understanding-iii/namespaces.mdx.skill.md` (modified, +10/-6)
-```diff
-@@ -90,20 +90,24 @@ reclaim the same worker name.
- 
- ## How a connection gets its namespace
- 
--A worker declares its namespace in the `engine::workers::register` call. The engine starts a
--namespace timer when the WebSocket connection opens. The default timeout is `5000 ms`.
-+A worker can declare its namespace when it opens the WebSocket: native SDKs use the
-+`x-iii-worker-namespace` header, and browser workers use the `iii_worker_namespace` query parameter.
-+The declaration does not grant access. Registrations wait until `engine::workers::register` confirms
-+the same authorized namespace and the engine admits the worker name. There is no timer fallback.
- 
- A client can send registration messages before `engine::workers::register`. The engine holds
- `RegisterFunction`, `UnregisterFunction`, `RegisterService`, `Observe`, and `Unobserve` messages
- until it knows the namespace. It does not register them in `default` and move them later.
- 
--If `engine::workers::register` arrives first, the engine sets the declared namespace. An absent
--value selects `default`. The engine then processes the held messages in arrival order.
-+On a legacy connection without either declaration, the engine starts a timer (default `5000 ms`). If
-+`engine::workers::register` arrives first, the engine sets the declared namespace. An absent value
-+selects `default`. The engine then processes the held messages in arrival order.
- 
- If the timer expires first, the engine sets the connection namespace to `default` and processes the
--held messages. A later worker registration cannot change that namespace.
-+held messages. A later announcement of a different namespace closes the connection and removes its
-+registrations.
- 
--To change the timeout, use `registration_namespace_grace_ms` or `III_NAMESPACE_GRACE_MS`. See
-+To change the legacy timeout, use `registration_namespace_grace_ms` or `III_NAMESPACE_GRACE_MS`. See
- [Registration namespace timeout](../using-iii/configuration#registration-namespace-timeout).
- 
- ## Use namespaces
-```
-
-**File**: `docs/next/upgrading/from-0-22-x.mdx` (modified, +8/-7)
-```diff
-@@ -61,12 +61,13 @@ automatically.
- 
- ## Step 3: Tune the registration grace period, if needed
- 
--A connection gets its namespace from `engine::workers::register`. A client can send registration
--messages before this call. The engine holds these messages until the namespace is known, or until
--the grace period expires and the connection is set to `default`.
-+Only legacy connections that omit the namespace header and query parameter use this timer. If it
-+expires before `engine::workers::register` arrives, the engine releases the queued registrations in
-+`default`. A later announcement of another namespace closes the connection. With an explicit
-+declaration, registrations wait for matching authorized metadata and admission of the worker name;
-+increasing the timeout does not unblock them.
- 
--The default grace period is 5000 ms. Raise it if workers on slow links register but land in `default`
--unexpectedly:
-+The default is 5000 ms. To give a legacy worker on a slow link more time to announce its namespace:
- 
- ```yaml worker-compose.yaml
- engine:
-@@ -75,7 +76,7 @@ engine:
- ```
- 
- Set `III_NAMESPACE_GRACE_MS` in the engine process environment, not in a worker environment. It
--applies to namespace resolution for all new worker connections and overrides
-+applies to namespace resolution for legacy connections only and overrides
- `registration_namespace_grace_ms`. A directly supervised engine keeps the same field at the top
- level of `config.yaml`.
- 
-@@ -129,7 +130,7 @@ returns no `namespaces` keeps the behaviour it had.
- - [ ] Stop publishers and drain active `iii-queue` jobs before the upgrade (Step 2)
- - [ ] Back up the queue data and preserve its `file_path` or broker settings (Step 2)
- - [ ] Rename the queue configuration id from `iii-queue` to `queue` (Step 2)
--- [ ] Raise `registration_namespace_grace_ms` if workers land in `default` unexpectedly (Step 3)
-+- [ ] Raise `registration_namespace_grace_ms` if legacy workers need more time to announce their namespace (Step 3)
- - [ ] Rename `engine::*` function ids registered by namespaced workers (Step 4)
- - [ ] Add `namespace:` to `expose_functions` rules for namespaced workers (Step 5)
- - [ ] Move `allowed_functions` grants for namespaced workers into `namespaces` (Step 5)
-```
-
-**File**: `docs/next/upgrading/from-0-22-x.mdx.skill.md` (modified, +8/-7)
-```diff
-@@ -57,12 +57,13 @@ automatically.
- 
- ## Step 3: Tune the registration grace period, if needed
- 
--A connection gets its namespace from `engine::workers::register`. A client can send registration
--messages before this call. The engine holds these messages until the namespace is known, or until
--the grace period expires and the connection is set to `default`.
-+Only legacy connections that omit the namespace header and query parameter use this timer. If it
-+expires before `engine::workers::register` arrives, the engine releases the queued registrations in
-+`default`. A later announcement of another namespace closes the connection. With an explicit
-+declaration, registrations wait for matching authorized metadata and admission of the worker name;
-+increasing the timeout does not unblock them.
- 
--The default grace period is 5000 ms. Raise it if workers on slow links register but land in `default`
--unexpectedly:
-+The default is 5000 ms. To give a legacy worker on a slow link more time to announce its namespace:
- 
- ```yaml worker-compose.yaml
- engine:
-@@ -71,7 +72,7 @@ engine:
- ```
- 
- Set `III_NAMESPACE_GRACE_MS` in the engine process environment, not in a worker environment. It
--applies to namespace resolution for all new worker connections and overrides
-+applies to namespace resolution for legacy connections only and overrides
- `registration_namespace_grace_ms`. A directly supervised engine keeps the same field at the top
- level of `config.yaml`.
- 
-@@ -125,7 +126,7 @@ returns no `namespaces` keeps the behaviour it had.
- - [ ] Stop publishers and drain active `iii-queue` jobs before the upgrade (Step 2)
- - [ ] Back up the queue data and preserve its `file_path` or broker settings (Step 2)
- - [ ] Rename the queue configuration id from `iii-queue` to `queue` (Step 2)
--- [ ] Raise `registration_namespace_grace_ms` if workers land in `default` unexpectedly (Step 3)
-+- [ ] Raise `registration_namespace_grace_ms` if legacy workers need more time to announce their namespace (Step 3)
- - [ ] Rename `engine::*` function ids registered by namespaced workers (Step 4)
- - [ ] Add `namespace:` to `expose_functions` rules for namespaced workers (Step 5)
- - [ ] Move `allowed_functions` grants for namespaced workers into `namespaces` (Step 5)
-```
-
-**File**: `docs/next/using-iii/compose.mdx` (modified, +1/-1)
-```diff
-@@ -742,7 +742,7 @@ containers:
- | Field                             | Type    | Default                | Description                                                                                               |
- | --------------------------------- | ------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
- | `url`                             | string  | `ws://127.0.0.1:49134` | Managed engine endpoint used by Compose and its workers.                                                  |
--| `registration_namespace_grace_ms` | integer | engine default         | Namespace-registration grace passed to the engine.                                                        |
-+| `registration_namespace_grace_ms` | integer | engine default         | Namespace-registration grace for legacy connections without a header or query declaration.                                                        |
- | `observers`                       | map     | engine defaults        | Observer limits and timeouts passed to the engine as written. See [Observers](./configuration#observers). |
- | `workers`                         | map     | empty                  | Direct configs for engine-owned workers. Values must be mappings; use `{}` for defaults.                  |
- | `sandbox`                         | map     | absent                 | Binds the engine's `sandbox::*` router to an adapter. See below.                                          |
-```
-
----
-
-### Incident Patch 2: `fc3015c0` (2026-12-04)
-**Commit Message**: fix(website): sync the docs redirects to CloudFront in batches of 50 (#2672)
-
-**File**: `.github/workflows/deploy-website.yml` (modified, +15/-9)
-```diff
-@@ -108,6 +108,9 @@ jobs:
-       # reads this store at the edge. Runs AFTER the HTML sync so a key is never
-       # published before its object exists. `concurrency: deploy-website`
-       # serializes deploys, so the describe-time ETag stays valid for update-keys.
-+      # UpdateKeys takes at most 50 key-value pairs per request, so
-+      # routes-kvs.ts splits the diff into batches; each update-keys call
-+      # returns the store's new ETag, which the next batch passes as --if-match.
-       - name: Sync pretty-URL route map to CloudFront KeyValueStore
-         if: ${{ vars.CF_KVS_ARN != '' }}
-         env:
-@@ -118,18 +121,21 @@ jobs:
-             --kvs-arn "$KVS_ARN" --query ETag --output text)
-           aws cloudfront-keyvaluestore list-keys \
-             --kvs-arn "$KVS_ARN" --query 'Items' --output json > /tmp/kvs-current.json
--          ops=$(pnpm --filter iii-website exec tsx scripts/routes-kvs.ts --current /tmp/kvs-current.json)
--          puts=$(jq -c '.Puts' <<<"$ops")
--          deletes=$(jq -c '.Deletes' <<<"$ops")
--          if [ "$puts" = '[]' ] && [ "$deletes" = '[]' ]; then
-+          pnpm --filter iii-website exec tsx scripts/routes-kvs.ts --current /tmp/kvs-current.json > /tmp/kvs-batches.json
-+          count=$(jq 'length' /tmp/kvs-batches.json)
-+          if [ "$count" -eq 0 ]; then
-             echo "KVS route map already in sync; nothing to update."
-             exit 0
-           fi
--          args=(--kvs-arn "$KVS_ARN" --if-match "$etag")
--          [ "$puts" != '[]' ] && args+=(--puts "$puts")
--          [ "$deletes" != '[]' ] && args+=(--deletes "$deletes")
--          aws cloudfront-keyvaluestore update-keys "${args[@]}"
--          echo "KVS route map updated. puts=$puts deletes=$deletes"
-+          for i in $(seq 0 $((count - 1))); do
-+            puts=$(jq -c ".[$i].Puts" /tmp/kvs-batches.json)
-+            deletes=$(jq -c ".[$i].Deletes" /tmp/kvs-batches.json)
-+            args=(--kvs-arn "$KVS_ARN" --if-match "$etag")
-+            [ "$puts" != '[]' ] && args+=(--puts "$puts")
-+            [ "$deletes" != '[]' ] && args+=(--deletes "$deletes")
-+            etag=$(aws cloudfront-keyvaluestore update-keys "${args[@]}" --query ETag --output text)
-+            echo "KVS batch $((i + 1))/$count updated. puts=$puts deletes=$deletes"
-+          done
- 
-       - name: Create CloudFront invalidation
-         id: invalidation
-```
-
-**File**: `website/app/(docs)/docs/[[...slug]]/page.tsx` (modified, +4/-2)
-```diff
-@@ -93,7 +93,9 @@ export default async function DocsPage({ params }: Props) {
-   const short = (label: string) => `v${label.replace(/\.x$/, '')}`
- 
-   return (
--    <>
-+    // A real element, not a fragment: Next measures the page's top-level nodes to decide whether to scroll to the top
-+    // on navigation, and the sticky header alone always reads as "already in view", so pages kept the old scroll
-+    <div>
-       <DocsHeader stats={stats} sidebar={sidebar} />
- 
-       <div className="docs-shell mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[284px_minmax(0,1fr)] xl:grid-cols-[284px_minmax(0,1fr)_260px]">
-@@ -202,6 +204,6 @@ export default async function DocsPage({ params }: Props) {
-           <Toc toc={toc} url={page.url} title={page.frontmatter.title} editUrl={editUrl} />
-         </aside>
-       </div>
--    </>
-+    </div>
-   )
+@@ -658,6 +658,61 @@ pub(crate) async fn run(
+     }
  }
-```
-
-**File**: `website/components/docs/ask-panel.tsx` (modified, +17/-12)
-```diff
-@@ -522,7 +522,7 @@ function Answer({
  
-   if (m.status === 'offline') {
-     const prompt = encodeURIComponent(
--      `I'm reading the iii docs page "${pageTitle}" (${SITE_ORIGIN}${mdPath(pathname)}). Use that page and https://iii.dev/docs/llms.txt to answer: ${m.question ?? ''}`,
-+      `I'm reading the iii docs page "${pageTitle}" (${SITE_ORIGIN}${mdPath(pathname)}). Use that page, https://iii.dev/docs/llms.txt and, for a specific worker, https://iii.dev/registry/llms.txt to answer: ${m.question ?? ''}`,
-     )
-     return (
-       <div className="docs-stage-in rounded-xl border bg-faint p-4 text-[13.5px] leading-relaxed">
-@@ -541,17 +541,22 @@ function Answer({
-     <div className="flex flex-col gap-3">
-       {m.sources?.length && !refusal ? (
-         <div className="flex flex-wrap gap-1.5">
--          {m.sources.map((s, i) => (
--            <Link
--              key={s.url}
--              href={s.url}
--              style={{ animationDelay: `${i * 50}ms` }}
--              className="docs-stage-in flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
--            >
--              <span className="font-mono text-[10.5px] text-foreground">{i + 1}</span>
--              <span className="truncate">{s.section ? `${s.title} › ${s.section}` : s.title}</span>
--            </Link>
--          ))}
-+          {m.sources.map((s, i) => {
-+            // A registry page (https://iii.dev/registry/...) is another app on the same origin: a client-side
-+            // navigation would look for it in the docs, so it gets a plain link
-+            const SourceLink = s.url.startsWith('/') ? Link : 'a'
-+            return (
-+              <SourceLink
-+                key={`${s.url}#${i}`}
-+                href={s.url}
-+                style={{ animationDelay: `${i * 50}ms` }}
-+                className="docs-stage-in flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
-+              >
-+                <span className="font-mono text-[10.5px] text-foreground">{i + 1}</span>
-+                <span className="truncate">{s.section ? `${s.title} › ${s.section}` : s.title}</span>
-+              </SourceLink>
++/// Runs `scripts.build` of container `key` once on the host, for `iii build`: as `sh -c` with the
++/// container's environment, in its working directory, its output on this terminal, inside
++/// `scripts.build_timeout`. A container with no build is left alone. No engine runs during
++/// `iii build`, so the build gets no `III_URL` or `III_NAMESPACE`. The build is its own process
++/// group: a timeout stops what the shell started too.
++pub async fn run_host_build(file: &crate::ComposeFile, key: &str) -> Result<()> {
++    let container = &file.containers[key];
++    let Some(command) = container.scripts.build_command() else {
++        return Ok(());
++    };
++    let failed = |code: &str, message: String| ComposeError::BuildFailed {
++        container: key.to_string(),
++        code: code.to_string(),
++        message,
++    };
++    let working_dir = container
++        .working_dir
++        .clone()
++        .or_else(|| container.worker_dir().map(Path::to_path_buf))
++        .unwrap_or_else(|| file.base_dir.clone());
++    let user_env = container.resolve_user_env(key)?;
++    let start = StartSpec::Shell(command.to_string());
++    let plan = spawn_plan(&SpawnCtx {
++        engine_url: "",
++        namespace: "default",
++        compose_namespace: "default",
++        compose_file: &file.path,
++        container_key: key,
++        start: &start,
++        config_name: None,
++        working_dir: &working_dir,
++        user_env: &user_env,
++    });
++    let mut process = plan
++        .command()
++        .ok_or_else(|| failed("SPAWN_FAILED", "scripts.build has no program to run".into()))?;
++    process.env_remove("III_URL").env_remove("III_NAMESPACE");
++    let child = crate::process::spawn_supervised(process)
++        .map_err(|error| failed("SPAWN_FAILED", error.to_string()))?;
++    match tokio::time::timeout(container.scripts.build_timeout, child.wait()).await {
++        Ok(status) if status.success() => Ok(()),
++        Ok(status) => Err(failed(
++            &format!("EXIT_{}", exit_number(status)),
++            format!("`{command}` failed"),
++        )),
++        Err(_) => {
++            child.stop(STOP_GRACE).await;
++            Err(failed(
++                "TIMED_OUT",
++                format!("`{command}` ran past scripts.build_timeout"),
++            ))
++        }
++    }
++}
++
+ /// `dir`, the container's `.iii/build/<container>/`, and the `.gitignore` of `.iii/build/`, as
+ /// `build_record::write` and `materialize_project` make theirs, so the project's own
+ /// `.gitignore` needs no edit (spec 3.2).
+@@ -1624,4 +1679,56 @@ mod tests {
+         slot(&file, "api").await.starting();
+         assert!(!rebuilt_unrestarted(&file, "api"));
+     }
++
++    /// `iii build` runs `scripts.build` in the worker's directory, with the container's
++    /// environment, and a failing one names the container and its exit code. Unix only, as the other
++    /// shell-script tests here: `cmd` reads `%GREETING%`.
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn a_host_build_runs_in_the_workers_directory_and_reports_a_failure() {
++        let dir = tempfile::tempdir().unwrap();
++        std::fs::create_dir(dir.path().join("api")).unwrap();
++        let compose = |build: &str| {
++            ComposeFile::parse(
++                &format!(
++                    "containers:\n  api:\n    worker: path://./api\n    environment:\n      GREETING: hi\n    scripts:\n      build: {build}\n"
++                ),
++                dir.path().join("worker-compose.yaml"),
 +            )
-+          })}
-         </div>
-       ) : null}
-       <div
-```
-
-**File**: `website/docs-ai/.env.example` (modified, +4/-0)
-```diff
-@@ -18,6 +18,10 @@ ANTHROPIC_API_KEY=
- # Where the docs chunk index is (written by the website's `pnpm docs:data`)
- DOCS_AI_INDEX_BASE=../public/docs/_ai
- 
-+# Worker registry searched with the Latest and Next docs (its llms.txt and worker briefs); "off" turns it off
-+# DOCS_AI_REGISTRY_BASE=https://iii.dev/registry
-+# DOCS_AI_REGISTRY_TTL_MS=3600000
-+
- # Who may call it from a browser
- DOCS_AI_ALLOWED_ORIGINS=http://localhost:3100,https://iii.dev
- 
-```
-
-**File**: `website/docs-ai/README.md` (modified, +20/-4)
-```diff
-@@ -2,13 +2,15 @@
- 
- The backend of "Ask iii", the AI chat of the iii docs. It is an iii worker: it registers
- `docs::ask` and routes `POST /docs-ai/ask` to it by observing the http worker's `http::on-request`.
--Each question is answered by Claude from excerpts of the docs, found with BM25 search over the
--docs chunk index that the website build writes.
-+Each question is answered by Claude from excerpts of the docs and of the
-+[worker registry](https://iii.dev/registry), found with BM25 search over the docs chunk index that
-+the website build writes and the registry's worker briefs.
- 
- ```
- browser ──POST /docs-ai/ask──▶ http worker ──▶ engine ──▶ docs::ask (this worker)
-                                                             │ 1. validate the body
-                                                             │ 2. BM25 search of /docs/_ai/<version>.json (Orama)
-+                                                            │    + iii.dev/registry worker briefs (latest, next)
-                                                             │ 3. Claude, streamed (Anthropic SDK)
- browser ◀──── text/event-stream: sources, delta…, done ─────┘
- ```
-@@ -146,6 +148,8 @@ alert never changes what the reader sees.
- | `DOCS_AI_ALLOWED_ORIGINS`       | `http://localhost:3100,https://iii.dev`   | Comma-separated origins echoed in `Access-Control-Allow-Origin`; `*` allows any                    |
- | `DOCS_AI_INDEX_BASE`            | `../public/docs/_ai`                      | Directory (relative to this folder) or `https://` base URL holding `<version>.json`                |
- | `DOCS_AI_INDEX_TTL_MS`          | `600000`                                  | How long a loaded index is cached before it is loaded again (`0`: forever)                         |
-+| `DOCS_AI_REGISTRY_BASE`         | `https://iii.dev/registry`                | Worker registry whose `llms.txt` and worker briefs are searched with the Latest and Next docs; `off` turns it off |
-+| `DOCS_AI_REGISTRY_TTL_MS`       | `3600000`                                 | How long the registry briefs are kept before they are loaded again, in the background (`0`: forever) |
- | `DOCS_AI_CONTEXT_TOKENS`        | `6000`                                    | Approximate token budget for the excerpts of one question                                          |
- | `DOCS_AI_MAX_CHUNKS`            | `8`                                       | Most excerpts per question                                                                         |
- | `DOCS_AI_STREAM`                | `true`                                    | Stream SSE; `false` answers with one JSON response                                                 |
-@@ -171,6 +175,18 @@ within `DOCS_AI_INDEX_TTL_MS`.
-   previous question, so follow-ups stay on topic. A question scoped to the reader's page always gets up to 3
-   sections of that page first, whatever else matches. The top chunks are cut to `DOCS_AI_MAX_CHUNKS` and
-   `DOCS_AI_CONTEXT_TOKENS`.
-+- **Registry** (`src/registry.ts`): the docs explain iii, but how to use one worker (its install
-+  command, configuration, functions and their inputs, README and skill) is on its registry page. The
-+  worker reads `https://iii.dev/registry/llms.txt`, fetches every brief it links
-+  (`/registry/workers/<name>.md`), and cuts each into sections at its headings, like the docs chunks;
-+  the JSON API reference, often hundreds of KB of schemas, becomes a list of the public functions and
-+  their input fields. These chunks are searched with the `latest` and `next` docs (archived versions
-+  get the docs alone: the registry describes the workers as they are now), with plain titles (`http`)
-+  so they don't crowd out the docs pages about workers. Loading starts when the worker starts, a first
-+  question waits at most 8 s for it, and later refreshes run in the background: a registry that is down
-+  never fails a question, it just answers from the docs (or the last briefs that loaded). Registry
-+  briefs are third-party text (anyone can publish a worker): the prompt treats every excerpt as data,
-+  and the panel only links to iii.dev and the iii GitHub org whatever an excerpt says.
- - **Prompt** (`src/prompt.ts`): a fixed system prompt (cached with `cache_control`) with the iii
-   conventions; the excerpts, version, page and language go in the last user message.
- - **Model** (`src/model.ts`): one streamed Messages request (`client.beta.messages.stream`), adaptive
-@@ -187,8 +203,8 @@ within `DOCS_AI_INDEX_TTL_MS`.
- pnpm --filter iii-docs-ai test
- ```
- 
--No network or API key: retrieval runs over `test/fixtures/next.json`, and the handler tests use a
--fake model and a fake response stream.
-+No network or API key: retrieval runs over `test/fixtures/next.json`, the registry tests use a fake
-+fetch, and the handler tests use a fake model and a fake response stream.
- 
- ## Deploying
- 
-```
-
-**File**: `website/docs-ai/src/config.ts` (modified, +16/-0)
-```diff
-@@ -4,6 +4,8 @@
- import path from 'node:path'
- import { fileURLToPath } from 'node:url'
- 
-+import { DEFAULT_REGISTRY_BASE } from './registry'
-+
- /** The package root (`website/docs-ai`), whatever the working directory. */
- export const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
- 
-@@ -36,6 +38,10 @@ export type Config = {
-   indexBase: string
-   /** How long a loaded index stays cached before it is fetched again. */
-   indexTtlMs: number
-+  /** The worker registry (holds `llms.txt` and a brief per worker) searched with the Latest and Next docs; null: off. */
-+  registryBase: string | null
-+  /** How long the registry's briefs are kept before they are fetched again (in the background). */
-+  registryTtlMs: number
-   /** Approximate token budget for the excerpts sent with each question. */
-   contextTokens: number
-   /** Most excerpts sent with each question. */
-@@ -122,6 +128,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-   const rawBase = env.DOCS_AI_INDEX_BASE?.trim() || '../public/docs/_ai'
-   const indexBase = /^https?:\/\//.test(rawBase) ? rawBase.replace(/\/$/, '') : path.resolve(PACKAGE_ROOT, rawBase)
- 
-+  const rawRegistry = env.DOCS_AI_REGISTRY_BASE?.trim() || DEFAULT_REGISTRY_BASE
-+  const registryBase = ['off', 'false', '0', 'none'].includes(rawRegistry.toLowerCase())
-+    ? null
-+    : setting('DOCS_AI_REGISTRY_BASE', () => {
-+        if (!/^https?:\/\//.test(rawRegistry)) throw new Error(`expected an http(s) URL or "off", got "${rawRegistry}"`)
-+        return rawRegistry.replace(/\/$/, '')
-+      })
-+
-   const provider = (env.DOCS_AI_PROVIDER?.trim() || 'anthropic') as Provider
-   if (provider !== 'anthropic' && provider !== 'openai')
-     throw new Error('DOCS_AI_PROVIDER must be "anthropic" or "openai"')
-@@ -142,6 +156,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-     allowedOrigins: list(env.DOCS_AI_ALLOWED_ORIGINS, DEFAULT_ALLOWED_ORIGINS),
-     indexBase,
-     indexTtlMs: int(env.DOCS_AI_INDEX_TTL_MS, 10 * 60_000),
-+    registryBase,
-+    registryTtlMs: int(env.DOCS_AI_REGISTRY_TTL_MS, 60 * 60_000),
-     contextTokens: int(env.DOCS_AI_CONTEXT_TOKENS, 6000),
-     maxChunks: int(env.DOCS_AI_MAX_CHUNKS, 8),
-     stream: bool(env.DOCS_AI_STREAM, true),
-```
-
-**File**: `website/docs-ai/src/index-store.ts` (modified, +38/-12)
-```diff
-@@ -1,10 +1,11 @@
- // Loads `<version>.json` chunk indexes from a directory or an https base URL
--// and keeps one Retriever per version in memory.
-+// and keeps one Retriever per version in memory, with any extra chunks (the
-+// worker registry) searched alongside the docs.
- 
- import { readFile } from 'node:fs/promises'
- import path from 'node:path'
- 
--import { assertChunkIndex, Retriever } from './retrieval'
-+import { assertChunkIndex, type Chunk, type ChunkIndex, Retriever } from './retrieval'
- 
- /** The version names no index: a 404, not a 500. */
- export class UnknownVersionError extends Error {
-@@ -13,7 +14,16 @@ export class UnknownVersionError extends Error {
-   }
- }
- 
--type Entry = { retriever: Promise<Retriever>; loadedAt: number }
-+/**
-+ * Chunks to search with a version's docs. Must not reject, and must return the same array until its chunks change:
-+ * a new array rebuilds the version's search index.
-+ */
-+export type ExtraChunks = (version: string) => Promise<Chunk[]>
-+
-+const NONE: Chunk[] = []
-+const noExtra: ExtraChunks = () => Promise.resolve(NONE)
-+
-+type Entry = { index: Promise<ChunkIndex>; loadedAt: number; extra?: Chunk[]; retriever?: Promise<Retriever> }
- 
- export class IndexStore {
-   private readonly cache = new Map<string, Entry>()
-@@ -24,20 +34,36 @@ export class IndexStore {
-     private readonly ttlMs: number,
-     private readonly fetchImpl: typeof fetch = globalThis.fetch,
-     private readonly now: () => number = Date.now,
-+    private readonly extra: ExtraChunks = noExtra,
-   ) {}
- 
-   /** The retriever of `version`, loading (or reloading after the TTL) its index. */
--  get(version: string): Promise<Retriever> {
--    const hit = this.cache.get(version)
--    if (hit && (this.ttlMs === 0 || this.now() - hit.loadedAt < this.ttlMs)) return hit.retriever
-+  async get(version: string): Promise<Retriever> {
-+    const extra = await this.extra(version).catch(() => NONE)
-+
-+    let entry = this.cache.get(version)
-+    if (!entry || (this.ttlMs !== 0 && this.now() - entry.loadedAt >= this.ttlMs)) {
-+      const index = this.load(version)
-+      const fresh: Entry = { index, loadedAt: this.now() }
-+      // A failed load is not cached: the next question tries again. A failed reload keeps nothing stale either.
-+      index.catch(() => {
-+        if (this.cache.get(version) === fresh) this.cache.delete(version)
-+      })
-+      this.cache.set(version, fresh)
-+      entry = fresh
++            .unwrap()
++        };
++        run_host_build(&compose("'echo $GREETING > built.txt'"), "api")
++            .await
++            .unwrap();
++        let built = std::fs::read_to_string(dir.path().join("api/built.txt")).unwrap();
++        assert_eq!(built.trim(), "hi");
++        let error = run_host_build(&compose("'exit 3'"), "api")
++            .await
++            .unwrap_err();
++        assert_eq!(error.code(), "BUILD_FAILED");
++        assert!(error.to_string().contains("EXIT_3"), "{error}");
++        // No engine runs during `iii build`.
++        run_host_build(&compose("'echo \"[$III_URL]\" > url.txt'"), "api")
++            .await
++            .unwrap();
++        let url = std::fs::read_to_string(dir.path().join("api/url.txt")).unwrap();
++        assert_eq!(url.trim(), "[]");
 +    }
- 
--    const retriever = this.load(version).then((index) => Retriever.create(index))
--    // A failed load is not cached: the next question tries again. A failed reload keeps nothing stale either.
--    retriever.catch(() => {
--      if (this.cache.get(version)?.retriever === retriever) this.cache.delete(version)
-+    if (entry.retriever && entry.extra === extra) return entry.retriever
-+    const built = entry.index.then((index) =>
-+      Retriever.create(extra.length ? { ...index, chunks: [...index.chunks, ...extra] } : index),
-+    )
-+    const owner = entry
-+    built.catch(() => {
-+      if (owner.retriever === built) owner.retriever = undefined
-     })
--    this.cache.set(version, { retriever, loadedAt: this.now() })
--    return retriever
-+    entry.extra = extra
-+    entry.retriever = built
-+    return built
-   }
- 
-   private async load(version: string) {
++
++    /// A build past its timeout is stopped with what it started: nothing it left behind writes later.
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn a_host_build_past_its_timeout_stops_its_children_too() {
++        let dir = tempfile::tempdir().unwrap();
++        std::fs::create_dir(dir.path().join("api")).unwrap();
++        let file = ComposeFile::parse(
++            "containers:\n  api:\n    worker: path://./api\n    scripts:\n      build: '(sleep 2; echo late > late.txt) & wait'\n      build_timeout: 1s\n",
++            dir.path().join("worker-compose.yaml"),
++        )
++        .unwrap();
++        le
 ```
 
-**File**: `website/docs-ai/src/index.ts` (modified, +13/-2)
+**File**: `crates/iii-compose/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -11,6 +11,8 @@ import { IndexStore } from './index-store'
- import { isOpenRouter, KeyMonitor } from './key-check'
- import { type AnswerModel, ClaudeAnswerModel } from './model'
- import { OpenAICompatibleAnswerModel } from './model-openai'
-+import { RegistryStore } from './registry'
-+import type { Chunk } from './retrieval'
+@@ -57,9 +57,11 @@ pub mod telemetry;
+ pub mod vm_binary;
+ pub mod vm_call;
  
- // Last line of defence: one bad request must never take the worker (and every reader's answers) down
- process.on('unhandledRejection', (reason) => console.error('[docs-ai] unhandled rejection:', reason))
-@@ -20,7 +22,15 @@ const config = loadConfig()
- if (config.provider === 'anthropic' && !process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
-   console.warn('[docs-ai] ANTHROPIC_API_KEY is not set: answers fail unless the Anthropic SDK finds another credential')
++pub use build_step::run_host_build;
+ pub use cli::{BuildCli, ComposeCli, ComposeCommand, ComposeLogsCli, ComposeSubcommand};
+ pub use config::{ComposeFile, Container, EngineSpec, RestartConfig, RestartPolicy, WorkerSource};
+ pub use error::{ComposeError, Result};
++pub use lockfile::lock_published;
+ pub use manifest::{StartSpec, ValidationReport};
+ 
+ #[derive(Debug, Clone, PartialEq, Eq)]
+```
+
+**File**: `crates/iii-compose/src/lockfile.rs` (modified, +61/-0)
+```diff
+@@ -289,6 +289,39 @@ pub async fn prepare(
+     Ok(prepared)
  }
--const store = new IndexStore(config.indexBase, config.indexTtlMs)
-+const registry = config.registryBase ? new RegistryStore(config.registryBase, config.registryTtlMs) : null
-+// The registry describes the workers as they are now: it is searched with the current docs, not archived versions
-+const REGISTRY_VERSIONS = new Set(['latest', 'next'])
-+const NO_CHUNKS: Chunk[] = []
-+const store = new IndexStore(config.indexBase, config.indexTtlMs, undefined, undefined, (version) =>
-+  registry && REGISTRY_VERSIONS.has(version) ? registry.get() : Promise.resolve(NO_CHUNKS),
-+)
-+// Start loading the registry now, so the first question does not wait for it
-+void registry?.get()
- const alerter = new SlackAlerter({
-   webhookUrl: config.alertSlackWebhookUrl,
-   cooldownMs: config.alertCooldownMs,
-@@ -51,7 +61,8 @@ await route.ready()
  
- console.log(
-   `[docs-ai] POST /docs-ai/ask ready (${config.provider} ${config.model}, index ${config.indexBase}, ` +
--    `${config.stream ? 'streaming SSE' : 'buffered JSON'}, alerts ${config.alertSlackWebhookUrl ? 'to Slack' : 'in the log only'})`,
-+    `registry ${config.registryBase ?? 'off'}, ${config.stream ? 'streaming SSE' : 'buffered JSON'}, ` +
-+    `alerts ${config.alertSlackWebhookUrl ? 'to Slack' : 'in the log only'})`,
- )
++/// Writes the lock beside `compose`, taking each container of `published` as already resolved
++/// (a private package the registry resolved for a publish key, which compose's own resolve, a
++/// bearer-token client, cannot do) and resolving every other `package://` container as `up`
++/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`.
++pub async fn lock_published(
++    compose: &mut ComposeFile,
++    published: BTreeMap<String, ResolvedPackage>,
++) -> Result<()> {
++    let prepared = prepare_metadata_with_selections(
++        compose,
++        &BTreeSet::new(),
++        &BTreeMap::new(),
++        |key, reference, range, platform| {
++            let package = published.get(&key).cloned();
++            async move {
++                match package {
++                    Some(package) => Ok(crate::registry::Selection {
++                        package,
++                        root_binding: None,
++                        derived_pin: false,
++                    }),
++                    None => {
++                        crate::registry::resolve_selection_on(&key, &reference, &range, platform)
++                            .await
++                    }
++                }
++            }
++        },
++    )
++    .await?;
++    prepared.write_if_changed()
++}
++
+ /// Uses only the exact resolution in an existing lock.
+ ///
+ /// This is the Compose equivalent of `npm ci`: it never resolves a selector
+@@ -2268,4 +2301,32 @@ mod tests {
+         assert_eq!(error.code(), "PACKAGE_DOWNLOAD_FAILED");
+         assert_eq!(std::fs::read_to_string(lock_path).unwrap(), previous);
+     }
++
++    /// A published private package is locked as the caller resolved it, with no registry call.
++    #[tokio::test]
++    async fn a_published_package_is_locked_as_given() {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("worker-compose.yaml");
++        let mut compose = ComposeFile::parse(
++            "containers:\n  orders:\n    worker: package://@acme/orders\n    version: 1.4.1\n",
++            &path,
++        )
++        .unwrap();
++        let mut package = placed_package("bundle");
++        package.name = "@acme/orders".to_string();
++        package.version = "1.4.1".to_string();
++        lock_published(
++            &mut compose,
++            BTreeMap::from([("orders".to_string(), package.clone())]),
++        )
++        .await
++        .unwrap();
++        let locked = load(&lock_path(&path)).unwrap().unwrap();
++        let entry = &locked.containers["orders"];
++        assert_eq!(entry.worker, "package://@acme/orders");
++        assert_eq!(entry.requested, "1.4.1");
++        assert_eq!(entry.resolved, package);
++        // `up --frozen` and `iii cloud deploy` read it back as the declaration's own lock.
++        assert!(frozen_lock(&compose).is_ok());
++    }
+ }
+```
+
+**File**: `docs/next/cli-reference/index.mdx` (modified, +94/-5)
+```diff
+@@ -21,20 +21,35 @@ iii [OPTIONS] [COMMAND]
+ | ------ | ----------- |
+ | `-c, --config <CONFIG>` | Path to the config file [default: config.yaml]. When the file does not exist, `iii` offers to create it with an empty workers list (and creates it without asking in non-interactive sessions) |
+ | `-v, --version` | Print version and exit |
+-| `--no-update-check` | Disable background update and security advisory checks |
  
- const shutdown = async () => {
+ **Subcommands:**
+ 
+ | Command | Description |
+ | ------- | ----------- |
++| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
+ | [`call`](#iii-call) | Call a function on a running iii engine |
+-| `cloud` | Manage iii Cloud deployments. Dispatches to the external `iii-cloud` binary, which is temporarily maintained outside this repository; run `iii cloud --help` for its current surface. |
++| [`cloud`](#iii-cloud) | iii cloud: sign in, and deploy (`iii cloud login \| logout \| whoami \| deploy`) |
+ | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
+ | [`kill`](#iii-kill) | Stop iii processes by engine port, by compose project, or every orphaned worker |
+ | [`project`](#iii-project) | Manage iii projects (init, generate-docker) |
+ | [`ps`](#iii-ps) | List iii processes on this machine: engines, compose daemons and workers, with the compose project each belongs to |
+ | [`registry`](#iii-registry) | Sign in to a worker registry, so Compose can install its private workers |
+-| [`update`](#iii-update) | Update iii and managed binaries to their latest versions |
++| [`update`](#iii-update) | Update iii to its latest version |
++
++### `iii build`
++
++Build the `path://` containers of a compose file as bundles, and publish them
++
++Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
++
++```text
++iii build [OPTIONS]
++```
++
++| Option | Description |
++| ------ | ----------- |
++| `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
++| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
+ 
+ ### `iii call`
+ 
+@@ -72,6 +87,80 @@ iii call [OPTIONS] [FUNCTION_PATH] [KV]...
+   `iii call <function> --help` also queries a running engine for the function's description, request schema and observer args, and says when the function is private (observed, not called). That output depends on which workers are registered and is not part of this page; see [Creating Workers / Functions](../creating-workers/functions#attach-request-and-response-schemas).
+ </Note>
+ 
++### `iii cloud`
++
++iii cloud: sign in, and deploy (`iii cloud login | logout | whoami | deploy`)
++
++```text
++iii cloud <COMMAND>
++```
++
++#### `iii cloud deploy`
++
++Send the folder's code and deploy it to an iii cloud environment, or deploy a commit
++
++Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
++
++`III_TOKEN` (an API key, `iii_…`) names the environment. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
++
++Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
++
++```text
++iii cloud deploy [OPTIONS]
++```
++
++| Option | Description |
++| ------ | ----------- |
++| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
++| `--env <NAME>` | The environment to deploy, by name (`production`, `staging`...). Not needed with an API key: the key is for one environment |
++| `--project <NAME>` | The project, by name. Default: the project of this repository's `origin` remote |
++| `--team <SLUG\|ID>` | The team, by slug or id. Default: your only team |
++| `--dir <PATH>` | The folder to send and deploy: its files but what .gitignore and .iiicloudignore leave
+```
+
+**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +94/-5)
+```diff
+@@ -19,20 +19,35 @@ iii [OPTIONS] [COMMAND]
+ | ------ | ----------- |
+ | `-c, --config <CONFIG>` | Path to the config file [default: config.yaml]. When the file does not exist, `iii` offers to create it with an empty workers list (and creates it without asking in non-interactive sessions) |
+ | `-v, --version` | Print version and exit |
+-| `--no-update-check` | Disable background update and security advisory checks |
+ 
+ **Subcommands:**
+ 
+ | Command | Description |
+ | ------- | ----------- |
++| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
+ | [`call`](#iii-call) | Call a function on a running iii engine |
+-| `cloud` | Manage iii Cloud deployments. Dispatches to the external `iii-cloud` binary, which is temporarily maintained outside this repository; run `iii cloud --help` for its current surface. |
++| [`cloud`](#iii-cloud) | iii cloud: sign in, and deploy (`iii cloud login \| logout \| whoami \| deploy`) |
+ | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
+ | [`kill`](#iii-kill) | Stop iii processes by engine port, by compose project, or every orphaned worker |
+ | [`project`](#iii-project) | Manage iii projects (init, generate-docker) |
+ | [`ps`](#iii-ps) | List iii processes on this machine: engines, compose daemons and workers, with the compose project each belongs to |
+ | [`registry`](#iii-registry) | Sign in to a worker registry, so Compose can install its private workers |
+-| [`update`](#iii-update) | Update iii and managed binaries to their latest versions |
++| [`update`](#iii-update) | Update iii to its latest version |
++
++### `iii build`
++
++Build the `path://` containers of a compose file as bundles, and publish them
++
++Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
++
++```text
++iii build [OPTIONS]
++```
++
++| Option | Description |
++| ------ | ----------- |
++| `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
++| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
+ 
+ ### `iii call`
+ 
+@@ -70,6 +85,80 @@ iii call [OPTIONS] [FUNCTION_PATH] [KV]...
+   `iii call <function> --help` also queries a running engine for the function's description, request schema and observer args, and says when the function is private (observed, not called). That output depends on which workers are registered and is not part of this page; see [Creating Workers / Functions](../creating-workers/functions#attach-request-and-response-schemas).
+ </Note>
+ 
++### `iii cloud`
++
++iii cloud: sign in, and deploy (`iii cloud login | logout | whoami | deploy`)
++
++```text
++iii cloud <COMMAND>
++```
++
++#### `iii cloud deploy`
++
++Send the folder's code and deploy it to an iii cloud environment, or deploy a commit
++
++Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
++
++`III_TOKEN` (an API key, `iii_…`) names the environment. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
++
++Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
++
++```text
++iii cloud deploy [OPTIONS]
++```
++
++| Option | Description |
++| ------ | ----------- |
++| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
++| `--env <NAME>` | The environment to deploy, by name (`production`, `staging`...). Not needed with an API key: the key is for one environment |
++| `--project <NAME>` | The project, by name. Default: the project of this repository's `origin` remote |
++| `--team <SLUG\|ID>` | The team, by slug or id. Default: your only team |
++| `--dir <PATH>` | The folder to send and deploy: its files but what .gitignore and .iiicloudignore leave
+```
+
+**File**: `docs/next/using-iii/cli.mdx` (modified, +52/-5)
+```diff
+@@ -22,8 +22,9 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
+ | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
+ | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
+ | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
+-| `iii cloud`                                 | Manage hosted iii deployments.                                                                      |
+-| `iii update`                                | Update iii and the `iii-cloud` binary.                                                              |
++| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
++| `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`) and deploy (`deploy`).                           |
++| `iii update`                                | Update iii.                                                                                         |
+ 
+ The `iii console` command was removed. The iii console is ADE, a standalone application published
+ in the registry as `ade`; see [ADE](./ade).
+@@ -38,8 +39,54 @@ iii compose --namespace dev --up --file worker-compose.yaml
+ 
+ ## Managing iii Cloud deployments
+ 
+-The `iii cloud` command group manages hosted deployments. See
+-[Deployment](./deployment#iii-cloud-deployments).
++`iii cloud login` signs in with a code you approve in the console; `iii cloud whoami` shows who is signed in, and `iii cloud logout` ends the session and forgets it. In CI, set `III_TOKEN` to an API key of the environment (`iii_…`, permission `deploy`, plus `read` to follow the deployment with `--wait`). Any other `III_TOKEN` value is ignored. In GitHub Actions, a job with `permissions: id-token: write` needs no secret: without `III_TOKEN`, the CLI asks GitHub for an OIDC token and iii cloud exchanges it for a short-lived token of the environment's GitHub Actions key. A person creates that key once in the console, and it trusts the workflows of the project's repository on the environment's branch.
++
++`iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key names its own environment, so `--env` is not needed with one; with a session, pass `--env <name>`.
++
++`iii build --publish` publishes each `path://` container as a private registry worker (with the key `registry login` saves, or `REGISTRY_API_KEY`). `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
++
++Exit codes:
++
++| Code | Meaning                                                                                      |
++| ---- | -------------------------------------------------------------------------------------------- |
++| 0    | Live (without `--wait`: created)                                                             |
++| 1    | Failed, canceled or replaced, or the API failed                                              |
++| 2    | Bad usage, code iii cloud can't take, or a key that is missing, not valid, revoked, expired or lacks a permission |
++| 3    | Needs your action in the console (the reason and the link are printed)                       |
++| 4    | `--wait` timed out (the deployment goes on; the link is printed)                             |
++
++The console's "Connect your CI" page gives this GitHub Actions workflow for a project with a repository, with the key saved as the secret `III_TOKEN`:
++
++```yaml
++- run: curl -fsSL https://install.iii.dev/iii/main/install.sh | sh
++- run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
++- run: iii cloud deploy --commit "$GITHUB_SHA" --wait
++  env:
++    III_TOKEN: ${{ secrets.III_TOKEN }}
++```
++
++With a GitHub Actions key for the environment, th
 ```
 
 ---
 
-### Incident Patch 3: `e0f44fef` (2026-12-04)
-**Commit Message**: docs-ai: deploy Ask iii on iii Cloud, fix the docs header build (#2660)
+### Incident Patch 3: `dfbb3c13` (2026-12-07)
+**Commit Message**: fix(deps): bump serde_json and minimatch past new advisories (#2684)
 
-Co-authored-by: Arihant Jain <[REDACTED_EMAIL]>
+Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/deploy-website.yml` (modified, +3/-0)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -60,6 +60,9 @@ jobs:
-           # Lifts the 60 requests/hour unauthenticated GitHub API limit (shared
-           # per runner IP) for scripts/generate-contributors.ts.
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+          # Ask iii's endpoint (website/docs-ai on iii Cloud). Unset, the docs'
-+          # Ask panel offers Open in Claude / ChatGPT instead.
-+          NEXT_PUBLIC_DOCS_AI_URL: ${{ vars.NEXT_PUBLIC_DOCS_AI_URL }}
+@@ -3658,9 +3658,9 @@ dependencies = [
  
-       - name: Configure AWS credentials (GitHub OIDC)
-         uses: aws-actions/configure-aws-credentials@v4
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +40/-5)
+**File**: `pnpm-lock.yaml` (modified, +6/-6)
 ```diff
-@@ -380,15 +380,15 @@ importers:
-         specifier: ^3.1.18
-         version: 3.1.18
-       iii-sdk:
--        specifier: workspace:*
--        version: link:../../sdk/packages/node/iii
--      tsx:
--        specifier: ^4.21.0
--        version: 4.21.0
-+        specifier: 0.27.1
-+        version: 0.27.1
-     devDependencies:
-       '@types/node':
-         specifier: ^24.10.1
-         version: 24.11.0
-+      tsx:
-+        specifier: ^4.21.0
-+        version: 4.21.0
-       typescript:
-         specifier: ^5.9.3
-         version: 5.9.3
-@@ -908,6 +908,9 @@ packages:
-   '@iconify/utils@3.1.3':
-     resolution: {integrity: sha512-LPKOXPn/zV+zis1oOfGWogaXVpqUybF3ZS6SCZIsz8vg0ivVp9+fVqyYB7xq0aiST/VhUQYGO1qo6uoYSiEJqw==}
+@@ -7,7 +7,7 @@ settings:
+ overrides:
+   esbuild: ^0.28.1
+   katex: ^0.18.2
+-  minimatch: ^11.0.4
++  minimatch: ^11.0.10
+   source-map-js: ^1.2.2
  
-+  '@iii-dev/helpers@0.27.1':
-+    resolution: {integrity: sha512-NK+jqPcmo4FUNzXWYMUA6TWcr+Ih7tqaRjtssUgjQ3FVT5STRdU56AStGZect4hhHiGrC0Ib+wjUVmf8BhV4eA==}
-+
-   '@img/colour@1.1.0':
-     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
+ patchedDependencies:
+@@ -3288,8 +3288,8 @@ packages:
+     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
      engines: {node: '>=18'}
-@@ -2688,6 +2691,9 @@ packages:
-     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
-     engines: {node: '>= 4'}
  
-+  iii-sdk@0.27.1:
-+    resolution: {integrity: sha512-Essx8B8+cGkwhxwzBGqdrbw7wAd2orE9vIQmJfDohCmF9OV8FJwUqqmTy2qnuS8yWHIdNY8z2xPjPBjdBoRyuw==}
-+
-   import-in-the-middle@3.5.1:
-     resolution: {integrity: sha512-mPKuL8bPQzecui2KK6Gb+M8JvJoHnhS1FeYGa22QopBmlevF5F0FE6ued/B5EgHDeIoMTONIpDWWFKUPOG0DBQ==}
-     engines: {node: '>=18'}
-@@ -4727,6 +4733,25 @@ snapshots:
-       '@iconify/types': 2.0.0
-       import-meta-resolve: 4.2.0
+-  minimatch@11.0.8:
+-    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
++  minimatch@11.0.10:
++    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+     engines: {node: 20 || >=22}
  
-+  '@iii-dev/helpers@0.27.1':
-+    dependencies:
-+      '@opentelemetry/api': 1.9.0
-+      '@opentelemetry/api-logs': 0.222.0
-+      '@opentelemetry/core': 2.11.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/instrumentation': 0.222.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/otlp-transformer': 0.222.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/resources': 2.11.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/sdk-logs': 0.222.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/sdk-metrics': 2.11.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/sdk-trace-base': 2.11.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/sdk-trace-node': 2.11.0(@opentelemetry/api@1.9.0)
-+      '@opentelemetry/semantic-conventions': 1.40.0
-+      ws: 8.23.0
-+    transitivePeerDependencies:
-+      - bufferutil
-+      - supports-color
-+      - utf-8-validate
-+
-   '@img/colour@1.1.0':
-     optional: true
- 
-@@ -6509,6 +6534,16 @@ snapshots:
- 
-   ignore@5.3.2: {}
- 
-+  iii-sdk@0.27.1:
-+    dependencies:
-+      '@iii-dev/helpers': 0.27.1
-+      '@opentelemetry/api': 1.9.0
-+      ws: 8.23.0
-+    transitivePeerDependencies:
-+      - bufferutil
-+      - supports-color
-+      - utf-8-validate
-+
-   import-in-the-middle@3.5.1:
+   minimist@1.2.8:
+@@ -5385,7 +5385,7 @@ snapshots:
+   '@ts-morph/common@0.27.0':
      dependencies:
-       cjs-module-lexer: 2.2.1
+       fast-glob: 3.3.3
+-      minimatch: 11.0.8
++      minimatch: 11.0.10
+       path-browserify: 1.0.1
+ 
+   '@turbo/darwin-64@2.11.12':
+@@ -7323,7 +7323,7 @@ snapshots:
+ 
+   mimic-function@5.0.1: {}
+ 
+-  minimatch@11.0.8:
++  minimatch@11.0.10:
+     dependencies:
+       '@isaacs/nonrecursive-glob-match': 1.1.0
+       brace-expansion: 5.0.12
+@@ -8104,7 +8104,7 @@ snapshots:
+       '@gerrit0/mini-shiki': 3.23.0
+       lunr: 2.3.9
+       markdown-it: 14.3.3
+-      minimatch: 11.0.8
++      minimatch: 11.0.10
+       typescript: 5.9.3
+       yaml: 2.9.1
+ 
 ```
 
-**File**: `website/docs-ai/.env.example` (modified, +4/-0)
+**File**: `pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -32,3 +32,7 @@ DOCS_AI_MAX_TOKENS=6000
+@@ -12,7 +12,7 @@ packages:
+ overrides:
+   esbuild: ^0.28.1
+   katex: ^0.18.2
+-  minimatch: ^11.0.4
++  minimatch: ^11.0.10
+   source-map-js: ^1.2.2
  
- # Signs answers the browser sends back as history (any long random string). Unset: random per start.
- DOCS_AI_HISTORY_SECRET=
-+
-+# Slack incoming webhook for alerts: key rejected or expiring, credit or spend limit running out (see README "Alerts").
-+# Unset: alerts only go to the log.
-+DOCS_AI_ALERT_SLACK_WEBHOOK_URL=
-```
-
-**File**: `website/docs-ai/README.md` (modified, +31/-3)
-```diff
-@@ -112,6 +112,23 @@ http worker's own `cors` settings apply on top and answer preflights, so keep it
- `cors.allowed_origins` in line with `DOCS_AI_ALLOWED_ORIGINS` (with its default CORS settings it
- sends `*`).
- 
-+## Alerts
-+
-+The worker tells the team when Ask iii stops answering, or is about to, for a reason only a person can fix. It
-+posts to the Slack incoming webhook in `DOCS_AI_ALERT_SLACK_WEBHOOK_URL` and always writes `[docs-ai] ALERT ...`
-+to the log (`src/alert.ts`, `src/key-check.ts`):
-+
-+| When | Alert |
-+| --- | --- |
-+| The provider rejects the key (HTTP 401: invalid, disabled or expired) | `key-rejected` |
-+| The provider refuses for credit (402), or a 403 that names a limit or budget | `out-of-credit` |
-+| OpenRouter only, at start and then daily (`GET /api/v1/key`): 20% or less of the key's spend limit left | `limit-low` |
-+| OpenRouter only, the same check: the key expires within 30, 14, 7, 3 or 1 days (once per step) | `key-expiring` |
-+
-+Each kind is sent at most once per `DOCS_AI_ALERT_COOLDOWN_MS` (an hour), so an outage posts one message, not one
-+per question. Rate limits (429), provider outages and a moderation flag on one reader's question do not alert. An
-+alert never changes what the reader sees.
-+
- ## Environment
- 
- | Variable                        | Default                                   | Meaning                                                                                            |
-@@ -138,6 +155,9 @@ sends `*`).
- | `DOCS_AI_TRUSTED_PROXY_HOPS`    | `1`                                       | Proxies that append to `X-Forwarded-For`: the client is the entry this many from the right; `0` trusts the leftmost |
- | `DOCS_AI_MIN_SCORE`             | `8`                                       | Relevance pre-gate: best BM25 match below this is refused without a model call (page-scoped questions skip it); must be a number ≥ 0 |
- | `DOCS_AI_HISTORY_SECRET`        | random per start                          | HMAC key that signs answers sent back as history; set it in production                             |
-+| `DOCS_AI_ALERT_SLACK_WEBHOOK_URL` | (none)                                  | Slack incoming webhook for alerts (see "Alerts"); unset: alerts only go to the log                 |
-+| `DOCS_AI_ALERT_COOLDOWN_MS`     | `3600000`                                 | Least time between two alerts of the same kind                                                     |
-+| `DOCS_AI_KEY_CHECK_INTERVAL_MS` | `86400000`                                | How often to read the OpenRouter key's remaining limit and expiry (`0`: only at start)             |
- 
- In production, set `DOCS_AI_INDEX_BASE=https://iii.dev/docs/_ai` so a docs deploy reaches the worker
- within `DOCS_AI_INDEX_TTL_MS`.
-@@ -172,6 +192,14 @@ fake model and a fake response stream.
- 
- ## Deploying
- 
--The worker depends on `iii-sdk` from the workspace (`workspace:*`), so it runs from a checkout of
--this repo. To run it in an iii-managed sandbox or on iii Cloud, which see only this directory, pin
--`iii-sdk` to a published version and add an `iii.worker.yaml` (see `services/subscribe` for one).
-+iii Cloud runs `worker-compose.yaml` (the http worker and this directory as a `path://` worker, on
-+Bun per `iii.worker.yaml`). The build sees only this directory, so `iii-sdk` is a published version
-+and `bun.lock` pins the install: after changing `dependencies`, run `bun install` here as well as
-+`pnpm install`. The index comes from `https://iii.dev/docs/_ai`, which the website deploy publishes.
-+
-+The iii Cloud environment holds three secrets: `OPENROUTER_API_KEY` (passed to the worker as
-+`DOCS_AI_OPENAI_API_KEY`; the model is `deepseek/deepseek-v4.1-flash-1017` through OpenRouter),
-+`DOCS_AI_HISTORY_SECRET` (a long random string) and `DOCS_AI_ALERT_SLACK_WEBHOOK_URL` (see "Alerts"). The browser calls the environment's address directly, not through CloudFront:
-+iii Cloud's ingress puts the caller's address in `X-Forwarded-For`, which is what the per-client
-+limits key on (`DOCS_AI_TRUSTED_PROXY_HOPS=1`). The website build reads that address, plus
-+`/docs-ai/ask`, from the GitHub variable `NEXT_PUBLIC_DOCS_AI_URL` (environment `iii-website-prod`).
-```
-
-**File**: `website/docs-ai/bun.lock` (added, +309/-0)
-```diff
-@@ -0,0 +1,309 @@
-+{
-+  "lockfileVersion": 1,
-+  "configVersion": 1,
-+  "workspaces": {
-+    "": {
-+      "name": "iii-docs-ai",
-+      "dependencies": {
-+        "@anthropic-ai/sdk": "^1.14.0",
-+        "@orama/orama": "^3.1.18",
-+        "iii-sdk": "0.27.1",
-+      },
-+      "devDependencies": {
-+        "@types/node": "^24.10.1",
-+        "tsx": "^4.21.0",
-+        "typescript": "^5.9.3",
-+        "vitest": "^4.1.12",
-+      },
-+    },
-+  },
-+  "packages": {
-+    "@anthropic-ai/sdk": ["@anthropic-ai/sdk@1.17.0", "", { "dependencies": { "@opentelemetry/api": "^1.4.1", "json-schema-to-ts": "^3.1.1", "standardwebhooks": ">=1.0.0 <1.4.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-5rVmx+2NYKv1UBMyG0kmPsG3IBcxeynpXfQexIZYiWeZZRsE2fP0/S9LQy/yCJ97yVkyj4r3sAheQ0WQHd8NjQ=="],
-+
-+    "@babel/runtime": ["@babel/runtime@7.29.17", "", {}, "sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw=="],
-+
-+    "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
-+
-+    "@esbuild/android-arm": ["@esbuild/android-arm@0.28.2", "", { "os": "android", "cpu": "arm" }, "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg=="],
-+
-+    "@esbuild/android-arm64": ["@esbuild/android-arm64@0.28.2", "", { "os": "android", "cpu": "arm64" }, "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A=="],
-+
-+    "@esbuild/android-x64": ["@esbuild/android-x64@0.28.2", "", { "os": "android", "cpu": "x64" }, "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q=="],
-+
-+    "@esbuild/darwin-arm64": ["@esbuild/darwin-arm64@0.28.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw=="],
-+
-+    "@esbuild/darwin-x64": ["@esbuild/darwin-x64@0.28.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw=="],
-+
-+    "@esbuild/freebsd-arm64": ["@esbuild/freebsd-arm64@0.28.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw=="],
-+
-+    "@esbuild/freebsd-x64": ["@esbuild/freebsd-x64@0.28.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg=="],
-+
-+    "@esbuild/linux-arm": ["@esbuild/linux-arm@0.28.2", "", { "os": "linux", "cpu": "arm" }, "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w=="],
-+
-+    "@esbuild/linux-arm64": ["@esbuild/linux-arm64@0.28.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug=="],
-+
-+    "@esbuild/linux-ia32": ["@esbuild/linux-ia32@0.28.2", "", { "os": "linux", "cpu": "ia32" }, "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ=="],
-+
-+    "@esbuild/linux-loong64": ["@esbuild/linux-loong64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ=="],
-+
-+    "@esbuild/linux-mips64el": ["@esbuild/linux-mips64el@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA=="],
-+
-+    "@esbuild/linux-ppc64": ["@esbuild/linux-ppc64@0.28.2", "", { "os": "linux", "cpu": "ppc64" }, "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ=="],
-+
-+    "@esbuild/linux-riscv64": ["@esbuild/linux-riscv64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA=="],
-+
-+    "@esbuild/linux-s390x": ["@esbuild/linux-s390x@0.28.2", "", { "os": "linux", "cpu": "s390x" }, "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg=="],
-+
-+    "@esbuild/linux-x64": ["@esbuild/linux-x64@0.28.2", "", { "os": "linux", "cpu": "x64" }, "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ=="],
-+
-+    "@esbuild/netbsd-arm64": ["@esbuild/netbsd-arm64@0.28.2", "", { "os": "none", "cpu": "arm64" }, "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw=="],
-+
-+    "@esbuild/netbsd-x64": ["@esbuild/netbsd-x64@0.28.2", "", { "os": "none", "cpu": "x64" }, "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw=="],
-+
-+    "@esbuild/openbsd-arm64": ["@esbuild/openbsd-arm64@0.28.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-AL2qJILH7lNjrDmCQD
-```
-
-**File**: `website/docs-ai/iii.worker.yaml` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+name: docs-ai
-+description: Ask iii, the docs chat backend. POST /docs-ai/ask answers from the docs index (DeepSeek V4.1 Flash via OpenRouter).
-+runtime:
-+  base_image: oven/bun:1.3
-+scripts:
-+  # As in services/subscribe: install from bun.lock (this directory alone is the worker's build
-+  # context, so the pnpm workspace is not there), then run the TypeScript with Bun.
-+  start: bun install --frozen-lockfile --production && exec bun run src/index.ts
-```
-
-**File**: `website/docs-ai/package.json` (modified, +2/-2)
-```diff
-@@ -14,11 +14,11 @@
-   "dependencies": {
-     "@anthropic-ai/sdk": "^1.14.0",
-     "@orama/orama": "^3.1.18",
--    "iii-sdk": "workspace:*",
--    "tsx": "^4.21.0"
-+    "iii-sdk": "0.27.1"
-   },
-   "devDependencies": {
-     "@types/node": "^24.10.1",
-+    "tsx": "^4.21.0",
-     "typescript": "^5.9.3",
-     "vitest": "^4.1.12"
-   }
-```
-
-**File**: `website/docs-ai/src/alert.ts` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+// Operator alerts: what to tell the team when the model provider's key stops working, its credit or spend limit
-+// runs out, or its limit or expiry is close. Sent to a Slack incoming webhook when DOCS_AI_ALERT_SLACK_WEBHOOK_URL
-+// is set, and always written to the log. Best effort: an alert never fails a reader's request, and each kind goes
-+// out at most once per cooldown, so an outage posts one message rather than one per question.
-+
-+export type AlertKind = 'key-rejected' | 'out-of-credit' | 'limit-low' | 'key-expiring'
-+
-+export interface Alerter {
-+  /** Report a problem. Never throws, and drops the alert if one of the same kind went out within the cooldown. */
-+  notify(kind: AlertKind, text: string): Promise<void>
-+}
-+
-+/** The longest provider error message quoted in an alert. */
-+const MAX_DETAIL_CHARS = 300
-+
-+export class SlackAlerter implements Alerter {
-+  private readonly lastSent = new Map<AlertKind, number>()
-+
-+  constructor(
-+    private readonly options: {
-+      /** Slack incoming webhook URL; unset: alerts are only logged. */
-+      webhookUrl?: string
-+      cooldownMs: number
-+      /** Where the worker runs, named in each message (the iii Cloud URL, or `local`). */
-+      where: string
-+      fetchImpl?: typeof fetch
-+      now?: () => number
-+    },
-+  ) {}
-+
-+  async notify(kind: AlertKind, text: string): Promise<void> {
-+    const now = (this.options.now ?? Date.now)()
-+    const last = this.lastSent.get(kind)
-+    if (last !== undefined && now - last < this.options.cooldownMs) return
-+    this.lastSent.set(kind, now)
-+
-+    console.error(`[docs-ai] ALERT ${kind}: ${text}`)
-+    if (!this.options.webhookUrl) return
-+    try {
-+      const res = await (this.options.fetchImpl ?? fetch)(this.options.webhookUrl, {
-+        method: 'POST',
-+        headers: { 'content-type': 'application/json' },
-+        body: JSON.stringify({ text: `:warning: *Ask iii* (docs-ai, ${this.options.where}): ${text}` }),
-+        signal: AbortSignal.timeout(10_000),
-+      })
-+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-+    } catch (err) {
-+      // Not sent: let the next occurrence try again instead of waiting out the cooldown.
-+      this.lastSent.delete(kind)
-+      console.error(`[docs-ai] could not send the ${kind} alert to Slack:`, (err as Error).message)
-+    }
-+  }
-+}
-+
-+/** The provider's own error message from an error body (`{"error":{"message":...}}`), short and on one line. */
-+export function errorDetail(body: string): string {
-+  let message = body
-+  try {
-+    const parsed = JSON.parse(body) as { error?: { message?: unknown } | string; message?: unknown }
-+    const candidate = typeof parsed.error === 'string' ? parsed.error : (parsed.error?.message ?? parsed.message)
-+    if (typeof candidate === 'string') message = candidate
-+  } catch {
-+    // not JSON: quote the text as is
-+  }
-+  const oneLine = message.replace(/\s+/g, ' ').trim()
-+  return oneLine.length > MAX_DETAIL_CHARS ? `${oneLine.slice(0, MAX_DETAIL_CHARS)}…` : oneLine
-+}
-+
-+/**
-+ * Which alert, if any, a failed chat completions request calls for. 401: the key is invalid, disabled or expired.
-+ * 402: no credit left on the account or key. 403 is also what a key past its spend limit gets, but a moderation
-+ * flag or guardrail block on one reader's question is a 403 too, so only a 403 that names a limit, budget or credit
-+ * alerts. Rate limits (429) and provider outages are transient and do not.
-+ */
-+export function providerAlert(
-+  provider: string,
-+  status: number,
-+  body: string,
-+): { kind: AlertKind; text: string } | undefined {
-+  const detail = errorDetail(body)
-+  const quoted = detail ? `: "${detail}"` : ''
-+  if (status === 401) {
-+    return {
-+      kind: 'key-rejected',
-+      text: `${provider} rejected the API key (HTTP 401${quoted}). It has expired, been disabled, or is wrong. Ask iii cannot answer until the key is replaced.`,
-+    }
-+  }
-+  if (status === 402 || (status === 403 && /limit|budget|credit|spend/i.test(detail))) {
-+    return {
-+      kind: 'out-of-credit',
-+      text: `${provider} refused for credit or spend limit (HTTP ${status}${quoted}). Ask iii cannot answer until credit is added or the limit resets.`,
-+    }
-+  }
-+  return undefined
-+}
+ patchedDependencies:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2687** (2026-12-07): feat(engine): keep and show the effects that a function registers (@guibeira)
+- **PR #2685** (2026-12-07): feat(sdk): fx effect types in the four SDKs (@guibeira)
+- **PR #2684** (2026-12-07): fix(deps): bump serde_json and minimatch past new advisories (@guibeira)
+- **PR #2683** (2026-12-07): ci: run CI and the license check on feat/effects (@guibeira)
+- **PR #2682** (2026-12-07): fix(engine): don't warn while an observer waits for its source (@guibeira)
 - **PR #2672** (2026-12-04): fix(website): sync the docs redirects to CloudFront in batches of 50 (@arihantcodes)
-- **PR #2670** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 35 updates (@dependabot[bot])
-- **PR #2669** (2026-12-04): Website superchargev3 (@anthonyiscoding)
-- **PR #2668** (2026-12-04): Website superchargev2 (@anthonyiscoding)
-- **PR #2666** (2026-12-04): docs: drop "anonymous" from iii-telemetry on the compose page (@mintlify[bot])
-- **PR #2665** (2026-12-04): feat(cli): in GitHub Actions, sign in with GitHub's OIDC token, no secret (@ytallo)
 
 ---
 
@@ -3233,31 +2990,58 @@ Co-authored-by: Arihant Jain <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. worker namespace selection during reconnect replay
+## X. engine): don't warn while an observer waits for its source
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `engine/src/observer/registry.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c4e78ad`: worker namespace selection during reconnect replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e59c40ea`: engine): don't warn while an observer waits for its source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/src/observer/registry.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "base64",
+        let warnings = if let Some((request_format, response_format)) = &formats {
+            let options = self.function_entry(&function).and_then(|e| e.options());
+            check_options(options.as_ref(), &function, &args)?;
+            filter
+                .check_schema_paths(request_format.as_ref(), response_format.as_ref())
+                .map_err(|err| reject(err.code.as_str(), err.message))?
+        } else {
+            // A missing source is a pending state. Validation runs when it registers.
+            Vec::new()
+        };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // What depends on the function's registration is checked now when it
+        // is registered, and when it registers otherwise.
+        let mut warnings = Vec::new();
+        match &formats {
+            Some((request_format, response_format)) => {
+                let options = self.function_entry(&function).and_then(|e| e.options());
+                check_options(options.as_ref(), &function, &args)?;
+                warnings = filter
+                    .check_schema_paths(request_format.as_ref(), response_format.as_ref())
+                    .map_err(|err| reject(err.code.as_str(), err.message))?;
+            }
+            None => {
+                warnings.push(format!(
+                    "`{}` is not registered yet: its args and filter paths are checked when it \
+                     registers",
+                    function.1
+                ));
+            }
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c4e78ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e59c40ea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -16953,3 +16953,6 @@ Every entry in this ledger must capture:
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `8f5b2c4b` | Multi-dimensional audit evidence | 2026-12-07T16:10:56.236Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `715ad5cc` | Multi-dimensional audit evidence | 2026-12-07T16:11:01.064Z |
 | `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `b8fbe034` | Multi-dimensional audit evidence | 2026-12-07T16:32:16.349Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `06a8c1f1` | Multi-dimensional audit evidence | 2026-12-07T16:45:25.412Z |
+| `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `d03679b8` | Multi-dimensional audit evidence | 2026-12-07T16:45:27.433Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b08dbc7a` | Multi-dimensional audit evidence | 2026-12-07T16:45:38.125Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:32:26.354Z",
+  "last_updated": "2026-12-07T16:45:48.802Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -273,7 +273,7 @@
       "staged_for_review": 1
     },
     "iii-hq-iii-learnings.md": {
-      "processed_at": "2026-12-05T01:08:22.583Z",
+      "processed_at": "2026-12-07T16:45:42.363Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -558,8 +558,8 @@
       "staged_for_review": 1
     },
     "typedb-typedb-learnings.md": {
-      "processed_at": "2026-12-04T13:57:57.473Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-07T16:45:47.153Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "simonschubert-linuxcommandlibrary-learnings.md": {
@@ -1153,7 +1153,7 @@
       "staged_for_review": 1
     },
     "tanstack-query-learnings.md": {
-      "processed_at": "2026-12-03T09:27:35.588Z",
+      "processed_at": "2026-12-07T16:45:44.887Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4558,7 +4558,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8682,
+  "total_dossiers_evaluated": 8685,
   "total_canonical_promoted": 806,
-  "total_staged_for_review": 6535
+  "total_staged_for_review": 6538
 }
