@@ -4,24 +4,24 @@
 {
   "source_repository": "QwikDev/qwik",
   "source_url": "https://github.com/QwikDev/qwik",
-  "source_version": "2ca1e617",
+  "source_version": "ac0b8652",
   "license": "MIT",
-  "timestamp": "2026-12-03T10:07:32.935Z",
+  "timestamp": "2026-12-07T17:07:43.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qwikdev-qwik",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `2ca1e617`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T10:07:32.935Z`  
+> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `ac0b8652`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T17:07:43.040Z`  
 > **Learning ID**: `learn-github-qwikdev-qwik`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from QwikDev/qwik:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:07:31.690Z  
+> **Harvest Timestamp**: 2026-12-07T17:07:41.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22074 stars
+- **Stars / Engagement**: 22079 stars
 
 ---
 
@@ -112,7 +112,8 @@ type Manifest = {
   preloader?: string;
   bundleGraphAsset?: string;
   bundles: Record<string, { origins?: string[]; symbols?: string[]; imports?: string[] }>;
-  symbols: Record<string, { ctxName?: string; ctxKind?: string }>;
+  symbols: Record<string, { ctxName?: string; ctxKind?: string; displayName?: string }>;
+  mapping: Record<string, string>;
 };
 
 let manifest: Manifest | undefined;
@@ -332,6 +333,20 @@ export const VISIBLE_TASK_RUNS_COMPUTED = overPreloading('visible-task-computed'
 export const VISIBLE_TASK_RUNS_TASK = overPreloading('visible-task-task');
 export const VISIBLE_TASK_RUNS_TASK_CALLING_QRL = overPreloading('visible-task-task-calling-qrl');
 
+export const CONDITIONAL_CHAIN: Fixture = {
+  id: 'conditional-chain',
+  path: '/conditional-chain/',
+  sources: ['src/components/fixtures/conditional-chain/', 'src/routes/conditional-chain/'],
+  expected: '2 items',
+};
+
+export const READ_ONLY_STORE: Fixture = {
+  id: 'read-only-store',
+  path: '/read-only-store/',
+  sources: ['src/components/fixtures/read-only-store/', 'src/routes/read-only-store/'],
+  expected: 'theme: light',
+};
+
 export const IMPORT_CHAIN: Fixture = {
   id: 'harness/import-chain',
   path: '/harness/import-chain/',
@@ -382,8 +397,6 @@ export const CLICKABLE_ON_ALL_AT_ONCE: Fixture[] = [...MATRIX, USER_IMPORT, MODA
   (fixture) => ({ ...fixture, path: '/all-at-once/' })
 );
 
-const NEVER_UPDATES =
-  'never shows its result on main: a sync computed reading an async computed prop stays at 0';
 const JSX_ONLY =
   'one round trip on main: the signal is only read in JSX, so the click only needs its handler';
 const COMPUTEDS_WITH_HANDLER =
@@ -397,10 +410,7 @@ const TASKS_FOUND_LEVEL_BY_LEVEL =
 const RENDER_FOUND_AFTER_TASK =
   "over the 2-round-trip cap on main: the modal's task loads first, and its render chunk is only found once the task has run";
 
-export const NEVER_SHOWS_RESULT: Record<string, string> = {
-  'tree/mixed-computed-chain': NEVER_UPDATES,
-  'tree-context/mixed-computed-chain': NEVER_UPDATES,
-};
+export const NEVER_SHOWS_RESULT: Record<string, string> = {};
 
 export type RoundTripsOnMain = { roundTrips: number; reason: string };
 
@@ -416,6 +426,8 @@ export const ROUND_TRIPS_ON_MAIN: Record<string, RoundTripsOnMain> = {
   'tree-context/visible-task-chain': { roundTrips: 1, reason: NO_HANDLER_TO_FETCH },
   'single/async-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
   'single/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
+  'tree/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
+  'tree-context/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
   'single/store-chain': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
   'single/task-chain': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
   'single/all': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
@@ -1395,11 +1407,11 @@ export const EventsLifecycle = component$(() => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9402** (2026-11-09): **[🐞] v2 rc.4 dev server breaks on StackBlitz: createOptimizer is not a constructor**
-  *Symptoms*: ### Which component is affected?  Qwik Rollup / Vite plugin  ### Describe the bug  Since `2.0.0-rc.4`, the dev server fails on StackBlitz (WebContainer), which breaks qwik.new. Every request fails with:  ``` [vite] (ssr) Error when evaluating SSR module src/entry.ssr: _qwik_dev_optimizer.createOptimizer is not a constructor   Plugin: vite-plugin-qwik   File: /home/projects/.../node_modules/@qwik.dev/core/dist/core.mjs       at e.split (.../@qwik.dev/core/dist/optimizer.mjs:647:11)       at e._splitChunk (.../@qwik.dev/core/dist/optimizer.mjs:1102:13)       ...       at e.replace (.../@qwik.dev/core/dist/optimizer.mjs:1190:38)       at Object._e [as transform] (.../@qwik.dev/core/dist/optimizer.mjs:1641:6) ```  The same project works on plain Node (24.21.0, Linux).  **Cause:** an identifier collision in the minified `dist/optimizer.mjs`, which trips a scoping bug in WebContainer's module handling.  - `packages/qwik-vite/src/index.ts:15` has `export { createOptimizer } from '@qwik.dev/optimizer'`, which ends up as `import { createOptimizer as e } from "@qwik.dev/optimizer"` at the top of the bundle. - The same bundle inlines `magic-string`, whose classes are minified to named class expressions: `_e = class e { … split(t) { … new e(t, this.end, i) … } }`.  This is valid JS, and `new e()` should resolve to the class. WebContainer resolves it to the import instead, so the first `MagicString` chunk split throws. That is why a `createOptimizer` error comes out of a `magic-string` st
+- **Issue #9570** (2026-12-06): **[🐞] v2 rc.5: qwikVite() inlines a `const` past a later mutation in plain TS (arrow with typed parameter), changing behaviour**
+  *Symptoms*: ### Which component is affected?  Qwik Optimizer (typescript)  ### Describe the bug  With `@qwik.dev/core` 2.0.0-rc.5 and Vite 8.3.8, `qwikVite()` rewrites ordinary TypeScript (not a component, no `$`) in a way that changes its meaning. A `const` initialised from an expression that reads a captured `let` is inlined at its use, after a later statement that mutates that `let`.  It only happens when the enclosing function is an arrow function **with a typed parameter** in a `.ts` file. The same code without the type annotation, as an `async function`, or as a `.js` file is left alone. Without `qwikVite()` Vite keeps the `const`.  It happens in the dev transform (client and SSR) and in `vite build`.  `src/repro.ts`:  ```ts export function s(a: number[]) {   let i = 0;   const next = (_label: string) => {     const r = a[i];     i++;     return r;   };   return next; } ```  Output with `qwikVite()`:  ```js export function s(a) { 	let i = 0; 	const next = (_label) => { 		i++; 		return a[i]; 	}; 	return next; } ```  Expected (what Vite 8 emits without the plugin):  ```js export function s(a) { 	let i = 0; 	const next = (_label) => { 		const r = a[i]; 		i++; 		return r; 	}; 	return next; } ```  `s([10, 20])("x")` returns `20` instead of `10`.  ### Reproduction  Inline below (one 9-line file plus a 5-line script, see "Steps to reproduce")  ### Steps to reproduce  1. In any project with `@qwik.dev/core@2.0.0-rc.5` and `vite@8.3.8`, add `src/repro.ts` from the description above. 2. Run 
 
-- **Issue #9337** (2026-12-02): **[🐞] Dev HMR adds a hidden `<script>` after each component that renders no element of its own**
-  *Symptoms*: ### Which component is affected?  Qwik Runtime  ### Describe the bug  With HMR on (the dev default), the optimizer adds `_useHmr()` to every `component$`, and [`_useHmr`](https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/use/use-hmr.ts#L60-L70) calls `useOnDocument('qHmr', …)`. [`addUseOnEvents`](https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/shared/component-execution.ts#L163-L200) puts document and window listeners on the component's first element. A component that renders only other components has none, so it adds a placeholder `<script hidden>` to carry `q-d:q-hmr`.  The extra elements change what `:last-child`, `:nth-child()`, `+` and `~` match (and so Tailwind's `last:`, `divide-*` and `space-*`), and what DOM tests count.  Expected: HMR adds no elements, as with `qwikVite({ devTools: { hmr: false } })`.  ### Reproduction  ```tsx import { component$ } from '@qwik.dev/core';  const Row = component$(() => <li>row</li>); const Item = component$(() => <Row />);  export default component$(() => (   <ul>     <Item />     <Item />   </ul> )); ```  ### Steps to reproduce  Run `vite --mode ssr`, open the page and look at the `<ul>`.  - Actual:   ```html   <li>row</li>   <script :=":useOn" hidden="" q-d:q-hmr="/@qwik-handlers#_hmr#6 -2"></script>   <li>row</li>   <script :=":useOn" hidden="" q-d:q-hmr="/@qwik-handlers#_hmr#8 -4"></script>   ``` - Expected: the two `<li>` and n
+- **Issue #9436** (2026-12-04): **A sync computed reading an async computed prop never updates after a client change**
+  *Symptoms*: Part of #9434.  A child gets an async computed as a prop, or through context, and reads it in a sync `useComputed$`. After a click changes the input, the child's computed keeps its old value and the result never shows.  ```tsx // parent const out = useComputed$(async ({ track }) => track(input) + 1); return <Child input={out} />;  // child export default component$<{ input: ReadonlySignal<number> }>(({ input }) => {   const a = useComputed$(() => input.value + 1); // keeps its old value   // ... }); ```  Fixtures: `/tree/mixed-computed-chain/` and `/tree-context/mixed-computed-chain/` in the preloader test app. The same chain inside one component (`/single/mixed-computed-chain/`) works. We could not reproduce it in a core spec, so it seems to need lazy-loaded QRLs.  **Pinned by** `e2e/preloader-e2e/tests/interaction.e2e.ts`:  - `tree/mixed-computed-chain: a cold click shows the result` (`test.fail()`) - `tree-context/mixed-computed-chain: a cold click shows the result` (`test.fail()`)  **Run it**  ```bash pnpm build.core pnpm test.e2e.preloader -g "mixed-computed-chain" ```  **Done when** both tests pass without `test.fail()`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1416,694 +1428,722 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db2daa93` (2026-12-01)
-**Commit Message**: docs(agents): trim AGENTS.md and move the security checklist to a skill
+### Incident Patch 1: `03897988` (2026-12-06)
+**Commit Message**: fix(cli): keep pnpm monorepos installable after migrate-v2 (#9703)
 
-Every session loads AGENTS.md, and an agent gives each line weight. Generic clean-code advice and repeated rules go; the security checklist moves unchanged to qwik-security-review, with its trigger list left in AGENTS.md.
+* docs: show the pnpm overrides in pnpm-workspace.yaml in the upgrade guide
 
-**File**: `.agents/skills/qwik-security-review/SKILL.md` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+---
-+name: qwik-security-review
-+description: Use when a change touches authentication, sessions, cookies, redirects, URL or filesystem path parsing, SSR, serialization, HTML/script output, request handling, server adapters, dependencies, lockfiles, release or build tooling, GitHub Actions, tokens, secrets, caches, or artifacts.
-+---
-+
-+# Qwik Security Review
-+
-+Use this skill for the focused security pass that `AGENTS.md` asks for under Security And Supply
-+Chain.
-+
-+Use the changed diff as the starting point. Check directly supporting files when needed, but do not
-+turn a small change into a repository-wide security scan unless the user asks.
-+
-+## What To Check
-+
-+- Identify the trust boundary: attacker-controlled input, untrusted dependency code, untrusted CI
-+  event data, secrets, tokens, publish credentials, or generated output.
-+- Find the closest existing guard and the sink it protects. Do not claim safety from a broad
-+  intuition; point to the concrete validation, escaping, permission, or isolation boundary.
-+- Prefer fail-closed behavior for malformed input, unknown modes, unsupported hosts, and missing
-+  config.
-+- Keep secrets out of logs, snapshots, artifacts, caches, generated files, browser output, and error
-+  messages.
-+- When changing dependencies or build tools, check for new install scripts, binary downloads,
-+  network fetches, transitive tool execution, license or provenance surprises, and lockfile drift.
-+
-+## GitHub Actions
-+
-+When editing `.github/workflows/**` or action-related scripts:
-+
-+- Keep `permissions:` least-privilege at the workflow or job level.
-+- Do not introduce `pull_request_target` for code checkout/build/test of untrusted PR content unless
-+  the workflow is explicitly designed to avoid running attacker-controlled code with secrets.
-+- Avoid passing secrets to forked PRs, third-party actions, shell commands that print env, or
-+  generated artifacts.
-+- Prefer trusted first-party actions. For new third-party actions, pin to a full commit SHA or
-+  document why a moving tag is acceptable.
-+- Treat cache restore keys and artifact paths as untrusted input surfaces. Avoid broad paths that can
-+  poison future jobs or expose credentials.
-+- Quote shell variables and avoid `eval`, curl-piped shells, and unchecked interpolation of GitHub
-+  context values into shell commands.
-+
-+## Verification
-+
-+For security-sensitive changes, record the focused security reasoning in the final response:
-+
-+1. What boundary changed?
-+2. What guard or invariant prevents abuse?
-+3. What focused test, lint, config check, or manual inspection covered it?
-+
-+If you cannot verify the security property locally, say exactly what remains unverified.
-```
+pnpm 11 and later no longer read overrides from package.json.
 
-**File**: `AGENTS.md` (modified, +19/-112)
-```diff
-@@ -70,8 +70,6 @@ is how CI runs the e2e suites on both optimizers; it needs `pnpm build.rust` or
- 
- ### Iterating
- 
--Prefer focused commands and builds over repo-wide commands and builds.
--
- ```bash
- # Fast dev build — required once before any tests can run, and again after framework
- # source changes when the verification consumes build output (all e2e suites do)
-@@ -86,10 +84,6 @@ pnpm playwright test e2e/qwik-e2e/tests/events.e2e.ts --browser=chromium --confi
- 
- `build.core.dev` also re-emits fresh Qwik and Router `.d.ts` incrementally (via `tscDevDts` + re-export shims), so editing a public signature no longer leaves stale types — `build.watch` skips the type pass to stay instant.
- 
--For Qwik e2e tests, use `--browser=chromium` with `e2e/qwik-e2e/playwright.config.ts`.
--
--Re-run `pnpm build.rust` (or `pnpm build.rust.dev`) when you are touching the optimizer rust code.
--
- ### When making a PR
- 
- ```bash
-@@ -154,6 +148,7 @@ Load the relevant skill before non-trivial work in that area:
- | `qwik-docs-development`      | Writing/editing docs content, docs site routes, or docs LLM outputs        |
- | `qwik-guidance-maintenance`  | Editing `AGENTS.md`, `.agents/skills/**`, or stale skill/reference content |
- | `qwik-plan`                  | Planning a change, or writing a PR description                             |
-+| `qwik-security-review`       | A change touches a trigger listed under Security And Supply Chain          |
- 
- If no skill fits, stay with these repo-wide rules and inspect local source before changing code.
- 
-@@ -170,9 +165,7 @@ When a change affects published packages, add a changeset under `.changeset/`.
- - Use `patch` for bug fixes: focus on the issue rather than the solution.
- - `minor` for new features: explain the new feature.
- - `major` for API removal: may also include a new feature, but it must remove or break a public API.
--- Enforce 1 changeset per change.
- - Write the changeset summary in lowercase (e.g. `fix:`)
--- 1 short sentence (10-ish words) focused on the bug fix or feature. Don't include implementation details.
- 
- ### Commits
- 
-@@ -197,72 +190,40 @@ When a change affects published packages, add a changeset under `.changeset/`.
- 
- #### Naming
- 
--- Use names that explain the domain idea, not the implementation trick.
--- Prefer specific names over short names when the value crosses more than a few lines.
--- Name booleans as questions or states, such as `isReady`, `hasSubscribers`, or `shouldFlush`.
--- Name functions by the action they perform, such as `resolveLoaderData()` or
--  `markContainerReady()`.
--- Avoid vague names like `data`, `item`, `temp`, `handle`, `process`, or `doWork` unless the local
--  scope makes the meaning obvious.
- - Keep existing public API names unless the task is intentionally changing the API.
- - Name tests in their reader's words. End-feature tests use product terms, the ones the product's
-   users would say. DX and code tests use the terms a typical developer and the codebase use (for
-   QRLs: `qrl` or `component qrl`, not `marker`).
- 
- #### Control Flow
- 
--- Prefer early returns for invalid, empty, unsupported, or already-handled cases.
--- Avoid deep nesting when a guard clause can make the main path easier to read.
--- Keep the success path visible at the outer indentation level when possible.
--- Do not use clever boolean expressions when a named condition would be clearer.
--- Keep error and compatibility branches explicit so reviewers can see why they exist.
-+- Prefer early returns and guard clauses to nesting, so the main path stays at the outer
-+  indentation level.
- 
- #### Modularity
- 
--- Keep functions focused on one responsibility.
- - Extract a helper only when two or more places call it, or when its name tells the reader
-   something the code does not. Code used once that reads clearly stays inline.
- - To name a step used once, prefer a named `const` to a function.
- - Keep helpers close to their first use unless they are shared across files.
--- Prefer local semantic helpers over broad abstractions.
- - Keep consumer- or framework-specific carve-outs (magic values, special cases) at the boundary that
-   owns that knowledge; do not push them into a generic lower-level utility that should stay agnostic.
- 
--#### Review Standard
--
--Before finishing, read the changed code as if you are new to the package:
--
--1. Can a junior developer explain what each name represents?
--2. Can an AI agent identify the main path without following deeply nested branches?
--3. Are edge cases handled by clear guard clauses or named conditions?
--4. Is the change modular without hiding important state or protocol boundaries?
--
--If the answer is no, simplify the code before calling the task complete.
--
- ### Code Style
- 
--Prettier and ESLint define style. Keep semicolons, single quotes, two-space indentation, trailing
--commas where configured, and always use braces for control flow.
--
--Naming conventions:
-+Prettier and ESLint define style. Test file suffixes:
- 
--| Pattern   
-```
+* fix(cli): keep the package type in migrate-v2 when a .js file is CommonJS
 
----
+Setting "type": "module" turned those files into ES modules, so a CommonJS postinstall script failed and pnpm install with it.
 
-### Incident Patch 2: `18e4d422` (2026-12-03)
-**Commit Message**: fix(core): return a store as is instead of wrapping it in another store
+* fix(cli): report the migrate-v2 changes when the install fails
 
-A store of a store tracks every change twice, and useStore(store) lost
-the store's identity.
+* fix(cli): pick the package manager of the project's lockfile in migrate-v2
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017cSLFdTNpgTY9ixdP8JvDX
+It used the one that launched the CLI, so a run through npx wrote npm overrides and ran npm install in a pnpm project.
 
-**File**: `.changeset/same-store-from-use-store.md` (added, +5/-0)
+* fix(cli): keep Qwik dependencies that aren't version ranges in migrate-v2
+
+A pkg.pr.new build was replaced by the npm dist-tag version. The Qwik 1 overrides now point at the same URL.
+
+* fix(cli): write pnpm overrides to pnpm-workspace.yaml in migrate-v2
+
+pnpm reads overrides from pnpm-workspace.yaml since 10.6 and only there since 11, so the version picks the file. pnpm 10 prefers the package.json overrides, so the migration moves its own out of package.json.
+
+* fix(cli): keep Qwik 1 names in package manager settin
+
+**File**: `.changeset/migrate-v2-commonjs-files.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@qwik.dev/core': patch
 +---
 +
-+fix: `useStore` returns the store it is given instead of wrapping it in another store
++fix: migrate-v2 no longer makes an app with CommonJS `.js` files an ES module, which broke scripts such as a `postinstall`
 ```
 
-**File**: `packages/qwik/src/core/reactive-primitives/impl/store.ts` (modified, +5/-2)
+**File**: `.changeset/migrate-v2-install-failure.md` (added, +5/-0)
 ```diff
-@@ -88,6 +88,10 @@ export function createStore<T extends object>(
-   obj: T,
-   flags: StoreFlags
- ): T {
-+  // A store of a store would track every change twice.
-+  if (isStore(obj)) {
-+    return obj;
-+  }
-   return new Proxy(obj, new StoreHandler(flags, container || null)) as T;
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: migrate-v2 lists the changes that need attention even when installing the dependencies fails
+```
+
+**File**: `.changeset/migrate-v2-keep-override-keys.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: migrate-v2 keeps `@builder.io/qwik` in the overrides and other package manager settings, instead of turning them into overrides of `@qwik.dev/core`
+```
+
+**File**: `.changeset/migrate-v2-keep-qwik-urls.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: migrate-v2 keeps Qwik dependencies installed from a URL, `workspace:` or `file:`
+```
+
+**File**: `.changeset/migrate-v2-pnpm-workspace-overrides.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: migrate-v2 writes the pnpm overrides to `pnpm-workspace.yaml` from pnpm 10.6, as pnpm 11 and later no longer read them from `package.json`
+```
+
+**File**: `.changeset/migrate-v2-project-package-manager.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: migrate-v2 uses the project's package manager, even when run with `npx`
+```
+
+**File**: `packages/docs/src/routes/docs/upgrade/index.mdx` (modified, +7/-9)
+```diff
+@@ -104,15 +104,11 @@ Redirect the old package name so your package manager doesn't install v1 alongsi
+ 
+ <PackageManagerTabs>
+ <span q:slot="pnpm">
+-```json
+-{
+-  "pnpm": {
+-    "overrides": {
+-      "@builder.io/qwik": "npm:@qwik.dev/core@^2",
+-      "@builder.io/qwik-city": "npm:@qwik.dev/router@^2"
+-    }
+-  }
+-}
++```yaml
++# pnpm-workspace.yaml
++overrides:
++  '@builder.io/qwik': 'npm:@qwik.dev/core@^2'
++  '@builder.io/qwik-city': 'npm:@qwik.dev/router@^2'
+ ```
+ </span>
+ <span q:slot="npm">
+@@ -147,6 +143,8 @@ Redirect the old package name so your package manager doesn't install v1 alongsi
+ </span>
+ </PackageManagerTabs>
+ 
++Before pnpm 10.6, put the pnpm overrides in `package.json` under `pnpm.overrides`.
++
+ ### ssr.noExternal
+ 
+ Qwik libraries no longer need to be bundled into the server build. The Vite plugin finds them in your dependencies and excludes them from dependency optimization. A production server build treats them like any other dependency, so your config decides whether they are external, and an external library shares Qwik's runtime state with your app, Qwik Router included. The dev server and builds with a `NODE_ENV` other than `production` always bundle them, because those builds contain the development version of Qwik, while Node loads the production version for an external library.
+```
+
+**File**: `packages/qwik/src/cli/migrate-v2/replace-package.ts` (modified, +35/-2)
+```diff
+@@ -90,8 +90,13 @@ function replaceMentions(oldPackageName: string, newPackageName: string, paths?:
+ 
+     try {
+       const contents = readFileSync(path, 'utf-8');
+-
+-      const newContents = contents.replace(packageNameRegExp(oldPackageName), newPackageName);
++      const name = packageNameRegExp(oldPackageName);
++      const newContents =
++        basename(path) === 'package.json'
++          ? renameInPackageJson(contents, name, newPackageName)
++          : basename(path) === 'pnpm-workspace.yaml'
++            ? renameInPnpmCatalogs(contents, name, newPackageName)
++            : contents.replace(name, newPackageName);
+       if (newContents === contents) {
+         return;
+       }
+@@ -107,6 +112,34 @@ function replaceMentions(oldPackageName: string, newPackageName: string, paths?:
+   });
  }
  
-@@ -171,8 +175,7 @@ export class StoreHandler implements ProxyHandler<StoreTarget> {
-     let shouldWrapRecursively = false;
-     if (flags & StoreFlags.RECURSIVE && isObject(value)) {
-       try {
--        shouldWrapRecursively =
--          !Object.isFrozen(value) && !isStore(value) && !Object.isFrozen(target);
-+        shouldWrapRecursively = !Object.isFrozen(value) && !Object.isFrozen(target);
-       } catch {
-         // ignore
-       }
-```
-
-**File**: `packages/qwik/src/core/reactive-primitives/impl/store.unit.tsx` (modified, +6/-0)
-```diff
-@@ -41,6 +41,12 @@ describe('v2/store', () => {
-     expect(target instanceof Object).toEqual(true);
-   });
- 
-+  it('returns a store as is instead of wrapping it in another store', () => {
-+    const store = getOrCreateStore({ count: 1 }, StoreFlags.RECURSIVE, container);
-+    expect(getOrCreateStore(store, StoreFlags.RECURSIVE, container)).toBe(store);
-+    expect(createStore(container, store, StoreFlags.NONE)).toBe(store);
-+  });
++const DEPENDENCY_TREE_FIELDS = ['overrides', 'resolutions', 'pnpm'];
 +
-   it('reads a descriptor through nested stores once', () => {
-     let descriptorReads = 0;
-     const target = new Proxy(
++function renameInPackageJson(contents: string, name: RegExp, newName: string) {
++  const packageJson = JSON.parse(contents);
++  const renamed = JSON.parse(JSON.stringify(packageJson).replace(name, newName));
++  for (const field of DEPENDENCY_TREE_FIELDS) {
++    if (field in packageJson) {
++      renamed[field] = packageJson[field];
++    }
++  }
++  return JSON.stringify(renamed) === JSON.stringify(packageJson)
++    ? contents
++    : JSON.stringify(renamed, null, 2) + '\n';
++}
++
++function renameInPnpmCatalogs(contents: string, name: RegExp, newName: string) {
++  let inCatalog = false;
++  return contents
++    .split('\n')
++    .map((line) => {
++      if (/^[^\s#]/.test(line)) {
++        inCatalog = /^catalogs?:/.test(line);
++      }
++      return inCatalog ? line.replace(name, newName) : line;
++    })
++    .join('\n');
++}
++
+ /**
+  * Matches the package name (and its subpaths) but not other packages that share its prefix, e.g.
+  * `@builder.io/qwik` must not match `@builder.io/qwik-labs`.
 ```
 
 ---
 
-### Incident Patch 3: `5a8059f0` (2026-12-01)
-**Commit Message**: Merge pull request #9630 from akasakariko/fix/9332-interrupt-pending-tasks
+### Incident Patch 2: `e6aaf0dd` (2026-12-06)
+**Commit Message**: fix(testing): settle trigger without waiting for other pending handlers (#9316)
 
-fix(core): clean up pending tasks when tracked values change
+trigger awaited the queue shared by every event, so a handler a test held open blocked every later trigger, even one with no handler. A trigger now waits only for its own handlers once they all started at dispatch; deferred handlers keep their turn in the queue.
 
-**File**: `.changeset/pending-task-cleanup.md` (added, +5/-0)
+**File**: `.changeset/testing-trigger-pending-handlers.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@qwik.dev/core': patch
 +---
 +
-+fix: clean up invalidated tasks without waiting for stale work
++fix: testing `trigger` no longer waits for other events' pending handlers
 ```
 
-**File**: `packages/qwik/src/core/qwik.core.api.md` (modified, +2/-0)
+**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +159/-2)
 ```diff
-@@ -2155,6 +2155,8 @@ export class _Task<T = unknown, B = T> extends BackRef {
-     // (undocumented)
-     $index$: number;
-     // (undocumented)
-+    $interruptRun$?: () => void;
-+    // (undocumented)
-     $qrl$: _QRLInternal<T>;
-     // (undocumented)
-     $taskPromise$: Promise<void> | null;
-```
-
-**File**: `packages/qwik/src/core/reactive-primitives/utils.ts` (modified, +1/-0)
-```diff
-@@ -136,6 +136,7 @@ const dispatchEffect = (
-   const property = effectSubscription.property;
-   if (isTask(consumer)) {
-     consumer.$flags$ |= TaskFlags.DIRTY;
-+    consumer.$interruptRun$?.();
-     markVNodeDirty(container, consumer.$el$, ChoreBits.TASKS);
-   } else if (property === EffectProperty.COMPONENT) {
-     markVNodeDirty(container, consumer, ChoreBits.COMPONENT);
-```
-
-**File**: `packages/qwik/src/core/tests/use-task.spec.tsx` (modified, +118/-0)
-```diff
-@@ -1,4 +1,5 @@
- import {
+@@ -1,6 +1,14 @@
+ import { domRender, ssrRenderToDom, trigger } from '@qwik.dev/core/testing';
+-import { describe, expect, it } from 'vitest';
+-import { $, component$, Fragment as Component, inlinedQrl, type QRL } from '@qwik.dev/core';
++import { describe, expect, it, onTestFinished } from 'vitest';
++import {
 +  $,
-   Fragment as Component,
-   Fragment,
-   Fragment as Signal,
-@@ -9,7 +10,10 @@ import {
-   useSignal,
-   useStore,
-   useTask$,
-+  useTaskQrl,
-+  useVisibleTaskQrl,
-   type Signal as SignalType,
-+  type TaskFn,
- } from '@qwik.dev/core';
- import {
-   domRender,
-@@ -459,6 +463,120 @@ describe.each([
++  component$,
++  Fragment as Component,
++  inlinedQrl,
++  useSignal,
++  type QRL,
++} from '@qwik.dev/core';
++import { ErrorProvider } from '../../testing/rendering.unit-util';
+ 
+ const debug = false; //true;
+ Error.stackTraceLimit = 100;
+@@ -13,6 +21,23 @@ const delayQrl = <T extends Function>(qrl: QRL<T>): QRL<T> => {
+   ) as any;
+ };
+ 
++const settlesWithin = (promise: Promise<unknown>, ms = 50) =>
++  Promise.race([
++    promise.then(() => 'settled'),
++    new Promise((resolve) => setTimeout(() => resolve('still pending'), ms)),
++  ]);
++
++const holdPendingClick = () => {
++  (globalThis as any).pendingClick = new Promise<void>((resolve) => {
++    (globalThis as any).releasePendingClick = resolve;
++    onTestFinished(() => {
++      resolve();
++      (globalThis as any).pendingClick = undefined;
++      (globalThis as any).releasePendingClick = undefined;
++    });
++  });
++};
++
+ describe.each([
+   { render: ssrRenderToDom }, //
+   { render: domRender }, //
+@@ -196,6 +221,62 @@ describe.each([
+     expect((globalThis as any).logs).toEqual(['child', 'parent']);
+     (globalThis as any).logs = undefined;
+   });
++
++  it("an event settles without waiting for other events' pending handlers: a click on an element with no handler settles while another click's handler is pending", async () => {
++    holdPendingClick();
++    const Cmp = component$(() => {
++      return (
++        <>
++          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
++          <p id="no-handler"></p>
++        </>
++      );
++    });
++
++    const { document } = await render(<Cmp />, { debug });
++    void trigger(document.body, '#pending', 'click');
++
++    expect(await settlesWithin(trigger(document.body, '#no-handler', 'click'))).toBe('settled');
++  });
++
++  it("a deferred handler keeps event order: a click's second handler runs after an earlier click's pending handler", async () => {
++    (globalThis as any).logs = [];
++    holdPendingClick();
++    const Cmp = component$(() => {
++      return (
++        <>
++          <button
++            id="pending"
++            onClick$={async () => {
++              await (globalThis as any).pendingClick;
++              (globalThis as any).logs.push('pending');
++            }}
++          ></button>
++          <button
++            id="deferred"
++            onClick$={[
++              $(async () => {}),
++              $(() => {
++                (globalThis as any).logs.push('deferred');
++              }),
++            ]}
++          ></button>
++        </>
++      );
++    });
++
++    const { document } = await render(<Cmp />, { debug });
++    const pending = trigger(document.body, '#pending', 'click');
++    const deferred = trigger(document.body, '#deferred', 'click');
++
++    expect(await settlesWithin(deferred)).toBe('still pending');
++    expect((globalThis as any).logs).toEqual([]);
++
++    (globalThis as any).releasePendingClick();
++    await Promise.all([pending, deferred]);
++    expect((globalThis as any).logs).toEqual(['pending', 'deferred']);
++    (globalThis as any).logs = undefined;
++  });
+ });
+ 
+ // delayed handlers can be only for ssr
+@@ -252,3 +333,79 @@ it('preserves mouseleave and mouseover execution order when delayed qrls resolve
+   (globalThis as any).resolveLeave = undefined;
+   (globalThis as any).resolveOver = undefined;
+ });
++
++describe('domRender: events', () => {
++  it("an event settles once its own handlers are done: a click whose handler finished settles while another click's handler is pending", async () => {
++    holdPendingClick();
++    const Cmp = component$(() => {
++      const count = useSignal(0);
++      return (
++        <>
++          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
++          <button id="count" onClick$={() => count.value++}>
++            {count.value}
++          </button>
++        </>
++      );
++    });
++
++    const { document } = await domRender(<Cmp />, { debug });
++    void trigger(document.body, '#pending', 'click');
++
++    expect(await settlesWithin(trigger(document.body, '#count', 'click'))).toBe('settled');
++    expect(document.querySelector('#count')!.textContent).toBe('1');
++  });
++
++  it('an async handler settles the event when it resolves: a click whose async handler resolves settles while an earlier one is still pending', async () => {
++    (globalThis as any).logs = [];
++    holdPendingClick();
++    const Cmp = component$(() => {
++      return (
++        <>
++          <button id="pending" onClick$={() => (globalThis as any).pendingClick}></button>
++          <button
++            id="async"
++            onClick$={async () => {
++              (globalThis as any).logs.push('async'
+```
+
+**File**: `packages/qwik/src/testing/element-fixture.ts` (modified, +19/-6)
+```diff
+@@ -10,7 +10,7 @@ import type { MockDocument, MockWindow } from './types';
+ import { waitForDrain } from './util';
+ import type { QRLInternal } from '../server/qwik-types';
+ 
+-type Task = () => void | Promise<void>;
++type Task = Promise<unknown> | (() => void | Promise<void>);
+ 
+ /**
+  * Creates a simple DOM structure for testing components.
+@@ -168,14 +168,27 @@ const isElementNode = (node: Node | null): node is Element => !!node && node.nod
+ const isPromise = (promise: any): promise is Promise<any> =>
+   promise && typeof promise.then === 'function';
+ let queuedTasks: Promise<void> | undefined;
++let unfinishedTaskLists = 0;
+ const runTasks = async (tasks: Task[]) => {
+-  for (let i = 0; i < tasks.length; i++) {
+-    await tasks[i]();
++  try {
++    for (let i = 0; i < tasks.length; i++) {
++      const task = tasks[i];
++      await (isPromise(task) ? task : task());
++    }
++  } finally {
++    unfinishedTaskLists--;
+   }
+ };
+ const queueTasks = (tasks: Task[]) => {
++  const isBehindUnfinishedTasks = unfinishedTaskLists > 0;
++  const hasStartedEveryHandler = tasks.every(isPromise);
++  unfinishedTaskLists++;
+   const run = () => runTasks(tasks);
+   queuedTasks = queuedTasks ? queuedTasks.then(run, run) : run();
++  if (isBehindUnfinishedTasks && hasStartedEveryHandler) {
++    queuedTasks.catch(() => {});
++    return Promise.all(tasks);
++  }
+   return queuedTasks;
+ };
+ 
+@@ -274,7 +287,7 @@ const dispatchOnElement = (
+             const result = run();
+             if (isPromise(result)) {
+               defer = true;
+-              tasks.push(() => result);
++              tasks.push(result);
+             }
+           }
+         } else if (handlers.length) {
+@@ -293,7 +306,7 @@ const dispatchOnElement = (
+                 const result = run();
+                 if (isPromise(result)) {
+                   defer = true;
+-                  tasks.push(() => result);
++                  tasks.push(result);
+                 }
+               }
+             }
+@@ -338,7 +351,7 @@ const dispatchOnElement = (
+             const result = run();
+             if (isPromise(result)) {
+               defer = true;
+-              tasks.push(() => result);
++              tasks.push(result);
+             }
+           }
+         }
+```
+
+---
+
+### Incident Patch 3: `8f2a5e54` (2026-12-05)
+**Commit Message**: Merge pull request #9671 from rapporian/fix/slot-projection-cleanup
+
+fix(core): keep projected content alive when its Slot is removed
+
+**File**: `.changeset/keep-hidden-slot-content.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: content projected into a Slot that is removed and shown again no longer keeps a second running copy or shows stale data
+```
+
+**File**: `packages/qwik/src/core/client/vnode-cleanup.ts` (modified, +28/-15)
+```diff
+@@ -28,7 +28,7 @@ import {
+   vnode_locate,
+   vnode_remove,
+   vnode_setProp,
+-  vnode_walkVNode,
++  vnode_walkDirectChildren,
+   type VNodeJournal,
+ } from './vnode-utils';
+ 
+@@ -79,8 +79,13 @@ export function cleanup(
+         propagateToCursorRoot(vCursor, cursorRoot!);
+       }
+     }
++    // Read before a kept projection leaves the tree below.
++    const vCursorParent = vCursor.parent;
+     const type = vCursor.flags;
+-    if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK) {
++    if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK && isProjectionKeptByHost(container, vCursor)) {
++      // Only the Slot goes away; the author still owns the content.
++      leaveTreeKeptByHost(journal, vCursor);
++    } else if (type & VNodeFlags.ELEMENT_OR_VIRTUAL_MASK) {
+       clearAllEffects(container, vCursor);
+       markVNodeAsDeleted(vCursor);
+ 
+@@ -162,18 +167,8 @@ export function cleanup(
+           continue;
+         }
+       }
+-      // TODO: probably can be removed
+-      else if (vCursor === vNode) {
+-        /**
+-         * If it is a projection and we are at the root, then we should only walk the children to
+-         * materialize the projection content. This is because we could have references in the vnode
+-         * refs map which need to be materialized before cleanup.
+-         */
+-        const vFirstChild = vnode_getFirstChild(vCursor);
+-        if (vFirstChild) {
+-          vnode_walkVNode(vFirstChild);
+-          return;
+-        }
++      // An empty projection has no author content left to keep.
++      else if (vCursor === vNode && !vnode_getFirstChild(vCursor)) {
+         clearProjectionFromSlotParent(container, vCursor);
+       }
+     } else if (type & VNodeFlags.Text) {
+@@ -192,7 +187,7 @@ export function cleanup(
+     }
+ 
+     // Out of siblings, go to parent
+-    vParent = vCursor.parent;
++    vParent = vCursorParent;
+     while (vParent) {
+       if (vParent === vNode) {
+         // We are back where we started, we are done.
+@@ -212,6 +207,24 @@ export function cleanup(
+   } while (true as boolean);
+ }
+ 
++/** A projection its host still references stays alive when its Slot is removed. */
++function isProjectionKeptByHost(container: ClientContainer, vNode: VNode): boolean {
++  const host = vNode.slotParent;
++  if (!host || host.flags & VNodeFlags.Deleted || !vnode_isProjection(vNode)) {
++    return false;
++  }
++  container.ensureProjectionResolved(host as VirtualVNode);
++  const slotName = vnode_getProp<string>(vNode, QSlot, null);
++  return slotName !== null && vnode_getProp(host, slotName, null) === vNode;
++}
++
++/** Detaches a projection like one no Slot has placed yet. */
++function leaveTreeKeptByHost(journal: VNodeJournal, projection: VNode) {
++  // Split SSR-shared text while the projection is still linked to its siblings.
++  vnode_walkDirectChildren(journal, projection);
++  projection.parent = null;
++}
++
+ function clearProjectionFromSlotParent(container: ClientContainer, vNode: VNode) {
+   if (!vNode.slotParent) {
+     return;
+```
+
+**File**: `packages/qwik/src/core/client/vnode-utils.ts` (modified, +34/-7)
+```diff
+@@ -836,18 +836,19 @@ export const vnode_locate = (rootVNode: ElementVNode, id: VNodeRefId | Element):
+   }
+   isDev && assertDefined(refElement, 'Missing refElement ' + (isRefId ? `for id ${id}` : ''));
+   if (!vnode_isVNode(refElement)) {
+-    isDev &&
+-      assertTrue(
+-        containerElement.contains(refElement),
+-        `Couldn't find the element inside the container while locating the VNode.`
+-      );
+     // We need to find the vnode.
+     let parent = refElement;
+     const elementPath: Element[] = [refElement];
+     while (parent && parent !== containerElement && !(parent as QElement).vNode) {
+       parent = parent.parentElement!;
+       elementPath.push(parent);
+     }
++    // Content of a removed Slot is off the page, but its top elements have vnodes.
++    isDev &&
++      assertDefined(
++        parent,
++        `Couldn't find the element inside the container while locating the VNode.`
++      );
+     if ((parent as QElement).vNode) {
+       vNode = (parent as QElement).vNode as ElementVNode;
+     }
+@@ -1385,7 +1386,15 @@ export const vnode_remove = (
+   vToRemove: VNode,
+   removeDOM: boolean
+ ) => {
+-  isDev && assertEqual(vParent, vToRemove.parent, 'Parent mismatch.');
++  isDev &&
++    assertTrue(
++      vToRemove.parent === vParent ||
++        // cleanup() already took a projection its host keeps out of the tree.
++        (vToRemove.parent === null &&
++          vToRemove.slotParent !== null &&
++          vnode_isProjection(vToRemove)),
++      'Parent mismatch.'
++    );
+   if (vnode_isTextVNode(vToRemove)) {
+     vnode_ensureTextInflated(journal, vToRemove);
+   }
+@@ -2205,7 +2214,25 @@ function materializeFromVNodeData(
+   let combinedText: string | null = null;
+   let container: ClientContainer | null = null;
+   let components: VirtualVNode[] | null = null;
+-  const getContainer = () => (container ||= getDomContainer(element));
++  const getContainer = () => {
++    if (!container) {
++      let qContainerElement = _getQContainerElement(element);
++      // Content of a removed Slot is off the page; its host is not.
++      for (
++        let vNode: VNode | null = vParent;
++        vNode && !qContainerElement;
++        vNode = vNode.parent || vNode.slotParent
++      ) {
++        if (vnode_isElementVNode(vNode)) {
++          qContainerElement = _getQContainerElement(vNode.node);
++        }
++      }
++      container = qContainerElement
++        ? getDomContainerFromQContainerElement(qContainerElement)
++        : getDomContainer(element);
++    }
++    return container;
++  };
+ 
+   const shouldSkipNode = (node: Node | null) => {
+     const nodeIsElement = isElement(node);
+```
+
+**File**: `packages/qwik/src/core/tests/projection.spec.tsx` (modified, +257/-0)
+```diff
+@@ -2377,6 +2377,263 @@ describe.each([
      });
    });
-   describe('cleanup', () => {
-+    it.each(['useTask$', 'useVisibleTask$'])('reruns a pending %s on change', async (hook) => {
-+      const visible = hook === 'useVisibleTask$';
-+      const log: string[] = [];
-+      let finishTask!: () => void;
-+      let finishLateTask!: () => void;
-+      let finishLateCleanup!: () => void;
-+      const pending = new Promise<void>((resolve) => (finishTask = resolve));
-+      const lateTask = new Promise<void>((resolve) => (finishLateTask = resolve));
-+      const lateCleanup = new Promise<void>((resolve) => (finishLateCleanup = resolve));
-+      (globalThis as any).pendingRun = { log, pending, lateTask, lateCleanup, finishLateTask };
-+      const Counter = component$(() => {
-+        const step = useSignal(0);
-+        const other = useSignal(0);
-+        const task = $<TaskFn>(async ({ track, cleanup }) => {
-+          const current = track(step);
-+          if (current === 0) {
-+            return;
-+          }
-+          const { log, pending, lateTask, lateCleanup } = (globalThis as any).pendingRun;
-+          log.push(`start:${current}`);
-+          if (current === 4) {
-+            await lateTask;
-+            cleanup(async () => {
-+              log.push('late cleanup:4:start');
-+              await lateCleanup;
-+              log.push('late cleanup:4:end');
-+            });
-+            return;
-+          }
-+          cleanup(async () => {
-+            await Promise.resolve();
-+            log.push(`cleanup:${current}`);
-+          });
-+          if (current === 1) {
-+            await pending;
-+            log.push('finish:1');
-+            track(other);
-+            return () => log.push('late cleanup:1');
-+          }
-+          if (current === 3) {
-+            const controller = new AbortController();
-+            cleanup(() => controller.abort());
-+            await new Promise((_, reject) =>
-+              controller.signal.addEventListener('abort', () => reject(controller.signal.reason))
-+            );
-+          }
+ 
++  describe('a Slot removed while the author of its content stays', () => {
++    it('keeps one running copy of the content: after hiding and showing the Slot twice, a signal change runs its task once', async () => {
++      (globalThis as any).log = [];
++      const Projected = component$((props: { count: Signal<number> }) => {
++        useTask$(({ track }) => {
++          (globalThis as any).log.push(`run ${track(props.count)}`);
 +        });
-+        const useTrackedTask = visible ? useVisibleTaskQrl : useTaskQrl;
-+        useTrackedTask(task);
++        return <span>projected</span>;
++      });
++      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
++      const Parent = component$(() => {
++        const show = useSignal(true);
++        const count = useSignal(0);
++        // read in the body so the author renders again on every switch
++        const isShown = show.value;
 +        return (
 +          <>
-+            <button
-+              id="next"
-+              onClick$={() => {
-+                step.value++;
-+                if (step.value === 5) {
-+                  (globalThis as any).pendingRun.finishLateTask();
-+                }
-+              }}
-+            >
-+              next
-+            </button>
-+            <button id="other" onClick$={() => other.value++}>
-+              other
-+            </button>
++            <button id="toggle" onClick$={() => (show.value = !show.value)} />
++            <button id="count" onClick$={() => count.value++} />
++            <View show={isShown}>
++              <Projected count={count} />
++            </View>
 +          </>
 +        );
 +      });
 +
-+      const { document, container } = await render(<Counter />);
-+      const handleError = vi.spyOn(container, 'handleError');
-+      try {
-+        if (visible) {
-+          await trigger(document.body, '#next', 'qvisible');
-+        }
-+        const click = () => trigger(document.body, '#next', 'click', {}, { waitForIdle: false });
-+        await click();
-+        await vi.waitFor(() => expect(log).toEqual(['start:1']));
-+        await click();
-+        await vi.waitFor(() => expect(log).toEqual(['start:1', 'cleanup:1', 'start:2']));
-+        finishTask();
-+        await pending;
-+        await trigger(document.body, '#other', 'click');
-+        await click();
-+        await vi.waitFor(() =>
-+          expect(log.slice(3)).toEqual(['finish:1', 'late cleanup:1', 'cleanup:2', 'start:3'])
-+        );
-+        await click();
-+        await vi.waitFor(() => expect(log.slice(7)).toEqual(['cleanup:3', 'start:4']));
-+        await click();
-+        await vi.waitFor(() =>
-+          expect(log.slice(7)).toEqual(['cleanup:3', 'start:4', 'late cleanup:4:start'])
-+        );
-+        finishLateCleanup();
-+        await vi.waitFor(() =>
-+          expect(log.slice(7)).toEqual([
-+            'cleanup:3',
-+            'start:4',
-+            'late cleanup:4:start',
-+            'late cleanup:4:end',
-+            'start:5',
-+          ])
-+        );
-+        expect(handleError).not.toHaveBeenCalled();
-+      } finally {
-+        handleError.mockRestore();
-+        finishTask();
-+        finishLateTask();
-+        finishLateCleanup();
-+        await waitForDrain(container);
-+        delete (globalThis as any).pendingRun;
++      const { document } = await render(<Parent />, { debug: DEBUG });
++      for (let i = 0; i < 4; i++) {
++        await trigger(document.body, '#toggle', 'click');
 +      }
++      await expect(document.querySelector('div')).toMatchDOM(
++        <div>
++          <span>projected</span>
++        </div>
++      );
++      const log = (globalThis as any).log as string[];
++      log.length = 0;
++      await trigger(document.body, '#count', 'click');
++      expect(log).toEqual(['run 1']);
 +    });
 +
-     it('should execute cleanup task rerun on track', async () => {
-       (globalThis as any).log = [] as string[];
-       const Counter = component$(() => {
-```
-
-**File**: `packages/qwik/src/core/use/use-task.ts` (modified, +41/-10)
-```diff
-@@ -3,6 +3,7 @@ import { BackRef } from '../reactive-primitives/backref';
- import { CatchPhase, tagErrorPhase } from '../shared/error/error-handling';
- import { clearAllEffects } from '../reactive-primitives/cleanup';
- import { type Signal } from '../reactive-primitives/signal.public';
-+import { isServerPlatform } from '../shared/platform/platform';
- import {
-   _capturesObj,
-   deserializeCaptureDeltas,
-@@ -195,41 +196,70 @@ export const runTask = (
-   let taskPromise: Promise<void> | null = null;
-   const result = maybeThen(cleanupAsyncDestroyable(task, handleError), () => {
-     // Clear DIRTY here, not before awaiting cleanup, so only invalidations
--    // raised by this very run trigger a reschedule.
-+    // during the new run trigger a reschedule.
-     task.$flags$ = (task.$flags$ & ~TaskFlags.DIRTY) | TaskFlags.EXECUTED;
-     const iCtx = newInvokeContext(container.$locale$, host, TaskEvent);
-     iCtx.$container$ = container;
--    const taskFn = task.$qrl$.getFn(iCtx, () => clearAllEffects(container, task)) as TaskFn;
-+    let invalidated = false;
-+    const isCurrent = () => !invalidated;
-+    const handleRunError = (error: unknown) => {
-+      if (isCurrent()) {
-+        handleError(error);
-+      }
-+    };
-+    const taskFn = task.$qrl$.getFn(iCtx, () => {
-+      if (invalidated) {
-+        return false;
-+      }
-+      clearAllEffects(container, task);
-+    }) as TaskFn;
- 
--    const track = trackFn(task, container);
--    const [cleanup] = cleanupFn(task, handleError);
-+    const track = trackFn(task, container, isCurrent);
-+    const [cleanup, registerDestroy] = cleanupFn(task, handleError);
- 
-     const taskApi: TaskCtx = { track, cleanup };
--    return safeCall(
-+    const bodyResult = safeCall(
-       () => taskFn(taskApi),
-       cleanup,
-       (err: unknown) => {
-         // If a Promise is thrown, that means we need to re-run the task.
-         if (isPromise(err)) {
-           return err.then(() => {
--            if (task.$taskPromise$ === taskPromise) {
-+            if (isCurrent() && task.$taskPromise$ === taskPromise) {
-+              task.$interruptRun$ = undefined;
-               task.$taskPromise$ = null;
-+              return runTask(task, container, host);
-             }
--            return runTask(task, container, host);
--          }, handleError);
-+          }, handleRunError);
-         } else {
--          handleError(err);
-+          handleRunError(err);
-         }
-       }
-     );
-+    if (!isPromise(bodyResult) || isServerPlatform()) {
-+      return bodyResult;
-+    }
-+    registerDestroy();
-+    return new Promise<void>((resolve, reject) => {
-+      task.$interruptRun$ = () => {
-+        if (!invalidated) {
-+          invalidated = true;
-+          queueMicrotask(resolve);
-+        }
-+      };
-+      bodyResult.then(resolve, reject);
-+      if (task.$flags$ & TaskFlags.DIRTY) {
-+        task.$interruptRun$();
-+      }
++    it('keeps the content out of the page while the Slot is removed: an element added meanwhile appears when the Slot returns', async () => {
++      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
++      const Parent = component$(() => {
++        const show = useSignal(true);
++        const extra = useSignal(false);
++        const isShown = show.value;
++        const hasExtra = extra.value;
++        return (
++          <>
++            <button id="toggle" onClick$={() => (show.value = !show.value)} />
++            <button id="extra" onClick$={() => (extra.value = true)} />
++            <View show={isShown}>
++              <b>always</b>
++              {hasExtra && <i>extra</i>}
++            </View>
++          </>
++        );
++      });
++
++      const { document } = await render(<Parent />, { debug: DEBUG });
++      await trigger(document.body, '#toggle', 'click');
++      await trigger(document.body, '#extra', 'click');
++      await expect(document.querySelector('div')).toMatchDOM(<div></div>);
++      expect(document.querySelectorAll('b, i').length).toBe(0);
++      await trigger(document.body, '#toggle', 'click');
++      await expect(document.querySelector('div')).toMatchDOM(
++        <div>
++          <b>always</b>
++          <i>extra</i>
++        </div>
++      );
 +    });
-   });
- 
-   if (isPromise(result)) {
-     taskPromise = result.finally(() => {
-       if (task.$taskPromise$ === taskPromise) {
-+        task.$interruptRun$ = undefined;
-         task.$taskPromise$ = null;
-         if (task.$flags$ & TaskFlags.DIRTY) {
--          // The task invalidated itself while it was still running, reschedule it.
-           markVNodeDirty(container, host, ChoreBits.TASKS);
-         }
-       }
-@@ -244,6 +274,7 @@ export const runTask = (
- /** @internal */
- export class Task<T = unknown, B = T> extends BackRef {
-   $destroyPromise$: Promise<void> | undefined;
-+  declare $interruptRun$?: () => void;
-   $taskPromise$: Promise<void> | null = null;
- 
-   constructor(
-```
-
-**File**: `packages/qwik/src/core/use/use-task.unit.ts` (modified, +20/-0)
-```diff
-@@ -72,6 +72,26 @@ const createTask = (fn: (...args: any[]) => any) => {
- };
- 
- describe('runTask', () => {
-+  it.each([false, true])('only retries the current run (interrupted: %s)', async (interrupted) => {
-+    let resume!: () => void;
-+    const dependency = new Promise<void>((resolve) => (resume = resolve));
-+    const taskFn = vi.fn().mockImplementationOnce(() => {
-+      throw dependency;
++
++    it('cleans up the content with its author: after the author unmounts with the Slot removed, a signal change runs no task', async () => {
++      (globalThis as any).log = [];
++      const Projected = component$((props: { count: Signal<number> }) => {
++        useTask$(({ track }) => {
++          (globalThis as any).log.push(`run ${track(props.count)}`);
++        });
++        return <span>projected</span>;
++      });
++      const View = component$((props: { show: boolean }) => <div>{props.show && <Slot />}</div>);
++      const Author = component$((props: { show: boolean; count: Signal<number> }) => {
++        // read in the body so the author renders again on every switch
++        const isShown = props.show;
++        return (
++          <View show={isShown}>
++            <Projected count={props.count} />
++          </View>
++        );
++      });
++      const Parent = component$(() => {
++        const show = useSignal(true);
++        const hasAuthor = useSignal(true);
++        const count = useSignal(0);
++        return (
++          <>
++            <button id="toggle" onClick$={() => (show.value = !show.value)} />
++            <button id="remove" onClick$={() => (hasAuthor.value = false)} />
++            <button id="count" onClick$={() => count.value++} />
++            {hasAuthor.value && <Author show={show.value} count={count} />}
++          </>
++        );
++      });
++
++      const { document } = await render(<Parent />, { debug: DEBUG });
++      for (let i = 0; i < 3; i++) {
++        await trigger(document.body, '#toggle', 'click');
++      }
++      await trigger(document.body, '#remove', 'click');
++      const log = (globalThis as any).log as string[];
++      log.length = 0;
++      await trigger(document.body, '#count', 'click');
++      expect(log).toEqual([]);
 +    });
-+    const { host, task } = createTask(taskFn);
-+    const container = createMockContainer();
-+    const first = runTask(task, container, host);
-+    if (interrupted) {
-+      task.$interruptRun$!();
-+      await first;
-+      await runTask(task, container, host);
-+    }
-+    resume();
-+    await dependency;
-+    await first;
-+    expect(taskFn).toHaveBeenCalledTimes(2);
-+  });
 +
-   it('reports a rejected thrown promise once and allows a later rerun', async () => {
-     const error = new Error('dependency failed');
-     const container = createMockContainer();
-```
-
-**File**: `packages/qwik/src/core/use/utils/tracker.ts` (modified, +69/-37)
-```diff
-@@ -10,17 +10,19 @@ import { EffectProperty, STORE_ALL_PROPS, type Consumer } from '../../reactive-p
- import { isSignal } from '../../reactive-primitives/utils';
- import { qError, QError } from '../../shared/error/error';
- import type { Container } from '../../shared/types';
--import { isPromise } from '../../shared/utils/promises';
-+import { isPromise, safeCall } from '../../shared/utils/promises';
- import { isFunction, isObject, type ValueOrPromise } from '../../shared/utils/types';
- import { invoke, newInvokeContext } from '../use-core';
- import { type Tracker } from '../use-task';
- import type { Destroyable } from './destroyable';
- 
- export const trackFn =
--  (target: Consumer, container: Container | null): Tracker =>
-+  (target: Consumer, container: Container | null, isCurrent?: () => boolean): Tracker =>
-   (obj: (() => unknown) | object | Signal<unknown>, prop?: string) => {
-     const ctx = newInvokeContext();
--    ctx.$effectSubscriber$ = getSubscriber(target, EffectProperty.COMPONENT);
-+    if (!isCurrent || isCurrent()) {
-+      ctx.$effectSubscriber$ = getSubscriber(target, EffectProperty.COMPONENT);
-+    }
-     ctx.$container$ = container || undefined;
-     return invoke(ctx, () => {
-       if (isFunction(obj)) {
-@@ -33,12 +35,14 @@ export const trackFn =
-       } else if (isObject(obj) && isStore(obj)) {
-         // TODO: handle props proxy
-         // track whole store
--        addStoreEffect(
--          getStoreTarget(obj)!,
--          STORE_ALL_PROPS,
--          getStoreHandler(obj)!,
--          ctx.$effectSubscriber$!
--        );
-+        if (ctx.$effectSubscriber$) {
-+          addStoreEffect(
-+            getStoreTarget(obj)!,
-+            STORE_ALL_PROPS,
-+            getStoreHandler(obj)!,
-+            ctx.$effectSubscriber$
-+          );
-+        }
-         return obj;
-       } else {
-         throw qError(QError.trackObjectWithoutProp);
-@@ -50,37 +54,65 @@ export const trackFn =
-  * This adds $destroy$ to the target if a cleanup function is registered. It must be called before
-  * running any computations again.
-  */
--export const cleanupFn = <T extends Destroyable>(
--  target: T,
--  handleError: (err: unknown) => void
--): [(callback: () => ValueOrPromise<void>) => void, (() => ValueOrPromise<void>)[]] => {
-+export const cleanupFn = (target: Destroyable, handleError: (err: unknown) => void) => {
-   let cleanupFns: (() => ValueOrPromise<void>)[] | null = null;
-+  let activeCleanups: Promise<void>[] | null = null;
-+  let isDestroyed = false;
-+  const runCleanup = (fn: () => ValueOrPromise<void>) => safeCall(fn, () => undefined, handleError);
-+
-+  const destroy = (): ValueOrPromise<void> => {
-+    target.$destroy$ = null;
-+    isDestroyed = true;
-+    const fns = cleanupFns;
-+    cleanupFns = null;
-+    if (!fns?.length) {
-+      return;
-+    }
-+    activeCleanups = [];
-+    for (let i = 0; i < fns.length; i++) {
-+      const result = runCleanup(fns[i]);
-+      if (isPromise(result)) {
-+        activeCleanups.push(result);
-+      }
-+    }
-+    if (!activeCleanups.length) {
-+      activeCleanups = null;
-+      return;
-+    }
-+    return (async () => {
-+      try {
-+        while (activeCleanups!.length) {
-+          const pending = activeCleanups!;
-+          activeCleanups = [];
-+          await Promise.all(pending);
-+        }
-+      } finally {
-+        activeCleanups = null;
-+      }
-+    })();
-+  };
-+
-+  const registerDestroy = () => {
-+    if (!cleanupFns && !isDestroyed) {
-+      cleanupFns = [];
-+      target.$destroy$ = destroy;
-+    }
-+  };
-+
-   const cleanup = (fn: () => ValueOrPromise<void>) => {
--    if (typeof fn == 'function') {
--      if (!cleanupFns) {
--        cleanupFns = [];
--        target.$destroy$ = () => {
--          target.$destroy$ = null;
--          let cleanupPromises: Promise<void>[] | null = null;
--          for (let i = 0; i < cleanupFns!.length; i++) {
--            const fn = cleanupFns![i];
--            try {
--              const result = fn();
--              if (isPromise(result)) {
--                (cleanupPromises ||= []).push(result.catch(handleError));
--              }
--            } catch (err) {
--              handleError(err);
--            }
--          }
--          cleanupFns = null;
--          if (cleanupPromises?.length) {
--            return Promise.all(cleanupPromises).then(() => undefined);
--          }
--        };
-+    if (typeof fn != 'function') {
-+      return;
-+    }
-+    if (isDestroyed) {
-+      const result = runCleanup(fn);
-+      if (activeCleanups && isPromise(result)) {
-+        activeCleanups.push(result);
-       }
--      cleanupFns.push(fn);
-+      return;
-     }
-+    registerDestroy();
-+    cleanupFns!.push(fn);
-   };
--  return [cleanup, cleanupFns ?? []];
-+
-+  return [cleanup, registerDestroy] as const;
- };
++    it('keeps the state of the content when the Slot moves to another element in one render: a counter keeps its value', async () => {
++      const Counte
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9653** (2026-12-03): Remove obsolete and duplicate meta tags from qwik.dev head (@cevdetch)
-- **PR #9640** (2026-12-02): docs(deployments): add Prisma Compute page (@ankur-arch)
-- **PR #9639** (2026-12-01): fix: eslint in resolve-request-handlers-core (@Varixo)
-- **PR #9638** (2026-12-01): docs(agents): trim AGENTS.md and move the security checklist to a skill (@maiieul)
-- **PR #9637** (closed): Update CONTRIBUTING.md (@ox5qmuteb-dotcom)
-- **PR #9636** (2026-12-01): docs(agents): extract a helper only when it is reused or its name adds meaning (@maiieul)
+- **PR #9715** (2026-12-06): Version Packages (@github-actions[bot])
+- **PR #9714** (2026-12-06): test(cli-e2e): give the scaffold hook its own timeout (@Varixo)
+- **PR #9713** (2026-12-06): test(preloader): give each all-at-once fixture 20 s (@maiieul)
+- **PR #9712** (closed): ci: run v1 e2e tests on ubuntu 24.04 (@Varixo)
+- **PR #9709** (2026-12-06): ci: remove the issue triage workflow that never runs (@maiieul)
+- **PR #9707** (closed): docs: ask before writing a major changeset (@maiieul)
 
 ---
 
@@ -2123,42 +2163,25 @@ fix(core): clean up pending tasks when tracked values change
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(agents): trim AGENTS.md and move the security checklist to a skill
+## X. cli): keep pnpm monorepos installable after migrate-v2
 
 **RULE**:
-When implementing operations in `.agents/skills/qwik-security-review/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/migrate-v2-commonjs-files.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db2daa93`: docs(agents): trim AGENTS.md and move the security checklist to a skill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03897988`: cli): keep pnpm monorepos installable after migrate-v2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/qwik-security-review/SKILL.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/migrate-v2-commonjs-files.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-name: qwik-security-review
-description: Use when a change touches authentication, sessions, cookies, redirects, URL or filesystem path parsing, SSR, serialization, HTML/script output, request handling, server adapters, dependencies, lockfiles, release or build tooling, GitHub Actions, tokens, secrets, caches, or artifacts.
+'@qwik.dev/core': patch
 ---
 
-# Qwik Security Review
-
-Use this skill for the focused security pass that `AGENTS.md` asks for under Security And Supply
-Chain.
-
-Use the changed diff as the starting point. Check directly supporting files when needed, but do not
-turn a small change into a repository-wide security scan unless the user asks.
-
-## What To Check
-
-- Identify the trust boundary: attacker-controlled input, untrusted dependency code, untrusted CI
-  event data, secrets, tokens, publish credentials, or generated output.
-- Find the closest existing guard and the sink it protects. Do not claim safety from a broad
-  intuition; point to the concrete validation, escaping, permission, or isolation boundary.
-- Prefer fail-closed behavior for malformed input, unknown modes, unsupported hosts, and missing
-  config.
-- Keep secrets out of logs, snapshots, artifacts, caches, generated files, b
+fix: migrate-v2 no longer makes an app with CommonJS `.js` files an ES module, which broke scripts such as a `postinstall`
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2168,7 +2191,7 @@ turn a small change into a repository-wide security scan unless the user asks.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db2daa93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03897988` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

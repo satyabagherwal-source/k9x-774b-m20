@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T16:57:23.005Z",
+  "last_updated": "2026-12-07T17:07:50.846Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
-      "verified_at": "2026-12-06T05:36:19.434Z",
+      "content_hash": "3ba3ba9fac1de73f8acc3cf6faf099bcaa8ea40c23d514328a4c49d709a92e3c",
+      "verified_at": "2026-12-07T17:07:39.701Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:36:19.434Z"
+      "last_updated": "2026-12-07T17:07:39.701Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
-      "verified_at": "2026-12-07T11:32:30.252Z",
+      "content_hash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
+      "verified_at": "2026-12-07T17:07:50.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T11:32:30.252Z"
+      "last_updated": "2026-12-07T17:07:50.845Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
-      "verified_at": "2026-12-05T18:09:03.628Z",
+      "content_hash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
+      "verified_at": "2026-12-07T17:07:47.948Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T18:09:03.628Z"
+      "last_updated": "2026-12-07T17:07:47.948Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -15186,14 +15186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qwikdev-qwik",
-      "content_hash": "979cb780125510560619ff85b47d3c52acd044830a3c42f05c24b549ea0473d5",
-      "verified_at": "2026-12-03T10:07:32.659Z",
+      "content_hash": "aa0131edc9904a98b5a0baacd1118240fd8845688d2d9d6db65cfd5ea7605a5e",
+      "verified_at": "2026-12-07T17:07:42.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:07:32.659Z"
+      "last_updated": "2026-12-07T17:07:42.742Z"
     },
     "TypeWhisper/typewhisper-mac": {
       "repository": "TypeWhisper/typewhisper-mac",

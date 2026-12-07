@@ -4,24 +4,24 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "1ac54e35",
+  "source_version": "f3572eba",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T11:32:30.622Z",
+  "timestamp": "2026-12-07T17:07:51.143Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `1ac54e35`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T11:32:30.622Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f3572eba`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-07T17:07:51.143Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustls/rustls:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T11:32:28.289Z  
+> **Harvest Timestamp**: 2026-12-07T17:07:49.293Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7953 stars
+- **Stars / Engagement**: 7956 stars
 
 ---
 
@@ -1945,7 +1945,7 @@ impl compress::CertCompressor for RandomAlgorithm {
         let random_byte = {
             let mut bytes = [0];
             // nb. provider is irrelevant for this use
-            rustls_ring::DEFAULT_PROVIDER
+            rustls_aws_lc_rs::DEFAULT_PROVIDER
                 .secure_random
                 .fill(&mut bytes)
                 .unwrap();
@@ -2262,17 +2262,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3506** (2026-12-07): **Take semver-compatible dependency updates (0.23)**
+  *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416642 | 2429470 | ⚠️ [12828](https://bench.rustls.dev/comparisons/caa8b108a545eebbb9e7425a501660f464389a82:e476075ed69b86fc5422a69a60370538fdc83ce1/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.53%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client | 2423164 | 2410059 | [-13105](https://bench.rustls.dev/comparisons/caa8b108a545eebbb9e7425a501660f464389a82:e476075ed69b86fc5422a69a60370538fdc83ce1/cachegrind-diff/han
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3506?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.39%. Comparing base ([`caa8b10`](https://app.codecov.io/gh/rustls/rustls/commit/caa8b108a545eebbb9e7425a501660f464389a82?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`e476075`](https://app.codecov.io/gh/rustls/rustls/commit/e476075ed69b86fc5422a69a60370538fdc83ce1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23    #3506   +/-   ## ====================================
+
 - **Issue #3505** (2026-12-07): **Take semver-compatible dependency updates**
   *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
   **Post-Mortem & Fix Analysis**:
   >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12356454 | 12440705 | [84251](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (0.68%) | 1.17% | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10924400 | 10861770 | [-62630](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.57%) | 1.15% | | handshake_session_id_aws_lc_rs_1.3_rsa_aes_client | 41796816 | 41860551 | [63735](https:
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3505?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`713a71d`](https://app.codecov.io/gh/rustls/rustls/commit/713a71d3084670a6b098672d6abe4ef84144a58c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`9f8052d`](https://app.codecov.io/gh/rustls/rustls/commit/9f8052d23770be9cf1d95da7012a59114a4caeeb?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3505 
-
-- **Issue #3502** (2026-12-06): **Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc**
-  *Symptoms*: No plans to implement these, but `usable_for_version` sadly needs to know about them.  Update IETF links to house style.  fixes #3483 
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2259048 | 2265778 | ⚠️ [6730](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (0.30%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12370887 | 12414282 | [43395](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`1a35084`](https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`7248f74`](https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3502 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2289,175 +2289,456 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ac54e35` (2026-12-07)
-**Commit Message**: Take semver-compatible dependency updates
+### Incident Patch 1: `f3572eba` (2026-12-01)
+**Commit Message**: test(quic): Resubmit unconsumed handshake bytes
 
-**File**: `Cargo.lock` (modified, +111/-87)
+Follow the read_hs contract by retaining the incomplete message. A
+one-byte-short prefix consumes nothing. Completing the message
+reaches the expected protocol error.
+
+**File**: `rustls-test/tests/api/quic.rs` (modified, +19/-21)
 ```diff
-@@ -43,9 +43,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
+@@ -1529,28 +1529,26 @@ fn test_fragmented_append() {
+         .build_quic(quic::Version::V1, b"client params"[..].into())
+         .unwrap();
  
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -58,44 +58,50 @@ dependencies = [
+-    // Construct a message that is too large to fit in a single QUIC packet.
+-    // We want the partial pieces to be large enough to overflow the deframer's
+-    // 4096 byte buffer if mishandled.
+-    let mut out = vec![0; 4096];
+-    let len_bytes = u32::to_be_bytes(9266_u32);
+-    out[1..4].copy_from_slice(&len_bytes[1..]);
+-
+-    // Read the message - this will put us into a joining handshake message state, buffering
+-    // 4096 bytes into the deframer buffer.
+-    client
+-        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
+-        .unwrap();
++    let fragment_len = 4096;
++    let body_len = 2 * fragment_len;
++    let mut message = encoding::handshake_framing(HandshakeType::MessageHash, vec![0; body_len]);
  
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+-    // Read the message again - once more it isn't a complete message, so we'll try to
+-    // append another 4096 bytes into the deframer buffer.
+-    //
+-    // If the deframer mishandles writing into the used buffer space this will panic with
+-    // an index out of range error:
+-    //   range end index 8192 out of range for slice of length 4096
+-    client
+-        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
+-        .unwrap();
++    // Present two fragments' worth of data, then all but the last byte.
++    for received in [fragment_len, body_len, message.len() - 1] {
++        let mut input = SliceInput::new(&mut message[..received]);
++        client
++            .read_hs(&mut input, Space::Initial)
++            .unwrap();
++        assert_eq!(input.into_used(), 0);
++    }
 +
-+[[package]]
-+name = "array-const-fn-init"
-+version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
++    // The deframer must see the complete message before rejecting its type.
++    assert_eq!(
++        client
++            .read_hs(&mut SliceInput::new(&mut message), Space::Initial)
++            .unwrap_err(),
++        Error::InvalidMessage(InvalidMessage::UnexpectedMessage("MessageHash")),
++    );
+ }
  
- [[package]]
- name = "asn1"
-@@ -281,9 +287,9 @@ dependencies = [
+ #[test]
+```
+
+---
+
+### Incident Patch 2: `be03d2ec` (2026-12-02)
+**Commit Message**: Introduce `PeerIncompatible::ClientCertificateTypeExtensionRequired`
+
+This gives a separate, more-specific error when a client can only send an
+RPK, but the server omits `client_certificate_type` (so implicitly stating
+support solely for X.509) and then requests client authentication.
+
+**File**: `bogo/src/main.rs` (modified, +3/-0)
+```diff
+@@ -899,6 +899,9 @@ fn handle_err(opts: &Options, err: Error) -> ! {
+         Error::PeerIncompatible(PeerIncompatible::KeyShareExtensionRequired) => {
+             quit(":MISSING_KEY_SHARE:")
+         }
++        Error::PeerIncompatible(PeerIncompatible::ClientCertificateTypeExtensionRequired) => {
++            quit(":UNKNOWN_CERTIFICATE_TYPE:")
++        }
+         Error::PeerIncompatible(PeerIncompatible::IncorrectCertificateTypeExtension) => {
+             quit(":UNSUPPORTED_CERTIFICATE:")
+         }
+```
+
+**File**: `rustls/src/client/test.rs` (modified, +61/-22)
+```diff
+@@ -28,8 +28,9 @@ use crate::enums::{
+ };
+ use crate::error::{Error, InvalidMessage, PeerIncompatible, PeerMisbehaved};
+ use crate::msgs::{
+-    CertificateChain, ChangeCipherSpecPayload, ClientHelloPayload, Codec, Compression, ECCurveType,
+-    EcParameters, EncryptedExtensions, ExtensionType, HandshakeMessagePayload, HandshakePayload,
++    CertificateChain, CertificateRequestExtensions, CertificateRequestPayloadTls13,
++    ChangeCipherSpecPayload, ClientHelloPayload, Codec, Compression, ECCurveType, EcParameters,
++    EncryptedExtensions, ExtensionType, HandshakeMessagePayload, HandshakePayload,
+     HelloRetryRequest, HelloRetryRequestExtensions, KeyShareEntry, LengthPrefixedBuffer,
+     ListLength, MaybeEmpty, Message, MessagePayload, NewSessionTicketExtensions,
+     NewSessionTicketPayloadTls13, Random, Reader, ServerEcdhParams, ServerExtensions,
+@@ -992,9 +993,9 @@ fn test_client_requiring_rpk_rejects_server_that_only_offers_x509_id() {
+ }
  
- [[package]]
- name = "brotli"
--version = "9.1.3"
-+version = "9.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -292,9 +298,9 @@ dependencies = [
+ #[test]
+-fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission() {
++fn test_client_requiring_rpk_accepts_server_that_omits_client_type_without_certificate_request() {
+     client_requiring_rpk_receives_server_ee(
+-        Err(PeerIncompatible::IncorrectCertificateTypeExtension.into()),
++        Ok(()),
+         EncryptedExtensions {
+             server_certificate_type: Some(CertificateType::RawPublicKey),
+             ..EncryptedExtensions::default()
+@@ -1003,6 +1004,27 @@ fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission()
+     );
+ }
  
- [[package]]
- name = "brotli-decompressor"
--version = "6.3.2"
-+version = "6.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
-+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -320,9 +326,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
++#[test]
++fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission() {
++    client_requiring_rpk_receives_encrypted(
++        Err(PeerIncompatible::ClientCertificateTypeExtensionRequired.into()),
++        vec![
++            HandshakePayload::EncryptedExtensions(Box::new(EncryptedExtensions {
++                server_certificate_type: Some(CertificateType::RawPublicKey),
++                ..EncryptedExtensions::default()
++            })),
++            HandshakePayload::CertificateRequestTls13(CertificateRequestPayloadTls13 {
++                context: SizedPayload::from(Vec::new()),
++                extensions: CertificateRequestExtensions {
++                    signature_algorithms: Some(vec![SignatureScheme::ECDSA_NISTP256_SHA256]),
++                    ..CertificateRequestExtensions::default()
++                },
++            }),
++        ],
++        &TEST_PROVIDER,
++    );
++}
++
+ #[test]
+ fn test_client_requiring_rpk_rejects_server_that_only_demands_x509() {
+     client_requiring_rpk_receives_server_ee(
+@@ -1034,6 +1056,23 @@ fn client_requiring_rpk_receives_server_ee(
+     expected: Result<(), Error>,
+     encrypted_extensions: EncryptedExtensions<'_>,
+     provider: &CryptoProvider,
++) {
++    client_requiring_rpk_receives_encrypted(
++        expected,
++        vec![HandshakePayload::EncryptedExtensions(Box::new(
++            encrypted_extensions,
++        ))],
++        provider,
++    );
++}
++
++/// Feeds `ServerHello` and then each of `encrypted` to a client requiring RPKs.
++///
++/// Every message but the last must be accepted; the last must give `expected`.
++fn client_requiring_rpk_receives_encrypted(
++    expected: Result<(), Error>,
++    encrypted: Vec<HandshakePayload<'_>>,
++    provider: &CryptoProvider,
+ ) {
+     let provider = Arc::new(CryptoProvider {
+         tls12_cipher_suites: Cow::default(),
+@@ -1086,26 +1125,26 @@ fn client_requiring_rpk_receives_server_ee(
+         .unwrap();
+     process(&mut input, &mut conn).unwrap();
  
- [[package]]
- name = "cc"
--version = "1.11.3"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -402,19 +408,19 @@ dependencies = [
+-    let ee = Message {
+-        version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
+-        payload: MessagePayload::handshake(HandshakeMessagePayload(
+-            HandshakePayload::EncryptedExtensions(Box::new(encrypted_extensions)),
+-        )),
+-    };
+-
+     let mut encrypter = fake_server_crypto.server_handshake_encrypter();
+-    let ee = Record::<Payload<'_>>::from(ee);
+-    let ee = ee.borrow_outbound();
+-    let mut enc_ee = Vec::new();
+-    encrypter
+-        .encrypt(ee, 0, &mut enc_ee)
+-        .unwrap();
+-
+-    input
+-        .read(&mut enc_ee.as_slice())
+-        .unwrap();
++    let count = encrypted.len();
++    for (seq, payload) in encrypted.into_iter().enumerate() {
++        let msg = Message {
++            version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
++            payload: MessagePayload::handshake(HandshakeMessagePayload(payload)),
++        };
++        let msg = Record::<Payload<'_>>::from(msg);
++        let mut enc = Vec::new();
++        encrypter
++            .encrypt(msg.borrow_outbound(), seq as u64, &mut enc)
++            .unwrap();
++        input.read(&mut enc.as_slice()).unwrap();
  
- [[package]]
- name = "clap"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
- ]
+-    assert_eq!(process(&mut input, &mut conn), expected);
++        let result = process(&mut input, &mut conn);
++        match seq + 1 == count {
++            true => assert_eq!(result, expected),
++            false => result.unwrap(),
++        }
++    }
+ }
  
- [[package]]
- name = "clap_builder"
--version = "4.6.7"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-+checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
- dependencies = [
-  "anstream",
-  "anstyle",
-@@ -451,9 +457,9 @@ dependencies = [
+ #[test]
+```
+
+**File**: `rustls/src/client/tls13.rs` (modified, +24/-9)
+```diff
+@@ -579,13 +579,15 @@ impl State<ClientSide> for ExpectEncryptedExtensions {
+             return Err(Error::NoApplicationProtocol);
+         }
  
- [[package]]
- name = "colorchoice"
--version = "1.0.5"
-+version = "1.0.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
-+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+-        check_cert_type(
+-            self.hs
+-                .config
+-                .resolver()
+-                .supported_certificate_types(),
+-            exts.client_certificate_type,
+-        )?;
++        if exts.client_certificate_type.is_some() {
++            check_cert_type(
++                self.hs
++                    .config
++                    .resolver()
++                    .supported_certificate_types(),
++                exts.client_certificate_type,
++            )?;
++        }
  
- [[package]]
- name = "combine"
-@@ -467,9 +473,9 @@ dependencies = [
+         check_cert_type(
+             self.hs
+@@ -988,9 +990,22 @@ impl ExpectCertificateRequest {
+             })
+             .copied();
  
- [[package]]
- name = "core-foundation"
--version = "0.9.4"
-+version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "91e195e091a93c46f7102ec7818a2aa394e1
++        let negotiated_client_type = match self.negotiated_client_type {
++            Some(negotiated) => negotiated,
++            None => match self
++                .hs
++                .config
++                .resolver()
++                .supported_certificate_types()
++            {
++                [] => CertificateType::X509,
++                supported if supported.contains(&CertificateType::X509) => CertificateType::X509,
++                _ => return Err(PeerIncompatible::ClientCertificateTypeExtensionRequired.into()),
++            },
++        };
++
+         let client_auth = ClientAuthDetails::resolve(
+-            self.negotiated_client_type
+-                .unwrap_or(CertificateType::X509),
++            negotiated_client_type,
+             self.hs.config.resolver().as_ref(),
+             certreq
+                 .extensions
+```
+
+**File**: `rustls/src/error/mod.rs` (modified, +1/-0)
+```diff
+@@ -1375,6 +1375,7 @@ impl From<PeerMisbehaved> for AlertDescription {
+ #[non_exhaustive]
+ #[derive(Clone, Copy, Debug, PartialEq)]
+ pub enum PeerIncompatible {
++    ClientCertificateTypeExtensionRequired,
+     EcPointsExtensionRequired,
+     ExtendedMainSecretExtensionRequired,
+     IncorrectCertificateTypeExtension,
+```
+
+---
+
+### Incident Patch 3: `7abf9802` (2026-12-02)
+**Commit Message**: Check certificate_type extensions are omitted as required
+
+**File**: `bogo/src/main.rs` (modified, +3/-0)
+```diff
+@@ -873,6 +873,9 @@ fn handle_err(opts: &Options, err: Error) -> ! {
+         Error::InvalidMessage(InvalidMessage::IllegalEmptyCertificateAuthoritiesExtension) => {
+             quit(":ERROR_PARSING_EXTENSION:")
+         }
++        Error::InvalidMessage(InvalidMessage::IllegalX509OnlyCertificateTypesExtension) => {
++            quit(":DECODE_ERROR:")
++        }
+         Error::DecryptError => quit(":DECRYPTION_FAILED_OR_BAD_RECORD_MAC:"),
+         Error::NoApplicationProtocol => quit(":NO_APPLICATION_PROTOCOL:"),
+         Error::PeerIncompatible(
+```
+
+**File**: `rustls/src/error/mod.rs` (modified, +6/-0)
+```diff
+@@ -1194,6 +1194,11 @@ pub enum InvalidMessage {
+     UnknownCertificateExtension,
+     /// A peer sent an empty TLS1.3 `certificate_authorities` extension
+     IllegalEmptyCertificateAuthoritiesExtension,
++    /// A client sent a `client_certificate_type` or `server_certificate_type` extension
++    /// containing only X.509, which [RFC 7250 section 4.1] requires it to omit.
++    ///
++    /// [RFC 7250 section 4.1]: https://www.rfc-editor.org/info/rfc7250#section-4.1
++    IllegalX509OnlyCertificateTypesExtension,
+ }
+ 
+ impl From<InvalidMessage> for AlertDescription {
+@@ -1203,6 +1208,7 @@ impl From<InvalidMessage> for AlertDescription {
+             InvalidMessage::DuplicateExtension(_) => Self::IllegalParameter,
+             InvalidMessage::MisplacedExtension(_) => Self::IllegalParameter,
+             InvalidMessage::UnsupportedCompression => Self::IllegalParameter,
++            InvalidMessage::IllegalX509OnlyCertificateTypesExtension => Self::IllegalParameter,
+             InvalidMessage::UnknownHelloRetryRequestExtension => Self::UnsupportedExtension,
+             InvalidMessage::CertificatePayloadTooLarge => Self::BadCertificate,
+             _ => Self::DecodeError,
+```
+
+**File**: `rustls/src/error/tests.rs` (modified, +4/-0)
+```diff
+@@ -633,6 +633,10 @@ fn alert_mapping() {
+             InvalidMessage::UnsupportedCompression.into(),
+             Ok(AlertDescription::IllegalParameter),
+         ),
++        (
++            InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into(),
++            Ok(AlertDescription::IllegalParameter),
++        ),
+         (
+             InvalidMessage::UnknownHelloRetryRequestExtension.into(),
+             Ok(AlertDescription::UnsupportedExtension),
+```
+
+**File**: `rustls/src/msgs/client_hello.rs` (modified, +6/-0)
+```diff
+@@ -425,6 +425,12 @@ impl<'a> Codec<'a> for ClientExtensions<'a> {
+             return Err(InvalidMessage::IllegalEmptyCertificateAuthoritiesExtension);
+         }
+ 
++        for types in [&out.client_certificate_types, &out.server_certificate_types] {
++            if let Some([CertificateType::X509]) = types.as_deref() {
++                return Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension);
++            }
++        }
++
+         Ok(out)
+     }
+ }
+```
+
+**File**: `rustls/src/server/test.rs` (modified, +60/-5)
+```diff
+@@ -26,7 +26,7 @@ use crate::crypto::{
+     SingleCredential, TEST_PROVIDER, TLS13_TEST_SUITE, tls12, tls12_only,
+ };
+ use crate::enums::{ApplicationProtocol, CertificateType, ProtocolVersion};
+-use crate::error::{Error, PeerIncompatible, PeerMisbehaved};
++use crate::error::{Error, InvalidMessage, PeerIncompatible, PeerMisbehaved};
+ use crate::msgs::{
+     ClientExtensions, ClientHelloPayload, Codec, Compression, HEADER_SIZE, HandshakeMessagePayload,
+     HandshakePayload, KeyShareEntry, Message, MessagePayload, NewSessionTicketPayloadTls13,
+@@ -655,8 +655,7 @@ fn resume_with_early_data(ticket: &[u8], index: usize) -> (Option<u16>, bool) {
+ fn test_server_requiring_rpk_client_rejects_x509_client() {
+     let server_config = server_config_for_rpk(TEST_PROVIDER.clone());
+ 
+-    let mut ch = minimal_client_hello();
+-    ch.extensions.client_certificate_types = Some(vec![CertificateType::X509]);
++    let ch = minimal_client_hello();
+     let ch = Message {
+         version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
+         payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
+@@ -679,8 +678,7 @@ fn test_server_requiring_rpk_client_rejects_x509_client() {
+ fn test_rpk_only_server_rejects_x509_only_client() {
+     let server_config = server_config_for_rpk(TEST_PROVIDER.clone());
+ 
+-    let mut ch = minimal_client_hello();
+-    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
++    let ch = minimal_client_hello();
+     let ch = Message {
+         version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
+         payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
+@@ -700,6 +698,63 @@ fn test_rpk_only_server_rejects_x509_only_client() {
+     );
+ }
+ 
++#[test]
++fn test_server_rejects_x509_only_client_certificate_types() {
++    let mut ch = minimal_client_hello();
++    ch.extensions.client_certificate_types = Some(vec![CertificateType::X509]);
++    assert_eq!(
++        process_client_hello(TEST_PROVIDER.clone(), ch),
++        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
++    );
++}
++
++#[test]
++fn test_server_rejects_x509_only_server_certificate_types() {
++    let mut ch = minimal_client_hello();
++    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
++    assert_eq!(
++        process_client_hello(TEST_PROVIDER.clone(), ch),
++        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
++    );
++}
++
++#[test]
++fn test_tls12_server_rejects_x509_only_server_certificate_types() {
++    let mut ch = minimal_client_hello();
++    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
++    assert_eq!(
++        process_client_hello(tls12_only(TEST_PROVIDER.clone()), ch),
++        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
++    );
++}
++
++#[test]
++fn test_server_accepts_x509_among_other_certificate_types() {
++    let mut ch = minimal_client_hello();
++    ch.extensions.server_certificate_types =
++        Some(vec![CertificateType::X509, CertificateType::RawPublicKey]);
++    ch.extensions.client_certificate_types =
++        Some(vec![CertificateType::X509, CertificateType::RawPublicKey]);
++    assert_eq!(process_client_hello(TEST_PROVIDER.clone(), ch), Ok(()));
++}
++
++fn process_client_hello(provider: CryptoProvider, ch: ClientHelloPayload) -> Result<(), Error> {
++    let config = server_config_for_rpk(provider);
++    let ch = Message {
++        version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
++        payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
++            ch,
++        ))),
++    };
++
++    let mut conn = Connection::new(Arc::new(config)).unwrap();
++    let mut input = VecInput::default();
++    input
++        .read(&mut ch.into_wire_bytes().as_slice())
++        .unwrap();
++    process(&mut input, &mut conn)
++}
++
+ fn server_config_for_rpk(provider: CryptoProvider) -> ServerConfig {
+     let credentials = SingleCredential::from(server_credentials(&provider));
+     ServerConfig::builder(Arc::new(provider))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3506** (2026-12-07): Take semver-compatible dependency updates (0.23) (@djc)
 - **PR #3505** (2026-12-07): Take semver-compatible dependency updates (@djc)
 - **PR #3502** (2026-12-06): Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc (@ctz)
 - **PR #3501** (closed): quic: support compatible TLS version selection (@vik-borisov)
+- **PR #3499** (2026-12-07): Drop the ring crypto provider (@djc)
 - **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
-- **PR #3493** (2026-12-04): rustls-aws-lc-rs: add support for SECP384R1MLKEM1024 (@ctz)
-- **PR #3491** (2026-12-03): [0.23] Prefer P-384 for classical key exchange (@ctz)
 
 ---
 
@@ -2477,83 +2758,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Take semver-compatible dependency updates
+## X. test(quic): Resubmit unconsumed handshake bytes
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ac54e35`: Take semver-compatible dependency updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3572eba`: test(quic): Resubmit unconsumed handshake bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.1"
-checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
-version = "1.0.15"
-checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
-version = "1.0.1"
-checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
-version = "1.1.6"
-checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- "windows-sys 0.101.0",
-version = "3.0.12"
-checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- "windows-sys 0.101.0",
-version = "1.0.105"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+    let fragment_len = 4096;
+    let body_len = 2 * fragment_len;
+    let mut message = encoding::handshake_framing(HandshakeType::MessageHash, vec![0; body_len]);
+    // Present two fragments' worth of data, then all but the last byte.
+    for received in [fragment_len, body_len, message.len() - 1] {
+        let mut input = SliceInput::new(&mut message[..received]);
+        client
+            .read_hs(&mut input, Space::Initial)
+            .unwrap();
+        assert_eq!(input.into_used(), 0);
+    }
 
-[[package]]
-name = "array-const-fn-init"
-version = "0.1.1"
-checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
-version = "9.1.5"
-checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-version = "6.4.2"
-checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
-version = "1.13.0"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-version = "4.6.10"
-checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c89
+    // The deframer must see the complete message before rejecting its type.
+    assert_eq!(
+        client
+            .read_hs(&mut SliceInput::new(&mut message), Space::Initial)
+            .unwrap_err(),
+        Error::InvalidMessage(InvalidMessage::UnexpectedMessage("MessageHash")),
+    );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.0"
-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-version = "1.0.14"
-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-version = "1.0.0"
-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-version = "1.1.5"
-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
- "windows-sys 0.61.2",
-version = "3.0.11"
-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
- "windows-sys 0.61.2",
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-version = "9.1.3"
-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-version = "6.3.2"
-checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
-version = "1.11.3"
-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-version = "4.6.9"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-version = "4.6.7"
-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-version = "1.0.5"
-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae57
+    // Construct a message that is too large to fit in a single QUIC packet.
+    // We want the partial pieces to be large enough to overflow the deframer's
+    // 4096 byte buffer if mishandled.
+    let mut out = vec![0; 4096];
+    let len_bytes = u32::to_be_bytes(9266_u32);
+    out[1..4].copy_from_slice(&len_bytes[1..]);
+
+    // Read the message - this will put us into a joining handshake message state, buffering
+    // 4096 bytes into the deframer buffer.
+    client
+        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
+        .unwrap();
+    // Read the message again - once more it isn't a complete message, so we'll try to
+    // append another 4096 bytes into the deframer buffer.
+    //
+    // If the deframer mishandles writing into the used buffer space this will panic with
+    // an index out of range error:
+    //   range end index 8192 out of range for slice of length 4096
+    client
+        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
+        .unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ac54e35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3572eba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

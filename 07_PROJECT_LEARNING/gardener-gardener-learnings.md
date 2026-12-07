@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `41d66b9c`  
+> **Source Version**: `3bb9a8c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T18:09:02.040Z  
+> **Timestamp**: 2026-12-07T17:07:46.438Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T18:09:02.035Z  
+> **Harvest Timestamp**: 2026-12-07T17:07:46.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -726,17 +726,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16517** (2026-12-05): **Update golang.org/x/tools digest to 31a69d9**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/tools](https://pkg.go.dev/golang.org/x/tools) | require | digest | `fac4126` → `31a69d9` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
+- **Issue #16519** (2026-12-07): **Update module golang.org/x/crypto to v0.60.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto) | [`v0.59.0` → `v0.60.0`](https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.59.0...refs/tags/v0.60.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fcrypto/v0.60.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fcrypto/v0.59.0/v0.60.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
   **Post-Mortem & Fix Analysis**:
   > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [marc1404](https://github.com/marc1404) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["marc1404"]} -->
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [plkokanov](https://github.com/plkokanov) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["plkokanov"]} -->
 
-- **Issue #16516** (2026-12-04): **Update golang.org/x/tools digest to fac4126**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/tools](https://pkg.go.dev/golang.org/x/tools) | require | digest | `1ea0bb5` → `fac4126` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
+- **Issue #16518** (2026-12-07): **Update golang.org/x/exp digest to 7640f1e**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/exp](https://pkg.go.dev/golang.org/x/exp) | require | digest | `7693177` → `7640f1e` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
   **Post-Mortem & Fix Analysis**:
   > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [tobschli](https://github.com/tobschli) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["tobschli"]} -->
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [shafeeqes](https://github.com/shafeeqes) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["shafeeqes"]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -753,266 +753,118 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41d66b9c` (2026-12-05)
-**Commit Message**: Fix gardener-node-agent controller: etcd TLS certificate generation fails when IP lookup from shoot hostname fails (#16476)
+### Incident Patch 1: `3bb9a8c9` (2026-12-07)
+**Commit Message**: [GEP-39] Fix live migration flow for worker shoots (#16510)
 
-* Fix gardenadm bootstrap: when generating etcd TLS certificates in gardener-node-agent, if IP address lookup from the configured hostname fails, fallback to the default IP addresses of the configured network interfaces
+Fix live migration flow for worker shoots
 
-Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
+Signed-off-by: Ashish Ranjan Yadav <[REDACTED_EMAIL]>
 
-* Apply PR comments
-
-Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
-
-* Make chooseHostIP function private and update the MachineIP function stringdoc to new changes
-
-Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
-
-**File**: `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go` (modified, +11/-3)
+**File**: `pkg/apis/core/v1beta1/types_shoot.go` (modified, +3/-0)
 ```diff
-@@ -86,13 +86,18 @@ var _ = Describe("etcd", func() {
- 
- 	Describe("#mutateETCDStaticPodManifest", func() {
- 		var (
--			originalLookupIP func(string) ([]net.IP, error)
--			machineIPv4      = net.ParseIP("1.2.3.4")
-+			originalLookupIP           func(string) ([]net.IP, error)
-+			originalResolveBindAddress func(net.IP) (net.IP, error)
-+			machineIPv4                = net.ParseIP("1.2.3.4")
- 		)
- 
- 		BeforeEach(func() {
- 			originalLookupIP = utils.LookupIP
--			DeferCleanup(func() { utils.LookupIP = originalLookupIP })
-+			originalResolveBindAddress = utils.ResolveBindAddress
-+			DeferCleanup(func() {
-+				utils.LookupIP = originalLookupIP
-+				utils.ResolveBindAddress = originalResolveBindAddress
-+			})
- 			utils.LookupIP = func(string) ([]net.IP, error) {
- 				return []net.IP{machineIPv4}, nil
- 			}
-@@ -158,6 +163,9 @@ var _ = Describe("etcd", func() {
- 			utils.LookupIP = func(string) ([]net.IP, error) {
- 				return nil, fmt.Errorf("lookup failed")
- 			}
-+			utils.ResolveBindAddress = func(net.IP) (net.IP, error) {
-+				return nil, fmt.Errorf("resolve bind address failed")
-+			}
- 
- 			_, err := reconciler.mutateETCDStaticPodManifest(podManifest(
- 				corev1.Container{Name: etcdconstants.ContainerNameBackupRestore},
+@@ -2306,6 +2306,9 @@ const (
+ 	// ShootLiveMigrationEtcdMigrationComplete indicates that the etcd cluster has been
+ 	// fully migrated to the destination seed.
+ 	ShootLiveMigrationEtcdMigrationComplete ConditionType = "EtcdMigrationComplete"
++	// ShootLiveMigrationSourceKubeAPIServerDeleted indicates that the source kube-apiserver
++	// has been deleted, forcing worker nodes to reconnect to the destination kube-apiserver.
++	ShootLiveMigrationSourceKubeAPIServerDeleted ConditionType = "SourceKubeAPIServerDeleted"
+ 	// ShootLiveMigrationMigrationCompleted indicates that the live control plane migration
+ 	// has completed successfully.
+ 	ShootLiveMigrationMigrationCompleted ConditionType = "MigrationCompleted"
 ```
 
-**File**: `pkg/utils/miscellaneous.go` (modified, +27/-9)
+**File**: `pkg/gardenlet/controller/shoot/shoot/reconciler_livemigrate.go` (modified, +73/-4)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 
- 	"github.com/elliotchance/orderedmap/v3"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	utilnet "k8s.io/apimachinery/pkg/util/net"
- )
- 
- // MergeMaps takes two maps <a>, <b> and merges them. If <b> defines a value with a key
-@@ -238,20 +239,37 @@ func PreferredIPAddress(preferIPv6 bool, addrs ...net.IP) net.IP {
- 	return fallback
+@@ -41,6 +41,7 @@ var liveMigrationStepOwners = map[gardencorev1beta1.ConditionType]v1beta1helper.
+ 	gardencorev1beta1.ShootLiveMigrationDestinationKubeAPIServerReady:              v1beta1helper.LiveMigrationRoleDestination,
+ 	gardencorev1beta1.ShootLiveMigrationMigrateSourceSeedComponents:                v1beta1helper.LiveMigrationRoleSource,
+ 	gardencorev1beta1.ShootLiveMigrationEtcdMigrationComplete:                      v1beta1helper.LiveMigrationRoleDestination,
++	gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted:                 v1beta1helper.LiveMigrationRoleSource,
+ 	gardencorev1beta1.ShootLiveMigrationMigrationCompleted:                         v1beta1helper.LiveMigrationRoleDestination,
+ 	gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown:                    v1beta1helper.LiveMigrationRoleSource,
  }
- 
--// LookupIP is an alias for net.LookupIP that can be overridden in tests.
--var LookupIP = net.LookupIP
-+var (
-+	// LookupIP is an alias for net.LookupIP that can be overridden in tests.
-+	LookupIP = net.LookupIP
-+	// ResolveBindAddress is an alias for utilnet.ResolveBindAddress that can be overridden in tests.
-+	ResolveBindAddress = utilnet.ResolveBindAddress
-+)
-+
-+// chooseHostIP resolves the host's IP address for the preferred IP family using the default route.
-+func chooseHostIP(preferIPv6 bool) (net.IP, error) {
-+	bindAddress := net.IPv4zero
-+	if preferIPv6 {
-+		bindAddress = net.IPv6unspecified
-+	}
-+	return ResolveBindAddress(bindAddress)
-+}
- 
- // MachineIP returns the IP address based on the given hostname. It prefers IPv6 addresses if indicated, yet falling
--// back to any available address.
-+// back to any available address. If hostname lookup fails or yields no address, it falls back to resolving the host's
-+// IP address via the default route.
- // Similar to https://github.com/kubernetes/kubernetes/blob/ec9f0d55360f74337f9ef40879434a063821ff5b/pkg/kubelet/nodestatus/setters.go#L162-L178
- func MachineIP(hostName string, preferIPv6 bool) (net.IP, error) {
--	addrs, err := LookupIP(hostName)
--	if err != nil {
--		return nil, fmt.Errorf("failed to lookup IPs for hostname %s: %w", hostName, err)
-+	if addrs, err := LookupIP(hostName); err == nil {
-+		if ip := PreferredIPAddress(preferIPv6, addrs...); ip != nil {
-+			return ip, nil
-+		}
- 	}
- 
--	if ip := PreferredIPAddress(preferIPv6, addrs...); ip != nil {
--		return ip, nil
-+	ip, err := chooseHostIP(preferIPv6)
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to determine IP address for machine %s from default route: %w", hostName, err)
- 	}
--	return nil, fmt.Errorf("no IP address found for hostname %s", hostName)
-+
-+	return ip, nil
+@@ -55,6 +56,7 @@ var liveMigrationConditionOrder = []gardencorev1beta1.ConditionType{
+ 	gardencorev1beta1.ShootLiveMigrationDestinationKubeAPIServerReady,
+ 	gardencorev1beta1.ShootLiveMigrationMigrateSourceSeedComponents,
+ 	gardencorev1beta1.ShootLiveMigrationEtcdMigrationComplete,
++	gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted,
+ 	gardencorev1beta1.ShootLiveMigrationMigrationCompleted,
+ 	gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown,
  }
-```
-
-**File**: `pkg/utils/miscellaneous_test.go` (modified, +96/-27)
-```diff
-@@ -359,38 +359,107 @@ baz`, spaces)).To(Equal(`foo
- 		Entry("prefer IPv6, multiple IPv6 → returns first match", true, []net.IP{net.ParseIP("2001:db8::1"), net.ParseIP("2001:db8::2")}, net.ParseIP("2001:db8::1")),
+@@ -146,10 +148,16 @@ func (r *Reconciler) runLiveMigrateShootFlow(ctx context.Context, o *operation.O
+ 			Dependencies: flow.NewTaskIDs(sourceSeedComponentsMigrated),
+ 		})
+ 
++		sourceKubeAPIServerDeleted = g.Add(flow.Task{
++			Name:         "Deleting source kube-apiserver to force worker nodes to reconnect to destination",
++			Fn:           r.executeStepOrWait(botanist, role, gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted, deleteSourceKubeAPIServerTaskGroup(botanist)),
++			Dependencies: flow.NewTaskIDs(etcdMigrationComplete),
++		})
++
+ 		migrationCompleted = g.Add(flow.Task{
+ 			Name:         "Completing live migration",
+ 			Fn:           r.executeStepOrWait(botanist, role, gardencorev1beta1.ShootLiveMigrationMigrationCompleted, destinationCompletionTaskGroup(botanist)),
+-			Dependencies: flow.NewTaskIDs(etcdMigrationComplete),
++			Dependencies: flow.NewTaskIDs(sourceKubeAPIServerDeleted),
+ 		})
+ 
+ 		_ = g.Add(flow.Task{
+@@ -554,10 +562,18 @@ func etcdMigrationCompleteTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
+ 			SkipIf(v1beta1helper.GetLiveMigrationCondition(b.Shoot.GetInfo(), gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown) != nil)
  	)
  
--	Describe("#MachineIP", func() {
--		BeforeEach(func() {
-+	DescribeTable("#MachineIP",
-+		func(
-+			preferIPv6 bool,
-+			lookupIP func(string) ([]net.IP, error),
-+			resolveBindAddress func(net.IP) (net.IP, error),
-+			expectedIP net.IP,
-+			expectedErr string,
-+		) {
- 			originalLookupIP := LookupIP
--			DeferCleanup(func() { LookupIP = originalLookupIP })
--		})
--
--		It("should return the preferred IP address", func() {
--			LookupIP = func(string) ([]net.IP, error) {
--				return []net.IP{net.ParseIP("1.2.3.4"), net.ParseIP("2001:db8::1")}, nil
--			}
-+			originalResolveBindAddress := ResolveBindAddress
-+			DeferCleanup(func() {
-+				LookupIP = originalLookupIP
-+				ResolveBindAddress = originalResolveBindAddress
-+			})
++	// Re-read the kube-apiserver service's ingress address so that b.APIServerAddress and the DNS
++	// record components are always populated, even on reconcile-loop retries where the
++	// destinationKubeAPIServerReadyTaskGroup is skipped (its wait step is what normally sets it).
++	refreshAPIServerAddress := g.Add(flow.Task{
++		Name: "Refreshing kube-apiserver service address",
++		Fn:   b.Shoot.Components.ControlPlane.KubeAPIServerService.Wait,
++	})
++
+ 	// Deploy all DNS records pointing to the destination before scaling out etcd, so the source
+ 	// kube-apiserver can only go down after DNS records have already switched to the destination.
+ 	reconcileDNSRecords := b.ReconcileDNSRecordsTaskGroup()
+-	g = g.AddAll(reconcileDNSRecords.TasksWithDependencies()...)
++	g = g.AddAll(reconcileDNSRecords.TasksWithDependencies(refreshAPIServerAddress)...)
  
--			Expect(MachineIP("foo.example.com", true)).To(Equal(net.ParseIP("2001:db8::1")))
--		})
-+			LookupIP = lookupIP
-+			ResolveBindAddress = resolveBindAddress
+ 	waitDNSCacheSync := g.Add(flow.Task{
+ 		Name:         "Waiting for DNS caches to sync to the destination",
+@@ -612,6 +628,41 @@ func etcdMigrationCompleteTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
+ 	return g
+ }
  
--		It("should return an error when the lookup fails", func() {
--			LookupIP = func(string) ([]net.IP, error) {
--				return nil, fmt.Errorf("fake")
-+			ip, err := MachineIP("foo.example.com", preferIPv6)
-+			if expectedErr != "" {
-+				Expect(err).To(MatchError(ContainSubstring(expectedErr)))
-+				Expect(ip).To(BeNil())
-+				return
- 			}
--
--			_, err := MachineIP("foo.example.com", false)
--			Expect(err).To(MatchError(ContainSubstring("failed to lookup IPs for hostname foo.example.com")))
--		})
--
--		It("should return an error when no IP address is found", func() {
--			LookupIP = func(string) ([]net.IP, error) {
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(ip).To(Equal(expectedIP))
-+		},
-+		Entry("should prefer IPv4 from LookupIP when preferIPv6 is false",
-+			false,
-+			func(host string) ([]net.IP, error) {
-+				Expect(host).To(Equal("foo.example.com"))
-+				return []net.IP{net.ParseIP("2001:db8::1"), net.ParseIP("1.2.3.4")}, nil
-+			},
-+			func(net.IP) (net.IP, error) {
-+				Fail("ResolveBindAddress should not be called when LookupIP succeeds")
- 				return nil, nil
--			}
--
--			_, err := MachineIP("foo.example.com", false)
--			Expect(err).To(MatchError("no IP address found for hostname foo.example.com"))
--		})
--	})
-+			},
-+			net.ParseIP("1.2.3.4"),
-+			"",
-+		),
-+		Entry("should prefer IPv6 from LookupIP when preferIPv6 is true",
-+			true,
-+			func(host string) ([]net.IP, error) {
-+				Expect(host).To(Equal("foo.example.com"))
-+				return []net.IP{net.ParseIP("1.2.3.4"), net.ParseIP("2001:db8::1")}, nil
-+			},
-+			func(net.IP) (net.IP, error) {
-+				Fail("ResolveBindAddress should not be called when LookupIP succeeds")
-+				return nil, nil
-+			},
-+			net.ParseIP("2001:db8::1"),
-+			"",
-+		),
-+		Entry("should fall back to chooseHostIP (IPv4) when LookupIP fails",
-+			false,
-+			func(string) ([]net.IP, error) {
-+				return nil, fmt.Errorf("fake")
-+			},
-+			func(bindAddress net.IP) (net.IP, error) {
-+				Expect(bindAddress).To(Equal(net.IPv4zero))
-+				return net.ParseIP("10.0.0.2"), nil
-+			},
-+			net.ParseIP("10.0.0.2"),
-+			"",
-+		),
-+		Entry("should fall back to chooseHostIP (IPv6) when LookupIP fails and preferIPv6 is true",
-+			true,
-+			func(string) ([]net.IP, error) {
-+				return nil, fmt.Errorf("fake")
-+			},
-+			func(bindAddress net.IP) (net.IP, error) {
-+				Expect(bindAddress).To(Equal(net.IPv6unspecified))
-+				return net.ParseIP("2001:db8::2"), nil
-+			},
-+			net.ParseIP("2001:db8::2"),
-+			"",
-+		),
-+		Entry("should fall back to chooseHostIP when LookupIP returns no addresses",
-+			false,
-+			func(string) ([]net.IP, error) {
-+				return nil, nil
-+			},
-+			func(bindAddress net.IP) (net.IP, error) {
-+				Expect(bindAddress).To(Equal(net.IPv4zero))
-+				return net.ParseIP("10.0.0.3"), nil
-+			},
-+			net.ParseIP("10.0.0.3"),
-+			"",
-+		),
-+		Entry("should return an error when both LookupIP and chooseHostIP fail",
-+			false,
-+			func(string) ([]net.IP, error) {
-+				return nil, fmt.Errorf("fake")
-+			},
-+			func(net.IP) (net.IP, error) {
-+				return nil, fmt.Errorf("no default route")
-+			},
-+			nil,
-+			"failed to determine IP address for machine foo.example.com from default route: no default route",
-+		),
-+	)
- 
- 	DescribeTable("#SplitAndTrimString",
- 		func(str, sep string, expectedResult []string) {
++// taskGroupDeleteSourceKubeAPIServer is a flow.TaskID for a logical flow.TaskGroup.
++const taskGroupDeleteSourceKubeAPIServer flow.TaskID = "TaskGroupDeleteSourceKubeAPIServer"
++
++// deleteSourceKubeAPIServerTaskGroup returns the flow.TaskGroup that deletes the source
++// kube-apiserver deployment. Removing the pod forces worker nodes' open TCP connections to
++// close, causing GNA to reconnect to the destination kube-apiserver before the OSC wait in
++// the destination completion step.
++func deleteSourceKubeAPIServerTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
++	g := flow.NewTaskGroup(taskGroupDeleteSourceKubeAPIServer).
++		SkipIf(v1beta1helper.GetLiveMigrationCondition(b.Shoot.GetInfo(), gardencorev1beta1.ShootLiveMigrationMigrationCompleted) != nil)
++
++	deleteKubeAPIServer := g.Add(flow.Task{
++		Name: "Deleting source kube-apiserver",
++		Fn:   flow.TaskFn(b.DeleteKubeAPIServer).RetryUntilTimeout(defaultInterval, defaultTimeout),
++	})
++	waitUntilSourceKubeAPIServerDeleted := g.Add(flow.Task{
++		Name:         "Waiting until source kube-apiserver has been deleted",
++		Fn:           b.Shoot.Components.ControlPlane.KubeAPIServer.WaitCleanup,
++		Dependencies: flow.NewTaskIDs(deleteKubeAPIServer),
++	})
++	// With IstioTLSTermination (the default for all shoots), istio terminates TLS between GNA and the
++	// ingress gateway. When the kube-apiserver pod is deleted, envoy returns HT
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16519** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (@renovate[bot])
+- **PR #16518** (2026-12-07): Update golang.org/x/exp digest to 7640f1e (@renovate[bot])
 - **PR #16517** (2026-12-05): Update golang.org/x/tools digest to 31a69d9 (@renovate[bot])
 - **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
 - **PR #16515** (closed): Update dependency kyverno/kyverno to v1.20.0 (@renovate[bot])
 - **PR #16512** (2026-12-04): Update module github.com/distribution/distribution/v3 to v3.1.3 (@renovate[bot])
-- **PR #16509** (2026-12-04): Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.3 (@renovate[bot])
-- **PR #16508** (2026-12-04): Update k8s.io/utils digest to 229abab (@renovate[bot])
 
 ---
 
@@ -1032,40 +884,30 @@ Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gardener-node-agent controller: etcd TLS certificate generation fails when IP lo
+## X. [GEP-39] Fix live migration flow for worker shoots
 
 **RULE**:
-When implementing operations in `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/apis/core/v1beta1/types_shoot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41d66b9c`: gardener-node-agent controller: etcd TLS certificate generation fails when IP lookup from shoot hostname fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bb9a8c9`: [GEP-39] Fix live migration flow for worker shoots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/apis/core/v1beta1/types_shoot.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			originalLookupIP           func(string) ([]net.IP, error)
-			originalResolveBindAddress func(net.IP) (net.IP, error)
-			machineIPv4                = net.ParseIP("1.2.3.4")
-			originalResolveBindAddress = utils.ResolveBindAddress
-			DeferCleanup(func() {
-				utils.LookupIP = originalLookupIP
-				utils.ResolveBindAddress = originalResolveBindAddress
-			})
-			utils.ResolveBindAddress = func(net.IP) (net.IP, error) {
-				return nil, fmt.Errorf("resolve bind address failed")
-			}
+	// ShootLiveMigrationSourceKubeAPIServerDeleted indicates that the source kube-apiserver
+	// has been deleted, forcing worker nodes to reconnect to the destination kube-apiserver.
+	ShootLiveMigrationSourceKubeAPIServerDeleted ConditionType = "SourceKubeAPIServerDeleted"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			originalLookupIP func(string) ([]net.IP, error)
-			machineIPv4      = net.ParseIP("1.2.3.4")
-			DeferCleanup(func() { utils.LookupIP = originalLookupIP })
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41d66b9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bb9a8c9` are properly handled with clean fallback behavior.

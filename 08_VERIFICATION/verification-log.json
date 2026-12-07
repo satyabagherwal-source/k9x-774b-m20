@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-YQ2O",
-    "timestamp": "2026-12-05T11:01:45.216Z",
-    "repository": "Minglink/dsh-infinite-gen-5",
-    "learningId": "learn-github-minglink-dsh-infinite-gen-5",
-    "contentHash": "e7af86654d9e69de81dcd6945ad40290e66f3551b801431f1b02a23d70644a3c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-KDM7",
-    "timestamp": "2026-12-05T11:18:35.503Z",
-    "repository": "akhilaaa3/Jev-Omni",
-    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-KQGB",
-    "timestamp": "2026-12-05T11:18:52.139Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-3VU7",
-    "timestamp": "2026-12-05T11:33:45.583Z",
-    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-    "contentHash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-42QL",
     "timestamp": "2026-12-05T11:33:54.525Z",
     "repository": "Checkmarx/kics",
@@ -7490,6 +7430,66 @@
     "repository": "preactjs/preact",
     "learningId": "learn-github-preactjs-preact",
     "contentHash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WZL2",
+    "timestamp": "2026-12-07T17:07:39.686Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "3ba3ba9fac1de73f8acc3cf6faf099bcaa8ea40c23d514328a4c49d709a92e3c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-X1XK",
+    "timestamp": "2026-12-07T17:07:42.728Z",
+    "repository": "QwikDev/qwik",
+    "learningId": "learn-github-qwikdev-qwik",
+    "contentHash": "aa0131edc9904a98b5a0baacd1118240fd8845688d2d9d6db65cfd5ea7605a5e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-X5Y5",
+    "timestamp": "2026-12-07T17:07:47.933Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-X86N",
+    "timestamp": "2026-12-07T17:07:50.831Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T16:57:34.626Z",
+  "last_updated": "2026-12-07T17:07:59.750Z",
   "total_records": 3584,
   "domains": {
     "A": {
@@ -13173,8 +13173,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "f91863e8fd85aec6ed46f37a1ffc9792743d038d9940c397adfd4b75c5cb7635",
-      "created_at": "2026-12-05T18:09:04.245Z"
+      "content_hash": "ab0bbed321ac3b2839c612cbce79fde767ae17c4162d5201eb1ffaa9abe208c1",
+      "created_at": "2026-12-07T17:07:48.541Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13268,8 +13268,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "5a25d02b52cbadf2f17d736127bad943b834f032918ab9a22e2364d6dafd6400",
-      "created_at": "2026-12-05T18:09:09.875Z"
+      "content_hash": "61c7c284831082ecaa78c4e2a29eef109b25dd84341aa43ea1e74c6b53fad905",
+      "created_at": "2026-12-07T17:07:59.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -19541,8 +19541,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "daedb18f6aa8bf7e17e1cf57dc72226b93461bf7445f3cc68de633b3484cdf4b",
-      "created_at": "2026-12-06T05:36:20.293Z"
+      "content_hash": "d1900f48b0de9845d8e6535c631afa01c886222dcca6dd758d255cd418fd14ce",
+      "created_at": "2026-12-07T17:07:40.282Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19550,8 +19550,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "e2c5d8df4add3acd68a28e7cab7867058c9f35037fb988f70f7efe88160e43e5",
-      "created_at": "2026-12-06T05:36:33.060Z"
+      "content_hash": "c6875666ccd8b25fe5f0695fa79dc37d26a74d43753b645f6a0cf17b0bcd3ba6",
+      "created_at": "2026-12-07T17:07:56.492Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -25842,8 +25842,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "e4cd42f784cb5e043b5c19883b3b8808e4b6e58fc2a04a505b8d764dd18adb69",
-      "created_at": "2026-12-07T11:32:31.011Z"
+      "content_hash": "aed2af0e114d1238f2eadc139dc5f6754778a18296df803df8fcabe989076039",
+      "created_at": "2026-12-07T17:07:51.409Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -44720,8 +44720,8 @@
       "title": "Architecture Intelligence: QwikDev/qwik Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-architecture-intelligence-qwikdev-qwik-core-invariants.md",
       "repository": "QwikDev/qwik",
-      "content_hash": "ed46cb8dbd242f5d005be0397d8da4135c9a9059a381f8275d7a24989c6c8b52",
-      "created_at": "2026-12-03T10:07:33.194Z"
+      "content_hash": "468d52a0fa8968a4fffe6311f088fab7d4302bf9b7007b5b6c2a21a1563c87fc",
+      "created_at": "2026-12-07T17:07:43.337Z"
     },
     "domain_intelligence-architecture-intelligence-qwikdev-qwik-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qwikdev-qwik-learnings-core-invariants",
@@ -44729,8 +44729,8 @@
       "title": "Architecture Intelligence: qwikdev-qwik-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-learnings-architecture-intelligence-qwikdev-qwik-learnings-core-inv.md",
       "repository": "qwikdev-qwik-learnings",
-      "content_hash": "11b356271bfaa3196ee4c77556fc50309e98351b99fa65d622cfd0d43b719fef",
-      "created_at": "2026-12-03T10:07:44.067Z"
+      "content_hash": "f31150f90429f5b3c435a07685f57f0135cf01c0d301ce729637a991ab27f5e8",
+      "created_at": "2026-12-07T17:07:57.697Z"
     },
     "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-core-invariants",

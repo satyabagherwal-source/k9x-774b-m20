@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:57:23.001Z",
-  "total_cycles_completed": 15993,
-  "total_learnings_persisted": 15993,
-  "total_rules_promoted": 13860,
+  "last_updated": "2026-12-07T17:07:50.843Z",
+  "total_cycles_completed": 15997,
+  "total_learnings_persisted": 15997,
+  "total_rules_promoted": 13864,
   "history": [
-    {
-      "timestamp": "2026-12-06T13:05:27.363Z",
-      "repository": "pubkey/rxdb",
-      "learningId": "learn-github-pubkey-rxdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T13:26:17.638Z",
-      "repository": "MelnixDev/seo-crawl-audit",
-      "learningId": "learn-github-melnixdev-seo-crawl-audit",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T13:26:23.461Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T13:26:28.174Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T13:40:27.594Z",
       "repository": "anymorph-ai/morph-code",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-07T16:57:23.001Z",
       "repository": "preactjs/preact",
       "learningId": "learn-github-preactjs-preact",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:07:39.698Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:07:42.740Z",
+      "repository": "QwikDev/qwik",
+      "learningId": "learn-github-qwikdev-qwik",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:07:47.945Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T17:07:50.843Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T16:57:34.981Z",
+  "last_updated": "2026-12-07T17:08:00.003Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32059,
+  "total_items": 32068,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221855,8 +221855,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "41d66b9c",
-      "content_hash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
+      "source_version": "3bb9a8c9",
+      "content_hash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -221969,6 +221969,11 @@
           "number": 12468,
           "title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12807,
+          "title": "[GEP-39] Fix live migration flow for worker shoots",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221976,7 +221981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:09:03.214Z",
+      "verified_at": "2026-12-07T17:07:47.610Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222018,10 +222023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "41d66b9c",
-      "content_hash": "f91863e8fd85aec6ed46f37a1ffc9792743d038d9940c397adfd4b75c5cb7635",
+      "source_version": "3bb9a8c9",
+      "content_hash": "ab0bbed321ac3b2839c612cbce79fde767ae17c4162d5201eb1ffaa9abe208c1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T18:09:04.245Z"
+      "persisted_at": "2026-12-07T17:07:48.541Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -222030,10 +222035,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "41d66b9c",
-      "content_hash": "b5af489b1000bdc44bf9e09ffd25706915ea0fb4a70786275f1ffb05d8f06c42",
+      "source_version": "3bb9a8c9",
+      "content_hash": "5d4b5e2b81e1d04a5883a66d10322949fd2aa5bdb225cf0d72714be8f60b2a9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:09:04.604Z"
+      "persisted_at": "2026-12-07T17:07:48.816Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -222207,9 +222212,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a25d02b52cbadf2f17d736127bad943b834f032918ab9a22e2364d6dafd6400",
+      "content_hash": "61c7c284831082ecaa78c4e2a29eef109b25dd84341aa43ea1e74c6b53fad905",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T18:09:09.875Z"
+      "persisted_at": "2026-12-07T17:07:59.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -222219,9 +222224,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fc9790583136d7a0b63e1106e51ea03c9d7518714cced42cf5ec2f82a8e1185",
+      "content_hash": "d479a5eb8bf7e88e56c15d68b0faaa8326af68d89ed4f6626817213286a4c1e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:09:10.184Z"
+      "persisted_at": "2026-12-07T17:08:00.003Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -246133,8 +246138,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "0cf5d8c6",
-      "content_hash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
+      "source_version": "eb668c5d",
+      "content_hash": "3ba3ba9fac1de73f8acc3cf6faf099bcaa8ea40c23d514328a4c49d709a92e3c",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -246232,6 +246237,11 @@
           "number": 12544,
           "title": "keep a live worktree as the source when only a subdirectory of it was",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12805,
+          "title": "bump ansi-to-tui from 8.0.1 to 9.0.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246239,7 +246249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:36:18.988Z",
+      "verified_at": "2026-12-07T17:07:39.356Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246281,10 +246291,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "0cf5d8c6",
-      "content_hash": "daedb18f6aa8bf7e17e1cf57dc72226b93461bf7445f3cc68de633b3484cdf4b",
+      "source_version": "eb668c5d",
+      "content_hash": "d1900f48b0de9845d8e6535c631afa01c886222dcca6dd758d255cd418fd14ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T05:36:20.293Z"
+      "persisted_at": "2026-12-07T17:07:40.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -246293,10 +246303,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "0cf5d8c6",
-      "content_hash": "b9e6681e66a9fa959c170e5b2cfcc9dc52170a83b3a4ef26cabcf92a856959b3",
+      "source_version": "eb668c5d",
+      "content_hash": "2715723f2d88708ccad624618b666eebcd0cfa6d97446e1661c71e84369e7d0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:36:20.699Z"
+      "persisted_at": "2026-12-07T17:07:40.543Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -246318,9 +246328,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2c5d8df4add3acd68a28e7cab7867058c9f35037fb988f70f7efe88160e43e5",
+      "content_hash": "c6875666ccd8b25fe5f0695fa79dc37d26a74d43753b645f6a0cf17b0bcd3ba6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T05:36:33.060Z"
+      "persisted_at": "2026-12-07T17:07:56.492Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -246330,9 +246340,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "692c4c8e82aab424f8aa0616209ec1a795878c29ee5eed80823974cf94204716",
+      "content_hash": "4c1d55124adec3867f84628f5c4c607f0ff2f0e889bf6675512d8c5f784951a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:36:33.432Z"
+      "persisted_at": "2026-12-07T17:07:56.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -271058,8 +271068,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "1ac54e35",
-      "content_hash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
+      "source_version": "f3572eba",
+      "content_hash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -271172,6 +271182,11 @@
           "number": 12743,
           "title": "Take semver-compatible dependency updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12808,
+          "title": "test(quic): Resubmit unconsumed handshake bytes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271179,7 +271194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T11:32:29.788Z",
+      "verified_at": "2026-12-07T17:07:50.510Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271221,10 +271236,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "1ac54e35",
-      "content_hash": "e4cd42f784cb5e043b5c19883b3b8808e4b6e58fc2a04a505b8d764dd18adb69",
+      "source_version": "f3572eba",
+      "content_hash": "aed2af0e114d1238f2eadc139dc5f6754778a18296df803df8fcabe989076039",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:32:31.011Z"
+      "persisted_at": "2026-12-07T17:07:51.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -271233,10 +271248,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "1ac54e35",
-      "content_hash": "103dad49759fb4f7ba85caccda50652c8eadb868ffbdb59bed15939e4be2c87f",
+      "source_version": "f3572eba",
+      "content_hash": "df794266f65a6899131f82c6b34f3c1203037cd1d99b070fd90fff921df4f8e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:32:31.381Z"
+      "persisted_at": "2026-12-07T17:07:51.669Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -280809,8 +280824,8 @@
       "slug": "qwikdev-qwik",
       "platform": "github",
       "source_url": "https://github.com/QwikDev/qwik",
-      "source_version": "2ca1e617",
-      "content_hash": "979cb780125510560619ff85b47d3c52acd044830a3c42f05c24b549ea0473d5",
+      "source_version": "ac0b8652",
+      "content_hash": "aa0131edc9904a98b5a0baacd1118240fd8845688d2d9d6db65cfd5ea7605a5e",
       "dossier_path": "07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
       "promoted_rules": [
@@ -280843,6 +280858,11 @@
           "number": 10399,
           "title": "Import inlinedQrl once in library builds that use bind:",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12806,
+          "title": "keep pnpm monorepos installable after migrate-v2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280850,7 +280870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T10:07:32.297Z",
+      "verified_at": "2026-12-07T17:07:42.405Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280956,10 +280976,10 @@
       "relative_path": "08_VERIFICATION/qwikdev-qwik-verification-protocol-empirical-defect-shield-for-qwikdev-qwik.md",
       "title": "Verification Protocol: Empirical Defect Shield for QwikDev/qwik",
       "repository": "QwikDev/qwik",
-      "source_version": "2ca1e617",
-      "content_hash": "4dc8547dda96b6ed423c5a76721c440818af6f6fb95df7fe7e15a6b398cf5dd1",
+      "source_version": "ac0b8652",
+      "content_hash": "22ffa7274f50e21441afe6f874bd7af046983a0a51dadab47a0542ea3d961405",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:07:33.454Z"
+      "persisted_at": "2026-12-07T17:07:43.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants",
@@ -280981,9 +281001,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for qwikdev-qwik-learnings",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "4787990a944423ef72924b115feb5de7a87f3598422bd3bcdf17fc175a1b2953",
+      "content_hash": "9b07a5ec3962b7da4881ae9902b1fc738b65c1fdd061b2a5f6f56483179afa03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:07:44.300Z"
+      "persisted_at": "2026-12-07T17:07:57.975Z"
     },
     "candidate_directive-github-notify-only-when-reconciled-pr-associations-change": {
       "item_id": "candidate_directive-github-notify-only-when-reconciled-pr-associations-change",
@@ -353909,10 +353929,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qwikdev-qwik-architecture-intelligence-qwikdev-qwik-core-invariants.md",
       "title": "Architecture Intelligence: QwikDev/qwik Core Invariants",
       "repository": "QwikDev/qwik",
-      "source_version": "2ca1e617",
-      "content_hash": "ed46cb8dbd242f5d005be0397d8da4135c9a9059a381f8275d7a24989c6c8b52",
+      "source_version": "ac0b8652",
+      "content_hash": "468d52a0fa8968a4fffe6311f088fab7d4302bf9b7007b5b6c2a21a1563c87fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:07:33.194Z"
+      "persisted_at": "2026-12-07T17:07:43.337Z"
     },
     "rule-10400": {
       "learning_id": "rule-10400",
@@ -353974,9 +353994,9 @@
       "title": "Architecture Intelligence: qwikdev-qwik-learnings Core Invariants",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "11b356271bfaa3196ee4c77556fc50309e98351b99fa65d622cfd0d43b719fef",
+      "content_hash": "f31150f90429f5b3c435a07685f57f0135cf01c0d301ce729637a991ab27f5e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:07:44.067Z"
+      "persisted_at": "2026-12-07T17:07:57.697Z"
     },
     "candidate_directive-tests-remove-ability-to-define-mocked-inputs-via-a-slice-argument": {
       "item_id": "candidate_directive-tests-remove-ability-to-define-mocked-inputs-via-a-slice-argument",
@@ -445685,6 +445705,122 @@
       "content_hash": "2d61d4b17976a6d22c4e0f37ec23dabc073008351dd2856ddabf03a3a744a896",
       "domain_letter": "D",
       "persisted_at": "2026-12-07T16:57:30.523Z"
+    },
+    "rule-12805": {
+      "learning_id": "rule-12805",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12805,
+      "title": "bump ansi-to-tui from 8.0.1 to 9.0.0",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "eb668c5d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:07:39.356Z"
+    },
+    "candidate_directive-bump-ansi-to-tui-from-8-0-1-to-9-0-0": {
+      "item_id": "candidate_directive-bump-ansi-to-tui-from-8-0-1-to-9-0-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XCC0-bump-ansi-to-tui-from-8-0-1-to-9-0-0.md",
+      "title": "bump ansi-to-tui from 8.0.1 to 9.0.0",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78c1c727278b6f385715be3c30e29699fb85b75e2c194a9fbd96ae8dff1327de",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T17:07:56.213Z"
+    },
+    "rule-12806": {
+      "learning_id": "rule-12806",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12806,
+      "title": "keep pnpm monorepos installable after migrate-v2",
+      "source_url": "https://github.com/QwikDev/qwik",
+      "source_version": "ac0b8652",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:07:42.405Z"
+    },
+    "candidate_directive-keep-pnpm-monorepos-installable-after-migrate-v2": {
+      "item_id": "candidate_directive-keep-pnpm-monorepos-installable-after-migrate-v2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X268-keep-pnpm-monorepos-installable-after-migrate-v2.md",
+      "title": "keep pnpm monorepos installable after migrate-v2",
+      "repository": "QwikDev/qwik",
+      "source_version": "ac0b8652",
+      "content_hash": "8b23e0830da8dec3545a754b460cd4a05d1a4b053acb28afdda8c74a51a3e147",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T17:07:43.045Z"
+    },
+    "rule-12807": {
+      "learning_id": "rule-12807",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12807,
+      "title": "[GEP-39] Fix live migration flow for worker shoots",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "3bb9a8c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:07:47.610Z"
+    },
+    "candidate_directive-gep-39-fix-live-migration-flow-for-worker-shoots": {
+      "item_id": "candidate_directive-gep-39-fix-live-migration-flow-for-worker-shoots",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XEUI-gep-39-fix-live-migration-flow-for-worker-shoots.md",
+      "title": "[GEP-39] Fix live migration flow for worker shoots",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be3a1dc97db4dc1e31feb9ad690ce3653db2f8f874f130dceb8c159a61f9d126",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T17:07:59.467Z"
+    },
+    "rule-12808": {
+      "learning_id": "rule-12808",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12808,
+      "title": "test(quic): Resubmit unconsumed handshake bytes",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "f3572eba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T17:07:50.510Z"
+    },
+    "candidate_directive-test-quic-resubmit-unconsumed-handshake-bytes": {
+      "item_id": "candidate_directive-test-quic-resubmit-unconsumed-handshake-bytes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X8FA-test-quic-resubmit-unconsumed-handshake-bytes.md",
+      "title": "test(quic): Resubmit unconsumed handshake bytes",
+      "repository": "rustls/rustls",
+      "source_version": "f3572eba",
+      "content_hash": "cd174086dcba2014b04a74b5b2db0050548b8f5467d5d1480b61e421714103d0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T17:07:51.146Z"
+    },
+    "candidate_directive-cli-keep-pnpm-monorepos-installable-after-migrate-v2": {
+      "item_id": "candidate_directive-cli-keep-pnpm-monorepos-installable-after-migrate-v2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XD9U-cli-keep-pnpm-monorepos-installable-after-migrate-v2.md",
+      "title": "cli): keep pnpm monorepos installable after migrate-v2",
+      "repository": "qwikdev-qwik-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e24388c7978b64d3eb26ddad7d2f3ffa02154b7698988d9dfc165c8b1bb2514",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T17:07:57.430Z"
     }
   },
   "ai-builder-brain": {

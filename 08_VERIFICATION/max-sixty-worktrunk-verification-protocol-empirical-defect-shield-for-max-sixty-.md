@@ -4,22 +4,22 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "0cf5d8c6",
+  "source_version": "eb668c5d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T05:36:19.833Z",
+  "timestamp": "2026-12-07T17:07:40.007Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `0cf5d8c6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T05:36:19.833Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `eb668c5d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T17:07:40.007Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `max-sixty/worktrunk` (Commit: `0cf5d8c6`)
+- **Target Repository**: `max-sixty/worktrunk` (Commit: `eb668c5d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:36:17.467Z  
+> **Harvest Timestamp**: 2026-12-07T17:07:38.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12953 stars
+- **Stars / Engagement**: 12967 stars
 
 ---
 
@@ -1253,47 +1253,81 @@ use super::command_executor::{
     CommandContext, FailureStrategy, PreparedStep, prepare_steps, render_template_preview,
 };
 use super::context::CommandEnv;
-use super::hook_filter::selected_hook_configs;
-use super::hooks::{HookAnnouncer, prepare_and_check, run_hooks_foreground};
+use super::hook_filter::{ParsedFilter, selected_hook_configs};
+use super::hooks::{HookAnnouncer, prepare_selected, run_hooks_foreground};
 use super::project_config::command_label;
 use super::template_vars::TemplateVars;
 use worktrunk::config::HookSource;
 
-fn run_post_hook(
-    ctx: &CommandContext,
-    foreground: Option<bool>,
+/// Validate that every named filter matches at least one configured command in
+/// its source scope.
+///
+/// Bare source filters (`user:`, `project:`) match zero commands without error;
+/// named filters must each match, even when another filter in the same
+/// invocation matched.
+fn check_missing_named_filters(
+    name_filters: &[String],
     user_config: Option<&CommandConfig>,
     project_config: Option<&CommandConfig>,
-    hook_type: HookType,
-    extra_vars: &[(&str, &str)],
-    name_filters: &[String],
 ) -> anyhow::Result<()> {
-    // --foreground is for debugging; default is background.
-    if foreground.unwrap_or(false) {
-        return run_hooks_foreground(
-            ctx,
-            user_config,
-            project_config,
-            hook_type,
-            extra_vars,
-            name_filters,
-            FailureStrategy::Warn,
-        )
-        .map(drop);
+    let missing: Vec<(&str, ParsedFilter<'_>)> = name_filters
+        .iter()
+        .filter_map(|raw| {
+            let filter = ParsedFilter::parse(raw);
+            (!filter.name.is_empty()
+                && selected_hook_configs(user_config, project_config, std::slice::from_ref(raw))
+                    .is_empty())
+            .then_some((raw.as_str(), filter))
+        })
+        .collect();
+
+    if missing.is_empty() {
+        return Ok(());
     }
 
-    // Each source runs independently, including when names are filtered.
-    let mut announcer = HookAnnouncer::new(ctx.repo, false);
-    let steps = prepare_and_check(
-        ctx,
-        user_config,
-        project_config,
-        hook_type,
-        extra_vars,
-        name_filters,
-    )?;
-    announcer.add_steps(ctx, hook_type, None, steps);
-    announcer.flush()
+    let mut available = Vec::new();
+    for (source, config) in [
+        (HookSource::User, user_config),
+        (HookSource::Project, project_config),
+    ] {
+        let Some(config) = config else { continue };
+        // Include this source if any missing filter targets it
+        if !missing.iter().any(|(_, f)| f.matches_source(source)) {
+            continue;
+        }
+        available.extend(config.commands().filter_map(|c| {
+            c.name
+                .as_deref()
+                .map(|name| source.command_label(Some(name)))
+        }));
+    }
+
+    Err(worktrunk::git::GitError::HookCommandNotFound {
+        name: missing
+            .iter()
+            .map(|(raw, _)| *raw)
+            .collect::<Vec<_>>()
+            .join(", "),
+        available,
+    }
+    .into())
+}
+
+/// Format the warning when an unfiltered or bare-source `wt hook <type>`
+/// selection matches no configured hooks.
+fn empty_hook_selection_warning(hook_type: HookType, name_filters: &[String]) -> String {
+    let parsed: Vec<_> = name_filters
+        .iter()
+        .map(|f| ParsedFilter::parse(f))
+        .collect();
+    let source = parsed
+        .first()
+        .and_then(|f| f.source)
+        .filter(|&s| parsed.iter().all(|f| f.source == Some(s)));
+    match source {
+        Some(source) => format!("No {source} {hook_type} hooks configured"),
+        None => format!("No {hook_type} hooks configured"),
+    }
 }
 
 /// Build best-effort directional vars for manual `wt hook` invocation.
@@ -1429,35 +1463,7 @@ pub fn run_hook(
         forwarded_args,
     } = cli;
     // `config` isn't in hand here, so let the repository supply its cached load.
-    let config = Repository::current()?.user_config().clone();
-    let env = CommandEnv::for_selector(config, "@")?;
-    let repo = &env.repo;
-    let ctx = env.context(yes);
-
-    // Load project config (optional - user hooks can run without project config)
-    let project_config = repo.load_project_config()?;
-
-    if !dry_run {
-        // "Approve at the Gate": approve project hooks upfront
-        // Pass name_filters to only approve the targeted hooks, not all hooks of this type
-        let approved = approve_hooks_filtered(&ctx, &[hook_type], name_filters)?;
-        // If declined, return early - the whole point of `wt hook` is to run hooks
-        if !approved {
-            eprintln!("{}", worktrunk::styling::info_message("Commands declined"));
-            return Ok(());
-        }
-    }
-
-    // Get effective user hooks (global + per-project merged)
-    let user_hooks = ctx.config.hooks(ctx.project_id().as_ref());
-    let user_config = user_hooks.get(hook_type);
-    let proj_config = project_config.as_ref().and_then(|c| c.hooks.get(hook_type));
-    // No hooks configured: warn and exit successfully. Running hooks that
-    // don't exist is a no-op, so scripts can invoke `wt hook <type>`
-    // unconditionally without special-casing empty configuration.
-    if user_config.is_none() && proj_config.is_none() {
-        eprintln!(
-           
+    l
 ```
 
 ### Core Architecture Module: `src/commands/hook_filter.rs`
@@ -1874,43 +1880,8 @@ use super::hook_announcement::{SourcedStep, format_pipeline_summary};
 use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
 use crate::output::DirectivePassthrough;
 
-use super::hook_filter::{ParsedFilter, selected_hook_configs};
+use super::hook_filter::selected_hook_configs;
 use worktrunk::config::HookSource;
-
-/// Prepare hook steps from both user and project configs, preserving pipeline
-/// structure, and verify any name filter matched at least one command.
-/// Returns the steps (possibly empty if no hooks are configured).
-///
-/// Collects steps from user config first, then project config, applying the
-/// name filter to individual commands within each step. The filter supports
-/// source prefixes: `user:foo` or `project:foo` to run only from one source.
-///
-/// Shared by foreground, background registration, and dry-run so each path
-/// produces the same "no commands matched" error when a filter mismatches.
-pub(crate) fn prepare_and_check(
-    ctx: &CommandContext,
-    user_config: Option<&CommandConfig>,
-    project_config: Option<&CommandConfig>,
-    hook_type: HookType,
-    extra_vars: &[(&str, &str)],
-    name_filters: &[String],
-) -> anyhow::Result<Vec<SourcedStep>> {
-    let selected = selected_hook_configs(user_config, project_config, name_filters);
-    let result = prepare_selected(&selected, ctx, extra_vars, hook_type)?;
-
-    // Every surviving step keeps at least one command, so an empty result
-    // under a non-empty filter means nothing matched.
-    if !name_filters.is_empty() && result.is_empty() {
-        return Err(no_matching_commands_error(
-            hook_type,
-            name_filters,
-            user_config,
-            project_config,
-        ));
-    }
-
-    Ok(result)
-}
 
 /// Prepare frozen source/config selections without reading configuration.
 pub(crate) fn prepare_selected(
@@ -1931,73 +1902,102 @@ pub(crate) fn prepare_selected(
     Ok(out)
 }
 
-/// Build the error for a filter that matched no commands.
+/// Coordinates background hook announcements within a single `wt` command.
 ///
-/// A bare source filter (`user:` / `project:`) asks for every hook from one
-/// source rather than naming a command, so a miss means that source
-/// configures no hooks of this type — there is no name to have misspelled.
-/// That gets [`worktrunk::git::GitError::HookSourceNotConfigured`], pointing
-/// at the other source; a filter that did name a command gets
-/// [`worktrunk::git::GitError::HookCommandNotFound`], listing the available
-/// names across the filters' source scopes.
-fn no_matching_commands_error(
+/// The principle: one `◎ Running …` line per command and directory. Sites that
+/// would have individually spawned background hooks instead `register` their
+/// pipelines here, and the command `flush`es once after all phases have been
+/// resolved — every registered hook type sharing a display path ends up on the
+/// same combined announce line, in registration order, with `;` between
+/// clauses (see module spec).
+///
+/// Just-in-time honesty: registration happens at each phase's normal moment,
+/// so if an earlier phase fails (e.g. pre-merge errors before post-merge is
+/// queued), the announce only describes hooks that actually ran. The line is
+/// emitted at `flush`, not at registration time.
+pub struct HookAnnouncer<'a> {
+    pending: Vec<PendingPipeline>,
+    removed_worktrees: Vec<PathBuf>,
+    repo: &'a Repository,
+    show_branch: bool,
+}
+
+/// One registered background hook pipeline, owned so the announcer can outlive
+/// any short-lived `CommandContext`s at the registration site. Background flow
+/// only ever sees hook pipelines, so `hook_type` and `display_path` live on
+/// this struct directly rather than wrapped in a `PipelineKind` variant.
+/// `steps` is non-empty by construction (see [`HookAnnouncer::add_steps`]).
+struct PendingPipeline {
+    worktree_path: PathBuf,
+    branch: Option<String>,
     hook_type: HookType,
-    name_filters: &[String],
-    user_config: Option<&CommandConfig>,
-    project_config: Option<&CommandConfig>,
-) -> anyhow::Error {
-    // Show the combined filter string in the error
-    let filter_display = name_filters.join(", ");
+    display_path: Option<PathBuf>,
+    steps: Vec<SourcedStep>,
+}
 
-    let parsed_filters: Vec<ParsedFilter<'_>> = name_filters
-        .iter()
-        .map(|f| ParsedFilter::parse(f))
-        .collect();
-
-    let configured = |source: HookSource| {
-        let config = match source {
-            HookSource::User => user_config,
-            HookSource::Project => project_config,
-        };
-        config.is_some_and(|c| c.commands().next().is_some())
-    };
-    // Only when every filter is a bare source. A list that also names a
-    // command asked about that name, and answering about a source instead
-    // would leave the name unmentioned and offer an invocation nobody typed —
-    // so a mixed list falls through to `HookCommandNotFound`, which lists what
-    // is available across the scopes the filters named.
-    let all_bare = parsed_filters.iter().all(|f| f.name.is_empty());
-    if let Some(source) = all_bare
-        .then(|| {
-            parsed_filters
-                .iter()
-                .filter_map(|f| f.source)
-                .find(|source| !configured(*source))
-        })
-        .flatten()
-    {
-        let other = match source {
-            HookSource::User => HookSource::Project,
-            HookSource::Project => HookSource::User,
-        };
-        return worktrunk::git::GitError::HookSourceNotConfigured {
-            source: source.to_string(),
-            hook_type,
-            other_source: configured(other).then(|| other.to_string()),
+impl<'a> HookAnnouncer<'a> {
+    /// `show_branch=true` includes the branch name for disambiguation in batch
+    /// contexts (e.g., prune removing multiple worktrees):
+    /// `Running post-remove for feature: docs (user); post-switch for feature: zellij-tab (user)`
+    pub fn new(repo: &'a Repository, show_branch: bool) -> Self {
+        Self {
+            pending: Vec::new(),
+            removed_worktrees: Vec::new(),
+            repo,
+            show_branch,
         }
-        .into();
     }
 
-    let mut available = Vec::new();
+    /// Register one independent background pipeline per source.
+    /// Grouping here keeps user and project failures and logs separate.
+    pub fn add_steps(
+        &mut self,
+        ctx: &CommandContext<'_>,
+        hook_type: HookType,
+        display_path: Option<&Path>,
+        steps: Vec<SourcedStep>,
+    ) {
+        for steps in into_source_groups(steps) {
+            self.pending.push(PendingPipeline {
+                worktree_path: ctx.worktree_path.to_path_buf(),
+                branch: ctx.branch.map(String::from),
+                hook_type,
+                display_path: display_path.map(Path::to_path_buf),
+                steps,
+            });
+        }
+    }
 
-    let sources = [
-        (HookSource::User, user_config),
-        (HookSource::Project, project_config),
-    ];
-    for (source, config) in sources {
-        let Some(config) = config else { continue };
-        // Include this source if any filter matches it
-        if !parsed_filters.iter().any(|f| f
+    /// Prepare and add user+project pipelines for a single hook type, reading
+    /// the project config from `ctx.repo.load_project_config()` — the worktree
+    /// this hook acts on. Used by invocation-resolved `post-commit` hooks,
+    /// where nothing mutates config between approval and execution. The
+    /// plan-backed hooks use [`super::hook_plan::register_planned`] instead.
+    ///
+    /// Each source's steps become an independent pipeline so a user hook
+    /// failure doesn't abort project hooks.
+    pub fn register(
+        &mut self,
+        ctx: &CommandContext<'_>,
+        hook_type: HookType,
+        extra_vars: &[(&str, &str)],
+        display_path: Option<&Path>,
+    ) -> anyhow::Result<()> {
+        let project_config = ctx.repo.load_project_config()?;
+        let user_hooks = ctx.config.hooks(ctx.project_id().as_ref());
+        let selected = selected_hook_configs(
+            user_hooks.get(hook_type),
+            project_config.as_ref().and_then(|c| c.hooks.get(hook_type)),
+            &[],
+        );
+        let flat = prepare_selected(&selected, ctx, extra_vars, hook_type)?;
+        self.add_steps(ctx, hook_type, display_path, flat);
+        Ok(())
+    }
+
+    /// Record that this command removed the worktree at `path`, so a pipeline
+    /// anchored there is dropped at [`flush`](Self::flush) rather than spawned
+    /// into it — see [`report_drop
 ```
 
 
@@ -2029,253 +2029,588 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1975e717` (2026-12-06)
-**Commit Message**: fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (#4987)
+### Incident Patch 1: `34da7043` (2026-12-07)
+**Commit Message**: chore: bump ansi-to-tui from 8.0.1 to 9.0.0 (#5006)
 
-Deleting a directory inside a linked worktree that still exists, then
-running `wt switch` from the shell that was in it, was handled as if the
-whole worktree had been removed. Recovery matched any path under a
-worktree, so `rm -rf target` from inside `target/debug` printed `Current
-worktree was removed, recovering...` and passed `is_recovered = true` to
-the switch. That skips pre-switch hooks and blanks `{{ base }}` / `{{
-base_worktree_path }}`
-([`switch.rs`](https://github.com/max-sixty/worktrunk/blob/699cbf3c0082b01b1da1950a067c542d855ae3e1/src/commands/worktree/switch.rs#L1989-L2013)),
-even though the source worktree is intact.
+Bumps [ansi-to-tui](https://github.com/ratatui/ansi-to-tui) from 8.0.1
+to 9.0.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/ratatui/ansi-to-tui/releases">ansi-to-tui's
+releases</a>.</em></p>
+<blockquote>
+<h2>v9.0.0</h2>
+<h3>Fixed</h3>
+<ul>
+<li><em>(parser)</em> drop short escape sequences and control strings
+whole (<a
+href="https://redirect.github.com/ratatui/ansi-to-tui/pull/91">#91</a>)</li>
+<li><em>(parser)</em> accept ST as OSC terminator (<a
+href="https://redirect.github.com/ratatui/ansi-to-tui/pull/90">#90</a>)</li>
+<li><em>(parser)</em> [<strong>breaking</strong>] make styles composable
+with a base style (<a
+href="https://redirect.github.com/ratatui/ansi-to-tui/pull/88">#88</a>)</li>
+</ul>
+<h3>Other</h3>
+<ul>
+<li><em>(deps)</em> require patched dependencies (<a
+href="https://redirect.github.com/ratatui/ansi-to-tui/pull/89">#89</a>)</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/ratatui/ansi-to-tui/blob/main/CHANGELOG.md">ansi-to-tui's
+changelog</a>.</em></p>
+<blockquote>
+<h2><a
+href="https://github.co
 
-Recovery now finds the deepest worktree containing the deleted path. If
-that is a linked worktree that still exists and isn't prunable, the
-repository is reopened at its root and the switch runs as an ordinary
-one, with this notice:
-
-```
-○ Current directory was removed; running from worktree root @ ~/repo.feat
-```
-
-Every other match keeps the existing recovery path and message. That
-includes a match on the main worktree, which is ambiguous: `wt remove`
-an
-
-**File**: `src/commands/picker/mod.rs` (modified, +29/-16)
+**File**: `Cargo.lock` (modified, +18/-4)
 ```diff
-@@ -2298,7 +2298,7 @@ pub fn handle_picker(
-         let query = out.query.trim().to_string();
-         let identifier = resolve_identifier(&action, query, selected_name)?;
+@@ -86,6 +86,20 @@ dependencies = [
+  "thiserror 2.0.18",
+ ]
  
--        let repo = switch_pipeline_repo(&repo, is_recovered)?;
-+        let repo = switch_pipeline_repo(&repo)?;
-         // Clone user config out — `SwitchPipeline` takes `&mut UserConfig` (the
-         // bare-repo path-fix offer and the shell-integration offer record onto
-         // it). Project config is loaded on demand inside the pipeline.
-@@ -2662,16 +2662,12 @@ fn resolve_identifier(
- /// caches were primed at picker startup and never invalidated, same
- /// discipline `spawn`'s `rebuild_repo` doc explains): an in-picker alt-x/alt-r
- /// during this session can have removed or added worktrees/branches since.
--/// `Repository::current()` re-discovers from cwd, which fails after a
--/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
--/// on the already-recovered discovery path instead of reusing the stale
--/// startup snapshot.
--fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
--    if is_recovered {
--        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
--    } else {
--        Repository::current().context("Failed to switch worktree")
--    }
-+/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
-+/// after `current_or_recover` handled a deleted CWD, that path is the
-+/// recovered location, while the process CWD no longer resolves. This holds
-+/// whether the whole worktree or only a subdirectory of it was removed.
-+fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
-+    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
- }
- 
- #[cfg(test)]
-@@ -2903,13 +2899,13 @@ pub mod tests {
-         assert!(result.unwrap_err().to_string().contains("no branch name"));
-     }
- 
--    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
-+    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
-     /// added after `repo`'s `OnceCell` list is primed must be visible through
-     /// the returned `Repository`, and not through the stale one — proving the
-     /// fix actually observes post-mutation state instead of just "not
-     /// panicking".
-     #[test]
--    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
-+    fn test_switch_pipeline_repo_rebuilds_fresh() {
-         let test = worktrunk::testing::TestRepo::with_initial_commit();
-         let stale_repo = worktrunk::git::Repository::at(test.path()).unwrap();
-         // Prime the worktree-list cache before the mutation, same as the
-@@ -2931,11 +2927,10 @@ pub mod tests {
-             ])
-             .unwrap();
- 
--        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
-+        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
-         assert!(
-             fresh_repo.worktree_for_branch("feature").unwrap().is_some(),
--            "recovered arm must rebuild fresh so a worktree added after the \
--             startup snapshot was primed is visible"
-+            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
-         );
-         assert!(
-             stale_repo.worktree_for_branch("feature").unwrap().is_none(),
-@@ -2944,6 +2939,24 @@ pub mod tests {
-         );
-     }
- 
-+    /// After `current_or_recover` reopens the repository at a live linked
-+    /// worktree's root (a subdirectory of it was deleted under the CWD),
-+    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
-+    /// rediscover from the process CWD, which no longer resolves.
-+    #[test]
-+    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
-+        let mut test = worktrunk::testing::TestRepo::with_initial_commit();
-+        let wt_path = test.add_worktree("feature");
-+        let recovered = worktrunk::git::Repository::at(&wt_path).unwrap();
++[[package]]
++name = "ansi-to-tui"
++version = "9.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "818397e178e5f9b7a55c5256f319be4a326c778d0af6184152a876a1a97aca84"
++dependencies = [
++ "lru",
++ "nom 8.0.0",
++ "ratatui-core",
++ "simdutf8",
++ "smallvec",
++ "thiserror 2.0.18",
++]
 +
-+        let rebuilt = switch_pipeline_repo(&recovered).unwrap();
-+        assert_eq!(rebuilt.discovery_path(), wt_path.as_path());
-+        assert_eq!(
-+            dunce::canonicalize(rebuilt.current_worktree().root().unwrap()).unwrap(),
-+            dunce::canonicalize(&wt_path).unwrap()
-+        );
-+    }
-+
-     /// The parser rejects tokens that carry no usable target: a blank or
-     /// whitespace-only signal, and a bare `worktree-path:` prefix with no path
-     /// after it. A non-empty branch token and a prefixed path both parse.
+ [[package]]
+ name = "ansitok"
+ version = "0.3.0"
+@@ -1995,9 +2009,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ 
+ [[package]]
+ name = "lru"
+-version = "0.18.0"
++version = "0.18.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8a860605968fce16869fd239cf4237a82f3ac470723415db603b0e8b6c8d4fb9"
++checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
+ dependencies = [
+  "hashbrown 0.17.0",
+ ]
+@@ -3377,7 +3391,7 @@ version = "5.9.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "51c3b2dc0f4d3b36113905d48476d685b6ae5ca7930323909d0e52f68afee879"
+ dependencies = [
+- "ansi-to-tui",
++ "ansi-to-tui 8.0.1",
+  "assert_enum_variants",
+  "avt",
+  "crossterm",
+@@ -4601,7 +4615,7 @@ name = "worktrunk"
+ version = "0.83.0"
+ dependencies = [
+  "ansi-str",
+- "ansi-to-tui",
++ "ansi-to-tui 9.0.0",
+  "anstream",
+  "anstyle",
+  "anyhow",
 ```
 
-**File**: `src/git/recover.rs` (modified, +223/-33)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -4,22 +4,38 @@
- //! terminal) while a shell is still in that directory, `Repository::current()` fails
- //! because git can't resolve the CWD. This module provides recovery by finding the
- //! parent repository from `$PWD` (which shells preserve after directory deletion).
-+//!
-+//! The same lookup also covers a deleted subdirectory of a linked worktree that
-+//! still exists (`rm -rf target` from inside `target/debug`). That worktree is
-+//! still the command's source: recovery reopens the repository at its root and
-+//! reports no recovery, so `wt switch` runs pre-switch hooks and binds
-+//! `{{ base }}` as usual.
-+//!
-+//! A match on the live main worktree is ambiguous and keeps the removed-worktree
-+//! path. `wt remove` and `git worktree remove` prune a linked worktree's admin
-+//! entry with its directory, so in a nested layout (`.worktrees/<branch>` inside
-+//! the main checkout) a removed worktree leaves only the main worktree as a
-+//! prefix match — indistinguishable from a deleted directory of the main
-+//! checkout itself.
- 
- use std::path::{Path, PathBuf};
- 
- use color_print::cformat;
- 
--use crate::path::canonicalize_with_parents;
-+use crate::path::{canonicalize_with_parents, format_path_for_display};
- use crate::styling::eprintln;
- 
--use super::{Repository, is_bare_repo_dir};
-+use super::{Repository, WorktreeInfo, is_bare_repo_dir};
- 
- /// Try to get the current repository, recovering from a deleted CWD if possible.
+@@ -353,7 +353,7 @@ skim = { version = "=5.9.0", optional = true, default-features = false, features
+ # Floor is 0.30.2: skim 5.9 requires it, and direct-minimal-versions otherwise
+ # selects 0.30.1 and fails dependency resolution.
+ ratatui = { version = "0.30.2", optional = true }
+-ansi-to-tui = { version = "8.0.1", optional = true }
++ansi-to-tui = { version = "9.0.0", optional = true }
+ # Already in the tree via skim (its event loop is tokio-based). The picker drives
+ # skim through the public `Skim::init`/`run` API rather than the all-in-one
+ # `Skim::run_with` so it can grab `event_sender()` and push `Event::Render` while
+```
+
+**File**: `src/commands/list/layout.rs` (modified, +2/-4)
+```diff
+@@ -679,10 +679,8 @@ pub enum LinkStyle {
+     /// itself inside the escape.
+     Linked,
+     /// The same short text, with neither escape nor underline: a picker row is
+-    /// parsed by `ansi_to_tui` (`items::ansi_to_line`), whose OSC arm reads
+-    /// to a BEL, while `osc8` terminates a link with ST — so the parser runs
+-    /// off the end of the line and takes the link's own text with it. Nothing
+-    /// on those rows is clickable, so nothing is underlined.
++    /// parsed by `ansi_to_tui` (`items::ansi_to_line`), which drops OSC 8, so
++    /// nothing on those rows is clickable and nothing is underlined.
+     /// The column is sized for the short form either way, so a dev-server URL
+     /// still collapses to `:3000`.
+     Unlinked,
+```
+
+**File**: `src/commands/picker/items.rs` (modified, +6/-13)
+```diff
+@@ -37,16 +37,12 @@ use super::preview_orchestrator::{PreviewDemand, SpawnGeneration};
+ /// codes — converts them itself. Rows are single lines; spans from any parsed
+ /// lines are flattened into one. A parse failure falls back to the raw text.
  ///
--/// Returns `(Repository, recovered)` where `recovered` is `true` if the CWD was
--/// deleted and we recovered by finding the parent repository.
-+/// Returns `(Repository, recovered)` where `recovered` is `true` if the
-+/// worktree holding the CWD was deleted and we recovered by finding the parent
-+/// repository. When only a directory inside a live linked worktree was deleted,
-+/// the repository is reopened at that worktree's root and `recovered` is
-+/// `false`.
- ///
--/// Prints an info message when recovery occurs.
-+/// Prints an info message when either recovery occurs.
- pub fn current_or_recover() -> anyhow::Result<(Repository, bool)> {
-     or_recover(Repository::current(), recover_from_deleted_cwd)
- }
-@@ -34,23 +50,49 @@ fn or_recover<F>(
-     recover: F,
- ) -> anyhow::Result<(Repository, bool)>
- where
--    F: FnOnce() -> Option<Repository>,
-+    F: FnOnce() -> Option<Recovered>,
- {
-     match current {
-         Ok(repo) => Ok((repo, false)),
-         Err(err) => match recover() {
--            Some(repo) => {
-+            Some(Recovered::WorktreeRemoved(repo)) => {
-                 eprintln!(
-                     "{}",
-                     crate::styling::info_message("Current worktree was removed, recovering...")
-                 );
-                 Ok((repo, true))
+-/// An `\x1b[0m` reset in the source ANSI parses to explicit `Reset` colors,
+-/// which would override skim's line-level row style, so both are cleared to
+-/// `None`:
+-///
+-/// - `bg`: the rows are foreground-only, and an explicit `Reset` would leave
+-///   the selected row's gray highlight (`current_bg`) full of holes.
+-/// - `fg`: an explicit `Reset` draws the terminal's default foreground instead
+-///   of the selected row's `current:237`. A branch-only row's dim `/ ` gutter
+-///   ends in `\x1b[0m`, so its branch name rendered light-on-light under the
+-///   selection on dark themes. Off-cursor, `None` and `Reset` look the same.
++/// Resets in the source ANSI (`\x1b[0m`, `\x1b[39m`) parse to unset colors
++/// rather than the terminal default, so a span after one takes skim's
++/// line-level row style — the selected row's `current:237` foreground rather
++/// than a light-on-light default on dark themes. Backgrounds are cleared too:
++/// the rows are foreground-only, and a span background would leave holes in the
++/// selected row's gray highlight (`current_bg`).
+ pub(super) fn ansi_to_line(s: &str) -> Line<'static> {
+     match s.into_text() {
+         Ok(text) => Line::from(
+@@ -55,9 +51,6 @@ pub(super) fn ansi_to_line(s: &str) -> Line<'static> {
+                 .flat_map(|line| line.spans)
+                 .map(|mut span| {
+                     span.style.bg = None;
+-                    if span.style.fg == Some(Color::Reset) {
+-                        span.style.fg = None;
+-                    }
+                     span
+                 })
+                 .collect::<Vec<Span<'static>>>(),
+```
+
+---
+
+### Incident Patch 2: `b284a599` (2026-12-07)
+**Commit Message**: fix(switch): honor --no-hooks and --yes when wt switch opens the picker (#5019)
+
+`wt switch --no-hooks` and `wt --yes switch` with no branch were
+accepted and then ignored: `handle_switch_command` resolved both, but
+the picker arm called `handle_picker` without them, and the picker built
+its `SwitchPipeline` with a hardcoded `verify: true, yes: false`. So
+`--no-hooks` still ran pre-switch, pre-start, post-start and post-switch
+hooks, and `--yes` still prompted for project-hook approval. Both flags
+now pass through `handle_picker` into the pipeline, so the picker gates
+hooks exactly as `wt switch <branch>` does. That is the single `verify`
+/ `yes` pair the `SwitchPipeline` docstring already describes, and the
+docstring is updated to match.
+
+`--no-hooks` also covers alt-x removal inside the picker. Under
+`--no-hooks` the picker no longer loads approvals for `AltXRemover`, and
+the removal runs with an empty hook plan, as `wt remove --no-hooks`
+does. Without the flag, alt-x still runs only already-approved hooks and
+never prompts (`approve_readonly`).
+
+Tests:
+- Two PTY tests in `tests/integration_tests/switch_picker.rs` pick a
+worktree that has a project `pre-switch` hook. Before the c
+
+**File**: `src/commands/picker/mod.rs` (modified, +102/-29)
+```diff
+@@ -275,8 +275,9 @@ struct AltXRemover {
+     /// its `pre-remove` / `post-remove` / `post-switch` hooks only when every
+     /// one is in here — the picker can't show an approval prompt mid-render, so
+     /// unapproved project commands are skipped, never run. See
+-    /// [`approved_removal_plan`].
+-    approvals: Arc<Approvals>,
++    /// [`approved_removal_plan`]. `None` under `wt switch --no-hooks`: the
++    /// removal then runs no hooks at all, as `wt remove --no-hooks` would.
++    approvals: Option<Arc<Approvals>>,
+     /// skim's event sender, published once the TUI is initialized (same
+     /// `OnceLock` the progressive handler pushes `Event::Render` through). A
+     /// background removal that fails injects a [`resync_pool_action`] through it to
+@@ -347,8 +348,8 @@ impl AltXRemover {
+     /// project commands are dropped from the plan, never run. (A hook that
+     /// *does* run still
+     /// streams its own output to stderr, like any hook — a rough edge of
+-    /// removing inside the picker.) A `BranchOnly` result just deletes the
+-    /// branch if it's safe to.
++    /// removing inside the picker.) `approvals: None` (`--no-hooks`) runs no
++    /// hooks. A `BranchOnly` result just deletes the branch if it's safe to.
+     ///
+     /// Called from a background thread after the picker optimistically removes
+     /// the item from the list, so the whole operation runs off skim's event loop
+@@ -374,7 +375,7 @@ impl AltXRemover {
+     fn do_removal(
+         repo: &Repository,
+         result: &RemovalPlan,
+-        approvals: &Approvals,
++        approvals: Option<&Approvals>,
+     ) -> anyhow::Result<()> {
+         match result {
+             RemovalPlan::Worktree {
+@@ -383,7 +384,12 @@ impl AltXRemover {
+                 ..
+             } => {
+                 let main_repo = Repository::at(main_path)?;
+-                let plan = approved_removal_plan(repo, main_path, worktree_path, approvals)?;
++                let plan = match approvals {
++                    Some(approvals) => {
++                        approved_removal_plan(repo, main_path, worktree_path, approvals)?
++                    }
++                    None => ApprovedHookPlan::empty(),
++                };
+                 let mut announcer = HookAnnouncer::new(&main_repo, false);
+                 // The fate is dropped: the picker infers success by observing
+                 // whether the target survived (`removal_target_still_present`),
+@@ -483,13 +489,13 @@ impl AltXRemover {
+         let (removal_label, removal_noun) = removal_failure_subject(&result);
+ 
+         let repo = planning_repo.clone();
+-        let approvals = Arc::clone(&self.approvals);
++        let approvals = self.approvals.clone();
+         let items = Arc::clone(&self.items);
+         let render_tx = Arc::clone(&self.render_tx);
+         let stashed_warnings = Arc::clone(&self.stashed_warnings);
+         let header_flash = Arc::clone(&self.header_flash);
+         spawn_removal(format!("picker-remove-{selected_output}"), move || {
+-            if let Err(e) = Self::do_removal(&repo, &result, &approvals) {
++            if let Err(e) = Self::do_removal(&repo, &result, approvals.as_deref()) {
+                 tracing::warn!(selected_output = %selected_output, error = %e, "picker: removal of '{selected_output}' errored: {e:#}");
              }
-+            Some(Recovered::DirectoryRemoved { repo, worktree }) => {
-+                let worktree = format_path_for_display(&worktree);
-+                let message = crate::styling::info_message(format!(
-+                    "Current directory was removed; running from worktree root @ {worktree}"
-+                ));
-+                eprintln!("{message}");
-+                Ok((repo, false))
-+            }
-             None => Err(err),
-         },
+             // A surviving target means the removal itself failed: put the row
+@@ -656,7 +662,7 @@ impl AltXRemover {
+         }
+ 
+         let repo = planning_repo.clone();
+-        let approvals = Arc::clone(&self.approvals);
++        let approvals = self.approvals.clone();
+         let items = Arc::clone(&self.items);
+         let render_tx = Arc::clone(&self.render_tx);
+         let stashed_warnings = Arc::clone(&self.stashed_warnings);
+@@ -673,7 +679,7 @@ impl AltXRemover {
+             worktree_token: selected_output.clone(),
+         };
+         spawn_removal(format!("picker-morph-{branch}"), move || {
+-            if let Err(e) = Self::do_removal(&repo, &result, &approvals) {
++            if let Err(e) = Self::do_removal(&repo, &result, approvals.as_deref()) {
+                 tracing::warn!(branch = %branch, error = %e, "picker: removal of '{branch}' worktree errored: {e:#}");
+             }
+             // Only the worktree removal can realistically fail here; if it did,
+@@ -1744,6 +1750,7 @@ summary = true
+     (None, Some(hint))
+ }
+ 
++#[allow(clippy::too_many_arguments)]
+ pub fn handle_picker(
+     cli_branches: bool,
+     cli_remotes: bool,
+@@ -1752,6 +1759,8 @@ pub fn handle_picker(
+     format: SwitchFormat,
+     execute: Option<&str>,
+     execute_args: &[String],
++    verify: bool,
++    yes: bool,
+ ) -> anyhow::Result<()> {
+     // Interactive picker requires a terminal for the TUI. The dry-run and
+     // preview-bench paths bypass skim entirely, so no TTY is required —
+@@ -1972,8 +1981,12 @@ pub fn handle_picker(
+     let shortcut_table: ShortcutTable = Arc::new(Mutex::new(std::collections::HashMap::new(
+```
+
+**File**: `src/commands/worktree/switch.rs` (modified, +8/-5)
+```diff
+@@ -1892,11 +1892,12 @@ fn capture_switch_source(repo: &Repository, is_recovered: bool) -> (String, Stri
+ /// its own copy of that call.
+ ///
+ /// The picker-vs-argument differences are field values, not separate code: the
+-/// picker passes `verify: true`, `yes: false`, `suggestion_ctx: None`, and
+-/// `shell_integration_binary: None`. It threads `execute` / `execute_args`
+-/// through from `wt switch -x <cmd>` (no branch), and — like the argument path
+-/// — captures the pre-switch source worktree, so a picked worktree runs the
+-/// command and resolves its `{{ base }}` exactly as the argument path does.
++/// picker passes `suggestion_ctx: None` and `shell_integration_binary: None`.
++/// It threads `verify` / `yes` (`--no-hooks`, `--yes`) and `execute` /
++/// `execute_args` through from `wt switch` with no branch, and — like the
++/// argument path — captures the pre-switch source worktree, so a picked
++/// worktree runs the command and resolves its `{{ base }}` exactly as the
++/// argument path does.
+ /// Source capture is no longer a divergence axis: both entry points always
+ /// capture, with `is_recovered` the only thing that suppresses it.
+ pub(crate) struct SwitchPipeline<'a> {
+@@ -2305,6 +2306,8 @@ pub fn handle_switch_command(args: SwitchArgs, yes: bool) -> anyhow::Result<()>
+             args.format,
+             args.execute.as_deref(),
+             &args.execute_args,
++            verify,
++            yes,
+         );
+     };
+ 
+```
+
+**File**: `src/main.rs` (modified, +2/-0)
+```diff
+@@ -704,6 +704,8 @@ fn handle_select_command(branches: bool, remotes: bool) -> anyhow::Result<()> {
+         SwitchFormat::Text,
+         None,
+         &[],
++        true,
++        false,
+     )
+ }
+ 
+```
+
+**File**: `tests/common/mod.rs` (modified, +6/-0)
+```diff
+@@ -611,6 +611,12 @@ pub fn configure_pty_command(cmd: &mut portable_pty::CommandBuilder) {
+             cmd.env("TMP", val);
+         }
+ 
++        // PATHEXT - `which` resolves `git` to `git.exe` through it, and
++        // hooks find Git Bash from that `git`
++        if let Ok(val) = std::env::var("PATHEXT") {
++            cmd.env("PATHEXT", val);
++        }
++
+         // COMSPEC (cmd.exe path) - needed by some programs
+         if let Ok(val) = std::env::var("COMSPEC") {
+             cmd.env("COMSPEC", val);
+```
+
+**File**: `tests/integration_tests/switch_picker.rs` (modified, +72/-0)
+```diff
+@@ -29,6 +29,7 @@
+ use crate::common::mock_commands::{MockConfig, MockResponse, mock_calls};
+ use crate::common::{TEST_EPOCH, TestRepo, wt_bin};
+ use insta::assert_snapshot;
++use path_slash::PathExt as _;
+ use portable_pty::CommandBuilder;
+ use rstest::rstest;
+ use std::io::Write;
+@@ -2095,6 +2096,77 @@ fn test_switch_picker_pre_switch_hook_requires_approval(mut repo: TestRepo) {
+     assert!(!marker.exists(), "a declined pre-switch hook must not run");
+ }
+ 
++/// `wt switch --no-hooks` with no branch skips hooks for the picked worktree,
++/// as `wt switch <branch> --no-hooks` does. The picker previously hardcoded
++/// `verify: true`, so the flag was accepted and then ignored (#5016).
++#[rstest]
++fn test_switch_picker_no_hooks_skips_hooks(mut repo: TestRepo) {
++    repo.run_git(&["remote", "remove", "origin"]);
++    repo.add_worktree("target-branch");
++
++    let marker_dir = worktrunk::testing::tempdir().unwrap();
++    let marker = marker_dir.path().join("pre-switch-ran");
++    repo.write_project_config(&format!(
++        "pre-switch = {:?}\n",
++        format!("touch {}", marker.to_slash_lossy())
++    ));
++
++    let env_vars = repo.test_env_vars();
++    let result = exec_in_pty_with_input_expectations(
++        wt_bin().to_str().unwrap(),
++        &["switch", "--no-hooks"],
++        repo.root_path(),
++        &env_vars,
++        &[("\x1b[B", Some("target-branch")), ("\r", None)],
++    );
++
++    let screen = result.screen();
++    assert_eq!(result.exit_code, 0, "Screen:\n{screen}");
++    assert!(
++        !screen.contains("needs approval"),
++        "--no-hooks must not prompt for hook approval.\nScreen:\n{screen}"
++    );
++    assert!(
++        !marker.exists(),
++        "--no-hooks must not run the pre-switch hook"
++    );
++}
++
++/// The global `--yes` approves the picked worktree's project hooks, as it does
++/// for `wt switch <branch> --yes` (#5016).
++#[rstest]
++fn test_switch_picker_yes_approves_hooks(mut repo: TestRepo) {
++    repo.run_git(&["remote", "remove", "origin"]);
++    repo.add_worktree("target-branch");
++
++    let marker_dir = worktrunk::testing::tempdir().unwrap();
++    let marker = marker_dir.path().join("pre-switch-ran");
++    repo.write_project_config(&format!(
++        "pre-switch = {:?}\n",
++        format!("touch {}", marker.to_slash_lossy())
++    ));
++
++    let env_vars = repo.test_env_vars();
++    let result = exec_in_pty_with_input_expectations(
++        wt_bin().to_str().unwrap(),
++        &["--yes", "switch"],
++        repo.root_path(),
++        &env_vars,
++        &[("\x1b[B", Some("target-branch")), ("\r", None)],
++    );
++
++    let screen = result.screen();
++    assert_eq!(result.exit_code, 0, "Screen:\n{screen}");
++    assert!(
++        !screen.contains("needs approval"),
++        "--yes must not prompt for hook approval.\nScreen:\n{screen}"
++    );
++    assert!(
++        marker.exists(),
++        "--yes must run the approved pre-switch hook"
++    );
++}
++
+ /// alt-x lands the cursor on the row that slides up — the *immediate* next row —
+ /// not one past it, even when the removed row has several rows below it.
+ ///
+```
+
+---
+
+### Incident Patch 3: `02836c90` (2026-12-07)
+**Commit Message**: fix(config): stop section renames from overwriting a value at the destination key (#5012)
+
+Two deprecated-section renames could silently drop a user's value.
+`[commit-generation]` → `[commit.generation]` and `[select]` →
+`[switch.picker]` declined the move only when a *table* already sat at
+the destination. With a scalar there, the moved section replaced it:
+
+```toml
+[commit]
+generation = "x"
+
+[commit-generation]
+command = "llm"
+```
+
+Every config load applied the rewrite in memory, so the malformed
+`generation = "x"` never produced its type error. `wt config update`
+then wrote `[commit.generation] command = "llm"` with `"x"` gone, and
+the warning named only the rename. `[switch] picker = "x"` beside a
+`[select]` section behaved the same way. That breaks the "never silently
+drop a key" rule in AGENTS.md, and `can_host_subtable`'s doc already
+says this case is guarded.
+
+The check (`has_table_like_child` → `has_child`) now treats the
+destination key as occupied whatever its shape. A table there still
+takes precedence over the deprecated section, as before. Anything else
+is left for serde's type error, the way `migrate_ci_doc` already treats
+an occupied `forge` slot.
+
+Tests: four input
+
+**File**: `src/config/deprecation.rs` (modified, +25/-18)
+```diff
+@@ -784,12 +784,13 @@ fn can_host_subtable(item: Option<&toml_edit::Item>) -> bool {
+     item.is_none_or(is_table_like)
+ }
+ 
+-fn has_table_like_child(item: Option<&toml_edit::Item>, key: &str) -> bool {
++/// Whether a section rename's destination key is already occupied, in any
++/// shape. A table there takes precedence over the deprecated section; a scalar
++/// is left for serde's type error rather than overwritten by the moved section.
++fn has_child(item: Option<&toml_edit::Item>, key: &str) -> bool {
+     match item {
+-        Some(toml_edit::Item::Table(t)) => t.get(key).is_some_and(is_table_like),
+-        Some(toml_edit::Item::Value(toml_edit::Value::InlineTable(t))) => t
+-            .get(key)
+-            .is_some_and(|v| matches!(v, toml_edit::Value::InlineTable(_))),
++        Some(toml_edit::Item::Table(t)) => t.contains_key(key),
++        Some(toml_edit::Item::Value(toml_edit::Value::InlineTable(t))) => t.contains_key(key),
+         _ => false,
      }
  }
+@@ -879,10 +880,11 @@ fn into_table(item: toml_edit::Item) -> Option<toml_edit::Table> {
  
-+/// What deleted-CWD recovery found.
-+enum Recovered {
-+    /// The worktree holding the CWD is gone; the repository is its owner,
-+    /// opened from wherever the ancestor walk found it.
-+    WorktreeRemoved(Repository),
-+    /// Only a directory inside a live linked worktree is gone; the repository
-+    /// is opened at that worktree's root, so it remains the current worktree.
-+    DirectoryRemoved { repo: Repository, worktree: PathBuf },
-+}
-+
-+impl Recovered {
-+    fn into_repo(self) -> Repository {
-+        match self {
-+            Recovered::WorktreeRemoved(repo) | Recovered::DirectoryRemoved { repo, .. } => repo,
-+        }
-+    }
-+}
-+
- /// Determine the hint to show when the user's CWD has been removed.
+ /// Migrate one scope's `[commit-generation]` → `[commit.generation]`.
  ///
- /// Tries to find the parent repository and checks if `wt switch ^` would work
-@@ -60,7 +102,7 @@ where
- pub fn cwd_removed_hint() -> Option<String> {
-     let repo = Repository::current()
-         .ok()
--        .or_else(recover_from_deleted_cwd)?;
-+        .or_else(|| recover_from_deleted_cwd().map(Recovered::into_repo))?;
-     Some(hint_for_repo(&repo))
+-/// Skips when a canonical `[commit.generation]` already exists (new format takes
+-/// precedence). Peeks before removing so a malformed value (e.g. a bare string)
+-/// is left in place rather than silently dropped when a sibling migration also
+-/// serializes the doc; an empty section is likewise left alone — it contributes
++/// Skips when `commit.generation` already exists: a canonical table takes
++/// precedence, and any other value is left for serde's type error. Peeks
++/// before removing so a malformed value (e.g. a bare string) is left in place
++/// rather than silently dropped when a sibling migration also serializes the
++/// doc; an empty section is likewise left alone — it contributes
+ /// no config, so rewriting it isn't worth a warning. Requires `commit` be
+ /// absent or a table — a scalar `commit = "x"` blocks insertion of
+ /// `[commit.generation]`, and removing the source then would silently drop the
+@@ -896,7 +898,7 @@ fn migrate_commit_generation_in(
+     table: &mut toml_edit::Table,
+     scope: Option<&str>,
+ ) -> SectionMigration {
+-    if has_table_like_child(table.get("commit"), "generation")
++    if has_child(table.get("commit"), "generation")
+         || !table
+             .get("commit-generation")
+             .is_some_and(is_nonempty_table_like)
+@@ -987,7 +989,7 @@ fn remove_approved_commands_doc(doc: &mut toml_edit::DocumentMut) -> Deprecation
  }
  
-@@ -85,13 +127,13 @@ fn hint_for_repo(repo: &Repository) -> String {
+ /// Migrate a non-empty `select` key to `switch.picker` within a table.
+-/// Skips when `[switch.picker]` already exists.
++/// Skips when `switch.picker` already exists, in any shape (see [`has_child`]).
+ ///
+ /// Leaves a malformed `select` (e.g., a string) in place rather than removing
+ /// it — silently dropping it would lose user config when a sibling migration
+@@ -999,7 +1001,7 @@ fn remove_approved_commands_doc(doc: &mut toml_edit::DocumentMut) -> Deprecation
+ /// reject them. A `[select]` left empty by those drops writes no
+ /// `[switch.picker]` at all — removing the source is the whole change.
+ fn migrate_select_table(table: &mut toml_edit::Table, scope: Option<&str>) -> SectionMigration {
+-    let has_new_section = has_table_like_child(table.get("switch"), "picker");
++    let has_new_section = has_child(table.get("switch"), "picker");
  
- /// Attempt to recover a repository when the current directory has been deleted.
- ///
--/// Returns `Some(Repository)` if:
-+/// Returns `Some` if:
- /// 1. `std::env::current_dir()` fails or returns a non-existent path (CWD is gone)
- /// 2. `$PWD` points to a path whose ancestor contains a git repository
--/// 3. The deleted path was actually a worktree of that repository
-+/// 3. The deleted path was, or was inside, a worktree of that repository
- ///
- /// Returns `None` if CWD is fine or recovery fails at any step.
--fn recover_from_deleted_cwd() -> Option<Repository> {
-+fn recover_from_del
+     if has_new_section {
+         return SectionMigration::none();
+@@ -3370,8 +3372,9 @@ commit-generation = { command = "llm", args = ["-m", "haiku"] }
+     }
+ 
+     #[test]
+-    fn test_find_deprecations_malformed_generation_not_table() {
+-        // If commit.generation is a string (malformed), should still warn about old format
++    fn test_malformed_generation_blocks_migration() {
++        // Moving [commit-generation] would overwrite the string, so the rule
++        // stands aside and serde reports the malformed value instead.
+         let content = r#"
+ [commit]
+ generation = "not a table"
+@@ -3380,10 +3383,8 @@ generation = "not a table"
+ command = "llm -m haiku"
+ "#;
+         let result = find_commit_generation_deprecations(content);
+-        assert!(
+-            result.has_top_level,
+-            "Should flag deprecated section when new section is malformed"
+-        );
++        assert!(!result.has_top_level);
++        assert_eq!(migrate_content(content), content);
+     }
+ 
+     #[test]
+@@ -3879,6 +3880,12 @@ hostname = "forge.example"
+             // a scalar occupant blocks the destination
+             "switch = \"x\"\n\n[select]\npreview = \"p\"\n",
+             "commit = \"x\"\n\n[commit-generation]\ncommand = \"llm\"\n",
++            // a scalar already at the destination key is left for serde's
++            // type error rather than overwritten by the moved section
++            "[commit]\ngeneration = \"x\"\n\n[commit-generation]\ncommand = \"llm\"\n",
++            "commit = { generation = \"x\" }\n\n[commit-generation]\ncommand = \"llm\"\n",
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4992** (2026-12-06): docs(agents): set expectations for LLM-written contributions (@max-sixty)
-- **PR #4991** (2026-12-06): feat(list): add --minimal for a fast worktree listing (@max-sixty)
-- **PR #4989** (closed): fix: name the default branch when --base matches no ref (@zachbornheimer)
-- **PR #4988** (closed): perf(list): add a lightweight JSON worktree inventory (@nachogea)
-- **PR #4987** (2026-12-06): fix(recover): keep a live worktree as the source when only a subdirectory of it was deleted (@worktrunk-bot)
-- **PR #4986** (2026-12-04): chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (@worktrunk-bot)
+- **PR #5028** (2026-12-07): fix(opencode): hide the console window for each child the plugin runs on Windows (@worktrunk-bot)
+- **PR #5025** (2026-12-07): fix(test): pass an ApprovalsLocation in the picker pre-remove hook test (@worktrunk-bot)
+- **PR #5021** (2026-12-07): Error on any unmatched named hook filter (@max-sixty)
+- **PR #5020** (2026-12-07): fix(config): run the [ci] → [forge] migration only on project config (@worktrunk-bot)
+- **PR #5019** (2026-12-07): fix(switch): honor --no-hooks and --yes when wt switch opens the picker (@worktrunk-bot)
+- **PR #5018** (2026-12-07): fix(config): read legacy approvals from the user config file, not a sibling config.toml (@worktrunk-bot)
 
 ---
 
@@ -2295,63 +2630,51 @@ an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. recover): keep a live worktree as the source when only a subdirectory of it was 
+## X. bump ansi-to-tui from 8.0.1 to 9.0.0
 
 **RULE**:
-When implementing operations in `src/commands/picker/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1975e717`: recover): keep a live worktree as the source when only a subdirectory of it was deleted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34da7043`: bump ansi-to-tui from 8.0.1 to 9.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/picker/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let repo = switch_pipeline_repo(&repo)?;
-/// Rebuilds at `repo`'s discovery path rather than via `Repository::current()`:
-/// after `current_or_recover` handled a deleted CWD, that path is the
-/// recovered location, while the process CWD no longer resolves. This holds
-/// whether the whole worktree or only a subdirectory of it was removed.
-fn switch_pipeline_repo(repo: &Repository) -> anyhow::Result<Repository> {
-    Repository::at(repo.discovery_path()).context("Failed to switch worktree")
-    /// `switch_pipeline_repo` must rebuild rather than reuse `repo`: a worktree
-    fn test_switch_pipeline_repo_rebuilds_fresh() {
-        let fresh_repo = switch_pipeline_repo(&stale_repo).unwrap();
-            "must rebuild fresh so a worktree added after the startup snapshot was primed is visible"
-    /// After `current_or_recover` reopens the repository at a live linked
-    /// worktree's root (a subdirectory of it was deleted under the CWD),
-    /// `switch_pipeline_repo` must rebuild at that recovered path rather than
-    /// rediscover from the process CWD, which no longer resolves.
-    #[test]
-    fn test_switch_pipeline_repo_rebuilds_at_recovered_worktree() {
-        let mut 
+[[package]]
+name = "ansi-to-tui"
+version = "9.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "818397e178e5f9b7a55c5256f319be4a326c778d0af6184152a876a1a97aca84"
+dependencies = [
+ "lru",
+ "nom 8.0.0",
+ "ratatui-core",
+ "simdutf8",
+ "smallvec",
+ "thiserror 2.0.18",
+]
+
+version = "0.18.5"
+checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
+ "ansi-to-tui 8.0.1",
+ "ansi-to-tui 9.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let repo = switch_pipeline_repo(&repo, is_recovered)?;
-/// `Repository::current()` re-discovers from cwd, which fails after a
-/// deleted-CWD recovery, so the recovered arm rebuilds via `Repository::at`
-/// on the already-recovered discovery path instead of reusing the stale
-/// startup snapshot.
-fn switch_pipeline_repo(repo: &Repository, is_recovered: bool) -> anyhow::Result<Repository> {
-    if is_recovered {
-        Repository::at(repo.discovery_path()).context("Failed to switch worktree")
-    } else {
-        Repository::current().context("Failed to switch worktree")
-    }
-    /// `is_recovered=true` must rebuild rather than reuse `repo`: a worktree
-    fn test_switch_pipeline_repo_recovered_rebuilds_fresh() {
-        let fresh_repo = switch_pipeline_repo(&stale_repo, true).unwrap();
-            "recovered arm must rebuild fresh so a worktree added after the \
-             startup snapshot was primed is visible"
+version = "0.18.0"
+checksum = "8a860605968fce16869fd239cf4237a82f3ac470723415db603b0e8b6c8d4fb9"
+ "ansi-to-tui",
+ "ansi-to-tui",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1975e717` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34da7043` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

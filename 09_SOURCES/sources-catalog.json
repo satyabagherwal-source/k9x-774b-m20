@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "0cf5d8c6",
+    "sourceVersion": "eb668c5d",
     "license": "Apache-2.0",
-    "contentHash": "66ba7c762e38ab3fc8ccb566a37c12f6127bfe34313f05a35e794640dba087de",
-    "lastHarvestedAt": "2026-12-06T05:36:19.422Z",
+    "contentHash": "3ba3ba9fac1de73f8acc3cf6faf099bcaa8ea40c23d514328a4c49d709a92e3c",
+    "lastHarvestedAt": "2026-12-07T17:07:39.692Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "1ac54e35",
+    "sourceVersion": "f3572eba",
     "license": "NOASSERTION",
-    "contentHash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
-    "lastHarvestedAt": "2026-12-07T11:32:30.240Z",
+    "contentHash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
+    "lastHarvestedAt": "2026-12-07T17:07:50.837Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "41d66b9c",
+    "sourceVersion": "3bb9a8c9",
     "license": "Apache-2.0",
-    "contentHash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
-    "lastHarvestedAt": "2026-12-05T18:09:03.618Z",
+    "contentHash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
+    "lastHarvestedAt": "2026-12-07T17:07:47.939Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -10093,10 +10093,10 @@
     "repository": "QwikDev/qwik",
     "platform": "github",
     "sourceUrl": "https://github.com/QwikDev/qwik",
-    "sourceVersion": "2ca1e617",
+    "sourceVersion": "ac0b8652",
     "license": "MIT",
-    "contentHash": "979cb780125510560619ff85b47d3c52acd044830a3c42f05c24b549ea0473d5",
-    "lastHarvestedAt": "2026-12-03T10:07:32.595Z",
+    "contentHash": "aa0131edc9904a98b5a0baacd1118240fd8845688d2d9d6db65cfd5ea7605a5e",
+    "lastHarvestedAt": "2026-12-07T17:07:42.733Z",
     "learningId": "learn-github-qwikdev-qwik"
   },
   "typewhisper-typewhisper-mac": {

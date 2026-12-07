@@ -16958,3 +16958,7 @@ Every entry in this ledger must capture:
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b08dbc7a` | Multi-dimensional audit evidence | 2026-12-07T16:45:38.125Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `62d643cc` | Multi-dimensional audit evidence | 2026-12-07T16:57:20.213Z |
 | `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `78cec516` | Multi-dimensional audit evidence | 2026-12-07T16:57:22.993Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `eb668c5d` | Multi-dimensional audit evidence | 2026-12-07T17:07:39.692Z |
+| `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `ac0b8652` | Multi-dimensional audit evidence | 2026-12-07T17:07:42.733Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3bb9a8c9` | Multi-dimensional audit evidence | 2026-12-07T17:07:47.939Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f3572eba` | Multi-dimensional audit evidence | 2026-12-07T17:07:50.837Z |

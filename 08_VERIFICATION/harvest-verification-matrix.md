@@ -16925,3 +16925,7 @@
 | `CYCLE-20261207-4NUV` | `2026-12-07T16:45:38.119Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12802` | Yes (`cce3a91a...`) |
 | `CYCLE-20261207-JPLB` | `2026-12-07T16:57:20.207Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12803` | Yes (`23cbe195...`) |
 | `CYCLE-20261207-JRQK` | `2026-12-07T16:57:22.988Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12804` | Yes (`6ada57c2...`) |
+| `CYCLE-20261207-WZL2` | `2026-12-07T17:07:39.686Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12805` | Yes (`3ba3ba9f...`) |
+| `CYCLE-20261207-X1XK` | `2026-12-07T17:07:42.728Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12806` | Yes (`aa0131ed...`) |
+| `CYCLE-20261207-X5Y5` | `2026-12-07T17:07:47.933Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12807` | Yes (`cab43b51...`) |
+| `CYCLE-20261207-X86N` | `2026-12-07T17:07:50.831Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12808` | Yes (`d29fd0fc...`) |
