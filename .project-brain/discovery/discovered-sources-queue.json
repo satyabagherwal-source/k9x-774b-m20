@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T14:40:02.118Z",
+  "updated_at": "2026-12-07T14:51:30.889Z",
   "stats": {
-    "total_discovered": 15383,
-    "approved_pending_harvest": 14623,
+    "total_discovered": 15387,
+    "approved_pending_harvest": 14627,
     "harvested_count": 0,
     "rejected_count": 760,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14620,
+      "COMMUNITY_AND_EXPERT": 14624,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -333136,6 +333136,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-A2A069D27117": {
+      "id": "SRC-A2A069D27117",
+      "url": "https://github.com/scrapinghub/dateparser/blob/master/CONTRIBUTING.rst",
+      "title": "https://github.com/scrapinghub/dateparser/blob/master/CONTRIBUTING.rst",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:51:28.710Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
+        "fileName": "scrapinghub-dateparser-learnings.md"
+      }
+    },
+    "SRC-A1E276E58031": {
+      "id": "SRC-A1E276E58031",
+      "url": "https://redirect.github.com/googleapis/go-genproto",
+      "title": "https://redirect.github.com/googleapis/go-genproto",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:51:30.530Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-AD06ACF18A02": {
+      "id": "SRC-AD06ACF18A02",
+      "url": "https://developer.mend.io/github/prometheus/prometheus",
+      "title": "https://developer.mend.io/github/prometheus/prometheus",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:51:30.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-7539666619C1": {
+      "id": "SRC-7539666619C1",
+      "url": "https://redirect.github.com/prometheus/client_golang",
+      "title": "https://redirect.github.com/prometheus/client_golang",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:51:30.889Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
       }
     }
   }

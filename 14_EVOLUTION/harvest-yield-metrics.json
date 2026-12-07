@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T14:39:56.078Z",
-  "total_cycles_completed": 15959,
-  "total_learnings_persisted": 15959,
-  "total_rules_promoted": 13827,
+  "last_updated": "2026-12-07T14:50:45.033Z",
+  "total_cycles_completed": 15962,
+  "total_learnings_persisted": 15962,
+  "total_rules_promoted": 13830,
   "history": [
-    {
-      "timestamp": "2026-12-06T08:23:53.329Z",
-      "repository": "expo/expo",
-      "learningId": "learn-github-expo-expo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T08:25:06.997Z",
-      "repository": "black-forest-labs/flux-3-image-klein",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T08:25:37.379Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T08:43:31.349Z",
       "repository": "pyannote/speaker-diarization-community-1",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T14:39:56.078Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:35.929Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:37.997Z",
+      "repository": "scrapinghub/dateparser",
+      "learningId": "learn-github-scrapinghub-dateparser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:45.033Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

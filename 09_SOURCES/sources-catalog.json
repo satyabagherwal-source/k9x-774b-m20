@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "13e2a415",
+    "sourceVersion": "24980420",
     "license": "Apache-2.0",
-    "contentHash": "c6c6bb96a7cb8fbfa873939e246464255ef8147f61a38bdc94f7114e8cb37073",
-    "lastHarvestedAt": "2026-12-06T14:24:10.184Z",
+    "contentHash": "32bc3e45b19c6cd33072d1d1dfa601cf19a86b3a51434b9a102594807cb27262",
+    "lastHarvestedAt": "2026-12-07T14:50:45.026Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -9923,10 +9923,10 @@
     "repository": "scrapinghub/dateparser",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapinghub/dateparser",
-    "sourceVersion": "6fddb15f",
+    "sourceVersion": "51405bfb",
     "license": "BSD-3-Clause",
-    "contentHash": "52973b9f6f080faa69cb4fcf4958171ea136f84c0de980885b7b676be3d4bc5b",
-    "lastHarvestedAt": "2026-12-03T07:26:57.710Z",
+    "contentHash": "e2884d043376b22bd1e7c51b3f844234122333b7b947813e21fd817cea8687d2",
+    "lastHarvestedAt": "2026-12-07T14:50:37.990Z",
     "learningId": "learn-github-scrapinghub-dateparser"
   },
   "google-closure-compiler": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "cd835764",
+    "sourceVersion": "d5e30d86",
     "license": "MIT",
-    "contentHash": "4b0063212965f4e214ea1fad39426035f97308208da08b63e1bfe0cf660515ee",
-    "lastHarvestedAt": "2026-12-06T03:25:36.097Z",
+    "contentHash": "9a0b8e26d28a46251dc74e90b1d912af3f6c57231bc60ecf01a2938506eaf839",
+    "lastHarvestedAt": "2026-12-07T14:50:35.922Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

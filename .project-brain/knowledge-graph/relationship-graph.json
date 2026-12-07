@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T12:44:54.880Z",
+  "updated_at": "2026-12-07T14:51:26.555Z",
   "statistics": {
-    "total_nodes": 805,
+    "total_nodes": 806,
     "total_edges": 302,
     "domain_distribution": {
       "D": 444,
       "M": 1,
       "H": 178,
       "J": 27,
-      "K": 62,
+      "K": 63,
       "L": 14,
       "G": 1,
       "F": 47,
@@ -17958,6 +17958,28 @@
       ],
       "created_at": "2026-12-07T12:44:54.880Z",
       "updated_at": "2026-12-07T12:44:54.880Z"
+    },
+    "DOM-K-25AA92E0": {
+      "id": "DOM-K-25AA92E0",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: replace the 5 s wall-clock limits in two unit tests with a cou",
+      "summary": "Prevents defects observed in production commit `399acb51`: test: replace the 5 s wall-clock limits in two unit tests with a cou. Unvalidated -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://erkamyaman-rust-anything/erkamyaman-rust-anything-learnings.md",
+        "source_version": "d5e30d86",
+        "observed_at": "2026-12-07T14:50:34.326Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-rust-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-07T14:51:26.555Z",
+      "updated_at": "2026-12-07T14:51:26.555Z"
     }
   },
   "edges": [

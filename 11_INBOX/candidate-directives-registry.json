@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T14:40:03.196Z",
+  "last_updated": "2026-12-07T14:51:31.353Z",
   "directives": [
     {
       "id": "CD-001",
@@ -118870,6 +118870,70 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2D342E-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-0QDE",
+      "directive_title": "replace the 5 s wall-clock limits in two unit tests with a cou",
+      "source_repo": "erkamyaman/rust-anything",
+      "source_commit": "d5e30d86",
+      "staged_file": "11_INBOX/candidate-directives/CD-0QDE-replace-the-5-s-wall-clock-limits-in-two-unit-tests-with-a-cou.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1V8B",
+      "directive_title": "DST offsets in relative dates",
+      "source_repo": "scrapinghub-dateparser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1V8B-dst-offsets-in-relative-dates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0XE2",
+      "directive_title": "update github.com/google/pprof digest to 5fc685c",
+      "source_repo": "prometheus/prometheus",
+      "source_commit": "24980420",
+      "staged_file": "11_INBOX/candidate-directives/CD-0XE2-update-github-com-google-pprof-digest-to-5fc685c.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1TLP",
+      "directive_title": "test: replace the 5 s wall-clock limits in two unit tests with a cou",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1TLP-test-replace-the-5-s-wall-clock-limits-in-two-unit-tests-with-a-cou.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E63BD3",
+      "directive_title": "DST offsets in relative dates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "scrapinghub-dateparser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E63BD3-dst-offsets-in-relative-dates.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-1WUJ",
+      "directive_title": "deps): update github.com/google/pprof digest to 5fc685c",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1WUJ-deps-update-github-com-google-pprof-digest-to-5fc685c.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
     }
   ]
 }

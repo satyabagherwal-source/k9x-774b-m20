@@ -16886,3 +16886,7 @@
 | `CYCLE-20261207-9D4X` | `2026-12-07T14:29:19.425Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12771` | Yes (`77dcf5fe...`) |
 | `CYCLE-20261207-MU9B` | `2026-12-07T14:39:48.143Z` | `miso-belica/jusText` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12772` | Yes (`e7206fb3...`) |
 | `CYCLE-20261207-N0DF` | `2026-12-07T14:39:56.067Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12773` | Yes (`3bbb16b5...`) |
+| `CYCLE-20261207-0Q31` | `2026-12-07T14:50:35.917Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12774` | Yes (`9a0b8e26...`) |
+| `CYCLE-20261207-0ROH` | `2026-12-07T14:50:37.985Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12775` | Yes (`e2884d04...`) |
+| `CYCLE-20261207-0X3X` | `2026-12-07T14:50:45.021Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12776` | Yes (`32bc3e45...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T14:51:26.559Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-25AA92E0` [Domain K] | Yes (`9f70eb81...`) |

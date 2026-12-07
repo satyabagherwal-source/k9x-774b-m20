@@ -16919,3 +16919,7 @@ Every entry in this ledger must capture:
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `bc2dac4e` | Multi-dimensional audit evidence | 2026-12-07T14:29:19.429Z |
 | `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `541ce3b4` | Multi-dimensional audit evidence | 2026-12-07T14:39:48.148Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `55a858e2` | Multi-dimensional audit evidence | 2026-12-07T14:39:56.072Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `d5e30d86` | Multi-dimensional audit evidence | 2026-12-07T14:50:35.922Z |
+| `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `51405bfb` | Multi-dimensional audit evidence | 2026-12-07T14:50:37.990Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `24980420` | Multi-dimensional audit evidence | 2026-12-07T14:50:45.026Z |
+| `learn-dom-k-25aa92e0` | `project://erkamyaman-rust-anything` | `d5e30d86` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-07T14:51:26.559Z |

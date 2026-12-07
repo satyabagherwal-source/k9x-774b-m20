@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-V2NJ",
-    "timestamp": "2026-12-05T08:10:57.199Z",
-    "repository": "Lightricks/LTX-2.5",
-    "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-XWZ6",
-    "timestamp": "2026-12-05T08:13:09.810Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-Y3JH",
-    "timestamp": "2026-12-05T08:13:18.317Z",
-    "repository": "uzairansaruzi/hermex",
-    "learningId": "learn-github-uzairansaruzi-hermex",
-    "contentHash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-JNAW",
     "timestamp": "2026-12-05T08:30:03.704Z",
     "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -7490,6 +7445,51 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0Q31",
+    "timestamp": "2026-12-07T14:50:35.917Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "9a0b8e26d28a46251dc74e90b1d912af3f6c57231bc60ecf01a2938506eaf839",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0ROH",
+    "timestamp": "2026-12-07T14:50:37.985Z",
+    "repository": "scrapinghub/dateparser",
+    "learningId": "learn-github-scrapinghub-dateparser",
+    "contentHash": "e2884d043376b22bd1e7c51b3f844234122333b7b947813e21fd817cea8687d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-0X3X",
+    "timestamp": "2026-12-07T14:50:45.021Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "32bc3e45b19c6cd33072d1d1dfa601cf19a86b3a51434b9a102594807cb27262",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

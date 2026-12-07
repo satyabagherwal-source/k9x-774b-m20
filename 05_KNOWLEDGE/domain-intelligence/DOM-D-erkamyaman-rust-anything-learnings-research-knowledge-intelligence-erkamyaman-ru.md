@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T22:16:27.403Z",
+  "timestamp": "2026-12-07T14:51:26.962Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T22:16:27.403Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:51:26.962Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `8ac2c1c8`  
+> **Source Version**: `d5e30d86`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T22:16:15.258Z  
+> **Timestamp**: 2026-12-07T14:50:34.326Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T22:16:15.252Z  
+> **Harvest Timestamp**: 2026-12-07T14:50:33.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `erkamyaman/rust-anything`
-- **Description**: Rewrite your whole app in Rust, one piece at a time, checked against the original's recorded behavior at every step. CLIs, HTTP servers and libraries in TypeScript, Python, C, Go, Ruby and Java.
+- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7361 stars
+- **Stars / Engagement**: 14857 stars
 
 ---
 
@@ -1947,8 +1947,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #126** (2026-11-20): **analyze: C dependency is missed when only the source file's header includes it**
-  *Symptoms*: ### What happened  `rust-anything analyze --lang c --whole-app --json` puts `src/a.c` and `src/b.c` in the same migration wave with no internal dependency between them. `a.c` calls `b()`, and the declaration is available through `a.c` → `a.h` → `b.h`.  I expected `src/a.c` to list `src/b.c` in `internal_deps` and run in a later wave. Adding `#include "b.h"` directly to `a.c` gives that result. The dependency chain also appears if `a.h` is renamed to `api.h` and the include in `a.c` is updated. This points to [`discover()` dropping headers with a matching `.c` basename](https://github.com/erkamyaman/rust-anything/blob/v2.1.0/src/lang/c.rs#L108-L117) before the analyzer reads their includes.  ### How to reproduce  ```shell rust-anything --version repro=$(mktemp -d) mkdir -p "$repro/src" printf '#include "a.h"\nint a(void) { return b(); }\n' > "$repro/src/a.c" printf '#pragma once\n#include "b.h"\nint a(void);\n' > "$repro/src/a.h" printf '#include "b.h"\nint b(void) { return 42; }\n' > "$repro/src/b.c" printf '#pragma once\nint b(void);\n' > "$repro/src/b.h"  (cd "$repro/src" && gcc -MM a.c b.c) rust-anything analyze "$repro" --lang c --whole-app --json |   python3 -c 'import json,sys; r=json.load(sys.stdin); print([(u["id"], u["internal_deps"], u["wave"]) for u in r["units"]])' ```  ### Output  ```text rust-anything 2.1.0 a.o: a.c a.h b.h b.o: b.c b.h [('src/a.c', [], 0), ('src/b.c', [], 0)]   The last line shows `(id, internal_deps, wave)` for each unit. The two entries in `w
+- **Issue #1477** (2026-12-04): **Python CLI migration blockers**
+  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
+
+- **Issue #1476** (2026-12-04): **Python CLI migration blockers**
+  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1965,692 +1968,967 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce48b6fa` (2026-11-21)
-**Commit Message**: fix(python): read `__all__` after a docstring or an import, and only when it is literal (#187)
+### Incident Patch 1: `399acb51` (2026-12-06)
+**Commit Message**: fix: test: replace the 5 s wall-clock limits in two unit tests with a cou
 
-`dunder_all` returned `None` at the first top-level statement that held no assignment, so a
-module whose `__all__` came after a docstring or an import (most modules) fell back to "every
-name without a leading underscore": a helper left out of `__all__` was bridged, and an
-underscore name listed in it was dropped.
+Fixes #1058
 
-It now reads every top-level `__all__ = [...]` (typed or not; the last one wins) and
-`__all__ += [...]` made of plain string literals, skipping a bare `__all__: list[str]` and
-comments in the list, and taking the content of prefixed strings. An `__all__` built or changed
-any other way (`+ other.__all__`, `sorted(...)`, `__all__.extend(...)`, an f-string, bytes or
-escapes, a change inside a top-level `if`/`try`/`for`/`with` block) gives `None`, so the caller
-keeps the underscore rule instead of a partial or empty list. Another module's `__all__`, a
-keyword argument named `__all__` and reads inside functions are not changes.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +10/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -2,6 +2,16 @@
+@@ -2,6 +2,9 @@
  
  ## Unreleased
  
-+- Python: `__all__` was ignored when an earlier top-level statement held no assignment (a
-+  docstring or an import, as in most modules), so `analyze`, `bridge`, library ports and
-+  `profile` took every name without a leading underscore: names left out of `__all__` were
-+  bridged and underscore names listed in it were dropped. `__all__` is now read after such
-+  statements, with or without a type, follows `__all__ += [...]` and a later `__all__ = [...]`,
-+  and reads prefixed strings (`r'name'`). An `__all__` built or changed any other way
-+  (`+ other.__all__`, `sorted(...)`, `__all__.extend(...)`, inside an `if` or `try` block) falls
-+  back to the names without a leading underscore rather than a partial list. Functions and
-+  classes a module's `__all__` leaves out are no longer bridged.
-+
- ## 3.0.0 (2026-11-21)
- 
- - `package` makes a whole Node CLI installable: pointed at a front door (`rust/app`), it lays out
++- Tests: the Python import resolver's speed test counts the paths it scans instead of timing
++  itself, at 250 and 1,000 files, so a loaded machine cannot fail it and a resolver that scans every
++  path per import still does. Before, it failed whenever 10,000 imports took more than 5 s (#1058).
+ - `record` on TS/JS passes only dates, sets and maps to a parameter typed `Date`, `Set` or `Map`
+   (or one of them or `null`): `year(d: Date)` records its 5 dates and no case throws. Before, one
+   generated value in seven was random JSON, and once the 5 dates were used up the rest of the
 ```
 
-**File**: `src/lang/python.rs` (modified, +147/-21)
+**File**: `src/lang/python.rs` (modified, +52/-31)
 ```diff
-@@ -947,31 +947,94 @@ fn entry_calls<'s>(root: Node, source: &'s str, main_module: bool) -> Vec<&'s st
-     out
+@@ -864,8 +864,7 @@ fn module_elsewhere(
+         // Not a module name, so not in the table by name: the scan the table replaces.
+         let file = format!("{top}.py");
+         let nested = format!("/{file}");
+-        index
+-            .iter()
++        each_path(index.iter())
+             .filter(|(path, _)| **path == file || path.ends_with(&nested))
+             .filter(|(path, _)| outside_a_package(path))
+             .map(|(_, i)| *i)
+@@ -889,13 +888,29 @@ fn module_elsewhere(
+     })
  }
  
-+/// The names a module's `__all__` lists, when its top level sets it from string literals only:
-+/// `__all__ = [...]` (with or without a type; the last one wins) and `__all__ += [...]`. `None`
-+/// when there is no `__all__`, or when it is built or changed any other way (`+ other.__all__`,
-+/// `sorted(...)`, `__all__.extend(...)`, inside an `if` or `try` block), so the caller falls
-+/// back to the names without a leading underscore instead of trusting a partial list.
- fn dunder_all(root: Node, source: &str) -> Option<Vec<String>> {
-+    let mut names: Option<Vec<String>> = None;
-     for statement in named_children(root) {
--        let assignment = named_children(statement)
--            .into_iter()
--            .find(|n| n.kind() == "assignment")?;
--        if assignment
--            .child_by_field_name("left")
--            .map(|l| text(l, source))
--            == Some("__all__")
--        {
--            let right = assignment.child_by_field_name("right")?;
--            return Some(
--                named_children(right)
--                    .into_iter()
--                    .filter(|n| n.kind() == "string")
--                    .map(|n| {
--                        text(n, source)
--                            .trim_matches(|c| c == '"' || c == '\'')
--                            .to_string()
--                    })
--                    .collect(),
--            );
-+        match statement.kind() {
-+            "expression_statement" => {}
-+            // Their bodies are not the module's top level.
-+            "function_definition" | "class_definition" | "decorated_definition" => continue,
-+            // A change inside a block (`if sys.platform == ...: __all__ += [...]`) cannot be
-+            // followed.
-+            _ if mentions_all(statement, source) => return None,
-+            _ => continue,
-+        }
-+        for node in named_children(statement) {
-+            let left = node.child_by_field_name("left").map(|l| text(l, source));
-+            match node.kind() {
-+                "assignment" | "augmented_assignment" if left == Some("__all__") => {
-+                    // `__all__: list[str]` alone declares it without a value.
-+                    let Some(right) = node.child_by_field_name("right") else {
-+                        continue;
-+                    };
-+                    let listed = string_literals(right, source)?;
-+                    match node
-+                        .child_by_field_name("operator")
-+                        .map(|o| text(o, source))
-+                    {
-+                        None => names = Some(listed),
-+                        Some("+=") => names.get_or_insert_with(Vec::new).extend(listed),
-+                        Some(_) => return None,
-+                    }
-+                }
-+                _ if mentions_all(node, source) => return None,
-+                _ => {}
-+            }
-         }
-     }
--    None
-+    names
-+}
-+
-+/// The values of a list or tuple made only of plain string literals (comments allowed).
-+fn string_literals(node: Node, source: &str) -> Option<Vec<String>> {
-+    if !matches!(node.kind(), "list" | "tuple" | "expression_list") {
-+        return None;
-+    }
-+    let mut out = Vec::new();
-+    for item in named_children(node) {
-+        match item.kind() {
-+            "comment" => {}
-+            "string" => {
-+                let mut content = String::new();
-+                for part in named_children(item) {
-+                    match part.kind() {
-+                        // Bytes are not names.
-+                        "string_start" if text(part, source).contains(['b', 'B']) => return None,
-+                        "string_start" | "string_end" => {}
-+                        // Escape sequences would need decoding.
-+                        "string_content" if part.named_child_count() > 0 => return None,
-+                        "string_content" => content.push_str(text(part, source)),
-+                        _ => return None,
-+                    }
-+                }
-+                out.push(content);
-+            }
-+            _ => return None,
-+        }
-+    }
-+    Some(out)
-+}
-+
-+/// Whether the module's own `__all__` appears inside `node`; `other.__all__` and a keyword
-+/// argument named `__all__` do not count.
-+fn mentions_all(node: Node, source: &str) -> bool {
-+    match node.kind() {
-+        "identifier" => text(node, source) == "__all__",
-+        "attribute" => node
-+            .child_by_field_name("object")
-+            .is_some_and(|object| mentions_all(object, source)),
-+        "keyword_argument" => node
-+            .child_by_field_name("value")
-+            .is_some_and(|value| mentions_all(value, source)),
-+        _ => named_children(node)
-+            .into_iter()
-+            .any(|child| mentions_all(child, source)),
-+    }
- }
- 
- fn unwrap_decorated<'t>(node: Node<'t>, source: &st
-```
-
----
-
-### Incident Patch 2: `528920e4` (2026-11-21)
-**Commit Message**: go, enable/disable, report and one shared build cache
-
-- go: profile, bridge the top portable function, record, hand the port to an agent, then build, diff, gate and enable only when everything matches (CLI and MCP)
-- enable/disable: switch a TS/JS or Python unit in and out with one marked block, removed byte for byte; every switch documented in how-it-works
-- report: REPORT.md and card.svg with cases matched, speedup, fallback rate and the machine
-- ports and bridges share one cargo target folder (CARGO_TARGET_DIR or the user cache), one crate folder per package name; clean removes it
-- profile: structured portable/params/batch fields; the workload's stdout goes to stderr
-- README "Only the slow part" (English, Turkish)
-
-**File**: `CHANGELOG.md` (modified, +31/-0)
-```diff
-@@ -2,6 +2,37 @@
- 
- ## Unreleased
- 
-+- `go`: the hot-path loop in one command. `rust-anything go --agent claude -- python3 app.py`
-+  profiles the workload, picks the outermost exported function of a portable unit that takes
-+  arguments (bridged with `--batch` where `profile` advises it; `--function` picks another),
-+  bridges it alone into `rust/<function>-rs`, records generated cases plus the calls the workload
-+  makes, writes `TASK.md`, and hands the port to the agent (`claude`, `codex`, or any command
-+  reading the prompt on stdin, with up to `--rounds` turns that get the failing cases back). It
-+  then builds, diffs and gates, and switches the unit on with `enable` only when every case
-+  matches and gate passes. Without `--agent` it stops at the task; run it again after porting and
-+  it keeps every finished step. Also an MCP tool.
-+- `enable` and `disable`: switch a TS/JS or Python unit on in place, for every caller, with one
-+  marked block in its original files that rebinds the ported functions to the Rust module (no
-+  import changes, no absolute paths); `disable` removes exactly those lines. The unit's
-+  `RUST_ANYTHING_UNIT_<NAME>=original` or `RUST_ANYTHING_MODE=old` keeps the original for a run,
-+  and `record`, `diff`, `bench` and `fuzz` set it for the original's side. `enable` refuses
-+  while recorded cases differ (`--force`). Every switch is listed in one place,
-+  [Switch a port on and off](docs/how-it-works.md#switch-a-port-on-and-off). MCP tools too.
-+- `report`: `report/REPORT.md` and `report/card.svg` for a pull request or README, in the v3
-+  card's light style: the unit, recorded cases matched (`diff`), speedup with the call included
-+  (`bench`), fallback rate, on or off, and the machine with its core count. MCP tool too.
-+- One build cache: ports and bridges build into one cargo target folder (`CARGO_TARGET_DIR`, else
-+  `rust-anything/target` in the user's cache folder), so dependencies compile once. A package
-+  name belongs to one crate folder there, so a second crate with the same name builds in its own
-+  `target/` and cannot replace the first one's library; libraries are copied to each crate's
-+  `target/release`. `clean` removes the folder (`--dry-run`, `--force` for a `CARGO_TARGET_DIR`).
-+  Front doors keep their own `target/`.
-+- `profile` reports `portable`, `params` and the `batch` spec per hot function, and its workload's
-+  stdout goes to stderr, so the MCP `profile` tool no longer writes the workload's output into
-+  the protocol stream.
-+- README: "Only the slow part" near the top (English and Turkish; the other translations still
-+  need it).
-+
- - Python: `__all__` was ignored when an earlier top-level statement held no assignment (a
-   docstring or an import, as in most modules), so `analyze`, `bridge`, library ports and
-   `profile` took every name without a leading underscore: names left out of `__all__` were
-```
-
-**File**: `DECISIONS.md` (modified, +3/-0)
-```diff
-@@ -42,6 +42,9 @@ Choices made so far, with reasons. Each one can be revisited.
- | L8 | wasm builds use `cargo` + `wasm-bindgen-cli` (version-checked), not wasm-pack. | wasm-pack downloads tools at run time, which fails offline and in locked-down CI. |
- | L9 | Shadow mode returns the original's result, runs Rust second, and never lets Rust errors reach callers. | Shipping shadow code must not change behavior; only the report sees Rust. |
- | L10 | The MCP server is a small hand-written JSON-RPC loop on serde_json. | The stdio transport needs four methods; an SDK would add churn for no gain. |
-+| L11 | `go` composes `profile`, `bridge`, `record`, `diff`, `gate` and `enable`; it picks the outermost portable exported function that takes arguments, and bridges that one function alone. | One crossing per run instead of one per item, and a crate small enough to compile in seconds. A function without arguments (`main`) has nothing to record. |
-+| L12 | `enable` rebinds functions with a marked block in the original file, not by editing imports. | Every caller switches at once, in any number of files, and removing the block restores the file byte for byte. Plain function declarations only: a `const` arrow cannot be rebound. |
-+| L13 | One shared cargo target folder, with each package name owned by one crate folder. | Dependencies compile once; ownership keeps two same-named crates from replacing each other's library (pitfalls). Front doors stay apart: every app binary has the same name. |
- 
- ## Learned from porting x18n's core
- 
-```
-
-**File**: `README.md` (modified, +26/-0)
-```diff
-@@ -90,6 +90,32 @@ C the win is safety, not speed: [ffmpeg's libavutil](docs/real-world.md#ffmpeg)
- matches all 226,447 recorded calls and runs at about C's speed (18 of 42 benchmarks even, 8
- faster, 16 slower by 3 to 40%).
- 
-+## Only the slow part
-+
-+You don't have to port the whole app. Point `go` at a command that is too slow, and it ports
-+the one function that takes the time:
-+
-+```sh
-+rust-anything go --agent claude -- python3 app.py
-+```
-+
-+It profiles the run, picks the outermost function worth moving (the loop, not the small call
-+inside it, batched where the profile says so), records it on generated inputs plus the calls your
-+run makes, and hands `src/port.rs` to your agent (`claude`, `codex`, or any command that reads a
-+prompt on stdin; without `--agent` it writes `TASK.md` for you and stops). It switches the
-+function on only when every recorded case matches and `gate` passes. Then:
-+
-+```sh
-+rust-anything report rust/dedupe-rs     # REPORT.md and card.svg for the pull request
-+rust-anything disable rust/dedupe-rs    # back to the original, byte for byte
-+```
-+
-+The [Fuse.js](docs/real-world.md#fusejs) row above is this shape: Fuse's score for one string,
-+batched over the list, moved to Rust while object keys, extended search and the rest stay in
-+JavaScript, for 91.2 ms to 2.8 ms per query over 50,000 strings. Try `go` on
-+[`tests/fixtures/go-fuzzy`](tests/fixtures/go-fuzzy), a 20-line Python dedupe. Every way to switch
-+a port on and off: [Switch a port on and off](docs/how-it-works.md#switch-a-port-on-and-off).
-+
- <p align="center">
-   <img src="docs/assets/json-server.gif" alt="json-server as a Node server and as one Rust binary: memory at idle 74 MB and 3.5 MB, start to first response 79 to 85 ms and 8 to 10 ms, and 514 of 514 recorded HTTP cases match." width="820">
-   <br>
-```
-
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +26/-3)
-```diff
-@@ -23,15 +23,33 @@ take PHP units yet, so tell the user before planning a PHP port past the front d
- the same way: record a built app (`dotnet out/app.dll`, servers with
- `--urls http://127.0.0.1:{port}`); `bridge` does not take C# units yet.
- 
--Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `profile`,
--`analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`, and for a
--whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`.
-+Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
-+`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
-+`enable`, `disable`, `report`, and for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`.
- If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
- to install it (`cargo install rust-anything`) and run
- `rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
- setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
- and prints the command that fixes it.
- 
-+## Only the slow part: `go`
-+
-+When the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for
-+the top hot function in one call:
-+
-+```sh
-+rust-anything go -- python3 app.py          # profile, bridge, record, write rust/<fn>-rs/TASK.md
-+# port src/port.rs as TASK.md says (build, diff, gate), then the same command again:
-+rust-anything go -- python3 app.py          # build, diff, gate, and enable when all pass
-+```
-+
-+It picks the outermost exported function of a portable unit that takes arguments, batched where
-+`profile` advises it (`--function` picks another), and records generated cases plus the calls the
-+workload makes. You are the agent: port only that function, and do not pass `--agent` (that hands
-+the port to another agent process). `go` switches the unit on only when every case matches and gate
-+passes; report its stage and next step to the user. `rust-anything report <crate>` then writes
-+`report/REPORT.md` and `report/card.svg` with measured numbers for the pull request.
-+
- ## 0. Profile: find what is worth moving
- 
- When the goal is speed, measure before choosing anything:
-@@ -197,6 +215,11 @@ Load the shadow where the app loaded the original. `RUST_ANYTHING_MODE=shadow` (
- original's results and reports Rust mismatches; `new` switches to Rust; `old` turns Rust off.
- The public API does not change.
- 
-+For TS/JS and Python, `rust-anything enable <crate>` switches a gated unit on in place instead: one
-+marked block in the original files rebinds its functions to Rust for every caller.
-+`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`
-+runs the original for one run. Ask the user before enabling: it edits their source files.
-+
- ## 5. Done means gate passes
- 
- ```sh
-```
-
-**File**: `docs/README_TR.md` (modified, +27/-0)
-```diff
-@@ -86,6 +86,33 @@ iki kez çalıştırılarak ölçülmüştür; her çıktı, süre ölçülmeden
- ([ayrıntılar](real-world.md)). Her küçük fonksiyon için Rust'ı ayrı ayrı çağırmak genellikle bir
- JIT'ten *daha yavaştır*; rust-anything taşımaya değer döngüyü bulur ve onu taşır.
- 
-+## Sadece yavaş kısım
-+
-+Uygulamanın tamamını port etmeniz gerekmez. `go`'yu fazla yavaş çalışan bir komuta yöneltin,
-+zamanı yiyen tek fonksiyonu port etsin:
-+
-+```sh
-+rust-anything go --agent claude -- python3 app.py
-+```
-+
-+Çalıştırmayı profiller, taşımaya değer en dıştaki fonksiyonu seçer (içindeki küçük çağrıyı değil
-+döngüyü; profil öyle diyorsa batch olarak), onu üretilen girdiler ve çalıştırmanızın yaptığı
-+çağrılarla kaydeder ve `src/port.rs` dosyasını ajanınıza verir (`claude`, `codex` ya da istemi
-+stdin'den okuyan herhangi bir komut; `--agent` olmadan sizin için `TASK.md` yazar ve durur).
-+Fonksiyonu ancak kaydedilen her vaka eşleştiğinde ve `gate` geçtiğinde devreye alır. Sonra:
-+
-+```sh
-+rust-anything report rust/dedupe-rs     # pull request için REPORT.md ve card.svg
-+rust-anything disable rust/dedupe-rs    # bayt bayt orijinale geri dönüş
-+```
-+
-+Yukarıdaki [Fuse.js](real-world.md#fusejs) satırı da bu biçimdedir: Fuse'un tek bir string için
-+skoru, listenin tamamı üzerinde batch olarak Rust'a taşındı; nesne anahtarları, genişletilmiş
-+arama ve geri kalan her şey JavaScript'te kaldı. 50,000 string üzerinde sorgu başına 91.2 ms'den
-+2.8 ms'ye. `go`'yu 20 satırlık bir Python dedupe olan
-+[`tests/fixtures/go-fuzzy`](../tests/fixtures/go-fuzzy) üzerinde deneyin. Bir portu açıp
-+kapatmanın bütün yolları: [Switch a port on and off](how-it-works.md#switch-a-port-on-and-off).
-+
- <p align="center">
-   <img src="assets/json-server.gif" alt="Node sunucusu olarak ve tek bir Rust binary'si olarak json-server: boştayken bellek 74 MB ve 3.5 MB, başlatmadan ilk yanıta 79 ila 85 ms ve 8 ila 10 ms, kaydedilen 514 HTTP vakasının 514'ü eşleşiyor." width="820">
-   <br>
-```
-
-**File**: `docs/STATUS.md` (modified, +4/-0)
-```diff
-@@ -43,6 +43,10 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
- | wasm bridge (`--kind wasm`) | Verified | x18n search |
- | `shadow` | Verified | x18n's `packages/core` |
- | `profile` | Tested | |
-+| `go` | Tested | Python fixture `tests/fixtures/go-fuzzy` by hand on macOS arm64 (2026-11-21): picks `dedupe` over `levenshtein`, 207 cases (one captured from the run), a stand-in agent command writes the port, 207/207, gate passes, switched on; the pick, the agent command lines and crate names in `src/go.rs`. Not yet run with `--agent claude` or `codex`, on TS/JS, or with a batch pick |
-+| `enable`, `disable` | Tested | TS/JS (napi, ESM) and Python: callers get the stand-in Rust module, the kill switch brings the original back, disable restores the file byte for byte (`tests/switch.rs`); wasm units untested |
-+| `report` | Tested | Markdown and SVG in `src/card.rs`; the `go` fixture above by hand (207/207, `bench` on a loaded machine, so its number is not published) |
-+| Shared build cache, `clean` | Tested | one owner per package name and per-crate copies in `src/cache.rs`; two crates named alike built into one shared folder keep their own library in `tests/switch.rs`. Front doors keep their own `target/` |
- | `map` | Tested | ports, upstream changes and `--crates` in `tests/port_map.rs` |
- | `app record`, `app replay` | Verified (servers and CLIs) | json-server: 514 HTTP cases with `--fresh`, `--arg`, `--pace`; Prettier: 17,224 CLI cases with `--inputs`, 63 of them with config files around the input; CLIs in `tests/app.rs`, CLI `--fresh` in `tests/app_fresh.rs` |
- | Side effects (`app record --effects`, `--db-reset`, `--db-dump`) | Tested | email, webhooks and SQLite rows for a CLI and a server in `tests/effects.rs` |
-```
-
-**File**: `docs/how-it-works.md` (modified, +39/-0)
-```diff
-@@ -29,6 +29,7 @@ analyze --whole-app ──> app record ──> app front-door ──> per unit:
- 
- | Step | Command | What it does |
- | --- | --- | --- |
-+| All in one | `rust-anything go --agent claude -- python3 app.py` | The hot-path loop end to end: profile, pick the outermost portable function (batched where `profile` says so), bridge it into `rust/<function>-rs`, record generated cases plus the calls the run makes, hand `src/port.rs` to the agent (`claude`, `codex`, or any command reading a prompt on stdin; without `--agent` it writes `TASK.md` and stops), then build, diff, gate, and `enable` only when all pass. Run it again after porting by hand: finished steps are kept |
- | 0. Profile | `rust-anything profile <repo> -- node bench.mjs` | Runs a real workload under the language's profiler (node, cProfile, `go test` pprof, JFR, a Ruby tracer): hot functions by inclusive time, their callers, and which loops to batch; flags code that is already compiled (numba, Cython, JAX), where Rust gains little |
- | 1. Plan | `rust-anything analyze <repo>` | Units, port order, risks with `file:line`, bridge per unit, dependency-to-crate fit, best first ports; `--whole-app` adds entry points and shape, every dependency (imported or declared) with its crate, pieces (units that import each other move together) and numbered decisions with a recommended answer |
- | 2. Bridge | `rust-anything bridge <repo> <unit>` | Crate with the bindings (`lib.rs`, plus the wrapper the source language loads) and stubs to port (`port.rs`); `--batch fn:param` adds a class that keeps many `param` values in Rust; `--as-json T` bridges a type parameter the app only fills with data as JSON values |
-@@ -39,6 +40,9 @@ analyze --whole-app ──> app record ──> app front-door ──> per unit:
- | 3. Bench | `rust-anything bench <crate>` | Times the recorded cases on the original and on Rust, bridge included |
- | 4. Shadow | `rust-anything shadow <crate>` | Drop-in that runs both, returns the original's result, reports mismatches; `RUST_ANYTHING_MODE=old\|shadow\|new` |
- | 5. Gate | `rust-anything gate <crate>` | fmt, clippy `-D warnings`, tests, `unsafe` audit, nothing unported, a recorded failing case for every error path of the original, no `unwrap`/`expect`/`panic!` where the original returns an error (unless marked `// INFALLIBLE: <why>`), build, API, behavior |
-+| 6. Switch | `rust-anything enable <crate>` / `disable <crate>` | Turns a gated TS/JS or Python port on for every caller, and off again byte for byte ([Switch a port on and off](#switch-a-port-on-and-off)) |
-+| 7. Report | `rust-anything report <crate>` | `report/REPORT.md` and `report/card.svg` for a pull request: recorded cases matched, speedup from `bench`, fallback rate, on or off, the machine and its cores |
-+| Cache | `rust-anything clean` | Removes the build folder every port and bridge shares ([One build cache](#one-build-cache)) |
- | Agents | `rust-anything setup` | Registers the MCP server (`rust-anything mcp`, every step as a tool) and the workflow skill ([`skills/rust-anything/SKILL.md`](../skills/rust-anything/SKILL.md)) with your coding agents |
- 
- ## Hot paths: keep the data in Rust
-@@ -92,6 +96,41 @@ that way the Java original beats the Rust batch ([#110](https://github.com/erkam
- mimalloc: with the system allocator the Go batch was slower than one thread. `bridge --allocator
- rusty_alloc` opts into a pure-Rust allocator instead. Demo: [`demo/x18n-search`](../demo/x18n-search/README.md).
- 
-+## Switch a port on and off
-+
-+Every way to switch, in one place:
-+
-+| What | On | Off |
-+| --- | --- | --- |
-+| A TS/JS or Python unit, in place | `rust-anything enable <crate>`: one marked block in each original file rebinds the ported functions to the Rust module, so every caller gets Rust and no import changes. It refuses while a recorded case differs (`--force` skips that check); `go` runs it only after diff and gate pass | `rust-anything disable <crate>`: removes exactly the lines `enable` added, so the files are byte for byte what they were |
-+| That unit, for one run | (on by default once enabled) | `RUST_ANYTHING_UNIT_<NAME>=original` (`<NAME>` is the crate name without `-rs`, upper case: `RUST_ANYTHING_UNIT_DEDUPE`), or `RUST_ANYTHING_MODE=old` for every unit |
-+| A shadow module (any language) | Import it where the app imported the original; `RUST_ANYTHING_MODE=new` runs only Rust | `RUST_ANYTHING_MODE=old`; the default, `shadow`, returns the original's result and compares Rust |
-+| A unit wired into a front door (`app wire`) | Wired units answer in Rust | `RUST_ANYTHING_UNIT_<NAME>=original` sends that unit's commands to the original |
-+| An installed package (`package`) | The platform's binary | `RUST_ANYTHING_MODE=old` runs the original it depends on |
-+
-+The `enable` block names the crate by a path relative to the source file, so it holds no path
-+of your machine, and it falls back to the original when the module does not load (with
-+`RUST_ANYTHING_MODE=new` that is an error instead)
-```
-
-**File**: `docs/tools.md` (modified, +54/-0)
-```diff
-@@ -118,6 +118,60 @@ Runs the original's code or commands.
- | `command` | string[] | yes | The workload, run in root: ["node", "bench.mjs"]. |
- | `lang` | string |  | Detected from the repository when omitted. |
- 
-+## Port the hot path end to end
-+
-+Tool `go` · CLI `rust-anything go`
-+
-+The hot-path loop in one call: profile the workload, pick the top portable function (the outermost loop; batched where profile says so), bridge it into rust/<function>-rs, record generated cases plus the calls the workload makes, write TASK.md, hand the port to `agent` (claude, codex, or a command reading the prompt on stdin), then build, diff and gate, and switch the unit on with `enable` only when every case matches and gate passes. Without `agent` it stops at `waiting_for_port`: port src/port.rs as TASK.md says and call go again; finished steps are kept. Returns the stage (waiting_for_port, mismatch, gate_failed, on, passed), the pick, the steps and what to do next.
-+
-+Runs the original's code or commands.
-+
-+| Parameter | Type | Required | Description |
-+| --- | --- | --- | --- |
-+| `root` | string | yes | Repository root. |
-+| `command` | string[] | yes | The workload, run in root: ["python3", "app.py"]. |
-+| `agent` | string |  | claude, codex, or a command that reads a prompt on stdin. Omit to port it yourself. |
-+| `function` | string |  | Port this hot function instead of the profile's pick. |
-+| `lang` | string |  | Detected from the repository when omitted. |
-+| `count` | integer |  | Generated cases per function (default 200). |
-+| `rounds` | integer |  | Agent turns: the port, then one per failing diff or gate (default 3). |
-+
-+## Switch a unit on
-+
-+Tool `enable` · CLI `rust-anything enable`
-+
-+Switch a ported TS/JS or Python unit on: one marked block in each original source file rebinds the unit's functions to the built Rust module, for every caller, with no import changed. RUST_ANYTHING_MODE=old or RUST_ANYTHING_UNIT_<NAME>=original runs the original for one run. Refuses while recorded cases differ unless `force`.
-+
-+| Parameter | Type | Required | Description |
-+| --- | --- | --- | --- |
-+| `crate` | string | yes | Folder of the generated crate (holds rust-anything.json). |
-+| `force` | boolean |  |  |
-+
-+## Switch a unit off
-+
-+Tool `disable` · CLI `rust-anything disable`
-+
-+Switch a unit off: removes exactly the lines enable added, leaving the source files byte for byte as they were.
-+
-+| Parameter | Type | Required | Description |
-+| --- | --- | --- | --- |
-+| `crate` | string | yes | Folder of the generated crate (holds rust-anything.json). |
-+
-+## Write a report card
-+
-+Tool `report` · CLI `rust-anything report`
-+
-+Write <crate>/report/REPORT.md and card.svg for a pull request or README: the unit, recorded cases matched (diff), speedup call included (bench), fallback rate, on or off, and the machine with its core count. Builds first; every number comes from this run.
-+
-+Runs the original's code or commands.
-+
-+| Parameter | Type | Required | Description |
-+| --- | --- | --- | --- |
-+| `crate` | string | yes | Folder of the generated crate (holds rust-anything.json). |
-+| `out` | string |  | Output folder; defaults to <crate>/report. |
-+| `min_ms` | integer |  | Minimum measured time per function and side, in milliseconds (default 200). |
-+| `node_args` | string[] |  | Extra arguments for node, e.g. ["--import=tsx"]. |
-+
- ## Benchmark port
- 
- Tool `bench` · CLI `rust-anything bench`
-```
-
----
-
-### Incident Patch 3: `688baa21` (2026-11-21)
-**Commit Message**: fix(ruby): name an old Ruby and doctor's fix when rb-sys has no stable API (#172)
-
-* fix(ruby): name an old Ruby and doctor's fix when rb-sys has no stable API
-
-On macOS's system Ruby (2.6), `build` of a Ruby bridge fails in rb-sys with a C header dump and
-"Stable API is needed but could not find a candidate", whose hint is to enable an rb-sys
-feature. rust-anything's floor is `doctor`'s Ruby 3.0, so the fix it supports is a newer Ruby.
-
-When a build fails with that message, `build` now asks the Ruby rb-sys used (`RUBY`, else
-`ruby`, run from a scratch folder as rb-sys runs it from its own) for its version. Below
-`doctor`'s minimum, the error ends with that version and `doctor`'s install command. A Ruby
-newer than rb-sys knows gets the same message from rb-sys and is left alone, and a build that
-works never reaches the check, so a Ruby chosen through `RUBY` or a version manager is never
-second-guessed.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(ruby): drop RUBYOPT from the version probe, as rb-sys does
-
-rb-sys removes `RUBYOPT` when it asks Ruby for its configuration. The probe kept it, so an
-option Ruby 2.6 rejects (`RUBYOPT=--yjit`) made `ruby --version` fail and 
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -11,6 +11,10 @@
-   (`+ other.__all__`, `sorted(...)`, `__all__.extend(...)`, inside an `if` or `try` block) falls
-   back to the names without a leading underscore rather than a partial list. Functions and
-   classes a module's `__all__` leaves out are no longer bridged.
-+- When `build` of a Ruby bridge fails with rb-sys's `Stable API is needed but could not find a
-+  candidate` and the Ruby rb-sys used (`RUBY`, else `ruby`) is older than `doctor`'s 3.0, the
-+  error now ends with that Ruby's version and `doctor`'s install command (macOS's system Ruby is
-+  2.6), instead of only rb-sys's hint to enable `stable-api-compiled-fallback`.
- 
- ## 3.0.0 (2026-11-21)
- 
-```
-
-**File**: `src/doctor.rs` (modified, +23/-0)
-```diff
-@@ -209,6 +209,17 @@ pub fn run() -> Report {
-     Report { checks }
- }
- 
-+/// The command `doctor` gives on this platform to install or update a runtime, by its name.
-+pub(crate) fn install_command(name: &str) -> Option<String> {
-+    let r = RUNTIMES.iter().find(|r| r.name == name)?;
-+    runtime_fix(r, Status::Outdated, Platform::HERE)
-+}
-+
-+/// The oldest version of a runtime that `doctor` accepts, by its name.
-+pub(crate) fn minimum(name: &str) -> Option<Version> {
-+    RUNTIMES.iter().find(|r| r.name == name)?.minimum
-+}
-+
- struct Runtime {
-     name: &'static str,
-     program: &'static str,
-@@ -923,6 +934,18 @@ pub fn text(r: &Report) -> String {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn install_command_is_doctor_fix_for_a_runtime() {
-+        let ruby = RUNTIMES.iter().find(|r| r.name == "ruby").unwrap();
-+        assert_eq!(
-+            install_command("ruby"),
-+            runtime_fix(ruby, Status::Outdated, Platform::HERE)
-+        );
-+        assert!(install_command("cobol").is_none());
-+        assert_eq!(minimum("ruby"), ruby.minimum);
-+        assert!(minimum("cobol").is_none());
-+    }
-+
-     #[test]
-     fn versions_are_read_from_every_banner() {
-         let cases = [
-```
-
-**File**: `src/harness_ruby.rs` (modified, +133/-1)
-```diff
-@@ -161,7 +161,7 @@ pub fn bench(crate_dir: &Path, m: &Manifest, min_ms: u64) -> Result<Vec<BenchRow
- 
- /// Builds the extension and puts it beside the wrapper as `ruby/<lib>_native.so`.
- pub fn build(crate_dir: &Path, m: &Manifest) -> Result<PathBuf> {
--    let lib = crate::harness_c::build(crate_dir, m)?;
-+    let lib = crate::harness_c::build(crate_dir, m).map_err(explain_old_ruby)?;
-     let ext = if cfg!(target_os = "macos") {
-         "bundle"
-     } else {
-@@ -172,3 +172,135 @@ pub fn build(crate_dir: &Path, m: &Manifest) -> Result<PathBuf> {
-     std::fs::copy(&lib, &target)?;
-     Ok(target)
- }
-+
-+/// rb-sys's error for a Ruby it has no stable API for: older than it supports, or newer.
-+const NO_STABLE_API: &str = "Stable API is needed but could not find a candidate";
-+
-+/// rb-sys answers a Ruby it has no stable API for with a hint about its own features. When the
-+/// Ruby it built against (`RUBY`, else `ruby`) is older than `doctor`'s minimum, this adds that
-+/// cause and doctor's fix. Only a failed build gets it, so a Ruby chosen through `RUBY` or a
-+/// version manager never stops a build that would work.
-+fn explain_old_ruby(err: anyhow::Error) -> anyhow::Error {
-+    if !err.to_string().contains(NO_STABLE_API) {
-+        return err;
-+    }
-+    let mut cmd = version_probe();
-+    // Not the caller's folder: rb-sys runs Ruby from its own, where a version manager's
-+    // `.ruby-version` of the project does not apply.
-+    let Ok(_scratch) = crate::harness::scratch_cwd(&mut cmd) else {
-+        return err;
-+    };
-+    let banner = crate::process::output(&mut cmd, crate::process::QUICK)
-+        .ok()
-+        .filter(|out| out.success())
-+        .map(|out| out.stdout_text());
-+    old_ruby_note(err, banner.as_deref(), std::env::var_os("RUBY").is_some())
-+}
-+
-+/// `ruby --version` for the Ruby rb-sys asks: `RUBY`, else `ruby`, without `RUBYOPT` as rb-sys
-+/// runs it (an option the old Ruby rejects would make it fail before printing its version).
-+fn version_probe() -> Command {
-+    let mut cmd = Command::new(std::env::var_os("RUBY").unwrap_or_else(|| "ruby".into()));
-+    cmd.arg("--version").env_remove("RUBYOPT");
-+    cmd
-+}
-+
-+/// `err` with the cause and doctor's fix when `banner` (`ruby --version`) is below the minimum.
-+/// When `RUBY` chose that Ruby, installing another is not enough: `RUBY` has to change too.
-+fn old_ruby_note(err: anyhow::Error, banner: Option<&str>, ruby_var: bool) -> anyhow::Error {
-+    let (Some(banner), Some(min)) = (banner.map(str::trim), crate::doctor::minimum("ruby")) else {
-+        return err;
-+    };
-+    if !crate::doctor::parse_version(banner).is_some_and(|v| v < min) {
-+        return err;
-+    }
-+    let system = if cfg!(target_os = "macos") {
-+        " (macOS's system Ruby is 2.6)"
-+    } else {
-+        ""
-+    };
-+    let fix = crate::doctor::install_command("ruby")
-+        .map(|fix| format!("\nfix: {fix}"))
-+        .unwrap_or_default();
-+    let ruby_var = if ruby_var {
-+        "\n`RUBY` is set, and rb-sys uses it before `ruby` on PATH: point it at the new Ruby, or unset it"
-+    } else {
-+        ""
-+    };
-+    anyhow::anyhow!(
-+        "{err}\n\n{banner}: rust-anything needs Ruby {}.{}+{system}{fix}{ruby_var}",
-+        min.0,
-+        min.1
-+    )
++#[cfg(test)]
++thread_local! {
++    static SCANNED_PATHS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 +}
 +
 +#[cfg(test)]
-+mod tests {
-+    use super::*;
++fn take_scanned_paths() -> usize {
++    SCANNED_PATHS.with(|n| n.replace(0))
++}
 +
-+    fn failed() -> anyhow::Error {
-+        anyhow::anyhow!(
-+            "cargo build failed (exit status: 101):\n  Failed to setup stable API: {NO_STABLE_API}. \
-+             Try enabling the `stable-api-compiled-fallback` feature in rb-sys."
-+        )
++fn each_path<I: Iterator>(paths: I) -> impl Iterator<Item = I::Item> {
++    paths.inspect(|_| {
++        #[cfg(test)]
++        SCANNED_PATHS.with(|n| n.set(n.get() + 1));
++    })
++}
++
+ /// Whether some path of the workspace has a folder called `top`: a local package imported by a
+ /// shorter path than its files.
+ fn has_folder(top: &str, index: &HashMap<&str, usize>, paths: &PathIndex) -> bool {
+     if top.is_empty() || top.contains('/') {
+         // Not a folder name, so not in the set by name: the scan the set replaces.
+-        return index
+-            .keys()
++        return each_path(index.keys())
+             .any(|p| p.starts_with(&format!("{top}/")) || p.contains(&format!("/{top}/")));
+     }
+     paths.dir_names.contains(top)
+@@ -2358,35 +2373,41 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn resolving_many_imports_of_a_big_workspace_stays_fast() {
+-        // 10,000 files and 10,000 imports of libraries the crate table does not know: each one
+-        // used to scan every path twice, with an allocation per path, about 10^8 allocations.
+-        let paths_owned: Vec<String> = (0..10_000)
+-            .map(|i| format!("src/pkg{}/mod{i}.py", i % 100))
+-            .collect();
+-        let index: HashMap<&str, usize> = paths_owned
+-            .iter()
+-            .enumerate()
+-            .map(|(i, p)| (p.as_str(), i))
+-            .collect();
+-        let ws = Workspace {
+-            packages: vec![],
+-            files: vec![],
++    fn resolving_many_imports_scans_no_path_per_import() {
++        let scanned = |files: usize| {
++            let paths_owned: Vec<String> = (0..files)
++                .map(|i| format!("src/pkg{}/mod{i}.py", i % 100))
++                .collect();
++            let index: HashMap<&str, usize> = paths_owned
++                .iter()
++                .enumerate()
++                .map(|(i, p)| (p.as_str(), i))
++                .collect();
++            let ws = Workspace {
++                packages: vec![],
++                files: vec![],
++            };
++            let shared = PathIndex::new(&index, &ws);
++            take_scanned_paths();
++            assert!(!has_folder("src/nothing", &index, &shared));
++            assert!(module_elsewhere("src/nothing", &index, &shared).is_none());
++            assert_eq!(take_scanned_paths(), 2 * files, "a scan counts every path");
++            for i in 0..files {
++                let spec = format!("unknownlib{i}.thing");
++                assert!(matches!(
++                    resolve_with("src/pkg1/mod1.py", &spec, &index, &shared),
++                    Resolution::External(_)
++                ));
++            }
++            take_scanned_paths()
+         };
+-        let shared = PathIndex::new(&index, &ws);
+-        let started = std::time::Instant::now();
+-        for i in 0..10_000 {
+-            let spec = format!("unknownlib{i}.thing");
+-            assert!(matches!(
+-                resolve_with("src/pkg1/mod1.py", &spec, &index, &shared),
+-                Resolution::External(_)
+-            ));
++        for files in [250, 1_000] {
++            let n = scanned(files);
++            assert!(
++                n <= files,
++                "{files} imports of unknown libraries scanned {n} paths of {files}"
++            );
+         }
+-        assert!(
+-            started.elapsed() < std::time::Duration::from_secs(5),
+-            "took {:?}",
+-            started.elapsed()
+-        );
+     }
+ 
+     #[test]
+```
+
+---
+
+### Incident Patch 2: `9d9916c2` (2026-12-07)
+**Commit Message**: fix(analyze): name ignored source of another language (#1874)
+
+* fix(analyze): name ignored source of another language
+
+A folder whose only source was an ignored file of another language than
+the detected one got the no-source warning, so obligations attest, waive,
+--check and --write and map --write refused it.
+
+Ignored source is now what each language's own discovery finds with
+ignore rules off and not with them on, so a folder that discovery skips
+anyway holds none. The walk with rules off still skips dependencies and
+build output.
+
+* fix(analyze): count ignored source only for languages with none found
+
+Every language passed in has no source found, so what its discovery
+finds with ignore rules off is all excluded; drop the second walk. Pin
+the skip of dependency folders with a C file in node_modules, which C's
+discovery leaves to ignore rules.
+
+* docs(changelog): name ignored source of another language
+
+* fix(analyze): skip CMake's compiler probe and pin the rules each walk drops
+
+C's discovery skips CMakeFiles/, so an ignored CMake build folder in a
+C++ project is not ignored C source. A language passed by hand that
+finds nothing no longer repeats ignored source of other langu
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
+```diff
+@@ -2,6 +2,17 @@
+ 
+ ## Unreleased
+ 
++- `analyze` names source of another language that ignore rules exclude, such as an ignored
++  `tool.py` in a folder analyzed as TypeScript: "no TypeScript/JavaScript source file was
++  analyzed, and 1 file of Python under . is excluded by ignore rules (...)". Before, it said the
++  folder had no source of a supported language, and `obligations attest`, `waive`, `--check` and
++  `--write`, the MCP `obligations_check` and `map --write` refused it; now they decide or write as
++  for any folder with source. Ignored source is what a language's own discovery finds once ignore
++  rules are off, still skipping dependencies and build output, so an ignored `venv/`, C# `obj/` or
++  Go `_tools/` holds none. This also applies to the analyzed language. C's discovery skips
++  `CMakeFiles/`, whose compiler probe `CMakeCCompilerId.c` counted as C source. A folder with
++  ignored source of another language no longer gets the warning for a compiled app as well
++  (#1758, #1874 by @Plastic-time).
+ - `obligations` on a Python repository is 11 to 20% faster, with the same ledger: each file is
+   parsed once and the facts, the surface and the imports read from that tree, instead of four
+   times, and the tree walks no longer allocate a list per node. django 6.1.4 and sympy 1.14.0 give
+```
+
+**File**: `CONTRIBUTING.md` (modified, +4/-3)
+```diff
+@@ -58,7 +58,8 @@ paths in what you commit. CI runs it on every file.
+ - **Every fix comes with a test that fails without it.** Run the test against the old code once to
+   be sure it does.
+ - **Where tests go:**
+-  - `tests/analyze.rs`: language detection, units, risks, dependencies, `--whole-app`.
++  - `tests/analyze.rs`: language detection, units, risks, dependencies, `--whole-app`, and the
++    warnings for a folder whose source is missing or excluded by ignore rules.
+   - `tests/loop.rs`: bridge, record, diff and shadow per language, with stand-ins instead of builds.
+   - `tests/native.rs`: bridges built for real, then loaded and replayed.
+   - `tests/end_state.rs`: `bridge --end-state` kept in the manifest, and no end state without the
+@@ -91,7 +92,7 @@ paths in what you commit. CI runs it on every file.
+   - `tests/report.rs`: what the plan says about units you cannot start with.
+   - `tests/card.rs`: `report` (`card::report`) end to end on a built N-API crate.
+   - `tests/port_map.rs`: the port map, upstream changes, unreadable manifests and `--write` in a
+-    folder with nothing to map.
++    folder with nothing to map, and in one whose only source is ignored.
+   - `tests/overloads.rs`: Java, C# and Kotlin overloads kept in the original while the rest is
+     bridged.
+   - `tests/error_resolution.rs`: C# and PHP exception class resolution (qualified, nested,
+@@ -143,7 +144,7 @@ paths in what you commit. CI runs it on every file.
+   - `tests/held_out.rs`: fresh gate inputs and ports that only match their recordings.
+   - `tests/json_output.rs`: the CLI's JSON schemas, metadata and errors.
+   - `tests/obligations.rs`: the obligation ledger built from the original's source, and
+-    `--write` in a folder with nothing to list.
++    `--write` in a folder with nothing to list, and in one whose only source is ignored.
+   - `tests/obligations_blocking.rs`: open obligations, attestations and waivers that control lift,
+     a folder with no source and no case that cannot be attested, waived or checked, and a
+     decision that waits for the lock while the source changes.
+```
+
+**File**: `src/analyze.rs` (modified, +81/-26)
+```diff
+@@ -291,6 +291,18 @@ fn compiled_hint() -> &'static str {
+ /// as one language, and a file of another one is not a source file here. Counting them lets the plan
+ /// say why a mixed folder came out empty instead of saying nothing.
+ fn other_language_sources(root: &Path, lang: Lang) -> Vec<(Lang, usize)> {
++    present_languages(root)
++        .into_iter()
++        .filter(|other| *other != lang)
++        .filter_map(|other| {
++            let n = discovered(other, root);
++            (n > 0).then_some((other, n))
++        })
++        .collect()
++}
++
++/// The languages with a file of one of their extensions under `root`, in the order of their names.
++fn present_languages(root: &Path) -> Vec<Lang> {
+     use clap::ValueEnum;
+     let mut present: BTreeMap<&'static str, Lang> = BTreeMap::new();
+     for entry in crate::walk::builder(root).build().flatten() {
+@@ -301,25 +313,49 @@ fn other_language_sources(root: &Path, lang: Lang) -> Vec<(Lang, usize)> {
+         let Some(ext) = entry.path().extension().and_then(|e| e.to_str()) else {
+             continue;
+         };
+-        for other in Lang::value_variants() {
+-            if *other != lang && other.extensions().contains(&ext) {
+-                present.entry(other.name()).or_insert(*other);
++        for lang in Lang::value_variants() {
++            if lang.extensions().contains(&ext) {
++                present.entry(lang.name()).or_insert(*lang);
+             }
+         }
+     }
+-    present
+-        .into_values()
+-        .filter_map(|other| {
+-            let ws = match other {
+-                Lang::Ts => discover::discover(root),
+-                _ => crate::lang::discover(other, root),
+-            };
+-            let n = ws.map_or(0, |ws| ws.files.len());
+-            (n > 0).then_some((other, n))
++    present.into_values().collect()
++}
++
++/// The source files `lang`'s own discovery finds under `root`; none when it fails.
++fn discovered(lang: Lang, root: &Path) -> usize {
++    let ws = match lang {
++        Lang::Ts => discover::discover(root),
++        _ => crate::lang::discover(lang, root),
++    };
++    ws.map_or(0, |ws| ws.files.len())
++}
++
++/// The source files ignore rules keep out of each language's own discovery under `root`, for the
++/// languages with no source found there (`found` says which have some), in the order of their
++/// names. For those, all their discovery finds with the rules off is what the rules exclude. So a
++/// folder that discovery skips anyway (a virtual environment, C# build output, a Go folder starting
++/// with `_`) holds no ignored source.
++fn ignored_sources(root: &Path, found: impl Fn(Lang) -> bool) -> Vec<(Lang, usize)> {
++    crate::walk::without_ignore_rules(|| present_languages(root))
++        .into_iter()
++        .filter(|lang| !found(*lang))
++        .filter_map(|lang| {
++            let n = crate::walk::without_ignore_rules(|| discovered(lang, root));
++            (n > 0).then_some((lang, n))
+         })
+         .collect()
+ }
+ 
++/// "1 file of Go, 2 files of Python": counts of files by language, as the warnings name them.
++fn files_of(counts: &[(Lang, usize)]) -> String {
++    counts
++        .iter()
++        .map(|(lang, n)| format!("{} of {}", crate::report::count(*n, "file"), lang.name()))
++        .collect::<Vec<_>>()
++        .join(", ")
++}
++
+ pub fn analyze(root: &Path) -> Result<Report> {
+     // A crate folder made by `bridge` stands for the repository its manifest names, as it does for
+     // `map`, `rules` and `log` (#1743). `analyze_lang` is `bridge`'s entry point and does not
+@@ -431,12 +467,14 @@ pub fn analyze_opts(root: &Path, requested_lang: Option<Lang>) -> Result<Report>
+         && detected != lang
+     {
+         // The mixed-folder warning says this again, and its advice ("passing `--lang` picks
+-        // another") is what the user just did (issue #1206).
++        // another") is what the user just did (issue #1206). Ignored source of other languages
++        // does not say why this language found nothing.
+         let mixed = format!("no {} source file was analyzed, but ", lang.name());
++        let ignored_others = format!("no {} source file was analyzed, and ", lang.name());
+         let reasons: String = report
+             .warnings
+             .iter()
+-            .filter(|w| !w.starts_with(&mixed))
++            .filter(|w| !w.starts_with(&mixed) && !w.starts_with(&ignored_others))
+             .map(|w| {
+                 let mut chars = w.chars();
+                 match chars.next() {
+@@ -981,7 +1019,21 @@ fn build(
+     let dependencies = dependency_reports(&reports, lang);
+     let mut warnings = Vec::new();
+     if ws.files.is_empty() {
+-        let hidden = crate::walk::ignored_files(root, lang.extensions());
++        // A mixed folder: files of another language are there, but this plan is for `lang`, so they
++        // are not sources here. Saying so beats "No unit to port was found" with no reason.
++        let others = other_language_sources(root, lang);
++        /
+```
+
+**File**: `src/lang/c.rs` (modified, +3/-0)
+```diff
+@@ -28,6 +28,9 @@ pub(crate) const SKIP_DIRS: &[&str] = &[
+     "fixtures",
+     "examples",
+     "docs",
++    // CMake's compiler probes (`CMakeFiles/<version>/CompilerIdC/CMakeCCompilerId.c`) in a build
++    // folder of any name.
++    "CMakeFiles",
+ ];
+ 
+ pub fn discover(root: &Path) -> Result<Workspace> {
+```
+
+**File**: `src/walk.rs` (modified, +43/-5)
+```diff
+@@ -2,6 +2,7 @@
+ //! scanned folder and below it, never from folders above the repository (a `*` in a home-folder
+ //! `.gitignore` would otherwise hide every file).
+ 
++use std::cell::Cell;
+ use std::path::{Path, PathBuf};
+ use std::sync::Arc;
+ 
+@@ -149,19 +150,55 @@ fn port_folder(entry: &DirEntry) -> bool {
+             .any(|d| entry.path().join(d).join(crate::app::CONFIG_FILE).is_file())
+ }
+ 
++/// Folders that never hold source: dependencies, build output and version control. Language
++/// discovery leaves most of them to ignore rules, so a walk without those rules skips them itself.
++const NEVER: [&str; 6] = ["node_modules", "target", "vendor", ".git", "dist", "build"];
++
++thread_local! {
++    static RULES_OFF: Cell<bool> = const { Cell::new(false) };
++}
++
++/// Runs `f` with every walk `filtered` builds on this thread reading no ignore rules
++/// (`.gitignore`, `.ignore`, git's excludes and an enclosing repository's), and skipping the
++/// folders that never hold source instead. A language's own discovery run inside `f` finds what it
++/// would find if those rules excluded nothing.
++pub fn without_ignore_rules<T>(f: impl FnOnce() -> T) -> T {
++    struct Restore(bool);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            RULES_OFF.with(|off| off.set(self.0));
++        }
++    }
++    let _restore = Restore(RULES_OFF.with(|off| off.replace(true)));
++    f()
++}
++
+ /// A walk of `root` that keeps an entry when `keep` says so and git would not ignore it.
+ pub fn filtered<F>(root: &Path, keep: F) -> WalkBuilder
+ where
+     F: Fn(&DirEntry) -> bool + Send + Sync + 'static,
+ {
+     let mut walk = WalkBuilder::new(root);
+     walk.parents(false);
+-    let outer = Outer::new(root).map(Arc::new);
++    let rules_off = RULES_OFF.with(Cell::get);
++    if rules_off {
++        walk.git_ignore(false)
++            .git_exclude(false)
++            .git_global(false)
++            .ignore(false);
++    }
++    let outer = (!rules_off)
++        .then(|| Outer::new(root))
++        .flatten()
++        .map(Arc::new);
+     walk.filter_entry(move |e| {
+         keep(e)
+             && !bridge_crate(e)
+             && !port_folder(e)
+             && !outer.as_ref().is_some_and(|o| o.ignores(e))
++            // The walks never filter `root` itself: a repository in a folder called `build` is
++            // walked.
++            && !(rules_off && NEVER.contains(&e.file_name().to_string_lossy().as_ref()))
+     });
+     walk
+ }
+@@ -172,9 +209,10 @@ pub fn builder(root: &Path) -> WalkBuilder {
+ }
+ 
+ /// Files with one of `extensions` under `root` that ignore rules exclude, outside folders that
+-/// never hold source (dependencies, build output, version control).
++/// never hold source (dependencies, build output, version control). `analyze` counts ignored
++/// source with each language's own discovery inside `without_ignore_rules` instead, so a folder
++/// that discovery skips holds none; this count goes by extension only.
+ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+-    const SKIP: [&str; 6] = ["node_modules", "target", "vendor", ".git", "dist", "build"];
+     let has_ext = |p: &Path| {
+         p.extension()
+             .and_then(|e| e.to_str())
+@@ -183,7 +221,7 @@ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+     let all = WalkBuilder::new(root)
+         .standard_filters(false)
+         .hidden(true)
+-        .filter_entry(|e| !SKIP.contains(&e.file_name().to_string_lossy().as_ref()))
++        .filter_entry(|e| !NEVER.contains(&e.file_name().to_string_lossy().as_ref()))
+         .build()
+         .flatten()
+         .filter(|e| e.file_type().is_some_and(|t| t.is_file()) && has_ext(e.path()))
+@@ -197,7 +235,7 @@ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+         .filter(|e| {
+             !e.path()
+                 .components()
+-                .any(|c| SKIP.contains(&c.as_os_str().to_string_lossy().as_ref()))
++                .any(|c| NEVER.contains(&c.as_os_str().to_string_lossy().as_ref()))
+         })
+         .count();
+     all.saturating_sub(kept)
+```
+
+**File**: `tests/analyze.rs` (modified, +214/-0)
+```diff
+@@ -1857,6 +1857,220 @@ fn the_mixed_folder_warning_counts_only_files_that_languages_discovery_finds() {
+     }
+ }
+ 
++#[test]
++fn ignored_source_counts_only_files_that_languages_discovery_finds() {
++    let py = "def tool():\n    return 1\n";
++    let go = "package main\n\nfunc main() {}\n";
++    let warnings = |name: &str, files: &[(&str, &str)]| {
++        let root = scratch(name, files);
++        let report = analyze(&root).unwrap();
++        std::fs::remove_dir_all(&root).unwrap();
++        (report.no_source_warning().is_some(), report.warnings)
++    };
++    let excluded = |w: &[String]| w.iter().any(|w| w.contains("excluded by ignore rules"));
++
++    // The only source is an ignored file of another language than the detected one: it is named,
++    // once, and the folder is not one without source.
++    let (none, one) = warnings("ignored-py", &[(".ignore", "tool.py\n"), ("tool.py", py)]);
++    assert!(!none, "{one:?}");
++    assert_eq!(one.len(), 1, "{one:?}");
++    assert!(
++        one[0].starts_with(
++            "no TypeScript/JavaScript source file was analyzed, and 1 file of Python under "
++        ) && one[0].ends_with(
++            " is excluded by ignore rules (.gitignore or .ignore files in this repository)"
++        ),
++        "{}",
++        one[0]
++    );
++    let (_, plural) = warnings(
++        "ignored-plural",
++        &[(".ignore", "a.py\nb.py\n"), ("a.py", py), ("b.py", py)],
++    );
++    assert_eq!(plural.len(), 1, "{plural:?}");
++    assert!(
++        plural[0].contains("2 files of Python under ") && plural[0].contains(" are excluded"),
++        "{}",
++        plural[0]
++    );
++    let (_, two) = warnings(
++        "ignored-two",
++        &[
++            (".ignore", "tool.py\nmain.go\n"),
++            ("tool.py", py),
++            ("main.go", go),
++        ],
++    );
++    assert_eq!(two.len(), 1, "{two:?}");
++    assert!(
++        two[0].contains("1 file of Go, 1 file of Python under")
++            && two[0].contains(" are excluded by ignore rules"),
++        "{}",
++        two[0]
++    );
++
++    // A folder the language's own discovery skips holds no ignored source, nor do dependencies,
++    // build output and what rust-anything writes.
++    for (name, files) in [
++        (
++            "ignored-venv",
++            &[(".ignore", "venv/\n"), ("venv/lib/site.py", py)][..],
++        ),
++        (
++            "ignored-obj",
++            &[
++                (".ignore", "obj/\n"),
++                ("obj/Debug/App.AssemblyInfo.cs", "class App {}\n"),
++            ][..],
++        ),
++        (
++            "ignored-go-skip",
++            &[(".ignore", "_tools/\n"), ("_tools/gen.go", go)][..],
++        ),
++        (
++            "ignored-dist",
++            &[
++                (".ignore", "dist/\n"),
++                ("dist/x.js", "module.exports = 1;\n"),
++            ][..],
++        ),
++        // C's discovery leaves `node_modules` to ignore rules: a native addon's source there is a
++        // dependency all the same.
++        (
++            "ignored-deps",
++            &[
++                (".ignore", "node_modules/\n"),
++                ("node_modules/x/index.js", "module.exports = 1;\n"),
++                (
++                    "node_modules/x/src/binding.c",
++                    "int binding(void) { return 1; }\n",
++                ),
++            ][..],
++        ),
++        // A C++ project's ignored build folder holds CMake's C compiler probe.
++        (
++            "ignored-cmake",
++            &[
++                ("CMakeLists.txt", "project(app CXX)\n"),
++                ("src/main.cpp", "int main() { return 0; }\n"),
++                (".gitignore", "cmake-build-debug/\n"),
++                (
++                    "cmake-build-debug/CMakeFiles/3.28.1/CompilerIdC/CMakeCCompilerId.c",
++                    "int main(void) { return 0; }\n",
++                ),
++            ][..],
++        ),
++        (
++            "ignored-port",
++            &[
++                ("README.md", "# docs\n"),
++                ("rust/app-cases/rust-anything.json", "{}"),
++                ("rust/app-cases/c1/files/input.py", py),
++            ][..],
++        ),
++    ] {
++        let (none, w) = warnings(name, files);
++        assert!(none && !excluded(&w), "{name}: {w:?}");
 +    }
 +
-+    #[test]
-+    fn a_ruby_below_the_minimum_gets_the_cause_and_the_fix() {
-+        let banner = "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]";
-+        let explained = old_ruby_note(failed(), Some(banner), false).to_string();
-+        assert!(explained.starts_with("cargo build failed"), "{explained}");
-+        assert!(
-+            explained.contains(&format!("\n\n{banner}: rust-anything needs Ruby 3.0+")),
-+            "{explained}"
-+        );
-+        let fix = crate::doctor::install_command("ruby").unwrap();
-+        assert!(explained.ends_with(&format!("\nfix: {fix}")), "{explained}");
-+    }
++    // An ignored file of a language that has source here too is not named as ignored: the
++    // mixed-folder warning names that language.
++    let (_, kept) = warnings(
++        "ignored-kept",
++        &[
++            ("package.json", r#"{"name":"x"}"#),
++            (".ignore", "other.py\n"),
++            ("tool.py", py),
++            ("other.py", py),
++        ],
++    );
++    assert_eq!(kept.len(), 1, "{kept:?}");
++    assert!(
++        kept[0].contains("1 file of Python under") && !excluded(&kept),
++        "{kept:?}"
++    );
 +
-+    #[test]
-+    fn a_newer_or_unknown_ruby_keeps_rb_sys_error() {
-+        let plain = failed().to_string();
-+        let newer = "ruby 4.1.0preview1 (2026-12-25 master 0123456789) +PRISM [arm64-darwin25]";
-+        assert_eq!(
-+            old_ruby_note(failed(), Some(newer), false).to_string(),
-+            plain
-+        );
-+        assert_eq!(old_ruby_note(failed(), None, true).to_string(), plain);
-+    }
++    // Ignored files of the analysed language come first: the others are not named as well.
++    let (_, both) = warnings(
++        "ignored-both",
++        &[
++            ("package.json",
+```
+
+**File**: `tests/obligations.rs` (modified, +11/-2)
+```diff
+@@ -433,7 +433,9 @@ fn write_refuses_a_folder_with_nothing_to_list() {
+     );
+ 
+     // No source either, but the language is declared, or something is listed: a command declared
+-    // by hand (an obligation) or an entry with no extension (sites left open). All are written.
++    // by hand (an obligation) or an entry with no extension (sites left open). Or the only source
++    // is ignored, in another language than the detected one: `analyze` names it as ignored, not
++    // missing. All are written.
+     let lang = folder(
+         "lang",
+         &[
+@@ -455,7 +457,14 @@ fn write_refuses_a_folder_with_nothing_to_list() {
+             ("rust/obligations-source.toml", "entry = [\"bin/tool\"]\n"),
+         ],
+     );
+-    for dir in [&lang, &declared, &entry] {
++    let ignored = folder(
++        "ignored",
++        &[
++            (".ignore", "tool.py\n"),
++            ("tool.py", "def tool():\n    return 1\n"),
++        ],
++    );
++    for dir in [&lang, &declared, &entry, &ignored] {
+         let (code, stderr) = run(dir, &["--write"]);
+         assert_eq!(code, Some(0), "{}: {stderr}", dir.display());
+         assert!(
+```
+
+**File**: `tests/port_map.rs` (modified, +17/-0)
+```diff
+@@ -529,6 +529,23 @@ fn map_write_refuses_a_folder_with_nothing_to_map() {
+     );
+     assert_eq!(kept, "old map\n");
+ 
++    // Source that ignore rules exclude, in another language than the detected one, is not
++    // nothing to map either: the map is written, as `analyze` names that source as ignored.
++    let ignored =
++        std::env::temp_dir().join(format!("rust-anything-map-ignored-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&ignored);
++    std::fs::create_dir_all(&ignored).unwrap();
++    std::fs::write(ignored.join(".ignore"), "tool.py\n").unwrap();
++    std::fs::write(ignored.join("tool.py"), "def tool():\n    return 1\n").unwrap();
++    let (code, stderr) = write(&ignored);
++    let written = ignored.join(port_map::MAP_FILE).is_file();
++    let _ = std::fs::remove_dir_all(&ignored);
++    assert_eq!(code, Some(0), "{stderr}");
++    assert!(
++        written,
++        "map --write wrote no map for a folder with ignored source"
++    );
 +
-+    #[test]
-+    fn a_ruby_chosen_through_ruby_var_says_to_change_it() {
-+        let banner = "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]";
-+        let explained = old_ruby_note(failed(), Some(banner), true).to_string();
-+        let fix = crate::doctor::install_command("ruby").unwrap();
-+        assert!(
-+     
+     // No source but whole-app glue is something to map: it is written.
+     let glue = std::env::temp_dir().join(format!("rust-anything-map-glue-{}", std::process::id()));
+     let _ = std::fs::remove_dir_all(&glue);
+```
+
+---
+
+### Incident Patch 3: `21411615` (2026-12-07)
+**Commit Message**: fix(app): wire and lift name the folder and command a first recording needs (#1888)
+
+`app wire` in a folder with no front door and nothing recorded said to
+run `app front-door`, which refuses there until something is recorded.
+It now refuses as `app lift` does, through one check
+(`front_door::refuse_unrecorded`), and both name the cases folder and
+the command a first recording needs, as `app replay` and `app drift`
+do: "no recorded cases in <folder>/rust/app-cases: run `rust-anything
+app record <folder> -- <command>` first". A folder that reads as a
+library still names `app front-door`.
+
+tests/obligations_fallbacks.rs failed on macOS only: the command names
+the repository by its canonical path (/private/var/...), and the test
+built its expectation from `std::env::temp_dir()` (/var/...). It now
+resolves the folder with `walk::Canonical::canonical` first.
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -142,6 +142,12 @@
+   emoji from `new RegExp(s)`) with U+FFFD in its place, and `record` and `diff` keep what a function
+   prints the same way, as Node prints it. Before, the text was written as `"\ud83d"` and every
+   reader of `cases.jsonl` failed with "unexpected end of hex escape".
++- `app wire` and `app lift` in a folder with nothing recorded name its cases folder and the command
++  a first recording needs, as `app replay` and `app drift` do: "no recorded cases in
++  /work/hello/rust/app-cases: run `rust-anything app record hello -- <command>` first". Before,
++  `app lift` said "run `app record` first", with no folder, and `app wire` said to run
++  `app front-door`, which then sent you back to `app record`. A folder that reads as a library
++  still names `app front-door`, which builds a library's front door without a recording.
+ 
+ ## 5.2.0 (2026-12-06)
+ 
+```
+
+**File**: `docs/pitfalls.md` (modified, +15/-1)
+```diff
+@@ -831,6 +831,13 @@ PowerShell. A path ending in a backtick uses PowerShell's single-quoted form.
+ **Two sessions edited one checkout.** When another agent is working in the repository, work in
+ a separate worktree and bring the change over when its files do not overlap.
+ 
++**Worktrees that shared a target folder ran each other's binaries.** Three worktrees built
++rust-anything into one `CARGO_TARGET_DIR` at once; the same package and version give the same file
++names, so a build in one replaced `debug/rust-anything` and the test binaries while another's
++`cargo test` was running them, and a test failed on an assertion its worktree did not contain.
++Run the pass that counts when no other cargo runs, `touch` the sources first, and check afterwards
++that nothing in the target folder is newer than your build.
++
+ **The Ruby tests failed on a clean macOS shell.** `/usr/bin/ruby` is Ruby 2.6, which rb-sys's
+ stable API does not support (`Stable API is needed but could not find a candidate`). A test that
+ builds a Ruby extension checks for Ruby 3 with `common::have_ruby_3()`, not `common::have("ruby")`,
+@@ -855,14 +862,21 @@ with one merge expected `app lift` on an empty folder to name `app front-door`;
+ it made that lift name `app record` (the front door refuses until something is recorded), with a
+ unit test of its own. Neither branch contained the other, so each was green alone, and no CI run on
+ main finished its `check` job to show the clash. After merging two branches, run the full suite on
+-the merge; when two tests pin one message, keep the one whose change states the reason.
++the merge; when two tests pin one message, keep the one whose change states the reason. `app wire`
++sent people to the same refusal; `wire` and `lift` now both ask `front_door::refuse_unrecorded`.
+ 
+ **A test stopped a front door with `Child::kill` and its original stayed.** The HTTP front door
+ runs the original in a process group of its own and stops it when it ends; SIGKILL gives it no
+ chance to, so every full `cargo test` left three `node server.js` listening. A test that starts a
+ front door itself stops it with SIGTERM, keeps SIGKILL for one that does not end, and checks with
+ `ps` that nothing still runs out of its folder.
+ 
++**A test expected the temp folder as `temp_dir()` spells it.** Commands name a repository by its
++canonical path (`walk::resolve_root`), and macOS's `/var/folders/...` is a link to
++`/private/var/folders/...`, so a hint built from `std::env::temp_dir()` failed on macOS while Linux
++CI passed (#1826's test before it merged, then `tests/obligations_fallbacks.rs`). Build an expected
++path with `rust_anything::walk::Canonical::canonical`.
++
+ ## Verdicts that could be weakened
+ 
+ **A port that answered with the original passed `lift` and `package`.** `lift` checked that the glue
+```
+
+**File**: `src/front_door.rs` (modified, +34/-0)
+```diff
+@@ -120,6 +120,39 @@ pub(crate) fn state_file(repo: &Path) -> PathBuf {
+     repo.join(APP_DIR).join(STATE_FILE)
+ }
+ 
++/// What a wire or a lift with nothing recorded says. One condition, one spelling: a lift with a
++/// front door but no cases, and a wire or a lift with neither, all name `app record`.
++pub(crate) fn no_recorded_cases(repo: &Path, as_given: &Path) -> String {
++    format!(
++        "no recorded cases in {}: run `rust-anything app record {} -- <command>` first",
++        app::cases_dir(repo).display(),
++        app::cli_path(as_given)
++    )
++}
++
++/// With no front door and nothing recorded, the front door is not the step that comes first: it
++/// needs the recording too, and refuses until there is one. Only a library needs neither, and
++/// there `State::load` names the front door, which is what builds it. `exists()` follows the
++/// link, so a state file that is a dangling symlink would read as absent and send a recorded app
++/// to `app record` (review of #1767).
++pub(crate) fn refuse_unrecorded(repo: &Path, as_given: &Path) -> Result<()> {
++    let state_present = std::fs::symlink_metadata(state_file(repo)).is_ok();
++    if !state_present && app::Config::load(repo)?.is_none() && !reads_as_a_library(repo) {
++        bail!("{}", no_recorded_cases(repo, as_given));
++    }
++    Ok(())
++}
++
++/// Whether `app front-door` would build a library for `repo`: the same reading it makes, the
++/// folder's shape and the exports it would wire. A library needs no recording, so a wire or a
++/// lift must not send it to `app record`.
++fn reads_as_a_library(repo: &Path) -> bool {
++    crate::analyze::analyze(repo).is_ok_and(|report| {
++        crate::whole_app::whole_app(repo, &report).shape == "library"
++            && !crate::library::public_api(repo, &report).is_empty()
++    })
++}
++
+ impl State {
+     pub fn load(repo: &Path) -> Result<State> {
+         let path = state_file(repo);
+@@ -1321,6 +1354,7 @@ pub fn wire(opts: &WireOptions) -> Result<WireOutcome> {
+ 
+ fn wire_unit(opts: &WireOptions) -> Result<WireOutcome> {
+     let repo = crate::walk::resolve_root(opts.repo)?;
++    refuse_unrecorded(&repo, opts.repo)?;
+     let mut state = State::load(&repo)?;
+     ensure!(
+         !state.lifted,
+```
+
+**File**: `src/lift.rs` (modified, +10/-27)
+```diff
+@@ -1551,20 +1551,6 @@ fn relative_to(repo: &Path, paths: &[PathBuf]) -> Vec<String> {
+         .collect()
+ }
+ 
+-/// What a lift with nothing recorded says. One condition, one spelling: a lift with a front door
+-/// but no cases, and a lift with neither, both name `app record`.
+-const NO_RECORDED_CASES: &str = "no recorded cases: run `app record` first";
+-
+-/// Whether `app front-door` would build a library for `repo`: the same reading it makes, the
+-/// folder's shape and the exports it would wire. A library needs no recording, so a lift must not
+-/// send it to `app record`.
+-fn reads_as_a_library(repo: &Path) -> bool {
+-    crate::analyze::analyze(repo).is_ok_and(|report| {
+-        crate::whole_app::whole_app(repo, &report).shape == "library"
+-            && !crate::library::public_api(repo, &report).is_empty()
+-    })
+-}
+-
+ /// Lifts the app and, when it did, appends the lift to the repository's audit log.
+ pub fn lift(opts: &LiftOptions) -> Result<LiftOutcome> {
+     let outcome = lift_app_dir(opts)?;
+@@ -1597,21 +1583,17 @@ fn lift_app_dir(opts: &LiftOptions) -> Result<LiftOutcome> {
+     }
+     refuse_leftover(&repo)?;
+     let config = app::Config::load(&repo)?;
+-    // With no front door and nothing recorded, the front door is not the step that comes first:
+-    // it needs the recording too, and refuses until there is one. Only a library needs neither,
+-    // and there `State::load` names the front door, which is what builds it.
+-    // `exists()` follows the link, so a state file that is a dangling symlink would read as absent
+-    // and send a recorded app to `app record` (review of #1767).
+-    let state_present = std::fs::symlink_metadata(front_door::state_file(&repo)).is_ok();
+-    if config.is_none() && !state_present && !reads_as_a_library(&repo) {
+-        bail!("{NO_RECORDED_CASES}");
+-    }
++    front_door::refuse_unrecorded(&repo, opts.repo)?;
+     let mut state = State::load(&repo)?;
+     if state.lifted {
+         bail!("{} is already lifted", repo.join(APP_DIR).display());
+     }
+     let library = state.kind == AppKind::Library;
+-    ensure!(library || config.is_some(), "{NO_RECORDED_CASES}");
++    ensure!(
++        library || config.is_some(),
++        "{}",
++        front_door::no_recorded_cases(&repo, opts.repo)
++    );
+     let case_bin = config
+         .as_ref()
+         .map_or_else(|| state.name.clone(), |c| c.name.clone());
+@@ -2067,9 +2049,10 @@ mod tests {
+                 .map(|e| format!("{e:#}"))
+                 .unwrap_or_else(|| "the lift went ahead".to_string())
+         };
++        let nothing = front_door::no_recorded_cases(&repo.canonical().unwrap(), &repo);
+         // Nothing recorded and no front door: `app front-door` refuses until something is
+         // recorded, so a lift that named it would send people to a dead end.
+-        assert_eq!(said(&repo), NO_RECORDED_CASES);
++        assert_eq!(said(&repo), nothing);
+         // A library needs no recording, so a folder that reads as one keeps the front door as the
+         // step, which is what `State::load` says.
+         let library_dir = repo.join("mylib");
+@@ -2081,7 +2064,7 @@ mod tests {
+         .unwrap();
+         let library = said(&repo);
+         assert!(library.contains("app front-door"), "{library}");
+-        assert_ne!(library, NO_RECORDED_CASES);
++        assert_ne!(library, nothing);
+         // With a recording in place the front door is genuinely next, and the lift still says so.
+         let cases = crate::app::cases_dir(&repo);
+         std::fs::create_dir_all(&cases).unwrap();
+@@ -2092,7 +2075,7 @@ mod tests {
+         .unwrap();
+         let recorded = said(&repo);
+         assert!(recorded.contains("app front-door"), "{recorded}");
+-        assert_ne!(recorded, NO_RECORDED_CASES);
++        assert_ne!(recorded, nothing);
+         std::fs::remove_dir_all(&repo).unwrap();
+     }
+ 
+```
+
+**File**: `src/mcp.rs` (modified, +6/-0)
+```diff
+@@ -3695,6 +3695,12 @@ mod tests {
+                 false,
+                 Some("rust-anything app record rust/slug -- <command that runs the original>"),
+             ),
++            (
++                "no recorded cases in app/rust/app-cases: run `rust-anything app record app -- <command>` first",
++                "no_recording",
++                false,
++                Some("rust-anything app record rust/slug -- <command that runs the original>"),
++            ),
+             (
+                 "no rust-anything.json in app/rust/app-cases: run `rust-anything app record app -- <command>` first, or pass --build",
+                 "no_recording",
+```
+
+**File**: `tests/missing_crate.rs` (modified, +44/-0)
+```diff
+@@ -204,6 +204,50 @@ fn app_wire_and_lift_name_a_folder_with_no_front_door_once() {
+     let _ = std::fs::remove_dir_all(&dir);
+ }
+ 
++#[test]
++fn app_wire_and_lift_name_app_record_when_nothing_is_recorded() {
++    let dir = missing("nothing-recorded");
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let path = dir.display().to_string();
++    let real = rust_anything::walk::Canonical::canonical(dir.as_path()).unwrap();
++    let commands = [
++        vec!["app", "wire", &path, "some-unit"],
++        vec!["app", "lift", &path],
++    ];
++    let nothing = format!(
++        "error: no recorded cases in {}: run `rust-anything app record {} -- <command>` first",
++        real.join("rust/app-cases").display(),
++        rust_anything::app::cli_path(&dir),
++    );
++    for args in &commands {
++        let out = common::cli().args(args).output().unwrap();
++        let err = String::from_utf8_lossy(&out.stderr);
++        assert_eq!(out.status.code(), Some(2), "{args:?}: {err}");
++        assert_eq!(err.trim(), nothing, "{args:?}");
++        let out = common::cli().args(args).arg("--json").output().unwrap();
++        let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
++        assert_eq!(json["error"]["code"], "failed", "{args:?}: {json}");
++    }
++    std::fs::create_dir_all(dir.join("mylib")).unwrap();
++    std::fs::write(
++        dir.join("mylib/__init__.py"),
++        "def hello(name):\n    return \"hi \" + name\n",
++    )
++    .unwrap();
++    let front_door = format!(
++        "error: no front door in {}: run `rust-anything app front-door {}` first",
++        rust_anything::app::cli_path(real.join("rust/app")),
++        rust_anything::app::cli_path(&real),
++    );
++    for args in &commands {
++        let out = common::cli().args(args).output().unwrap();
++        let err = String::from_utf8_lossy(&out.stderr);
++        assert_eq!(err.trim(), front_door, "{args:?}");
++    }
++    let _ = std::fs::remove_dir_all(&dir);
++}
++
+ #[test]
+ fn map_names_a_missing_extra_crates_folder() {
+     let root = common::Scratch::new(missing("map-extra-crates"));
+```
+
+**File**: `tests/obligations_fallbacks.rs` (modified, +3/-2)
+```diff
+@@ -320,13 +320,14 @@ fn a_line_of_the_other_kind_and_a_library_are_refused() {
+     copy_dir(&fixture("obligations-ts-cli"), &none);
+     let j = journal(&none, "j.jsonl", &[cli_line(&["a"], 0, None)]);
+     let message = err(fallbacks(&none, &[j], false, None));
+-    let repo = rust_anything::app::cli_path(&none);
++    let real = rust_anything::walk::Canonical::canonical(none.as_path()).unwrap();
++    let repo = rust_anything::app::cli_path(&real);
+     assert!(
+         message.contains(&format!("rust-anything app front-door {repo}")),
+         "{message}"
+     );
+     assert!(
+-        message.contains(&rust_anything::app::cli_path(none.join("rust/app"))),
++        message.contains(&rust_anything::app::cli_path(real.join("rust/app"))),
+         "{message}"
+     );
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #192** (2026-11-21): docs: add the Italian README (@XiaoBinGan)
-- **PR #191** (closed): fix(map): name the path that could not be read (@XiaoBinGan)
-- **PR #190** (closed): fix(python): keep a dotted import the crate table knows (@XiaoBinGan)
-- **PR #189** (2026-11-21): docs(faq): name the runtimes beyond the language itself (@XiaoBinGan)
-- **PR #187** (2026-11-21): fix(python): read `__all__` after a docstring or an import, and only when it is literal (@OnurrUgur)
-- **PR #185** (2026-11-21): fix(report): name a status that exists, and explain an empty Start here (@XiaoBinGan)
+- **PR #1891** (closed): ci(terser-rs): replay Rust fixtures in release mode (@rjaysolamo)
+- **PR #1888** (2026-12-07): fix(app): wire and lift name the folder and command a first recording needs (@erkamyaman)
+- **PR #1887** (2026-12-07): Date over the napi wire as its time value; Maskito port in local time (@erkamyaman)
+- **PR #1885** (2026-12-07): feat: REA, everystate and the Maskito fixes in one (@erkamyaman)
+- **PR #1882** (closed): feat: bounded answers, source maps and recording identity from REA (@erkamyaman)
+- **PR #1881** (closed): record explores every state of a class and checks the state each call reaches (#1228) (@erkamyaman)
 
 ---
 
@@ -2670,13 +2948,13 @@ option Ruby 2.6 rejects (`RUBYOPT=--yjit`) made `ruby --version` fail and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): read `__all__` after a docstring or an import, and only when it is lite
+## X. test: replace the 5 s wall-clock limits in two unit tests with a cou
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce48b6fa`: python): read `__all__` after a docstring or an import, and only when it is literal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `399acb51`: test: replace the 5 s wall-clock limits in two unit tests with a cou. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2684,16 +2962,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Python: `__all__` was ignored when an earlier top-level statement held no assignment (a
-  docstring or an import, as in most modules), so `analyze`, `bridge`, library ports and
-  `profile` took every name without a leading underscore: names left out of `__all__` were
-  bridged and underscore names listed in it were dropped. `__all__` is now read after such
-  statements, with or without a type, follows `__all__ += [...]` and a later `__all__ = [...]`,
-  and reads prefixed strings (`r'name'`). An `__all__` built or changed any other way
-  (`+ other.__all__`, `sorted(...)`, `__all__.extend(...)`, inside an `if` or `try` block) falls
-  back to the names without a leading underscore rather than a partial list. Functions and
-  classes a module's `__all__` leaves out are no longer bridged.
-
+- Tests: the Python import resolver's speed test counts the paths it scans instead of timing
+  itself, at 250 and 1,000 files, so a loaded machine cannot fail it and a resolver that scans every
+  path per import still does. Before, it failed whenever 10,000 imports took more than 5 s (#1058).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2703,7 +2974,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce48b6fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `399acb51` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `cd835764`  
+> **Source Version**: `d5e30d86`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:25:34.640Z  
+> **Timestamp**: 2026-12-07T14:50:34.326Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:25:34.636Z  
+> **Harvest Timestamp**: 2026-12-07T14:50:33.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14429 stars
+- **Stars / Engagement**: 14857 stars
 
 ---
 
@@ -1940,107 +1940,10 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89b416c5` (2026-12-05)
-**Commit Message**: fix(csharp): count TimeProvider.System as reading the clock (#1670)
+### Incident Patch 1: `399acb51` (2026-12-06)
+**Commit Message**: fix: test: replace the 5 s wall-clock limits in two unit tests with a cou
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -174,6 +174,9 @@
-   such a function in C# and `analyze` lists it. A string or format with a date, and
-   `DateTimeStyles.NoCurrentDateDefault`, still compute from their arguments, as in PowerShell
-   (#1560 by @XiaoBinGan).
-+- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
-+  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
-+  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
- - `gate`'s `error cases` line says what it counts and names it: "the 1 function that raises an
-   error on purpose (`chunk`) has a recorded failing case", and up to three names, then "and N
-   more", when there are several. It no longer reads as if only one function can fail next to a
-```
-
-**File**: `src/lang/effects.rs` (modified, +41/-1)
-```diff
-@@ -450,6 +450,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "DateTime.Today",
-             "DateTimeOffset.Now",
-             "DateTimeOffset.UtcNow",
-+            // Also `GetLocalNow`, `GetTimestamp` and `LocalTimeZone`. A `TimeProvider`
-+            // passed in as a parameter is not the singleton. The trailing dot is the member
-+            // boundary: `TimeProvider.Systematic` is another member. `find` trims it from the
-+            // reason, and `System.TimeProvider.System.` still matches.
-+            "TimeProvider.System.",
-             "Random",
-             "Guid.NewGuid",
-             // Also `Environment.TickCount64`.
-@@ -2280,13 +2285,18 @@ mod tests {
-         for code in [
-             "public static long Uptime() => Environment.TickCount64;",
-             "public static long Stamp() => System.Diagnostics.Stopwatch.GetTimestamp();",
-+            "public static long Now() => TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
-+            "public static long Now() => System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
-         ] {
-             assert!(reason(Lang::Csharp, &[], code).is_some(), "{code}");
-         }
--        // A member of something else that is not the `System` namespace is not the clock.
-+        // A member of something else that is not the `System` namespace is not the clock, and
-+        // neither is a `TimeProvider` passed in as a parameter.
-         for code in [
-             "public static long Ticks() => clock.DateTime.Now.Ticks;",
-             "public static long Ticks() => MySystem.DateTime.Now.Ticks;",
-+            "public static long Now(TimeProvider provider) => provider.GetUtcNow().ToUnixTimeSeconds();",
-+            "public static long Now() => TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds();",
-         ] {
-             assert_eq!(reason(Lang::Csharp, &[], code), None, "{code}");
-         }
-@@ -2958,6 +2968,18 @@ function f(): string {
-                 "class X { static long F() { return DateTimeOffset.UtcNow.ToUnixTimeSeconds(); } }",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-             (
-                 Lang::Kotlin,
-                 "X.kt",
-@@ -3040,6 +3062,24 @@ function f(): string {
-                 "long elapsed(const struct clock_ops *ops, long start) {\n    return ops->time(0) - start;\n}\n",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F(TimeProvider provider) { return provider.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return MyTimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-         ] {
-             let facts = crate::lang::scan(lang, path, code);
-             assert!(
-```
-
----
-
-### Incident Patch 2: `936406a4` (2026-12-05)
-**Commit Message**: fix(go): compare side effects of panicking calls (#1699)
+Fixes #1058
 
 **File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
@@ -2048,490 +1951,956 @@ Observed empirical fixes and code patches:
  
  ## Unreleased
  
-+- Go: `record` keeps argument mutations and stdout from calls that panic, and `diff` checks
-+  both even when the port also panics. Re-record older Go cases that include panics to capture
-+  these effects (#1698).
- - Go: the built-in `print(` and `log/slog`'s top-level `slog.Info(`, `slog.Warn(`,
-   `slog.Error(`, `slog.Debug(` and `slog.Log(` count as printing, like `println(` and
-   `log.Print`, so `bridge` keeps a function that writes to standard error in Go (#1564).
++- Tests: the Python import resolver's speed test counts the paths it scans instead of timing
++  itself, at 250 and 1,000 files, so a loaded machine cannot fail it and a resolver that scans every
++  path per import still does. Before, it failed whenever 10,000 imports took more than 5 s (#1058).
+ - `record` on TS/JS passes only dates, sets and maps to a parameter typed `Date`, `Set` or `Map`
+   (or one of them or `null`): `year(d: Date)` records its 5 dates and no case throws. Before, one
+   generated value in seven was random JSON, and once the 5 dates were used up the rest of the
 ```
 
-**File**: `docs/how-it-works.md` (modified, +3/-0)
+**File**: `src/lang/python.rs` (modified, +52/-31)
 ```diff
-@@ -94,6 +94,9 @@ they also compare what it did besides returning:
-   compares such a case by return value only and says so (`legacy recording: N of M cases hold no
-   post-call state ...`). Record again to compare both.
- 
-+For Go, record again if existing cases include panics. Older recordings of those calls could
-+omit argument changes and stdout even when marked `"post": true`.
-+
- How a port does it. `bridge` gives a parameter the body changes in place a `&mut` type in
- `port.rs` (`xs: &mut Vec<f64>`), and a function that prints an extra `stdout: &mut String`; the
- port changes the first as the original does and writes what the original prints to the second.
-```
-
-**File**: `src/codegen_go.rs` (modified, +174/-11)
-```diff
-@@ -1580,11 +1580,11 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
-             lhs.push("err".into());
-         }
-         let call = format!("pkg.{}({})", f.name, args.join(", "));
--        // What the call did besides returning: the arguments after it, and what it printed.
--        let state = format!("[]any{{{}}}", args.join(", "));
-+        // Keep the decoded arguments in scope for the deferred snapshot, including after a panic.
-         let _ = writeln!(
-             cases,
--            "\t\tbefore := driverState({state})\n\t\tstartCapture()"
-+            "\t\tstate := []any{{{}}}\n\t\tbefore = driverState(state)\n\t\tstartCapture()\n\t\tcapturedArgs = state",
-+            args.join(", ")
-         );
-         if lhs.is_empty() {
-             let _ = writeln!(cases, "\t\t{call}");
-@@ -1593,7 +1593,7 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
-         }
-         let _ = writeln!(
-             cases,
--            "\t\tfx, now := driverEffects(before, {state}, endCapture())"
-+            "\t\tcapturedArgs = nil\n\t\tfx, now := driverEffects(before, state, endCapture())"
-         );
-         if fallible {
-             cases.push_str(
-@@ -1937,11 +1937,42 @@ func driverEffects(before string, args []any, printed string) (map[string]any, a
- 	return fx, now
+@@ -864,8 +864,7 @@ fn module_elsewhere(
+         // Not a module name, so not in the table by name: the scan the table replaces.
+         let file = format!("{top}.py");
+         let nested = format!("/{file}");
+-        index
+-            .iter()
++        each_path(index.iter())
+             .filter(|(path, _)| **path == file || path.ends_with(&nested))
+             .filter(|(path, _)| outside_a_package(path))
+             .map(|(_, i)| *i)
+@@ -889,13 +888,29 @@ fn module_elsewhere(
+     })
  }
  
-+// Snapshot the values while recovery is active. An argument's MarshalJSON can
-+// itself panic, so store only encoded data and mark an unavailable snapshot.
-+func driverPanicEffects(out map[string]any, before string, args []any, printed string) {
-+	fx := map[string]any{}
-+	if printed != "" {
-+		fx["stdout"] = printed
-+	}
-+	out["fx"] = fx
-+	defer func() {
-+		if recover() != nil {
-+			out["effects_error"] = "argument snapshot panicked"
-+		}
-+	}()
-+	text, err := json.Marshal(driverEncodeAll(args))
-+	if err != nil {
-+		out["effects_error"] = "could not encode the argument snapshot"
-+		return
-+	}
-+	now := json.RawMessage(text)
-+	out["now"] = now
-+	if string(text) != before {
-+		fx["args_after"] = now
-+	}
++#[cfg(test)]
++thread_local! {
++    static SCANNED_PATHS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 +}
 +
- func call(name string, args []json.RawMessage) (out map[string]any) {
-+	var capturedArgs []any
-+	var before string
- 	defer func() {
- 		if r := recover(); r != nil {
--			endCapture()
--			out = map[string]any{"panic": fmt.Sprint(r)}
-+			printed := endCapture()
-+			out = map[string]any{}
-+			if capturedArgs != nil {
-+				driverPanicEffects(out, before, capturedArgs, printed)
-+			}
-+			out["panic"] = fmt.Sprint(r)
- 		}
- 	}()
- 	switch name {
-@@ -2014,6 +2045,10 @@ func record(inputs, out string) {
- 			}
- 			continue
- 		}
-+		if result["effects_error"] != nil {
-+			// An unobservable effect must count as a dropped case.
-+			continue
-+		}
- 		line := map[string]any{"fn": c.Fn, "args": c.Args}
- 		fx, _ := result["fx"].(map[string]any)
- 		delete(result, "fx")
-@@ -2112,14 +2147,17 @@ func diff(cases, out string) {
- 				}
- 			}
- 		} else if got["missing"] == nil {
-+			delete(got, "effects_error")
- 			legacy++
- 		}
- 		same := false
--		if p, ok := got["panic"]; ok && strings.Contains(fmt.Sprint(p), "Rust panic:") {
--			same = false
--		} else if _, ok := expected["panic"]; ok {
--			// Panic messages differ between Go and Rust; that it panicked is the behavior.
--			_, same = got["panic"]
-+		if p, panicked := got["panic"]; panicked {
-+			if want, ok := expected["panic"]; ok && !strings.Contains(fmt.Sprint(p), "Rust panic:") {
-+				// Ignore panic text for comparison, while keeping it in mismatch reports.
-+				got["panic"] = want
-+				same = canon(expected) == canon(got)
-+				got["panic"] = p
-+			}
- 		} else {
- 			same = canon(expected) == canon(got)
- 		}
-@@ -2732,6 +2770,131 @@ func Echo(s string) (string, error) { return s, nil }
-         assert!(rs.contains("match run(|| port::echo(ra_arg0))"), "{rs}");
++#[cfg(test)]
++fn take_scanned_paths() -> usize {
++    SCANNED_PATHS.with(|n| n.replace(0))
++}
++
++fn each_path<I: Iterator>(paths: I) -> impl Iterator<Item = I::Item> {
++    paths.inspect(|_| {
++        #[cfg(test)]
++        SCANNED_PATHS.with(|n| n.set(n.get() + 1));
++    })
++}
++
+ /// Whether some path of the workspace has a folder called `top`: a local package imported by a
+ /// shorter path than its files.
+ fn has_folder(top: &str, index: &HashMap<&str, usize>, paths: &PathIndex) -> bool {
+     if top.is_empty() || top.contains('/') {
+         // Not a folder name, so not in the set by name: the scan the set replaces.
+-        return index
+-            .keys()
++        return each_path(index.keys())
+             .any(|p| p.starts_with(&format!("{top}/")) || p.contains(&format!("/{top}/")));
+     }
+     paths.dir_names.contains(top)
+@@ -2358,35 +2373,41 @@ mod tests {
      }
  
-+    #[test]
-+    fn a_panicking_argument_marshaler_does_not_escape_panic_recovery() {
-+        if !std::process::Command::new("go")
-+            .arg("version")
-+            .output()
-+            .is_ok_and(|out| out.status.success())
-+        {
-+            return;
-+        }
-+        let dir = crate::app::temp_dir("go-panic-effects-marshal").unwrap();
-+        let src = r#"package check
-+
-+import "fmt"
-+
-+type Item struct { Broken bool }
-+
-+func (item Item) MarshalJSON() ([]byte, error) {
-+    if item.Broken { panic("cannot marshal") }
-+    return []byte("{}"), nil
-+}
-+
-+func Check(items []Item) {
-+    items[0].Broken = true
-+    fmt.Println("before panic")
-+    panic("original panic")
-+}
-+"#;
-+        let manifest = Manifest {
-+            schema: String::new(),
-+            root: dir.clone(),
-+            root_written: None,
-+            unit: "check/".into(),
-+            language: crate::lang::Lang::Go,
-+            kind: crate::bridge::Kind::Ffi,
-+            crate_name: "check-rs".into(),
-+            exports: crate::lang::go::exports("check/check.go", src),
-+            classes: vec![],
-+            js_only: vec![],
-+            batches: vec![],
-+            allocator: Default::default(),
-+            float_tol
-```
-
-**File**: `src/mismatch.rs` (modified, +6/-1)
-```diff
-@@ -340,11 +340,16 @@ pub fn locate_value(expected: &Value, actual: &Value) -> At {
-     }
-     let (e_ok, a_ok) = (expected.get("ok"), actual.get("ok"));
-     let (e_err, a_err) = (expected.get("error"), actual.get("error"));
-+    let matching_panic = expected.get("panic").is_some()
-+        && actual
-+            .get("panic")
-+            .and_then(Value::as_str)
-+            .is_some_and(|text| !text.contains("Rust panic:"));
-     // The result agrees: the call differed in what it did besides returning.
-     let result_agrees = match (e_ok, a_ok, e_err, a_err) {
-         (Some(e), Some(a), _, _) => e == a,
-         (_, _, Some(_), Some(_)) => true,
--        _ => false,
-+        _ => matching_panic,
-     };
-     if result_agrees {
-         let mut reordered = None;
-```
-
-**File**: `src/tolerance.rs` (modified, +44/-1)
-```diff
-@@ -159,7 +159,25 @@ pub fn apply(
- ) -> crate::harness::DiffOutcome {
-     let before = outcome.mismatches.len();
-     outcome.mismatches.retain(|m| {
--        !values_close_with_order(&m["expected"], &m["actual"], tolerance, ignore_key_order)
-+        let expected = &m["expected"];
-+        let actual = &m["actual"];
-+        if let Some(panic) = actual.get("panic").and_then(Value::as_str) {
-+            // Go's driver matches panics at the Go boundary without comparing the message.
-+            if panic.contains("Rust panic:") {
-+                return true;
-+            }
-+            if let Some(message) = expected.get("panic").filter(|value| value.is_string()) {
-+                let mut comparable = actual.clone();
-+                comparable["panic"] = message.clone();
-+                return !values_close_with_order(
-+                    expected,
-+                    &comparable,
-+                    tolerance,
-+                    ignore_key_order,
-+                );
-+            }
-+        }
-+        !values_close_with_order(expected, actual, tolerance, ignore_key_order)
-     });
-     let forgiven = before - outcome.mismatches.len();
-     outcome.passed += forgiven;
-@@ -252,6 +270,31 @@ mod tests {
-         assert_eq!(out.mismatches[0]["args"], json!([3]));
-     }
- 
-+    #[test]
-+    fn go_panic_effects_can_match_within_tolerance_but_rust_panics_cannot() {
-+        let outcome = crate::harness::DiffOutcome {
-+            total: 4,
-+            failed: 4,
-+            mismatches: vec![
-+                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
-+                       "actual": {"panic": "port", "args_after": [[1.2500000001]]}}),
-+                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
-+                       "actual": {"panic": "port", "args_after": [[1.26]]}}),
-+                json!({"expected": {"panic": "Rust panic: port"},
-+                       "actual": {"panic": "Rust panic: port"}}),
-+                json!({"expected": {"panic": "original", "stdout": "text"},
-+                       "actual": {"panic": "port", "stdout": ""}}),
-+            ],
-+            ..Default::default()
-+        };
-+        let out = apply(outcome, 1e-9, true);
-+        assert_eq!((out.passed, out.failed), (1, 3));
-+        assert_eq!(out.mismatches[0]["actual"]["args_after"], json!([[1.26]]));
-+        assert_eq!(out.mismatches[0]["actual"]["panic"], "port");
-+        assert_eq!(out.mismatches[1]["actual"]["panic"], "Rust panic: port");
-+        assert_eq!(out.mismatches[2]["actual"]["stdout"], "");
-+    }
-+
      #[test]
-     fn tolerance_is_checked() {
-         assert!(check(1e-9).is_ok());
-```
-
-**File**: `tests/native.rs` (modified, +71/-0)
-```diff
-@@ -2711,6 +2711,77 @@ fn go_cgo_library_changes_the_callers_slice_and_prints_through_the_caller() {
-     std::fs::remove_dir_all(root).unwrap();
- }
+-    fn resolving_many_imports_of_a_big_workspace_stays_fast() {
+-        // 10,000 files and 10,000 imports of libraries the crate table does not know: each one
+-        // used to scan every path twice, with an allocation per path, about 10^8 allocations.
+-        let paths_owned: Vec<String> = (0..10_000)
+-            .map(|i| format!("src/pkg{}/mod{i}.py", i % 100))
+-            .collect();
+-        let index: HashMap<&str, usize> = paths_owned
+-            .iter()
+-            .enumerate()
+-            .map(|(i, p)| (p.as_str(), i))
+-            .collect();
+-        let ws = Workspace {
+-            packages: vec![],
+-            files: vec![],
++    fn resolving_many_imports_scans_no_path_per_import() {
++        let scanned = |files: usize| {
++            let paths_owned: Vec<String> = (0..files)
++                .map(|i| format!("src/pkg{}/mod{i}.py", i % 100))
++                .collect();
++            let index: HashMap<&str, usize> = paths_owned
++                .iter()
++                .enumerate()
++                .map(|(i, p)| (p.as_str(), i))
++                .collect();
++            let ws = Workspace {
++                packages: vec![],
++                files: vec![],
++            };
++            let shared = PathIndex::new(&index, &ws);
++            take_scanned_paths();
++            assert!(!has_folder("src/nothing", &index, &shared));
++            assert!(module_elsewhere("src/nothing", &index, &shared).is_none());
++            assert_eq!(take_scanned_paths(), 2 * files, "a scan counts every path");
++            for i in 0..files {
++                let spec = format!("unknownlib{i}.thing");
++                assert!(matches!(
++                    resolve_with("src/pkg1/mod1.py", &spec, &index, &shared),
++                    Resolution::External(_)
++                ));
++            }
++            take_scanned_paths()
+         };
+-        let shared = PathIndex::new(&index, &ws);
+-        let started = std::time::Instant::now();
+-        for i in 0..10_000 {
+-            let spec = format!("unknownlib{i}.thing");
+-            assert!(matches!(
+-                resolve_with("src/pkg1/mod1.py", &spec, &index, &shared),
+-                Resolution::External(_)
+-            ));
++        for files in [250, 1_000] {
++            let n = scanned(files);
++            assert!(
++                n <= files,
++                "{files} imports of unknown libraries scanned {n} paths of {files}"
++            );
+         }
+-        assert!(
+-            started.elapsed() < std::time::Duration::from_secs(5),
+-            "took {:?}",
+-            started.elapsed()
+-        );
+     }
  
-+#[test]
-+fn go_diff_checks_slice_mutations_and_stdout_before_a_panic() {
-+    if !common::have("go") {
-+        return;
-+    }
-+    let root = project(
-+        "go-panic-effects",
-+        &[
-+            ("go.mod", "module example.com/panicfx\n\ngo 1.22\n"),
-+            (
-+                "fx/fx.go",
-+                r#"package fx
-+
-+import "fmt"
-+
-+func Check(xs []int) int {
-+    if len(xs) == 0 { return 0 }
-+    xs[0] = 42
-+    fmt.Println("invalid value")
-+    panic("invalid input")
-+}
-+"#,
-+            ),
-+        ],
-+    );
-+    let diff_port = |update: &str, print: &str| {
-+        let port = format!(
-+            r#"#![forbid(unsafe_code)]
-+
-+pub fn check(xs: &mut Vec<i64>, stdout: &mut String) -> Result<i64, String> {{
-+    if xs.is_empty() {{ return Ok(0); }}
-+    {update}
-+    {print}
-+    Err("rejected by Rust".into())
-+}}
-+"#
-+        );
-+        build_and_diff(&root, "fx/", "panic-fx-go-rs", Kind::Ffi, &port)
-+    };
-+    let update = "xs[0] = 42;";
-+    let print = r#"stdout.push_str("invalid value\n");"#;
-+    let faithful = diff_port(update, print);
-+    assert_eq!(faithful.failed, 0, "{:#?}", faithful.mismatches);
-+    let missing_mutation = diff_port("", print);
-+    let missing_stdout = diff_port(update, "let _ = stdout;");
-+    assert!(
-+        missing_mutation.failed > 0 && missing_stdout.failed > 0,
-+        "missing mutation passed {} and failed {}; missing stdout passed {} and failed {}",
-+        missing_mutation.passed,
-+        missing_mutation.failed,
-+        missing_stdout.passed,
-+        missing_stdout.failed,
-+    );
-+    assert!(
-+        missing_mutation
-+            .mismatches
-+            .iter()
-+            .all(|row| row["at"]["channel"] == "arguments after the call"),
-+        "{:#?}",
-+        missing_mutation.mismatches
-+    );
-+    assert!(
-+        missing_stdout
-+            .mismatches
-+            .iter()
-+            .all(|row| row["at"]["channel"] == "stdout"),
-+        "{:#?}",
-+        missing_stdout.mismatches
-+    );
-+}
-+
- #[test]
- fn go_port_rebuilt_after_its_name_owner_leaves_runs_the_new_library() {
-     if !common::have("go") {
+     #[test]
 ```
 
 ---
 
-### Incident Patch 3: `8b546fb7` (2026-12-05)
-**Commit Message**: fix(spec): count a changed approved case that passes as passing (#1671)
+### Incident Patch 2: `9d9916c2` (2026-12-07)
+**Commit Message**: fix(analyze): name ignored source of another language (#1874)
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+* fix(analyze): name ignored source of another language
+
+A folder whose only source was an ignored file of another language than
+the detected one got the no-source warning, so obligations attest, waive,
+--check and --write and map --write refused it.
+
+Ignored source is now what each language's own discovery finds with
+ignore rules off and not with them on, so a folder that discovery skips
+anyway holds none. The walk with rules off still skips dependencies and
+build output.
+
+* fix(analyze): count ignored source only for languages with none found
+
+Every language passed in has no source found, so what its discovery
+finds with ignore rules off is all excluded; drop the second walk. Pin
+the skip of dependency folders with a C file in node_modules, which C's
+discovery leaves to ignore rules.
+
+* docs(changelog): name ignored source of another language
+
+* fix(analyze): skip CMake's compiler probe and pin the rules each walk drops
+
+C's discovery skips CMakeFiles/, so an ignored CMake build folder in a
+C++ project is not ignored C source. A language passed by hand that
+finds nothing no longer repeats ignored source of other langu
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -32,6 +32,9 @@
-   returns its `toString()` text, and is no longer passed to its callers, so such a seam over money
-   code can be bridged. A method that also reads a singleton, a static field, the clock or the
-   default locale keeps that reason, and callers inherit it as before.
-+- `spec check`: an approved case that was edited since its approval but still passes counts as
-+  passing in "approved cases: N of M pass". Before, it counted in the total only, so the line named
-+  a failure that no `failing` line showed (#1671 by @XiaoBinGan).
- - HTTP recordings can opt into response bindings: capture a generated resource ID and use it
-   in later request paths. Response references check that later requests reached the same resource;
-   replaying one flow case includes its preceding state changes. Existing recordings are unchanged
+@@ -2,6 +2,17 @@
+ 
+ ## Unreleased
+ 
++- `analyze` names source of another language that ignore rules exclude, such as an ignored
++  `tool.py` in a folder analyzed as TypeScript: "no TypeScript/JavaScript source file was
++  analyzed, and 1 file of Python under . is excluded by ignore rules (...)". Before, it said the
++  folder had no source of a supported language, and `obligations attest`, `waive`, `--check` and
++  `--write`, the MCP `obligations_check` and `map --write` refused it; now they decide or write as
++  for any folder with source. Ignored source is what a language's own discovery finds once ignore
++  rules are off, still skipping dependencies and build output, so an ignored `venv/`, C# `obj/` or
++  Go `_tools/` holds none. This also applies to the analyzed language. C's discovery skips
++  `CMakeFiles/`, whose compiler probe `CMakeCCompilerId.c` counted as C source. A folder with
++  ignored source of another language no longer gets the warning for a compiled app as well
++  (#1758, #1874 by @Plastic-time).
+ - `obligations` on a Python repository is 11 to 20% faster, with the same ledger: each file is
+   parsed once and the facts, the surface and the imports read from that tree, instead of four
+   times, and the tree walks no longer allocate a list per node. django 6.1.4 and sympy 1.14.0 give
 ```
 
-**File**: `src/spec.rs` (modified, +39/-8)
+**File**: `CONTRIBUTING.md` (modified, +4/-3)
 ```diff
-@@ -419,6 +419,17 @@ fn approved_cases_fail(failed: usize, total: usize) -> String {
+@@ -58,7 +58,8 @@ paths in what you commit. CI runs it on every file.
+ - **Every fix comes with a test that fails without it.** Run the test against the old code once to
+   be sure it does.
+ - **Where tests go:**
+-  - `tests/analyze.rs`: language detection, units, risks, dependencies, `--whole-app`.
++  - `tests/analyze.rs`: language detection, units, risks, dependencies, `--whole-app`, and the
++    warnings for a folder whose source is missing or excluded by ignore rules.
+   - `tests/loop.rs`: bridge, record, diff and shadow per language, with stand-ins instead of builds.
+   - `tests/native.rs`: bridges built for real, then loaded and replayed.
+   - `tests/end_state.rs`: `bridge --end-state` kept in the manifest, and no end state without the
+@@ -91,7 +92,7 @@ paths in what you commit. CI runs it on every file.
+   - `tests/report.rs`: what the plan says about units you cannot start with.
+   - `tests/card.rs`: `report` (`card::report`) end to end on a built N-API crate.
+   - `tests/port_map.rs`: the port map, upstream changes, unreadable manifests and `--write` in a
+-    folder with nothing to map.
++    folder with nothing to map, and in one whose only source is ignored.
+   - `tests/overloads.rs`: Java, C# and Kotlin overloads kept in the original while the rest is
+     bridged.
+   - `tests/error_resolution.rs`: C# and PHP exception class resolution (qualified, nested,
+@@ -143,7 +144,7 @@ paths in what you commit. CI runs it on every file.
+   - `tests/held_out.rs`: fresh gate inputs and ports that only match their recordings.
+   - `tests/json_output.rs`: the CLI's JSON schemas, metadata and errors.
+   - `tests/obligations.rs`: the obligation ledger built from the original's source, and
+-    `--write` in a folder with nothing to list.
++    `--write` in a folder with nothing to list, and in one whose only source is ignored.
+   - `tests/obligations_blocking.rs`: open obligations, attestations and waivers that control lift,
+     a folder with no source and no case that cannot be attested, waived or checked, and a
+     decision that waits for the lock while the source changes.
+```
+
+**File**: `src/analyze.rs` (modified, +81/-26)
+```diff
+@@ -291,6 +291,18 @@ fn compiled_hint() -> &'static str {
+ /// as one language, and a file of another one is not a source file here. Counting them lets the plan
+ /// say why a mixed folder came out empty instead of saying nothing.
+ fn other_language_sources(root: &Path, lang: Lang) -> Vec<(Lang, usize)> {
++    present_languages(root)
++        .into_iter()
++        .filter(|other| *other != lang)
++        .filter_map(|other| {
++            let n = discovered(other, root);
++            (n > 0).then_some((other, n))
++        })
++        .collect()
++}
++
++/// The languages with a file of one of their extensions under `root`, in the order of their names.
++fn present_languages(root: &Path) -> Vec<Lang> {
+     use clap::ValueEnum;
+     let mut present: BTreeMap<&'static str, Lang> = BTreeMap::new();
+     for entry in crate::walk::builder(root).build().flatten() {
+@@ -301,25 +313,49 @@ fn other_language_sources(root: &Path, lang: Lang) -> Vec<(Lang, usize)> {
+         let Some(ext) = entry.path().extension().and_then(|e| e.to_str()) else {
+             continue;
+         };
+-        for other in Lang::value_variants() {
+-            if *other != lang && other.extensions().contains(&ext) {
+-                present.entry(other.name()).or_insert(*other);
++        for lang in Lang::value_variants() {
++            if lang.extensions().contains(&ext) {
++                present.entry(lang.name()).or_insert(*lang);
+             }
+         }
+     }
+-    present
+-        .into_values()
+-        .filter_map(|other| {
+-            let ws = match other {
+-                Lang::Ts => discover::discover(root),
+-                _ => crate::lang::discover(other, root),
+-            };
+-            let n = ws.map_or(0, |ws| ws.files.len());
+-            (n > 0).then_some((other, n))
++    present.into_values().collect()
++}
++
++/// The source files `lang`'s own discovery finds under `root`; none when it fails.
++fn discovered(lang: Lang, root: &Path) -> usize {
++    let ws = match lang {
++        Lang::Ts => discover::discover(root),
++        _ => crate::lang::discover(lang, root),
++    };
++    ws.map_or(0, |ws| ws.files.len())
++}
++
++/// The source files ignore rules keep out of each language's own discovery under `root`, for the
++/// languages with no source found there (`found` says which have some), in the order of their
++/// names. For those, all their discovery finds with the rules off is what the rules exclude. So a
++/// folder that discovery skips anyway (a virtual environment, C# build output, a Go folder starting
++/// with `_`) holds no ignored source.
++fn ignored_sources(root: &Path, found: impl Fn(Lang) -> bool) -> Vec<(Lang, usize)> {
++    crate::walk::without_ignore_rules(|| present_languages(root))
++        .into_iter()
++        .filter(|lang| !found(*lang))
++        .filter_map(|lang| {
++            let n = crate::walk::without_ignore_rules(|| discovered(lang, root));
++            (n > 0).then_some((lang, n))
+         })
+         .collect()
+ }
+ 
++/// "1 file of Go, 2 files of Python": counts of files by language, as the warnings name them.
++fn files_of(counts: &[(Lang, usize)]) -> String {
++    counts
++        .iter()
++        .map(|(lang, n)| format!("{} of {}", crate::report::count(*n, "file"), lang.name()))
++        .collect::<Vec<_>>()
++        .join(", ")
++}
++
+ pub fn analyze(root: &Path) -> Result<Report> {
+     // A crate folder made by `bridge` stands for the repository its manifest names, as it does for
+     // `map`, `rules` and `log` (#1743). `analyze_lang` is `bridge`'s entry point and does not
+@@ -431,12 +467,14 @@ pub fn analyze_opts(root: &Path, requested_lang: Option<Lang>) -> Result<Report>
+         && detected != lang
+     {
+         // The mixed-folder warning says this again, and its advice ("passing `--lang` picks
+-        // another") is what the user just did (issue #1206).
++        // another") is what the user just did (issue #1206). Ignored source of other languages
++        // does not say why this language found nothing.
+         let mixed = format!("no {} source file was analyzed, but ", lang.name());
++        let ignored_others = format!("no {} source file was analyzed, and ", lang.name());
+         let reasons: String = report
+             .warnings
+             .iter()
+-            .filter(|w| !w.starts_with(&mixed))
++            .filter(|w| !w.starts_with(&mixed) && !w.starts_with(&ignored_others))
+             .map(|w| {
+                 let mut chars = w.chars();
+                 match chars.next() {
+@@ -981,7 +1019,21 @@ fn build(
+     let dependencies = dependency_reports(&reports, lang);
+     let mut warnings = Vec::new();
+     if ws.files.is_empty() {
+-        let hidden = crate::walk::ignored_files(root, lang.extensions());
++        // A mixed folder: files of another language are there, but this plan is for `lang`, so they
++        // are not sources here. Saying so beats "No unit to port was found" with no reason.
++        let others = other_language_sources(root, lang);
++        /
+```
+
+**File**: `src/lang/c.rs` (modified, +3/-0)
+```diff
+@@ -28,6 +28,9 @@ pub(crate) const SKIP_DIRS: &[&str] = &[
+     "fixtures",
+     "examples",
+     "docs",
++    // CMake's compiler probes (`CMakeFiles/<version>/CompilerIdC/CMakeCCompilerId.c`) in a build
++    // folder of any name.
++    "CMakeFiles",
+ ];
+ 
+ pub fn discover(root: &Path) -> Result<Workspace> {
+```
+
+**File**: `src/walk.rs` (modified, +43/-5)
+```diff
+@@ -2,6 +2,7 @@
+ //! scanned folder and below it, never from folders above the repository (a `*` in a home-folder
+ //! `.gitignore` would otherwise hide every file).
+ 
++use std::cell::Cell;
+ use std::path::{Path, PathBuf};
+ use std::sync::Arc;
+ 
+@@ -149,19 +150,55 @@ fn port_folder(entry: &DirEntry) -> bool {
+             .any(|d| entry.path().join(d).join(crate::app::CONFIG_FILE).is_file())
+ }
+ 
++/// Folders that never hold source: dependencies, build output and version control. Language
++/// discovery leaves most of them to ignore rules, so a walk without those rules skips them itself.
++const NEVER: [&str; 6] = ["node_modules", "target", "vendor", ".git", "dist", "build"];
++
++thread_local! {
++    static RULES_OFF: Cell<bool> = const { Cell::new(false) };
++}
++
++/// Runs `f` with every walk `filtered` builds on this thread reading no ignore rules
++/// (`.gitignore`, `.ignore`, git's excludes and an enclosing repository's), and skipping the
++/// folders that never hold source instead. A language's own discovery run inside `f` finds what it
++/// would find if those rules excluded nothing.
++pub fn without_ignore_rules<T>(f: impl FnOnce() -> T) -> T {
++    struct Restore(bool);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            RULES_OFF.with(|off| off.set(self.0));
++        }
++    }
++    let _restore = Restore(RULES_OFF.with(|off| off.replace(true)));
++    f()
++}
++
+ /// A walk of `root` that keeps an entry when `keep` says so and git would not ignore it.
+ pub fn filtered<F>(root: &Path, keep: F) -> WalkBuilder
+ where
+     F: Fn(&DirEntry) -> bool + Send + Sync + 'static,
+ {
+     let mut walk = WalkBuilder::new(root);
+     walk.parents(false);
+-    let outer = Outer::new(root).map(Arc::new);
++    let rules_off = RULES_OFF.with(Cell::get);
++    if rules_off {
++        walk.git_ignore(false)
++            .git_exclude(false)
++            .git_global(false)
++            .ignore(false);
++    }
++    let outer = (!rules_off)
++        .then(|| Outer::new(root))
++        .flatten()
++        .map(Arc::new);
+     walk.filter_entry(move |e| {
+         keep(e)
+             && !bridge_crate(e)
+             && !port_folder(e)
+             && !outer.as_ref().is_some_and(|o| o.ignores(e))
++            // The walks never filter `root` itself: a repository in a folder called `build` is
++            // walked.
++            && !(rules_off && NEVER.contains(&e.file_name().to_string_lossy().as_ref()))
+     });
+     walk
+ }
+@@ -172,9 +209,10 @@ pub fn builder(root: &Path) -> WalkBuilder {
+ }
+ 
+ /// Files with one of `extensions` under `root` that ignore rules exclude, outside folders that
+-/// never hold source (dependencies, build output, version control).
++/// never hold source (dependencies, build output, version control). `analyze` counts ignored
++/// source with each language's own discovery inside `without_ignore_rules` instead, so a folder
++/// that discovery skips holds none; this count goes by extension only.
+ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+-    const SKIP: [&str; 6] = ["node_modules", "target", "vendor", ".git", "dist", "build"];
+     let has_ext = |p: &Path| {
+         p.extension()
+             .and_then(|e| e.to_str())
+@@ -183,7 +221,7 @@ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+     let all = WalkBuilder::new(root)
+         .standard_filters(false)
+         .hidden(true)
+-        .filter_entry(|e| !SKIP.contains(&e.file_name().to_string_lossy().as_ref()))
++        .filter_entry(|e| !NEVER.contains(&e.file_name().to_string_lossy().as_ref()))
+         .build()
+         .flatten()
+         .filter(|e| e.file_type().is_some_and(|t| t.is_file()) && has_ext(e.path()))
+@@ -197,7 +235,7 @@ pub fn ignored_files(root: &Path, extensions: &[&str]) -> usize {
+         .filter(|e| {
+             !e.path()
+                 .components()
+-                .any(|c| SKIP.contains(&c.as_os_str().to_string_lossy().as_ref()))
++                .any(|c| NEVER.contains(&c.as_os_str().to_string_lossy().as_ref()))
+         })
+         .count();
+     all.saturating_sub(kept)
+```
+
+**File**: `tests/analyze.rs` (modified, +214/-0)
+```diff
+@@ -1857,6 +1857,220 @@ fn the_mixed_folder_warning_counts_only_files_that_languages_discovery_finds() {
      }
  }
  
-+/// How many approved cases pass. `total` counts every case with an approval record, changed ones
-+/// too, so `passed` counts the same cases: counting only the current approvals made the status
-+/// line name a failure that no `failing` line shows, for a case that still passes.
-+fn count(cases: &[CaseResult]) -> Count {
-+    let approved = || cases.iter().filter(|c| c.standing != Standing::Draft);
-+    Count {
-+        passed: approved().filter(|c| c.passed).count(),
-+        total: approved().count(),
-+    }
-+}
++#[test]
++fn ignored_source_counts_only_files_that_languages_discovery_finds() {
++    let py = "def tool():\n    return 1\n";
++    let go = "package main\n\nfunc main() {}\n";
++    let warnings = |name: &str, files: &[(&str, &str)]| {
++        let root = scratch(name, files);
++        let report = analyze(&root).unwrap();
++        std::fs::remove_dir_all(&root).unwrap();
++        (report.no_source_warning().is_some(), report.warnings)
++    };
++    let excluded = |w: &[String]| w.iter().any(|w| w.contains("excluded by ignore rules"));
 +
- fn first_line(text: &str) -> &str {
-     text.lines().find(|l| !l.trim().is_empty()).unwrap_or("")
- }
-@@ -490,14 +501,7 @@ pub fn check(dir: &Path, case: Option<&str>) -> Result<CheckOutcome> {
-     } else {
-         Vec::new()
-     };
--    let approved_cases = cases.iter().filter(|c| c.standing != Standing::Draft);
--    let approved = Count {
--        passed: approved_cases
--            .clone()
--            .filter(|c| c.standing == Standing::Approved && c.passed)
--            .count(),
--        total: approved_cases.count(),
--    };
-+    let approved = count(&cases);
-     checks.extend(crate::gate::rust_checks(&dir, &target));
-     checks.push(placeholders_check(&dir));
-     let trend = (built && case.is_none() && approved.total > 0).then(|| {
-@@ -717,6 +721,33 @@ pub fn approve_text(outcome: &ApproveOutcome) -> String {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn a_changed_case_that_passes_counts_as_passing() {
-+        let cases = vec![
-+            CaseResult {
-+                name: "hello".into(),
-+                standing: Standing::Changed,
-+                passed: true,
-+            },
-+            CaseResult {
-+                name: "no-name".into(),
-+                standing: Standing::Approved,
-+                passed: true,
-+            },
-+            CaseResult {
-+                name: "draft".into(),
-+                standing: Standing::Draft,
-+                passed: true,
-+            },
-+        ];
-+        let counted = count(&cases);
-+        assert_eq!(
-+            (counted.passed, counted.total),
-+            (2, 2),
-+            "a changed case is not a draft, and it passes"
-+        );
++    // The only source is an ignored file of another language than the detected one: it is named,
++    // once, and the folder is not one without source.
++    let (none, one) = warnings("ignored-py", &[(".ignore", "tool.py\n"), ("tool.py", py)]);
++    assert!(!none, "{one:?}");
++    assert_eq!(one.len(), 1, "{one:?}");
++    assert!(
++        one[0].starts_with(
++            "no TypeScript/JavaScript source file was analyzed, and 1 file of Python under "
++        ) && one[0].ends_with(
++            " is excluded by ignore rules (.gitignore or .ignore files in this repository)"
++        ),
++        "{}",
++        one[0]
++    );
++    let (_, plural) = warnings(
++        "ignored-plural",
++        &[(".ignore", "a.py\nb.py\n"), ("a.py", py), ("b.py", py)],
++    );
++    assert_eq!(plural.len(), 1, "{plural:?}");
++    assert!(
++        plural[0].contains("2 files of Python under ") && plural[0].contains(" are excluded"),
++        "{}",
++        plural[0]
++    );
++    let (_, two) = warnings(
++        "ignored-two",
++        &[
++            (".ignore", "tool.py\nmain.go\n"),
++            ("tool.py", py),
++            ("main.go", go),
++        ],
++    );
++    assert_eq!(two.len(), 1, "{two:?}");
++    assert!(
++        two[0].contains("1 file of Go, 1 file of Python under")
++            && two[0].contains(" are excluded by ignore rules"),
++        "{}",
++        two[0]
++    );
++
++    // A folder the language's own discovery skips holds no ignored source, nor do dependencies,
++    // build output and what rust-anything writes.
++    for (name, files) in [
++        (
++            "ignored-venv",
++            &[(".ignore", "venv/\n"), ("venv/lib/site.py", py)][..],
++        ),
++        (
++            "ignored-obj",
++            &[
++                (".ignore", "obj/\n"),
++                ("obj/Debug/App.AssemblyInfo.cs", "class App {}\n"),
++            ][..],
++        ),
++        (
++            "ignored-go-skip",
++            &[(".ignore", "_tools/\n"), ("_tools/gen.go", go)][..],
++        ),
++        (
++            "ignored-dist",
++            &[
++                (".ignore", "dist/\n"),
++                ("dist/x.js", "module.exports = 1;\n"),
++            ][..],
++        ),
++        // C's discovery leaves `node_modules` to ignore rules: a native addon's source there is a
++        // dependency all the same.
++        (
++            "ignored-deps",
++            &[
++                (".ignore", "node_modules/\n"),
++                ("node_modules/x/index.js", "module.exports = 1;\n"),
++                (
++                    "node_modules/x/src/binding.c",
++                    "int binding(void) { return 1; }\n",
++                ),
++            ][..],
++        ),
++        // A C++ project's ignored build folder holds CMake's C compiler probe.
++        (
++            "ignored-cmake",
++            &[
++                ("CMakeLists.txt", "project(app CXX)\n"),
++                ("src/main.cpp", "int main() { return 0; }\n"),
++                (".gitignore", "cmake-build-debug/\n"),
++                (
++                    "cmake-build-debug/CMakeFiles/3.28.1/CompilerIdC/CMakeCCompilerId.c",
++                    "int main(void) { return 0; }\n",
++                ),
++            ][..],
++        ),
++        (
++            "ignored-port",
++            &[
++                ("README.md", "# docs\n"),
++                ("rust/app-cases/rust-anything.json", "{}"),
++                ("rust/app-cases/c1/files/input.py", py),
++            ][..],
++        ),
++    ] {
++        let (none, w) = warnings(name, files);
++        assert!(none && !excluded(&w), "{name}: {w:?}");
 +    }
 +
-     #[test]
-     fn an_edited_input_folder_named_by_fs_base_needs_a_new_approval() {
-         let root = crate::app::temp_dir("spec-fs-base").unwrap();
++    // An ignored file of a language that has source here too is not named as ignored: the
++    // mixed-folder warning names that language.
++    let (_, kept) = warnings(
++        "ignored-kept",
++        &[
++            ("package.json", r#"{"name":"x"}"#),
++            (".ignore", "other.py\n"),
++            ("tool.py", py),
++            ("other.py", py),
++        ],
++    );
++    assert_eq!(kept.len(), 1, "{kept:?}");
++    assert!(
++        kept[0].contains("1 file of Python under") && !excluded(&kept),
++        "{kept:?}"
++    );
++
++    // Ignored files of the analysed language come first: the others are not named as well.
++    let (_, both) = warnings(
++        "ignored-both",
++        &[
++            ("package.json",
 ```
 
-**File**: `tests/spec.rs` (modified, +34/-0)
+**File**: `tests/obligations.rs` (modified, +11/-2)
 ```diff
-@@ -314,6 +314,40 @@ fn failed_count_reads_fails_for_one_failure_and_fail_for_more() {
-     assert_eq!(two.approved.total, 2);
+@@ -433,7 +433,9 @@ fn write_refuses_a_folder_with_nothing_to_list() {
+     );
+ 
+     // No source either, but the language is declared, or something is listed: a command declared
+-    // by hand (an obligation) or an entry with no extension (sites left open). All are written.
++    // by hand (an obligation) or an entry with no extension (sites left open). Or the only source
++    // is ignored, in another language than the detected one: `analyze` names it as ignored, not
++    // missing. All are written.
+     let lang = folder(
+         "lang",
+         &[
+@@ -455,7 +457,14 @@ fn write_refuses_a_folder_with_nothing_to_list() {
+             ("rust/obligations-source.toml", "entry = [\"bin/tool\"]\n"),
+         ],
+     );
+-    for dir in [&lang, &declared, &entry] {
++    let ignored = folder(
++        "ignored",
++        &[
++            (".ignore", "tool.py\n"),
++            ("tool.py", "def tool():\n    return 1\n"),
++        ],
++    );
++    for dir in [&lang, &declared, &entry, &ignored] {
+         let (code, stderr) = run(dir, &["--write"]);
+         assert_eq!(code, Some(0), "{}: {stderr}", dir.display());
+         assert!(
+```
+
+**File**: `tests/port_map.rs` (modified, +17/-0)
+```diff
+@@ -529,6 +529,23 @@ fn map_write_refuses_a_folder_with_nothing_to_map() {
+     );
+     assert_eq!(kept, "old map\n");
+ 
++    // Source that ignore rules exclude, in another language than the detected one, is not
++    // nothing to map either: the map is written, as `analyze` names that source as ignored.
++    let ignored =
++        std::env::temp_dir().join(format!("rust-anything-map-ignored-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&ignored);
++    std::fs::create_dir_all(&ignored).unwrap();
++    std::fs::write(ignored.join(".ignore"), "tool.py\n").unwrap();
++    std::fs::write(ignored.join("tool.py"), "def tool():\n    return 1\n").unwrap();
++    let (code, stderr) = write(&ignored);
++    let written = ignored.join(port_map::MAP_FILE).is_file();
++    let _ = std::fs::remove_dir_all(&ignored);
++    assert_eq!(code, Some(0), "{stderr}");
++    assert!(
++        written,
++        "map --write wrote no map for a folder with ignored source"
++    );
++
+     // No source but whole-app glue is something to map: it is written.
+     let glue = std::env::temp_dir().join(format!("rust-anything-map-glue-{}", std::process::id()));
+     let _ = std::fs::remove_dir_all(&glue);
+```
+
+---
+
+### Incident Patch 3: `21411615` (2026-12-07)
+**Commit Message**: fix(app): wire and lift name the folder and command a first recording needs (#1888)
+
+`app wire` in a folder with no front door and nothing recorded said to
+run `app front-door`, which refuses there until something is recorded.
+It now refuses as `app lift` does, through one check
+(`front_door::refuse_unrecorded`), and both name the cases folder and
+the command a first recording needs, as `app replay` and `app drift`
+do: "no recorded cases in <folder>/rust/app-cases: run `rust-anything
+app record <folder> -- <command>` first". A folder that reads as a
+library still names `app front-door`.
+
+tests/obligations_fallbacks.rs failed on macOS only: the command names
+the repository by its canonical path (/private/var/...), and the test
+built its expectation from `std::env::temp_dir()` (/var/...). It now
+resolves the folder with `walk::Canonical::canonical` first.
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -142,6 +142,12 @@
+   emoji from `new RegExp(s)`) with U+FFFD in its place, and `record` and `diff` keep what a function
+   prints the same way, as Node prints it. Before, the text was written as `"\ud83d"` and every
+   reader of `cases.jsonl` failed with "unexpected end of hex escape".
++- `app wire` and `app lift` in a folder with nothing recorded name its cases folder and the command
++  a first recording needs, as `app replay` and `app drift` do: "no recorded cases in
++  /work/hello/rust/app-cases: run `rust-anything app record hello -- <command>` first". Before,
++  `app lift` said "run `app record` first", with no folder, and `app wire` said to run
++  `app front-door`, which then sent you back to `app record`. A folder that reads as a library
++  still names `app front-door`, which builds a library's front door without a recording.
+ 
+ ## 5.2.0 (2026-12-06)
+ 
+```
+
+**File**: `docs/pitfalls.md` (modified, +15/-1)
+```diff
+@@ -831,6 +831,13 @@ PowerShell. A path ending in a backtick uses PowerShell's single-quoted form.
+ **Two sessions edited one checkout.** When another agent is working in the repository, work in
+ a separate worktree and bring the change over when its files do not overlap.
+ 
++**Worktrees that shared a target folder ran each other's binaries.** Three worktrees built
++rust-anything into one `CARGO_TARGET_DIR` at once; the same package and version give the same file
++names, so a build in one replaced `debug/rust-anything` and the test binaries while another's
++`cargo test` was running them, and a test failed on an assertion its worktree did not contain.
++Run the pass that counts when no other cargo runs, `touch` the sources first, and check afterwards
++that nothing in the target folder is newer than your build.
++
+ **The Ruby tests failed on a clean macOS shell.** `/usr/bin/ruby` is Ruby 2.6, which rb-sys's
+ stable API does not support (`Stable API is needed but could not find a candidate`). A test that
+ builds a Ruby extension checks for Ruby 3 with `common::have_ruby_3()`, not `common::have("ruby")`,
+@@ -855,14 +862,21 @@ with one merge expected `app lift` on an empty folder to name `app front-door`;
+ it made that lift name `app record` (the front door refuses until something is recorded), with a
+ unit test of its own. Neither branch contained the other, so each was green alone, and no CI run on
+ main finished its `check` job to show the clash. After merging two branches, run the full suite on
+-the merge; when two tests pin one message, keep the one whose change states the reason.
++the merge; when two tests pin one message, keep the one whose change states the reason. `app wire`
++sent people to the same refusal; `wire` and `lift` now both ask `front_door::refuse_unrecorded`.
+ 
+ **A test stopped a front door with `Child::kill` and its original stayed.** The HTTP front door
+ runs the original in a process group of its own and stops it when it ends; SIGKILL gives it no
+ chance to, so every full `cargo test` left three `node server.js` listening. A test that starts a
+ front door itself stops it with SIGTERM, keeps SIGKILL for one that does not end, and checks with
+ `ps` that nothing still runs out of its folder.
+ 
++**A test expected the temp folder as `temp_dir()` spells it.** Commands name a repository by its
++canonical path (`walk::resolve_root`), and macOS's `/var/folders/...` is a link to
++`/private/var/folders/...`, so a hint built from `std::env::temp_dir()` failed on macOS while Linux
++CI passed (#1826's test before it merged, then `tests/obligations_fallbacks.rs`). Build an expected
++path with `rust_anything::walk::Canonical::canonical`.
++
+ ## Verdicts that could be weakened
+ 
+ **A port that answered with the original passed `lift` and `package`.** `lift` checked that the glue
+```
+
+**File**: `src/front_door.rs` (modified, +34/-0)
+```diff
+@@ -120,6 +120,39 @@ pub(crate) fn state_file(repo: &Path) -> PathBuf {
+     repo.join(APP_DIR).join(STATE_FILE)
+ }
+ 
++/// What a wire or a lift with nothing recorded says. One condition, one spelling: a lift with a
++/// front door but no cases, and a wire or a lift with neither, all name `app record`.
++pub(crate) fn no_recorded_cases(repo: &Path, as_given: &Path) -> String {
++    format!(
++        "no recorded cases in {}: run `rust-anything app record {} -- <command>` first",
++        app::cases_dir(repo).display(),
++        app::cli_path(as_given)
++    )
++}
++
++/// With no front door and nothing recorded, the front door is not the step that comes first: it
++/// needs the recording too, and refuses until there is one. Only a library needs neither, and
++/// there `State::load` names the front door, which is what builds it. `exists()` follows the
++/// link, so a state file that is a dangling symlink would read as absent and send a recorded app
++/// to `app record` (review of #1767).
++pub(crate) fn refuse_unrecorded(repo: &Path, as_given: &Path) -> Result<()> {
++    let state_present = std::fs::symlink_metadata(state_file(repo)).is_ok();
++    if !state_present && app::Config::load(repo)?.is_none() && !reads_as_a_library(repo) {
++        bail!("{}", no_recorded_cases(repo, as_given));
++    }
++    Ok(())
++}
++
++/// Whether `app front-door` would build a library for `repo`: the same reading it makes, the
++/// folder's shape and the exports it would wire. A library needs no recording, so a wire or a
++/// lift must not send it to `app record`.
++fn reads_as_a_library(repo: &Path) -> bool {
++    crate::analyze::analyze(repo).is_ok_and(|report| {
++        crate::whole_app::whole_app(repo, &report).shape == "library"
++            && !crate::library::public_api(repo, &report).is_empty()
++    })
++}
++
+ impl State {
+     pub fn load(repo: &Path) -> Result<State> {
+         let path = state_file(repo);
+@@ -1321,6 +1354,7 @@ pub fn wire(opts: &WireOptions) -> Result<WireOutcome> {
+ 
+ fn wire_unit(opts: &WireOptions) -> Result<WireOutcome> {
+     let repo = crate::walk::resolve_root(opts.repo)?;
++    refuse_unrecorded(&repo, opts.repo)?;
+     let mut state = State::load(&repo)?;
+     ensure!(
+         !state.lifted,
+```
+
+**File**: `src/lift.rs` (modified, +10/-27)
+```diff
+@@ -1551,20 +1551,6 @@ fn relative_to(repo: &Path, paths: &[PathBuf]) -> Vec<String> {
+         .collect()
+ }
+ 
+-/// What a lift with nothing recorded says. One condition, one spelling: a lift with a front door
+-/// but no cases, and a lift with neither, both name `app record`.
+-const NO_RECORDED_CASES: &str = "no recorded cases: run `app record` first";
+-
+-/// Whether `app front-door` would build a library for `repo`: the same reading it makes, the
+-/// folder's shape and the exports it would wire. A library needs no recording, so a lift must not
+-/// send it to `app record`.
+-fn reads_as_a_library(repo: &Path) -> bool {
+-    crate::analyze::analyze(repo).is_ok_and(|report| {
+-        crate::whole_app::whole_app(repo, &report).shape == "library"
+-            && !crate::library::public_api(repo, &report).is_empty()
+-    })
+-}
+-
+ /// Lifts the app and, when it did, appends the lift to the repository's audit log.
+ pub fn lift(opts: &LiftOptions) -> Result<LiftOutcome> {
+     let outcome = lift_app_dir(opts)?;
+@@ -1597,21 +1583,17 @@ fn lift_app_dir(opts: &LiftOptions) -> Result<LiftOutcome> {
+     }
+     refuse_leftover(&repo)?;
+     let config = app::Config::load(&repo)?;
+-    // With no front door and nothing recorded, the front door is not the step that comes first:
+-    // it needs the recording too, and refuses until there is one. Only a library needs neither,
+-    // and there `State::load` names the front door, which is what builds it.
+-    // `exists()` follows the link, so a state file that is a dangling symlink would read as absent
+-    // and send a recorded app to `app record` (review of #1767).
+-    let state_present = std::fs::symlink_metadata(front_door::state_file(&repo)).is_ok();
+-    if config.is_none() && !state_present && !reads_as_a_library(&repo) {
+-        bail!("{NO_RECORDED_CASES}");
+-    }
++    front_door::refuse_unrecorded(&repo, opts.repo)?;
+     let mut state = State::load(&repo)?;
+     if state.lifted {
+         bail!("{} is already lifted", repo.join(APP_DIR).display());
+     }
+     let library = state.kind == AppKind::Library;
+-    ensure!(library || config.is_some(), "{NO_RECORDED_CASES}");
++    ensure!(
++        library || config.is_some(),
++        "{}",
++        front_door::no_recorded_cases(&repo, opts.repo)
++    );
+     let case_bin = config
+         .as_ref()
+         .map_or_else(|| state.name.clone(), |c| c.name.clone());
+@@ -2067,9 +2049,10 @@ mod tests {
+                 .map(|e| format!("{e:#}"))
+                 .unwrap_or_else(|| "the lift went ahead".to_string())
+         };
++        let nothing = front_door::no_recorded_cases(&repo.canonical().unwrap(), &repo);
+         // Nothing recorded and no front door: `app front-door` refuses until something is
+         // recorded, so a lift that named it would send people to a dead end.
+-        assert_eq!(said(&repo), NO_RECORDED_CASES);
++        assert_eq!(said(&repo), nothing);
+         // A library needs no recording, so a folder that reads as one keeps the front door as the
+         // step, which is what `State::load` says.
+         let library_dir = repo.join("mylib");
+@@ -2081,7 +2064,7 @@ mod tests {
+         .unwrap();
+         let library = said(&repo);
+         assert!(library.contains("app front-door"), "{library}");
+-        assert_ne!(library, NO_RECORDED_CASES);
++        assert_ne!(library, nothing);
+         // With a recording in place the front door is genuinely next, and the lift still says so.
+         let cases = crate::app::cases_dir(&repo);
+         std::fs::create_dir_all(&cases).unwrap();
+@@ -2092,7 +2075,7 @@ mod tests {
+         .unwrap();
+         let recorded = said(&repo);
+         assert!(recorded.contains("app front-door"), "{recorded}");
+-        assert_ne!(recorded, NO_RECORDED_CASES);
++        assert_ne!(recorded, nothing);
+         std::fs::remove_dir_all(&repo).unwrap();
+     }
+ 
+```
+
+**File**: `src/mcp.rs` (modified, +6/-0)
+```diff
+@@ -3695,6 +3695,12 @@ mod tests {
+                 false,
+                 Some("rust-anything app record rust/slug -- <command that runs the original>"),
+             ),
++            (
++                "no recorded cases in app/rust/app-cases: run `rust-anything app record app -- <command>` first",
++                "no_recording",
++                false,
++                Some("rust-anything app record rust/slug -- <command that runs the original>"),
++            ),
+             (
+                 "no rust-anything.json in app/rust/app-cases: run `rust-anything app record app -- <command>` first, or pass --build",
+                 "no_recording",
+```
+
+**File**: `tests/missing_crate.rs` (modified, +44/-0)
+```diff
+@@ -204,6 +204,50 @@ fn app_wire_and_lift_name_a_folder_with_no_front_door_once() {
+     let _ = std::fs::remove_dir_all(&dir);
  }
  
 +#[test]
-+fn a_changed_case_that_still_passes_is_not_reported_as_failing() {
-+    let root = temp("changed-passing");
-+    let app = root.join("greet");
-+    spec::new_app(&app, None).unwrap();
-+    write(&app.join("src/main.rs"), SIMPLE_HELLO);
-+    write(
-+        &app.join(spec::CASES).join("hello.toml"),
-+        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n",
++fn app_wire_and_lift_name_app_record_when_nothing_is_recorded() {
++    let dir = missing("nothing-recorded");
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let path = dir.display().to_string();
++    let real = rust_anything::walk::Canonical::canonical(dir.as_path()).unwrap();
++    let commands = [
++        vec!["app", "wire", &path, "some-unit"],
++        vec!["app", "lift", &path],
++    ];
++    let nothing = format!(
++        "error: no recorded cases in {}: run `rust-anything app record {} -- <command>` first",
++        real.join("rust/app-cases").display(),
++        rust_anything::app::cli_path(&dir),
 +    );
-+    write(
-+        &app.join(spec::CASES).join("hello.stdout"),
-+        "Hello, world!\n",
++    for args in &commands {
++        let out = common::cli().args(args).output().unwrap();
++        let err = String::from_utf8_lossy(&out.stderr);
++        assert_eq!(out.status.code(), Some(2), "{args:?}: {err}");
++        assert_eq!(err.trim(), nothing, "{args:?}");
++        let out = common::cli().args(args).arg("--json").output().unwrap();
++        let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
++        assert_eq!(json["error"]["code"], "failed", "{args:?}: {json}");
++    }
++    std::fs::create_dir_all(dir.join("mylib")).unwrap();
++    std::fs::write(
++        dir.join("mylib/__init__.py"),
++        "def hello(name):\n    return \"hi \" + name\n",
++    )
++    .unwrap();
++    let front_door = format!(
++        "error: no front door in {}: run `rust-anything app front-door {}` first",
++        rust_anything::app::cli_path(real.join("rust/app")),
++        rust_anything::app::cli_path(&real),
 +    );
-+    spec::approve(&app, &[]).unwrap();
-+
-+    // A comment is an edit to the case, so the approval is stale, but the app still matches it.
-+    write(
-+        &app.join(spec::CASES).join("hello.toml"),
-+        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n\n# edited\n",
-+    );
-+    let check = spec::check(&app, None).unwrap();
-+    assert_eq!(standing(&check, "hello"), (Standing::Changed, true));
-+    assert!(!check.done, "a changed case still waits for the user");
-+    assert_eq!(
-+        (check.approved.passed, check.approved.total),
-+        (1, 1),
-+        "the case passes, so the status line cannot name a failure"
-+    );
-+    let text = spec::text(&check);
-+    assert!(text.contains("approved cases: 1 of 1 pass"), "{text}");
-+    assert!(!text.contains("failing hello"), "{text}");
++    for args in &commands {
++        let out = common::cli().args(args).output().unwrap();
++        let err = String::from_utf8_lossy(&out.stderr);
++        assert_eq!(err.trim(), front_door, "{args:?}");
++    }
++    let _ = std::fs::remove_dir_all(&dir);
 +}
 +
  #[test]
- fn spec_check_with_case_reads_the_approved_case_singular() {
-     let root = temp("with-case");
+ fn map_names_a_missing_extra_crates_folder() {
+     let root = common::Scratch::new(missing("map-extra-crates"));
+```
+
+**File**: `tests/obligations_fallbacks.rs` (modified, +3/-2)
+```diff
+@@ -320,13 +320,14 @@ fn a_line_of_the_other_kind_and_a_library_are_refused() {
+     copy_dir(&fixture("obligations-ts-cli"), &none);
+     let j = journal(&none, "j.jsonl", &[cli_line(&["a"], 0, None)]);
+     let message = err(fallbacks(&none, &[j], false, None));
+-    let repo = rust_anything::app::cli_path(&none);
++    let real = rust_anything::walk::Canonical::canonical(none.as_path()).unwrap();
++    let repo = rust_anything::app::cli_path(&real);
+     assert!(
+         message.contains(&format!("rust-anything app front-door {repo}")),
+         "{message}"
+     );
+     assert!(
+-        message.contains(&rust_anything::app::cli_path(none.join("rust/app"))),
++        message.contains(&rust_anything::app::cli_path(real.join("rust/app"))),
+         "{message}"
+     );
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1760** (2026-12-05): fix(ruby): deduplicate mapped YARD union type parts (e.g. true, false -> boolean) (@Sinfinal)
-- **PR #1758** (2026-12-05): fix(obligations): refuse attest, waive and --check in a folder with no source (@Plastic-time)
-- **PR #1757** (2026-12-05): fix(kotlin): refuse CharArray with UTF-16 reason instead of uses the class (@Sinfinal)
-- **PR #1754** (2026-12-05): fix(go): report complex64/complex128 as unsupported complex types, not unexported (@Sinfinal)
-- **PR #1751** (2026-12-05): fix(app shadow): hash quoted JSON keys in mismatch paths and groups (@Sinfinal)
-- **PR #1744** (2026-12-05): fix(app record): name the file that holds no command to run (@XiaoBinGan)
+- **PR #1891** (closed): ci(terser-rs): replay Rust fixtures in release mode (@rjaysolamo)
+- **PR #1888** (2026-12-07): fix(app): wire and lift name the folder and command a first recording needs (@erkamyaman)
+- **PR #1887** (2026-12-07): Date over the napi wire as its time value; Maskito port in local time (@erkamyaman)
+- **PR #1885** (2026-12-07): feat: REA, everystate and the Maskito fixes in one (@erkamyaman)
+- **PR #1882** (closed): feat: bounded answers, source maps and recording identity from REA (@erkamyaman)
+- **PR #1881** (closed): record explores every state of a class and checks the state each call reaches (#1228) (@erkamyaman)
 
 ---
 
@@ -2551,13 +2920,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. csharp): count TimeProvider.System as reading the clock
+## X. test: replace the 5 s wall-clock limits in two unit tests with a cou
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89b416c5`: csharp): count TimeProvider.System as reading the clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `399acb51`: test: replace the 5 s wall-clock limits in two unit tests with a cou. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2565,9 +2934,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
-  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
-  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
+- Tests: the Python import resolver's speed test counts the paths it scans instead of timing
+  itself, at 250 and 1,000 files, so a loaded machine cannot fail it and a resolver that scans every
+  path per import still does. Before, it failed whenever 10,000 imports took more than 5 s (#1058).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2577,4 +2946,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89b416c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `399acb51` are properly handled with clean fallback behavior.

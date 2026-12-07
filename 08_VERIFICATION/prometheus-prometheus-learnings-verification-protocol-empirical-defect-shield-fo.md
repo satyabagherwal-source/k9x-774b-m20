@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T14:24:16.969Z",
+  "timestamp": "2026-12-07T14:51:31.187Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T14:24:16.969Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:51:31.187Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `13e2a415`  
+> **Source Version**: `24980420`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T14:24:08.183Z  
+> **Timestamp**: 2026-12-07T14:50:43.431Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T14:24:08.173Z  
+> **Harvest Timestamp**: 2026-12-07T14:50:43.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68217 stars
+- **Stars / Engagement**: 68267 stars
 
 ---
 
@@ -1807,11 +1807,13 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20722** (2026-12-06): **otlp: add feature flag for OpenMetrics float formatting of le and quantile labels**
-  *Symptoms*: #### Which issue(s) does the PR fix:  Part of #20717  #### What does this PR do?  I added the opt-in `--enable-feature=otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using `labels.FormatOpenMetricsFloat` instead of `strconv.FormatFloat(..., 'f', -1, 64)`.  With the flag enabled, bounds and quantiles such as `0`, `1`, `10`, `0.00001`, and `1e6` format as `0.0`, `1.0`, `10.0`, `1e-05`, and `1e+06` (with `+Inf` unchanged), matching Prometheus 3.0's scrape normalization and NHCB-to-classic conversion. With the flag disabled (the default in Prometheus 3.x), existing series identities are preserved.  The flag is also exposed via `/api/v1/features` as `otlp_receiver.openmetrics_float_labels`. A follow-up PR targeting `release-4.0` will enable this behavior by default in Prometheus 4.0.  #### Alternatives Considered  - Adding a permanent `otlp:` YAML configuration option: I kept this as a `--enable-feature` flag instead of a permanent config setting per OTel-Prom SIG consensus on #20717 so Prometheus 3.x users have a migration window before it becomes the standard behavior in 4.0.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [FEATURE] OTLP: Add `otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats. ``` 
+- **Issue #20738** (2026-12-07): **fix(deps): update google.golang.org/genproto/googleapis/api digest to 22e8acf**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [google.golang.org/genproto/googleapis/api](https://redirect.github.com/googleapis/go-genproto) | require | digest | `1e707ab` → `22e8acf` |  ```release-notes  NONE  ```  ---  ### Configuration  📅 **Schedule**: (in timezone UTC)  - Branch creation   - On day 7 and 21 of the month (`* * 7,21 * *`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/prometheus/prometheus). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1haW4iLCJsYWJlbHMiOltdfQ==--> 
+  **Post-Mortem & Fix Analysis**:
+  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 1 additional dependency was updated   Details:   | **Package**                                 | **Change**                                                                   | | :------------------------------------------ | :--------------------------------------------------------------------------- | | `google.golang.org/genproto/googleapis/rpc` | `v0.0.0-20261118221215-c8830f628b3f` -> `v0.0.0-20261123191846-1e707ab9fbc2` |
 
-- **Issue #20716** (2026-12-04): **fix: Improve repo sync source dir setup**
-  *Symptoms*: Use `--show-toplevel` to get the full working directory of the source tree rather than `--show-cdup` which returns an empty string if we're already at the top level. * Add a test to make sure the `LICENSE` file exists in the source_dir.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE on
+- **Issue #20737** (2026-12-07): **fix(deps): update github.com/prometheus/client_golang/exp digest to 4d06275**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [github.com/prometheus/client_golang/exp](https://redirect.github.com/prometheus/client_golang) | require | digest | `fa68a13` → `4d06275` |  ```release-notes  NONE  ```  ---  ### Configuration  📅 **Schedule**: (in timezone UTC)  - Branch creation   - On day 7 and 21 of the month (`* * 7,21 * *`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/prometheus/prometheus). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1haW4iLCJsYWJlbHMiOltdfQ==--> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,191 +1830,183 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13e2a415` (2026-12-06)
-**Commit Message**: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (#20722)
+### Incident Patch 1: `8fb63f38` (2026-12-07)
+**Commit Message**: fix(deps): update github.com/google/pprof digest to 5fc685c
 
-Signed-off-by: David Ashpole <[REDACTED_EMAIL]>
-
-**File**: `cmd/prometheus/features_test.go` (modified, +17/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -177,3 +177,20 @@ func TestSetFeatureListOptions_OTLPDeltaToCumulativeDeprecated(t *testing.T) {
- 	require.Contains(t, output.String(), "deprecated")
- 	require.Contains(t, output.String(), "Use otlp-native-delta-ingestion instead")
- }
-+
-+func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		features []string
-+		want     bool
-+	}{
-+		{name: "disabled by default", want: false},
-+		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			c := &flagConfig{featureList: tc.features}
-+			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
-+			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
-+		})
-+	}
-+}
+@@ -38,7 +38,7 @@ require (
+ 	github.com/gogo/protobuf v1.3.2
+ 	github.com/golang/snappy v1.0.0
+ 	github.com/google/go-cmp v0.7.0
+-	github.com/google/pprof v0.0.0-20261118010117-084b33a85f63
++	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086
+ 	github.com/google/uuid v1.6.0
+ 	github.com/gophercloud/gophercloud/v2 v2.16.0
+ 	github.com/grafana/regexp v0.0.0-20261125153703-2a302228d4e4
 ```
 
-**File**: `cmd/prometheus/main.go` (modified, +4/-1)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -342,6 +342,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
- 				// See proposal: https://github.com/prometheus/proposals/pull/48
- 				c.web.NativeOTLPDeltaIngestion = true
- 				logger.Info("Enabling native ingestion of delta OTLP metrics, storing the raw sample values without conversion. WARNING: Delta support is in an early stage of development. The ingestion and querying process is likely to change over time.")
-+			case "otlp-openmetrics-float-labels":
-+				c.web.EnableOTLPOpenMetricsFloatLabels = true
-+				logger.Info("OTLP OpenMetrics float formatting for classic histogram le and summary quantile labels enabled.")
- 			case "openmetrics2":
- 				c.scrape.EnableOpenMetrics2 = true
- 				logger.Info("Experimental OpenMetrics 2.0 scrape format enabled. To negotiate OpenMetrics 2.0 with targets, add OpenMetricsText2.0.0 and OpenMetricsText2.0.0-rc to scrape_protocols in the configuration. WARNING: OpenMetrics 2.0 is not stable yet, the parser will be made stricter before stabilization and the exposition format may still change.")
-@@ -683,7 +686,7 @@ func main() {
- 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
- 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
- 
--	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
-+	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
- 		StringsVar(&cfg.featureList)
- 
- 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
+@@ -256,8 +256,8 @@ github.com/google/go-querystring v1.2.0 h1:yhqkPbu2/OH+V9BfpCVPZkNmUXhb2gBxJArfh
+ github.com/google/go-querystring v1.2.0/go.mod h1:8IFJqpSRITyJ8QhQ13bmbeMBDfmeEJZD5A0egEOmkqU=
+ github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
+ github.com/google/pprof v0.0.0-20240227163752-401108e1b7e7/go.mod h1:czg5+yv1E0ZGTi6S6vVK1mke0fV+FaUhNGcd6VRS9Ik=
+-github.com/google/pprof v0.0.0-20261118010117-084b33a85f63 h1:dTH7+vX2yD0Xq3wXeU6R1s5uUuJC8o9sDW8g2k4bAg4=
+-github.com/google/pprof v0.0.0-20261118010117-084b33a85f63/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
++github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 h1:/TMHBw5BY5bamucwagl3SB8jhi9AVZ1OG18bHLyLoY0=
++github.com/google/pprof v0.0.0-20261207092506-5fc685c84086/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
+ github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
+ github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
+ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 ```
 
-**File**: `cmd/prometheus/testdata/features.json` (modified, +2/-1)
+---
+
+### Incident Patch 2: `ea266341` (2026-12-07)
+**Commit Message**: fix(deps): update google.golang.org/genproto/googleapis/api digest to 22e8acf
+
+**File**: `documentation/examples/remote_storage/go.mod` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,8 @@
-   },
-   "otlp_receiver": {
-     "delta_conversion": false,
--    "native_delta_ingestion": false
-+    "native_delta_ingestion": false,
-+    "openmetrics_float_labels": false
-   },
-   "prometheus": {
-     "agent_mode": false,
+@@ -116,7 +116,7 @@ require (
+ 	golang.org/x/time v0.16.0 // indirect
+ 	golang.org/x/tools v0.52.1-0.20261106145633-d407941a339a // indirect
+ 	google.golang.org/api v0.317.0 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	k8s.io/apimachinery v0.37.3 // indirect
 ```
 
-**File**: `docs/command-line/prometheus.md` (modified, +1/-1)
+**File**: `documentation/examples/remote_storage/go.sum` (modified, +4/-4)
 ```diff
-@@ -65,7 +65,7 @@ The Prometheus monitoring server
- | <code class="text-nowrap">--query.timeout</code> | Maximum time a query may take before being aborted. Use with server mode only. | `2m` |
- | <code class="text-nowrap">--query.max-concurrency</code> | Maximum number of queries executed concurrently. Use with server mode only. | `20` |
- | <code class="text-nowrap">--query.max-samples</code> | Maximum number of samples a single query can load into memory. Note that queries will fail if they try to load more samples than this into memory, so this also limits the number of samples a query can return. Use with server mode only. | `50000000` |
--| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
-+| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
- | <code class="text-nowrap">--agent</code> | Run Prometheus in 'Agent mode'. |  |
- | <code class="text-nowrap">--log.level</code> | Only log messages with the given severity or above. One of: [debug, info, warn, error] Deprecated: set runtime.log_level in the configuration file instead. | `info` |
- | <code class="text-nowrap">--log.format</code> | Output format of log messages. One of: [logfmt, json] | `logfmt` |
+@@ -487,10 +487,10 @@ google.golang.org/api v0.317.0 h1:FAf4nkScNr1Zz2ng17GJFT5Cv+eJCy03T2xGcn0PJ4g=
+ google.golang.org/api v0.317.0/go.mod h1:4uj+S38vspRU3wb5PSAGB/syOzQVKJ6LNMmuvlr6NII=
+ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 h1:CXq2XEi5aEyLjjPZIwqrmQH8ZY4ctUwK7uyAx3mjX/U=
+ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941/go.mod h1:3gK0ehnhP0V7/x3ypGoLyT3d0n6TSi/EcsphIjHrcz4=
+-google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 h1:TVEW5ciB4lPlyo3RBDd2JTlUY0vAzMkPlU/qAzC+rqU=
+-google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:3q/FqMoaJXT/mbOLAkZaCXuOEpmvBNwYXqdJKeN0gD0=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f h1:aDW6Vb2T1K0xbAgW+ED8iz39WlgjjX/OKiNh6tXv/+g=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 h1:FCWn4wv5of/ooWpbWDIeOXqI3+h2MGnV7SvvcJ8f+bQ=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+ google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
 ```
 
-**File**: `docs/feature_flags.md` (modified, +10/-0)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -256,6 +256,16 @@ These may not work well if the `<range>` is not a multiple of the collection int
- 
- * If there are multiple samples being ingested at the same timestamp, only one of the points is kept - the samples are **not** summed together (this is how Prometheus works in general - duplicate timestamp samples are rejected). Any aggregation will have to be done before sending samples to Prometheus.
- 
-+## OTLP OpenMetrics float label formatting
-+
-+`--enable-feature=otlp-openmetrics-float-labels`
-+
-+Formats classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using OpenMetrics canonical float formatting (for example, `le="1.0"`, `le="1e-05"`, `quantile="0.0"`, `quantile="1.0"`) instead of Go's decimal `strconv.FormatFloat` formatting (`le="1"`, `le="0.00001"`, `quantile="0"`, `quantile="1"`).
-+
-+This matches [Prometheus 3.0's scrape normalization](migration.md#le-and-quantile-label-values) and NHCB-to-classic conversion, keeping series identity consistent between scraped and OTLP-ingested metrics. Because enabling this flag changes `le` and `quantile` label values for existing OTLP-ingested classic histograms and summaries, it is opt-in in Prometheus 3.x and planned to be enabled by default in Prometheus 4.0.
-+
-+Clients can detect the feature through [`/api/v1/features`](querying/api.md#features), where it is reported as `openmetrics_float_labels` in the `otlp_receiver` category.
-+
- ## Metadata Relabeling
- 
- `--enable-feature=metadata-relabeling`
+@@ -100,7 +100,7 @@ require (
+ 	golang.org/x/sys v0.50.0
+ 	golang.org/x/text v0.44.0
+ 	google.golang.org/api v0.317.0
+-	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2
++	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	k8s.io/api v0.37.3
+@@ -256,7 +256,7 @@ require (
+ 	golang.org/x/net v0.63.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+ 	golang.org/x/time v0.16.0
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/ini.v1 v1.67.2 // indirect
 ```
 
-**File**: `docs/querying/api.md` (modified, +6/-1)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -2220,6 +2220,10 @@ To enable native delta ingestion, pass `--enable-feature=otlp-native-delta-inges
- 
- The previous `--enable-feature=otlp-deltatocumulative` flag, which converts delta metrics to cumulative metrics using the OpenTelemetry Collector's [deltatocumulative processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/deltatocumulativeprocessor), is deprecated and will be removed in a future major version.
- 
-+### OTLP OpenMetrics Float Labels
-+
-+To format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats (matching Prometheus scrape normalization), pass `--enable-feature=otlp-openmetrics-float-labels`. See [OTLP OpenMetrics float label formatting](../feature_flags.md#otlp-openmetrics-float-label-formatting) for details.
-+
- ## Notifications
- 
- The following endpoints provide information about active status notifications concerning the Prometheus server itself.
-@@ -2318,7 +2322,8 @@ curl http://localhost:9090/api/v1/features
-     },
-     "otlp_receiver": {
-       "delta_conversion": false,
--      "native_delta_ingestion": false
-+      "native_delta_ingestion": false,
-+      "openmetrics_float_labels": false
-     },
-     "prometheus": {
-       "agent_mode": false,
+@@ -730,10 +730,10 @@ google.golang.org/api v0.317.0 h1:FAf4nkScNr1Zz2ng17GJFT5Cv+eJCy03T2xGcn0PJ4g=
+ google.golang.org/api v0.317.0/go.mod h1:4uj+S38vspRU3wb5PSAGB/syOzQVKJ6LNMmuvlr6NII=
+ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 h1:CXq2XEi5aEyLjjPZIwqrmQH8ZY4ctUwK7uyAx3mjX/U=
+ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941/go.mod h1:3gK0ehnhP0V7/x3ypGoLyT3d0n6TSi/EcsphIjHrcz4=
+-google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 h1:TVEW5ciB4lPlyo3RBDd2JTlUY0vAzMkPlU/qAzC+rqU=
+-google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:3q/FqMoaJXT/mbOLAkZaCXuOEpmvBNwYXqdJKeN0gD0=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f h1:aDW6Vb2T1K0xbAgW+ED8iz39WlgjjX/OKiNh6tXv/+g=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 h1:FCWn4wv5of/ooWpbWDIeOXqI3+h2MGnV7SvvcJ8f+bQ=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+ google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
 ```
 
-**File**: `storage/remote/otlptranslator/prometheusremotewrite/helper.go` (modified, +10/-2)
+---
+
+### Incident Patch 3: `4bccec5a` (2026-12-07)
+**Commit Message**: fix(deps): update github.com/prometheus/client_golang/exp digest to 4d06275
+
+**File**: `documentation/examples/remote_storage/go.mod` (modified, +1/-1)
 ```diff
-@@ -411,7 +411,7 @@ func (c *PrometheusConverter) addHistogramDataPoints(
- 			if pt.Flags().NoRecordedValue() {
- 				val = math.Float64frombits(value.StaleNaN)
- 			}
--			boundStr := strconv.FormatFloat(bound, 'f', -1, 64)
-+			boundStr := formatFloatLabel(bound, settings.EnableOpenMetricsFloatLabels)
- 			bucketLabels := c.addLabels(bucketMetricName, baseLabels, leStr, boundStr)
- 			if _, err := c.appender.Append(0, bucketLabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
- 				return err
-@@ -603,7 +603,7 @@ func (c *PrometheusConverter) addSummaryDataPoints(
- 			if pt.Flags().NoRecordedValue() {
- 				val = math.Float64frombits(value.StaleNaN)
- 			}
--			percentileStr := strconv.FormatFloat(qt.Quantile(), 'f', -1, 64)
-+			percentileStr := formatFloatLabel(qt.Quantile(), settings.EnableOpenMetricsFloatLabels)
- 			qtlabels := c.addLabels(appOpts.MetricFamilyName, baseLabels, quantileStr, percentileStr)
- 			if _, err := c.appender.Append(0, qtlabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
- 				return err
-@@ -614,6 +614,14 @@ func (c *PrometheusConverter) addSummaryDataPoints(
- 	return nil
- }
- 
-+// formatFloatLabel formats a classic histogram le or summary quantile label value.
-+func formatFloatLabel(v float64, openMetricsFloat bool) string {
-+	if openMetricsFloat {
-+		return labels.FormatOpenMetricsFloat(v)
-+	}
-+	return strconv.FormatFloat(v, 'f', -1, 64)
-+}
-+
- // addLabels returns a copy of baseLabels, adding to it the pair model.MetricNameLabel=name.
- // If extras are provided, corresponding label pairs are also added to the returned slice.
- // If extras is uneven length, the last (unpaired) extra will be ignored.
+@@ -75,7 +75,7 @@ require (
+ 	github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.166.0 // indirect
+ 	github.com/pandatix/go-abnf v0.5.5 // indirect
+ 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
+-	github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca // indirect
++	github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6 // indirect
+ 	github.com/prometheus/client_model v0.6.3 // indirect
+ 	github.com/prometheus/otlptranslator v1.0.0 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
 ```
 
-**File**: `storage/remote/otlptranslator/prometheusremotewrite/metrics_to_prw.go` (modified, +4/-0)
+**File**: `documentation/examples/remote_storage/go.sum` (modified, +2/-2)
 ```diff
-@@ -60,6 +60,10 @@ type Settings struct {
- 	// LabelNamePreserveMultipleUnderscores enables preserving of multiple
- 	// consecutive underscores in label names when AllowUTF8 is false.
- 	LabelNamePreserveMultipleUnderscores bool
-+	// EnableOpenMetricsFloatLabels formats classic histogram le and summary
-+	// quantile labels as OpenMetrics canonical floats instead of using
-+	// strconv.FormatFloat.
-+	EnableOpenMetricsFloatLabels bool
- }
- 
- // cachedResourceLabels holds precomputed labels constant for all datapoints in a ResourceMetrics.
+@@ -317,8 +317,8 @@ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRI
+ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0=
+ github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
+-github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca h1:tvYWSlGPaFDigHsUsaQLw2sZVIGozY5iD72ol4LAjtA=
+-github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca/go.mod h1:5JU/7FEzRTkZTuupEetpdzfYPMgbq5ePqMqM0ZPIe5Q=
++github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6 h1:e+9h6W95KnS1tTUSsi+tcoPnTiHdoWqT0Ge/+j0Aqpw=
++github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6/go.mod h1:5JU/7FEzRTkZTuupEetpdzfYPMgbq5ePqMqM0ZPIe5Q=
+ github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
+ github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
+ github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ require (
+ 	github.com/pb33f/libopenapi-validator v0.16.5
+ 	github.com/prometheus/alertmanager v0.35.1
+ 	github.com/prometheus/client_golang v1.25.0
+-	github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca
++	github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6
+ 	github.com/prometheus/client_model v0.6.3
+ 	github.com/prometheus/common v0.74.0
+ 	github.com/prometheus/common/assets v0.2.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -472,8 +472,8 @@ github.com/prometheus/client_golang v1.0.0/go.mod h1:db9x61etRT2tGnBNRi70OPL5Fsn
+ github.com/prometheus/client_golang v1.4.0/go.mod h1:e9GMxYsXl05ICDXkRhurwBS4Q3OK1iX/F2sw+iXX5zU=
+ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0=
+ github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
+-github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca h1:tvYWSlGPaFDigHsUsaQLw2sZVIGozY5iD72ol4LAjtA=
+-github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca/go.mod h1:5JU/7FEzRTkZTuupEetpdzfYPMgbq5ePqMqM0ZPIe5Q=
++github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6 h1:e+9h6W95KnS1tTUSsi+tcoPnTiHdoWqT0Ge/+j0Aqpw=
++github.com/prometheus/client_golang/exp v0.0.0-20261130133235-4d062752e5d6/go.mod h1:5JU/7FEzRTkZTuupEetpdzfYPMgbq5ePqMqM0ZPIe5Q=
+ github.com/prometheus/client_model v0.0.0-20180712105110-5c3871d89910/go.mod h1:MbSGuTsp3dbXC40dX6PRTWyKYBIrTGTE9sqQNg2J8bo=
+ github.com/prometheus/client_model v0.0.0-20190129233127-fd36f4220a90/go.mod h1:xMI15A0UPsDsEKsMN9yxemIoYk6Tm2C1GtYGdfGttqA=
+ github.com/prometheus/client_model v0.2.0/go.mod h1:xMI15A0UPsDsEKsMN9yxemIoYk6Tm2C1GtYGdfGttqA=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20722** (2026-12-06): otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (@dashpole)
-- **PR #20716** (2026-12-04): fix: Improve repo sync source dir setup (@SuperQ)
-- **PR #20714** (2026-12-04): release-3.17: storage/remote: support experimental queue_config.shard_by_labels (@bwplotka)
-- **PR #20707** (closed): ci: fix repo sync cd to the repository root (@ultrotter)
-- **PR #20703** (2026-12-04): tsdb: abort index writer on failed compaction (@aknuds1)
-- **PR #20699** (2026-12-03): chore(deps): update bufbuild/buf-action action to v1.7.0 (@renovate[bot])
+- **PR #20738** (2026-12-07): fix(deps): update google.golang.org/genproto/googleapis/api digest to 22e8acf (@renovate[bot])
+- **PR #20737** (2026-12-07): fix(deps): update github.com/prometheus/client_golang/exp digest to 4d06275 (@renovate[bot])
+- **PR #20735** (2026-12-07): fix(deps): update github.com/google/pprof digest to 5fc685c (@renovate[bot])
+- **PR #20734** (2026-12-07): chore(deps): update prominfra/prombench:master docker digest to fd7d8a4 (@renovate[bot])
+- **PR #20727** (2026-12-06): docs: fix kuma_sd_config refresh_interval default (@ankit-sahoo-10)
+- **PR #20725** (2026-12-06): web/api: round numeric duration parameters instead of truncating (@kelpforge)
 
 ---
 
@@ -2032,47 +2026,31 @@ Signed-off-by: David Ashpole <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. otlp: add feature flag for OpenMetrics float formatting of le and quantile label
+## X. deps): update github.com/google/pprof digest to 5fc685c
 
 **RULE**:
-When implementing operations in `cmd/prometheus/features_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13e2a415`: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8fb63f38`: deps): update github.com/google/pprof digest to 5fc685c. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/prometheus/features_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
-	for _, tc := range []struct {
-		name     string
-		features []string
-		want     bool
-	}{
-		{name: "disabled by default", want: false},
-		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			c := &flagConfig{featureList: tc.features}
-			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
-			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
-		})
-	}
-}
+	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/google/pprof v0.0.0-20261118010117-084b33a85f63
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13e2a415` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8fb63f38` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T14:40:04.801Z",
-  "total_records": 3571,
+  "last_updated": "2026-12-07T14:51:31.730Z",
+  "total_records": 3572,
   "domains": {
     "A": {
       "total": 34,
@@ -3312,7 +3312,7 @@
       ]
     },
     "K": {
-      "total": 263,
+      "total": 264,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3576,7 +3576,8 @@
         "DOM-K-98572027",
         "DOM-K-225C7595",
         "DOM-K-BCACC86A",
-        "DOM-K-ABBCA2E5"
+        "DOM-K-ABBCA2E5",
+        "DOM-K-25AA92E0"
       ]
     },
     "L": {
@@ -12317,8 +12318,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "c401b8779fd1fd824f2841b0f3d46684c2e7a5e43863ebad3b29d5d9e4da9f4b",
-      "created_at": "2026-12-03T19:07:45.257Z"
+      "content_hash": "d5ad2e00cdc8c78e472d755a63c7007a7921f718d3c4c364bfe98123010a6249",
+      "created_at": "2026-12-07T14:50:45.793Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -25634,8 +25635,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "9c904334f3c8a7bc17cf28a39777c925140d39c70a684b8b637179bfd9c195b5",
-      "created_at": "2026-12-03T19:07:58.486Z"
+      "content_hash": "5b33e0de19d22e23790ac66f567ee17de00ee704940ea42508b6766e7e165dd7",
+      "created_at": "2026-12-07T14:51:31.730Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -39676,8 +39677,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "e611c28d633abe00a6b03e71a85816dba4733f9019b36a794dc4b7a8921a69f7",
-      "created_at": "2026-11-21T22:16:16.781Z"
+      "content_hash": "8b6dbaea544d25906800f85c073ee88cf6a63c81ae3e33198066936d4b9116fc",
+      "created_at": "2026-12-07T14:50:36.684Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian",
@@ -39685,8 +39686,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-learnings-research-knowledge-intelligence-erkamyaman-ru.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "1dc1e6309d643d5999abfa98412eb86fe4f1f9b7f16bb7a96b0bdcf6edd53cc1",
-      "created_at": "2026-11-21T22:16:27.685Z"
+      "content_hash": "3c0afe635bdede9c9df2aa1564d0162886e043ba1c0844916847b17579edc032",
+      "created_at": "2026-12-07T14:51:27.555Z"
     },
     "DOM-D-DB0D402F": {
       "record_id": "DOM-D-DB0D402F",
@@ -55627,8 +55628,8 @@
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "repository": "scrapinghub/dateparser",
-      "content_hash": "9bf331a9bc32e0957c1095b584179f6cf2fc63ce7cc8f53a05d2cab0bb51b6b1",
-      "created_at": "2026-12-03T07:26:58.626Z"
+      "content_hash": "abcba9260f094fee59dca52c1b643b91efad49cb54d7a954e6aece366e671bcb",
+      "created_at": "2026-12-07T14:50:38.643Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
@@ -55636,8 +55637,8 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-learnings-technical-construction-intelligence-scrapinghub.md",
       "repository": "scrapinghub-dateparser-learnings",
-      "content_hash": "00d240210b33a8b4e734178b04bda16f2f9809eb2e501c6fcf919030ce536ed2",
-      "created_at": "2026-12-03T07:27:13.151Z"
+      "content_hash": "b2515f0e1e1ba30bc9c6a77825a2db420c7f1f411a6623f132e8dc35db9f2c4a",
+      "created_at": "2026-12-07T14:51:29.620Z"
     },
     "DOM-K-6331D64D": {
       "record_id": "DOM-K-6331D64D",
@@ -62176,6 +62177,48 @@
       "repository": "goose3-goose3-learnings",
       "content_hash": "fc2535eb87f44fc2c81b432bbbecece7c0dc6ba7582db93ee4cc00572383fe66",
       "created_at": "2026-12-07T14:18:58.623Z"
+    },
+    "DOM-K-25AA92E0": {
+      "record_id": "DOM-K-25AA92E0",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test: replace the 5 s wall-clock limits in two unit tests with a cou",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "9f70eb81467c9bd5f59beee30b3b2b95cd34093ed9fa7f5cf8dfe13959b7210f",
+      "summary": "Prevents defects observed in production commit `399acb51`: test: replace the 5 s wall-clock limits in two unit tests with a cou. Unvalidated -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://erkamyaman-rust-anything/erkamyaman-rust-anything-learnings.md",
+        "source_version": "d5e30d86",
+        "observed_at": "2026-12-07T14:50:34.326Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-rust-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of erkamyaman-rust-anything"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T14:51:26.512Z"
     }
   }
 }
