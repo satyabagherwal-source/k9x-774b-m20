@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-YTDZ",
-    "timestamp": "2026-12-05T00:45:57.959Z",
-    "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-    "contentHash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-Z2BP",
     "timestamp": "2026-12-05T00:46:09.541Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7490,6 +7475,21 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-4MID",
+    "timestamp": "2026-12-07T01:21:49.045Z",
+    "repository": "react/metro",
+    "learningId": "learn-github-react-metro",
+    "contentHash": "b861a962fda3886544887a1fc1544c0940e66b081f2298b6b2cfb66bf478b688",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

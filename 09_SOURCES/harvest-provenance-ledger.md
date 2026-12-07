@@ -16814,3 +16814,4 @@ Every entry in this ledger must capture:
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `7f68973a` | Multi-dimensional audit evidence | 2026-12-07T01:01:11.082Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `67f1489a` | Multi-dimensional audit evidence | 2026-12-07T01:11:26.872Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `cbd1ad5a` | Multi-dimensional audit evidence | 2026-12-07T01:11:30.723Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `0c8ee229` | Multi-dimensional audit evidence | 2026-12-07T01:21:49.050Z |

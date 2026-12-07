@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T05:25:47.225Z",
+  "timestamp": "2026-12-07T01:21:55.807Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-metro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-metro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T05:25:47.225Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T01:21:55.807Z`  
 > **Learning ID**: `LEARN-EVO-react-metro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source**: github ([https://github.com/react/metro](https://github.com/react/metro))  
-> **Source Version**: `df6fb237`  
+> **Source Version**: `0c8ee229`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:25:32.352Z  
+> **Timestamp**: 2026-12-07T01:21:47.587Z  
 > **Learning ID**: `learn-github-react-metro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:25:32.347Z  
+> **Harvest Timestamp**: 2026-12-07T01:21:47.461Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5664 stars
+- **Stars / Engagement**: 5666 stars
 
 ---
 
@@ -1549,117 +1549,144 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df6fb237` (2026-12-02)
-**Commit Message**: Make WorkerFarm-cpuTime-test robust to CPU contention (#2330)
+### Incident Patch 1: `0c8ee229` (2026-12-06)
+**Commit Message**: Replace literal dictionary keys with properties or Record
 
 Summary:
+Replaces Flow object indexers whose key types are literal unions (for example `{[key: 'a' | 'b']: V}`) with explicit properties or `Record` / `Partial<Record>` across React Native and Metro packages.
 
-
-
-The test's `cpuBusyTransformer` busy-waits until 200 ms of *wall-clock* time (`Date.now()`) have passed, then the test asserts the worker used more than 100 ms of *CPU* time. On a loaded CI host (Jest runs suites in parallel), the worker process gets descheduled for most of that window, so 200 ms of wall time can be only ~11 ms of CPU. Nothing in Metro's source changed between the last pass and the first fail. 
-
-The transformer now spins until both the wall clock and its own CPU time have advanced by 200 ms. It reads CPU time with `process.threadCpuUsage()` where available and falls back to `process.cpuUsage()`. This guarantees ≥200 ms of CPU time for both the child-process and worker-thread cases. The in-process case still takes ≥200 ms of wall time, so its `duration_ms > 100` assertion holds. The upper bound `cpu_time_us <= (duration_ms + 50) * 1000` is unaffected.
+Dictionary indexers do not require literal union keys to be present and treat finite key sets as dynamic dictionaries; explicit properties and `Record` express these finite object shapes directly with no runtime changes.
 
 Changelog: [Internal]
 
-Reviewed By: christophpurrer
+Differential Revision: D136526662
 
-Differential Revision: D135230510
+Pull Request resolved: https://github.com/react/metro/pull/2337
 
-Pull Request resolved: https://github.com/react/metro/pull/2330
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/cpuBusyTransformer.js` (modified, +14/-1)
+**File**: `flow-typed/prettier.js` (modified, +1/-3)
 ```diff
-@@ -14,11 +14,24 @@
- // module.
- const BUSY_MS = 200;
+@@ -63,9 +63,7 @@ declare module 'prettier' {
+     | 'typescript'
+     | 'vue'
+     | 'yaml';
+-  declare export type BuiltInParsers = {
+-    [name: BuiltInParserName]: BuiltInParser,
+-  };
++  declare export type BuiltInParsers = Record<BuiltInParserName, BuiltInParser>;
  
-+// Spin until both the wall clock and this thread's CPU time have advanced by
-+// BUSY_MS: on a loaded host, a wall-clock-only loop can be descheduled for most
-+// of its duration and use far less CPU time than the tests expect.
-+function cpuTimeUs() {
-+  const threadCpuUsage = Reflect.get(process, 'threadCpuUsage');
-+  const {user, system} =
-+    typeof threadCpuUsage === 'function'
-+      ? threadCpuUsage()
-+      : process.cpuUsage();
-+  return user + system;
-+}
-+
- module.exports = {
-   transform: async () => {
-     const until = Date.now() + BUSY_MS;
-+    const cpuUntil = cpuTimeUs() + BUSY_MS * 1000;
-     let x = 0;
--    while (Date.now() < until) {
-+    while (Date.now() < until || cpuTimeUs() < cpuUntil) {
-       x += Math.sqrt(x + 1);
-     }
-     return {
+   declare export type CustomParser = (
+     text: string,
+```
+
+**File**: `packages/metro-file-map/src/watchers/__tests__/helpers.js` (modified, +5/-3)
+```diff
+@@ -41,13 +41,15 @@ const isWatchmanOnPath = () => {
+ };
+ 
+ // `null` Watchers will be marked as skipped tests.
+-export const WATCHERS: Readonly<{
+-  [key: 'Watchman' | 'Native' | 'Fallback']:
++export const WATCHERS: Readonly<
++  Record<
++    'Watchman' | 'Native' | 'Fallback',
+     | Class<FallbackWatcher>
+     | Class<NativeWatcher>
+     | Class<WatchmanWatcher>
+     | null,
+-}> = {
++  >,
++> = {
+   Watchman: isWatchmanOnPath() ? WatchmanWatcher : null,
+   Native: NativeWatcher.isSupported() ? NativeWatcher : null,
+   Fallback: FallbackWatcher,
 ```
 
 ---
 
-### Incident Patch 2: `bfa43458` (2026-12-02)
-**Commit Message**: Spell xplat's and arvr's iterator members `[Symbol.iterator]` instead of `@@iterator` (#2329)
+### Incident Patch 2: `742d6582` (2026-12-05)
+**Commit Message**: Upgrade to Prettier 3.10.2 (#2336)
 
 Summary:
-X-link: https://github.com/react/react-native/pull/60482
+X-link: https://github.com/react/react-native/pull/60573
 
+
+Upgrade the Prettier dev dependency from 3.10.0 to 3.10.2.
+
+3.10.2 adds a semicolon after a `// prettier-ignore` class field, in front of any comment after it. Two Metro worker fields keep their Flow type in such a comment, so the result (`#plugins; /*: ... */`) doesn't parse. They now have an initializer (`= []`, `= undefined`), which keeps the comment inside the field and changes no behavior: an uninitialized field is already `undefined`, and the constructor always replaces `#plugins`.
 
 Changelog: [Internal]
 
-Differential Revision: D135456195
+Reviewed By: SamChou19815
 
-Pull Request resolved: https://github.com/react/metro/pull/2329
+Differential Revision: D136322615
 
-**File**: `flow-typed/environment/node.js` (modified, +4/-4)
+Pull Request resolved: https://github.com/react/metro/pull/2336
+
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -2285,7 +2285,7 @@ declare module 'fs' {
-     read(): Promise<?Dirent>;
-     read(cb: (err?: Error, dirent: ?Dirent) => void): void;
-     readSync(): ?Dirent;
--    @@asyncIterator(): AsyncIterator<Dirent>;
-+    [Symbol.asyncIterator](): AsyncIterator<Dirent>;
-   }
-   type AppendOrWriteToFileHandle = (
-     data:
-@@ -3564,7 +3564,7 @@ declare class readline$Interface extends events$EventEmitter {
-       ...
-     },
-   ): void;
--  @@asyncIterator(): AsyncIterator<string>;
-+  [Symbol.asyncIterator](): AsyncIterator<string>;
- }
+@@ -52,7 +52,7 @@
+     "markdownlint-cli2": "^0.23.3",
+     "metro-babel-register": "*",
+     "nullthrows": "^1.1.1",
+-    "prettier": "3.10.0",
++    "prettier": "3.10.2",
+     "progress": "^2.0.0",
+     "signedsource": "^2.0.0",
+     "source-map": "^0.6.1",
+```
+
+**File**: `packages/metro-file-map/src/plugins/dependencies/worker.js` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ import type {MetadataWorker, WorkerMessage, V8Serializable, DependencyExtractor}
  
- declare module 'readline' {
-@@ -3657,7 +3657,7 @@ declare class stream$Readable extends stream$Stream {
-   _read(size: number): void;
-   _destroy(error: ?Error, callback: (error?: Error) => void): void;
-   push(chunk: ?(Buffer | Uint8Array | string), encoding?: string): boolean;
--  @@asyncIterator(): AsyncIterator<string | Buffer>;
-+  [Symbol.asyncIterator](): AsyncIterator<string | Buffer>;
- }
+ class DependencyExtractorWorker /*:: implements MetadataWorker */ {
+   // prettier-ignore
+-  /*:: readonly  */ #dependencyExtractor /*: ?DependencyExtractor['extract'] */
++  /*:: readonly  */ #dependencyExtractor /*: ?DependencyExtractor['extract'] */ = undefined;
  
- type writableStreamOptions = {
-@@ -4339,7 +4339,7 @@ declare module 'url' {
-     options?: Readonly<{windows?: boolean}>,
-   ): string;
-   declare class URLSearchParams {
--    @@iterator(): Iterator<[string, string]>;
-+    [Symbol.iterator](): Iterator<[string, string]>;
+   constructor(
+     {dependencyExtractor} /*: Readonly<{dependencyExtractor: ?string}> */,
+```
+
+**File**: `packages/metro-file-map/src/worker.js` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ function sha1hex(content /*: string | Buffer */) /*: string */ {
  
-     size: number;
+ class Worker {
+   // prettier-ignore
+-  #plugins /*: ReadonlyArray<MetadataWorker> */
++  #plugins /*: ReadonlyArray<MetadataWorker> */ = [];
  
+   constructor({plugins = []} /*: WorkerSetupArgs */) {
+     this.#plugins = plugins.map(({modulePath, setupArgs}) => {
+```
+
+**File**: `yarn.lock` (modified, +4/-4)
+```diff
+@@ -5624,10 +5624,10 @@ prelude-ls@^1.2.1:
+   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.2.1.tgz#debc6489d7a6e6b0e7611888cec880337d316396"
+   integrity sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==
+ 
+-prettier@3.10.0:
+-  version "3.10.0"
+-  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.0.tgz#b546ab979f85b850be17ed5e41ea6719e3be8681"
+-  integrity sha512-mBi4765LgjO1PFjlEs7pUeK0nb1bw71c+N4/ItfeUWNdY5cV2pRKaFpbbFRYmDJMO+5ZwzGxHRqHxFZna7iv5w==
++prettier@3.10.2:
++  version "3.10.2"
++  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.2.tgz#b5cecbafb490b54f749723ca735ee3407a5834c9"
++  integrity sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==
+ 
+ pretty-format@^27.0.2:
+   version "27.5.1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2337** (2026-12-06): Replace literal dictionary keys with properties or Record (@SamChou19815)
+- **PR #2336** (2026-12-05): Upgrade to Prettier 3.10.2 (#2336) (@noschiff)
+- **PR #2332** (2026-12-04): Upgrade OSS projects to Flow 0.344.0 (@SamChou19815)
 - **PR #2330** (2026-12-02): Make WorkerFarm-cpuTime-test robust to CPU contention (#2330) (@Abbondanzo)
 - **PR #2329** (2026-12-02): Spell xplat's and arvr's iterator members `[Symbol.iterator]` instead of `@@iterator` (#2329) (@SamChou19815)
-- **PR #2323** (2026-12-02): Deploy 0.343.0 to xplat (@panagosg7)
-- **PR #2322** (2026-12-02): Upgrade Flow in fbsource (#2322) (@panagosg7)
-- **PR #2319** (2026-12-01): Website: Refresh and deduplicate yarn.lock (@robhogan)
-- **PR #2318** (2026-12-01): Website: Fix deploys on runners without Mercurial (@robhogan)
+- **PR #2328** (2026-12-04): Function maps: Name private class methods and properties (@burrows99)
 
 ---
 
@@ -1679,44 +1706,33 @@ Pull Request resolved: https://github.com/react/metro/pull/2329
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make WorkerFarm-cpuTime-test robust to CPU contention
+## X. Replace literal dictionary keys with properties or Record
 
 **RULE**:
-When implementing operations in `packages/metro/src/DeltaBundler/__tests__/cpuBusyTransformer.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow-typed/prettier.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df6fb237`: Make WorkerFarm-cpuTime-test robust to CPU contention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c8ee229`: Replace literal dictionary keys with properties or Record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/cpuBusyTransformer.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/prettier.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-// Spin until both the wall clock and this thread's CPU time have advanced by
-// BUSY_MS: on a loaded host, a wall-clock-only loop can be descheduled for most
-// of its duration and use far less CPU time than the tests expect.
-function cpuTimeUs() {
-  const threadCpuUsage = Reflect.get(process, 'threadCpuUsage');
-  const {user, system} =
-    typeof threadCpuUsage === 'function'
-      ? threadCpuUsage()
-      : process.cpuUsage();
-  return user + system;
-}
-
-    const cpuUntil = cpuTimeUs() + BUSY_MS * 1000;
-    while (Date.now() < until || cpuTimeUs() < cpuUntil) {
+  declare export type BuiltInParsers = Record<BuiltInParserName, BuiltInParser>;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    while (Date.now() < until) {
+  declare export type BuiltInParsers = {
+    [name: BuiltInParserName]: BuiltInParser,
+  };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df6fb237` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c8ee229` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
