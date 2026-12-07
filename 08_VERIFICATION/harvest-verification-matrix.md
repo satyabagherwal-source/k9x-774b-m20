@@ -16970,3 +16970,5 @@
 | `CYCLE-20261207-1KWA` | `2026-12-07T23:43:08.554Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12835` | Yes (`66472755...`) |
 | `CYCLE-20261207-1MJE` | `2026-12-07T23:43:10.682Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9302` | Yes (`95769382...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T23:43:41.979Z` | `hf-coherelabs-cohere-transcribe-2.0` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0E94562D` [Domain D] | Yes (`c4aedd65...`) |
+| `CYCLE-20261207-FZVR` | `2026-12-07T23:54:21.159Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12836` | Yes (`bded28c4...`) |
+| `CYCLE-20261207-G3AV` | `2026-12-07T23:54:25.591Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12837` | Yes (`f1ceac2e...`) |

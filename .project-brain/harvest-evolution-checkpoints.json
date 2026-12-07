@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:43:46.838Z",
+  "last_updated": "2026-12-07T23:54:36.084Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-07T18:35:51.464Z",
+      "processed_at": "2026-12-07T23:54:34.678Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -103,7 +103,7 @@
       "staged_for_review": 0
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-07T14:29:27.984Z",
+      "processed_at": "2026-12-07T23:54:29.630Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -748,9 +748,9 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-07T17:29:59.362Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-07T23:54:32.025Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "dragonflyoss-dragonfly-learnings.md": {
       "processed_at": "2026-12-04T03:45:19.240Z",
@@ -4573,7 +4573,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8730,
+  "total_dossiers_evaluated": 8733,
   "total_canonical_promoted": 811,
-  "total_staged_for_review": 6578
+  "total_staged_for_review": 6581
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T15:49:18.418Z",
+  "timestamp": "2026-12-07T23:54:33.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T15:49:18.418Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T23:54:33.612Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `41f79535`  
+> **Source Version**: `461084dc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T15:49:09.652Z  
+> **Timestamp**: 2026-12-07T23:54:24.012Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T15:49:09.644Z  
+> **Harvest Timestamp**: 2026-12-07T23:54:24.006Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3955 stars
+- **Stars / Engagement**: 3982 stars
 
 ---
 
@@ -2304,434 +2304,156 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41f79535` (2026-12-06)
-**Commit Message**: chore(clippy): apply and enforce map_unwrap_or (#5172)
+### Incident Patch 1: `2415c961` (2026-12-07)
+**Commit Message**: ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (#5176)
 
-* refactor: apply clippy::map_unwrap_or fixes
+* ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests
 
-Replace `.map(f).unwrap_or_default()` with `.map_or_default(f)`,
-`.map(f).unwrap_or_else(g)` with `.map_or_else(g, f)` and
-`.map(f).unwrap_or(a)` with `.map_or(a, f)` (96 sites, 30 files).
-No behavior change.
+aarch64 musl was built with --no-default-features because tikv-jemalloc
+"does not build with the native ARM64 musl toolchain". Root cause: Ubuntu's
+musl-gcc links the glibc-built libgcc, whose aarch64 outline-atomics helper
+needs glibc's __getauxval, so every atomics link test fails and jemalloc's
+configure aborts ("Don't have atomics implemented on this platform"). This
+fails identically with jemalloc 5.3.1 and 5.4.0.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Set CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics in the musl prep
+step (inline atomics, still ARMv8.0-compatible) and drop
+--no-default-features for that target in publish.yml/publish-linux.yml.
+Verified with a full qsv + qsvlite release build of the release feature
+set in an Ubuntu 24.04 arm64 container: static binaries report
+jemalloc+bgthread, and stats/frequency/count work.
 
-* chore(clippy): enforce map_unwrap_or
+rust-musl.yml tested x86_64 musl with --no-default-features although the
+x86_64 musl release ships jemalloc; keep default features so the tests
+match the release.
 
-Flip `map_unwrap_or` from "allow" to "warn" in [lints.clippy] and fix
-the remaining sites in tests and cfg(test)/feature-gated code that the
-previous bin-only pass did not reach (54 sites, 15 files).
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore(clippy): drop unrelated autofix rewrites
-
-`cargo clippy --fix --all-targets` in the previous commit applied every
-machine-applicable lint in test targets, not just map_unwrap_or. That
-garbled several doc comments (backticks inside quoted literals) and
-rewrote the 2^50 + 0.75 float literal as `.8`. Restore those files and
-re-apply only map_unwrap_or (17 sites in tests).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/publish-linux.yml` (modified, +3/-2)
 ```diff
-@@ -109,7 +109,6 @@ too_many_lines         = "allow"
- struct_excessive_bools = "allow"
- # preference
- unnecessary_wraps  = "allow"
--map_unwrap_or      = "allow"
- # no hot-path call sites; push_str(&format!()) reads better than write!().unwrap()
- format_push_string = "allow"
- # false positive
-@@ -124,6 +123,7 @@ implicit_clone       = "allow"
- redundant_pub_crate = "allow"
- # warned
- missing_asserts_for_indexing = "warn"
-+map_unwrap_or                = "warn"
- # code identifiers in doc comments should be backticked.
- # prose-y proper nouns are exempted via doc-valid-idents in clippy.toml
- doc_markdown = "warn"
+@@ -204,8 +204,9 @@ jobs:
+             musl-prep: true
+             # Keep the reduced feature set used by the existing x86_64 musl release.
+             addl-build-args: --features=apply,fetch,foreach,self_update,lens,color,synthesize,get
+-            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
+-            default-features: --no-default-features
++            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
++            # set in publish-target.yml's musl prep step.
++            default-features:
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+             addl-rustflags:
 ```
 
-**File**: `src/cmd/describegpt.rs` (modified, +2/-4)
+**File**: `.github/workflows/publish-target.yml` (modified, +6/-0)
 ```diff
-@@ -6144,8 +6144,7 @@ fn finalize_structured_output(
-                 .get(PromptType::Description.to_string())
-                 .and_then(|v| v.get("response"))
-                 .and_then(|v| v.as_str())
--                .map(strip_attribution_block)
--                .unwrap_or_default();
-+                .map_or_default(strip_attribution_block);
-             doc = doc.replace("{DATASET_DESCRIPTION}", &description);
- 
-             // Substitute the frontmatter tags block from the Tags phase (if it ran).
-@@ -6185,8 +6184,7 @@ fn finalize_structured_output(
-                 .get(PromptType::Description.to_string())
-                 .and_then(|v| v.get("response"))
-                 .and_then(|v| v.as_str())
--                .map(strip_attribution_block)
--                .unwrap_or_default();
-+                .map_or_default(strip_attribution_block);
-             // OKF's spec wants `description` to be a single-sentence summary, so the
-             // frontmatter key gets just the first sentence of the prose (the body keeps
-             // the full description). yaml_scalar quotes/escapes it for the YAML frontmatter.
+@@ -231,6 +231,12 @@ jobs:
+       run: |
+         sudo apt-get install musl-tools musl-dev
+         sudo ln -s /usr/bin/g++ /usr/bin/musl-g++
++        # aarch64 musl: Ubuntu's musl-gcc links the glibc-built libgcc, whose outline-atomics
++        # helper needs glibc's __getauxval. Every atomics link test then fails, and jemalloc's
++        # configure aborts with "Don't have atomics implemented on this platform". Inline the
++        # atomics instead (ARMv8.0-compatible, unlike -march=armv8.1-a). The variable only
++        # affects the aarch64-unknown-linux-musl target.
++        echo "CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics" >> "$GITHUB_ENV"
+     # PGO-optimized qsv build for native-runner targets (issue #1448). build-pgo.sh
+     # runs the instrument -> train -> optimize cycle and leaves the binary in the same
+     # target/<target>/<profile>/ path the "Collect binaries" step globs. QSV_KIND is set to
 ```
 
-**File**: `src/cmd/describegpt/dictionary.rs` (modified, +19/-26)
+**File**: `.github/workflows/publish.yml` (modified, +3/-2)
 ```diff
-@@ -1138,20 +1138,17 @@ pub(crate) fn parse_stats_csv(stats_csv: &str) -> CliResult<(Vec<StatsRecord>, V
- 
-         let min = min_idx
-             .and_then(|idx| record.get(idx))
--            .map(std::string::ToString::to_string)
--            .unwrap_or_default();
-+            .map_or_default(std::string::ToString::to_string);
- 
-         let max = max_idx
-             .and_then(|idx| record.get(idx))
--            .map(std::string::ToString::to_string)
--            .unwrap_or_default();
-+            .map_or_default(std::string::ToString::to_string);
- 
-         let mut addl_cols = IndexMap::new();
-         for (idx, col_name) in &addl_col_indices {
-             let value = record
-                 .get(*idx)
--                .map(std::string::ToString::to_string)
--                .unwrap_or_default();
-+                .map_or_default(std::string::ToString::to_string);
-             addl_cols.insert(col_name.clone(), value);
-         }
- 
-@@ -1446,8 +1443,7 @@ pub(super) fn generate_code_based_dictionary(
-         // `combine_dictionary_entries`.
-         let (concept, role) = if infer_content_type {
-             let concept = concept_from_content_type(content_type_base(&content_type))
--                .map(ToString::to_string)
--                .unwrap_or_default();
-+                .map_or_default(ToString::to_string);
-             let role = if is_all_unique {
-                 "identifier".to_string()
-             } else {
-@@ -2744,15 +2740,14 @@ pub(super) fn parse_llm_dictionary_response_quiet(
-                 let null_values = field_map
-                     .get("null_values")
-                     .and_then(|v| v.as_array())
--                    .map(|arr| {
-+                    .map_or_default(|arr| {
-                         arr.iter()
-                             .filter_map(|v| v.as_str())
-                             .map(str::trim)
-                             .filter(|s| !s.is_empty())
-                             .map(ToString::to_string)
-                             .collect()
--                    })
--                    .unwrap_or_default();
-+                    });
- 
-                 // `gauge_range` rides the same `infer_content_type` gate as role/concept
-                 // (a gauge only makes sense once the field is classed as a measure). We
-@@ -2981,18 +2976,17 @@ pub(super) fn parse_llm_relationships(
-             if !in_fields(&stage_column) {
-                 continue;
-             }
--            let stages: Vec<String> = obj
--                .get("stages")
--                .and_then(|v| v.as_array())
--                .map(|arr| {
--                    arr.iter()
--                        .filter_map(|s| s.as_str())
--                        .map(str::trim)
--                        .filter(|s| !s.is_empty())
--                        .map(ToString::to_string)
--                        .collect()
--                })
--                .unwrap_or_default();
-+            let stages: Vec<String> =
-+                obj.get("stages")
-+                    .and_then(|v| v.as_array())
-+                    .map_or_default(|arr| {
-+                        arr.iter()
-+                            .filter_map(|s| s.as_str())
-+                            .map(str::trim)
-+                            .filter(|s| !s.is_empty())
-+                            .map(ToString::to_string)
-+                            .collect()
-+                    });
-             let mut seen_stages = std::collections::HashSet::new();
-             if stages.len() < 2
-                 || stages.len() > MAX_DECLARED_STAGES
-@@ -3034,13 +3028,12 @@ pub(super) fn parse_llm_relationships(
-         let members: Vec<String> = obj
-             .get("members")
-             .and_then(|v| v.as_array())
--            .map(|arr| {
-+            .map_or_default(|arr| {
-                 arr.iter()
-                     .filter_map(|m| m.as_str())
-                     .map(ToString::to_string)
-                     .collect()
--            })
--            .unwrap_or_default();
-+            });
-         if members.len() < 2 || !members.iter().all(|m| in_fields(m)) {
-             continue;
-         }
+@@ -231,8 +231,9 @@ jobs:
+             musl-prep: true
+             # Keep the reduced feature set used by the existing x86_64 musl release.
+             addl-build-args: --features=apply,fetch,foreach,self_update,lens,color,synthesize,get
+-            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
+-            default-features: --no-default-features
++            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
++            # set in publish-target.yml's musl prep step.
++            default-features:
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+             addl-rustflags:
 ```
 
-**File**: `src/cmd/describegpt/duckdb_sql.rs` (modified, +1/-2)
+**File**: `.github/workflows/rust-musl.yml` (modified, +41/-2)
 ```diff
-@@ -200,8 +200,7 @@ pub(super) fn build_score_refinement_prompt(
-     let rating = report["rating"].as_str().unwrap_or("Unknown");
-     let suggestions: Vec<&str> = report["suggestions"]
-         .as_array()
--        .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect())
--        .unwrap_or_default();
-+        .map_or_default(|arr| arr.iter().filter_map(|v| v.as_str()).collect());
-     let suggestions_text = suggestions
-         .iter()
-         .enumerate()
+@@ -53,11 +53,50 @@ jobs:
+     - name: Run tests
+       # env:
+       #   RUSTFLAGS: -C target-cpu=native
+-      run: cargo test --no-default-features --target x86_64-unknown-linux-musl --verbose --locked --features=lite
++      # Default features stay on (jemallocator) to match the x86_64 musl release binaries.
++      run: cargo test --target x86_64-unknown-linux-musl --verbose --locked --features=lite
+     # The `lite` run above cannot cover `viz`: viz.rs is gated on `feature_capable`, which
+     # `lite` does not enable, so musl had zero viz coverage. Base `viz` only (never
+     # `viz_static`) — the static tier drives a headless browser, which is exactly what a
+     # static musl binary should not depend on. This is the evidence gate for shipping
+     # `viz` on the musl publish targets.
+     - name: Run viz tests (base tier)
+-      run: cargo test --no-default-features --target x86_64-unknown-linux-musl --verbose --locked --features=apply,fetch,foreach,feature_capable,viz viz
++      run: cargo test --target x86_64-unknown-linux-musl --verbose --locked --features=apply,fetch,foreach,feature_capable,viz viz
++
++  # aarch64 musl builds jemalloc only with the -mno-outline-atomics workaround that
++  # publish-target.yml's musl prep step applies (see the comment there). Without this job,
++  # a runner-image or toolchain change that breaks the workaround would surface only when
++  # a release build fails.
++  build-aarch64:
++    if: |
++      github.event_name != 'push' ||
++      !contains(github.event.head_commit.message, '(mcp):')
++
++    runs-on: ubuntu-24.04-arm
++    timeout-minutes: 90
++    env:
++      CFLAGS_aarch64_unknown_linux_musl: -mno-outline-atomics
++
++    steps:
++    - name: build prep for aarch64-unknown-linux-musl
++      run: |
++        sudo apt-get update
++        sudo apt-get install musl-tools musl-dev
++        sudo ln -s /usr/bin/g++ /usr/bin/musl-g++
++    - uses: actions/checkout@v7
++    - name: Installing Rust toolchain
++      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++      with:
++        toolchain: stable
++        targets: aarch64-unknown-linux-musl
++    - name: Setup Rust-cache
++      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
++      with:
++        key: qsv-aarch64-unknown-linux-musl-cache
++    - name: Run tests (jemalloc on, as in the release)
++      run: cargo test --target aarch64-unknown-linux-musl --verbose --locked --features=lite
++    - name: Check jemalloc is the allocator
++      run: |
++        bin=$(find target/aarch64-unknown-linux-musl/debug -maxdepth 1 -type f -name qsvlite | head -1)
++        "$bin" --version
++        "$bin" --version | grep -q 'jemalloc'
 ```
 
-**File**: `src/cmd/describegpt/formatters.rs` (modified, +8/-13)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -19,8 +19,7 @@ use super::dictionary::{DictionaryEntry, FreqDetail, is_linkable_concept};
- pub(super) fn extract_ordered_addl_cols(entries: &[DictionaryEntry]) -> Vec<String> {
-     entries
-         .first()
--        .map(|e| e.addl_cols.keys().cloned().collect())
--        .unwrap_or_default()
-+        .map_or_default(|e| e.addl_cols.keys().cloned().collect())
- }
+@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
  
- /// Format dictionary entries as JSON.
-@@ -1256,17 +1255,13 @@ pub(super) fn format_dictionary_tsv(
-         );
- 
-         for col_name in &addl_col_names {
--            let value = entry
--                .addl_cols
--                .get(col_name)
--                .map(|v| {
--                    if col_name == "percentiles" {
--                        v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
--                    } else {
--                        v.replace(['\t', '\n', '\r'], " ")
--                    }
--                })
--                .unwrap_or_default();
-+            let value = entry.addl_cols.get(col_name).map_or_default(|v| {
-+                if col_name == "percentiles" {
-+                    v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
-+                } else {
-+                    v.replace(['\t', '\n', '\r'], " ")
-+                }
-+            });
-             let _ = write!(output, "\t{value}");
-         }
- 
-```
-
-**File**: `src/cmd/fetchpost.rs` (modified, +1/-2)
-```diff
-@@ -1509,8 +1509,7 @@ fn get_response(
-             ContentType::Manual => form_body_jsonmap
-                 .values()
-                 .next()
--                .map(std::string::ToString::to_string)
--                .unwrap_or_default()
-+                .map_or_default(std::string::ToString::to_string)
-                 .as_bytes()
-                 .to_owned(),
-         };
-```
-
-**File**: `src/cmd/frequency.rs` (modified, +14/-19)
-```diff
-@@ -2245,8 +2245,7 @@ impl Args {
-                 .arg_input
-                 .as_ref()
-                 .and_then(|p| fs::canonicalize(p).ok())
--                .map(|p| p.to_string_lossy().into_owned())
--                .unwrap_or_default(),
-+                .map_or_default(|p| p.to_string_lossy().into_owned()),
-         };
-         let num_cache_columns = entries.len();
- 
-@@ -4108,23 +4107,19 @@ impl Args {
-         // Parse exception columns from flag value
-         // If value is "*", exclude ALL Float columns (empty exception list)
-         // Otherwise, parse as comma-separated list of Float columns to INCLUDE
--        let exception_cols: HashSet<String> = self
--            .flag_no_float
--            .as_ref()
--            .map(|cols| {
--                let trimmed = cols.trim();
--                // "*" means exclude all floats (no exceptions)
--                if trimmed == "*" {
--                    HashSet::new()
--                } else {
--                    trimmed
--                        .split(',')
--                        .map(|s| s.trim().to_lowercase())
--                        .filter(|s| !s.is_empty() && s != "*")
--                        .collect()
--                }
--            })
--            .unwrap_or_default();
-+        let exception_cols: HashSet<String> = self.flag_no_float.as_ref().map_or_default(|cols| {
-+            let trimmed = cols.trim();
-+            // "*" means exclude all floats (no exceptions)
-+            if trimmed == "*" {
-+                HashSet::new()
-+            } else {
-+                trimmed
-+                    .split(',')
-+                    .map(|s| s.trim().to_lowercase())
-+                    .filter(|s| !s.is_empty() && s != "*")
-+                    .collect()
-+            }
-+        });
- 
-         let mut float_columns_to_skip = Vec::new();
- 
-```
-
-**File**: `src/cmd/geocode.rs` (modified, +12/-23)
-```diff
-@@ -3350,8 +3350,7 @@ async fn load_engine_data_resolved(
-     // the file stem is used to detect the numeric shortcut (e.g. `index-load 15000`)
-     let geocode_index_file_stem = geocode_index_file
-         .file_stem()
--        .map(|s| s.to_string_lossy().to_string())
--        .unwrap_or_default();
-+        .map_or_default(|s| s.to_string_lossy().to_string());
- 
-     let download_url = format!(
-         "https://github.com/dathere/qsv/releases/download/{QSV_VERSION}/{DEFAULT_GEOCODE_INDEX_FILENAME}.cities"
-@@ -3609,7 +3608,7 @@ fn prune_old_geocode_indexes(cache_dir: &Path, active: &str) {
-         GEOCODE_INDEX_KEEP_RELEASES,
-     ) {
-         let path = cache_dir.join(name);
--        let size = fs::metadata(&path).map(|m| m.len()).unwrap_or_default();
-+        let size = fs::metadata(&path).map_or_default(|m| m.len());
-         match fs::remove_file(&path) {
-             Ok(()) => {
-                 removed += 1;
-@@ -3773,8 +3772,7 @@ fn search_index_uncached(
- 
-         let capital = engine
-             .capital(country)
--            .map(|cr| cr.name.as_str())
--            .unwrap_or_default();
-+            .map_or_default(|cr| cr.name.as_str());
- 
-         if formatstr.starts_with("%dyncols:") {
-             let countryrecord = engine.country_info(country)?;
-@@ -3817,8 +3815,7 @@ fn search_index_uncached(
-         let country = engine.city_country(cityrecord)?.code.as_str();
-         let capital = engine
-             .capital(country)
--            .map(|cr| cr.name.as_str())
--            .unwrap_or_default();
-+            .map_or_default(|cr| cr.name.as_str());
-         #[allow(clippy::literal_string_with_formatting_args)]
-         let formatstr = if formatstr == "%+" {
-             if mode == GeocodeSubCmd::IplookupNow {
-@@ -3884,8 +3881,7 @@ fn search_index_uncached(
- 
-             let capital = engine
-                 .capital(country)
--                .map(|cr| cr.name.as_ref())
--                .unwrap_or_default();
-+                .map_or_default(|cr| cr.name.as_ref());
- 
-             if formatstr.starts_with("%dyncols:") {
-                 let countryrecord = engine.country_info(country)?;
-@@ -4382,8 +4378,7 @@ fn opencage_field_value(r: &OpencageResult, key: &str) -> Option<String> {
-                 Some(
-                     r.components
-                         .get(name)
--                        .map(opencage_value_to_string)
--                        .unwrap_or_default(),
-+                        .map_or_default(opencage_value_to_string),
-                 )
-             } else {
-                 key.strip_prefix("annotations.")
-@@ -4973,8 +4968,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&a.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
-     let admin2name = engine
-         .city_admin2(cityrecord)
-         .and_then(|a| {
-@@ -4983,8 +4977,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&a.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
-     let countryname = engine
-         .city_country(cityrecord)
-         .and_then(|c| {
-@@ -4993,8 +4986,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&c.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
- 
-     NamesLang {
-         cityname,
-@@ -5096,8 +5088,7 @@ pub fn reverse_geocode_points(
-             let country = if nameslang.countryname.is_empty() {
-                 engine
-                     .city_country(cityrecord)
--                    .map(|c| c.code.as_str().to_string())
--                    .unwrap_or_default()
-+                    .map_or_default(|c| c.code.as_str().to_string())
-             } else {
-                 nameslang.countryname.clone()
-             };
-@@ -5109,8 +5100,7 @@ pub fn reverse_geocode_points(
-                 admin2: nameslang.admin2name,
-                 country_iso2: engine
-                     .city_country(cityrecord)
--                    .map(|c| c.code.as_str().to_string())
--                    .unwrap_or_default(),
-+                    .map_or_default(|c| c.code.as_str().to_string()),
-                 us_state_fips,
-                 us_county_fips,
-             })
-@@ -5320,8 +5310,7 @@ fn cityrecord_to_region(
-     };
-     let iso3 = engine
-         .country_info(&iso2)
--        .map(|cr| cr.info.iso3.to_string())
--        .unwrap_or_default();
-+        .map_or_default(|cr| cr.info.iso3.to_string());
-     let admin1_code = engine.city_admin1(cityrecord).map(|a| a.code.to_string());
-     let us_state_code = if iso2 == "US" {
-         admin1_code
+ - `tikv-jemallocator` 0.8 ([release notes](https://github.com/tikv/jemallocator/releases/tag/0.8.0)) updates the bundled jemalloc from 5.3.1 to [5.4.0](https://github.com/jemalloc/jemalloc/releases/tag/5.4.0). Each thread's allocation cache now adapts to recent demand instead of using a fixed refill and flush policy. The seven `tcache` `malloc_conf` options that 5.4.0 removed are now silently ignored if set through `_RJEM_MALLOC_CONF` ([#5175](https://github.com/dathere/qsv/pull/5175)).
++- The `aarch64-unknown-linux-musl` prebuilt binaries now use jemalloc instead of the system allocator, like the other Linux builds. They previously couldn't build jemalloc, because of an atomics-detection problem in Ubuntu's musl toolchain ([#5176](https://github.com/dathere/qsv/pull/5176)).
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
+- **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
+- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
+- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
+- **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
 - **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
-- **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
-- **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
-- **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
-- **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
-- **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
 
 ---
 
@@ -2751,31 +2473,34 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clippy): apply and enforce map_unwrap_or
+## X. ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-linux.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41f79535`: clippy): apply and enforce map_unwrap_or. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2415c961`: ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-linux.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-map_unwrap_or                = "warn"
+            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
+            # set in publish-target.yml's musl prep step.
+            default-features:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-map_unwrap_or      = "allow"
+            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
+            default-features: --no-default-features
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41f79535` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2415c961` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

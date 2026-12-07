@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:29:29.715Z",
+  "timestamp": "2026-12-07T23:54:30.905Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:29:29.715Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T23:54:30.905Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `bc2dac4e`  
+> **Source Version**: `53994e5f`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:29:17.874Z  
+> **Timestamp**: 2026-12-07T23:54:19.575Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:29:17.867Z  
+> **Harvest Timestamp**: 2026-12-07T23:54:19.424Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29907 stars
+- **Stars / Engagement**: 29919 stars
 
 ---
 
@@ -1165,513 +1165,116 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc2dac4e` (2026-12-07)
-**Commit Message**: Move CircleCI source to API v3 (#5622)
+### Incident Patch 1: `25474b6b` (2026-12-07)
+**Commit Message**: Update github.com/trufflesecurity/ldap-verify digest to 951f8aa (#5616)
 
-* Move CircleCI source to API v3
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-v1.1 only listed the newest 30 builds. v3 pages through runs (last 90 days
-by default) and also scans stderr, parallel executions, step commands and
-artifacts. Run config comes from v2, since v3 has no endpoint for it. Adds
---all-org-projects, --all-history and per project and total counts in logs.
-
-* Regenerate man page for new CircleCI flags
-
-* Stop downloading skipped CircleCI artifacts
-
-**File**: `docs/man/trufflehog.1` (modified, +7/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -408,11 +408,17 @@ Path to TLS key.
- \fB--format=FORMAT\fR
- Log format. Can be rfc3164 or rfc5424
- .SS
--\fBcircleci --token=TOKEN\fR
-+\fBcircleci --token=TOKEN [<flags>]\fR
- Scan CircleCI
- .TP
- \fB--token=TOKEN\fR
- CircleCI token. Can also be provided with environment variable
-+.TP
-+\fB--all-org-projects\fR
-+Scan every project in your CircleCI orgs, not only the projects you follow.
-+.TP
-+\fB--all-history\fR
-+Scan all run history, not only the last 90 days.
- .SS
- \fBdocker [<flags>]\fR
- Scan Docker Image
+@@ -98,7 +98,7 @@ require (
+ 	github.com/testcontainers/testcontainers-go/modules/mysql v0.42.0
+ 	github.com/testcontainers/testcontainers-go/modules/postgres v0.42.1-0.20260423004847-9fc0246c3859
+ 	github.com/trufflesecurity/disk-buffer-reader v0.2.1
+-	github.com/trufflesecurity/ldap-verify v0.0.0-20261027153024-0f42b087ac22
++	github.com/trufflesecurity/ldap-verify v0.0.0-20261123214227-951f8aa1edae
+ 	github.com/ulikunitz/xz v0.5.17
+ 	github.com/wasilibs/go-re2 v1.12.0
+ 	github.com/xo/dburl v0.23.8
 ```
 
-**File**: `main.go` (modified, +10/-3)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -211,8 +211,10 @@ var (
- 	syslogTLSKey   = syslogScan.Flag("key", "Path to TLS key.").String()
- 	syslogFormat   = syslogScan.Flag("format", "Log format. Can be rfc3164 or rfc5424").Required().String()
- 
--	circleCiScan      = cli.Command("circleci", "Scan CircleCI")
--	circleCiScanToken = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
-+	circleCiScan           = cli.Command("circleci", "Scan CircleCI")
-+	circleCiScanToken      = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
-+	circleCiAllOrgProjects = circleCiScan.Flag("all-org-projects", "Scan every project in your CircleCI orgs, not only the projects you follow.").Bool()
-+	circleCiAllHistory     = circleCiScan.Flag("all-history", "Scan all run history, not only the last 90 days.").Bool()
- 
- 	dockerScan              = cli.Command("docker", "Scan Docker Image")
- 	dockerScanImages        = dockerScan.Flag("image", "Docker image to scan. Use the file:// prefix to point to a local tarball, the docker:// prefix to point to the docker daemon, otherwise an image registry is assumed.").Strings()
-@@ -1099,7 +1101,12 @@ func runSingleScan(ctx context.Context, cmd string, cfg engine.Config) (metrics,
- 			refs = []sources.JobProgressRef{ref}
- 		}
- 	case circleCiScan.FullCommand():
--		if ref, err := eng.ScanCircleCI(ctx, *circleCiScanToken); err != nil {
-+		cfg := sources.CircleCIConfig{
-+			Token:          *circleCiScanToken,
-+			AllOrgProjects: *circleCiAllOrgProjects,
-+			AllHistory:     *circleCiAllHistory,
-+		}
-+		if ref, err := eng.ScanCircleCI(ctx, cfg); err != nil {
- 			return scanMetrics, fmt.Errorf("failed to scan CircleCI: %v", err)
- 		} else {
- 			refs = []sources.JobProgressRef{ref}
+@@ -685,8 +685,8 @@ github.com/tklauser/numcpus v0.12.0 h1:NR85qdvHA9pFse3x3weVZ0r0ST8R6l5RHbZrlRaqo
+ github.com/tklauser/numcpus v0.12.0/go.mod h1:ABHeXzJnr/qqwguhClkZKT1/8VABcYrsyUiUGobwWJg=
+ github.com/trufflesecurity/disk-buffer-reader v0.2.1 h1:K9nNpX3xeWT2E6YRjlcc1X5c1NjgV9JS5T9aw2FjA8Q=
+ github.com/trufflesecurity/disk-buffer-reader v0.2.1/go.mod h1:uYwTCdxzV0o+qaeBMxflOsq4eu2WjrE46qGR2e80O9Y=
+-github.com/trufflesecurity/ldap-verify v0.0.0-20261027153024-0f42b087ac22 h1:lbABktKd25aKgb53HLUWwZ5gKjLVvJ7DbKXJ6minS0E=
+-github.com/trufflesecurity/ldap-verify v0.0.0-20261027153024-0f42b087ac22/go.mod h1:VQbB7BbEEjTfPqN9dT/3jksvk1p1uj5YQZLMZ8Unu6E=
++github.com/trufflesecurity/ldap-verify v0.0.0-20261123214227-951f8aa1edae h1:OObCX43yb438LfefgAakRfyHMLWJYBSiL/8AGTh+iIU=
++github.com/trufflesecurity/ldap-verify v0.0.0-20261123214227-951f8aa1edae/go.mod h1:VQbB7BbEEjTfPqN9dT/3jksvk1p1uj5YQZLMZ8Unu6E=
+ github.com/trufflesecurity/overseer v1.2.9 h1:BtvAwX38rulp8mqZ21fn9683gDkaZqNydiO6amS7A2U=
+ github.com/trufflesecurity/overseer v1.2.9/go.mod h1:Dt6Y9LFpM+C/3rRWpy4//4iS5qrbb0pL3XvZqMd4zhg=
+ github.com/trufflesecurity/touchfile v0.1.1 h1:Snhd5VEa8Cxd+D60nvLEj2kVeb1omY2tWwnhDhjTqdo=
 ```
 
-**File**: `pkg/engine/circleci.go` (modified, +4/-2)
+---
+
+### Incident Patch 2: `898d46d7` (2026-12-07)
+**Commit Message**: Update module github.com/charmbracelet/lipgloss to v1.1.1 (#5668)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -13,11 +13,13 @@ import (
- )
- 
- // ScanCircleCI scans CircleCI logs.
--func (e *Engine) ScanCircleCI(ctx context.Context, token string) (sources.JobProgressRef, error) {
-+func (e *Engine) ScanCircleCI(ctx context.Context, c sources.CircleCIConfig) (sources.JobProgressRef, error) {
- 	connection := &sourcespb.CircleCI{
- 		Credential: &sourcespb.CircleCI_Token{
--			Token: token,
-+			Token: c.Token,
- 		},
-+		AllOrgProjects: c.AllOrgProjects,
-+		AllHistory:     c.AllHistory,
- 	}
- 
- 	var conn anypb.Any
+@@ -31,7 +31,7 @@ require (
+ 	github.com/charmbracelet/bubbles v0.18.0
+ 	github.com/charmbracelet/bubbletea v1.3.11
+ 	github.com/charmbracelet/glamour v0.10.0
+-	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
++	github.com/charmbracelet/lipgloss v1.1.1
+ 	github.com/couchbase/gocb/v2 v2.11.0
+ 	github.com/crewjam/rfc5424 v0.1.0
+ 	github.com/csnewman/dextk v0.3.0
 ```
 
-**File**: `pkg/pb/sourcespb/sources.pb.validate.go` (modified, +4/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -919,6 +919,10 @@ func (m *CircleCI) validate(all bool) error {
- 		errors = append(errors, err)
- 	}
- 
-+	// no validation rules for AllOrgProjects
-+
-+	// no validation rules for AllHistory
-+
- 	switch v := m.Credential.(type) {
- 	case *CircleCI_Token:
- 		if v == nil {
+@@ -165,8 +165,8 @@ github.com/charmbracelet/colorprofile v0.2.3-0.20250311203215-f60798e515dc h1:4p
+ github.com/charmbracelet/colorprofile v0.2.3-0.20250311203215-f60798e515dc/go.mod h1:X4/0JoqgTIPSFcRA/P6INZzIuyqdFY5rm8tb41s9okk=
+ github.com/charmbracelet/glamour v0.10.0 h1:MtZvfwsYCx8jEPFJm3rIBFIMZUfUJ765oX8V6kXldcY=
+ github.com/charmbracelet/glamour v0.10.0/go.mod h1:f+uf+I/ChNmqo087elLnVdCiVgjSKWuXa/l6NU2ndYk=
+-github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834 h1:ZR7e0ro+SZZiIZD7msJyA+NjkCNNavuiPBLgerbOziE=
+-github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834/go.mod h1:aKC/t2arECF6rNOnaKaVU6y4t4ZeHQzqfxedE/VkVhA=
++github.com/charmbracelet/lipgloss v1.1.1 h1:VIoGs3r434Pg4i5ce7w4HwUponuyIPuTNwQz9J5tC+A=
++github.com/charmbracelet/lipgloss v1.1.1/go.mod h1:0nOWKgJ7Z/lEEavTZvkdAYjDpKTlbkqRv8zerAqtye8=
+ github.com/charmbracelet/x/ansi v0.10.1 h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=
+ github.com/charmbracelet/x/ansi v0.10.1/go.mod h1:3RQDQ6lDnROptfpWuUVIUG64bD2g2BgntdxH0Ya5TeE=
+ github.com/charmbracelet/x/cellbuf v0.0.13 h1:/KBBKHuVRbq1lYx5BzEHBAFBP8VcQzJejZ/IA3iR28k=
 ```
 
-**File**: `pkg/sources/circleci/README.md` (modified, +69/-31)
+---
+
+### Incident Patch 3: `e336d019` (2026-12-07)
+**Commit Message**: Update module github.com/charmbracelet/bubbletea to v1.3.11 (#5667)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- 
- ## Overview
- 
--The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It scans every project accessible by the provided API token, walking each project's build history, job steps, and build configuration.
-+The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It uses the CircleCI v3 API (CircleCI Cloud only). By default it scans the projects the token's user follows, walking the last 90 days of runs, their jobs, each step's output and command, and each job's artifacts.
- 
- ## CircleCI Fundamentals
- 
-@@ -15,19 +15,22 @@ CircleCI is a continuous integration and delivery (CI/CD) platform that automate
- | Term | Description |
- |------|-------------|
- | **Project** | A repository connected to CircleCI, identified by VCS type, org/username, and repo name |
--| **Build** | A single execution of a project's pipeline, identified by an incrementing build number |
--| **Job** | A defined unit of work within a build (e.g., `build`, `test`, `deploy`) |
--| **Step** | An individual command or action executed within a job |
--| **Action** | The underlying execution unit CircleCI's v1.1 API returns per step, with a link to its output |
--| **circle.yml** | The build configuration used for a given build (legacy v1.1 naming for `config.yml`) |
-+| **Run** | One execution of a project's pipeline (called a pipeline in the CircleCI app), with an incrementing number |
-+| **Workflow** | A group of jobs inside a run |
-+| **Job** | A defined unit of work within a workflow (e.g., `build`, `test`, `deploy`), with a number that increments per project |
-+| **Parallel execution** | A copy of a job when it runs with `parallelism` above 1. Each has its own output |
-+| **Step** | An individual command executed within a job |
-+| **Artifact** | A file a job stored with `store_artifacts` |
- | **API Token** | A personal or project token used to authenticate against the CircleCI API |
- 
- ## Features
- 
--- **Full Project Discovery**: Automatically lists every project visible to the provided token
--- **Build History Scanning**: Iterates through all builds for each discovered project
--- **Job Step Output Scanning**: Fetches and scans the output of every action within every build step
--- **Build Configuration Scanning**: Scans the `circle.yml`/`config.yml` used for each build
-+- **Project Discovery**: Lists the projects the token's user follows, or with `--all-org-projects` every project in the user's orgs
-+- **Run History Scanning**: Pages through each project's runs, the last 90 days by default or all of them with `--all-history`
-+- **Step Output Scanning**: Scans stdout and stderr of every step in every parallel execution
-+- **Step Command Scanning**: Scans the command each step ran
-+- **Artifact Scanning**: Downloads and scans each job's artifacts up to 10MB, unpacking archives
-+- **Config Scanning**: Scans the config source each run was started with
- - **Concurrent Processing**: Projects are scanned in parallel using a bounded worker pool
- - **CIRCLE_SHA1 Redaction**: Strips the `CIRCLE_SHA1=` environment line from scanned output to avoid noisy commit-SHA false positives
- 
-@@ -42,6 +45,8 @@ CircleCI only supports token-based authentication.
- trufflehog circleci --token cci_xxxxxxxxxxxxxxxxxxxx
- ```
- 
-+The v3 API takes the token as a Bearer token. Use a personal API token.
-+
- The token can also be provided via the `CIRCLECI_TOKEN` environment variable:
- 
- ```bash
-@@ -58,6 +63,8 @@ sources:
- - connection:
-     '@type': type.googleapis.com/sources.CircleCI
-     token: "cci_xxxxxxxxxxxxxxxxxxxx"
-+    allOrgProjects: false
-+    allHistory: false
-   name: circleci-scan
-   type: SOURCE_TYPE_CIRCLECI
-   verify: true
-@@ -69,31 +76,54 @@ Note: as of this writing, `pkg/config/config.go` does not have a case for `SOURC
- 
- ### Scanning Process
- 
--1. **Project Listing**: Fetches all projects the token can access via `GET /projects`
--2. **Build Listing**: For each project, lists all builds via `GET /project/:vcs/:org/:repo`
--3. **Job/Step Retrieval**: For each build, fetches step and action details via `GET /project/:vcs/:org/:repo/:build_num`
--4. **Action Output Scanning**: Downloads and scans the output of every action's `output_url`
--5. **Build Config Scanning**: Scans the build's `circle.yml` content
--6. **Chunk Generation**: Emits chunks of data to the detection engine, tagged with VCS type, username, repository, build number, and step name
-+All calls go to `https://circleci.com/api/v3`, except the run config, which comes from `https://circleci.com/api/v2` (see below). Lists are paged with `page[cursor]`.
-+
-+1. **Orgs**: `GET /orgs`, for each org's VCS provider
-+2. **Projects**: `GET /projects?filter[following]=true`, or with `--all-org-projects` `GET /projects?filter[org_id]=...` per org
-+3. **Runs**: per project, `GET /runs?filter[project_id]=...`, newest first, stopping at the first run older than 90 days unless `--all-histo
+@@ -29,7 +29,7 @@ require (
+ 	github.com/bradleyfalzon/ghinstallation/v2 v2.16.0
+ 	github.com/brianvoe/gofakeit/v7 v7.6.0
+ 	github.com/charmbracelet/bubbles v0.18.0
+-	github.com/charmbracelet/bubbletea v1.3.10
++	github.com/charmbracelet/bubbletea v1.3.11
+ 	github.com/charmbracelet/glamour v0.10.0
+ 	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
+ 	github.com/couchbase/gocb/v2 v2.11.0
 ```
 
-**File**: `pkg/sources/circleci/chunk.go` (added, +95/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,95 @@
-+package circleci
-+
-+import (
-+	"bytes"
-+	"fmt"
-+	"io"
-+	"net/url"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
-+)
-+
-+// jobRef is where a chunk came from, for its metadata and link.
-+type jobRef struct {
-+	proj       project
-+	runNumber  int
-+	workflowID string
-+	jobNumber  int
-+}
-+
-+func (s *Source) newChunk(ref jobRef, stepName string) *sources.Chunk {
-+	return &sources.Chunk{
-+		SourceType: s.Type(),
-+		SourceName: s.name,
-+		SourceID:   s.SourceID(),
-+		JobID:      s.JobID(),
-+		SourceMetadata: &source_metadatapb.MetaData{
-+			Data: &source_metadatapb.MetaData_Circleci{
-+				Circleci: &source_metadatapb.CircleCI{
-+					VcsType:     ref.proj.provider,
-+					Username:    ref.proj.References.Org.Attributes.Name,
-+					Repository:  ref.proj.Attributes.Name,
-+					BuildNumber: int64(ref.jobNumber),
-+					BuildStep:   stepName,
-+					Link:        jobLink(ref),
-+				},
-+			},
-+		},
-+		SourceVerify: s.verify,
-+	}
-+}
-+
-+// jobLink builds the job's page in the CircleCI app, or the run's page when
-+// there is no job (the config). GitHub and Bitbucket projects use names in the
-+// URL, CircleCI-native projects use IDs.
-+func jobLink(ref jobRef) string {
-+	org, proj := ref.proj.References.Org.ID, ref.proj.ID
-+	provider := ref.proj.provider
-+	switch provider {
-+	case "github", "bitbucket":
-+		org, proj = ref.proj.References.Org.Attributes.Name, ref.proj.Attributes.Name
-+	default:
-+		provider = "circleci"
-+	}
-+	link := fmt.Sprintf("https://app.circleci.com/pipelines/%s/%s/%s/%d",
-+		provider, url.PathEscape(org), url.PathEscape(proj), ref.runNumber)
-+	if ref.workflowID == "" {
-+		return link
-+	}
-+	return fmt.Sprintf("%s/workflows/%s/jobs/%d", link, ref.workflowID, ref.jobNumber)
-+}
-+
-+func (s *Source) chunk(ctx context.Context, ref jobRef, stepName string, data io.Reader, chunksChan chan *sources.Chunk) error {
-+	chunkReader := sources.NewChunkReader()
-+	for res := range chunkReader(ctx, data) {
-+		if err := res.Error(); err != nil {
-+			return err
-+		}
-+		chunk := s.newChunk(ref, stepName)
-+		chunk.Data = res.Bytes()
-+		if err := common.CancellableWrite(ctx, chunksChan, chunk); err != nil {
-+			return err
-+		}
-+	}
-+
-+	return nil
-+}
-+
-+func removeCircleSha1Line(input []byte) []byte {
-+	// Split the input slice into a slice of lines.
-+	lines := bytes.Split(input, []byte("\n"))
-+
-+	// Iterate over the lines and add the ones that don't contain "CIRCLE_SHA1=" to the result slice.
-+	result := make([][]byte, 0, len(lines))
-+	for _, line := range lines {
-+		if !bytes.Contains(line, []byte("CIRCLE_SHA1=")) {
-+			result = append(result, line)
-+		}
-+	}
-+
-+	// Join the lines in the result slice and return the resulting slice.
-+	return bytes.Join(result, []byte("\n"))
-+}
-```
-
-**File**: `pkg/sources/circleci/chunk_test.go` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+package circleci
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestRemoveCircleSha1Line(t *testing.T) {
-+	tests := []struct {
-+		name  string
-+		input string
-+		want  string
-+	}{
-+		{
-+			name:  "removes line containing CIRCLE_SHA1",
-+			input: "export PATH=/usr/bin\nexport CIRCLE_SHA1=abcdef123456\necho done",
-+			want:  "export PATH=/usr/bin\necho done",
-+		},
-+		{
-+			name:  "no CIRCLE_SHA1 line present",
-+			input: "line one\nline two",
-+			want:  "line one\nline two",
-+		},
-+		{
-+			name:  "removes multiple CIRCLE_SHA1 lines",
-+			input: "a\nCIRCLE_SHA1=111\nb\nCIRCLE_SHA1=222\nc",
-+			want:  "a\nb\nc",
-+		},
-+		{
-+			name:  "empty input",
-+			input: "",
-+			want:  "",
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			got := removeCircleSha1Line([]byte(tt.input))
-+			assert.Equal(t, tt.want, string(got))
-+		})
-+	}
-+}
-+
-+func TestJobLink(t *testing.T) {
-+	ref := jobRef{runNumber: 3, workflowID: "w1", jobNumber: 9}
-+	ref.proj.ID = "p1"
-+	ref.proj.Attributes.Name = "app"
-+	ref.proj.References.Org.ID = "o1"
-+	ref.proj.References.Org.Attributes.Name = "org"
-+
-+	ref.proj.provider = "bitbucket"
-+	assert.Equal(t, "https://app.circleci.com/pipelines/bitbucket/org/app/3/workflows/w1/jobs/9", jobLink(ref))
-+
-+	// Orgs with no VCS provider, like CircleCI-native ones, use IDs.
-+	ref.proj.provider = ""
-+	assert.Equal(t, "https://app.circleci.com/pipelines/circleci/o1/p1/3/workflows/w1/jobs/9", jobLink(ref))
-+}
-```
-
-**File**: `pkg/sources/circleci/circleci.go` (modified, +62/-305)
-```diff
-@@ -1,82 +1,49 @@
- package circleci
- 
- import (
--	"bytes"
--	"encoding/json"
- 	"fmt"
--	"io"
- 	"net/http"
- 	"net/url"
--	"strings"
- 	"sync/atomic"
-+	"time"
- 
- 	"github.com/go-errors/errors"
--	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
- 	"golang.org/x/sync/errgroup"
- 	"google.golang.org/protobuf/proto"
- 	"google.golang.org/protobuf/types/known/anypb"
- 
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
--	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
- )
- 
- const (
- 	SourceType = sourcespb.SourceType_SOURCE_TYPE_CIRCLECI
--)
- 
--// CircleCI has released API v2, but we're continuing to use v1.1
--// Because v1.1 still supports listing endpoints and remains officially supported.
--// It is a var so tests can point it at a fake server.
--var baseURL = "https://circleci.com/api/v1.1"
--
--// errOutputExpired means a step's output is gone. CircleCI deletes step output
--// after its retention period, so old builds return 403 or 404 for it. That is
--// expected, so the step is skipped instead of reported as an error.
--var errOutputExpired = errors.New("step output expired")
-+	// maxRunAge limits how far back runs are scanned unless all history is
-+	// asked for. Old runs are mostly past CircleCI's output retention anyway.
-+	maxRunAge = 90 * 24 * time.Hour
-+)
- 
- type Source struct {
--	name     string
--	token    string
--	sourceId sources.SourceID
--	jobId    sources.JobID
--	verify   bool
--	jobPool  *errgroup.Group
-+	name           string
-+	token          string
-+	sourceId       sources.SourceID
-+	jobId          sources.JobID
-+	verify         bool
-+	allOrgProjects bool
-+	allHistory     bool
-+	jobPool        *errgroup.Group
- 	sources.Progress
- 	client *http.Client
- 	sources.CommonSourceUnitUnmarshaller
- }
- 
--// CircleCI API Response types
--type project struct {
--	VCS      string `json:"vcs_type"`
--	Username string `json:"username"`
--	Reponame string `json:"reponame"`
--	VcsUrl   string `json:"vcs_url"`
--}
--
--type BuildNum int
--
--type buildJobs struct {
--	CircleYaml struct {
--		YamlString string `json:"string"`
--	} `json:"circle_yml"`
--	Steps []buildStep `json:"steps"`
--}
--
--type buildStep struct {
--	Name    string   `json:"name"`
--	Actions []action `json:"actions"`
--}
--
--type action struct {
--	OutputUrl string `json:"output_url"`
--}
--
- // Ensure the Source satisfies the interfaces at compile time.
- var _ sources.Source = (*Source)(nil)
-+
- var _ sources.SourceUnitUnmarshaller = (*Source)(nil)
- 
- // Type returns the type of source.
-@@ -101,7 +68,7 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
- 	s.verify = verify
- 	s.jobPool = &errgroup.Group{}
- 	s.jobPool.SetLimit(concurrency)
--	s.client = common.RetryableHTTPClientTimeout(3, common.WithAPILogHooks("circleci"))
-+	s.client = common.RetryableHTTPClientTimeout(30, common.WithAPILogHooks("circleci"))
- 
- 	var conn sourcespb.CircleCI
- 	if err := anypb.UnmarshalTo(connection, &conn, proto.UnmarshalOptions{}); err != nil {
-@@ -115,315 +82,105 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
- 		log.RedactGlobally(s.token)
- 		authType = "token"
- 	}
-+	s.allOrgProjects = conn.GetAllOrgProjects()
-+	s.allHistory = conn.GetAllHistory()
- 
--	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency)
-+	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency,
-+		"all_org_projects", s.allOrgProjects, "all_history", s.allHistory)
- 
- 	return nil
- }
- 
- // Chunks emits chunks of bytes over a channel.
- func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
--	// TODO: list Artifacts, list checkout-keys, list env-variables
--
--	projects, err := s.listAllProjects(ctx)
-+	projects, err := s.listProjects(ctx)
- 	if err != nil {
- 		return fmt.Errorf("error getting projects: %w", err)
- 	}
- 
-+	var since time.Time
-+	if !s.allHistory {
-+		since = time.Now().Add(-maxRunAge)
-+	}
-+
- 	var countOfProjectsScanned atomic.Uint64
- 	scanErrs := sources.NewScanErrors()
-+	var total scanStats
- 
--	for _, project := range projects {
--		projectCtx := context.WithValues(ctx, "repository_name", project.Reponame)
-+	for _, proj := range projects {
-+		projectCtx := context.WithValues(ctx, "repository_name", proj.Attributes.Name, "org_name", proj.References.Org.Attributes.Name)
- 
- 		s.jobPool.Go(func() error {
- 			projectCtx.Logger().V(2).Info("Scanning project")
--			projectBuilds, err := s.listProjectBuilds(projectCtx, &project)
--			if err != nil {
--				projectCtx.Logger().Error(err, "Failed to list builds for project")
-+			ps := &projectScan{proj: proj, since: since, chunks: chunksChan, errs: scanErrs, stats: &scanStats{}}
-+			if err := s.scanProject(projectCtx
+@@ -159,8 +159,8 @@ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UF
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/charmbracelet/bubbles v0.18.0 h1:PYv1A036luoBGroX6VWjQIE9Syf2Wby2oOl/39KLfy0=
+ github.com/charmbracelet/bubbles v0.18.0/go.mod h1:08qhZhtIwzgrtBjAcJnij1t1H0ZRjwHyGsy6AL11PSw=
+-github.com/charmbracelet/bubbletea v1.3.10 h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=
+-github.com/charmbracelet/bubbletea v1.3.10/go.mod h1:ORQfo0fk8U+po9VaNvnV95UPWA1BitP1E0N6xJPlHr4=
++github.com/charmbracelet/bubbletea v1.3.11 h1:WwUn0joW0ZisQUYyXsBHcl2LJTOzq9vSevGgDLe0KXk=
++github.com/charmbracelet/bubbletea v1.3.11/go.mod h1:TiVTK59qKm3OEDVl4ZlLSU5wPe+y/7qLi0b++1R95jk=
+ github.com/charmbracelet/colorprofile v0.2.3-0.20250311203215-f60798e515dc h1:4pZI35227imm7yK2bGPcfpFEmuY1gc2YSTShr4iJBfs=
+ github.com/charmbracelet/colorprofile v0.2.3-0.20250311203215-f60798e515dc/go.mod h1:X4/0JoqgTIPSFcRA/P6INZzIuyqdFY5rm8tb41s9okk=
+ github.com/charmbracelet/glamour v0.10.0 h1:MtZvfwsYCx8jEPFJm3rIBFIMZUfUJ765oX8V6kXldcY=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5636** (2026-12-03): Update overseer to v1.2.9 so scans run when the binary can't move (@kashifkhan0771)
-- **PR #5635** (2026-12-03): Pass the context through the GitHub Connector client methods (@kashifkhan0771)
-- **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
-- **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
-- **PR #5626** (2026-12-04): Resume GCS units after a restart (@Ahsan-Sarbaz)
-- **PR #5624** (2026-12-04): Implement ChunkUnit for the GCS source (@Ahsan-Sarbaz)
+- **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
+- **PR #5670** (2026-12-07): Update alpine Docker tag to v3.25 (@renovate[bot])
+- **PR #5669** (2026-12-07): Update module github.com/go-git/go-git/v5 to v5.19.4 (@renovate[bot])
+- **PR #5668** (2026-12-07): Update module github.com/charmbracelet/lipgloss to v1.1.1 (@renovate[bot])
+- **PR #5667** (2026-12-07): Update module github.com/charmbracelet/bubbletea to v1.3.11 (@renovate[bot])
+- **PR #5666** (2026-12-07): Update module github.com/aws/smithy-go to v1.28.13 (@renovate[bot])
 
 ---
 
@@ -1691,37 +1294,31 @@ artifacts. Run config comes from v2, since v3 has no endpoint for it. Adds
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Move CircleCI source to API v3
+## X. Update github.com/trufflesecurity/ldap-verify digest to 951f8aa
 
 **RULE**:
-When implementing operations in `docs/man/trufflehog.1`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc2dac4e`: Move CircleCI source to API v3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25474b6b`: Update github.com/trufflesecurity/ldap-verify digest to 951f8aa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/man/trufflehog.1`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-\fBcircleci --token=TOKEN [<flags>]\fR
-.TP
-\fB--all-org-projects\fR
-Scan every project in your CircleCI orgs, not only the projects you follow.
-.TP
-\fB--all-history\fR
-Scan all run history, not only the last 90 days.
+	github.com/trufflesecurity/ldap-verify v0.0.0-20261123214227-951f8aa1edae
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-\fBcircleci --token=TOKEN\fR
+	github.com/trufflesecurity/ldap-verify v0.0.0-20261027153024-0f42b087ac22
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc2dac4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25474b6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

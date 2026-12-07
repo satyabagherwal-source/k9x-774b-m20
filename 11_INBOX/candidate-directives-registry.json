@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:43:46.046Z",
+  "last_updated": "2026-12-07T23:54:35.243Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-2F9P",
+      "id": "CD-GAQY",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2F9P-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GAQY-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -120282,6 +120282,57 @@
       "source_repo": "moby-buildkit",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B24256-empirical-invariant-guard-in-buildkit-ym.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-G7IN",
+      "directive_title": "Update github.com/trufflesecurity/ldap-verify digest to 951f8aa",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G7IN-update-github-com-trufflesecurity-ldap-verify-digest-to-951f8aa.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-G3KT",
+      "directive_title": "build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+      "source_repo": "dathere/qsv",
+      "source_commit": "461084dc",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3KT-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-0F58F6",
+      "directive_title": "Update github.com/trufflesecurity/ldap-verify digest to 951f8aa",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0F58F6-update-github-com-trufflesecurity-ldap-v.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-G9M0",
+      "directive_title": "ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G9M0-ci-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B110C7",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B110C7-bump-version-number.md",
       "staged_date": "2026-12-07"
     }
   ]

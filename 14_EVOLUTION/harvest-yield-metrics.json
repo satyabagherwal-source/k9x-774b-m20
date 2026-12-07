@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:43:10.691Z",
-  "total_cycles_completed": 16033,
-  "total_learnings_persisted": 16033,
-  "total_rules_promoted": 13895,
+  "last_updated": "2026-12-07T23:54:25.602Z",
+  "total_cycles_completed": 16035,
+  "total_learnings_persisted": 16035,
+  "total_rules_promoted": 13897,
   "history": [
-    {
-      "timestamp": "2026-12-06T21:07:23.537Z",
-      "repository": "BuilderIO/builder",
-      "learningId": "learn-github-builderio-builder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T21:19:46.775Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T21:46:42.678Z",
       "repository": "embassy-rs/embassy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T23:43:10.691Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:54:21.169Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:54:25.602Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T23:43:14.188Z",
-    "lastVerified": "2026-12-07T23:43:14.188Z",
+    "lastChecked": "2026-12-07T23:54:29.388Z",
+    "lastVerified": "2026-12-07T23:54:29.388Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -138,22 +138,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T19:03:38.922Z",
-    "lastVerified": "2026-12-07T19:03:38.922Z",
+    "lastChecked": "2026-12-07T23:54:24.006Z",
+    "lastVerified": "2026-12-07T23:54:24.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "f1ceac2e5e14153582ab4a663dad7e0d22139746ee03169c9e404523fd55ea62",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ed7278ee"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -1894,9 +1893,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-06T07:38:32.004Z",
+    "lastChecked": "2026-12-07T23:54:05.356Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-06T07:38:32.004Z"
+    "lastVerified": "2026-12-07T23:54:05.356Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -2029,8 +2028,8 @@
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T20:52:54.290Z",
-    "lastVerified": "2026-12-06T20:52:54.290Z",
+    "lastChecked": "2026-12-07T23:54:12.888Z",
+    "lastVerified": "2026-12-07T23:54:12.888Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -2119,14 +2118,14 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T14:29:17.867Z",
-    "lastVerified": "2026-12-07T14:29:17.867Z",
+    "lastChecked": "2026-12-07T23:54:19.424Z",
+    "lastVerified": "2026-12-07T23:54:19.424Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
+    "contentHash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5647,8 +5646,8 @@
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-06T18:57:48.082Z",
-    "lastVerified": "2026-12-06T18:57:48.082Z",
+    "lastChecked": "2026-12-07T23:54:17.896Z",
+    "lastVerified": "2026-12-07T23:54:17.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
@@ -9523,9 +9522,9 @@
   "react-native-maps-react-native-maps": {
     "name": "react-native-maps",
     "officialUrl": "https://github.com/react-native-maps/react-native-maps",
-    "lastChecked": "2026-12-05T01:51:36.598Z",
+    "lastChecked": "2026-12-07T23:54:10.412Z",
     "revisionIdentifier": "39c6fd17",
-    "lastVerified": "2026-12-05T01:51:36.598Z"
+    "lastVerified": "2026-12-07T23:54:10.412Z"
   },
   "serpapi-google-search-results-ruby": {
     "name": "google-search-results-ruby",
@@ -12308,9 +12307,9 @@
   "alecxe-scrapy-fake-useragent": {
     "name": "scrapy-fake-useragent",
     "officialUrl": "https://github.com/alecxe/scrapy-fake-useragent",
-    "lastChecked": "2026-12-03T12:57:12.486Z",
+    "lastChecked": "2026-12-07T23:54:07.878Z",
     "revisionIdentifier": "371254aa",
-    "lastVerified": "2026-12-03T12:57:12.486Z"
+    "lastVerified": "2026-12-07T23:54:07.878Z"
   },
   "shiguangschedule-shiguangschedule": {
     "name": "shiguangschedule",

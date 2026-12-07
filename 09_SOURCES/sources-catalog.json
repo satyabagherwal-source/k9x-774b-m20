@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "ed7278ee",
+    "sourceVersion": "461084dc",
     "license": "NOASSERTION",
-    "contentHash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
-    "lastHarvestedAt": "2026-12-07T17:29:17.661Z",
+    "contentHash": "f1ceac2e5e14153582ab4a663dad7e0d22139746ee03169c9e404523fd55ea62",
+    "lastHarvestedAt": "2026-12-07T23:54:25.596Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "bc2dac4e",
+    "sourceVersion": "53994e5f",
     "license": "AGPL-3.0",
-    "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
-    "lastHarvestedAt": "2026-12-07T14:29:19.429Z",
+    "contentHash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
+    "lastHarvestedAt": "2026-12-07T23:54:21.163Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

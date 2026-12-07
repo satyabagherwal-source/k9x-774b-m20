@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T23:43:46.558Z",
+  "last_updated": "2026-12-07T23:54:35.841Z",
   "total_verified_learnings": 9255,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32145,
+  "total_items": 32150,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "72c4b1d7",
-      "content_hash": "399eb288b85f4fe8927b5ecb1867c8a26575ef166fc3ba8f0e8c01f110b828d1",
+      "source_version": "461084dc",
+      "content_hash": "6ab8ff4467f2fb541271485eb1b4f219bb344a16d5fab67429ed078463a2e568",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:12:38.759Z"
+      "persisted_at": "2026-12-07T23:54:26.568Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "33b6f4eb6fbe93679fadc301756d76e63888ac5849c6664afc93097f17134cfe",
+      "content_hash": "89b0eb67f223ac58a77bf414c3e486f35e98b24747077fb3ff6d1c6ecc8cbcfd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:49:19.280Z"
+      "persisted_at": "2026-12-07T23:54:34.390Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -215952,9 +215952,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "78369f2fd8ca95aa9adde096f036d3ba7f16ba23fbbc5087d725c12ba3a7cb98",
+      "content_hash": "d2842315f721ee6f2e48ca2d48e77d91a98b9555d4b06f3ea8f11131dd2b629e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:29:30.309Z"
+      "persisted_at": "2026-12-07T23:54:31.740Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -221118,9 +221118,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3d5e61c8270ca9c1823c1537f8737a2f4b22c410261528d1f2be8b7a22575fe",
+      "content_hash": "368d202f4ad59992163501a3bf509eb14e23a49cb7ab39c2b68d2bb6fcdf73a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:35:52.491Z"
+      "persisted_at": "2026-12-07T23:54:35.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221130,9 +221130,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "006a8c20014d73ffc23a2941eda827d735a3544957ebaef9cf672ac7f925cc62",
+      "content_hash": "39a75daee1dcc45d93e98f561a447acaa7bb2ca8f4f9e260b73243d99f1f7fd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:35:52.841Z"
+      "persisted_at": "2026-12-07T23:54:35.841Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222290,8 +222290,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "ed7278ee",
-      "content_hash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
+      "source_version": "461084dc",
+      "content_hash": "f1ceac2e5e14153582ab4a663dad7e0d22139746ee03169c9e404523fd55ea62",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222704,6 +222704,11 @@
           "number": 12784,
           "title": "bump calamine to 0.40; excel --error-format formula|both on ODS",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12837,
+          "title": "build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222711,7 +222716,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:29:17.308Z",
+      "verified_at": "2026-12-07T23:54:25.211Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224163,10 +224168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "ed7278ee",
-      "content_hash": "546c23edac1b15bc7d22da6150010af75c84bb55cb8e7666bb5bb1dbc1ced3f6",
+      "source_version": "461084dc",
+      "content_hash": "2af8c1a289660de1b9b037be7251bee40c6e0dc5c44e3f553fdef20625660cca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T17:29:18.020Z"
+      "persisted_at": "2026-12-07T23:54:26.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -224236,9 +224241,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c7eab73f50bedc294b5eedf8b58d0bbb5d537f8da557a6d5f772c127661d569",
+      "content_hash": "4475cb3945f731312260e361b46ef915cd4b6e835c4b2c8cf24df55435683e62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T17:30:01.620Z"
+      "persisted_at": "2026-12-07T23:54:34.105Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -226187,8 +226192,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "bc2dac4e",
-      "content_hash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
+      "source_version": "53994e5f",
+      "content_hash": "bded28c43d9333c6b42f9a4890d4334fdef1fdc148a1094204dbff527c0f5a7e",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -226281,6 +226286,11 @@
           "number": 12771,
           "title": "Move CircleCI source to API v3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12836,
+          "title": "Update github.com/trufflesecurity/ldap-verify digest to 951f8aa",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226288,7 +226298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:29:19.156Z",
+      "verified_at": "2026-12-07T23:54:20.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226330,10 +226340,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "bc2dac4e",
-      "content_hash": "dcc288ff042b6b9473b68e217a251f8c8cbb8a0276fd113fa631d4e171e2b895",
+      "source_version": "53994e5f",
+      "content_hash": "078ff51341e80d1aab81f4c15f63d67fe414ad08d58633cab8eeb65846c209da",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:29:19.938Z"
+      "persisted_at": "2026-12-07T23:54:21.844Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -226342,10 +226352,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "bc2dac4e",
-      "content_hash": "b5d75394c000009480a85789da5ab5f04c0d82578c10cb0d751131da0c85f092",
+      "source_version": "53994e5f",
+      "content_hash": "a6ca81b03b8461649c7494c68e050e8552e07e73ca2e75945b54f9aa343cda37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:29:20.156Z"
+      "persisted_at": "2026-12-07T23:54:22.195Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -261818,9 +261828,9 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad6d65c001870c6108bc8698d684d82280e280f1c1e72ad4922098a88e38bc91",
+      "content_hash": "3d93b5fbe9d939c79a15e2cb30888e39edad0f6d5fdeca4eb9db70724e2fc281",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:29:30.084Z"
+      "persisted_at": "2026-12-07T23:54:31.427Z"
     },
     "learn-huggingface-microsoft-florence-2-base": {
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -359459,13 +359469,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2F9P-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GAQY-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "771dc0a88882f92377ed350e833ea1adad78c092c3a70cff5d54a75b20904269",
+      "content_hash": "7990fae4e883a30cd7c5d9cbb246f385d2838512fb7a066c32b57f4481f6d4a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:35:52.142Z"
+      "persisted_at": "2026-12-07T23:54:35.243Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -446978,6 +446988,70 @@
       "content_hash": "1984b450c4d459e5cb6b73fcfad3d02f6285242d9e2dbf4bada595f69cd0993f",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T23:43:43.716Z"
+    },
+    "rule-12836": {
+      "learning_id": "rule-12836",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12836,
+      "title": "Update github.com/trufflesecurity/ldap-verify digest to 951f8aa",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "53994e5f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:54:20.811Z"
+    },
+    "candidate_directive-update-github-com-trufflesecurity-ldap-verify-digest-to-951f8aa": {
+      "item_id": "candidate_directive-update-github-com-trufflesecurity-ldap-verify-digest-to-951f8aa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7IN-update-github-com-trufflesecurity-ldap-verify-digest-to-951f8aa.md",
+      "title": "Update github.com/trufflesecurity/ldap-verify digest to 951f8aa",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc3ca05eaedfb08afa0a988cf42e9e2cb7805c44fcbb62a9c43bdf4cc8605483",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T23:54:31.056Z"
+    },
+    "rule-12837": {
+      "learning_id": "rule-12837",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12837,
+      "title": "build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "461084dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:54:25.211Z"
+    },
+    "candidate_directive-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests": {
+      "item_id": "candidate_directive-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3KT-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests.md",
+      "title": "build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+      "repository": "dathere/qsv",
+      "source_version": "461084dc",
+      "content_hash": "0dae8f350807478aca558713926a0675208d7bb6afba3c029f94641eede0694d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T23:54:25.956Z"
+    },
+    "candidate_directive-ci-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests": {
+      "item_id": "candidate_directive-ci-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G9M0-ci-build-aarch64-unknown-linux-musl-with-jemalloc-keep-jemalloc-in-musl-tests.md",
+      "title": "ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06378cccaf280db198ef2dd773c24354c26a157c36268919ae8e91a3f451c9dc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T23:54:33.774Z"
     }
   },
   "ai-builder-brain": {
