@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T18:24:00.910Z",
-    "lastVerified": "2026-12-07T18:24:00.910Z",
+    "lastChecked": "2026-12-07T18:35:45.779Z",
+    "lastVerified": "2026-12-07T18:35:45.779Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:50:55.936Z",
-    "lastVerified": "2026-12-07T17:50:55.936Z",
+    "lastChecked": "2026-12-07T18:35:45.767Z",
+    "lastVerified": "2026-12-07T18:35:45.767Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1511,9 +1511,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-06T19:33:35.516Z",
+    "lastChecked": "2026-12-07T18:35:38.665Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-06T19:33:35.516Z"
+    "lastVerified": "2026-12-07T18:35:38.665Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -1601,9 +1601,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-07T13:20:21.629Z",
+    "lastChecked": "2026-12-07T18:35:40.937Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-07T13:20:21.629Z"
+    "lastVerified": "2026-12-07T18:35:40.937Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -1628,14 +1628,14 @@
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:06:01.582Z",
-    "lastVerified": "2026-12-06T07:06:01.582Z",
+    "lastChecked": "2026-12-07T18:35:34.948Z",
+    "lastVerified": "2026-12-07T18:35:34.948Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
-    "contentHash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
+    "contentHash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5256,9 +5256,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-06T17:42:55.758Z",
+    "lastChecked": "2026-12-07T18:35:43.275Z",
     "revisionIdentifier": "146d8664",
-    "lastVerified": "2026-12-06T17:42:55.758Z"
+    "lastVerified": "2026-12-07T18:35:43.275Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -9374,9 +9374,9 @@
   "twostraws-controlroom": {
     "name": "ControlRoom",
     "officialUrl": "https://github.com/twostraws/ControlRoom",
-    "lastChecked": "2026-12-05T00:45:59.817Z",
+    "lastChecked": "2026-12-07T18:35:35.785Z",
     "revisionIdentifier": "9f063621",
-    "lastVerified": "2026-12-05T00:45:59.817Z"
+    "lastVerified": "2026-12-07T18:35:35.785Z"
   },
   "hf-caveman-so-caveling-2-mini": {
     "name": "caveman-so/caveling-2-mini",
@@ -12117,9 +12117,9 @@
   "jestjs-jest": {
     "name": "jest",
     "officialUrl": "https://github.com/jestjs/jest",
-    "lastChecked": "2026-12-03T11:48:53.995Z",
+    "lastChecked": "2026-12-07T18:35:33.312Z",
     "revisionIdentifier": "aa88f7cf",
-    "lastVerified": "2026-12-03T11:48:53.995Z"
+    "lastVerified": "2026-12-07T18:35:33.312Z"
   },
   "tauri-apps-tauri": {
     "name": "tauri-apps/tauri",

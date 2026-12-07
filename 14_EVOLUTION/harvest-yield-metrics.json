@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:23:57.474Z",
-  "total_cycles_completed": 16013,
-  "total_learnings_persisted": 16013,
-  "total_rules_promoted": 13878,
+  "last_updated": "2026-12-07T18:35:36.933Z",
+  "total_cycles_completed": 16014,
+  "total_learnings_persisted": 16014,
+  "total_rules_promoted": 13879,
   "history": [
-    {
-      "timestamp": "2026-12-06T17:17:03.499Z",
-      "repository": "invertase/react-native-firebase",
-      "learningId": "learn-github-invertase-react-native-firebase",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T17:42:54.277Z",
       "repository": "kube-rs/kube",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T18:23:57.474Z",
       "repository": "goharbor/harbor",
       "learningId": "learn-github-goharbor-harbor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:35:36.933Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

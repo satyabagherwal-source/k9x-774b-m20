@@ -16981,3 +16981,4 @@ Every entry in this ledger must capture:
 | `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `776d846c` | Multi-dimensional audit evidence | 2026-12-07T18:14:50.720Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `fe908eb4` | Multi-dimensional audit evidence | 2026-12-07T18:23:56.201Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `09e7a9e4` | Multi-dimensional audit evidence | 2026-12-07T18:23:57.469Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `10658d8a` | Multi-dimensional audit evidence | 2026-12-07T18:35:36.925Z |

@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "6987ab28",
+    "sourceVersion": "10658d8a",
     "license": "Apache-2.0",
-    "contentHash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
-    "lastHarvestedAt": "2026-12-06T07:06:03.571Z",
+    "contentHash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
+    "lastHarvestedAt": "2026-12-07T18:35:36.925Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {

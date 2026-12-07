@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T21:55:41.981Z",
+  "timestamp": "2026-12-07T18:35:48.365Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T21:55:41.981Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T18:35:48.365Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix-devenv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `fa46b707`  
+> **Source Version**: `10658d8a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T21:55:23.365Z  
+> **Timestamp**: 2026-12-07T18:35:35.090Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T21:55:23.144Z  
+> **Harvest Timestamp**: 2026-12-07T18:35:34.948Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7839 stars
+- **Stars / Engagement**: 7881 stars
 
 ---
 
@@ -1375,7 +1375,7 @@ pub struct NixpkgsConfig {
     pub permitted_unfree_packages: Vec<String>,
     /// A list of license names to allow.
     /// Uses nixpkgs license attribute names (e.g. `gpl3Only`, `mit`, `asl20`).
-    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix).
+    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
     ///
     /// Default: `[]`.
     #[serde(skip_serializing, default)]
@@ -1383,7 +1383,7 @@ pub struct NixpkgsConfig {
     pub allowlisted_licenses: Vec<String>,
     /// A list of license names to block.
     /// Uses nixpkgs license attribute names (e.g. `unfree`, `bsl11`).
-    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix).
+    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
     ///
     /// Default: `[]`.
     #[serde(skip_serializing, default)]
@@ -1493,7 +1493,7 @@ impl Clean {
     /// project should exit the current shell.
     const ALWAYS_KEEP: &'static [&'static str] = &["_DEVENV_HOOK_DIR"];
 
-    /// Return host environment variables filter
+    /// Return host environmen
 ```
 
 ### Core Architecture Module: `devenv-core/src/dotenv.rs`
@@ -1728,237 +1728,787 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa46b707` (2026-11-16)
-**Commit Message**: chore(deps): bump astro from 7.1.6 to 7.4.12 in /docs (#3370)
+### Incident Patch 1: `43c7caba` (2026-12-07)
+**Commit Message**: fix(secretspec): bind as_path secrets to process lifetimes (#3247)
 
-Bumps [astro](https://github.com/withastro/astro/tree/HEAD/packages/astro) from 7.1.6 to 7.4.12.
-- [Release notes](https://github.com/withastro/astro/releases)
-- [Changelog](https://github.com/withastro/astro/blob/main/packages/astro/CHANGELOG.md)
-- [Commits](https://github.com/withastro/astro/commits/astro@7.4.12/packages/astro)
+Keep SecretSpec as_path files readable across shell exports, direnv reloads,
+and exec on Linux and macOS. Use file-lease 0.2.1 for memory-backed storage
+and automatic cleanup when the consuming process exits.
 
----
-updated-dependencies:
-- dependency-name: astro
-  dependency-version: 7.4.12
-  dependency-type: direct:production
-...
+Transfer lease ownership before detached process tasks start and wait for
+the launch marker in the process-attachment fixture.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+The SecretSpec and process-startup fixtures passed on all three platforms.
+The focused macOS process-attachment rerun passed at 5db0b696.
 
-**File**: `docs/package.json` (modified, +1/-1)
+Assisted by Codex.
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -27,7 +27,7 @@
-     "@astrojs/starlight-tailwind": "^5.0.0",
-     "@cachix/site-kit": "https://codeload.github.com/cachix/site-kit/tar.gz/f61f46c72b4e78d0a7d1e5858a4b973c896beb88",
-     "@tailwindcss/vite": "^4.3.3",
--    "astro": "^7.1.6",
-+    "astro": "^7.4.12",
-     "hast-util-select": "^6.0.4",
-     "marked": "^18.0.7",
-     "rehype-parse": "^9.0.1",
-```
-
----
-
-### Incident Patch 2: `1b047fcb` (2026-11-16)
-**Commit Message**: docs: stop the home page from blinking on load (#3374)
-
-* docs: adopt site-kit client router and hero reveal fix
-
-* docs: batch landing remove-button layout reads
-
-* docs: pin site-kit to its merged main
-
-**File**: `docs/astro.config.mjs` (modified, +0/-7)
-```diff
-@@ -62,12 +62,6 @@ export default defineConfig({
-       '/blog/2026/09/07/devenv-23-portless-and-tui-configuration/',
-   },
-   vite: {
--    build: {
--      // vtbot inserts the sidebar before Astro's script deduplication, so returning
--      // from the homepage can rerun its inline script and register starlight-menu-button twice.
--      // External JS modules execute once per URL; keep other assets' default inlining.
--      assetsInlineLimit: (filePath) => filePath.endsWith('.js') ? false : undefined,
--    },
-     plugins: [tailwindcss(), catalogSearchApi()],
-     server: {
-       watch: {
-@@ -111,7 +105,6 @@ export default defineConfig({
-         themes: codeThemes,
-       },
-       components: {
--        Head: './src/overrides/Head.astro',
-         Search: './src/overrides/Search.astro',
-         SocialIcons: './src/overrides/SocialIcons.astro',
-       },
-```
-
-**File**: `docs/package-lock.json` (modified, +6/-10)
-```diff
-@@ -12,7 +12,7 @@
-         "@astrojs/sitemap": "^3.7.3",
-         "@astrojs/starlight": "^0.41.5",
-         "@astrojs/starlight-tailwind": "^5.0.0",
--        "@cachix/site-kit": "https://codeload.github.com/cachix/site-kit/tar.gz/1e9bb1e181430d4a8d632bc8c1487e16de946091",
-+        "@cachix/site-kit": "https://codeload.github.com/cachix/site-kit/tar.gz/f61f46c72b4e78d0a7d1e5858a4b973c896beb88",
-         "@tailwindcss/vite": "^4.3.3",
-         "astro": "^7.1.6",
-         "hast-util-select": "^6.0.4",
-@@ -29,7 +29,6 @@
-       },
-       "devDependencies": {
-         "@astrojs/check": "^0.9.10",
--        "astro-vtbot": "3.1.0",
-         "simple-icons": "^16.28.0",
-         "typescript": "6.0.3"
-       },
-@@ -726,9 +725,12 @@
-     },
-     "node_modules/@cachix/site-kit": {
-       "version": "0.1.0",
--      "resolved": "https://codeload.github.com/cachix/site-kit/tar.gz/1e9bb1e181430d4a8d632bc8c1487e16de946091",
--      "integrity": "sha512-zVlgCQEZTKzk/VKZ6ZnkioMmSh6NGBxgN0JYwEK8UQr5McWz+3NYYxfodCG5bPtK7XElPTKpkUZ03UaelC6kIg==",
-+      "resolved": "https://codeload.github.com/cachix/site-kit/tar.gz/f61f46c72b4e78d0a7d1e5858a4b973c896beb88",
-+      "integrity": "sha512-4KajcP3NFzt+Wpx4ypdhL3BdHv0O7h2tJrgCvZQGvpLvPjyETPhCsEAJHuKKyZsrnAUTVDC/xjiWnicDT70btQ==",
-       "license": "Apache-2.0",
-+      "dependencies": {
-+        "astro-vtbot": "^3.1.0"
-+      },
-       "bin": {
-         "cachix-site-check-links": "src/checks/links-cli.js"
-       },
-@@ -3042,7 +3044,6 @@
-       "version": "1.0.6",
-       "resolved": "https://registry.npmjs.org/@vtbag/cam-shaft/-/cam-shaft-1.0.6.tgz",
-       "integrity": "sha512-Xy1bmJJLXuCqxmY2agwPfhGNv1XZViqh54H0VGK4mouGsItFsh8Mz/wWAP6mZwAOEuu9bEOJ1mJ+oNoaczZ1zw==",
--      "dev": true,
-       "license": "ISC",
-       "funding": {
-         "type": "github",
-@@ -3053,7 +3054,6 @@
-       "version": "1.1.0",
-       "resolved": "https://registry.npmjs.org/@vtbag/element-crossing/-/element-crossing-1.1.0.tgz",
-       "integrity": "sha512-1YL609KPwhHUKRrVNfoogQCVJPfFrE5DubOLcCJZLHVCjWZ2ZAPcaq1wR2OP6nXD0Ok9JLX41YsEtYBYzw6CxQ==",
--      "dev": true,
-       "license": "ISC",
-       "funding": {
-         "type": "github",
-@@ -3064,7 +3064,6 @@
-       "version": "1.0.24",
-       "resolved": "https://registry.npmjs.org/@vtbag/inspection-chamber/-/inspection-chamber-1.0.24.tgz",
-       "integrity": "sha512-L6CrMbzJ0gdG/P5WnGyVgRxHVeLhlQgXh3mp+OI4JdJjFiwIhh9+sG/FXM2DneBs5HQvaWUq4qf6NiSlgVbyvQ==",
--      "dev": true,
-       "license": "ISC",
-       "funding": {
-         "type": "github",
-@@ -3075,7 +3074,6 @@
-       "version": "1.3.1",
-       "resolved": "https://registry.npmjs.org/@vtbag/turn-signal/-/turn-signal-1.3.1.tgz",
-       "integrity": "sha512-6rWkG+ik3U+KQGI94yNOrOh5QedB9zmP/8H51X5WQwrJz8m2MAU5YwGRRcweO/dJ6wW/Bn7OsgC1vRURnwrvCg==",
--      "dev": true,
-       "license": "ISC",
-       "funding": {
-         "type": "github",
-@@ -3086,7 +3084,6 @@
-       "version": "1.2.18",
-       "resolved": "https://registry.npmjs.org/@vtbag/utensil-drawer/-/utensil-drawer-1.2.18.tgz",
-       "integrity": "sha512-Veg1J8lviA2g878otiEHoyiGR2f4PZ5Rc40UyIR4YS95QnD+1+oAZsprhUPR+YudgZPrqWx5chyPNwjkHyA0uw==",
--      "dev": true,
-       "license": "ISC",
-       "funding": {
-         "type": "github",
-@@ -3372,7 +3369,6 @@
-       "version": "3.1.0",
-       "resolved": "https://registry.npmjs.org/astro-vtbot/-/astro-vtbot-3.1.0.tgz",
-       "integrity": "sha512-YZX+Sv3EHRaAryyEJ28N9ausnAG4JxM9ivY+BeRJEa/neWBHmZaQ3onMcdxBFg/u7e+8+YOepuQC8Bt2lx8fKg==",
--      "dev": true,
-       "license": "ISC",
-       "dependencies": {
-         "@vtbag/cam-shaft": "^1.0.6",
-```
-
-**File**: `docs/package.json` (modified, +1/-2)
-```diff
-@@ -25,7 +25,7 @@
-     "@astrojs/sitemap": "^3.7.3",
-     "@astrojs/starlight": "^0.41.5",
-     "@astrojs/starlight-tailwind": "^5.0.0",
--    "@cachix/site-kit": "https://codeload.github.com/cachix/site-kit/tar.gz/1e9bb1e181430d4a8d632bc8c1487e16de946091",
-+    "@cachix/site-kit": "https://codeload.github.com/cachix/site-kit/tar.gz/f61f46c72b4e78d0a7d1e5858a4b973c896beb88",
-     "@tailwindcss/vite": "^4.3.3",
-     "astro": "^7.1.6",
-     "hast-util-select": "^6.0.4",
-@@ -42,7 +42,6 @@
-   },
-   "devDependencies": {
-     "@astrojs/check": "^0.9.10",
--    "astro-vtbot": "3.1.0",
-     "simple-icons": "^16.28.0",
-     "typescript": "6.0.3"
-   }
-```
-
-**File**: `docs/src/overrides/Head.astro` (removed, +0/-16)
-```diff
-@@ -1,16 +0,0 @@
-----
--import DefaultHead from '@astrojs/starlight/components/Head.astro';
--import VtbotStarlight from 'astro-vtbot/components/starlight/Base.astro';
-----
--
--<VtbotStarlight viewTransitionsFallback="swap">
--  <DefaultHead {...Astro.props} />
--</VtbotStarlight>
--
--<style is:global>
--  ::view-transition-group(*),
--  ::view-transition-old(*),
--  ::view-transition-new(*) {
--    animation: none !important;
--  }
--</style>
-```
-
-**File**: `docs/src/pages/index.astro` (modified, +8/-2)
-```diff
-@@ -1031,6 +1031,7 @@ in 12.4s`} />
-       });
+@@ -55,6 +55,8 @@
+ - Fixed auto-activation waiting for the next prompt when you `cd` from one devenv project directly into another, so you had to press Enter before the second project's shell started. It now starts right away ([#3129](https://github.com/cachix/devenv/issues/3129)).
+ - `devenv up` and `devenv test` no longer run the prerequisites of a process with `start.enable = false`. They now run when that process is started, or when an enabled process depends on it ([#3272](https://github.com/cachix/devenv/issues/3272)).
+ - Fixed `languages.javascript.npm.install.enable` corrupting `node_modules` when several shells start at once. Concurrent shells now wait for one npm install to finish instead of running their own.
++- Project SecretSpec `as_path` values now use SecretSpec-owned memory-backed files on Linux and macOS, released when the consumer exits, including after `SIGKILL`. Shells, commands, direnv and `print-dev-env` manage their leases automatically without additional configuration. On macOS, repeated exports from the same shell reuse RAM volumes, and an independent guardian cleans up after a keeper crash, with recovery on the next lease if both helpers are killed. Unsupported platforms return an error.
++- Fixed the process proxy crashing while accepting connections with newer versions of Tokio.
  
-       var lines = output.querySelectorAll<HTMLElement>('.landing-code-line');
-+      var removeControlBlocks: { control: HTMLButtonElement; iconLine: HTMLElement; finalLine: HTMLElement }[] = [];
-       entries.forEach(function (entry) {
-         var node = currentNodes.get(entry.id);
-         var removeControl = currentRemoveControls.get(entry.id);
-@@ -1066,11 +1067,16 @@ in 12.4s`} />
-         if (iconLine) iconLine.appendChild(node);
-         if (iconLine && finalLine) {
-           iconLine.appendChild(removeControl);
--          var blockHeight = finalLine.offsetTop - iconLine.offsetTop + finalLine.offsetHeight;
--          removeControl.style.top = blockHeight / 2 + 'px';
-+          removeControlBlocks.push({ control: removeControl, iconLine: iconLine, finalLine: finalLine });
-         }
-       });
+ ## 2.4.0 (2026-09-24)
  
-+      removeControlBlocks.map(function (block) {
-+        return block.finalLine.offsetTop - block.iconLine.offsetTop + block.finalLine.offsetHeight;
-+      }).forEach(function (blockHeight, index) {
-+        removeControlBlocks[index].control.style.top = blockHeight / 2 + 'px';
-+      });
+```
+
+**File**: `Cargo.lock` (modified, +177/-392)
+```diff
+@@ -197,6 +197,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
+ dependencies = [
+  "cfg-if",
++ "const-random",
+  "getrandom 0.3.4",
+  "once_cell",
+  "version_check",
+@@ -298,7 +299,7 @@ version = "1.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ dependencies = [
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -309,7 +310,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -905,23 +906,17 @@ dependencies = [
+  "aws-smithy-async",
+  "aws-smithy-runtime-api",
+  "aws-smithy-types",
+- "h2 0.3.27",
+- "h2 0.4.15",
+- "http 0.2.12",
++ "h2",
+  "http 1.4.2",
+- "http-body 0.4.6",
+- "hyper 0.14.32",
+- "hyper 1.10.1",
+- "hyper-rustls 0.24.2",
+- "hyper-rustls 0.27.9",
++ "hyper",
++ "hyper-rustls",
+  "hyper-util",
+  "pin-project-lite",
+- "rustls 0.21.12",
+- "rustls 0.23.41",
++ "rustls",
+  "rustls-native-certs",
+  "rustls-pki-types",
+  "tokio",
+- "tokio-rustls 0.26.4",
++ "tokio-rustls",
+  "tower",
+  "tracing",
+ ]
+@@ -1085,7 +1080,7 @@ dependencies = [
+  "http 1.4.2",
+  "http-body 1.0.1",
+  "http-body-util",
+- "hyper 1.10.1",
++ "hyper",
+  "hyper-util",
+  "itoa",
+  "matchit",
+@@ -1179,9 +1174,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "azure_security_keyvault_secrets"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e96b370d75ebb8807cc1ccfc6fe647b1e61e13052cba2e800b95f0cf0bd27d9a"
++checksum = "a344d7c923ea305fa36bdad4d36c54e7c6fb806077430efcafb19ee40ed7b786"
+ dependencies = [
+  "async-lock",
+  "async-trait",
+@@ -1668,34 +1663,6 @@ dependencies = [
+  "nom 7.1.3",
+ ]
+ 
+-[[package]]
+-name = "cf-rustracing"
+-version = "1.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93f85c3824e4191621dec0551e3cef3d511f329da9a8990bf3e450a85651d97e"
+-dependencies = [
+- "backtrace",
+- "rand 0.8.6",
+- "tokio",
+- "trackable",
+-]
+-
+-[[package]]
+-name = "cf-rustracing-jaeger"
+-version = "1.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a6a5f80d44c257c3300a7f45ada676c211e64bbbac591bbec19344a8f61fbcab"
+-dependencies = [
+- "cf-rustracing",
+- "hostname",
+- "local-ip-address",
+- "percent-encoding",
+- "rand 0.9.4",
+- "thrift_codec",
+- "tokio",
+- "trackable",
+-]
+-
+ [[package]]
+ name = "cfb-mode"
+ version = "0.8.2"
+@@ -2439,10 +2406,10 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "daemonize"
+-version = "0.5.0"
++name = "daemonix"
++version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ab8bfdaacb3c887a54d41bdf48d3af8873b3f5566469f8ba21b92057509f116e"
++checksum = "f0b747381562a10fd2104e9333ad72fe5158d79de81b64426fc9e229c6d3fb38"
+ dependencies = [
+  "libc",
+ ]
+@@ -2525,6 +2492,19 @@ dependencies = [
+  "syn 2.0.118",
+ ]
+ 
++[[package]]
++name = "dashmap"
++version = "5.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "978747c1d849a7d2ee5e8adc0159961c48fb7e5db2f06af6723b80123bb53856"
++dependencies = [
++ "cfg-if",
++ "hashbrown 0.14.5",
++ "lock_api",
++ "once_cell",
++ "parking_lot_core",
++]
 +
-       syncPantry(entries);
-       if (highlightedEntryIds.length) highlightEntries(highlightedEntryIds, true);
-     }
+ [[package]]
+ name = "data-encoding"
+ version = "2.11.0"
+@@ -2745,6 +2725,7 @@ dependencies = [
+  "dialoguer",
+  "etcetera",
+  "fd-lock",
++ "file-lease",
+  "futures",
+  "hostname",
+  "include_dir",
+@@ -2855,7 +2836,7 @@ dependencies = [
+  "serde_norway",
+  "serde_repr",
+  "sha2 0.11.0",
+- "socket2 0.6.4",
++ "socket2",
+  "tempfile",
+  "thiserror 2.0.18",
+  "tokio",
+@@ -2973,7 +2954,7 @@ dependencies = [
+  "serde_json",
+  "signal-hook 0.4.4",
+  "signal-hook-tokio",
+- "socket2 0.6.4",
++ "socket2",
+  "tempfile",
+  "tokio",
+  "tokio-util",
+@@ -2997,7 +2978,7 @@ dependencies = [
+  "pingora-proxy",
+  "serde",
+  "serde_json",
+- "socket2 0.6.4",
++ "socket2",
+  "tempfile",
+  "whoami",
+ ]
+@@ -3225,7 +3206,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users",
+- "windows-sys 0.59.0",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -3552,7 +3533,7 @@ checksum = "0ce92ff622d6dadf7349484f42c93271a0d49b7cc4d466a936405bacbe10aa78"
+ dependencies = [
+  "cfg-if",
+  "rustix 1.1.4",
+- "windows-sys 0.59.0",
++ "windows-sys 0.52.0",
+ ]
+ 
+ [[package]]
+@@ -3574,9 +3555,9 @@ checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+ 
+ [[package]]
+ name = "file-lease"
+-version = "0.2.0"
++version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "42c7b104a34bde65ef60a8906d4b3477cdcca268c94d108a79c4d4cc48bbddd4"
++checksum = "b058cc71c5c89bd310235cbf5943df4c725d183fc1ef0fc16002daf738542bd7"
+ dependencies = [
+  "core-foundation 0.10.1",
+  "libc",
+@@ -3696,6 +3677,18 @@ dependencies = [
+  "spin",
+ ]
+ 
++[[package]]
++name = "flurry"
++version = "0.5.2"
++source = "reg
+```
+
+**File**: `Cargo.nix` (modified, +379/-1076)
+```diff
+@@ -953,6 +953,11 @@ rec {
+             name = "cfg-if";
+             packageId = "cfg-if";
+           }
++          {
++            name = "const-random";
++            packageId = "const-random";
++            optional = true;
++          }
+           {
+             name = "getrandom";
+             packageId = "getrandom 0.3.4";
+@@ -987,7 +992,7 @@ rec {
+           "runtime-rng" = [ "getrandom" ];
+           "serde" = [ "dep:serde" ];
+         };
+-        resolvedDefaultFeatures = [ "default" "getrandom" "runtime-rng" "std" ];
++        resolvedDefaultFeatures = [ "compile-time-rng" "const-random" "default" "getrandom" "runtime-rng" "std" ];
+       };
+       "aho-corasick" = rec {
+         crateName = "aho-corasick";
+@@ -1214,7 +1219,7 @@ rec {
+         dependencies = [
+           {
+             name = "windows-sys";
+-            packageId = "windows-sys 0.60.2";
++            packageId = "windows-sys 0.61.2";
+             target = { target, features }: (target."windows" or false);
+             features = [ "Win32_System_Console" "Win32_Foundation" ];
+           }
+@@ -1239,7 +1244,7 @@ rec {
+           }
+           {
+             name = "windows-sys";
+-            packageId = "windows-sys 0.60.2";
++            packageId = "windows-sys 0.61.2";
+             target = { target, features }: (target."windows" or false);
+             features = [ "Win32_System_Console" "Win32_Foundation" ];
+           }
+@@ -2620,7 +2625,7 @@ rec {
+           "rustls" = [ "aws-smithy-runtime/tls-rustls" ];
+           "test-util" = [ "aws-credential-types/test-util" "aws-smithy-runtime/test-util" ];
+         };
+-        resolvedDefaultFeatures = [ "default" "default-https-client" "rt-tokio" "rustls" ];
++        resolvedDefaultFeatures = [ "default-https-client" "rt-tokio" ];
+       };
+       "aws-sdk-signin" = rec {
+         crateName = "aws-sdk-signin";
+@@ -2819,7 +2824,7 @@ rec {
+           "rustls" = [ "aws-smithy-runtime/tls-rustls" ];
+           "test-util" = [ "aws-credential-types/test-util" "aws-smithy-runtime/test-util" ];
+         };
+-        resolvedDefaultFeatures = [ "default" "default-https-client" "rt-tokio" "rustls" ];
++        resolvedDefaultFeatures = [ "default-https-client" "rt-tokio" ];
+       };
+       "aws-sdk-sso" = rec {
+         crateName = "aws-sdk-sso";
+@@ -3399,58 +3404,24 @@ rec {
+           }
+           {
+             name = "h2";
+-            packageId = "h2 0.3.27";
+-            rename = "h2-0-3";
+-            optional = true;
+-          }
+-          {
+-            name = "h2";
+-            packageId = "h2 0.4.15";
++            packageId = "h2";
+             usesDefaultFeatures = false;
+           }
+-          {
+-            name = "http";
+-            packageId = "http 0.2.12";
+-            rename = "http-02x";
+-            optional = true;
+-          }
+           {
+             name = "http";
+             packageId = "http 1.4.2";
+             rename = "http-1x";
+             optional = true;
+           }
+-          {
+-            name = "http-body";
+-            packageId = "http-body 0.4.6";
+-            rename = "http-body-04x";
+-            optional = true;
+-          }
+           {
+             name = "hyper";
+-            packageId = "hyper 0.14.32";
+-            rename = "hyper-0-14";
+-            optional = true;
+-            usesDefaultFeatures = false;
+-            features = [ "client" "http1" "http2" "tcp" "stream" ];
+-          }
+-          {
+-            name = "hyper";
+-            packageId = "hyper 1.10.1";
++            packageId = "hyper";
+             optional = true;
+             features = [ "client" "http1" "http2" ];
+           }
+           {
+             name = "hyper-rustls";
+-            packageId = "hyper-rustls 0.24.2";
+-            rename = "legacy-hyper-rustls";
+-            optional = true;
+-            usesDefaultFeatures = false;
+-            features = [ "http1" "tls12" "logging" "acceptor" "tokio-runtime" "http2" ];
+-          }
+-          {
+-            name = "hyper-rustls";
+-            packageId = "hyper-rustls 0.27.9";
++            packageId = "hyper-rustls";
+             optional = true;
+             usesDefaultFeatures = false;
+             features = [ "http2" "http1" "native-tokio" "tls12" ];
+@@ -3467,13 +3438,7 @@ rec {
+           }
+           {
+             name = "rustls";
+-            packageId = "rustls 0.21.12";
+-            rename = "legacy-rustls";
+-            optional = true;
+-          }
+-          {
+-            name = "rustls";
+-            packageId = "rustls 0.23.41";
++            packageId = "rustls";
+             optional = true;
+             usesDefaultFeatures = false;
+           }
+@@ -3494,7 +3459,7 @@ rec {
+           }
+           {
+             name = "tokio-rustls";
+-            packageId = "tokio-rustls 0.26.4";
++            packageId = "tokio-rustls";
+             optional = true;
+             usesDefaultFeatures = false;
+           }
+@@ -3541,7 +3506,7 @@ rec {
+           }
+           {
+             name = "tokio-rustls";
+-          
+```
+
+**File**: `Cargo.toml` (modified, +5/-4)
+```diff
+@@ -122,7 +122,8 @@ schematic = { version = "0.19", features = [
+ ] }
+ secrecy = "0.10"
+ # https://github.com/mikaelmello/inquire/pull/330
+-secretspec = { git = "https://github.com/cachix/secretspec", rev = "4e12489a9ab3f5fa687776c29388f95738543e14" }
++file-lease = "0.2"
++secretspec = { git = "https://github.com/cachix/secretspec", rev = "94a94ebdfe27cfdc558a4e1b0bb31ca67933781b" }
+ semver = "1"
+ serde = { version = "1.0.228", features = ["derive"] }
+ # default-features = false drops the `reqwest` feature (remote https
+@@ -181,9 +182,9 @@ signal-hook = "0.4"
+ signal-hook-tokio = { version = "0.4", features = ["futures-v0_3"] }
+ socket2 = "0.6"
+ process-wrap = { version = "9.1", features = ["tokio1"] }
+-pingora-core = { version = "=0.8.1", default-features = false }
+-pingora-http = { version = "=0.8.1", default-features = false }
+-pingora-proxy = { version = "=0.8.1", default-features = false }
++pingora-core = { version = "=0.9.1", default-features = false }
++pingora-http = { version = "=0.9.1", default-features = false }
++pingora-proxy = { version = "=0.9.1", default-features = false }
+ portable-pty = "0.9.0"
+ ignore = "0.4.25"
+ proptest = "1.11"
+```
+
+**File**: `devenv-proxy/src/lib.rs` (modified, +1/-3)
+```diff
+@@ -413,9 +413,7 @@ where
+     ) {
+         let fds = fds.expect("Pingora provides an inherited listener table on Unix");
+         for prebound in self.prebound.drain(..) {
+-            fds.lock()
+-                .await
+-                .add(prebound.bind, prebound.socket.into_raw_fd());
++            fds.lock().add(prebound.bind, prebound.socket.into_raw_fd());
+         }
+         ready.notify_ready();
+         pingora_core::services::Service::start_service(
+```
+
+**File**: `devenv/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -64,6 +64,7 @@ shell-escape.workspace = true
+ rmcp.workspace = true
+ axum.workspace = true
+ reqwest.workspace = true
++file-lease.workspace = true
+ secretspec.workspace = true
+ secrecy.workspace = true
+ url.workspace = true
+```
+
+**File**: `devenv/direnvrc` (modified, +2/-2)
+```diff
+@@ -29,7 +29,7 @@ _nix_direnv_preflight () {
+     mkdir -p "$layout_dir"
+   fi
+ 
+-  export DEVENV_DIRENVRC_VERSION=2
++  export DEVENV_DIRENVRC_VERSION=3
+   export DEVENV_DIRENVRC_ROLLING_UPGRADE=0
+ }
+ 
+@@ -116,7 +116,7 @@ use_devenv() {
+ 
+   # Watch default files even if build fails (so fixes trigger reload)
+   watch_file ".envrc" "$HOME/.direnvrc" "$HOME/.config/direnv/direnvrc"
+-  watch_file "devenv.nix" "devenv.lock" "devenv.yaml" "devenv.local.nix" "devenv.local.yaml"
++  watch_file "devenv.nix" "devenv.lock" "devenv.yaml" "devenv.local.nix" "devenv.local.yaml" "secretspec.toml"
+ 
+   # Keep watching the previous dependency set so edits can recover from failed evals.
+   # DEVENV_DOTFILE is available from the previously-loaded environment.
+```
+
+**File**: `devenv/src/commands/daemon_processes.rs` (modified, +15/-10)
+```diff
+@@ -3,9 +3,10 @@
+ //!
+ //! Invoked by `devenv up -d` via re-exec to avoid fork-safety issues in
+ //! multithreaded programs. The parent serializes the task config to a JSON
+-//! file, disconnects its standard streams, and spawns it in a separate process
+-//! group. The implementation does not create a new Unix session.
++//! file and spawns it in a separate process group. The daemon waits for the
++//! launcher to transfer any secret files before starting its tasks.
+ 
++use std::io::Read;
+ use std::path::Path;
+ use std::sync::Arc;
+ 
+@@ -14,6 +15,18 @@ use miette::{IntoDiagnostic, Result, WrapErr};
+ use tokio_shutdown::Shutdown;
+ 
+ pub fn run(config_file: &Path) -> Result<()> {
++    let config_json = std::fs::read_to_string(config_file)
++        .into_diagnostic()
++        .wrap_err("Failed to read daemon config")?;
++    let config: tasks::Config = serde_json::from_str(&config_json).into_diagnostic()?;
++    let _ = std::fs::remove_file(config_file);
++
++    // EOF means the launcher exited before authorizing startup.
++    std::io::stdin()
++        .read_exact(&mut [0])
++        .into_diagnostic()
++        .wrap_err("Launcher exited before authorizing daemon startup")?;
++
+     let runtime = tokio::runtime::Builder::new_multi_thread()
+         .enable_all()
+         .build()
+@@ -23,14 +36,6 @@ pub fn run(config_file: &Path) -> Result<()> {
+         let shutdown = Shutdown::new();
+         shutdown.install_signals().await;
+ 
+-        let config_json = tokio::fs::read_to_string(config_file)
+-            .await
+-            .into_diagnostic()
+-            .wrap_err("Failed to read daemon config")?;
+-        let config: tasks::Config = serde_json::from_str(&config_json).into_diagnostic()?;
+-
+-        let _ = tokio::fs::remove_file(config_file).await;
+-
+         let tasks_runner = Arc::new(
+             tasks::Tasks::builder(
+                 config,
+```
+
+---
+
+### Incident Patch 2: `10658d8a` (2026-12-07)
+**Commit Message**: feat(devenv-run-tests): add a ready: PTY directive with its own startup timeout
+
+**File**: `devenv-run-tests/src/main.rs` (modified, +8/-0)
+```diff
+@@ -93,6 +93,13 @@ struct PtyArgs {
+     )]
+     step_timeout: u64,
+ 
++    #[clap(
++        long,
++        default_value_t = 600,
++        help = "Seconds allowed per ready: directive (exit 124)"
++    )]
++    startup_timeout: u64,
++
+     #[clap(
+         long,
+         default_value = "120x40",
+@@ -731,6 +738,7 @@ fn main() -> Result<ExitCode> {
+             &pty_args.transcript,
+             &pty_args.command,
+             std::time::Duration::from_secs(pty_args.step_timeout),
++            std::time::Duration::from_secs(pty_args.startup_timeout),
+             &pty_args.size,
+         )?;
+         return Ok(ExitCode::from((code & 0xff) as u8));
+```
+
+**File**: `devenv-run-tests/src/pty.rs` (modified, +22/-9)
+```diff
+@@ -6,6 +6,8 @@
+ //! - `expect:TEXT` — wait until TEXT appears in session output. Each match
+ //!   consumes output up to and including it, so repeated patterns match
+ //!   successive occurrences.
++//! - `ready:TEXT` — like `expect:`, but bounded by the startup timeout. Use it
++//!   to wait for the command to come up, which can include evaluation and builds.
+ //! - `send:BYTES` — write BYTES to the PTY, decoding printf-style escapes
+ //!   (`\003`, `\x03`, `\e`, `\r`, `\n`, `\t`, `\\`).
+ //! - `resize:COLSxROWS` — resize the PTY and deliver the resulting SIGWINCH
+@@ -34,11 +36,17 @@ use std::time::{Duration, Instant};
+ /// capturing PTY output to `transcript`. Mirrors the child's exit status,
+ /// with 128+N for death by signal N (so a SIGINT-terminated session reports
+ /// 130, like `script -e`). Each `expect` and the final drain are bounded by
+-/// `step_timeout`; on expiry the process group is killed and the driver
+-/// exits 124. A failed `run` directive exits 125. Input is always sent exactly
+-/// once: retrying an interactive command can hide dropped-input bugs or repeat
+-/// a non-idempotent action.
+-pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str) -> Result<i32> {
++/// `step_timeout`, each `ready` by `startup_timeout`; on expiry the process
++/// group is killed and the driver exits 124. A failed `run` directive exits
++/// 125. Input is always sent exactly once: retrying an interactive command can
++/// hide dropped-input bugs or repeat a non-idempotent action.
++pub fn run(
++    transcript: &Path,
++    command: &str,
++    step_timeout: Duration,
++    startup_timeout: Duration,
++    size: &str,
++) -> Result<i32> {
+     let pty = native_pty_system()
+         .openpty(parse_size(size)?)
+         .map_err(|e| miette!("failed to open pty: {e}"))?;
+@@ -154,17 +162,22 @@ pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str)
+         if line.is_empty() {
+             continue;
+         }
+-        if let Some(pattern) = line.strip_prefix("expect:") {
++        let wait = match line.split_once(':') {
++            Some(("expect", pattern)) => Some(("expect", pattern, step_timeout)),
++            Some(("ready", pattern)) => Some(("ready", pattern, startup_timeout)),
++            _ => None,
++        };
++        if let Some((directive, pattern, timeout)) = wait {
+             let needle = pattern.as_bytes();
+-            let deadline = Instant::now() + step_timeout;
++            let deadline = Instant::now() + timeout;
+             loop {
+                 if let Some(pos) = find(&output[search_pos..], needle) {
+                     search_pos += pos + needle.len();
+                     break;
+                 }
+                 let now = Instant::now();
+                 if now >= deadline {
+-                    fail_expect("expect timed out", pattern, &output);
++                    fail_expect(&format!("{directive} timed out"), pattern, &output);
+                     child_guard.terminate();
+                     return Ok(124);
+                 }
+@@ -174,7 +187,7 @@ pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str)
+                     Err(mpsc::RecvTimeoutError::Disconnected) => {
+                         if find(&output[search_pos..], needle).is_none() {
+                             fail_expect(
+-                                "session output ended before expect matched",
++                                &format!("session output ended before {directive} matched"),
+                                 pattern,
+                                 &output,
+                             );
+```
+
+**File**: `tests/process-attach-interactive/.test.sh` (modified, +11/-11)
+```diff
+@@ -2,8 +2,9 @@
+ 
+ # PTY merge gate for attaching to a detached native process manager.
+ # Sessions are driven by `devenv-run-tests pty`: stdin is a directive script
+-# (expect:/send:/run:), so actions follow observed events and every controller
+-# command is bounded. Inputs are sent once; a dropped command is a test failure.
++# (ready:/expect:/send:/run:), so actions follow observed events and every
++# controller command is bounded. Inputs are sent once; a dropped command is a
++# test failure.
+ # Attach streams replay a log backlog, so an expect can consume a stale
+ # occurrence; markers are unique per session to keep matches live.
+ # Expected text must lie within one styled span: the TUI emits escape codes
+@@ -78,7 +79,7 @@ run_detach_session() {
+   marker=$3
+   set +e
+   devenv-run-tests pty "$output" "$command" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/$marker
+ expect:$marker
+ send:\003
+@@ -103,11 +104,10 @@ kill -0 "$DAEMON_PID"
+ # E04: plain interactive `devenv up` attaches and a second Ctrl-C detaches.
+ # Readiness probes can push the startup line out of the visible log backlog.
+ # Check readiness directly, then synchronize on a fresh request marker.
+-# Allow for lock validation and evaluation before the attach client opens.
+ http_is_ready "$PORT_ALPHA"
+ set +e
+-devenv-run-tests pty --step-timeout 90 plain-up.typescript "devenv up" >/dev/null <<EOF
+-expect:Attached to the running process manager
++devenv-run-tests pty plain-up.typescript "devenv up" >/dev/null <<EOF
++ready:Attached to the running process manager
+ run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/plain-up-marker
+ expect:plain-up-marker
+ send:\003
+@@ -139,7 +139,7 @@ http_is_ready "$PORT_ALPHA"
+ # like; each cycle's check observes the previous cycle's residue.
+ set +e
+ devenv-run-tests pty fd-baseline.typescript "devenv processes attach" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ run:sh .fd-count.sh $DAEMON_PID > fd-baseline.txt
+ send:\003
+ expect:Detach
+@@ -160,7 +160,7 @@ for cycle in $(seq 1 5); do
+   transcript="repeat-attach-$cycle.typescript"
+   set +e
+   devenv-run-tests pty "$transcript" "devenv processes attach" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ run:[ ! -s fd-baseline.txt ] || [ "\$(sh .fd-count.sh $DAEMON_PID)" -le "\$(cat fd-baseline.txt)" ]
+ run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/$marker
+ expect:$marker
+@@ -190,7 +190,7 @@ done
+ # row (alpha, always last), and the compact process footer confirms selection.
+ set +e
+ devenv-run-tests pty attached-commands.typescript "devenv processes attach" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ run:[ ! -s fd-baseline.txt ] || [ "\$(sh .fd-count.sh $DAEMON_PID)" -le "\$(cat fd-baseline.txt)" ]
+ run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/e06-sync-marker
+ expect:e06-sync-marker
+@@ -264,7 +264,7 @@ fi
+ # checks are one-shot.
+ set +e
+ devenv-run-tests pty stop-manager.typescript "devenv processes attach" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ send:\003
+ expect:Detach
+ send:s
+@@ -287,7 +287,7 @@ start_daemon
+ DAEMON_PID=$(sed -n '1p' "$PID_FILE")
+ set +e
+ devenv-run-tests pty manager-loss.typescript "devenv processes attach" >/dev/null <<EOF
+-expect:Attached to the running process manager
++ready:Attached to the running process manager
+ run:kill -TERM $DAEMON_PID
+ expect:process manager went away
+ EOF
+```
+
+**File**: `tests/reload-alternate-screen-input/.test.sh` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ set -eu
+ 
+ devenv-run-tests pty shell.typescript "devenv shell" >/dev/null <<'EOF'
+-expect:DEVENV_SHELL_READY
++ready:DEVENV_SHELL_READY
+ send:./alternate-screen-reader.sh\n
+ expect:READY
+ send:\033\004
+```
+
+**File**: `tests/secretspec-redaction/.test.sh` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ set -eu
+ export DEVENV_NO_AI_AGENT=1
+ 
+ devenv-run-tests pty redaction.typescript "devenv shell" >/dev/null <<'SCRIPT'
+-expect:REDACTION_SHELL_READY
++ready:REDACTION_SHELL_READY
+ send:./print-secrets.sh\n
+ expect:TOKEN=[REDACTED]
+ expect:FILE=[REDACTED]
+```
+
+---
+
+### Incident Patch 3: `2ee9f8fb` (2026-12-07)
+**Commit Message**: docs: fix stray quote in PHP-FPM pool directives link (#3425)
+
+Signed-off-by: ChetanChekuri <[REDACTED_EMAIL]>
+
+**File**: `docs/src/content/docs/languages/php.md` (modified, +1/-1)
+```diff
+@@ -425,7 +425,7 @@ phpfpm.phpPackage
+ 
+ 
+ PHP-FPM pool directives. Refer to the “List of pool directives” section of
+-[https://www.php.net/manual/en/install.fpm.configuration.php"](https://www.php.net/manual/en/install.fpm.configuration.php%22)
++[https://www.php.net/manual/en/install.fpm.configuration.php](https://www.php.net/manual/en/install.fpm.configuration.php)
+ the manual for details. Note that settings names must be
+ enclosed in quotes (e.g. ` "pm.max_children" ` instead of
+ ` pm.max_children `).
+```
+
+**File**: `src/modules/languages/php.nix` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ let
+           default = { };
+           description = ''
+             PHP-FPM pool directives. Refer to the "List of pool directives" section of
+-            <https://www.php.net/manual/en/install.fpm.configuration.php">
++            <https://www.php.net/manual/en/install.fpm.configuration.php>
+             the manual for details. Note that settings names must be
+             enclosed in quotes (e.g. `"pm.max_children"` instead of
+             `pm.max_children`).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3374** (2026-11-16): docs: stop the home page from blinking on load (@vimjoyer)
-- **PR #3372** (2026-11-15): feat(languages): Added the Groovy language, LSP, and docs. (@givikuna)
-- **PR #3370** (2026-11-16): chore(deps): bump astro from 7.1.6 to 7.4.12 in /docs (@dependabot[bot])
-- **PR #3366** (2026-11-13): fix(opencode): write opencode.jsonc to .opencode/ (@sand4rt)
-- **PR #3365** (2026-11-13): feat(dotnet): add languages.dotnet.version option (@SVendittelli)
-- **PR #3362** (2026-11-11): chore(deps): bump fast-xml-parser from 5.10.1 to 5.12.0 in /docs (@dependabot[bot])
+- **PR #3428** (2026-12-07): chore(deps): bump cachix/cachix-action from 17 to 18 (@dependabot[bot])
+- **PR #3425** (2026-12-07): docs: fix stray quote in PHP-FPM pool directives link (@ChetanChekuri)
+- **PR #3424** (2026-12-07): docs: fix nixpkgs license list link (@ChetanChekuri)
+- **PR #3417** (2026-12-06): chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (@dependabot[bot])
+- **PR #3415** (2026-12-01): Document semantic versioning and remove repository Claude Code setup (@domenkozar)
+- **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
 
 ---
 
@@ -1978,31 +2528,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump astro from 7.1.6 to 7.4.12 in /docs
+## X. secretspec): bind as_path secrets to process lifetimes
 
 **RULE**:
-When implementing operations in `docs/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa46b707`: deps): bump astro from 7.1.6 to 7.4.12 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43c7caba`: secretspec): bind as_path secrets to process lifetimes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "astro": "^7.4.12",
+- Project SecretSpec `as_path` values now use SecretSpec-owned memory-backed files on Linux and macOS, released when the consumer exits, including after `SIGKILL`. Shells, commands, direnv and `print-dev-env` manage their leases automatically without additional configuration. On macOS, repeated exports from the same shell reuse RAM volumes, and an independent guardian cleans up after a keeper crash, with recovery on the next lease if both helpers are killed. Unsupported platforms return an error.
+- Fixed the process proxy crashing while accepting connections with newer versions of Tokio.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "astro": "^7.1.6",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa46b707` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43c7caba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

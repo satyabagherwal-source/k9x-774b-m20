@@ -16948,3 +16948,4 @@
 | `CYCLE-20261207-BDY2` | `2026-12-07T18:14:50.714Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12817` | Yes (`c179b2c1...`) |
 | `CYCLE-20261207-N2UD` | `2026-12-07T18:23:56.197Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12818` | Yes (`50d03911...`) |
 | `CYCLE-20261207-N3TM` | `2026-12-07T18:23:57.466Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12819` | Yes (`3429b70b...`) |
+| `CYCLE-20261207-23IW` | `2026-12-07T18:35:36.920Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12820` | Yes (`bfffc86c...`) |

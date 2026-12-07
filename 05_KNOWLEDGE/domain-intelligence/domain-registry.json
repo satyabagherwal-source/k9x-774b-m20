@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T18:24:04.547Z",
+  "last_updated": "2026-12-07T18:35:52.491Z",
   "total_records": 3589,
   "domains": {
     "A": {
@@ -12980,8 +12980,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "facb10c91bb8be8abe204e202258b50ae354d0c5c3d5acd6cac8c70fbb79f1f9",
-      "created_at": "2026-12-07T16:32:24.581Z"
+      "content_hash": "d3d5e61c8270ca9c1823c1537f8737a2f4b22c410261528d1f2be8b7a22575fe",
+      "created_at": "2026-12-07T18:35:52.491Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16380,8 +16380,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e6945d0c8480d22447375321226d25cdfae2a49a44e594204c5b4c4fb58c87d6",
-      "created_at": "2026-12-07T17:51:31.745Z"
+      "content_hash": "2765a2c609937d981c1a247f35227fb71149c79574b7bf0f04a90eb92f169117",
+      "created_at": "2026-12-07T18:35:50.779Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26186,8 +26186,8 @@
       "title": "Technical Construction Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cachix-devenv-technical-construction-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "0fbe14437320453d65c4d9aef5917479edac28eedfe89c8ec26119470acc3689",
-      "created_at": "2026-11-16T21:55:24.832Z"
+      "content_hash": "71d0b58014db9a6394829d2a576ee6323c05a5f9fe327d397b52be1d49a23433",
+      "created_at": "2026-12-07T18:35:37.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-learnings-core-invariants",
@@ -26195,8 +26195,8 @@
       "title": "Technical Construction Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cachix-devenv-learnings-technical-construction-intelligence-cachix-devenv-learni.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "f50e7e79dd231f29e40fa69f1be3ae27624d6957b9f859eb5673c38332ceee07",
-      "created_at": "2026-11-16T21:55:42.244Z"
+      "content_hash": "bd770af6e465f16dc1a6394bd1fd4183186ce8f354927cba784671df089b7201",
+      "created_at": "2026-12-07T18:35:48.916Z"
     },
     "domain_intelligence-architecture-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nats-io-nats-server-core-invariants",
