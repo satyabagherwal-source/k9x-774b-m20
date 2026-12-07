@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T13:41:57.163Z",
+  "last_updated": "2026-12-07T13:57:33.209Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
-      "verified_at": "2026-12-06T09:05:08.125Z",
+      "content_hash": "39e8f3d64c14a0dfa0b78fa6805f6a8c1099215f292099e0e6b0347bd3931530",
+      "verified_at": "2026-12-07T13:57:33.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:05:08.125Z"
+      "last_updated": "2026-12-07T13:57:33.208Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

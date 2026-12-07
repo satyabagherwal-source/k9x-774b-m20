@@ -16876,3 +16876,4 @@
 | `CYCLE-20261207-4WUR` | `2026-12-07T13:29:52.467Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12761` | Yes (`1919e0b5...`) |
 | `CYCLE-20261207-K4BQ` | `2026-12-07T13:41:41.990Z` | `apache/eventmesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12762` | Yes (`9afdad8a...`) |
 | `CYCLE-20261207-KG0O` | `2026-12-07T13:41:57.144Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12763` | Yes (`cad28142...`) |
+| `CYCLE-20261207-4IA2` | `2026-12-07T13:57:33.195Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12764` | Yes (`39e8f3d6...`) |

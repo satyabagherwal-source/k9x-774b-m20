@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T13:41:57.158Z",
-  "total_cycles_completed": 15949,
-  "total_learnings_persisted": 15949,
-  "total_rules_promoted": 13817,
+  "last_updated": "2026-12-07T13:57:33.206Z",
+  "total_cycles_completed": 15950,
+  "total_learnings_persisted": 15950,
+  "total_rules_promoted": 13818,
   "history": [
-    {
-      "timestamp": "2026-12-06T07:38:35.825Z",
-      "repository": "fishaudio/drama-3",
-      "learningId": "learn-huggingface-fishaudio-drama-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T07:38:43.798Z",
       "repository": "storybookjs/storybook",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T13:41:57.158Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T13:57:33.206Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

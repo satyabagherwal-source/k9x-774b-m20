@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T13:42:07.288Z",
+  "last_updated": "2026-12-07T13:57:40.834Z",
   "total_verified_learnings": 9250,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31936,
+  "total_items": 31939,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed4dca74b20879379d17f0d21667d56346c2cb6120efe528338900a60c2c6d72",
+      "content_hash": "c53ff84b9e775c8e44d7ef987fe89c631ca97495152bbe8dd8584c141577ed7b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:32:53.943Z"
+      "persisted_at": "2026-12-07T13:57:40.577Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ab9384d1aa45531222a6e5ee6b4aa436653b8a122289f9b44c524038c3dccb6",
+      "content_hash": "f4115e036cd5d4d8e6c065ef8231a3f08904de2171a70a3b0a9ee9cc7ae7aac8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:32:54.259Z"
+      "persisted_at": "2026-12-07T13:57:40.834Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9198b5a9b978b791466ca123aa14a8abb4c00ef8515444457d04c4c7a822822a",
+      "content_hash": "f04c21d56377c7c6ad34d965dd610fd6b8a607fc262666905ecf484a0cb5582b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:51:12.058Z"
+      "persisted_at": "2026-12-07T13:57:39.327Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1cd6b7db0345c7cc871c3b51c790fbc2785b42b7268d4a536b2695b7a13e808",
+      "content_hash": "8ac662865ffcdc964f53ede7fe56a184f59f9778e007c30ea19515cceb4a1ee0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:51:12.322Z"
+      "persisted_at": "2026-12-07T13:57:39.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -227686,8 +227686,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "4132641b",
-      "content_hash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
+      "source_version": "820c7f00",
+      "content_hash": "39e8f3d64c14a0dfa0b78fa6805f6a8c1099215f292099e0e6b0347bd3931530",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -227810,6 +227810,11 @@
           "number": 12587,
           "title": "Strict Contract Alignment Between Tool Schema and Handler Scope",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12764,
+          "title": "reject invalid tag_match values on HTTP MCP calls",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227817,7 +227822,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T09:05:07.733Z",
+      "verified_at": "2026-12-07T13:57:32.884Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227859,10 +227864,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "4132641b",
-      "content_hash": "04d9df54ec484742f5d5ec820fe5b5385ca251c949d3008088e14cbdca601c99",
+      "source_version": "820c7f00",
+      "content_hash": "332717a3b71de2d1d93798633f055cddcd2f81239f51b7561ef8c51acca0fdfd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:05:09.506Z"
+      "persisted_at": "2026-12-07T13:57:33.761Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -227871,10 +227876,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "7b7a9a6d",
-      "content_hash": "37d9326012fdcd395027f685644d18a513d938c1b3af9d393ae23af153b90101",
+      "source_version": "820c7f00",
+      "content_hash": "01192ebad81649006a8660e19b0aa31d85705f23fa54d76885e20407553585ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:34:23.232Z"
+      "persisted_at": "2026-12-07T13:57:34.004Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -227883,10 +227888,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "4132641b",
-      "content_hash": "814d7fd652e465a94d9f556ec950e29ca60dab7269a80e8be06dae7cb88e3288",
+      "source_version": "820c7f00",
+      "content_hash": "725841af37d253fe792f81680ef545058f764aacaccc101caa73a3076eac70b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:05:10.111Z"
+      "persisted_at": "2026-12-07T13:57:34.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -259111,9 +259116,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "a082622c75bacd23746f8351c057dde6edcb7004748076573b664d833fc75e07",
+      "content_hash": "7572aa2b991e3ff8473983290aeb34b1a453bc0982401b89ccad0dafccd71869",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:07:31.531Z"
+      "persisted_at": "2026-12-07T13:57:37.905Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -259123,9 +259128,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "968836eb52cf1f90a01c98db9ae027c94f5522d54fdf5bd5ed1ea8971e25091d",
+      "content_hash": "1ffd5f8ef6a36169c7387c85fb1759a79be4bd34688311caa77159ef14d1edf8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:34:30.763Z"
+      "persisted_at": "2026-12-07T13:57:38.148Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -259135,9 +259140,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "33fc0784b0e7d6966c16410c0fd7da237c56fca2bd114b3ad7247d1cddb25e2c",
+      "content_hash": "02cc0f60df698192f55eadf535dd2a547bd21fec3844ceca4f805caea44741d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:07:32.247Z"
+      "persisted_at": "2026-12-07T13:57:38.365Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -370122,13 +370127,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BOVW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4MTC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "107f513f2d739ab577e78caf6f30e79221f3804f051e39a6d5508be8d5f6e8a4",
+      "content_hash": "3b0ae00683c81610117410fca19fe49b4d88e3f1eed7bd55fcfd2c1a69a87f8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:51:11.807Z"
+      "persisted_at": "2026-12-07T13:57:39.075Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437621,13 +437626,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3IE7-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4NS5-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f86e40f329630c5426c84cff2db92f3b1147c17b03fecee4db07a5d61377c15a",
+      "content_hash": "d74affd318e1c91576e21d92eb0fba7b86384976d3db4298a87c0f1a58735947",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:32:53.599Z"
+      "persisted_at": "2026-12-07T13:57:40.326Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -443897,6 +443902,44 @@
       "content_hash": "e3f92cf77a7895b9412d2230489491096a8a5378c859217a56e5f50b28b3ee4f",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T13:42:04.073Z"
+    },
+    "rule-12764": {
+      "learning_id": "rule-12764",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12764,
+      "title": "reject invalid tag_match values on HTTP MCP calls",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "820c7f00",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:57:32.884Z"
+    },
+    "candidate_directive-reject-invalid-tag_match-values-on-http-mcp-calls": {
+      "item_id": "candidate_directive-reject-invalid-tag_match-values-on-http-mcp-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4IIP-reject-invalid-tag_match-values-on-http-mcp-calls.md",
+      "title": "reject invalid tag_match values on HTTP MCP calls",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "820c7f00",
+      "content_hash": "6e5e8d169f614c775237934fe26385f74e18589efea907c25c055349aadacba1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:57:33.510Z"
+    },
+    "candidate_directive-mcp-reject-invalid-tag_match-values-on-http-mcp-calls": {
+      "item_id": "candidate_directive-mcp-reject-invalid-tag_match-values-on-http-mcp-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4LP9-mcp-reject-invalid-tag_match-values-on-http-mcp-calls.md",
+      "title": "mcp): reject invalid tag_match values on HTTP MCP calls",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "abe5fba22aa52b978c5530a7cfa54b6885911463971448ec770af3c51c986e6b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:57:37.633Z"
     }
   },
   "ai-builder-brain": {

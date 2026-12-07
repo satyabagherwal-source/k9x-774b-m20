@@ -16909,3 +16909,4 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `cc985a5b` | Multi-dimensional audit evidence | 2026-12-07T13:29:52.471Z |
 | `learn-github-apache-eventmesh` | `https://github.com/apache/eventmesh` | `1c228b05` | Multi-dimensional audit evidence | 2026-12-07T13:41:41.996Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `868924a3` | Multi-dimensional audit evidence | 2026-12-07T13:41:57.150Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `820c7f00` | Multi-dimensional audit evidence | 2026-12-07T13:57:33.200Z |

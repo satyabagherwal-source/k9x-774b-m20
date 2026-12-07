@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T10:34:30.023Z",
+  "timestamp": "2026-12-07T13:57:37.468Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T10:34:30.023Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T13:57:37.468Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `7b7a9a6d`  
+> **Source Version**: `820c7f00`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T10:34:20.795Z  
+> **Timestamp**: 2026-12-07T13:57:31.726Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T10:34:20.789Z  
+> **Harvest Timestamp**: 2026-12-07T13:57:31.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2187 stars
+- **Stars / Engagement**: 2192 stars
 
 ---
 
@@ -2930,11 +2930,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2163** (2026-12-03): **[Bug]: memory_bootstrap_profile declares a project_id parameter that nothing reads**
-  *Symptoms*: ### What happens  `memory_bootstrap_profile` declares a `project_id` parameter ("Optional project scope") in its input schema, at `src/mcp_memory_service/tools/registry.py` line 1350. Nothing reads it. `handle_get_bootstrap_profile` in `server_impl.py` takes `agent_ids`, `task_summary`, `max_tokens` and `budget_tokens` from the arguments and never looks at `project_id`, and the name does not occur anywhere else under `src/mcp_memory_service`.  ``` $ rg -n "project_id" src/mcp_memory_service src/mcp_memory_service/tools/registry.py:1350:                "project_id": { ```  So a caller who passes `project_id` gets the same profile as one who does not, with no warning. The README is honest about it ("profiles are not isolated by project"), the tool schema is not.  ### Expected  The schema should only offer what the handler honours.  ### Suggested fix  Remove `project_id` from the `memory_bootstrap_profile` schema and add a test that fails if the tool declares a property the handler does not read. Clients that still send the argument keep working, since the handler ignores unknown keys.  Real project scoping for bootstrap profiles would be a feature of its own and needs a decision on what identifies a project (a `proj:` tag, a store, something else). That is not part of this issue.  ### Notes for a first-time contributor  - Schema: `src/mcp_memory_service/tools/registry.py`, the `ToolDef` named `memory_bootstrap_profile`. - Handler: `handle_get_bootstrap_profile` in `src/mcp_memo
+- **Issue #2211** (2026-12-06): **Memory.to_dict() lets metadata keys override content_hash, type and the timestamps**
+  *Symptoms*: `Memory.to_dict()` lets a key in `metadata` replace the memory's own fields. A memory whose metadata JSON holds a `content_hash` key comes back from every search with that value as its hash, not the hash of the row.  `models/memory.py`, in `to_dict()`:  ```python return {     "content": self.content,     "content_hash": self.content_hash,     ...     "updated_at_iso": self.updated_at_iso,     **self.metadata,     "tags": self.tags,  # override any leaked metadata["tags"] } ```  The spread comes after the fixed fields, so any metadata key with one of their names wins. #467 put `tags` back after the spread when it showed up there. The other eleven fields were left as they were.  ## How it showed up  The labeling export for #1460 dropped 49 of 18,718 candidate pairs on my store without a reason, and #2210 made it say why: `21 notes: not found by hash`. Those 21 hashes are in no table. Each one is the `content_hash` value inside the metadata of a live row. The neighbour search returned the metadata's hash, the listing had the row's hash, and the lookup by hash found nothing.  On a store with 10,139 live memories, the number of rows whose metadata carries one of the fixed field names:  | key in metadata | rows | |---|---| | `tags` | 3,014 (already handled) | | `type` | 2,522 | | `timestamp` | 358 | | `content_hash` | 347, of which 67 differ from the row's hash | | `created_at_iso` | 296 |  So it is not only the hash. For 2,522 rows the dict's `type` is whatever the metadata says, 
 
-- **Issue #2143** (2026-11-30): **Repeated oversized edits leave the previous edit's chunks in the store**
-  *Symptoms*: ## What happens  On a backend without `update_memory_versioned`, a content edit that exceeds `max_content_length` goes through `_store_unversioned_split_replacement()` in `src/mcp_memory_service/web/api/memories.py`. When the original row survives as chunk 0, a second oversized edit of the same memory leaves the chunks of the first edit in the store. They stay live and searchable, with `chunk_index`, `total_chunks` and an `original_hash` that points at a full text which no longer exists.  Found while handling a review thread on #2129. The split path for edits arrived with that PR (merged as d1ead3b2), so this behaviour came in with it. Before it, on bef18ef5, an oversized edit was not split at all.  *Edited: this paragraph first said the behaviour was not caused by #2129. That was wrong, see the correction in the comments.*  ## Reproduction  Appended to `tests/web/api/test_memories_api.py` (it uses that module's `test_app` and `initialized_storage` fixtures):  ```python @pytest.mark.integration def test_orphan_repro(test_app, initialized_storage, monkeypatch):     from mcp_memory_service.storage.mixins.metadata import MetadataMixin      monkeypatch.delattr(MetadataMixin, "update_memory_versioned", raising=False)     target = test_app.post("/api/memories", json={"content": "target original"})     target_hash = target.json()["content_hash"]     monkeypatch.setattr(         type(initialized_storage), "max_content_length", property(lambda _self: 10)     )     chunks = ["target or
+- **Issue #2203** (2026-12-05): **fix(api): reject unknown tag_match values on GET /api/memories**
+  *Symptoms*: Fixes #2204  ## What this changes  `GET /api/memories` now accepts only `tag_match=any` or `tag_match=all`. Anything else returns 422 instead of being treated as `any`.  ## Why  `tag_match` was a free-form string. The storage layer only checks `tag_match == "all"`, so `?tag=a,b&tag_match=ALL` (or a typo like `and`) silently returned memories matching *any* tag, with a 200. The caller asked for an intersection and got a union. `storage/base.py` already rejects invalid values in `delete_memories`; the list endpoint did not.  ## How it was verified  New test `test_list_memories_rejects_unknown_tag_match` (3 values: `ALL`, `and`, empty) in `tests/web/api/test_memories_api.py`, going through the real app and sqlite-vec storage.  ``` # without the src/ change 3 failed, 53 deselected   (assert 200 == 422)  # with the change .venv/bin/pytest tests/web tests/unit/test_memory_service.py tests/unit/test_memory_service_unified.py -q 979 passed, 3 skipped ```  Ran on a Colab CPU VM (Python 3.13); `tests/web/api/test_memories_api.py` re-run separately: 56 passed. I did not run the full suite or the ML-model tests.  ## Changelog fragment  `changelog.d/2203.fixed.md` (renamed to the PR number if different).  ## Notes for the reviewer  Clients that sent an unknown value used to get OR results and will now get a 422. I found no caller in the repo (dashboard, hooks, scripts) that does this.  Follow-up, not in this PR: the MCP `memory_list` / `memory_search` handlers pass `tag_match` through wit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2951,648 +2951,280 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b7a9a6d` (2026-12-04)
-**Commit Message**: fix(release): author the plugin mirror commit with the repository's git identity (#2202)
+### Incident Patch 1: `820c7f00` (2026-12-06)
+**Commit Message**: fix(mcp): reject invalid tag_match values on HTTP MCP calls (#2213)
 
-* fix(release): author the mirror commit with the source repository's identity
+* fix(mcp): reject invalid tag_match values
 
-The temporary clone has no config of its own, so the first sync was authored
-as <login>@<hostname>.local. Copy user.name and user.email from the source
-repository and stop when there is no user.email.
-
-* docs(changelog): add fragment for #2202
-
-* fix(release): take the mirror identity from the source only, isolate the test from the caller's git config
-
-**File**: `changelog.d/2202.internal.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+- **The plugin mirror commit was authored with the machine's fallback identity (#2202).**
-+  `scripts/release/sync_plugin_repo.sh` commits in a temporary clone, which has no config
-+  of its own, so the first sync was authored as `<login>@<hostname>.local`. The script
-+  copies `user.name` and `user.email` from the source repository now and stops when
-+  there is no `user.email`.
-```
-
-**File**: `scripts/release/sync_plugin_repo.sh` (modified, +10/-0)
-```diff
-@@ -146,6 +146,16 @@ TOO_BIG="$(find "$EXPORT" -type f -size +"${MAX_FILE_BYTES}"c \
- git -C "$MIRROR" init -q
- git -C "$MIRROR" symbolic-ref HEAD refs/heads/main
- git -C "$MIRROR" remote add origin "$REPO"
-+# The clone is new and has no config of its own. Without this the commit is
-+# authored with whatever the machine falls back to, which on a Mac without a
-+# global identity is <login>@<hostname>.local, published in a public repository.
-+# The address is the one the source repository commits with. If that is empty,
-+# stop: falling through to another level of config is how a wrong one gets out.
-+SOURCE_EMAIL="$(git -C "$SOURCE" config user.email || true)"
-+SOURCE_NAME="$(git -C "$SOURCE" config user.name || true)"
-+[ -n "$SOURCE_EMAIL" ] || fail "no git user.email configured in $SOURCE; set it before syncing"
-+git -C "$MIRROR" config user.email "$SOURCE_EMAIL"
-+[ -z "$SOURCE_NAME" ] || git -C "$MIRROR" config user.name "$SOURCE_NAME"
- HAS_HISTORY=0
- if git -C "$MIRROR" ls-remote --exit-code --heads origin main >/dev/null 2>&1; then
-   git -C "$MIRROR" fetch -q origin main "refs/tags/*:refs/tags/*"
-```
-
-**File**: `tests/ci/test_sync_plugin_repo.sh` (modified, +20/-3)
-```diff
-@@ -10,9 +10,14 @@ SCRIPT="$REPO_ROOT/scripts/release/sync_plugin_repo.sh"
- TMPDIR_LOCAL="$(mktemp -d)"
- trap 'rm -rf "$TMPDIR_LOCAL"' EXIT
- 
--# CI has no git identity, and the script commits and tags.
--export GIT_AUTHOR_NAME="Test" GIT_AUTHOR_EMAIL="test@example.invalid"
--export GIT_COMMITTER_NAME="Test" GIT_COMMITTER_EMAIL="test@example.invalid"
-+# The identity lives in the source repository's own config, as it does for the
-+# maintainer: the script has to carry it into its temporary clone.
-+# A caller's exported identity would override that config, and a caller's global
-+# config would stand in for a missing one, so both are taken out of the picture.
-+unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
-+export GIT_CONFIG_GLOBAL="$TMPDIR_LOCAL/gitconfig"
-+git config --global user.name "Global Identity"
-+git config --global user.email "global@example.invalid"
- export TMPDIR="$TMPDIR_LOCAL"
- 
- SRC="$TMPDIR_LOCAL/source"
-@@ -58,6 +63,8 @@ expect() {
- mirror_has() { git -C "$MIRROR" cat-file -e "main:$1" 2>/dev/null; }
- 
- git init -q "$SRC"
-+git -C "$SRC" config user.name "Source Identity"
-+git -C "$SRC" config user.email "source@example.invalid"
- git init -q --bare "$MIRROR"
- git -C "$MIRROR" symbolic-ref HEAD refs/heads/main
- mkdir -p "$SRC/claude-hooks/.claude-plugin" "$SRC/claude-hooks/scripts" "$SRC/claude-hooks/core" "$SRC/claude-hooks/tests"
-@@ -100,6 +107,12 @@ if mirror_has scripts/validate-plugin-schema.js || mirror_has scripts/test-plugi
- else
-   ok "development-only files and the claude-hooks/ prefix stay out"
- fi
-+AUTHOR="$(git -C "$MIRROR" log -1 --format='%an <%ae> / %cn <%ce>' main)"
-+if [ "$AUTHOR" = "Source Identity <source@example.invalid> / Source Identity <source@example.invalid>" ]; then
-+  ok "the mirror commit carries the identity of the source repository"
-+else
-+  not_ok "the mirror commit carries the identity of the source repository" "$AUTHOR"
-+fi
- if [ "$(git -C "$MIRROR" rev-parse 'v0.1.0^{commit}')" = "$(git -C "$MIRROR" rev-parse main)" ]; then
-   ok "the plugin version is tagged on the pushed commit"
- else
-@@ -140,6 +153,10 @@ else
- fi
- 
- # --- refusals ----------------------------------------------------------------
-+git -C "$SRC" config user.email ""
-+expect "an empty user.email in the source is refused, not replaced by the global one" 1 "no git user.email" 1.0.1 --push
-+git -C "$SRC" config user.email "source@example.invalid"
-+
- echo "// hook v3" > "$SRC/claude-hooks/core/session-start.js"
- release 1.0.2 1.0.2 0.1.1
- expect "changed content under an existing plugin tag is refused" 1 "v0.1.1 already exists" 1.0.2 --push
-```
-
----
-
-### Incident Patch 2: `00f70e9f` (2026-12-04)
-**Commit Message**: fix(plugin): fall back to 127.0.0.1 with no key, and describe in the README what the plugin runs (#2197)
-
-* fix(plugin): fall back to 127.0.0.1 with no key, and say in the README what the plugin runs
-
-The hooks carried a private setup as their last-resort defaults: a host on a
-local network (narrowbox.local, 10.0.1.30), port 8889 in session-start, and
-the placeholder "test-key-123", which session-end sent to the server as an
-API key whenever none was configured. They now fall back to
-http://127.0.0.1:8000 and an empty key, like auto-capture-hook.js already did.
-
-The bundled config.json no longer enables the MCP fallback. With it on, an
-HTTP server that did not answer made session-start and mid-conversation spawn
-"uv run memory server -s hybrid" in the user's project directory.
-
-claude-hooks/README.md is the text a plugin listing shows. It now opens with
-the install line and with what the plugin runs, sends and writes.
-
-* fix(plugin): leave the MCP fallback off in the config template too
-
-* docs(changelog): add fragment for #2197
-
-* style: restore final newlines
-
-* style: keep the file endings as they were
-
-* fix(hooks): send HTTP to an http:// endpoint in the three search helpers
-
-
-
-**File**: `changelog.d/2197.fixed.md` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+- **The plugin's hooks fell back to a private setup when nothing was configured (#2197).**
-+  Two hooks named hosts on a local network, `session-start.js` used port 8889, and
-+  `session-end.js` sent the placeholder `test-key-123` as API key. The fallbacks are
-+  `http://127.0.0.1:8000` and no key now. `config.json` and `config.template.json` ship
-+  `fallbackEnabled: false`: with it on, an HTTP server that did not answer made the
-+  hooks start `uv run memory server -s hybrid` in the project directory.
-+  **Behaviour change:** to keep the MCP fallback, set `memoryService.fallbackEnabled: true`
-+  in `~/.claude/hooks/config.json`. `claude-hooks/README.md` now opens with the install
-+  line and with what the plugin runs, sends and writes. Three search helpers
-+  (`memory-retrieval.js`, `topic-change.js`, `dynamic-context-updater.js`) spoke TLS to
-+  every endpoint; they now use HTTP for an `http://` one.
-```
-
-**File**: `claude-hooks/README.md` (modified, +71/-3)
-```diff
-@@ -2,11 +2,79 @@
- 
- Automatic memory awareness and intelligent context injection for Claude Code using the MCP Memory Service.
- 
--## Installation (quick start)
-+## Install as a Claude Code plugin
- 
--**Recommended (experimental):** Install as a Claude Code plugin — see [PLUGIN.md](./PLUGIN.md).
-+```
-+/plugin install mcp-memory-service --marketplace doobidoo/mcp-memory-service
-+```
-+
-+On Claude Code older than 2.1.275, add the marketplace first:
-+
-+```
-+/plugin marketplace add doobidoo/mcp-memory-service
-+/plugin install mcp-memory-service
-+```
- 
--**Legacy:** The Python installer (`install_hooks.py`) continues to work and is documented in the sections below. Both setups are mutually exclusive.
-+The plugin gives Claude Code a local memory: an MCP server with the memory
-+tools, hooks that load the memories of the current project when a session
-+starts and store what a session produced when it ends, and a
-+`remember-session` skill for saving a session on purpose. Requirements, setup
-+and troubleshooting are in [PLUGIN.md](./PLUGIN.md).
-+
-+The Python installer (`install_hooks.py`) is the older way to install the same
-+hooks and is documented in the sections below. Use one of the two, not both.
-+
-+### What the plugin runs on your machine
-+
-+| When | What runs | What it does |
-+|------|-----------|--------------|
-+| Claude Code starts the MCP server | `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | Serves the memory tools over stdio. Memories are stored in a local SQLite database. |
-+| SessionStart | `scripts/ensure-server.js` | Asks the HTTP server for `/api/health`. If nothing answers, starts `memory server --http` in the background (needs `pip install mcp-memory-service`). That server keeps running after the session ends and logs to `~/.mcp-memory-service/http.log`. |
-+| SessionStart | `core/session-start.js` | Runs `git` in the project directory (branch, recent commits, status, remote URL) to recognise the project, searches the memory service for matching memories and adds them to the session context. The search runs through `python3 -c` with the installed `mcp_memory_service` package when that is available, otherwise over HTTP; see the note on `codeExecution` below. |
-+| UserPromptSubmit | `core/mid-conversation.js` | Looks at the prompt for signs that earlier work is relevant and, if so, searches the memory service. |
-+| Stop | `core/auto-capture-hook.js` | Reads the session transcript and stores exchanges that look like a decision, an error, or a lesson. |
-+| SessionEnd | `core/session-end.js` | Stores a summary of the session: topics, decisions, code changes, next steps. |
-+
-+The hooks are Node.js scripts, so `node` has to be on the PATH.
-+
-+### What it sends, and where
-+
-+- **The memory service you configured, by default `http://127.0.0.1:8000` on
-+  your own machine.** Search queries built from the project name, git history
-+  and your prompt go there, and so do the stored excerpts and session
-+  summaries. If you point `memoryService.http.endpoint` at another machine,
-+  that content leaves yours.
-+- **One search does not use that endpoint.** With `codeExecution.enabled: true`,
-+  the default, the session-start search imports the `mcp_memory_service`
-+  package and uses that package's own storage settings. By default that is
-+  the local SQLite database, and nothing is sent. If `MCP_MEMORY_STORAGE_BACKEND`
-+  is `cloudflare` or `hybrid` in the environment, the search talks to
-+  Cloudflare instead. Either way it is not the database a remote endpoint
-+  would serve: if your memories live on another machine, set
-+  `codeExecution.enabled: false`, and every search goes to the configured
-+  service.
-+- **pypi.org and files.pythonhosted.org.** `uvx` downloads the pinned package
-+  on the first start, and the session-start hook asks pypi.org for the latest
-+  version number of `mcp-memory-service` (turn off with
-+  `versionCheck.enabled: false`).
-+- **chroma-onnx-models.s3.amazonaws.com.** The server downloads its embedding
-+  model from there once, on the first start.
-+
-+Nothing else is contacted. An API key is read from
-+`memoryService.http.apiKey` in the hooks config; the `MCP_API_KEY` environment
-+variable is read only by the session harvest, which is off by default.
-+
-+### What it writes
-+
-+- `~/.mcp-memory-service/`: the HTTP server log.
-+- `~/.claude/last-session-context.txt`: what the last session start loaded.
-+- `utilities/session-cache.json` inside the plugin folder: counts for the
-+  status line.
-+- The memory database of the service itself, in its own data directory (on
-+  macOS `~/Library/Application Support/mcp-memory/`).
-+
-+`#skip` in a message skips the memory hooks for that message; see User
-+Overrides below.
- 
- ---
- 
-```
-
-**File**: `claude-hooks/config.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-   "memoryService": {
-     "protocol": "auto",
-     "preferredProtocol": "http",
--    "fallbackEnabled": true,
-+    "fallbackEnabled": false,
-     "http": {
-       "endpoint": "http://127.0.0.1:8000",
-       "apiKey": "auto-detect",
-```
-
-**File**: `claude-hooks/config.template.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "memoryService": {
-     "protocol": "auto",
-     "preferredProtocol": "http",
--    "fallbackEnabled": true,
-+    "fallbackEnabled": false,
-     "http": {
-       "endpoint": "https://your-server:8443",
-       "apiKey": "auto-detect",
-```
-
-**File**: `claude-hooks/core/memory-retrieval.js` (modified, +6/-3)
-```diff
-@@ -8,6 +8,7 @@ const path = require('path');
- const { resolveConfigPath } = require('../utilities/config-loader');
- const { applySelfSignedCertsOption } = require('../utilities/tls-options');
- const https = require('https');
-+const http = require('http');
- 
- // Import utilities
- const { detectProjectContext } = require('../utilities/project-detector');
-@@ -26,8 +27,8 @@ async function loadConfig() {
-         console.warn('[Memory Retrieval] Using default configuration:', error.message);
-         return {
-             memoryService: {
--                endpoint: 'https://narrowbox.local:8443',
--                apiKey: 'test-key-123',
-+                endpoint: 'http://127.0.0.1:8000',
-+                apiKey: '',
-                 maxMemoriesPerSession: 5
-             }
-         };
-@@ -68,7 +69,7 @@ async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts
- 
-         applySelfSignedCertsOption(options, isHttps, allowSelfSignedCerts, '[Memory Retrieval]');
- 
--        const req = https.request(options, (res) => {
-+        const req = (isHttps ? https : http).request(options, (res) => {
-             let data = '';
-             res.on('data', (chunk) => {
-                 data += chunk;
-@@ -230,6 +231,8 @@ module.exports = {
-     description: 'Retrieve relevant memories on user request',
-     trigger: 'manual', // This hook is triggered manually
-     handler: retrieveMemories,
-+    // Exported for testing
-+    _internal: { queryMemoryService },
-     config: {
-         async: true,
-         timeout: 10000,
-```
-
-**File**: `claude-hooks/core/session-end.js` (modified, +2/-2)
-```diff
-@@ -31,7 +31,7 @@ async function loadConfig() {
-             memoryService: {
-                 http: {
-                     endpoint: 'http://127.0.0.1:8000',
--                    apiKey: 'test-key-123'
-+                    apiKey: ''
-                 },
-                 defaultTags: ['claude-code', 'auto-generated'],
-                 enableSessionConsolidation: true
-@@ -877,7 +877,7 @@ async function onSessionEnd(context) {
- 
-         // Get endpoint and apiKey from new config structure
-         const endpoint = config.memoryService?.http?.endpoint || config.memoryService?.endpoint || 'http://127.0.0.1:8000';
--        const apiKey = config.memoryService?.http?.apiKey || config.memoryService?.apiKey || 'test-key-123';
-+        const apiKey = config.memoryService?.http?.apiKey || config.memoryService?.apiKey || '';
- 
-         // Store to memory service
-         const result = await storeSessionMemory(
-```
-
-**File**: `claude-hooks/core/session-start.js` (modified, +4/-4)
-```diff
-@@ -45,10 +45,10 @@ async function loadConfig() {
-             memoryService: {
-                 protocol: 'auto',
-                 preferredProtocol: 'http',
--                fallbackEnabled: true,
-+                fallbackEnabled: false,
-                 http: {
--                    endpoint: 'http://127.0.0.1:8889',
--                    apiKey: 'test-key-123',
-+                    endpoint: 'http://127.0.0.1:8000',
-+                    apiKey: '',
-                     healthCheckTimeout: 3000,
-                     useDetailedHealthCheck: false
-                 },
-@@ -208,7 +208,7 @@ function detectStorageBackendFallback(config) {
-     try {
-         // Check environment variable first
-         const envBackend = process.env.MCP_MEMORY_STORAGE_BACKEND?.toLowerCase();
--        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8889';
-+        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8000';
-         
-         // Parse endpoint to determine if local or remote
-         const url = new URL(endpoint);
-```
-
-**File**: `claude-hooks/core/topic-change.js` (modified, +11/-5)
-```diff
-@@ -9,6 +9,7 @@ const path = require('path');
- const { resolveConfigPath } = require('../utilities/config-loader');
- const { applySelfSignedCertsOption } = require('../utilities/tls-options');
- const https = require('https');
-+const http = require('http');
- 
- // Import utilities
- const { analyzeConversation, detectTopicChanges } = require('../utilities/conversation-analyzer');
-@@ -35,8 +36,8 @@ async function loadConfig() {
-         console.warn('[Topic Change Hook] Using default configuration:', error.message);
-         return {
-             memoryService: {
--                endpoint: 'https://10.0.1.30:8443',
--                apiKey: 'test-key-123',
-+                endpoint: 'http://127.0.0.1:8000',
-+                apiKey: '',
-                 maxMemoriesPerSession: 8
-             },
-             hooks: {
-@@ -93,7 +94,7 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
- 
-         applySelfSignedCertsOption(requestOptions, isHttps, allowSelfSignedCerts);
- 
--        const req = https.request(requestOptions, (res) => {
-+        const req = (isHttps ? https : http).request(requestOptions, (res) => {
-             let data = '';
-             
-             res.on('data', (chunk) => {
-@@ -155,8 +156,13 @@ function parseMemoryResults(result) {
-             // Try to extract results array from the response text
-             const resultsMatch = text.match(/'results':\s*(\[[\s\S]*?\])/);
-             if (resultsMatch) {
--                // Use eval carefully on controlled content
--                const resultsArray = eval(resultsMatch[1]);
-+                // The reply is data from the network: convert the Python literal
-+                // to JSON and parse it. It was passed to eval() before.
-+                const resultsArray = JSON.parse(resultsMatch[1]
-+                    .replace(/'/g, '"')
-+                    .replace(/True/g, 'true')
-+                    .replace(/False/g, 'false')
-+                    .replace(/None/g, 'null'));
-                 return resultsArray || [];
-             }
-         }
-```
-
----
-
-### Incident Patch 3: `4dea4b0c` (2026-12-04)
-**Commit Message**: fix(analytics): compute co-occurring tags in the top-tags report (#2195)
-
-* fix(analytics): compute co-occurring tags in the top-tags report
-
-* fix(analytics): count tags once per memory and limit pair counting to returned tags
-
-* fix: cap top-tags limit and wrap long lines
-
-* fix: break top-tags count ties alphabetically for stable limit
-
-* style: wrap remaining long lines in top-tags
+* fix(mcp): keep tag validation within complexity budget
 
 ---------
 
-Co-authored-by: goul4rt <[REDACTED_EMAIL]>
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+Co-authored-by: ducanhnguyen223 <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2195.fixed.md` (added, +1/-0)
+**File**: `changelog.d/2206.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+- **The top-tags report returned made-up `co_occurring_tags`.** Every tag listed the same fixed `related-tag-1` and `related-tag-2` entries. They are now computed from the memories in the period: the five tags most often stored alongside each tag, with the count and the share of that tag's memories.
++- **Reject invalid `tag_match` values on HTTP MCP list and search calls (#2206).** The `/mcp` shim called shared handlers without the SDK's input validation, so unsupported values silently fell back to matching any tag. The affected handlers now reject values outside `any` and `all` while preserving tolerance for unrelated extra arguments.
 ```
 
-**File**: `src/mcp_memory_service/web/api/analytics.py` (modified, +38/-11)
+**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +15/-0)
 ```diff
-@@ -584,12 +584,19 @@ async def get_tag_usage_analytics(
-         if days is not None:
-             cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
-             memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
--        tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
-+        # Count each tag once per memory, so duplicates don't skew counts
-+        # or strengths.
-+        memory_tag_sets = [
-+            {tag for tag in (memory.tags or []) if tag} for memory in memories
-+        ]
-+        tag_counter = Counter(
-+            tag for tags in memory_tag_sets for tag in tags
-+        )
-         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
-         total_memories = len(memories)
+@@ -877,10 +877,23 @@ async def handle_retrieve_with_quality_boost(server, arguments: dict) -> List[ty
+         )]
  
-         # Sort by count and limit
--        tag_data.sort(key=lambda x: x["count"], reverse=True)
-+        tag_data.sort(key=lambda x: (-x["count"], x["tag"]))
-         tag_data = tag_data[:limit]
  
-         # Convert to response format using helper
-@@ -913,7 +920,9 @@ async def get_activity_heatmap(
- @router.get("/top-tags", response_model=TopTagsResponse, tags=["analytics"])
- async def get_top_tags_report(
-     period: str = Query("30d", description="Time period: 7d, 30d, 90d, all"),
--    limit: int = Query(20, description="Maximum number of tags to return"),
-+    limit: int = Query(
-+        20, ge=1, le=200, description="Maximum number of tags to return"
-+    ),
-     store: str = Query("default", description="Target store partition (default: 'default'). Use 'all' for every store."),
-     storage: MemoryStorage = Depends(get_storage),
-     user: AuthenticationResult = Depends(require_store_read)
-@@ -939,28 +948,46 @@ async def get_top_tags_report(
-             cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
-             memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
- 
--        tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
-+        # Count each tag once per memory, so duplicates don't skew counts
-+        # or strengths.
-+        memory_tag_sets = [
-+            {tag for tag in (memory.tags or []) if tag} for memory in memories
-+        ]
-+        tag_counter = Counter(tag for tags in memory_tag_sets for tag in tags)
-         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
-         total_memories = len(memories)
- 
-         if total_memories == 0:
-             return TopTagsResponse(tags=[], period=period)
- 
-         # Sort and limit
--        tag_data.sort(key=lambda x: x["count"], reverse=True)
-+        tag_data.sort(key=lambda x: (-x["count"], x["tag"]))
-         tag_data = tag_data[:limit]
- 
--        # Calculate co-occurrence (simplified)
--        # In a real implementation, this would analyze memory-tag relationships
-+        # Count how often each pair of tags is stored on the same memory.
-+        # Only the returned tags get counters; every tag can still be a companion.
-+        pair_counts: Dict[str, Counter] = {
-+            item["tag"]: Counter() for item in tag_data
-+        }
-+        for memory_tags in memory_tag_sets:
-+            for tag in memory_tags.intersection(pair_counts):
-+                pair_counts[tag].update(memory_tags - {tag})
++class _InvalidTagMatchError(ValueError):
++    """Raised when a tool's advertised tag-match enum is not respected."""
 +
-         enhanced_tags = []
-         for tag_item in tag_data:
-             percentage = (tag_item["count"] / total_memories * 100) if total_memories > 0 else 0
++
++def _validate_tag_match(arguments: dict) -> None:
++    """Reject invalid tag-match values without validating unrelated arguments."""
++    tag_match = arguments.get("tag_match", "any")
++    if tag_match not in ("any", "all"):
++        raise _InvalidTagMatchError("Invalid tag_match: expected 'any' or 'all'")
++
++
+ async def handle_memory_list(server, arguments: dict) -> List[types.TextContent]:
+     """Unified handler for listing memories with pagination and optional filters."""
+     from ...services.memory_service import normalize_tags
  
--            # Placeholder co-occurrence data
--            # Real implementation would query the storage for tag co-occurrence
-+            # strength: share of this tag's memories that also carry the other tag
-             co_occurring = [
--                {"tag": "related-tag-1", "count": 5, "strength": 0.8},
--                {"tag": "related-tag-2", "count": 3, "strength": 0.6}
-+                {
-+                    "tag": other,
-+                    "count": count,
-+                    "strength": round(count / tag_item["count"], 2),
-+                }
-+                for other, count in sorted(
-+                    pair_counts.get(tag_item["tag"], Counter()).items(),
-+                    key=lambda item: (-item[1], item[0]),
-+                )[:5]
-             ]
++    _validate_tag_match(arguments)
++
+     try:
+         # Initialize storage when needed
+         await server._ensure_storage_initialized()
+@@ -1744,6 +1757,8 @@ async def handle_memory_search(server, arguments: dict) -> List[types.TextConten
+     """Unified handler for memory search with flexible modes and filters."""
+     from ...services.memory_service import MemoryService, normalize_tags
  
-             enhanced_tags.append(TopTagsReport(
++    _validate_tag_match(arguments)
++
+     try:
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
 ```
 
-**File**: `tests/web/api/test_analytics_top_tags_cooccurrence.py` (added, +114/-0)
+**File**: `tests/web/api/test_jsonrpc_endpoint.py` (modified, +75/-0)
 ```diff
-@@ -0,0 +1,114 @@
-+"""The top-tags report derives co_occurring_tags from the stored memories."""
+@@ -64,6 +64,81 @@ async def mock_user():
+     app.dependency_overrides.clear()
+ 
+ 
++@pytest.mark.integration
++@pytest.mark.parametrize(
++    "tool_name,arguments,bad_tag_match",
++    [
++        pytest.param(
++            "memory_list",
++            {"tags": ["alpha", "beta"]},
++            "ALL",
++            id="memory-list-uppercase",
++        ),
++        pytest.param(
++            "memory_search",
++            {
++                "query": "tag matching",
++                "tags": ["alpha", "beta"],
++            },
++            "ALL",
++            id="memory-search-uppercase",
++        ),
++        pytest.param(
++            "memory_list",
++            {"tags": ["alpha", "beta"]},
++            "and",
++            id="memory-list-alias",
++        ),
++        pytest.param(
++            "memory_search",
++            {"query": "tag matching", "tags": ["alpha", "beta"]},
++            "and",
++            id="memory-search-alias",
++        ),
++    ],
++)
++def test_mcp_rejects_invalid_tag_match(test_app, tool_name, arguments, bad_tag_match):
++    """HTTP MCP must reject invalid tag-match enums like the SDK transports."""
++    response = test_app.post(
++        "/mcp",
++        json={
++            "jsonrpc": "2.0",
++            "id": 1,
++            "method": "tools/call",
++            "params": {
++                "name": tool_name,
++                "arguments": {**arguments, "tag_match": bad_tag_match},
++            },
++        },
++    )
++
++    assert response.status_code == 200
++    result = response.json()["result"]
++    assert result["isError"] is True
++    assert "tag_match" in result["content"][0]["text"]
++
++
++@pytest.mark.integration
++def test_mcp_keeps_unrelated_out_of_schema_arguments_accepted(test_app):
++    """The narrow enum fix must not turn the HTTP shim into generic schema validation."""
++    response = test_app.post(
++        "/mcp",
++        json={
++            "jsonrpc": "2.0",
++            "id": 1,
++            "method": "tools/call",
++            "params": {
++                "name": "memory_list",
++                "arguments": {"tag_match": "any", "legacy_extra": "ignored"},
++            },
++        },
++    )
++
++    assert response.status_code == 200
++    result = response.json()["result"]
++    assert result.get("isError") is not True
++
++
+ @pytest.mark.integration
+ def test_initialized_notification_returns_202_with_empty_body(test_app):
+     """
+```
+
+---
+
+### Incident Patch 2: `0d08430c` (2026-12-06)
+**Commit Message**: fix(models): keep a memory's own fields when metadata carries the same key (#2211) (#2212)
+
+Memory.to_dict() spread metadata after the fixed fields, so a metadata key
+named content_hash, type, content or one of the timestamp names replaced the
+field. Search results for such a memory carried a hash no row has, and
+from_dict() on that dict built a memory with the wrong hash.
+
+Spread metadata first and set the fields after it, as #467 did for tags.
+
+**File**: `changelog.d/2211.fixed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- **A `content_hash` key in a memory's metadata replaced the memory's hash in search results (#2211).**
++  `Memory.to_dict()` spread `metadata` over the dict after the memory's own fields, so a
++  metadata key named `content_hash`, `type`, `content` or one of the timestamp names won.
++  Search results for such a memory carried a hash no row has: the contradiction scan could
++  not look the memory up and left its pairs alone, and `from_dict()` on that dict built a
++  memory with the wrong hash. On one store 347 of 10,139 memories had the key and 67 of
++  them a hash that differed. The memory's own fields are set after the spread now, as #467
++  already did for `tags`.
+```
+
+**File**: `src/mcp_memory_service/models/memory.py` (modified, +4/-2)
+```diff
+@@ -384,7 +384,10 @@ def to_dict(self) -> Dict[str, Any]:
+             updated_at_iso=self.updated_at_iso
+         )
+         
++        # metadata goes first: a key in it that carries the name of one of the
++        # memory's own fields must not replace that field (#2211, #467).
+         return {
++            **self.metadata,
+             "content": self.content,
+             "content_hash": self.content_hash,
+             "tags_str": ",".join(self.tags) if self.tags else "",
+@@ -398,8 +401,7 @@ def to_dict(self) -> Dict[str, Any]:
+             "created_at_iso": self.created_at_iso,
+             "updated_at": self.updated_at,
+             "updated_at_iso": self.updated_at_iso,
+-            **self.metadata,
+-            "tags": self.tags,  # override any leaked metadata["tags"]
++            "tags": self.tags,
+         }
+ 
+     @classmethod
+```
+
+**File**: `tests/unit/test_memory_to_dict_metadata_override.py` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++"""Memory.to_dict(): a key in metadata never replaces the memory's own fields (#2211).
++
++The dict spread metadata after the fixed fields, so a metadata key named
++content_hash, type or one of the timestamp names won. On a real store that
++handed the contradiction detector hashes no row has.
++"""
 +
 +import pytest
 +
 +from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+from mcp_memory_service.utils.hashing import generate_content_hash
-+from mcp_memory_service.web.api.analytics import get_top_tags_report
++
++CREATED = 1_700_000_000.0
++CREATED_ISO = "2023-11-14T22:13:20Z"
 +
 +
-+async def _store(
-+    storage: SqliteVecMemoryStorage, content: str, tags: list[str]
-+) -> None:
-+    memory = Memory(
-+        content=content,
-+        content_hash=generate_content_hash(content),
-+        tags=tags,
++def _memory(metadata: dict) -> Memory:
++    return Memory(
++        content="the cache TTL is five minutes",
++        content_hash="row-hash",
++        tags=["cache", "ttl"],
++        memory_type="note",
++        metadata=metadata,
++        created_at=CREATED,
++        created_at_iso=CREATED_ISO,
++        updated_at=CREATED,
++        updated_at_iso=CREATED_ISO,
 +    )
-+    success, message = await storage.store(memory)
-+    assert success, message
 +
 +
-+@pytest.mark.asyncio
-+async def test_co_occurring_tags_come_from_the_memories(temp_db_path: str) -> None:
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        await _store(storage, "top tags one", ["python", "testing"])
-+        await _store(storage, "top tags two", ["python", "testing"])
-+        await _store(storage, "top tags three", ["python", "docs"])
-+
-+        response = await get_top_tags_report(
-+            period="all", limit=10, store="default", storage=storage, user=None
-+        )
-+        python = next(item for item in response.tags if item.tag == "python")
-+
-+        assert python.co_occurring_tags == [
-+            {"tag": "testing", "count": 2, "strength": 0.67},
-+            {"tag": "docs", "count": 1, "strength": 0.33},
-+        ]
-+    finally:
-+        await storage.close()
++OWN_FIELDS = {
++    "content": "the cache TTL is five minutes",
++    "content_hash": "row-hash",
++    "tags_str": "cache,ttl",
++    "type": "note",
++    "timestamp": CREATED,
++    "timestamp_float": CREATED,
++    "timestamp_str": CREATED_ISO,
++    "created_at": CREATED,
++    "created_at_iso": CREATED_ISO,
++    "updated_at": CREATED,
++    "updated_at_iso": CREATED_ISO,
++    "tags": ["cache", "ttl"],
++}
 +
 +
-+@pytest.mark.asyncio
-+async def test_tag_without_companions_has_no_co_occurring_tags(
-+    temp_db_path: str,
-+) -> None:
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        await _store(storage, "lonely tag", ["solo"])
-+        response = await get_top_tags_report(
-+            period="all", limit=10, store="default", storage=storage, user=None
-+        )
-+        assert response.tags[0].co_occurring_tags == []
-+    finally:
-+        await storage.close()
++@pytest.mark.parametrize("key", sorted(OWN_FIELDS))
++def test_metadata_key_does_not_replace_the_field(key):
++    result = _memory({key: "from-metadata"}).to_dict()
++
++    assert result[key] == OWN_FIELDS[key]
 +
 +
-+@pytest.mark.asyncio
-+async def test_duplicate_tags_count_once_per_memory(temp_db_path: str) -> None:
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        await _store(storage, "duplicate tags", ["python", "python", "testing"])
-+        response = await get_top_tags_report(
-+            period="all", limit=10, store="default", storage=storage, user=None
-+        )
-+        python = next(item for item in response.tags if item.tag == "python")
-+        assert python.count == 1
-+        assert python.co_occurring_tags == [
-+            {"tag": "testing", "count": 1, "strength": 1.0}
-+        ]
-+    finally:
-+        await storage.close()
++def test_other_metadata_keys_still_reach_the_dict():
++    result = _memory({"content_hash": "from-metadata", "quality_score": 0.8}).to_dict()
++
++    assert result["quality_score"] == 0.8
++    assert result["content_hash"] == "row-hash"
 +
 +
-+@pytest.mark.asyncio
-+async def test_limit_still_allows_any_tag_as_companion(temp_db_path: str) -> None:
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        await _store(storage, "limit one", ["python", "rare"])
-+        await _store(storage, "limit two", ["python"])
-+        response = await get_top_tags_report(
-+            period="all", limit=1, store="default", storage=storage, user=None
-+        )
-+        assert [t.tag for t in response.tags] == ["python"]
-+        assert response.tags[0].co_occurring_tags == [
-+            {"tag": "rare", "count": 1, "strength": 0.5}
-+        ]
-+    finally:
-+        await storage.close()
++def test_metadata_itself_is_left_alone():
++    memory = _memory({"content_hash": "from-metadata"})
++
++    memory.to_dict()
++
++    assert memory.metadata == {"content_hash": "from-metadata"}
 +
 +
-+@pytest.mark.asyncio
-+async def test_equal_count_tags_are_cut_alphabetically_at_limit(
-+    temp_db_path: str,
-+) -> None:
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        await _store(
-+            storage,
-+            "tie break",
-+            ["foxtrot", "echo", "delta", "charlie", "bravo", "alpha"],
-+        )
-+        response = await get_top_tags_report(
-+            period="all", limit=3, store="default", storage=storage, user=None
-+        )
-+        assert [item.tag for item in response.tags] == ["alpha", "bravo", "charlie"]
-+    finally:
-+        await storage.close()
++def test_round_trip_keeps_the_row_hash():
++    result = Memory.from_dict(_memory({"content_hash": "from-metadata"}).to_dict())
++
++    assert result.content_hash == "row-hash"
++    assert "content_hash" not in result.metadata
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2202** (2026-12-04): fix(release): author the plugin mirror commit with the repository's git identity (@doobidoo)
-- **PR #2201** (2026-12-04): feat(release): sync claude-hooks/ into its own plugin repository (@doobidoo)
-- **PR #2199** (2026-12-04): chore(release): v13.2.2 (@doobidoo)
-- **PR #2197** (2026-12-04): fix(plugin): fall back to 127.0.0.1 with no key, and describe in the README what the plugin runs (@doobidoo)
-- **PR #2196** (2026-12-03): chore(ci): add ty type check with a baseline, report-only (@doobidoo)
-- **PR #2195** (2026-12-04): fix(analytics): compute co-occurring tags in the top-tags report (@goul4rt)
+- **PR #2213** (2026-12-06): fix(mcp): reject invalid tag_match values on HTTP MCP calls (@ducanhnguyen223)
+- **PR #2212** (2026-12-06): fix(models): keep a memory's own fields when metadata carries the same key (#2211) (@doobidoo)
+- **PR #2210** (2026-12-06): --exclude-tag on export, and a summary for the pairs left out (@Yoel-qin)
+- **PR #2209** (2026-12-06): --queue: the update window as a ranked labeling queue after the fifth real-store run (@Yoel-qin)
+- **PR #2208** (2026-12-05): ci(release): sync the plugin mirror when a release is published (@doobidoo)
+- **PR #2205** (2026-12-05): fix(plugin): ship no placeholder API key and point the install line at the plugin repository (@doobidoo)
 
 ---
 
@@ -3612,25 +3244,21 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): author the plugin mirror commit with the repository's git identity
+## X. mcp): reject invalid tag_match values on HTTP MCP calls
 
 **RULE**:
-When implementing operations in `changelog.d/2202.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2206.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b7a9a6d`: release): author the plugin mirror commit with the repository's git identity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `820c7f00`: mcp): reject invalid tag_match values on HTTP MCP calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2202.internal.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2206.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **The plugin mirror commit was authored with the machine's fallback identity (#2202).**
-  `scripts/release/sync_plugin_repo.sh` commits in a temporary clone, which has no config
-  of its own, so the first sync was authored as `<login>@<hostname>.local`. The script
-  copies `user.name` and `user.email` from the source repository now and stops when
-  there is no `user.email`.
+- **Reject invalid `tag_match` values on HTTP MCP list and search calls (#2206).** The `/mcp` shim called shared handlers without the SDK's input validation, so unsupported values silently fell back to matching any tag. The affected handlers now reject values outside `any` and `all` while preserving tolerance for unrelated extra arguments.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3640,7 +3268,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b7a9a6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `820c7f00` are properly handled with clean fallback behavior.
 
 
 ## Consequences

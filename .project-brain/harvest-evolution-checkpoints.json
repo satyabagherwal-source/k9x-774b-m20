@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T13:42:07.597Z",
+  "last_updated": "2026-12-07T13:57:41.049Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-07T05:32:52.942Z",
+      "processed_at": "2026-12-07T13:57:39.846Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-07T09:51:11.396Z",
+      "processed_at": "2026-12-07T13:57:38.644Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -373,8 +373,8 @@
       "staged_for_review": 1
     },
     "doobidoo-mcp-memory-service-learnings.md": {
-      "processed_at": "2026-12-06T09:07:29.673Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-07T13:57:37.193Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "cachix-devenv-learnings.md": {
@@ -4553,7 +4553,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8637,
+  "total_dossiers_evaluated": 8640,
   "total_canonical_promoted": 801,
-  "total_staged_for_review": 6495
+  "total_staged_for_review": 6498
 }

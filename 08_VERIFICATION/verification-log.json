@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-TXWT",
-    "timestamp": "2026-12-05T07:14:05.165Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-U0B3",
     "timestamp": "2026-12-05T07:14:08.271Z",
     "repository": "GitoxideLabs/gitoxide",
@@ -7490,6 +7475,21 @@
     "repository": "zama-ai/tfhe-rs",
     "learningId": "learn-github-zama-ai-tfhe-rs",
     "contentHash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-4IA2",
+    "timestamp": "2026-12-07T13:57:33.195Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "39e8f3d64c14a0dfa0b78fa6805f6a8c1099215f292099e0e6b0347bd3931530",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
