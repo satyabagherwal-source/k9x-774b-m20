@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T23:56:47.193Z",
+  "last_updated": "2026-12-07T00:07:04.690Z",
   "total_verified_learnings": 9241,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31673,
+  "total_items": 31675,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c094e47623eafc3892ac9be17f7054a2b0dd6f2420d5f8be55e7197564ccc5f",
+      "content_hash": "2a77200c378bf78361d38c79dbab10b80e50fa10eff7306bd8c98428a425a839",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:34:07.369Z"
+      "persisted_at": "2026-12-07T00:07:04.442Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd9a0c69a110da64ac5f99994d833f9298dd8ae7a0e473f83fcf71ad8fe741b6",
+      "content_hash": "9f9fd37912b28cefc2915e4d019bb16871ba6220ef6a88162a30f961df30902e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:34:07.637Z"
+      "persisted_at": "2026-12-07T00:07:04.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112658,10 +112658,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "b5653a97",
-      "content_hash": "f8bf9e932da367fde79d43f7d791f2d696fb52191d7817921018ad6117fbf1c4",
+      "source_version": "9dd491cb",
+      "content_hash": "a49f4fad94d7fe2fb66b972ed4c2572766c4fb6ecca92ea9644a90f7711b5ba1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:14:59.853Z"
+      "persisted_at": "2026-12-07T00:06:57.200Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse",
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "ea67c861",
-      "content_hash": "efca9055511625458cdc0f9b80f679f724fb5b64587bbd6e45738193c461604f",
+      "source_version": "9dd491cb",
+      "content_hash": "04342a9244a312080cca5be09e4db8ef0ee10e0a4a82a279bfa9a5cb1d8f6d6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:50:38.226Z"
+      "persisted_at": "2026-12-07T00:06:57.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e841bf4249098bd4073bc7b2c0d096f93f8fba94bcf28a5adb92d76f62ffd8f",
+      "content_hash": "94a7e47f888062b6720ec5fcee4c8ed6989634c40715741da4ad900b4f881d63",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:34:06.015Z"
+      "persisted_at": "2026-12-07T00:07:03.199Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "afb9c177b331e795658ad9bb470c660a140ad95fb9a55338b067043d3a17e1f9",
+      "content_hash": "f15be0e393dd69e0c90e489cca2b1bcd0560206ed800ebfa7a1a1dde05fb9a4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:34:06.294Z"
+      "persisted_at": "2026-12-07T00:07:03.444Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -246836,8 +246836,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "ea67c861",
-      "content_hash": "4c97299c0248c0ce1e1b7d1fac27320d905753357a8a0cd8197ffba038e526db",
+      "source_version": "9dd491cb",
+      "content_hash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -246940,6 +246940,11 @@
           "number": 12485,
           "title": "Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12675,
+          "title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246947,7 +246952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:50:36.857Z",
+      "verified_at": "2026-12-07T00:06:56.315Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247041,9 +247046,9 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "d21981c4dbb1973adf10574176d4231ace3059ad1fe7f80fb7fdfb2c0bb82b61",
+      "content_hash": "74239263ae36edf992d2dc21cb51379dfa9499a1b62440958debb56dc944d8f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:54:12.361Z"
+      "persisted_at": "2026-12-07T00:07:01.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning",
@@ -247053,9 +247058,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "beccb0d16e6d9bdc8b08a34eb2c4f6e310c8558580b839a8872ae79ccfc62eea",
+      "content_hash": "97dca162573df1d9cc7c8a6a30ef7f4b51a2a57ff59ee9fb0698040ddb1402c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:50:44.640Z"
+      "persisted_at": "2026-12-07T00:07:02.238Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -369722,13 +369727,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A3E7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GGZY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b21cb13da82710424a9127791a741cd407d6d9cf04125bbb1a70880dd904e46f",
+      "content_hash": "9e57fea46dfd45fb62ca024cee1efe290ae0cb297e994640b528508901754b6d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:34:05.747Z"
+      "persisted_at": "2026-12-07T00:07:02.929Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437206,13 +437211,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A4FW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GHZ1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "74c0edd0a77738a5b0f7610265975d958a6681a8b8c36752d7cd55d4d450796b",
+      "content_hash": "31cd89fced474f82b639a8722ec32773308c757697eecae32e4b010213447df8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:34:07.100Z"
+      "persisted_at": "2026-12-07T00:07:04.190Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -439975,6 +439980,32 @@
       "content_hash": "3fdf7aaca18ffeacf7e321498ed8d2fe1ada79df06c3b37fb76829af6c3e13b2",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T23:56:44.913Z"
+    },
+    "rule-12675": {
+      "learning_id": "rule-12675",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12675,
+      "title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "9dd491cb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T00:06:56.315Z"
+    },
+    "candidate_directive-backfilldistroless-run-clickhouse-local-without-tmp-in-the-distroless-d": {
+      "item_id": "candidate_directive-backfilldistroless-run-clickhouse-local-without-tmp-in-the-distroless-d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GG29-backfilldistroless-run-clickhouse-local-without-tmp-in-the-distroless-d.md",
+      "title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "38d944e25d8605391ac2e528679dae6f05a12ac9413d6fc446e94d2f74f3b1da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T00:07:01.717Z"
     }
   },
   "ai-builder-brain": {

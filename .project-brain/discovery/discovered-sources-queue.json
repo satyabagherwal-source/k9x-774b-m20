@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T23:56:46.030Z",
+  "updated_at": "2026-12-07T00:07:01.361Z",
   "stats": {
-    "total_discovered": 15129,
-    "approved_pending_harvest": 14384,
+    "total_discovered": 15135,
+    "approved_pending_harvest": 14387,
     "harvested_count": 0,
-    "rejected_count": 745,
+    "rejected_count": 748,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14374,
+      "COMMUNITY_AND_EXPERT": 14380,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -327653,6 +327653,117 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-2D478264EB9D": {
+      "id": "SRC-2D478264EB9D",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/116042",
+      "title": "https://github.com/ClickHouse/ClickHouse/pull/116042",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:07:00.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-8FAC4180FDAC": {
+      "id": "SRC-8FAC4180FDAC",
+      "url": "https://github.com/ClickHouse/ClickHouse/actions/runs/47657971230",
+      "title": "https://github.com/ClickHouse/ClickHouse/actions/runs/47657971230",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:07:00.848Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-D3D961222C31": {
+      "id": "SRC-D3D961222C31",
+      "url": "http://archive.ubuntu.com|g",
+      "title": "http://archive.ubuntu.com|g",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T00:07:00.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-F77097BC309D": {
+      "id": "SRC-F77097BC309D",
+      "url": "http://ports.ubuntu.com|g",
+      "title": "http://ports.ubuntu.com|g",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T00:07:01.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-90318897E9DC": {
+      "id": "SRC-90318897E9DC",
+      "url": "http://security.ubuntu.com|g",
+      "title": "http://security.ubuntu.com|g",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T00:07:01.237Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-075007689327": {
+      "id": "SRC-075007689327",
+      "url": "https://github.com/ClickHouse/ClickHouse/issues/137457",
+      "title": "https://github.com/ClickHouse/ClickHouse/issues/137457",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:07:01.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }

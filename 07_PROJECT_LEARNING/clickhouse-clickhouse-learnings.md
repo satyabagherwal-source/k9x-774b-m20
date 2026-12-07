@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `ea67c861`  
+> **Source Version**: `9dd491cb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T21:50:35.723Z  
+> **Timestamp**: 2026-12-07T00:06:55.162Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:50:35.718Z  
+> **Harvest Timestamp**: 2026-12-07T00:06:55.036Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51383 stars
+- **Stars / Engagement**: 51409 stars
 
 ---
 
@@ -1570,67 +1570,337 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7189decd` (2026-12-05)
-**Commit Message**: Merge pull request #137919 from ClickHouse/fix-flaky-04656-pin-max-threads
+### Incident Patch 1: `5e0ed8cd` (2026-12-06)
+**Commit Message**: Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles
 
-Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort`
+`BackfillDistroless` rebuilds the distroless images of every tracked release from the
+`Dockerfile.distroless` files of master, with the packages of that release. Since
+https://github.com/ClickHouse/ClickHouse/pull/116042 these files pass `--tmp` to `clickhouse local`
+in the steps that check the installation. The releases before 26.11 do not have this option, so the
+build of every such release fails:
 
-**File**: `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql` (modified, +4/-0)
+    RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
+    Code: 552. DB::Exception: Unrecognized option '--tmp'. Maybe you meant ['--time']. (UNRECOGNIZED_ARGUMENTS)
+
+The workflow passed in all 38 runs from 2026-09-11 to 2026-10-24 and failed in all 24 runs since
+2026-10-28, the day that pull request was merged. The last one:
+https://github.com/ClickHouse/ClickHouse/actions/runs/47657971230
+
+The option does nothing for these two images. `clickhouse local` runs there in the `ch-builder` stage,
+and only `/output` is copied from that stage, so the default data directory that a newer binary creates
+in the home never gets into the image. Run `clickhouse local` without the option,
+
+**File**: `docker/keeper/Dockerfile.distroless` (modified, +6/-3)
 ```diff
-@@ -8,6 +8,10 @@
- SET serialize_query_plan = 0;
+@@ -98,9 +98,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
+     fi
  
- SET max_rows_to_group_by = 0;
-+-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
-+-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
-+-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
-+SET max_threads = 4;
- -- CI randomizes query_plan_max_limit_for_top_k_optimization (can be tiny); pin it.
- SET query_plan_max_limit_for_top_k_optimization = 1000;
- SET enable_group_by_top_k_optimization = 1;
+ # Fall back to installation from the ClickHouse repository.
+-# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
++# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
++# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
++# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
++# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
+ # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
+-RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
++RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
+     ; apt_update \
+     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
+@@ -132,7 +135,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+ # Verify the installation.
+ # Use "clickhouse local" (not "clickhouse-local") because the clickhouse-local symlink
+ # is provided by clickhouse-server which is not installed here.
+-RUN clickhouse local --tmp -q 'SELECT version()'
++RUN clickhouse local -q 'SELECT version()'
+ 
+ ARG DEFAULT_DATA_DIR="/var/lib/clickhouse"
+ ARG DEFAULT_LOG_DIR="/var/log/clickhouse-keeper"
+```
+
+**File**: `docker/server/Dockerfile.distroless` (modified, +6/-3)
+```diff
+@@ -105,9 +105,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
+     fi
+ 
+ # Fall back to installation from the ClickHouse repository.
+-# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
++# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
++# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
++# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
++# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
+ # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
+-RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
++RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
+     ; apt_update \
+     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
+@@ -139,7 +142,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+ #docker-official-library:on
+ 
+ # Verify the installation.
+-RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
++RUN clickhouse-local -q 'SELECT * FROM system.build_options'
+ 
+ # Assemble the output directory tree that will be COPYed into the distroless image.
+ # Symlinks pointing to /usr/bin/clickhouse are preserved by Docker COPY.
 ```
 
 ---
 
-### Incident Patch 2: `f6e178ad` (2026-12-05)
-**Commit Message**: Merge pull request #137881 from groeneai/fix-01814-in-order-block-bytes-clamp
+### Incident Patch 2: `89c43325` (2026-12-06)
+**Commit Message**: Merge pull request #138041 from ClickHouse/revert-137993-revert-137928-no-merge-functions-aarch64
 
-Fix flaky test `01814_distributed_push_down_limit`
+Revert "Revert "Do not merge functions in the aarch64 release build until the alias crash of lld is solved""
 
-**File**: `tests/queries/0_stateless/01814_distributed_push_down_limit.sh` (modified, +1/-0)
+**File**: `CMakeLists.txt` (modified, +12/-13)
 ```diff
-@@ -1,5 +1,6 @@
- #!/usr/bin/env bash
- # Tags: distributed
-+# Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
- 
- # shellcheck disable=SC2206
- 
+@@ -723,20 +723,19 @@ if (ENABLE_THINLTO AND NOT ENABLE_TESTS AND NOT SANITIZE)
+         # The cost in diagnostics is the one of `--icf=all`: a stack trace or a profile attributes a merged function
+         # to the remaining copy, or to no function in the last case.
+         option (ENABLE_MERGE_FUNCTIONS "Merge identical functions in the ThinLTO backend of lld" ON)
+-        if (ENABLE_MERGE_FUNCTIONS)
++        # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
++        # of a jump to it, when the address of the function is not significant: constructors, destructors and
++        # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
++        # are not free: each one is one more line of the instruction cache in the code that runs once per block.
++        # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
++        # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
++        # instructions, and the binary with aliases 0-9%.
++        # But lld 23 crashes in the pass with this option (https://github.com/ClickHouse/ClickHouse/issues/137457):
++        # in the x86-64 build, and in the aarch64 build as well, where it failed every `Build (arm_release)` of
++        # master and a third of the builds of pull requests. So the option is not used: x86-64 merges with the
++        # jumps, and aarch64, where the jumps cost that much, does not merge until the crash is solved.
++        if (ENABLE_MERGE_FUNCTIONS AND NOT ARCH_AARCH64)
+             set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-enable-merge-functions")
+-            # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
+-            # of a jump to it, when the address of the function is not significant: constructors, destructors and
+-            # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
+-            # are not free: each one is one more line of the instruction cache in the code that runs once per block.
+-            # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
+-            # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
+-            # instructions, and the binary with aliases 0-9%.
+-            # lld 23 crashes in the pass with this option in the x86-64 build
+-            # (https://github.com/ClickHouse/ClickHouse/issues/137457), so it is used on aarch64 only.
+-            if (ARCH_AARCH64)
+-                set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-mergefunc-use-aliases")
+-            endif ()
+         endif ()
+         # lld caches the native object of each ThinLTO backend job, so a later link optimizes only the modules whose inputs changed.
+         option (ENABLE_THINLTO_CACHE "Cache the ThinLTO backend results of lld between links" ON)
 ```
 
 ---
 
-### Incident Patch 3: `fab5594b` (2026-12-05)
-**Commit Message**: Merge pull request #137884 from groeneai/fix-04537-in-order-block-bytes-clamp
+### Incident Patch 3: `72929a94` (2026-12-06)
+**Commit Message**: Merge pull request #138059 from groeneai/http-error-path-no-throw-on-memory-limit
 
-Fix flaky test `04537_aggregation_in_order_serialized_keys`
+Do not throw `MEMORY_LIMIT_EXCEEDED` on the error path of the HTTP handler
 
-**File**: `tests/queries/0_stateless/04537_aggregation_in_order_serialized_keys.sql` (modified, +1/-0)
+**File**: `src/Server/HTTP/WriteBufferFromHTTPServerResponse.cpp` (modified, +3/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+-- Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
- -- Regression test for a quadratic blowup in aggregation in order that showed up as a
- -- "Hung check failed, possible deadlock found" in the server-side AST fuzzer stress test.
- --
+@@ -8,6 +8,7 @@
+ #include <IO/WriteIntText.h>
+ #include <Common/ErrorCodes.h>
+ #include <Common/Exception.h>
++#include <Common/LockMemoryExceptionInThread.h>
+ #include <Common/StackTrace.h>
+ #include <Common/getRandomASCIIString.h>
+ #include <Common/logger_useful.h>
+@@ -412,6 +413,8 @@ bool WriteBufferFromHTTPServerResponse::cancelWithException(HTTPServerRequest &
+     }
+     catch (...)
+     {
++        /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
++        LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
+         tryLogCurrentException(__PRETTY_FUNCTION__, "Failed to send exception to the response write buffer.");
+ 
+         if (use_compression_buffer)
+```
+
+**File**: `src/Server/HTTP/sendExceptionToHTTPClient.cpp` (modified, +12/-14)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ #include <Server/HTTP/HTTPServerRequest.h>
+ #include <Server/HTTP/HTTPServerResponse.h>
++#include <Common/LockMemoryExceptionInThread.h>
+ #include <Common/Logger.h>
+ #include <Common/logger_useful.h>
+ 
+@@ -10,6 +11,7 @@ namespace DB
+ {
+ 
+ void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & response) noexcept
++try
+ {
+     auto input_stream = request.getStream();
+     if (input_stream->isCanceled())
+@@ -35,23 +37,19 @@ void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & resp
+         {
+             response.setKeepAlive(false);
+         }
+-        else
++        else if (!input_stream->eof())
+         {
+-            try
+-            {
+-                if (!input_stream->eof())
+-                {
+-                    size_t ignored_bytes = input_stream->ignoreAll();
+-                    LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
+-                }
+-            }
+-            catch (...)
+-            {
+-                tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
+-                response.setKeepAlive(false);
+-            }
++            size_t ignored_bytes = input_stream->ignoreAll();
++            LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
+         }
+     }
+ }
++catch (...)
++{
++    /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
++    LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
++    tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
++    response.setKeepAlive(false);
++}
+ 
+ }
+```
+
+**File**: `src/Server/tests/gtest_http_server_request.cpp` (modified, +99/-0)
+```diff
+@@ -3,7 +3,13 @@
+ #include <Server/HTTP/HTTPContext.h>
+ #include <Server/HTTP/HTTPServerRequest.h>
+ #include <Server/HTTP/HTTPServerResponse.h>
++#include <Server/HTTP/WriteBufferFromHTTPServerResponse.h>
++#include <Server/HTTP/sendExceptionToHTTPClient.h>
++#include <Common/CurrentMemoryTracker.h>
++#include <Common/CurrentThread.h>
++#include <Common/MemoryTracker.h>
+ #include <Common/NetException.h>
++#include <Common/ThreadStatus.h>
+ 
+ #include <Poco/Exception.h>
+ #include <Poco/Net/HTTPServerParams.h>
+@@ -23,6 +29,7 @@
+ namespace DB::ErrorCodes
+ {
+     extern const int NETWORK_ERROR;
++    extern const int MEMORY_LIMIT_EXCEEDED;
+ }
+ 
+ namespace
+@@ -126,3 +133,95 @@ TEST(HTTPServerRequest, RestoresBodyTimeoutsAfterReadingHeaders)
+     EXPECT_EQ(connection.server->getReceiveTimeout(), context->getReceiveTimeout());
+     EXPECT_EQ(connection.server->getSendTimeout(), context->getSendTimeout());
+ }
++
++/// Sanitizers replace `operator new`, so its allocations are not tracked and cannot hit the memory limit.
++#if !defined(SANITIZER)
++namespace
++{
++
++/// While armed, every tracked allocation throws `MEMORY_LIMIT_EXCEEDED`.
++class MemoryLimitReached
++{
++public:
++    MemoryLimitReached()
++    {
++        DB::MainThreadStatus::getInstance();
++        auto & thread = DB::CurrentThread::get();
++        saved_untracked_limit = thread.untracked_memory_limit;
++        saved_thread_hard_limit = thread.memory_tracker.getHardLimit();
++        saved_total_hard_limit = total_memory_tracker.getHardLimit();
++        saved_min_alloc_to_throw = CurrentMemoryTracker::getMinAllocationSizeBytesToThrow();
++
++        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(1);
++        thread.untracked_memory_limit = 0;
++        DB::CurrentThread::flushUntrackedMemory();
++        total_memory_tracker.resetCounters();
++        thread.memory_tracker.resetCounters();
++        total_memory_tracker.setHardLimit(1);
++        thread.memory_tracker.setHardLimit(1);
++    }
++
++    ~MemoryLimitReached() { disarm(); }
++
++    void disarm()
++    {
++        if (!armed)
++            return;
++        armed = false;
++        auto & thread = DB::CurrentThread::get();
++        total_memory_tracker.setHardLimit(saved_total_hard_limit);
++        thread.memory_tracker.setHardLimit(saved_thread_hard_limit);
++        thread.untracked_memory_limit = saved_untracked_limit;
++        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(saved_min_alloc_to_throw);
++    }
++
++private:
++    bool armed = true;
++    Int64 saved_untracked_limit = 0;
++    Int64 saved_thread_hard_limit = 0;
++    Int64 saved_total_hard_limit = 0;
++    UInt64 saved_min_alloc_to_throw = 0;
++};
++
++}
++
++/// `drainRequestIfNeeded` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
++TEST(HTTPServerRequest, DrainDoesNotThrowOnMemoryLimit)
++{
++    LoopbackConnection connection(/* reset_on_read */ false);
++    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
++    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
++
++    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
++    DB::HTTPServerResponse response(session);
++    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
++    response.setKeepAlive(true);
++
++    MemoryLimitReached memory_limit_reached;
++    DB::drainRequestIfNeeded(request, response);
++    memory_limit_reached.disarm();
++
++    EXPECT_FALSE(response.getKeepAlive());
++}
++
++/// `cancelWithException` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
++TEST(WriteBufferFromHTTPServerResponse, CancelWithExceptionDoesNotThrowOnMemoryLimit)
++{
++    LoopbackConnection connection(/* reset_on_read */ false);
++    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
++    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
++
++    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
++    DB::HTTPServerResponse response(session);
++    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
++    response.setKeepAlive(true);
++    DB::WriteBufferFromHTTPServerResponse out(response, /* is_http_method_head */ false);
++
++    MemoryLimitReached memory_limit_reached;
++    const bool sent = out.cancelWithException(request, DB::ErrorCodes::MEMORY_LIMIT_EXCEEDED, "test", nullptr);
++    memory_limit_reached.disarm();
++
++    EXPECT_FALSE(sent);
++    EXPECT_TRUE(out.isCanceled());
++}
++#endif
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #137940** (2026-12-05): Do not use `MD5` in the test of all attribute types of hashed dictionaries (@alexey-milovidov)
-- **PR #137929** (closed): Do not merge identical functions in the aarch64 release build: lld crashes, `Build (arm_release)` fails on master (@alexey-milovidov)
-- **PR #137919** (2026-12-05): Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort` (@alexey-milovidov)
-- **PR #137914** (2026-12-05): Bring the fish back to the CI report page (@alexey-milovidov)
-- **PR #137907** (2026-12-05): Do not skip PRs with an `UNKNOWN` merge state in `enqueue_reviewed_prs.py` (@alexey-milovidov)
-- **PR #137906** (2026-12-05): Fix wrong results of `rowNumberInAllBlocks` and other stateful functions when an index skips granules below them (@groeneai)
+- **PR #138122** (2026-12-06): Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles (@alexey-milovidov)
+- **PR #138099** (2026-12-06): Fix flaky test_shutdown_cancels_backup (@groeneai)
+- **PR #138097** (2026-12-06): Do not resolve a table the user may not list in `system.columns` (@groeneai)
+- **PR #138095** (2026-12-06): Add Note For AI (@Michicosun)
+- **PR #138092** (2026-12-06): Do not throw `MEMORY_LIMIT_EXCEEDED` from the `noexcept` `ThreadPool::trySchedule` (@groeneai)
+- **PR #138091** (2026-12-06): UNIQUE KEY: skip parts whose key range misses the inserted keys (@murphy-4o)
 
 ---
 
@@ -1650,31 +1920,35 @@ Fix flaky test `04537_aggregation_in_order_serialized_keys`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql
+## X. `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D
 
 **RULE**:
-When implementing operations in `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/keeper/Dockerfile.distroless`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7189decd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e0ed8cd`: `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/keeper/Dockerfile.distroless`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
--- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
--- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
--- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
-SET max_threads = 4;
+# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
+# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
+# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
+# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
+RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+RUN clickhouse local -q 'SELECT version()'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
+RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
+RUN clickhouse local --tmp -q 'SELECT version()'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7189decd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e0ed8cd` are properly handled with clean fallback behavior.

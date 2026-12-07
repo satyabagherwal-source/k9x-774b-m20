@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T23:56:46.460Z",
+  "last_updated": "2026-12-07T00:07:04.190Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,14 +68061,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-A3E7",
+      "id": "CD-GGZY",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-A3E7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GGZY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-07",
       "domain_letter": "H"
     },
     {
@@ -114105,14 +114105,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-A4FW",
+      "id": "CD-GHZ1",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-A4FW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GHZ1-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-07",
       "domain_letter": "G"
     },
     {
@@ -115972,6 +115972,44 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-154062-do-not-cache-the-bind-data-of-the-single.md",
       "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-GG29",
+      "directive_title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
+      "source_repo": "clickhouse-clickhouse-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GG29-backfilldistroless-run-clickhouse-local-without-tmp-in-the-distroless-d.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F6C7A4",
+      "directive_title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clickhouse-clickhouse",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F6C7A4--backfilldistroless-run-clickhouse-local.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-842E17",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-842E17-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-057D37",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-057D37-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-07"
     }
   ]
 }

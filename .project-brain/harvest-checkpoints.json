@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T23:56:39.351Z",
+  "last_updated": "2026-12-07T00:06:56.639Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "4c97299c0248c0ce1e1b7d1fac27320d905753357a8a0cd8197ffba038e526db",
-      "verified_at": "2026-12-05T21:50:37.252Z",
+      "content_hash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
+      "verified_at": "2026-12-07T00:06:56.638Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:50:37.252Z"
+      "last_updated": "2026-12-07T00:06:56.638Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",

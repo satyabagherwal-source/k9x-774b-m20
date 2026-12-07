@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "ea67c861",
+    "sourceVersion": "9dd491cb",
     "license": "Apache-2.0",
-    "contentHash": "4c97299c0248c0ce1e1b7d1fac27320d905753357a8a0cd8197ffba038e526db",
-    "lastHarvestedAt": "2026-12-05T21:50:37.243Z",
+    "contentHash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
+    "lastHarvestedAt": "2026-12-07T00:06:56.629Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {

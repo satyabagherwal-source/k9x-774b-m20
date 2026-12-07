@@ -16805,3 +16805,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-06T23:56:23.613Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `d159f818` | Multi-dimensional audit evidence | 2026-12-06T23:56:34.344Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `604c21e7` | Multi-dimensional audit evidence | 2026-12-06T23:56:39.339Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `9dd491cb` | Multi-dimensional audit evidence | 2026-12-07T00:06:56.629Z |
