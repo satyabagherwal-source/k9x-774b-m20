@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T05:04:25.782Z",
+  "last_updated": "2026-12-07T05:16:05.996Z",
   "total_verified_learnings": 9244,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31756,
+  "total_items": 31758,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcc23a466f593702ab427b43689d79408e88c3bb214aadec92065ae574c00508",
+      "content_hash": "6fde52ee01f4a339813667d826d20c1928ce8e3dd4a34f75f68da4ff8ab7dbc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:04:24.237Z"
+      "persisted_at": "2026-12-07T05:16:05.671Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "304ea62f4ef66a44fa4eca80e7f9213fe0a9576277e80ef564be4223dbcc4bfe",
+      "content_hash": "bff2a052cf2048eac3d396097f46e062bca4804076d13cb6213620dc387736c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:04:24.507Z"
+      "persisted_at": "2026-12-07T05:16:05.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213093,8 +213093,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "63a80af7",
-      "content_hash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
+      "source_version": "8bf44554",
+      "content_hash": "dd1db79890bf8e5ab3339e914e060dc3be3fb7a3c28402be1f72c31dd57d553d",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213177,6 +213177,11 @@
           "number": 12512,
           "title": "PR template: call out module API changes in rollback safety",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12701,
+          "title": "Bump versions to 2.17.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213184,7 +213189,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T02:32:38.641Z",
+      "verified_at": "2026-12-07T05:15:56.794Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213238,10 +213243,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "63a80af7",
-      "content_hash": "af996856744b153a708b5774ff4669ce006dce21f3dbc6e8829fb6e845ea35e7",
+      "source_version": "8bf44554",
+      "content_hash": "d804bb0ef1936da168529dd72f501b0ee2721a4ec2af56e3e7c589f63df2a9dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T02:32:39.756Z"
+      "persisted_at": "2026-12-07T05:15:58.239Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -221023,9 +221028,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cca1fa91cd0be67c77cc6e2653507af1a8e95ba74ae455afc3e2f8732288844c",
+      "content_hash": "179eb7ae14e1b1af0dbe33c907f633d00daaf2e7a21d430044a551d6d06f8b8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:22:02.081Z"
+      "persisted_at": "2026-12-07T05:16:04.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221035,9 +221040,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "954e90691ffc2f111c428686aa86827752f14a9b8e9fe52bf1131e103b4a212a",
+      "content_hash": "40691b7dd852a100f80e36a1260ee447c93ac6df096f8252cc6ccdd35395ed39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:22:02.322Z"
+      "persisted_at": "2026-12-07T05:16:04.386Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -290410,10 +290415,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "2b1a6c49",
-      "content_hash": "b3537b515c3828bc3ce66190f7157d73f5706508af1e6a8ae322522b211e0803",
+      "source_version": "8bf44554",
+      "content_hash": "6531d5aeee73270f99857e9cf8df4ad595db6488ddeffde3eb834e97af2553da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:46:09.548Z"
+      "persisted_at": "2026-12-07T05:15:57.916Z"
     },
     "candidate_directive-docs-fix-daily-docs-audit-drift": {
       "item_id": "candidate_directive-docs-fix-daily-docs-audit-drift",
@@ -290435,9 +290440,9 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9afa797c7935bf2e633ad7ce673d7aeb0cd20d28b77fe0999d64f4637a4b09c",
+      "content_hash": "4092255d99bfe1390c27408ef6299377ac63c013de753b305b798bd20c2542eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:46:16.575Z"
+      "persisted_at": "2026-12-07T05:16:02.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb-lear",
@@ -290447,9 +290452,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd278d7316dae35a72d6d6a043ef63fc493850c90273420c5e63ffe2f7f06e70",
+      "content_hash": "8068d682d6ef909bddfa343658866632ce9f3f9504bdf8b954800e6d93db4c8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T02:32:45.354Z"
+      "persisted_at": "2026-12-07T05:16:02.705Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -358849,13 +358854,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XRJK-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HV5H-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "11a57ef24933b95e19a5851c6556b9eef0a7d2af3bb95418225aa8807155c639",
+      "content_hash": "ec4399aeb7c87873f090f8b284f7ba0f574f61fd12ee400b2a30eb7a186b3f6d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:32:26.289Z"
+      "persisted_at": "2026-12-07T05:16:03.701Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -369842,13 +369847,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2V8V-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HWE1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a833c6c4239e1ef0e7bc43165300bc8a5c25f919c0da96f11ac4d10c50c30f81",
+      "content_hash": "e673ba62f5826cac537ac0014f93c8f65dcf6a66ba78fc6d98bc5477075d0e46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:04:23.986Z"
+      "persisted_at": "2026-12-07T05:16:05.312Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -441206,6 +441211,32 @@
       "content_hash": "108e8fecd60a0a6cfca17cc8810325b78e1e2ace465a4acf4359f5fce2b5d8c5",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T05:04:23.057Z"
+    },
+    "rule-12701": {
+      "learning_id": "rule-12701",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12701,
+      "title": "Bump versions to 2.17.1",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "8bf44554",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T05:15:56.794Z"
+    },
+    "candidate_directive-bump-versions-to-2-17-1": {
+      "item_id": "candidate_directive-bump-versions-to-2-17-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HTUM-bump-versions-to-2-17-1.md",
+      "title": "Bump versions to 2.17.1",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2d22659cee4e7bdf1911921d51baafbd0efc60c1dada5c642344cfec763b007",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T05:16:02.016Z"
     }
   },
   "ai-builder-brain": {

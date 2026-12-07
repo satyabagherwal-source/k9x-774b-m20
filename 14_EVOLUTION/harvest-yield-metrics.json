@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T05:04:14.555Z",
-  "total_cycles_completed": 15878,
-  "total_learnings_persisted": 15878,
-  "total_rules_promoted": 13749,
+  "last_updated": "2026-12-07T05:15:57.185Z",
+  "total_cycles_completed": 15879,
+  "total_learnings_persisted": 15879,
+  "total_rules_promoted": 13750,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:55:01.200Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:55:10.340Z",
       "repository": "gee1k/uPic",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T05:04:14.555Z",
       "repository": "scrapy-plugins/scrapy-playwright",
       "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T05:15:57.185Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

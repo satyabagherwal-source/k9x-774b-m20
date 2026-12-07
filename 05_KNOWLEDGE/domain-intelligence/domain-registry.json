@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T05:04:25.523Z",
+  "last_updated": "2026-12-07T05:16:05.671Z",
   "total_records": 3552,
   "domains": {
     "A": {
@@ -10285,8 +10285,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fcc23a466f593702ab427b43689d79408e88c3bb214aadec92065ae574c00508",
-      "created_at": "2026-12-07T05:04:24.237Z"
+      "content_hash": "6fde52ee01f4a339813667d826d20c1928ce8e3dd4a34f75f68da4ff8ab7dbc1",
+      "created_at": "2026-12-07T05:16:05.671Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12943,8 +12943,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "cca1fa91cd0be67c77cc6e2653507af1a8e95ba74ae455afc3e2f8732288844c",
-      "created_at": "2026-12-07T04:22:02.081Z"
+      "content_hash": "179eb7ae14e1b1af0dbe33c907f633d00daaf2e7a21d430044a551d6d06f8b8b",
+      "created_at": "2026-12-07T05:16:04.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -29826,8 +29826,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "b3537b515c3828bc3ce66190f7157d73f5706508af1e6a8ae322522b211e0803",
-      "created_at": "2026-12-05T03:46:09.548Z"
+      "content_hash": "6531d5aeee73270f99857e9cf8df4ad595db6488ddeffde3eb834e97af2553da",
+      "created_at": "2026-12-07T05:15:57.916Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -29835,8 +29835,8 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-learnings-technical-construction-intelligence-clockwor.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "d9afa797c7935bf2e633ad7ce673d7aeb0cd20d28b77fe0999d64f4637a4b09c",
-      "created_at": "2026-12-05T03:46:16.575Z"
+      "content_hash": "4092255d99bfe1390c27408ef6299377ac63c013de753b305b798bd20c2542eb",
+      "created_at": "2026-12-07T05:16:02.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants",

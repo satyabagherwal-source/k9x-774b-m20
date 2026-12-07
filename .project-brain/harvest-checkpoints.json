@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T05:04:14.559Z",
+  "last_updated": "2026-12-07T05:15:57.189Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
-      "verified_at": "2026-12-06T02:32:38.970Z",
+      "content_hash": "dd1db79890bf8e5ab3339e914e060dc3be3fb7a3c28402be1f72c31dd57d553d",
+      "verified_at": "2026-12-07T05:15:57.188Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:32:38.970Z"
+      "last_updated": "2026-12-07T05:15:57.188Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",

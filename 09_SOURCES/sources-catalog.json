@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "63a80af7",
+    "sourceVersion": "8bf44554",
     "license": "NOASSERTION",
-    "contentHash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
-    "lastHarvestedAt": "2026-12-06T02:32:38.961Z",
+    "contentHash": "dd1db79890bf8e5ab3339e914e060dc3be3fb7a3c28402be1f72c31dd57d553d",
+    "lastHarvestedAt": "2026-12-07T05:15:57.177Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {

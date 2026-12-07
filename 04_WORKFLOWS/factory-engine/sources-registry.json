@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T04:21:57.959Z",
+    "lastChecked": "2026-12-07T05:15:54.160Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T04:21:57.959Z"
+    "lastVerified": "2026-12-07T05:15:54.160Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T05:04:20.947Z",
-    "lastVerified": "2026-12-07T05:04:20.947Z",
+    "lastChecked": "2026-12-07T05:16:01.114Z",
+    "lastVerified": "2026-12-07T05:16:01.114Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1172,12 +1172,12 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T02:32:37.515Z",
-    "lastVerified": "2026-12-06T02:32:37.515Z",
+    "lastChecked": "2026-12-07T05:15:55.297Z",
+    "lastVerified": "2026-12-07T05:15:55.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
+    "contentHash": "dd1db79890bf8e5ab3339e914e060dc3be3fb7a3c28402be1f72c31dd57d553d",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -4737,9 +4737,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-06T04:07:15.576Z",
+    "lastChecked": "2026-12-07T05:15:46.673Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-06T04:07:15.576Z"
+    "lastVerified": "2026-12-07T05:15:46.673Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -6423,9 +6423,9 @@
   "resocoder-flutter-tdd-clean-architecture-course": {
     "name": "flutter-tdd-clean-architecture-course",
     "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
-    "lastChecked": "2026-12-04T10:01:21.562Z",
+    "lastChecked": "2026-12-07T05:15:44.185Z",
     "revisionIdentifier": "6c515614",
-    "lastVerified": "2026-12-04T10:01:21.562Z"
+    "lastVerified": "2026-12-07T05:15:44.185Z"
   },
   "someengineering-fixinventory": {
     "name": "fixinventory",
@@ -7578,9 +7578,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-05T20:55:50.878Z",
+    "lastChecked": "2026-12-07T05:15:39.184Z",
     "revisionIdentifier": "b6241e09",
-    "lastVerified": "2026-12-05T20:55:50.878Z"
+    "lastVerified": "2026-12-07T05:15:39.184Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -10628,9 +10628,9 @@
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-splash",
-    "lastChecked": "2026-12-03T00:40:07.022Z",
+    "lastChecked": "2026-12-07T05:15:41.688Z",
     "revisionIdentifier": "72a87882",
-    "lastVerified": "2026-12-03T00:40:07.022Z"
+    "lastVerified": "2026-12-07T05:15:41.688Z"
   },
   "lessica-trollfools": {
     "name": "TrollFools",
@@ -14975,8 +14975,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T23:44:07.518Z",
-    "lastVerified": "2026-12-06T23:44:07.518Z",
+    "lastChecked": "2026-12-07T05:15:49.167Z",
+    "lastVerified": "2026-12-07T05:15:49.167Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
