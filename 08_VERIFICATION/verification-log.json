@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-5OLP",
-    "timestamp": "2026-12-05T07:23:12.973Z",
-    "repository": "RightNowAI/duplex-v0",
-    "learningId": "learn-huggingface-rightnowai-duplex-v0",
-    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-LQ00",
-    "timestamp": "2026-12-05T07:35:41.280Z",
-    "repository": "Qwen/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-LVY4",
     "timestamp": "2026-12-05T07:35:48.988Z",
     "repository": "rainbow-me/rainbow",
@@ -7490,6 +7460,36 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VRQ5",
+    "timestamp": "2026-12-07T14:18:45.149Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VTHL",
+    "timestamp": "2026-12-07T14:18:47.433Z",
+    "repository": "goose3/goose3",
+    "learningId": "learn-github-goose3-goose3",
+    "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

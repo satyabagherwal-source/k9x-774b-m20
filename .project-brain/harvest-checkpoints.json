@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T14:08:09.885Z",
+  "last_updated": "2026-12-07T14:18:47.448Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14826,14 +14826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goose3-goose3",
-      "content_hash": "a0042968f60d3e6108a210e717f4974540cd6dae6b83ac6fe3a2e6547cf8bd1b",
-      "verified_at": "2026-10-20T01:33:47.594Z",
+      "content_hash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
+      "verified_at": "2026-12-07T14:18:47.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-20T01:33:47.594Z"
+      "last_updated": "2026-12-07T14:18:47.447Z"
     },
     "jaywcjlove/DevHub": {
       "repository": "jaywcjlove/DevHub",
@@ -18516,14 +18516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yyjeqhc-webcodex",
-      "content_hash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
-      "verified_at": "2026-12-02T11:45:37.465Z",
+      "content_hash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
+      "verified_at": "2026-12-07T14:18:45.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:45:37.465Z"
+      "last_updated": "2026-12-07T14:18:45.164Z"
     },
     "MiniMaxAI/MiniMax-H3-Image": {
       "repository": "MiniMaxAI/MiniMax-H3-Image",

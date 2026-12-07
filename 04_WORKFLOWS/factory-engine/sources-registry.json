@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T13:29:47.596Z",
+    "lastChecked": "2026-12-07T14:18:54.884Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T13:29:47.596Z"
+    "lastVerified": "2026-12-07T14:18:54.884Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T14:08:13.496Z",
-    "lastVerified": "2026-12-07T14:08:13.496Z",
+    "lastChecked": "2026-12-07T14:18:54.895Z",
+    "lastVerified": "2026-12-07T14:18:54.895Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2052,12 +2052,12 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T06:51:38.366Z",
-    "lastVerified": "2026-12-07T06:51:38.366Z",
+    "lastChecked": "2026-12-07T14:18:50.064Z",
+    "lastVerified": "2026-12-07T14:18:50.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2066,7 +2066,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "077c6693"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -3843,9 +3844,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-06T09:55:04.879Z",
+    "lastChecked": "2026-12-07T14:18:52.386Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-06T09:55:04.879Z"
+    "lastVerified": "2026-12-07T14:18:52.386Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -7065,12 +7066,12 @@
     "lastVerified": "2026-12-07T07:15:11.988Z"
   },
   "temporalio-temporal": {
-    "name": "temporalio/temporal",
+    "name": "temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T13:26:22.225Z",
-    "lastVerified": "2026-12-06T13:26:22.225Z",
+    "lastChecked": "2026-12-07T14:18:47.591Z",
+    "lastVerified": "2026-12-07T14:18:47.591Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
@@ -7079,7 +7080,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c973d3f2"
   },
   "dragonflydb-dragonfly": {
     "name": "dragonfly",
@@ -8379,9 +8381,9 @@
   "pointfreeco-swift-composable-architecture": {
     "name": "swift-composable-architecture",
     "officialUrl": "https://github.com/pointfreeco/swift-composable-architecture",
-    "lastChecked": "2026-12-04T20:24:51.678Z",
+    "lastChecked": "2026-12-07T14:18:44.892Z",
     "revisionIdentifier": "bf66bd83",
-    "lastVerified": "2026-12-04T20:24:51.678Z"
+    "lastVerified": "2026-12-07T14:18:44.892Z"
   },
   "biomejs-biome": {
     "name": "biomejs/biome",
@@ -9065,22 +9067,21 @@
     "lastVerified": "2026-12-04T23:34:38.781Z"
   },
   "yyjeqhc-webcodex": {
-    "name": "webcodex",
+    "name": "yyjeqhc/webcodex",
     "officialUrl": "https://github.com/yyjeqhc/webcodex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T02:54:57.840Z",
-    "lastVerified": "2026-12-06T02:54:57.840Z",
+    "lastChecked": "2026-12-07T14:18:43.359Z",
+    "lastVerified": "2026-12-07T14:18:43.359Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
+    "contentHash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fbf9bd93"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openmoss-team-moss-image-sft": {
     "name": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -11455,11 +11456,21 @@
     "revisionIdentifier": "5e0b1e1b"
   },
   "goose3-goose3": {
-    "name": "goose3",
+    "name": "goose3/goose3",
     "officialUrl": "https://github.com/goose3/goose3",
-    "lastChecked": "2026-12-03T06:55:22.820Z",
-    "revisionIdentifier": "87b6003d",
-    "lastVerified": "2026-12-03T06:55:22.820Z"
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-07T14:18:45.786Z",
+    "lastVerified": "2026-12-07T14:18:45.786Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-goose3-goose3",
+    "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "aheze-popovers": {
     "name": "Popovers",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T14:08:17.755Z",
-  "total_records": 3569,
+  "last_updated": "2026-12-07T14:19:00.063Z",
+  "total_records": 3571,
   "domains": {
     "A": {
       "total": 34,
@@ -3018,7 +3018,7 @@
       ]
     },
     "I": {
-      "total": 210,
+      "total": 212,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3229,7 +3229,9 @@
         "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
         "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian",
         "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-core-invariants",
-        "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar"
+        "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+        "domain_intelligence-content-information-intelligence-goose3-goose3-core-invariants",
+        "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10302,8 +10304,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "22d780e7fc6eb9204d7745a1aeb9309cfb225bfee281a3602421545e327748b5",
-      "created_at": "2026-12-07T14:08:17.755Z"
+      "content_hash": "1f7204fa2a52a31738a0574d7b219182c0668bb6a484240fdf240d843136d906",
+      "created_at": "2026-12-07T14:19:00.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -42669,8 +42671,8 @@
       "title": "Architecture Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-architecture-intelligence-yyjeqhc-webcodex-core-invariants.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "d0650ebb6994a0a5f3b12b231ad51996b2c915cff16f7cdc7a010d92ee604c02",
-      "created_at": "2026-12-01T01:32:25.458Z"
+      "content_hash": "40434a4d6687de817f2a6190c1ed48008eb7e29c7d71470bb7cc0f813b118147",
+      "created_at": "2026-12-07T14:18:45.869Z"
     },
     "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -42678,8 +42680,8 @@
       "title": "Architecture Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-learnings-architecture-intelligence-yyjeqhc-webcodex-learnings-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "ea6abac7cc3c29506053b1423a1a98f34315cc08a92059e9175ad56b57f784d9",
-      "created_at": "2026-12-01T01:32:43.763Z"
+      "content_hash": "0a69e4e23d3e4eaa3353e42e4df62c3fada056472aaa03fefe37c86942fb976b",
+      "created_at": "2026-12-07T14:18:56.203Z"
     },
     "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants",
@@ -62156,6 +62158,24 @@
       "repository": "apache-eventmesh-learnings",
       "content_hash": "23a7565dfd6b136bfc49d004ce9ff7d15461e4e52468a5ff2f74611daa7d7e83",
       "created_at": "2026-12-07T13:42:02.632Z"
+    },
+    "domain_intelligence-content-information-intelligence-goose3-goose3-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-goose3-goose3-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: goose3/goose3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-goose3-goose3-content-information-intelligence-goose3-goose3-core-invariants.md",
+      "repository": "goose3/goose3",
+      "content_hash": "2aede96b5e08bae8b42825a0f2387204f53ab2027e675985586d2d30d666d46d",
+      "created_at": "2026-12-07T14:18:48.132Z"
+    },
+    "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: goose3-goose3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-goose3-goose3-learnings-content-information-intelligence-goose3-goose3-learnings.md",
+      "repository": "goose3-goose3-learnings",
+      "content_hash": "fc2535eb87f44fc2c81b432bbbecece7c0dc6ba7582db93ee4cc00572383fe66",
+      "created_at": "2026-12-07T14:18:58.623Z"
     }
   }
 }

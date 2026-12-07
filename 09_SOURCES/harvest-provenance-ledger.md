@@ -16912,3 +16912,5 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `820c7f00` | Multi-dimensional audit evidence | 2026-12-07T13:57:33.200Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `4a1f1d88` | Multi-dimensional audit evidence | 2026-12-07T14:08:05.258Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1ceef9dd` | Multi-dimensional audit evidence | 2026-12-07T14:08:09.875Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `4b7a6226` | Multi-dimensional audit evidence | 2026-12-07T14:18:45.154Z |
+| `learn-github-goose3-goose3` | `https://github.com/goose3/goose3` | `a5e0a466` | Multi-dimensional audit evidence | 2026-12-07T14:18:47.438Z |

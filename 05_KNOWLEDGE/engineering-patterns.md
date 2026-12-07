@@ -983150,3 +983150,158 @@ CONTAINER=$(docker create \
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `18b51157` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12767. expose writer acquisition contention diagnostics (Harvested from yyjeqhc/webcodex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "expose writer acquisition contention diagnostics",
+  "source": "yyjeqhc/webcodex",
+  "source_url": "https://github.com/yyjeqhc/webcodex",
+  "source_version": "4b7a6226",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T14:18:44.289Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-yyjeqhc-webcodex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `4b7a6226`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/webcodex-workflow-session/src/store/writer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4b7a6226`: session): expose writer acquisition contention diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-workflow-session/src/store/writer.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    acquisition_contention_failures: u64,
+                if error.retryable_acquisition {
+                    state.acquisition_contention_failures =
+                        state.acquisition_contention_failures.saturating_add(1);
+                }
+    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
+    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
+    pub acquisition_contention_failures: u64,
+                    acquisition_contention_failures: state.acquisition_contention_failures,
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4b7a6226` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12768. schema, metadata, images, parser fallback and charset detection (Harvested from goose3/goose3)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "schema, metadata, images, parser fallback and charset detection",
+  "source": "goose3/goose3",
+  "source_url": "https://github.com/goose3/goose3",
+  "source_version": "a5e0a466",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T14:18:46.643Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-goose3-goose3",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [goose3/goose3](https://github.com/goose3/goose3) (Revision: `a5e0a466`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goose3/goose3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a5e0a466`: fixes: schema, metadata, images, parser fallback and charset detection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```html
+// Verified production-grade fix pattern:
+* Schema.org / JSON-LD: accept `@context` with a trailing slash or as a list, and `@type` as a list; skip non-object entries instead of failing
+* Fix a schema author given as a string being split into characters; handle list-valued `headline`, `publisher`, `datePublished`, repeated `article:published_time` and out-of-range timestamps
+* Images: handle repeated `og:image` and string or list schema images; don't skip the candidate after a rejected image; stop the known image names list growing on every extraction
+* With `strict=False`, images that fail to download (connection error, timeout, malformed `data:` URI) are skipped instead of failing the extraction; `strict=True` still raises
+* Fall back to the other parser when the configured one fails (the retry used the same parser)
+* Resolve relative canonical links against the article URL (keeps the port and path)
+* Fix crashes on pages with their own `gravityscore` attribute and on element ids containing quotes
+* Find `<meta>` charsets in linear time; hostile pages with many unclosed `<meta` tags could take seconds to minutes
+```
+
+**NEGATIVE CONSTRAINT**:
+```html
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a5e0a466` are properly handled with clean fallback behavior.

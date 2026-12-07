@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T11:45:47.290Z",
+  "timestamp": "2026-12-07T14:18:55.659Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T11:45:47.290Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:18:55.659Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `fbf9bd93`  
+> **Source Version**: `4b7a6226`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T11:45:35.746Z  
+> **Timestamp**: 2026-12-07T14:18:43.509Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:45:35.738Z  
+> **Harvest Timestamp**: 2026-12-07T14:18:43.359Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2550 stars
+- **Stars / Engagement**: 2583 stars
 
 ---
 
@@ -2224,828 +2224,141 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbf9bd93` (2026-12-02)
-**Commit Message**: fix(browser): confirm owned Chromium target closure before success (#1479)
+### Incident Patch 1: `4b7a6226` (2026-12-06)
+**Commit Message**: fix(session): expose writer acquisition contention diagnostics (#1486)
 
-**File**: `crates/webcodex-browser/src/bridge/tests.rs` (modified, +5/-10)
+**File**: `crates/webcodex-workflow-session/src/store/writer.rs` (modified, +9/-0)
 ```diff
-@@ -249,16 +249,11 @@ fn bridge_loss_invalidates_old_attachment_and_does_not_replay_a_sent_effect() {
-     let lease = server
-         .attach(&id, Instant::now() + Duration::from_secs(2))
-         .unwrap();
--    let result = lease.browser_call(
--        "Target.closeTarget",
--        json!({"targetId":"tab_123"}),
--        true,
--        Instant::now() + Duration::from_secs(2),
--    );
--    assert_eq!(
--        result.unwrap_err().execution_state,
--        crate::ExecutionState::OutcomeUnknown
--    );
-+    // Exercise the same backend close path as Supervisor, not just the lease.
-+    let mut backend = crate::cdp::attach_external(lease.clone());
-+    let error = backend.close_page("tab_123").unwrap_err();
-+    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("browsers"));
-     worker.join().unwrap();
-     assert!(lease.live_process_id().is_err());
-     assert!(server
+@@ -25,6 +25,7 @@ struct LedgerWriterState {
+     shutdown: bool,
+     write_attempts: u64,
+     failed_attempts: u64,
++    acquisition_contention_failures: u64,
+     ordinary_notifications: u64,
+     durability_barriers: u64,
+     last_attempt: Option<WriteAttemptObservation>,
+@@ -378,6 +379,10 @@ fn writer_loop(
+             }
+             Err(error) => {
+                 state.failed_attempts = state.failed_attempts.saturating_add(1);
++                if error.retryable_acquisition {
++                    state.acquisition_contention_failures =
++                        state.acquisition_contention_failures.saturating_add(1);
++                }
+                 if !state.shutdown && automatic_retries < 2 && error.retryable_acquisition {
+                     automatic_retries += 1;
+                     retry_delay = Some(retry_backoff * automatic_retries);
+@@ -426,6 +431,9 @@ pub struct WriteAttemptObservation {
+ pub struct WriterObservation {
+     pub write_attempts: u64,
+     pub failed_attempts: u64,
++    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
++    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
++    pub acquisition_contention_failures: u64,
+     pub ordinary_notifications: u64,
+     pub durability_barriers: u64,
+     pub pending_notifications: u64,
+@@ -465,6 +473,7 @@ impl super::SessionStore {
+                 .map(|state| WriterObservation {
+                     write_attempts: state.write_attempts,
+                     failed_attempts: state.failed_attempts,
++                    acquisition_contention_failures: state.acquisition_contention_failures,
+                     ordinary_notifications: state.ordinary_notifications,
+                     durability_barriers: state.durability_barriers,
+                     pending_notifications: state
 ```
 
-**File**: `crates/webcodex-browser/src/cdp.rs` (modified, +103/-11)
+**File**: `crates/webcodex-workflow-session/src/store/writer/observation_tests.rs` (modified, +6/-0)
 ```diff
-@@ -1775,18 +1775,60 @@ impl BrowserBackend for CdpBackend {
- 
-     fn close_page(&mut self, target_id: &str) -> BrowserResult<()> {
-         let deadline = Instant::now() + REQUEST_TIMEOUT;
--        let result = self
--            .browser_call_until(
--                "Target.closeTarget",
--                json!({ "targetId": target_id }),
--                true,
--                deadline,
--            )
--            .map(|_| ());
--        if result.is_ok() {
--            self.collectors.remove(target_id);
-+        self.browser_call_until(
-+            "Target.closeTarget",
-+            json!({ "targetId": target_id }),
-+            true,
-+            deadline,
-+        )
-+        .map_err(|mut error| {
-+            // External leases can become stale after dispatch; retain their
-+            // bridge-specific recovery instead of observing a revoked lease.
-+            if matches!(&self.owner, CdpOwner::Owned { .. })
-+                && error.execution_state == crate::types::ExecutionState::OutcomeUnknown
-+            {
-+                error.recovery_action = Some("pages");
-+            }
-+            error
-+        })?;
-+
-+        // Chromium can acknowledge Target.closeTarget before the exact target
-+        // disappears from /json/list. Returning success early lets Supervisor
-+        // discard the page identity and then mint a new one for the same tab.
-+        // The external bridge already awaits chrome.tabs.remove; preserve that path.
-+        if let CdpOwner::Owned {
-+            child, endpoint, ..
-+        } = &mut self.owner
-+        {
-+            let port = endpoint.port().unwrap_or_default();
-+            confirm_closed_target(deadline, |deadline| {
-+                let exited = |child: &mut ManagedChild| {
-+                    child
-+                        .try_wait()
-+                        .map(|status| status.is_some())
-+                        .map_err(|error| {
-+                            BrowserError::observed(
-+                                "cdp_process_check_failed",
-+                                format!(
-+                                    "Could not verify the exact owned Browser process: {error}"
-+                                ),
-+                                None,
-+                            )
-+                        })
-+                };
-+                // Closing the last tab can end the exact owned process.
-+                if exited(child)? {
-+                    return Ok(true);
-+                }
-+                let observed = fetch_page_descriptors(port, deadline);
-+                if exited(child)? {
-+                    return Ok(true);
-+                }
-+                target_absent(&observed?, target_id)
-+            })?;
-         }
--        result
-+        self.collectors.remove(target_id);
-+        Ok(())
-     }
- 
-     fn shutdown(&mut self, timeout: Duration) -> BrowserResult<()> {
-@@ -1821,6 +1863,56 @@ impl BrowserBackend for CdpBackend {
-     }
- }
- 
-+// Use the full bounded descriptor list, not the truncated page projection:
-+// only an exact, valid target inventory can prove a target is absent.
-+fn target_absent(descriptors: &[Value], target_id: &str) -> BrowserResult<bool> {
-+    let mut present = false;
-+    for descriptor in descriptors {
-+        let id = descriptor
-+            .get("id")
-+            .and_then(Value::as_str)
-+            .filter(|id| !id.is_empty())
-+            .ok_or_else(|| {
-+                BrowserError::observed(
-+                    "cdp_list_invalid",
-+                    "CDP target inventory contained an invalid target identity",
-+                    None,
-+                )
-+            })?;
-+        present |= id == target_id;
-+    }
-+    Ok(!present)
-+}
-+
-+fn confirm_closed_target(
-+    deadline: Instant,
-+    mut observe_absence: impl FnMut(Instant) -> BrowserResult<bool>,
-+) -> BrowserResult<()> {
-+    while Instant::now() < deadline {
-+        let absent = observe_absence(deadline).map_err(|error| {
-+            BrowserError::uncertain(
-+                "page_close_unconfirmed",
-+                format!(
-+                    "Close was dispatched but target absence could not be confirmed: {}",
-+                    error.message
-+                ),
-+                "pages",
-+            )
-+        })?;
-+        if absent && Instant::now() < deadline {
-+            return Ok(());
-+        }
-+        std::thread::sleep(
-+            Duration::from_millis(10).min(deadline.saturating_duration_since(Instant::now())),
-+        );
-+    }
-+    Err(BrowserError::uncertain(
-+        "page_close_unconfirmed",
-+        "Close was dispatched but target absence was not confirmed within the shared CDP deadline",
-+        "pages",
-+    ))
-+}
-+
- fn pre_dispatch_error(mut error: BrowserError) -> BrowserError {
-     error.execution_state = crate::types::ExecutionState::NotStarted;
-     error.recovery_action = None;
-```
-
-**File**: `crates/webcodex-browser/src/cdp/tests/launch.rs` (modified, +58/-0)
-```diff
-@@ -25,3 +25,61 @@ fn windows_owned_chromium_launch_reaches_real_cdp() {
-     assert!(!managed.pages().unwrap().is_empty());
-     drop(managed);
- }
-+
-+#[test]
-+#[ignore = "requires explicit WEBCODEX_BROWSER_EXECUTABLE for real Windows CDP"]
-+fn windows_owned_chromium_close_target_observation_stress_live() {
-+    use std::collections::BTreeSet;
-+    let executable = PathBuf::from(
-+        std::env::var_os("WEBCODEX_BROWSER_EXECUTABLE")
-+            .expect("set WEBCODEX_BROWSER_EXECUTABLE to an absolute Chromium executable"),
+@@ -35,6 +35,10 @@ fn persistence_observation_never_flushes_marks_dirty_or_exposes_paths() {
+     let writer = observed.writer.unwrap();
+     assert_eq!(writer.write_attempts, 1);
+     assert_eq!(writer.failed_attempts, 0);
++    assert_eq!(
++        serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
++        0
 +    );
-+    assert!(executable.is_absolute() && executable.is_file());
-+    let mut backend = CdpBackend::launch(&executable).unwrap();
-+    let ids = |backend: &CdpBackend, deadline| -> BTreeSet<String> {
-+        backend
-+            .page_list_until(deadline)
-+            .unwrap()
-+            .into_iter()
-+            .map(|page| page.target_id)
-+            .collect()
-+    };
-+    let initial_deadline = Instant::now() + REQUEST_TIMEOUT;
-+    let baseline = loop {
-+        let observed = ids(&backend, initial_deadline);
-+        if !observed.is_empty() {
-+            break observed;
-+        }
-+        assert!(
-+            Instant::now() < initial_deadline,
-+            "initial page was not observed"
-+        );
-+        std::thread::sleep(Duration::from_millis(10));
-+    };
-+    let mut max_close_ms = 0;
-+    for round in 1..=100 {
-+        let target = backend.new_page().unwrap();
-+        let mut expected = baseline.clone();
-+        assert!(expected.insert(target.clone()));
-+        let deadline = Instant::now() + Duration::from_secs(2);
-+        loop {
-+            let observed = ids(&backend, deadline);
-+            assert!(observed.is_subset(&expected), "unexpected page on create");
-+            if observed == expected {
-+                break;
-+            }
-+            assert!(Instant::now() < deadline, "create target not observed");
-+            std::thread::sleep(Duration::from_millis(5));
-+        }
-+        let started = Instant::now();
-+        backend.close_page(&target).unwrap();
-+        max_close_ms = max_close_ms.max(started.elapsed().as_millis());
-+        assert_eq!(
-+            ids(&backend, Instant::now() + REQUEST_TIMEOUT),
-+            baseline,
-+            "successful close exposed an obsolete target in round {round}"
-+        );
-+    }
-+    eprintln!("CLOSE_STRESS rounds=100 verified=100 max_close_ms={max_close_ms}");
-+    drop(backend);
-+}
+     assert_eq!(writer.pending_notifications, 0);
+     let attempt = writer.last_attempt.unwrap();
+     assert!(attempt.success);
+@@ -63,6 +67,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
+     let writer = observed.writer.unwrap();
+     assert_eq!(writer.write_attempts, 1);
+     assert_eq!(writer.failed_attempts, 1);
++    assert_eq!(writer.acquisition_contention_failures, 0);
+     assert_eq!(
+         writer.pending_notifications, 1,
+         "failed writes remain uncommitted"
+@@ -77,6 +82,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
+     assert!(store.persist_after_mutation_durable().await.is_ok());
+     let recovered = store.persistence_observation().writer.unwrap();
+     assert_eq!(recovered.failed_attempts, 1);
++    assert_eq!(recovered.acquisition_contention_failures, 0);
+     assert!(recovered.last_attempt.unwrap().success);
+ }
+ 
 ```
 
-**File**: `crates/webcodex-browser/src/cdp/tests/transport.rs` (modified, +57/-0)
+**File**: `crates/webcodex-workflow-session/src/store/writer/sqlite_tests.rs` (modified, +9/-0)
 ```diff
-@@ -8,6 +8,63 @@ use std::sync::{
- };
- use std::thread;
- 
-+#[test]
-+fn close_confirmation_uses_exact_complete_target_inventory() {
-+    assert!(!target_absent(
-+        &[json!({"id":"exact-target"}), json!({"id":"other"})],
-+        "exact-target"
-+    )
-+    .unwrap());
-+    assert!(target_absent(&[json!({"id":"exact-target-other"})], "exact-target").unwrap());
-+    assert!(target_absent(&[], "exact-target").unwrap());
-+    for malformed in [json!({}), json!({"id":null}), json!({"id":""})] {
-+        assert!(target_absent(&[malformed], "exact-target").is_err());
-+    }
-+}
-+
-+#[test]
-+fn close_confirmation_observes_until_exact_target_disappears() {
-+    let deadline = Instant::now() + Duration::from_secs(1);
-+    let mut observations = 0;
-+    confirm_closed_target(deadline, |same_deadline| {
-+        assert_eq!(same_deadline, deadline);
-+        observations += 1;
-+        Ok(observations == 3)
-+    })
-+    .unwrap();
-+    assert_eq!(observations, 3);
-+}
-+
-+#[test]
-+fn close_confirmation_never_reports_success_on_failed_or_expired_observation() {
-+    let mut observations = 0;
-+    let error = confirm_closed_target(Instant::now() + Duration::from_secs(1), |_| {
-+        observations += 1;
-+        Err(BrowserError::not_started(
-+            "fixture_observation_failed",
-+            "fixture read failed",
-+        ))
-+    })
-+    .unwrap_err();
-+    assert_eq!(observations, 1);
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.kind, "page_close_unconfirmed");
-+    assert_eq!(error.recovery_action, Some("pages"));
-+
-+    let error = confirm_closed_target(Instant::now(), |_| {
-+        panic!("expired deadline dispatched a read")
-+    })
-+    .unwrap_err();
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("pages"));
-+
-+    let error = confirm_closed_target(Instant::now() + Duration::from_millis(25), |_| Ok(false))
-+        .unwrap_err();
-+    assert_eq!(error.kind, "page_close_unconfirmed");
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("pages"));
-+}
-+
- fn accept_until(listener: &TcpListener, deadline: Instant) -> TcpStream {
-     listener.set_nonblocking(true).unwrap();
+@@ -545,6 +545,10 @@ fn busy_writer_recovers_without_new_notifications() {
      loop {
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/browser/tests/user_handoff.rs` (modified, +11/-2)
-```diff
-@@ -209,11 +209,20 @@ fn managed_browser_minimized_surface_round_trip_live() {
-     }
- 
-     // CDP remains independent of the native visibility state.
--    let count = supervisor.pages(&owned.id, 32).unwrap().len();
-+    let baseline = supervisor.pages(&owned.id, 32).unwrap();
-+    let count = baseline.len();
-     let added = supervisor.new_page(&owned.id).unwrap();
-     assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count + 1);
-     supervisor.close_page(&owned.id, &added.page_id).unwrap();
--    assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count);
-+    let baseline_ids: std::collections::BTreeSet<_> =
-+        baseline.iter().map(|page| page.page_id.clone()).collect();
-+    let current_ids: std::collections::BTreeSet<_> = supervisor
-+        .pages(&owned.id, 32)
-+        .unwrap()
-+        .into_iter()
-+        .map(|page| page.page_id)
-+        .collect();
-+    assert_eq!(current_ids, baseline_ids);
- 
-     // Chromium may raise its native window while creating a foreground tab.
-     // Test recovery from a genuinely minimized state independently of CDP.
-```
-
----
-
-### Incident Patch 2: `3e89e4bb` (2026-12-02)
-**Commit Message**: fix(desktop): clarify Gemini custom app availability (#1476)
-
-**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
-   openGemini: ["Open Gemini", "打开 Gemini", "Gemini öffnen", "Ouvrir Gemini", "Gemini を開く", "Gemini 열기", "開啟 Gemini"],
-   geminiSteps: ["Connection steps", "查看连接步骤", "Verbindungsschritte", "Étapes de connexion", "接続手順", "연결 단계", "查看連線步驟"],
-   geminiInstructions: ["In Gemini settings, open Connected Apps → Custom apps, paste the MCP address and continue. Sign in on the WebCodex page and approve access. To retry a canceled sign-in, open the app in Gemini again.", "在 Gemini 设置中打开 Connected Apps → Custom apps，粘贴 MCP 地址并继续。在 WebCodex 页面登录并授权。若取消了登录，可在 Gemini 中重新打开该应用。", "Öffne in Gemini unter Einstellungen „Connected Apps → Custom apps“, füge die MCP-Adresse ein und fahre fort. Melde dich bei WebCodex an und erlaube den Zugriff. Öffne die App nach einem Abbruch erneut.", "Dans les paramètres Gemini, ouvrez Connected Apps → Custom apps, collez l’adresse MCP et continuez. Connectez-vous sur WebCodex et autorisez l’accès. Après une annulation, rouvrez l’appli dans Gemini.", "Gemini の設定で Connected Apps → Custom apps を開き、MCP アドレスを貼り付けて続行します。WebCodex でログインして許可してください。キャンセルした場合は Gemini でアプリを開き直します。", "Gemini 설정의 Connected Apps → Custom apps에서 MCP 주소를 붙여넣고 계속하세요. WebCodex에서 로그인하고 접근을 승인하세요. 취소했다면 Gemini에서 앱을 다시 여세요.", "在 Gemini 設定中開啟 Connected Apps → Custom apps，貼上 MCP 位址後繼續。在 WebCodex 頁面登入並授權。若取消登入，可在 Gemini 中重新開啟該應用程式。"],
--  geminiEligibility: ["Google currently requires a US personal account, age 18 or older, English and Gemini History on.", "Google 目前要求使用美国地区的个人账号，年满 18 岁，使用英语并开启 Gemini 历史记录。", "Google verlangt derzeit ein privates Konto in den USA, ein Mindestalter von 18 Jahren, Englisch und aktivierten Gemini-Verlauf.", "Google exige actuellement un compte personnel aux États-Unis, 18 ans minimum, l’anglais et l’historique Gemini activé.", "現在 Google は、米国内の 18 歳以上の個人アカウント、英語、Gemini の履歴の有効化を必要としています。", "현재 Google은 미국 내 만 18세 이상 개인 계정, 영어 사용 및 Gemini 기록 활성화를 요구합니다.", "Google 目前要求使用美國地區的個人帳戶，年滿 18 歲，使用英語並開啟 Gemini 歷史記錄。"],
-+  geminiEligibility: ["Google lists region and language restrictions, but availability can vary. If you see Custom apps in Gemini, try connecting WebCodex.", "Google 官方文档列出了地区和语言限制，但实际可用情况可能有所不同。如果你在 Gemini 中看到 Custom apps，可以尝试连接 WebCodex。", "Google nennt Einschränkungen für Region und Sprache. Die Verfügbarkeit kann variieren. Wenn du in Gemini „Custom apps“ siehst, kannst du versuchen, WebCodex zu verbinden.", "Google indique des restrictions de région et de langue, mais la disponibilité peut varier. Si « Custom apps » apparaît dans Gemini, vous pouvez essayer de connecter WebCodex.", "Google の公式ヘルプには地域と言語の制限が記載されていますが、実際の提供状況は異なる場合があります。Gemini に「Custom apps」が表示されている場合は、WebCodex への接続をお試しください。", "Google 공식 문서에는 지역 및 언어 제한이 명시되어 있지만 실제 이용 가능 여부는 다를 수 있습니다. Gemini에 Custom apps가 표시되면 WebCodex 연결을 시도해 보세요.", "Google 官方文件列出地區和語言限制，但實際開放情況可能有所不同。如果你在 Gemini 中看到 Custom apps，可以嘗試連接 WebCodex。"],
-   profileOptions: ["Other Cloudflare connections", "其他 Cloudflare 连接", "Weitere Cloudflare-Verbindungen", "Autres connexions Cloudflare", "他の Cloudflare 接続", "다른 Cloudflare 연결", "其他 Cloudflare 連線"],
-   profileDetails: ["Advanced connection settings", "高级连接设置", "Erweiterte Verbindungseinstellungen", "Paramètres de connexion avancés", "接続の詳細設定", "고급 연결 설정", "進階連線設定"],
-   discoveryRetry: ["Gemini’s sign-in information is temporarily unavailable. WebCodex will check again automatically.", "暂时无法读取 Gemini 登录所需的信息，WebCodex 会自动重试。", "Die Anmeldeinformationen für Gemini sind vorübergehend nicht abrufbar. WebCodex prüft automatisch erneut.", "Les informations de connexion à Gemini sont temporairement indisponibles. WebCodex réessaiera automatiquement.", "Gemini のログイン情報を一時的に取得できません。WebCodex が自動的に再確認します。", "Gemini 로그인 정보를 일시적으로 확인할 수 없습니다. WebCodex가 자동으로 다시 확인합니다.", "暫時無法讀取 Gemini 登入所需的資訊，WebCodex 會自動重試。"],
-```
-
-**File**: `docs/desktop-guide.md` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ For a **long-term connection**, open **Other Cloudflare connections → Use a fi
- | Owner or Runner unavailable | Open Runtime settings and check the local Server and its owner’s Runner. If `cloudflared` is missing, click **Connect Gemini** to download a verified binary automatically, or install version 2025.4.0 or later manually and start the connection again. |
- | Sign-in information temporarily unavailable | Leave the connection running. WebCodex automatically checks the public sign-in metadata again. |
- | Address pending or fixed address unreachable | Wait for startup and public verification. For Named, check the Cloudflare hostname route against the displayed local forwarding target, then reconnect. If copying fails, select and copy the address shown. |
--| Custom apps missing | Google currently requires a personal account, age 18 or older in the US, English and Gemini History enabled. Work and school accounts are currently ineligible for this entry point. Check the current Google help and the options available to your account. |
-+| Custom apps missing | [Google’s guide](https://support.google.com/gemini/answer/17209137) says you must be in the US, be at least 18, use a personal Google Account, and have Gemini History enabled. It lists English as the supported language. Users have reported that custom apps also work in other regions and with non-English interfaces. Check whether Custom apps appears in your Gemini account. |
- | Sign-in canceled or authorization pending | Reopen the app in Gemini, finish authorization and request Runtime status. For debugging, inspect the Event Log in Developer Mode. [Google’s debugging guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
- | Window closed or tunnel restarted | Persistent services run independently. Reopening Desktop reads the current status. After stopping and rebuilding Quick, copy the new address, add it in Gemini and authorize again. Named retains valid grants for the same configuration, owner and fixed origin. |
- 
-```
-
-**File**: `docs/desktop-guide.zh-CN.md` (modified, +1/-1)
-```diff
-@@ -99,7 +99,7 @@ ChatGPT 在不同工作目录之间切换时，不需要先停止 Runtime 或 Op
- | 所有者或 Runner 不可用 | 打开 Runtime 设置，检查本机 Server 和同一用户的 Runner。若提示缺少 `cloudflared`，点击**连接 Gemini**可自动下载校验版本，离线环境也可手动安装 2025.4.0 或更高版本后再启动连接。 |
- | 暂时无法读取 Gemini 登录所需的信息 | 保持连接运行，WebCodex 会自动重新检查公网登录元数据。 |
- | 地址尚未出现或固定地址无法连接 | 等待启动及公网验证完成。Named 请核对 Cloudflare 主机名路由和本机转发目标，修正后重新连接。复制失败时，可手动选中卡片中的地址复制。 |
--| 看不到 Custom apps | Google 目前要求用户位于美国、年满 18 岁、使用个人账号、选择英语并开启 Gemini 历史记录。工作或学校账号暂不支持此入口。可用性以当前账号和 Google 帮助为准。 |
-+| 看不到 Custom apps | 根据 [Google 官方文档](https://support.google.com/gemini/answer/17209137)，Gemini 自定义应用目前要求用户位于美国、年满 18 岁、使用个人 Google 账号及英语，并开启 Gemini 历史记录。有用户反馈，在其他地区、使用非英语界面也能使用此功能。实际可用性请以当前账号显示的功能为准。 |
- | 首次登录被取消，或尚未观察到授权 | 在 Gemini 重新打开应用完成授权，再查询一次 Runtime 状态。调试时可使用 Developer Mode 的 Event Log。[Google 调试指南](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
- | 关闭窗口或重新启动 | 持久化服务独立运行。重新打开 Desktop 会读取当前连接状态。Quick 停止重建后请复制新地址，在 Gemini 重新添加并授权。Named 保持同一配置、所有者及固定地址时会保留有效授权。 |
- 
-```
-
----
-
-### Incident Patch 3: `d04b5f04` (2026-12-01)
-**Commit Message**: fix(computer): map and restore minimized Windows surfaces (#1474)
-
-**File**: `crates/webcodex-computer/src/browser_handoff_tests.rs` (modified, +12/-0)
-```diff
-@@ -12,6 +12,7 @@ fn window(pid: u32, native_id: u32, title: &str) -> PlatformWindow {
-         height: 600,
-         focused: Some(false),
-         active: Some(false),
-+        minimized: false,
-     }
- }
- #[test]
-@@ -56,6 +57,17 @@ fn multiple_windows_and_truncated_inventory_are_not_guessed() {
-     assert!(exact_process_window(vec![window(0, 1, "tab")], 0).is_err());
- }
- 
-+#[test]
-+fn minimized_windows_are_resolved_by_exact_process_without_guessing() {
-+    let mut minimized = window(22, 2, "minimized");
-+    minimized.minimized = true;
-+    let found =
-+        exact_process_window(vec![window(11, 1, "minimized"), minimized.clone()], 22).unwrap();
-+    assert!(found.minimized);
-+    assert_eq!(found.native_id, 2);
-+    assert!(exact_process_window(vec![window(22, 3, "visible"), minimized], 22).is_err());
-+}
-+
- fn runtime() -> ComputerRuntime {
-     let runtime = ComputerRuntime::new(ComputerConfig {
-         max_encoded_image_bytes: 1024,
-```
-
-**File**: `crates/webcodex-computer/src/lib.rs` (modified, +42/-2)
-```diff
-@@ -687,6 +687,8 @@ struct SurfaceOutput<'a> {
-     height: u32,
-     focused: Option<bool>,
-     active: Option<bool>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    minimized: Option<bool>,
- }
- 
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-@@ -1096,7 +1098,21 @@ impl ComputerRuntime {
-         pid: u32,
-         bounds: Option<(i32, i32, u32, u32)>,
-     ) -> Result<Value, String> {
--        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
-+        self.surface_for_process_window_with_minimized(pid, bounds, false)
-+    }
-+
-+    pub fn surface_for_process_window_with_minimized(
-+        &self,
-+        pid: u32,
-+        bounds: Option<(i32, i32, u32, u32)>,
-+        include_minimized: bool,
-+    ) -> Result<Value, String> {
-+        let include_minimized = include_minimized && cfg!(windows);
-+        let candidates = if include_minimized {
-+            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
-+        } else {
-+            platform::list_windows(MAX_WINDOWS + 1)?
-+        };
-         let candidate = exact_process_window_with_bounds(candidates, pid, bounds)?;
-         let mut surfaces = self
-             .surfaces
-@@ -1137,14 +1153,28 @@ impl ComputerRuntime {
-             height: record.height,
-             focused: candidate.focused,
-             active: candidate.active,
-+            minimized: include_minimized.then_some(candidate.minimized),
-         }))
-     }
- 
-     pub fn list_windows(&self, limit: usize) -> Result<Value, String> {
-+        self.list_windows_with_minimized(limit, false)
-+    }
-+
-+    pub fn list_windows_with_minimized(
-+        &self,
-+        limit: usize,
-+        include_minimized: bool,
-+    ) -> Result<Value, String> {
-+        let include_minimized = include_minimized && cfg!(windows);
-         if !(1..=MAX_WINDOWS).contains(&limit) {
-             return Err("invalid_request: window discovery limit is invalid".to_string());
-         }
--        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
-+        let candidates = if include_minimized {
-+            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
-+        } else {
-+            platform::list_windows(MAX_WINDOWS + 1)?
-+        };
-         let truncated = candidates.len() > limit;
-         let mut surface_registry = self
-             .surfaces
-@@ -1173,6 +1203,7 @@ impl ComputerRuntime {
-                 height: record.height,
-                 focused: candidate.focused,
-                 active: candidate.active,
-+                minimized: include_minimized.then_some(candidate.minimized),
-             }));
-             surfaces.insert(surface_id, record);
-         }
-@@ -1855,6 +1886,7 @@ impl ComputerRuntime {
-                 height: record.height,
-                 focused: None,
-                 active: None,
-+                minimized: None,
-             },
-             "source_width": record.width,
-             "source_height": record.height,
-@@ -3420,6 +3452,7 @@ struct PlatformWindow {
-     height: u32,
-     focused: Option<bool>,
-     active: Option<bool>,
-+    minimized: bool,
- }
- 
- #[cfg(not(any(target_os = "macos", windows)))]
-@@ -3491,6 +3524,13 @@ mod platform {
-         )
-     }
- 
-+    pub(super) fn list_windows_with_minimized(
-+        limit: usize,
-+        _include_minimized: bool,
-+    ) -> Result<Vec<PlatformWindow>, String> {
-+        list_windows(limit)
-+    }
-+
-     pub(super) fn list_windows(_limit: usize) -> Result<Vec<PlatformWindow>, String> {
-         Err(
-             "unsupported_platform: computer observation is unavailable on this platform"
-```
-
-**File**: `crates/webcodex-computer/src/platform/mod.rs` (modified, +39/-18)
-```diff
-@@ -23,23 +23,38 @@ fn map_error(error: impl std::fmt::Display) -> String {
- 
- #[cfg(any(target_os = "macos", windows))]
- fn resolve_surface_window(surface: &SurfaceRecord) -> Result<Window, String> {
-+    resolve_surface_window_with_minimized(surface, false)
-+}
-+
-+// Only explicit Windows activation may resolve an observed minimized surface.
-+#[cfg(any(target_os = "macos", windows))]
-+fn resolve_surface_window_with_minimized(
-+    surface: &SurfaceRecord,
-+    allow_minimized: bool,
-+) -> Result<Window, String> {
-     let window = Window::all()
-         .map_err(map_error)?
-         .into_iter()
-         .find(|window| window.id().ok() == Some(surface.native_id))
-         .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
-+    let minimized = window.is_minimized().map_err(map_error)?;
-     let width = window.width().map_err(map_error)?;
-     let height = window.height().map_err(map_error)?;
-     let application = window.app_name().map_err(map_error)?;
-     let title = window.title().map_err(map_error)?;
-     let pid = window.pid().map_err(map_error)?;
--    let current_identity = identity_hash(&window, &application, &title, width, height)?;
-+    let current_identity = identity_hash(&window, &application, &title, width, height, minimized)?;
-     if pid != surface.pid || current_identity != surface.identity_hash {
--        return Err("stale_surface: window identity changed since enumeration".to_string());
-+        return Err(
-+            "stale_surface: window identity or visibility changed since enumeration".to_string(),
-+        );
-     }
-     if bounded_text(&application) != surface.application || bounded_text(&title) != surface.title {
-         return Err("stale_surface: window metadata changed since enumeration".to_string());
-     }
-+    if minimized && !allow_minimized {
-+        return Err("control_failed: window is minimized; explicitly activate it and observe a fresh surface before screenshot or UIA input".to_string());
-+    }
-     Ok(window)
- }
- 
-@@ -49,6 +64,7 @@ fn identity_hash(
-     title: &str,
-     width: u32,
-     height: u32,
-+    minimized: bool,
- ) -> Result<[u8; 32], String> {
-     let pid = window.pid().map_err(map_error)?;
-     let mut hash = Sha256::new();
-@@ -59,17 +75,27 @@ fn identity_hash(
-     hash.update(title.as_bytes());
-     hash.update(width.to_le_bytes());
-     hash.update(height.to_le_bytes());
-+    hash.update([u8::from(minimized)]);
-     Ok(hash.finalize().into())
- }
- 
- pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String> {
-+    list_windows_with_minimized(limit, false)
-+}
-+
-+pub(super) fn list_windows_with_minimized(
-+    limit: usize,
-+    include_minimized: bool,
-+) -> Result<Vec<PlatformWindow>, String> {
-     ensure_capture_permission()?;
-     let mut output = Vec::new();
-     for window in Window::all().map_err(map_error)? {
-         if output.len() >= limit {
+         let writer = store.persistence_observation().writer.unwrap();
+         if writer.failed_attempts > 0 {
++            assert_eq!(
++                writer.acquisition_contention_failures,
++                writer.failed_attempts
++            );
+             assert_eq!(writer.pending_notifications, 1);
              break;
          }
--        if window.is_minimized().unwrap_or(false) {
-+        let minimized = window.is_minimized().map_err(map_error)?;
-+        // macOS retains its existing visible-window-only contract.
-+        if minimized && !(cfg!(windows) && include_minimized) {
-             continue;
+@@ -559,6 +563,10 @@ fn busy_writer_recovers_without_new_notifications() {
+         let writer = store.persistence_observation().writer.unwrap();
+         if writer.pending_notifications == 0 {
+             assert_eq!(writer.failed_attempts, 1);
++            assert_eq!(
++                serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
++                1
++            );
+             assert!(writer.last_attempt.unwrap().success);
+             break;
          }
-         let width = window.width().map_err(map_error)?;
-@@ -81,8 +107,12 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
-         }
-         let application = window.app_name().map_err(map_error)?;
-         let title = window.title().map_err(map_error)?;
--        let identity_hash = identity_hash(&window, &application, &title, width, height)?;
--        let (focused, active) = focus_state(&window);
-+        let identity_hash = identity_hash(&window, &application, &title, width, height, minimized)?;
-+        let (focused, active) = if minimized {
-+            (Some(false), Some(false))
-+        } else {
-+            focus_state(&window)
-+        };
-         output.push(PlatformWindow {
-             native_id: window.id().map_err(map_error)?,
-             pid: window.pid().map_err(map_error)?,
-@@ -95,28 +125,19 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
-             height,
-             focused,
-             active,
-+            minimized,
-         });
-     }
-     Ok(output)
- }
+@@ -603,6 +611,7 @@ fn busy_writer_stops_after_bounded_automatic_retries() {
+     std::thread::sleep(Duration::from_millis(800));
+     let writer = store.persistence_observation().writer.unwrap();
+     assert_eq!(writer.failed_attempts, 3);
++    assert_eq!(writer.acquisition_contention_failures, 3);
+     assert_eq!(writer.pending_notifications, 1);
+     lock.commit().unwrap();
+     store.flush_persistence();
+```
+
+**File**: `docs/implementation/bounded-runtime-resource-diagnostics.md` (modified, +7/-1)
+```diff
+@@ -50,7 +50,13 @@ Semantics: [Linux procfs](https://docs.kernel.org/filesystems/proc.html) and
+ estimate. Missing/inaccessible files are unavailable; no configured path is emitted.
+ The existing writer records only bounded counters and its most recent attempt:
  
- pub(super) fn capture_window(surface: &SurfaceRecord) -> Result<image::RgbaImage, String> {
-     ensure_capture_permission()?;
--    let window = Window::all()
--        .map_err(map_error)?
--        .into_iter()
--        .find(|window| window.id().ok() == Some(surface.native_id))
--        .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
-+    let window = resolve_surface_window(surface)?;
-     let width = window.width().map_err(map_error)?;
-     let height = window.height().map_err(map_error)?;
--    let application = window.app_name().map_err(map_error)?;
--    let title = window.title().map_err(map_error)?;
--    let current_identity = identity_hash(&window, &application, &title, wi
-```
-
-**File**: `crates/webcodex-computer/src/platform/windows/accessibility.rs` (modified, +25/-3)
-```diff
-@@ -582,7 +582,20 @@ pub(super) fn exact_uia_window(
-     context: &UiaContext,
-     surface: &SurfaceRecord,
- ) -> Result<IUIAutomationElement, String> {
--    let _window = resolve_surface_window(surface)?;
-+    exact_uia_window_with_minimized(context, surface, false)
-+}
-+
-+#[cfg(windows)]
-+fn exact_uia_window_with_minimized(
-+    context: &UiaContext,
-+    surface: &SurfaceRecord,
-+    allow_minimized: bool,
-+) -> Result<IUIAutomationElement, String> {
-+    let _window = if allow_minimized {
-+        resolve_surface_window_with_minimized(surface, true)?
-+    } else {
-+        resolve_surface_window(surface)?
-+    };
-     let hwnd = win_hwnd(surface.native_id)?;
-     context.deadline.ensure_remaining()?;
-     let root = unsafe { context.automation.ElementFromHandle(hwnd) }
-@@ -1019,7 +1032,7 @@ pub(crate) fn activate_window(
- ) -> Result<Value, String> {
-     // Resolve the exact xcap identity immediately before the first native
-     // effect. This never falls back to an application name, PID, or title.
--    let _window = resolve_surface_window(surface)?;
-+    let _window = resolve_surface_window_with_minimized(surface, true)?;
-     let hwnd = win_hwnd(surface.native_id)?;
-     let already_foreground = unsafe { GetForegroundWindow() == hwnd };
-     let minimized = unsafe { IsIconic(hwnd).as_bool() };
-@@ -1034,7 +1047,7 @@ pub(crate) fn activate_window(
-     // Obtain the exact UIA root before the first effect. This revalidates
-     // the same HWND/PID lineage used by read-only Windows observation.
-     let context = UiaContext::new()?;
--    let root = exact_uia_window(&context, surface)?;
-+    let root = exact_uia_window_with_minimized(&context, surface, true)?;
-     context.deadline.ensure_remaining()?;
-     let control_type = unsafe { root.CurrentControlType() }
-         .map_err(|error| uia_error("IUIAutomationElement::CurrentControlType", &error))?;
-@@ -1076,6 +1089,15 @@ pub(crate) fn activate_window(
-         return Err(error);
-     }
-     let focus_result = if prior_effect {
-+        // Restore may change the native geometry. Check the exact HWND/PID
-+        // again before focusing the already resolved UIA root.
-+        let mut pid = 0;
-+        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
-+        if pid != surface.pid || unsafe { IsIconic(hwnd).as_bool() } {
-+            return Err(windows_window_activation_attempt_error(
-+                "window identity or visibility changed during restore",
-+            ));
-+        }
-         unsafe { root.SetFocus() }
-     } else {
-         control.commit(|| unsafe { root.SetFocus() })?
-```
-
-**File**: `crates/webcodex-computer/src/platform/windows/mod.rs` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--use super::{map_error, resolve_surface_window};
-+use super::{map_error, resolve_surface_window, resolve_surface_window_with_minimized};
- use crate::{
-     bounded_text, ensure_raw_capture_bound, prepare_clipboard_write_text, validate_input_text,
-     AccessibilityTreeResult, ApplicationRecord, ClipboardWriteEffectState, ComputerAction,
-```
-
-**File**: `crates/webcodex-computer/src/windows_uia_tests.rs` (modified, +71/-0)
-```diff
-@@ -984,6 +984,77 @@ fn computer_windows_window_activation_live_smoke() {
-     panic!("no alternate exact UIA-backed Windows surface was available; failures={failures:?}");
- }
+-- Attempt/failure counts and dirty marks not yet attempted.
++- Attempt/failure counts and dirty marks not yet attempted. The cumulative
++  `acquisition_contention_failures` counter is a subset of `failed_attempts`:
++  it counts SQLite BUSY/LOCKED failures while acquiring the Session write
++  transaction, including attempts at the retry limit. The difference counts
++  other failed attempts, not necessarily permanent faults. Neither counter
++  counts distinct incidents or scheduled retries. Both survive a subsequent
++  successful write within the same writer instance; no raw error text is exposed.
+ - Last attempt success, successfully written bytes (null on failure), serialize/write
+   elapsed time, existing snapshot-lock wait/hold times and coalesced dirty marks.
  
-+#[test]
-+#[ignore = "requires an interactive Windows desktop; minimizes and restores only an owned fixture"]
-+fn computer_windows_minimized_surface_restore_fixture_live() {
-+    use windows::Win32::UI::WindowsAndMessaging::{IsIconic, ShowWindowAsync, SW_MINIMIZE};
-+
-+    let mut fixture = WindowsControlFixture::start();
-+    let candidate =
-+        fixture.wait_for_window(WINDOWS_CONTROL_FIXTURE_TITLE, "minimized surface fixture");
-+    assert_eq!(candidate.pid, fixture.child.id());
-+    let hwnd = platform::win_hwnd(candidate.native_id).unwrap();
-+    let runtime = ComputerRuntime::new(ComputerConfig {
-+        max_encoded_image_bytes: 4 * 1024 * 1024,
-+    });
-+    let legacy = runtime
-+        .surface_for_process(candidate.pid)
-+        .expect("legacy visible fixture");
-+    assert!(legacy.get("minimized").is_none());
-+    let visible = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map visible fixture");
-+    assert_eq!(visible["minimized"], false);
-+    let visible_id = visible["surface_id"].as_str().unwrap();
-+
-+    assert!(unsafe { ShowWindowAsync(hwnd, SW_MINIMIZE).as_bool() });
-+    let deadline = Instant::now() + Duration::from_secs(3);
-+    while !unsafe { IsIconic(hwnd).as_bool() } {
-+        assert!(Instant::now() < deadline, "fixture did not minimize");
-+        thread::sleep(Duration::from_millis(20));
-+    }
-+
-+    assert!(runtime.surface_for_process(candidate.pid).is_err());
-+    let legacy_list = runtime.list_windows(MAX_WINDOWS).unwrap();
-+    assert!(legacy_list["windows"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .all(|window| window.get("minimized").is_none()));
-+    let minimized = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map minimized fixture");
-+    assert_eq!(minimized["minimized"], true);
-+    assert_eq!(minimized["focused"], false);
-+    assert_eq!(minimized["active"], false);
-+    let minimized_id = minimized["surface_id"].as_str().unwrap();
-+    assert_ne!(visible_id, minimized_id);
-+    assert!(runtime.snapshot(visible_id, None, None, None).is_err());
-+    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
-+
-+    let result = runtime
-+        .activate_window(minimized_id)
-+        .expect("restore exact minimized fixture");
-+    assert_eq!(result["success"], true);
-+    assert!(!unsafe { IsIconic(hwnd).as_bool() });
-+    assert_eq!(unsafe { GetForegroundWindow() }, hwnd);
-+    let restored = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map restored fixture");
-+    assert_eq!(restored["minimized"], false);
-+    assert_eq!(restored["focused"], true);
-+    assert_ne!(restored["surface_id"], minimized_id);
-+    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
-+    assert!(runtime
-+        .snapshot(
-+            restored["surface_id"].as_str().unwrap(),
-+            None,
-+            Some(640),
-+            Some(480)
-+        )
-+        .is_ok());
-+}
-+
- #[test]
- #[ignore = "interactive Windows desktop; owned WinForms fixture verifies the final native pause boundary"]
- fn computer_windows_paused_preflight_fixture_live_smoke() {
-```
-
-**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
-```diff
-@@ -1160,6 +1160,12 @@ runner_capabilities! {
-         #[serde(default, skip_serializing_if = "is_false")]
-         pub computer_window_activate: bool = false;
-     }
-+    /// Opt-in Windows minimized-window inventory and surface metadata.
-+    ComputerMinimizedWindows => RUNNER_CAPABILITY_COMPUTER_MINIMIZED_WINDOWS("computer_minimized_windows"),
-+    v2_baseline = false {
-+        #[serde(default, skip_serializing_if = "is_false")]
-+        pub computer_minimized_windows: bool = false;
-+    }
-     /// Native bounded Accessibility text input. Missing on older Runners is false
-     /// and is never inferred from accessibility observation or computer control.
-     ComputerTextInput => RUNNER_CAPABILITY_COMPUTER_TEXT_INPUT("computer_text_input"),
-@@ -3095,6 +3101,7 @@ mod envelope_tests {
-                 computer_letter_shortcuts: false,
-                 computer_key_chords: false,
-                 computer_window_activate: false,
-+                computer_minimized_windows: false,
-                 computer_text_input: false,
-                 job_state_reconciliation: false,
-                 coding_agent_runs: false,
-```
-
-**File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -403,6 +403,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
-             // Exact window activation is independently advertised only by the
-             // running binary after the native handler is installed.
-             computer_window_activate: false,
-+            computer_minimized_windows: false,
-             // Text input is another runtime/platform capability and must never
-             // be inferred from computer_control in generated static config.
-             computer_text_input: false,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1486** (2026-12-06): fix(session): expose writer acquisition contention diagnostics (@mo-lin-yuan)
 - **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
 - **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
 - **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
 - **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
 - **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
-- **PR #1470** (2026-12-01): Inject saved MCP provider values into Windows Runner user tasks (@yyjeqhc)
 
 ---
 
@@ -3065,44 +2378,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. browser): confirm owned Chromium target closure before success
+## X. session): expose writer acquisition contention diagnostics
 
 **RULE**:
-When implementing operations in `crates/webcodex-browser/src/bridge/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-workflow-session/src/store/writer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbf9bd93`: browser): confirm owned Chromium target closure before success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b7a6226`: session): expose writer acquisition contention diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-browser/src/bridge/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-workflow-session/src/store/writer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Exercise the same backend close path as Supervisor, not just the lease.
-    let mut backend = crate::cdp::attach_external(lease.clone());
-    let error = backend.close_page("tab_123").unwrap_err();
-    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
-    assert_eq!(error.recovery_action, Some("browsers"));
+    acquisition_contention_failures: u64,
+                if error.retryable_acquisition {
+                    state.acquisition_contention_failures =
+                        state.acquisition_contention_failures.saturating_add(1);
+                }
+    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
+    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
+    pub acquisition_contention_failures: u64,
+                    acquisition_contention_failures: state.acquisition_contention_failures,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let result = lease.browser_call(
-        "Target.closeTarget",
-        json!({"targetId":"tab_123"}),
-        true,
-        Instant::now() + Duration::from_secs(2),
-    );
-    assert_eq!(
-        result.unwrap_err().execution_state,
-        crate::ExecutionState::OutcomeUnknown
-    );
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbf9bd93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b7a6226` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

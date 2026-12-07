@@ -16879,3 +16879,5 @@
 | `CYCLE-20261207-4IA2` | `2026-12-07T13:57:33.195Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12764` | Yes (`39e8f3d6...`) |
 | `CYCLE-20261207-I1Z8` | `2026-12-07T14:08:05.252Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12765` | Yes (`de33cde9...`) |
 | `CYCLE-20261207-I5JI` | `2026-12-07T14:08:09.870Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12766` | Yes (`d8e07554...`) |
+| `CYCLE-20261207-VRQ5` | `2026-12-07T14:18:45.149Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12767` | Yes (`2da437ac...`) |
+| `CYCLE-20261207-VTHL` | `2026-12-07T14:18:47.433Z` | `goose3/goose3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12768` | Yes (`fb3e0e7e...`) |

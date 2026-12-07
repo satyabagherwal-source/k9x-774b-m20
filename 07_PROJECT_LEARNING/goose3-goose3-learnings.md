@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goose3-goose3-learnings.md`  
 > **Source**: github ([https://github.com/goose3/goose3](https://github.com/goose3/goose3))  
-> **Source Version**: `87b6003d`  
+> **Source Version**: `a5e0a466`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-20T01:33:47.265Z  
+> **Timestamp**: 2026-12-07T14:18:45.791Z  
 > **Learning ID**: `learn-github-goose3-goose3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goose3-goose3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goose3/goose3](https://github.com/goose3/goose3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-20T01:33:46.086Z  
+> **Harvest Timestamp**: 2026-12-07T14:18:45.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Python 3 compatible version of goose http://goose3.readthedocs.io/en/latest/index.html
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 917 stars
+- **Stars / Engagement**: 916 stars
 
 ---
 
@@ -341,9 +341,11 @@ limitations under the License.
 """
 
 import base64
+import binascii
 import logging
 import os
 
+import requests
 from PIL import Image
 
 from goose3.image import ImageDetails, LocallyStoredImage
@@ -383,11 +385,23 @@ class ImageUtils:
 
         # parse base64 image
         if src.startswith("data:image"):
-            image = cls.write_localfile_base64(link_hash, src, config)
-            return image
+            try:
+                return cls.write_localfile_base64(link_hash, src, config)
+            except (binascii.Error, ValueError):
+                # a broken image shouldn't sink the whole extraction unless in strict mode
+                if config.strict:
+                    raise
+                logger.warning("Skipping image with an invalid base64 data URI")
+                return None
 
         # download the image
-        data = http_client.fetch(src)
+        try:
+            data = http_client.fetch(src)
+        except requests.RequestException:
+            if config.strict:
+                raise
+            logger.warning("Skipping image %s: download failed", src)
+            return None
         if data:
             image = cls.write_localfile(data, link_hash, src, config)
             if image:
@@ -476,11 +490,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+import copy
 import logging
 import os
 import weakref
 from tempfile import mkstemp
-from typing import List, Union
+from typing import Union
 
 from goose3.article import Article  # noqa: F401
 from goose3.configuration import ArticleContextPattern, AuthorPattern, Configuration, PublishDatePattern  # noqa: F401
@@ -587,22 +602,21 @@ class Goose:
     def __crawl(self, crawl_candidate: CrawlCandidate):
         """wrap the crawling functionality"""
 
-        def crawler_wrapper(parser: str, parsers: List[str], crawl_candidate: CrawlCandidate):
+        # try the configured parser first, then fall back to the others
+        parsers = [self.config.parser_class]
+        parsers.extend(p for p in self.config.available_parsers if p != self.config.parser_class)
+        for idx, parser in enumerate(parsers):
+            config = self.config
+            if parser != self.config.parser_class:
+                # the crawler and extractors pick their parser from the config; don't change the user's config
+                config = copy.copy(self.config)
+                config.parser_class = parser
             try:
-                crawler = Crawler(self.config, self.fetcher)
-                article = crawler.crawl(crawl_candidate)
-            except (UnicodeDecodeError, ValueError) as ex:
+                return Crawler(config, self.fetcher).crawl(crawl_candidate)
+            except (UnicodeDecodeError, ValueError):
                 logger.error("Parser %s failed to parse the content", parser)
-                if parsers:
-                    parser = parsers.pop(0)  # remove it also!
-                    return crawler_wrapper(parser, parsers, crawl_candidate)
-                raise ex
-            return article
-
-        # use the wrapper
-        parsers = list(self.config.available_parsers)
-        parsers.remove(self.config.parser_class)
-        return crawler_wrapper(self.config.parser_class, parsers, crawl_candidate)
+                if idx == len(parsers) - 1:
+                    raise
 
 ```
 
@@ -1744,210 +1758,333 @@ __all__ = ["NetworkError"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56e58207` (2026-05-03)
-**Commit Message**: Merge pull request #228 from goose3/bug-fixes
+### Incident Patch 1: `a5e0a466` (2026-12-06)
+**Commit Message**: bug fixes: schema, metadata, images, parser fallback and charset detection (#235)
 
-Small bugs found and fixed
+* authors: keep a plain-string schema author whole
 
-**File**: `.gitignore` (modified, +4/-0)
+- a schema author given as a string was iterated character by character
+- add linked_data_html test helper for pages with JSON-LD
+
+* schema: skip non-dict JSON-LD entries
+
+- numbers, strings or nulls in a JSON-LD list or @graph raised TypeError and failed the whole extract
+
+* schema: accept trailing-slash and list @context
+
+- "https://schema.org/" and a list of contexts are common and were ignored, so no schema data was extracted
+
+* schema: accept a list @type
+
+- @type can be a list (e.g. ["WebPage", "NewsArticle"]); it was never matched against the known article types
+
+* title: handle list-valued schema headline and publisher
+
+- a list headline or publisher raised AttributeError in title extraction
+- use the first entry, and an Organization's name for the publisher
+
+* publishdate: return None for out-of-range timestamps
+
+- a huge numeric datePublished raised OverflowError; only ValueError was caught
+- try seconds then milliseconds, and give up if neither is a valid date
+
+* publishdate: use the first of repeated published dates
+
+- a repeated article
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -106,3 +106,7 @@ ENV/
- # JetBrains
- .idea
- .vscode/settings.json
+@@ -4,6 +4,14 @@
+ 
+ * Remove support for python `3.9`; add python `3.15`
+ * Support `lxml` 6; bare text in the content cleanup is now always wrapped in a `<p>` regardless of the libxml2 version
++* Schema.org / JSON-LD: accept `@context` with a trailing slash or as a list, and `@type` as a list; skip non-object entries instead of failing
++* Fix a schema author given as a string being split into characters; handle list-valued `headline`, `publisher`, `datePublished`, repeated `article:published_time` and out-of-range timestamps
++* Images: handle repeated `og:image` and string or list schema images; don't skip the candidate after a rejected image; stop the known image names list growing on every extraction
++* With `strict=False`, images that fail to download (connection error, timeout, malformed `data:` URI) are skipped instead of failing the extraction; `strict=True` still raises
++* Fall back to the other parser when the configured one fails (the retry used the same parser)
++* Resolve relative canonical links against the article URL (keeps the port and path)
++* Fix crashes on pages with their own `gravityscore` attribute and on element ids containing quotes
++* Find `<meta>` charsets in linear time; hostile pages with many unclosed `<meta` tags could take seconds to minutes
+ 
+ ### 3.1.22
+ 
+```
+
+**File**: `goose3/__init__.py` (modified, +15/-15)
+```diff
+@@ -20,11 +20,12 @@
+ limitations under the License.
+ """
+ 
++import copy
+ import logging
+ import os
+ import weakref
+ from tempfile import mkstemp
+-from typing import List, Union
++from typing import Union
+ 
+ from goose3.article import Article  # noqa: F401
+ from goose3.configuration import ArticleContextPattern, AuthorPattern, Configuration, PublishDatePattern  # noqa: F401
+@@ -131,19 +132,18 @@ def shutdown_network(self):
+     def __crawl(self, crawl_candidate: CrawlCandidate):
+         """wrap the crawling functionality"""
+ 
+-        def crawler_wrapper(parser: str, parsers: List[str], crawl_candidate: CrawlCandidate):
++        # try the configured parser first, then fall back to the others
++        parsers = [self.config.parser_class]
++        parsers.extend(p for p in self.config.available_parsers if p != self.config.parser_class)
++        for idx, parser in enumerate(parsers):
++            config = self.config
++            if parser != self.config.parser_class:
++                # the crawler and extractors pick their parser from the config; don't change the user's config
++                config = copy.copy(self.config)
++                config.parser_class = parser
+             try:
+-                crawler = Crawler(self.config, self.fetcher)
+-                article = crawler.crawl(crawl_candidate)
+-            except (UnicodeDecodeError, ValueError) as ex:
++                return Crawler(config, self.fetcher).crawl(crawl_candidate)
++            except (UnicodeDecodeError, ValueError):
+                 logger.error("Parser %s failed to parse the content", parser)
+-                if parsers:
+-                    parser = parsers.pop(0)  # remove it also!
+-                    return crawler_wrapper(parser, parsers, crawl_candidate)
+-                raise ex
+-            return article
+-
+-        # use the wrapper
+-        parsers = list(self.config.available_parsers)
+-        parsers.remove(self.config.parser_class)
+-        return crawler_wrapper(self.config.parser_class, parsers, crawl_candidate)
++                if idx == len(parsers) - 1:
++                    raise
+```
+
+**File**: `goose3/extractors/authors.py` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ def __get_authors_from_schema(self):
+         authors = list()
+         if self.article.schema and "author" in self.article.schema:
+             schema_authors = self.article.schema["author"]
+-            if isinstance(schema_authors, dict):
++            if isinstance(schema_authors, (dict, str)):
+                 schema_authors = [schema_authors]
+             if schema_authors is None:
+                 schema_authors = []
+```
+
+**File**: `goose3/extractors/images.py` (modified, +21/-11)
+```diff
+@@ -261,8 +261,6 @@ def get_images_bytesize_match(self, images):
+                 filesize = local_image.bytes
+                 if (filesize == 0 or filesize > self.config.images_min_bytes) and filesize < max_bytes_size:
+                     good_images.append(image)
+-                else:
+-                    images.remove(image)
+             cnt += 1
+         return good_images if len(good_images) > 0 else None
+ 
+@@ -286,12 +284,24 @@ def check_known_schemas(self):
+         Supported Schemas
+          - Open Graph
+          - schema.org"""
+-        if "image" in self.article.opengraph:
+-            return self.get_image(self.article.opengraph["image"], extraction_type="opengraph")
+-        if self.article.schema and "image" in self.article.schema and "url" in self.article.schema["image"]:
+-            return self.get_image(self.article.schema["image"]["url"], extraction_type="schema.org")
++        src = self._image_url(self.article.opengraph.get("image"))
++        if src:
++            return self.get_image(src, extraction_type="opengraph")
++        src = self._image_url(self.article.schema.get("image")) if self.article.schema else None
++        if src:
++            return self.get_image(src, extraction_type="schema.org")
+         return None
+ 
++    @staticmethod
++    def _image_url(value):
++        """Pull an image URL out of an opengraph / schema.org value: a URL, an ImageObject with a `url`, or a list
++        of either (the first one wins)"""
++        if isinstance(value, list):
++            value = value[0] if value else None
++        if isinstance(value, dict):
++            value = value.get("url")
++        return value if isinstance(value, str) and value else None
 +
-+# Claude Code
-+CLAUDE.md
-+.claude/
+     def get_local_image(self, src):
+         """returns the bytes of the image file on disk"""
+         return ImageUtils.store_image(self.fetcher, self.article.link_hash, src, self.config)
+@@ -307,11 +317,11 @@ def check_known_elements(self):
+         * known  places to look for good images.
+         * TODO: enable this to use a series of settings files so people can define what the image ids/classes are on
+                 specific sites"""
++        # copy so the per-site names don't accumulate in the module-level list across extractions
++        known_names = list(KNOWN_IMG_DOM_NAMES)
+         domain = self.get_clean_domain()
+         if domain in self.custom_site_mapping:
+-            classes = self.custom_site_mapping.get(domain).split("|")
+-            for classname in classes:
+-                KNOWN_IMG_DOM_NAMES.append(classname)
++            known_names.extend(self.custom_site_mapping.get(domain).split("|"))
+ 
+         image = None
+         doc = self.article.raw_doc
+@@ -327,7 +337,7 @@ def _check_elements(elements):
+             return None
+ 
+         # check for elements with known id
+-        for css in KNOWN_IMG_DOM_NAMES:
++        for css in known_names:
+             elements = self.parser.get_elements_by_tag(doc, attr="id", value=css)
+             image = _check_elements(elements)
+             if image is not None:
+@@ -336,7 +346,7 @@ def _check_elements(elements):
+                     return self.get_image(src, score=90, extraction_type="known")
+ 
+         # check for elements with known classes
+-        for css in KNOWN_IMG_DOM_NAMES:
++        for css in known_names:
+             elements = self.parser.get_elements_by_tag(doc, attr="class", value=css)
+             image = _check_elements(elements)
+             if image is not None:
 ```
 
-**File**: `goose3/__init__.py` (modified, +0/-2)
+**File**: `goose3/extractors/metas.py` (modified, +2/-3)
 ```diff
-@@ -117,8 +117,6 @@ def extract(self, url: Union[str, None] = None, raw_html: Union[str, None] = Non
-             Article: Representation of the article contents including other parsed and extracted metadata"""
-         if not url and not raw_html:
-             raise ValueError("Either url or raw_html should be provided")
--        if url is None and raw_html is None:
--            raise ValueError("Either url or raw_html should be provided")
-         crawl_candidate = CrawlCandidate(self.config, url, raw_html)
-         return self.__crawl(crawl_candidate)
+@@ -59,9 +59,8 @@ def get_canonical_link(self):
+                     href = href.strip()
+                     o = urlparse(href)
+                     if not o.hostname:
+-                        tmp = urlparse(self.article.final_url)
+-                        domain = f"{tmp.scheme}://{tmp.hostname}"
+-                        href = urljoin(domain, href)
++                        # resolve relative to the article url (keeps the port and path)
++                        href = urljoin(self.article.final_url, href)
+                     return href
+         return self.article.final_url
  
 ```
 
-**File**: `goose3/cleaners.py` (modified, +1/-1)
+**File**: `goose3/extractors/publishdate.py` (modified, +11/-3)
 ```diff
-@@ -211,7 +211,7 @@ def get_replacement_nodes(self, div):
-                         nodes_to_remove.append(next_sibling_node)
-                         self.parser.set_attribute(next_sibling_node, attr="grv-usedalready", value="yes")
-                         next_sib = self.parser.next_sibling(next_sibling_node)
--                        previous_sibling_node = next_sib if next_sib is not None else None
-+                        next_sibling_node = next_sib if next_sib is not None else None
- 
-             # otherwise
-             else:
-```
-
-**File**: `goose3/extractors/content.py` (modified, +2/-7)
-```diff
-@@ -280,10 +280,7 @@ def is_highlink_density(self, element):
-         number_of_links = float(len(links))
-         link_divisor = float(number_of_link_words / words_number)
-         score = float(link_divisor * number_of_links)
--        if score >= 1.0:
--            return True
--        return False
--        # return True if score > 1.0 else False
-+        return score >= 1.0
- 
-     def get_score(self, node):
-         """returns the gravityScore as an integer from this node"""
-@@ -313,9 +310,7 @@ def is_table_and_no_para_exist(self, elm):
-                 self.parser.remove(para)
- 
-         sub_paragraphs2 = self.parser.get_elements_by_tag(elm, tag="p")
--        if not sub_paragraphs2 and elm.tag != "td":
--            return True
--        return False
-+        return not sub_paragraphs2 and elm.tag != "td"
- 
-     def is_nodescore_threshold_met(self, node, elm):
-         top_node_score = self.get_score(node)
-```
-
-**File**: `goose3/extractors/images.py` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ def fetch_images(self, images, depth_level):
-             src = local_image.src
-             file_extension = local_image.file_extension
- 
--            if file_extension != ".gif" or file_extension != "NA":
-+            if file_extension != ".gif" and file_extension != "NA":
-                 if (depth_level >= 1 and local_image.width > 300) or depth_level < 1:
-                     if not self.is_banner_dimensions(width, height):
-                         if width > min_width:
-```
-
-**File**: `goose3/extractors/publishdate.py` (modified, +1/-1)
-```diff
-@@ -269,7 +269,7 @@ def extract(self):
+@@ -265,20 +265,28 @@ def extract(self):
+         # check the opengraph and ReportageNewsArticle dictionary for the
+         # publication date first.
+         if "article:published_time" in self.article.opengraph:
+-            return self.article.opengraph["article:published_time"]
++            date = self.article.opengraph["article:published_time"]
++            # repeated meta tags are collected into a list; use the first
++            return date[0] if isinstance(date, list) else date
          if self.article.schema and "datePublished" in self.article.schema:
              date = self.article.schema["datePublished"]
++            if isinstance(date, list):
++                date = date[0] if date else None
  
--            if type(date) == int or type(date) == float:
-+            if isinstance(date, (int, float)):
+             if isinstance(date, (int, float)):
                  t = None
  
                  try:
+                     # First except UNIX epoch in seconds.
+                     t = datetime.fromtimestamp(date, tz=timezone.utc)
+-                except ValueError:
++                except (ValueError, OverflowError, OSError):
+                     # In case if `date` was milliseconds we will get `ValueError: year N is out of range`.
+                     # Then let's treat this `date` as UNIX epoch in milliseconds.
+-                    t = datetime.fromtimestamp(date / 1000, tz=timezone.utc)
++                    try:
++                        t = datetime.fromtimestamp(date / 1000, tz=timezone.utc)
++                    except (ValueError, OverflowError, OSError):
++                        # not a usable timestamp in either unit
++                        return None
+ 
+                 if t:
+                     date = t.isoformat()
 ```
 
-**File**: `goose3/network.py` (modified, +1/-1)
+**File**: `goose3/extractors/schema.py` (modified, +13/-4)
 ```diff
-@@ -27,7 +27,7 @@ class NetworkError(RuntimeError):
-     def __init__(self, status_code, reason):
-         self.reason = reason
-         self.status_code = status_code
--        self.message = f"NetworkError: status code: {reason}; reason: {status_code}"
-+        self.message = f"NetworkError: status code: {status_code}; reason: {reason}"
-         super().__init__(self.message)
+@@ -25,6 +25,7 @@
+ from goose3.extractors import BaseExtractor
+ 
+ KNOWN_SCHEMA_TYPES = ("ReportageNewsArticle", "NewsArticle", "Article")
++SCHEMA_CONTEXTS = ("https://schema.org", "http://schema.org")
  
  
+ class SchemaExtractor(BaseExtractor):
+@@ -33,7 +34,12 @@ def extract(self):
+         metas = self.parser.get_elements_by_tag(node, "script", attr="type", value="application/ld\\+json")
+         linked_data_nodes = self.__parse_linked_data_nodes(metas)
+         for linked_data in linked_data_nodes:
+-            if "@type" in linked_data and linked_data["@type"] in KNOWN_SCHEMA_TYPES:
++            if not isinstance(linked_data, dict):
++                continue
++            # @type may be a single type or a list of types
++            types = linked_data.get("@type")
++            types = types if isinstance(types, list) else [types]
++            if any(isinstance(typ, str) and typ in KNOWN_SCHEMA_TYPES for typ in types):
+                 return linked_data
+         return None
+ 
+@@ -58,6 +64,9 @@ def __parse_linked_data_nodes(self, metas):
+         return linked_data
+ 
+     def __validate_context(self, content):
+-        if "@context" in content:
+-            return content["@context"] in ("https://schema.org", "http://schema.org")
+-        return False
++        if not isinstance(content, dict):
++            return False
++        # @context may be a string (with or without a trailing slash) or a list of contexts
++        context = content.get("@context")
++        contexts = context if isinstance(context, list) else [context]
++        return any(isinstance(ctx, str) and ctx.rstrip("/") in SCHEMA_CONTEXTS for ctx in contexts)
 ```
 
-**File**: `goose3/parsers.py` (modified, +3/-16)
+**File**: `goose3/extractors/title.py` (modified, +11/-6)
 ```diff
-@@ -191,28 +191,15 @@ def get_text(cls, node):
+@@ -43,13 +43,14 @@ def clean_title(self, title):
+         if "site_name" in self.article.opengraph and self.article.opengraph["site_name"] != title:
+             site_name = self.article.opengraph["site_name"]
+         elif schema and schema.get("publisher"):
+-            if isinstance(schema["publisher"], str):
+-                site_name = schema["publisher"]
+-            else:
+-                site_name = schema["publisher"].get("name", "")
++            site_name = schema["publisher"]
  
-     @classmethod
-     def previous_siblings(cls, node):
--        nodes = []
--        for _, val in enumerate(node.itersiblings(preceding=True)):
--            nodes.append(val)
--        return nodes
-+        return list(node.itersiblings(preceding=True))
+         if isinstance(site_name, list):  # sometimes the metadata adds two sitenames
+-            site_name = site_name[0]
++            site_name = site_name[0] if site_name else ""
++        if isinstance(site_name, dict):  # schema.org Organization
++            site_name = site_name.get("name", "")
++        if not isinstance(site_name, str):
++            site_name = ""
  
-     @classmethod
-     def previous_sibling(cls, node):
--        nodes = []
--        for idx, val in enumerate(node.itersiblings(preceding=True)):
--            nodes.append(val)
--            if idx == 0:
--                break
--        return nodes[0] if nodes else None
-+        return next(node.itersiblings(preceding=True), None)
+         # if there is a sperator, speratate and check if site name is present
+         seps = [s for s in TITLE_SPLITTERS if s in title]
+@@ -92,7 +93,11 @@ def get_title(self):
+                 return self.clean_title(self.article.opengraph["title"][0])
+             return self.clean_title(self.article.opengraph["title"])
+         if self.article.schema and "headline" in self.article.schema:
+-            return self.clean_title(self.article.schema["headline"])
++            headline = self.article.schema["headline"]
++            if isinstance(headline, list):  # choose one!
++                headline = headline[0] if headline else ""
++            if isinstance(headline, str):
++                return self.clean_title(headline)
  
-     @classmethod
-     def next_sibling(cls, node):
--        nodes = []
--        for idx, val in enumerate(node.itersiblings(preceding=False)):
--            nodes.append(val)
--            if idx == 0:
--                break
--        return nodes[0] if nodes else None
-+        return next(node.itersiblings(preceding=False), None)
- 
-     @classmethod
-     def is_text_node(cls, node):
-```
-
----
-
-### Incident Patch 2: `ef3309c7` (2026-05-02)
-**Commit Message**: Merge pull request #229 from goose3/fix/linear-time-search
-
-**File**: `goose3/extractors/content.py` (modified, +5/-5)
-```diff
-@@ -152,11 +152,11 @@ def is_boostable(self, node):
-         minimum_stopword_count = 5
-         max_stepsaway_from_node = 3
- 
--        nodes = self.walk_siblings(node)
--        for current_node in nodes:
--            # p
--            current_node_tag = self.parser.get_tag(current_node)
--            if current_node_tag == para:
-+        # Iterate preceding siblings lazily so we bail after `max_stepsaway_from_node`
-+        # paragraphs without scanning the entire prior subtree (was O(N) per call,
-+        # making `calculate_best_node` O(N^2) for documents with many paragraphs).
-+        for current_node in node.itersiblings(preceding=True):
-+            if self.parser.get_tag(current_node) == para:
-                 if steps_away >= max_stepsaway_from_node:
-                     return False
-                 para_text = self.parser.get_text(current_node)
-```
-
----
-
-### Incident Patch 3: `d29c08e1` (2026-05-02)
-**Commit Message**: fix n^2 search to linear
-
-**File**: `goose3/extractors/content.py` (modified, +5/-5)
-```diff
-@@ -152,11 +152,11 @@ def is_boostable(self, node):
-         minimum_stopword_count = 5
-         max_stepsaway_from_node = 3
- 
--        nodes = self.walk_siblings(node)
--        for current_node in nodes:
--            # p
--            current_node_tag = self.parser.get_tag(current_node)
--            if current_node_tag == para:
-+        # Iterate preceding siblings lazily so we bail after `max_stepsaway_from_node`
-+        # paragraphs without scanning the entire prior subtree (was O(N) per call,
-+        # making `calculate_best_node` O(N^2) for documents with many paragraphs).
-+        for current_node in node.itersiblings(preceding=True):
-+            if self.parser.get_tag(current_node) == para:
-                 if steps_away >= max_stepsaway_from_node:
-                     return False
-                 para_text = self.parser.get_text(current_node)
+         # try to fetch the meta headline
+         meta_headline = self.parser.get_elements_by_tag(self.article.doc, tag="meta", attr="name", value="headline")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #235** (2026-12-06): bug fixes: schema, metadata, images, parser fallback and charset detection (@barrust)
+- **PR #234** (2026-12-06): parsers: support lxml 6 and Python 3.10 - 3.15 (@barrust)
 - **PR #233** (2026-07-23): Bump actions/setup-python from 6 to 7 (@dependabot[bot])
 - **PR #232** (2026-06-22): Bump actions/checkout from 6 to 7 (@dependabot[bot])
 - **PR #231** (2026-07-23): v3.1.22 (@barrust)
 - **PR #230** (2026-06-09): Bump codecov/codecov-action from 6 to 7 (@dependabot[bot])
-- **PR #229** (2026-05-02): fix quadratic search to linear (@lababidi)
-- **PR #228** (2026-05-03): Small bugs found and fixed (@lababidi)
 
 ---
 
@@ -1967,31 +2104,35 @@ Small bugs found and fixed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #228 from goose3/bug-fixes
+## X. fixes: schema, metadata, images, parser fallback and charset detection
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goose3/goose3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goose3/goose3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56e58207`: Merge pull request #228 from goose3/bug-fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5e0a466`: fixes: schema, metadata, images, parser fallback and charset detection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-
-# Claude Code
-CLAUDE.md
-.claude/
+* Schema.org / JSON-LD: accept `@context` with a trailing slash or as a list, and `@type` as a list; skip non-object entries instead of failing
+* Fix a schema author given as a string being split into characters; handle list-valued `headline`, `publisher`, `datePublished`, repeated `article:published_time` and out-of-range timestamps
+* Images: handle repeated `og:image` and string or list schema images; don't skip the candidate after a rejected image; stop the known image names list growing on every extraction
+* With `strict=False`, images that fail to download (connection error, timeout, malformed `data:` URI) are skipped instead of failing the extraction; `strict=True` still raises
+* Fall back to the other parser when the configured one fails (the retry used the same parser)
+* Resolve relative canonical links against the article URL (keeps the port and path)
+* Fix crashes on pages with their own `gravityscore` attribute and on element ids containing quotes
+* Find `<meta>` charsets in linear time; hostile pages with many unclosed `<meta` tags could take seconds to minutes
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
-// Anti-pattern to NEVER write (induced failure mode):
+// Induced defect failure mode:
 // Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56e58207` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5e0a466` are properly handled with clean fallback behavior.

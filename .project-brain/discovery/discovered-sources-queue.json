@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T14:08:15.869Z",
+  "updated_at": "2026-12-07T14:18:57.892Z",
   "stats": {
-    "total_discovered": 15331,
-    "approved_pending_harvest": 14575,
+    "total_discovered": 15340,
+    "approved_pending_harvest": 14580,
     "harvested_count": 0,
-    "rejected_count": 756,
+    "rejected_count": 760,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14573,
-      "OFFICIAL_DOCUMENTATION": 435,
+      "COMMUNITY_AND_EXPERT": 14580,
+      "OFFICIAL_DOCUMENTATION": 437,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
@@ -332020,6 +332020,176 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-B9736FE75D64": {
+      "id": "SRC-B9736FE75D64",
+      "url": "https://docs.kernel.org/filesystems/proc.html",
+      "title": "https://docs.kernel.org/filesystems/proc.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:18:55.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-1128A3765A19": {
+      "id": "SRC-1128A3765A19",
+      "url": "https://github.com/goose3/goose3",
+      "title": "https://github.com/goose3/goose3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:18:56.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-0AD6A370FED8": {
+      "id": "SRC-0AD6A370FED8",
+      "url": "http://goose3.readthedocs.io/en/latest/index.html",
+      "title": "http://goose3.readthedocs.io/en/latest/index.html",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "OFFICIAL_DOCUMENTATION",
+      "discovered_at": "2026-12-07T14:18:57.018Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-5D7F5C131266": {
+      "id": "SRC-5D7F5C131266",
+      "url": "http://exslt.org/regular-expressions",
+      "title": "http://exslt.org/regular-expressions",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T14:18:57.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-17571A3DC55B": {
+      "id": "SRC-17571A3DC55B",
+      "url": "https://pending.schema.org/ReportageNewsArticle",
+      "title": "https://pending.schema.org/ReportageNewsArticle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:18:57.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-B9E64D02B1D4": {
+      "id": "SRC-B9E64D02B1D4",
+      "url": "https://schema.org/NewsArticle",
+      "title": "https://schema.org/NewsArticle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:18:57.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-CB1CB35C8854": {
+      "id": "SRC-CB1CB35C8854",
+      "url": "https://schema.org/Article",
+      "title": "https://schema.org/Article",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T14:18:57.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-AC5008A25BCE": {
+      "id": "SRC-AC5008A25BCE",
+      "url": "http://wiitalia.it/",
+      "title": "http://wiitalia.it/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T14:18:57.712Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
+      }
+    },
+    "SRC-4146A116393C": {
+      "id": "SRC-4146A116393C",
+      "url": "http://schema.org/",
+      "title": "http://schema.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T14:18:57.892Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goose3-goose3-learnings.md",
+        "fileName": "goose3-goose3-learnings.md"
       }
     }
   }

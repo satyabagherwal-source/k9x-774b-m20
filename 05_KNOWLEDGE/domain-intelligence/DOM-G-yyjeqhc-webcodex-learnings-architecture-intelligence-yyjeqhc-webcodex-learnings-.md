@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:32:43.384Z",
+  "timestamp": "2026-12-07T14:18:55.659Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:32:43.384Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T14:18:55.659Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `5fe966e3`  
+> **Source Version**: `4b7a6226`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:32:23.633Z  
+> **Timestamp**: 2026-12-07T14:18:43.509Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:23.627Z  
+> **Harvest Timestamp**: 2026-12-07T14:18:43.359Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2543 stars
+- **Stars / Engagement**: 2583 stars
 
 ---
 
@@ -765,9 +765,13 @@ mod reconfiguration_tests;
 mod runner_capability_grant;
 mod runtime_shell;
 #[cfg(test)]
+mod runtime_status_tests;
+#[cfg(test)]
 mod shutdown_tests;
 mod ssh_resources;
 pub(crate) mod updates;
+#[cfg(windows)]
+pub(crate) mod windows_user_task;
 mod workspace;
 mod workspace_settings;
 use crate::activity::{ActivityEventKind, ActivityLevel, ActivityLog};
@@ -817,6 +821,7 @@ const READINESS_CLEANUP_SLACK: Duration = Duration::from_secs(2);
 const SHUTDOWN_OPERATION_WAIT: Duration = Duration::from_secs(5);
 #[cfg(windows)]
 pub(crate) const SESSION_SHUTDOWN_BUDGET: Duration = Duration::from_secs(4);
+const DESKTOP_STATE_FILE: &str = "desktop-state.json";
 const DESKTOP_STATE_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
@@ -2222,823 +2227,141 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fe966e3` (2026-11-30)
-**Commit Message**: Fix trusted Skill execution beyond preview pagination limits (#1463)
+### Incident Patch 1: `4b7a6226` (2026-12-06)
+**Commit Message**: fix(session): expose writer acquisition contention diagnostics (#1486)
 
-**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
+**File**: `crates/webcodex-workflow-session/src/store/writer.rs` (modified, +9/-0)
 ```diff
-@@ -901,6 +901,12 @@ runner_capabilities! {
-         #[serde(default, skip_serializing_if = "is_false")]
-         pub skill_runtime: bool = false;
-     }
-+    /// Source-pinned digest and byte size of a complete executable Skill resource.
-+    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
-+    v2_baseline = false {
-+        #[serde(default, skip_serializing_if = "is_false")]
-+        pub skill_resource_metadata: bool = false;
-+    }
-     /// Runner-owned package-context execution for trusted Skill resources.
-     /// Missing on older Runners is false; never infer it from generic process support.
-     SkillResourceExecution => RUNNER_CAPABILITY_SKILL_RESOURCE_EXECUTION("skill_resource_execution"),
-@@ -3056,6 +3062,7 @@ mod envelope_tests {
-                 project_path_registration: false,
-                 managed_worktree: false,
-                 skill_runtime: false,
-+                skill_resource_metadata: false,
-                 skill_resource_execution: false,
-                 skill_management: false,
-                 browser_observe: false,
-```
-
-**File**: `crates/webcodex-core/src/runner_skill.rs` (modified, +163/-35)
-```diff
-@@ -5,7 +5,7 @@
- //! family, source identity, and bounded read/list/resolve responses.
- 
- use crate::runner_protocol::{
--    PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
-+    RunnerCapabilityId, PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
- };
- use crate::runtime_contract::{MAX_SKILL_READ_LINES, MAX_SKILL_RESOURCE_PATH_CHARS};
- use crate::skill_metadata::{MAX_SKILL_DESCRIPTION_CHARS, MAX_SKILL_NAME_CHARS};
-@@ -23,6 +23,7 @@ pub const RUNNER_SKILL_EXECUTION_REQUEST_KIND: &str = "skill_resource_execution"
- pub const RUNNER_SKILL_EXECUTION_REQUEST_MAX_BYTES: usize = 128 * 1024;
- pub const MAX_RUNNER_SKILLS: usize = 512;
- pub const MAX_RUNNER_SKILL_DIAGNOSTICS: usize = 8;
-+pub const MAX_RUNNER_SKILL_RESOURCE_BYTES: usize = 512 * 1024;
- pub const MAX_RUNNER_SKILL_READ_TEXT_BYTES: usize = 48 * 1024;
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-@@ -145,35 +146,16 @@ pub struct RunnerSkillExecutionRequest {
- 
- impl RunnerSkillExecutionRequest {
-     pub fn validate(&self) -> Result<(), &'static str> {
--        if !valid_runner_skill_id(&self.skill_id)
--            || !valid_lower_sha256(&self.expected_definition_revision)
--            || !valid_lower_sha256(&self.expected_resource_sha256)
--        {
-+        validate_execution_target(
-+            &self.skill_id,
-+            self.expected_source,
-+            &self.path,
-+            &self.expected_definition_revision,
-+            self.expected_package_revision.as_deref(),
-+        )?;
-+        if !valid_lower_sha256(&self.expected_resource_sha256) {
-             return Err("invalid Runner Skill execution request");
-         }
--        let path = normalize_runner_skill_resource_path(&self.path)?;
--        let extension = Path::new(&path)
--            .extension()
--            .and_then(|value| value.to_str())
--            .unwrap_or_default()
--            .to_ascii_lowercase();
--        if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
--            return Err("invalid Runner Skill executable resource");
--        }
--        match self.expected_source {
--            RunnerSkillSource::Configured if self.expected_package_revision.is_some() => {
--                return Err("configured Runner Skill cannot pin package revision");
--            }
--            RunnerSkillSource::Managed => {
--                let Some(revision) = self.expected_package_revision.as_deref() else {
--                    return Err("managed Runner Skill execution requires package revision");
--                };
--                if !valid_package_revision(revision) {
--                    return Err("invalid Runner Skill package revision");
--                }
--            }
--            RunnerSkillSource::Configured => {}
--        }
-         if self.args.len() > PROCESS_ARG_MAX_COUNT {
-             return Err("too many Runner Skill execution arguments");
-         }
-@@ -191,6 +173,42 @@ impl RunnerSkillExecutionRequest {
-     }
- }
- 
-+fn validate_execution_target(
-+    skill_id: &str,
-+    expected_source: RunnerSkillSource,
-+    path: &str,
-+    expected_definition_revision: &str,
-+    expected_package_revision: Option<&str>,
-+) -> Result<(), &'static str> {
-+    if !valid_runner_skill_id(skill_id) || !valid_lower_sha256(expected_definition_revision) {
-+        return Err("invalid Runner Skill execution request");
-+    }
-+    let path = normalize_runner_skill_resource_path(path)?;
-+    let extension = Path::new(&path)
-+        .extension()
-+        .and_then(|value| value.to_str())
-+        .unwrap_or_default()
-+        .to_ascii_lowercase();
-+    if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
-+        return Err("invalid Runner Skill executable resource");
-+    }
-+    match expected_source {
-+        RunnerSkillSource::Configured if expected_package_revision.is_some() => {
-+            return Err("configured Runner Skill cannot pin package revision");
-+        }
-+        RunnerSkillSource::Managed => {
-+            let Some(revision) = expected_package_revision else {
-+                return Err("managed Runner Skill execution requires package revision");
-+            };
-+            if !valid_package_revision(revision) {
-+                return Err("invalid Runner Skill package revision");
-+            }
-+        }
-+        RunnerSkillSource::Configured => {}
-+    }
-+    Ok(())
-+}
-+
- #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
- #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
- pub enum RunnerSkillRequest {
-@@ -209,6 +227,14 @@ pub enum RunnerSkillRequest {
-         #[serde(default, skip_serializing_if = "Option::is_none")]
-         expected_definition_revision: Option<String>,
-     },
-+    ResourceMetadata {
-+        skill_id: String,
-+        expected_source: RunnerSkillSource,
-+        path: String,
-+        #[serde(default, skip_serializing_if = "Option::is_none")]
-+        expected_package_revision: Option<String>,
-```
-
-**File**: `crates/webcodex-core/src/skill_store.rs` (modified, +0/-2)
-```diff
-@@ -28,8 +28,6 @@ pub const MAX_SKILL_STORE_FILE_BYTES: usize = 8 * 1024 * 1024;
- pub const MAX_SKILL_STORE_FILE_COUNT: usize = 512;
- pub const MAX_SKILL_STORE_PATH_CHARS: usize = 512;
- pub const MAX_SKILL_STORE_PATH_DEPTH: usize = 16;
--pub const MAX_SKILL_STORE_READ_LINES: usize = 400;
--pub const MAX_SKILL_STORE_READ_TEXT_BYTES: usize = 48 * 1024;
- pub const MAX_SKILL_STORE_VERSIONS_LIMIT: usize = 64;
- 
- #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-```
-
-**File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -348,6 +348,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
-             skill_runtime: false,
-             // Trusted Skill resource execution is implemented by the running binary
-             // and must not be inferred from static generated config.
-+            skill_resource_metadata: false,
-             skill_resource_execution: false,
-             skill_management: false,
-             // Browser availability is a process-local executable/runtime fact.
-```
-
-**File**: `crates/webcodex-runner-registry/src/dispatch_fence.rs` (modified, +1/-5)
-```diff
-@@ -345,11 +345,7 @@ impl PendingDispatchFence {
-                     );
-                 }
-                 let required = match operation {
--                    RunnerOperation::Skill(operation)
--                        if operation.requires_management_capability() =>
--                    {
--                        RunnerFeature::SkillManagement
--                    }
-+                    RunnerOperation::Skill(operation) => operation.required_capability(),
-                     _ => RunnerFeature::SkillRuntime,
-                 };
-                 (!runner.runner_features.supports(required)).then(|| format!(
-```
-
-**File**: `crates/webcodex-runner-registry/src/requests.rs` (modified, +1/-6)
-```diff
-@@ -1915,7 +1915,7 @@ impl RunnerRegistry {
-             .map_err(|_| EnqueueRunnerSkillError::InvalidRequest {
-                 message: "invalid Runner Skill request".to_string(),
-             })?;
--        let management = operation.requires_management_capability();
-+        let required = operation.required_capability();
-         let request_id = next_request_id();
-         let (tx, rx) = oneshot::channel();
-         let request = encode_runner_operation(
-@@ -1943,11 +1943,6 @@ impl RunnerRegistry {
-                 client_id: client_id.to_string(),
-             });
-         }
--        let required = if management {
--            RunnerFeature::SkillManagement
--        } else {
--            RunnerFeature::SkillRuntime
--        };
-         if !runner.runner_features.supports(required) {
-             return Err(EnqueueRunnerSkillError::UnsupportedCapability {
-                 client_id: client_id.to_string(),
-```
-
-**File**: `crates/webcodex-runner-registry/src/tests/skills.rs` (modified, +24/-0)
-```diff
-@@ -70,6 +70,30 @@ async fn skill_enqueue_requires_exact_instance_and_independent_runtime_managemen
-         EnqueueRunnerSkillError::RunnerChanged { .. }
-     ));
- 
-+    let metadata_error = registry
-+        .enqueue_runner_skill_typed(
-+            "skill-runner",
-+            "instance-a",
-+            RunnerSkillRequest::ResourceMetadata {
-+                skill_id: "wc_skill_qqqqqqqqqqqqqqqqqqqqqg".to_string(),
-+                expected_source: webcodex_core::runner_skill::RunnerSkillSource::Configured,
-+                path: "scripts/check.py".to_string(),
-+                expected_package_revision: None,
-+                expected_definition_revision: "a".repeat(64),
-+            },
-+            Some(&auth),
-+            "test".to_string(),
-+        )
-+        .await
-+        .unwrap_err();
-+    assert!(matches!(
-+        metadata_error,
-+        EnqueueRunnerSkillError::UnsupportedCapability {
-+            capability: "skill_resource_metadata",
-+            ..
-+        }
-+    ));
-+
-     let management_error = registry
-         .enqueue_runner_skill_typed(
-             "skill-runner",
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/configured_skills.rs` (modified, +23/-93)
-```diff
-@@ -1,4 +1,5 @@
- use super::config::{configured_skill_root_identity, SkillsConfig};
-+use super::runner_skills::{executable_resource_text, SkillResource};
- use sha2::{Digest, Sha256};
- use std::collections::BTreeSet;
- use std::fs::{self, File};
-@@ -7,17 +8,14 @@ use std::path::{Path, PathBuf};
- use std::time::Instant;
- use webcodex_core::runner_skill::{
-     normalize_runner_skill_resource_path, RunnerSkillDescriptor, RunnerSkillExecutionRequest,
--    RunnerSkillReadResponse, RunnerSkillSource, MAX_RUNNER_SKILL_READ_TEXT_BYTES,
--    RUNNER_SKILL_RESPONSE_FORMAT,
-+    RunnerSkillSource, MAX_RUNNER_SKILL_RESOURCE_BYTES,
- };
- use webcodex_core::skill_metadata::{parse_skill_metadata, MAX_SKILL_DEFINITION_BYTES};
--use webcodex_workspace::file_read_range;
- 
- const SKILL_DEFINITION_FILE: &str = "SKILL.md";
- const MAX_SKILL_PACKAGE_NAME_BYTES: usize = 160;
- const MAX_CONFIGURED_SKILL_DIAGNOSTICS: usize = 8;
- const MAX_CONFIGURED_SKILL_PACKAGES: usize = 256;
--const MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES: usize = 512 * 1024;
- const MAX_CONFIGURED_SKILL_ROOT_SCAN_ENTRIES: usize = 1024;
- 
- #[derive(Debug)]
-@@ -392,69 +390,28 @@ pub(super) fn prepare_execution_target(
-     if request.expected_source != RunnerSkillSource::Configured {
-         return Err("skill_source_changed".to_string());
-     }
--    let path = normalize_runner_skill_resource_path(&request.path)
--        .map_err(|_| "skill_resource_path_invalid".to_string())?;
--    if webcodex_core::sensitive_paths::is_secret_path(&path) {
--        return Err("skill_sensitive_path".to_string());
--    }
--    let (skill, _scan_stats) = resolve_live_skill_by_id(config, &request.skill_id)?;
--    let skill = skill.ok_or_else(|| "skill_not_found".to_string())?;
--    if skill.descriptor.definition_revision() != request.expected_definition_revision {
--        return Err("skill_definition_changed".to_string());
--    }
--    let canonical_root = skill
--        .package_root
--        .parent()
--        .ok_or_else(|| "skill_resource_path_invalid".to_string())?;
--    let target = resolve_regular_package_file(
--        &skill.package_root,
--        canonical_root,
--        &path,
--        "skill_resource_not_found",
--        "skill_resource_path_invalid",
--    )
--    .map_err(str::to_string)?;
--    let bytes =
--        read_bounded(&target, MAX_RUNNER_SKILL_READ_TEXT_BYTES).map_err(|code| match code {
--            "too_large" => "skill_resource_too_large".to_string(),
--            "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(),
--            _ => "skill_resource_unavailable".to_string(),
--        })?;
--    if sha256_hex(&bytes) != request.expected_resource_sha256 {
-+    let (target, resource) = load_resource(
-+        config,
-+        &request.skill_id,
-+        &request.path,
-+        Some(&request.expected_definition_revision),
-+    )?;
-+    if sha256_hex(&resource.bytes) != request.expected_resource_sha256 {
-         return Err("skill_resource_changed".to_string());
-     }
--    let script =
--        String::from_utf8(bytes).map_err(|_| "skill_resource_unsupported_encoding".to_string())?;
--    if script.contains('\0') {
--        return Err("skill_resource_unsupported_encoding".to_string());
--    }
--    let definition_after = resolve_regular_package_file(
--        &skill.package_root,
--        canonical_root,
--        SKILL_DEFINITION_FILE,
--        "skill_definition_changed",
--        "skill_definition_changed",
--    )
--    .map_err(str::to_string)?;
--    let definition_after = read_bounded(&definition_after, MAX_SKILL_DEFINITION_BYTES)
--        .map_err(|_| "skill_definition_changed".to_string())?;
--    if sha256_hex(&definition_after) != request.expected_definition_revision {
--        return Err("skill_definition_changed".to_string());
--    }
-+    let script = executable_resource_text(&resource.bytes)?.to_string();
-     Ok(PreparedConfiguredSkillExecution {
-         target_path: target,
-         script,
-     })
- }
- 
--pub(super) fn read_resource(
-+pub(super) fn load_resource(
-     config: &SkillsConfig,
-     skill_id: &str,
-     requested_path: &str,
--    start_line: usize,
--    limit: usize,
-     expected_definition_revision: Option<&str>,
--) -> Result<RunnerSkillReadResponse, String> {
-+) -> Result<(PathBuf, SkillResource), String> {
-     let path = normalize_runner_skill_resource_path(requested_path)
-         .map_err(|_| "skill_resource_path_invalid".to_string())?;
-     if webcodex_core::sensitive_paths::is_secret_path(&path) {
-@@ -489,7 +446,7 @@ pub(super) fn read_resource(
-     let max_file_bytes = if path == SKILL_DEFINITION_FILE {
-         MAX_SKILL_DEFINITION_BYTES
-     } else {
--        MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES
-+        MAX_RUNNER_SKILL_RESOURCE_BYTES
-     };
-     // Enforce the file bound on the bytes actually read, not a metadata
-     // snapshot: configured resources can grow or be replaced between reads.
-@@ -498,20 +455,6 @@ pub(super) fn read_resource(
-         "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(
-```
-
----
-
-### Incident Patch 2: `2c5529a5` (2026-11-30)
-**Commit Message**: fix(desktop): skip setup probes in native tray observation (#1461)
-
-**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +8/-2)
-```diff
-@@ -44,6 +44,14 @@ impl AppState {
-     }
- 
-     pub fn get_state(&self) -> DesktopStateSnapshot {
-+        let mut snapshot = self.runtime_state();
-+        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
-+        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
-+        snapshot
-+    }
-+
-+    /// Runtime state for native observers. The full UI refreshes setup and shell details.
-+    pub(crate) fn runtime_state(&self) -> DesktopStateSnapshot {
-         let mut snapshot = self
-             .published
-             .read()
-@@ -89,7 +97,6 @@ impl AppState {
-                 snapshot.runtime_error = Some(error);
+@@ -25,6 +25,7 @@ struct LedgerWriterState {
+     shutdown: bool,
+     write_attempts: u64,
+     failed_attempts: u64,
++    acquisition_contention_failures: u64,
+     ordinary_notifications: u64,
+     durability_barriers: u64,
+     last_attempt: Option<WriteAttemptObservation>,
+@@ -378,6 +379,10 @@ fn writer_loop(
              }
-         }
--        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
-         snapshot.activity_sequence = self.activity.latest_sequence();
-         if snapshot.persistent_environment.is_none()
-             && snapshot.openai_tunnel_config.source
-@@ -99,7 +106,6 @@ impl AppState {
-             snapshot.openai_tunnel_configured = snapshot.openai_tunnel_config.is_configured();
-         }
-         snapshot.regular_tunnel_available = true;
--        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
-         snapshot
-     }
- 
-```
-
-**File**: `apps/desktop/src-tauri/src/state/tests.rs` (modified, +60/-0)
-```diff
-@@ -1632,6 +1632,66 @@ WEBCODEX_WINDOWS
-         );
-     }
- 
-+    #[tokio::test]
-+    async fn native_runtime_view_tracks_live_changes_without_refreshing_ui_only_fields() {
-+        let data_dir = tempfile::tempdir().unwrap();
-+        let state = AppState::new(
-+            data_dir.path().to_path_buf(),
-+            data_dir.path().join("test-resources"),
-+        )
-+        .unwrap();
-+        let live_shell = crate::platform::powershell_runtime_snapshot();
-+        let previous_shell = live_shell
-+            .is_none()
-+            .then_some(crate::models::PowerShellRuntimeSnapshot {
-+                pwsh_available: true,
-+                windows_powershell_available: false,
-+            });
-+        let previous_setup = crate::models::EnvironmentSetupSnapshot {
-+            environment_id: "previous-fixture".into(),
-+            mode: "create".into(),
-+            server_url: "http://127.0.0.1:18880".into(),
-+            runner: true,
-+            runner_display_name: None,
-+            project_path: None,
-+            service_scope: webcodex_environment::service::ServiceScope::User,
-+            configured: true,
-+        };
-+        {
-+            let mut published = state.published.write().unwrap();
-+            published.persistent_environment = Some("first-tray-fixture".into());
-+            published.environment_setup = Some(previous_setup.clone());
-+            published.powershell_runtime = previous_shell.clone();
-+        }
-+        let before = state.runtime_state();
-+        assert_eq!(
-+            before.persistent_environment.as_deref(),
-+            Some("first-tray-fixture")
-+        );
-+        assert_eq!(before.environment_setup, Some(previous_setup));
-+        assert_eq!(before.powershell_runtime, previous_shell);
-+        assert!(before.current_operation.is_none());
-+
-+        let operation = state
-+            .operations
-+            .admit(DesktopOperationKind::RuntimeResume, true)
-+            .unwrap();
-+        state.published.write().unwrap().persistent_environment =
-+            Some("changed-tray-fixture".into());
-+        let after = state.runtime_state();
-+        assert_eq!(
-+            after.persistent_environment.as_deref(),
-+            Some("changed-tray-fixture")
-+        );
-+        assert_eq!(after.current_operation.unwrap().id, operation.id);
-+        operation.finish(&Ok::<_, DesktopError>(()));
-+        assert!(state.runtime_state().current_operation.is_none());
-+
-+        let full = state.get_state();
-+        assert!(full.environment_setup.is_none());
-+        assert_eq!(full.powershell_runtime, live_shell);
-+    }
-+
-     #[tokio::test]
-     async fn readonly_refresh_does_not_claim_exclusive_operation_slot_or_block_diagnostics() {
-         let data_dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `apps/desktop/src-tauri/src/tray.rs` (modified, +3/-3)
-```diff
-@@ -252,7 +252,7 @@ pub fn start_background_observer(app: &AppHandle) {
-                 continue;
-             }
-             let state = app.state::<AppState>();
--            let mut snapshot = state.get_state();
-+            let mut snapshot = state.runtime_state();
-             if should_refresh_persistent_status(&snapshot) {
-                 if let Ok(fresh) = state.refresh_runtime_status().await {
-                     snapshot = fresh;
-@@ -278,15 +278,15 @@ pub fn start_computer_observer(app: &AppHandle) {
-             {
-                 break;
-             }
--            let snapshot = app.state::<AppState>().get_state();
-+            let snapshot = app.state::<AppState>().runtime_state();
-             let cache = app.state::<TrayPresentationCache>();
-             let _io = cache.computer_io.lock().await;
-             let observed =
-                 tokio::task::spawn_blocking(move || crate::computer_control::observe(&snapshot))
-                     .await
-                     .ok()
-                     .flatten();
--            let snapshot = app.state::<AppState>().get_state();
-+            let snapshot = app.state::<AppState>().runtime_state();
-             let observed = observed.filter(|observation| observation.matches(&snapshot));
-             let edge_activity = observed.as_ref().is_some_and(|observation| {
-                 observation.state.controlling
-```
-
----
-
-### Incident Patch 3: `0e5969e5` (2026-11-30)
-**Commit Message**: fix(windows): keep one browser native-host parent handle (#1450)
-
-**File**: `crates/webcodex-browser/src/bridge/native.rs` (modified, +99/-5)
-```diff
-@@ -1,5 +1,7 @@
- //! Native Messaging host. Authentication stays in this process, never in the
- //! extension, stdout diagnostics, browser pages or model-visible output.
-+#[cfg(all(test, windows))]
-+mod tests;
- use super::{profiles, protocol, Hello, Rendezvous};
- use protocol::{EXTENSION_ID, MAX_COMMAND, MAX_RESPONSE, VERSION};
- use serde_json::json;
-@@ -53,6 +55,100 @@ fn parent_pid() -> io::Result<u32> {
-     }
- }
- 
-+struct ParentProcess {
-+    pid: u32,
-+    #[cfg(windows)]
-+    process: std::os::windows::io::OwnedHandle,
-+}
-+
-+impl ParentProcess {
-+    fn capture() -> io::Result<Self> {
-+        let pid = parent_pid()?;
-+        let parent = Self {
-+            pid,
-+            #[cfg(windows)]
-+            process: open_parent_process(pid)?,
-+        };
-+        parent.ensure_alive()?;
-+        Ok(parent)
-+    }
-+
-+    fn ensure_alive(&self) -> io::Result<()> {
-+        #[cfg(windows)]
-+        {
-+            use std::os::windows::io::AsRawHandle;
-+            use windows_sys::Win32::{
-+                Foundation::{WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT},
-+                System::Threading::WaitForSingleObject,
-+            };
-+            // The handle keeps the original process identity even after exit.
-+            // A repeated Toolhelp snapshot is expensive and only returns the
-+            // immutable creation-time parent PID; it cannot detect parent exit.
-+            match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {
-+                WAIT_TIMEOUT => Ok(()),
-+                WAIT_OBJECT_0 => Err(protocol::invalid()),
-+                WAIT_FAILED => Err(io::Error::last_os_error()),
-+                _ => Err(protocol::invalid()),
-+            }
-+        }
-+        #[cfg(not(windows))]
-+        {
-+            if parent_pid()? == self.pid {
-+                Ok(())
-+            } else {
-+                Err(protocol::invalid())
-+            }
-+        }
-+    }
-+}
-+
-+#[cfg(windows)]
-+fn open_parent_process(pid: u32) -> io::Result<std::os::windows::io::OwnedHandle> {
-+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle, RawHandle};
-+    use windows_sys::Win32::{
-+        Foundation::{FILETIME, HANDLE},
-+        System::Threading::{
-+            GetCurrentProcess, GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
-+            PROCESS_SYNCHRONIZE,
-+        },
-+    };
-+
-+    fn created_at(process: HANDLE) -> io::Result<u64> {
-+        let mut created = FILETIME {
-+            dwLowDateTime: 0,
-+            dwHighDateTime: 0,
-+        };
-+        let mut exited = created;
-+        let mut kernel = created;
-+        let mut user = created;
-+        if unsafe { GetProcessTimes(process, &mut created, &mut exited, &mut kernel, &mut user) }
-+            == 0
-+        {
-+            return Err(io::Error::last_os_error());
-+        }
-+        Ok((u64::from(created.dwHighDateTime) << 32) | u64::from(created.dwLowDateTime))
-+    }
-+
-+    let handle = unsafe {
-+        OpenProcess(
-+            PROCESS_SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
-+            0,
-+            pid,
-+        )
-+    };
-+    if handle.is_null() {
-+        return Err(io::Error::last_os_error());
-+    }
-+    // Own immediately so errors during identity validation also close it.
-+    let handle = unsafe { OwnedHandle::from_raw_handle(handle as RawHandle) };
-+    // If the original parent exited before OpenProcess, its PID may now name a
-+    // later process. That object cannot be our parent; fail closed.
-+    if created_at(handle.as_raw_handle())? > created_at(unsafe { GetCurrentProcess() })? {
-+        return Err(protocol::invalid());
-+    }
-+    Ok(handle)
-+}
-+
- /// Called only by the dedicated Native Messaging binary, not by a tool gateway.
- /// The manifest supplies the allowed caller origin; no endpoint/token argument is
- /// accepted. Stdio framing and caller identity are validated before connecting.
-@@ -86,7 +182,7 @@ fn run_inner() -> io::Result<()> {
-     {
-         return Err(protocol::invalid());
-     }
--    let parent = parent_pid()?;
-+    let parent = ParentProcess::capture()?;
-     let mut socket = TcpStream::connect_timeout(&config.address, Duration::from_secs(2))?;
-     socket.set_read_timeout(Some(Duration::from_millis(100)))?;
-     socket.set_write_timeout(Some(Duration::from_secs(1)))?;
-@@ -96,7 +192,7 @@ fn run_inner() -> io::Result<()> {
-         instance: config.instance,
-         token: config.token,
-         extension_id: EXTENSION_ID.into(),
--        parent_pid: parent,
-+        parent_pid: parent.pid,
-     };
-     protocol::write_frame(
-         &mut socket,
-@@ -141,9 +237,7 @@ fn run_inner() -> io::Result<()> {
-     )?;
-     loop {
-         // Exact parent lifetime, not an untrusted PID reported by JavaScript.
--        if parent_pid()? != parent {
--            return Err(protocol::invalid());
--        }
-+        parent.ensure_alive()?;
-         if let Some(value) = frames.poll(&mut socket)? {
-             protocol::write_frame(&mut stdout, &value, MAX_
-```
-
-**File**: `crates/webcodex-browser/src/bridge/native/tests.rs` (added, +271/-0)
-```diff
-@@ -0,0 +1,271 @@
-+//! Real Windows host lifecycle regression. Only fixture processes are terminated.
-+use super::{open_parent_process, profiles, protocol, run, ParentProcess, Rendezvous};
-+use std::{
-+    io::{BufRead, BufReader, Write},
-+    net::{TcpListener, TcpStream},
-+    os::windows::io::{AsHandle, AsRawHandle, FromRawHandle, OwnedHandle, RawHandle},
-+    process::{Child, Command, Stdio},
-+    sync::mpsc,
-+    thread,
-+    time::{Duration, Instant},
-+};
-+use windows_sys::Win32::{
-+    Foundation::{WAIT_OBJECT_0, WAIT_TIMEOUT},
-+    System::Threading::{
-+        OpenProcess, TerminateProcess, WaitForSingleObject, PROCESS_QUERY_LIMITED_INFORMATION,
-+        PROCESS_SYNCHRONIZE, PROCESS_TERMINATE,
-+    },
-+};
-+
-+const CASE: &str =
-+    "bridge::native::tests::native_host_exits_when_parent_exits_with_input_still_open";
-+const ROLE: &str = "WEBCODEX_NATIVE_HOST_LIFETIME_FIXTURE";
-+
-+struct ChildCleanup(Child);
-+impl ChildCleanup {
-+    fn stop(&mut self) -> std::io::Result<()> {
-+        if self.0.try_wait()?.is_some() {
-+            return Ok(());
-+        }
-+        let _ = self.0.kill();
-+        let state = unsafe { WaitForSingleObject(self.0.as_raw_handle(), 5_000) };
-+        if state != WAIT_OBJECT_0 {
-+            return Err(std::io::Error::new(
-+                std::io::ErrorKind::TimedOut,
-+                format!("fixture cleanup did not complete: wait result {state}"),
-+            ));
-+        }
-+        self.0.try_wait()?;
-+        Ok(())
-+    }
-+}
-+impl Drop for ChildCleanup {
-+    fn drop(&mut self) {
-+        if let Err(error) = self.stop() {
-+            cleanup_failure(&error.to_string());
-+        }
-+    }
-+}
-+
-+fn cleanup_failure(message: &str) {
-+    if thread::panicking() {
-+        eprintln!("fixture cleanup failed during unwinding: {message}");
-+    } else {
-+        panic!("fixture cleanup failed: {message}");
-+    }
-+}
-+
-+// This handle is opened for a PID reported by our still-live fixture parent,
-+// before that parent exits. Cleanup never looks up a PID again.
-+struct HostCleanup(OwnedHandle);
-+impl Drop for HostCleanup {
-+    fn drop(&mut self) {
-+        let handle = self.0.as_raw_handle();
-+        unsafe {
-+            if WaitForSingleObject(handle, 0) != WAIT_OBJECT_0 {
-+                TerminateProcess(handle, 99);
-+                let state = WaitForSingleObject(handle, 5_000);
-+                if state != WAIT_OBJECT_0 {
-+                    cleanup_failure(&format!("native host wait result {state}"));
+             Err(error) => {
+                 state.failed_attempts = state.failed_attempts.saturating_add(1);
++                if error.retryable_acquisition {
++                    state.acquisition_contention_failures =
++                        state.acquisition_contention_failures.saturating_add(1);
 +                }
-+            }
-+        }
-+    }
-+}
-+
-+fn fixture_command(role: &str) -> Command {
-+    let mut command = Command::new(std::env::current_exe().unwrap());
-+    command
-+        .args(["--exact", CASE, "--ignored", "--nocapture"])
-+        .env(ROLE, role)
-+        .stdout(Stdio::null())
-+        .stderr(Stdio::null());
-+    command
-+}
-+
-+fn accept(listener: &TcpListener) -> TcpStream {
-+    listener.set_nonblocking(true).unwrap();
-+    let deadline = Instant::now() + Duration::from_secs(10);
-+    loop {
-+        match listener.accept() {
-+            Ok((stream, _)) => {
-+                // Windows accepted sockets inherit the listener's mode.
-+                stream.set_nonblocking(false).unwrap();
-+                stream
-+                    .set_read_timeout(Some(Duration::from_secs(5)))
-+                    .unwrap();
-+                stream
-+                    .set_write_timeout(Some(Duration::from_secs(5)))
-+                    .unwrap();
-+                return stream;
-+            }
-+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-+                assert!(Instant::now() < deadline, "fixture host did not connect");
-+                thread::sleep(Duration::from_millis(10));
-+            }
-+            Err(error) => panic!("fixture accept failed: {error}"),
-+        }
-+    }
-+}
-+
-+#[test]
-+fn invalid_parent_process_fails_closed() {
-+    assert!(open_parent_process(0).is_err());
-+}
-+
-+#[test]
-+#[ignore = "spawns an owned Windows process; run explicitly"]
-+fn fixed_parent_handle_detects_exit() {
-+    let mut child = ChildCleanup(
-+        fixture_command("holder")
-+            .stdin(Stdio::null())
-+            .spawn()
-+            .unwrap(),
+                 if !state.shutdown && automatic_retries < 2 && error.retryable_acquisition {
+                     automatic_retries += 1;
+                     retry_delay = Some(retry_backoff * automatic_retries);
+@@ -426,6 +431,9 @@ pub struct WriteAttemptObservation {
+ pub struct WriterObservation {
+     pub write_attempts: u64,
+     pub failed_attempts: u64,
++    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
++    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
++    pub acquisition_contention_failures: u64,
+     pub ordinary_notifications: u64,
+     pub durability_barriers: u64,
+     pub pending_notifications: u64,
+@@ -465,6 +473,7 @@ impl super::SessionStore {
+                 .map(|state| WriterObservation {
+                     write_attempts: state.write_attempts,
+                     failed_attempts: state.failed_attempts,
++                    acquisition_contention_failures: state.acquisition_contention_failures,
+                     ordinary_notifications: state.ordinary_notifications,
+                     durability_barriers: state.durability_barriers,
+                     pending_notifications: state
+```
+
+**File**: `crates/webcodex-workflow-session/src/store/writer/observation_tests.rs` (modified, +6/-0)
+```diff
+@@ -35,6 +35,10 @@ fn persistence_observation_never_flushes_marks_dirty_or_exposes_paths() {
+     let writer = observed.writer.unwrap();
+     assert_eq!(writer.write_attempts, 1);
+     assert_eq!(writer.failed_attempts, 0);
++    assert_eq!(
++        serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
++        0
 +    );
-+    let parent = ParentProcess {
-+        pid: child.0.id(),
-+        process: child.0.as_handle().try_clone_to_owned().unwrap(),
-+    };
-+    assert!(parent.ensure_alive().is_ok());
-+    child.stop().unwrap();
-+    assert!(
-+        parent.ensure_alive().is_err(),
-+        "an exited parent's retained handle must not authorize more work"
-+    );
-+}
-+
-+#[test]
-+#[ignore = "spawns an owned Windows process; run explicitly"]
-+fn newer_process_cannot_substitute_for_parent() {
-+    let child = ChildCleanup(
-+        fixture_command("holder")
-+            .stdin(Stdio::null())
-+            .spawn()
-+            .unwrap(),
-+    );
-+    assert!(
-+        open_parent_process(child.0.id()).is_err(),
-+        "a process created after this host cannot be its original parent"
-+    )
+     assert_eq!(writer.pending_notifications, 0);
+     let attempt = writer.last_attempt.unwrap();
+     assert!(attempt.success);
+@@ -63,6 +67,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
+     let writer = observed.writer.unwrap();
+     assert_eq!(writer.write_attempts, 1);
+     assert_eq!(writer.failed_attempts, 1);
++    assert_eq!(writer.acquisition_contention_failures, 0);
+     assert_eq!(
+         writer.pending_notifications, 1,
+         "failed writes remain uncommitted"
+@@ -77,6 +82,7 @@ async fn persistence_observation_distinguishes_failed_attempt_from_committed_byt
+     assert!(store.persist_after_mutation_durable().await.is_ok());
+     let recovered = store.persistence_observation().writer.unwrap();
+     assert_eq!(recovered.failed_attempts, 1);
++    assert_eq!(recovered.acquisition_contention_failures, 0);
+     assert!(recovered.last_attempt.unwrap().success);
+ }
+ 
+```
+
+**File**: `crates/webcodex-workflow-session/src/store/writer/sqlite_tests.rs` (modified, +9/-0)
+```diff
+@@ -545,6 +545,10 @@ fn busy_writer_recovers_without_new_notifications() {
+     loop {
+         let writer = store.persistence_observation().writer.unwrap();
+         if writer.failed_attempts > 0 {
++            assert_eq!(
++                writer.acquisition_contention_failures,
++                writer.failed_attempts
++            );
+             assert_eq!(writer.pending_notifications, 1);
+             break;
+         }
+@@ -559,6 +563,10 @@ fn busy_writer_recovers_without_new_notifications() {
+         let writer = store.persistence_observation().writer.unwrap();
+         if writer.pending_notifications == 0 {
+             assert_eq!(writer.failed_attempts, 1);
++            assert_eq!(
++                serde_json::to_value(&writer).unwrap()["acquisition_contention_failures"],
++                1
++            );
+             assert!(writer.last_attempt.unwrap().success);
+             break;
+         }
+@@ -603,6 +611,7 @@ fn busy_writer_stops_after_bounded_automatic_retries() {
+     std::thread::sleep(Duration::from_millis(800));
+     let writer = store.persistence_observation().writer.unwrap();
+     assert_eq!(writer.failed_attempts, 3);
++    assert_eq!(writer.acquisition_contention_failures, 3);
+     assert_eq!(writer.pending_notifications, 1);
+     lock.commit().unwrap();
+     store.flush_persistence();
+```
+
+**File**: `docs/implementation/bounded-runtime-resource-diagnostics.md` (modified, +7/-1)
+```diff
+@@ -50,7 +50,13 @@ Semantics: [Linux procfs](https://docs.kernel.org/filesystems/proc.html) and
+ estimate. Missing/inaccessible files are unavailable; no configured path is emitted.
+ The existing writer records only bounded counters and its most recent attempt:
+ 
+-- Attempt/failure counts and dirty marks not yet attempted.
++- Attempt/failure counts and dirty marks not yet attempted. The cumulative
++  `acquisition_contention_failures` counter is a subset of `failed_attempts`:
++  it counts SQLite BUSY/LOCKED failures while acquiring the Session write
++  transaction, including attempts at the retry limit. The difference counts
++  other failed attempts, not necessarily permanent faults. Neither counter
++  counts distinct incidents or scheduled retries. Both survive a subsequent
++  successful write within the same writer instance; no raw error text is exposed.
+ - Last attempt success, successfully written bytes (null on failure), serialize/write
+   elapsed time, existing snapshot-lock wait/hold times and coalesced dirty marks.
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1463** (2026-11-30): Fix trusted Skill execution beyond preview pagination limits (@yyjeqhc)
-- **PR #1462** (2026-11-30): perf(console): skip session history in local fleet observations (@lucha0404)
-- **PR #1461** (2026-11-30): fix(desktop): skip setup probes in native tray observation (@lucha0404)
-- **PR #1455** (2026-11-28): fix(desktop): 修复设置误报操作占用并显示实际运行的操作 (@yyjeqhc)
-- **PR #1453** (2026-11-28): fix(windows): avoid idle WSL wakeups and preserve project identity (@yyjeqhc)
-- **PR #1452** (2026-11-28): fix(session): reserve the WAL writer before reading revisions (@yyjeqhc)
+- **PR #1486** (2026-12-06): fix(session): expose writer acquisition contention diagnostics (@mo-lin-yuan)
+- **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
+- **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
+- **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
+- **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
+- **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
 
 ---
 
@@ -3058,27 +2381,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trusted Skill execution beyond preview pagination limits
+## X. session): expose writer acquisition contention diagnostics
 
 **RULE**:
-When implementing operations in `crates/webcodex-core/src/runner_protocol.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-workflow-session/src/store/writer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fe966e3`: trusted Skill execution beyond preview pagination limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b7a6226`: session): expose writer acquisition contention diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-core/src/runner_protocol.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-workflow-session/src/store/writer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Source-pinned digest and byte size of a complete executable Skill resource.
-    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
-    v2_baseline = false {
-        #[serde(default, skip_serializing_if = "is_false")]
-        pub skill_resource_metadata: bool = false;
-    }
-                skill_resource_metadata: false,
+    acquisition_contention_failures: u64,
+                if error.retryable_acquisition {
+                    state.acquisition_contention_failures =
+                        state.acquisition_contention_failures.saturating_add(1);
+                }
+    /// Subset of failed_attempts: BUSY/LOCKED while acquiring the write transaction.
+    /// Counts attempts, including retry exhaustion, not distinct incidents or retries scheduled.
+    pub acquisition_contention_failures: u64,
+                    acquisition_contention_failures: state.acquisition_contention_failures,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3088,7 +2413,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fe966e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b7a6226` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -9853,10 +9853,10 @@
     "repository": "goose3/goose3",
     "platform": "github",
     "sourceUrl": "https://github.com/goose3/goose3",
-    "sourceVersion": "87b6003d",
+    "sourceVersion": "a5e0a466",
     "license": "Apache-2.0",
-    "contentHash": "a0042968f60d3e6108a210e717f4974540cd6dae6b83ac6fe3a2e6547cf8bd1b",
-    "lastHarvestedAt": "2026-10-20T01:33:47.586Z",
+    "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
+    "lastHarvestedAt": "2026-12-07T14:18:47.438Z",
     "learningId": "learn-github-goose3-goose3"
   },
   "jaywcjlove-devhub": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "fbf9bd93",
+    "sourceVersion": "4b7a6226",
     "license": "Apache-2.0",
-    "contentHash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
-    "lastHarvestedAt": "2026-12-02T11:45:37.455Z",
+    "contentHash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
+    "lastHarvestedAt": "2026-12-07T14:18:45.154Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {
