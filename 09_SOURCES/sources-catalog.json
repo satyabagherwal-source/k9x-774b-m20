@@ -8033,10 +8033,10 @@
     "repository": "github/CopilotForXcode",
     "platform": "github",
     "sourceUrl": "https://github.com/github/CopilotForXcode",
-    "sourceVersion": "318e6ed2",
+    "sourceVersion": "776d846c",
     "license": "MIT",
-    "contentHash": "c13a2cd62aee74e6b4baed483a72efb46d555cfe5efe327c362d68329a0610fb",
-    "lastHarvestedAt": "2026-12-05T00:26:04.451Z",
+    "contentHash": "c179b2c1176dba6e999ac2cda1e6a57b7f2dae44ff50c4310881dc4ea95eca02",
+    "lastHarvestedAt": "2026-12-07T18:14:50.720Z",
     "learningId": "learn-github-github-copilotforxcode"
   },
   "tableproapp-tablepro": {

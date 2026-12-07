@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-I806",
-    "timestamp": "2026-12-05T12:40:53.766Z",
-    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-    "contentHash": "cd1187a789cd37f1032b699b27332b2e5753ed4c43a5c6dafa066afad7195a89",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-IAD8",
     "timestamp": "2026-12-05T12:40:56.828Z",
     "repository": "grpc/grpc-rust",
@@ -7490,6 +7475,21 @@
     "repository": "pingcap/tidb",
     "learningId": "learn-github-pingcap-tidb",
     "contentHash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-BDY2",
+    "timestamp": "2026-12-07T18:14:50.714Z",
+    "repository": "github/CopilotForXcode",
+    "learningId": "learn-github-github-copilotforxcode",
+    "contentHash": "c179b2c1176dba6e999ac2cda1e6a57b7f2dae44ff50c4310881dc4ea95eca02",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

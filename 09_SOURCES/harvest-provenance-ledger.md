@@ -16978,3 +16978,4 @@ Every entry in this ledger must capture:
 | `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `77c08f3e` | Multi-dimensional audit evidence | 2026-12-07T18:01:55.879Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `b9c05e66` | Multi-dimensional audit evidence | 2026-12-07T18:02:03.268Z |
 | `learn-dom-k-e64933d3` | `project://mswjs-msw` | `77c08f3e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mswjs-msw-learnings.md` | 2026-12-07T18:02:35.408Z |
+| `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `776d846c` | Multi-dimensional audit evidence | 2026-12-07T18:14:50.720Z |

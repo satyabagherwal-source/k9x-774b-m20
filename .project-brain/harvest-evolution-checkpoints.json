@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:02:40.475Z",
+  "last_updated": "2026-12-07T18:15:02.756Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -8,12 +8,12 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-07T13:42:05.164Z",
+      "processed_at": "2026-12-07T18:14:57.624Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-07T14:40:03.212Z",
+      "processed_at": "2026-12-07T18:15:00.148Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4243,7 +4243,7 @@
       "staged_for_review": 0
     },
     "github-copilotforxcode-learnings.md": {
-      "processed_at": "2026-12-05T00:26:16.650Z",
+      "processed_at": "2026-12-07T18:14:55.044Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4558,7 +4558,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8706,
+  "total_dossiers_evaluated": 8709,
   "total_canonical_promoted": 809,
-  "total_staged_for_review": 6556
+  "total_staged_for_review": 6559
 }

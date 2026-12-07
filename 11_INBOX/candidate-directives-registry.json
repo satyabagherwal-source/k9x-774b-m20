@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:02:39.714Z",
+  "last_updated": "2026-12-07T18:15:00.126Z",
   "directives": [
     {
       "id": "CD-001",
@@ -117091,11 +117091,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-KN1W",
+      "id": "CD-BK2X",
       "directive_title": "models): support EmbeddingGemma 2",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KN1W-models-support-embeddinggemma-2.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BK2X-models-support-embeddinggemma-2.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -119855,6 +119855,44 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-BIB7",
+      "directive_title": "Empirical Invariant Guard in ChatService.swift",
+      "source_repo": "github-copilotforxcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BIB7-empirical-invariant-guard-in-chatservice-swift.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-268848",
+      "directive_title": "Empirical Invariant Guard in ChatService.swift",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "github-copilotforxcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-268848-empirical-invariant-guard-in-chatservice.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-799413",
+      "directive_title": "models): support EmbeddingGemma 2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-799413-models-support-embeddinggemma-2.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-F7B068",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F7B068-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-07"
     }
   ]
 }

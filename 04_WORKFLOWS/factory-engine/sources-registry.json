@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T18:02:06.840Z",
-    "lastVerified": "2026-12-07T18:02:06.840Z",
+    "lastChecked": "2026-12-07T18:14:54.813Z",
+    "lastVerified": "2026-12-07T18:14:54.813Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -138,12 +138,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:29:16.832Z",
-    "lastVerified": "2026-12-07T17:29:16.832Z",
+    "lastChecked": "2026-12-07T18:14:54.691Z",
+    "lastVerified": "2026-12-07T18:14:54.691Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -152,7 +152,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ed7278ee"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -1331,12 +1332,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeromicro-go-zero": {
-    "name": "zeromicro/go-zero",
+    "name": "go-zero",
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T19:07:54.752Z",
-    "lastVerified": "2026-12-06T19:07:54.752Z",
+    "lastChecked": "2026-12-07T18:14:47.086Z",
+    "lastVerified": "2026-12-07T18:14:47.086Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
@@ -1345,7 +1346,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "58353ec0"
   },
   "cryfs-cryfs": {
     "name": "cryfs",
@@ -1431,12 +1433,12 @@
     "revisionIdentifier": "6e7c5c23"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T12:55:29.635Z",
-    "lastVerified": "2026-12-07T12:55:29.635Z",
+    "lastChecked": "2026-12-07T18:14:49.487Z",
+    "lastVerified": "2026-12-07T18:14:49.487Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1445,7 +1447,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "28aaa3f3"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -1469,8 +1472,8 @@
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T06:42:39.202Z",
-    "lastVerified": "2026-12-06T06:42:39.203Z",
+    "lastChecked": "2026-12-07T18:14:39.476Z",
+    "lastVerified": "2026-12-07T18:14:39.476Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ajeetdsouza-zoxide",
@@ -5132,9 +5135,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-06T17:14:59.923Z",
+    "lastChecked": "2026-12-07T18:14:52.382Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-06T17:14:59.923Z"
+    "lastVerified": "2026-12-07T18:14:52.382Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -9282,12 +9285,12 @@
     "officialUrl": "https://github.com/github/CopilotForXcode",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-05T00:26:03.025Z",
-    "lastVerified": "2026-12-05T00:26:03.025Z",
+    "lastChecked": "2026-12-07T18:14:48.608Z",
+    "lastVerified": "2026-12-07T18:14:48.608Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-github-copilotforxcode",
-    "contentHash": "c13a2cd62aee74e6b4baed483a72efb46d555cfe5efe327c362d68329a0610fb",
+    "contentHash": "c179b2c1176dba6e999ac2cda1e6a57b7f2dae44ff50c4310881dc4ea95eca02",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -12077,9 +12080,9 @@
   "testing-library-react-testing-library": {
     "name": "react-testing-library",
     "officialUrl": "https://github.com/testing-library/react-testing-library",
-    "lastChecked": "2026-12-03T11:23:54.024Z",
+    "lastChecked": "2026-12-07T18:14:42.019Z",
     "revisionIdentifier": "20ce75f2",
-    "lastVerified": "2026-12-03T11:23:54.024Z"
+    "lastVerified": "2026-12-07T18:14:42.019Z"
   },
   "callstack-react-native-builder-bob": {
     "name": "react-native-builder-bob",

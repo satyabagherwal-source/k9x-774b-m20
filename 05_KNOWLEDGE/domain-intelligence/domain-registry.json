@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T18:02:39.977Z",
+  "last_updated": "2026-12-07T18:15:02.399Z",
   "total_records": 3589,
   "domains": {
     "A": {
@@ -19239,8 +19239,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4d9f83f59914b106c8a395948d518cad96c8cc9453a84550592e77a01b6c8439",
-      "created_at": "2026-12-07T14:40:04.801Z"
+      "content_hash": "033352900eb042ebb4c4b60f8245af4074f08a6ceed59cf8a30e1a9e23972732",
+      "created_at": "2026-12-07T18:15:02.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34719,8 +34719,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6c1f1e4716cb276b4ff6a4e72273418a7067d755a1bd026080feec785402bda0",
-      "created_at": "2026-12-07T13:42:06.620Z"
+      "content_hash": "b37d286ea01b3221e25cc7b5e290ac026c3c55f9f67ec96e857024370790e8cf",
+      "created_at": "2026-12-07T18:14:59.068Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -54604,8 +54604,8 @@
       "title": "Product Intelligence: github/CopilotForXcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-product-intelligence-github-copilotforxcode-core-invarian.md",
       "repository": "github/CopilotForXcode",
-      "content_hash": "7b55d4f040f3f8336a509efef7a9bd2bea0253deb94efcb538ebee72b2d720ca",
-      "created_at": "2026-12-05T00:26:05.010Z"
+      "content_hash": "718bb934329b88fe4a4441edc833b5df04860a4c945d8108e1e6232bcb33b1af",
+      "created_at": "2026-12-07T18:14:51.518Z"
     },
     "DOM-D-A0C79471": {
       "record_id": "DOM-D-A0C79471",
@@ -54706,8 +54706,8 @@
       "title": "Product Intelligence: github-copilotforxcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-learnings-product-intelligence-github-copilotforxcode-lea.md",
       "repository": "github-copilotforxcode-learnings",
-      "content_hash": "19c79c5b1ce838bd64c951f3485290ff26a55adc562783a8fb9d123047a4e5c5",
-      "created_at": "2026-12-05T00:26:17.987Z"
+      "content_hash": "a674b0fd1a63a0ebc1ba81b664cd5b44c3255a2c0f1ca2990802e2d49ef2b324",
+      "created_at": "2026-12-07T18:14:56.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",

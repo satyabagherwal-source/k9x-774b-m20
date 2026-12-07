@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:02:03.274Z",
-  "total_cycles_completed": 16010,
-  "total_learnings_persisted": 16010,
-  "total_rules_promoted": 13875,
+  "last_updated": "2026-12-07T18:14:50.727Z",
+  "total_cycles_completed": 16011,
+  "total_learnings_persisted": 16011,
+  "total_rules_promoted": 13876,
   "history": [
-    {
-      "timestamp": "2026-12-06T16:39:44.833Z",
-      "repository": "seo-skills/seo-audit-skill",
-      "learningId": "learn-github-seo-skills-seo-audit-skill",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T16:39:54.467Z",
       "repository": "slatedb/slatedb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T18:02:03.274Z",
       "repository": "pingcap/tidb",
       "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:14:50.727Z",
+      "repository": "github/CopilotForXcode",
+      "learningId": "learn-github-github-copilotforxcode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

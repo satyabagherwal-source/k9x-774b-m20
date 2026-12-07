@@ -4,24 +4,24 @@
 {
   "source_repository": "github/CopilotForXcode",
   "source_url": "https://github.com/github/CopilotForXcode",
-  "source_version": "318e6ed2",
+  "source_version": "776d846c",
   "license": "MIT",
-  "timestamp": "2026-12-05T00:26:04.733Z",
+  "timestamp": "2026-12-07T18:14:51.093Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-github-copilotforxcode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [github/CopilotForXcode](https://github.com/github/CopilotForXcode) (Revision: `318e6ed2`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T00:26:04.733Z`  
+> **Provenance**: Harvested from [github/CopilotForXcode](https://github.com/github/CopilotForXcode) (Revision: `776d846c`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T18:14:51.093Z`  
 > **Learning ID**: `learn-github-github-copilotforxcode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from github/CopilotForXcode:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/github/CopilotForXcode](https://github.com/github/CopilotForXcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:26:03.025Z  
+> **Harvest Timestamp**: 2026-12-07T18:14:48.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI coding assistant for Xcode
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6421 stars
+- **Stars / Engagement**: 6427 stars
 
 ---
 
@@ -1013,10 +1013,10 @@ public class CurrentEditorSkill: ConversationSkill {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #995** (2026-12-03): **Pre-release 0.51.184**
+- **Issue #997** (2026-12-07): **Pre-release 0.51.185**
   *Symptoms*: Automated release PR.
 
-- **Issue #993** (2026-12-02): **Pre-release 0.51.183**
+- **Issue #995** (2026-12-03): **Pre-release 0.51.184**
   *Symptoms*: Automated release PR.
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1034,623 +1034,567 @@ public class CurrentEditorSkill: ConversationSkill {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `318e6ed2` (2026-12-03)
-**Commit Message**: Merge pull request #995 from github/release/0.51.184
+### Incident Patch 1: `776d846c` (2026-12-07)
+**Commit Message**: Merge pull request #997 from github/release/0.51.185
 
-Pre-release 0.51.184
+Pre-release 0.51.185
 
-**File**: `Core/Sources/HostApp/GeneralSettings/GeneralSettingsView.swift` (modified, +9/-2)
+**File**: `Core/Sources/ChatService/ChatService.swift` (modified, +4/-2)
 ```diff
-@@ -1,6 +1,7 @@
- import ComposableArchitecture
- import SwiftUI
- import SharedUIComponents
-+import Toast
- 
- struct GeneralSettingsView: View {
-     @AppStorage(\.extensionPermissionShown) var extensionPermissionShown: Bool
-@@ -70,9 +71,15 @@ struct GeneralSettingsView: View {
-             )
-             Divider()
-             SettingsLink(
--                url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
-+                action: {
-+                    if store.isAccessibilityPermissionGranted == .granted {
-+                        NSWorkspace.openAccessibilityPreferences()
-+                    } else {
-+                        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-+                    }
-+                },
-                 title: "Accessibility Permission",
--                subtitle: accessibilityPermissionSubtitle,
-+                subtitle: Text(accessibilityPermissionSubtitle),
-                 badge: store.isAccessibilityPermissionGranted == .notGranted ?
-                     .init(
-                         text: "Not Granted",
+@@ -606,14 +606,16 @@ public final class ChatService: ChatServiceType, ObservableObject {
+         {
+             // TODO: clean up contents for resend message
+             activeRequestId = nil
++            let isModelOverridden = model != nil
+             try await send(
+                 id,
+                 content: lastUserRequest.content,
+                 contentImages: lastUserRequest.contentImages,
+                 skillSet: skillSet,
+                 references: lastUserRequest.references ?? [],
+-                model: model != nil ? model : lastUserRequest.model,
+-                modelProviderName: modelProviderName,
++                model: model ?? lastUserRequest.model,
++                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
++                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
+                 agentMode: lastUserRequest.agentMode,
+                 customChatModeId: lastUserRequest.customChatModeId,
+                 userLanguage: lastUserRequest.userLanguage,
 ```
 
-**File**: `Core/Sources/SuggestionWidget/ChatWindow/ChatNoAXPermissionView.swift` (modified, +11/-5)
+**File**: `Core/Sources/ConversationTab/Chat.swift` (modified, +10/-15)
 ```diff
-@@ -1,6 +1,7 @@
- import SwiftUI
- import Perception
- import SharedUIComponents
-+import Toast
+@@ -741,16 +741,13 @@ struct Chat {
+                 )
+                 state.typedMessage = ""
+                 
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let reasoningEffort = selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) }
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+-                let shouldAttachImages = selectedModel?.supportVision ?? CopilotModelManager.getDefaultChatModel(
+-                    scope: AppState.shared.modelScope()
+-                )?.supportVision ?? false
++                let shouldAttachImages = selectedModel?.supportVision ?? false
+                 let attachedImages: [ImageReference] = shouldAttachImages ? state.attachedImages : []
  
- struct ChatNoAXPermissionView: View {
-     @Environment(\.openURL) private var openURL
-@@ -21,18 +22,23 @@ struct ChatNoAXPermissionView: View {
-                         .scaledFont(.largeTitle)
-                         .multilineTextAlignment(.center)
-                     
--                    Text("Please grant accessibility permission for Github Copilot to work with Xcode.")
-+                    Text("Please grant accessibility permission for GitHub Copilot to work with Xcode.\nClick below to open Permission Settings and reveal the extension in Finder, then drag it into the settings list.")
-                         .scaledFont(.body)
-                         .multilineTextAlignment(.center)
-                     
--                    HStack{
-+                    VStack(spacing: 12) {
-                         Button("Open Permission Settings") {
--                            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
--                                openURL(url)
--                            }
-+                            NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-                         }
-                         .scaledFont(.body)
-                         .buttonStyle(.borderedProminent)
-+
-+                        Button("View How-to Guide") {
-+                            openURL(NSWorkspace.accessibilityTroubleshootingURL)
-+                        }
-+                        .scaledFont(.body)
-+                        .buttonStyle(.borderless)
-+                        .foregroundColor(Color(nsColor: .linkColor))
-                     }
-                     
-                     Spacer()
+                 let references = state.attachedReferences
+@@ -780,7 +777,7 @@ struct Chat {
+                             contentImageReferences: attachedImages,
+                             skillSet: skillSet,
+                             references: references,
+-                            model: selectedModelFamily,
++                            model: selectedModel?.id,
+                             modelProviderName: selectedModel?.providerName,
+                             reasoningEffort: reasoningEffort,
+                             agentMode: agentMode,
+@@ -822,10 +819,9 @@ struct Chat {
+                     isCurrentEditorContextEnabled: enableCurrentEditorContext
+                 )
+                 
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let references = state.attachedReferences
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+@@ -840,7 +836,7 @@ struct Chat {
+                             content: message,
+                             skillSet: skillSet,
+                             references: references,
+-                            model: selectedModelFamily,
++                            model: selectedModel?.id,
+                             modelProviderName: selectedModel?.providerName,
+                             reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
+                             agentMode: agentMode,
+@@ -1331,10 +1327,9 @@ struct Chat {
+                 
+                 let skillSet = state.buildSkillSet(isCurrentEditorContextEnabled: enableCurrentEditorContext)
+                 let references: [ConversationAttachedReference] = [.file(.init(url: issue.fileURL))]
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 // TODO: if we need to switch to agent mode or keep the current mode
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+@@ -1345,7 +1340,7 @@ struct Chat {
+                         content: message,
+                         skillSet: skillSet,
+                         references: references,
+-                        model: selectedModelFamily,
++                        model: selectedModel?.id,
+                         modelProviderName: selectedModel?.providerName,
+                         reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
+                         agentMode: agentMode,
 ```
 
-**File**: `ExtensionService/AppDelegate+Menu.swift` (modified, +1/-5)
+**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelManagerUtils.swift` (modified, +3/-3)
 ```diff
-@@ -363,11 +363,7 @@ private extension AppDelegate {
-     }
- 
-     @objc func openAXStatusLink() {
--        Task {
--            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
--                NSWorkspace.shared.open(url)
--            }
--        }
-+        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-     }
- 
-     @objc func openExtensionStatusLink() {
-```
-
-**File**: `TROUBLESHOOTING.md` (modified, +46/-4)
-```diff
-@@ -51,11 +51,53 @@ The accessibility permission is also used to accept suggestions when `tab` is
- pressed.
- 
- The accessibility permission is __not__ used to read or write to any
--applications besides Xcode. There are no granular options for the permission,
--but you can audit the usage in this repository: search for `CGEvent` and `AX`*.
-+applications besides Xcode. You can audit the usage in this repository: search
-+for `CGEvent` and `AX`*.
- 
--Enable in System Settings under `Privacy & Security` > `Accessibility` > 
--`GitHub Copilot for Xcode Extension` and turn on the toggle.
-+| macOS | Location |
-+| :--- | :--- |
-+| 27.3+ | System Settings > Privacy & Security > System & App Protection Override |
-+| 13 – 27.2 | System Settings > Privacy & Security > Accessibility |
-+
-+### macOS 27.3 and later
-+
-+On macOS 27.3+, non-assistive apps must be added manually under `System & App Protection Override`:
-+
-+1. Click `Open Permission Settings` in the Copilot chat window (or `Accessibility Permission` in Settings) to open `System Settings > Privacy & Security > System & App Protection Override` and automatically reveal the extension app in Finder. Click the `+` button at the bottom of the list (enter your Mac password if prompted).
-+
-+<p align="center">
-+     <img alt="Click the + button in System & App Protection Override" src="./Docs/Images/accessibility-override-step1-click-add.png" width="550" />
-+</p>
-+
-+2. Locate `GitHub Copilot for Xcode Extension` in Finder and drag it into the file selection dialog above.
-+   - **Automatic**: Clicking `Open Permission Settings` in Copilot automatically opens Finder with `GitHub Copilot for Xcode Extension` highlighted.
-+   - **Manual**: Open **Finder** > **Applications**, right-click **GitHub Copilot for Xcode.app**, choose **Show Package Contents**, and navigate to `Contents/Applications/GitHub Copilot for Xcode Extension` (do **not** select the outer `GitHub Copilot for Xcode.app`).
-+
-+<p align="center">
-+     <img alt="Drag GitHub Copilot for Xcode Extension from Finder into the file picker" src="./Docs/Images/accessibility-override-step2-drag-extension.png" width="550" />
-+</p>
-+
-+3. Verify `GitHub Copilot for Xcode Extension` is selected in the dialog, then click **Add**.
-+
-+<p align="center">
-+     <img alt="Confirm GitHub Copilot for Xcode Extension is selected and click Add" src="./Docs/Images/accessibility-override-step3-confirm-add.png" width="550" />
-+</p>
-+
-+4. When prompted to choose apps to control, click **Override System Protections** (required so `Tab` to accept completions can intercept keyboard events).
-+
-+<p align="center">
-+     <img alt="Click Override System Protections" src="./Docs/Images/accessibility-override-step4-override-protections.png" width="550" />
-+</p>
-+
-+5. Confirm all listed permission items, then click **Allow System & App Protection Override**.
-+
-+<p align="center">
-+     <img alt="Allow all items and click Allow System & App Protection Override" src="./Docs/Images/accessibility-override-step5-allow-all.png" width="450" />
-+</p>
-+
-+### macOS 13 – 27.2
-+
-+Enable `GitHub Copilot for Xcode Extension` in **System Settings** > **Privacy & Security** > **Accessibility** and turn on the toggle.
- 
- ## Background Permission
- 
-```
-
-**File**: `Tool/Package.swift` (modified, +1/-1)
-```diff
-@@ -371,7 +371,7 @@ let package = Package(
-             name: "SystemUtils",
-             dependencies: ["Logger"]
-         ),
--        .testTarget(name: "SystemUtilsTests", dependencies: ["SystemUtils"]),
-+        .testTarget(name: "SystemUtilsTests", dependencies: ["SystemUtils", "AppKitExtension"]),
-         
-         // MARK: - AppKitExtension
-         
-```
-
-**File**: `Tool/Sources/AppKitExtension/NSWorkspace+Extension.swift` (modified, +55/-0)
-```diff
-@@ -48,4 +48,59 @@ extension NSWorkspace {
-             }
+@@ -213,7 +213,7 @@ public extension CopilotModelManager {
+         return LLMs.filter(
+             { $0.scopes.contains(scope) }
+         ).map {
+-            $0.toLLMModel(familyOverride: $0.isChatFallback ? $0.id : nil)
++            $0.toLLMModel()
          }
      }
-+
-+    public static let accessibilityPreferencesURL = URL(
-+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
-+    )!
-+    public static let accessibilityTroubleshootingURL = URL(
-+        string: "https://github.com/github/CopilotForXcode/blob/main/TROUBLESHOOTING.md#accessibility-permission"
-+    )!
-+    public static let extensionServiceAppBundleName = "GitHub Copilot for Xcode Extension.app"
-+
-+    public static func locateExtensionServiceAppURL(
-+        bundleURL: URL = Bundle.main.bundleURL,
-+        bundleIdentifier: String? = Bundle.main.bundleIdentifier,
-+        runningExtensionBundleURL: @autoclosure () -> URL? = NSWorkspace.shared.runningApplications
-+            .first { $0.bundleIdentifier?.hasSuffix(".ExtensionService") == true }?.bundleURL,
-+        fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }
-+    ) -> URL? {
-+        if bundleIdentifier?.hasSuffix(".ExtensionService") == true
-+            || bundleURL.lastPathComponent
-+                .caseInsensitiveCompare(extensionServiceAppBundleName) == .orderedSame
-+        {
-+            return bundleURL
-+        }
-+
-+        let embeddedURL = bundleURL
-+            .appendingPathComponent("Contents/Applications")
-+            .appendingPathComponent(extensionServiceAppBundleName)
-+        if fileExists(embeddedURL.path) {
-+            return embeddedURL
-+        }
-+
-+        let siblingURL = bundleURL
-+            .deletingLastPathComponent()
-+            .appendingPathComponent(extensionServiceAppBundleName)
-+        if fileExists(siblingURL.path) {
-+            return siblingURL
-+        }
-+
-+        return runningExtensionBundleURL()
-+    }
-+
-+    public static func openAccessibilityPreferences() {
-+        Self.shared.open(accessibilityPreferencesURL)
-+    }
-+
-+    public static func openAccessibilityPreferencesAndRevealExtension() {
-+        let extensionURL = locateExtensionServiceAppURL()
-+        let configuration = NSWorkspace.OpenConfiguration()
-+        configuration.activates = true
-+        Self.shared.open(accessibilityPreferencesURL, configuration: configuration) { _, _ in
-+            guard let extensionURL else { return }
-+            DispatchQueue.main.async {
-+                Self.shared.activateFileViewerSelecting([extensionURL])
-+            }
-+        }
-+    }
- }
-```
-
-**File**: `Tool/Sources/Toast/Toast.swift` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ import ComposableArchitecture
- import Dependencies
- import Foundation
- import SwiftUI
--import AppKitExtension
-+@_exported import AppKitExtension
  
- public enum ToastLevel {
-     case info
+@@ -364,10 +364,10 @@ public extension LLMModel {
+ extension CopilotModel {
+     var isAutoModel: Bool { modelName == "Auto" }
+ 
+-    func toLLMModel(familyOverride: String? = nil) -> LLMModel {
++    func toLLMModel() -> LLMModel {
+         LLMModel(
+             modelName: modelName,
+-            modelFamily: familyOverride ?? modelFamily,
++            modelFamily: modelFamily,
+             id: id,
+             vendor: vendor,
+             billing: billing,
 ```
 
-**File**: `Tool/Tests/SystemUtilsTests/SystemUtilsTests.swift` (modified, +47/-0)
+**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelPicker/ModelPickerDetailPanel.swift` (modified, +3/-2)
 ```diff
-@@ -1,3 +1,5 @@
-+import AppKit
-+import AppKitExtension
+@@ -314,8 +314,9 @@ class ModelPickerDetailPanel: NSPanel {
+         case "none": return "No reasoning applied"
+         case "low": return "Faster responses with less reasoning"
+         case "medium": return "Balanced reasoning and speed"
+-        case "high": return "Maximum reasoning depth"
+-        case "xhigh": return "Maximum reasoning depth but slower"
++        case "high": return "Great reasoning depth but slower"
++        case "xhigh": return "Highest reasoning depth but slowest"
++        case "max": return "Maximum capability with no constraints"
+         default: return ""
+         }
+     }
+```
+
+**File**: `Tool/Sources/GitHubCopilotService/LanguageServer/GitHubCopilotService.swift` (modified, +7/-7)
+```diff
+@@ -688,9 +688,7 @@ public final class GitHubCopilotService:
+                                               workspaceFolder: workspaceFolder,
+                                               workspaceFolders: workspaceFolders,
+                                               ignoredSkills: ignoredSkills,
+-                                              model: model,
+-                                              modelProviderName: modelProviderName,
+-                                              modelInfo: (model != nil || reasoningEffort != nil)
++                                              modelInfo: (model != nil || modelProviderName != nil || reasoningEffort != nil)
+                                                   ? ConversationModelInfo(
+                                                       id: model,
+                                                       providerName: modelProviderName,
+@@ -735,15 +733,17 @@ public final class GitHubCopilotService:
+                                           textDocument: activeDoc,
+                                           ignoredSkills: ignoredSkills,
+                                           references: references.map { Reference.from($0) },
+-                                          model: model,
+-                                          modelProviderName: modelProviderName,
+                                           workspaceFolder: workspaceFolder,
+                                           workspaceFolders: workspaceFolders,
+                                           chatMode: agentMode ? "Agent" : nil,
+                                           customChatModeId: customChatModeId,
+                                           needToolCallConfirmation: true)
+-            if model != nil || reasoningEffort != nil {
+-                params.modelInfo = ConversationModelInfo(id: model, providerName: modelProviderName, reasoningEffort: reasoningEffort)
++            if model != nil || modelProviderName != nil || reasoningEffort != nil {
++                params.modelInfo = ConversationModelInfo(
++                    id: model,
++                    providerName: modelProviderName,
++                    reasoningEffort: reasoningEffort
++                )
+             }
+             return try await sendRequest(
+                 GitHubCopilotRequest.CreateTurn(params: params))
+```
+
+**File**: `Tool/Tests/GitHubCopilotServiceTests/ModelAndBYOKDecodingTests.swift` (modified, +78/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import ConversationServiceProvider
+ import Foundation
++import LanguageServerProtocol
  import XCTest
  
- @testable import SystemUtils
-@@ -95,4 +97,49 @@ final class SystemUtilsTests: XCTestCase {
-             "Should throw error for invalid command path"
-         )
+ @testable import GitHubCopilotService
+@@ -85,4 +86,81 @@ final class ModelAndBYOKDecodingTests: XCTestCase {
+         XCTAssertEqual(response.models.first?.providerName, .Anthropic)
+         XCTAssertEqual(response.models.first?.modelId, "claude-sonnet-4")
      }
 +
-+    func test_locateExtensionServiceAppURL() {
-+        let extensionURL = URL(
-+            fileURLWithPath: "/Applications/GitHub Copilot for Xcode.app/Contents/Applications/GitHub Copilot for Xcode Extension.app"
-+        )
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: extensionURL,
-+                bundleIdentifier: "com.github.CopilotForXcode.ExtensionService",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { _ in false }
-+            ),
-+            extensionURL
++    func test_createConversationAndTurnUseModelInfoInsteadOfDeprecatedModelFields() async throws {
++        final class CapturingServer: GitHubCopilotLSP {
++            var capturedCreateParams: ConversationCreateParams?
++            var capturedTurnParams: TurnCreateParams?
++
++            func sendNotification(_: LanguageServerProtocol.ClientNotification) async throws {}
++
++            func sendRequest<E>(_ endpoint: E) async throws -> E.Response where E: GitHubCopilotRequestType {
++                if let create = endpoint as? GitHubCopilotRequest.CreateConversation {
++                    capturedCreateParams = create.params
++                } else if let turn = endpoint as? GitHubCopilotRequest.CreateTurn {
++                    capturedTurnParams = turn.params
++                }
++                let json = #"{"conversationId":"conv-1","turnId":"turn-1"}"#
++                return try JSONDecoder().decode(E.Response.self, from: Data(json.utf8))
++            }
++
++            func sendRequest<E>(_ endpoint: E, timeout: TimeInterval) async throws -> E.Response where E: GitHubCopilotRequestType {
++                try await sendRequest(endpoint)
++            }
++
++            var eventSequence: ServerConnection.EventSequence {
++                let result = ServerConnection.EventSequence.makeStream()
++                result.continuation.finish()
++                return result.stream
++            }
++        }
++
++        let server = CapturingServer()
++        let service = GitHubCopilotService(designatedServer: server)
++
++        _ = try await service.createConversation(
++            .string("hello"),
++            workDoneToken: "wdt-1",
++            workspaceFolder: "file:///tmp",
++            activeDoc: nil,
++            skills: [],
++            ignoredSkills: nil,
++            references: [],
++            model: "mai-code-2",
++            modelProviderName: nil,
++            reasoningEffort: "low",
++            turns: [],
++            agentMode: true,
++            customChatModeId: nil,
++            userLanguage: nil
 +        )
 +
-+        let hostURL = URL(fileURLWithPath: "/Applications/GitHub Copilot for Xcode.app")
-+        let embeddedURL = hostURL
-+            .appendingPathComponent("Contents/Applications")
-+            .appendingPathComponent(NSWorkspace.extensionServiceAppBundleName)
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: hostURL,
-+                bundleIdentifier: "com.github.CopilotForXcode",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { $0 == embeddedURL.path }
-+            ),
-+            embeddedURL
++        XCTAssertNil(server.capturedCreateParams?.model)
++        XCTAssertNil(server.capturedCreateParams?.modelProviderName)
++        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.id, "mai-code-2")
++        XCTAssertNil(server.capturedCreateParams?.modelInfo?.providerName)
++        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.reasoningEffort, "low")
++
++        _ = try await service.createTurn(
++            .string("follow up"),
++            workDoneToken: "wdt-2",
++            conversationId: "conv-1",
++            turnId: nil,
++            activeDoc: nil,
++            ignoredSkills: nil,
++            references: [],
++            model: "claude-sonnet-4",
++            modelProviderName: "Anthropic",
++            reasoningEffort: nil,
++            workspaceFolder: "file:///tmp",
++            agentMode: true,
++            customChatModeId: nil
 +        )
 +
-+        let debugHostURL = URL(
-+            fileURLWithPath: "/tmp/Build/Products/Debug/GitHub Copilot for Xcode Dev.app"
-+        )
-+        let siblingURL = URL(
-+            fileURLWithPath: "/tmp/Build/Products/Debug/GitHub Copilot for Xcode Extension.app"
-+        )
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: debugHostURL,
-+                bundleIdentifier: "dev.com.github.CopilotForXcode",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { $0 == siblingURL.path }
-+            ),
-+            siblingURL
-+        )
++        XCTAssertNil(server.capturedTurnParams?.model)
++        XCTAssertNil(server.capturedTurnParams?.modelProviderName)
++        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.id, "claude-sonnet-4")
++        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.providerName, "Anthropic")
++        XCTAssertNil(server.capturedTurnParams?.modelInfo?.reasoningEffort)
 +    }
  }
 ```
 
 ---
 
-### Incident Patch 2: `94f1cf7b` (2026-12-03)
-**Commit Message**: Pre-release 0.51.184
+### Incident Patch 2: `97419c7d` (2026-12-07)
+**Commit Message**: Pre-release 0.51.185
 
-**File**: `Core/Sources/HostApp/GeneralSettings/GeneralSettingsView.swift` (modified, +9/-2)
+**File**: `Core/Sources/ChatService/ChatService.swift` (modified, +4/-2)
 ```diff
-@@ -1,6 +1,7 @@
- import ComposableArchitecture
- import SwiftUI
- import SharedUIComponents
-+import Toast
- 
- struct GeneralSettingsView: View {
-     @AppStorage(\.extensionPermissionShown) var extensionPermissionShown: Bool
-@@ -70,9 +71,15 @@ struct GeneralSettingsView: View {
-             )
-             Divider()
-             SettingsLink(
--                url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
-+                action: {
-+                    if store.isAccessibilityPermissionGranted == .granted {
-+                        NSWorkspace.openAccessibilityPreferences()
-+                    } else {
-+                        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-+                    }
-+                },
-                 title: "Accessibility Permission",
--                subtitle: accessibilityPermissionSubtitle,
-+                subtitle: Text(accessibilityPermissionSubtitle),
-                 badge: store.isAccessibilityPermissionGranted == .notGranted ?
-                     .init(
-                         text: "Not Granted",
+@@ -606,14 +606,16 @@ public final class ChatService: ChatServiceType, ObservableObject {
+         {
+             // TODO: clean up contents for resend message
+             activeRequestId = nil
++            let isModelOverridden = model != nil
+             try await send(
+                 id,
+                 content: lastUserRequest.content,
+                 contentImages: lastUserRequest.contentImages,
+                 skillSet: skillSet,
+                 references: lastUserRequest.references ?? [],
+-                model: model != nil ? model : lastUserRequest.model,
+-                modelProviderName: modelProviderName,
++                model: model ?? lastUserRequest.model,
++                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
++                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
+                 agentMode: lastUserRequest.agentMode,
+                 customChatModeId: lastUserRequest.customChatModeId,
+                 userLanguage: lastUserRequest.userLanguage,
 ```
 
-**File**: `Core/Sources/SuggestionWidget/ChatWindow/ChatNoAXPermissionView.swift` (modified, +11/-5)
+**File**: `Core/Sources/ConversationTab/Chat.swift` (modified, +10/-15)
 ```diff
-@@ -1,6 +1,7 @@
- import SwiftUI
- import Perception
- import SharedUIComponents
-+import Toast
+@@ -741,16 +741,13 @@ struct Chat {
+                 )
+                 state.typedMessage = ""
+                 
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let reasoningEffort = selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) }
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+-                let shouldAttachImages = selectedModel?.supportVision ?? CopilotModelManager.getDefaultChatModel(
+-                    scope: AppState.shared.modelScope()
+-                )?.supportVision ?? false
++                let shouldAttachImages = selectedModel?.supportVision ?? false
+                 let attachedImages: [ImageReference] = shouldAttachImages ? state.attachedImages : []
  
- struct ChatNoAXPermissionView: View {
-     @Environment(\.openURL) private var openURL
-@@ -21,18 +22,23 @@ struct ChatNoAXPermissionView: View {
-                         .scaledFont(.largeTitle)
-                         .multilineTextAlignment(.center)
-                     
--                    Text("Please grant accessibility permission for Github Copilot to work with Xcode.")
-+                    Text("Please grant accessibility permission for GitHub Copilot to work with Xcode.\nClick below to open Permission Settings and reveal the extension in Finder, then drag it into the settings list.")
-                         .scaledFont(.body)
-                         .multilineTextAlignment(.center)
-                     
--                    HStack{
-+                    VStack(spacing: 12) {
-                         Button("Open Permission Settings") {
--                            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
--                                openURL(url)
--                            }
-+                            NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-                         }
-                         .scaledFont(.body)
-                         .buttonStyle(.borderedProminent)
-+
-+                        Button("View How-to Guide") {
-+                            openURL(NSWorkspace.accessibilityTroubleshootingURL)
-+                        }
-+                        .scaledFont(.body)
-+                        .buttonStyle(.borderless)
-+                        .foregroundColor(Color(nsColor: .linkColor))
-                     }
-                     
-                     Spacer()
+                 let references = state.attachedReferences
+@@ -780,7 +777,7 @@ struct Chat {
+                             contentImageReferences: attachedImages,
+                             skillSet: skillSet,
+                             references: references,
+-                            model: selectedModelFamily,
++                            model: selectedModel?.id,
+                             modelProviderName: selectedModel?.providerName,
+                             reasoningEffort: reasoningEffort,
+                             agentMode: agentMode,
+@@ -822,10 +819,9 @@ struct Chat {
+                     isCurrentEditorContextEnabled: enableCurrentEditorContext
+                 )
+                 
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let references = state.attachedReferences
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+@@ -840,7 +836,7 @@ struct Chat {
+                             content: message,
+                             skillSet: skillSet,
+                             references: references,
+-                            model: selectedModelFamily,
++                            model: selectedModel?.id,
+                             modelProviderName: selectedModel?.providerName,
+                             reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
+                             agentMode: agentMode,
+@@ -1331,10 +1327,9 @@ struct Chat {
+                 
+                 let skillSet = state.buildSkillSet(isCurrentEditorContextEnabled: enableCurrentEditorContext)
+                 let references: [ConversationAttachedReference] = [.file(.init(url: issue.fileURL))]
+-                let selectedModel = AppState.shared.getSelectedModel()
+-                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
++                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
+                     scope: AppState.shared.modelScope()
+-                )?.modelFamily
++                )
+                 let agentMode = AppState.shared.isAgentModeEnabled()
+                 // TODO: if we need to switch to agent mode or keep the current mode
+                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
+@@ -1345,7 +1340,7 @@ struct Chat {
+                         content: message,
+                         skillSet: skillSet,
+                         references: references,
+-                        model: selectedModelFamily,
++                        model: selectedModel?.id,
+                         modelProviderName: selectedModel?.providerName,
+                         reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
+                         agentMode: agentMode,
 ```
 
-**File**: `ExtensionService/AppDelegate+Menu.swift` (modified, +1/-5)
+**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelManagerUtils.swift` (modified, +3/-3)
 ```diff
-@@ -363,11 +363,7 @@ private extension AppDelegate {
-     }
- 
-     @objc func openAXStatusLink() {
--        Task {
--            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
--                NSWorkspace.shared.open(url)
--            }
--        }
-+        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-     }
- 
-     @objc func openExtensionStatusLink() {
-```
-
-**File**: `TROUBLESHOOTING.md` (modified, +46/-4)
-```diff
-@@ -51,11 +51,53 @@ The accessibility permission is also used to accept suggestions when `tab` is
- pressed.
- 
- The accessibility permission is __not__ used to read or write to any
--applications besides Xcode. There are no granular options for the permission,
--but you can audit the usage in this repository: search for `CGEvent` and `AX`*.
-+applications besides Xcode. You can audit the usage in this repository: search
-+for `CGEvent` and `AX`*.
- 
--Enable in System Settings under `Privacy & Security` > `Accessibility` > 
--`GitHub Copilot for Xcode Extension` and turn on the toggle.
-+| macOS | Location |
-+| :--- | :--- |
-+| 27.3+ | System Settings > Privacy & Security > System & App Protection Override |
-+| 13 – 27.2 | System Settings > Privacy & Security > Accessibility |
-+
-+### macOS 27.3 and later
-+
-+On macOS 27.3+, non-assistive apps must be added manually under `System & App Protection Override`:
-+
-+1. Click `Open Permission Settings` in the Copilot chat window (or `Accessibility Permission` in Settings) to open `System Settings > Privacy & Security > System & App Protection Override` and automatically reveal the extension app in Finder. Click the `+` button at the bottom of the list (enter your Mac password if prompted).
-+
-+<p align="center">
-+     <img alt="Click the + button in System & App Protection Override" src="./Docs/Images/accessibility-override-step1-click-add.png" width="550" />
-+</p>
-+
-+2. Locate `GitHub Copilot for Xcode Extension` in Finder and drag it into the file selection dialog above.
-+   - **Automatic**: Clicking `Open Permission Settings` in Copilot automatically opens Finder with `GitHub Copilot for Xcode Extension` highlighted.
-+   - **Manual**: Open **Finder** > **Applications**, right-click **GitHub Copilot for Xcode.app**, choose **Show Package Contents**, and navigate to `Contents/Applications/GitHub Copilot for Xcode Extension` (do **not** select the outer `GitHub Copilot for Xcode.app`).
-+
-+<p align="center">
-+     <img alt="Drag GitHub Copilot for Xcode Extension from Finder into the file picker" src="./Docs/Images/accessibility-override-step2-drag-extension.png" width="550" />
-+</p>
-+
-+3. Verify `GitHub Copilot for Xcode Extension` is selected in the dialog, then click **Add**.
-+
-+<p align="center">
-+     <img alt="Confirm GitHub Copilot for Xcode Extension is selected and click Add" src="./Docs/Images/accessibility-override-step3-confirm-add.png" width="550" />
-+</p>
-+
-+4. When prompted to choose apps to control, click **Override System Protections** (required so `Tab` to accept completions can intercept keyboard events).
-+
-+<p align="center">
-+     <img alt="Click Override System Protections" src="./Docs/Images/accessibility-override-step4-override-protections.png" width="550" />
-+</p>
-+
-+5. Confirm all listed permission items, then click **Allow System & App Protection Override**.
-+
-+<p align="center">
-+     <img alt="Allow all items and click Allow System & App Protection Override" src="./Docs/Images/accessibility-override-step5-allow-all.png" width="450" />
-+</p>
-+
-+### macOS 13 – 27.2
-+
-+Enable `GitHub Copilot for Xcode Extension` in **System Settings** > **Privacy & Security** > **Accessibility** and turn on the toggle.
- 
- ## Background Permission
- 
-```
-
-**File**: `Tool/Package.swift` (modified, +1/-1)
-```diff
-@@ -371,7 +371,7 @@ let package = Package(
-             name: "SystemUtils",
-             dependencies: ["Logger"]
-         ),
--        .testTarget(name: "SystemUtilsTests", dependencies: ["SystemUtils"]),
-+        .testTarget(name: "SystemUtilsTests", dependencies: ["SystemUtils", "AppKitExtension"]),
-         
-         // MARK: - AppKitExtension
-         
-```
-
-**File**: `Tool/Sources/AppKitExtension/NSWorkspace+Extension.swift` (modified, +55/-0)
-```diff
-@@ -48,4 +48,59 @@ extension NSWorkspace {
-             }
+@@ -213,7 +213,7 @@ public extension CopilotModelManager {
+         return LLMs.filter(
+             { $0.scopes.contains(scope) }
+         ).map {
+-            $0.toLLMModel(familyOverride: $0.isChatFallback ? $0.id : nil)
++            $0.toLLMModel()
          }
      }
-+
-+    public static let accessibilityPreferencesURL = URL(
-+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
-+    )!
-+    public static let accessibilityTroubleshootingURL = URL(
-+        string: "https://github.com/github/CopilotForXcode/blob/main/TROUBLESHOOTING.md#accessibility-permission"
-+    )!
-+    public static let extensionServiceAppBundleName = "GitHub Copilot for Xcode Extension.app"
-+
-+    public static func locateExtensionServiceAppURL(
-+        bundleURL: URL = Bundle.main.bundleURL,
-+        bundleIdentifier: String? = Bundle.main.bundleIdentifier,
-+        runningExtensionBundleURL: @autoclosure () -> URL? = NSWorkspace.shared.runningApplications
-+            .first { $0.bundleIdentifier?.hasSuffix(".ExtensionService") == true }?.bundleURL,
-+        fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }
-+    ) -> URL? {
-+        if bundleIdentifier?.hasSuffix(".ExtensionService") == true
-+            || bundleURL.lastPathComponent
-+                .caseInsensitiveCompare(extensionServiceAppBundleName) == .orderedSame
-+        {
-+            return bundleURL
-+        }
-+
-+        let embeddedURL = bundleURL
-+            .appendingPathComponent("Contents/Applications")
-+            .appendingPathComponent(extensionServiceAppBundleName)
-+        if fileExists(embeddedURL.path) {
-+            return embeddedURL
-+        }
-+
-+        let siblingURL = bundleURL
-+            .deletingLastPathComponent()
-+            .appendingPathComponent(extensionServiceAppBundleName)
-+        if fileExists(siblingURL.path) {
-+            return siblingURL
-+        }
-+
-+        return runningExtensionBundleURL()
-+    }
-+
-+    public static func openAccessibilityPreferences() {
-+        Self.shared.open(accessibilityPreferencesURL)
-+    }
-+
-+    public static func openAccessibilityPreferencesAndRevealExtension() {
-+        let extensionURL = locateExtensionServiceAppURL()
-+        let configuration = NSWorkspace.OpenConfiguration()
-+        configuration.activates = true
-+        Self.shared.open(accessibilityPreferencesURL, configuration: configuration) { _, _ in
-+            guard let extensionURL else { return }
-+            DispatchQueue.main.async {
-+                Self.shared.activateFileViewerSelecting([extensionURL])
-+            }
-+        }
-+    }
- }
-```
-
-**File**: `Tool/Sources/Toast/Toast.swift` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ import ComposableArchitecture
- import Dependencies
- import Foundation
- import SwiftUI
--import AppKitExtension
-+@_exported import AppKitExtension
  
- public enum ToastLevel {
-     case info
+@@ -364,10 +364,10 @@ public extension LLMModel {
+ extension CopilotModel {
+     var isAutoModel: Bool { modelName == "Auto" }
+ 
+-    func toLLMModel(familyOverride: String? = nil) -> LLMModel {
++    func toLLMModel() -> LLMModel {
+         LLMModel(
+             modelName: modelName,
+-            modelFamily: familyOverride ?? modelFamily,
++            modelFamily: modelFamily,
+             id: id,
+             vendor: vendor,
+             billing: billing,
 ```
 
-**File**: `Tool/Tests/SystemUtilsTests/SystemUtilsTests.swift` (modified, +47/-0)
+**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelPicker/ModelPickerDetailPanel.swift` (modified, +3/-2)
 ```diff
-@@ -1,3 +1,5 @@
-+import AppKit
-+import AppKitExtension
+@@ -314,8 +314,9 @@ class ModelPickerDetailPanel: NSPanel {
+         case "none": return "No reasoning applied"
+         case "low": return "Faster responses with less reasoning"
+         case "medium": return "Balanced reasoning and speed"
+-        case "high": return "Maximum reasoning depth"
+-        case "xhigh": return "Maximum reasoning depth but slower"
++        case "high": return "Great reasoning depth but slower"
++        case "xhigh": return "Highest reasoning depth but slowest"
++        case "max": return "Maximum capability with no constraints"
+         default: return ""
+         }
+     }
+```
+
+**File**: `Tool/Sources/GitHubCopilotService/LanguageServer/GitHubCopilotService.swift` (modified, +7/-7)
+```diff
+@@ -688,9 +688,7 @@ public final class GitHubCopilotService:
+                                               workspaceFolder: workspaceFolder,
+                                               workspaceFolders: workspaceFolders,
+                                               ignoredSkills: ignoredSkills,
+-                                              model: model,
+-                                              modelProviderName: modelProviderName,
+-                                              modelInfo: (model != nil || reasoningEffort != nil)
++                                              modelInfo: (model != nil || modelProviderName != nil || reasoningEffort != nil)
+                                                   ? ConversationModelInfo(
+                                                       id: model,
+                                                       providerName: modelProviderName,
+@@ -735,15 +733,17 @@ public final class GitHubCopilotService:
+                                           textDocument: activeDoc,
+                                           ignoredSkills: ignoredSkills,
+                                           references: references.map { Reference.from($0) },
+-                                          model: model,
+-                                          modelProviderName: modelProviderName,
+                                           workspaceFolder: workspaceFolder,
+                                           workspaceFolders: workspaceFolders,
+                                           chatMode: agentMode ? "Agent" : nil,
+                                           customChatModeId: customChatModeId,
+                                           needToolCallConfirmation: true)
+-            if model != nil || reasoningEffort != nil {
+-                params.modelInfo = ConversationModelInfo(id: model, providerName: modelProviderName, reasoningEffort: reasoningEffort)
++            if model != nil || modelProviderName != nil || reasoningEffort != nil {
++                params.modelInfo = ConversationModelInfo(
++                    id: model,
++                    providerName: modelProviderName,
++                    reasoningEffort: reasoningEffort
++                )
+             }
+             return try await sendRequest(
+                 GitHubCopilotRequest.CreateTurn(params: params))
+```
+
+**File**: `Tool/Tests/GitHubCopilotServiceTests/ModelAndBYOKDecodingTests.swift` (modified, +78/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import ConversationServiceProvider
+ import Foundation
++import LanguageServerProtocol
  import XCTest
  
- @testable import SystemUtils
-@@ -95,4 +97,49 @@ final class SystemUtilsTests: XCTestCase {
-             "Should throw error for invalid command path"
-         )
+ @testable import GitHubCopilotService
+@@ -85,4 +86,81 @@ final class ModelAndBYOKDecodingTests: XCTestCase {
+         XCTAssertEqual(response.models.first?.providerName, .Anthropic)
+         XCTAssertEqual(response.models.first?.modelId, "claude-sonnet-4")
      }
 +
-+    func test_locateExtensionServiceAppURL() {
-+        let extensionURL = URL(
-+            fileURLWithPath: "/Applications/GitHub Copilot for Xcode.app/Contents/Applications/GitHub Copilot for Xcode Extension.app"
-+        )
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: extensionURL,
-+                bundleIdentifier: "com.github.CopilotForXcode.ExtensionService",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { _ in false }
-+            ),
-+            extensionURL
++    func test_createConversationAndTurnUseModelInfoInsteadOfDeprecatedModelFields() async throws {
++        final class CapturingServer: GitHubCopilotLSP {
++            var capturedCreateParams: ConversationCreateParams?
++            var capturedTurnParams: TurnCreateParams?
++
++            func sendNotification(_: LanguageServerProtocol.ClientNotification) async throws {}
++
++            func sendRequest<E>(_ endpoint: E) async throws -> E.Response where E: GitHubCopilotRequestType {
++                if let create = endpoint as? GitHubCopilotRequest.CreateConversation {
++                    capturedCreateParams = create.params
++                } else if let turn = endpoint as? GitHubCopilotRequest.CreateTurn {
++                    capturedTurnParams = turn.params
++                }
++                let json = #"{"conversationId":"conv-1","turnId":"turn-1"}"#
++                return try JSONDecoder().decode(E.Response.self, from: Data(json.utf8))
++            }
++
++            func sendRequest<E>(_ endpoint: E, timeout: TimeInterval) async throws -> E.Response where E: GitHubCopilotRequestType {
++                try await sendRequest(endpoint)
++            }
++
++            var eventSequence: ServerConnection.EventSequence {
++                let result = ServerConnection.EventSequence.makeStream()
++                result.continuation.finish()
++                return result.stream
++            }
++        }
++
++        let server = CapturingServer()
++        let service = GitHubCopilotService(designatedServer: server)
++
++        _ = try await service.createConversation(
++            .string("hello"),
++            workDoneToken: "wdt-1",
++            workspaceFolder: "file:///tmp",
++            activeDoc: nil,
++            skills: [],
++            ignoredSkills: nil,
++            references: [],
++            model: "mai-code-2",
++            modelProviderName: nil,
++            reasoningEffort: "low",
++            turns: [],
++            agentMode: true,
++            customChatModeId: nil,
++            userLanguage: nil
 +        )
 +
-+        let hostURL = URL(fileURLWithPath: "/Applications/GitHub Copilot for Xcode.app")
-+        let embeddedURL = hostURL
-+            .appendingPathComponent("Contents/Applications")
-+            .appendingPathComponent(NSWorkspace.extensionServiceAppBundleName)
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: hostURL,
-+                bundleIdentifier: "com.github.CopilotForXcode",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { $0 == embeddedURL.path }
-+            ),
-+            embeddedURL
++        XCTAssertNil(server.capturedCreateParams?.model)
++        XCTAssertNil(server.capturedCreateParams?.modelProviderName)
++        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.id, "mai-code-2")
++        XCTAssertNil(server.capturedCreateParams?.modelInfo?.providerName)
++        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.reasoningEffort, "low")
++
++        _ = try await service.createTurn(
++            .string("follow up"),
++            workDoneToken: "wdt-2",
++            conversationId: "conv-1",
++            turnId: nil,
++            activeDoc: nil,
++            ignoredSkills: nil,
++            references: [],
++            model: "claude-sonnet-4",
++            modelProviderName: "Anthropic",
++            reasoningEffort: nil,
++            workspaceFolder: "file:///tmp",
++            agentMode: true,
++            customChatModeId: nil
 +        )
 +
-+        let debugHostURL = URL(
-+            fileURLWithPath: "/tmp/Build/Products/Debug/GitHub Copilot for Xcode Dev.app"
-+        )
-+        let siblingURL = URL(
-+            fileURLWithPath: "/tmp/Build/Products/Debug/GitHub Copilot for Xcode Extension.app"
-+        )
-+        XCTAssertEqual(
-+            NSWorkspace.locateExtensionServiceAppURL(
-+                bundleURL: debugHostURL,
-+                bundleIdentifier: "dev.com.github.CopilotForXcode",
-+                runningExtensionBundleURL: nil,
-+                fileExists: { $0 == siblingURL.path }
-+            ),
-+            siblingURL
-+        )
++        XCTAssertNil(server.capturedTurnParams?.model)
++        XCTAssertNil(server.capturedTurnParams?.modelProviderName)
++        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.id, "claude-sonnet-4")
++        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.providerName, "Anthropic")
++        XCTAssertNil(server.capturedTurnParams?.modelInfo?.reasoningEffort)
 +    }
  }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #997** (2026-12-07): Pre-release 0.51.185 (@CroffZ)
 - **PR #995** (2026-12-03): Pre-release 0.51.184 (@CroffZ)
 - **PR #993** (2026-12-02): Pre-release 0.51.183 (@CroffZ)
 - **PR #984** (closed): Bump github/codeql-action/analyze from 4.38.0 to 4.39.3 (@dependabot[bot])
 - **PR #983** (closed): Bump github/codeql-action/init from 4.38.0 to 4.39.3 (@dependabot[bot])
 - **PR #978** (closed): Bump github/codeql-action/init from 4.38.0 to 4.39.1 (@dependabot[bot])
-- **PR #977** (closed): Bump github/codeql-action/analyze from 4.38.0 to 4.39.1 (@dependabot[bot])
 
 ---
 
@@ -1670,40 +1614,35 @@ Pre-release 0.51.184
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in GeneralSettingsView.swift
+## X. Empirical Invariant Guard in ChatService.swift
 
 **RULE**:
-When implementing operations in `Core/Sources/HostApp/GeneralSettings/GeneralSettingsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in github/CopilotForXcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Core/Sources/ChatService/ChatService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in github/CopilotForXcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `318e6ed2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `776d846c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Core/Sources/HostApp/GeneralSettings/GeneralSettingsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Core/Sources/ChatService/ChatService.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-import Toast
-                action: {
-                    if store.isAccessibilityPermissionGranted == .granted {
-                        NSWorkspace.openAccessibilityPreferences()
-                    } else {
-                        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
-                    }
-                },
-                subtitle: Text(accessibilityPermissionSubtitle),
+            let isModelOverridden = model != nil
+                model: model ?? lastUserRequest.model,
+                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
+                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
-                subtitle: accessibilityPermissionSubtitle,
+                model: model != nil ? model : lastUserRequest.model,
+                modelProviderName: modelProviderName,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `318e6ed2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `776d846c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
