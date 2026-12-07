@@ -16878,3 +16878,5 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7b60a6b3` | Multi-dimensional audit evidence | 2026-12-07T10:34:21.115Z |
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `09797716` | Multi-dimensional audit evidence | 2026-12-07T10:34:32.736Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `d98e9b53` | Multi-dimensional audit evidence | 2026-12-07T11:01:46.566Z |
+| `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `d21794dd` | Multi-dimensional audit evidence | 2026-12-07T11:18:42.978Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `77328c75` | Multi-dimensional audit evidence | 2026-12-07T11:18:45.344Z |

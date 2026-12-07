@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T04:34:51.520Z",
+  "timestamp": "2026-12-07T11:18:51.041Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nodejs-undici-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nodejs-undici-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T04:34:51.520Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T11:18:51.041Z`  
 > **Learning ID**: `LEARN-EVO-nodejs-undici-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nodejs-undici-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source**: github ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
-> **Source Version**: `dd54d98c`  
+> **Source Version**: `d21794dd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:34:38.853Z  
+> **Timestamp**: 2026-12-07T11:18:41.542Z  
 > **Learning ID**: `learn-github-nodejs-undici`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:34:38.748Z  
+> **Harvest Timestamp**: 2026-12-07T11:18:41.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An HTTP/1.1 client, written from scratch for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7811 stars
+- **Stars / Engagement**: 7822 stars
 
 ---
 
@@ -731,573 +731,621 @@ await run()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa441a09` (2026-12-01)
-**Commit Message**: fix(retry,redirect): don't re-send a consumed streaming body as empty (#6266)
+### Incident Patch 1: `44f97926` (2026-11-23)
+**Commit Message**: fix: propagate abort reasons and harden dump/retry interceptors
 
-RetryHandler and RedirectHandler wrap async iterable, sync iterator and
-web ReadableStream request bodies so they can detect when the body was
-consumed. The retry interceptor, RetryAgent, the redirect interceptor and
-RedirectHandler.buildDispatch dispatched the first attempt with the
-caller's original body instead of that wrapper, so the wrapper never
-looked disturbed. A retry after a 503, or a redirect after a 307, then
-dispatched the wrapper over an already exhausted iterator and sent the
-request with an empty body, returning the response to that empty request.
+When a BodyReadable is destroyed, _destroy computed the abort reason but
+discarded it, so controller.abort() was called with no reason. This could
+leave an undefined error at interceptor boundaries and, when composed with
+the retry interceptor, surface an unhandled exception.
 
-Dispatch the first attempt with the body the handler tracks. A consumed
-body is now detected the same way as for Node Readable bodies: retries
-fail with UND_ERR_REQ_RETRY and redirects stop and return the 3xx.
-wrapRequestBody no longer re-wraps an existing wrapper, so composed retry
-and redirect interceptors share one tracked body, and leaves arrays as is
-since they can be replayed. Buffer, string, Blob and FormData bodies are
-unchanged.
+- Pass the computed error through to controller.abort()
+- Never forward an undefined reason from the dump interceptor
+- Guard the default retry policy against malformed (non-object) errors
 
-The redirect tests for async iterable and ReadableStream request bodies
-in test/interceptors/redirect.js an
+Add a regression test covering the dump+retry composition with a response
+body that is truncated before being fully consumed.
 
-**File**: `lib/core/util.js` (modified, +4/-1)
+Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
+
+**File**: `lib/api/readable.js` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,10 @@ function noop () {}
-  * @returns {*}
-  */
- function wrapRequestBody (body) {
--  if (isStream(body)) {
-+  if (body instanceof BodyAsyncIterable || Array.isArray(body)) {
-+    // Already tracked by an outer handler, or replayable as is.
-+    return body
-+  } else if (isStream(body)) {
-     // TODO (fix): Provide some way for the user to cache the file to e.g. /tmp
-     // so that it can be dispatched again?
-     // TODO (fix): Do we need 100-expect support to provide a way to do this properly?
-```
-
-**File**: `lib/dispatcher/retry-agent.js` (modified, +4/-1)
-```diff
-@@ -23,7 +23,10 @@ class RetryAgent extends Dispatcher {
-       dispatch: this.#agent.dispatch.bind(this.#agent),
-       handler
-     })
--    return this.#agent.dispatch(opts, retry)
-+    // Send the body the handler tracks, so it can tell when a body that
-+    // cannot be replayed was consumed by this first attempt.
-+    const { body } = retry.opts
-+    return this.#agent.dispatch(body === opts.body ? opts : { ...opts, body }, retry)
-   }
- 
-   // WebSocket and EventSource read their receive limits from the dispatcher
-```
-
-**File**: `lib/handler/redirect-handler.js` (modified, +7/-1)
-```diff
-@@ -16,7 +16,13 @@ class RedirectHandler {
+@@ -88,7 +88,7 @@ class BodyReadable extends Readable {
      }
  
-     const dispatch = dispatcher.dispatch.bind(dispatcher)
--    return (opts, originalHandler) => dispatch(opts, new RedirectHandler(dispatch, maxRedirections, opts, originalHandler))
-+    return (opts, originalHandler) => {
-+      const handler = new RedirectHandler(dispatch, maxRedirections, opts, originalHandler)
-+      // Send the body the handler tracks, so it can tell when a body that
-+      // cannot be replayed was consumed by this first hop.
-+      const { body } = handler.opts
-+      return dispatch(body === opts.body ? opts : { ...opts, body }, handler)
+     if (err) {
+-      this[kAbort]()
++      this[kAbort](err)
+     }
+ 
+     // Workaround for Node "bug". If the stream is destroyed in same
+```
+
+**File**: `lib/handler/retry-handler.js` (modified, +11/-0)
+```diff
+@@ -316,6 +316,17 @@ class RetryHandler {
+   }
+ 
+   static [kRetryHandlerDefaultRetry] (err, { state, opts }, cb) {
++    // A malformed (undefined/null/non-object) error must not crash the process
++    // (an unhandled 'error' event on the Client), nor trigger an endless retry
++    // (a falsy error is treated by shouldRetry as "retry"). Normalize it to a
++    // terminal error so it is surfaced downstream instead of throwing while
++    // destructuring below.
++    if (typeof err !== 'object' || err === null) {
++      // `||` (not `??`) so any falsy value (undefined, null, false, 0, '') is
++      // replaced by a terminal error rather than retrying forever.
++      cb(err || new RequestAbortedError())
++      return
 +    }
-   }
- 
-   constructor (dispatch, maxRedirections, opts, handler) {
+     const { statusCode, code, headers } = err
+     const { method, retryOptions } = opts
+     const {
 ```
 
-**File**: `lib/interceptor/redirect.js` (modified, +3/-0)
+**File**: `lib/interceptor/dump.js` (modified, +2/-2)
 ```diff
-@@ -14,6 +14,9 @@ function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, t
+@@ -51,7 +51,7 @@ class DumpHandler extends DecoratorHandler {
+   }
  
-       const dispatchOpts = { ...rest, throwOnMaxRedirect, stripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect } // Stop sub dispatcher from also redirecting.
-       const redirectHandler = new RedirectHandler(dispatch, maxRedirections, dispatchOpts, handler)
-+      // Send the body the handler tracks, so it can tell when a body that
-+      // cannot be replayed was consumed by this first hop.
-+      dispatchOpts.body = redirectHandler.opts.body
-       return dispatch(dispatchOpts, redirectHandler)
+   onResponseError (controller, err) {
+-    super.onResponseError(controller, this.aborted === true ? this.reason : err)
++    super.onResponseError(controller, this.aborted === true ? (this.reason ?? err ?? new RequestAbortedError()) : err)
+   }
+ 
+   onResponseData (controller, chunk) {
+@@ -72,7 +72,7 @@ class DumpHandler extends DecoratorHandler {
+ 
+   onResponseEnd (controller, trailers) {
+     if (this.aborted === true) {
+-      super.onResponseError(controller, this.reason)
++      super.onResponseError(controller, this.reason ?? new RequestAbortedError())
+       return
      }
+ 
+```
+
+**File**: `test/fixtures/interceptors/dump-retry-truncated.js` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++'use strict'
++
++const net = require('node:net')
++const {
++  Agent,
++  interceptors: { dump, retry },
++  request
++} = require('../../..')
++
++// A server that announces a large content-length, sends a small prefix and
++// then closes the connection. This truncates the response body while a
++// BodyReadable is being dumped, which used to leave an undefined abort reason
++// that, when composed with the retry interceptor, crashed the Node.js process
++// with an unhandled 'error' event on the internal Client.
++const server = net.createServer((socket) => {
++  socket.on('error', () => {})
++  socket.once('data', () => {
++    socket.write(
++      'HTTP/1.1 200 OK\r\ncontent-length: 200000\r\n\r\n' +
++        'x'.repeat(1000)
++    )
++    setTimeout(() => socket.end(), 100)
++  })
++})
++
++server.listen(0, '127.0.0.1', async () => {
++  const agent = new Agent().compose(dump(), retry())
++  try {
++    const { body } = await request(
++      `http://127.0.0.1:${server.address().port}/`,
++      { dispatcher: agent }
++    )
++    await body.dump()
++  } catch (err) {
++    // The error (if any) must be caught here, not escape as an unhandled
++    // 'error' event on the internal Client. If it does escape, the process
++    // terminates here with a non-zero status and never prints the marker.
++    console.log('request failed (expected, recoverable):', err.code)
++  }
++
++  // Give the truncated socket time to close so the error path is exercised,
++  // then tear everything down so the process can exit naturally.
++  await new Promise((resolve) => setTimeout(resolve, 1000))
++  await agent.close()
++  server.close()
++  console.log('process survived')
++})
+```
+
+**File**: `test/interceptors/retry.js` (modified, +14/-0)
+```diff
+@@ -1007,6 +1007,20 @@ test('#3975 - keep event loop ticking', async t => {
+   suite.ok(output.includes('RequestRetryError: Request failed'))
+ })
+ 
++test('not crash when a truncated response is dumped and composed with retry (GHSA-pj2v-wx4q-45vc)', async t => {
++  const suite = tspl(t, { plan: 3 })
++
++  const res = spawnSync('node', ['./test/fixtures/interceptors/dump-retry-truncated.js'], {
++    stdio: 'pipe'
++  })
++
++  // The truncated response must not surface as an unhandled 'error' event on
++  // the internal Client that terminates the process.
++  suite.strictEqual(res.status, 0)
++  suite.ok(res.stdout.includes('process survived'))
++  suite.ok(!res.stderr.includes('Cannot destructure property'))
++})
++
+ for (const [name, headers] of [
+   ['an object', { authorization: 'Bearer T', 'x-foo': 'bar' }],
+   ['an array', ['authorization', 'Bearer T', 'x-foo', 'bar']],
+```
+
+---
+
+### Incident Patch 2: `aef29ab8` (2026-11-24)
+**Commit Message**: fix(h2): bound reconnects for requests held without a stream
+
+An h2 session can hold a queued request without opening a stream for it:
+the peer advertises SETTINGS_MAX_CONCURRENT_STREAMS = 0, or an extended
+CONNECT (WebSocket) waits for the peer's SETTINGS. Neither a stream
+timeout nor the GOAWAY replay budget covers such a request, and the
+no-streams timeout is cleared along with the session.
+
+If the peer then sends GOAWAY or closes the connection, the client
+reconnects at once. A peer that repeats this keeps the request pending
+forever while the client reconnects thousands of times per second.
+
+When a session goes away with no request running on it, charge every
+held request against its existing replay budget, so it is replayed once
+and then fails.
+
+Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
+
+**File**: `lib/dispatcher/client-h2.js` (modified, +40/-0)
+```diff
+@@ -221,6 +221,35 @@ function registerGoAwayRefusal (request) {
+   return attempts <= MAX_GOAWAY_REPLAY_ATTEMPTS
+ }
+ 
++// Requests the session held back without opening a stream: the peer allows no
++// streams (SETTINGS_MAX_CONCURRENT_STREAMS = 0), or an extended CONNECT waits
++// for the peer's SETTINGS. No stream means no stream timeout and no GOAWAY
++// refusal ever applies to them, and the no-streams timeout belongs to the
++// session. A connection that goes away in that state refused all of them, so
++// count it against their replay budget. Otherwise a peer that keeps doing so
++// turns one request into an unbounded reconnect loop.
++function refuseHeldRequests (client, err) {
++  const queue = client[kQueue]
++  const failed = []
++  let j = client[kPendingIdx]
++
++  for (let i = client[kPendingIdx]; i < queue.length; i++) {
++    const request = queue[i]
++
++    if (request != null && !registerGoAwayRefusal(request)) {
++      failed.push(request)
++    } else {
++      queue[j++] = request
++    }
++  }
++
++  queue.length = j
++
++  for (let i = 0; i < failed.length; i++) {
++    util.errorRequest(client, failed[i], err)
++  }
++}
++
+ function closeStream (stream, code = NGHTTP2_REFUSED_STREAM) {
+   if (stream != null && !stream.destroyed && !stream.closed) {
+     try {
+@@ -757,6 +786,7 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
+ 
+   const err = getGoAwayError(this, errorCode)
+   const client = this[kClient]
++  const held = client[kRunning] === 0
+   const previousPendingIdx = client[kPendingIdx]
+   const pendingIdx = getGoAwayPendingIdx(client, lastStreamID)
+   const retriableRequests = []
+@@ -816,6 +846,10 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
+     this.close()
+   }
+ 
++  if (held) {
++    refuseHeldRequests(client, err)
++  }
++
+   client.emit('disconnect', client[kUrl], [client], err)
+ 
+   client[kResume]()
+@@ -879,10 +913,16 @@ function onHttp2SocketClose () {
+ 
+   session.destroy(err)
+ 
++  const held = client[kRunning] === 0
++
+   client[kPendingIdx] = client[kRunningIdx]
+ 
+   assert(client[kRunning] === 0)
+ 
++  if (held) {
++    refuseHeldRequests(client, err)
++  }
++
+   client.emit('disconnect', client[kUrl], [client], err)
+ 
+   client[kResume]()
+```
+
+**File**: `test/http2-held-request-reconnect.js` (added, +188/-0)
+```diff
+@@ -0,0 +1,188 @@
++'use strict'
++
++const assert = require('node:assert')
++const { test, after } = require('node:test')
++const { createServer } = require('node:net')
++const { once } = require('node:events')
++
++const { Client } = require('..')
++
++// Some requests are queued on an h2 session without opening a stream: the peer
++// advertised SETTINGS_MAX_CONCURRENT_STREAMS = 0, or an extended CONNECT is
++// waiting for the peer's SETTINGS. No stream timeout or GOAWAY refusal budget
++// covers them. If the peer then sends GOAWAY or closes the connection, the
++// client reconnects at once and the peer can repeat this forever: the request
++// never settles and the reconnect loop pins a CPU core.
++//
++// These tests drive the connection at the frame level, because Node's http2
++// server cannot be made to send GOAWAY(lastStreamID = 0) before any stream.
++
++const PREFACE = Buffer.from('PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n')
++
++function frame (type, flags, streamId, payload = Buffer.alloc(0)) {
++  const head = Buffer.alloc(9)
++  head.writeUIntBE(payload.length, 0, 3)
++  head[3] = type
++  head[4] = flags
++  head.writeUInt32BE(streamId >>> 0, 5)
++  return Buffer.concat([head, payload])
++}
++
++// SETTINGS_MAX_CONCURRENT_STREAMS (0x3) = 0
++const SETTINGS_NO_STREAMS = frame(4, 0, 0, Buffer.from([0, 3, 0, 0, 0, 0]))
++
++function goaway (lastStreamId, errorCode) {
++  const payload = Buffer.alloc(8)
++  payload.writeUInt32BE(lastStreamId >>> 0, 0)
++  payload.writeUInt32BE(errorCode >>> 0, 4)
++  return frame(7, 0, 0, payload)
++}
++
++// onPreface(socket, connectionNumber, rest) runs once the client preface
++// arrives, with the bytes that followed it.
++async function h2cServer (onPreface) {
++  let connections = 0
++  const sockets = new Set()
++
++  const server = createServer((socket) => {
++    const n = ++connections
++    sockets.add(socket)
++    socket.on('close', () => sockets.delete(socket))
++    socket.on('error', () => {})
++
++    let buf = Buffer.alloc(0)
++    socket.on('data', function onData (chunk) {
++      buf = Buffer.concat([buf, chunk])
++      if (buf.length < PREFACE.length) return
++      socket.off('data', onData)
++      onPreface(socket, n, buf.subarray(PREFACE.length))
++    })
++  })
++
++  await once(server.listen(0, '127.0.0.1'), 'listening')
++  server.connections = () => connections
++  server.shutdown = () => {
++    for (const socket of sockets) socket.destroy()
++    server.close()
++  }
++  return server
++}
++
++// A spinning h2 client can leave the event loop without a ref'd handle.
++function holdEventLoop () {
++  const timer = setInterval(() => {}, 1000)
++  return () => clearInterval(timer)
++}
++
++async function assertBounded (onPreface, dispatch) {
++  const release = holdEventLoop()
++  const server = await h2cServer(onPreface)
++  const client = new Client(`http://127.0.0.1:${server.address().port}`, {
++    allowH2: true,
++    useH2c: true,
++    headersTimeout: 10_000,
++    bodyTimeout: 10_000
++  })
++  after(async () => {
++    await client.destroy().catch(() => {})
++    server.shutdown()
++    release()
++  })
++
++  const pending = dispatch(client).then(() => null, (err) => err)
++
++  let timer
++  const err = await Promise.race([
++    pending,
++    new Promise((resolve) => { timer = setTimeout(resolve, 2000, 'stuck') })
++  ]).finally(() => clearTimeout(timer))
++
++  const connections = server.connections()
++  await client.destroy().catch(() => {})
++
++  // The request must settle long before headersTimeout, with an error, after
++  // the first attempt plus at most one replay (RFC 9113 section 8.7).
++  assert.notStrictEqual(err, 'stuck', `the request never settled (${connections} connections)`)
++  assert.ok(err instanceof Error, 'the request must fail')
++  assert.ok(connections <= 3, `reconnected ${connections} times`)
++}
++
++function get (client) {
++  return client.request({ path: '/', method: 'GET' }).then((res) => res.body.dump())
++}
++
++test('SETTINGS_MAX_CONCURRENT_STREAMS = 0 then GOAWAY(lastStreamID = 0) must not reconnect without bound', async () => {
++  // ENHANCE_YOUR_CALM, as in the report, and NO_ERROR.
++  for (const code of [11, 0]) {
++    await assertBounded((socket) => {
++      socket.write(SETTINGS_NO_STREAMS)
++      socket.write(goaway(0, code))
++    }, get)
++  }
++})
++
++test('a peer that allows no streams and closes the connection must not cause unbounded reconnects', async () => {
++  // The first connection leaves the client believing that no streams are
++  // allowed. Every later connection is closed before it can raise the limit.
++  await assertBounded((socket, n) => {
++    socket.write(SETTINGS_NO_STREAMS)
++    if (n === 1) {
++      socket.write(goaway(0, 0))
++    } else {
++      socket.end()
++    }
++  }, get)
++})
++
++test('an extended CONNECT waiting for SETTINGS must not reconnect without bound when the peer closes', async () => {
++  await assertBounded((socket) => socket.end(), (client) => client.connect({ path: '/' }))
++  await assertBounded((socket) => socket.end(), (client) => client.upgrade({ path: '/', 
+```
+
+---
+
+### Incident Patch 3: `830d41b4` (2026-11-16)
+**Commit Message**: fix(cache): trim optional whitespace in linear time
+
+The cache interceptor trimmed Cache-Control, Vary, Connection and Pragma
+values with /^[\t ]+|[\t ]+$/ and /[\t ]+$/. These backtrack
+quadratically on a long internal whitespace run, so a single response
+header within the default maxHeaderSize could block the event loop for
+hundreds of milliseconds.
+
+Replace the regex helpers with a char-code scan, share a single trimOWS
+between util/cache, the cache handler and the interceptor, and append
+repeated qualified no-cache/private field names in place instead of
+re-copying the accumulated list with concat().
+
+Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
+
+**File**: `lib/handler/cache-handler.js` (modified, +3/-6)
+```diff
+@@ -8,7 +8,8 @@ const {
+   parseVaryHeader,
+   hasVaryStar,
+   isInvalidOrWildcardVaryHeader,
+-  isEtagUsable
++  isEtagUsable,
++  trimOWS
+ } = require('../util/cache')
+ 
+ /**
+@@ -102,10 +103,6 @@ const MAX_RESPONSE_AGE = 2147483647000
+ // validator present); each successful revalidation re-stores the entry.
+ const REVALIDATION_ONLY_RETENTION = 86400000 // 24 hours
+ 
+-function trimOWS (value) {
+-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
+-}
+-
+ function arrayIncludes (array, value) {
+   for (let i = 0; i < array.length; i++) {
+     if (array[i] === value) {
+@@ -1018,7 +1015,7 @@ function getAge (ageHeader) {
+     return MAX_RESPONSE_AGE
+   }
+ 
+-  const age = BigInt(ageValue.replace(/^[\t ]+|[\t ]+$/g, ''))
++  const age = BigInt(trimOWS(ageValue))
+   if (age >= BigInt(MAX_RESPONSE_AGE / 1000)) {
+     return MAX_RESPONSE_AGE
    }
 ```
 
-**File**: `lib/interceptor/retry.js` (modified, +10/-9)
+**File**: `lib/interceptor/cache.js` (modified, +2/-5)
 ```diff
-@@ -4,16 +4,17 @@ const RetryHandler = require('../handler/retry-handler')
- module.exports = globalOpts => {
-   return dispatch => {
-     return function retryInterceptor (opts, handler) {
--      return dispatch(
--        opts,
--        new RetryHandler(
--          { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
--          {
--            handler,
--            dispatch
--          }
--        )
-+      const retryHandler = new RetryHandler(
-+        { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
-+        {
-+          handler,
-+          dispatch
-+        }
-       )
-+      // Send the body the handler tracks, so it can tell when a body that
-+      // cannot be replayed was consumed by this first attempt.
-+      const { body } = retryHandler.opts
-+      return dispatch(body === opts.body ? opts : { ...opts, body }, retryHandler)
-     }
-   }
+@@ -15,7 +15,8 @@ const {
+   parseCacheControlHeader,
+   isInvalidOrWildcardVaryHeader,
+   parseVaryHeader,
+-  isEtagUsable
++  isEtagUsable,
++  trimOWS
+ } = require('../util/cache.js')
+ const { AbortError } = require('../core/errors.js')
+ const { kQueuedAbort } = require('../core/symbols.js')
+@@ -41,10 +42,6 @@ function assertCacheOrigins (origins, name) {
+ 
+ const nop = () => {}
+ 
+-function trimOWS (value) {
+-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
+-}
+-
+ function arrayIncludes (array, value) {
+   for (let i = 0; i < array.length; i++) {
+     if (array[i] === value) {
+```
+
+**File**: `lib/util/cache.js` (modified, +26/-6)
+```diff
+@@ -15,8 +15,19 @@ const MAX_DELTA_SECONDS = 2147483647
+ const RESTRICTIVE_DIRECTIVE_NAMES = ['no-store', 'private', 'no-cache']
+ const kInvalidCacheControlDirectives = Symbol('invalid cache-control directives')
+ 
++// Optional whitespace (OWS) trimming per RFC 9110 §5.6.3. These run on
++// server-controlled header values, so they must stay linear: regexes such as
++// /[\t ]+$/ backtrack quadratically on a long internal whitespace run.
++function isOWS (code) {
++  return code === 0x20 || code === 0x09
++}
++
+ function trimOWS (value) {
+-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
++  let start = 0
++  let end = value.length
++  while (start < end && isOWS(value.charCodeAt(start))) start++
++  while (end > start && isOWS(value.charCodeAt(end - 1))) end--
++  return start === 0 && end === value.length ? value : value.substring(start, end)
+ }
+ 
+ function arrayIncludes (array, value) {
+@@ -30,11 +41,15 @@ function arrayIncludes (array, value) {
+ }
+ 
+ function trimOWSStart (value) {
+-  return value.replace(/^[\t ]+/, '')
++  let start = 0
++  while (start < value.length && isOWS(value.charCodeAt(start))) start++
++  return start === 0 ? value : value.substring(start)
+ }
+ 
+ function trimOWSEnd (value) {
+-  return value.replace(/[\t ]+$/, '')
++  let end = value.length
++  while (end > 0 && isOWS(value.charCodeAt(end - 1))) end--
++  return end === value.length ? value : value.substring(0, end)
+ }
+ 
+ function findUnescapedQuote (value, start) {
+@@ -518,7 +533,11 @@ function parseCacheControlHeader (header) {
+               output[key] = true
+             } else if (output[key] !== true) {
+               if (key in output) {
+-                output[key] = output[key].concat(headers)
++                // Append in place: concat() would copy the accumulated list on
++                // every repeated directive, which is quadratic.
++                for (let j = 0; j < headers.length; j++) {
++                  output[key].push(headers[j])
++                }
+               } else {
+                 output[key] = headers
+               }
+@@ -531,7 +550,7 @@ function parseCacheControlHeader (header) {
+               output[key] = true
+             } else if (output[key] !== true) {
+               if (key in output) {
+-                output[key] = output[key].concat(fieldName)
++                output[key].push(fieldName)
+               } else {
+                 output[key] = [fieldName]
+               }
+@@ -760,5 +779,6 @@ module.exports = {
+   isEtagUsable,
+   assertCacheMethods,
+   assertCacheStore,
+-  makeDeduplicationKey
++  makeDeduplicationKey,
++  trimOWS
  }
 ```
 
-**File**: `test/interceptors/redirect.js` (modified, +103/-3)
+**File**: `test/cache-interceptor/utils.js` (modified, +40/-1)
 ```diff
-@@ -626,13 +626,13 @@ for (const factory of [
-     const body = await bodyStream.text()
+@@ -1,7 +1,7 @@
+ 'use strict'
  
-     t.strictEqual(statusCode, 301)
--    t.strictEqual(headers.location, `http://${server}/301/2`)
-+    t.strictEqual(headers.location, `http://${server}/301/1`)
-     t.strictEqual(body.length, 0)
+ const { describe, test } = require('node:test')
+-const { deepStrictEqual, equal, strictEqual } = require('node:assert')
++const { deepStrictEqual, equal, ok, strictEqual } = require('node:assert')
+ const { parseCacheControlHeader, parseVaryHeader, isEtagUsable } = require('../../lib/util/cache')
  
-     await t.completed
+ describe('parseCacheControlHeader', () => {
+@@ -469,6 +469,34 @@ describe('parseCacheControlHeader', () => {
+       'only-if-cached': true
+     })
    })
- 
--  test('should stop following redirects once async iterable request bodies are disturbed', async t => {
-+  test('should not follow redirects when using async iterable request bodies', async t => {
-     t = tspl(t, { plan: 3 })
- 
-     const server = await startRedirectingServer()
-@@ -652,7 +652,7 @@ for (const factory of [
-     const body = await bodyStream.text()
- 
-     t.strictEqual(statusCode, 301)
--    t.strictEqual(headers.location, `http://${server}/301/2`)
-+    t.strictEqual(headers.location, `http://${server}/301/1`)
-     t.strictEqual(body.length, 0)
- 
-     await t.completed
-@@ -1136,3 +1136,103 @@ test('Cross-origin redirects strip credentials from array-of-tuples headers', as
-     strictEqual(text, 'redirected')
-   }
++
++  test('parses long internal whitespace runs in linear time', () => {
++    // A regex-based OWS trim backtracks quadratically on this input, taking
++    // several seconds for a 128 KiB value.
++    const ws = ' \t'.repeat(64 * 1024)
++
++    const start = performance.now()
++    deepStrictEqual(parseCacheControlHeader('a' + ws + 'b'), {})
++    deepStrictEqual(parseCacheControlHeader('max-age' + ws + '=' + ws + '1'), {})
++    deepStrictEqual(parseCacheControlHeader('no-cache="a' + ws + 'b"'), { 'no-cache': true })
++    deepStrictEqual(parseCacheControlHeader(ws + 'public' + ws), { public: true })
++    const elapsed = performance.now() - start
++
++    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
++  })
++
++  test('accumulates repeated qualified directives in linear time', () => {
++    const count = 32 * 1024
++    const header = 'no-cache=a,'.repeat(count) + 'private="b, c"'
++
++    const start = performance.now()
++    const directives = parseCacheControlHeader(header)
++    const elapsed = performance.now() - start
++
++    strictEqual(directives['no-cache'].length, count)
++    deepStrictEqual(directives.private, ['b', 'c'])
++    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
++  })
  })
-+
-+// Answers the first request with a 307 to /next and every later one with 200,
-+// recording the exact request body bytes received on each hop.
-+async function startRecording307Server (t) {
-+  const received = []
-+  const server = createServer({ joinDuplicateHeaders: true }, (req, res) => {
-+    const chunks = []
-+    req.on('data', chunk => chunks.push(chunk))
-+    req.on('end', () => {
-+      received.push(`${req.url} ${Buffer.concat(chunks)}`)
-+      if (req.url === '/') {
-+        res.writeHead(307, { location: '/next' }).end()
-+      } else {
-+        res.writeHead(200).end('ok')
-+      }
-+    })
-+  }).listen(0)
-+
-+  t.after(() => {
-+    server.closeAllConnections()
-+    server.close()
-+  })
-+
-+  await once(server, 'listening')
-+  return { received, origin: `http://localhost:${server.address().port}` }
-+}
-+
-+test('does not re-send a consumed async iterable request body as empty on a 307', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+  const { received, origin } = await startRecording307Server(t)
-+
-+  const dispatcher = new undici.Agent().compose(redirect({ maxRedirections: 2 }))
-+  t.after(() => dispatcher.close())
-+
-+  const { statusCode, headers, body } = await undici.request(origin, {
-+    method: 'PUT',
-+    dispatcher,
-+    body: (async function * () {
-+      yield payload.slice(0, 500)
-+      yield payload.slice(500)
-+    })()
-+  })
-+  await body.dump()
-+
-+  t.assert.strictEqual(statusCode, 307)
-+  t.assert.strictEqual(headers.location, '/next')
-+  t.assert.deepStrictEqual(received, [`/ ${payload}`])
-+})
-+
-+test('RedirectHandler.buildDispatch does not re-send a consumed async iterable request body as empty', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+  const { received, origin } = await startRecording307Server(t)
-+
-+  const client = new undici.Client(origin)
-+  t.after(() => client.close())
-+
-+  const dispatch = undici.RedirectHandler.buildDispatch(client, 2)
-+  const statusCode = await new Promise((resolve, reject) => {
-+    let status
-+    dispatch({
-+      origin,
-+      method: 'PUT',
-+      path: '/',
-+      body: (async function * () {
-+        yield payload.slice(0, 500)
-+        yield payload.slice(500)
-+      })()
-+    }, {
-+      onRequestStart () {},
-+      onResponseStart (controller, statusCode) { status = statusCode },
-+      onResponseData () {},
-+      onResponseEnd () { resolve(status) },
-+      onResponseError (controller, err) { reject(err) }
-+    })
-+  })
-+
-+  t.assert.strictEqual(statusCode, 307)
-+  t.assert.deepStrictEqual(received, [`/ ${payload}`])
-+})
-+
-+test('replays Buffer and array request bodies intact on a 307', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+
-+  for (const requestBody of [Buffer.from(payload), [payload.slice(0, 500), payload.slice(500)]]) {
-+    const { received, origin } = await startRecording307Server(t)
-+
-+    const dispatcher = new undici.Agent().compose(redirect({ maxRedirections: 2 }))
-+    t.after(() => dispatcher.close())
-+
-+    const { statusCode, body } = await undici.request(origin, {
-+      method: 'PUT',
-+      dispatcher,
-+      body: requestBody
-+    })
-+
-+    t.assert.strictEqual(statusCode, 200)
-+    t.assert.strictEqual(await body.text(), 'ok')
-+    t.assert.deepStrictEqual(received, [`/ ${payload}`, `/next ${payload}`])
-+  }
-+})
-```
-
-**File**: `test/interceptors/retry.js` (modified, +87/-0)
-```diff
-@@ -1095,3 +1095,90 @@ test('resume: false retries a failure before the headers but not after them', as
-   await t.rejects(response.body.text(), { code: 'UND_ERR_SOCKET' })
-   t.strictEqual(count, 2, 'no range request should be sent')
- })
-+
-+// Answers the first request with `firstStatus` and every later one with 200,
-+// recording the exact request body bytes received on each attempt.
-+async function startRecordingServer (t, firstStatus, firstHeaders = {}) {
-+  const received = []
-+  const server = createServer({ joinDuplicateHeaders: true }, (req, res) => {
-+    const chunks = []
-+    req.on('data', chunk => chunks.push(chunk))
-+    req.on('end', () => {
-+      received.push(Buffer.concat(chunks).toString())
-+      if (received.length === 1) {
-+        res.writeHead(firstStatus, firstHeaders).end()
-+      } else {
-+        res.writeHead(200).end('ok')
-+      }
-+    })
-+  })
-+
-+  server.listen(0)
-+  await once(server, 'listening')
-+
-+  t.after(async () => {
-+    server.closeAllConnections()
-+    server.close()
-+    await once(server, 'close')
-+  })
-+
-+  return { received, origin: `http://localhost:${server.address().port}` }
-+}
-+
-+test('does not re-send a consumed async iterable request body as empty', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+  const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
-+
-+  const client = new Client(origin)
-+    .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
-+  t.after(() => client.close())
-+
-+  await assert.rejects(client.request({
-+    method: 'PUT',
-+    path: '/',
-+    body: (async function * () {
-+      yield payload.slice(0, 500)
-+      yield payload.slice(500)
-+    })()
-+  }), { code: 'UND_ERR_REQ_RETRY', statusCode: 503 })
-+
-+  assert.deepStrictEqual(received, [payload])
-+})
-+
-+test('does not re-send a consumed sync iterator request body as empty', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+  const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
-+
-+  const client = new Client(origin)
-+    .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
-+  t.after(() => client.close())
-+
-+  await assert.rejects(client.request({
-+    method: 'PUT',
-+    path: '/',
-+    body: (function * () {
-+      yield payload.slice(0, 500)
-+      yield payload.slice(500)
-+    })()
-+  }), { code: 'UND_ERR_REQ_RETRY', statusCode: 503 })
-+
-+  assert.deepStrictEqual(received, [payload])
-+})
-+
-+test('replays Buffer and array request bodies intact on retry', async t => {
-+  const payload = 'hello-upload-payload-'.repeat(50)
-+
-+  for (const body of [Buffer.from(payload), [payload.slice(0, 500), payload.slice(500)]]) {
-+    const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
-+
-+    const client = new Client(origin)
-+      .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
-+    t.after(() => client.close())
-+
-+    const response = await client.request({ method: 'PUT', path: '/', body })
-+
-+    assert.strictEqual(response.statusCode, 200)
-+    assert.strictEqual(await response.body.text(), 'ok')
-+    assert.deepStrictEqual(received, [payload, payload])
-+  }
-+})
-```
-
-**File**: `test/redirect-request.js` (modified, +3/-3)
-```diff
-@@ -517,13 +517,13 @@ for (const factory of [
-     const body = await bodyStream.text()
  
-     t.strictEqual(statusCode, 301)
--    t.strictEqual(headers.location, `http://${server}/301/2`)
-+    t.strictEqual(headers.location, `http://${server}/301/1`)
-     t.strictEqual(body.length, 0)
- 
-     await t.completed
+ describe('parseVaryHeader', () => {
+@@ -559,6 +587,17 @@ describe('parseVaryHeader', () => {
+     const result = parseVaryHeader('*', headers)
+     deepStrictEqual(result, headers)
    })
- 
--  test('should stop following redirects once async iterable request bodies are disturbed', async t => {
-+  test('should not follow redirects when using async iterable request bodies', async t => {
-     t = tspl(t, { plan: 3 })
- 
-     const server = await startRedirectingServer()
-@@ -539,7 +539,7 @@ for (const factory of [
-     const body = await bodyStream.text()
- 
-     t.strictEqual(statusCode, 301)
--    t.strictEqual(headers.location, `http://${server}/301/2`)
-+    t.strictEqual(headers.location, `http://${server}/301/1`)
-     t.strictEqual(body.length, 0)
- 
-     await t.completed
-```
-
----
-
-### Incident Patch 2: `dd54d98c` (2026-12-02)
-**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#6289)
-
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
-
----
-updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 7.1.2
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +3/-3)
-```diff
-@@ -4268,9 +4268,9 @@
-       }
-     },
-     "node_modules/cross-spawn": {
--      "version": "7.0.6",
--      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
--      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-```
-
----
-
-### Incident Patch 3: `73670636` (2026-12-01)
-**Commit Message**: fix: keep HTTP/1 headers timeout across interim responses (#6280)
-
-**File**: `lib/dispatcher/client-h1.js` (modified, +1/-4)
-```diff
-@@ -680,13 +680,10 @@ class Parser {
-       this.contentLength = -1
-     }
- 
-+    // Keep the headers timeout running until a final response arrives.
-     if (this.statusCode >= 200) {
-       const bodyTimeout = request.bodyTimeout != null ? request.bodyTimeout : client[kBodyTimeout]
-       this.setTimeout(bodyTimeout, TIMEOUT_BODY)
--    } else if (this.timeout) {
--      if (this.timeout.refresh) {
--        this.timeout.refresh()
--      }
-     }
- 
-     if (request.method === 'CONNECT') {
-```
-
-**File**: `test/interim-headers-timeout.js` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+'use strict'
 +
-+const assert = require('node:assert/strict')
-+const { test, beforeEach } = require('node:test')
-+const { once } = require('node:events')
-+const net = require('node:net')
-+const { Client, Pool, errors } = require('..')
-+const { tick, reset } = require('../lib/util/timers')
++  test('parses long internal whitespace runs in linear time', () => {
++    const ws = ' \t'.repeat(64 * 1024)
 +
-+beforeEach(reset)
++    const start = performance.now()
++    strictEqual(parseVaryHeader('a' + ws + 'b', {}), undefined)
++    deepStrictEqual(parseVaryHeader(ws + 'Accept' + ws, {}), { accept: null })
++    const elapsed = performance.now() - start
 +
-+async function createInterimServer (t, createDispatcher) {
-+  let requests = 0
-+  let firstSocket
-+  const server = net.createServer(socket => {
-+    firstSocket ??= socket
-+    socket.once('data', () => {
-+      if (++requests === 1) {
-+        socket.write('HTTP/1.1 102 Processing\r\n\r\n')
-+      } else {
-+        socket.end('HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK')
-+      }
-+    })
++    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
 +  })
-+  server.listen(0)
-+  await once(server, 'listening')
-+  const dispatcher = createDispatcher(`http://localhost:${server.address().port}`)
-+  t.after(async () => {
-+    await dispatcher.destroy()
-+    await new Promise(resolve => server.close(resolve))
-+  })
-+  return { dispatcher, getFirstSocket: () => firstSocket, getRequests: () => requests }
-+}
-+
-+function sendInterimResponses (socket, onSecond) {
-+  const infos = []
-+  return {
-+    infos,
-+    onInfo ({ statusCode }) {
-+      infos.push(statusCode)
-+      if (statusCode === 102) {
-+        tick(600)
-+        setImmediate(() => socket.write('HTTP/1.1 103 Early Hints\r\n\r\n'))
-+      } else {
-+        tick(650)
-+        setImmediate(onSecond)
-+      }
-+    }
-+  }
-+}
-+
-+test('informational responses do not extend the headers timeout', async t => {
-+  const { dispatcher: client, getFirstSocket } = await createInterimServer(t, origin => new Client(origin, { headersTimeout: 1200 }))
-+
-+  let observedSecond
-+  const second = new Promise(resolve => { observedSecond = resolve })
-+  const infos = sendInterimResponses({
-+    write (chunk) { getFirstSocket().write(chunk) }
-+  }, observedSecond)
-+  const result = client.request({ path: '/', method: 'GET', onInfo: infos.onInfo }).then(
-+    () => null,
-+    err => err
-+  )
-+
-+  await second
-+  await new Promise(resolve => setImmediate(resolve))
-+  const error = await Promise.race([result, Promise.resolve(null)])
-+  assert.deepEqual(infos.infos, [102, 103])
-+  assert.ok(error instanceof errors.HeadersTimeoutError)
-+})
-+
-+test('a timed-out informational response frees a single-connection pool', async t => {
-+  let observedSecond
-+  const secondInfo = new Promise(resolve => { observedSecond = resolve })
-+  const { dispatcher: pool, getFirstSocket, getRequests } = await createInterimServer(t, origin => new Pool(origin, { connections: 1, headersTimeout: 1200 }))
-+  const infos = sendInterimResponses({
-+    write (chunk) { getFirstSocket().write(chunk) }
-+  }, observedSecond)
-+
-+  const first = pool.request({ path: '/first', method: 'GET', onInfo: infos.onInfo }).then(
-+    () => null,
-+    err => err
-+  )
-+  const second = pool.request({ path: '/second', method: 'GET' }).then(async ({ body }) => body.text(), err => err)
-+
-+  await secondInfo
-+  await new Promise(resolve => setImmediate(resolve))
-+  const error = await Promise.race([first, Promise.resolve(null)])
-+  assert.deepEqual(infos.infos, [102, 103])
-+  assert.ok(error instanceof errors.HeadersTimeoutError)
-+  assert.equal(await second, 'OK')
-+  assert.equal(getRequests(), 2)
-+})
-+
-+test('a final response after informational responses completes normally', async t => {
-+  const server = net.createServer(socket => {
-+    socket.once('data', () => {
-+      socket.end('HTTP/1.1 102 Processing\r\n\r\nHTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK')
-+    })
-+  })
-+  server.listen(0)
-+  await once(server, 'listening')
-+  const client = new Client(`http://localhost:${server.address().port}`, { headersTimeout: 1200 })
-+  t.after(async () => {
-+    await client.destroy()
-+    await new Promise(resolve => server.close(resolve))
-+  })
-+
-+  const infos = []
-+  const { statusCode, body } = await client.request({
-+    path: '/',
-+    method: 'GET',
-+    onInfo ({ statusCode }) { infos.push(statusCode) }
-+  })
-+  assert.deepEqual(infos, [102, 103])
-+  assert.equal(statusCode, 200)
-+  assert.equal(await body.text(), 'OK')
-+})
+ })
+ 
+ describe('isEtagUsable', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6290** (2026-12-02): ci: add stale bot workflow (@mcollina)
-- **PR #6289** (2026-12-02): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
-- **PR #6288** (2026-12-01): docs(interceptors): fix the compose() order description (@mcollina)
-- **PR #6287** (2026-12-01): perf: stop counting every client to check for a connected one (@Nabeel-akk)
-- **PR #6286** (2026-11-30): build(deps): bump uWebSockets.js from v20.71.0 to v20.72.0 in /benchmarks (@dependabot[bot])
-- **PR #6285** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
+- **PR #6347** (2026-12-07): Revert "fix: report unsupported proxy protocols clearly" (@tsctx)
+- **PR #6346** (closed): fix(fetch): preserve caller stack in bundled fetch errors (@Sjehd)
+- **PR #6345** (closed): fix: omit IP literals from TLS servername (@Sjehd)
+- **PR #6344** (2026-12-06): fix: report unsupported proxy protocols clearly (@Sjehd)
+- **PR #6327** (2026-12-04): [Release] v7.30.5 (@github-actions[bot])
+- **PR #6326** (2026-12-04): fix: disable SIMD for RISC-V (v7.x backport) (@sxa)
 
 ---
 
@@ -1317,34 +1365,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retry,redirect): don't re-send a consumed streaming body as empty
+## X. propagate abort reasons and harden dump/retry interceptors
 
 **RULE**:
-When implementing operations in `lib/core/util.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/api/readable.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa441a09`: retry,redirect): don't re-send a consumed streaming body as empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `44f97926`: propagate abort reasons and harden dump/retry interceptors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/util.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/api/readable.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  if (body instanceof BodyAsyncIterable || Array.isArray(body)) {
-    // Already tracked by an outer handler, or replayable as is.
-    return body
-  } else if (isStream(body)) {
+      this[kAbort](err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  if (isStream(body)) {
+      this[kAbort]()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa441a09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `44f97926` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

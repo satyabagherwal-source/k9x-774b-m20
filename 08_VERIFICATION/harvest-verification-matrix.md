@@ -16845,3 +16845,5 @@
 | `CYCLE-20261207-V6T2` | `2026-12-07T10:34:21.110Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12736` | Yes (`11485732...`) |
 | `CYCLE-20261207-VFRV` | `2026-12-07T10:34:32.731Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12737` | Yes (`7a3ffbe9...`) |
 | `CYCLE-20261207-UGG1` | `2026-12-07T11:01:46.561Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12738` | Yes (`7a03befd...`) |
+| `CYCLE-20261207-G8PO` | `2026-12-07T11:18:42.972Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12739` | Yes (`72c60f54...`) |
+| `CYCLE-20261207-GAJF` | `2026-12-07T11:18:45.339Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12740` | Yes (`e572bc8b...`) |

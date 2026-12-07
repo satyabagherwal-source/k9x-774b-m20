@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T11:01:53.983Z",
-    "lastVerified": "2026-12-07T11:01:53.983Z",
+    "lastChecked": "2026-12-07T11:18:50.388Z",
+    "lastVerified": "2026-12-07T11:18:50.388Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T09:50:47.171Z",
+    "lastChecked": "2026-12-07T11:18:50.380Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T09:50:47.171Z"
+    "lastVerified": "2026-12-07T11:18:50.380Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -922,9 +922,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-07T04:01:34.559Z",
+    "lastChecked": "2026-12-07T11:18:45.680Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-07T04:01:34.559Z"
+    "lastVerified": "2026-12-07T11:18:45.680Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -2937,9 +2937,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-06T06:31:21.525Z",
+    "lastChecked": "2026-12-07T11:18:48.004Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-06T06:31:21.525Z"
+    "lastVerified": "2026-12-07T11:18:48.004Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -6182,9 +6182,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-06T08:09:55.549Z",
+    "lastChecked": "2026-12-07T11:18:42.954Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-06T08:09:55.549Z"
+    "lastVerified": "2026-12-07T11:18:42.954Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -7858,14 +7858,14 @@
     "officialUrl": "https://github.com/tw93/Mole",
     "sourceType": "github",
     "technology": "Shell",
-    "lastChecked": "2026-12-04T16:47:40.833Z",
-    "lastVerified": "2026-12-04T16:47:40.833Z",
+    "lastChecked": "2026-12-07T11:18:43.943Z",
+    "lastVerified": "2026-12-07T11:18:43.943Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-mole",
-    "contentHash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
+    "contentHash": "e572bc8bb4f6d1694be2bc73418eda2eedcca8278e48027abcf54861476b04cf",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8581,8 +8581,8 @@
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T00:47:21.684Z",
-    "lastVerified": "2026-12-06T00:47:21.684Z",
+    "lastChecked": "2026-12-07T11:18:35.419Z",
+    "lastVerified": "2026-12-07T11:18:35.419Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
@@ -11155,14 +11155,14 @@
     "officialUrl": "https://github.com/nodejs/undici",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T04:34:38.748Z",
-    "lastVerified": "2026-12-03T04:34:38.748Z",
+    "lastChecked": "2026-12-07T11:18:41.408Z",
+    "lastVerified": "2026-12-07T11:18:41.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nodejs-undici",
-    "contentHash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
+    "contentHash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

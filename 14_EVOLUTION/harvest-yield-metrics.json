@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T11:01:46.572Z",
-  "total_cycles_completed": 15920,
-  "total_learnings_persisted": 15920,
-  "total_rules_promoted": 13790,
+  "last_updated": "2026-12-07T11:18:45.350Z",
+  "total_cycles_completed": 15922,
+  "total_learnings_persisted": 15922,
+  "total_rules_promoted": 13792,
   "history": [
-    {
-      "timestamp": "2026-12-06T05:24:31.409Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T05:36:18.376Z",
-      "repository": "FrancisRing/Prism",
-      "learningId": "learn-huggingface-francisring-prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:36:19.430Z",
       "repository": "max-sixty/worktrunk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T11:01:46.572Z",
       "repository": "astral-sh/ruff",
       "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T11:18:42.984Z",
+      "repository": "nodejs/undici",
+      "learningId": "learn-github-nodejs-undici",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T11:18:45.350Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

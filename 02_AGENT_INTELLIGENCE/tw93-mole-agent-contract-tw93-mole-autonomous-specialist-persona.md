@@ -4,17 +4,17 @@
 {
   "source_repository": "tw93/Mole",
   "source_url": "https://github.com/tw93/Mole",
-  "source_version": "6b804213",
+  "source_version": "77328c75",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-04T16:47:42.523Z",
+  "timestamp": "2026-12-07T11:18:45.644Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tw93-mole",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `6b804213`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-04T16:47:42.523Z`  
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `77328c75`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T11:18:45.644Z`  
 > **Learning ID**: `learn-github-tw93-mole`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:47:40.833Z  
+> **Harvest Timestamp**: 2026-12-07T11:18:43.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 77151 stars
+- **Stars / Engagement**: 77454 stars
 
 ---
 
@@ -1269,6 +1269,7 @@ import (
 	"os"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/charmbracelet/x/ansi"
 
@@ -1279,10 +1280,16 @@ import (
 // eighths. Index 0 is unused: no eighths means nothing to draw.
 var subCellBlocks = [8]string{"", "▏", "▎", "▍", "▌", "▋", "▊", "▉"}
 
-func displayPath(path string) string {
+func resolveDisplayHome() string {
 	home, err := os.UserHomeDir()
-	home = strings.TrimSuffix(home, "/")
-	if err != nil || home == "" {
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSuffix(home, "/")
+}
+
+func displayPathWithHome(path, home string) string {
+	if home == "" {
 		return path
 	}
 	if path == home {
@@ -1294,18 +1301,34 @@ func displayPath(path string) string {
 	return path
 }
 
+func displayPath(path string) string {
+	return displayPathWithHome(path, resolveDisplayHome())
+}
+
 // truncateMiddle trims the middle, keeping head and tail.
 func truncateMiddle(s string, maxWidth int) string {
 	maxWidth = max(0, maxWidth)
+	if !utf8.ValidString(s) {
+		s = strings.ToValidUTF8(s, "\uFFFD")
+	}
 	width := displayWidth(s)
 	if width <= maxWidth {
 		return s
 	}
 	if maxWidth < 10 {
-		return ansi.Truncate(s, maxWidth, "")
+		out := ansi.Truncate(s, maxWidth, "")
+		if displayWidth(out) > maxWidth {
+			return ansi.Truncate(ansi.Strip(s), maxWidth, "")
+		}
+		return out
 	}
 	head := (maxWidth - 3) / 3
 	tail := maxWidth - 3 - head
+	left := ansi.Truncate(s, head, "")
+	for head > 0 && displayWidth(left) > head {
+		head--
+		left = ansi.Truncate(s, head, "")
+	}
 	// TruncateLeft keeps a wide grapheme that straddles the cut, so an odd tail
 	// over CJK or flags would overshoot the budget by one cell; cut once more.
 	cut := width - tail
@@ -1314,7 +1337,16 @@ func truncateMiddle(s string, maxWidth int) string {
 		cut++
 		right = ansi.TruncateLeft(s, cut, "")
 	}
-	return ansi.Truncate(s, head, "") + "..." + right
+	out := left + "..." + right
+	for displayWidth(out) > maxWidth && cut < width {
+		cut++
+		right = ansi.TruncateLeft(s, cut, "")
+		out = left + "..." + right
+	}
+	if displayWidth(out) > maxWidth {
+		return ansi.Truncate(ansi.Strip(out), maxWidth, "")
+	}
+	return out
 }
 
 func formatNumber(n int64) string {
@@ -1752,6 +1784,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sync"
@@ -1767,6 +1800,7 @@ type jsonOutput struct {
 	LargeFiles []jsonFileEntry `json:"large_files,omitempty"`
 	TotalSize  int64           `json:"total_size"`
 	TotalFiles int64           `json:"total_files,omitempty"`
+	DurationMs int64           `json:"duration_ms"`
 }
 
 type jsonEntry struct {
@@ -1786,33 +1820,72 @@ type jsonFileEntry struct {
 	Size int64  `json:"size"`
 }
 
-func runJSONMode(path string, isOverview bool) {
-	result := performScanForJSON(path, isOverview)
-
-	encoder := json.NewEncoder(os.Stdout)
-	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(result); err != nil {
-		fmt.Fprintf(os.Stderr, "failed to encode JSON: %v\n", err)
+func runJSONMode(targets []string, isOverview bool) {
+	if err := writeJSONResults(os.Stdout, targets, isOverview); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func performScanForJSON(path string, isOverview bool) jsonOutput {
-	if isOverview {
-		return performOverviewScanForJSON(path)
+func writeJSONResults(w io.Writer, targets []string, isOverview bool) error {
+	encoder := json.NewEncoder(w)
+	if len(targets) <= 1 {
+		encoder.SetIndent("", "  ")
 	}
-	return performDirectoryScanForJSON(path)
+	for _, target := range targets {
+		result, err := performScanForJSONE(target, isOverview)
+		if err != nil {
+			return fmt.Errorf("failed to scan directory: %w", err)
+		}
+		if err := encoder.Encode(result); err != nil {
+			return fmt.Errorf("failed to encode JSON: %w", err)
+		}
+	}
+	return nil
+}
+
+func performScanForJSON(path string, isOverview bool) jsonOutput {
+	result, err := performScanForJSONE(path, isOverview)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to scan directory: %v\n", err)
+		os.Exit(1)
+	}
+	return result
+}
+
+func performScanForJSONE(path string, isOverview bool) (jsonOutput, error) {
+	start := time.Now()
+	var result jsonOutput
+	if isOverview {
+		result = performOverviewScanForJSON(path)
+	} else {
+		var err error
+		result, err = performDirectoryScanForJSONE(path)
+		if err != nil {
+			return jsonOutput{}, err
+		}
+	}
+	result.DurationMs = time.Since(start).Milliseconds()
+	return result, nil
 }
 
 func performDirectoryScanForJSON(path string) jsonOutput {
+	result, err := performDirectoryScanForJSONE(path)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to scan directory: %v\n", err)
+		os.Exit(1)
+	}
+	return result
+}
+
+func performDirectoryScanForJSONE(path string) (jsonOutput, error) {
 	var filesScanned, dirsScanned, bytesScanned int64
 	currentPath := &atomic.Value{}
 	currentPath.Store("")
 
 	result, err := scanPathConcurrentAllEntries(context.Background(), path, &filesScanned, &dirsScanned, &bytesScanned, currentPath)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to scan directory: %v\n", err)
-		os.Exit(1)
+		return jsonOutput{}, err
 	}
 
 	return jsonOutput{
@@ -1823,7 +1896,7 @@ func performDirectoryScanForJSON(path string) jsonOutput {
 		LargeFiles: jsonFileEntriesFromFileEntries(result.LargeFiles),
 		TotalSize:  result.TotalSize,
 		TotalFiles: result.TotalFiles,
-	}
+	}, nil
 }
 
 func performOverviewScanForJSON(path string) jsonOutput {
@@ -1997,297 +2070,308 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b804213` (2026-12-04)
-**Commit Message**: docs(incidents): record I-142 for 80-column analyze overflow (#2232)
+### Incident Patch 1: `87753135` (2026-12-06)
+**Commit Message**: fix(optimize): keep notifications from the last 30 days (#2275)
 
-**File**: `docs/incidents.md` (modified, +1/-0)
+Subtract strftime('%s','2001-01-01') in opt_notification_cleanup so delivered_date (Cocoa timestamp) compares on the same epoch and preserves notifications from the last 30 days, with SQLite regression coverage in tests/optimize_db.bats.
+
+**File**: `lib/optimize/tasks.sh` (modified, +3/-1)
 ```diff
-@@ -176,3 +176,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-139 | 2026-12-03 | `mo installer` skipped supported installer filenames with uppercase or mixed-case extensions even when the same file with a lowercase extension was listed | unknown | 5848d4f2 | unit | `scan_installers_in_path recognizes mixed-case installer suffixes` |
- | I-140 | 2026-12-03 | Fixed 256-color gray made subtle terminal elements hard to read on some terminal themes (#2215) | unknown | 3cb437b7 | unit | `colorize_human_size colors dry-run size units by suffix`, `muted text uses ANSI faint instead of a fixed 256-color gray` |
- | I-141 | 2026-12-03 | `mo analyze --json` reported a shared inode twice in an unchanged tree after the first scan warmed its subtree cache | unknown | e20f61f6 | unit | `TestDirectoryJSONDeduplicatesHardlinksAcrossRepeatedScans` |
-+| I-142 | 2026-12-04 | `mo analyze` overflowed an 80-column terminal and cropped trailing size units because the 24-cell progress bar and 24-column minimum name floor summed past 80 columns (#2232) | unknown | 78b8b998 | unit | `TestAnalyzeViewFits80ColumnTerminal` |
+@@ -1499,8 +1499,10 @@ opt_notification_cleanup() {
+     if [[ "${MOLE_DRY_RUN:-0}" != "1" ]]; then
+         if command -v sqlite3 > /dev/null 2>&1; then
+             local sql_ok=0
++            # delivered_date is a Cocoa timestamp (seconds since 2001-01-01),
++            # so a Unix cutoff is about 31 years too late and matches every row.
+             sqlite3 "$nc_db" \
+-                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days'); VACUUM;" \
++                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days') - strftime('%s','2001-01-01'); VACUUM;" \
+                 2> /dev/null || sql_ok=$?
+             if [[ $sql_ok -eq 0 ]]; then
+                 # Let launchd signal its own service instance, never every process with this name.
 ```
 
----
-
-### Incident Patch 2: `0a15b40a` (2026-12-04)
-**Commit Message**: fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup (#2234)
-
-* fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup
-
-The User app cache sweep removes each folder under ~/Library/Caches as
-a whole, and nothing kept ~/Library/Caches/Coursier. On macOS that
-folder holds Coursier's artifact cache (v1), where sbt 1.3 and later
-resolves dependencies by default, and its archive cache (arc), where
-cs setup installs a JDK when it finds none and points JAVA_HOME at it
-in the shell profile files. After mo clean, JAVA_HOME named a folder
-that no longer existed until cs setup ran again, and the next sbt build
-downloaded every dependency again, while clean_dev_jvm leaves sbt's
-older stores (~/.ivy2/cache, ~/.sbt/boot) alone on purpose.
-
-should_protect_path now keeps the folder next to the other tools that
-run from ~/Library/Caches (Playwright, Camoufox, Cypress, Puppeteer).
-No setting or whitelist row.
-
-Refs #2233
-
-* test(clean): cover the Coursier folder in the user cache sweep
-
-The high-risk denylist case now requires should_protect_path to keep
-~/Library/Caches/Coursier, a JDK under arc and a jar under v1. A new
-clean_user_essentials case drives the real
-
-**File**: `lib/core/app_protection.sh` (modified, +3/-0)
+**File**: `tests/optimize_db.bats` (modified, +23/-0)
 ```diff
-@@ -671,10 +671,13 @@ should_protect_path() {
-             ;;
-         # Browser builds (ms-playwright) and the playwright-go driver
-         # (ms-playwright-go) are what Playwright launches, not caches.
-+        # Coursier keeps sbt's dependency store (v1) and the JDK that
-+        # `cs setup` points JAVA_HOME at (arc; jvm before Coursier 2.1).
-         */Library/Caches/ms-playwright* | \
-             */Library/Caches/camoufox | */Library/Caches/camoufox/* | \
-             */Library/Caches/Cypress | */Library/Caches/Cypress/* | \
-             */.cache/puppeteer | */.cache/puppeteer/* | \
-+            */Library/Caches/Coursier | */Library/Caches/Coursier/* | \
-             */Library/Caches/app.cotypist.Cotypist | */Library/Caches/app.cotypist.Cotypist/* | \
-             */Library/Caches/com.displaylink.DisplayLinkUserAgent | */Library/Caches/com.displaylink.DisplayLinkUserAgent/* | \
-             */Library/Caches/com.lasersoft-imaging.SilverFast9 | */Library/Caches/com.lasersoft-imaging.SilverFast9/* | \
-```
-
-**File**: `tests/clean_user_core.bats` (modified, +37/-0)
-```diff
-@@ -592,6 +592,43 @@ EOF
-     rm -rf "$test_home"
+@@ -112,6 +112,29 @@ EOF
+ 	[[ "$output" == *"busy or locked"* ]]
  }
  
-+@test "clean_user_essentials keeps Coursier's JDK and sbt dependency cache (#2233)" {
-+    # cs setup installs a JDK under Coursier/arc and points JAVA_HOME at it,
-+    # and sbt 1.3+ resolves dependencies into Coursier/v1. Drive the real
-+    # safe_clean_guarded path so should_protect_path decides the batch.
-+    local test_home="$HOME/coursier-home"
-+    local caches="$test_home/Library/Caches"
-+    local java="$caches/Coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%252B9/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13_9.tar.gz/jdk-21.0.13+9/Contents/Home/bin/java"
-+    local jar="$caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar"
-+    mkdir -p "${java%/*}" "${jar%/*}" "$caches/ordinary-app"
-+    printf 'java\n' > "$java"
-+    printf 'jar\n' > "$jar"
-+    printf 'junk\n' > "$caches/ordinary-app/junk"
-+
-+    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" \
-+        MOLE_TEST_MODE=1 MOLE_TEST_NO_AUTH=1 \
-+        /bin/bash --noprofile --norc << 'EOF'
++@test "opt_notification_cleanup keeps notifications delivered in the last 30 days" {
++	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_DRY_RUN=0 /bin/bash --noprofile --norc <<'EOF'
 +set -euo pipefail
-+source "$PROJECT_ROOT/bin/clean.sh"
-+DRY_RUN=false
-+start_section_spinner() { :; }
-+stop_section_spinner() { :; }
-+clean_trash() { :; }
-+_clean_recent_items() { :; }
-+_clean_mail_downloads() { :; }
-+clean_rc=0
-+clean_user_essentials || clean_rc=$?
-+printf 'CLEAN_RC=%s\n' "$clean_rc"
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/optimize/tasks.sh"
++db="$HOME/nc-dates.db"
++rm -f "$db"
++# delivered_date holds Cocoa time: seconds since 2001-01-01.
++sqlite3 "$db" "CREATE TABLE record (rec_id INTEGER PRIMARY KEY, delivered_date REAL);
++INSERT INTO record (rec_id, delivered_date) VALUES
++  (1, strftime('%s','now','-1 day') - strftime('%s','2001-01-01')),
++  (2, strftime('%s','now','-31 days') - strftime('%s','2001-01-01'));"
++resolve_notification_center_db() { printf '%s\n' "$db"; }
++opt_existing_file_size_kb_strict() { echo 60000; }
++run_with_timeout() { :; }
++execute_optimization notification_cleanup
++printf 'LEFT=%s\n' "$(sqlite3 "$db" "SELECT group_concat(rec_id) FROM record;")"
++rm -f "$db"
 +EOF
-+
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    # The ordinary cache is the positive control: the sweep really ran.
-+    [ ! -e "$caches/ordinary-app" ] || { echo "$output"; return 1; }
-+    [ -f "$java" ] || { echo "$output"; return 1; }
-+    [ -f "$jar" ] || { echo "$output"; return 1; }
-+    rm -rf "$test_home"
++	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
++	[[ "${lines[${#lines[@]}-1]}" == "LEFT=1" ]] || { echo "$output"; return 1; }
 +}
 +
- @test "clean_user_essentials preserves nested and physical Deno roots" {
-     local nested_home="$HOME/deno-nested-home"
-     local linked_home="$HOME/deno-linked-home"
-```
-
-**File**: `tests/core_safe_functions.bats` (modified, +3/-0)
-```diff
-@@ -1531,6 +1531,9 @@ EOF
-         should_protect_path '$HOME/Library/Caches/Cypress/13.6.0/Cypress.app' || exit 1
-         should_protect_path '$HOME/.cache/puppeteer' || exit 1
-         should_protect_path '$HOME/.cache/puppeteer/chrome-headless-shell/mac_arm-156.0.8078.47/chrome-headless-shell' || exit 1
-+        should_protect_path '$HOME/Library/Caches/Coursier' || exit 1
-+        should_protect_path '$HOME/Library/Caches/Coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%252B9/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13_9.tar.gz/jdk-21.0.13+9/Contents/Home/bin/java' || exit 1
-+        should_protect_path '$HOME/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar' || exit 1
-         should_protect_path '$HOME/Library/Caches/com.apple.homed/state'
-         should_protect_path '$HOME/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite'
-         should_protect_path '$HOME/Library/Preferences/com.paceap.eden.iLokLicenseManager.plist'
+ @test "notification refresh targets only its current-user launchd service" {
+ 	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
+ set -euo pipefail
 ```
 
 ---
 
-### Incident Patch 3: `db8371d0` (2026-12-04)
-**Commit Message**: docs(guidance): move single-domain safety items to their rules, merge bugs skill, add gates
+### Incident Patch 2: `c973333f` (2026-12-07)
+**Commit Message**: fix(tests): define run_container_scan_batch before @test blocks for shellcheck SC2030
 
-AGENTS.md loads every session. Single-domain Critical Safety items moved
-verbatim into the rule that injects for their files (clean, clean-dev,
-optimize, uninstall, install-update, shell, core); the cross-cutting ones
-(lsof memo, Prometheus and Git locks) stay whole and PowerLog and the tag
-filter keep a full one-line invariant. Product sync moved to
-.claude/references/product-sync.md and skill distribution to a routed
-rule (AGENTS.md 36.9k to 29.9k). The `bugs` skill merged into
-weekly-audit as references (hub with Modes; when_to_use now top-level so
-it is indexed). uninstall.md now states the display-name order the code
-uses (mdls only as a fallback after the localized name). Private repo
-names, local paths and machine names in public guidance became neutral.
-
-scripts/check_guidance_budget.py (ceilings that only move down, live
-globs, resolving .agents links) and scripts/check_source_bans.py
-(machine-parsed `plutil -p`, executed /usr/bin/git shims including the
-stub variables, README copies whose code lines drift from README.md) run
-in scripts/check.sh with self-tests. Per tests.md, check
-
-**File**: `.agents/skills/bugs` (removed, +0/-1)
+**File**: `tests/clean_container_scan.bats` (modified, +17/-17)
 ```diff
-@@ -1 +0,0 @@
--../../.claude/skills/bugs
-\ No newline at end of file
-```
-
-**File**: `.claude/agents/bash32-portability-reviewer.md` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- ---
- name: bash32-portability-reviewer
--description: Reviews Mole shell and Bats diffs against the current macOS Bash 3.2, errexit, timeout, TTY, BSD-tool, and CI-runner pitfalls recorded in .claude/skills/bugs/references/shell-and-test-pitfalls.md. Use after changes under mole, install.sh, bin/**, lib/**, scripts/**, or tests/*.bats.
-+description: Reviews Mole shell and Bats diffs against the current macOS Bash 3.2, errexit, timeout, TTY, BSD-tool, and CI-runner pitfalls recorded in .claude/skills/weekly-audit/references/shell-and-test-pitfalls.md. Use after changes under mole, install.sh, bin/**, lib/**, scripts/**, or tests/*.bats.
- tools: Read, Grep, Glob, Bash
- ---
+@@ -145,23 +145,6 @@ fi
+ EOF
+ }
  
- # Mole shell portability reviewer
+-@test "container scans reuse complete NUL listings and preserve hidden cache entries (#1973)" {
+-    local mode
+-    for mode in true false; do
+-        run_container_scan_fixture none 0 "$mode"
+-        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+-        [[ "$output" == *"FINDS=6"* ]] || return 1
+-        [[ "$output" == *"TEMP_FILES=2"* ]] || return 1
+-        [[ "$output" == *"ITEMS=6 SIZE=42"* ]] || return 1
+-        [[ "$output" == *"ACTION=Library/Containers/com.example.z/Data/Library/Caches/.hidden"* ]] || return 1
+-        [[ "$output" == *$'Caches/line\nbreak'* ]] || return 1
+-        [[ "$output" != *"ACTION=Library/Containers/.hidden-container"* ]] || return 1
+-        [[ "$output" != *"ACTION="*"Caches/link"* ]] || return 1
+-        [[ "$output" == *"RC=0 CANCEL=0 SPINNER=off"* ]] || return 1
+-        [[ "$output" != *"time limit reached"* ]] || return 1
+-    done
+-}
+-
+ # Run one or more "scope:scan_status:dry_run" container scan cases in a single
+ # bash process that sources common.sh and user.sh once, running each case in
+ # its own subshell and HOME directory.
+@@ -322,6 +305,23 @@ EOF
+     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+ }
  
--Read the current `.claude/skills/bugs/references/shell-and-test-pitfalls.md`
-+Read the current `.claude/skills/weekly-audit/references/shell-and-test-pitfalls.md`
- before every review. It is the source of truth and grows when a new incident
- becomes a stable invariant. Do not rely on a fixed count or a copied historical
- list in this profile.
-```
-
-**File**: `.claude/references/product-sync.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+# Product synchronization procedure
++@test "container scans reuse complete NUL listings and preserve hidden cache entries (#1973)" {
++    local mode
++    for mode in true false; do
++        run_container_scan_fixture none 0 "$mode"
++        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++        [[ "$output" == *"FINDS=6"* ]] || return 1
++        [[ "$output" == *"TEMP_FILES=2"* ]] || return 1
++        [[ "$output" == *"ITEMS=6 SIZE=42"* ]] || return 1
++        [[ "$output" == *"ACTION=Library/Containers/com.example.z/Data/Library/Caches/.hidden"* ]] || return 1
++        [[ "$output" == *$'Caches/line\nbreak'* ]] || return 1
++        [[ "$output" != *"ACTION=Library/Containers/.hidden-container"* ]] || return 1
++        [[ "$output" != *"ACTION="*"Caches/link"* ]] || return 1
++        [[ "$output" == *"RC=0 CANCEL=0 SPINNER=off"* ]] || return 1
++        [[ "$output" != *"time limit reached"* ]] || return 1
++    done
++}
 +
-+Read before a synchronization pass, a `SYNC.md` row, or a fix to a contract the three CLIs share. The product names stay in `AGENTS.md` (Product synchronization). Moved from `AGENTS.md` on 2026-12-04, verbatim except that a private checkout path became neutral wording and the workflow-owner pointer now names this reference.
+ @test "failed container enumerations discard partial candidates and continue (#1973)" {
+     local -a specs=()
+     local mode scope code
+```
+
+---
+
+### Incident Patch 3: `0893023b` (2026-12-06)
+**Commit Message**: fix(completion): leave the shell config unchanged when rewriting it fails (#2276)
+
+Route completion rc rewrites through _completion_strip_mole_lines with an adjacent temp file, >| for noclobber, and fail-closed grep/mv checks so partial writes or permission errors keep the user's shell config intact.
+
+**File**: `bin/completion.sh` (modified, +38/-30)
+```diff
+@@ -70,6 +70,39 @@ _completion_rc_target() {
+     return 1
+ }
+ 
++# Rewrite the resolved config $1 without Mole's completion lines. grep exits 1
++# when no line is left, which is still a complete copy; any higher status means
++# the copy is short (a full disk, for one), so the config is left as it was.
++_completion_strip_mole_lines() {
++    local target="$1" original_mode="" temp_file="" grep_rc=0
++    original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
++    # Beside the target, so the final mv is a rename within one file system.
++    temp_file="$(mktemp "${target%/*}/.mole-completion.XXXXXX")" || {
++        log_error "Could not create a temporary file, so $target was left unchanged"
++        return 1
++    }
++    # >| because mktemp already created the file and noclobber may be set.
++    grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" >| "$temp_file" || grep_rc=$?
++    # A redirect that cannot open the file also returns 1, like a grep that
++    # kept no line, so 1 only counts when the target has nothing else to keep.
++    if [[ $grep_rc -eq 1 ]] && grep -Eqv "$MOLE_COMPLETION_LINE_PATTERN" "$target"; then
++        grep_rc=2
++    fi
++    if [[ $grep_rc -gt 1 ]]; then
++        rm -f "$temp_file" || true # SAFE: exact mktemp-created scratch file
++        log_error "Could not rewrite $target, so it was left unchanged"
++        return 1
++    fi
++    if ! mv "$temp_file" "$target"; then
++        rm -f "$temp_file" || true # SAFE: exact mktemp-created scratch file
++        log_error "Could not replace $target, so it was left unchanged"
++        return 1
++    fi
++    if [[ -n "$original_mode" ]]; then
++        chmod "$original_mode" "$target" 2> /dev/null || true
++    fi
++}
 +
-+Every checkout uses root `SYNC.md` as its synchronization entry point. this reference (routed from `AGENTS.md`) owns the workflow, `SYNC.md` owns cross-product decisions, development records own test/install receipts, and security reviews own residual risks. Reuse an existing entry and ID; link its owner instead of copying the backlog. Preserve dated evidence, but correct an obsolete current-status claim in place.
+ remove_stale_completion_entries() {
+     local config_file="$1"
+     local success_message="$2"
+@@ -78,13 +111,9 @@ remove_stale_completion_entries() {
+         return 1
+     fi
+ 
+-    local original_mode="" temp_file target
++    local target
+     target="$(_completion_rc_target "$config_file")" || return 1
+-    original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
+-    temp_file="$(mktemp)"
+-    grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
+-    mv "$temp_file" "$target"
+-    [[ -n "$original_mode" ]] && chmod "$original_mode" "$target" 2> /dev/null || true
++    _completion_strip_mole_lines "$target" || return 1
+     [[ -n "$success_message" ]] && echo -e "${GREEN}${ICON_SUCCESS}${NC} $success_message"
+     return 0
+ }
+@@ -226,15 +255,8 @@ if [[ $# -eq 0 ]]; then
+                 echo -e "${GRAY}${ICON_REVIEW} [DRY RUN] Would remove stale completion entries from $config_file${NC}"
+                 echo ""
+             else
+-                original_mode=""
+                 target="$(_completion_rc_target "$config_file")" || exit 1
+-                original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
+-                temp_file="$(mktemp)"
+-                grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
+-                mv "$temp_file" "$target"
+-                if [[ -n "$original_mode" ]]; then
+-                    chmod "$original_mode" "$target" 2> /dev/null || true
+-                fi
++                _completion_strip_mole_lines "$target" || exit 1
+                 echo -e "${GREEN}${ICON_SUCCESS}${NC} Removed stale completion entries from $config_file"
+                 echo ""
+             fi
+@@ -251,15 +273,8 @@ if [[ $# -eq 0 ]]; then
+             exit 0
+         fi
+ 
+-        original_mode=""
+         target="$(_completion_rc_target "$config_file")" || exit 1
+-        original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
+-        temp_file="$(mktemp)"
+-        grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
+-        mv "$temp_file" "$target"
+-        if [[ -n "$original_mode" ]]; then
+-            chmod "$original_mode" "$target" 2> /dev/null || true
+-        fi
++        _completion_strip_mole_lines "$target" || exit 1
+         {
+             echo ""
+             echo "# Mole shell completion"
+@@ -310,15 +325,8 @@ if [[ $# -eq 0 ]]; then
+ 
+     # Remove previous Mole completion lines to avoid duplicates
+     if [[ -f "$config_file" ]]; then
+-        original_mode=""
+         target="$(_completion_rc_target "$config_file")" || exit 1
+-        original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
+-        temp_file="$(mktemp)"
+-        grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
+-        mv "$temp_file" "$target"
+-        if [[ -n "$original_mode" ]]; then
+-            chmod "$original_mode" "$target" 2> /dev/null || true
+-        fi
++        _completion_strip_mole_lines "$target" || exit 1
+     fi
+ 
+     # Add completion line
+```
+
+**File**: `tests/completion.bats` (modified, +57/-0)
+```diff
+@@ -284,3 +284,60 @@ RC
+ 	! grep -qE 'complete .* -n .* -n ' <<< "$output" || return 1
+ 	[[ "$output" != *"__fish_see_subcommand_path"* ]]
+ }
 +
-+Before a sync, freeze all available source HEADs, branches, worktree changes and remote heads. Read the owning entries and production consumers, then inspect commits since their last reviewed source. Classify each destination as `Pending`, `Implemented`, `Intentional difference` or `Not applicable`, with a reason and next check for anything unresolved. Record source commit/entry point, destination commit/entry point, verification evidence and delivery separately. Only a verified package/feed proves `Released`; pushed source, CI and a development installation do not. An unavailable checkout or missing evidence stays explicitly unverified.
++@test "completion leaves the shell config unchanged when rewriting it fails" {
++    cat > "$HOME/expected-zshrc" <<'RC'
++export KEEP_FIRST=yes
++export KEEP_LAST=yes
++# Mole shell completion
++eval "$(mole completion zsh)"
++RC
++    cp "$HOME/expected-zshrc" "$HOME/.zshrc"
++    # A grep that stops after one line and fails, like a copy cut short by a
++    # full disk. Every other grep call goes to the real one.
++    mkdir -p "$HOME/failing-bin"
++    cat > "$HOME/failing-bin/grep" <<'SH'
++#!/bin/bash
++if [[ "${1:-}" == "-Ev" ]]; then
++    /usr/bin/head -n 1 "$3"
++    exit 2
++fi
++exec /usr/bin/grep "$@"
++SH
++    chmod +x "$HOME/failing-bin/grep"
++    run env SHELL=/bin/zsh PATH="$HOME/failing-bin:$PATH" "$PROJECT_ROOT/bin/completion.sh"
++    [ "$status" -ne 0 ] || { echo "$output"; return 1; }
++    cmp -s "$HOME/expected-zshrc" "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
++}
 +
-+Cover all four relationships when asked for a complete sync: the two apps, the two CLIs, Mole CLI (macOS) with Mole Mac, and Mole CLI (Windows) with Mole for Windows. Mole CLI (Linux) lives on the `linux` branch (a checkout of this repository's `linux` branch) and syncs only with the other two CLIs, through the rows in its own `SYNC.md`; it does not sync with either app (maintainer 2026-11-02). A fix to a contract the three CLIs share, such as the Go TUIs forked from `main`, byte and width formatting, the operation log or the sudo gate, is checked against the `linux` consumer in the same task. Safety and correctness contracts transfer only after checking the destination's real consumer; platform APIs, GUI-only capabilities and private catalogs do not transfer automatically. No version bump, release, private-source disclosure or feature expansion is authorized merely by recording a row. Update the affected record and its source references in the same task, then verify every renamed path/link and report the remaining queue.
-```
-
-**File**: `.claude/rules/clean-dev.md` (modified, +1/-1)
-```diff
-@@ -61,7 +61,7 @@ General clean target policy, including the owner-command rule, is in `.claude/ru
- 
- ## Xcode and simulators
- 
--- **Join simulator data on `runtimeIdentifier` from `-j` output, never on a printed runtime name.** The two listings title the same runtime differently, so a name join offers `simctl runtime delete` for a runtime its simulators still bind (story in `.claude/skills/bugs/references/shell-and-test-pitfalls.md` section 7). A reclaim recommendation additionally needs `state: Ready`, `deletable: true`, and exactly one installed image serving that identifier, because the device list cannot say which of two images its devices belong to. Locked by the `#1505` test in `tests/clean_orphaned_runtimes.bats`.
-+- **Join simulator data on `runtimeIdentifier` from `-j` output, never on a printed runtime name.** The two listings title the same runtime differently, so a name join offers `simctl runtime delete` for a runtime its simulators still bind (story in `.claude/skills/weekly-audit/references/shell-and-test-pitfalls.md` section 7). A reclaim recommendation additionally needs `state: Ready`, `deletable: true`, and exactly one installed image serving that identifier, because the device list cannot say which of two images its devices belong to. Locked by the `#1505` test in `tests/clean_orphaned_runtimes.bats`.
- - **simctl waits for Xcode's own first-launch setup.** On an Xcode whose first-launch packages are not installed, any simctl call asks macOS to install CoreSimulator behind an administrator prompt, which a user who had skipped sudo saw appear mid-`mo clean`; users pinned to a simulator version must never have components installed by a cleanup run. `_resolve_simctl_developer_dir` accepts a developer dir only after its `xcodebuild -checkFirstLaunchStatus` returns 0 within `_MOLE_XCODEBUILD_PROBE_SEC`, so every simctl caller, including the booted-device guard, inherits the gate and the skip stays quiet; a signal during that check cancels the run instead of reading as unfinished setup. That bound and the `xcrun --find simctl` lookup share 30 s, because both can start xcodebuild (xcrun runs `xcodebuild -find` whenever its `xcrun_db` cache misses): a cold start took 12.1 s on an Intel Mac, and at the old 2 s and 5 s bounds a cold `mo clean` skipped XCTestDevices and the simulator caches as unknown and left a 1.3 GB dyld cache. Locked by `simctl stays untouched while Xcode first-launch setup is unfinished` and `simctl resolution waits out a cold xcodebuild start` in `tests/dev_extended.bats`.
- - **Every simctl read goes through `_run_simctl`.** `clean_dev_mobile` pins its probe count in `tests/dev_extended.bats`; a raw `run_with_timeout ... xcrun simctl` bypasses the stub, so added probes stay invisible to that assertion instead of being weighed by it.
- - **Per-device simulator data is removed by whole leaf, only on a shut-down device.** `_SIMULATOR_DEVICE_LEAVES` lists the leaves Mole Mac also takes (MobileAsset `AssetsV2`, `var/db/diagnostics` and `uuidtext`, `Library/Caches`, the `PRBPosterExtensionDataStore` poster store); a device counts only when its `device.plist` reads `state` 1 and not `isDeleted`, an unreadable plist leaves it alone, and the delete-time guard reads it again and skips just that leaf. Read one validated XML snapshot and inspect root-dictionary types: `state` must be integer 1 and `isDeleted` must be absent or boolean false. Never infer absence from a failed `plutil -extract` command or its diagnostic output. Locked by `simulator metadata uses root XML types rather than missing-key diagnostics` in `tests/clean_app_caches.bats`; metadata timeouts retain the device, while signals propagate through discovery, the final guard and `clean_xcode_tools` before another device is processed. Locked by `simulator device metadata timeouts retain the device and signals stop later devices` in `tests/clean_app_caches.bats`. The poster store goes whole or not at all: with it gone the next boot rebuilds the gallery as a new device does (a custom wallpaper resets), while removing only its `descriptors` left `staticdescriptors` empty and the gallery failing to render (iOS 27.1, 2026-10-28). Never add `data/Containers` (installed app copies and their data) or other `data/Library` siblings to that list. The leaves also pass the shared protection and whitelist filter before the run decides there is simulator work, so a fully whitelisted simulator never reports a skip. Locked by `clean_xcode_tools removes per-device simulator data whole, only on shut-down devices`, `simulator device leaves refuse links on the way and recheck the device before deleting`, `clean_xcode_tools reports no simulator skip when every device leaf is whitelisted` and `simulator device leaves go through the real sink, skipping only a device that booted` in `tests/clean_app_caches.bats`.
-```
-
-**File**: `.claude/rules/clean.md` (modified, +4/-2)
-```diff
-@@ -34,6 +34,8 @@ Developer and toolchain caches in `lib/clean/dev.sh` also follow `.claude/rules/
- - Homebrew cleanup must be preview-first. Show the exact `brew autoremove` candidates before removal, preserve dry-run behavior, and keep tests on mocked `brew`; do not let a cleanup path execute real package-manager removals in verification.
-   - `brew cleanup` and its preview get 120 s, the budget `mo update` gives brew, not the 20 s package budget, and run through `run_with_interruptible_timeout`. Brew loads every installed formula and cask and walks the prefix before it removes anything, so its time follows the install, not the cache: on an Intel Mac with 122 formulae the preview took 55.6 s cold and 32.8 s warm, and at 20 s no run there ever finished or was stamped, leaving 3.3 GB. A preview that Ctrl-C stops cancels the run, as the real run already did. Locked by `clean_homebrew gives brew cleanup 120s that Ctrl-C can cut short, in the preview and the real run` in `tests/clean_system_maintenance.bats`.
- - Remaining-byte review totals measure actual survivors after cleanup. A zero `safe_clean` result can still mean a protected or unwritable target was kept; dry-run output must not claim a final retained size. Hidden result rows must not call `note_activity`. Locked by `tests/clean_dev_caches.bats` and `tests/clean_hints.bats`.
-+- Never auto-delete Software Update-owned staging trees such as `/Library/Updates` or `/macOS Install Data`. Directory age, process lists, and Software Update plist state cannot prove those trees stay inactive across a scan-to-delete window; keep this surface read-only.
-+- Never delete, truncate, or vacuum a live PowerLog database: any `Current*` file one level below `/private/var/db/powerlog/Library/PerfPowerTelemetry/<store>/` (`CurrentBackgroundProcessingDB.BGSQL`, `CurrentXcodeOrganizerDB.XCSQL` and the other stores), with its `-wal` / `-shm` companions. Size and mtime cannot prove that Apple has closed every SQLite connection; the 7-day power-log sweep once removed a user's `CurrentXcodeOrganizerDB.XCSQL` when only the BackgroundProcessing path was guarded. Rotated `Archived*` files stay cleanable, and abnormal-size handling stays read-only. Locked by `validate_path_for_deletion rejects the live database of every power telemetry store` and `safe_sudo_find_delete never previews or removes active powerlog database aliases` in `tests/core_safe_functions.bats`.
- 
- ## Orchestration (`bin/clean.sh`)
- 
-@@ -60,7 +62,7 @@ Developer and toolchain caches in `lib/clean/dev.sh` also follow `.claude/rules/
- - The generic User app cache sweep never takes `Caches/Google` (Chrome's live cache, cleaned by the Browsers rows after Chrome quits), `Caches/com.ardia.browser` (Ardia's, cleaned per profile by `_clean_ardia_browser_caches` under the same process guard, #2125; a dotted cache root passes `_user_cache_root_held_by_singleton` unasked, so the sweep emptied it while Ardia ran), `Caches/mbx` (a build cache with live target folders and its own eviction) or `Caches/Homebrew`, whose `api/formula_names.txt` and `cask_names.txt` zsh completion rebuilds from; Homebrew downloads go through the Homebrew section's `brew cleanup`, as Mole Mac offers only `Homebrew/downloads` (I-115). Locked by `clean_user_essentials leaves Caches/Google to the Chrome and Android Studio rows`, `clean_user_essentials leaves the mbx build cache root to its own eviction` and `clean_user_essentials leaves the Homebrew cache root to brew cleanup (#2110)` in `tests/clean_user_core.bats`.
- - The generic User app cache sweep in `clean_user_essentials` leaves a plain-named `~/Library/Caches` root alone while the `SingletonLock` at the same path under Application Support, one to three folders down, names a live pid or cannot be read, and asks again at delete time (`_user_cache_delete_guard`, which skips only that root, while a Deno refusal still stops the batch); Chromium caches every profile at the mirrored path, so Brave's `BraveSoftware`, Microsoft Edge, Vivaldi, Arc, Dia and Chromium were swept while running, ahead of the Browsers rows (I-110). The walk descends only where the Application Support mirror exists and never through a link, so a large root such as Yarn's costs one stat. Locked by `clean_user_essentials leaves the cache root of a running Chromium browser (#2094)`, `the User app cache guard keeps a Deno refusal a batch stop (#2094)` and `the Chromium lock walk follows no link and skips folders with no Application Support mirror (#2094)` in `tests/clean_user_core.bats`.
- - Browser signing-clone probes must preserve signal statuses through process checks, metadata, open-handle checks, snapshots, and final guards. A timeout keeps the clone; an interrupt stops later candidates and system cleanup stages. Locked by `tests/browser_clones.bats`, where each snapshot guard has its own case except the two uid ownership checks (a differently owned fixture needs root) and the root-prefix check.
--- **Leaked automation browsers a
-```
-
-**File**: `.claude/rules/core.md` (modified, +7/-2)
-```diff
-@@ -4,6 +4,9 @@ paths:
-   - "lib/core/base.sh"
-   - "lib/core/ui.sh"
-   - "lib/core/common.sh"
-+  - "lib/core/log.sh"
-+  - "lib/core/history.sh"
-+  - "bin/history.sh"
-   - "lib/ui/*.sh"
-   - "tests/file_ops_*.bats"
-   - "tests/user_file_ops.bats"
-@@ -33,12 +36,14 @@ paths:
- - `mole_pgrep_any` joins the patterns of each selector with `|` into one `pgrep -x` and one `pgrep -f`, because pgrep reads every pattern as an extended regex and `-x` anchors the whole alternation; a pgrep per name made the six-name Xcode and CoreSimulator guards cost about 260ms per DerivedData project and simulator item, against about 50ms now. A failed joined probe is unknown (2) even if a later pattern might have matched. Probes that need the matched name (`_coresimulator_cache_process_running`) resolve it with one `pgrep -lx` only after a match. Locked by `Xcode and CoreSimulator process probes each run one pgrep` in `tests/core_common.bats`.
- - **`mole_clean_process_guard` in `lib/core/base.sh` is the only translator of the probe tri-state** (`0` running, `1` not, `2` could not tell). State `2` denies; a copy that folds it into "not running" deletes a live app's files while every other copy still reads correctly in review. Compound guards call it for the process question and add their own evidence after; eligibility goes through `mole_cleanup_targets_exist` (predicate list must match `_safe_clean_impl`'s), refusals through `mole_report_guard_stop`. Locked by `mole_clean_process_guard denies on an unknown process state` and `cleanup delete guards do not re-implement the process-state translation`. Left open-coded on purpose: the scan-stage `state -eq 2` blocks pick per-section wording, and the Codex open-file probe inverts the contract.
- - Named Application Support caches use `mole_safe_clean_app_cache` with an exact app name. It escapes the name for process and bundle-path probes and shares the existing `_dev_safe_clean_process_guarded` callback in `base.sh`; keep the latter's dynamic leaf binding for compound developer guards. Recheck after sizing and through `safe_remove`'s final hook, retaining running or unknown owners. Chain an existing final hook first, then check the owner so slow outer guards cannot stale the evidence; restore the caller's hook on return. Capture an ordinary leaf's parent/target identity before the post-size probe and reuse it at the final sink, preserving compound probes' existing bindings. Never authorize a replacement by refreshing the snapshot after a probe. The real-sink `cache final sink` tests lock running/unknown/idle, outer refusal, and cancellation. Do not substitute a shared executable name such as Electron. Locked by the `named Application Support caches` and `named app cache guard` tests in `tests/clean_app_caches.bats`.
-+- Preserve operation logging to the project log path unless the user explicitly asks to change `MO_NO_OPLOG` behavior. Write control bytes as `\n`, `\r`, `\t` or `\xHH`, never raw, at both single and batch operation-log append boundaries and within deletion-log TSV fields so a path cannot forge a record, and leave backslashes literal so history shows a name exactly as it is on disk; a name holding a backslash followed by `n` therefore logs the same text as one holding a newline, which is accepted because every call still appends one record. `mo history` text mode applies the same escape to rows older logs wrote raw and `--json` keeps valid UTF-8 intact while replacing each malformed byte with U+FFFD only in the rendered JSON; the stored logs remain unchanged. Never change the actual action path. `_mole_escape_log_value` lives in `lib/core/base.sh` because `mo history` dispatches before `common.sh` loads. Locked by `audit logs keep backslash names verbatim while control bytes stay escaped`, `operation log escaping leaves no control byte for any byte value`, `mo history text prints legacy control bytes escaped and keeps JSON content`, `history JSON replaces malformed UTF-8 while preserving valid scalar values` and `mo history JSON repairs malformed legacy fields without rewriting logs` in `tests/history.bats`.
- 
- ## `lib/ui/menu_paginated.sh` and `lib/core/ui.sh`
- 
- - `lib/ui/menu_paginated.sh` owns the shared Bash 3.2-compatible selection UI and terminal restoration. Preserve trap chaining, TTY restoration, and empty-selection behavior. Run `MOLE_TEST_NO_AUTH=1 bats tests/menu_trap_restore.bats tests/uninstall.bats`.
- - Menu controls prefer one line. When space is tight, hide page, navigation, order, select-all, sort and search hints in that order, keeping selection, confirmation and cancel/clear visible. Search entry keeps `Enter Apply` and `Esc Clear`, hiding `Ctrl+U Clear` before `Backspace`. Hidden keys remain active; wrap only when the core controls themselves do not fit. Count their ASCII and single-cell arrows as UTF-8 characters even under `LC_ALL=C`, and derive page capacity from the rendered footer's actual row count. Do not split selection and browsing controls unco
-```
-
-**File**: `.claude/rules/github.md` (modified, +2/-2)
-```diff
-@@ -11,7 +11,7 @@ paths:
- ## Replies and closeout
- 
- - Re-read the live issue or PR title, body, comments, state, labels, and author language before any public reply or closeout.
--- Keep CLI issues and Mole Mac app issues separate. A fix in `mole-mac` does not imply a close in this CLI repo, and a CLI fix does not prove a Mac app issue is fixed unless the Mac app release path is verified.
-+- Keep CLI issues and Mole Mac app issues separate. A fix in the Mac app's repository does not imply a close in this CLI repo, and a CLI fix does not prove a Mac app issue is fixed unless the Mac app release path is verified.
- - When closing a fixed bug or shipped feature, use project wording from the issue context and include the expected release path only when confirmed.
- - **Default issue closeout pipeline** once a fix is confirmed: commit lands on `main` (that alone makes it installable via nightly), verify the fix is actually on `main`, then reply in the reporter's language, opening with `@reporter`, in short paragraphs rather than one block, with the concrete update command: `mo update --nightly` now, the next stable release only when that path is confirmed.
-   - Homebrew installs cannot take `mo update --nightly`, and `install.sh` exits when Homebrew owns mole, so never send them to the script install; give `brew uninstall mole && brew install --HEAD mole` (the core formula's `head` builds main), check with `brew list --versions mole`, which works on every build, while `mo --version` keeps the release number and names the commit as `Install: Homebrew (HEAD <commit>)` only on HEAD builds from main after 2026-10-15, and `brew uninstall mole && brew install mole` to return.
-@@ -30,7 +30,7 @@ paths:
- - **Small mechanical fixes on a contributor PR belong on the contributor's branch, not in a review comment.** Once the maintainer agrees to merge a PR that still has problems, fixing them on the contributor's branch and then merging is part of that agreement, with no round trip back to the contributor (maintainer 2026-11-27: 有问题的话就直接把它改了再来合); a review alone does not authorize edits. Confirm `gh pr view <num> --json maintainerCanModify` and the exact fork/head branch before editing. Preserve the contributor's original commits and attribution, but author maintainer fixes as `tw93`, never impersonate the contributor or add AI trailers. Stay on the current branch unless a checkout change is explicitly authorized. Before an authorized push, verify `branch.<name>.pushRemote` and the destination ref; `git push origin HEAD` can land an unrelated branch on this repo without updating the PR. When `maintainerCanModify` is false, or the change is a design choice, a refactor, or work only the author can test, it stays a review comment.
-   - A squash merge gives the PR a new commit, so a `docs/incidents.md` row or `SYNC.md` entry that names the branch's own commit stops resolving and `scripts/audit_incidents.py` fails on `main` (#1993, 2026-11-15). Rewrite that hash to the merge commit in the same turn as the merge, then rerun the audit.
-   - Push a maintainer fix from a detached worktree to the fork's own URL, `git push https://github.com/<fork-owner>/<repo>.git HEAD:<head-branch>`, so no local branch or remote is created, and confirm with `git ls-remote` on that URL: `gh pr view --json headRefOid` lags the push by a while and read as a failed push on 2026-11-21.
--  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the devbox, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The devbox is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
-+  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the maintainer's Linux test box, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The maintainer's Linux test box is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
-   - Two CI traps on these PRs: `gh pr ready` starts nothing, because every `pull_request` trigger here uses the default `[opened, synchronize, reopened]` types and excludes `ready_for_review`; an authorized c
-```
-
-**File**: `.claude/rules/install-update.md` (modified, +6/-4)
-```diff
-@@ -13,7 +13,7 @@ paths:
- 
- # Router, install, update and remove
- 
--The `install.sh` fail-closed rule, the refusal-diagnostics principle and the Windows tag filter (`get_latest_release_tag_from_git`) stay in `AGENTS.md`.
-+The refusal-diagnostics principle stays in `AGENTS.md`; the `install.sh` fail-closed rule and the Windows and Linux tag filter (`get_latest_release_tag_from_git`) moved here from it.
- 
- ## The `mole` router
- 
-@@ -28,17 +28,19 @@ The `install.sh` fail-closed rule, the refusal-diagnostics principle and the Win
- - Install and update are single-flight per install directory through one target-adjacent mutex: prefer absolute `/usr/bin/lockf`; where it is absent (#1348), fall back to an atomic `mkdir` in the lock directory, reclaimed only against proof the recorded owner is gone (dead pid, or a live pid whose start time no longer matches). A lock command that *runs and refuses* is contention, a platform that never had one is not, and only a system with neither primitive is turned away. Do not build the lock wrapper as a shell array.
- - **`install.sh` never uninstalls Homebrew's Mole.** A `Cellar/mole` that is not the active launcher (another copy earlier in PATH, or brew's link is missing) is reported with the exact `brew uninstall --force mole` command and the install continues beside it. Running `brew` here would delete an install this run was not asked to touch, and `brew` resets sudo's cached ticket, which breaks the pre-authenticated `mo update` handoff. Locked by `installer warns instead of uninstalling a Homebrew Mole it did not invoke` in `tests/install_checksum.bats`; the pre-auth window rule stays locked by `the update path never runs brew inside the pre-authed window`.
- - **Release verification is cached once per tag per installer run.** `verify_release_asset_checksum` fetches SHA256SUMS and verifies its attestation once, caches the file and verdict for the tag, and reuses them for analyze and status; each asset still gets its own sha256 comparison, and a mismatch still aborts with no source-build downgrade. Locked by `release verification fetches SHA256SUMS and its attestation once per tag` in `tests/install_checksum.bats`.
-+- **`install.sh` stays fail-closed on verification failure.** A checksum or attestation mismatch aborts and says why; it must never downgrade to a source build, which turns "the binary was tampered with" into a quieter path with weaker verification. Resolving no release tag and falling back to `main` must warn that this is a nightly source install. The abort cases in `tests/install_checksum.bats` pin both. Keep the README install URL on unpinned `main`: pinning it there blocks fixes from reaching new installs. The install lock, self-heal and `mo remove` ownership rules are in the other sections of this file.
-+- The Windows CLI on the `windows` branch and the Linux CLI on the `linux` branch publish their own `V<x.y.z>-windows` and `V<x.y.z>-linux` releases in this repository, always with `make_latest: false`, so `releases/latest` and the README version badge stay on macOS. Anything here that resolves a release from tags must accept only plain `V<x.y.z>`: `sort -V` ranks `V1.60.0-windows` and `V1.60.0-linux` above `V1.60.0`. Locked by `get_latest_release_tag_from_git ignores Windows CLI tags` in `tests/install_checksum.bats`.
- 
- ## Self-update (`lib/manage/update.sh`)
- 
- - `lib/manage/update.sh` owns self-update, registry/bootstrap replacement, and self-heal fallback behavior. Preserve fail-closed version checks and test both normal update and broken-bootstrap recovery with `MOLE_TEST_NO_AUTH=1 bats tests/update.bats tests/cli.bats`; `tests/cli.bats` is what runs `tests/main_menu_pty.py`, so `bats tests/update.bats` alone skips the gate, exit-status, signal and perl-fallback cases.
--- **Self-heal.** The `mo update` self-heal fallback (`_update_self_heal_reinstall`) streams install.sh from `main` straight into bash with no local temp files, because a broken installed bootstrap cannot fix itself (#1297). Assert stable success against the installed binary's bounded version response, never installer output, and keep `install.sh`'s own `--version` / `--help` verification probes bounded. Nightly success additionally requires a per-attempt install receipt; pin the source archive to the resolved commit when HEAD is known, and never reuse an older `COMMIT_HASH` when it is not. Locked by `tests/update.bats` and `tests/install_checksum.bats`; the V1.47.1, #1297, and #1348 history is in `.claude/skills/bugs/references/shell-and-test-pitfalls.md` section 4.
-+- **Self-heal.** The `mo update` self-heal fallback (`_update_self_heal_reinstall`) streams install.sh from `main` straight into bash with no local temp files, because a broken installed bootstrap cannot fix itself (#1297). Assert stable success against the installed binary's bounded version response, never installer output, and keep `install.sh`'s own `--version` / `--help` verification probes bounded. Nightly success addit
++@test "completion leaves the shell config unchanged when the temporary file cannot be written" {
++    cat > "$HOME/expected-zshrc" <<'RC'
++export KEEP_FIRST=yes
++# Mole shell completion
++eval "$(mole completion zsh)"
++RC
++    cp "$HOME/expected-zshrc" "$HOME/.zshrc"
++    # The redirect then fails with status 1, the same status as a grep that kept no line.
++    mkdir -p "$HOME/readonly-bin"
++    cat > "$HOME/readonly-bin/mktemp" <<'SH'
++#!/bin/bash
++file=$(/usr/bin/mktemp "$@") || exit
++[[ "$file" != */.mole-completion.* ]] || chmod 400 "$file"
++printf '%s\n' "$file"
++SH
++    chmod +x "$HOME/readonly-bin/mktemp"
++    run env SHELL=/bin/zsh PATH="$HOME/readonly-bin:$PATH" "$PROJECT_ROOT/bin/completion.sh"
++    [ "$status" -ne 0 ] || { echo "$output"; return 1; }
++    cmp -s "$HOME/expected-zshrc" "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
++}
++
++@test "completion keeps the shell config when noclobber is inherited" {
++    # shellcheck disable=SC2016 # Literal shell configuration, not execution.
++    printf '%s\n' 'export KEEP_FIRST=yes' 'export KEEP_LAST=yes' '# Mole shell completion' 'eval "$(mole completion zsh)"' > "$HOME/.zshrc"
++    run env SHELL=/bin/zsh SHELLOPTS=noclobber "$PROJECT_ROOT/bin/completion.sh"
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    grep -Fxq 'export KEEP_FIRST=yes' "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
++    grep -Fxq 'export KEEP_LAST=yes' "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
++    # shellcheck disable=SC2016 # Assert literal shell configuration.
++    grep -Fxq 'if output="$(mole completion zsh 2>/dev/null)"; then eval "$output"; fi' "$HOME/.zshrc"
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2240** (2026-12-04): feat(analyze): add page navigation, scroll margin, and compact footer (@tw93)
-- **PR #2239** (2026-12-04): feat(analyze): add page navigation, scroll margin, and 80-col fit (@tw93)
-- **PR #2238** (closed): fix(analyze): keep size units visible in 80-column browse rows (@Yuxin-Qiao)
-- **PR #2237** (2026-12-04): fix(clean): keep PDM's installed packages and project plugins (@viniciusdsandrade)
-- **PR #2235** (2026-12-04): feat(analyze): page through lists with Page Up and Page Down (@r266-tech)
-- **PR #2234** (2026-12-04): fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup (@viniciusdsandrade)
+- **PR #2292** (2026-12-07): docs(incidents): record I-165..I-183 for my merged fixes (@GGGODLIN)
+- **PR #2290** (2026-12-07): perf(slim): defer ownership walk, Perl fat-magic prefilter, and cache plist lookups (@Yuxin-Qiao)
+- **PR #2289** (2026-12-07): perf(analyze): precompute view caches and reduce allocation in filter/update loops (@Yuxin-Qiao)
+- **PR #2288** (2026-12-07): perf(ui): cache spinner width lookup, skip duplicate frames, and interrupt sleep on stop (@Yuxin-Qiao)
+- **PR #2287** (2026-12-07): perf(core): cache session TMPDIR prune stamp and use builtin EUID (@Yuxin-Qiao)
+- **PR #2286** (closed): fix(clean): protect the tlrc page cache by default (@r266-tech)
 
 ---
 
@@ -2307,31 +2391,33 @@ in scripts/check.sh with self-tests. Per tests.md, check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(incidents): record I-142 for 80-column analyze overflow
+## X. optimize): keep notifications from the last 30 days
 
 **RULE**:
-When implementing operations in `docs/incidents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/optimize/tasks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b804213`: docs(incidents): record I-142 for 80-column analyze overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87753135`: optimize): keep notifications from the last 30 days. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/incidents.md`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/optimize/tasks.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-| I-142 | 2026-12-04 | `mo analyze` overflowed an 80-column terminal and cropped trailing size units because the 24-cell progress bar and 24-column minimum name floor summed past 80 columns (#2232) | unknown | 78b8b998 | unit | `TestAnalyzeViewFits80ColumnTerminal` |
+            # delivered_date is a Cocoa timestamp (seconds since 2001-01-01),
+            # so a Unix cutoff is about 31 years too late and matches every row.
+                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days') - strftime('%s','2001-01-01'); VACUUM;" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days'); VACUUM;" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b804213` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87753135` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

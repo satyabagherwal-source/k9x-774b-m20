@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T11:01:46.575Z",
+  "last_updated": "2026-12-07T11:18:45.353Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
-      "verified_at": "2026-12-04T16:47:42.250Z",
+      "content_hash": "e572bc8bb4f6d1694be2bc73418eda2eedcca8278e48027abcf54861476b04cf",
+      "verified_at": "2026-12-07T11:18:45.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:47:42.250Z"
+      "last_updated": "2026-12-07T11:18:45.352Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",
@@ -14406,14 +14406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nodejs-undici",
-      "content_hash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
-      "verified_at": "2026-12-03T04:34:40.247Z",
+      "content_hash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
+      "verified_at": "2026-12-07T11:18:42.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:34:40.247Z"
+      "last_updated": "2026-12-07T11:18:42.986Z"
     },
     "jordansinger/SwiftUI-Kit": {
       "repository": "jordansinger/SwiftUI-Kit",
