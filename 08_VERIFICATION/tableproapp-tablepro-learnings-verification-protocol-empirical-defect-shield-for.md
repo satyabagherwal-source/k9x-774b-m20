@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:36:21.702Z",
+  "timestamp": "2026-12-07T18:24:01.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tableproapp-tablepro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tableproapp-tablepro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:36:21.702Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T18:24:01.320Z`  
 > **Learning ID**: `LEARN-EVO-tableproapp-tablepro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `91294ab1`  
+> **Source Version**: `fe908eb4`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:36:12.597Z  
+> **Timestamp**: 2026-12-07T18:23:55.049Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:36:12.591Z  
+> **Harvest Timestamp**: 2026-12-07T18:23:54.745Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6594 stars
+- **Stars / Engagement**: 6608 stars
 
 ---
 
@@ -393,6 +393,7 @@ let package = Package(
         .library(name: "TableProDatabase", targets: ["TableProDatabase"]),
         .library(name: "TableProQuery", targets: ["TableProQuery"]),
         .library(name: "TableProSyncTransport", targets: ["TableProSyncTransport"]),
+        .library(name: "TableProUIModels", targets: ["TableProUIModels"]),
         .library(name: "TableProSync", targets: ["TableProSync"]),
         .library(name: "TableProMSSQLCore", targets: ["TableProMSSQLCore"]),
         .library(name: "TableProKerberos", targets: ["TableProKerberos"]),
@@ -518,6 +519,11 @@ let package = Package(
             path: "Sources/TableProSyncTransport"
         ),
         .target(
+            name: "TableProUIModels",
+            dependencies: [],
+            path: "Sources/TableProUIModels"
+        ),
+        .target(
             name: "TableProSync",
             dependencies: ["TableProSyncTransport", "TableProModels", "TableProCoreTypes", "TableProConnectionLibrary"],
             path: "Sources/TableProSync"
@@ -574,12 +580,7 @@ let package = Package(
             path: "Sources/TableProSpannerCore"
         ),
         .target(
-            name: "TableProWeaviateCore",
-            dependencies: [],
-            path: "Sources/TableProWeaviateCore"
-        ),
-        // Only the plugin links this; the app tiers statements with TableProWeaviateCore alone.
-        .targ
+            name: "TablePr
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1841,1249 +1842,886 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91294ab1` (2026-12-04)
-**Commit Message**: fix(query): run a restored parameter tab on the first Run, keep its panel reachable (#4878)
+### Incident Patch 1: `fe908eb4` (2026-12-07)
+**Commit Message**: fix(connections): float the editor's tabs over the pane with a hard scroll edge (#4901)
 
-**File**: `apple/TablePro/Core/Execution/TabRun.swift` (modified, +1/-1)
+**File**: `.claude/rules/design.md` (modified, +2/-2)
 ```diff
-@@ -23,7 +23,7 @@ struct TabRun {
-         in coordinator: MainContentCoordinator
-     ) -> TabRun? {
-         guard let tab = coordinator.tabManager.tabs.first(where: { $0.id == tabId }) else { return nil }
--        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
-+        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
-             coordinator.tabManager.mutate(tabId: tabId) {
-                 $0.execution.errorMessage = String(format: String(localized: "Missing value for parameter: %@"), ":\(missing.name)")
-             }
-```
-
-**File**: `apple/TablePro/Models/Query/QueryParameter.swift` (modified, +5/-0)
-```diff
-@@ -28,6 +28,11 @@ struct QueryParameter: Identifiable, Codable, Equatable, Hashable, Sendable {
-         self.type = type
-         self.isNull = isNull
-     }
-+
-+    // The run needs a value the panel has not filled: not explicitly NULL and blank.
-+    var isAwaitingValue: Bool {
-+        !isNull && value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-+    }
- }
+@@ -19,7 +19,7 @@ paths:
+ - **Glass is the controls and navigation layer:** toolbars, sidebars, inspectors, floating bars and the buttons in them. Content (the grid, the editor, values, lists, forms, progress) sits on the window's own background, which `ThemeWindowBackdrop` and `DetailColumnBackdrop` own.
+ - **Glass comes from the system:** `.buttonStyle(.glass)` and `.glassProminent`, `glassEffect` on a custom control inside a `GlassEffectContainer` with the controls beside it, so they blend and morph together, and in AppKit `NSButton.BezelStyle.glass`, `NSGlassEffectView` with the content in its `contentView`, and `NSGlassEffectContainerView`. All are macOS 26.
+ - **No glass on content, no glass cards, no glass on glass.** A list filling a glass sidebar or inspector takes `.splitItemGlassBackground()`, never a material of its own.
+-- **A floating bar has no divider and no background of its own.** It is a `safeAreaBar`, and the automatic scroll edge effect separates it from content (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
++- **A floating bar draws no divider and no background of its own.** It is `.floatingBar(edge:)`: a `safeAreaBar` whose hard scroll edge effect hides what scrolls under it (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
+ - **Status that isn't a control isn't glass:** plain text and a system progress indicator. A toolbar item that only reports is unbordered (`isBordered = false`, SwiftUI `.sharedBackgroundVisibility(.hidden)`).
  
- extension QueryParameterType {
+ ## Hierarchy and layout
+@@ -53,7 +53,7 @@ paths:
+   - `.glassProminent` and `.glass`: `.borderedProminent` and `.bordered`.
+   - `.controlSize(.extraLarge)`: `.large` on macOS 13, where it doesn't exist.
+   - `glassEffect` on a custom control: the system material in the same shape through `themeMaterial(_:_:in:)`, as `DiagramZoomToolbar` does. `GlassEffectContainer`: its content alone.
+-  - `safeAreaBar`: `safeAreaInset`.
++  - `safeAreaBar`: `safeAreaInset` on the bar material, both in `.floatingBar(edge:)`.
+   - A concentric shape: `RoundedRectangle(cornerRadius:style: .continuous)`, the one place a fixed radius stays.
+   - `.buttonSizing(.flexible)`: the label at `.frame(maxWidth: .infinity)`.
+   - `.presentationSizing(.fitted)`: the hosting controller's preferred content size.
 ```
 
-**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +4/-0)
+**File**: `apple/TablePro/Views/Components/DesignSystem/ChromeBars.swift` (modified, +16/-0)
 ```diff
-@@ -191243,6 +191243,9 @@
+@@ -16,6 +16,22 @@ extension View {
+         }
+     }
+ 
++    // Hard, since on macOS 27 the automatic edge style draws nothing under a custom bar and the soft one lets text
++    // read through a translucent control.
++    @ViewBuilder
++    func floatingBar<Bar: View>(edge: VerticalEdge, @ViewBuilder _ bar: () -> Bar) -> some View {
++        if #available(macOS 26.0, *) {
++            scrollEdgeEffectStyle(.hard, for: edge == .top ? .top : .bottom)
++                .safeAreaBar(edge: edge) { bar() }
++        } else {
++            safeAreaInset(edge: edge, spacing: 0) {
++                bar()
++                    .frame(maxWidth: .infinity)
++                    .background(.bar)
++            }
++        }
++    }
++
+     // Before macOS 26 nothing fades content under a transparent title bar, so a scroll view stops below it.
+     @ViewBuilder
+     func titlebarScrollClip() -> some View {
+```
+
+**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorDetailViewController.swift` (modified, +2/-5)
+```diff
+@@ -16,21 +16,18 @@ final class ConnectionEditorDetailViewController: NSViewController {
+         case recordMissing
+     }
+ 
+-    private let store: ConnectionEditorStore
+     private let onCloseMissingRecord: () -> Void
+     private let makePage: @MainActor (ConnectionEditorPane) -> AnyView
+     private var paneHosts: [ConnectionEditorPane: NSHostingController<AnyView>] = [:]
+     private var recordMissingHost: NSHostingController<ConnectionEditorRecordMissingView>?
+     private(set) var shownContent: Content?
+ 
+     init(
+-        store: ConnectionEditorStore,
+         onCloseMissingRecord: @escaping () -> Void,
+-        makePage: (@MainActor (ConnectionEditorPane) -> AnyView)? = nil
++        makePage: @escaping @MainActor (ConnectionEditorPane) -> AnyView
+     ) {
+-        self.store = store
+         self.onCloseMissingRecord = onCloseMissingRecord
+-        self.makePage = makePage ?? { AnyView(ConnectionEditorPaneView(store: store, pane: $0)) }
++        self.makePage = makePage
+         super.init(nibName: nil, bundle: nil)
+     }
+ 
+```
+
+**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorPaneTabBar.swift` (modified, +74/-0)
+```diff
+@@ -4,6 +4,7 @@
+ //
+ 
+ import AppKit
++import SwiftUI
+ 
+ struct ConnectionEditorPaneTab: Equatable {
+     let pane: ConnectionEditorPane
+@@ -38,6 +39,7 @@ final class ConnectionEditorPaneTabBar: NSObject {
+ 
+     private(set) var tabs: [ConnectionEditorPaneTab] = []
+     private(set) var selectedPane: ConnectionEditorPane?
++    private var keyboardFocusMoves = false
+ 
+     override init() {
+         super.init()
+@@ -69,6 +71,30 @@ final class ConnectionEditorPaneTabBar: NSObject {
+             control.setImage(tab.hasIssues ? Self.issueMark(selected: index == selectedIndex) : nil, forSegment: index)
+             control.setToolTip(tab.toolTip, forSegment: index)
+         }
++        control.superview?.invalidateIntrinsicContentSize()
++    }
++
++    fileprivate func slotWillLeaveWindow(_ slot: NSView) {
++        guard control.superview === slot else { return }
++        keyboardFocusMoves = control.window?.firstResponder === control
++    }
++
++    fileprivate func place(in slot: NSView) {
++        guard control.superview !== slot else { return }
++        control.removeFromSuperview()
++        control.translatesAutoresizingMaskIntoConstraints = false
++        slot.addSubview(control)
++        NSLayoutConstraint.activate([
++            control.leadingAnchor.constraint(equalTo: slot.leadingAnchor),
++            control.trailingAnchor.constraint(equalTo: slot.trailingAnchor),
++            control.topAnchor.constraint(equalTo: slot.topAnchor),
++            control.bottomAnchor.constraint(equalTo: slot.bottomAnchor),
++        ])
++        slot.invalidateIntrinsicContentSize()
++        if keyboardFocusMoves {
++            keyboardFocusMoves = false
++            slot.window?.makeFirstResponder(control)
++        }
+     }
+ 
+     func index(of pane: ConnectionEditorPane) -> Int? {
+@@ -98,3 +124,51 @@ final class ConnectionEditorPaneTabBar: NSObject {
+         return image
+     }
+ }
++
++// The tabs float over the shown pane's scroll view, so they sit in that pane's top bar. Every pane has a slot and one
++// control serves them all: the slot in the window holds it, and keyboard focus goes with it to the next pane.
++struct ConnectionEditorPaneTabSlot: NSViewRepresentable {
++    let tabBar: ConnectionEditorPaneTabBar
++
++    func makeNSView(context: Context) -> ConnectionEditorPaneTabSlotView {
++        ConnectionEditorPaneTabSlotView(tabBar: tabBar)
++    }
++
++    func updateNSView(_ nsView: ConnectionEditorPaneTabSlotView, context: Context) {}
++}
++
++@MainActor
++final class ConnectionEditorPaneTabSlotView: NSView {
++    private let tabBar: ConnectionEditorPaneTabBar
++
++    init(tabBar: ConnectionEditorPaneTabBar) {
++        self.tabBar = tabBar
++        super.init(frame: .zero)
++        setContentHuggingPriority(.required, for: .vertical)
++        setContentHuggingPriority(.required, for: .horizontal)
++        setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
++    }
++
++    @available(*, unavailable)
++    required init?(coder: NSCoder) {
++        fatalError("ConnectionEditorPaneTabSlotView does not support NSCoder init")
++    }
++
++    override var intrinsicContentSize: NSSize {
++        tabBar.control.intrinsicContentSize
++    }
++
++    override func viewWillMove(toWindow newWindow: NSWindow?) {
++        if newWindow == nil {
++            tabBar.slotWillLeaveWindow(self)
++        }
++        super.viewWillMove(toWindow: newWindow)
++    }
++
++    override func viewDidMoveToWindow() {
++        super.viewDidMoveToWindow()
++        if window != nil {
++            tabBar.place(in: self)
++        }
++    }
++}
+```
+
+**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorViewController.swift` (modified, +17/-7)
+```diff
+@@ -7,13 +7,13 @@ import AppKit
+ import Combine
+ import SwiftUI
+ 
+-// The form step of the editor sheet: header, pane tabs, the shown pane and the footer. It ends through
++// The form step of the editor sheet: header, the shown pane under its tabs, and the footer. It ends through
+ // `store.finishAction`, which the sheet answers by ending: after a save, a connect, a delete, or a Cancel the close guard
+ // let through. The sheet calls `teardown()` once it is gone.
+ @MainActor
+ final class ConnectionEditorViewController: NSViewController {
+     let store: ConnectionEditorStore
+-    let tabBar = ConnectionEditorPaneTabBar()
++    let tabBar: ConnectionEditorPaneTabBar
+     let detail: ConnectionEditorDetailViewController
+     private(set) var header: NSHostingView<ConnectionEditorHeader>?
+     private(set) var footer: NSHostingView<ConnectionEditorFooter>?
+@@ -28,7 +28,18 @@ final class ConnectionEditorViewController: NSViewController {
+         self.store = store
+         self.onBack = onBack
+         let relay = EditorRelay()
+-        detail = ConnectionEditorDetailViewController(store: store, onCloseMissingRecord: { relay.editor?.requestClose() })
++        let tabBar = ConnectionEditorPaneTabBar()
++        self.tabBar = tabBar
++        detail = ConnectionEditorDetailViewController(onCloseMissingRecord: { relay.editor?.requestClose() }) {
++            AnyView(
++                ConnectionEditorPaneView(store: store, pane: $0)
++                    .floatingBar(edge: .top) {
++                        ConnectionEditorPaneTabSlot(tabBar: tabBar)
++                            .padding(.horizontal)
++                            .padding(.bottom, 8)
++                    }
++            )
++        }
+         super.init(nibName: nil, bundle: nil)
+         relay.editor = self
+         // Before the sheet exists, so its title is never blank.
+@@ -69,11 +80,11 @@ final class ConnectionEditorViewController: NSViewController {
+         addChild(detail)
+         detail.view.setContentHuggingPriority(.defaultLow, for: .vertical)
+         detail.view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+-        tabBar.control.setContentHuggingPriority(.required, for: .vertical)
+         tabBar.control.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+ 
+-        // The footer sits under the pane, never over it, so the last row is never hidden behind the buttons.
+-        let stack = NSStackView(views: [header, tabBar.control, detail.view, footer])
++        // The footer sits under the pane, never over it, so the last row is never hidden behind the buttons. The tabs
++        // float over the pane, in its top bar.
++        let stack = NSStackView(views: [header, detail.view, footer])
+         stack.orientation = .vertical
+         stack.alignment = .centerX
+         // The pane takes the height the header, tabs and footer leave.
+@@ -93,7 +104,6 @@ final class ConnectionEditorViewController: NSViewController {
+             header.widthAnchor.constraint(equalTo: stack.widthAnchor),
+             detail.view.widthAnchor.constraint(equalTo: stack.widthAnchor),
+             footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
+-            tabBar.control.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor, constant: -40),
+         ])
+         view = root
+     }
+```
+
+**File**: `apple/TableProTests/Views/ConnectionForm/Shell/ConnectionEditorRenderCostTests.swift` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ struct ConnectionEditorRenderCostTests {
+         let store = fixture.makeStore(.new(type: .postgresql, parsedURL: nil))
+         store.selectTransport(.ssh)
+         let counter = RenderCounter()
+-        let detail = ConnectionEditorDetailViewController(store: store, onCloseMissingRecord: {}) { pane in
++        let detail = ConnectionEditorDetailViewController(onCloseMissingRecord: {}) { pane in
+             AnyView(CountingPanePage(store: store, pane: pane, counter: counter))
+         }
+         let window = NSWindow(
+```
+
+**File**: `apple/TableProTests/Views/ConnectionForm/Shell/ConnectionEditorSheetTests.swift` (modified, +44/-0)
+```diff
+@@ -129,6 +129,50 @@ struct ConnectionEditorSheetTests {
+         #expect(controller.detail.visitedPanes == [.general, .network, .safety])
+     }
+ 
++    @Test("The tabs sit in the shown pane's top bar and move with the pane")
++    func tabsFloatInTheShownPane() async throws {
++        let fixture = try ConnectionEditorStoreFixture()
++        let controller = try makeController(fixture, .new(type: .postgresql, parsedURL: nil))
++        defer { controller.close() }
++        let control = controller.tabBar.control
++        let general = try #require(controller.detail.host(for: .general))
++
++        try await waitUntil { control.isDescendant(of: general.view) }
++        #expect(control.window === controller.window)
++
++        control.selectedSegment = try #require(segment(of: .network, in: controller))
++        _ = control.sendAction(control.action, to: control.target)
++        let network = try #require(controller.detail.host(for: .network))
++
++        try await waitUntil { control.isDescendant(of: network.view) }
++        #expect(control.window === controller.window)
++        #expect(general.view.window == nil)
++    }
++
++    @Test(
++        "Keyboard focus on the tabs stays on them when they switch the pane",
++        .enabled("Full Keyboard Access lets a segmented control take focus") {
++            await MainActor.run { NSApplication.shared.isFullKeyboardAccessEnabled }
++        }
++    )
++    func tabFocusSurvivesAPaneSwitch() async throws {
++        let fixture = try ConnectionEditorStoreFixture()
++        let controller = try makeController(fixture, .new(type: .postgresql, parsedURL: nil))
++        defer { controller.close() }
++        let control = controller.tabBar.control
++        let window = try #require(controller.window)
++        let general = try #require(controller.detail.host(for: .general))
++        try await waitUntil { control.isDescendant(of: general.view) }
++        try #require(window.makeFirstResponder(control))
++
++        control.selectedSegment = try #require(segment(of: .safety, in: controller))
++        _ = control.sendAction(control.action, to: control.target)
++        let safety = try #require(controller.detail.host(for: .safety))
++
++        try await waitUntil { control.isDescendant(of: safety.view) }
++        #expect(window.firstResponder === control)
++    }
++
+     @Test("focus(on:) opens the issue's pane without giving the tabs the keyboard")
+     func focusSelectsTheIssuePane() async throws {
+         let fixture = try ConnectionEditorStoreFixture()
+```
+
+**File**: `apple/changelog.d/4901.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++In the connection editor, scrolled settings ran flush into the General, Network, Safety and Advanced tabs.
+```
+
+---
+
+### Incident Patch 2: `ae7c520e` (2026-12-06)
+**Commit Message**: fix(rail): keep the connections strip hidden with one connection (#4895)
+
+**File**: `.claude/rules/connection-window.md` (modified, +1/-1)
+```diff
+@@ -20,5 +20,5 @@ paths:
+ - **A tab moves between connections only through `WindowManager.moveQueryTab`.** It stays in its source until the target workspace is `.connected` and its coordinator has settled its restore and can save (`hasObservedTabs`), so the target writes it at once; a queued move is dropped when the target turns `.unavailable`.
+ - **`openTableTab` never replaces a tab with unsaved edits, filters or sorting**; it opens a new editor tab instead.
+ - **A connection window never tabs.** `TabWindowController.makeEditorWindow` sets `tabbingMode = .disallowed` before the window first shows and nothing flips it: the rail switches connections and the editor strip switches tabs. Data file windows keep their own `tabbingIdentifier`, so `allowsAutomaticWindowTabbing` and the Window menu's window-tab items stay for them.
+-- **The rail shows only by the Show Connections setting**, with one entry too, and never in a closing window (`ConnectionWindowPaneResolver.showsWorkspaceRail`).
++- **The rail shows from a second entry while the Show Connections setting is on**, never with one and never in a closing window (`ConnectionWindowPaneResolver.showsWorkspaceRail`). A connection going down does not bring a hidden rail back.
+ - **Cmd+W** reaches `EditorWindow.performClose(_:)`, which closes the frontmost editor tab before the window.
+```
+
+**File**: `apple/TablePro/Core/Services/Infrastructure/ConnectionWindowPaneResolver.swift` (modified, +4/-5)
+```diff
+@@ -106,10 +106,9 @@ internal enum ConnectionWindowPaneResolver {
+         }
+     }
+ 
+-    // The setting alone shows the strip, with one entry too, so it never comes and goes on its own.
+-    // A closing window gets none, which the pane cannot say, since a closing window and an
+-    // unresolved connection both resolve to `empty`.
+-    internal static func showsWorkspaceRail(preferenceEnabled: Bool, isClosing: Bool) -> Bool {
+-        preferenceEnabled && !isClosing
++    // A lone entry has nothing to switch to. A closing window gets none, which the pane cannot say,
++    // since a closing window and an unresolved connection both resolve to `empty`.
++    internal static func showsWorkspaceRail(preferenceEnabled: Bool, workspaceCount: Int, isClosing: Bool) -> Bool {
++        preferenceEnabled && workspaceCount > 1 && !isClosing
+     }
+ }
+```
+
+**File**: `apple/TablePro/Core/Services/Infrastructure/MainSplitViewController+MenuValidation.swift` (modified, +8/-7)
+```diff
+@@ -104,7 +104,7 @@ struct MenuValidationContext: Equatable {
+     var canNavigatePages = false
+     var canSaveAsFavorite = false
+     var canSwitchSidebarLayout = false
+-    var canCycleWorkspaces = false
++    var hasSeveralWorkspaces = false
+     // Only embedded engines that lock their database file answer yes, so server connections never show the command at all.
+     var canReleaseFileLock = false
+     var canShowTableStructure = false
+@@ -456,10 +456,11 @@ extension MainSplitViewController: NSMenuItemValidation {
+     // A Focus command that would focus nothing is dimmed: `makeFirstResponder` accepts a view that cannot take the keyboard.
+     private static func isWindowCommandEnabled(_ selector: Selector, context: MenuValidationContext) -> Bool? {
+         switch selector {
+-        case #selector(toggleWorkspaceRail(_:)):
+-            return true
+-        case #selector(showPreviousWorkspace(_:)), #selector(showNextWorkspace(_:)):
+-            return context.canCycleWorkspaces
++        // The strip shows only with a second entry, so with one there is nothing to show, hide or cycle.
++        case #selector(toggleWorkspaceRail(_:)),
++             #selector(showPreviousWorkspace(_:)),
++             #selector(showNextWorkspace(_:)):
++            return context.hasSeveralWorkspaces
+ 
+         case #selector(focusObjectList(_:)): return context.canFocusObjectList
+         case #selector(focusEditor(_:)): return context.canFocusEditor
+@@ -707,7 +708,7 @@ extension MainSplitViewController: NSMenuItemValidation {
+                 hasStoredConversations: conversations?.conversations.isEmpty == false,
+                 canFocusAssistant: canFocusAssistant,
+                 canMoveTabToConnection: canMoveSelectedTabToConnection,
+-                canCycleWorkspaces: canCycleWorkspaces,
++                hasSeveralWorkspaces: hasSeveralWorkspaces,
+                 canDisconnect: canDisconnect,
+                 isPresentingSheet: isViewLoaded && view.window?.attachedSheet != nil
+             )
+@@ -775,7 +776,7 @@ extension MainSplitViewController: NSMenuItemValidation {
+             canNavigatePages: actions.canNavigatePages,
+             canSaveAsFavorite: actions.canSaveAsFavorite,
+             canSwitchSidebarLayout: actions.canSwitchSidebarLayout,
+-            canCycleWorkspaces: canCycleWorkspaces,
++            hasSeveralWorkspaces: hasSeveralWorkspaces,
+             canReleaseFileLock: canReleaseFileLock,
+             canShowTableStructure: actions.canShowTableStructure,
+             canEditViewDefinition: actions.canEditViewDefinition,
+```
+
+**File**: `apple/TablePro/Core/Services/Infrastructure/MainSplitViewController.swift` (modified, +15/-6)
+```diff
+@@ -361,6 +361,10 @@ internal final class MainSplitViewController: NSSplitViewController {
+             .receive(on: RunLoop.main)
+             .sink { [weak self] _ in self?.syncInspectorVisibility() }
+ 
++        navigationSidebar.railController.onEntryCountChange = { [weak self] count in
++            self?.applyRailVisibility(workspaceCount: count)
++        }
++
+         /// The saved layout is restored before any phase-driven collapse, so the user's widths
+         /// are already in the live layout. Uncollapsing then returns the pane to the size
+         /// `NSSplitViewItem` remembers, rather than depending on a second restore.
+@@ -441,7 +445,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+         railVisibilityCancellable = AppEvents.shared.workspaceRailVisibilityChanged
+             .receive(on: RunLoop.main)
+             .sink { [weak self] _ in
+-                self?.applyRailVisibility()
++                self?.applyRailVisibility(workspaceCount: WorkspaceRailStore.entries.count)
+             }
+         connectionUpdatedCancellable = AppEvents.shared.connectionUpdated
+             .receive(on: RunLoop.main)
+@@ -459,7 +463,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+                 self?.reconcileTrailingSurfaceAvailability()
+             }
+         handleConnectionStatusChange()
+-        applyRailVisibility()
++        applyRailVisibility(workspaceCount: WorkspaceRailStore.entries.count)
+     }
+ 
+     private func removeObservers() {
+@@ -1199,7 +1203,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+         AppSettingsManager.shared.general.showWorkspaceRail
+     }
+ 
+-    var canCycleWorkspaces: Bool {
++    var hasSeveralWorkspaces: Bool {
+         WorkspaceRailStore.entries.count > 1
+     }
+ 
+@@ -1216,11 +1220,16 @@ internal final class MainSplitViewController: NSSplitViewController {
+         AppSettingsManager.shared.general.showWorkspaceRail.toggle()
+     }
+ 
+-    // The strip's own visibility, and then everything standing on it.
+-    func applyRailVisibility() {
++    // Every window's strip lists every workspace, so the count is app-wide and moves without this window's phase
++    // moving. Held so a pane change can re-decide the strip.
++    private var hostedWorkspaceCount = 0
++
++    func applyRailVisibility(workspaceCount: Int) {
++        hostedWorkspaceCount = workspaceCount
+         setWorkspaceRailVisible(
+             ConnectionWindowPaneResolver.showsWorkspaceRail(
+                 preferenceEnabled: AppSettingsManager.shared.general.showWorkspaceRail,
++                workspaceCount: workspaceCount,
+                 isClosing: phase == .closing
+             )
+         )
+@@ -1522,7 +1531,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+     /// The strip is settled first, because everything after it reads whether one is on screen: the
+     /// sidebar's own minimum thickness has to leave room for it.
+     func applyPaneChrome() {
+-        applyRailVisibility()
++        applyRailVisibility(workspaceCount: hostedWorkspaceCount)
+     }
+ 
+     private func applyChromeStandingOnRail() {
+```
+
+**File**: `apple/TablePro/Core/Services/Infrastructure/WorkspaceRailViewController.swift` (modified, +2/-0)
+```diff
+@@ -95,6 +95,7 @@ internal final class WorkspaceRailViewController: NSViewController {
+     private static let reorderType = NSPasteboard.PasteboardType("com.TablePro.workspaceRailEntry")
+ 
+     internal var onLayoutChange: ((WorkspaceRailMetrics.Layout) -> Void)?
++    internal var onEntryCountChange: ((Int) -> Void)?
+     internal var onWidthChange: (() -> Void)?
+     internal weak var host: (any WorkspaceRailHost)?
+ 
+@@ -327,6 +328,7 @@ internal final class WorkspaceRailViewController: NSViewController {
+         tableView.reloadData()
+         applyBottomInset()
+         applySelection()
++        onEntryCountChange?(entries.count)
+     }
+ 
+     // A phase moves one connection's status and never which rows are listed, so only its rows repaint.
+```
+
+**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +0/-3)
+```diff
+@@ -20307,9 +20307,6 @@
            }
          }
        }
-+    },
-+    "Show or hide the query's parameters" : {
-+
+-    },
+-    "A strip on the window's leading edge with each open connection and database." : {
+-
      },
-     "Show partitions" : {
+     "A strip on the window's leading edge with each open connection and database. It appears once more than one is open." : {
        "localizations" : {
-@@ -232624,6 +232627,7 @@
-       }
-     },
-     "This will fetch approximately %@ more rows. Large result sets use significant memory. Continue?" : {
-+      "extractionState" : "stale",
-       "localizations" : {
-         "fr" : {
-           "stringUnit" : {
 ```
 
-**File**: `apple/TablePro/Views/Editor/QueryEditorBar.swift` (modified, +22/-0)
+**File**: `apple/TablePro/Views/Settings/SidebarTabsSettingsView.swift` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,12 @@ struct QueryEditorBar: View {
-     /// menu, which is the control that produces the history it is telling the reader about.
-     let showsHistoryTip: Bool
- 
-+    /// The query has bind parameters, so the panel that fills them can be shown or hidden.
-+    let hasParameters: Bool
-+    let parametersVisible: Bool
-+
-     let onAIAction: (AIQueryAction) -> Void
-+    let onToggleParameters: () -> Void
-     let onRun: () -> Void
-     let onRunAllStatements: () -> Void
-     let onRunWithoutLimit: () -> Void
-@@ -63,6 +68,10 @@ struct QueryEditorBar: View {
- 
-             Spacer(minLength: 8)
- 
-+            if hasParameters {
-+                parametersToggle
-+            }
-+
-             editingCommands
- 
-             if commands.aiActions.isVisible {
-@@ -96,6 +105,19 @@ struct QueryEditorBar: View {
-         .fixedSize()
-     }
- 
-+    // The panel stays open once shown, so Run runs; this is the way back to it after it is closed.
-+    private var parametersToggle: some View {
-+        Toggle(isOn: Binding(get: { parametersVisible }, set: { _ in onToggleParameters() })) {
-+            Label(String(localized: "Parameters"), systemImage: "curlybraces")
-+        }
-+        .toggleStyle(.button)
-+        .labelStyle(.iconOnly)
-+        .controlSize(.small)
-+        .fixedSize()
-+        .help(String(localized: "Show or hide the query's parameters"))
-+        .accessibilityIdentifier("query-parameters-toggle")
-+    }
-+
-     private var aiControl: some View {
-         ControlGroup {
-             Button(String(localized: "Review"), systemImage: "sparkles") { onAIAction(.review) }
-```
-
-**File**: `apple/TablePro/Views/Main/Child/MainEditorContentView.swift` (modified, +3/-0)
-```diff
-@@ -1148,7 +1148,10 @@ extension MainEditorContentView {
-                     isExecuting: isExecuting,
-                     vimMode: vimMode,
-                     showsHistoryTip: showsHistoryTip,
-+                    hasParameters: !parameters.wrappedValue.isEmpty,
-+                    parametersVisible: isParameterPanelVisible.wrappedValue,
-                     onAIAction: { action in coordinator.runAIQueryAction(action, target: .selectionOrStatementAtCursor) },
-+                    onToggleParameters: { isParameterPanelVisible.wrappedValue.toggle() },
-                     onRun: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow) },
-                     onRunAllStatements: { coordinator.runAllStatements(onTab: tab.id) },
-                     onRunWithoutLimit: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow, bypassRowLimit: true) },
-```
-
-**File**: `apple/TablePro/Views/Main/MainContentCoordinator.swift` (modified, +3/-1)
-```diff
-@@ -1079,7 +1079,9 @@ final class MainContentCoordinator: ObservableObject {
-                 let reconciled = detectAndReconcileParameters(sql: combinedSQL, existing: tab.content.queryParameters)
-                 tabManager.mutate(tabId: tabId) { $0.content.queryParameters = reconciled }
- 
--                guard tab.content.isParameterPanelVisible else {
-+                // Open the panel only when a value is still missing. A restored tab whose panel was closed
-+                // but whose parameters already carry values runs on the first press, not the second.
-+                guard tab.content.isParameterPanelVisible || !reconciled.contains(where: { $0.isAwaitingValue }) else {
-                     tabManager.mutate(tabId: tabId) { $0.content.isParameterPanelVisible = true }
-                     return false
+@@ -12,7 +12,7 @@ struct SidebarTabsSettingsView: View {
+             Section("Sidebar") {
+                 Toggle(isOn: $settings.showWorkspaceRail) {
+                     Text("Show connections")
+-                    Text("A strip on the window's leading edge with each open connection and database.")
++                    Text("A strip on the window's leading edge with each open connection and database. It appears once more than one is open.")
                  }
+                 .accessibilityIdentifier("show-connections-toggle")
+ 
 ```
 
-**File**: `apple/TableProTests/Views/Editor/PaneBarThemeTests.swift` (modified, +3/-0)
+**File**: `apple/TableProTests/Core/Services/Infrastructure/ConnectionWindowChromeTests.swift` (modified, +20/-18)
 ```diff
-@@ -65,7 +65,10 @@ struct PaneBarThemeTests {
-             isExecuting: false,
-             vimMode: nil,
-             showsHistoryTip: false,
-+            hasParameters: false,
-+            parametersVisible: false,
-             onAIAction: { _ in },
-+            onToggleParameters: {},
-             onRun: {},
-             onRunAllStatements: {},
-             onRunWithoutLimit: {},
-```
-
-**File**: `apple/TableProTests/Views/Editor/QueryEditorPaneLayoutTests.swift` (modified, +3/-0)
-```diff
-@@ -39,7 +39,10 @@ enum QueryEditorPaneFixture {
-                         isExecuting: false,
-                         vimMode: vimMode,
-                         showsHistoryTip: false,
-+                        hasParameters: false,
-+                        parametersVisible: false,
-                         onAIAction: { _ in },
-+                        onToggleParameters: {},
-                         onRun: {},
-                         onRunAllStatements: {},
-                         onRunWithoutLimit: {},
+@@ -27,18 +27,13 @@ struct ConnectionWindowChromeTests {
+         }
+     }
+ 
+-    @Test("A failed connect leaves the window's shape alone, with the connections strip shown or hidden")
++    @Test("A failed connect leaves the window's shape alone, whatever else the window holds")
+     func failureLeavesTheShapeAlone() throws {
+         let harness = try Harness()
+-        let previous = AppSettingsManager.shared.general.showWorkspaceRail
+-        defer {
+-            AppSettingsManager.shared.general.showWorkspaceRail = previous
+-            harness.tearDown()
+-        }
++        defer { harness.tearDown() }
+ 
+-        for shown in [true, false] {
+-            harness.setRailPreference(shown)
+-            harness.applyRailRule()
++        for count in [1, 2] {
++            harness.setHostedWorkspaceCount(count)
+             harness.controller.transition(
+                 to: .unavailable(.failed(ConnectionFailureInfo(message: "refused"))),
+                 for: harness.selected.connectionId
+@@ -74,7 +69,7 @@ struct ConnectionWindowChromeTests {
+         let harness = try Harness()
+         defer { harness.tearDown() }
+ 
+-        harness.applyRailRule()
++        harness.setHostedWorkspaceCount(2)
+         harness.controller.transition(to: .connecting, for: harness.selected.connectionId)
+ 
+         #expect(harness.controller.currentPane == .connecting)
+@@ -318,7 +313,7 @@ struct ConnectionWindowChromeTests {
+         }
+ 
+         harness.setRailPreference(false)
+-        harness.applyRailRule()
++        harness.setHostedWorkspaceCount(2)
+         harness.controller.transition(
+             to: .unavailable(.disconnectedByUser),
+             for: harness.selected.connectionId
+@@ -327,8 +322,8 @@ struct ConnectionWindowChromeTests {
+         #expect(!harness.controller.isWorkspaceRailVisible)
+     }
+ 
+-    @Test("The connections strip shows with a single connection while the setting is on")
+-    func stripShowsWithOneConnection() throws {
++    @Test("The connections strip shows from a second connection, never with one")
++    func stripWaitsForASecondConnection() throws {
+         let harness = try Harness()
+         let previous = AppSettingsManager.shared.general.showWorkspaceRail
+         defer {
+@@ -337,9 +332,14 @@ struct ConnectionWindowChromeTests {
+         }
+ 
+         harness.setRailPreference(true)
+-        harness.applyRailRule()
++        harness.setHostedWorkspaceCount(1)
++        #expect(!harness.controller.isWorkspaceRailVisible)
+ 
++        harness.setHostedWorkspaceCount(2)
+         #expect(harness.controller.isWorkspaceRailVisible)
++
++        harness.setHostedWorkspaceCount(1)
++        #expect(!harness.controller.isWorkspaceRailVisible)
+     }
+ 
+     @Test("Hiding the connections strip holds while the connection has content behind it")
+@@ -352,7 +352,7 @@ struct ConnectionWindowChromeTests {
+         }
+ 
+         harness.setRailPreference(false)
+-        harness.applyRailRule()
++        harness.setHostedWorkspaceCount(2)
+         harness.attachRenderableSession()
+         harness.controller.transition(to: .connected, for: harness.selected.connectionId)
+ 
+@@ -405,7 +405,7 @@ struct ConnectionWindowChromeTests {
+         #expect(harness.controller.commandActions == nil)
+ 
+         let context = harness.controller.menuValidationContext
+-        #expect(context.canCycleWorkspaces == harness.controller.canCycleWorkspaces)
++        #expect(context.hasSeveralWorkspaces == harness.controller.hasSeveralWorkspaces)
+     }
+ 
+     private static let everyPhase: [ConnectionWindowPhase] = [
+@@ -462,8 +462,10 @@ struct ConnectionWindowChromeTests {
+             if controller.isTrailingPaneOpen { controller.hideTrailingPane() }
+         }
+ 
+-        func applyRailRule() {
+-            controller.applyRailVisibility()
++        /// How many workspaces the strip has to offer is an app-wide question the harness's
++        /// unregistered window cannot answer, so the count is handed to the controller directly.
++        func setHostedWorkspaceCount(_ count: Int) {
++            controller.applyRailVisibility(workspaceCount: count)
+         }
+ 
+         /// The Show Connections preference, which the rule reads globally.
 ```
 
 ---
 
-### Incident Patch 2: `ed98511f` (2026-12-04)
-**Commit Message**: revert(core-postgres): drop the typed editor FETCH from #4870 (#4876)
+### Incident Patch 3: `29e58197` (2026-12-06)
+**Commit Message**: refactor(ui): move OS fallbacks into shared design-system helpers (#4893)
 
-**File**: `Cargo.lock` (modified, +11/-11)
+**File**: `apple/TablePro/Views/AIChat/AIChatTranscriptView.swift` (modified, +1/-19)
 ```diff
-@@ -2348,7 +2348,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
- dependencies = [
-  "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -2886,7 +2886,7 @@ dependencies = [
-  "gobject-sys",
-  "libc",
-  "system-deps 9.0.0",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -5494,7 +5494,7 @@ dependencies = [
- [[package]]
- name = "postgres-protocol"
- version = "0.6.12"
--source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
-+source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
- dependencies = [
-  "base64 0.22.1",
-  "byteorder",
-@@ -5511,7 +5511,7 @@ dependencies = [
- [[package]]
- name = "postgres-types"
- version = "0.2.14"
--source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
-+source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
- dependencies = [
-  "bytes",
-  "chrono",
-@@ -5820,7 +5820,7 @@ dependencies = [
-  "once_cell",
-  "socket2",
-  "tracing",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -6417,7 +6417,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -6475,7 +6475,7 @@ dependencies = [
-  "security-framework",
-  "security-framework-sys",
-  "webpki-root-certs",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -8497,10 +8497,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -8767,7 +8767,7 @@ dependencies = [
- [[package]]
- name = "tokio-postgres"
- version = "0.7.18"
--source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
-+source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
- dependencies = [
-  "async-trait",
-  "byteorder",
-@@ -9705,7 +9705,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-```
-
-**File**: `Cargo.toml` (modified, +8/-9)
-```diff
-@@ -230,16 +230,15 @@ testcontainers = { version = "0.27", default-features = false, features = ["aws-
- testcontainers-modules = { version = "0.15", default-features = false, features = ["aws-lc-rs"] }
- oo7 = { version = "0.6", default-features = false, features = ["tokio", "native_crypto", "unstable"] }
- 
--# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag, the copy_in
--# fix in rust-postgres/rust-postgres#1402 (without which a COPY the server refuses before copy-in
--# mode leaves the connection out of step), and query_typed_raw_with_formats, which picks text or
--# binary per result column so the editor reads numbers typed without rewriting the user's SQL. All
--# three crates come from the fork, so the driver's postgres-types and postgres-protocol stay the ones
--# tokio-postgres uses. Remove this once a tokio-postgres release has the fixes.
-+# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag plus the
-+# copy_in fix in rust-postgres/rust-postgres#1402, without which a COPY the server refuses before
-+# copy-in mode leaves the connection out of step. All three crates come from the fork, so the
-+# driver's postgres-types and postgres-protocol stay the ones tokio-postgres uses. Remove this
-+# once a tokio-postgres release has the fix.
- [patch.crates-io]
--tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
--postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
--postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
-+tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
-+postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
-+postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
- # TablePro's fork of sqlx, pinned by revision: the v0.9.1 tag plus a sqlx-mysql fix that reads a
- # result set wider than 4096 columns, which 0.9.1 refuses though MySQL returns one. sqlx-core
- # comes from the fork too, unchanged, since sqlx-mysql takes it from its own repository and every
-```
-
-**File**: `core/crates/drivers/postgres/src/codec/decode.rs` (modified, +1/-63)
-```diff
-@@ -2,7 +2,7 @@ use std::fmt::Write as _;
- 
- use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
- use postgres_protocol::types as wire;
--use postgres_types::{Date, Format, FromSql, Kind, Timestamp, Type};
-+use postgres_types::{Date, FromSql, Kind, Timestamp, Type};
- use tablepro_core::Value;
- use tablepro_core::export::value_to_text;
- use tablepro_core::value::{
-@@ -92,29 +92,6 @@ pub(crate) fn decodes_natively(ty: &Type) -> bool {
-     }
+@@ -78,7 +78,7 @@ struct AIChatTranscriptView: View {
+                             .fontWeight(.semibold)
+                     }
+                     .controlSize(.large)
+-                    .modifier(FloatingButtonStyle())
++                    .floatingControlStyle()
+                     .help(String(localized: "Scroll to latest message"))
+                     .padding(.bottom, 8)
+                     .transition(.opacity)
+@@ -247,24 +247,6 @@ private final class ChatScrollTracker {
+     var pinning = ChatScrollPinning()
  }
  
--/// The wire format a result column of this type comes back in when the
--/// caller picks per column: binary where the driver decodes it exactly
--/// so a number reads as a number, text otherwise. It matches `read_form`,
--/// so the editor reads values the way the generated-query path does
--/// without having to rewrite the user's SQL to cast every column.
--pub(crate) fn result_format(ty: &Type) -> Format {
--    if decodes_natively(ty) {
--        Format::Binary
--    } else {
--        Format::Text
--    }
--}
--
--/// A non-NULL value a result returned in text, kept as the server
--/// rendered it. Invalid UTF-8 reads back as undecodable, never as a NULL
--/// that would hide it.
--pub(crate) fn decode_text(ty: &Type, raw: &[u8]) -> Value {
--    match std::str::from_utf8(raw) {
--        Ok(text) => Value::Text(text.to_owned()),
--        Err(_) => undecodable(ty, UndecodableReason::InvalidEncoding),
--    }
--}
--
- fn decode(ty: &Type, raw: &[u8]) -> Result<Value, Failure> {
-     match ty.kind() {
-         Kind::Array(element) => return Ok(decode_array(ty, element, raw)?),
-@@ -532,45 +509,6 @@ mod tests {
-         assert_eq!(read.text, "[1,5)");
-     }
- 
--    #[test]
--    fn result_format_is_binary_for_types_decoded_exactly_and_text_otherwise() {
--        for ty in [
--            Type::INT2,
--            Type::INT4,
--            Type::INT8,
--            Type::OID,
--            Type::FLOAT8,
--            Type::NUMERIC,
--            Type::TEXT,
--            Type::UUID,
--            Type::POINT,
--            Type::INT4_ARRAY,
--        ] {
--            assert!(matches!(result_format(&ty), Format::Binary), "{ty}");
--        }
--        let mood = Type::new(
--            "mood".to_owned(),
--            99_999,
--            Kind::Enum(vec!["sad".to_owned(), "happy".to_owned()]),
--            "public".to_owned(),
--        );
--        for ty in [Type::MONEY, Type::INT4_RANGE, mood] {
--            assert!(matches!(result_format(&ty), Format::Text), "{ty}");
+-/// A control floating over the transcript, so it has to read over code and tables as well as over prose. macOS 26
+-/// draws such a control in glass; before that a bordered button carries its own opaque fill, round from macOS 14.
+-private struct FloatingButtonStyle: ViewModifier {
+-    func body(content: Content) -> some View {
+-        if #available(macOS 26, *) {
+-            content
+-                .buttonStyle(.glass)
+-                .buttonBorderShape(.circle)
+-        } else if #available(macOS 14, *) {
+-            content
+-                .buttonStyle(.bordered)
+-                .buttonBorderShape(.circle)
+-        } else {
+-            content.buttonStyle(.bordered)
 -        }
 -    }
--
--    #[test]
--    fn a_text_cell_keeps_the_servers_rendering_and_marks_invalid_utf8() {
--        assert_eq!(
--            decode_text(&Type::INT4_RANGE, b"[1,5)"),
--            Value::Text("[1,5)".to_owned())
--        );
--        let Value::Undecodable(bad) = decode_text(&Type::MONEY, &[0xff, 0xfe]) else {
--            panic!("invalid UTF-8 decoded");
--        };
--        assert_eq!(bad.reason, UndecodableReason::InvalidEncoding);
--    }
--
-     #[test]
-     fn quoting_follows_the_composite_text_rules() {
-         assert_eq!(quote_element("plain", ",{}"), "plain");
-```
-
-**File**: `core/crates/drivers/postgres/src/codec/mod.rs` (modified, +2/-2)
-```diff
-@@ -13,8 +13,8 @@ mod temporal_wire;
- mod text_array;
- mod wire_error;
- 
--pub(crate) use decode::{decodes_natively, result_format};
-+pub(crate) use decode::decodes_natively;
- pub(crate) use pg_param::typed;
--pub(crate) use raw_cell::{RawCell, TextCell};
-+pub(crate) use raw_cell::RawCell;
- pub(crate) use text_array::TextArray;
- pub(crate) use wire_error::WireError;
-```
-
-**File**: `core/crates/drivers/postgres/src/codec/raw_cell.rs` (modified, +1/-22)
-```diff
-@@ -3,7 +3,7 @@ use std::error::Error;
- use postgres_types::{FromSql, Type};
- use tablepro_core::Value;
- 
--use super::decode::{decode_binary, decode_text};
-+use super::decode::decode_binary;
- 
- /// One cell of a binary result, whatever its type.
- ///
-@@ -26,27 +26,6 @@ impl<'a> FromSql<'a> for RawCell {
-     }
- }
- 
--/// One cell a result returned in text, whatever its type: the server's
--/// own rendering. It accepts every type, so a column read as text, which
--/// `result_format` picks for a type with no exact binary decoder, is read
--/// back by its bytes rather than by a Rust type.
--#[derive(Debug, Clone, PartialEq)]
--pub(crate) struct TextCell(pub(crate) Value);
--
--impl<'a> FromSql<'a> for TextCell {
--    fn from_sql(ty: &Type, raw: &'a [u8]) -> Result<Self, Box<dyn Error + Sync + Send>> {
--        Ok(Self(decode_text(ty, raw)))
--    }
--
--    fn from_sql_null(_: &Type) -> Result<Self, Box<dyn Error + Sync + Send>> {
--        Ok(Self(Value::Null))
--    }
--
--    fn accepts(_: &Type) -> bool {
--        true
--    }
 -}
 -
- #[cfg(test)]
- mod tests {
-     use super::*;
+ /// The scroll anchor opens the transcript at its end and keeps it there as content grows, leaving a reader who
+ /// scrolled up where they are. macOS 15 applies it to those two roles alone, so a short conversation still starts at
+ /// the top; macOS 14 has one anchor for every role. macOS 13 has none, so the transcript opens at the end once and
 ```
 
-**File**: `core/crates/drivers/postgres/src/editor/run.rs` (modified, +9/-144)
+**File**: `apple/TablePro/Views/Compare/CompareSyncWindowController.swift` (modified, +2/-5)
 ```diff
-@@ -7,8 +7,7 @@ use tablepro_core::sql_syntax::{SourceTable, SqlGrammar, turns_read_write};
- use tablepro_core::{
-     DriverError, ReadOnlyRefusal, ResultBatch, ResultEvent, ResultSink, RowLimit, RunEnd, SinkFlow, Truncation, Value,
- };
--use tokio_postgres::types::{Format, Type};
--use tokio_postgres::{Column, Row, RowStream, SimpleQueryMessage, SimpleQueryStream};
-+use tokio_postgres::{SimpleQueryMessage, SimpleQueryStream};
- use tracing::debug;
- 
- use super::cursor_flight::{
-@@ -22,8 +21,7 @@ use super::statement_class::{StatementClass, classify};
- use super::stop_watch::{Interrupt, StopWatch};
- use super::transaction_tracker::{KnownState, Next, PROBE_RELEASE, PROBE_SAVEPOINT, probe_answer};
- use crate::cancel::acknowledges_stop;
--use crate::catalog::{result_column, text_column};
--use crate::codec::{RawCell, TextCell, result_format};
-+use crate::catalog::text_column;
- use crate::errors::{map_error, read_only_refusal, sqlstate};
- 
- /// What a message is for.
-@@ -216,7 +214,7 @@ impl<'a> Run<'a> {
-             self.abandon_cursor(owner, true).await?;
-             return Ok(Some(DriverError::Cancelled));
+@@ -295,11 +295,8 @@ internal final class CompareSyncWindowController: NSWindowController,
+         item.visibilityPriority = visibility
+         item.menuFormRepresentation = NSMenuItem(title: label, action: action, keyEquivalent: "")
+         item.menuFormRepresentation?.target = self
+-        /// macOS 26 is the first release with a prominent toolbar item style. Before it, weight
+-        /// comes from position and grouping alone: a hand-tinted bezel would be this app inventing
+-        /// chrome, which is what the rebuild set out to remove.
+-        if prominent, #available(macOS 26.0, *) {
+-            item.style = .prominent
++        if prominent {
++            item.applyProminentStyle()
          }
--        self.fetch_rows(owner, traced).await
-+        self.fetch_rows(class, owner, traced).await
+         return item
      }
- 
-     // A failed open fails the DECLARE before it plans anything, so no part of the statement runs outside the
-@@ -284,18 +282,16 @@ impl<'a> Run<'a> {
-         })
-     }
- 
--    // The FETCH goes through the extended protocol so each result column comes back binary where the driver decodes
--    // it exactly and text otherwise: a numeric column reads as a number, not as the text that sorts "10" before "9".
--    // Its describe round trip is why it cannot share the open's flight. COMMIT closes a cursor declared without HOLD
--    // and ends a block the FETCH aborted as a rollback, so it needs no answer before it goes; RELEASE leaves a cursor
--    // open, so the savepoint's cursor is closed first. Both pipeline behind the FETCH's Execute. The connection reads
--    // ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
-+    // COMMIT closes a cursor declared without HOLD and ends a block the FETCH aborted as a rollback, so it needs no
-+    // answer before it goes. RELEASE leaves a cursor open, so the savepoint's cursor is closed first. The connection
-+    // reads ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
-     async fn fetch_rows(
-         &mut self,
-+        class: StatementClass,
-         owner: CursorOwner,
-         traced: Option<TracedTable>,
-     ) -> Result<Option<DriverError>, Lost> {
--        let opened = self.open_fetch().await?;
-+        let fetching = self.queue(&fetch(self.limit)).await?;
-         let closing = match owner {
-             CursorOwner::Driver { .. } => None,
-             CursorOwner::Savepoint => Some(self.queue(CLOSE).await?),
-@@ -305,11 +301,7 @@ impl<'a> Run<'a> {
-             CursorOwner::Savepoint => self.queue(RELEASE_SAVEPOINT).await?,
-         };
-         self.traced = traced;
--        let fetched = match opened {
--            Ok(stream) => self.drain_rows(stream).await,
--            // The FETCH failed before any row; the cursor's end still runs to undo its transaction or savepoint.
--            Err(error) => Ok(Some(error)),
--        };
-+        let fetched = self.drain(fetching, Role::User { class, cursor: true }).await;
-         self.traced = None;
-         let fetched = fetched?;
-         self.forward_notices().await;
-@@ -516,117 +508,6 @@ impl<'a> Run<'a> {
-         }
-     }
- 
--    // Open the FETCH as a typed query. `result_format` picks text or binary for each column from its description,
--    // so a cancel that fires during the describe round trip sends its request while this keeps reading, as a drain
--    // does. The cursor is already declared, so the FETCH carries no parameters.
--    async fn open_fetch(&mut self) -> Result<Result<RowStream, DriverError>, Lost> {
--        self.watch.settle().await;
--        let sql = fetch(self.limit);
--        let client = &self.core.client;
--        let mut flight = std::pin::pin!(client.query_typed_raw_with_formats(
--            &sql,
--            Vec::<(i32, Type)>::new(),
--            |column: &Column| result_format(column.type_()),
--        ));
--        let opened = loop {
--            tokio::select! {
--                biased;
--                opened = &mut flight => break opened,
--                interrupt = self.watch.triggered(), if self.watch.fired().is_none() => {
--                    let running = Some((Arc::clone(&self.core.endpoint), self.core.cancel_token.clone()));
--                    self.watch.fire(interrupt, running);
--                }
--                () = self.watch.gave_up(), if self.watch.fired().is_some() => return Err(Lost),
--            }
--        };
--        Ok(opened.map_err(|error| map_error(&error)))
--    }
--
--    // Read the FETCH's rows, keeping the first error and stopping
 ```
 
-**File**: `core/crates/drivers/postgres/tests/integration/editor_session.rs` (modified, +0/-41)
+**File**: `apple/TablePro/Views/Components/DesignSystem/ActionButtonStyles.swift` (added, +48/-0)
 ```diff
-@@ -26,47 +26,6 @@ fn texts(events: &Events) -> Vec<String> {
-     events.rows().iter().flatten().map(text).collect()
- }
- 
--/// A numeric column comes back decoded to its type, so the result store orders it by value ("10"
--/// after "9") rather than as the text the simple protocol used to return, which sorted "10" first.
--/// The store's own sort is pinned in `tablepro_ffi::results::store::tests`.
--#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
--#[ignore = "requires docker"]
--async fn a_numeric_column_reads_back_typed_not_as_text() {
--    let fixture = start().await;
--    let connection = connect(&fixture, false).await;
--    let session = session(connection.as_ref()).await;
--
--    let events = run_ok(
--        session.as_ref(),
--        "SELECT n, n::numeric / 2 AS half FROM (VALUES (2), (10), (9)) AS t(n)",
--    )
--    .await;
--
--    let rows = events.rows();
--    assert_eq!(
--        rows.iter().map(|row| row[0].clone()).collect::<Vec<_>>(),
--        [Value::Int(2), Value::Int(10), Value::Int(9)]
--    );
--    assert!(
--        rows.iter().all(|row| matches!(row[1], Value::Decimal(_))),
--        "a numeric expression reads back as a decimal: {rows:?}"
--    );
--}
--
--/// A type with no exact binary decoder still comes back as the server's own text, as before: the
--/// per-column format asks for it in text, not binary.
--#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
--#[ignore = "requires docker"]
--async fn a_type_without_a_binary_decoder_reads_back_as_server_text() {
--    let fixture = start().await;
--    let connection = connect(&fixture, false).await;
--    let session = session(connection.as_ref()).await;
--
--    let events = run_ok(session.as_ref(), "SELECT '[1,5)'::int4range AS r").await;
--
--    assert_eq!(events.rows(), [[Value::Text("[1,5)".to_owned())]]);
--}
--
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
- #[ignore = "requires docker"]
- async fn begin_update_rollback_persists_state() {
-```
-
-**File**: `linux/changelog.d/4870.fixed.md` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--The PostgreSQL query editor sorted a numeric column as text, so 10 came before 2.
-```
-
----
-
-### Incident Patch 3: `697a6f30` (2026-12-04)
-**Commit Message**: perf(results): link the core result store and window ABI into the Apple build (#4872)
-
-**File**: `apple/Packages/TableProFFI/CHeaders/window_abi.h` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+// The window cursor ABI of core/crates/ffi/src/window_abi.rs, for the Swift TableProFFIC module. UniFFI generates the
-+// rest of that module; these raw extern "C" functions are not UniFFI, so they are declared here by hand and pinned to
-+// the Rust structs by the layout test in window_abi.rs. Windows reads the same ABI through csbindgen (ResultCursor.cs).
-+// build-core.sh copies this into the generated include directory and adds it to the module map.
-+#pragma once
+@@ -0,0 +1,48 @@
++//
++//  ActionButtonStyles.swift
++//  TablePro
++//
 +
-+#include <stdint.h>
++import SwiftUI
 +
-+// One window of a result set, valid until the cursor's next fetch or its free. Cells are column by column: the cell of
-+// row r and column c is (c - first_column) * row_count + (r - first_row). A cell's text is
-+// text[offsets[cell] .. offsets[cell + 1]], UTF-8. nulls and truncated hold one bit per cell, lowest bit first.
-+// column_kinds and cell_kinds hold a ValueKind byte each; a cell's kind says what its raw holds.
-+typedef struct TpWindow {
-+    uint64_t first_row;
-+    uint64_t total_rows;
-+    uint32_t row_count;
-+    uint32_t first_column;
-+    uint32_t column_count;
-+    uint32_t finished;
-+    const uint8_t *column_kinds;
-+    const uint8_t *cell_kinds;
-+    const uint8_t *nulls;
-+    const uint8_t *truncated;
-+    const int64_t *raw;
-+    const uint32_t *offsets;
-+    const uint8_t *text;
-+} TpWindow;
-+
-+// A cursor over one result set, opened by ResultSet.openCursor(). One thread reads it at a time.
-+typedef struct TpCursor TpCursor;
-+
-+// Packs the rows from first_row and the columns from first_column that the set holds, up to the counts asked for.
-+// Null when cursor is null or the window's text could pass 4 GiB.
-+const TpWindow *tablepro_cursor_fetch(TpCursor *cursor, uint64_t first_row, uint32_t row_count, uint32_t first_column,
-+                                      uint32_t column_count, uint32_t max_chars);
-+
-+// As tablepro_cursor_fetch, with each line break in a cell kept as one '\n', for a grid that wraps its cells.
-+const TpWindow *tablepro_cursor_fetch_lines(TpCursor *cursor, uint64_t first_row, uint32_t row_count,
-+                                            uint32_t first_column, uint32_t column_count, uint32_t max_chars);
-+
-+// Frees a cursor ResultSet.openCursor() returned, once.
-+void tablepro_cursor_free(TpCursor *cursor);
-```
-
-**File**: `apple/Packages/TableProFFI/Sources/TableProFFI/ResultCursor.swift` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+import TableProFFIC
-+
-+// Reads a result set one window at a time off the core's columnar store, the macOS side of the window ABI the Windows
-+// app reads through ResultCursor.cs (core ADR 0003, 0063). It keeps its packing buffers between fetches and hands out
-+// windows that point into them, so one reader owns it: not Sendable, never shared across tasks, as the window ABI
-+// requires. Open it over a ResultSet, read the visible rows and columns, build strings only for drawn cells.
-+public final class ResultCursor {
-+    private let handle: OpaquePointer
-+    private var generation: Int = 0
-+
-+    // Takes the address ResultSet.openCursor() returns and frees it once, on deinit.
-+    public init?(_ set: ResultSet) {
-+        guard let handle = OpaquePointer(bitPattern: UInt(set.openCursor())) else { return nil }
-+        self.handle = handle
++extension View {
++    @ViewBuilder
++    func primaryActionStyle() -> some View {
++        if #available(macOS 26.0, *) {
++            buttonStyle(.glassProminent)
++        } else {
++            buttonStyle(.borderedProminent)
++        }
 +    }
 +
-+    deinit {
-+        tablepro_cursor_free(handle)
++    @ViewBuilder
++    func secondaryActionStyle() -> some View {
++        if #available(macOS 26.0, *) {
++            buttonStyle(.glass)
++        } else {
++            buttonStyle(.bordered)
++        }
 +    }
 +
-+    // The rows from firstRow and the columns from firstColumn the set holds, up to the counts asked for, each cell cut
-+    // at maxCharacters. nil when the window's text could pass 4 GiB: ask for fewer cells or characters. Readable until
-+    // the next fetch. keepLineBreaks keeps each line break as one "\n", for a grid that wraps its cells.
-+    public func fetch(
-+        firstRow: UInt64,
-+        rowCount: UInt32,
-+        firstColumn: UInt32,
-+        columnCount: UInt32,
-+        maxCharacters: UInt32,
-+        keepLineBreaks: Bool = false
-+    ) -> ResultWindow? {
-+        let window = keepLineBreaks
-+            ? tablepro_cursor_fetch_lines(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
-+            : tablepro_cursor_fetch(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
-+        generation += 1
-+        guard let window else { return nil }
-+        return ResultWindow(cursor: self, window: window, generation: generation)
++    @ViewBuilder
++    func heroControlSize() -> some View {
++        if #available(macOS 26.0, *) {
++            controlSize(.extraLarge)
++        } else {
++            controlSize(.large)
++        }
 +    }
 +
-+    fileprivate func check(_ generation: Int) {
-+        precondition(generation == self.generation, "a later fetch or the cursor's release replaced this window")
-+    }
-+}
-+
-+// One window's cells, row and column counted from the window's first. Each read checks no later fetch replaced the
-+// memory. Cells are column by column: cell(row, column) = column * rowCount + row.
-+public struct ResultWindow {
-+    private let cursor: ResultCursor
-+    private let window: UnsafePointer<TpWindow>
-+    private let generation: Int
-+
-+    fileprivate init(cursor: ResultCursor, window: UnsafePointer<TpWindow>, generation: Int) {
-+        self.cursor = cursor
-+        self.window = window
-+        self.generation = generation
-+    }
-+
-+    private var live: UnsafePointer<TpWindow> {
-+        cursor.check(generation)
-+        return window
-+    }
-+
-+    public var firstRow: UInt64 { live.pointee.first_row }
-+    // The set's rows at the moment its cells were read.
-+    public var totalRows: UInt64 { live.pointee.total_rows }
-+    public var rowCount: Int { Int(live.pointee.row_count) }
-+    public var firstColumn: Int { Int(live.pointee.first_column) }
-+    public var columnCount: Int { Int(live.pointee.column_count) }
-+    public var isFinished: Bool { live.pointee.finished != 0 }
-+
-+    public func columnKind(_ column: Int) -> ValueKind {
-+        precondition(column >= 0 && column < columnCount)
-+        return valueKindFromByte(byte: live.pointee.column_kinds[column])
-+    }
-+
-+    // What raw(row:column:) means. A null cell has its column's kind.
-+    public func kind(row: Int, column: Int) -> ValueKind {
-+        valueKindFromByte(byte: live.pointee.cell_kinds[cell(row, column)])
-+    }
-+
-+    public func isNull(row: Int, column: Int) -> Bool {
-+        bit(live.pointee.nulls, cell(row, column))
-+    }
-+
-+    // Cut at the fetch's character cap.
-+    public func isTruncated(row: Int, column: Int) -> Bool {
-+        bit(live.pointee.truncated, cell(row, column))
-+    }
-+
-+    // Read by the cell's kind, for locale formatting of numbers and dates.
-+    public func raw(row: Int, column: Int) -> Int64 {
-+        live.pointee.raw[cell(row, column)]
-+    }
-+
-+    // The cell's UTF-8 bytes in the window's buffer, valid only until the next fetch and only while this window is held.
-+    // Private so no caller keeps the pointer past either: text(row:column:) reads it into an owned String in place. The
-+    // grid's zero-copy reader comes with the follow-on, as a scoped accessor that holds the cursor for the read.
-+    private func utf8(row: Int, column: Int) -> UnsafeBufferPointer<UInt8> {
-+        let window = live
-+        let at = cell(row, column)
-+        let start = window.pointee.offsets[at]
-+        let end = window.pointee.offsets[at + 1]
-+        return UnsafeBufferPointer(start: window.pointee.text.advanced(by: Int(start)), count: Int(end - start))
-+    }
-+
-+    // The cell's text, nil for SQL NULL. Builds a String, so call it only for the cells drawn. The store holds UTF-8, so
-+    // a stray byte shows
-```
-
-**File**: `apple/Packages/TableProFFI/Tests/TableProFFITests/ResultCursorTests.swift` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+import Foundation
-+import TableProFFI
-+import Testing
-+
-+// Fills a store through the host builder and reads it back through the window cursor: the macOS result path the app
-+// builds on (core ADR 0063). Proves the raw window ABI reaches Swift and the cells read back as fed.
-+struct ResultCursorTests {
-+    private func builder() -> HostResultBuilder {
-+        HostResultBuilder(index: 0, columns: [
-+            HostColumn(name: "id", typeName: "int"),
-+            HostColumn(name: "note", typeName: "text")
-+        ])
-+    }
-+
-+    private func filled() -> HostResultBuilder {
-+        let builder = builder()
-+        _ = builder.append(rows: [
-+            [.text(text: "1"), .text(text: "first")],
-+            [.text(text: "2"), .null],
-+            [.text(text: "3"), .bytes(bytes: Data([0xca, 0xfe]))]
-+        ])
-+        builder.finish(totalRows: 3, cut: false)
-+        return builder
-+    }
-+
-+    @Test func aWindowReadsBackTheCellsTheHostFed() throws {
-+        let set = filled().set()
-+        let cursor = try #require(ResultCursor(set))
-+
-+        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 10, maxCharacters: 100))
-+
-+        #expect(window.rowCount == 3)
-+        #expect(window.totalRows == 3)
-+        #expect(window.columnCount == 2)
-+        #expect(window.isFinished)
-+        #expect(window.columnKind(0) == .other)
-+        #expect(window.text(row: 0, column: 0) == "1")
-+        #expect(window.text(row: 0, column: 1) == "first")
-+        #expect(window.text(row: 1, column: 1) == nil)
-+        #expect(window.isNull(row: 1, column: 1))
-+        #expect(window.text(row: 2, column: 1) == "0xcafe")
-+        #expect(window.kind(row: 2, column: 1) == .bytes)
-+        #expect(window.raw(row: 2, column: 1) == 2)
-+    }
-+
-+    @Test func columnsCarryTheirTypeName() {
-+        let columns = filled().set().columns()
-+
-+        #expect(columns.map(\.name) == ["id", "note"])
-+        #expect(columns.map(\.typeName) == ["int", "text"])
-+        #expect(columns[0].valueKind == .other)
-+    }
-+
-+    @Test func aCellCutAtTheCharacterCapReadsAsTruncated() throws {
-+        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "note", typeName: "text")])
-+        _ = builder.append(rows: [[.text(text: "a long value")]])
-+        builder.finish(totalRows: 1, cut: false)
-+        let cursor = try #require(ResultCursor(builder.set()))
-+
-+        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 1, firstColumn: 0, columnCount: 1, maxCharacters: 4))
-+
-+        #expect(window.text(row: 0, column: 0) == "a lo")
-+        #expect(window.isTruncated(row: 0, column: 0))
-+    }
-+
-+    @Test func aSortedSetReadsThroughItsOrder() async throws {
-+        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "v", typeName: "text")])
-+        _ = builder.append(rows: [[.text(text: "cherry")], [.text(text: "apple")], [.text(text: "banana")]])
-+        builder.finish(totalRows: 3, cut: false)
-+
-+        let sorted = try await builder.set().sorted(column: 0, ascending: true, cancel: nil)
-+        let cursor = try #require(ResultCursor(sorted))
-+        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 1, maxCharacters: 100))
-+
-+        #expect(window.rowCount == 3)
-+        #expect((0..<3).map { window.text(row: $0, column: 0) } == ["apple", "banana", "cherry"])
-+    }
-+
-+    // A window read into a wider column range keeps the range, so the grid can ask for a margin past the table.
-+    @Test func aWindowPastTheColumnsIsEmptyAndKeepsItsRange() throws {
-+        let cursor = try #require(ResultCursor(filled().set()))
-+
-+        let window = try #require(cursor.fetch(firstRow: 10, rowCount: 50, firstColumn: 0, columnCount: 2, maxCharacters: 100))
-+
-+        #expect(window.rowCount == 0)
-+        #expect(window.totalRows == 3)
-+        #expect(window.columnCount == 2)
-+    }
-+}
-```
-
-**File**: `apple/scripts/build-core.sh` (modified, +9/-0)
-```diff
-@@ -115,6 +115,15 @@ cargo run --locked --quiet -p tablepro-bindgen --bin uniffi-bindgen-swift -- \
-     "$(archive "${TRIPLES[0]}")" "$BUILD_DIR/include"
- mv "$BUILD_DIR/include/TableProFFI.swift" "$PACKAGE_DIR/Sources/TableProFFI/TableProFFI.swift"
- 
-+# The window cursor ABI (core/crates/ffi/src/window_abi.rs) is raw extern "C", not UniFFI, so its hand-written header
-+# joins the generated TableProFFIC module. The header is pinned to the Rust structs by window_abi.rs's layout test.
-+cp "$PACKAGE_DIR/CHeaders/window_abi.h" "$BUILD_DIR/include/window_abi.h"
-+awk '{ print } /header "TableProFFIC.h"/ { print "    header \"window_abi.h\"" }' \
-+    "$BUILD_DIR/include/module.modulemap" > "$BUILD_DIR/include/module.modulemap.tmp"
-+mv "$BUILD_DIR/include/module.modulemap.tmp" "$BUILD_DIR/include/module.modulemap"
-+grep -q 'header "window_abi.h"' "$BUILD_DIR/include/module.modulemap" \
-+    || { echo "build-core.sh: could not add window_abi.h to the TableProFFIC module map" >&2; exit 1; }
-+
- XCFRAMEWORK_ARGS=()
- for library in "${LIBRARIES[@]}"; do
-     XCFRAMEWORK_ARGS+=(-library "$library" -headers "$BUILD_DIR/include")
-```
-
-**File**: `core/crates/ffi/src/host_result.rs` (added, +199/-0)
-```diff
-@@ -0,0 +1,199 @@
-+// A result the host fills, for an app with no engine in the library: the macOS app opens a builder, feeds it the
-+// rows its plugin returns, and reads the set back through the window cursor (core ADR 0063). The sink of #4523 adds a
-+// typed column entry per engine; until then a plugin's cells arrive as the server's text or bytes and convert once here.
-+
-+use std::sync::Arc;
-+
-+use tablepro_core::Value;
-+use tablepro_core::column::{ColumnType, ResultColumn};
-+
-+use crate::results::{ResultSet, ResultStore, ValueKind};
-+
-+#[derive(Debug, Clone, uniffi::Record)]
-+pub struct HostColumn {
-+    pub name: String,
-+    // The engine's type name, shown as the column's type. The store reads the cells as the server's text, so the kind
-+    // stays Other until the column-batch sink of #4523 carries a typed kind.
-+    pub type_name: String,
-+}
-+
-+// One cell as a plugin's frozen `PluginCellValue` carries it: text already formatted by the engine, raw bytes, or null.
-+#[derive(Debug, Clone, uniffi::Enum)]
-+pub enum HostCell {
-+    Null,
-+    Text { text: String },
-+    Bytes { bytes: Vec<u8> },
-+}
-+
-+impl From<HostCell> for Value {
-+    fn from(cell: HostCell) -> Self {
-+        match cell {
-+            HostCell::Null => Value::Null,
-+            HostCell::Text { text } => Value::Text(text),
-+            HostCell::Bytes { bytes } => Value::Bytes(bytes),
++    // A button floating over content has to read over anything under it, so before glass it keeps
++    // a bordered button's opaque fill. The circle border shape arrived in macOS 14.
++    @ViewBuilder
++    func floatingControlStyle() -> some View {
++        if #available(macOS 26.0, *) {
++            buttonStyle(.glass).buttonBorderShape(.circle)
++        } else if #available(macOS 14.0, *) {
++            buttonStyle(.bordered).buttonBorderShape(.circle)
++        } else {
++            buttonStyle(.bordered)
 +        }
 +    }
 +}
-+
-+// Fills one result set's store and hands back a `ResultSet` the host reads through a cursor. The store is internally
-+// synchronised, so every method takes `&self`; the host appends in bounded batches, so the boundary copy of one batch
-+// is all that is held twice.
-+#[derive(Debug, uniffi::Object)]
-+pub struct HostResultBuilder {
-+    index: u32,
-+    store: Arc<ResultStore>,
-+}
-+
-+#[uniffi::export]
-+impl HostResultBuilder {
-+    #[uniffi::constructor]
-+    pub fn new(index: u32, columns: Vec<HostColumn>) -> Arc<Self> {
-+        Arc::new(Self {
-+            index,
-+            store: Arc::new(ResultStore::new(columns_of(columns))),
-+        })
-+    }
-+
-+    // Columns the engine resolved after the first rows (a `SELECT *` the server widens); kept only while the set holds
-+    // the same count, as the store has it.
-+    pub fn resolve_columns(&self, columns: Vec<HostColumn>) {
-+        self.store.resolve_columns(columns_of(columns));
-+    }
-+
-+    // Appends one batch of rows, row by row of cells, and returns the rows held after it.
-+    pub fn append(&self, rows: Vec<Vec<HostCell>>) -> u64 {
-+        self.store.append_rows(
-+            rows.into_iter()
-+                .map(|row| row.into_iter().map(Value::from).collect())
-+                .collect(),
-+        )
-+    }
-+
-+    // Every row the set will hold is in. `cut` is true when the run dropped rows it held, by the driver or a limit.
-+    pub fn finish(&self, total_rows: Option<u64>, cut: bool) {
-+        self.store.finish_cut(total_rows, cut);
-+    }
-+
-+    // The rows held now, in arrival order; read it through `open_cursor` or sort it with `sorted`.
-+    pub fn set(&self) -> Arc<ResultSet> {
-+        Arc::new(ResultSet::new(self.index, self.store.clone()))
-+    }
-+
-+    // The bytes the store keeps for the set, for the host's off-screen budget (#4556).
-+    pub fn held_bytes(&self) -> u64 {
-+        self.store.held_bytes()
-+    }
-+}
-+
-+fn columns_of(columns: Vec<HostColumn>) -> Arc<[ResultColumn]> {
-+    columns
-+        .into_iter()
-+        .map(|column| ResultColumn::new(column.name, ColumnType::untyped_text(column.type_name)))
-+        .collect()
-+}
-+
-+// The `ValueKind` a window's `column_kinds`/`cell_kinds` byte names, so the Swift reader never copies the 0..22 map.
-+#[uniffi::export]
-+pub fn value_kind_from_byte(byte: u8) -> ValueKind {
-+    ValueKind::from_byte(byte)
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    fn columns() -> Vec<HostColumn> {
-+        vec![
-+            HostColumn {
-+                name: "id".to_owned(),
-+                type_name: "int".to_owned(),
-+            },
-+            HostColumn {
-+                name: "note".to_owned(),
-+                type_name: "text".to_owned(),
-+            },
-+        ]
-+    }
-+
-+    fn rows() -> Vec<Vec<HostCell>> {
-+        vec![
-+            vec![
-+                HostCell::Text { text: "1".to_owned() },
-+                HostCell::Text {
-+                    text: "first".to_owned(),
-+                },
-+            ],
-+            vec![HostCell::Text { text: "2".to_owned() }, HostCell::Null],
-+            vec![
-+                HostCell::Text { text: "3".to_owned() },
-+                HostCell::Bytes {
-+                    bytes: vec![0xca, 0xfe],
-+                },
-+            ],
-+        ]
-+    }
-+
-+    #[test]
-+    fn a_built_set_reads_back_its_cells_as_text_null_and_hex() {
-+        let builder = HostResultBuilder::new(0, columns());
-+
-+        assert_eq!(builder.append(rows()), 3);
-+        builder.finish(Some(3), false);
-+        let set = builder.set();
-+
-+        assert_eq!(set
 ```
 
-**File**: `core/crates/ffi/src/lib.rs` (modified, +1/-0)
+**File**: `apple/TablePro/Views/Components/DesignSystem/ChromeBars.swift` (added, +28/-0)
 ```diff
-@@ -30,6 +30,7 @@ mod foreign_import;
- mod history;
- mod host;
- mod host_key;
-+mod host_result;
- mod host_stores;
- mod import;
- mod key_read;
-```
-
-**File**: `core/crates/ffi/src/window_abi.rs` (modified, +40/-0)
-```diff
-@@ -236,3 +236,43 @@ pub unsafe extern "C" fn tablepro_script_statements(
-         Ok(None) | Err(_) => 0,
-     }
- }
+@@ -0,0 +1,28 @@
++//
++//  ChromeBars.swift
++//  TablePro
++//
 +
-+#[cfg(all(test, target_pointer_width = "64"))]
-+mod tests {
-+    use std::mem::{align_of, offset_of, size_of};
++import SwiftUI
 +
-+    use super::{TpCursor, TpWindow, tablepro_cursor_fetch, tablepro_cursor_fetch_lines, tablepro_cursor_free};
-+
-+    // Pins the three cursor signatures the hand-written header declares. A changed argument or return type stops this
-+    // compiling, which is the cue to update apple/Packages/TableProFFI/CHeaders/window_abi.h in step.
-+    #[test]
-+    fn the_cursor_functions_keep_the_signatures_the_hand_written_header_declares() {
-+        let fetch: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow = tablepro_cursor_fetch;
-+        let lines: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow =
-+            tablepro_cursor_fetch_lines;
-+        let free: unsafe extern "C" fn(*mut TpCursor) = tablepro_cursor_free;
-+        let _ = (fetch, lines, free);
++extension View {
++    // macOS 26 puts glass controls straight on the window; earlier versions mark the bar with its material.
++    @ViewBuilder
++    func floatingBarBackground() -> some View {
++        if #available(macOS 26.0, *) {
++            self
++        } else {
++            background(.bar)
++        }
 +    }
 +
-+    // Pins the C layout that apple/Packages/TableProFFI/CHeaders/window_abi.h declares by hand. A field reordered,
-+    // resized or added here without that header changing would let the Swift reader read a window wrong. Windows reads
-+    // the same ABI through csbindgen, which regenerates from this struct. The Apple and Windows targets are 64-bit.
-+    #[test]
-+    fn tp_window_keeps_the_c_layout_the_hand_written_header_declares() {
-+        assert_eq!(offset_of!(TpWindow, first_row), 0);
-+        assert_eq!(offset_of!(TpWindow, total_rows), 8);
-+        assert_eq!(offset_of!(TpWindow, row_count), 16);
-+        assert_eq!(offset_of!(TpWindow, first_column), 20);
-+        assert_eq!(offset_of!(TpWindow, column_count), 24);
-+        assert_eq!(offset_of!(TpWindow, finished), 28);
-+        assert_eq!(offset_of!(TpWindow, column_kinds), 32);
-+        assert_eq!(offset_of!(TpWindow, cell_kinds), 40);
-+        assert_eq!(offset_of!(TpWindow, nulls), 48);
-+        assert_eq!(offset_of!(TpWindow, truncated), 56);
-+        assert_eq!(offset_of!(TpWindow, raw), 64);
-+        assert_eq!(offset_of!(TpWindow, offsets), 72);
-+        assert_eq!(offset_of!(TpWindow, text), 80);
-+        assert_eq!(size_of::<TpWindow>(), 88);
-+        assert_eq!(align_of::<TpWindow>(), 8);
++    // Before macOS 26 nothing fades content under a transparent title bar, so a scroll view stops below it.
++    @ViewBuilder
++    func titlebarScrollClip() -> some View {
++        if #available(macOS 26.0, *) {
++            self
++        } else {
++            clipped()
++        }
 +    }
 +}
 ```
 
-**File**: `windows/src/TablePro.Interop/Generated/tablepro_ffi.cs` (modified, +759/-71)
+**File**: `apple/TablePro/Views/Components/DesignSystem/NSButton+GlassBezel.swift` (added, +33/-0)
 ```diff
-@@ -2140,6 +2140,22 @@ public struct UniffiVTableCallbackInterfaceHostSettings
-     
-     
-     
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-+    
-     
-     
-     
-@@ -3842,6 +3858,94 @@ public static extern
-      ulong uniffi_tablepro_ffi_fn_method_queryhistorystore_remove_entries(ulong @ptr,RustBuffer @recordIds
-     );
- 
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     ulong uniffi_tablepro_ffi_fn_clone_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
-+    );
+@@ -0,0 +1,33 @@
++//
++//  NSButton+GlassBezel.swift
++//  TablePro
++//
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     void uniffi_tablepro_ffi_fn_free_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++import AppKit
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     ulong uniffi_tablepro_ffi_fn_constructor_hostresultbuilder_new(uint @index,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++enum GlassBezelShape: Equatable {
++    case capsule
++    case circle
++}
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_append(ulong @ptr,RustBuffer @rows,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++extension NSButton {
++    // `NSControl.BorderShape` is macOS 26 API, so callers name the shape through `GlassBezelShape`.
++    func applyGlassBezel(
++        _ shape: GlassBezelShape,
++        glassControlSize: NSControl.ControlSize? = nil,
++        fallback: NSButton.BezelStyle
++    ) {
++        if #available(macOS 26.0, *) {
++            bezelStyle = .glass
++            switch shape {
++            case .capsule: borderShape = .capsule
++            case .circle: borderShape = .circle
++            }
++            if let glassControlSize {
++                controlSize = glassControlSize
++            }
++        } else {
++            bezelStyle = fallback
++        }
++    }
++}
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/NSControl+SidebarSearchSize.swift` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++//
++//  NSControl+SidebarSearchSize.swift
++//  TablePro
++//
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_finish(ulong @ptr,RustBuffer @totalRows,sbyte @cut,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++import AppKit
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_held_bytes(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++extension NSControl.ControlSize {
++    static var sidebarSearchField: NSControl.ControlSize {
++        if #available(macOS 26.0, *) {
++            return .large
++        }
++        return .regular
++    }
++}
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/NSSegmentedControl+TabsRole.swift` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++//
++//  NSSegmentedControl+TabsRole.swift
++//  TablePro
++//
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_resolve_columns(ulong @ptr,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++import AppKit
 +
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_set(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++extension NSSegmentedControl {
++    // Returns whether the control took the tabs role, so a caller can pick the size that role is drawn at.
++    @discardableResult
++    func adoptTabsRole() -> Bool {
++        #if SDK_MACOS_27
++        if #available(macOS 27.0, *) {
++            role = .tabs
++            return true
++        }
++        #endif
++        return false
++    }
++}
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/NSToolbarItem+ProminentStyle.swift` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++//
++//  NSToolbarItem+ProminentStyle.swift
++//  TablePro
++//
 +
-     #if NET8_0_OR_GREATER
-     [LibraryImport("tablepro_ffi")]
-     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-@@ -7780,6 +7884,17 @@ public static extern
-      sbyte uniffi_tablepro_ffi_fn_func_connection_field_names_destination(RustBuffer @key,ref UniffiRustCallStatus _uniffi_out_err
-     );
- 
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static extern
-+#endif
-+     RustBuffer uniffi_tablepro_ffi_fn_func_value_kind_from_byte(byte @byte,ref UniffiRustCallStatus _uniffi_out_err
-+    );
++import AppKit
 +
-     #if NET8_0_OR_GREATER
-     [LibraryImport("tablepro_ffi")]
-     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-@@ -8803,6 +8918,17 @@ public static extern
-      ushort uniffi_tablepro_ffi_checksum_func_connection_field_names_destination(
-     );
- 
-+    #if NET8_0_OR_GREATER
-+    [LibraryImport("tablepro_ffi")]
-+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-+    public static partial
-+#else
-+    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
-+    public static ex
++extension NSToolbarItem {
++    // Before macOS 26 there is no prominent item style. Weight comes from position and grouping
++    // alone; a hand-tinted bezel would be chrome the system does not draw.
++    func applyProminentStyle() {
++        if #available(macOS 26.0, *) {
++            style = .prominent
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4878** (2026-12-04): fix(query): run a restored parameter tab on the first Run, keep its panel reachable (@datlechin)
-- **PR #4876** (2026-12-04): revert(core-postgres): drop the typed editor FETCH from #4870 (@datlechin)
-- **PR #4875** (2026-12-04): perf(core-results): stream postgres, sqlite and duckdb bounded reads (@datlechin)
-- **PR #4874** (2026-12-04): perf(core-ffi): type host result columns so the store sorts and filters by value (@datlechin)
-- **PR #4873** (2026-12-04): perf(data-grid): reuse one grid controller across table tabs (@datlechin)
-- **PR #4872** (2026-12-04): perf(results): link the core result store and window ABI into the Apple build (@datlechin)
+- **PR #4901** (2026-12-07): fix(connections): float the editor's tabs over the pane with a hard scroll edge (@datlechin)
+- **PR #4900** (2026-12-07): feat(connections): Welcome to TablePro, the connection editor as a sheet, and Safe Mode choices (@datlechin)
+- **PR #4898** (2026-12-07): feat(query): one filter bar, an inspector with Go to, and no editor bar (@datlechin)
+- **PR #4897** (2026-12-07): feat(window): show the tab bar, centre the toolbar, regroup the menus, slim the status bar (@datlechin)
+- **PR #4896** (2026-12-07): feat(rail): list the connections rail grouped by connection, tiles only when narrow (@datlechin)
+- **PR #4895** (2026-12-06): fix(rail): keep the connections strip hidden with one connection (@datlechin)
 
 ---
 
@@ -3103,31 +2741,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): run a restored parameter tab on the first Run, keep its panel reachable
+## X. connections): float the editor's tabs over the pane with a hard scroll edge
 
 **RULE**:
-When implementing operations in `apple/TablePro/Core/Execution/TabRun.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91294ab1`: query): run a restored parameter tab on the first Run, keep its panel reachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe908eb4`: connections): float the editor's tabs over the pane with a hard scroll edge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/TablePro/Core/Execution/TabRun.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
+- **A floating bar draws no divider and no background of its own.** It is `.floatingBar(edge:)`: a `safeAreaBar` whose hard scroll edge effect hides what scrolls under it (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
+  - `safeAreaBar`: `safeAreaInset` on the bar material, both in `.floatingBar(edge:)`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+- **A floating bar has no divider and no background of its own.** It is a `safeAreaBar`, and the automatic scroll edge effect separates it from content (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
+  - `safeAreaBar`: `safeAreaInset`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91294ab1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe908eb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

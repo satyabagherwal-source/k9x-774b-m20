@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T18:14:50.732Z",
+  "last_updated": "2026-12-07T18:23:57.477Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
-      "verified_at": "2026-12-03T03:01:47.275Z",
+      "content_hash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
+      "verified_at": "2026-12-07T18:23:57.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:01:47.275Z"
+      "last_updated": "2026-12-07T18:23:57.476Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
-      "verified_at": "2026-12-05T00:36:14.036Z",
+      "content_hash": "50d0391122bb64f244e7d538d26c429ef4eb3f79dca115b55db4a2d9789f10c2",
+      "verified_at": "2026-12-07T18:23:56.210Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:36:14.036Z"
+      "last_updated": "2026-12-07T18:23:56.210Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",

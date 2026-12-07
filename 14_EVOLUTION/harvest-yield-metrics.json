@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:14:50.727Z",
-  "total_cycles_completed": 16011,
-  "total_learnings_persisted": 16011,
-  "total_rules_promoted": 13876,
+  "last_updated": "2026-12-07T18:23:57.474Z",
+  "total_cycles_completed": 16013,
+  "total_learnings_persisted": 16013,
+  "total_rules_promoted": 13878,
   "history": [
-    {
-      "timestamp": "2026-12-06T16:39:54.467Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T17:15:02.625Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T17:17:03.499Z",
       "repository": "invertase/react-native-firebase",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T18:14:50.727Z",
       "repository": "github/CopilotForXcode",
       "learningId": "learn-github-github-copilotforxcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:23:56.207Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:23:57.474Z",
+      "repository": "goharbor/harbor",
+      "learningId": "learn-github-goharbor-harbor",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

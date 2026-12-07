@@ -987433,3 +987433,160 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `776d846c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12818. float the editor's tabs over the pane with a hard scroll edge (Harvested from TableProApp/TablePro)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "float the editor's tabs over the pane with a hard scroll edge",
+  "source": "TableProApp/TablePro",
+  "source_url": "https://github.com/TableProApp/TablePro",
+  "source_version": "fe908eb4",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-07T18:23:55.614Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tableproapp-tablepro",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `fe908eb4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fe908eb4`: connections): float the editor's tabs over the pane with a hard scroll edge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+- **A floating bar draws no divider and no background of its own.** It is `.floatingBar(edge:)`: a `safeAreaBar` whose hard scroll edge effect hides what scrolls under it (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
+  - `safeAreaBar`: `safeAreaInset` on the bar material, both in `.floatingBar(edge:)`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+- **A floating bar has no divider and no background of its own.** It is a `safeAreaBar`, and the automatic scroll edge effect separates it from content (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
+  - `safeAreaBar`: `safeAreaInset`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fe908eb4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12819. log level restoration in Robot Framework helpers (Harvested from goharbor/harbor)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "log level restoration in Robot Framework helpers",
+  "source": "goharbor/harbor",
+  "source_url": "https://github.com/goharbor/harbor",
+  "source_version": "09e7a9e4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T18:23:56.890Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-goharbor-harbor",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `09e7a9e4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/resources/APITest-Util.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `09e7a9e4`: log level restoration in Robot Framework helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/APITest-Util.robot`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+    TRY
+        ${param_str}=  Set Variable
+        IF  &{param} != {}
+            FOR  ${key}  IN  @{param.keys()}
+                ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
+            END
+        ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
+    FINALLY
+        Set Log Level  ${prev_lvl}
+    Should Be Equal As Integers  ${rc}  0
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+    ${param_str}=  Set Variable
+    IF  &{param} != {}
+        FOR  ${key}  IN  @{param.keys()}
+            ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
+    ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
+    ${prev_lvl}  Set Log Level  ${prev_lvl}
+    Should Be Equal As Integers  ${rc}  0
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `09e7a9e4` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:15:02.756Z",
+  "last_updated": "2026-12-07T18:24:05.129Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-07T18:14:57.624Z",
+      "processed_at": "2026-12-07T18:24:03.654Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -433,7 +433,7 @@
       "staged_for_review": 1
     },
     "goharbor-harbor-learnings.md": {
-      "processed_at": "2026-12-03T03:01:53.149Z",
+      "processed_at": "2026-12-07T18:24:02.138Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -778,7 +778,7 @@
       "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
-      "processed_at": "2026-12-05T00:36:21.052Z",
+      "processed_at": "2026-12-07T18:24:01.056Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4558,7 +4558,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8709,
+  "total_dossiers_evaluated": 8712,
   "total_canonical_promoted": 809,
-  "total_staged_for_review": 6559
+  "total_staged_for_review": 6562
 }

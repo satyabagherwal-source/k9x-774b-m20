@@ -16946,3 +16946,5 @@
 | `CYCLE-20261207-UXRY` | `2026-12-07T18:02:03.262Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12816` | Yes (`07156462...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T18:02:35.408Z` | `mswjs-msw` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E64933D3` [Domain K] | Yes (`36aec666...`) |
 | `CYCLE-20261207-BDY2` | `2026-12-07T18:14:50.714Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12817` | Yes (`c179b2c1...`) |
+| `CYCLE-20261207-N2UD` | `2026-12-07T18:23:56.197Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12818` | Yes (`50d03911...`) |
+| `CYCLE-20261207-N3TM` | `2026-12-07T18:23:57.466Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12819` | Yes (`3429b70b...`) |

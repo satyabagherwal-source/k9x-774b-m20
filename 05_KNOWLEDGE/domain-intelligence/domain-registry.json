@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T18:15:02.399Z",
+  "last_updated": "2026-12-07T18:24:04.547Z",
   "total_records": 3589,
   "domains": {
     "A": {
@@ -13838,8 +13838,8 @@
       "title": "Architecture Intelligence: goharbor/harbor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goharbor-harbor-architecture-intelligence-goharbor-harbor-core-invariants.md",
       "repository": "goharbor/harbor",
-      "content_hash": "de1059b91e3acc1e87fded56fbe4a21814c0b3225f7c86fba841fc4f6dd06ace",
-      "created_at": "2026-12-03T03:01:47.755Z"
+      "content_hash": "2f527634f7acb2cf45fdb51092debd5cd1e4162ffbcdf3d87447dca1b8274a63",
+      "created_at": "2026-12-07T18:23:57.995Z"
     },
     "domain_intelligence-technical-construction-intelligence-lioensky-vcptoolbox-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lioensky-vcptoolbox-core-invariants",
@@ -13916,8 +13916,8 @@
       "title": "Architecture Intelligence: goharbor-harbor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goharbor-harbor-learnings-architecture-intelligence-goharbor-harbor-learnings-co.md",
       "repository": "goharbor-harbor-learnings",
-      "content_hash": "5250b712a0e65cd479a722b2889d6a80b694d69678fc7dcf07e3dd70a85c63e8",
-      "created_at": "2026-12-03T03:01:54.810Z"
+      "content_hash": "3585216d7bbe925c0bc336ac6fc95b9a5828f1b0e6a6ea1d2344feb4905fb0a0",
+      "created_at": "2026-12-07T18:24:03.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tongyi-mai-z-image-turbo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tongyi-mai-z-image-turbo-core-invariants",
@@ -22985,8 +22985,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "5cb79b0e1bf38ab21cdfc5869d4e6bd76358855d3079c733ff046260d68386ec",
-      "created_at": "2026-12-05T00:36:14.586Z"
+      "content_hash": "192d6d00a242836df4b9925db26256d2c88c5aa2e907a6a5d71af33bd170e581",
+      "created_at": "2026-12-07T18:23:56.870Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -23045,8 +23045,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "3bd37e5d01baa3b93c80bc602e6c00e171f611fa0f39ee7b0cf977a5286dfc37",
-      "created_at": "2026-12-05T00:36:22.130Z"
+      "content_hash": "36664e7b825483506ddf003ccec016fee8da1a1710813f3c0cd3199bc5a52b11",
+      "created_at": "2026-12-07T18:24:01.710Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -34719,8 +34719,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b37d286ea01b3221e25cc7b5e290ac026c3c55f9f67ec96e857024370790e8cf",
-      "created_at": "2026-12-07T18:14:59.068Z"
+      "content_hash": "8bd44434dbbf6995ee373e2a873eff09e2e1075b1377e29f09d292081aceaea8",
+      "created_at": "2026-12-07T18:24:04.547Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

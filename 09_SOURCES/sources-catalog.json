@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "6e7c5c23",
+    "sourceVersion": "09e7a9e4",
     "license": "Apache-2.0",
-    "contentHash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
-    "lastHarvestedAt": "2026-12-03T03:01:47.267Z",
+    "contentHash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
+    "lastHarvestedAt": "2026-12-07T18:23:57.469Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "91294ab1",
+    "sourceVersion": "fe908eb4",
     "license": "AGPL-3.0",
-    "contentHash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
-    "lastHarvestedAt": "2026-12-05T00:36:14.027Z",
+    "contentHash": "50d0391122bb64f244e7d538d26c429ef4eb3f79dca115b55db4a2d9789f10c2",
+    "lastHarvestedAt": "2026-12-07T18:23:56.201Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {

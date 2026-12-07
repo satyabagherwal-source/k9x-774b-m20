@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T18:14:54.813Z",
-    "lastVerified": "2026-12-07T18:14:54.813Z",
+    "lastChecked": "2026-12-07T18:24:00.910Z",
+    "lastVerified": "2026-12-07T18:24:00.910Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T17:40:32.449Z",
+    "lastChecked": "2026-12-07T18:23:59.065Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T17:40:32.449Z"
+    "lastVerified": "2026-12-07T18:23:59.065Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1415,22 +1415,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "goharbor-harbor": {
-    "name": "harbor",
+    "name": "goharbor/harbor",
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T19:23:18.488Z",
-    "lastVerified": "2026-12-06T19:23:18.488Z",
+    "lastChecked": "2026-12-07T18:23:56.273Z",
+    "lastVerified": "2026-12-07T18:23:56.273Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
+    "contentHash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6e7c5c23"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustcrypto-hashes": {
     "name": "hashes",
@@ -1519,9 +1518,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-07T13:08:42.899Z",
+    "lastChecked": "2026-12-07T18:23:54.080Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-07T13:08:42.899Z"
+    "lastVerified": "2026-12-07T18:23:54.080Z"
   },
   "valeriansaliou-sonic": {
     "name": "valeriansaliou/sonic",
@@ -1543,9 +1542,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-06T06:54:26.880Z",
+    "lastChecked": "2026-12-07T18:23:43.993Z",
     "revisionIdentifier": "8e945eed",
-    "lastVerified": "2026-12-06T06:54:26.880Z"
+    "lastVerified": "2026-12-07T18:23:43.993Z"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
     "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -5201,9 +5200,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-06T17:29:29.381Z",
+    "lastChecked": "2026-12-07T18:23:56.640Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-06T17:29:29.381Z"
+    "lastVerified": "2026-12-07T18:23:56.640Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -9336,14 +9335,14 @@
     "officialUrl": "https://github.com/TableProApp/TablePro",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-05T00:36:12.591Z",
-    "lastVerified": "2026-12-05T00:36:12.591Z",
+    "lastChecked": "2026-12-07T18:23:54.745Z",
+    "lastVerified": "2026-12-07T18:23:54.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
+    "contentHash": "50d0391122bb64f244e7d538d26c429ef4eb3f79dca115b55db4a2d9789f10c2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 20,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12094,9 +12093,9 @@
   "testing-library-dom-testing-library": {
     "name": "dom-testing-library",
     "officialUrl": "https://github.com/testing-library/dom-testing-library",
-    "lastChecked": "2026-12-03T11:34:03.818Z",
+    "lastChecked": "2026-12-07T18:23:46.477Z",
     "revisionIdentifier": "6049cc0b",
-    "lastVerified": "2026-12-03T11:34:03.818Z"
+    "lastVerified": "2026-12-07T18:23:46.477Z"
   },
   "software-mansion-react-native-screens": {
     "name": "software-mansion/react-native-screens",

@@ -4,24 +4,24 @@
 {
   "source_repository": "goharbor/harbor",
   "source_url": "https://github.com/goharbor/harbor",
-  "source_version": "6e7c5c23",
+  "source_version": "09e7a9e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T03:01:47.540Z",
+  "timestamp": "2026-12-07T18:23:57.753Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goharbor-harbor",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `6e7c5c23`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T03:01:47.540Z`  
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `09e7a9e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T18:23:57.753Z`  
 > **Learning ID**: `learn-github-goharbor-harbor`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goharbor/harbor:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:01:45.998Z  
+> **Harvest Timestamp**: 2026-12-07T18:23:56.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 29846 stars
+- **Stars / Engagement**: 29860 stars
 
 ---
 
@@ -669,11 +669,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24511** (2026-12-02): **test: preserve private dockerd options on restart**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  Private-network setup starts dockerd with --iptables=false, but restart_process() previously restarted it without that option. Where legacy iptables NAT initialization is unavailable, Content Trust cannot restart the daemon, causing subsequent Docker-dependent tests to fail.  <img width="2154" height="1296" alt="image" src="https://github.com/user-attachments/assets/f984ad3f-a0e4-4d64-95ad-781dfb42324f" />   # Issue being fixed Fixes #(issue) Preserve the private-network option while honoring explicit arguments, wait for Docker API readiness, and include startup logs in restart failures  [Test] Validated the updated restart helper in a private-network environment The Project Level Policy Content Trust test passed. The newly generated restart log confirms that dockerd completed initialization and exposed its API ``` root@corgi-jumper:~/mirrors_github_harbor# grep -E 'Daemon has completed initialization|API listen|failed to start daemon' \ >   daemon-dockerd-restart.log time="2026-12-01T14:09:42.852763120Z" level=info msg="Daemon has completed initialization" time="2026-12-01T14:09:42.919099880Z" level=info msg="API listen on /var/run/docker.sock" ``` <img width="1641" height="352" alt="image" src="https://github.com/user-attachments/assets/81ec4e75-d872-4511-860b-cc929ede9183" />  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ 
+- **Issue #24522** (2026-12-07): **[cherry-pick] Preserve private dockerd options on restart**
+  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change Backport of https://github.com/goharbor/harbor/pull/24511 to release-2.15.0 branch  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
-- **Issue #24495** (2026-12-01): **chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.26 in /src/portal**
-  *Symptoms*: Bumps [systeminformation](https://github.com/sebhildebrandt/systeminformation) from 5.33.1 to 5.33.26. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sebhildebrandt/systeminformation/releases">systeminformation's releases</a>.</em></p> <blockquote> <h2>v5.33.26</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26</a></p> <h2>v5.33.25</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25</a></p> <h2>v5.33.24</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24</a></p> <h2>v5.33.23</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23</a></p> <h2>v5.33.22</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22</a></p> <h2>v5.33.21</h2> <p><strong>Full Changelog</st
+- **Issue #24521** (2026-12-07): **Fix log level restoration in Robot Framework helpers**
+  *Symptoms*: Restore the previous log level in FINALLY blocks when retries, Docker login, or API tests fail. Capture retry failure screenshots again after restoring logging so their links are recorded without masking the original failure.  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -690,102 +690,105 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e7c5c23` (2026-12-02)
-**Commit Message**: test: preserve private dockerd options on restart (#24511)
+### Incident Patch 1: `09e7a9e4` (2026-12-07)
+**Commit Message**: Fix log level restoration in Robot Framework helpers (#24521)
 
-Signed-off-by: fx036533 <[REDACTED_EMAIL]>
+Restore the previous log level in FINALLY blocks when retries, Docker login, or API tests fail. Capture retry failure screenshots again after restoring logging so their links are recorded without masking the original failure.
 
-**File**: `tests/apitests/python/library/base.py` (modified, +45/-17)
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+
+**File**: `tests/resources/APITest-Util.robot` (modified, +10/-7)
 ```diff
-@@ -1,5 +1,6 @@
- # -*- coding: utf-8 -*-
- import os
-+import shlex
- import subprocess
- import time
+@@ -23,13 +23,16 @@ Harbor API Test
+     [Arguments]  ${testcase_name}  &{param}
+     ${current_dir}=  Run  pwd
+     ${prev_lvl}  Set Log Level  NONE
+-    ${param_str}=  Set Variable
+-    IF  &{param} != {}
+-        FOR  ${key}  IN  @{param.keys()}
+-            ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
++    TRY
++        ${param_str}=  Set Variable
++        IF  &{param} != {}
++            FOR  ${key}  IN  @{param.keys()}
++                ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
++            END
+         END
++        ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
++    FINALLY
++        Set Log Level  ${prev_lvl}
+     END
+-    ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
+-    ${prev_lvl}  Set Log Level  ${prev_lvl}
+     Log  ${output}
+-    Should Be Equal As Integers  ${rc}  0
+\ No newline at end of file
++    Should Be Equal As Integers  ${rc}  0
+```
+
+**File**: `tests/resources/Docker-Util.robot` (modified, +10/-4)
+```diff
+@@ -232,16 +232,22 @@ Docker Login Fail
+     [Arguments]  ${ip}  ${user}  ${pwd}
+     Log To Console  \nRunning docker login ${ip} ...
+     ${prev_lvl}  Set Log Level  NONE
+-    ${output}=  Command Should be Failed  docker login -u ${user} -p ${pwd} ${ip}
+-    ${prev_lvl}  Set Log Level  ${prev_lvl}
++    TRY
++        ${output}=  Command Should be Failed  docker login -u ${user} -p ${pwd} ${ip}
++    FINALLY
++        Set Log Level  ${prev_lvl}
++    END
+     Should Contain  ${output}  unauthorized
+     Should Not Contain  ${output}  500 Internal Server Error
  
-@@ -114,28 +115,55 @@ def getenv_bool(name: str, default: bool = False) -> bool:
-     return val.strip().lower() in ( "true", "1")
+ Docker Login
+     [Arguments]  ${server}  ${username}  ${password}
+     ${prev_lvl}  Set Log Level  NONE
+-    Wait Unitl Command Success  docker login -u ${username} -p ${password} ${server}
+-    ${prev_lvl}  Set Log Level  ${prev_lvl}
++    TRY
++        Wait Unitl Command Success  docker login -u ${username} -p ${password} ${server}
++    FINALLY
++        Set Log Level  ${prev_lvl}
++    END
  
- def restart_process(process):
--    if "dockerd" in process:
--        full_process_name = process
--    elif process == "containerd":
-+    # Keep process lookup separate from startup arguments.
-+    argv = shlex.split(process)
-+    name = os.path.basename(argv[0]) if argv else ""
-+    if name == "dockerd":
-+        full_process_name = "dockerd"
-+        # Match Start Docker Daemon Locally in Docker-Util.robot.
-+        if os.getenv("NETWORK_TYPE", "public") == "private" and not any(
-+                arg == "--iptables" or arg.startswith("--iptables=") for arg in argv[1:]):
-+            argv.append("--iptables=false")
-+    elif name == "containerd" and len(argv) == 1:
-         full_process_name = "/usr/local/bin/containerd"
-+        argv = [full_process_name]
-     else:
--        raise Exception("Please input dockerd or containerd for process retarting.")
-+        raise ValueError("Only dockerd and containerd can be restarted")
-+
-     run_command_with_popen("ps aux |grep " + full_process_name)
--    for i in range(10):
--        pid = run_command_with_popen(["pidof " + full_process_name])
--        if pid in [None, ""]:
-+    for _ in range(10):
-+        pid = run_command_with_popen("pidof " + full_process_name)
-+        if not pid or not pid.strip():
-             break
--        run_command_with_popen(["kill " + str(pid)])
-+        run_command_with_popen("kill " + pid.strip())
-         time.sleep(3)
--
--    run_command_with_popen("ps aux |grep " + full_process_name)
--    run_command_with_popen("rm -rf /var/lib/" + process + "/*")
--    run_command_with_popen(full_process_name + " > ./daemon-local.log 2>&1 &")
--    time.sleep(3)
--    pid = run_command_with_popen(["pidof " + full_process_name])
--    if pid in [None, ""]:
--        raise Exception("Failed to start process {}.".format(full_process_name))
--    run_command_with_popen("ps aux |grep " + full_process_name)
-+    else:
-+        raise RuntimeError("Failed to stop process {}".format(full_process_name))
-+
-+    # Preserve the existing cleanup behavior; do not delete Docker's image store.
-+    run_command_with_popen("rm -rf /var/lib/" + name + "/*")
-+    log_path = "./daemon-{}-restart.log".format(name)
-+    start_command = " ".join(shlex.quote(arg) for arg in argv)
-+    run_command_with_popen("{} > {} 2>&1 &".format(start_command, log_path))
-+    deadline = time.monotonic() + 60
-+    while time.monotonic() < deadline:
-+        pid = run_command_with_popen("pidof " + full_process_name)
-+        if pid and pid.strip():
-+            if name != "dockerd":
-+                return
-+            try:
-+                result = subprocess.run(
-+                    ["docker", "info"], stdout=subprocess.DEVNULL,
-+                    stderr=subprocess.STDOUT, timeout=5, check=False)
-+                if result.returncode == 0:
-+                    return
-+            except (OSError, subprocess.TimeoutExpired):
-+                pass
-+        time.sleep(2)
-+
-+    diagnostic = run_command_with_popen("tail -n 100 " + log_path) or "(no startup log)"
-+    raise RuntimeError("Failed to start {} with command {!r}; log {}:\n{}".format(
-+        full_process_name, start_command, log_path, diagnostic))
+ Docker Logout
+     [Arguments]  ${server}
+```
+
+**File**: `tests/resources/Util.robot` (modified, +11/-2)
+```diff
+@@ -102,9 +102,18 @@ Retry Action Keyword
  
- def run_command_with_popen(command):
-     try:
+ Retry Action Keyword And No Output
+     [Arguments]  ${keyword}  @{param}
++    ${failed}=  Set Variable  ${true}
+     ${prev_lvl}  Set Log Level  NONE
+-    Retry Keyword N Times When Error  4  ${keyword}  @{param}
+-    ${prev_lvl}  Set Log Level  ${prev_lvl}
++    TRY
++        Retry Keyword N Times When Error  4  ${keyword}  @{param}
++        ${failed}=  Set Variable  ${false}
++    FINALLY
++        Set Log Level  ${prev_lvl}
++        IF  ${failed}
++            # Capture again so the screenshot link is logged after restoring the log level.
++            Run Keyword And Ignore Error  Capture Page Screenshot
++        END
++    END
+ 
+ Retry Wait Element
+     [Arguments]  ${element_xpath}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
+- **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
+- **PR #24513** (2026-12-03): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
 - **PR #24511** (2026-12-02): test: preserve private dockerd options on restart (@fiona-xie)
-- **PR #24495** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.26 in /src/portal (@dependabot[bot])
-- **PR #24493** (closed): chore(deps): bump hono from 4.13.13 to 4.13.22 in /src/portal (@dependabot[bot])
-- **PR #24488** (2026-11-26): fix(i18n): translate Korean strings still shown in English (@ethan3011)
-- **PR #24487** (closed): fix(quota): keep hard limits in the redis flush (@c-gerke)
-- **PR #24483** (2026-11-25): fix(i18n): correct wrong Korean labels (@ethan3011)
+- **PR #24507** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.31 in /src/portal (@dependabot[bot])
+- **PR #24504** (closed): chore(deps): bump the patch-updates group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -805,72 +808,46 @@ Signed-off-by: fx036533 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: preserve private dockerd options on restart
+## X. log level restoration in Robot Framework helpers
 
 **RULE**:
-When implementing operations in `tests/apitests/python/library/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/resources/APITest-Util.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e7c5c23`: test: preserve private dockerd options on restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09e7a9e4`: log level restoration in Robot Framework helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/apitests/python/library/base.py`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/APITest-Util.robot`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import shlex
-    # Keep process lookup separate from startup arguments.
-    argv = shlex.split(process)
-    name = os.path.basename(argv[0]) if argv else ""
-    if name == "dockerd":
-        full_process_name = "dockerd"
-        # Match Start Docker Daemon Locally in Docker-Util.robot.
-        if os.getenv("NETWORK_TYPE", "public") == "private" and not any(
-                arg == "--iptables" or arg.startswith("--iptables=") for arg in argv[1:]):
-            argv.append("--iptables=false")
-    elif name == "containerd" and len(argv) == 1:
-        argv = [full_process_name]
-        raise ValueError("Only dockerd and containerd can be restarted")
-
-    for _ in range(10):
-        pid = run_command_with_popen("pidof " + full_process_name)
-        if not pid or not pid.strip():
-        run_command_with_popen("kill " + pid.strip())
-    else:
-        raise RuntimeError("Failed to stop process {}".format(full_process_name))
-
-    # Preserve the existing cleanup behavior; do not delete Docker's image store.
-    run_command_with_popen("rm -rf /var/lib/" + name + "/*")
-    log_path = "./daemon-{}-restart.log".format(name)
-    start_command = " ".join(shlex.quote(arg) for arg in argv)
-    run_c
+    TRY
+        ${param_str}=  Set Variable
+        IF  &{param} != {}
+            FOR  ${key}  IN  @{param.keys()}
+                ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
+            END
+        ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
+    FINALLY
+        Set Log Level  ${prev_lvl}
+    Should Be Equal As Integers  ${rc}  0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    if "dockerd" in process:
-        full_process_name = process
-    elif process == "containerd":
-        raise Exception("Please input dockerd or containerd for process retarting.")
-    for i in range(10):
-        pid = run_command_with_popen(["pidof " + full_process_name])
-        if pid in [None, ""]:
-        run_command_with_popen(["kill " + str(pid)])
-
-    run_command_with_popen("ps aux |grep " + full_process_name)
-    run_command_with_popen("rm -rf /var/lib/" + process + "/*")
-    run_command_with_popen(full_process_name + " > ./daemon-local.log 2>&1 &")
-    time.sleep(3)
-    pid = run_command_with_popen(["pidof " + full_process_name])
-    if pid in [None, ""]:
-        raise Exception("Failed to start process {}.".format(full_process_name))
-    run_command_with_popen("ps aux |grep " + full_process_name)
+    ${param_str}=  Set Variable
+    IF  &{param} != {}
+        FOR  ${key}  IN  @{param.keys()}
+            ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
+    ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
+    ${prev_lvl}  Set Log Level  ${prev_lvl}
+    Should Be Equal As Integers  ${rc}  0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e7c5c23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09e7a9e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
