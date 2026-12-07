@@ -16816,3 +16816,4 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `cbd1ad5a` | Multi-dimensional audit evidence | 2026-12-07T01:11:30.723Z |
 | `learn-github-react-metro` | `https://github.com/react/metro` | `0c8ee229` | Multi-dimensional audit evidence | 2026-12-07T01:21:49.050Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `f009650b` | Multi-dimensional audit evidence | 2026-12-07T01:30:51.412Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `80ca8a71` | Multi-dimensional audit evidence | 2026-12-07T01:41:22.943Z |

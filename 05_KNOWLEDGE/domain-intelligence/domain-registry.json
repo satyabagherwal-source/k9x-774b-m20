@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T01:31:03.802Z",
+  "last_updated": "2026-12-07T01:41:32.034Z",
   "total_records": 3547,
   "domains": {
     "A": {
@@ -16338,8 +16338,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "35a983a70a9758ea6ed56eadc4a6af72fe0e15959e067f390f178f315d8f6540",
-      "created_at": "2026-12-07T01:31:02.631Z"
+      "content_hash": "b37fb437e63f7f9e963584af30abf796bcbccedffd0acfad07a95bcc4c75c62b",
+      "created_at": "2026-12-07T01:41:32.034Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19197,8 +19197,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "82f90061f30b487a324ec4afb7df7480ee47758f7eabbfe10d608f6dc640ef0f",
-      "created_at": "2026-12-07T01:21:58.294Z"
+      "content_hash": "f6d31248ee770574f6daba50f230cfaf79d891899fe13d7cd6552f5709c58a17",
+      "created_at": "2026-12-07T01:41:30.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33189,8 +33189,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "9b5514c96265040511e26bda9a36ac19550c501b1fed9783f302839a1a6f5116",
-      "created_at": "2026-12-05T12:41:07.423Z"
+      "content_hash": "692905fc82ba2c03b08ed1f4e9d86203f2609d6b569ca238879b29ee4c0b55fc",
+      "created_at": "2026-12-07T01:41:23.678Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33240,8 +33240,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "7650d07beb399344a82b7bd53ab42f712f8e680a0410826c715a9a0f1a66bb02",
-      "created_at": "2026-12-05T12:41:15.693Z"
+      "content_hash": "de0a13867a10492dc3722f6c4b3f54d9a158b2cad94b3151eba50c1d67524b7e",
+      "created_at": "2026-12-07T01:41:28.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",

@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "1daa21f5",
+    "sourceVersion": "80ca8a71",
     "license": "BSD-3-Clause",
-    "contentHash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
-    "lastHarvestedAt": "2026-12-06T19:46:07.756Z",
+    "contentHash": "173912faadbc3b4dae0ff3d49191e9c883cfcf37544528eac6f3248a47da5956",
+    "lastHarvestedAt": "2026-12-07T01:41:22.943Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

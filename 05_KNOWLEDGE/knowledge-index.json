@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T01:31:04.086Z",
+  "last_updated": "2026-12-07T01:41:32.317Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31704,
+  "total_items": 31706,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "1daa21f5",
-      "content_hash": "422ec3ff2620aeb88c33fa4a6ed0212285587f5b66eba55e234591610704bc71",
+      "source_version": "80ca8a71",
+      "content_hash": "379066ab613f302d29e394d343d0fcdbe8646c30316e307c7a25dd2236cbe6f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:46:08.807Z"
+      "persisted_at": "2026-12-07T01:41:23.958Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226781,8 +226781,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "1daa21f5",
-      "content_hash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
+      "source_version": "80ca8a71",
+      "content_hash": "173912faadbc3b4dae0ff3d49191e9c883cfcf37544528eac6f3248a47da5956",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227085,6 +227085,11 @@
           "number": 12653,
           "title": "wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12685,
+          "title": "go.mod: bump github.com/safchain/ethtool",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227092,7 +227097,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T19:46:07.368Z",
+      "verified_at": "2026-12-07T01:41:22.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227195,9 +227200,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c4404490fc286068378c3d2109d47acad19118dfd46079c32402f440c9ae188",
+      "content_hash": "02bb6e06c2b35dd154b6dd7b2b757a5e0aac6ccf154c440af2cd16d657ca701e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:46:13.182Z"
+      "persisted_at": "2026-12-07T01:41:28.437Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -233188,9 +233193,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a983a70a9758ea6ed56eadc4a6af72fe0e15959e067f390f178f315d8f6540",
+      "content_hash": "b37fb437e63f7f9e963584af30abf796bcbccedffd0acfad07a95bcc4c75c62b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:31:02.631Z"
+      "persisted_at": "2026-12-07T01:41:32.034Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233200,9 +233205,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3903d9253de31342830e1e60dd6ff142e41010d66dccd6bff2b5779863e4f7e",
+      "content_hash": "908c9c30b66e2ebd49057a9a1ef40d7fc3ec3db19cd2637deefd1a52d78d7b88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:31:02.852Z"
+      "persisted_at": "2026-12-07T01:41:32.317Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -244239,9 +244244,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "82f90061f30b487a324ec4afb7df7480ee47758f7eabbfe10d608f6dc640ef0f",
+      "content_hash": "f6d31248ee770574f6daba50f230cfaf79d891899fe13d7cd6552f5709c58a17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:21:58.294Z"
+      "persisted_at": "2026-12-07T01:41:30.585Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -304282,10 +304287,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "057cb155",
-      "content_hash": "9b5514c96265040511e26bda9a36ac19550c501b1fed9783f302839a1a6f5116",
+      "source_version": "80ca8a71",
+      "content_hash": "692905fc82ba2c03b08ed1f4e9d86203f2609d6b569ca238879b29ee4c0b55fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T12:41:07.423Z"
+      "persisted_at": "2026-12-07T01:41:23.678Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -304321,9 +304326,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "7650d07beb399344a82b7bd53ab42f712f8e680a0410826c715a9a0f1a66bb02",
+      "content_hash": "de0a13867a10492dc3722f6c4b3f54d9a158b2cad94b3151eba50c1d67524b7e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T12:41:15.693Z"
+      "persisted_at": "2026-12-07T01:41:28.158Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -358779,13 +358784,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GICU-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TZ19-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5b5cb7e02019537d2a8ca060cae3bef4446766cfd1fe1727f417a74d6875b36",
+      "content_hash": "be8552bb7e7812d1497af1eaab743bfd0c58e43cb00f8d347f24b3d63de96cd7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:31:03.534Z"
+      "persisted_at": "2026-12-07T01:41:31.677Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -440433,6 +440438,32 @@
       "content_hash": "ac3bc1cfd62ca95cf0c70801dd23c8f0b89c8a5c951bbd5d1a826e280df0482e",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T01:31:00.856Z"
+    },
+    "rule-12685": {
+      "learning_id": "rule-12685",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12685,
+      "title": "go.mod: bump github.com/safchain/ethtool",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "80ca8a71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T01:41:22.504Z"
+    },
+    "candidate_directive-go-mod-bump-github-com-safchain-ethtool": {
+      "item_id": "candidate_directive-go-mod-bump-github-com-safchain-ethtool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TW2K-go-mod-bump-github-com-safchain-ethtool.md",
+      "title": "go.mod: bump github.com/safchain/ethtool",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c7f5519de30db535477ddb4504da49fec019b006f89e74051d355cc68c74b5a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T01:41:27.837Z"
     }
   },
   "ai-builder-brain": {

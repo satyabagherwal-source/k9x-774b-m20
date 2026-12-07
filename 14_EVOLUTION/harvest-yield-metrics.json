@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:30:51.417Z",
-  "total_cycles_completed": 15860,
-  "total_learnings_persisted": 15860,
-  "total_rules_promoted": 13732,
+  "last_updated": "2026-12-07T01:41:22.951Z",
+  "total_cycles_completed": 15861,
+  "total_learnings_persisted": 15861,
+  "total_rules_promoted": 13733,
   "history": [
-    {
-      "timestamp": "2026-12-06T01:40:34.403Z",
-      "repository": "Bingsu/adetailer",
-      "learningId": "learn-huggingface-bingsu-adetailer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T01:40:38.288Z",
       "repository": "meta/folly",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T01:30:51.417Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
       "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T01:41:22.951Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

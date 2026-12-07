@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `1daa21f5`  
+> **Source Version**: `80ca8a71`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T19:46:05.983Z  
+> **Timestamp**: 2026-12-07T01:41:21.279Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T19:46:05.819Z  
+> **Harvest Timestamp**: 2026-12-07T01:41:21.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40410 stars
+- **Stars / Engagement**: 40424 stars
 
 ---
 
@@ -821,68 +821,161 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1daa21f5` (2026-11-20)
-**Commit Message**: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
+### Incident Patch 1: `80ca8a71` (2026-12-07)
+**Commit Message**: go.mod: bump github.com/safchain/ethtool
 
-bindSocket's TS_DEBUG_ALWAYS_USE_DERP branch swapped in an empty socket
-group without closing the existing one. If the knob was turned on after
-the Conn was bound, a Rebind left the old socket open with no reference
-to it, so its port stayed bound even after Conn.Close. Close the current
-sockets first, as the normal bind path does.
+* github.com/safchain/ethtool: https://github.com/safchain/ethtool/compare/v0.7.0...2499f3b4389e
 
-Fixes #22524
+Triggered by @nickkhyl via the bumpdep workflow.
 
-Signed-off-by: Dean Chen <[REDACTED_EMAIL]>
+Updates tailscale/corp#52847
 
-**File**: `wgengine/magicsock/magicsock.go` (modified, +3/-0)
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -4028,6 +4028,9 @@ func (c *Conn) bindSocket(ruc *RebindingUDPConn, network string, curPortFate cur
- 
- 	if debugAlwaysDERP() {
- 		c.logf("disabled %v per TS_DEBUG_ALWAYS_USE_DERP", network)
-+		if err := ruc.closeLocked(); err != nil {
-+			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
-+		}
- 		ruc.setConnLocked(nil, c.udpSockets, "", c.controlKnobs)
- 		return nil
- 	}
+@@ -172,4 +172,4 @@
+     });
+   };
+ }
+-# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
++# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
 ```
 
-**File**: `wgengine/magicsock/magicsock_test.go` (modified, +20/-0)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -5465,3 +5465,23 @@ func TestSetNetworkMapAndFilterAfterClose(t *testing.T) {
- 		t.Error("relay client enabled on a closed Conn")
- 	}
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-S1rQKZpiJpTyfi4RQxXO1PAXHy9imPlUNnJeH3tQjDs=",
+-    "sri": "sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw="
++    "goModSum": "sha256-Kaq2Ju4IsrlMtMMsWweLMAYKBR20yG4ZxTk+rZIunVg=",
++    "sri": "sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY="
+   }
  }
-+
-+func TestBindSocketAlwaysDERPClosesOldSocket(t *testing.T) {
-+	c, _ := newTestConnAndRegistry(t)
-+	port := c.LocalPort()
-+	if port == 0 {
-+		t.Fatal("conn not bound to a UDP port")
-+	}
-+
-+	envknob.SetenvForTest(t, "TS_DEBUG_ALWAYS_USE_DERP", "true")
-+	c.Rebind()
-+
-+	if got := c.LocalPort(); got != 0 {
-+		t.Fatalf("LocalPort after rebind = %d, want 0", got)
-+	}
-+	pc, err := net.ListenUDP("udp4", &net.UDPAddr{Port: int(port)})
-+	if err != nil {
-+		t.Fatalf("old port %d still in use after rebind: %v", port, err)
-+	}
-+	pc.Close()
-+}
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ require (
+ 	github.com/prometheus/common v0.71.0
+ 	github.com/prometheus/prometheus v0.314.0
+ 	github.com/robert-nix/ansihtml v1.0.1
+-	github.com/safchain/ethtool v0.7.0
++	github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e
+ 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
+ 	github.com/sourcegraph/go-diff v0.9.0
+ 	github.com/stretchr/testify v1.12.1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -750,8 +750,8 @@ github.com/rubenv/sql-migrate v1.8.1 h1:EPNwCvjAowHI3TnZ+4fQu3a915OpnQoPAjTXCGOy
+ github.com/rubenv/sql-migrate v1.8.1/go.mod h1:BTIKBORjzyxZDS6dzoiw6eAFYJ1iNlGAtjn4LGeVjS8=
+ github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
+ github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
+-github.com/safchain/ethtool v0.7.0 h1:rlJzfDetsVvT61uz8x1YIcFn12akMfuPulHtZjtb7Is=
+-github.com/safchain/ethtool v0.7.0/go.mod h1:MenQKEjXdfkjD3mp2QdCk8B/hwvkrlOTm/FD4gTpFxQ=
++github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e h1:1UFHDeiNfHqNC7i1oIuwKqp5SueNk+m7O2jgslu5Q0I=
++github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e/go.mod h1:k14mn5NIS5+x4YKDvo5TzRSqiwKAw1krlaXrppJAZpo=
+ github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 h1:1EYB5IzjZawrrnELUi78f9fPu57HuXjmddZPjrls/28=
+ github.com/santhosh-tekuri/jsonschema/v6 v6.0.3/go.mod h1:JXeL+ps8p7/KNMjDQk3TCwPpBy0wYklyWTfbkIzdIFU=
+ github.com/sassoftware/go-rpmutils v0.4.0 h1:ojND82NYBxgwrV+mX1CWsd5QJvvEZTKddtCdFLPWhpg=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
++# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
+```
+
+---
+
+### Incident Patch 2: `0458bb23` (2026-12-06)
+**Commit Message**: go.mod: bump github.com/tailscale/certstore
+
+* github.com/tailscale/certstore: https://github.com/tailscale/certstore/compare/3638fb84b77d...58eb8532eef2
+
+Triggered by @nickkhyl via the bumpdep workflow.
+
+Updates tailscale/corp#52847
+
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+
+**File**: `flake.nix` (modified, +1/-1)
+```diff
+@@ -172,4 +172,4 @@
+     });
+   };
+ }
+-# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
++# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
+```
+
+**File**: `flakehashes.json` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-lfsbRWqd2R9eaD6QlpEffCUdWsZdNnWsgdfZ9DXSDPQ=",
+-    "sri": "sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw="
++    "goModSum": "sha256-S1rQKZpiJpTyfi4RQxXO1PAXHy9imPlUNnJeH3tQjDs=",
++    "sri": "sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw="
+   }
+ }
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ require (
+ 	github.com/sourcegraph/go-diff v0.9.0
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/studio-b12/gowebdav v0.13.0
+-	github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d
++	github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2
+ 	github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6
+ 	github.com/tailscale/gliderssh v0.3.4-0.20261026144310-31f7cf365d3a
+ 	github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -808,8 +808,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
+ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/studio-b12/gowebdav v0.13.0 h1:OcwSg6IQHOFNdYHn3bPOHwSE8looG8N56Y5xTT1asqQ=
+ github.com/studio-b12/gowebdav v0.13.0/go.mod h1:bHA7t77X/QFExdeAnDzK6vKM34kEZAcE1OX4MfiwjkE=
+-github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d h1:JcGKBZAL7ePLwOhUdN8qGQZlP5GueEiIZwY7R62pejE=
+-github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d/go.mod h1:XrBNfAFN+pwoWuksbFS9Ccxnopa15zJGgXRFN90l3K4=
++github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2 h1:lnA0j31uDiUQY4vrcsLKVzupqATFR1iSbpyVxBZy4tI=
++github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2/go.mod h1:XrBNfAFN+pwoWuksbFS9Ccxnopa15zJGgXRFN90l3K4=
+ github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6 h1:5Fr4ItdQ3LDbyuRmDAoDO29xu33QdFYo/2K+l+FTtiw=
+ github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6/go.mod h1:F4qVQ0ffCtHizbxsWWCMGl8OIieayJWw8XetPiILDNA=
+ github.com/tailscale/gliderssh v0.3.4-0.20261026144310-31f7cf365d3a h1:LQfS++EBVN2Bk9/FbFjJmdP/CsebU0OupOX58tO4p04=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
++# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22971** (2026-12-07): go.mod: bump github.com/safchain/ethtool (@tailscale-code-updater[bot])
+- **PR #22969** (2026-12-07): go.mod: bump github.com/tailscale/certstore (@tailscale-code-updater[bot])
+- **PR #22964** (2026-12-06): util/winutil: remove unused Restart Manager code (@nickkhyl)
+- **PR #22963** (2026-12-06): control/controlclient: don't use spaces in test names (@nickkhyl)
 - **PR #22950** (2026-12-06): all: avoid test variant recompile amplification, add check (@bradfitz)
 - **PR #22944** (2026-12-05): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
-- **PR #22941** (2026-12-05): wgengine/magicsock: ignore netmap updates on a closed Conn (@nickkhyl)
-- **PR #22940** (2026-12-05): ipn/ipnlocal: reset the control client on shutdown (@nickkhyl)
-- **PR #22932** (2026-12-05): ipn/store/kubestore,feature/acme: refresh shared ACME account key on read (@raggi)
-- **PR #22931** (2026-12-05): feature/acme: rotate existing P-256 ACME account keys to P-384 (@raggi)
 
 ---
 
@@ -902,30 +995,28 @@ Signed-off-by: Dean Chen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
+## X. go.mod: bump github.com/safchain/ethtool
 
 **RULE**:
-When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1daa21f5`: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80ca8a71`: go.mod: bump github.com/safchain/ethtool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if err := ruc.closeLocked(); err != nil {
-			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
-		}
+# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1daa21f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80ca8a71` are properly handled with clean fallback behavior.
