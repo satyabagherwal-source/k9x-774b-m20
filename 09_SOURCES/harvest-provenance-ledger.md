@@ -16842,3 +16842,4 @@ Every entry in this ledger must capture:
 | `learn-github-valeriansaliou-sonic` | `https://github.com/valeriansaliou/sonic` | `45c3cffb` | Multi-dimensional audit evidence | 2026-12-07T06:10:17.766Z |
 | `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `7a7fc3b0` | Multi-dimensional audit evidence | 2026-12-07T06:21:53.282Z |
 | `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `271df719` | Multi-dimensional audit evidence | 2026-12-07T06:21:57.468Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `296a5190` | Multi-dimensional audit evidence | 2026-12-07T06:32:05.477Z |

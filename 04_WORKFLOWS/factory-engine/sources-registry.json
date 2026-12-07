@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T06:22:01.524Z",
-    "lastVerified": "2026-12-07T06:22:01.524Z",
+    "lastChecked": "2026-12-07T06:32:10.651Z",
+    "lastVerified": "2026-12-07T06:32:10.651Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T05:42:59.676Z",
+    "lastChecked": "2026-12-07T06:32:10.643Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T05:42:59.676Z"
+    "lastVerified": "2026-12-07T06:32:10.643Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1698,9 +1698,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-06T03:35:44.063Z",
+    "lastChecked": "2026-12-07T06:32:08.285Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-06T03:35:44.063Z"
+    "lastVerified": "2026-12-07T06:32:08.285Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1873,8 +1873,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:01:13.390Z",
-    "lastVerified": "2026-12-07T01:01:13.390Z",
+    "lastChecked": "2026-12-07T06:32:05.851Z",
+    "lastVerified": "2026-12-07T06:32:05.851Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -5133,8 +5133,8 @@
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-06T05:15:24.006Z",
-    "lastVerified": "2026-12-06T05:15:24.006Z",
+    "lastChecked": "2026-12-07T06:32:03.164Z",
+    "lastVerified": "2026-12-07T06:32:03.164Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
@@ -6791,14 +6791,14 @@
     "officialUrl": "https://github.com/kotest/kotest",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-04T12:30:56.752Z",
-    "lastVerified": "2026-12-04T12:30:56.752Z",
+    "lastChecked": "2026-12-07T06:32:03.915Z",
+    "lastVerified": "2026-12-07T06:32:03.915Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kotest-kotest",
-    "contentHash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
+    "contentHash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7897,8 +7897,8 @@
     "officialUrl": "https://github.com/str4d/rage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T22:01:24.094Z",
-    "lastVerified": "2026-12-05T22:01:24.094Z",
+    "lastChecked": "2026-12-07T06:31:55.641Z",
+    "lastVerified": "2026-12-07T06:31:55.641Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-str4d-rage",
@@ -10779,12 +10779,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "webrecorder-browsertrix-crawler": {
-    "name": "webrecorder/browsertrix-crawler",
+    "name": "browsertrix-crawler",
     "officialUrl": "https://github.com/webrecorder/browsertrix-crawler",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T01:47:46.118Z",
-    "lastVerified": "2026-12-03T01:47:46.118Z",
+    "lastChecked": "2026-12-07T06:31:58.154Z",
+    "lastVerified": "2026-12-07T06:31:58.154Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-webrecorder-browsertrix-crawler",
@@ -10793,7 +10793,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "819c7c56"
   },
   "signerlabs-shipswift": {
     "name": "ShipSwift",

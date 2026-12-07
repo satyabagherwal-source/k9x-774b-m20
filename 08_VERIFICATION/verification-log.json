@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-HT5E",
-    "timestamp": "2026-12-05T02:24:42.962Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-VLIT",
     "timestamp": "2026-12-05T02:35:26.261Z",
     "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
@@ -7490,6 +7475,21 @@
     "repository": "saltstack/salt",
     "learningId": "learn-github-saltstack-salt",
     "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-7N1B",
+    "timestamp": "2026-12-07T06:32:05.471Z",
+    "repository": "kotest/kotest",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

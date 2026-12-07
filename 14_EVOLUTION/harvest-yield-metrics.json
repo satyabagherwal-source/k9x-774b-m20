@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T06:21:57.476Z",
-  "total_cycles_completed": 15885,
-  "total_learnings_persisted": 15885,
-  "total_rules_promoted": 13756,
+  "last_updated": "2026-12-07T06:32:05.483Z",
+  "total_cycles_completed": 15886,
+  "total_learnings_persisted": 15886,
+  "total_rules_promoted": 13757,
   "history": [
-    {
-      "timestamp": "2026-12-06T03:15:34.180Z",
-      "repository": "makecindy/cindy",
-      "learningId": "learn-github-makecindy-cindy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T03:25:33.711Z",
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T06:21:57.476Z",
       "repository": "saltstack/salt",
       "learningId": "learn-github-saltstack-salt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T06:32:05.483Z",
+      "repository": "kotest/kotest",
+      "learningId": "learn-github-kotest-kotest",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

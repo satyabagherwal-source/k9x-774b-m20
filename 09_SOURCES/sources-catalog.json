@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "79937002",
+    "sourceVersion": "296a5190",
     "license": "Apache-2.0",
-    "contentHash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
-    "lastHarvestedAt": "2026-12-04T12:30:58.177Z",
+    "contentHash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
+    "lastHarvestedAt": "2026-12-07T06:32:05.477Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
