@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T16:11:01.074Z",
+  "last_updated": "2026-12-07T16:32:16.359Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17106,14 +17106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tanstack-router",
-      "content_hash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
-      "verified_at": "2026-12-03T09:17:52.840Z",
+      "content_hash": "34de9258799a6c50c02c08bd8b488ba2946b134cd1a0252d65f3e3466de03f9f",
+      "verified_at": "2026-12-07T16:32:16.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:17:52.840Z"
+      "last_updated": "2026-12-07T16:32:16.358Z"
     },
     "tencent/Hy-SimulMT-30B-A3B-FP8": {
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",

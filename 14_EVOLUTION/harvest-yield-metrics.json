@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:11:01.070Z",
-  "total_cycles_completed": 15987,
-  "total_learnings_persisted": 15987,
-  "total_rules_promoted": 13854,
+  "last_updated": "2026-12-07T16:32:16.355Z",
+  "total_cycles_completed": 15988,
+  "total_learnings_persisted": 15988,
+  "total_rules_promoted": 13855,
   "history": [
-    {
-      "timestamp": "2026-12-06T12:13:02.568Z",
-      "repository": "tencent/Hy-Memory-30B-A3B",
-      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T12:41:11.753Z",
       "repository": "rlaope/oh-my-hermes",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T16:11:01.070Z",
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:32:16.355Z",
+      "repository": "TanStack/router",
+      "learningId": "learn-github-tanstack-router",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

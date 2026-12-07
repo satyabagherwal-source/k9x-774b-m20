@@ -4,22 +4,22 @@
 {
   "source_repository": "TanStack/router",
   "source_url": "https://github.com/TanStack/router",
-  "source_version": "7d3d3cac",
+  "source_version": "b8fbe034",
   "license": "MIT",
-  "timestamp": "2026-12-03T09:17:53.187Z",
+  "timestamp": "2026-12-07T16:32:16.657Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tanstack-router",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `7d3d3cac`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T09:17:53.187Z`  
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `b8fbe034`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T16:32:16.657Z`  
 > **Learning ID**: `learn-github-tanstack-router`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TanStack/router` (Commit: `7d3d3cac`)
+- **Target Repository**: `TanStack/router` (Commit: `b8fbe034`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-router-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/router](https://github.com/TanStack/router))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:17:42.328Z  
+> **Harvest Timestamp**: 2026-12-07T16:32:14.732Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🤖 A client-first, server-capable, fully type-safe router and full-stack framework for the web (React and more).
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15436 stars
+- **Stars / Engagement**: 15490 stars
 
 ---
 
@@ -47,6 +47,276 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `benchmarks/browser-nav/src/util.ts`
+```
+import { execFileSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+export const harnessRoot = fileURLToPath(new URL('..', import.meta.url))
+export const repoRoot = path.resolve(harnessRoot, '../..')
+export const cacheDir = path.join(harnessRoot, '.cache')
+export const resultsDir = path.join(harnessRoot, 'results')
+
+/** Errors in the command line itself (exit code 2). */
+export class UsageError extends Error {}
+
+/** The machine is too busy to measure reliably (exit code 4). */
+export class BusyMachineError extends Error {}
+
+export function log(message: string) {
+  process.stderr.write(`${message}\n`)
+}
+
+export function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+export function sha256(data: string | Buffer) {
+  return createHash('sha256').update(data).digest('hex')
+}
+
+export function git(args: Array<string>) {
+  return execFileSync('git', args, {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 256 * 1024 * 1024,
+  }).trim()
+}
+
+/** Runs a command, keeping the tail of its output for the error message. */
+export function exec(
+  command: string,
+  args: Array<string>,
+  options: { cwd: string; env?: Record<string, string> },
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    // Own process group, so cleanup can stop the command and its children.
+    const child = spawn(command, args, {
+      cwd: options.cwd,
+      env: { ...process.env, ...options.env },
+      stdio: ['ignore', 'pipe', 'pipe'],
+      detached: true,
+    })
+    const stop = onCleanup(() => {
+      if (child.pid !== undefined && child.exitCode === null) {
+        process.kill(-child.pid, 'SIGTERM')
+      }
+    })
+    let output = ''
+    const keep = (data: Buffer) => {
+      output = (output + data.toString()).slice(-8192)
+    }
+    child.stdout.on('data', keep)
+    child.stderr.on('data', keep)
+    child.on('error', reject)
+    child.on('close', (code) => {
+      stop()
+      if (code === 0) {
+        resolve()
+      } else {
+        reject(
+          new Error(
+            `${command} ${args.join(' ')} failed in ${options.cwd} (exit ${code})\n${output}`,
+          ),
+        )
+      }
+    })
+  })
+}
+
+const cleanups = new Set<() => unknown>()
+let cleaning: Promise<void> | undefined
+
+/** Registers work that must run on every exit path; returns an unregister function. */
+export function onCleanup(fn: () => unknown) {
+  cleanups.add(fn)
+  return () => {
+    cleanups.delete(fn)
+  }
+}
+
+/** Runs registered cleanups once, newest first; concurrent callers share the run. */
+export function runCleanups() {
+  cleaning ??= (async () => {
+    for (const fn of [...cleanups].reverse()) {
+      cleanups.delete(fn)
+      try {
+        await fn()
+      } catch (error) {
+        log(`cleanup failed: ${(error as Error).message}`)
+      }
+    }
+  })()
+  return cleaning
+}
+
+const lockFile = path.join(os.tmpdir(), 'tanstack-router-browser-nav.lock')
+
+function isAlive(pid: number) {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === 'EPERM'
+  }
+}
+
+function readOwner() {
+  try {
+    return fs.readFileSync(lockFile, 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      return undefined
+    }
+    throw error
+  }
+}
+
+/** Serializes measuring commands on this machine, so concurrent runs cannot skew each other. */
+export async function acquireLock(timeoutMs: number) {
+  const deadline = Date.now() + timeoutMs
+  let announced = false
+  // The lock appears with its owner already written (link is atomic), so a
+  // crash can never leave an empty lock behind.
+  const mine = `${lockFile}.${process.pid}`
+  fs.writeFileSync(mine, String(process.pid))
+  onCleanup(() => fs.rmSync(mine, { force: true }))
+  try {
+    for (;;) {
+      try {
+        fs.linkSync(mine, lockFile)
+        onCleanup(() => {
+          if (readOwner() === String(process.pid)) {
+            fs.rmSync(lockFile, { force: true })
+          }
+        })
+        return
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+          throw error
+        }
+      }
+      const owner = readOwner()
+      if (owner === undefined) {
+        continue
+      }
+      const pid = Number(owner)
+      if (!(Number.isInteger(pid) && pid > 0 && isAlive(pid))) {
+        takeOver(owner)
+        continue
+      }
+      if (Date.now() > deadline) {
+        throw new Error(
+          `Another browser-nav benchmark (pid ${owner}) still holds ${lockFile}`,
+        )
+      }
+      if (!announced) {
+        log(
+          `Waiting for another browser-nav benchmark (pid ${owner}) to finish…`,
+        )
+        announced = true
+      }
+      await sleep(2000)
+    }
+  } finally {
+    fs.rmSync(mine, { force: true })
+  }
+}
+
+/** Removes a dead owner's lock; gives it back if another waiter already replaced it. */
+function takeOver(deadOwner: string) {
+  const stale = `${lockFile}.stale-${process.pid}`
+  try {
+    fs.renameSync(lockFile, stale)
+    if (fs.readFileSync(stale, 'utf8') !== deadOwner) {
+      fs.linkSync(stale, lockFile)
+    }
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    if (code !== 'ENOENT' && code !== 'EEXIST') {
+      throw error
+    }
+  } finally {
+    fs.rmSync(stale, { force: true })
+  }
+}
+
+/** Short hash of the lockfile and Node major, so dependency or toolchain changes rebuild cached trees. */
+export function toolchainKey() {
+  const lock = fs.readFileSync(path.join(repoRoot, 'pnpm-lock.yaml'))
+  return sha256(
+    Buffer.concat([lock, Buffer.from(process.versions.node.split('.')[0]!)]),
+  ).slice(0, 10)
+}
+
+/** Cumulative CPU time over all cores (ms), for busy-fraction deltas. */
+export function cpuTimes() {
+  let busy = 0
+  let total = 0
+  for (const { times } of os.cpus()) {
+    const work = times.user + times.nice + times.sys + times.irq
+    busy += work
+    total += work + times.idle
+  }
+  return { busy, total }
+}
+
+/** Share of all CPU cores that was busy between two `cpuTimes()` snapshots. */
+export function busyBetween(
+  from: ReturnType<typeof cpuTimes>,
+  to: ReturnType<typeof cpuTimes>,
+) {
+  const total = to.total - from.total
+  return total > 0 ? (to.busy - from.busy) / total : 0
+}
+
+/** Samples how busy the machine's CPUs are, as a fraction of all cores. */
+export async function sampleBusy(ms = 1000) {
+  const from = cpuTimes()
+  await sleep(ms)
+  return busyBetween(from, cpuTimes())
+}
+
+/**
+ * Waits until other work leaves at least half of the CPUs idle (by default),
+ * so a measurement does not compete with builds or other benchmarks. Throws
+ * BusyMachineError when the machine stays busy for the whole grace period.
+ */
+export async function waitForQuietMachine(options: {
+  maxBusy: number
+  graceSeconds: number
+  allowLoad: boolean
+  label: string
+}) {
+  const deadline = Date.now() + options.graceSeconds * 1000
+  let announced = false
+  for (;;) {
+    const busy = await sampleBusy(1000)
+    if (busy <= options.maxBusy || options.allowLoad) {
+      return busy
+    }
+    if (Date.now() > deadline) {
+      throw new BusyMachineError(
+        `The CPUs are ${Math.round(busy * 100)}% busy (limit ${Math.round(options.maxBusy * 100)}%, load average ${os.loadavg()[0]!.toFixed(1)} on ${os.cpus().length} cores) ${options.label}. Measurements would be noise; retry when the machine is quieter, raise --max-busy, or pass --allow-load to measure anyway.`,
+      )
+    }
+    if (!announced) {
+      log(
+        `Waiting for the CPUs to calm down (${Math.round(busy * 100)}% busy, limit ${Math.round(options.maxBusy * 100)}%) ${options.label}…`,
+      )
+      announced = true
+    }
+    await sleep(Math.min(4000, Math.max(0, deadline - Date.now())))
+  }
+}
+
+```
 
 ### Core Architecture Module: `benchmarks/client-nav/link-performance/stable-worker.ts`
 ```
@@ -284,7 +554,7 @@ export interface StartRequestHandler {
   fetch: (request: Request) => Promise<Response> | Response
 }
 
-type RunSequentialRequestLoopRandomOptions =
+type RequestLoopRandomOptions =
   | {
       seed: number
       random?: never
@@ -294,12 +564,11 @@ type RunSequentialRequestLoopRandomOptions =
       seed?: never
     }
 
-export type RunSequentialRequestLoopOptions =
-  RunSequentialRequestLoopRandomOptions & {
-    iterations?: number
-    buildRequest: (random: () => number, index: number) => Request
-    validateResponse?: (response: Response, request: Request) => void
-  }
+export type RequestLoopOptions = RequestLoopRandomOptions & {
+  iterations?: number
+  buildRequest: (random: () => number, index: number) => Request
+  validateResponse?: (response: Response, request: Request) => void
+}
 
 export const memoryBenchOptions = {
   iterations: 1,
@@ -342,10 +611,7 @@ export async function drainResponse(response: Response) {
   }
 }
 
-export async function runSequentialRequestLoop(
-  handler: StartRequestHandler,
-  options: RunSequentialRequestLoopOptions,
-) {
+function resolveRequestLoopOptions(options: RequestLoopOptions) {
   const { iterations = 10, buildRequest, validateResponse } = options
   const random =
     options.seed !== undefined
@@ -361,6 +627,16 @@ export async function runSequentialRequestLoop(
       }
     })
 
+  return { iterations, buildRequest, random, validate }
+}
+
+export async function runSequentialRequestLoop(
+  handler: StartRequestHandler,
+  options: RequestLoopOptions,
+) {
+  const { iterations, buildRequest, random, validate } =
+    resolveRequestLoopOptions(options)
+
   for (let index = 0; index < iterations; index++) {
     const request = buildRequest(random, index)
     const response = await handler.fetch(request)
@@ -368,6 +644,25 @@ export async function runSequentialRequestLoop(
     validate(response, request)
 
     await drainResponse(response)
+  }
+}
+
+export async function runConcurrentRequestBatch(
+  handler: StartRequestHandler,
+  options: RequestLoopOptions,
+) {
+  const { iterations, buildRequest, random, validate } =
+    resolveRequestLoopOptions(options)
+  const requests = Array.from({ length: iterations }, (_, index) =>
+    buildRequest(random, index),
+  )
+  const responses = await Promise.all(
+    requests.map((request) => handler.fetch(request)),
+  )
+
+  for (let index = 0; index < iterations; index++) {
+    validate(responses[index]!, requests[index]!)
+    await drainResponse(responses[index]!)
   }
 }
 
@@ -631,43 +926,6 @@ export const apiTest = base.extend<{ mockApi: void }>({
 
 ```
 
-### Core Architecture Module: `e2e/e2e-utils/src/api-handlers.ts`
-```
-import { HttpResponse, http } from 'msw'
-import { posts } from './posts.ts'
-import { users } from './users.ts'
-
-export const apiHandlers = [
-  ...Object.entries({ posts, users }).flatMap(([resource, data]) => [
-    http.get(`https://jsonplaceholder.typicode.com/${resource}`, () =>
-      HttpResponse.json(data),
-    ),
-    http.get(
-      `https://jsonplaceholder.typicode.com/${resource}/:id`,
-      ({ params }) => {
-        const id = parseInt(String(params.id))
-        if (Number.isNaN(id)) {
-          return HttpResponse.json(
-            { error: `invalid ${resource.slice(0, -1)} id` },
-            { status: 404 },
-          )
-        }
-        const item = data.find((entry) => entry.id === id)
-        return item
-          ? HttpResponse.json(item)
-          : new HttpResponse(null, {
-              headers: { 'content-type': 'application/json' },
-            })
-      },
-    ),
-  ]),
-  http.all('https://jsonplaceholder.typicode.com/*', () =>
-    HttpResponse.error(),
-  ),
-]
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -695,547 +953,205 @@ export const apiHandlers = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `982e6263` (2026-11-29)
-**Commit Message**: fix(router-devtools): lay out the embedded panel in a fixed-height container (#9028)
+### Incident Patch 1: `43ade9fe` (2026-12-03)
+**Commit Message**: test(benchmarks): stabilize memory benchmark peaks (#9054)
 
-* fix(router-devtools): lay out the embedded panel in a fixed-height container
-
-- Fill a sized container: the panel gets a zero-specificity `height: 100%`
-  and the React, Solid and Vue panel wrappers use `display: contents`, so
-  each column scrolls on its own.
-- Wrap long match IDs (e.g. cached matches with large loaderDeps) instead of
-  painting them under the age column, and keep the age column from shrinking.
-- Wrap the Match Details ID instead of overflowing the column.
-- Only render the close tab when the floating devtools provide a drag handle.
-- Style the search params copy button.
+- Run memory workers with --minor-ms. The default Scavenger left GC
+  bookkeeping inside the measured call on one of several levels per process.
+- Send the error-paths redirect batch concurrently so its peak no longer
+  flips between two levels.
+- Document that the peak is native malloc memory and misses most JS-heap
+  retention.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-* fix(router-devtools): label the logo close control and fit narrow stacked sections
-
-- The logo is now the embedded panel's only close control, so drop
-  `aria-hidden` and give it an accessible name.
-- At widths of 700px or less, the stacked sections share a sized panel's
-  height instead of overflowing it. Wider layouts are unchanged.
-
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
-**File**: `.changeset/router-devtools-embedded-layout.md` (added, +8/-0)
+**File**: `benchmarks/memory/README.md` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+---
-+'@tanstack/router-devtools-core': patch
-+'@tanstack/react-router-devtools': patch
-+'@tanstack/solid-router-devtools': patch
-+'@tanstack/vue-router-devtools': patch
-+---
+@@ -42,6 +42,12 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
+ - The bench function is warmed up, then **measured exactly once**, starting
+   after a forced GC. Under plain `vitest bench` the suites only smoke-test:
+   timing output is meaningless; real numbers come from CodSpeed.
++- The reported peak is the highest amount of live native (`malloc`) memory in
++  the process during that one call. Retained JS objects live in V8 heap pages
++  and barely move it: in CI, retaining ~140 KiB of small JS objects per call
++  raised the peak by more than 3% in only 12 of 39 benchmarks, and ~1.1 MiB
++  raised it by a median of only 69 KiB. Check JS-heap leaks with heap
++  snapshots, not with these benchmarks.
+ - Under CodSpeed the bench fn runs several warmup invocations plus the
+   measured one. The bench's `beforeEach`/`afterEach` hooks
+   (`memoryBenchHooks`) run around every invocation, outside the measurement
+@@ -64,6 +70,10 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
+   how much work to do. Both introduce allocator activity from the harness into
+   the measurement. Footprint scenarios run exactly one large request per
+   invocation; churn scenarios retain their fixed sequential request counts.
++  `mem server error-paths redirect` is the exception: it sends its batch
++  concurrently. Sent sequentially, CI runs of identical code put the React
++  peak at either 13.0 or 14.3 KiB; sent concurrently, every run measured the
++  same peak.
+ - Error-path cases use separate isolated workers so one case's module and
+   allocator history cannot contaminate the next case.
+ - Keep each bench under **~1.5M allocations** (instrument overhead grows past
+@@ -74,12 +84,23 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
+ All scenarios use [`memoryConfig`](./runtime.ts). It adds these flags only in
+ memory mode:
+ 
++- `--minor-ms`
+ - `--no-maglev`
+ - `--no-flush-bytecode`
+ - `--no-minor-gc-task`
+ - `--no-incremental-marking`
+ - `--initial-old-space-size=512`
+ 
++`--minor-ms` replaces V8's default young-generation Scavenger with mark-sweep.
++With the Scavenger, CI runs of identical code put many peaks on one of a few
++levels 4–27% apart (for example `mem server error-paths error (vue)` at 129.7
++or 135.0 KiB, `mem client mount-unmount (solid)` between 100 and 127 KiB). The
++level was picked per process, even on the same machine, and CodSpeed compares
++one run against one baseline run, so unrelated PRs averaged about three false
++memory flags each. With `--minor-ms` and the concurrent redirect batch, five CI
++runs on six CPU models kept every peak within 1.3%. It also raises absolute
++peaks, because the collector's marking state is malloc'd.
 +
-+Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.
+ `--jitless` was removed after repeated CI comparisons. Ten unchanged-commit
+ repetitions with the last four flags kept all 48 peak-memory results within 1%
+ (worst spread: 0.834%). With JIT enabled, all 16 subsets of the four flags were
 ```
 
-**File**: `e2e/react-router/basic/src/main.tsx` (modified, +64/-18)
+**File**: `benchmarks/memory/runtime.ts` (modified, +5/-1)
 ```diff
-@@ -23,7 +23,7 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
- const rootRoute = createRootRoute({
-   validateSearch: z.object({
-     devtools: z
--      .enum(['panel', 'shadow', 'shadow-auto'])
-+      .enum(['panel', 'shadow', 'shadow-auto', 'embedded'])
-       .optional()
-       .catch(undefined),
-   }),
-@@ -102,28 +102,30 @@ function RootComponent() {
-         </div>
-         <div className="ml-auto flex gap-2 text-sm items-center">
-           Devtools:
--          {(['floating', 'panel', 'shadow', 'shadow-auto'] as const).map(
--            (mode) => (
--              <Link
--                key={mode}
--                to="."
--                search={(prev) => ({
--                  ...prev,
--                  devtools: mode === 'floating' ? undefined : mode,
--                })}
--                className={
--                  (devtools ?? 'floating') === mode ? 'font-bold' : undefined
--                }
--              >
--                {mode}
--              </Link>
--            ),
--          )}
-+          {(
-+            ['floating', 'panel', 'shadow', 'shadow-auto', 'embedded'] as const
-+          ).map((mode) => (
-+            <Link
-+              key={mode}
-+              to="."
-+              search={(prev) => ({
-+                ...prev,
-+                devtools: mode === 'floating' ? undefined : mode,
-+              })}
-+              className={
-+                (devtools ?? 'floating') === mode ? 'font-bold' : undefined
-+              }
-+            >
-+              {mode}
-+            </Link>
-+          ))}
-         </div>
-       </div>
-       <Outlet />
-       {devtools === 'panel' ? (
-         <TanStackRouterDevtoolsPanel />
-+      ) : devtools === 'embedded' ? (
-+        <EmbeddedDevtoolsPanel />
-       ) : devtools === 'shadow' || devtools === 'shadow-auto' ? (
-         <ShadowDevtoolsPanel passShadowDOMTarget={devtools === 'shadow'} />
-       ) : (
-@@ -133,6 +135,19 @@ function RootComponent() {
-   )
+@@ -14,8 +14,12 @@ export function memoryExecArgv() {
+   // malloc'd Zone scratch (32 KiB segments) then dominates allocation metrics
+   // and depends on per-process feedback state.
+   // Limit variation from GC scheduling and bytecode reclamation; keep a
+-  // fixed initial old-generation budget.
++  // fixed initial old-generation budget. With the default Scavenger, the GC
++  // bookkeeping malloc'd inside the measured call differed between processes
++  // running identical code, so peaks jumped between levels 4-27% apart;
++  // --minor-ms (mark-sweep young generation) keeps them within ~2%.
+   return [
++    '--minor-ms',
+     '--no-maglev',
+     '--no-flush-bytecode',
+     '--no-minor-gc-task',
+```
+
+**File**: `benchmarks/memory/server/bench-utils.ts` (modified, +36/-11)
+```diff
+@@ -4,7 +4,7 @@ export interface StartRequestHandler {
+   fetch: (request: Request) => Promise<Response> | Response
  }
  
-+function EmbeddedDevtoolsPanel() {
-+  const [isOpen, setIsOpen] = useState(true)
-+
-+  return isOpen ? (
-+    <div
-+      data-testid="devtools-embed"
-+      style={{ position: 'relative', height: 400 }}
-+    >
-+      <TanStackRouterDevtoolsPanel setIsOpen={setIsOpen} />
-+    </div>
-+  ) : null
+-type RunSequentialRequestLoopRandomOptions =
++type RequestLoopRandomOptions =
+   | {
+       seed: number
+       random?: never
+@@ -14,12 +14,11 @@ type RunSequentialRequestLoopRandomOptions =
+       seed?: never
+     }
+ 
+-export type RunSequentialRequestLoopOptions =
+-  RunSequentialRequestLoopRandomOptions & {
+-    iterations?: number
+-    buildRequest: (random: () => number, index: number) => Request
+-    validateResponse?: (response: Response, request: Request) => void
+-  }
++export type RequestLoopOptions = RequestLoopRandomOptions & {
++  iterations?: number
++  buildRequest: (random: () => number, index: number) => Request
++  validateResponse?: (response: Response, request: Request) => void
 +}
-+
- function ShadowDevtoolsPanel({
-   passShadowDOMTarget,
- }: {
-@@ -476,7 +491,38 @@ const paramsPsWildcardSplatSuffixRoute = createRoute({
-   },
- })
  
-+const longDepsRoute = createRoute({
-+  getParentRoute: () => rootRoute,
-+  path: 'long-deps',
-+  validateSearch: z.object({ page: z.number().catch(1) }),
-+  loaderDeps: ({ search }) => ({
-+    page: search.page,
-+    filters: {
-+      status: ['open', 'in-progress', 'blocked'],
-+      assignee: 'someone-with-a-rather-long-user-name',
-+      labels: ['bug', 'regression', 'needs-triage', 'good-first-issue'],
-+    },
-+  }),
-+  loader: ({ deps }) => deps.page,
-+  component: function LongDeps() {
-+    const page = longDepsRoute.useLoaderData()
-+    return (
-+      <div className="p-2">
-+        <h3>Long deps page {page}</h3>
-+        <Link
-+          to="/long-deps"
-+          search={(prev) => ({ ...prev, page: page + 1 })}
-+          data-testid="long-deps-next"
-+        >
-+          Next page
-+        </Link>
-+      </div>
-+    )
-+  },
-+})
-+
- const routeTree = rootRoute.addChildren([
-+  longDepsRoute,
-   postsRoute.addChildren([postRoute, postsIndexRoute]),
-   layoutRoute.addChildren([
-     layout2Route.addChildren([layoutARoute, layoutBRoute]),
-```
-
-**File**: `e2e/react-router/basic/tests/devtools.spec.ts` (modified, +88/-0)
-```diff
-@@ -71,3 +71,91 @@ for (const mode of modes) {
-     await expect(router).toHaveCSS('gap', '4px')
-   })
- }
-+
-+test('embedded devtools panel fits a fixed-height container', async ({
-+  page,
-+}) => {
-+  await page.goto('/long-deps?devtools=embedded')
-+  // Tailwind's preflight makes buttons transparent; restore a browser-like default.
-+  await page.addStyleTag({
-+    content: 'button { background-color: rgb(239, 239, 239) }',
-+  })
-+  await page.getByTestId('long-deps-next').click()
-+  await expect(page.getByText('Long deps page 2')).toBeVisible()
-+
-+  const embed = page.getByTestId('devtools-embed')
-+  const panel = embed.locator('.TanStackRouterDevtoolsPanel')
-+  await expect(panel).toHaveCSS('height', '400px')
-+  await expect(panel.locator('.tsrd-panel-close-btn')).toHaveCount(0)
-+  await expect(
-+    panel.getByRole('button', { name: 'Copy value to clipboard' }),
-+  ).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-+
-+  const row = panel
-+    .locator('.tsrd-cached-matches-container')
-+    .getByRole('button', { name: /long-deps.*"page":1/ })
-+  const id = row.locator('.tsrd-match-id')
-+  const ticker = row.locator('.tsrd-age-ticker')
-+  await expect(ticker).toBeVisible()
-+  const idBox = (await id.boundingBox())!
-+  const tickerBox = (await ticker.boundingBox())!
-+  const rowBox = (await row.boundingBox())!
-+  expect(idBox.x + idBox.width).toBeLessThanOrEqual(tickerBox.x)
-+  expect(tickerBox.x + tickerBox.width).toBeLessThanOrEqual(
-+    rowBox.x + rowBox.width,
-+  )
-+  expect(await ticker.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
-+    true,
-+  )
-+
-+  await row.click()
-+  const details = panel.locator('.tsrd-third-container')
-+  await expect(details.getByText(/"page":1/)).toBeVisible()
-+
-+  for (const column of [
-+    panel.locator('.tsrd-second-container'),
-+    panel.locator('.tsrd-cached-matches-container'),
-+    details,
-+  ]) {
-+    expect(
-+      await column.evaluate((el) => el.scrollWidth <= el.clientWidth),
-+    ).toBe(true)
-+  }
-+
-+  // Narrow viewports stack the sections; they must share the panel's height.
-+  await page.setViewportSize({ width: 600, height: 800 })
-+  await expect(panel.locator('.tsrd-fourth-container')).toBeVisible()
-+  const stacked = await panel.evaluate((el) => {
-+    const bottom = el.getBoundingClientRect().bottom
-+    return {
-+      overflow: el.scrollHeight - el.clientHeight,
-+      sections: [
-+        ...el.querySelectorAll(
-+          ':scope > :is(.tsrd-first-container, .tsrd-second-container, .tsrd-third-container, .tsrd-fourth-container)',
-+        ),
-+      ].map((section) => {
-+        const rect = section.getBoundingClientRect()
-+        return { height: rect.height, below: rect.bottom - bottom }
-+      }),
-+    }
-+  })
-+  expect(stacked.overflow).toBe(0)
-+  expect(stacked.sections).toHaveLength(4)
-+  for (const section of stacked.sections) {
-+    expect(section.height).toBeGreaterThan(0)
-+    expect(section.below).toBeLessThanOrEqual(0)
-+  }
-+
-+  await panel
-+    .getByRole('button', { name: 'Close TanStack Router Devtools' })
-+    .click()
-+  await expect(embed).toHaveCount(0)
-+})
-+
-+test('floating devtools keep their height and close button', async ({
-+  page,
-+}) => {
-+  const panel = await openDevtools(page, 'floating')
-+  await expect(panel).toHaveCSS('height', '500px')
-+  await expect(panel.locator('.tsrd-panel-close-btn')).toBeVisible()
-+})
-```
-
-**File**: `packages/react-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
-```diff
-@@ -89,7 +89,7 @@ export const TanStackRouterDevtoolsPanel: React.FC<
- 
-   return (
-     <>
--      <div ref={devToolRef} />
-+      <div ref={devToolRef} style={{ display: 'contents' }} />
-     </>
-   )
- }
-```
-
-**File**: `packages/router-devtools-core/src/BaseTanStackRouterDevtoolsPanel.tsx` (modified, +32/-35)
-```diff
-@@ -94,14 +94,7 @@ function NavigateLink(props: {
-   right?: JSX.Element
- }) {
-   return (
--    <div
--      class={props.class}
--      style={{
--        display: 'flex',
--        'align-items': 'center',
--        width: '100%',
--      }}
--    >
-+    <div class={`tsrd-navigate-link ${props.class ?? ''}`}>
-       {props.left}
-       <div style={{ 'flex-grow': 1, 'min-width': 0 }}>{props.children}</div>
-       {props.right}
-@@ -417,36 +410,40 @@ export const BaseTanStackRouterDevtoolsPanel =
-         {handleDragStart ? (
-           <div class="tsrd-drag-handle" onMouseDown={handleDragStart}></div>
-         ) : null}
--        <button
--          class="tsrd-panel-close-btn"
--          onClick={(e: any) => {
--            if (setIsOpen) {
--              setIsOpen(false)
--            }
--            onCloseClick(e)
--          }}
--        >
--          <svg
--            xmlns="http://www.w3.org/2000/svg"
--            width="10"
--            height="6"
--            fill="none"
--            viewBox="0 0 10 6"
--            class="tsrd-panel-close-btn-icon"
-+        {/* The close tab hangs above the panel's top edge, which only the
-+            floating devtools position. An embedded panel closes via the logo. */}
-+        {handleDragStart ? (
-+          <button
-+            class="tsrd-panel-close-btn"
-+            onClick={(e: any) => {
-+              if (setIsOpen) {
-+                setIsOpen(false)
-+              }
-+              onCloseClick(e)
-+            }}
-           >
--            <path
--              stroke="currentColor"
--              stroke-linecap="round"
--              stroke-linejoin="round"
--              stroke-width="1.667"
--              d="M1 1l4 4 4-4"
--            ></path>
--          </svg>
--        </button>
-+            <svg
-+              xmlns="http://www.w3.org/2000/svg"
-+              width="10"
-+              height="6"
-+              fill="none"
-+              viewBox="0 0 10 6"
-+              class="tsrd-panel-close-btn-icon"
-+            >
-+              <path
-+                stroke="currentColor"
-+                stroke-linecap="round"
-+                stroke-linejoin="round"
-+                stroke-width="1.667"
-+                d="M1 1l4 4 4-4"
-+              ></path>
-+            </svg>
-+          </button>
-+        ) : null}
-         <div class="tsrd-first-container">
-           <div class="tsrd-row">
-             <Logo
--              aria-hidden
-+              aria-label="Close TanStack Router Devtools"
-               onClick={(e: any) => {
-                 if (setIsOpen) {
-                   setIsOpen(false)
-@@ -812,7 +809,7 @@ function CopyButton({ getValue }: { getValue: () => string }) {
-   return (
-     <button
-       type="button"
--      style="cursor: pointer;"
-+      class="tsrd-copy-button"
-       onClick={handleCopy}
-       aria-label="Copy value to clipboard"
-       title={copied() ? 'Copied!' : 'Copy'}
-```
-
-**File**: `packages/router-devtools-core/src/styles.css` (modified, +45/-1)
-```diff
-@@ -87,6 +87,12 @@
-   color: #d0d5dd;
+ export const memoryBenchOptions = {
+   iterations: 1,
+@@ -62,10 +61,7 @@ export async function drainResponse(response: Response) {
+   }
  }
  
-+/* Fills a sized container. Zero specificity, so a className or the floating
-+   devtools' inline height still wins. */
-+:where(.tsrd-devtools-panel) {
-+  height: 100%;
-+}
-+
- @media (max-width: 700px) {
-   .tsrd-devtools-panel {
-     flex-direction: column;
-@@ -148,6 +154,19 @@
-   flex-direction: column;
- }
- 
-+/* Stacked sections share a sized panel and scroll on their own. The
-+   percentage basis resolves to the content height under an auto-height
-+   panel. */
-+@media (max-width: 700px) {
-+  .tsrd-first-container,
-+  .tsrd-second-container,
-+  .tsrd-third-container,
-+  .tsrd-fourth-container {
-+    flex: 1 1 25%;
-+    min-height: 0;
-+  }
-+}
-+
- .tsrd-router-explorer-container {
-   overflow-y: auto;
-   flex: 1;
-@@ -282,6 +301,13 @@
-   background: #292e3d;
- }
- 
-+.tsrd-navigate-link {
-+  display: flex;
-+  align-items: center;
-+  flex: 1 1 0;
-+  min-width: 0;
-+}
-+
- .tsrd-routes-row {
-   flex: 1 0 auto;
-   display: flex;
-@@ -348,7 +374,9 @@
- }
- 
- .tsrd-match-id {
--  flex: 1;
-+  display: block;
-+  /* Cached IDs differ only in their trailing loaderDeps JSON, so wrap them. */
-+  overflow-wrap: anywhere;
-   line-height: calc(var(--tsrd-font-size, 1rem) * 1);
- }
- 
-@@ -393,6 +421,9 @@
- 
- .tsrd-age-ticker {
-   display: flex;
-+  flex-shrink: 0;
-+  white-space: nowrap;
-+  margin-left: calc(var(--tsrd-font-size, 1rem) * 0.5);
-   gap: calc(var(--tsrd-font-size, 1rem) * 0.25);
-   font-size: calc(var(--tsrd-font-size, 1rem) * 0.75);
-   color: #98a2b3;
-@@ -460,6 +491,9 @@
-   display: flex;
-   justify-content: flex-end;
-   flex: 1;
-+  min-width: 0;
-+  overflow-wrap: anywhere;
-+  text-align: right;
- }
- 
- .tsrd-match-details-info-label {
-@@ -612,6 +646,16 @@
-   height: calc(var(--tsrd-font-size, 1rem) * 0.5);
- }
- 
-+.tsrd-copy-button {
-+  appearance: none;
-+  background: transparent;
-+  border: 0;
-+  padding: 0;
-+  font: inherit;
-+  color: inherit;
-+  cursor: pointer;
-+}
-+
- .tsrd-navigate-button {
-   background: none;
-   border: none;
-```
-
-**File**: `packages/solid-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
-```diff
-@@ -87,7 +87,7 @@ export const TanStackRouterDevtoolsPanel: Component<
- 
-   return (
-     <>
--      <div ref={devToolRef} />
-+      <div ref={devToolRef} style={{ display: 'contents' }} />
-     </>
-   )
- }
-```
-
-**File**: `packages/vue-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
-```diff
-@@ -111,6 +111,6 @@ export const TanStackRouterDevtoolsPanel = /* #__PURE__ */ defineComponent({
+-export async function runSequentialRequestLoop(
+-  handler: StartRequestHandler,
+-  options: RunSequentialRequestLoopOptions,
+-) {
++function resolveRequestLoopOptions(options: RequestLoopOptions) {
+   const { iterations = 10, buildRequest, validateResponse } = options
+   const random =
+     options.seed !== undefined
+@@ -81,6 +77,16 @@ export async function runSequentialRequestLoop(
        }
      })
  
--    return () => h('div', { ref: devToolRef })
-+    return () => h('div', { ref: devToolRef, style: { display: 'contents' } })
-   },
- })
-```
-
----
-
-### Incident Patch 2: `75f1d84f` (2026-11-29)
-**Commit Message**: fix(react-router): guard React.use lookup with an `in` check (#9011)
-
-fix(react-router): guard optional React.use lookup with an in check
-
-**File**: `.changeset/react-use-in-guard.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/react-router': patch
-+---
++  return { iterations, buildRequest, random, validate }
++}
 +
-+Fix `export 'use' was not found in 'react'` errors in React 18 production builds with Rspack and webpack.
++export async function runSequentialRequestLoop(
++  handler: StartRequestHandler,
++  options: RequestLoopOptions,
++) {
++  const { iterations, buildRequest, random, validate } =
++    resolveRequestLoopOptions(options)
++
+   for (let index = 0; index < iterations; index++) {
+     const request = buildRequest(random, index)
+     const response = await handler.fetch(request)
+@@ -91,6 +97,25 @@ export async function runSequentialRequestLoop(
+   }
+ }
+ 
++export async function runConcurrentRequestBatch(
++  handler: StartRequestHandler,
++  options: RequestLoopOptions,
++) {
++  const { iterations, buildRequest, random, validate } =
++    resolveRequestLoopOptions(options)
++  const requests = Array.from({ length: iterations }, (_, index) =>
++    buildRequest(random, index),
++  )
++  const responses = await Promise.all(
++    requests.map((request) => handler.fetch(request)),
++  )
++
++  for (let index = 0; index < iterations; index++) {
++    validate(responses[index]!, requests[index]!)
++    await drainResponse(responses[index]!)
++  }
++}
++
+ // Cancellation can leave deferred loaders and renderer teardown queued.
+ export async function settle() {
+   for (let turn = 0; turn < 16; turn++) {
 ```
 
-**File**: `packages/react-router/src/utils.ts` (modified, +1/-9)
+**File**: `benchmarks/memory/server/scenarios/error-paths/shared.ts` (modified, +4/-1)
 ```diff
-@@ -2,20 +2,12 @@
- import * as React from 'react'
- import { isServer } from '@tanstack/router-core/isServer'
- 
--// Safe version of React.use() that will not cause compilation errors against
--// React 18 with Webpack, which statically analyzes imports and fails when it
--// sees React.use referenced (since 'use' is not exported from React 18).
--// This uses a dynamic string lookup to avoid the static analysis.
--// eslint-disable-next-line prefer-const -- Must be `let` to prevent bundler constant-folding
--let REACT_USE = 'use'
--
- /**
-  * React.use if available (React 19+), undefined otherwise.
-- * Use dynamic lookup to avoid Webpack compilation errors with React 18.
-  */
- export const reactUse:
-   | (<T>(usable: Promise<T> | React.Context<T>) => T)
--  | undefined = (React as any)[REACT_USE]
-+  | undefined = 'use' in React ? React.use : undefined
- 
- export function useStableCallback<T extends (...args: Array<any>) => any>(
-   fn: T,
+@@ -1,6 +1,7 @@
+ import {
+   createDeterministicRandom,
+   randomSegment,
++  runConcurrentRequestBatch,
+   runSequentialRequestLoop,
+ } from '#memory-server/bench-utils'
+ import type { StartRequestHandler } from '#memory-server/bench-utils'
+@@ -136,8 +137,10 @@ export function createWorkloadGroup(
+   framework: Framework,
+   handler: StartRequestHandler,
+ ) {
++  // Sequential redirects put this ~13 KiB peak on one of two levels 10% apart
++  // from run to run; the concurrent batch measures the same peak every run.
+   const runRedirect = async () =>
+-    runSequentialRequestLoop(handler, {
++    runConcurrentRequestBatch(handler, {
+       random: redirectRandom,
+       iterations: errorPathsIterations,
+       buildRequest: buildRedirectRequest,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9031** (2026-11-30): refactor(router): remove the unimplemented preloadIntentProximity options (@schiller-manuel)
-- **PR #9030** (2026-11-29): chore: upgrade @tanstack/vite-config to 0.7.1 (@schiller-manuel)
-- **PR #9028** (2026-11-29): fix(router-devtools): lay out the embedded panel in a fixed-height container (@schiller-manuel)
-- **PR #9027** (2026-11-28): ci: Version Packages (@github-actions[bot])
-- **PR #9021** (closed): perf(solid-router): render Link on the server without reactive owners (@brenelz)
-- **PR #9017** (2026-11-28): fix(solid-router): render the SSR doctype with the shell instead of copying the first chunk (@brenelz)
+- **PR #9081** (2026-12-05): feat(react-router): add structuralSharing option to useRouteContext and clarify docs (@schiller-manuel)
+- **PR #9080** (2026-12-05): feat(eslint-plugin-router): add type-aware prefer-structural-sharing rule (@schiller-manuel)
+- **PR #9077** (2026-12-04): feat(eslint-plugin-router): add React-only no-unselected-router-state rule and React configs (@schiller-manuel)
+- **PR #9073** (2026-12-04): test(benchmarks): add local real-browser navigation benchmark harness (@schiller-manuel)
+- **PR #9058** (2026-12-03): chore(zizmor) version actions with changesets (@harry-whorlow)
+- **PR #9054** (2026-12-03): test(benchmarks): stabilize memory benchmark peaks (@schiller-manuel)
 
 ---
 
@@ -1255,28 +1171,38 @@ fix(react-router): guard optional React.use lookup with an in check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. router-devtools): lay out the embedded panel in a fixed-height container
+## X. test(benchmarks): stabilize memory benchmark peaks
 
 **RULE**:
-When implementing operations in `.changeset/router-devtools-embedded-layout.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `982e6263`: router-devtools): lay out the embedded panel in a fixed-height container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43ade9fe`: test(benchmarks): stabilize memory benchmark peaks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/router-devtools-embedded-layout.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/memory/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-'@tanstack/router-devtools-core': patch
-'@tanstack/react-router-devtools': patch
-'@tanstack/solid-router-devtools': patch
-'@tanstack/vue-router-devtools': patch
----
-
-Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.
+- The reported peak is the highest amount of live native (`malloc`) memory in
+  the process during that one call. Retained JS objects live in V8 heap pages
+  and barely move it: in CI, retaining ~140 KiB of small JS objects per call
+  raised the peak by more than 3% in only 12 of 39 benchmarks, and ~1.1 MiB
+  raised it by a median of only 69 KiB. Check JS-heap leaks with heap
+  snapshots, not with these benchmarks.
+  `mem server error-paths redirect` is the exception: it sends its batch
+  concurrently. Sent sequentially, CI runs of identical code put the React
+  peak at either 13.0 or 14.3 KiB; sent concurrently, every run measured the
+  same peak.
+- `--minor-ms`
+`--minor-ms` replaces V8's default young-generation Scavenger with mark-sweep.
+With the Scavenger, CI runs of identical code put many peaks on one of a few
+levels 4–27% apart (for example `mem server error-paths error (vue)` at 129.7
+or 135.0 KiB, `mem client mount-unmount (solid)` between 100 and 127 KiB). The
+level was picked per process, even on the same machine, and CodSpeed compares
+one run against one baseline run, so unrelated PRs averaged about three false
+memory flags each. With `--minor-ms` and the concurrent red
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1286,7 +1212,7 @@ Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `982e6263` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43ade9fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

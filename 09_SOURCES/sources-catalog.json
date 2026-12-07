@@ -11383,10 +11383,10 @@
     "repository": "TanStack/router",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/router",
-    "sourceVersion": "7d3d3cac",
+    "sourceVersion": "b8fbe034",
     "license": "MIT",
-    "contentHash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
-    "lastHarvestedAt": "2026-12-03T09:17:52.829Z",
+    "contentHash": "34de9258799a6c50c02c08bd8b488ba2946b134cd1a0252d65f3e3466de03f9f",
+    "lastHarvestedAt": "2026-12-07T16:32:16.349Z",
     "learningId": "learn-github-tanstack-router"
   },
   "hf-tencent-hy-simulmt-30b-a3b-fp8": {

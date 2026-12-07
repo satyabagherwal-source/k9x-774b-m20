@@ -16919,3 +16919,4 @@
 | `CYCLE-20261207-I9VR` | `2026-12-07T16:00:13.959Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12796` | Yes (`0d6c4d8e...`) |
 | `CYCLE-20261207-W1GM` | `2026-12-07T16:10:56.230Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12797` | Yes (`6aa0d2f1...`) |
 | `CYCLE-20261207-W56R` | `2026-12-07T16:11:01.059Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12798` | Yes (`57760d95...`) |
+| `CYCLE-20261207-NH7C` | `2026-12-07T16:32:16.344Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12799` | Yes (`34de9258...`) |

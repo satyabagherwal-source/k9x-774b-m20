@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T16:21:50.135Z",
+  "last_updated": "2026-12-07T16:32:25.865Z",
   "total_records": 3584,
   "domains": {
     "A": {
@@ -10317,8 +10317,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8eb2ccecc4e40c07e4dafe2897fc58c305bcff44ff1b8b9c6c7e88f95f50d973",
-      "created_at": "2026-12-07T16:21:48.666Z"
+      "content_hash": "44683d929ac99b73dbe7907609a1b3a8e26ddd9d8e52d760e6a04322eafcd5b4",
+      "created_at": "2026-12-07T16:32:25.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12975,8 +12975,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "ff323162bc131046ed9ec5695aaa8f2b2cdd0269faae35fd007a20ee48d7a4a6",
-      "created_at": "2026-12-07T16:21:47.196Z"
+      "content_hash": "facb10c91bb8be8abe204e202258b50ae354d0c5c3d5acd6cac8c70fbb79f1f9",
+      "created_at": "2026-12-07T16:32:24.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -49827,8 +49827,8 @@
       "title": "Technical Construction Intelligence: TanStack/router Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-technical-construction-intelligence-tanstack-router-core-invaria.md",
       "repository": "TanStack/router",
-      "content_hash": "076939c8e103ace5ba7a4bdfc42ba8efeb439a98e844b01d6a2fe3fa9634bef4",
-      "created_at": "2026-12-03T09:17:53.590Z"
+      "content_hash": "7d3377a8154ca4db6f725ce7f68118f72c8ce377f93e08fafc7f6261c74bafa6",
+      "created_at": "2026-12-07T16:32:16.922Z"
     },
     "DOM-B-67232C2A": {
       "record_id": "DOM-B-67232C2A",
@@ -49879,8 +49879,8 @@
       "title": "Technical Construction Intelligence: tanstack-router-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-learnings-technical-construction-intelligence-tanstack-router-le.md",
       "repository": "tanstack-router-learnings",
-      "content_hash": "cdd428b179d8f690585bfde925a4827a09774f1a9c7e12ed0ffccd5ba8d168e8",
-      "created_at": "2026-12-03T09:18:02.574Z"
+      "content_hash": "7cd140e56954585e9fe6e104d0e4944f500e458ec1e6492eb4f2ca040b66872d",
+      "created_at": "2026-12-07T16:32:23.240Z"
     },
     "DOM-K-287B8757": {
       "record_id": "DOM-K-287B8757",
