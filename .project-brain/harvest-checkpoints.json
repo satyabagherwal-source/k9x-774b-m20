@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T07:15:27.138Z",
+  "last_updated": "2026-12-07T07:27:23.288Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "1106899b3eb813eb7ea5a9b832a05060378af4946ce8db5971a3f0066171af54",
-      "verified_at": "2026-11-30T19:05:54.528Z",
+      "content_hash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
+      "verified_at": "2026-12-07T07:27:23.286Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:05:54.528Z"
+      "last_updated": "2026-12-07T07:27:23.286Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "9678210c12f3359a47718cb9c5073a1982f031a0a1efd0d803fd939896acef51",
-      "verified_at": "2026-12-05T22:54:11.056Z",
+      "content_hash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
+      "verified_at": "2026-12-07T07:27:18.667Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:54:11.056Z"
+      "last_updated": "2026-12-07T07:27:18.667Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -14091,14 +14091,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-htmlparser2",
-      "content_hash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
-      "verified_at": "2026-12-03T02:41:40.378Z",
+      "content_hash": "b2593b1d4de3866c62200004f65a8308d17dceffb16edb3be598f0162151d012",
+      "verified_at": "2026-12-07T07:27:20.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:41:40.378Z"
+      "last_updated": "2026-12-07T07:27:20.420Z"
     },
     "inikulin/parse5": {
       "repository": "inikulin/parse5",

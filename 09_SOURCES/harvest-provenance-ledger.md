@@ -16853,3 +16853,6 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `528195c2` | Multi-dimensional audit evidence | 2026-12-07T07:15:23.500Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `dcbe4b84` | Multi-dimensional audit evidence | 2026-12-07T07:15:25.021Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `2a153c97` | Multi-dimensional audit evidence | 2026-12-07T07:15:27.127Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `f27ae55b` | Multi-dimensional audit evidence | 2026-12-07T07:27:18.655Z |
+| `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `54881563` | Multi-dimensional audit evidence | 2026-12-07T07:27:20.409Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `8d99412b` | Multi-dimensional audit evidence | 2026-12-07T07:27:23.272Z |

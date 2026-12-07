@@ -16820,3 +16820,6 @@
 | `CYCLE-20261207-RBON` | `2026-12-07T07:15:23.495Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12714` | Yes (`3a3742af...`) |
 | `CYCLE-20261207-RCUW` | `2026-12-07T07:15:25.016Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12715` | Yes (`532f15a3...`) |
 | `CYCLE-20261207-REHE` | `2026-12-07T07:15:27.122Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12716` | Yes (`2ba112ce...`) |
+| `CYCLE-20261207-6NI2` | `2026-12-07T07:27:18.650Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12717` | Yes (`26a56918...`) |
+| `CYCLE-20261207-6OUR` | `2026-12-07T07:27:20.403Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12718` | Yes (`b2593b1d...`) |
+| `CYCLE-20261207-6R2A` | `2026-12-07T07:27:23.266Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12719` | Yes (`7d4a57f2...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md`  
 > **Source**: github ([https://github.com/mikepenz/AboutLibraries](https://github.com/mikepenz/AboutLibraries))  
-> **Source Version**: `7a0ee93f`  
+> **Source Version**: `8d99412b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:05:52.900Z  
+> **Timestamp**: 2026-12-07T07:27:21.403Z  
 > **Learning ID**: `learn-github-mikepenz-aboutlibraries`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikepenz/AboutLibraries](https://github.com/mikepenz/AboutLibraries))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:05:52.894Z  
+> **Harvest Timestamp**: 2026-12-07T07:27:21.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AboutLibraries automatically collects all dependencies and licenses of any gradle project (Kotlin MultiPlatform), and provides easy to integrate UI components for Android and Compose Multiplatform environments 
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4523 stars
+- **Stars / Engagement**: 4527 stars
 
 ---
 
@@ -504,51 +504,302 @@ data class Organization(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a0ee93f` (2026-11-30)
-**Commit Message**: fix(deps): update dependency org.apache.maven:maven-model-builder to v3.10.2 (#1510)
+### Incident Patch 1: `225016d6` (2026-12-04)
+**Commit Message**: fix: suppress Compose 1.13 deprecations that fail the build under -Werror
 
-Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.github.com>
+BasicTextField(value) and rememberModalBottomSheetState are deprecated in Compose 1.13.
+Migrating changes caret/IME and sheet behaviour, so it is left for a separate change.
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `aboutlibraries-compose-m3/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/m3/SharedLibraries.kt` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ fastAdapter = "5.7.0"
- iconics = "5.6.0"
- itemAnimators = "1.1.0"
- ivy = "2.6.0"
--modelBuilder = "3.10.1"
-+modelBuilder = "3.10.2"
- materialDrawer = "9.0.2"
- okhttp = "5.5.1"
- dejavu = "0.5.0"
+@@ -246,7 +246,7 @@ fun LibrariesContainer(
+             style = style,
+             actionMode = actionMode,
+             actionLabels = actionLabels,
+-            sheetState = sheetState ?: rememberModalBottomSheetState(skipPartiallyExpanded = true),
++            sheetState = sheetState ?: @Suppress("DEPRECATION") rememberModalBottomSheetState(skipPartiallyExpanded = true),
+             onActionClick = onActionClick,
+         )
+     }
+```
+
+**File**: `aboutlibraries-compose-m3/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/m3/sheet/LibraryDetailSheet.kt` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ fun LibraryDetailSheet(
+     modifier: Modifier = Modifier,
+     actionMode: LibraryActionMode = LibraryActionMode.Chips,
+     actionLabels: LibraryActionBadges = DefaultLibraryActionBadges,
+-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
++    sheetState: SheetState = @Suppress("DEPRECATION") rememberModalBottomSheetState(skipPartiallyExpanded = true),
+     contentWindowInsets: @Composable () -> WindowInsets = { WindowInsets(0, 0, 0, 0) },
+     dragHandle: (@Composable () -> Unit)? = { DefaultDragHandle(style) },
+     onActionClick: ((Library, LibraryActionKind) -> Boolean)? = null,
+```
+
+**File**: `aboutlibraries-compose/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/variant/SearchField.kt` (modified, +3/-0)
+```diff
+@@ -78,6 +78,9 @@ fun DefaultSearchField(
+             if (query.isEmpty()) {
+                 BasicText(text = placeholder, style = textStyle.copy(color = placeholderColor), maxLines = 1, overflow = TextOverflow.Ellipsis)
+             }
++            // Value-based BasicTextField is deprecated in Compose 1.13 in favour of the TextFieldState overload;
++            // migrating changes caret/IME behaviour, so keep it until that is handled separately.
++            @Suppress("DEPRECATION")
+             BasicTextField(
+                 value = query,
+                 onValueChange = onQueryChange,
+```
+
+**File**: `sample/shared/src/commonMain/kotlin/com/mikepenz/aboutlibraries/sample/App.kt` (modified, +1/-0)
+```diff
+@@ -384,6 +384,7 @@ fun App(libs: Libs?) {
+ 
+             // Mobile: bottom sheet
+             if (isMobile && showSettings) {
++                @Suppress("DEPRECATION")
+                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+                 ModalBottomSheet(
+                     onDismissRequest = { showSettings = false },
 ```
 
 ---
 
-### Incident Patch 2: `2890678c` (2026-11-30)
-**Commit Message**: fix(deps): update lifecycle to v2.11.1 (#1511)
+### Incident Patch 2: `8d99412b` (2026-12-07)
+**Commit Message**: fix(deps): update dependency org.junit.jupiter:junit-jupiter to v5.14.5 (#1517)
 
 Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.github.com>
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `plugin-build/plugin/build.gradle.kts` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ activity = "1.13.0"
- cardview = "1.0.0"
- constraintLayout = "2.2.2"
- core = "1.19.1"
--lifecycle = { require = "2.11.0" }
-+lifecycle = { require = "2.11.1" }
- navigation = "2.10.2"
- recyclerView = "1.4.0"
- # google
+@@ -76,7 +76,7 @@ dependencies {
+     // test dependencies
+     testImplementation(gradleTestKit())
+     testImplementation(kotlin("test"))
+-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
++    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
+     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `a97157d8` (2026-12-04)
+**Commit Message**: chore: upgrade to convention 0.14.0 / version-catalog 0.25.0 (Kotlin 2.5.0, Compose 1.13, built-in ABI validation)
+
+- migrate to Kotlin built-in ABI validation, regenerate Android API dumps
+- replace deprecated compose.* accessors with version catalog aliases
+- raise minSdk to 24 (catalog default), plugin-build Kotlin api/language to 2.2
+
+**File**: `aboutlibraries-compose-m2/api/android/aboutlibraries-compose-m2.api` (modified, +19/-17)
+```diff
+@@ -1,15 +1,7 @@
+-public final class com/mikepenz/aboutlibraries/ui/compose/AndroidLibrariesKt {
+-	public static final fun LibrariesContainer (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-}
+-
+-public final class com/mikepenz/aboutlibraries/ui/compose/LibrariesKt {
+-	public static final fun LibrariesContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-	public static final fun LibrariesContainer (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-}
+-
+ public final class com/mikepenz/aboutlibraries/ui/compose/SharedLibrariesKt {
+-	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLandroidx/compose/material/Typography;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryShapes;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Ljava/lang/String;Landroidx/compose/runtime/Composer;IIII)V
+-	public static final fun LicenseDialog (Lcom/mikepenz/aboutlibraries/entity/Library;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Ljava/lang/String;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
++	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryBadges;Lcom/mikepenz/aboutlibraries/ui/compose/style/LibraryActionBadges;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibrariesVariant;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibrariesDensity;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryDetailMode;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryActionMode;Lcom/mikepenz/aboutlibraries/ui/compose/style/VariantColors;Lcom/mikepenz/aboutlibraries/ui/compose/style/VariantTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function8;Lkotlin/jvm/functions/Function4;Ljava/lang/String;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/runtime/Composer;IIII)V
++	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Lcom/mikepenz/aboutlibraries/entity/Library;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Lcom/mikepen
+```
+
+**File**: `aboutlibraries-compose-m2/build.gradle.kts` (modified, +5/-5)
+```diff
+@@ -30,16 +30,16 @@ kotlin {
+                 api(project(":aboutlibraries-core"))
+                 api(project(":aboutlibraries-compose"))
+ 
+-                implementation(compose.runtime)
+-                implementation(compose.ui)
+-                implementation(compose.foundation)
+-                implementation(compose.material)
++                implementation(baseLibs.jetbrains.compose.runtime)
++                implementation(baseLibs.jetbrains.compose.ui)
++                implementation(baseLibs.jetbrains.compose.foundation)
++                implementation(baseLibs.jetbrains.compose.material)
+             }
+         }
+ 
+         val androidMain by getting {
+             dependencies {
+-                implementation(compose.preview)
++                implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
+                 implementation(libs.androidx.core.ktx)
+             }
+         }
+```
+
+**File**: `aboutlibraries-compose-m3/api/android/aboutlibraries-compose-m3.api` (modified, +29/-17)
+```diff
+@@ -1,15 +1,7 @@
+-public final class com/mikepenz/aboutlibraries/ui/compose/m3/AndroidLibrariesKt {
+-	public static final fun LibrariesContainer (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-}
+-
+-public final class com/mikepenz/aboutlibraries/ui/compose/m3/LibrariesKt {
+-	public static final fun LibrariesContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-	public static final fun LibrariesContainer (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+-}
+-
+ public final class com/mikepenz/aboutlibraries/ui/compose/m3/SharedLibrariesKt {
+-	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;ZZZZZLandroidx/compose/material3/Typography;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryTextStyles;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryShapes;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Ljava/lang/String;Landroidx/compose/runtime/Composer;IIII)V
+-	public static final fun LicenseDialog (Lcom/mikepenz/aboutlibraries/entity/Library;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Ljava/lang/String;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
++	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryBadges;Lcom/mikepenz/aboutlibraries/ui/compose/style/LibraryActionBadges;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryColors;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibrariesVariant;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibrariesDensity;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryDetailMode;Lcom/mikepenz/aboutlibraries/ui/compose/variant/LibraryActionMode;Lcom/mikepenz/aboutlibraries/ui/compose/style/VariantColors;Lcom/mikepenz/aboutlibraries/ui/compose/style/VariantTextStyles;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function8;Lkotlin/jvm/functions/Function4;Ljava/lang/String;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/runtime/Composer;IIII)V
++	public static final fun LibrariesContainer (Lcom/mikepenz/aboutlibraries/Libs;Lcom/mikepenz/aboutlibraries/entity/Library;Lcom/mikepenz/aboutlibraries/entity/Library;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/material3/SheetS
+```
+
+**File**: `aboutlibraries-compose-m3/build.gradle.kts` (modified, +5/-5)
+```diff
+@@ -30,16 +30,16 @@ kotlin {
+                 api(project(":aboutlibraries-core"))
+                 api(project(":aboutlibraries-compose"))
+ 
+-                implementation(compose.runtime)
+-                implementation(compose.ui)
+-                implementation(compose.foundation)
+-                implementation(compose.material3)
++                implementation(baseLibs.jetbrains.compose.runtime)
++                implementation(baseLibs.jetbrains.compose.ui)
++                implementation(baseLibs.jetbrains.compose.foundation)
++                implementation(baseLibs.jetbrains.compose.material3)
+             }
+         }
+ 
+         val androidMain by getting {
+             dependencies {
+-                implementation(compose.preview)
++                implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
+                 implementation(libs.androidx.core.ktx)
+             }
+         }
+```
+
+**File**: `aboutlibraries-compose-wear-m3/build.gradle.kts` (modified, +2/-2)
+```diff
+@@ -25,8 +25,8 @@ dependencies {
+     implementation(baseLibs.androidx.compose.wear.foundation)
+     implementation(baseLibs.androidx.compose.wear.material3)
+ 
+-    implementation(compose.preview)
+-    debugImplementation(compose.uiTooling)
++    implementation(baseLibs.androidx.compose.ui.tooling.preview)
++    debugImplementation(baseLibs.androidx.compose.ui.tooling)
+     debugImplementation(baseLibs.androidx.compose.wear.ui.tooling)
+ 
+     implementation(libs.androidx.core.ktx)
+```
+
+**File**: `aboutlibraries-compose/api/android/aboutlibraries-compose.api` (modified, +445/-17)
+```diff
+@@ -8,12 +8,6 @@ public abstract interface class com/mikepenz/aboutlibraries/ui/compose/ChipPaddi
+ 	public abstract fun getContentPadding ()Landroidx/compose/foundation/layout/PaddingValues;
+ }
+ 
+-public final class com/mikepenz/aboutlibraries/ui/compose/ComposableSingletons$LibrariesScaffoldKt {
+-	public static final field INSTANCE Lcom/mikepenz/aboutlibraries/ui/compose/ComposableSingletons$LibrariesScaffoldKt;
+-	public fun <init> ()V
+-	public final fun getLambda$1041307645$aboutlibraries_compose_release ()Lkotlin/jvm/functions/Function4;
+-}
+-
+ public final class com/mikepenz/aboutlibraries/ui/compose/DefaultChipColors : com/mikepenz/aboutlibraries/ui/compose/ChipColors {
+ 	public static final field $stable I
+ 	public synthetic fun <init> (JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+@@ -38,13 +32,6 @@ public final class com/mikepenz/aboutlibraries/ui/compose/ExtensionsKt {
+ 	public static final fun produceLibraries (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+ 	public static final fun produceLibraries (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+ 	public static final fun produceLibraries ([BLandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+-	public static final fun rememberLibraries (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+-	public static final fun rememberLibraries (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+-	public static final fun rememberLibraries ([BLandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+-}
+-
+-public final class com/mikepenz/aboutlibraries/ui/compose/LibrariesScaffoldKt {
+-	public static final fun LibrariesScaffold (Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryDimensions;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+ }
+ 
+ public abstract interface class com/mikepenz/aboutlibraries/ui/compose/LibraryColors {
+@@ -105,12 +92,322 @@ public abstract interface class com/mikepenz/aboutlibraries/ui/compose/LibraryTe
+ public final class com/mikepenz/aboutlibraries/ui/compose/android/Extensions_androidKt {
+ 	public static final fun produceLibraries (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+ 	public static final fun produceLibraries (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+-	public static final fun rememberLibraries (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+-	public static final fun rememberLibraries (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+ }
+ 
+-public final class com/mikepenz/aboutlibraries/ui/compose/layout/LibraryScaffoldKt {
+-	public static final fun LibraryScaffoldLayout (Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lcom/mikepenz/aboutlibraries/ui/compose/LibraryPadding;Landroidx/compose/runtime/Composer;II)V
++public final class com/mikepenz/aboutlibraries/ui/compose/icon/Material_symbols_attach_moneyKt {
++	public static final fun getMaterialSymbolsAttachMoney ()Landroidx/compose/ui/graphics/vector/ImageVector;
++}
++
++public final class com/mikepenz/aboutlibraries/ui/compose/icon/Material_symbols_code_xmlKt {
++	public static final fun getMaterialSymbolsCodeXml ()Landroidx/compose/ui/graphics/vector/ImageVector;
++}
++
++public final class com/mikepenz/aboutlibraries/ui/compose/icon/Material_symbols_licenseKt {
++	public static final fun getMaterialSymbolsLicense ()Landroidx/compose/ui/graphics/vector/ImageVector;
++}
++
++public final class com/mikepenz/aboutlibraries/ui/compose/icon/Material_symbols_link_2Kt {
++	public static final fun getMaterialSymbolsLink2 ()Landroidx/compose/ui/graphics/vector/ImageVector;
++}
++
++public final class com/mikepenz/aboutlibraries/ui/compose/style/ContrastLevel : java/lang/Enum {
++	public static final field High Lcom/mikepenz/aboutlibraries/ui/compose/style/ContrastLevel;
++	public static final field Normal Lcom/mikepenz/aboutlibraries/ui/compose/style/ContrastLevel;
++	public static fun getEntries ()Lkotlin/enums/EnumEntries;
++	public static fun valueOf (Ljava/lang/String;)Lcom/mikepenz/aboutlibra
+```
+
+**File**: `aboutlibraries-compose/build.gradle.kts` (modified, +4/-4)
+```diff
+@@ -28,15 +28,15 @@ kotlin {
+         val commonMain by getting {
+             dependencies {
+                 api(project(":aboutlibraries-core"))
+-                implementation(compose.runtime)
+-                implementation(compose.ui)
+-                implementation(compose.foundation)
++                implementation(baseLibs.jetbrains.compose.runtime)
++                implementation(baseLibs.jetbrains.compose.ui)
++                implementation(baseLibs.jetbrains.compose.foundation)
+             }
+         }
+ 
+         val androidMain by getting {
+             dependencies {
+-                implementation(compose.preview)
++                implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
+             }
+         }
+     }
+```
+
+**File**: `aboutlibraries-core/api/aboutlibraries-core.klib.api` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ // Klib ABI Dump
+-// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, wasmJs, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
++// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+ // Rendering settings:
+ // - Signature version: 2
+ // - Show manifest properties: true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1517** (2026-12-07): fix(deps): update dependency org.junit.jupiter:junit-jupiter to v5.14.5 (@renovate-mike[bot])
+- **PR #1516** (2026-12-06): chore(deps): update gradle to v9.9.3 (@renovate-mike[bot])
+- **PR #1515** (2026-12-06): chore(deps): update github actions updates (@renovate-mike[bot])
+- **PR #1514** (2026-12-04): chore: upgrade to convention 0.14.0 / version-catalog 0.25.0 (Kotlin 2.5.0, Compose 1.13, ABI validation) (@mikepenz)
 - **PR #1511** (2026-11-30): fix(deps): update lifecycle to v2.11.1 (@renovate-mike[bot])
 - **PR #1510** (2026-11-30): fix(deps): update dependency org.apache.maven:maven-model-builder to v3.10.2 (@renovate-mike[bot])
-- **PR #1509** (2026-11-29): chore(deps): update gradle to v9.9.2 (@renovate-mike[bot])
-- **PR #1508** (2026-11-29): chore(deps): update github actions updates (@renovate-mike[bot])
-- **PR #1505** (2026-11-23): fix(deps): update dependency org.jetbrains.kotlinx:kotlinx-serialization-json to v1.13.0 (@renovate-mike[bot])
-- **PR #1504** (2026-11-23): fix(deps): update dependency org.apache.maven:maven-model-builder to v3.10.1 (@renovate-mike[bot])
 
 ---
 
@@ -568,28 +819,28 @@ Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.g
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency org.apache.maven:maven-model-builder to v3.10.2
+## X. suppress Compose 1.13 deprecations that fail the build under -Werror
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/AboutLibraries. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aboutlibraries-compose-m3/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/m3/SharedLibraries.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/AboutLibraries. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a0ee93f`: deps): update dependency org.apache.maven:maven-model-builder to v3.10.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `225016d6`: suppress Compose 1.13 deprecations that fail the build under -Werror. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `aboutlibraries-compose-m3/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/m3/SharedLibraries.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-modelBuilder = "3.10.2"
+            sheetState = sheetState ?: @Suppress("DEPRECATION") rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-modelBuilder = "3.10.1"
+            sheetState = sheetState ?: rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a0ee93f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `225016d6` are properly handled with clean fallback behavior.

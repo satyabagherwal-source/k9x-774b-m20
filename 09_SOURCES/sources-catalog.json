@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "7a0ee93f",
+    "sourceVersion": "8d99412b",
     "license": "Apache-2.0",
-    "contentHash": "1106899b3eb813eb7ea5a9b832a05060378af4946ce8db5971a3f0066171af54",
-    "lastHarvestedAt": "2026-11-30T19:05:54.518Z",
+    "contentHash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
+    "lastHarvestedAt": "2026-12-07T07:27:23.272Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "d0293b49",
+    "sourceVersion": "f27ae55b",
     "license": "MIT",
-    "contentHash": "9678210c12f3359a47718cb9c5073a1982f031a0a1efd0d803fd939896acef51",
-    "lastHarvestedAt": "2026-12-05T22:54:11.045Z",
+    "contentHash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
+    "lastHarvestedAt": "2026-12-07T07:27:18.655Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -9363,10 +9363,10 @@
     "repository": "fb55/htmlparser2",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/htmlparser2",
-    "sourceVersion": "5f3d888f",
+    "sourceVersion": "54881563",
     "license": "MIT",
-    "contentHash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
-    "lastHarvestedAt": "2026-12-03T02:41:40.368Z",
+    "contentHash": "b2593b1d4de3866c62200004f65a8308d17dceffb16edb3be598f0162151d012",
+    "lastHarvestedAt": "2026-12-07T07:27:20.409Z",
     "learningId": "learn-github-fb55-htmlparser2"
   },
   "inikulin-parse5": {

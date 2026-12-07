@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:40:59.901Z",
+  "timestamp": "2026-12-07T07:27:28.458Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:40:59.901Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T07:27:28.458Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires-agent-of-empires-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `92f5506f`  
+> **Source Version**: `f27ae55b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:40:42.932Z  
+> **Timestamp**: 2026-12-07T07:27:16.815Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:40:42.758Z  
+> **Harvest Timestamp**: 2026-12-07T07:27:16.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5289 stars
+- **Stars / Engagement**: 5279 stars
 
 ---
 
@@ -107,16 +107,12 @@ export function toolCallMeta(toolCallId: string, label: string) {
 import * as acp from "@agentclientprotocol/sdk";
 import { Readable, Writable } from "node:stream";
 import { streamText, tool, stepCountIs, type ModelMessage } from "ai";
-import { anthropic } from "@ai-sdk/anthropic";
-import { openai } from "@ai-sdk/openai";
-import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { appendTurn, createTranscript, loadTranscript } from "./transcript.ts";
 import { toolCallMeta } from "./aoeMeta.ts";
 import { classifyKind } from "./toolKind.ts";
 import { createAgentStream } from "./transport.ts";
-
-const DEFAULT_MODEL = "claude-opus-4-7";
+import { DEFAULT_MODEL, pickModel } from "./model.ts";
 
 interface SessionState {
   pendingPrompt: AbortController | null;
@@ -352,25 +348,6 @@ function serialiseToolOutput(output: unknown): Record<string, unknown> {
   return { value: output };
 }
 
-/**
- * Map an `AOE_AGENT_MODEL` id onto a provider by bare prefix or an explicit
- * `provider:` prefix. Anything else hits the Anthropic fallback, so
- * local-model ids are not a valid configuration until an openai-compatible
- * branch exists.
- */
-function pickModel(modelId: string) {
-  const providers = [
-    { bare: "claude-", tag: "anthropic:", make: anthropic },
-    { bare: "gpt-", tag: "openai:", make: openai },
-    { bare: "gemini-", tag: "google:", make: google },
-  ];
-  for (const { bare, tag, make } of providers) {
-    if (modelId.startsWith(tag)) return make(modelId.slice(tag.length));
-    if (modelId.startsWith(bare)) return make(modelId);
-  }
-  return anthropic(modelId);
-}
-
 function startSession(sessionId: string, messages: ModelMessage[]): void {
   sessions.set(sessionId, {
     pendingPrompt: null,
@@ -393,7 +370,166 @@ function main() {
   acp
     .agent({ name: "aoe-agent" })
     .onRequest("initialize", ({ params }) => ({
-      protocolVersion: pa
+      protocolVersion: params.protocolVersion ?? acp.PROTOCOL_VERSION,
+      agentCapabilities: {
+        loadSession: Boolean(process.env.AOE_ARTIFACT_DIR),
+        promptCapabilities: {
+          image: false,
+          audio: false,
+        },
+      },
+    }))
+    .onRequest("authenticate", () => ({}))
+    .onRequest("session/new", async () => {
+      const sessionId = randomHexId();
+      const artifactDir = process.env.AOE_ARTIFACT_DIR;
+      // Best-effort: a non-writable artifact dir must not block the clear.
+      // The session runs ephemerally; a later load of a missing transcript
+      // resets context rather than replaying another session's history.
+      if (artifactDir) {
+        try {
+          await createTranscript(artifactDir, sessionId);
+        } catch (err) {
+          process.stderr.write(
+            
+```
+
+### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
+```
+/**
+ * Provider selection for `AOE_AGENT_MODEL`.
+ *
+ * `openai-compatible:<vendor>/<model>` addresses an OpenAI-compatible
+ * gateway: the part after the prefix is the request's `model`, unchanged.
+ * Every other id keeps the mapping it had before extraction (bare
+ * `claude-`/`gpt-`/`gemini-` prefixes, `anthropic:`/`openai:`/`google:`
+ * tags, and Anthropic for anything unrecognised), so no existing id starts
+ * routing somewhere new.
+ */
+
+import { anthropic } from "@ai-sdk/anthropic";
+import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+
+export const DEFAULT_MODEL = "claude-opus-4-7";
+
+/** `AOE_AGENT_MODEL` prefix that selects an OpenAI-compatible gateway. */
+export const GATEWAY_PREFIX = "openai-compatible:";
+
+/** Otari is the gateway AoE ships a default for; `OTARI_BASE_URL` overrides it. */
+export const DEFAULT_GATEWAY_BASE_URL = "https://api.otari.ai/api/v1";
+
+export type ModelRoute = {
+  provider: "anthropic" | "openai" | "google" | "openai-compatible";
+  modelId: string;
+};
+
+type Env = Record<string, string | undefined>;
+
+const PREFIXED_PROVIDERS = [
+  { bare: "claude-", tag: "anthropic:", provider: "anthropic" },
+  { bare: "gpt-", tag: "openai:", provider: "openai" },
+  { bare: "gemini-", tag: "google:", provider: "google" },
+] as const;
+
+export function resolveModelRoute(modelId: string): ModelRoute {
+  if (modelId.startsWith(GATEWAY_PREFIX)) {
+    const gatewayModelId = modelId.slice(GATEWAY_PREFIX.length);
+    if (!gatewayModelId) {
+      throw new Error(
+        `AOE_AGENT_MODEL=${GATEWAY_PREFIX} needs a gateway model id, ` +
+          `for example ${GATEWAY_PREFIX}anthropic/claude-fable-5`,
+      );
+    }
+    return { provider: "openai-compatible", modelId: gatewayModelId };
+  }
+  for (const { bare, tag, provider } of PREFIXED_PROVIDERS) {
+    if (modelId.startsWith(tag)) {
+      return { provider, modelId: modelId.slice(tag.length) };
+    }
+    if (modelId.startsWith(bare)) {
+      return { provider, modelId };
+    }
+  }
+  return { provider: "anthropic", modelId };
+}
+
+/** A gateway endpoint and the key that authenticates it. */
+export type Gateway = {
+  baseUrl: string;
+  apiKey: string | undefined;
+  /** The variable a missing key is reported against. */
+  keyVar: string;
+};
+
+function trimmed(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
+}
+
+/**
+ * The gateway this host configured, endpoint and key from the same pair. A pair
+ * counts only when its key is set, which is the rule `aoe setup` detects by: an
+ * `OTARI_BASE_URL` beside a complete OpenAI pair belongs to the pair, not to
+ * Otari. With no key at all, the Otari endpoint stays whatever `OTARI_BASE_URL`
+ * says and the missing key is reported.
+ */
+export function gateway(env: Env = process.env): Gateway {
+  const otariBase = trimmed(env.OTARI_BASE_URL)?.replace(/\/+$/, "");
+  const otariKey = trimmed(env.OTARI_API_KEY);
+  if (otariKey) {
+    return {
+      baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
+      apiKey: otariKey,
+      keyVar: "OTARI_API_KEY",
+    };
+  }
+  const openaiBase = trimmed(env.OPENAI_BASE_URL)?.replace(/\/+$/, "");
+  const openaiKey = trimmed(env.OPENAI_API_KEY);
+  if (openaiBase && openaiKey) {
+    return {
+      baseUrl: openaiBase,
+      apiKey: openaiKey,
+      keyVar: "OPENAI_API_KEY",
+    };
+  }
+  return {
+    baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
+    apiKey: undefined,
+    keyVar: "OTARI_API_KEY",
+  };
+}
+
+/** Gateway endpoint alone, for messages. */
+export function gatewayBaseUrl(env: Env = process.env): string {
+  return gateway(env).baseUrl;
+}
+
+export function pickModel(modelId: string, env: Env = process.env) {
+  const route = resolveModelRoute(modelId);
+  switch (route.provider) {
+    case "anthropic":
+      return anthropic(route.modelId);
+    case "openai":
+      return openai(route.modelId);
+    case "google":
+      return google(route.modelId);
+    case "openai-compatible": {
+      const { baseUrl, apiKey, keyVar } = gateway(env);
+      if (!apiKey) {
+        process.stderr.write(
+          `[aoe-agent] ${keyVar} is not set; requests to ${baseUrl} will be unauthenticated\n`,
+        );
+      }
+      return createOpenAICompatible({
+        name: "openai-compatible",
+        baseURL: baseUrl,
+        apiKey,
+      })(route.modelId);
+    }
+  }
+}
+
 ```
 
 ### Core Architecture Module: `acp-worker/aoe-agent/src/toolKind.ts`
@@ -673,7 +809,7 @@ if __name__ == "__main__":
 //! The between-prompt command loop over an established session, including
 //! the driven conversation reset.
 
-use crate::acp::state::Event;
+use crate::acp::state::{Event, TurnIdentity};
 use agent_client_protocol::v1::schema::{
     CancelNotification, McpServer, NewSessionRequest, NewSessionResponse, SessionConfigId,
     SessionConfigOption, SessionConfigValueId, SessionId, SetSessionConfigOptionRequest,
@@ -701,12 +837,14 @@ use crate::acp::acp_client::control::DaemonControlClient;
 use crate::acp::acp_client::control::{control_outcome_reason, prompt_outcome_to_response};
 use crate::acp::acp_client::delete::handle_delete_session_cmd;
 use crate::acp::acp_client::errors::acp_internal_error;
+use crate::acp::acp_client::errors::AcpError;
 use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
 use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
 };
 use crate::acp::acp_client::session_identity::ordered_session_request;
+use crate::acp::acp_client::turns::CancelOutcome;
 
 pub(super) struct Session {
     pub(super) connection: ConnectionTo<Agent>,
@@ -736,15 +874,36 @@ pub(super) struct Session {
     pub(super) pending_prompts: VecDeque<PromptInput>,
 }
 
+/// A named cancel whose control write failed: the turn is still live, so the
+/// caller is told the worker is not ready, never that the turn is gone.
+pub(super) fn control_write_failed(error: &agent_client_protocol::Error) -> AcpError {
+    warn!(target: "acp.protocol", %error, "named session/cancel was not written to the runner");
+    AcpError::NotRunning
+}
+
 impl Session {
     pub(super) async fn send_cancel(&self) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(false).await
+    }
+
+    /// A cancel naming a turn must not report `Requested` for a frame the
+    /// runner never got, so its failed control write is an error. An
+    /// unconditional cancel ignores it.
+    pub(super) async fn send_cancel_for(
+        &self,
+        expect: Option<TurnIdentity>,
+    ) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(expect.is_some()).await
+    }
+
+    async fn send_cancel_checked(&self, strict: bool) -> Result<(), agent_client_protocol::Error> {
         #[cfg(test)]
         let _gate = self.shared.cancel_send_gate.read().await;
         match self.control.as_ref() {
-            Some(control) => {
-                control.cancel().await;
-                Ok(())
-            }
+            Some(control) => match control.cancel().await {
+                Err(e) if strict => Err(acp_internal_error(e.to_string())),
+                _ => Ok(()),
+            },
             None => self
                 .connection
                 .send_notification(CancelNotification::new(self.acp_session_id.clone())),
@@ -847,12 +1006,13 @@ impl Session {
                             None => std::future::pending().await,
                         }
                     } => {
+                        let owner = shared.turns.current();
                         if shared.prompt_in_flight.swap(false, Ordering::Relaxed)
                             && shared.terminal_claim.claim()
                         {
                             self.stand_down_idle_completion();
                             *shared.cancel_deadline.lock().unwrap() = None;
-                            shared.publish_terminal("agent_unresponsive".into(), vec![]).await;
+                            shared.publish_terminal(owner, "agent_unresponsive".into(), vec![]).await;
                             break;
                         }
                         *shared.cancel_deadline.lock().unwrap() = None;
@@ -878,29 +1038,8 @@ impl Session {
                 }) => {
                     let _ = respond_to.send(self.cancel_child(session_id).await);
                 }
-                Some(ClientCmd::Cancel) => {
-                    if shared.adopted_turn_active.load(Ordering::Relaxed)
-                        && shared.prompt_in_flight.load(Ordering::Relaxed)
-                        && !shared.terminal_claim.claimed()
-                    {
-                        // Arm first: a control loss during the send keeps the deadline.
-                        self.request_cancel().await;
-                        self.send_cancel().await?;
-                        continue;
-                    }
-                    info!(target: "acp.protocol", "sending session/cancel (no prompt in flight)");
-                    // Not `?`: a dead connection is when the UI most needs
-                    // the synthetic Stopped below.
-                    if let Err(e) = self.send_cancel().await {
-                        warn!(
-                            target: "acp.protocol",
-                            error = %e,
-                            "session/cancel (no prompt in flight) notification failed; still emitting Stopped"
-                        );
-                    }
-                    // The UI thinks a turn is running but none is owned here;
-                    // a spurious Stopped while idle is a reducer no-op (#2237).
-                    self.stand_down_idle_comp
+                Some(ClientCmd::Cancel { expect, respond_to }) => {
+                    // A claimed terminal is already being published, so
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -1461,329 +1600,19 @@ impl Lease {
   
 ```
 
-### Core Architecture Module: `src/acp/state.rs`
-```
-//! `AcpState`: the structured view session state, folded from `Event`s by a single writer.
-
-use crate::daemon::PromptAttachmentRef;
-use crate::session::Status;
-use crate::time::Timestamp;
-use serde::{Deserialize, Serialize};
-use thiserror::Error;
-
-use super::approvals::{Approval, ApprovalDecision, Nonce};
-use super::elicitations::{Elicitation, ElicitationAnswer, ElicitationOutcome};
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct AcpSessionId(pub String);
-
-/// Which backend agent is running this session.
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct AgentName(pub String);
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PlanStep {
-    pub id: String,
-    pub title: String,
-    pub detail: Option<String>,
-    pub status: PlanStepStatus,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub enum PlanStepStatus {
-    Pending,
-    InProgress,
-    Done,
-    Cancelled,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Plan {
-    pub plan_id: String,
-    pub version: u32,
-    pub steps: Vec<PlanStep>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Todo {
-    pub id: String,
-    pub text: String,
-    pub completed: bool,
-}
-
-/// Ends an `args_preview` that was cut at the ingest cap.
-pub(crate) const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ToolCall {
-    pub id: String,
-    pub name: String,
-    /// ACP `ToolKind`, lowercased.
-    #[serde(default)]
-    pub kind: String,
-    /// Capped at 16 KB at ingest, control chars stripped.
-    pub args_preview: String,
-    /// The `prompt` argument in full, set only when `args_preview` was cut.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prompt: Option<String>,
-    pub started_at: Timestamp,
-    /// The sub-agent `Task` call this call runs under, from `_meta.claudeCode.parentToolUseId`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub parent_tool_call_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub memory_recall: Option<MemoryRecall>,
-    /// File diffs attached via ACP `ToolCallContent::Diff`.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub diffs: Vec<DiffPreview>,
-}
-
-/// Structured payload for a `memory_recall` tool call.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct MemoryRecall {
-    pub mode: String,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub paths: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub synthesized_text: Option<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct DiffPreview {
-    pub path: String,
-    pub old_text: Option<String>,
-    pub new_text: Option<String>,
-    pub created_at: Timestamp,
-}
-
-/// One renderable block of a tool call's completion, bridged from ACP `ToolCallContent`.
-/// Binary `data` fields carry base64.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub enum ToolOutputBlock {
-    Text {
-        text: String,
-    },
-    Image {
-        mime_type: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        uri: Option<String>,
-    },
-    Audio {
-        mime_type: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-    },
-    ResourceLink {
-        uri: String,
-        name: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        mime_type: Option<String>,
-    },
-    Resource {
-        uri: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        mime_type: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        text: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-    },
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ThinkingSignal {
-    pub started_at: Timestamp,
-}
-
-pub use aoe_daemon_client::RateLimitInfo;
-/// Maximum length of a standalone quota notice.
-pub(super) const AGENT_TEXT_MAX_CHARS: usize = 200;
-
-/// Recognize a provider quota notice without interpreting its reset time.
-pub(crate) fn rate_limit_from_agent_text(text: &str) -> Option<RateLimitInfo> {
-    let text = text.trim();
-    if text.is_empty() || text.contains('\n') || text.chars().count() > AGENT_TEXT_MAX_CHARS {
-        return None;
-    }
-    let lower = text.to_lowercase().replace('\u{2019}', "'");
-    let clause = lower
-        .split(['·', '∙', '|'])
-        .next()
-        .unwrap_or_default()
-        .trim();
-    const WINDOWS: [&str; 8] = [
-        "5-hour",
-        "five-hour",
-        "session",
-        "daily",
-        "weekly",
-        "monthly",
-        "usage",
-        "opus",
-    ];
-    let named_window = clause
-        .strip_prefix("you've hit your")
-        .and_then(|rest| rest.strip_suffix("limit"))
-        .is_some_and(|name| name.split_whitespace().all(|word| WINDOWS.contains(&word)));
-    let matched = named_window
-        || matches!(
-            clause,
-            "usage limit reached" | "claude usage limit reached" | "claude ai usage limit reached"
-        );
-    matched.then(|| RateLimitInfo {
-        status: text.to_string(),
-        resets_at: None,
-        kind: "rate_limit".into(),
-    })
-}
-
-/// A live advisory the agent pushed outside the turn flow (approaching a rate
-/// limit, a model fallback), per the ACP session-notices extension. Each
-/// surface derives its own tone from the raw `severity` string.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SessionNotice {
-    /// Minted from the event seq, so a client keys its local dismissal on it.
-    pub id: String,
-    pub severity: String,
-    pub title: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-}
-
-/// Key of the notice a `neutral_boot` fallback posts; it lasts as long as the degraded session.
-pub const PROXY_DEGRADED_NOTICE_KEY: &str = "proxy-degraded";
-
-/// A keyed notice keeps one id across updates; others are minted from the seq.
-pub fn notice_id(key: Option<&str>, seq: u64) -> String {
-    match key {
-        Some(key) => format!("notice-{key}"),
-        None => format!("notice-{seq}"),
-    }
-}
-
-/// Snapshot of the most recent ACP agent handoff.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AgentSwitchInfo {
-    pub from: String,
-    pub to: String,
-    pub reason: String,
-    pub switched_at: Timestamp,
-}
-
-/// The agent's last-reported context-window usage and cumulative cost.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SessionUsage {
-    pub used: u64,
-    pub size: u64,
-    #[serde(default)]
-    pub cost: Option<UsageCost>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UsageCost {
-    pub amount: f64,
-    /// ISO 4217 code.
-    pub currency: String,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum SessionMode {
-    #[default]
-    Default,
-    Plan,
-    AcceptEdits,
-    BypassPermissions,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ModeInfo {
-    pub id: String,
-    pub name: String,
-    #[serde(default)]
-    pub description: Option<String>,
-}
-
-/// Title of the tool call the adapter opens for `/compact`; newer adapters emit
-/// it instead of the `Compacting...` text chunk.
-const COMPACT_TOOL_NAME: &str = "Compact conversation";
-
-/// Agent-to-client notification carrying the agent's own auth identity.
-pub const AUTH_STATUS_UPDATE_METHOD: &str = "_auth/status_update";
-
-/// Which auth identity the agent process resolved for itself. An interim
-/// `_meta` extension, so an unrecognised kind still renders from `label`
-/// rather than dropping the whole report.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum AuthStatusKind {
-    Account,
-    ApiKey,
-    Gateway,
-    External,
-    /// The agent knows it is logged out. Distinct from never reporting.
-    None,
-    #[serde(other)]
-    Unknown,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AuthStatusAccount {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub organization: Option<String>,
-    /// Vendor plan string, not normalised.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub plan: Option<String>,
-}
-
-/// The agent's own `_auth/status_update` payload. The upstream `vendor` bag is
-/// deliberately not kept: nothing reads it, and it would persist unbounded
-/// third-party data into the session log.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AuthStatus {
-    pub kind: AuthStatusKind,
-    /// Usable as a UI string on its own ("Claude Max", "Anthropic API key").
-    pub label: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub detail: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub account: Option<AuthStatusAccount>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AvailableCommand {
-    pub name: String,
-    pub description: String,
-    #[serde(default)]
-    pub accepts_input: bool,
-    /// Argument hint the agent advertises, e.g. `[reconnect|enable|disable]`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub input_hint: Option<String>,
-}
-
-/// The `Other` category claude-agent-acp uses for Fast mode and Ultracode.
-pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
-
-/// Semantic category of an ACP `SessionConfigOption`; unknown values round-trip as `Other`.
-#[derive(Debug, Clone, 
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6441** (2026-12-02): **Cleartext passphrase exposure through command-line arguments**
-  *Symptoms*: ### What happened?  ### Description  The --passphrase option allows users to provide the authentication passphrase for the remote web dashboard directly through command-line arguments.  However, providing sensitive information through command-line arguments may expose the passphrase in cleartext through shell history and process inspection mechanisms.  ### Steps to reproduce  Start the remote daemon with a passphrase:  `aoe serve --remote --daemon --passphrase 'ExamplePassword123!'`  Inspect the Bash history:  `history | grep -- '--passphrase'`  When shell history is enabled, the command may be retrieved with the passphrase in cleartext.  Depending on the operating system, process lifetime and permissions, the passphrase may also be exposed through process inspection mechanisms such as ps or /proc/<PID>/cmdline.  ### Security impact  An attacker with sufficient access to the shell history or process information could potentially recover the authentication passphrase used to protect the remote AoE dashboard. If the other required authentication material is also obtained, this could allow unauthorized access to agent sessions and their associated terminals, source code and execution environments.  ### Existing alternative  AoE already supports the AOE_SERVE_PASSPHRASE environment variable. While this avoids passing the secret directly as a command-line argument, environment variables are not inherently secure and may still be exposed through shell history or process environment
-
-- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
-  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
+- **Issue #6592** (2026-12-06): **Featured pins: scheduled workflow cannot assume the Kache AWS role**
+  *Symptoms*: ### What happened?  The scheduled `Featured pins` workflow on `main` fails in `.github/actions/kache`, before the pin command, with `Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity`.  - [Failure before #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47394834215/job/145257486395) - [Same failure after #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47459031692/job/145479671477)  The workflow and Kache action were unchanged by #6580. This is the scheduled workflow on `main`, not the merge-queue cache case in #5257. The specific AWS trust condition causing the denial has not been verified.  ### Expected  The scheduled workflow reaches the pin command without broadening the AWS role's trust beyond its intended scope.  ### AI usage  Codex assisted with CI evidence and drafting. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6311 - ci: pin featured plugins outside the release PR [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
+
+- **Issue #6591** (2026-12-05): **Playwright mocked: plan modal test leaves diff/file request unmocked**
+  *Symptoms*: ### What happened?  `web/tests/acp-plan-modal.spec.ts:141` fails when clicking `PLAN.md` with an approval pending. The mocked test harness rejects `GET /api/sessions/sess-1/diff/file` as unmocked, including after a retry.  - [First merge-group failure](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47452157897/job/145456416292) - [Same failure on main](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47455620470/job/145468205750) - [Passing second merge-group run](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47453936275/job/145462490976)  The `web/` tree and `tests.yml` were unchanged by #6580. The cause of the variation is not established.  ### Expected  Opening the plan file should exercise the file viewer without leaking an unmocked API request. Preserve the assertions that the modal closes and approval stays pending.  ### AI usage  Codex assisted with CI evidence and drafting. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1800,855 +1629,1178 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e3210d2` (2026-12-02)
-**Commit Message**: fix(ci): keep the self-merge guard current and pass it outside the self-merge lane (#6455)
+### Incident Patch 1: `340b8daa` (2026-12-06)
+**Commit Message**: feat(setup): add a first-session step and a first-run record shared with the TUI (#6318)
 
-* fix(ci): re-run the self-merge guard when an approval or CI result lands
+* feat(setup): first-session step and a first-run record both surfaces share
 
-Review events run workflows from the PR's test merge commit, so PRs whose
-merge commit predates the relay fired no relay run and kept no current guard
-result. The rerun workflow now also wakes on CI completion and on a 20-minute
-sweep of open PRs, re-runs the trusted guard job when a review is newer than
-it, posts a trusted result for heads with no guard job, and waits out a newer
-attempt instead of failing on it.
+The setup record gains the first-run goal and project path and a final
+First session step, configured once any session exists. Start session
+saves the goal, finishes setup and opens the new-session form with the
+goal as its prompt. Finishing or leaving setup also ends the TUI's
+first-run screen (`has_seen_welcome`), and `welcome_seen` lets the TUI
+end first run without finishing web setup.
+
+Hook approval stays on the Daemon host: the step points to
+`aoe hooks approve` instead of granting it through this un-elevated
+route.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): serialize self-merge guard reruns and stamp posted start time
+* feat(setup): start without a repo in a scratch folder and drop steps that can't apply
 
-Addresses review on #6455.
+The Project step loses its Clone tab; with no repo the first session opens
+as a scratch session. Worktrees shows only once a repo is set up and
+Sandbox only with a container runtime on PATH. Setup rows show a label and
+a control, the Access step is one sentence, and the leave note is gone.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): count only trusted guard results as current
+* fix(setup): carr
 
-Addresses review on #6455.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(ci): post a guard result when GitHub refuses a re-run for good
-
-Addresses review on #6455.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(ci): skip posting a guard result when the head moved during the reads
-
-Addresses review on #6455.
-
-Co-Authore
-
-**File**: `.github/scripts/self-merge-guard.cjs` (modified, +232/-44)
+**File**: `docs/guides/web/dashboard.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,11 @@
- // Required check for every PR. The `main: review` ruleset lets SELF_MERGER
--// skip approval as the merging user, whoever wrote the PR, so this check
--// demands a code-owner approval unless the PR qualifies for the lane.
-+// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-+// with a fix, test or docs title) needs this check to stand in for review.
-+// Outside the lane the check passes and the ordinary code-owner review rule
-+// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-+// guard, or its file list is truncated: the merge_group run executes the PR's
-+// own workflow files and the bypass would let it merge unapproved, so the
-+// approval is required. Inside the lane, the check lists what is missing.
- const fs = require('node:fs');
+@@ -72,7 +72,7 @@ Individual settings appear under `Settings`: a writable toggle flips inline with
  
- const SELF_MERGER = 'Seluj78';
-@@ -14,6 +19,10 @@ const LANE_EXCLUDED_TEAMS = ['@agent-of-empires/protected', '@agent-of-empires/r
- // configs decide what the required bot reviews look at.
- const GUARDED_PATHS = ['.github/workflows/self-merge-guard', '.github/scripts/self-merge-guard',
-   '.github/rulesets/', '.github/CODEOWNERS', '.coderabbit.yaml', '.tessl-code-review.yml'];
-+const RELAY_NAME = 'Self-merge guard relay';
-+const ACTIONS_APP_ID = 15368;
-+// Marks results the rerun workflow posts for heads without a guard job.
-+const POSTED_ID = 'self-merge-guard-posted';
- const RERUN_DEADLINE_MS = 4 * 60 * 1000;
- const RERUN_POLL_MS = 10 * 1000;
- const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'];
-@@ -50,9 +59,17 @@ function ownersOf(codeowners, path) {
-   return owners;
+ ## First-run onboarding
+ 
+-Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
++Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
+ 
+ Once setup is out of the way, an interactive walkthrough highlights the major regions (command bar, sidebar, starting a session, settings, and inside a session the diff panel and composer). Two of its steps open Settings for you: the Worktree tab, explaining the per-session path templates, and the Plugins tab, explaining how to find, install, and trust plugins. Each step lists its keyboard shortcuts and has a **Skip** button.
+ 
+```
+
+**File**: `src/containers/mod.rs` (modified, +15/-9)
+```diff
+@@ -25,19 +25,25 @@ pub(crate) use execution::{ContainerExecutionSnapshot, RuntimeExecutionSnapshot}
+ pub(crate) use runtime::RuntimeKind;
+ pub use runtime::{ContainerRuntime, ContainerState};
+ 
+-/// Returns the CLI binary name for the configured container runtime.
+-pub fn runtime_binary() -> &'static str {
+-    if let Ok(cfg) = Config::load() {
+-        match cfg.sandbox.container_runtime {
+-            ContainerRuntimeName::AppleContainer => "container",
+-            ContainerRuntimeName::Docker => "docker",
+-            ContainerRuntimeName::Podman => "podman",
++impl ContainerRuntimeName {
++    /// The runtime's CLI binary name.
++    pub fn binary(self) -> &'static str {
++        match self {
++            Self::AppleContainer => "container",
++            Self::Docker => "docker",
++            Self::Podman => "podman",
+         }
+-    } else {
+-        "docker"
+     }
  }
  
-+const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
++/// Returns the CLI binary name for the configured container runtime.
++pub fn runtime_binary() -> &'static str {
++    Config::load()
++        .map(|cfg| cfg.sandbox.container_runtime)
++        .unwrap_or_default()
++        .binary()
++}
 +
- // Pure decision over gathered facts; returns the failed conditions.
- function evaluate({ author, title, headSha, reviews, writers, reviewDecision, unresolvedThreads, files, listedFiles,
--  changedFiles, codeowners }) {
-+  changedFiles, codeowners, enqueuer }) {
-+  const lane = inLane(author, title);
-+  // The files API stops at 3000 entries; an unseen path could be protected.
-+  const truncated = listedFiles < changedFiles;
-+  const gatePath = lane ? undefined : files.find(p =>
-+    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-+  if (!lane && enqueuer !== SELF_MERGER && !gatePath && !truncated) return [];
-   const decisions = latestBy(reviews, r => DECISIONS.includes(r.state) && r.user?.type === 'User');
-   const failures = decisions
-     .filter(r => r.state === 'CHANGES_REQUESTED')
-@@ -61,13 +78,13 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-     r.state === 'APPROVED' && r.commit_id === headSha && r.user.login !== author &&
-     writers.has(r.user.login));
-   if (approved) return failures;
--
--  if (author !== SELF_MERGER) {
--    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
--  }
--  if (!LANE_TITLE.test(title)) {
--    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-+  if (!lane) {
-+    return [...failures,
-+      ...gatePath ? [`${gatePath} changes CI or the guard and needs a code-owner approval`] : [],
-+      ...truncated ? [`only ${listedFiles} of ${changedFiles} changed files could be listed`] : [],
-+      `needs a code-owner approval from a writer on head ${headSha}`];
-   }
-+
-   for (const bot of BOT_REVIEWERS) {
-     const [latest] = latestBy(reviews, r => r.user?.login === bot && r.commit_id === headSha);
-     if (!['COMMENTED', 'APPROVED'].includes(latest?.state)) {
-@@ -77,8 +94,7 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-   if (unresolvedThreads > 0) {
-     failures.push(`${unresolvedThreads} review thread(s) unresolved`);
-   }
--  // The files API stops at 3000 entries; an unseen path could be protected.
--  if (listedFiles < changedFiles) {
-+  if (truncated) {
-     failures.push(`only ${listedFiles} of ${changedFiles} changed files could be listed`);
-   }
-   for (const path of files) {
-@@ -121,16 +137,8 @@ async function reviewState(github, context, number) {
-   return { reviewDecision, unresolvedThreads };
+ /// Name prefix every aoe sandbox container carries. Also the filter a batch
+ /// listing passes to the runtime, so the two cannot drift.
+ pub const SANDBOX_NAME_PREFIX: &str = "aoe-sandbox-";
+```
+
+**File**: `src/server/api/setup.rs` (modified, +191/-16)
+```diff
+@@ -1,6 +1,7 @@
+-//! Web setup wizard state. Step progress is derived from real configuration on
+-//! every read; `state.toml` only records which steps were skipped or confirmed
+-//! and whether the wizard was finished, deferred, or its banner dismissed.
++//! First-run setup state for the web wizard. Step progress is derived from real
++//! configuration on every read; `state.toml` only records which steps were skipped or
++//! confirmed, the first session's folder, and whether setup was finished, deferred, or its
++//! banner dismissed. Finishing or deferring the wizard also marks the TUI welcome seen.
+ 
+ use std::sync::Arc;
+ 
+@@ -11,13 +12,14 @@ use super::{api_error, AppState};
+ use crate::session::config::AppStateConfig;
+ 
+ /// The closed step catalog, in wizard order: `(key, required)`.
+-const STEPS: [(&str, bool); 6] = [
++const STEPS: [(&str, bool); 7] = [
+     ("theme_telemetry", false),
+     ("agents", true),
+     ("project", false),
+     ("worktrees", false),
+     ("sandbox", false),
+     ("notifications", false),
++    ("first_session", false),
+ ];
+ 
+ /// Global `config.toml` keys that configure a step. Every config write saves
+@@ -56,6 +58,11 @@ struct SetupInputs {
+     telemetry_answered: bool,
+     agent_installed: bool,
+     project_exists: bool,
++    /// A registered Project or the first session's folder is a git repository; either
++    /// can be a plain folder.
++    repo_exists: bool,
++    session_exists: bool,
++    container_runtime: bool,
+     config: toml::Table,
+     defaults: toml::Table,
+ }
+@@ -65,6 +72,7 @@ fn step_configured(key: &str, inputs: &SetupInputs) -> bool {
+         "theme_telemetry" => inputs.telemetry_answered,
+         "agents" => inputs.agent_installed,
+         "project" => inputs.project_exists,
++        "first_session" => inputs.session_exists,
+         _ => CONFIG_KEYS
+             .iter()
+             .find(|(step, _, _)| *step == key)
+@@ -88,7 +96,7 @@ pub struct SetupStep {
+     pub required: bool,
+     /// Set up, from config or by keeping the defaults in the wizard.
+     pub configured: bool,
+-    /// The user kept this optional step's defaults in the wizard.
++    /// Configured only because the user kept this optional step's defaults in the wizard.
+     pub confirmed: bool,
+     pub skipped: bool,
+ }
+@@ -106,6 +114,11 @@ pub struct SetupStatus {
+     pub deferred: bool,
+     pub banner_dismissed: bool,
+     pub steps: Vec<SetupStep>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub project_path: Option<String>,
++    /// Host sessions of most agents need this approval, which is only granted on the
++    /// Daemon host (`aoe hooks approve` or the TUI), never through this route.
++    pub agent_hooks_acknowledged: bool,
+     pub tmux: bool,
+     pub git: bool,
+     pub access: SetupAccess,
+@@ -116,20 +129,33 @@ fn build_steps(inputs: &SetupInputs, app: &AppStateConfig) -> Vec<SetupStep> {
+     let confirmed = known_steps(&app.setup_confirmed_steps);
+     STEPS
+         .iter()
++        .filter(|(key, _)| step_applies(key, inputs))
+         .map(|(key, required)| {
+             // A required step is only ever done by being configured.
+-            let confirmed = !required && confirmed.contains(key);
++            let from_config = step_configured(key, inputs);
++            let confirmed = !required && !from_config && confirmed.contains(key);
+             SetupStep {
+                 key: key.to_string(),
+                 required: *required,
+-                configured: confirmed || step_configured(key, inputs),
++                configured: confirmed || from_config,
+                 confirmed,
+                 skipped: skipped.contains(key),
+             }
+         })
+         .collect()
  }
  
--// `codeowners` defaults to the trusted base checkout's copy.
--async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
--  const number = context.eventName === 'merge_group'
--    ? queuedPr(context.payload.merge_group.head_ref)
--    : context.payload.pull_request.number;
--  if (number === null) {
--    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
--    return;
--  }
--  // Read live state: a re-run reuses the original event payload.
-+// Evaluates PR `number` from live state; a re-run reuses the original payload.
-+async function check(github, context, number, codeowners, enqueuer) {
-   const params = { ...context.repo, pull_number: number, per_page: 100 };
-   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_numbe
-```
-
-**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +206/-49)
-```diff
-@@ -43,12 +43,17 @@ test('evaluate', () => {
-     { name: 'scoped test passes', facts: { title: 'test(e2e): x' }, failures: 0 },
-     { name: 'docs passes', facts: { title: 'docs: x' }, failures: 0 },
-     { name: 'scoped docs passes', facts: { title: 'docs(cli): x' }, failures: 0 },
--    { name: 'breaking fix fails', facts: { title: 'fix!: x' }, failures: 1 },
--    { name: 'breaking scoped test fails', facts: { title: 'test(e2e)!: x' }, failures: 1 },
--    { name: 'breaking docs fails', facts: { title: 'docs!: x' }, failures: 1 },
--    { name: 'non-lane type fails', facts: { title: 'feat: x' }, failures: 1 },
--    { name: 'prefix lookalike fails', facts: { title: 'fixup: x' }, failures: 1 },
--    { name: 'other lookalikes fail', facts: { title: 'tests: x' }, failures: 1 },
-+    { name: 'breaking fix is outside the lane', facts: { title: 'fix!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking scoped test is outside the lane', facts: { title: 'test(e2e)!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking docs is outside the lane', facts: { title: 'docs!: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane type passes', facts: { title: 'feat: x', reviews: [] }, failures: 0 },
-+    { name: 'prefix lookalike passes', facts: { title: 'fixup: x', reviews: [] }, failures: 0 },
-+    { name: 'other lookalikes pass', facts: { title: 'tests: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane with changes requested and no approval passes',
-+      facts: { title: 'feat: x', reviews: [review('carol', 'CHANGES_REQUESTED')], unresolvedThreads: 2, files: ['Cargo.toml'] },
-+      failures: 0 },
-+    { name: 'lane PR missing a bot review fails with the bot named',
-+      facts: { reviews: [bots[0]] }, failures: 1, message: /tessl-reviewer\[bot\] has no standing review/ },
-     { name: 'stale bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'COMMENTED', old)] }, failures: 1 },
-     { name: 'dismissed bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'DISMISSED')] }, failures: 1 },
-     { name: 'bot changes requested fails', facts: { reviews: [bots[0], bots[1], review('tessl-reviewer[bot]', 'CHANGES_REQUESTED')] }, failures: 1 },
-@@ -63,29 +68,54 @@ test('evaluate', () => {
-     { name: 'truncated file list fails', facts: { listedFiles: 3000, changedFiles: 3001 }, failures: 1 },
-     { name: 'approval passes a truncated file list',
-       facts: { ...approval, listedFiles: 3000, changedFiles: 3001 }, failures: 0 },
--    { name: 'approval passes non-lane title, threads and protected paths',
--      facts: { ...approval, title: 'feat: x', unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
--    { name: 'approval needs the ruleset decision', facts: { ...approval, title: 'feat: x', reviewDecision: 'REVIEW_REQUIRED' }, failures: 3 },
-+    { name: 'approval passes threads and protected paths',
-+      facts: { ...approval, unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
-+    { name: 'approval needs the ruleset decision', facts: { ...approval, reviewDecision: 'REVIEW_REQUIRED' }, failures: 2 },
-     { name: 'approval on old head does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('alice', 'APPROVED', old)] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('alice', 'APPROVED', old)] }, failures: 2 },
-     { name: 'approval without write does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('bob', 'APPROVED')] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('bob', 'APPROVED')] }, failures: 2 },
-     { name: 'later changes requested overrides approval',
--      facts: { title: 'feat: x', reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 2 },
-+      facts: { reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 1 },
-     { name: 'later comment keeps approval',
--      facts: { ...approval, title: 'feat: x', reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-+      facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-     { name: 'approval still fails on another changes request',
-       facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('carol', 'CHANGES_REQUESTED')] }, failures: 1 },
--    { name: 'other author needs approval even on a lane PR', facts: { author: 'dave' }, failures: 1 },
-+    { name: 'other author passes without approval', facts: { author: 'dave', reviews: [] }, failures: 0 },
-     { name: 'other author passes with approval', facts: { ...approval, author: 'dave' }, failures: 0 },
-+    { name: 'self-merger enqueuing a non-lane PR needs approval',
-+      facts: { author: 'dave', reviews: [], enqueuer: 'Seluj78' }, failures: 1, message: /code-owner approval/ },
-+    {
-```
-
-**File**: `.github/workflows/self-merge-guard-relay.yml` (modified, +4/-2)
-```diff
-@@ -1,7 +1,9 @@
- name: Self-merge guard relay
- 
--# Review events run the PR's own workflow files, so this job does nothing.
--# Its completion wakes self-merge-guard-rerun.yml on the default branch.
-+# Review events run the workflow files of the PR's test merge commit, so this
-+# job does nothing. Its completion wakes self-merge-guard-rerun.yml on the
-+# default branch. A merge commit older than this file fires no relay; the
-+# rerun workflow's sweep covers that.
- 
- on:
-   pull_request_review:
-```
-
-**File**: `.github/workflows/self-merge-guard-rerun.yml` (modified, +25/-4)
-```diff
-@@ -1,26 +1,47 @@
- name: Self-merge guard rerun
- 
-+# Keeps a current Self-merge guard result on every open PR head; see rerun()
-+# in .github/scripts/self-merge-guard.cjs. The sweep covers events that never
-+# reach the relay, such as reviews on a PR whose test merge commit predates
-+# the relay workflow.
++/// Worktrees need a repo and Sandbox a container runtime; a step whose settings
++/// were already changed stays so they can be changed back.
++fn step_applies(key: &str, inputs: &SetupInputs) -> bool {
++    let usable = match key {
++        "worktrees" => inputs.repo_exists,
++        "sandbox" => inputs.container_runtime,
++        _ => true,
++    };
++    usable || step_configured(key, inputs)
++}
 +
- on:
-   # Default-branch code only; reads no artifacts or PR code.
-   workflow_run: # zizmor: ignore[dangerous-triggers]
--    workflows: [Self-merge guard relay]
-+    workflows: [Self-merge guard relay, CI]
-     types: [completed]
-+  schedule:
-+    - cron: '*/20 * * * *'
+ /// Stored skip keys a newer or older build no longer knows are dropped.
+ fn known_steps(stored: &[String]) -> Vec<&'static str> {
+     STEPS
+@@ -156,14 +182,31 @@ fn open_required_step(inputs: &SetupInputs) -> Option<&'static str> {
+         .map(|(key, _)| *key)
+ }
  
- permissions:
-   contents: read
-   actions: write
--  checks: read
-+  checks: write
-+  pull-requests: read
- 
- jobs:
-   rerun:
-     name: Re-run self-merge guard
-+    if: >-
-+      github.event_name == 'schedule' ||
-+      github.event.workflow_run.event == 'pull_request' ||
-+      github.event.workflow_run.event == 'pull_request_review'
-+    # One run at a time, so two posts or re-runs cannot race. Job level, so
-+    # runs that skip the job never cancel a pending one. The queue keeps one
-+    # pending run; the next sweep recovers a dropped one's head.
-+    concurrency:
-+      group: self-merge-guard-rerun
-+      cancel-in-progress: false
-     runs-on: ubuntu-latest
--    timeout-minutes: 5
-+    timeout-minutes: 10
-     steps:
-       - uses: actions/checkout@v7.0.1
-         with:
-           persist-credentials: false
--          sparse-checkout: .github/scripts
-+          sparse-checkout-cone-mode: false
-+          sparse-checkout: |
-+            /.github/scripts/
-+            /.github/CODEOWNERS
-       - uses: actions/github-script@v9.0.0
-         with:
-           script: |
-```
-
-**File**: `.github/workflows/self-merge-guard.yml` (modified, +6/-10)
-```diff
-@@ -1,14 +1,8 @@
- name: Self-merge guard
- 
--# Required check; see .github/scripts/self-merge-guard.cjs. Review changes reach
--# it through self-merge-guard-relay.yml and self-merge-guard-rerun.yml.
--# Resolving or reopening a review thread fires no event: re-run this check
--# after resolving the last one. A queued entry keeps its pass if a thread is
--# reopened after it entered the queue.
--#
--# pull_request_target runs base-branch code, which reads the PR only through
--# the API. merge_group runs the queued workflow file but loads the script and
--# CODEOWNERS from the base; a PR touching either already fails at PR level.
-+# Required check; rules are in .github/scripts/self-merge-guard.cjs. merge_group
-+# runs the queued workflow file but loads the script and CODEOWNERS from the base.
-+# Resolving a review thread fires no event: edit the PR or submit a review.
- 
- on:
-   pull_request_target: # zizmor: ignore[dangerous-triggers]
-@@ -19,9 +13,11 @@ permissions:
-   contents: read
-   pull-requests: read
- 
-+# A re-run joins this group, so only a first attempt may cancel others;
-+# otherwise re-runs of two runs on one head cancel each other.
- concurrency:
-   group: self-merge-guard-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha }}
--  cancel-in-progress: true
-+  cancel-in-progress: ${{ github.run_attempt == 1 }}
- 
- jobs:
-   guard:
-```
-
-**File**: `MAINTAINERS.md` (modified, +8/-2)
-```diff
-@@ -26,8 +26,14 @@ code-owner review. The author or the approver squash-merges it. No PR needs
- never with `!`) without approval once the `Self-merge guard` check passes:
- CodeRabbit and Tessl have reviewed the head, no review thread is open, no human
- has requested changes, and no changed path belongs to the `protected` or
--`release` team or configures CodeRabbit. Every other PR needs a code-owner approval on its head,
--whoever merges it. Re-run the check after resolving the last thread. The
-+`release` team or configures CodeRabbit. For a PR in that lane the check lists
-+what is missing. For every other PR the check passes and says nothing about
-+review: the code-owner rule above applies, whoever merges it. Two exceptions
-+fail the check at PR level until a code owner approves: a PR that changes
-+workflows or the guard (the merge queue runs the PR's own workflow files), and
-+a PR whose changed-file list is truncated. A non-lane PR that @Seluj78 enqueues
-+passes at PR level, and the merge queue rejects it without that approval. Resolving a thread fires no event, so after resolving the
-+last one, edit the PR or submit a review to refresh the check. The
- rulesets are versioned in [`.github/rulesets/`](.github/rulesets/). Required
- checks live in `main-ci-and-queue.json` because @Seluj78 bypasses
- `main-review.json`, so checks there would be bypassed too.
-```
-
----
-
-### Incident Patch 2: `27630916` (2026-12-02)
-**Commit Message**: fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence (#6079)
-
-* fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence
-
-Partial code blocks streamed through Markdown previously inserted every chunk into the 64-entry highlightSnippet LRU, evicting cached history blocks.
-
-- Add an opt-out cache flag to highlightSnippet and pass cache: false from ShikiSyntaxHighlighter while Markdown is streaming (smooth=true), caching once complete.
-- Keep ShikiSyntaxHighlighter and HighlightedBlock fallback state in sync with cache hits so switching A (hit) -> B (hit) -> C (miss) renders B rather than stale A while C loads.
-- Call clearAcpCache() on logout and document the aoe:acp-pending:v1 / aoe:acp-pending-done:v1 localStorage persistence and cross-tab adoption in docs/development/internals/structured-view.md.
-
-Change-Id: Ib65b8f2b40eb2b0391775a97641013e4d11a678d
-
-* test(web): keep code unchanged across smooth=true->false transition
-
-Change-Id: I48cf63b5cad92f2773ac8b5f828a256b708daeec
-
-* test(web): cover cached tool themes and sign-out cleanup
-
-Exercise the last cached theme while a third theme is loading
-
-**File**: `docs/development/internals/structured-view.md` (modified, +3/-1)
-```diff
-@@ -155,7 +155,9 @@ cursor includes the maximum stored signed sequence rather than dropping it.
- 
- ## Persistence and the context primer
- 
--Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
-+Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (`aoe:acp-state:v1:<sessionId>`, 7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
+-fn load_inputs(profile: &str, project_exists: bool) -> SetupInputs {
++/// What the setup record knows before it reads configuration.
++struct Existing {
++    project_paths: Vec<String>,
++    sessions: bool,
++}
 +
-+Unconfirmed queued prompts without attachments are persisted separately per row under `aoe:acp-pending:v1:<sessionId>:<rowId>` (7-day expiry; attachment rows are excluded to protect origin quota), while confirmed or removed rows write a terminal tombstone under `aoe:acp-pending-done:v1:<sessionId>:<rowId>` before deleting the pending entry. When a tab reloads or opens a session, `withStoredPendingRows` and `adoptPendingRows` merge active pending entries from other tabs and drop any legacy transcript copy that another tab already marked done, so edits never resurrect a confirmed or cancelled prompt. `clearAcpCache` removes all three key families (per session on session delete, and globally on logout).
- 
- Native ACP HTTP history decodes each existing JSON replay page incrementally, with a fixed-size read buffer and no copy of the entire encoded body. Replay pages and individual events or rows may exceed 16 MiB; the generic daemon response decoder remains size-bounded. The native history decoder retains the 15-second body-read deadline, requires a complete valid document through EOF, and cancels a pending body read if its caller is dropped. Count-based paging and raw/rows cursor metadata are unchanged. This does not change the pre-existing WebSocket message limits.
- 
++fn load_inputs(profile: &str, existing: Existing, first_session: Option<&str>) -> SetupInputs {
+     // Typed, so a value `Config` rejects counts as unset rather than configured.
+     let config = crate::session::Config::load_or_warn();
+     SetupInputs {
+         telemetry_answered: config.app_state.has_responded_to_telemetry
+             || crate::telemetry::do_not_track(),
+         agent_inst
 ```
 
-**File**: `web/src/App.tsx` (modified, +1/-0)
+**File**: `src/session/config/mod.rs` (modified, +3/-0)
 ```diff
-@@ -437,6 +437,7 @@ export default function App() {
+@@ -1020,6 +1020,9 @@ pub struct AppStateConfig {
+     /// The user closed the dashboard's "Finish setting up" banner.
+     #[serde(default)]
+     pub setup_banner_dismissed: bool,
++    /// Where the first session starts, from either first-run surface.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub setup_project_path: Option<String>,
  
-   const handleLogout = async () => {
-     await logout();
-+    clearAcpCache();
-     setLoginAuthenticated(false);
-   };
- 
+     /// Server-side mirror of the web dashboard's syncable UI state, keyed by
+     /// the frontend's localStorage key (the value is the opaque string the
 ```
 
-**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +67/-4)
+**File**: `src/session/config/persisted_sample.rs` (modified, +1/-0)
 ```diff
-@@ -11,8 +11,9 @@ import remarkGfm from "remark-gfm";
- 
- import type { FileRefSession } from "../../lib/fileRef";
- 
--const { shikiThemeRef } = vi.hoisted(() => ({
-+const { shikiThemeRef, renderCodeInPrimitive } = vi.hoisted(() => ({
-   shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
-+  renderCodeInPrimitive: { current: null as { language: string; code: string } | null },
- }));
- 
- vi.mock("../../hooks/useShikiTheme", () => ({
-@@ -48,11 +49,16 @@ vi.mock("@assistant-ui/react-markdown", () => ({
-       remarkPlugins: props.remarkPlugins ?? [],
-       components: props.components ?? {},
-     });
-+    const SyntaxHighlighter = props.components?.SyntaxHighlighter;
-     return (
-       <div data-testid="markdown-primitive" className={props.className}>
--        <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
--          {text}
--        </ReactMarkdown>
-+        {renderCodeInPrimitive.current && SyntaxHighlighter ? (
-+          <SyntaxHighlighter {...renderCodeInPrimitive.current} />
-+        ) : (
-+          <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
-+            {text}
-+          </ReactMarkdown>
-+        )}
-       </div>
+@@ -99,6 +99,7 @@ pub(crate) fn app_state() -> Value {
+         "archived_section_collapsed": true,
+         "project_group_collapsed": ["p"],
+         "tips_seen": ["t"],
++        "setup_project_path": "/p",
+         "setup_skipped_steps": ["s"],
+         "setup_confirmed_steps": ["c"],
+         "web_ui_state": {"k": "v"},
+```
+
+**File**: `tests/fixtures/persisted-shapes.json` (modified, +1/-0)
+```diff
+@@ -32,6 +32,7 @@
+       ],
+       "setup_deferred": "boolean",
+       "setup_finished": "boolean",
++      "setup_project_path": "string",
+       "setup_skipped_steps": [
+         "string"
+       ],
+```
+
+**File**: `web/src/App.tsx` (modified, +9/-1)
+```diff
+@@ -3141,7 +3141,15 @@ function AppContent({
+         about={serverAbout}
+         profile={serverAbout?.profile ?? ""}
+         refresh={setup.refresh}
+-        onLeave={() => navigate("/")}
++        onLeave={(firstSession) => {
++          navigate("/");
++          if (firstSession) {
++            // A leftover failed-create restore would outrank this prefill.
++            clearRestore();
++            setWizardPrefill(firstSession);
++            setShowSessionWizard(true);
++          }
++        }}
+       />
      );
-   },
-@@ -319,6 +325,7 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     vi.mocked(peekHighlight).mockReset();
-     vi.mocked(peekHighlight).mockReturnValue(undefined);
-     shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
-+    renderCodeInPrimitive.current = null;
-   });
- 
-   it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
-@@ -348,6 +355,62 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
-   });
- 
-+  it("keeps the most recent cached theme (not an older mount-time theme) while a third theme is pending", async () => {
-+    vi.mocked(peekHighlight).mockImplementation((_code, opts) => {
-+      if (opts?.theme === "vitesse-dark") return '<pre class="shiki">theme A</pre>';
-+      if (opts?.theme === "github-dark") return '<pre class="shiki">theme B</pre>';
-+      return undefined;
-+    });
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    const Comp = getSyntaxHighlighter();
-+
-+    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme A");
-+
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme B");
-+
-+    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    await started.promise;
-+    expect(container.textContent).toContain("theme B");
-+    expect(container.textContent).not.toContain("theme A");
-+
-+    pending.resolve('<pre class="shiki">theme C</pre>');
-+    await waitFor(() => {
-+      expect(container.textContent).toContain("theme C");
-+    });
-+  });
-+
-+  it("skips cache insertion while streaming (smooth=true) and caches once complete", async () => {
-+    renderCodeInPrimitive.current = { language: "rust", code: "fn main() {}" };
-+    const { rerender } = render(<Markdown text="streaming" smooth />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+        cache: false,
-+      });
-+    });
-+
-+    vi.mocked(highlightSnippet).mockClear();
-+    rerender(<Markdown text="done" smooth={false} />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+      });
-+    });
-+  });
-+
-   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
-     const Comp = getSyntaxHighlighter();
+   }
 ```
 
-**File**: `web/src/components/acp/Markdown.tsx` (modified, +7/-2)
+**File**: `web/src/components/settings/SchemaSection.tsx` (modified, +4/-4)
 ```diff
-@@ -171,6 +171,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-   // git treat the file as binary) so field concatenations cannot collide.
-   const inputKey = `${language ?? ""}\u0000${code}`;
-   const shiki = useShikiTheme();
-+  const complete = useContext(TableSourceContext)?.complete ?? true;
-   // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
-   const cached = useMemo(
-     () =>
-@@ -179,10 +180,13 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-         : undefined,
-     [language, code, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
-   const [wrapped, toggleWrap] = useWrapState();
- 
-   useEffect(() => {
-@@ -195,6 +199,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-           langHint: language,
-           theme: shiki.theme,
-           appearance: shiki.appearance,
-+          ...(complete ? {} : { cache: false }),
-         });
-         if (cancelled || !out) return;
-         setResult({ key: inputKey, html: out });
-@@ -205,7 +210,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-     return () => {
-       cancelled = true;
-     };
--  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
-+  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached, complete]);
- 
-   const html = cached ?? (result && result.key === inputKey ? result.html : null);
- 
-```
-
-**File**: `web/src/components/acp/ToolCardChrome.tsx` (modified, +4/-1)
-```diff
-@@ -346,10 +346,13 @@ export function HighlightedBlock({
-         : undefined,
-     [ansi, effectiveLang, shown, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
- 
-   useEffect(() => {
-     if (ansi) return;
-```
-
-**File**: `web/src/components/acp/ToolCards.render.test.tsx` (modified, +38/-0)
-```diff
-@@ -1387,6 +1387,44 @@ describe("HighlightedBlock stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
-   });
- 
-+  it("keeps the second cached highlight while a third theme is pending", async () => {
-+    const code = "fn main() {}";
-+    const highlighted = (theme: string) => `<pre class="shiki" data-theme="${theme}">${code}</pre>`;
-+    const cached = new Map([
-+      ["dark-plus", highlighted("dark-plus")],
-+      ["light-plus", highlighted("light-plus")],
-+    ]);
-+    vi.mocked(peekHighlight).mockImplementation((_code, { theme }) => cached.get(theme));
-+
-+    const { container, rerender } = render(readCard("/tmp/a.rs", code));
-+    fireEvent.click(container.querySelector("button")!);
-+    const renderedTheme = () => container.querySelector("pre.shiki")?.getAttribute("data-theme");
-+    expect(renderedTheme()).toBe("dark-plus");
-+
-+    shikiThemeRef.current = { theme: "light-plus", appearance: "light" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    await started.promise;
-+    expect(highlightSnippet).toHaveBeenLastCalledWith(code, {
-+      langHint: "rs",
-+      theme: "github-dark",
-+      appearance: "dark",
-+    });
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    pending.resolve(highlighted("github-dark"));
-+    await waitFor(() => expect(renderedTheme()).toBe("github-dark"));
-+  });
-+
-   it("clears highlighted output when a reused read card's file becomes extensionless", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
- 
-```
-
-**File**: `web/src/lib/snippetHighlighter.test.ts` (modified, +11/-0)
-```diff
-@@ -167,4 +167,15 @@ describe("highlight cache", () => {
-     expect(peekHighlight("fill0", opts)).toBeUndefined();
-     expect(peekHighlight("overflow", opts)).toBeDefined();
-   });
-+
-+  it("does not insert or evict entries when cache is false (streaming chunks)", async () => {
-+    await highlightSnippet("history-block", opts);
-+    for (let i = 0; i < 80; i++) {
-+      const partial = `const chunk = ${i};`;
-+      const html = await highlightSnippet(partial, { ...opts, cache: false });
-+      expect(html).toContain(partial);
-+      expect(peekHighlight(partial, opts)).toBeUndefined();
-+    }
-+    expect(peekHighlight("history-block", opts)).toBeDefined();
-+  });
- });
-```
-
-**File**: `web/src/lib/snippetHighlighter.ts` (modified, +6/-2)
-```diff
-@@ -92,6 +92,8 @@ interface SnippetHighlightOpts {
-   langHint: string;
-   theme: string;
-   appearance?: "dark" | "light";
-+  /** Insert the result into the shared LRU cache (default true). Pass false for partial streaming chunks. */
-+  cache?: boolean;
+@@ -29,8 +29,8 @@ interface Props {
+   /** CityHall curation: an allowlist and a denylist of field names. */
+   onlyFields?: readonly string[];
+   hideFields?: readonly string[];
+-  /** The setup wizard shows rows without their config keys. */
+-  hideKeys?: boolean;
++  /** The setup wizard shows only each row's label and control. */
++  compact?: boolean;
  }
  
- interface ResolvedSnippetHighlighter {
-@@ -144,8 +146,10 @@ export async function highlightSnippet(code: string, opts: SnippetHighlightOpts)
-   if (hit !== undefined) return hit;
-   const highlighter = await getSharedHighlighter({ themes: [resolved.theme], langs: [resolved.langId] });
-   const html = highlighter.codeToHtml(code, { lang: resolved.langId, theme: resolved.theme });
--  highlightCache.set(resolved.key, html);
--  if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  if (opts.cache !== false) {
-+    highlightCache.set(resolved.key, html);
-+    if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  }
-   return html;
- }
- 
+ /** Client-side list-entry check mirroring the server rule. */
+@@ -212,7 +212,7 @@ export function SchemaSection({
+   focusRequest,
+   onlyFields,
+   hideFields,
+-  hideKeys = false,
++  compact = false,
+ }: Props) {
+   const fields = schema.filter(
+     (d) =>
+@@ -249,7 +249,7 @@ export function SchemaSection({
+         data-settings-field={`${d.section}.${d.field}`}
+         className={isTarget ? "animate-settings-highlight" : undefined}
+       >
+-        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} hideKey={hideKeys}>
++        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} compact={compact}>
+           {(row) => node(row)}
+         </SettingRow>
+       </div>
 ```
 
 ---
 
-### Incident Patch 3: `59fc4bd9` (2026-12-02)
-**Commit Message**: security(serve): read the serve passphrase from stdin (#6461)
+### Incident Patch 2: `d8a1c78c` (2026-12-07)
+**Commit Message**: fix(process): stop setsid descendants when a runner settles (#6221)
 
-* fix(serve): add --passphrase-stdin and warn on argv passphrase
+* fix(process): stop a runner's setsid descendants when it is settled
 
-Fixes #6441
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* docs(serve): regenerate CLI reference for --passphrase-stdin
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): read passphrase stdin and warn at the CLI edge, before the lifecycle lock
-
-resolve_launch ran under the daemon lifecycle lock, so an idle stdin blocked
-every lifecycle transition, and it is also reached by the TUI, where the argv
-warning was false. Move both into ServeArgs::take_cli_secrets, called once
-from main before lock_for_startup.
+RunnerProcessGuard::settle signalled only the runner's process group, so
+a child the Agent started with setsid kept running after a Structured
+Session restart and held its port. Snapshot the attested runner's
+parent-PID descendants, bound to their start identity, before the first
+signal, and TERM then KILL them under the same deadline as the group.
+A fork after the snapshot is still missed.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(serve): refuse a terminal stdin for --passphrase-stdin and strip one line ending
+* fix(process): call process_birth_fingerprint now that main moved it
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* docs(serve): regenerate CLI reference for piped-only --passphrase-stdin
+* fix(process): keep group KILL escalation when a descendant signal fails
+
+Descendant TERM, KILL and exit probes are best effort: an error on one
+no longer returns before the group's escalation. The setsid test now
+requires a live child in its own group and kills it on drop.
+
+Addresses review feedback on #6221.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(serve): keep a bare trailing CR in the stdin passphrase
+* fix(process): track escaped descendants by physical birth and bound macOS ps
 
-Only strip CR when it follows the LF line terminator, so a passphrase that
-ends in CR with no newline is read as given.
+A descendant that execs changes its ma
 
-Co-Authored-By: Claude
-
-**File**: `docs/cli/reference.md` (modified, +2/-1)
+**File**: `src/process/linux.rs` (modified, +114/-6)
 ```diff
-@@ -1861,8 +1861,9 @@ Start the aoe daemon: REST/WebSocket API, plus the web dashboard in builds that
- * `--stop` — Stop a running daemon
- * `--status` — Print the local daemon's PID, mode, URLs, and log path. With `AOE_DAEMON_URL` set, report the remote daemon's reachability and token state instead. Exits non-zero when no daemon is running. Useful for shell scripts that want to know whether a daemon is up without parsing `ps`.
- 
--   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
-+   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
- * `--passphrase <PASSPHRASE>` — Require a passphrase for login (second-factor auth). Can also be set via AOE_SERVE_PASSPHRASE environment variable
-+* `--passphrase-stdin` — Read the passphrase from one line of piped stdin; a terminal is refused. Recommended over --passphrase, which is visible in shell history and process listings
- * `--open` — Open the dashboard URL in the default browser during Daemon startup. Ignored in a build with no dashboard bundle, under --daemon or --remote, and whenever no browser the user could see is reachable: over SSH without a forwarded display, or on Linux/BSD with no display server. `BROWSER` overrides the check on platforms whose launcher reads it, which excludes macOS
- * `--restart` — Restart the running managed daemon with its recorded policy. Missing credentials are rejected before stopping it
- * `--rollback` — Restore the retained managed launch, including a core replaced by the dashboard
-```
-
-**File**: `docs/guides/web-dashboard.md` (modified, +5/-4)
-```diff
-@@ -121,7 +121,8 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--port` | 8080 | Port to listen on |
- | `--host` | 127.0.0.1 | Bind address; `0.0.0.0` for LAN/VPN access |
- | `--auth` | `token` | `token` (URL token), `passphrase` (login wall only), `none` (requires `--behind-proxy` or `--tailnet`). `--no-auth` is an alias for `none` |
--| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase` |
-+| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase`. Visible in shell history and process listings; prefer `--passphrase-stdin` |
-+| `--passphrase-stdin` | | Read the passphrase from one line of piped stdin; a terminal is refused. Conflicts with `--passphrase` |
- | `--behind-proxy` | off | An external proxy terminates TLS: sets `; Secure` cookies and trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from loopback peers. Spawns no tunnel and requires at least one `--allowed-host` |
- | `--dangerously-allow-plaintext-remote` | off | Accept plain HTTP from non-loopback peers instead of answering `426`; see [Security](#security) |
- | `--allowed-host` | | Extra `Host` the [DNS-rebinding gate](#dns-rebinding) accepts (repeatable) |
-@@ -133,7 +134,7 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--read-only` | off | View terminals but send no keystrokes |
- | `--daemon` / `--stop` | off | Fork to the background, or stop a running daemon |
- 
--`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase` or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
-+`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase`, `--passphrase-stdin`, or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
- 
- ### CityHall client mode
- 
-@@ -185,9 +186,9 @@ AoE refuses to start when port 443 has any Serve or Funnel config, or `tailscale
- When TLS is terminated by an external proxy (Traefik, nginx, Caddy) forwarding to `aoe serve` on loopback (often through an SSH reverse tunnel), use `--behind-proxy` so cookies carry `; Secure` and the rate limiter keys by the real client IP:
- 
- ```bash
--aoe serve \
-+printf '%s\n' "$AOE_PASSPHRASE" | aoe serve \
-   --host 127.0.0.1 --port 42041 \
--  --auth=passphrase --passphrase "$AOE_PASSPHRASE" \
-+  --auth=passphrase --passphrase-stdin \
-   --behind-proxy \
-   --allowed-host aoe.example.com
- ```
-```
-
-**File**: `src/cli/serve.rs` (modified, +125/-7)
-```diff
-@@ -3,6 +3,7 @@
- use anyhow::{bail, Context, Result};
- use clap::{Args, ValueEnum};
- use std::future::Future;
-+use std::io::IsTerminal;
- use std::path::PathBuf;
- use std::sync::Mutex;
- 
-@@ -39,7 +40,7 @@ impl AuthMode {
- #[derive(Args)]
- pub struct ServeArgs {
-     /// Serve the private local API without opening TCP or a dashboard.
--    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "allowed_host", "allowed_origin"])]
-+    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "passphrase_stdin", "allowed_host", "allowed_origin"])]
-     pub core_only: bool,
- 
-     /// Port to listen on. Falls back to the `AOE_SERVE_PORT` environment
-@@ -173,7 +174,7 @@ pub struct ServeArgs {
-     /// `--status` is read-only and incompatible with every flag that
-     /// would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or
-     /// the bind config of a fresh daemon (`--no-auth`, `--auth`,
--    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--port`,
-+    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`,
-     /// `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`,
-     /// `--allowed-host`, `--allowed-origin`).
-     /// Clap reports the misuse instead of silently ignoring the extras.
-@@ -182,7 +183,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "daemon", "remote", "tailnet", "restart",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -194,6 +195,12 @@ pub struct ServeArgs {
-     #[arg(long)]
-     pub passphrase: Option<String>,
- 
-+    /// Read the passphrase from one line of piped stdin; a terminal is refused.
-+    /// Recommended over --passphrase, which is visible in shell history and
-+    /// process listings.
-+    #[arg(long, conflicts_with = "passphrase")]
-+    pub passphrase_stdin: bool,
-+
-     /// Open the dashboard URL in the default browser during Daemon startup.
-     /// Ignored in a build with no dashboard bundle, under --daemon or --remote,
-     /// and whenever no browser the user could see is reachable: over SSH
-@@ -218,7 +225,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "status", "daemon", "daemon_child", "core_only", "remote", "tailnet", "rollback",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port", "host",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port", "host",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -229,7 +236,7 @@ pub struct ServeArgs {
-     #[arg(long, conflicts_with_all = [
-         "stop", "status", "restart", "daemon", "daemon_child", "core_only",
-         "remote", "tailnet", "no_auth", "auth", "behind_proxy", "read_only", "cityhall",
--        "passphrase", "port", "host", "tunnel_name", "no_tailscale",
-+        "passphrase", "passphrase_stdin", "port", "host", "tunnel_name", "no_tailscale",
-         "tunnel_url", "funnel_port", "open", "allowed_host", "allowed_origin",
-     ])]
-     pub rollback: bool,
-@@ -242,6 +249,33 @@ enum LaunchMode {
+@@ -2519,14 +2519,20 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
+     pids
  }
  
- impl ServeArgs {
-+    /// Consume CLI-only secret inputs before any daemon lock is taken.
-+    pub fn take_cli_secrets(&mut self) -> Result<()> {
-+        if self.passphrase_stdin && std::io::stdin().is_terminal() {
-+            bail!(
-+                "--passphrase-stdin needs piped input (stdin is a terminal, so the passphrase \
-+                 would be echoed); pipe it, e.g. `pass show aoe | aoe serve --passphrase-stdin`, \
-+                 or set AOE_SERVE_PASSPHRASE"
-+            );
-+        }
-+        if self.take_cli_secrets_from(std::io::stdin().lock())? {
-+            eprintln!(
-+                "Warning: --passphrase is visible in shell history and process listings. \
-+                 Use --passphrase-stdin or AOE_SERVE_PASSPHRASE instead."
-+            );
-+        }
-+        Ok(())
-+    }
-+
-+    /// Returns whether the passphrase came from argv and deserves a warning.
-+    fn take_cli_secrets_from(&mut self, input: impl std::io::BufRead) -> Result<bool> {
-+        let from_argv = self.passphrase.is_some();
-+        if std::mem::take(&mut self.passphrase_stdin) {
-+            self.passphrase = Some(read_passphrase_line(input)?);
-+        }
-+        Ok(from_argv)
-+    }
-+
-     /// Fresh acquisition uses global service opt-ins; explicit serve and replay retain their mode.
-     fn resolve_launch(&mu
-```
-
-**File**: `src/main.rs` (modified, +4/-1)
-```diff
-@@ -425,7 +425,10 @@ async fn run(
-     let profile = cli.profile.unwrap_or_default();
- 
-     let serve_lock = match &mut cli.command {
--        Some(Commands::Serve(args)) => cli::serve::lock_for_startup(&profile, args, true).await?,
-+        Some(Commands::Serve(args)) => {
-+            args.take_cli_secrets()?;
-+            cli::serve::lock_for_startup(&profile, args, true).await?
-+        }
-         _ => None,
+-pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++/// Every readable entry, and whether the whole table was read before `deadline`.
++fn read_children_map(deadline: std::time::Instant) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
+     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
++    let mut complete = true;
+     let proc_dir = Path::new("/proc");
+     let Ok(entries) = fs::read_dir(proc_dir) else {
+-        return children_map;
++        return None;
      };
  
+     for entry in entries.flatten() {
++        if std::time::Instant::now() >= deadline {
++            complete = false;
++            break;
++        }
+         let name = entry.file_name();
+         let name_str = name.to_string_lossy();
+ 
+@@ -2535,16 +2541,64 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
+         };
+ 
+         let stat_path = entry.path().join("stat");
+-        let Ok(content) = fs::read_to_string(&stat_path) else {
+-            continue;
++        // `comm` may hold arbitrary bytes, so read lossily; only a vanished entry is skipped.
++        let content = match fs::read(&stat_path) {
++            Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
++            Err(error) if process_disappeared(&error) => continue,
++            Err(error) => {
++                use std::os::unix::fs::MetadataExt as _;
++                let owner = entry.metadata().ok().map(|metadata| metadata.uid());
++                // A foreign entry hidden by hidepid cannot be our descendant.
++                if !foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
++                    complete = false;
++                }
++                continue;
++            }
+         };
+ 
+         if let Some(ppid) = parse_stat_field(&content, 3) {
+             children_map.entry(ppid as u32).or_default().push(child_pid);
+         }
+     }
+ 
+-    children_map
++    Some((children_map, complete))
++}
++
++/// Pidfds capture may hold: half the free descriptors, so group settlement keeps the rest.
++/// Zero when usage is unknown, so capture never runs without proven headroom.
++pub(super) fn descriptor_budget() -> usize {
++    let mut limit = std::mem::MaybeUninit::<libc::rlimit>::uninit();
++    if unsafe { libc::getrlimit(libc::RLIMIT_NOFILE, limit.as_mut_ptr()) } != 0 {
++        return 0;
++    }
++    let soft = unsafe { limit.assume_init() }.rlim_cur;
++    let open = fs::read_dir("/proc/self/fd")
++        .ok()
++        .map(|entries| entries.count());
++    budget_from(soft, open)
++}
++
++fn budget_from(soft: u64, open: Option<usize>) -> usize {
++    let Some(open) = open else { return 0 };
++    usize::try_from(soft.saturating_sub(open as u64) / 2).unwrap_or(usize::MAX)
++}
++
++pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++    read_children_map(std::time::Instant::now() + std::time::Duration::from_secs(5))
++        .map(|(map, _)| map)
++        .unwrap_or_default()
++}
++
++/// `pid`'s descendants among the entries read, and whether the table was read completely;
++/// `None` when it could not be opened.
++pub(super) fn collect_descendant_pids(
++    pid: u32,
++    deadline: std::time::Instant,
++) -> Option<(Vec<u32>, bool)> {
++    let (children_map, read_complete) = read_children_map(deadline)?;
++    let mut pids = vec![pid];
++    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
++    Some((pids, read_complete && walked))
+ }
+ 
+ /// One `/proc` walk deciding, for each candidate `i`, whether a live process
+@@ -2748,6 +2802,17 @@ impl ProcessHandle {
+         Self::capture_identity(identity, false)
+     }
+ 
++    /// A handle on `pid`'s current incarnation, kept across exec.
++    pub(super) fn capture_descendant(
++        pid: u32,
++        _deadline: std::time::Instant,
++    ) -> anyhow::Result<Option<Self>> {
++        let Some(start_id) = process_start_id(pid)? else {
++            return Ok(None);
++        };
++        Self::capture(&super::PrimeProcessIdentity { pid, start_id })
++    }
++
+     pub(super) fn capture_owned(
+         identity: &super::PrimeProcessIdentity,
+         _root: &super::OwnedProcessGroup,
+@@ -2846,6 +2911,11 @@ impl ProcessHandle {
+     }
+ 
+     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
++        self.signal_delivered(signal).map(|_| ())
++    }
++
++    /// Whether the signal reached the live incarnation; false once it is gone.
++    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
+         use std::os::fd::AsRawFd as _;
+         let result = unsafe {
+             libc::syscall(
+@@ -2861,8 +2931,9 @@ impl ProcessHandle {
+             if !process_disappeared(&error) {
+                 return Err(error).context("signalling owned process handle");
+             }
++            return Ok(false);
+         }
+-        Ok(())
++        Ok(true)
+     }
+ }
+ 
+@@ -3285,6 +3356,15 @@ pub(super) fn foregroun
+```
+
+**File**: `src/process/macos.rs` (modified, +69/-7)
+```diff
+@@ -1838,18 +1838,27 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
+     pids
+ }
+ 
+-pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++fn try_children_map(
++    timeout: std::time::Duration,
++    deadline: Option<std::time::Instant>,
++) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
+     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
+ 
+-    let Ok(output) = Command::new("ps").args(["-o", "pid=,ppid=", "-A"]).output() else {
+-        return children_map;
++    let Ok(Some(output)) = crate::process::run_with_timeout(
++        Command::new("ps").args(["-o", "pid=,ppid=", "-A"]),
++        timeout,
++    ) else {
++        return None;
+     };
+ 
+     if !output.status.success() {
+-        return children_map;
++        return None;
+     }
+ 
+     for line in String::from_utf8_lossy(&output.stdout).lines() {
++        if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
++            return Some((children_map, false));
++        }
+         let parts: Vec<&str> = line.split_whitespace().collect();
+         if parts.len() >= 2 {
+             if let (Ok(child_pid), Ok(ppid)) = (parts[0].parse::<u32>(), parts[1].parse::<u32>()) {
+@@ -1858,7 +1867,33 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
+         }
+     }
+ 
+-    children_map
++    Some((children_map, true))
++}
++
++/// Capture holds audit tokens, not descriptors.
++pub(super) fn descriptor_budget() -> usize {
++    usize::MAX
++}
++
++pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++    try_children_map(std::time::Duration::from_secs(5), None)
++        .map(|(map, _)| map)
++        .unwrap_or_default()
++}
++
++/// `pid`'s descendants, or `None` when the process table could not be read.
++pub(super) fn collect_descendant_pids(
++    pid: u32,
++    deadline: std::time::Instant,
++) -> Option<(Vec<u32>, bool)> {
++    let remaining = deadline.saturating_duration_since(std::time::Instant::now());
++    let (children_map, parsed) = try_children_map(
++        remaining.min(std::time::Duration::from_secs(5)),
++        Some(deadline),
++    )?;
++    let mut pids = vec![pid];
++    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
++    Some((pids, parsed && walked))
+ }
+ 
+ /// One `ps -A -ww -E -o command=` fork deciding, for each candidate `i`,
+@@ -2259,6 +2294,24 @@ impl ProcessHandle {
+         }))
+     }
+ 
++    /// A handle on `pid`'s physical birth. Unlike [`Self::capture`], it survives an exec, which
++    /// changes the audit token's version but not the birth.
++    pub(super) fn capture_descendant(
++        pid: u32,
++        deadline: std::time::Instant,
++    ) -> anyhow::Result<Option<Self>> {
++        let Some(birth) = unique_identity(pid, false)?.map(|info| info.unique_id) else {
++            return Ok(None);
++        };
++        let Some(token) = owned_audit_token(pid, birth, deadline)? else {
++            return Ok(None);
++        };
++        Ok(Some(Self {
++            initial_token: token,
++            owned_birth: Some(birth),
++        }))
++    }
++
+     pub(super) fn capture_owned(
+         identity: &super::PrimeProcessIdentity,
+         root: &super::OwnedProcessGroup,
+@@ -2355,13 +2408,18 @@ impl ProcessHandle {
+     }
+ 
+     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
++        self.signal_delivered(signal).map(|_| ())
++    }
++
++    /// Whether the signal reached the live incarnation; false for a stale token or a gone process.
++    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
+         match signal_audit_token(self.initial_token, signal) {
+-            Ok(()) => Ok(()),
++            Ok(()) => Ok(true),
+             Err(error)
+                 if error.raw_os_error() == Some(libc::ESRCH)
+                     || (error.raw_os_error() == Some(libc::EPERM) && self.exited()?) =>
+             {
+-                Ok(())
++                Ok(false)
+             }
+             Err(error) => Err(error).context("signalling owned audit token"),
+         }
+@@ -2416,6 +2474,10 @@ pub(super) fn process_group_id(pid: u32) -> anyhow::Result<Option<u32>> {
+     }
+ }
+ 
++pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
++    Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
++}
++
+ fn process_membership(pid: u32) -> anyhow::Result<Option<libc::proc_bsdinfo>> {
+     let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
+     let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
+```
+
+**File**: `src/process/mod.rs` (modified, +505/-19)
+```diff
+@@ -1222,21 +1222,36 @@ pub fn reset_signals_on_exec(cmd: &mut Command) {
+     }
+ }
+ 
+-/// Recursively collect all descendant PIDs of `pid` using a pre-built
+-/// parent -> children map. Shared by the per-OS `collect_pid_tree`
+-/// implementations, which each build the map their own way (a `/proc`
+-/// scan on Linux, a `ps` parse on macOS).
++/// Collect all descendant PIDs of `pid` using a pre-built parent -> children map.
++/// Shared by the per-OS `collect_pid_tree` implementations, which each build the map
++/// their own way (a `/proc` scan on Linux, a `ps` parse on macOS).
+ fn collect_descendants_from_map(
+     pid: u32,
+     children_map: &HashMap<u32, Vec<u32>>,
+     pids: &mut Vec<u32>,
+ ) {
+-    if let Some(children) = children_map.get(&pid) {
+-        for &child_pid in children {
+-            pids.push(child_pid);
+-            collect_descendants_from_map(child_pid, children_map, pids);
++    collect_descendants_until(pid, children_map, None, pids);
++}
++
++/// Parent-first walk that stops at `deadline`, keeping what it found.
++/// False when the deadline cut it short.
++fn collect_descendants_until(
++    pid: u32,
++    children_map: &HashMap<u32, Vec<u32>>,
++    deadline: Option<Instant>,
++    pids: &mut Vec<u32>,
++) -> bool {
++    let mut stack = vec![pid];
++    while let Some(parent) = stack.pop() {
++        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
++            return false;
++        }
++        for &child in children_map.get(&parent).into_iter().flatten().rev() {
++            pids.push(child);
++            stack.push(child);
+         }
+     }
++    true
+ }
+ 
+ /// The live shell PID in the exact session’s first pane, the agent pane.
+@@ -1564,6 +1579,22 @@ mod captured_process_tests {
+         child
+     }
+ 
++    #[test]
++    fn a_handle_reports_delivery_only_to_a_live_incarnation() {
++        let mut child = waiting_child();
++        let pid = child.0.id();
++        let handle = platform::ProcessHandle::capture_descendant(
++            pid,
++            Instant::now() + Duration::from_secs(2),
++        )
++        .unwrap()
++        .unwrap();
++        assert!(handle.signal_delivered(libc::SIGCONT).unwrap());
++        child.0.kill().unwrap();
++        child.0.wait().unwrap();
++        assert!(!handle.signal_delivered(libc::SIGCONT).unwrap());
++    }
++
+     #[test]
+     fn single_process_capture_refuses_another_birth() {
+         let child = waiting_child();
+@@ -1629,6 +1660,77 @@ pub(crate) struct RunnerProcessGuard {
+     group_anchor: Option<platform::ProcessHandle>,
+ }
+ 
++/// Upper bound on handles kept for escaped descendants.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++const MAX_DESCENDANT_HANDLES: usize = 256;
++/// One deadline for the whole pre-signal descendant scan, so TERM is never delayed past it.
++const DESCENDANT_CAPTURE_BUDGET: Duration = Duration::from_secs(2);
++
++/// A captured descendant: its pid only filters who the group signal already reached; every
++/// signal goes through the incarnation-bound handle.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct Descendant {
++    pid: u32,
++    handle: platform::ProcessHandle,
++}
++
++/// Capture handles reserved by settlements in flight, so concurrent ones share the
++/// daemon-wide descriptor headroom instead of each spending all of it.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++static RESERVED_HANDLES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++
++/// A claim on `RESERVED_HANDLES`, held until the captured handles are released.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct HandleReservation<'a> {
++    granted: usize,
++    pool: &'a std::sync::atomic::AtomicUsize,
++}
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++impl<'a> HandleReservation<'a> {
++    /// Up to `wanted` handles from what `budget` leaves after the claims already held.
++    fn take(pool: &'a std::sync::atomic::AtomicUsize, wanted: usize, budget: usize) -> Self {
++        use std::sync::atomic::Ordering::SeqCst;
++        let mut granted = 0;
++        let _ = pool.try_update(SeqCst, SeqCst, |held| {
++            granted = wanted.min(budget.saturating_sub(held));
++            Some(held + granted)
++        });
++        Self { granted, pool }
++    }
++}
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++impl Drop for HandleReservation<'_> {
++    fn drop(&mut self) {
++        self.pool
++            .fetch_sub(self.granted, std::sync::atomic::Ordering::SeqCst);
++    }
++}
++
++/// Whether `pid` still sits in the runner's process group. An unreadable group reads as
++/// "not in it", so the descendant is signalled directly.
++#[cfg(target_os = "linux")]
++fn in_runner_group(pid: u32, runner: u32) -> bool {
++    i32::try_from(pid).is_ok_and(|pid| unsafe { libc::getpgid(pid) } == runner as i32)
++}
++
++/// A failed discovery is an incomplete census, not a reason to skip group settlement.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++fn discovery_or_incomplete(
++   
+```
+
+**File**: `src/server/session_service.rs` (modified, +7/-0)
+```diff
+@@ -6678,6 +6678,13 @@ mod tests {
+             return;
+         }
+         let _app_dir = crate::session::test_support::isolate_app_dir();
++        // Each case kills its only session; without this one the server exits mid-case and the
++        // next `new-session` can reach it while it is dying.
++        let _keepalive = start_terminal_pane(
++            &terminal_turn_instance("sess-wait-keepalive", "keepalive", "unused"),
++            "exec cat",
++            false,
++        );
+         enum Then {
+             KillFirst,
+             KillOnDraft,
+```
+
+---
+
+### Incident Patch 3: `21bfffcf` (2026-12-05)
+**Commit Message**: fix(cli): route group moves through daemon (#6609)
+
+* fix(cli): route group moves through daemon
+
+Persist the destination group with the Session so it remains after the last Session leaves. Keep implicit group assignments unchanged.
+
+Refs #2734
+
+* fix(api): retain group PATCH field errors
+
+Keep legacy assignment diagnostics without accepting duplicate move
+fields. Test locked selector revalidation and one-shot receipts.
+
+Refs #2734
+
+* fix(api): reject reserved group move destinations
+
+Use the registry path validator for durable moves. Assert that legacy
+assignments persist each change without modifying the registry.
+
+Refs #2734
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub enum ApiErrorCode {
+     LifecycleLocked,
+     TrashIncomplete,
+     LifecycleSuperseded,
+-    /// A turn-conditioned cancel or stop named a turn that is no longer the live one.
++    /// A conditional mutation no longer identifies its selected target.
+     StaleTarget,
+     /// The caller selected its target under a profile the Daemon does not serve.
+     ProfileMismatch,
+```
+
+**File**: `aoe-daemon-client/src/lib.rs` (modified, +29/-3)
+```diff
+@@ -699,13 +699,40 @@ impl DaemonClient {
+         mutation: &SessionMutation,
+         epoch: &str,
+     ) -> Result<RuntimeCursor, DaemonClientError> {
++        self.request_mutation(self.session_mutation_request(session_id, mutation)?, epoch)
++            .await
++    }
++
++    pub async fn move_session_group(
++        &self,
++        session_id: &str,
++        destination: GroupLocation,
++        identifier: String,
++        epoch: &str,
++    ) -> Result<MutationReceipt<MoveSessionGroupOutcome>, DaemonClientError> {
++        let mutation = SessionMutation::Group(UpdateGroupBody::Move {
++            destination,
++            identifier,
++        });
++        self.request_mutation_with_outcome(
++            self.session_mutation_request(session_id, &mutation)?,
++            epoch,
++        )
++        .await
++    }
++
++    fn session_mutation_request(
++        &self,
++        session_id: &str,
++        mutation: &SessionMutation,
++    ) -> Result<reqwest::RequestBuilder, DaemonClientError> {
+         let url = format!(
+             "{}/{}/{}",
+             self.sessions_url,
+             transport::path_segment(session_id)?,
+             mutation.route(),
+         );
+-        let request = match mutation {
++        Ok(match mutation {
+             SessionMutation::Start(body) => self
+                 .http
+                 .post(url)
+@@ -721,8 +748,7 @@ impl DaemonClient {
+             SessionMutation::Stop => self.http.post(url),
+             SessionMutation::Access => self.http.patch(url),
+             _ => self.http.patch(url).json(mutation),
+-        };
+-        self.request_mutation(request, epoch).await
++        })
+     }
+ 
+     pub async fn restore_session(
+```
+
+**File**: `aoe-daemon-client/src/tests.rs` (modified, +75/-0)
+```diff
+@@ -269,6 +269,81 @@ async fn pin_requires_a_newer_receipt_in_the_selected_epoch() {
+     }
+ }
+ 
++#[tokio::test]
++async fn group_move_does_not_repeat_a_refusal_or_an_unconfirmed_write() {
++    use std::sync::atomic::{AtomicUsize, Ordering};
++    use std::sync::Arc;
++
++    for (status, reply_epoch) in [
++        (422, None),
++        (200, None),
++        (200, Some("replaced-epoch")),
++        (200, Some("epoch-1")),
++    ] {
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let base = format!("http://{}", listener.local_addr().unwrap());
++        let calls = Arc::new(AtomicUsize::new(0));
++        let captured = calls.clone();
++        let server = tokio::spawn(async move {
++            loop {
++                let (stream, _) = listener.accept().await.unwrap();
++                let captured = captured.clone();
++                serve_stream(stream, move |request| async move {
++                    assert_eq!(request.method(), "PATCH");
++                    captured.fetch_add(1, Ordering::Relaxed);
++                    let body = request.into_body().collect().await.unwrap().to_bytes();
++                    assert_eq!(
++                        serde_json::from_slice::<serde_json::Value>(&body).unwrap(),
++                        serde_json::json!({
++                            "destination": {"profile": "work", "path": "team/new"},
++                            "identifier": "session",
++                        })
++                    );
++                    if let Some(epoch) = reply_epoch {
++                        reply(
++                            status,
++                            [
++                                (RUNTIME_EPOCH_HEADER, epoch),
++                                (RUNTIME_REVISION_HEADER, "8"),
++                            ],
++                            r#"{"previous_group":"before"}"#,
++                        )
++                    } else {
++                        reply(status, [], "")
++                    }
++                })
++                .await
++                .unwrap();
++            }
++        });
++        let result = DaemonClient::new(&base, None)
++            .unwrap()
++            .move_session_group(
++                "session",
++                GroupLocation {
++                    profile: "work".into(),
++                    path: "team/new".into(),
++                },
++                "session".into(),
++                "epoch-1",
++            )
++            .await;
++        server.abort();
++        assert_eq!(calls.load(Ordering::Relaxed), 1);
++        match (status, reply_epoch) {
++            (422, _) => assert!(matches!(
++                result,
++                Err(DaemonClientError::Status { status, .. }) if status == StatusCode::UNPROCESSABLE_ENTITY
++            )),
++            (_, Some("epoch-1")) => assert_eq!(result.unwrap().outcome.previous_group, "before"),
++            _ => assert!(matches!(
++                result,
++                Err(DaemonClientError::InvalidMutationReceipt)
++            )),
++        }
++    }
++}
++
+ #[tokio::test]
+ async fn strict_set_base_requires_a_matching_commit_receipt() {
+     let baseline = RuntimeCursor {
+```
+
+**File**: `aoe-daemon-client/src/wire.rs` (modified, +62/-4)
+```diff
+@@ -392,7 +392,8 @@ pub struct AttachProjectOutcome {
+     pub worker: AttachedWorkerOutcome,
+ }
+ 
+-/// Persisted group identity; empty paths and synthetic sidebar sections are invalid.
++/// A profile-scoped group path. A Session move can use an empty path to clear its group.
++/// Registry operations require an explicit path, not a synthetic sidebar section.
+ #[derive(Debug, Serialize, Deserialize)]
+ pub struct GroupLocation {
+     pub profile: String,
+@@ -1080,10 +1081,67 @@ pub struct UpdateUnreadBody {
+     pub unread: bool,
+ }
+ 
++#[derive(Serialize)]
++#[serde(untagged)]
++pub enum UpdateGroupBody {
++    /// Assign an implicit group without writing the group registry.
++    Assign { group: String },
++    /// Retain the destination in the registry after its last Session leaves.
++    /// The distinct payload makes older Daemons reject rather than assign implicitly.
++    Move {
++        destination: GroupLocation,
++        identifier: String,
++    },
++}
++
++impl<'de> Deserialize<'de> for UpdateGroupBody {
++    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        #[derive(Deserialize)]
++        struct Request {
++            // Decode `group` directly so legacy requests keep field-specific errors.
++            #[serde(default, deserialize_with = "present_group")]
++            group: Option<String>,
++            #[serde(flatten)]
++            move_fields: MoveFields,
++        }
++
++        #[derive(Deserialize)]
++        #[serde(untagged)]
++        enum MoveFields {
++            Move {
++                destination: GroupLocation,
++                identifier: String,
++            },
++            Other {},
++        }
++
++        fn present_group<'de, D: serde::Deserializer<'de>>(
++            deserializer: D,
++        ) -> Result<Option<String>, D::Error> {
++            String::deserialize(deserializer).map(Some)
++        }
++
++        let Request { group, move_fields } = Request::deserialize(deserializer)?;
++        match (group, move_fields) {
++            (Some(group), _) => Ok(Self::Assign { group }),
++            (
++                None,
++                MoveFields::Move {
++                    destination,
++                    identifier,
++                },
++            ) => Ok(Self::Move {
++                destination,
++                identifier,
++            }),
++            (None, MoveFields::Other {}) => Err(serde::de::Error::missing_field("group")),
++        }
++    }
++}
++
+ #[derive(Serialize, Deserialize)]
+-pub struct UpdateGroupBody {
+-    /// Empty means ungrouped; nonempty paths create an implicit group.
+-    pub group: String,
++pub struct MoveSessionGroupOutcome {
++    pub previous_group: String,
+ }
+ 
+ #[derive(Serialize, Deserialize)]
+```
+
+**File**: `src/cli/group.rs` (modified, +32/-18)
+```diff
+@@ -9,7 +9,6 @@ use crate::daemon::{
+     DeleteGroupMode, GroupLocation, RuntimeHealth, RUNTIME_PROTOCOL_VERSION,
+ };
+ use crate::session::config::resolve_default_profile;
+-use crate::session::{GroupTree, Storage};
+ 
+ #[derive(Subcommand)]
+ pub enum GroupCommands {
+@@ -166,24 +165,39 @@ async fn delete_group(profile: &str, args: GroupDeleteArgs) -> Result<()> {
+ }
+ 
+ async fn move_session(profile: &str, args: GroupMoveArgs) -> Result<()> {
+-    let storage = Storage::open_unwatched(profile)?;
+-    let identifier = args.identifier.trim().to_string();
+-    let group = args.group.trim().to_string();
+-
+-    let old_group = storage.update(|instances, groups| {
+-        let old = super::patch_instance(instances, &identifier, |inst| {
+-            let old = inst.group_path.clone();
+-            inst.group_path = group.clone();
+-            Ok(old)
++    let identifier = args.identifier.trim();
++    let group = args.group.trim();
++    let (client, info, (id, profile)) = super::session::daemon_row(Some(profile), |rows| {
++        let row = super::resolve_session(identifier, rows)?;
++        Ok((row.id.clone(), row.profile.clone()))
++    })
++    .await?;
++    let receipt = client
++        .move_session_group(
++            &id,
++            GroupLocation {
++                profile,
++                path: group.into(),
++            },
++            identifier.into(),
++            &info.epoch,
++        )
++        .await
++        .map_err(|error| {
++            if matches!(
++                &error,
++                DaemonClientError::Status {
++                    code: Some(ApiErrorCode::StaleTarget),
++                    ..
++                }
++            ) {
++                anyhow::Error::from(error)
++                    .context("Session selection changed; no group move was made")
++            } else {
++                error.into()
++            }
+         })?;
+-
+-        if !group.is_empty() {
+-            let mut group_tree = GroupTree::new_with_groups(instances, groups);
+-            group_tree.create_group(&group);
+-            *groups = group_tree.get_all_groups();
+-        }
+-        Ok(old)
+-    })?;
++    let old_group = super::terminal_text(&receipt.outcome.previous_group);
+ 
+     if old_group.is_empty() {
+         println!("✓ Moved session to group: {}", group);
+```
+
+**File**: `src/cli/session.rs` (modified, +10/-10)
+```diff
+@@ -1092,33 +1092,33 @@ async fn restart_session_dispatch(profile: &str, args: RestartArgs) -> Result<()
+     restart_session(profile, SessionIdArgs { identifier }).await
+ }
+ 
+-/// Picks one row from the Daemon's rows, then checks its runtime is ready.
++/// Picks from the Daemon's rows after checking runtime readiness.
+ /// `profile` narrows the rows; `None` searches every profile.
+-async fn daemon_row(
++pub(super) async fn daemon_row<R>(
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(DaemonClient, RuntimeInfo, R)> {
+     let client = crate::acp::client::HttpClient::new(crate::acp::client::require_daemon().await?)?;
+     row_from_snapshot(client.daemon_client().await?, profile, pick).await
+ }
+ 
+ /// Reads the row from a snapshot bound to the checked epoch, so a replaced Daemon fails the read.
+-async fn row_from_snapshot(
++async fn row_from_snapshot<R>(
+     daemon: DaemonClient,
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(DaemonClient, RuntimeInfo, R)> {
+     let info = daemon.runtime_info().await?;
+     let (_, row) = snapshot_row(&daemon, &info, profile, pick).await?;
+     Ok((daemon, info, row))
+ }
+ 
+-async fn snapshot_row(
++async fn snapshot_row<R>(
+     daemon: &DaemonClient,
+     info: &RuntimeInfo,
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(crate::daemon::RuntimeCursor, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(crate::daemon::RuntimeCursor, R)> {
+     anyhow::ensure!(
+         info.protocol_version == RUNTIME_PROTOCOL_VERSION && info.health == RuntimeHealth::Healthy,
+         "Daemon runtime is not ready"
+```
+
+**File**: `src/main.rs` (modified, +7/-0)
+```diff
+@@ -402,6 +402,13 @@ async fn run(
+             let profile = cli.profile.as_deref().unwrap_or_default();
+             return exit_zero(cli::add::run(profile, *args).await);
+         }
++        Some(Commands::Group {
++            command: command @ cli::group::GroupCommands::Move(_),
++        }) => {
++            return exit_zero(
++                cli::group::run(cli.profile.as_deref().unwrap_or_default(), command).await,
++            );
++        }
+         Some(Commands::Setup(args)) => return exit_zero(cli::setup::run(args).await),
+         Some(Commands::Session {
+             command:
+```
+
+**File**: `src/server/api/acp/mod.rs` (modified, +2/-1)
+```diff
+@@ -566,7 +566,8 @@ mod tests {
+         let mut group = Box::pin(crate::server::api::sessions::update_session_group(
+             State(state.clone()),
+             Path(id.clone()),
+-            Ok(Json(crate::daemon::UpdateGroupBody {
++            axum::http::HeaderMap::new(),
++            Ok(Json(crate::daemon::UpdateGroupBody::Assign {
+                 group: "moved".into(),
+             })),
+         ));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6513** (closed): feat: add full ssh remote interface with local clipboard support (@tidley)
-- **PR #6509** (closed): fix(nix): include linux clipboard runtime helpers (@tidley)
-- **PR #6506** (2026-12-02): fix(web): say how to edit a queued message; 32px queued-row controls (@klubrake)
-- **PR #6503** (2026-12-02): test(server): bound sandboxed create test by events, not a 30 s timeout (@njbrake)
-- **PR #6492** (2026-12-02): test(tmux): compare readiness capture deadlines by instant, not wall clock (@njbrake)
-- **PR #6491** (closed): feat(acp): add Antigravity CLI structured view via native agy acp (@AngerHuman)
+- **PR #6629** (closed): feat(daemon): send the agent's input box and mode row over the live socket (@klubrake)
+- **PR #6627** (2026-12-06): test(acp): isolate HOME in importable_sessions_maps_list_errors (@njbrake)
+- **PR #6625** (2026-12-06): chore(xtask): drop a format! with no arguments from a test (@klubrake)
+- **PR #6621** (closed): feat(web): the phone typing bar is the agent pane's text field (@klubrake)
+- **PR #6618** (2026-12-06): test(tui): cover read-only native admission (@jerome-benoit)
+- **PR #6617** (2026-12-06): refactor(config): own the narrow layout default (@jerome-benoit)
 
 ---
 
@@ -2668,70 +2820,31 @@ Co-Authored-By: Claude
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): keep the self-merge guard current and pass it outside the self-merge lane
+## X. setup): add a first-session step and a first-run record shared with the TUI
 
 **RULE**:
-When implementing operations in `.github/scripts/self-merge-guard.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/guides/web/dashboard.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e3210d2`: ci): keep the self-merge guard current and pass it outside the self-merge lane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `340b8daa`: setup): add a first-session step and a first-run record shared with the TUI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/self-merge-guard.cjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guides/web/dashboard.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-// with a fix, test or docs title) needs this check to stand in for review.
-// Outside the lane the check passes and the ordinary code-owner review rule
-// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-// guard, or its file list is truncated: the merge_group run executes the PR's
-// own workflow files and the bypass would let it merge unapproved, so the
-// approval is required. Inside the lane, the check lists what is missing.
-const RELAY_NAME = 'Self-merge guard relay';
-const ACTIONS_APP_ID = 15368;
-// Marks results the rerun workflow posts for heads without a guard job.
-const POSTED_ID = 'self-merge-guard-posted';
-const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
-
-  changedFiles, codeowners, enqueuer }) {
-  const lane = inLane(author, title);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  const truncated = listedFiles < changedFiles;
-  const gatePath = lane ? undefined : files.find(p =>
-    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-  if (!lane && enqueuer !== SELF_MERGER
+Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// skip approval as the merging user, whoever wrote the PR, so this check
-// demands a code-owner approval unless the PR qualifies for the lane.
-  changedFiles, codeowners }) {
-
-  if (author !== SELF_MERGER) {
-    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
-  }
-  if (!LANE_TITLE.test(title)) {
-    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  if (listedFiles < changedFiles) {
-// `codeowners` defaults to the trusted base checkout's copy.
-async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
-  const number = context.eventName === 'merge_group'
-    ? queuedPr(context.payload.merge_group.head_ref)
-    : context.payload.pull_request.number;
-  if (number === null) {
-    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
-    return;
-  }
-  // Read live state: a re-run reuses the original event payload.
+Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e3210d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `340b8daa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

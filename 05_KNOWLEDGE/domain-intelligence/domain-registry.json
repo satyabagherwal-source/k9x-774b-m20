@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T07:15:35.785Z",
-  "total_records": 3554,
+  "last_updated": "2026-12-07T07:27:33.960Z",
+  "total_records": 3556,
   "domains": {
     "A": {
       "total": 34,
@@ -2099,7 +2099,7 @@
       ]
     },
     "H": {
-      "total": 900,
+      "total": 902,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3000,7 +3000,9 @@
         "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari",
         "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c",
         "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-learnings-core-invar"
       ]
     },
     "I": {
@@ -25911,8 +25913,8 @@
       "title": "Technical Construction Intelligence: fb55/htmlparser2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-technical-construction-intelligence-fb55-htmlparser2-core-invar.md",
       "repository": "fb55/htmlparser2",
-      "content_hash": "60673819cb14154ab60ab2db590c7209a0ba156f38bf4d1b7219a65f5cf240ce",
-      "created_at": "2026-11-28T01:54:51.851Z"
+      "content_hash": "385b79b3d1bb2cea2bcd82e7c312f87a3c6ff8fe78851ec0b54c8c9c967357a3",
+      "created_at": "2026-12-07T07:27:21.213Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants",
@@ -25938,8 +25940,8 @@
       "title": "Technical Construction Intelligence: fb55-htmlparser2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-learnings-technical-construction-intelligence-fb55-htmlparser2-.md",
       "repository": "fb55-htmlparser2-learnings",
-      "content_hash": "dfca30cfdb179ff12ff3c1318094318983801b9472876e25ca59ee1dccd6c4af",
-      "created_at": "2026-12-03T02:41:50.961Z"
+      "content_hash": "d3cf5745b6b3696a2e77647abeda5ec2333443479840868f92b7da879f0e492a",
+      "created_at": "2026-12-07T07:27:32.199Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants",
@@ -30051,8 +30053,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-technical-construction-intelligence-agent-of-e.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "8af3f76dab3641aa26e8b134a6eef21e515c1bea0b41b79ae67ec21ce6a5e1e5",
-      "created_at": "2026-12-03T09:40:45.127Z"
+      "content_hash": "92c2407914a4c5bf7f8eb7cdb99dd0ba42decd3a3bbdd02253eee52db5cadca8",
+      "created_at": "2026-12-07T07:27:19.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-",
@@ -30060,8 +30062,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-learnings-technical-construction-intelligence-.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "6c795327fb1da0e169b3ac4e602050e8b6ee98b05a206a895a65bbea80ae0f6c",
-      "created_at": "2026-12-03T09:41:00.445Z"
+      "content_hash": "cae51d5fe4889834af980fe4e22cbfc6a91a5430cee81c4f3ec1ad3b19d1940f",
+      "created_at": "2026-12-07T07:27:28.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv",
@@ -61907,6 +61909,24 @@
       "repository": "valeriansaliou-sonic-learnings",
       "content_hash": "d7e4817d940741b1b279ac2d83bb1febc551a55af2105f237c4bcd934a82403f",
       "created_at": "2026-12-07T06:10:23.695Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mikepenz/AboutLibraries Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mikepenz-aboutlibraries-technical-construction-intelligence-mikepenz-aboutlibrar.md",
+      "repository": "mikepenz/AboutLibraries",
+      "content_hash": "8fdaa97827b687a5164cc58f3f32c4530eeb56af77bb597b738ce88d23a0e155",
+      "created_at": "2026-12-07T07:27:24.052Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-learnings-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-learnings-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mikepenz-aboutlibraries-learnings-technical-construction-intelligence-mikepenz-a.md",
+      "repository": "mikepenz-aboutlibraries-learnings",
+      "content_hash": "45cc0a6be4b4f4af75b470a6331ab7c6eb1f4a286c89a6342c1b266f93e7a5c4",
+      "created_at": "2026-12-07T07:27:33.960Z"
     }
   }
 }

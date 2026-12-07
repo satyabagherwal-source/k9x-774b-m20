@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T07:15:34.967Z",
+  "updated_at": "2026-12-07T07:27:27.896Z",
   "stats": {
-    "total_discovered": 15227,
-    "approved_pending_harvest": 14473,
+    "total_discovered": 15229,
+    "approved_pending_harvest": 14475,
     "harvested_count": 0,
     "rejected_count": 754,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14470,
+      "COMMUNITY_AND_EXPERT": 14472,
       "OFFICIAL_DOCUMENTATION": 434,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -329746,6 +329746,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-40EC8226810F": {
+      "id": "SRC-40EC8226810F",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/47394834215/job/145257486395",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/47394834215/job/145257486395",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:27:27.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-C42672614933": {
+      "id": "SRC-C42672614933",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/47459031692/job/145479671477",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/47459031692/job/145479671477",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:27:27.896Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

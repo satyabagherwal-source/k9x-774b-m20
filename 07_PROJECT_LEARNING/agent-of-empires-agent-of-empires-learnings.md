@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `d0293b49`  
+> **Source Version**: `f27ae55b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:54:09.261Z  
+> **Timestamp**: 2026-12-07T07:27:16.815Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:54:09.253Z  
+> **Harvest Timestamp**: 2026-12-07T07:27:16.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5284 stars
+- **Stars / Engagement**: 5279 stars
 
 ---
 
@@ -1578,11 +1578,13 @@ impl Lease {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6592** (2026-12-06): **Featured pins: scheduled workflow cannot assume the Kache AWS role**
+  *Symptoms*: ### What happened?  The scheduled `Featured pins` workflow on `main` fails in `.github/actions/kache`, before the pin command, with `Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity`.  - [Failure before #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47394834215/job/145257486395) - [Same failure after #6580](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47459031692/job/145479671477)  The workflow and Kache action were unchanged by #6580. This is the scheduled workflow on `main`, not the merge-queue cache case in #5257. The specific AWS trust condition causing the denial has not been verified.  ### Expected  The scheduled workflow reaches the pin command without broadening the AWS role's trust beyond its intended scope.  ### AI usage  Codex assisted with CI evidence and drafting. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6311 - ci: pin featured plugins outside the release PR [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
+
 - **Issue #6591** (2026-12-05): **Playwright mocked: plan modal test leaves diff/file request unmocked**
   *Symptoms*: ### What happened?  `web/tests/acp-plan-modal.spec.ts:141` fails when clicking `PLAN.md` with an approval pending. The mocked test harness rejects `GET /api/sessions/sess-1/diff/file` as unmocked, including after a retry.  - [First merge-group failure](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47452157897/job/145456416292) - [Same failure on main](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47455620470/job/145468205750) - [Passing second merge-group run](https://github.com/agent-of-empires/agent-of-empires/actions/runs/47453936275/job/145462490976)  The `web/` tree and `tests.yml` were unchanged by #6580. The cause of the variation is not established.  ### Expected  Opening the plan file should exercise the file viewer without leaking an unmocked API request. Preserve the assertions that the modal closes and approval stays pending.  ### AI usage  Codex assisted with CI evidence and drafting. 
-
-- **Issue #6508** (2026-12-03): **Update status: report a command that updates AoE while update checks are off**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## What happens  With `update_check_mode = "off"`, `GET /api/system/update-status` reports `install_method: "unknown"` and `update_command: "aoe update"`. But with checks off, `aoe update` reports "You're on vX (latest). Nothing to do." and exits 0, so the command the Daemon names does nothing.  No banner shows while checks are off, so the Update banner never offers that command. The Structured view's startup error screen does: a newer adapter's only fix is updating AoE (#6320). #6320 works around it in the dashboard by listing every install method's command when the status says checks are off. The Daemon knows the install method and could name the one command that works.  ## Why  Line numbers are on main at 63113186d.  - `get_update_status` (`src/server/api/system.rs`) returns early while checks are off and skips `install_kind()` on purpose ("No banner shows, so don't shell out to `brew`"). So it reports `InstallKind::Unknown`, whose `update_command()` is `aoe update` (`src/update/install.rs:590`). - `aoe update` with no flags runs `check_for_update_with_nightly`. With checks off, `check()` (`src/update/mod.rs:140`) returns `available: false`, and `run` (`src/cli/update.rs`) prints "Nothing to do". - An explicit channel skips the check: `aoe update --channel stable` resolves the release with `resolve_target` (`src/update/mod.rs:298`), which never reads the mode. That only works for install-script (tarball) insta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1599,1172 +1601,1178 @@ impl Lease {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6ce4ade` (2026-12-04)
-**Commit Message**: fix(session): stop a sandboxed Claude resuming a conversation id its container never wrote (#6059)
+### Incident Patch 1: `340b8daa` (2026-12-06)
+**Commit Message**: feat(setup): add a first-session step and a first-run record shared with the TUI (#6318)
 
-* fix(hooks): publish a sandboxed launch's session id under its source leaf
+* feat(setup): first-session step and a first-run record both surfaces share
 
-A sandboxed Claude launch with an active execution reads only
-`session_id.<launch id>`, but the container's SessionStart writer always
-wrote `session_id`, so AoE never learned a `/clear` or `/resume` made inside
-the container. The writer now names the same leaf as the host writer and
-refuses a malformed source, and the status guard reads it for both targets.
+The setup record gains the first-run goal and project path and a final
+First session step, configured once any session exists. Start session
+saves the goal, finishes setup and opens the new-session form with the
+goal as its prompt. Finishing or leaving setup also ends the TUI's
+first-run screen (`has_seen_welcome`), and `welcome_seen` lets the TUI
+end first run without finishing web setup.
 
-Refs #5960
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(session): launch a sandboxed Claude fresh when its store lacks the id
-
-A sandboxed launch always resumed the stored Claude id, even when the
-container's store held no transcript for it, so Claude exited on a missing
-conversation. When the store is a host directory, AoE now checks it under
-the container's cwd, as it already does on the host, and pins the id with
-`--session-id` instead. A store not on the host keeps resuming.
-
-Refs #5960
+Hook approval stays on the Daemon host: the step points to
+`aoe hooks approve` instead of granting it through this un-elevated
+route.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(session): confirm a reserved sandboxed Claude id under the container cwd
+* feat(setup): start without a repo in a scratch folder and drop steps that can't apply
 
-A reserved Claude 
+The Project step loses its Clone tab; with no repo the first session opens
+as a scratch session. Worktrees shows only once a repo is set up and
+Sandbox only with a container runtime on PATH. Setup rows show a label and
+a control, the Access step is one sentence, and the leave note is gone.
 
-**File**: `docs/guides/session-resume.md` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(setup): carr
+
+**File**: `docs/guides/web/dashboard.md` (modified, +1/-1)
 ```diff
-@@ -113,7 +113,7 @@ Pi/OMP transcript rebinding is host-only. For other agents that support sandboxe
+@@ -72,7 +72,7 @@ Individual settings appear under `Settings`: a writable toggle flips inline with
  
- This records an assertion about the intended native target, separately from any observed conversation. The pin is sticky. If the execution context changes, restore it or explicitly rebind the intended conversation before retrying. Legacy IDs and IDs from old unqualified publishers remain unknown after migration; current configuration does not relabel them.
+ ## First-run onboarding
  
--When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID, records a durable failure marker, and returns `resume_failed` without starting fresh in that call.
-+When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID, records a durable failure marker, and returns `resume_failed` without starting fresh in that call. The probe watches a host resume for about 2 seconds. A sandboxed resume of an agent whose detection can read idle from the screen, by a manifest rule other than its hook or title, is watched for up to 10 seconds, until the screen reads idle, because the agent starts inside the container after `docker exec` does. Other sandboxed agents get the host's probe.
+-Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
++Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
  
- Same-ID observations, including binding qualification and OMP launch confirmation, preserve the durable failure marker. Capturing a different ID clears it; an explicit `set-session-id` assertion or a successful launch can also clear it.
+ Once setup is out of the way, an interactive walkthrough highlights the major regions (command bar, sidebar, starting a session, settings, and inside a session the diff panel and composer). Two of its steps open Settings for you: the Worktree tab, explaining the per-session path templates, and the Plugins tab, explaining how to find, install, and trust plugins. Each step lists its keyboard shortcuts and has a **Skip** button.
  
 ```
 
-**File**: `src/hooks/command.rs` (modified, +43/-39)
+**File**: `src/containers/mod.rs` (modified, +15/-9)
 ```diff
-@@ -81,14 +81,10 @@ pub(crate) fn status_command_for_event(
- /// sidecar is trustworthy because `aoe __extract-session-id` refuses daemon workers. A missing or
- /// malformed sidecar keeps the write, and so does a payload that is not compact JSON, which Claude
- /// emits.
--fn session_binding_guard(target: HookInstallTarget) -> String {
--    // Host launches publish `session_id.<AOE_SESSION_SOURCE>`; the sandbox writer has no source.
--    let leaf = match target {
--        HookInstallTarget::Host => {
--            "L=session_id; [ -z \"${AOE_SESSION_SOURCE:-}\" ] || L=\"session_id.$AOE_SESSION_SOURCE\"; "
--        }
--        HookInstallTarget::Sandbox => "L=session_id; ",
--    };
-+fn session_binding_guard() -> String {
-+    // Both writers publish `session_id.<AOE_SESSION_SOURCE>` when the launch has a source.
-+    let leaf =
-+        "L=session_id; [ -z \"${AOE_SESSION_SOURCE:-}\" ] || L=\"session_id.$AOE_SESSION_SOURCE\"; ";
-     // The sidecar must pass the writer's own checks, else it is ignored like a missing one.
-     format!(
-         "SID=; {leaf}\
-@@ -113,7 +109,7 @@ fn status_command_with_base(
-         ""
-     };
-     let guard = if bound {
--        session_binding_guard(target)
-+        session_binding_guard()
-     } else {
-         String::new()
-     };
-@@ -272,7 +268,12 @@ fn hook_command_session_id_sandbox(
-          SID=$(jq -r '\\''{selector}'\\'' 2>/dev/null); \
-          case \"$SID\" in \"\"|-*|*[!0-9a-zA-Z._-]*) exit 0 ;; esac; \
-          [ \"${{#SID}}\" -le 256 ] || exit 0; \
--         printf \"%s\" \"$SID\" > \"$D/.session_id.$$.tmp\" 2>/dev/null && mv \"$D/.session_id.$$.tmp\" \"$D/session_id\" 2>/dev/null; \
-+         L=session_id; \
-+         if [ -n \"${{AOE_SESSION_SOURCE+x}}\" ]; then \
-+         case \"$AOE_SESSION_SOURCE\" in ????????-????-????-????-????????????) ;; *) exit 0 ;; esac; \
-+         case \"$AOE_SESSION_SOURCE\" in *[!0-9a-f-]*) exit 0 ;; esac; \
-+         L=\"session_id.$AOE_SESSION_SOURCE\"; fi; \
-+         printf \"%s\" \"$SID\" > \"$D/.session_id.$$.tmp\" 2>/dev/null && mv \"$D/.session_id.$$.tmp\" \"$D/$L\" 2>/dev/null; \
-          exit 0 # {AOE_HOOK_MARKER}'"
-     )
- }
-@@ -778,9 +779,9 @@ mod tests {
+@@ -25,19 +25,25 @@ pub(crate) use execution::{ContainerExecutionSnapshot, RuntimeExecutionSnapshot}
+ pub(crate) use runtime::RuntimeKind;
+ pub use runtime::{ContainerRuntime, ContainerState};
+ 
+-/// Returns the CLI binary name for the configured container runtime.
+-pub fn runtime_binary() -> &'static str {
+-    if let Ok(cfg) = Config::load() {
+-        match cfg.sandbox.container_runtime {
+-            ContainerRuntimeName::AppleContainer => "container",
+-            ContainerRuntimeName::Docker => "docker",
+-            ContainerRuntimeName::Podman => "podman",
++impl ContainerRuntimeName {
++    /// The runtime's CLI binary name.
++    pub fn binary(self) -> &'static str {
++        match self {
++            Self::AppleContainer => "container",
++            Self::Docker => "docker",
++            Self::Podman => "podman",
          }
+-    } else {
+-        "docker"
      }
- 
--    /// A host launch publishes `session_id.<AOE_SESSION_SOURCE>`, so the guard must read that leaf.
-+    /// A launch with a source publishes `session_id.<AOE_SESSION_SOURCE>`, so the guard must read that leaf.
-     #[test]
--    fn bound_host_status_command_reads_the_source_qualified_sidecar() {
-+    fn bound_status_command_reads_the_source_qualified_sidecar() {
-         let source = "6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f";
-         let own = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
-         let foreign = "11111111-2222-3333-4444-555555555555";
-@@ -798,19 +799,18 @@ mod tests {
-             (None, "session_id".to_string(), foreign, "idle"),
-             (Some("../x"), "session_id".to_string(), foreign, "running"),
-         ];
--        for (env, leaf, id, want) in cases {
-+        let targets = [HookInstallTarget::Host, HookInstallTarget::Sandbox];
-+        for ((env, leaf, id, want), target) in cases
-+            .into_iter()
-+            .flat_map(|case| targets.map(|target| (case.clone(), target)))
-+        {
-             let tmp = TempDir::new().unwrap();
-             let base = tight_dir(&tmp.path().join("aoe-hooks"));
-             let inst = tight_dir(&base.join("bound"));
-             std::fs::write(inst.join("status"), "idle").unwrap();
-             std::fs::write(inst.join(&leaf), own).unwrap();
--            let cmd = status_command_with_base(
--                "running",
--                &[],
--                true,
--                base.to_str().unwrap(),
--                HookInstallTarget::Host,
--            );
-+            let cmd =
-+                status_command_with_base("running", &[], true, base.to_str().unwrap(), target);
-             let payload = format!(r#"{{"session_id":"{id}"}}"#);
-             run_hook("sh", &cmd, "bound", &payload, |c| {
-                 if let Some(env) = env {
-@@ -820,7 +820,7 @@ mod tests {
-             assert_eq!(
-                 std::fs::read_to_string(inst.join("status")).unwrap(),
-                 want,
--                "{env:?} {leaf} {id}"
-+                "{target:?} {env:?} {leaf} {id}"
-             );
-         }
-     }
-@@ -881,39 +881,43 @@ mod tests {
-             let got = std::fs::read_to_string(tmp.path().join("sid/session_id")).ok();
-             assert_eq!(got.as_deref(), want, "{payload}");
-         }
--    }
- 
--    /// A restart's container stop reads `AOE_SESSION_SOURCE` as a launch's marker; the sandbox
--    /// writer must keep writing the plain leaf whether or not the marker is set.
--    #[test]
--    fn sandbox_session_id_command_writes_the_plain_leaf_whatever_the_session_source() {
--        if !jq_available() {
--            return;
--        }
--        let uuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
--        let payload = format!(r#"{{"session_id":"{uuid}"}}"#);
--        for s
-```
-
-**File**: `src/server/reload.rs` (modified, +1/-0)
-```diff
-@@ -3696,6 +3696,7 @@ mod tests {
-                 },
-                 capture: None,
-                 container: None,
-+                container_cwd: None,
-             })
-         };
-         let mut mergers: Vec<fn(Instance, Instance) -> Instance> = vec![|prior, mut fresh| {
-```
-
-**File**: `src/server/session_identity.rs` (modified, +1/-0)
-```diff
-@@ -813,6 +813,7 @@ mod tests {
-                 },
-                 capture: None,
-                 container: None,
-+                container_cwd: None,
-             })
-         };
-         let mut live = Instance::new("swapped", "/tmp/swapped");
-```
-
-**File**: `src/session/capture/claude.rs` (modified, +75/-6)
-```diff
-@@ -118,15 +118,50 @@ pub(crate) fn claude_host_transcript_confirmed_absent(
-     host_env: &[String],
-     declared_config_dir: Option<&Path>,
- ) -> bool {
--    let Ok(claude_home) = claude_home_for_host_environment(declared_config_dir, host_env) else {
--        return false;
--    };
-+    claude_host_transcript_lookup(project_path, session_id, host_env, declared_config_dir)
-+        == Some(false)
-+}
-+
-+/// [`claude_transcript_lookup_in`] in the store the host launch resolves; `None` when Claude's
-+/// home doesn't resolve.
-+pub(crate) fn claude_host_transcript_lookup(
-+    project_path: &str,
-+    session_id: &str,
-+    host_env: &[String],
-+    declared_config_dir: Option<&Path>,
-+) -> Option<bool> {
-+    let claude_home = claude_home_for_host_environment(declared_config_dir, host_env).ok()?;
-     let canonical = canonicalize_or_raw(project_path);
--    let transcript = claude_home
-+    claude_transcript_lookup_in(&claude_home, &canonical.to_string_lossy(), session_id)
-+}
-+
-+/// [`claude_host_transcript_confirmed_absent`] for a known store and the cwd as the agent sees it,
-+/// which for a container is not a host path and so is not canonicalized here.
-+pub(crate) fn claude_transcript_confirmed_absent_in(
-+    store: &Path,
-+    agent_cwd: &str,
-+    session_id: &str,
-+) -> bool {
-+    claude_transcript_lookup_in(store, agent_cwd, session_id) == Some(false)
-+}
-+
-+/// Whether `<store>/projects/<cwd>/<id>.jsonl` is a file. Only a lookup that reports it missing
-+/// is `Some(false)`; one that can't tell (permissions, I/O, a link loop) is `None`, so neither a
-+/// fresh launch nor a confirmation rests on it.
-+pub(crate) fn claude_transcript_lookup_in(
-+    store: &Path,
-+    agent_cwd: &str,
-+    session_id: &str,
-+) -> Option<bool> {
-+    let path = store
-         .join("projects")
--        .join(encode_claude_project_path(&canonical.to_string_lossy()))
-+        .join(encode_claude_project_path(agent_cwd))
-         .join(format!("{session_id}.jsonl"));
--    !transcript.is_file()
-+    match std::fs::metadata(path) {
-+        Ok(metadata) => Some(metadata.is_file()),
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Some(false),
-+        Err(_) => None,
-+    }
  }
  
- #[cfg(test)]
-@@ -148,6 +183,40 @@ mod tests {
-         }
-     }
- 
-+    /// Only a lookup that reports the transcript missing is absence; one that can't tell, here a
-+    /// project dir linked to itself, is neither absent nor present.
-+    #[test]
-+    fn transcript_lookup_reads_only_not_found_as_absent() {
-+        let store = tempfile::tempdir().unwrap();
-+        let sid = "11111111-2222-4333-8444-555555555555";
-+        let dir = |cwd: &str| {
-+            store
-+                .path()
-+                .join("projects")
-+                .join(encode_claude_project_path(cwd))
-+        };
-+        std::fs::create_dir_all(dir("/present")).unwrap();
-+        std::fs::write(dir("/present").join(format!("{sid}.jsonl")), "x\n").unwrap();
-+        std::os::unix::fs::symlink(dir("/loop"), dir("/loop")).unwrap();
-+        // (case, agent cwd, lookup)
-+        for (case, cwd, want) in [
-+            ("present", "/present", Some(true)),
-+            ("missing", "/missing", Some(false)),
-+            ("loop", "/loop", None),
-+        ] {
-+            assert_eq!(
-+                claude_transcript_lookup_in(store.path(), cwd, sid),
-+                want,
-+                "{case}"
-+            );
-+            assert_eq!(
-+                claude_transcript_confirmed_absent_in(store.path(), cwd, sid),
-+                want == Some(false),
-+                "{case}"
-+            );
-+        }
-+    }
++/// Returns the CLI binary name for the configured container runtime.
++pub fn runtime_binary() -> &'static str {
++    Config::load()
++        .map(|cfg| cfg.sandbox.container_runtime)
++        .unwrap_or_default()
++        .binary()
++}
 +
-     /// Absence is existence-only (an hour-old transcript still counts), and a declared
-     /// `session.agent_config_dir` wins over the host environment: the wrappers it exists for export
-     /// `CLAUDE_CONFIG_DIR` themselves after launch, so probing the environment's directory would
+ /// Name prefix every aoe sandbox container carries. Also the filter a batch
+ /// listing passes to the runtime, so the two cannot drift.
+ pub const SANDBOX_NAME_PREFIX: &str = "aoe-sandbox-";
 ```
 
-**File**: `src/session/capture/mod.rs` (modified, +3/-1)
+**File**: `src/server/api/setup.rs` (modified, +191/-16)
 ```diff
-@@ -24,7 +24,9 @@ pub(crate) use claude::encode_claude_project_path;
- pub(crate) use claude::exports_claude_store;
- pub(crate) use claude::{
-     claude_home_for_host_environment, claude_host_transcript_confirmed_absent,
--    is_default_claude_store, is_explicit_claude_store_route, ClaudeStorePin,
-+    claude_host_transcript_lookup, claude_transcript_confirmed_absent_in,
-+    claude_transcript_lookup_in, is_default_claude_store, is_explicit_claude_store_route,
-+    ClaudeStorePin,
- };
- #[cfg(test)]
- pub(crate) use codex::with_codex_admission_scan_limit;
-```
-
-**File**: `src/session/capture/pi.rs` (modified, +1/-0)
-```diff
-@@ -398,6 +398,7 @@ mod tests {
-                 root: canonical_root.clone(),
-             }),
-             container: None,
-+            container_cwd: None,
-         };
-         crate::hooks::write_session_id_via_guard(&inst.id, current, Some(launch)).unwrap();
-         let scoped = pi_sidecar_poll_fn(inst.id.clone(), source, Some(active.clone()));
-```
-
-**File**: `src/session/instance/accessors.rs` (modified, +1/-0)
-```diff
-@@ -1391,6 +1391,7 @@ replies = true
-             },
-             capture: None,
-             container: None,
-+            container_cwd: None,
-         });
+@@ -1,6 +1,7 @@
+-//! Web setup wizard state. Step progress is derived from real configuration on
+-//! every read; `state.toml` only records which steps were skipped or confirmed
+-//! and whether the wizard was finished, deferred, or its banner dismissed.
++//! First-run setup state for the web wizard. Step progress is derived from real
++//! configuration on every read; `state.toml` only records which steps were skipped or
++//! confirmed, the first session's folder, and whether setup was finished, deferred, or its
++//! banner dismissed. Finishing or deferring the wizard also marks the TUI welcome seen.
  
-         let (capture, context) = instance
-```
-
----
-
-### Incident Patch 2: `fe55d8f6` (2026-12-05)
-**Commit Message**: fix(ci): separate approval waits from run failures (#6580)
-
-* fix(ci): separate approval waits from run failures
-
-Keep the native required check blocking while reserving workflow
-failures for errors and other policy blockers.
-
-Refs #6575
-
-* fix(ci): finish guard checkout before evaluation
-
-Remove the checkout post hook so cleanup cannot fail after an
-approval-only verdict has suppressed the workflow failure.
-
-**File**: `.github/scripts/self-merge-guard.cjs` (modified, +4/-6)
-```diff
-@@ -129,11 +129,6 @@ function evaluate({ author, title, labels, headSha, reviews, comments, writers,
-   return failures;
+ use std::sync::Arc;
+ 
+@@ -11,13 +12,14 @@ use super::{api_error, AppState};
+ use crate::session::config::AppStateConfig;
+ 
+ /// The closed step catalog, in wizard order: `(key, required)`.
+-const STEPS: [(&str, bool); 6] = [
++const STEPS: [(&str, bool); 7] = [
+     ("theme_telemetry", false),
+     ("agents", true),
+     ("project", false),
+     ("worktrees", false),
+     ("sandbox", false),
+     ("notifications", false),
++    ("first_session", false),
+ ];
+ 
+ /// Global `config.toml` keys that configure a step. Every config write saves
+@@ -56,6 +58,11 @@ struct SetupInputs {
+     telemetry_answered: bool,
+     agent_installed: bool,
+     project_exists: bool,
++    /// A registered Project or the first session's folder is a git repository; either
++    /// can be a plain folder.
++    repo_exists: bool,
++    session_exists: bool,
++    container_runtime: bool,
+     config: toml::Table,
+     defaults: toml::Table,
+ }
+@@ -65,6 +72,7 @@ fn step_configured(key: &str, inputs: &SetupInputs) -> bool {
+         "theme_telemetry" => inputs.telemetry_answered,
+         "agents" => inputs.agent_installed,
+         "project" => inputs.project_exists,
++        "first_session" => inputs.session_exists,
+         _ => CONFIG_KEYS
+             .iter()
+             .find(|(step, _, _)| *step == key)
+@@ -88,7 +96,7 @@ pub struct SetupStep {
+     pub required: bool,
+     /// Set up, from config or by keeping the defaults in the wizard.
+     pub configured: bool,
+-    /// The user kept this optional step's defaults in the wizard.
++    /// Configured only because the user kept this optional step's defaults in the wizard.
+     pub confirmed: bool,
+     pub skipped: bool,
+ }
+@@ -106,6 +114,11 @@ pub struct SetupStatus {
+     pub deferred: bool,
+     pub banner_dismissed: bool,
+     pub steps: Vec<SetupStep>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub project_path: Option<String>,
++    /// Host sessions of most agents need this approval, which is only granted on the
++    /// Daemon host (`aoe hooks approve` or the TUI), never through this route.
++    pub agent_hooks_acknowledged: bool,
+     pub tmux: bool,
+     pub git: bool,
+     pub access: SetupAccess,
+@@ -116,20 +129,33 @@ fn build_steps(inputs: &SetupInputs, app: &AppStateConfig) -> Vec<SetupStep> {
+     let confirmed = known_steps(&app.setup_confirmed_steps);
+     STEPS
+         .iter()
++        .filter(|(key, _)| step_applies(key, inputs))
+         .map(|(key, required)| {
+             // A required step is only ever done by being configured.
+-            let confirmed = !required && confirmed.contains(key);
++            let from_config = step_configured(key, inputs);
++            let confirmed = !required && !from_config && confirmed.contains(key);
+             SetupStep {
+                 key: key.to_string(),
+                 required: *required,
+-                configured: confirmed || step_configured(key, inputs),
++                configured: confirmed || from_config,
+                 confirmed,
+                 skipped: skipped.contains(key),
+             }
+         })
+         .collect()
  }
  
--// Names the failure for what it is when only a code-owner approval is missing.
--const headline = failures => (failures.every(f => f.includes(NEEDS_APPROVAL))
--  ? 'Waiting for code-owner approval'
--  : `${CHECK_NAME} not satisfied`);
--
- // The ref names one PR; each queue entry gets its own merge group and run.
- function queuedPr(headRef) {
-   const match = /^(?:refs\/heads\/)?gh-readonly-queue\/.+\/pr-([1-9]\d*)-[0-9a-f]{40}$/.exec(headRef ?? '');
-@@ -243,7 +238,10 @@ async function run({ github, context, core, codeowners = readCodeowners() }) {
-   if (!lane && !failures.length) {
-     core.info(`PR #${number} is not in the self-merge lane; ordinary review rules apply.`);
-   } else if (failures.length) {
--    core.setFailed(`${headline(failures)}:\n- ${failures.join('\n- ')}`);
-+    const waiting = failures.every(f => f.includes(NEEDS_APPROVAL));
-+    if (waiting) core.setOutput('approval_only', 'true');
-+    const headline = waiting ? 'Waiting for code-owner approval' : `${CHECK_NAME} not satisfied`;
-+    core.setFailed(`${headline}:\n- ${failures.join('\n- ')}`);
-   } else {
-     core.info(`${CHECK_NAME} satisfied.`);
++/// Worktrees need a repo and Sandbox a container runtime; a step whose settings
++/// were already changed stays so they can be changed back.
++fn step_applies(key: &str, inputs: &SetupInputs) -> bool {
++    let usable = match key {
++        "worktrees" => inputs.repo_exists,
++        "sandbox" => inputs.container_runtime,
++        _ => true,
++    };
++    usable || step_configured(key, inputs)
++}
++
+ /// Stored skip keys a newer or older build no longer knows are dropped.
+ fn known_steps(stored: &[String]) -> Vec<&'static str> {
+     STEPS
+@@ -156,14 +182,31 @@ fn open_required_step(inputs: &SetupInputs) -> Option<&'static str> {
+         .map(|(key, _)| *key)
+ }
+ 
+-fn load_inputs(profile: &str, project_exists: bool) -> SetupInputs {
++/// What the setup record knows before it reads configuration.
++struct Existing {
++    project_paths: Vec<String>,
++    sessions: bool,
++}
++
++fn load_inputs(profile: &str, existing: Existing, first_session: Option<&str>) -> SetupInputs {
+     // Typed, so a value `Config` rejects counts as unset rather than configured.
+     let config = crate::session::Config::load_or_warn();
+     SetupInputs {
+         telemetry_answered: config.app_state.has_responded_to_telemetry
+             || crate::telemetry::do_not_track(),
+         agent_inst
+```
+
+**File**: `src/session/config/mod.rs` (modified, +3/-0)
+```diff
+@@ -1020,6 +1020,9 @@ pub struct AppStateConfig {
+     /// The user closed the dashboard's "Finish setting up" banner.
+     #[serde(default)]
+     pub setup_banner_dismissed: bool,
++    /// Where the first session starts, from either first-run surface.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub setup_project_path: Option<String>,
+ 
+     /// Server-side mirror of the web dashboard's syncable UI state, keyed by
+     /// the frontend's localStorage key (the value is the opaque string the
+```
+
+**File**: `src/session/config/persisted_sample.rs` (modified, +1/-0)
+```diff
+@@ -99,6 +99,7 @@ pub(crate) fn app_state() -> Value {
+         "archived_section_collapsed": true,
+         "project_group_collapsed": ["p"],
+         "tips_seen": ["t"],
++        "setup_project_path": "/p",
+         "setup_skipped_steps": ["s"],
+         "setup_confirmed_steps": ["c"],
+         "web_ui_state": {"k": "v"},
+```
+
+**File**: `tests/fixtures/persisted-shapes.json` (modified, +1/-0)
+```diff
+@@ -32,6 +32,7 @@
+       ],
+       "setup_deferred": "boolean",
+       "setup_finished": "boolean",
++      "setup_project_path": "string",
+       "setup_skipped_steps": [
+         "string"
+       ],
+```
+
+**File**: `web/src/App.tsx` (modified, +9/-1)
+```diff
+@@ -3141,7 +3141,15 @@ function AppContent({
+         about={serverAbout}
+         profile={serverAbout?.profile ?? ""}
+         refresh={setup.refresh}
+-        onLeave={() => navigate("/")}
++        onLeave={(firstSession) => {
++          navigate("/");
++          if (firstSession) {
++            // A leftover failed-create restore would outrank this prefill.
++            clearRestore();
++            setWizardPrefill(firstSession);
++            setShowSessionWizard(true);
++          }
++        }}
+       />
+     );
    }
 ```
 
-**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +29/-9)
+**File**: `web/src/components/settings/SchemaSection.tsx` (modified, +4/-4)
 ```diff
-@@ -166,23 +166,33 @@ test('run gathers live facts', async () => {
-     { name: 'queued approval on PR head, not group sha', eventName: 'merge_group', labels: [], ...approved, fails: null },
-     { name: 'unlabeled self-merger PR', labels: [], reviews: [], fails: null, info: /not in the self-merge lane/ },
-     { name: 'queued non-lane by the self-merger without approval', eventName: 'merge_group', actor: 'Seluj78',
--      author: 'someone', fails: /^Waiting for code-owner approval:\n- needs a code-owner approval/ },
-+      author: 'someone', waits: true, fails: /^Waiting for code-owner approval:\n- needs a code-owner approval/ },
-     { name: 'workflow change waits for approval', author: 'someone',
--      files: [{ filename: '.github/workflows/ci.yml' }], fails: /^Waiting for code-owner approval:/ },
-+      files: [{ filename: '.github/workflows/ci.yml' }], waits: true, fails: /^Waiting for code-owner approval:/ },
-     { name: 'protected lane path waits for approval', files: [{ filename: 'Cargo.toml' }],
--      fails: /^Waiting for code-owner approval:\n- Cargo.toml belongs to the supply chain/ },
-+      waits: true, fails: /^Waiting for code-owner approval:\n- Cargo.toml belongs to the supply chain/ },
-     { name: 'workflow change with an unresolved thread is not only waiting',
-       files: [{ filename: '.github/workflows/ci.yml' }], threads: [[{ isResolved: false }]],
-       fails: /^Self-merge guard not satisfied:/ },
-     { name: 'truncated non-lane file list waits for approval', author: 'someone', changedFiles: 2,
--      fails: /^Waiting for code-owner approval:\n- only 1 of 2 changed files could be listed/ },
-+      waits: true, fails: /^Waiting for code-owner approval:\n- only 1 of 2 changed files could be listed/ },
-     { name: 'unparseable queue ref', eventName: 'merge_group', headRef: 'refs/heads/main', fails: /Unrecognized/ },
-     { name: 'other author without approval', author: 'someone', fails: null, info: /not in the self-merge lane/ },
-     { name: 'other author with approval', author: 'someone', ...approved, fails: null },
-+    { name: 'approved workflow change passes', author: 'someone', ...approved,
-+      files: [{ filename: '.github/workflows/ci.yml' }], fails: null },
-+    { name: 'dismissed approval on the same head waits', author: 'someone',
-+      reviews: [review('alice', 'DISMISSED')], files: [{ filename: '.github/workflows/ci.yml' }],
-+      waits: true, fails: /^Waiting for code-owner approval:/ },
-+    { name: 'approval on the previous head waits', author: 'someone', ...approved,
-+      reviews: [review('alice', 'APPROVED', old)], files: [{ filename: '.github/workflows/ci.yml' }],
-+      waits: true, fails: /^Waiting for code-owner approval:/ },
-+    { name: 'cannot verify reviewer permissions', ...approved, permissionError: true },
-     { name: 'writer approval', ...approved, fails: null },
-     { name: 'reader approval', ...approved, permission: 'read', fails: /coderabbitai/ },
--    { name: 'renamed out of a protected path', files: [{ filename: 'src/x.rs', previous_filename: 'Cargo.toml' }], fails: /Cargo.toml/ },
--    { name: 'file list shorter than changed_files', changedFiles: 2, fails: /only 1 of 2/ },
-+    { name: 'renamed out of a protected path', files: [{ filename: 'src/x.rs', previous_filename: 'Cargo.toml' }],
-+      waits: true, fails: /Cargo.toml/ },
-+    { name: 'file list shorter than changed_files', changedFiles: 2, waits: true, fails: /only 1 of 2/ },
-     { name: 'resolved threads', threads: [[{ isResolved: true }], []], fails: null },
-     { name: 'unresolved on page 2', threads: [[{ isResolved: true }], [{ isResolved: false }]], fails: /1 review thread/ },
-     { name: 'bot-edited coderabbit summary', reviews: [], summaries: [coderabbitNode('coderabbitai')], fails: null },
-@@ -199,8 +209,10 @@ test('run gathers live facts', async () => {
-   for (const { name, eventName = 'pull_request_target', actor, headRef = queueRef, author = 'Seluj78', title = 'fix: x',
-     labels = ['self-merge'],
-     reviews = bots, summaries = [], decision = 'REVIEW_REQUIRED', permission = 'write', threads = [[]],
--    files = [{ filename: 'src/main.rs' }], changedFiles = files.length, fails, info } of cases) {
-+    files = [{ filename: 'src/main.rs' }], changedFiles = files.length, fails, info, waits = false,
-+    permissionError = false } of cases) {
-     let message = null;
-+    const outputs = new Map();
-     let note = '';
-     const pages = [...threads];
-     const github = {
-@@ -211,7 +223,10 @@ test('run gathers live facts', async () => {
-           listReviews: () => {},
-           listFiles: () => {},
-         },
--        repos: { getCollaboratorPermissionLevel: async () => ({ data: { permission, role_name: permission } }) },
-+        repos: { getCollaboratorPermissionLevel: async () => {
-+          if (permissionError) throw new Error('Forbidden');
-+          return { data: { permission, role_name: permission } };
-+        } },
-       },
-       paginate: async fn =>
-```
-
-**File**: `.github/workflows/actions.lock` (modified, +0/-1)
-```diff
-@@ -103,7 +103,6 @@ workflows:
-         - 'actions/checkout@v7.0.1'
-         - 'actions/github-script@v9.0.0'
-     '.github/workflows/self-merge-guard.yml':
--        - 'actions/checkout@v7.0.1'
-         - 'actions/github-script@v9.0.0'
-     '.github/workflows/tessl.yml':
-         - 'actions/checkout@v7.0.1'
-```
-
-**File**: `.github/workflows/self-merge-guard.yml` (modified, +29/-8)
-```diff
-@@ -24,18 +24,39 @@ jobs:
-   guard:
-     name: Self-merge guard
-     runs-on: ubuntu-latest
-+    # Keep the required job check red. Only the reporter fails the run.
-+    continue-on-error: true
-     timeout-minutes: 5
-+    outputs:
-+      report_failure: >-
-+        ${{ job.status != 'success' &&
-+            (steps.evaluate.conclusion != 'failure' || steps.evaluate.outputs.approval_only != 'true') }}
-     steps:
--      - uses: actions/checkout@v7.0.1
--        with:
--          ref: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.ref }}
--          persist-credentials: false
--          sparse-checkout-cone-mode: false
--          sparse-checkout: |
--            /.github/scripts/
--            /.github/CODEOWNERS
-+      # Finish fetching trusted inputs before the verdict; no checkout post hook.
-+      - name: Fetch guard from the base
-+        env:
-+          BASE_REF: ${{ github.event.merge_group.base_sha || format('refs/heads/{0}', github.event.pull_request.base.ref) }}
-+        run: |
-+          git init --quiet
-+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-+          git sparse-checkout set --no-cone '/.github/scripts/' '/.github/CODEOWNERS'
-+          git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE_REF"
-+          git checkout --quiet --detach FETCH_HEAD
-       - uses: actions/github-script@v9.0.0
-+        id: evaluate
-         with:
-           script: |
-             const guard = require('./.github/scripts/self-merge-guard.cjs');
-             await guard({ github, context, core });
-+
-+  report-failure:
-+    name: Report self-merge guard failure
-+    needs: guard
-+    if: ${{ !cancelled() && needs.guard.outputs.report_failure != 'false' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 1
-+    permissions: {}
-+    steps:
-+      - run: |
-+          echo "::error::See the Self-merge guard job for the failure."
-+          exit 1
-```
-
-**File**: `MAINTAINERS.md` (modified, +2/-0)
-```diff
-@@ -41,6 +41,8 @@ the workflow files of the merge-group commit, PR edits included, so only the
- PR-level check, which runs the default branch's workflow, cannot be rewritten
- by the PR it checks. An unlabeled PR that @Seluj78 enqueues passes at PR level,
- and the merge queue rejects it without that approval.
-+When missing approval is the only blocker, the required check stays red
-+without failing the Actions run.
+@@ -29,8 +29,8 @@ interface Props {
+   /** CityHall curation: an allowlist and a denylist of field names. */
+   onlyFields?: readonly string[];
+   hideFields?: readonly string[];
+-  /** The setup wizard shows rows without their config keys. */
+-  hideKeys?: boolean;
++  /** The setup wizard shows only each row's label and control. */
++  compact?: boolean;
+ }
  
- Resolving a thread fires no event, so after resolving the last one, run the
- `Self-merge guard rerun` workflow by hand on `main` (other branches skip it):
+ /** Client-side list-entry check mirroring the server rule. */
+@@ -212,7 +212,7 @@ export function SchemaSection({
+   focusRequest,
+   onlyFields,
+   hideFields,
+-  hideKeys = false,
++  compact = false,
+ }: Props) {
+   const fields = schema.filter(
+     (d) =>
+@@ -249,7 +249,7 @@ export function SchemaSection({
+         data-settings-field={`${d.section}.${d.field}`}
+         className={isTarget ? "animate-settings-highlight" : undefined}
+       >
+-        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} hideKey={hideKeys}>
++        <SettingRow descriptor={d} placement={placement(d)} group={isGroup(d)} compact={compact}>
+           {(row) => node(row)}
+         </SettingRow>
+       </div>
 ```
 
 ---
 
-### Incident Patch 3: `d99e0a61` (2026-12-04)
-**Commit Message**: feat(acp): make the Otari quickstart the default structured path (#5935)
+### Incident Patch 2: `d8a1c78c` (2026-12-07)
+**Commit Message**: fix(process): stop setsid descendants when a runner settles (#6221)
 
-* feat(acp): make the Otari quickstart the default structured path
+* fix(process): stop a runner's setsid descendants when it is settled
 
-A fresh install can now reach a working structured session without hand-editing
-configuration: `aoe setup` and the first-run wizard default to the bundled
-`aoe-agent`, install it with consent, and point an account-less user at Otari
-instead of blocking.
+RunnerProcessGuard::settle signalled only the runner's process group, so
+a child the Agent started with setsid kept running after a Structured
+Session restart and held its port. Snapshot the attested runner's
+parent-PID descendants, bound to their start identity, before the first
+signal, and TERM then KILL them under the same deadline as the group.
+A fork after the snapshot is still missed.
 
-- aoe-agent: extract model selection to src/model.ts and route
-  `openai-compatible:<vendor>/<model>` at OTARI_BASE_URL (default
-  https://api.otari.ai/api/v1) with OTARI_API_KEY. Existing provider forms are
-  unchanged.
-- A fresh `aoe acp doctor --fix` install was unloadable because BUNDLED_ADAPTERS
-  omitted src/aoeMeta.ts and src/model.ts; both are listed now, and a test walks
-  every relative import from each in-tree adapter entry.
-- `aoe setup [--quick] [--install-adapter] [--agent]` and a Structured view
-  wizard page share one planner in src/acp/quickstart.rs, write
-  acp.default_agent and acp.structured_view only where still default, and print
-  each write with how to undo it.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Verified on an isolated data dir: doctor --fix leaves a loadable adapter and a
-structured session answers th
+* fix(process): call process_birth_fingerprint now that main moved it
 
-**File**: `acp-worker/aoe-agent/src/index.ts` (modified, +1/-24)
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(process): keep group KILL escalation when a descendant signal fails
+
+Descendant TERM, KILL and exit probes are best effort: an error on one
+no longer returns before the group's escalation. The setsid test now
+requires a live child in its own group and kills it on drop.
+
+Addresses review feedback on #6221.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(process): track escaped descendants by physical birth and bound macOS ps
+
+A descendant that execs changes its ma
+
+**File**: `src/process/linux.rs` (modified, +114/-6)
 ```diff
-@@ -17,16 +17,12 @@
- import * as acp from "@agentclientprotocol/sdk";
- import { Readable, Writable } from "node:stream";
- import { streamText, tool, stepCountIs, type ModelMessage } from "ai";
--import { anthropic } from "@ai-sdk/anthropic";
--import { openai } from "@ai-sdk/openai";
--import { google } from "@ai-sdk/google";
- import { z } from "zod";
- import { appendTurn, createTranscript, loadTranscript } from "./transcript.ts";
- import { toolCallMeta } from "./aoeMeta.ts";
- import { classifyKind } from "./toolKind.ts";
- import { createAgentStream } from "./transport.ts";
--
--const DEFAULT_MODEL = "claude-opus-4-7";
-+import { DEFAULT_MODEL, pickModel } from "./model.ts";
- 
- interface SessionState {
-   pendingPrompt: AbortController | null;
-@@ -262,25 +258,6 @@ function serialiseToolOutput(output: unknown): Record<string, unknown> {
-   return { value: output };
+@@ -2519,14 +2519,20 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
+     pids
  }
  
--/**
-- * Map an `AOE_AGENT_MODEL` id onto a provider by bare prefix or an explicit
-- * `provider:` prefix. Anything else hits the Anthropic fallback, so
-- * local-model ids are not a valid configuration until an openai-compatible
-- * branch exists.
-- */
--function pickModel(modelId: string) {
--  const providers = [
--    { bare: "claude-", tag: "anthropic:", make: anthropic },
--    { bare: "gpt-", tag: "openai:", make: openai },
--    { bare: "gemini-", tag: "google:", make: google },
--  ];
--  for (const { bare, tag, make } of providers) {
--    if (modelId.startsWith(tag)) return make(modelId.slice(tag.length));
--    if (modelId.startsWith(bare)) return make(modelId);
--  }
--  return anthropic(modelId);
--}
--
- function startSession(sessionId: string, messages: ModelMessage[]): void {
-   sessions.set(sessionId, {
-     pendingPrompt: null,
-```
-
-**File**: `acp-worker/aoe-agent/src/model.ts` (added, +133/-0)
-```diff
-@@ -0,0 +1,133 @@
-+/**
-+ * Provider selection for `AOE_AGENT_MODEL`.
-+ *
-+ * `openai-compatible:<vendor>/<model>` addresses an OpenAI-compatible
-+ * gateway: the part after the prefix is the request's `model`, unchanged.
-+ * Every other id keeps the mapping it had before extraction (bare
-+ * `claude-`/`gpt-`/`gemini-` prefixes, `anthropic:`/`openai:`/`google:`
-+ * tags, and Anthropic for anything unrecognised), so no existing id starts
-+ * routing somewhere new.
-+ */
-+
-+import { anthropic } from "@ai-sdk/anthropic";
-+import { google } from "@ai-sdk/google";
-+import { openai } from "@ai-sdk/openai";
-+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-+
-+export const DEFAULT_MODEL = "claude-opus-4-7";
-+
-+/** `AOE_AGENT_MODEL` prefix that selects an OpenAI-compatible gateway. */
-+export const GATEWAY_PREFIX = "openai-compatible:";
-+
-+/** Otari is the gateway AoE ships a default for; `OTARI_BASE_URL` overrides it. */
-+export const DEFAULT_GATEWAY_BASE_URL = "https://api.otari.ai/api/v1";
-+
-+export type ModelRoute = {
-+  provider: "anthropic" | "openai" | "google" | "openai-compatible";
-+  modelId: string;
-+};
-+
-+type Env = Record<string, string | undefined>;
-+
-+const PREFIXED_PROVIDERS = [
-+  { bare: "claude-", tag: "anthropic:", provider: "anthropic" },
-+  { bare: "gpt-", tag: "openai:", provider: "openai" },
-+  { bare: "gemini-", tag: "google:", provider: "google" },
-+] as const;
-+
-+export function resolveModelRoute(modelId: string): ModelRoute {
-+  if (modelId.startsWith(GATEWAY_PREFIX)) {
-+    const gatewayModelId = modelId.slice(GATEWAY_PREFIX.length);
-+    if (!gatewayModelId) {
-+      throw new Error(
-+        `AOE_AGENT_MODEL=${GATEWAY_PREFIX} needs a gateway model id, ` +
-+          `for example ${GATEWAY_PREFIX}anthropic/claude-fable-5`,
-+      );
-+    }
-+    return { provider: "openai-compatible", modelId: gatewayModelId };
-+  }
-+  for (const { bare, tag, provider } of PREFIXED_PROVIDERS) {
-+    if (modelId.startsWith(tag)) {
-+      return { provider, modelId: modelId.slice(tag.length) };
-+    }
-+    if (modelId.startsWith(bare)) {
-+      return { provider, modelId };
-+    }
-+  }
-+  return { provider: "anthropic", modelId };
-+}
-+
-+/** A gateway endpoint and the key that authenticates it. */
-+export type Gateway = {
-+  baseUrl: string;
-+  apiKey: string | undefined;
-+  /** The variable a missing key is reported against. */
-+  keyVar: string;
-+};
-+
-+function trimmed(value: string | undefined): string | undefined {
-+  return value?.trim() || undefined;
-+}
-+
-+/**
-+ * The gateway this host configured, endpoint and key from the same pair. A pair
-+ * counts only when its key is set, which is the rule `aoe setup` detects by: an
-+ * `OTARI_BASE_URL` beside a complete OpenAI pair belongs to the pair, not to
-+ * Otari. With no key at all, the Otari endpoint stays whatever `OTARI_BASE_URL`
-+ * says and the missing key is reported.
-+ */
-+export function gateway(env: Env = process.env): Gateway {
-+  const otariBase = trimmed(env.OTARI_BASE_URL)?.replace(/\/+$/, "");
-+  const otariKey = trimmed(env.OTARI_API_KEY);
-+  if (otariKey) {
-+    return {
-+      baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-+      apiKey: otariKey,
-+      keyVar: "OTARI_API_KEY",
-+    };
-+  }
-+  const openaiBase = trimmed(env.OPENAI_BASE_URL)?.replace(/\/+$/, "");
-+  const openaiKey = trimmed(env.OPENAI_API_KEY);
-+  if (openaiBase && openaiKey) {
-+    return {
-+      baseUrl: openaiBase,
-+      apiKey: openaiKey,
-+      keyVar: "OPENAI_API_KEY",
-+    };
-+  }
-+  return {
-+    baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-+    apiKey: undefined,
-+    keyVar: "OTARI_API_KEY",
-+  };
-+}
-+
-+/** Gateway endpoint alone, for messages. */
-+export function gatewayBaseUrl(env: Env = process.env): string {
-+  return gateway(env).baseUrl;
-+}
-+
-+export function pickModel(modelId: string, env: Env = process.env) {
-+  const route = resolveModelRoute(modelId);
-+  switch (route.provider) {
-+    case "anthropic":
-+      return anthropic(route.modelId);
-+    case "openai":
-+      return openai(route.modelId);
-+    case "google":
-+      return google(route.modelId);
-+    case "openai-compatible": {
-+      const { baseUrl, apiKey, keyVar } = gateway(env);
-+      if (!apiKey) {
-+        process.stderr.write(
-+          `[aoe-agent] ${keyVar} is not set; requests to ${baseUrl} will be unauthenticated\n`,
-+        );
-+      }
-+      return createOpenAICompatible({
-+        name: "openai-compatible",
-+        baseURL: baseUrl,
-+        apiKey,
-+      })(route.modelId);
-+    }
-+  }
-+}
-```
-
-**File**: `acp-worker/aoe-agent/test/model.test.ts` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+import { test } from "node:test";
-+import assert from "node:assert/strict";
-+import {
-+  DEFAULT_GATEWAY_BASE_URL,
-+  GATEWAY_PREFIX,
-+  gateway,
-+  gatewayBaseUrl,
-+  resolveModelRoute,
-+} from "../src/model.ts";
-+
-+test("existing model ids keep routing to their original provider", () => {
-+  const cases: [string, string, string][] = [
-+    // Bare prefixes, untouched.
-+    ["claude-opus-4-7", "anthropic", "claude-opus-4-7"],
-+    ["gpt-5", "openai", "gpt-5"],
-+    ["gemini-2.5-pro", "google", "gemini-2.5-pro"],
-+    // Explicit tags, whose prefix is stripped.
-+    ["anthropic:claude-sonnet-4-5", "anthropic", "claude-sonnet-4-5"],
-+    ["openai:gpt-5-mini", "openai", "gpt-5-mini"],
-+    ["google:gemini-2.5-flash", "google", "gemini-2.5-flash"],
-+    // Unrecognised ids still fall back to Anthropic.
-+    ["some-local-model", "anthropic", "some-local-model"],
-+    ["vendor/model-without-prefix", "anthropic", "vendor/model-without-prefix"],
-+  ];
-+  for (const [modelId, provider, resolved] of cases) {
-+    assert.deepEqual(resolveModelRoute(modelId), { provider, modelId: resolved }, modelId);
-+  }
-+});
-+
-+test("a gateway id keeps its vendor-namespaced model id intact", () => {
-+  assert.deepEqual(resolveModelRoute(`${GATEWAY_PREFIX}anthropic/claude-fable-5`), {
-+    provider: "openai-compatible",
-+    modelId: "anthropic/claude-fable-5",
-+  });
-+  assert.deepEqual(resolveModelRoute(`${GATEWAY_PREFIX}moonshotai/kimi-k3.1-pro`), {
-+    provider: "openai-compatible",
-+    modelId: "moonshotai/kimi-k3.1-pro",
-+  });
-+  // GPT-shaped gateway ids stay gateway ids: the prefix decides the provider.
-+  assert.deepEqual(resolveModelRoute(`${GATEWAY_PREFIX}gpt-5`), {
-+    provider: "openai-compatible",
-+    modelId: "gpt-5",
-+  });
-+});
-+
-+test("a gateway id without a model is refused", () => {
-+  assert.throws(() => resolveModelRoute(GATEWAY_PREFIX), /needs a gateway model id/);
-+});
-+
-+test("the gateway base URL defaults to Otari and honours the override", () => {
-+  assert.equal(gatewayBaseUrl({}), DEFAULT_GATEWAY_BASE_URL);
-+  // The /api prefix is required: Otari serves /api/v1, not /v1.
-+  assert.equal(DEFAULT_GATEWAY_BASE_URL, "https://api.otari.ai/api/v1");
-+
-+  assert.equal(
-+    gatewayBaseUrl({ OTARI_BASE_URL: "http://gateway.internal:4000/v1" }),
-+    "http://gateway.internal:4000/v1",
-+  );
-+  // Trailing slashes would double up when the provider appends /chat/completions.
-+  assert.equal(
-+    gatewayBaseUrl({ OTARI_BASE_URL: "http://gateway.internal:4000/v1//" }),
-+    "http://gateway.internal:4000/v1",
-+  );
-+  // A blank override is not a base URL.
-+  assert.equal(gatewayBaseUrl({ OTARI_BASE_URL: "  " }), DEFAULT_GATEWAY_BASE_URL);
-+});
-+
-+test("the gateway takes its endpoint and key from the same pair", () => {
-+  const otari = {
-+    OTARI_BASE_URL: "http://otari.internal/v1",
-+    OTARI_API_KEY: "otari-key",
-+    OPENAI_BASE_URL: "http://openai.internal/v1",
-+    OPENAI_API_KEY: "openai-key",
-+  };
-+  // The Otari pair wins when this host configured it.
-+  assert.deepEqual(gateway(otari), {
-+    baseUrl: "http://otari.internal/v1",
-+    apiKey: "otari-key",
-+    keyVar: "OTARI_API_KEY",
-+  });
-+
-+  // Setup recognises an existing OpenAI-compatible gateway; the adapter has to
-+  // call that endpoint with that key rather than falling back to Otari.
-+  const detected = { OPENAI_BASE_URL: "http://gateway.internal:4000/v1/", OPENAI_API_KEY: "key" };
-+  assert.deepEqual(gateway(detected), {
-+    baseUrl: "http://gateway.internal:4000/v1",
-+    apiKey: "key",
-+    keyVar: "OPENAI_API_KEY",
-+  });
-+
-+  // No pair at all: Otari's root, with the key reported against Otari.
-+  assert.deepEqual(gateway({}), {
-+    baseUrl: DEFAULT_GATEWAY_BASE_URL,
-+    apiKey: undefined,
-+    keyVar: "OTARI_API_KEY",
-+  });
-+  // A key with no endpoint still addresses Otari.
-+  assert.deepEqual(gateway({ OTARI_API_KEY: "k" }), {
-+    baseUrl: DEFAULT_GATEWAY_BASE_URL,
-+    apiKey: "k",
-+    keyVar: "OTARI_API_KEY",
-+  });
-+  // A lone `OTARI_BASE_URL` beside a complete OpenAI pair is not the Otari pair:
-+  // `aoe setup` detects that OpenAI gateway, so the adapter has to call its
-+  // endpoint with its key instead of Otari's URL without one.
-+  const mixed = {
-+    OTARI_BASE_URL: "http://otari.internal/v1",
-+    OPENAI_BASE_URL: "http://gateway.internal:4000/v1",
-+    OPENAI_API_KEY: "key",
-+  };
-+  assert.deepEqual(gateway(mixed), {
-+    baseUrl: "http://gateway.internal:4000/v1",
-+    apiKey: "key",
-+    keyVar: "OPENAI_API_KEY",
-+  });
-+  // An endpoint with no key is no pair in either place, so the Otari root
-+  // answers and the key is reported against Otari.
-+  assert.deepEqual(gateway({ OPENAI_BASE_URL: "http://gw/v1" }), {
-+    baseUrl: DEFAULT_GATEWAY_BASE_URL,
-+    apiKey: undefined,
-+    keyVar: "OTARI_API_KEY",
-+  });
-+});
-```
-
-**File**: `docs/adr/0004-cli-writes-through-the-daemon.md` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ Today almost every mutating CLI command writes `sessions.json`, tmux, worktrees
- - **Opt-out:** a global `--no-autostart` flag, also read from `AOE_NO_AUTOSTART=1`, honored by the CLI and the TUI. With it, a missing Daemon is a hard fail.
- - **Auto-start is announced** with one line on stderr (`Started aoe daemon (pid N)`), also under `--json`, so stdout stays parseable.
- - **Session state goes only through the Daemon:** `add`, `remove`, `send`, every `session` subcommand, `group`, `worktree cleanup`, and `acp stop|kill|restart`. Commands without an endpoint get one; `session empty-trash` gets a bulk purge endpoint rather than a Client-side loop, which would reopen #2541. A migrated command has no local path.
--- **Config the Daemon reads goes only through the Daemon:** `profile`, `project`, `skill`, `plugin` (its local fallback in `plugin enable|disable` is removed), `telemetry` and `cityhall apply`. The Daemon is the single writer of what it consumes, so no config watcher is needed and remote Clients work.
-+- **Config the Daemon reads goes only through the Daemon:** `profile`, `project`, `skill`, `plugin` (its local fallback in `plugin enable|disable` is removed), `telemetry`, `cityhall apply` and the `setup` write (`POST /api/acp/quickstart`), which a remote Daemon would otherwise not see. The Daemon is the single writer of what it consumes, so no config watcher is needed and remote Clients work.
- - **Stays local, never auto-starts:**
-   - Client assets: `theme export`.
-   - Files on the Daemon host: `init`, `hooks approve`. They only make sense when the Client runs on that host.
-```
-
-**File**: `docs/cli/reference.md` (modified, +16/-0)
-```diff
-@@ -8,6 +8,7 @@ This document contains the help content for the `aoe` command-line program.
- * [`aoe add`↴](#aoe-add)
- * [`aoe agents`↴](#aoe-agents)
- * [`aoe init`↴](#aoe-init)
-+* [`aoe setup`↴](#aoe-setup)
- * [`aoe list`↴](#aoe-list)
- * [`aoe ps`↴](#aoe-ps)
- * [`aoe logs`↴](#aoe-logs)
-@@ -159,6 +160,7 @@ Run without arguments to launch the TUI dashboard.
- * `add` — Add a new session
- * `agents` — List supported agents and their install status
- * `init` — Initialize .agent-of-empires/config.toml in a repository
-+* `setup` — Configure the default Structured view in one run: the bundled aoe-agent adapter, structured view as the new-session default, and the Otari steps when no provider key is present. Never overwrites a value you set
- * `list` — List all sessions
- * `ps` — Show a substrate-agnostic runtime view of in-flight sessions (tmux agent panes and ACP structured-view workers), one row each
- * `logs` — View the configured AoE log file with a pretty viewer
-@@ -277,6 +279,20 @@ Initialize .agent-of-empires/config.toml in a repository
+-pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++/// Every readable entry, and whether the whole table was read before `deadline`.
++fn read_children_map(deadline: std::time::Instant) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
+     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
++    let mut complete = true;
+     let proc_dir = Path::new("/proc");
+     let Ok(entries) = fs::read_dir(proc_dir) else {
+-        return children_map;
++        return None;
+     };
  
+     for entry in entries.flatten() {
++        if std::time::Instant::now() >= deadline {
++            complete = false;
++            break;
++        }
+         let name = entry.file_name();
+         let name_str = name.to_string_lossy();
  
+@@ -2535,16 +2541,64 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
+         };
  
-+## `aoe setup`
-+
-+Configure the default Structured view in one run: the bundled aoe-agent adapter, structured view as the new-session default, and the Otari steps when no provider key is present. Never overwrites a value you set
-+
-+**Usage:** `aoe setup [OPTIONS]`
-+
-+###### **Options:**
-+
-+* `--quick` — Never prompt. The bundled adapter is installed only with `--install-adapter` or an `acp.allow_agent_install` already set; otherwise the command that installs it is printed
-+* `--install-adapter` — Consent to installing the bundled `aoe-agent` adapter into the data dir (no global npm install, no sudo)
-+* `--agent <AGENT>` — Default to this agent, which must already be on the machine, instead of the bundled one. Reuses the CLI you already have and its login. A rerun without this flag keeps the default it finds; passing it changes that default
-+
-+
-+
- ## `aoe list`
+         let stat_path = entry.path().join("stat");
+-        let Ok(content) = fs::read_to_string(&stat_path) else {
+-            continue;
++        // `comm` may hold arbitrary bytes, so read lossily; only a vanished entry is skipped.
++        let content = match fs::read(&stat_path) {
++            Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
++            Err(error) if process_disappeared(&error) => continue,
++            Err(error) => {
++                use std::os::unix::fs::MetadataExt as _;
++                let owner = entry.metadata().ok().map(|metadata| metadata.uid());
++                // A foreign entry hidden by hidepid cannot be our descendant.
++                if !foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
++                    complete = false;
++                }
++                continue;
++            }
+         };
  
- List all sessions
-```
-
-**File**: `docs/structured-view.md` (modified, +10/-2)
-```diff
-@@ -6,6 +6,7 @@ AoE is the client of the [Agent Client Protocol](https://agentclientprotocol.com
- 
- ![The structured view rendering an agent's plan, tool-call cards, and a pending approval](assets/structured-view/overview.png)
- 
-+- **[Quickstart](structured-view/quickstart.md)**: the default path, the bundled `aoe-agent` on Otari, and model ids.
- - **[Interface](structured-view/interface.md)**: surfaces, keybinds, composer, queued prompts, timeline grouping.
- - **[Modes, approvals & model controls](structured-view/controls.md)**: permission modes, approval cards, notifications, model selectors.
- - **[Troubleshooting](structured-view/troubleshooting.md)**: the security model and a field guide to each failure mode.
-@@ -26,7 +27,7 @@ aoe ships an ACP registry entry for each tool whose ACP server we've verified. F
- | `omp` | `omp acp` (native) | `curl -fsSL https://omp.sh/install \| sh` | provider environment or OMP login |
- | `kimi` | `kimi acp` (native) | `curl -fsSL https://code.kimi.com/kimi-code/install.sh \| bash` | `kimi login`, or provider env |
- | `prime-agent` | `prime-agent --mode acp` (native 0.10.x) | `curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh \| sh` | `/login` once, or provider env |
--| `aoe-agent` | bundled (Vercel AI SDK 7, runs on the resolved Node) | `aoe acp doctor --fix --adapter aoe-agent` installs it into the data dir; nothing to install globally | provider env vars |
-+| `aoe-agent` (default) | bundled (Vercel AI SDK 7, runs on the resolved Node) | `aoe setup`, or `aoe acp doctor --fix --adapter aoe-agent`, installs it into the data dir; nothing to install globally | provider env vars, or Otari via `OTARI_API_KEY` |
- 
- 
- Gemini CLI is deprecated upstream for individual accounts since 2026-06-18. Enterprise and API-key authentication remain valid; Antigravity CLI is the replacement for consumer accounts.
-@@ -45,7 +46,7 @@ Each built-in adapter receives only verified provider variables from the Daemon'
- | `codex` | `CODEX_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `CODEX_HOME` |
- | `opencode` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` |
- | `gemini` | `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` |
--| `aoe-agent` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `GOOGLE_GENERATIVE_AI_API_KEY` |
-+| `aoe-agent` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `OTARI_API_KEY`, `OTARI_BASE_URL` |
- | `prime-agent` | `PRIME_API_KEY`, `PRIME_TEAM_ID`, and its verified provider, Vertex, Bedrock and AWS credential-chain keys. See the [adapter allowlists](https://github.com/agent-of-empires/agent-of-empires/blob/main/src/acp/install_hints.rs). |
- 
- `vibe`, `pi`, `omp`, `kimi` and custom adapters have no ambient provider allowlist. Supply host auth through `extra_env`, `environment`, or opt-in `session.inherit_host_environment`. Sandbox auth uses `sandbox.environment`; whole-host inheritance never crosses that boundary. Verified provider keys can cross, but ambient file/directory selectors, including config roots and AWS credential files, cannot: managed config roots are already mounted at canonical container paths. Explicit `provider_env` values are separate from ambient filtering. Drops are logged under `acp` with the key and reason.
-@@ -112,6 +113,13 @@ Capabilities depend on channels the adapter advertises; unavailable mode, slash-
- 
- ## Quickstart
- 
-+One command configures the default: `aoe setup` installs the bundled `aoe-agent` adapter
-+with consent, sets `acp.default_agent = "aoe-agent"` and `acp.structured_view = "structured"`
-+without overwriting values you set, and prints the Otari account steps when no provider key is
-+present. See [Structured View Quickstart](structured-view/quickstart.md) for the flag list,
-+the model id forms (`claude-`, `gpt-`, `gemini-`, `anthropic:`, `openai:`, `google:`, and
-+`openai-compatible:<vendor>/<model>` for a gateway) and undo instructions.
-+
- In the web dashboard, create a session and choose an ACP-capable agent; **Structured** defaults on. In the TUI dialog the default is terminal view; tick Structured there. Set `acp.structured_view` to `terminal` to preselect terminal view, or `off` to hide the option. The CLI defaults to terminal view; opt in with:
- 
- ```bash
-```
-
-**File**: `docs/structured-view/quickstart.md` (added, +130/-0)
-```diff
-@@ -0,0 +1,130 @@
-+# Structured View Quickstart
-+
-+The default AoE session is a **Structured view** session running the bundled `aoe-agent`
-+adapter against **Otari**, Mozilla AI's model gateway. Nothing global gets installed, no
-+`[acp]` section has to be hand-written, and the only thing you supply is the Otari key.
-+
-+```bash
-+aoe setup
-+```
-+
-+`aoe setup` prints every setting it wrote, how to undo it, and the session command that fits
-+this machine; it starts nothing itself. Where it installed the bundled adapter, that command
-+is:
-+
-+```bash
-+aoe add . --agent aoe-agent --structured-view \
-+  --model openai-compatible:anthropic/claude-fable-5
-+```
-+
-+Two things have to be in place first. The model id is what routes the turn through Otari, so
-+a session needs `OTARI_API_KEY` ([Create an Otari account](#create-an-otari-account)
-+below); a direct-provider model such as `claude-opus-4-7` uses that provider's key instead,
-+and [Choosing the model](#choosing-the-model) has the other forms. And the bundled adapter
-+has to be installed: if no install was agreed to, `aoe setup` falls back to an agent that is
-+already on the machine and names it in the command it prints. On a machine with no such
-+agent, it keeps `aoe-agent` and prints the install command, so install the adapter before
-+running this. With `[acp] restrict_agents` on, only agents in `acp.allowed_agents` are
-+chosen; if none of them is available, setup stops and names the list instead of saving a
-+default the supervisor would refuse.
-+
-+## What `aoe setup` does
-+
-+| Step | Effect |
-+|------|--------|
-+| Detect | Reads what `aoe agents` and `aoe acp doctor` already report: which agents resolve on this machine, and whether the bundled adapter is installed. |
-+| Default the agent | Writes `acp.default_agent = "aoe-agent"`, the one adapter AoE ships and maintains, while nothing is saved there. A saved value is kept, and `--agent` is how you change it. An agent `acp.allowed_agents` does not permit is never suggested, saved, or installed. |
-+| Default the view | Writes `acp.structured_view = "structured"` while it is still `auto`. `terminal` and `off` are left alone. |
-+| Pick the model | Unless a detected `OPENAI_BASE_URL` gateway supplies its own model ids, writes `acp.acp_defaults.aoe-agent.model = "openai-compatible:anthropic/claude-fable-5"` while that agent has no model. Without it the adapter's own default is an Anthropic id your Otari key cannot authenticate. The model is written before a key exists, so exporting `OTARI_API_KEY` afterwards is enough. A model you set for `aoe-agent` is kept. |
-+| Install the adapter | Offers the bundled `aoe-agent` adapter with consent. It installs into the data dir with bundled Node's npm, exactly as `aoe acp doctor --fix --adapter aoe-agent` does. |
-+| Otari guidance | With no gateway credential present, prints the account steps below. Setup never blocks on it. |
-+
-+Every step except the write looks at this machine, while the write reaches the host its Daemon
-+runs on. With `AOE_DAEMON_URL` set to another host those are two different machines, so
-+`aoe setup` stops before doing anything and asks to be run there instead.
-+
-+Flags:
-+
-+- `--quick` never prompts. The adapter is installed only with `--install-adapter` or an
-+  `acp.allow_agent_install = true` already in `config.toml`; otherwise the install command is
-+  printed.
-+- `--install-adapter` is the consent, so an unattended run can install in one go.
-+- `--agent <name>` defaults to an agent that is already on this machine instead of the
-+  bundled one. Reusing `claude`, `codex`, `opencode` and friends keeps their existing login
-+  and needs no provider key of its own.
-+
-+Re-running is safe: a setting already at the target value is not written again, and a run
-+without `--agent` never overwrites a default you saved (including one written by an earlier
-+`--agent` run). To undo, edit `config.toml` (see
-+`aoe settings explain acp.default_agent`) and remove the key, which restores the built-in
-+`claude-code`, or set it to the agent you want.
-+
-+## Create an Otari account
-+
-+`aoe-agent` needs a provider key; Otari is the gateway AoE defaults to.
-+
-+1. Create a free account with GitHub, Google or email: https://otari.ai/dashboard/#/signup
-+2. Create an API key in the dashboard.
-+3. Export it where `aoe serve` runs. The Otari model `aoe setup` saved is already in place,
-+   so nothing else needs configuring:
-+   ```bash
-+   export OTARI_API_KEY="paste-the-key-here"
-+   ```
-+4. Start a session, pinning an id from Otari's catalogue if you want one other than the saved
-+   model:
-+   ```bash
-+   aoe add . --agent aoe-agent --structured-view \
-+     --model openai-compatible:anthropic/claude-fable-5
-+   ```
-+
-+Otari serves an OpenAI-compatible API at `https://api.otari.ai/api/v1` (the `/api` prefix is
-+part of the path). Its model ids are vendor-namespaced, so a gateway id always carries the
-+`openai-compatible:` prefix described below.
-+
-+- Getting started: https://doc
-```
-
-**File**: `src/acp/adapters.rs` (modified, +106/-0)
-```diff
-@@ -50,6 +50,14 @@ pub const BUNDLED_ADAPTERS: &[BundledAdapter] = &[
-                 "src/index.ts",
-                 include_bytes!("../../acp-worker/aoe-agent/src/index.ts"),
-             ),
-+            (
-+                "src/aoeMeta.ts",
-+                include_bytes!("../../acp-worker/aoe-agent/src/aoeMeta.ts"),
-+            ),
-+            (
-+                "src/model.ts",
-+                include_bytes!("../../acp-worker/aoe-agent/src/model.ts"),
-+            ),
-             (
-                 "src/toolKind.ts",
-                 include_bytes!("../../acp-worker/aoe-agent/src/toolKind.ts"),
-@@ -165,6 +173,23 @@ fn sha256_hex(bytes: &[u8]) -> String {
-     out
- }
- 
-+/// Whether `binary` can start a turn here: installed and current, and its Node
-+/// runtime can run in-tree sources. The readiness rule `aoe setup` and the
-+/// wizard report is this one, so neither can call an adapter ready that launch
-+/// would refuse.
-+pub fn runtime_is_ready(app_dir: &Path, binary: &str) -> bool {
-+    if !installation_is_current(app_dir, binary) {
-+        return false;
-+    }
-+    if !ships_sources(binary) {
-+        return true;
-+    }
-+    match crate::acp::node::resolve_for("", app_dir, true) {
-+        Ok(node) => crate::acp::node::supports_strip_types(&node.version),
-+        Err(_) => false,
-+    }
-+}
-+
- /// The Node an in-tree adapter would launch with, when it cannot run the
- /// adapter's sources: the version string, for the refusal message.
- pub fn runtime_too_old_for(app_dir: &Path, binary: &str) -> Option<String> {
-@@ -556,6 +581,87 @@ mod tests {
-         assert!(installed.exists(), "the real install must never be swept");
+         if let Some(ppid) = parse_stat_field(&content, 3) {
+             children_map.entry(ppid as u32).or_default().push(child_pid);
+         }
      }
  
-+    /// Every relative import reachable from an in-tree adapter's entry must be
-+    /// in its `sources`, or the installed copy dies at import time while its
-+    /// digest still reports itself current (#5834).
+-    children_map
++    Some((children_map, complete))
++}
++
++/// Pidfds capture may hold: half the free descriptors, so group settlement keeps the rest.
++/// Zero when usage is unknown, so capture never runs without proven headroom.
++pub(super) fn descriptor_budget() -> usize {
++    let mut limit = std::mem::MaybeUninit::<libc::rlimit>::uninit();
++    if unsafe { libc::getrlimit(libc::RLIMIT_NOFILE, limit.as_mut_ptr()) } != 0 {
++        return 0;
++    }
++    let soft = unsafe { limit.assume_init() }.rlim_cur;
++    let open = fs::read_dir("/proc/self/fd")
++        .ok()
++        .map(|entries| entries.count());
++    budget_from(soft, open)
++}
++
++fn budget_from(soft: u64, open: Option<usize>) -> usize {
++    let Some(open) = open else { return 0 };
++    usize::try_from(soft.saturating_sub(open as u64) / 2).unwrap_or(usize::MAX)
++}
++
++pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++    read_children_map(std::time::Instant::now() + std::time::Duration::from_secs(5))
++        .map(|(map, _)| map)
++        .unwrap_or_default()
++}
++
++/// `pid`'s descendants among the entries read, and whether the table was read completely;
++/// `None` when it could not be opened.
++pub(super) fn collect_descendant_pids(
++    pid: u32,
++    deadline: std::time::Instant,
++) -> Option<(Vec<u32>, bool)> {
++    let (children_map, read_complete) = read_children_map(deadline)?;
++    let mut pids = vec![pid];
++    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
++    Some((pids, read_complete && walked))
+ }
+ 
+ /// One `/proc` walk deciding, for each candidate `i`, whether a live process
+@@ -2748,6 +2802,17 @@ impl ProcessHandle {
+         Self::capture_identity(identity, false)
+     }
+ 
++    /// A handle on `pid`'s current incarnation, kept across exec.
++    pub(super) fn capture_descendant(
++        pid: u32,
++        _deadline: std::time::Instant,
++    ) -> anyhow::Result<Option<Self>> {
++        let Some(start_id) = process_start_id(pid)? else {
++            return Ok(None);
++        };
++        Self::capture(&super::PrimeProcessIdentity { pid, start_id })
++    }
++
+     pub(super) fn capture_owned(
+         identity: &super::PrimeProcessIdentity,
+         _root: &super::OwnedProcessGroup,
+@@ -2846,6 +2911,11 @@ impl ProcessHandle {
+     }
+ 
+     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
++        self.signal_delivered(signal).map(|_| ())
++    }
++
++    /// Whether the signal reached the live incarnation; false once it is gone.
++    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
+         use std::os::fd::AsRawFd as _;
+         let result = unsafe {
+             libc::syscall(
+@@ -2861,8 +2931,9 @@ impl ProcessHandle {
+             if !process_disappeared(&error) {
+                 return Err(error).context("signalling owned process handle");
+             }
++            return Ok(false);
+         }
+-        Ok(())
++        Ok(true)
+     }
+ }
+ 
+@@ -3285,6 +3356,15 @@ pub(super) fn foregroun
+```
+
+**File**: `src/process/macos.rs` (modified, +69/-7)
+```diff
+@@ -1838,18 +1838,27 @@ pub(super) fn collect_pid_tree(pid: u32) -> Vec<u32> {
+     pids
+ }
+ 
+-pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++fn try_children_map(
++    timeout: std::time::Duration,
++    deadline: Option<std::time::Instant>,
++) -> Option<(HashMap<u32, Vec<u32>>, bool)> {
+     let mut children_map: HashMap<u32, Vec<u32>> = HashMap::new();
+ 
+-    let Ok(output) = Command::new("ps").args(["-o", "pid=,ppid=", "-A"]).output() else {
+-        return children_map;
++    let Ok(Some(output)) = crate::process::run_with_timeout(
++        Command::new("ps").args(["-o", "pid=,ppid=", "-A"]),
++        timeout,
++    ) else {
++        return None;
+     };
+ 
+     if !output.status.success() {
+-        return children_map;
++        return None;
+     }
+ 
+     for line in String::from_utf8_lossy(&output.stdout).lines() {
++        if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline) {
++            return Some((children_map, false));
++        }
+         let parts: Vec<&str> = line.split_whitespace().collect();
+         if parts.len() >= 2 {
+             if let (Ok(child_pid), Ok(ppid)) = (parts[0].parse::<u32>(), parts[1].parse::<u32>()) {
+@@ -1858,7 +1867,33 @@ pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
+         }
+     }
+ 
+-    children_map
++    Some((children_map, true))
++}
++
++/// Capture holds audit tokens, not descriptors.
++pub(super) fn descriptor_budget() -> usize {
++    usize::MAX
++}
++
++pub(super) fn build_children_map() -> HashMap<u32, Vec<u32>> {
++    try_children_map(std::time::Duration::from_secs(5), None)
++        .map(|(map, _)| map)
++        .unwrap_or_default()
++}
++
++/// `pid`'s descendants, or `None` when the process table could not be read.
++pub(super) fn collect_descendant_pids(
++    pid: u32,
++    deadline: std::time::Instant,
++) -> Option<(Vec<u32>, bool)> {
++    let remaining = deadline.saturating_duration_since(std::time::Instant::now());
++    let (children_map, parsed) = try_children_map(
++        remaining.min(std::time::Duration::from_secs(5)),
++        Some(deadline),
++    )?;
++    let mut pids = vec![pid];
++    let walked = super::collect_descendants_until(pid, &children_map, Some(deadline), &mut pids);
++    Some((pids, parsed && walked))
+ }
+ 
+ /// One `ps -A -ww -E -o command=` fork deciding, for each candidate `i`,
+@@ -2259,6 +2294,24 @@ impl ProcessHandle {
+         }))
+     }
+ 
++    /// A handle on `pid`'s physical birth. Unlike [`Self::capture`], it survives an exec, which
++    /// changes the audit token's version but not the birth.
++    pub(super) fn capture_descendant(
++        pid: u32,
++        deadline: std::time::Instant,
++    ) -> anyhow::Result<Option<Self>> {
++        let Some(birth) = unique_identity(pid, false)?.map(|info| info.unique_id) else {
++            return Ok(None);
++        };
++        let Some(token) = owned_audit_token(pid, birth, deadline)? else {
++            return Ok(None);
++        };
++        Ok(Some(Self {
++            initial_token: token,
++            owned_birth: Some(birth),
++        }))
++    }
++
+     pub(super) fn capture_owned(
+         identity: &super::PrimeProcessIdentity,
+         root: &super::OwnedProcessGroup,
+@@ -2355,13 +2408,18 @@ impl ProcessHandle {
+     }
+ 
+     pub(super) fn signal(&self, signal: i32) -> anyhow::Result<()> {
++        self.signal_delivered(signal).map(|_| ())
++    }
++
++    /// Whether the signal reached the live incarnation; false for a stale token or a gone process.
++    pub(super) fn signal_delivered(&self, signal: i32) -> anyhow::Result<bool> {
+         match signal_audit_token(self.initial_token, signal) {
+-            Ok(()) => Ok(()),
++            Ok(()) => Ok(true),
+             Err(error)
+                 if error.raw_os_error() == Some(libc::ESRCH)
+                     || (error.raw_os_error() == Some(libc::EPERM) && self.exited()?) =>
+             {
+-                Ok(())
++                Ok(false)
+             }
+             Err(error) => Err(error).context("signalling owned audit token"),
+         }
+@@ -2416,6 +2474,10 @@ pub(super) fn process_group_id(pid: u32) -> anyhow::Result<Option<u32>> {
+     }
+ }
+ 
++pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
++    Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
++}
++
+ fn process_membership(pid: u32) -> anyhow::Result<Option<libc::proc_bsdinfo>> {
+     let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
+     let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
+```
+
+**File**: `src/process/mod.rs` (modified, +505/-19)
+```diff
+@@ -1222,21 +1222,36 @@ pub fn reset_signals_on_exec(cmd: &mut Command) {
+     }
+ }
+ 
+-/// Recursively collect all descendant PIDs of `pid` using a pre-built
+-/// parent -> children map. Shared by the per-OS `collect_pid_tree`
+-/// implementations, which each build the map their own way (a `/proc`
+-/// scan on Linux, a `ps` parse on macOS).
++/// Collect all descendant PIDs of `pid` using a pre-built parent -> children map.
++/// Shared by the per-OS `collect_pid_tree` implementations, which each build the map
++/// their own way (a `/proc` scan on Linux, a `ps` parse on macOS).
+ fn collect_descendants_from_map(
+     pid: u32,
+     children_map: &HashMap<u32, Vec<u32>>,
+     pids: &mut Vec<u32>,
+ ) {
+-    if let Some(children) = children_map.get(&pid) {
+-        for &child_pid in children {
+-            pids.push(child_pid);
+-            collect_descendants_from_map(child_pid, children_map, pids);
++    collect_descendants_until(pid, children_map, None, pids);
++}
++
++/// Parent-first walk that stops at `deadline`, keeping what it found.
++/// False when the deadline cut it short.
++fn collect_descendants_until(
++    pid: u32,
++    children_map: &HashMap<u32, Vec<u32>>,
++    deadline: Option<Instant>,
++    pids: &mut Vec<u32>,
++) -> bool {
++    let mut stack = vec![pid];
++    while let Some(parent) = stack.pop() {
++        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
++            return false;
++        }
++        for &child in children_map.get(&parent).into_iter().flatten().rev() {
++            pids.push(child);
++            stack.push(child);
+         }
+     }
++    true
+ }
+ 
+ /// The live shell PID in the exact session’s first pane, the agent pane.
+@@ -1564,6 +1579,22 @@ mod captured_process_tests {
+         child
+     }
+ 
 +    #[test]
-+    fn bundled_sources_cover_every_relative_import() {
-+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("acp-worker");
-+        for adapter in BUNDLED_ADAPTERS.iter().filter(|a| a.entry.is_some()) {
-+            let entry = adapter.entry.unwrap();
-+            let listed: Vec<&str> = adapter.sources.iter().map(|(path, _)| *path).collect();
-+            let dir = root.join(adapter.binary);
-+            let mut pending = vec![entry.to_string()];
-+            let mut visited: Vec<String> = Vec::new();
-+            while let Some(source) = pending.pop() {
-+                if visited.contains(&source) {
-+                    continue;
-+                }
-+                assert!(
-+                    listed.contains(&source.as_str()),
-+                    "{} reaches {source} but does not list it in `sources`",
-+                    adapter.binary
-+                );
-+                let path = dir.join(&source);
-+                let text = std::fs::read_to_string(&path)
-+                    .unwrap_or_else(|e| panic!("{}: read {}: {e}", adapter.binary, path.display()));
-+                pending.extend(relative_imports(&text, &source));
-+                visited.push(source);
-+            }
-+        }
++    fn a_handle_reports_delivery_only_to_a_live_incarnation() {
++        let mut child = waiting_child();
++        let pid = child.0.id();
++        let handle = platform::ProcessHandle::capture_descendant(
++            pid,
++            Instant::now() + Duration::from_secs(2),
++        )
++        .unwrap()
++        .unwrap();
++        assert!(handle.signal_delivered(libc::SIGCONT).unwrap());
++        child.0.kill().unwrap();
++        child.0.wait().unwrap();
++        assert!(!handle.signal_delivered(libc::SIGCONT).unwrap());
 +    }
 +
-+    /// Relative import specifiers in `source`, resolved against the importing
-+    /// file's path so a nested module maps onto the same key `sources` uses.
-+    fn relative_imports(source: &str, importer: &str) -> Vec<String> {
-+        let base = Path::new(importer).parent().unwrap_or(Path::new(""));
-+        let mut found = Vec::new();
-+        for needle in ["from \"", "import \""] {
-+            let mut rest = source;
-+            while let Some(start) = rest.find(needle) {
-+                rest = &rest[start + needle.len()..];
-+                let Some(end) = rest.find('"') else { break };
-+                let specifier = &rest[..end];
-+                rest = &rest[end..];
-+                if !specifier.starts_with("./") && !specifier.starts_with("../") {
-+                    continue;
-+                }
-+                found.push(normalise(&base.join(specifier)));
-+            }
-+        }
-+        found
+     #[test]
+     fn single_process_capture_refuses_another_birth() {
+         let child = waiting_child();
+@@ -1629,6 +1660,77 @@ pub(crate) struct RunnerProcessGuard {
+     group_anchor: Option<platform::ProcessHandle>,
+ }
+ 
++/// Upper bound on handles kept for escaped descendants.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++const MAX_DESCENDANT_HANDLES: usize = 256;
++/// One deadline for the whole pre-signal descendant scan, so TERM is never delayed past it.
++const DESCENDANT_CAPTURE_BUDGET: Duration = Duration::from_secs(2);
++
++/// A captured descendant: its pid only filters who the group signal already reached; every
++/// signal goes through the incarnation-bound handle.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct Descendant {
++    pid: u32,
++    handle: platform::ProcessHandle,
++}
++
++/// Capture handles reserved by settlements in flight, so concurrent ones share the
++/// daemon-wide descriptor headroom instead of each spending all of it.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++static RESERVED_HANDLES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++
++/// A claim on `RESERVED_HANDLES`, held until the captured handles are released.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct HandleReservation<'a> {
++    granted: usize,
++    pool: &'a std::sync::atomic::AtomicUsize,
++}
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++impl<'a> HandleReservation<'a> {
++    /// Up to `wanted` handles from what `budget` leaves after the claims already held.
++    fn take(pool: &'a std::sync::atomic::AtomicUsize, wanted: usize, budget: usize) -> Self {
++        use std::sync::atomic::Ordering::SeqCst;
++        let mut granted = 0;
++        let _ = pool.try_update(SeqCst, SeqCst, |held| {
++            granted = wanted.min(budget.saturating_sub(held));
++            Some(held + granted)
++        });
++        Self { granted, pool }
++    }
++}
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++impl Drop for HandleReservation<'_> {
++    fn drop(&mut self) {
++        self.pool
++            .fetch_sub(self.granted, std::sync::atomic::Ordering::SeqCst);
++    }
++}
++
++/// Whether `pid` still sits in the runner's process group. An unreadable group reads as
++/// "not in it", so the descendant is signalled directly.
++#[cfg(target_os = "linux")]
++fn in_runner_group(pid: u32, runner: u32) -> bool {
++    i32::try_from(pid).is_ok_and(|pid| unsafe { libc::getpgid(pid) } == runner as i32)
++}
++
++/// A failed discovery is an incomplete census, not a reason to skip group settlement.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++fn discovery_or_incomplete(
++   
+```
+
+**File**: `src/server/session_service.rs` (modified, +7/-0)
+```diff
+@@ -6678,6 +6678,13 @@ mod tests {
+             return;
+         }
+         let _app_dir = crate::session::test_support::isolate_app_dir();
++        // Each case kills its only session; without this one the server exits mid-case and the
++        // next `new-session` can reach it while it is dying.
++        let _keepalive = start_terminal_pane(
++            &terminal_turn_instance("sess-wait-keepalive", "keepalive", "unused"),
++            "exec cat",
++            false,
++        );
+         enum Then {
+             KillFirst,
+             KillOnDraft,
+```
+
+---
+
+### Incident Patch 3: `21bfffcf` (2026-12-05)
+**Commit Message**: fix(cli): route group moves through daemon (#6609)
+
+* fix(cli): route group moves through daemon
+
+Persist the destination group with the Session so it remains after the last Session leaves. Keep implicit group assignments unchanged.
+
+Refs #2734
+
+* fix(api): retain group PATCH field errors
+
+Keep legacy assignment diagnostics without accepting duplicate move
+fields. Test locked selector revalidation and one-shot receipts.
+
+Refs #2734
+
+* fix(api): reject reserved group move destinations
+
+Use the registry path validator for durable moves. Assert that legacy
+assignments persist each change without modifying the registry.
+
+Refs #2734
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub enum ApiErrorCode {
+     LifecycleLocked,
+     TrashIncomplete,
+     LifecycleSuperseded,
+-    /// A turn-conditioned cancel or stop named a turn that is no longer the live one.
++    /// A conditional mutation no longer identifies its selected target.
+     StaleTarget,
+     /// The caller selected its target under a profile the Daemon does not serve.
+     ProfileMismatch,
+```
+
+**File**: `aoe-daemon-client/src/lib.rs` (modified, +29/-3)
+```diff
+@@ -699,13 +699,40 @@ impl DaemonClient {
+         mutation: &SessionMutation,
+         epoch: &str,
+     ) -> Result<RuntimeCursor, DaemonClientError> {
++        self.request_mutation(self.session_mutation_request(session_id, mutation)?, epoch)
++            .await
 +    }
 +
-+    fn normalise(path: &Path) -> String {
-+        let mut parts: Vec<std::ffi::OsString> = Vec::new();
-+        for component in path.components() {
-+            match component {
-+                std::path::Component::CurDir => {}
-+                std::path::Component::ParentDir => {
-+                    parts.pop();
-+                }
-+                other => parts.push(other.as_os_str().to_os_string()),
-+            }
-+        }
-+        parts
-+            .iter()
-+            .map(|p| p.to_string_lossy())
-+            .collect::<Vec<_>>()
-+            .join("/")
++    pub async fn move_session_group(
++        &self,
++        session_id: &str,
++        destination: GroupLocation,
++        identifier: String,
++        epoch: &str,
++    ) -> Result<MutationReceipt<MoveSessionGroupOutcome>, DaemonClientError> {
++        let mutation = SessionMutation::Group(UpdateGroupBody::Move {
++            destination,
++            identifier,
++        });
++        self.request_mutation_with_outcome(
++            self.session_mutation_request(session_id, &mutation)?,
++            epoch,
++        )
++        .await
 +    }
 +
-+    #[test]
-+    fn bundled_sources_are_all_embedded() {
-+        for adapter in BUNDLED_ADAPTERS.iter().filter(|a| a.entry.is_some()) {
-+            let entry = adapter.entry.unwrap();
-+            assert!(
-+                adapter.sources.iter().any(|(path, _)| *path == entry),
-+                "{}: entry {entry} is not among its own sources
++    fn session_mutation_request(
++        &self,
++        session_id: &str,
++        mutation: &SessionMutation,
++    ) -> Result<reqwest::RequestBuilder, DaemonClientError> {
+         let url = format!(
+             "{}/{}/{}",
+             self.sessions_url,
+             transport::path_segment(session_id)?,
+             mutation.route(),
+         );
+-        let request = match mutation {
++        Ok(match mutation {
+             SessionMutation::Start(body) => self
+                 .http
+                 .post(url)
+@@ -721,8 +748,7 @@ impl DaemonClient {
+             SessionMutation::Stop => self.http.post(url),
+             SessionMutation::Access => self.http.patch(url),
+             _ => self.http.patch(url).json(mutation),
+-        };
+-        self.request_mutation(request, epoch).await
++        })
+     }
+ 
+     pub async fn restore_session(
+```
+
+**File**: `aoe-daemon-client/src/tests.rs` (modified, +75/-0)
+```diff
+@@ -269,6 +269,81 @@ async fn pin_requires_a_newer_receipt_in_the_selected_epoch() {
+     }
+ }
+ 
++#[tokio::test]
++async fn group_move_does_not_repeat_a_refusal_or_an_unconfirmed_write() {
++    use std::sync::atomic::{AtomicUsize, Ordering};
++    use std::sync::Arc;
++
++    for (status, reply_epoch) in [
++        (422, None),
++        (200, None),
++        (200, Some("replaced-epoch")),
++        (200, Some("epoch-1")),
++    ] {
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let base = format!("http://{}", listener.local_addr().unwrap());
++        let calls = Arc::new(AtomicUsize::new(0));
++        let captured = calls.clone();
++        let server = tokio::spawn(async move {
++            loop {
++                let (stream, _) = listener.accept().await.unwrap();
++                let captured = captured.clone();
++                serve_stream(stream, move |request| async move {
++                    assert_eq!(request.method(), "PATCH");
++                    captured.fetch_add(1, Ordering::Relaxed);
++                    let body = request.into_body().collect().await.unwrap().to_bytes();
++                    assert_eq!(
++                        serde_json::from_slice::<serde_json::Value>(&body).unwrap(),
++                        serde_json::json!({
++                            "destination": {"profile": "work", "path": "team/new"},
++                            "identifier": "session",
++                        })
++                    );
++                    if let Some(epoch) = reply_epoch {
++                        reply(
++                            status,
++                            [
++                                (RUNTIME_EPOCH_HEADER, epoch),
++                                (RUNTIME_REVISION_HEADER, "8"),
++                            ],
++                            r#"{"previous_group":"before"}"#,
++                        )
++                    } else {
++                        reply(status, [], "")
++                    }
++                })
++                .await
++                .unwrap();
++            }
++        });
++        let result = DaemonClient::new(&base, None)
++            .unwrap()
++            .move_session_group(
++                "session",
++                GroupLocation {
++                    profile: "work".into(),
++                    path: "team/new".into(),
++                },
++                "session".into(),
++                "epoch-1",
++            )
++            .await;
++        server.abort();
++        assert_eq!(calls.load(Ordering::Relaxed), 1);
++        match (status, reply_epoch) {
++            (422, _) => assert!(matches!(
++                result,
++                Err(DaemonClientError::Status { status, .. }) if status == StatusCode::UNPROCESSABLE_ENTITY
++            )),
++            (_, Some("epoch-1")) => assert_eq!(result.unwrap().outcome.previous_group, "before"),
++            _ => assert!(matches!(
++                result,
++                Err(DaemonClientError::InvalidMutationReceipt)
++            )),
++        }
++    }
++}
++
+ #[tokio::test]
+ async fn strict_set_base_requires_a_matching_commit_receipt() {
+     let baseline = RuntimeCursor {
+```
+
+**File**: `aoe-daemon-client/src/wire.rs` (modified, +62/-4)
+```diff
+@@ -392,7 +392,8 @@ pub struct AttachProjectOutcome {
+     pub worker: AttachedWorkerOutcome,
+ }
+ 
+-/// Persisted group identity; empty paths and synthetic sidebar sections are invalid.
++/// A profile-scoped group path. A Session move can use an empty path to clear its group.
++/// Registry operations require an explicit path, not a synthetic sidebar section.
+ #[derive(Debug, Serialize, Deserialize)]
+ pub struct GroupLocation {
+     pub profile: String,
+@@ -1080,10 +1081,67 @@ pub struct UpdateUnreadBody {
+     pub unread: bool,
+ }
+ 
++#[derive(Serialize)]
++#[serde(untagged)]
++pub enum UpdateGroupBody {
++    /// Assign an implicit group without writing the group registry.
++    Assign { group: String },
++    /// Retain the destination in the registry after its last Session leaves.
++    /// The distinct payload makes older Daemons reject rather than assign implicitly.
++    Move {
++        destination: GroupLocation,
++        identifier: String,
++    },
++}
++
++impl<'de> Deserialize<'de> for UpdateGroupBody {
++    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        #[derive(Deserialize)]
++        struct Request {
++            // Decode `group` directly so legacy requests keep field-specific errors.
++            #[serde(default, deserialize_with = "present_group")]
++            group: Option<String>,
++            #[serde(flatten)]
++            move_fields: MoveFields,
++        }
++
++        #[derive(Deserialize)]
++        #[serde(untagged)]
++        enum MoveFields {
++            Move {
++                destination: GroupLocation,
++                identifier: String,
++            },
++            Other {},
++        }
++
++        fn present_group<'de, D: serde::Deserializer<'de>>(
++            deserializer: D,
++        ) -> Result<Option<String>, D::Error> {
++            String::deserialize(deserializer).map(Some)
++        }
++
++        let Request { group, move_fields } = Request::deserialize(deserializer)?;
++        match (group, move_fields) {
++            (Some(group), _) => Ok(Self::Assign { group }),
++            (
++                None,
++                MoveFields::Move {
++                    destination,
++                    identifier,
++                },
++            ) => Ok(Self::Move {
++                destination,
++                identifier,
++            }),
++            (None, MoveFields::Other {}) => Err(serde::de::Error::missing_field("group")),
++        }
++    }
++}
++
+ #[derive(Serialize, Deserialize)]
+-pub struct UpdateGroupBody {
+-    /// Empty means ungrouped; nonempty paths create an implicit group.
+-    pub group: String,
++pub struct MoveSessionGroupOutcome {
++    pub previous_group: String,
+ }
+ 
+ #[derive(Serialize, Deserialize)]
+```
+
+**File**: `src/cli/group.rs` (modified, +32/-18)
+```diff
+@@ -9,7 +9,6 @@ use crate::daemon::{
+     DeleteGroupMode, GroupLocation, RuntimeHealth, RUNTIME_PROTOCOL_VERSION,
+ };
+ use crate::session::config::resolve_default_profile;
+-use crate::session::{GroupTree, Storage};
+ 
+ #[derive(Subcommand)]
+ pub enum GroupCommands {
+@@ -166,24 +165,39 @@ async fn delete_group(profile: &str, args: GroupDeleteArgs) -> Result<()> {
+ }
+ 
+ async fn move_session(profile: &str, args: GroupMoveArgs) -> Result<()> {
+-    let storage = Storage::open_unwatched(profile)?;
+-    let identifier = args.identifier.trim().to_string();
+-    let group = args.group.trim().to_string();
+-
+-    let old_group = storage.update(|instances, groups| {
+-        let old = super::patch_instance(instances, &identifier, |inst| {
+-            let old = inst.group_path.clone();
+-            inst.group_path = group.clone();
+-            Ok(old)
++    let identifier = args.identifier.trim();
++    let group = args.group.trim();
++    let (client, info, (id, profile)) = super::session::daemon_row(Some(profile), |rows| {
++        let row = super::resolve_session(identifier, rows)?;
++        Ok((row.id.clone(), row.profile.clone()))
++    })
++    .await?;
++    let receipt = client
++        .move_session_group(
++            &id,
++            GroupLocation {
++                profile,
++                path: group.into(),
++            },
++            identifier.into(),
++            &info.epoch,
++        )
++        .await
++        .map_err(|error| {
++            if matches!(
++                &error,
++                DaemonClientError::Status {
++                    code: Some(ApiErrorCode::StaleTarget),
++                    ..
++                }
++            ) {
++                anyhow::Error::from(error)
++                    .context("Session selection changed; no group move was made")
++            } else {
++                error.into()
++            }
+         })?;
+-
+-        if !group.is_empty() {
+-            let mut group_tree = GroupTree::new_with_groups(instances, groups);
+-            group_tree.create_group(&group);
+-            *groups = group_tree.get_all_groups();
+-        }
+-        Ok(old)
+-    })?;
++    let old_group = super::terminal_text(&receipt.outcome.previous_group);
+ 
+     if old_group.is_empty() {
+         println!("✓ Moved session to group: {}", group);
+```
+
+**File**: `src/cli/session.rs` (modified, +10/-10)
+```diff
+@@ -1092,33 +1092,33 @@ async fn restart_session_dispatch(profile: &str, args: RestartArgs) -> Result<()
+     restart_session(profile, SessionIdArgs { identifier }).await
+ }
+ 
+-/// Picks one row from the Daemon's rows, then checks its runtime is ready.
++/// Picks from the Daemon's rows after checking runtime readiness.
+ /// `profile` narrows the rows; `None` searches every profile.
+-async fn daemon_row(
++pub(super) async fn daemon_row<R>(
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(DaemonClient, RuntimeInfo, R)> {
+     let client = crate::acp::client::HttpClient::new(crate::acp::client::require_daemon().await?)?;
+     row_from_snapshot(client.daemon_client().await?, profile, pick).await
+ }
+ 
+ /// Reads the row from a snapshot bound to the checked epoch, so a replaced Daemon fails the read.
+-async fn row_from_snapshot(
++async fn row_from_snapshot<R>(
+     daemon: DaemonClient,
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(DaemonClient, RuntimeInfo, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(DaemonClient, RuntimeInfo, R)> {
+     let info = daemon.runtime_info().await?;
+     let (_, row) = snapshot_row(&daemon, &info, profile, pick).await?;
+     Ok((daemon, info, row))
+ }
+ 
+-async fn snapshot_row(
++async fn snapshot_row<R>(
+     daemon: &DaemonClient,
+     info: &RuntimeInfo,
+     profile: Option<&str>,
+-    pick: impl FnOnce(&[SessionResponse]) -> Result<SessionResponse>,
+-) -> Result<(crate::daemon::RuntimeCursor, SessionResponse)> {
++    pick: impl FnOnce(&[SessionResponse]) -> Result<R>,
++) -> Result<(crate::daemon::RuntimeCursor, R)> {
+     anyhow::ensure!(
+         info.protocol_version == RUNTIME_PROTOCOL_VERSION && info.health == RuntimeHealth::Healthy,
+         "Daemon runtime is not ready"
+```
+
+**File**: `src/main.rs` (modified, +7/-0)
+```diff
+@@ -402,6 +402,13 @@ async fn run(
+             let profile = cli.profile.as_deref().unwrap_or_default();
+             return exit_zero(cli::add::run(profile, *args).await);
+         }
++        Some(Commands::Group {
++            command: command @ cli::group::GroupCommands::Move(_),
++        }) => {
++            return exit_zero(
++                cli::group::run(cli.profile.as_deref().unwrap_or_default(), command).await,
++            );
++        }
+         Some(Commands::Setup(args)) => return exit_zero(cli::setup::run(args).await),
+         Some(Commands::Session {
+             command:
+```
+
+**File**: `src/server/api/acp/mod.rs` (modified, +2/-1)
+```diff
+@@ -566,7 +566,8 @@ mod tests {
+         let mut group = Box::pin(crate::server::api::sessions::update_session_group(
+             State(state.clone()),
+             Path(id.clone()),
+-            Ok(Json(crate::daemon::UpdateGroupBody {
++            axum::http::HeaderMap::new(),
++            Ok(Json(crate::daemon::UpdateGroupBody::Assign {
+                 group: "moved".into(),
+             })),
+         ));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6601** (2026-12-05): test(tui): require a fresh snapshot after reconnect (@jerome-benoit)
-- **PR #6588** (2026-12-05): test(web): mock the plan file load in the plan modal link spec (@njbrake)
-- **PR #6582** (2026-12-05): chore: remove obsolete Castellan config (@jerome-benoit)
-- **PR #6580** (2026-12-05): fix(ci): separate approval waits from run failures (@jerome-benoit)
-- **PR #6572** (2026-12-04): fix(web): keep Compose in the typing bar while the key row is hidden (@njbrake)
-- **PR #6571** (2026-12-04): fix: notify maintainers of pending queue handoffs (@jerome-benoit)
+- **PR #6629** (closed): feat(daemon): send the agent's input box and mode row over the live socket (@klubrake)
+- **PR #6627** (2026-12-06): test(acp): isolate HOME in importable_sessions_maps_list_errors (@njbrake)
+- **PR #6625** (2026-12-06): chore(xtask): drop a format! with no arguments from a test (@klubrake)
+- **PR #6621** (closed): feat(web): the phone typing bar is the agent pane's text field (@klubrake)
+- **PR #6618** (2026-12-06): test(tui): cover read-only native admission (@jerome-benoit)
+- **PR #6617** (2026-12-06): refactor(config): own the narrow layout default (@jerome-benoit)
 
 ---
 
@@ -2784,28 +2792,28 @@ structured session answers th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. session): stop a sandboxed Claude resuming a conversation id its container never
+## X. setup): add a first-session step and a first-run record shared with the TUI
 
 **RULE**:
-When implementing operations in `docs/guides/session-resume.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/guides/web/dashboard.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6ce4ade`: session): stop a sandboxed Claude resuming a conversation id its container never wrote. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `340b8daa`: setup): add a first-session step and a first-run record shared with the TUI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guides/session-resume.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guides/web/dashboard.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID, records a durable failure marker, and returns `resume_failed` without starting fresh in that call. The probe watches a host resume for about 2 seconds. A sandboxed resume of an agent whose detection can read idle from the screen, by a manifest rule other than its hook or title, is watched for up to 10 seconds, until the screen reads idle, because the agent starts inside the container after `docker exec` does. Other sandboxed agents get the host's probe.
+Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID, records a durable failure marker, and returns `resume_failed` without starting fresh in that call.
+Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6ce4ade` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `340b8daa` are properly handled with clean fallback behavior.
