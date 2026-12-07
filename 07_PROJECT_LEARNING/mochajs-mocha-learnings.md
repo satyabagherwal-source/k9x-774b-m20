@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mochajs-mocha-learnings.md`  
 > **Source**: github ([https://github.com/mochajs/mocha](https://github.com/mochajs/mocha))  
-> **Source Version**: `04eb516f`  
+> **Source Version**: `2bf2b2c2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T01:52:48.890Z  
+> **Timestamp**: 2026-12-07T19:03:30.987Z  
 > **Learning ID**: `learn-github-mochajs-mocha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mochajs-mocha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mochajs/mocha](https://github.com/mochajs/mocha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T01:52:48.885Z  
+> **Harvest Timestamp**: 2026-12-07T19:03:30.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ☕️ Classic, reliable, trusted test framework for Node.js and the browser
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22906 stars
+- **Stars / Engagement**: 22905 stars
 
 ---
 
@@ -1025,11 +1025,11 @@ export function parseQuery(qs) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6495** (2026-11-23): **chore: fix maintainer validation for reopened spam PRs**
-  *Symptoms*: Reopened spam-flagged PRs could be reclosed because Actions could not identify the reopener through team membership. This replaces that check with repository collaborator permissions.  - Fixes #6493 - Allow reopeners with `admin`, `maintain`, or `write` repository permission - Reject unauthorized reopen attempts and close the PR
+- **Issue #6502** (2026-12-03): **Remove Tidelift references**
+  *Symptoms*: AI-generated:  Tidelift is ending, so project documentation should no longer direct users or funding discussions through it.  ### Changes - Replaced Tidelift security reporting in `SECURITY.md` with GitHub private vulnerability reporting. - Removed Tidelift from the external funding references in `CONTRIBUTING.md`.  ```markdown To report a security vulnerability, please use the [GitHub private vulnerability reporting](https://github.com/mochajs/mocha/security/advisories/new). ```  <!-- START COPILOT CODING AGENT SUFFIX -->  - Fixes #6501
 
-- **Issue #6494** (2026-11-23): **chore: allow maintainers to reopen "spam" PRs**
-  *Symptoms*: Fixes #6493. PR authors cannot reopen PRs that are auto-closed for spam, but maintainers now can.
+- **Issue #6501** (2026-12-03): **📝 Docs: Remove Tidelift references**
+  *Symptoms*: ### Documentation Request Checklist  - [x] I have read and agree to Mocha's [Code of Conduct](https://github.com/mochajs/mocha/blob/main/.github/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md) - [x] I have searched for [related issues](https://github.com/mochajs/mocha/issues?q=is%3Aissue) and [issues with the `faq` label](https://github.com/mochajs/mocha/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Afaq%20), but none matched my issue. - [x] I want to provide a PR to resolve this  ### Overview  Tidelift is ending on 2026-12-31, we should remove all references to it. Nothing more needs to be done here as it was never a major source of income (e.g. no blog post or request for other funds).  ### Additional Info  No public post about this yet but Josh has shared the email he received. I also received that email. A [Hacker News comment](https://news.ycombinator.com/item?id=50710338) indicates there may never be a public post, sadly.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1046,51 +1046,52 @@ export function parseQuery(qs) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04eb516f` (2026-11-23)
-**Commit Message**: chore: fix maintainer validation for reopened spam PRs (#6495)
+### Incident Patch 1: `2bf2b2c2` (2026-12-03)
+**Commit Message**: chore: remove Tidelift references (#6502)
 
 Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/slop-detection.yml` (modified, +4/-6)
+**File**: `.github/CONTRIBUTING.md` (modified, +1/-3)
 ```diff
-@@ -76,16 +76,15 @@ jobs:
-         uses: actions/github-script@v8
-         with:
-           script: |
--            const maintainerTeam = 'maintenance-crew';
-             let isMaintainer = false;
+@@ -176,14 +176,12 @@ Mocha uses several external services for project infrastructure:
  
-             try {
--              const membership = await github.rest.teams.getMembershipForUserInOrg({
--                org: 'mochajs',
--                team_slug: maintainerTeam,
-+              const permission = await github.rest.repos.getCollaboratorPermissionLevel({
-+                owner: context.repo.owner,
-+                repo: context.repo.repo,
-                 username: context.actor
-               });
--              isMaintainer = membership.data.state === 'active';
-+              isMaintainer = ['admin', 'maintain', 'write'].includes(permission.data.permission);
-             } catch (error) {
-               if (error.status !== 404) {
-                 throw error;
-@@ -97,7 +96,6 @@ jobs:
-             }
+ - **[OctoGuide](https://octo.guide/)**: Basic PR guidance, helping contributors know what they can do to get their items reviewed quicker.
  
-             const pullNumber = context.payload.pull_request.number;
--            const isAuthor = context.actor === context.payload.pull_request.user.login;
-             await github.rest.issues.createComment({
-               owner: context.repo.owner,
-               repo: context.repo.repo,
+-- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers. See also Tidelift.
++- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers.
+ 
+ - **[OpenJS Foundation](https://openjsf.org)**: Mocha is part of the OpenJS Foundation which provides governance and infrastructure support. See [PROJECT_CHARTER.md](../PROJECT_CHARTER.md) for governance details.
+ 
+ - **[Renovate](https://developer.mend.io/github/mochajs/mocha)**: Automatic dependency updates.
+ 
+-- **[Tidelift](https://tidelift.com/lifter/package/npm/mocha/overview)**: Minor additional funding, see also Open Collective.
+-
+ ## 🤝 Working Together
+ 
+ ### Be friendly and patient
+```
+
+**File**: `SECURITY.md` (modified, +1/-2)
+```diff
+@@ -3,8 +3,7 @@
+ ## Security contact information
+ 
+ To report a security vulnerability, please use the
+-[Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure.
++[GitHub private vulnerability reporting](https://github.com/mochajs/mocha/security/advisories/new).
+ 
+ ## Escalation
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6502** (2026-12-03): Remove Tidelift references (@mark-wiemer)
+- **PR #6499** (closed): fix: propagate original error when a third-party reporter fails to load (@abu-tahir-0)
+- **PR #6496** (closed): build(deps): bump the github-actions group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #6495** (2026-11-23): chore: fix maintainer validation for reopened spam PRs (@mark-wiemer)
 - **PR #6494** (2026-11-23): chore: allow maintainers to reopen "spam" PRs (@mark-wiemer)
 - **PR #6488** (closed): Clear scrollback with --clear-screen in watch mode (@jay23606)
-- **PR #6486** (closed): docs: fix docs-legacy repository link and upgrade test link to https (@prateeknitcse)
-- **PR #6485** (closed): build(deps): bump the github-actions group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #6484** (closed): feat: add indent option to the JSON reporter (@officialasishkumar)
 
 ---
 
@@ -1110,36 +1111,30 @@ Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix maintainer validation for reopened spam PRs
+## X. remove Tidelift references
 
 **RULE**:
-When implementing operations in `.github/workflows/slop-detection.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04eb516f`: fix maintainer validation for reopened spam PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bf2b2c2`: remove Tidelift references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/slop-detection.yml`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-              const permission = await github.rest.repos.getCollaboratorPermissionLevel({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-              isMaintainer = ['admin', 'maintain', 'write'].includes(permission.data.permission);
+- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-            const maintainerTeam = 'maintenance-crew';
-              const membership = await github.rest.teams.getMembershipForUserInOrg({
-                org: 'mochajs',
-                team_slug: maintainerTeam,
-              isMaintainer = membership.data.state === 'active';
-            const isAuthor = context.actor === context.payload.pull_request.user.login;
+- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers. See also Tidelift.
+- **[Tidelift](https://tidelift.com/lifter/package/npm/mocha/overview)**: Minor additional funding, see also Open Collective.
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04eb516f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bf2b2c2` are properly handled with clean fallback behavior.

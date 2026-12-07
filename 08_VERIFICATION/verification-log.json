@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-VSTS",
-    "timestamp": "2026-12-05T12:51:27.280Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9FZW",
-    "timestamp": "2026-12-05T13:02:03.836Z",
-    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9ML6",
-    "timestamp": "2026-12-05T13:02:12.378Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-9QQM",
     "timestamp": "2026-12-05T13:02:17.758Z",
     "repository": "HelixDB/helix-db",
@@ -7490,6 +7445,51 @@
     "repository": "sfu-db/connector-x",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-1UEB",
+    "timestamp": "2026-12-07T19:03:24.707Z",
+    "repository": "Blackfrost-AI/Cyber-Frost-35B",
+    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+    "contentHash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-20FI",
+    "timestamp": "2026-12-07T19:03:32.526Z",
+    "repository": "mochajs/mocha",
+    "learningId": "learn-github-mochajs-mocha",
+    "contentHash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-25YT",
+    "timestamp": "2026-12-07T19:03:39.701Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "b13b68e71707a8bf83ff263e85f1d49ff72f51510138c2840d361ece4857ca27",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

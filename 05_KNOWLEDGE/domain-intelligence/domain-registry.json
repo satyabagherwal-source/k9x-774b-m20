@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T18:53:20.000Z",
-  "total_records": 3589,
+  "last_updated": "2026-12-07T19:04:17.216Z",
+  "total_records": 3592,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1255,
+      "total": 1258,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1356,7 +1356,10 @@
         "DOM-D-762A77CD",
         "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn",
         "DOM-D-10A69807",
-        "DOM-D-F005DFDE"
+        "DOM-D-F005DFDE",
+        "domain_intelligence-research-knowledge-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
+        "DOM-D-AE625806",
+        "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-"
       ]
     },
     "E": {
@@ -11438,8 +11441,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "ec1ed2e33cad2f3868c63ef4eae5c9d83c662b3a2fedd99193656f797875d98c",
-      "created_at": "2026-12-07T13:41:57.959Z"
+      "content_hash": "0a02c3a86a67eccc36901882da2363a0815a8e53ff512bfae8731cb7a6018497",
+      "created_at": "2026-12-07T19:03:40.259Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -28585,8 +28588,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "d121ab71c725531ac6689c33d10da055ee5caace0d03fd50e54716af5765ce4f",
-      "created_at": "2026-12-07T13:42:04.432Z"
+      "content_hash": "30414780cc62a2099372dac4127e0823d8e2211944de148e8eb5120c37d249fb",
+      "created_at": "2026-12-07T19:04:17.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -44881,8 +44884,8 @@
       "title": "Architecture Intelligence: mochajs/mocha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-architecture-intelligence-mochajs-mocha-core-invariants.md",
       "repository": "mochajs/mocha",
-      "content_hash": "cf251dc3ed20b12892ef0cdce5c6857426fdba40fe87c8994f1c9b38389fec0f",
-      "created_at": "2026-11-25T01:52:50.559Z"
+      "content_hash": "23bf9c96ed8e7254ede1aa8f14b6ce72cb20cfdc4f1bafad36bea2d0c70c17c8",
+      "created_at": "2026-12-07T19:03:33.092Z"
     },
     "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants",
@@ -44890,8 +44893,8 @@
       "title": "Architecture Intelligence: mochajs-mocha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-learnings-architecture-intelligence-mochajs-mocha-learnings-core-i.md",
       "repository": "mochajs-mocha-learnings",
-      "content_hash": "b67ebca5b9d927f7b1fb68147b9426f3df9673d131d1598896aa918fedc9ed3d",
-      "created_at": "2026-11-25T01:52:58.525Z"
+      "content_hash": "2caac26b9cdccae0338def81c205eeb899efdb9c04664c5e6309d866ceaad933",
+      "created_at": "2026-12-07T19:04:15.892Z"
     },
     "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -62612,6 +62615,66 @@
       "confidence": 0.87,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T18:02:35.366Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Blackfrost-AI/Cyber-Frost-35B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-blackfrost-ai-cyber-frost-35b-research-knowledge-intelligence-blackfrost-ai-c.md",
+      "repository": "Blackfrost-AI/Cyber-Frost-35B",
+      "content_hash": "b7faa92a10f726cde89d61a994528690f658d6a8476791a3b69da8ca5883906b",
+      "created_at": "2026-12-07T19:03:25.011Z"
+    },
+    "DOM-D-AE625806": {
+      "record_id": "DOM-D-AE625806",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Blackfrost-AI/Cyber-Frost-35B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B](https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B))  \n> **Source Version**: `hf-blackfros`  \n> **License**: Op",
+      "content_hash": "fb2acd6fcbcfd467aaade023eadfac4beb69d712905967b3a94e04aa72d0c7f0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "provenance": {
+        "source_uri": "project://hf-blackfrost-ai-cyber-frost-35b/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T19:03:43.435Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-blackfrost-ai-cyber-frost-35b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-blackfrost-ai-cyber-frost-35b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T19:04:12.823Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-blackfrost-ai-cyber-frost-35b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-blackfrost-ai-cyber-frost-35b-learnings-research-knowledge-intelligence-hf-bl.md",
+      "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
+      "content_hash": "3c675b7fcf328ec4fb23801a29d7437c735dfc4820e1323921b7e9d5e5dd5baf",
+      "created_at": "2026-12-07T19:04:13.320Z"
     }
   }
 }

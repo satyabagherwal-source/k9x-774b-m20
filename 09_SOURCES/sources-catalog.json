@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "868924a3",
+    "sourceVersion": "aa6cb272",
     "license": "NOASSERTION",
-    "contentHash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
-    "lastHarvestedAt": "2026-12-07T13:41:57.150Z",
+    "contentHash": "b13b68e71707a8bf83ff263e85f1d49ff72f51510138c2840d361ece4857ca27",
+    "lastHarvestedAt": "2026-12-07T19:03:39.706Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -10243,10 +10243,10 @@
     "repository": "mochajs/mocha",
     "platform": "github",
     "sourceUrl": "https://github.com/mochajs/mocha",
-    "sourceVersion": "04eb516f",
+    "sourceVersion": "2bf2b2c2",
     "license": "MIT",
-    "contentHash": "d2e8a97fe0e050a6f77bf7f7e44cdeaf65ac58f05cf54cc2be06f0c252297cf3",
-    "lastHarvestedAt": "2026-11-25T01:52:50.127Z",
+    "contentHash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
+    "lastHarvestedAt": "2026-12-07T19:03:32.531Z",
     "learningId": "learn-github-mochajs-mocha"
   },
   "justjavac-free-programming-books-zh_cn": {
@@ -14368,5 +14368,15 @@
     "contentHash": "9afdad8a87b4895bf550ad7876fee10408e65a42ccbb72081f7ede9802df616f",
     "lastHarvestedAt": "2026-12-07T13:41:41.996Z",
     "learningId": "learn-github-apache-eventmesh"
+  },
+  "hf-blackfrost-ai-cyber-frost-35b": {
+    "repository": "Blackfrost-AI/Cyber-Frost-35B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
+    "sourceVersion": "hf-blackfrost-ai-cyber-frost-35b",
+    "license": "Open-Source",
+    "contentHash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
+    "lastHarvestedAt": "2026-12-07T19:03:24.712Z",
+    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b"
   }
 }

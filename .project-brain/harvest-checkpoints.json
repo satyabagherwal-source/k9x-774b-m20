@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T18:53:08.954Z",
+  "last_updated": "2026-12-07T19:03:39.716Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "cad281428a1b4f813f21cad89508c7785fb9a0fa1efffcb705154bdbd923c414",
-      "verified_at": "2026-12-07T13:41:57.162Z",
+      "content_hash": "b13b68e71707a8bf83ff263e85f1d49ff72f51510138c2840d361ece4857ca27",
+      "verified_at": "2026-12-07T19:03:39.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T13:41:57.162Z"
+      "last_updated": "2026-12-07T19:03:39.715Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -15381,14 +15381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mochajs-mocha",
-      "content_hash": "d2e8a97fe0e050a6f77bf7f7e44cdeaf65ac58f05cf54cc2be06f0c252297cf3",
-      "verified_at": "2026-11-25T01:52:50.144Z",
+      "content_hash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
+      "verified_at": "2026-12-07T19:03:32.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T01:52:50.144Z"
+      "last_updated": "2026-12-07T19:03:32.540Z"
     },
     "justjavac/free-programming-books-zh_CN": {
       "repository": "justjavac/free-programming-books-zh_CN",
@@ -21749,6 +21749,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-07T13:41:42.009Z"
+    },
+    "Blackfrost-AI/Cyber-Frost-35B": {
+      "repository": "Blackfrost-AI/Cyber-Frost-35B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+      "content_hash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
+      "verified_at": "2026-12-07T19:03:24.721Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-07T19:03:24.721Z"
     }
   },
   "repos": {

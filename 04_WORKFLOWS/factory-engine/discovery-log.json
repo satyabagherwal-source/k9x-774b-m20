@@ -23503,5 +23503,17 @@
     "qualityScore": 2531,
     "verifiedOrg": true,
     "discoveredAt": "2026-12-07T13:38:02.824Z"
+  },
+  {
+    "name": "Blackfrost-AI/Cyber-Frost-35B",
+    "fullName": "Blackfrost-AI/Cyber-Frost-35B",
+    "url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Blackfrost-AI/Cyber-Frost-35B (168 likes, 1105 downloads)",
+    "likes": 168,
+    "downloads": 1105,
+    "qualityScore": 2785,
+    "discoveredAt": "2026-12-07T19:01:09.256Z"
   }
 ]

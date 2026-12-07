@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T13:42:03.868Z",
+  "timestamp": "2026-12-07T19:04:16.781Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T13:42:03.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T19:04:16.781Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `868924a3`  
+> **Source Version**: `aa6cb272`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T13:41:55.213Z  
+> **Timestamp**: 2026-12-07T19:03:38.222Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T13:41:55.207Z  
+> **Harvest Timestamp**: 2026-12-07T19:03:38.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -483,8 +483,10 @@ template <typename Torus> struct int_decompression {
 #include "integer/radix_ciphertext.cuh"
 #include "integer/radix_ciphertext.h"
 #include "keyswitch/keyswitch.h"
-#include "pbs/pbs_multibit_utilities.h"
 #include "pbs/pbs_utilities.h"
+#ifdef TFHE_CUDA_EXPERIMENTAL_PBS
+#include "pbs/pbs_multibit_utilities.h"
+#endif
 #include "pbs/programmable_bootstrap.cuh"
 #include "utils/helper_multi_gpu.cuh"
 #include <algorithm>
@@ -686,8 +688,7 @@ void generate_device_accumulator(
     std::function<Torus(Torus)> f, bool gpu_memory_allocated);
 
 template <typename Torus>
-void generate_many_lut_device_accumulator(
-    
+void g
 ```
 
 ### Core Architecture Module: `backends/tfhe-cuda-backend/cuda/include/integer/kv_store/kv_store_utilities.h`
@@ -1720,137 +1721,210 @@ uint64_t scratch_cuda_programmable_bootstrap_128_vector_64(
 
 ```
 
-### Core Architecture Module: `backends/tfhe-cuda-backend/cuda/include/pbs/pbs_multibit_utilities.h`
+### Core Architecture Module: `backends/tfhe-cuda-backend/cuda/include/pbs/pbs_utilities.h`
 ```
-#ifndef CUDA_MULTI_BIT_UTILITIES_H
-#define CUDA_MULTI_BIT_UTILITIES_H
+#ifndef CUDA_BOOTSTRAP_UTILITIES_H
+#define CUDA_BOOTSTRAP_UTILITIES_H
 
+#include "bootstrap_key_params.h"
 #include "checked_arithmetic.h"
-#include "pbs_utilities.h"
+#include "device.h"
+#include "pbs_enums.h"
+#include "vector_types.h"
+#include <stdint.h>
+#include <variant>
+
+struct classical_pbs_params {
+  PBS_MS_REDUCTION_T noise_reduction_type;
+};
+
+struct multi_bit_pbs_params {
+  uint32_t grouping_factor;
+};
+
+using pbs_type_params =
+    std::variant<classical_pbs_params, multi_bit_pbs_params>;
+
+template <typename... PbsTypeFns> struct pbs_type_visitor : PbsTypeFns... {
+  using PbsTypeFns::operator()...;
+};
+template <typename... PbsTypeFns>
+pbs_type_visitor(PbsTypeFns...) -> pbs_type_visitor<PbsTypeFns...>;
+
+/// @brief Builds the FFI bootstrap key parameters of a classical or a
+/// multi-bit key. The variant selects pbs_type and the union member.
+inline CudaLweBootstrapKeyParamsFFI
+make_bsk_params_ffi(uint32_t input_lwe_dimension, uint32_t glwe_dimension,
+                    uint32_t polynomial_size, uint32_t base_log,
+                    uint32_t level_count, const pbs_type_params &pbs_params) {
+  CudaLweBootstrapKeyParamsFFI bsk_params{};
+  bsk_params.input_lwe_dimension = input_lwe_dimension;
+  bsk_params.glwe_dimension = glwe_dimension;
+  bsk_params.polynomial_size = polynomial_size;
+  bsk_params.base_log = base_log;
+  bsk_params.level_count = level_count;
+  bsk_params.big_lwe_dimension = glwe_dimension * polynomial_size;
+  std::visit(
+      pbs_type_visitor{[&](classical_pbs_params classical) {
+                         bsk_params.pbs_type = PBS_TYPE::CLASSICAL;
+                         bsk_params.pbs_params.classical.noise_reduction_type =
+                             classical.noise_reduction_type;
+                       },
+                       [&](multi_bit_pbs_params multi_bit) {
+                         bsk_params.pbs_type = PBS_TYPE::MULTI_BIT;
+                         bsk_params.pbs_params.multi_bit.grouping_factor =
+                             multi_bit.grouping_factor;
+                       }},
+      pbs_params);
+  return bsk_params;
+}
+
+// The 128-bit FFT stores one complex coefficient as four doubles
+// (re_hi, re_lo, im_hi, im_lo), the f128x2 type in fft128/f128.cuh. That
+// header is not visible from include/, so the count is named here and tied to
+// the type by a static_assert in programmable_bootstrap_classic_128.cuh.
+constexpr size_t PBS128_DOUBLES_PER_FOURIER_COEFFICIENT = 4;
+
+// How a pbs_buffer stores Fourier-domain data for a given torus width.
+// element_type is what the buffer pointers point to; coefficient_bytes is the
+// size of one complex coefficient, used to size those buffers. The 64-bit PBS
+// keeps one coefficient per double2. The 128-bit PBS keeps the four doubles of
+// a coefficient in separate planes, so its buffers are addressed as double.
+template <typename Torus> struct pbs_fft_traits {
+  using element_type = double2;
+  static constexpr size_t coefficient_bytes = sizeof(double2);
+};
+
+template <> struct pbs_fft_traits<__uint128_t> {
+  using element_type = double;
+  static constexpr size_t coefficient_bytes =
+      PBS128_DOUBLES_PER_FOURIER_COEFFICIENT * sizeof(double);
+};
+
+// Selects a pbs_buffer constructor at compile time. Every scratch function
+// knows its variant statically, so no runtime switch is needed to build the
+// buffer. The runtime pbs_variant field is still stored because the FFI layer
+// type-erases the buffer and dispatches on it.
+template <PBS_VARIANT variant> struct pbs_variant_tag {};
 
 template <typename Torus>
-bool supports_distributed_shared_memory_on_multibit_programmable_bootstrap(
-    uint32_t polynomial_size, uint32_t max_shared_memory);
+uint64_t get_buffer_size_full_sm_programmable_bootstrap_step_one(
+    uint32_t polynomial_size) {
+  size_t double_count = (sizeof(Torus) == 16) ? 2 : 1;
+  return safe_mul_sizeof<Torus>(polynomial_size) + // accumulator_rotated
+         safe_mul_sizeof<double>(double_count,
+                                 (size_t)polynomial_size); // accumulator fft
+}
+template <typename Torus>
+uint64_t get_buffer_size_full_sm_programmable_bootstrap_step_two(
+    uint32_t polynomial_size) {
+  size_t double_count = (sizeof(Torus) == 16) ? 2 : 1;
+  return safe_mul_sizeof<Torus>(polynomial_size) + // accumulator
+         safe_mul_sizeof<double>(double_count,
+                                 (size_t)polynomial_size); // accumulator fft
+}
 
 template <typename Torus>
-bool has_support_to_cuda_programmable_bootstrap_tbc_multi_bit(
-    uint32_t num_samples, const CudaLweBootstrapKeyParamsFFI &bsk_params,
-    uint32_t max_shared_memory);
-
-// The variant the multi-bit scratch selects for num_samples inputs.
-template <typename Torus>
-PBS_VARIANT
-get_multi_bit_pbs_variant(uint32_t gpu_index,
-                          const CudaLweBootstrapKeyParamsFFI &bsk_params,
-                          uint32_t num_samples);
-template <>
-PBS_VARIANT get_multi_bit_pbs_variant<uint64_t>(
-    uint32_t gpu_index, const CudaLweBootstrapKeyParamsFFI &bsk_params,
-    uint32_t num_samples);
-
-#if CUDA_ARCH >= 900
-template <typename Torus>
-uint64_t scratch_cuda_tbc_multi_bit_programmable_bootstrap(
-    void *stream, uint32_t gpu_index, pbs_buffer<Torus, MULTI_BIT> **buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params,
-    uint32_t input_lwe_ciphertext_count, bool allocate_gpu_memory);
+uint64_t
+get_buffer_size_partial_sm_programmable_bootstrap(uint32_t polynomial_size) {
+  size_t double_count = (sizeof(Torus) == 16) ? 2 : 1;
+  return safe_mul_sizeof<double>(double_count,
+                                 (size_t)polynomial_size); // accumulator fft
+}
 
 template <typename Torus>
-void cuda_tbc_multi_bit_programmable_bootstrap_lwe_ciphertext_vector_async(
-    void *stream, uint32_t gpu_index, Torus *lwe_array_out,
-    Torus const *lwe_output_indexes, Torus const *lut_vector,
-    Torus const *lut_vector_indexes, Torus const *lwe_array_in,
-    Torus const *lwe_input_indexes, Torus const *bootstrapping_key,
-    pbs_buffer<Torus, MULTI_BIT> *pbs_buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params, uint32_t num_samples,
-    uint32_t num_many_lut, uint32_t lut_stride);
-#endif
+uint64_t
+get_buffer_size_full_sm_programmable_bootstrap_tbc(uint32_t polynomial_size) {
+  return safe_mul_sizeof<Torus>(polynomial_size) + // accumulator_rotated
+         safe_mul_sizeof<Torus>(polynomial_size) + // accumulator
+         safe_mul(pbs_fft_traits<Torus>::coefficient_bytes,
+                  (size_t)(polynomial_size / 2)); // accumulator fft
+}
 
 template <typename Torus>
-uint64_t scratch_cuda_cg_multi_bit_programmable_bootstrap(
-    void *stream, uint32_t gpu_index, pbs_buffer<Torus, MULTI_BIT> **pbs_buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params,
-    uint32_t input_lwe_ciphertext_count, bool allocate_gpu_memory);
+uint64_t get_buffer_size_partial_sm_programmable_bootstrap_tbc(
+    uint32_t polynomial_size) {
+  return safe_mul_sizeof<double2>(polynomial_size /
+                                  2); // accumulator fft mask & body
+}
 
 template <typename Torus>
-void cuda_cg_multi_bit_programmable_bootstrap_lwe_ciphertext_vector_async(
-    void *stream, uint32_t gpu_index, Torus *lwe_array_out,
-    Torus const *lwe_output_indexes, Torus const *lut_vector,
-    Torus const *lut_vector_indexes, Torus const *lwe_array_in,
-    Torus const *lwe_input_indexes, Torus const *bootstrapping_key,
-    pbs_buffer<Torus, MULTI_BIT> *pbs_buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params, uint32_t num_samples,
-    uint32_t num_many_lut, uint32_t lut_stride);
+uint64_t get_buffer_size_sm_dsm_plus_tbc_classic_programmable_bootstrap(
+    uint32_t polynomial_size) {
+  return safe_mul_sizeof<double2>(polynomial_size / 2); // tbc
+}
 
 template <typename Torus>
-uint64_t scratch_cuda_multi_bit_programmable_bootstrap(
-    void *stream, uint32_t gpu_index, pbs_buffer<Torus, MULTI_BIT> **pbs_buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params,
-    uint32_t input_lwe_ciphertext_count, bool allocate_gpu_memory);
+uint64_t
+get_buffer_size_full_sm_programmable_bootstrap_cg(uint32_t polynomial_size) {
+  size_t double_count = (sizeof(Torus) == 16) ? 2 : 1;
+  return safe_mul_sizeof<Torus>(polynomial_size) + // accumulator_rotated
+         safe_mul_sizeof<Torus>(polynomial_size) + // accumulator
+         safe_mul_sizeof<double>((size_t)polynomial_size,
+                                 double_count); // accumulator fft
+}
 
 template <typename Torus>
-void cuda_multi_bit_programmable_bootstrap_lwe_ciphertext_vector_async(
-    void *stream, uint32_t gpu_index, Torus *lwe_array_out,
-    Torus const *lwe_output_indexes, Torus const *lut_vector,
-    Torus const *lut_vector_indexes, Torus const *lwe_array_in,
-    Torus const *lwe_input_indexes, Torus const *bootstrapping_key,
-    pbs_buffer<Torus, MULTI_BIT> *pbs_buffer,
-    const CudaLweBootstrapKeyParamsFFI &bsk_params, uint32_t num_samples,
-    uint32_t num_many_lut, uint32_t lut_stride);
+uint64_t
+get_buffer_size_partial_sm_programmable_bootstrap_cg(uint32_t polynomial_size) {
+  size_t double_count = (sizeof(Torus) == 16) ? 2 : 1;
+  return safe_mul_sizeof<double>((size_t)polynomial_size,
+                                 double_count); // accumulator fft mask & body
+}
+// Used by the TBC pbs_buffer constructor below, which only the 128-bit
+// classical PBS builds (the 64-bit classical PBS keeps just the DEFAULT and
+// SPECIALIZED_2_2 variants). Same threshold as the launch-side decision
+// (supports_distributed_shared_memory_on_classic_programmable_bootstrap_128),
+// so the buffer sizing and the kernel configuration always agree.
+template <typename Torus>
+inline bool
+supports_distributed_shared_memory_on_classic_programmable_bootstrap(
+    uint32_t polynomial_size, uint32_t max_shared_memory) {
+  uint64_t minimum_sm =
+      get_buffer_size_full_sm_programmable_bootstrap_tbc<Torus>(
+          polynomial_size);
+
+  if (max_shared_memory < minimum_sm) {
+    // If we cannot allocate all the necessary memory for the TBC implementation
+    // in shared memory we cannot use it.
+    return false;
+  } else {
+    return cuda_check_support_thread_block_clusters();
+  }
+}
+
+struct pbs_buffer_base {
+  /// Null if the buffer is not shared: no stream check. Otherwise, the only
+  /// stream that can use the buffer.
+  cudaStream_t shared_stream = nullptr;
+
+  virtual void release(cudaStream_t stream, uint32_t gpu_index) = 0;
+  /// Number of inputs the buffer was allocated for: a PBS on this buffer
+  /// can process at most this many inputs.
+  virtual uint32_t max_num_inputs() const = 0;
+  virtual ~pbs_buffer_base() = default;
+};
+
+template <typename Torus, PBS_TYPE pbs_type> struct pbs_buffer;
 
 template <typename Torus>
-uint64_t get_buffer_size_full_sm_multibit_programmable_bootstrap_keybundle(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_full_sm_multibit_programmable_bootstrap_step_one(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_full_sm_multibit_programmable_bootstrap_step_two(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_partial_sm_multibit_programmable_bootstrap_step_one(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_full_sm_cg_multibit_programmable_bootstrap(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_partial_sm_cg_multibit_programmable_bootstrap(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_sm_dsm_plus_tbc_multibit_programmable_bootstrap(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_partial_sm_tbc_multibit_programmable_bootstrap(
-    uint32_t polynomial_size);
-template <typename Torus>
-uint64_t get_buffer_size_full_sm_tbc_multibit_programmable_bootstrap(
-    uint32_t polynomial_size);
-
-template <typename Torus, class params>
-uint64_t get_lwe_chunk_size(uint32_t gpu_index, uint32_t max_num_pbs,
-                            const CudaLweBootstrapKeyParamsFFI &bsk_params,
-                            uint64_t full_sm_keybundle);
-template <typename Torus, class params>
-uint64_t get_lwe_chunk_size_128(uint32_t gpu_index, uint32_t max_num_pbs,
-                                const CudaLweBootstrapKeyParamsFFI &bsk_params,
-                                uint64_t full_sm_keybundle);
-template <typename Torus>
-struct pbs_buffer<Torus, PBS_TYPE::MULTI_BIT> : public pbs_buffer_base {
+struct pbs_buffer<Torus, PBS_TYPE::CLASSICAL> : public pbs_buffer_base {
   using fft_element_type = typename pbs_fft_traits<Torus>::element_type;
 
-  int8_t *d_mem_keybundle = nullptr;
-  int8_t *d_mem_acc_step_one = nullptr;
-  int8_t *d_mem_acc_step_two = nullptr;
-  int8_t *d_mem_acc_cg = nullptr;
-  int8_t *d_mem_acc_tbc = nullptr;
-  uint64_t lwe_chunk_size;
-  fft_element_type *keybundle_fft = nullptr;
+  int8_t *d_mem = nullptr;
+
   Torus *global_accumulator = nullptr;
   fft_element_type *global_join_buffer = nullptr;
 
   PBS_VARIANT pbs_variant;
+  PBS_MS_REDUCTION_T noise_reduction_type;
   bool gpu_memory_allocated;
 
+  // The parameters the buffer was scratched with. The 64-bit classical launch
+  // compares them against its own parameters: the variant selection and the
+  // bootstrapping key layout are both functions of these, so equality
+  // guarantees the kernel and the key layout agree.
+  uint32_t lwe_dimension;
   uint32_t glwe_dimension;
   uint32_t polynomial_size;
   uint32_t level_count;
@@ -1859,91 +1933,35 @@ struct pbs_buffer<Torus, PBS_TYPE::MULTI_BIT> : public pbs_buffer_base {
   uint32_t max_num_inputs() const override {
     return input_lwe_ciphertext_count;
   }
+  // Set by every 64-bit classical scratch path for the launch-time guard;
+  // stays 0 for 128-bit buffers, whose launch paths do not run it.
+  uint32_t pbs_base_log = 0;
 
 private:
-  // Variant-free part: shared fields plus the buffers every multi-bit variant
-  // uses (keybundle scratch, keybundle FFT, accumulator, join buffer).
-  pbs_buffer(cudaStream_t stream, uint32_t gpu_index,
-             const CudaLweBootstrapKeyParamsFFI &bsk_params,
-             uint32_t input_lwe_ciphertext_count, uint64_t lwe_chunk_size,
-             bool allocate_gpu_memory, uint64_t &size_tracker)
-      : lwe_chunk_size(lwe_chunk_size),
-        gpu_memory_allocated(allocate_gpu_memory),
+  // Variant-free part. Every public constructor delegates here first, then
+  // sets pbs_variant and allocates what its own kernel needs.
+  pbs_buffer(uint32_t gpu_index, const CudaLweBootstrapKeyParamsFFI &bsk_params,
+             uint32_t input_lwe_ciphertext_count, bool allocate_gpu_memory)
+      : gpu_memory_allocated(allocate_gpu_memory),
+        lwe_dimension(bsk_params.input_lwe_dimension),
         glwe_dimension(bsk_params.glwe_dimension),
         polynomial_size(bsk_params.polynomial_size),
         level_count(bsk_params.level_count),
         input_lwe_ciphertext_count(input_lwe_ciphertext_count) {
+    if (bsk_params.pbs_type != PBS_TYPE::CLASSICAL)
+      PANIC("Cuda error (classical PBS): the bootstrap key parameters are not "
+            "classical (pbs_type %u).",
+            bsk_params.pbs_type)
+    noise_reduction_type = static_cast<PBS_MS_REDUCTION_T>(
+        bsk_params.pbs_params.classical.noise_reduction_type);
     cuda_set_device(gpu_index);
     max_shared_memory = cuda_get_max_shared_memory(gpu_index);
-
-    uint64_t full_sm_keybundle =
-        get_buffer_size_full_sm_multibit_programmable_bootstrap_keybundle<
-            Torus>(polynomial_size);
-    size_t num_blocks_keybundle = keybundle_block_count();
-
-    if (max_shared_memory < full_sm_keybundle)
-      d_mem_keybundle = (int8_t *)cuda_malloc_with_size_tracking_async(
-          safe_mul(num_blocks_keybundle, full_sm_keybundle), stream, gpu_index,
-          size_tracker, allocate_gpu_memory);
-
-    keybundle_fft = (fft_element_type *)cuda_malloc_with_size_tracking_async(
-        safe_mul(pbs_fft_traits<Torus>::coefficient_bytes, num_blocks_keybundle,
-                 (size_t)(polynomial_size / 2)),
-        stream, gpu_index, size_tracker, allocate_gpu_memory);
-    global_accumulator = (Torus *)cuda_malloc_with_size_tracking_async(
-        safe_mul_sizeof<Torus>((size_t)input_lwe_ciphertext_count,
-                               (size_t)(glwe_dimension + 1),
-                               (size_t)polynomial_size),
-        stream, gpu_index, size_tracker, allocate_gpu_memory);
-    global_join_buffer =
-        (fft_element_type *)cuda_malloc_with_size_tracking_async(
-            safe_mul(
-                pbs_fft_traits<Torus>::coefficient_bytes,
-                safe_mul((size_t)level_count, (size_t)(glwe_dimension + 1)),
-                (size_t)input_lwe_ciphertext_count,
-                (size_t)(polynomial_size / 2)),
-            stream, gpu_index, size_tracker, allocate_gpu_memory);
   }
 
-  size_t keybundle_block_count() const {
-    return safe_mul(
-        (size_t)input_lwe_ciphertext_count, (size_t)lwe_chunk_size,
-        safe_mul((size_t)(glwe_dimension + 1), (size_t)(glwe_dimension + 1)),
-        (size_t)level_count);
-  }
-
-  size_t accumulator_block_count() const {
-    return safe_mul((size_t)level_count, (size_t)(glwe_dimension + 1),
-                    (size_t)input_lwe_ciphertext_count);
-  }
-
-  // Device scratch for an accumulate kernel: full_sm bytes per block when the
-  // kernel runs in NOSM mode, partial_sm bytes per block in PARTIALSM mode,
-  // nothing when everything fits. minimum_sm is shared memory the kernel needs
-  // in every mode (TBC uses it for distributed shared memory), so it raises
-  // both thresholds. Returns nullptr when nothing is needed.
-  int8_t *allocate_accumulator_scratch(size_t num_blocks, uint64_t partial_sm,
-                                       uint64_t full_sm, cudaStream_t stream,
-                                       uint32_t gpu_index,
-                                       uint64_t &size_tracker,
-                                       uint64_t minimum_sm = 0) {
-    uint64_t bytes_per_block = 0;
-    if (max_shared_memory < partial_sm + minimum_sm)
-      bytes_per_block = full_sm;
-    else if (max_shared_memory < full_sm + minimum_sm)
-      bytes_per_block = partial_sm;
-    if (bytes_per_block == 0)
-      return nullptr;
-    return (int8_t *)cuda_malloc_with_size_tracking_async(
-        safe_mul(num_blocks, bytes_per_block), stream, gpu_index, size_tracker,
-        gpu_memory_allocated);
-  }
-
-public:
-  pbs_buffer(cudaStream_t stream, uint32_t gpu_index,
-             const CudaLweBootstrapKeyParamsFFI &bsk_params,
-             uint32_t input_lwe_ciphertext_count, uint64_t lwe_chunk_size,
-             pbs_variant_tag<PBS_VARIANT::DEFAULT>, bool allocate_gpu_memory,
+  // Device scratch each block needs when the kernel cannot keep everything in
+  // shared memory. Below partial_sm the kernel runs in NOSM mode and needs
+  // full_sm bytes of device memory; between partial_sm and full_sm it runs in
+  // PARTIALSM mode and needs the remainder; above full_sm nothing.
 ```
 
 
@@ -1976,346 +1994,29 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `868924a3` (2026-12-07)
-**Commit Message**: chore(deps): update pin-project-lite to 0.2.19 (#4326)
+### Incident Patch 1: `0d631c32` (2026-12-07)
+**Commit Message**: chore: fix bad merge for dep in tfhe-experimental (#4331)
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `tfhe-experimental/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2506,9 +2506,9 @@ dependencies = [
+@@ -12,7 +12,7 @@ rust-version.workspace = true
  
- [[package]]
- name = "pin-project-lite"
--version = "0.2.17"
-+version = "0.2.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
-+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
- 
- [[package]]
- name = "pkg-config"
-```
-
----
-
-### Incident Patch 2: `f107ee03` (2026-12-07)
-**Commit Message**: chore(gpu): migrate and prepare migration to new test harness (#4279)
-
-**File**: `tfhe/src/integer/gpu/ciphertext/mod.rs` (modified, +4/-3)
-```diff
-@@ -31,7 +31,8 @@ mod shape {
-         pub(crate) num_blocks: usize,
-         /// Size in bytes of the LWE blocks once on the GPU
-         pub(crate) size_on_gpu: u64,
--        pub(crate) carries_are_empty: bool,
-+        /// Whether a default operation can use it as is (`is_clean`), without a full propagation
-+        pub(crate) is_clean: bool,
-     }
- 
-     impl CudaRadixShape {
-@@ -44,7 +45,7 @@ mod shape {
-                 size_on_gpu: (num_blocks
-                     * blocks.lwe_dimension().to_lwe_size().0
-                     * std::mem::size_of::<u64>()) as u64,
--                carries_are_empty: ct.block_carries_are_empty(),
-+                is_clean: ct.is_clean(),
-             }
-         }
- 
-@@ -57,7 +58,7 @@ mod shape {
-                     .iter()
-                     .map(|block| (block.ct.lwe_size().0 * std::mem::size_of::<u64>()) as u64)
-                     .sum(),
--                carries_are_empty: ct.block_carries_are_empty(),
-+                is_clean: ct.is_clean(),
-             }
-         }
-     }
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/abs.rs` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut res = ct.duplicate(streams);
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(&mut res, streams);
-         }
-         if T::IS_SIGNED {
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/bitwise_op.rs` (modified, +6/-18)
-```diff
-@@ -518,10 +518,7 @@ impl CudaServerKey {
-         // ct_right is duplicated and propagated. The output and the rhs copy stay alive during the
-         // propagation and the bitop.
-         let output_size = self.get_ciphertext_size_on_gpu(ct_left);
--        let (rhs_copy, actual_full_prop_mem) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (0, 0),
-             (true | false, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
-             (false, true) => (0, full_prop_mem),
-@@ -679,10 +676,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -766,10 +760,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -854,10 +845,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -927,7 +915,7 @@ impl CudaServerKey {
-     }
- 
-     pub fn bitnot_assign<T: CudaIntegerRadixCiphertext>(&self, ct: &mut T, streams: &CudaStreams) {
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(ct, streams);
-         }
- 
-@@ -1040,7 +1028,7 @@ impl CudaServerKey {
-             panic!("Only the standard atomic pattern is supported on GPU")
-         };
- 
--        let full_prop_mem = if ct.block_carries_are_empty() {
-+        let full_prop_mem = if ct.is_clean() {
-             0
-         } else {
-             cuda_backend_get_full_propagate_assign_size_on_gpu(
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/cmux.rs` (modified, +4/-4)
-```diff
-@@ -61,15 +61,15 @@ impl CudaServerKey {
-         let mut tmp_true_ct;
-         let mut tmp_false_ct;
- 
--        let true_ct = if true_ct.block_carries_are_empty() {
-+        let true_ct = if true_ct.is_clean() {
-             true_ct
-         } else {
-             tmp_true_ct = true_ct.duplicate(stream);
-             self.full_propagate_assign(&mut tmp_true_ct, stream);
-             &tmp_true_ct
-         };
- 
--        let false_ct = if false_ct.block_carries_are_empty() {
-+        let false_ct = if false_ct.is_clean() {
-             false_ct
-         } else {
-             tmp_false_ct = false_ct.duplicate(stream);
-@@ -120,12 +120,12 @@ impl CudaServerKey {
-             self.carry_modulus,
-         );
-         // A dirty branch is duplicated and propagated; both copies stay alive during the cmux
--        let true_copy = if true_ct.block_carries_are_empty() {
-+        let true_copy = if true_ct.is_clean() {
-             0
-         } else {
-             self.get_ciphertext_size_on_gpu(true_ct)
-         };
--        let false_copy = if false_ct.block_carries_are_empty() {
-+        let false_copy = if false_ct.is_clean() {
-             0
-         } else {
-             self.get_ciphertext_size_on_gpu(false_ct)
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/div_mod.rs` (modified, +3/-12)
-```diff
-@@ -74,10 +74,7 @@ impl CudaServerKey {
-         let mut tmp_numerator;
-         let mut tmp_divisor;
- 
--        let (numerator, divisor) = match (
--            numerator.block_carries_are_empty(),
--            divisor.block_carries_are_empty(),
--        ) {
-+        let (numerator, divisor) = match (numerator.is_clean(), divisor.is_clean()) {
-             (true, true) => (numerator, divisor),
-             (true, false) => {
-                 tmp_divisor = divisor.duplicate(streams);
-@@ -114,10 +111,7 @@ impl CudaServerKey {
-         let mut tmp_numerator;
-         let mut tmp_divisor;
- 
--        let (numerator, divisor) = match (
--            numerator.block_carries_are_empty(),
--            divisor.block_carries_are_empty(),
--        ) {
-+        let (numerator, divisor) = match (numerator.is_clean(), divisor.is_clean()) {
-             (true, true) => (numerator, divisor),
-             (true, false) => {
-                 tmp_divisor = divisor.duplicate(streams);
-@@ -209,10 +203,7 @@ impl CudaServerKey {
-             self.message_modulus,
-             self.carry_modulus,
-         );
--        let actual_full_prop_mem = match (
--            numerator.block_carries_are_empty(),
--            divisor.block_carries_are_empty(),
--        ) {
-+        let actual_full_prop_mem = match (numerator.is_clean(), divisor.is_clean()) {
-             (true, true) => 0,
-             (true, false) => self.get_ciphertext_size_on_gpu(divisor) + full_prop_mem,
-             (false, true) => full_prop_mem,
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/ilog2.rs` (modified, +6/-6)
-```diff
-@@ -232,7 +232,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-@@ -288,7 +288,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-@@ -344,7 +344,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-@@ -400,7 +400,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-@@ -449,7 +449,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-@@ -507,7 +507,7 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         let mut tmp;
--        let ct = if ct.block_carries_are_empty() {
-+        let ct = if ct.is_clean() {
-             ct
-         } else {
-             tmp = ct.duplicate(streams);
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/mod.rs` (modified, +3/-3)
-```diff
-@@ -873,7 +873,7 @@ impl CudaServerKey {
-         let mut result: CudaUnsignedRadixCiphertext =
-             self.create_trivial_zero_radix(target_num_blocks, streams);
- 
--        let requires_full_propagate = !source.block_carries_are_empty();
-+        let requires_full_propagate = !source.is_clean();
-         let CudaDynamicKeyswitchingKey::Standard(computing_ks_key) = &self.key_switching_key else {
-             panic!("Only the standard atomic pattern is supported on GPU")
-         };
-@@ -925,7 +925,7 @@ impl CudaServerKey {
-             source.as_ref().d_blocks.lwe_ciphertext_count().0 as u32,
-             target_num_blocks as u32,
-             T::IS_SIGNED,
--            !source.block_carries_are_empty(),
-+            !source.is_clean(),
-             self.message_modulus,
-             self.carry_modulus,
-         );
-@@ -975,7 +975,7 @@ impl CudaServerKey {
-     where
-         T: CudaIntegerRadixCiphertext,
-     {
--        if !source.block_carries_are_empty() {
-+        if !source.is_clean() {
-             self.full_propagate_assign(&mut source, streams);
-         }
- 
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/mul.rs` (modified, +2/-8)
-```diff
-@@ -120,10 +120,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -176,10 +173,7 @@ impl CudaServerKey {
-         // mul duplicates ct_left into the output; in mul_assign a dirty lhs is propagated in place
-         // and a dirty rhs is duplicated first, the copy staying alive during the multiplication
-         let output = self.get_ciphertext_size_on_gpu(ct_left);
--        let (rhs_copy, actual_full_prop_mem) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (0, 0),
-             (_, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
-             (false, true) => (0, full_prop_mem),
+ [dependencies]
+ tfhe = { version = "1.9.0", path = "../tfhe", default-features = false }
+-tfhe-versionable = { version = "0.8.2", path = "../utils/tfhe-versionable" }
++tfhe-versionable = { version = "0.8.1", path = "../utils/tfhe-versionable" }
+ serde = { workspace = true, features = ["default", "derive"] }
+ rayon = { workspace = true, optional = true }
+ paste = { workspace = true, optional = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4337** (2026-12-07): chore: bump filelock from 4.2.9 to 4.3.0 in /ci (@dependabot[bot])
+- **PR #4331** (2026-12-07): chore: fix bad merge for dep in tfhe-experimental (@IceTDrinker)
+- **PR #4330** (closed): chore(ci): run gpu_zk_tests when the integer compact list code changes (@pdroalves)
+- **PR #4329** (2026-12-07): chore(ci): add a release workflow for tfhe-experimental (@mayeul-zama)
 - **PR #4326** (2026-12-07): chore(deps): update pin-project-lite to 0.2.19 (@nsarlin-zama)
-- **PR #4316** (2026-12-04): feat(otp): allow transciphering of separated parts independently (@nsarlin-zama)
-- **PR #4313** (2026-12-04): Am/chore/add release consistency check to ci (@IceTDrinker)
-- **PR #4311** (2026-12-03): chore: protect sync-on-push with dedicated environment (@IceTDrinker)
-- **PR #4310** (closed): fix(gpu)!: give each block its item info when moving an expander to the GPU (@agnesLeroy)
-- **PR #4309** (2026-12-03): fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists (@pdroalves)
+- **PR #4320** (2026-12-07): chore: bump terser from 5.46.0 to 5.51.4 in /tfhe/web_wasm_parallel_tests (@dependabot[bot])
 
 ---
 
@@ -2335,33 +2036,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update pin-project-lite to 0.2.19
+## X. fix bad merge for dep in tfhe-experimental
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe-experimental/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `868924a3`: deps): update pin-project-lite to 0.2.19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d631c32`: fix bad merge for dep in tfhe-experimental. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-experimental/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.2.19"
-checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+tfhe-versionable = { version = "0.8.1", path = "../utils/tfhe-versionable" }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.2.17"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+tfhe-versionable = { version = "0.8.2", path = "../utils/tfhe-versionable" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `868924a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d631c32` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

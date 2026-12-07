@@ -16984,3 +16984,7 @@ Every entry in this ledger must capture:
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `10658d8a` | Multi-dimensional audit evidence | 2026-12-07T18:35:36.925Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `2cc10b8b` | Multi-dimensional audit evidence | 2026-12-07T18:53:02.065Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `83536af9` | Multi-dimensional audit evidence | 2026-12-07T18:53:08.941Z |
+| `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2026-12-07T19:03:24.712Z |
+| `learn-github-mochajs-mocha` | `https://github.com/mochajs/mocha` | `2bf2b2c2` | Multi-dimensional audit evidence | 2026-12-07T19:03:32.531Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `aa6cb272` | Multi-dimensional audit evidence | 2026-12-07T19:03:39.706Z |
+| `learn-dom-d-ae625806` | `project://hf-blackfrost-ai-cyber-frost-35b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | 2026-12-07T19:04:12.866Z |

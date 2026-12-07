@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T18:53:08.949Z",
-  "total_cycles_completed": 16016,
-  "total_learnings_persisted": 16016,
-  "total_rules_promoted": 13881,
+  "last_updated": "2026-12-07T19:03:39.712Z",
+  "total_cycles_completed": 16019,
+  "total_learnings_persisted": 16019,
+  "total_rules_promoted": 13883,
   "history": [
-    {
-      "timestamp": "2026-12-06T18:08:54.285Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T18:43:19.696Z",
-      "repository": "gnekt/My-Brain-Is-Full-Crew",
-      "learningId": "learn-github-gnekt-my-brain-is-full-crew",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T18:43:38.446Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T18:57:51.366Z",
       "repository": "sigstore/cosign",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T18:53:08.949Z",
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T19:03:24.718Z",
+      "repository": "Blackfrost-AI/Cyber-Frost-35B",
+      "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T19:03:32.537Z",
+      "repository": "mochajs/mocha",
+      "learningId": "learn-github-mochajs-mocha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T19:03:39.712Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

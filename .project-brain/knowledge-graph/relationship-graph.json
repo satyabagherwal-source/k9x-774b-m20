@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T18:02:35.404Z",
+  "updated_at": "2026-12-07T19:04:12.862Z",
   "statistics": {
-    "total_nodes": 813,
+    "total_nodes": 814,
     "total_edges": 305,
     "domain_distribution": {
-      "D": 446,
+      "D": 447,
       "M": 1,
       "H": 180,
       "J": 27,
@@ -18137,6 +18137,28 @@
       ],
       "created_at": "2026-12-07T18:02:35.403Z",
       "updated_at": "2026-12-07T18:02:35.403Z"
+    },
+    "DOM-D-AE625806": {
+      "id": "DOM-D-AE625806",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Blackfrost-AI/Cyber-Frost-35B",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-blackfrost-ai-cyber-frost-35b/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T19:03:43.435Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-blackfrost-ai-cyber-frost-35b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-07T19:04:12.862Z",
+      "updated_at": "2026-12-07T19:04:12.862Z"
     }
   },
   "edges": [

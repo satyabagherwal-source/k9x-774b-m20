@@ -16951,3 +16951,7 @@
 | `CYCLE-20261207-23IW` | `2026-12-07T18:35:36.920Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12820` | Yes (`bfffc86c...`) |
 | `CYCLE-20261207-OHYI` | `2026-12-07T18:53:02.058Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12821` | Yes (`c3ca0639...`) |
 | `CYCLE-20261207-ON9J` | `2026-12-07T18:53:08.935Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12822` | Yes (`3e242099...`) |
+| `CYCLE-20261207-1UEB` | `2026-12-07T19:03:24.707Z` | `Blackfrost-AI/Cyber-Frost-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | Yes (`6dc66125...`) |
+| `CYCLE-20261207-20FI` | `2026-12-07T19:03:32.526Z` | `mochajs/mocha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12823` | Yes (`596b081c...`) |
+| `CYCLE-20261207-25YT` | `2026-12-07T19:03:39.701Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12824` | Yes (`b13b68e7...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T19:04:12.866Z` | `hf-blackfrost-ai-cyber-frost-35b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AE625806` [Domain D] | Yes (`fb2acd6f...`) |

@@ -5764,3 +5764,7 @@ https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-07T13:41:34.860Z] ---
 # [AI-AGENTS] apache/eventmesh (2531 score [VERIFIED ORG]) - EventMesh is a new generation serverless event middleware for building distribut
 https://github.com/apache/eventmesh
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-07T19:03:18.381Z] ---
+# [HUGGINGFACE-AI-MODELS] Blackfrost-AI/Cyber-Frost-35B (2785 score) - Verified Hugging Face Model: Blackfrost-AI/Cyber-Frost-35B (168 likes, 1105 down
+https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B
