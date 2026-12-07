@@ -16914,3 +16914,6 @@
 | `CYCLE-20261207-4IHZ` | `2026-12-07T15:49:31.943Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12791` | Yes (`816e8db5...`) |
 | `CYCLE-20261207-4LLE` | `2026-12-07T15:49:35.954Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12792` | Yes (`e451419a...`) |
 | `CYCLE-20261207-4N6Z` | `2026-12-07T15:49:38.027Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12793` | Yes (`e23640d0...`) |
+| `CYCLE-20261207-HXOK` | `2026-12-07T15:59:58.148Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12794` | Yes (`9a94a023...`) |
+| `CYCLE-20261207-I0RW` | `2026-12-07T16:00:02.156Z` | `rollup/rollup` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12795` | Yes (`722bd862...`) |
+| `CYCLE-20261207-I9VR` | `2026-12-07T16:00:13.959Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12796` | Yes (`0d6c4d8e...`) |

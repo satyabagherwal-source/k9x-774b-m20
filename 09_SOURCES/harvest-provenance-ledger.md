@@ -16947,3 +16947,6 @@ Every entry in this ledger must capture:
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `15bbde24` | Multi-dimensional audit evidence | 2026-12-07T15:49:31.948Z |
 | `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `a9fab9bd` | Multi-dimensional audit evidence | 2026-12-07T15:49:35.959Z |
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `e84daa53` | Multi-dimensional audit evidence | 2026-12-07T15:49:38.032Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `6851a829` | Multi-dimensional audit evidence | 2026-12-07T15:59:58.157Z |
+| `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `a6d09466` | Multi-dimensional audit evidence | 2026-12-07T16:00:02.162Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `56b6ef4d` | Multi-dimensional audit evidence | 2026-12-07T16:00:13.965Z |

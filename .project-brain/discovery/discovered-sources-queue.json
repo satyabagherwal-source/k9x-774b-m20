@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T15:39:06.761Z",
+  "updated_at": "2026-12-07T16:00:20.971Z",
   "stats": {
-    "total_discovered": 15395,
-    "approved_pending_harvest": 14635,
+    "total_discovered": 15400,
+    "approved_pending_harvest": 14640,
     "harvested_count": 0,
     "rejected_count": 760,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14632,
+      "COMMUNITY_AND_EXPERT": 14637,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -333400,6 +333400,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stakater-reloader-learnings.md",
         "fileName": "stakater-reloader-learnings.md"
+      }
+    },
+    "SRC-35B83906906D": {
+      "id": "SRC-35B83906906D",
+      "url": "https://vercel.com/rollup-js/r",
+      "title": "https://vercel.com/rollup-js/r",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:00:19.260Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
+        "fileName": "rollup-rollup-learnings.md"
+      }
+    },
+    "SRC-7D530F9E7985": {
+      "id": "SRC-7D530F9E7985",
+      "url": "https://rollup-57k1dadso-rollup-js.vercel.app/repl/?pr=6719",
+      "title": "https://rollup-57k1dadso-rollup-js.vercel.app/repl/?pr=6719",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:00:19.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
+        "fileName": "rollup-rollup-learnings.md"
+      }
+    },
+    "SRC-263DCA84046F": {
+      "id": "SRC-263DCA84046F",
+      "url": "https://buildkite.com/materialize/nightly/builds/19217",
+      "title": "https://buildkite.com/materialize/nightly/builds/19217",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:00:20.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-4B7D4C64CA04": {
+      "id": "SRC-4B7D4C64CA04",
+      "url": "https://github.com/MaterializeInc/materialize/pull/41294",
+      "title": "https://github.com/MaterializeInc/materialize/pull/41294",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:00:20.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-8B508401560D": {
+      "id": "SRC-8B508401560D",
+      "url": "https://claude.com/",
+      "title": "https://claude.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:00:20.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
       }
     }
   }

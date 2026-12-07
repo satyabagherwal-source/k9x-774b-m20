@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-TR2X",
-    "timestamp": "2026-12-05T10:01:54.009Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-WKEA",
-    "timestamp": "2026-12-05T10:04:05.314Z",
-    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-G5H0",
-    "timestamp": "2026-12-05T10:19:19.092Z",
-    "repository": "yshrsmz/BuildKonfig",
-    "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-HEU9",
     "timestamp": "2026-12-05T10:20:17.889Z",
     "repository": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -7490,6 +7445,51 @@
     "repository": "darrylmorley/whatcable",
     "learningId": "learn-github-darrylmorley-whatcable",
     "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-HXOK",
+    "timestamp": "2026-12-07T15:59:58.148Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "9a94a023cd4486ceb4df5f2e808cbbba3dcd0d2a416e45f75d7bcad9c5a3fdaa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-I0RW",
+    "timestamp": "2026-12-07T16:00:02.156Z",
+    "repository": "rollup/rollup",
+    "learningId": "learn-github-rollup-rollup",
+    "contentHash": "722bd86262509bbf165c519be736d512996d4b179315e46d71b333f8afa8eda7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-I9VR",
+    "timestamp": "2026-12-07T16:00:13.959Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

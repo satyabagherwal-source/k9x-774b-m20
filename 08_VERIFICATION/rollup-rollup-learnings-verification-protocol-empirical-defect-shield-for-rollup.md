@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T08:41:50.931Z",
+  "timestamp": "2026-12-07T16:00:19.603Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rollup-rollup-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rollup-rollup-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T08:41:50.931Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T16:00:19.603Z`  
 > **Learning ID**: `LEARN-EVO-rollup-rollup-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source**: github ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
-> **Source Version**: `db34bb08`  
+> **Source Version**: `a6d09466`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T08:41:39.886Z  
+> **Timestamp**: 2026-12-07T16:00:00.637Z  
 > **Learning ID**: `learn-github-rollup-rollup`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T08:41:38.127Z  
+> **Harvest Timestamp**: 2026-12-07T16:00:00.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Next-generation ES module bundler
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 26319 stars
+- **Stars / Engagement**: 26313 stars
 
 ---
 
@@ -328,11 +328,14 @@ impl AstConverter<'_> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6713** (2026-12-02): **[v5.0] Match hook filters against rawId**
-  *Symptoms*: This PR contains:  - [x] bugfix - [ ] feature - [ ] refactor - [ ] documentation - [ ] other  Are tests included?  - [x] yes (_bugfixes and features will not be merged without tests_) - [ ] no  Breaking Changes?  - [ ] yes (_breaking changes will not be merged unless absolutely necessary_) - [x] no  List any relevant issue numbers:  ### Description  Since import attributes are part of the module identity in Rollup 5, the object-form `filter` of `load` and `transform` was matched against the composite id, e.g. `data.json?attributes=%7B%22type%22%3A%22json%22%7D`. Any include or exclude pattern such as `**/*.json` therefore silently stopped matching modules that are imported with attributes, and plugins had to special-case the encoded suffix in their filters.  Filters now match the `rawId`, i.e. the module id without encoded attributes. `resolveId` filters are unchanged because they already match the import specifier, and plugins that need to distinguish attribute variants still read `options.attributes` in the handler. Relative to Rollup 4, where filters already saw the plain id, this is not a behaviour change.  Tests: a function sample asserts that glob and RegExp filters run for an attributed import, that the handlers see the composite id plus the matching `rawId`, and that filters targeting the encoded id do not match.  Docs: the `filter` documentation, the module identity section and the v5 migration guide are updated; the migration guide no longer recommends allowing a qu
+- **Issue #6719** (2026-12-04): **[v5.0] Extend this.fs with chmod and rm**
+  *Symptoms*: This PR contains:  - [x] feature  Are tests included?  - [x] yes  Breaking Changes?  - [x] yes  List any relevant issue numbers:  ### Description  Extends `this.fs` and the `fs` option so plugins can avoid `node:fs` entirely: `RollupFsModule` gains `chmod` and `rm`, `rmdir` is replaced by the more capable `rm`, and the remaining signatures now follow `node:fs.promises`. This closes the gaps found in the plugins in rollup-plugins so that plugins needing permission changes or recursive deletion no longer require direct file system access. `memfs` still works as a drop-in runtime implementation.  Removing `rmdir` and changing the other signatures is breaking for custom file system implementations, which is acceptable for the 5.0.0 major release.  _generated with AI_
+  **Post-Mortem & Fix Analysis**:
+  > [vc]: #N6r+npr5T17SLdixMs0w06TOGakje4tyuyCc3NRHoB8=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJyb2xsdXAiLCJwcm9qZWN0SWQiOiJwcmpfbzE4REJ2WDhnTTE1YTJzcWVkbmQ4N1VVc3JncyIsInYwIjpmYWxzZSwiaW5zcGVjdG9yVXJsIjoiaHR0cHM6Ly92ZXJjZWwuY29tL3JvbGx1cC1qcy9yb2xsdXAvMjdIeEFSQWVuaFdXUTVFTVM3OVpIQXVWOEY1WiIsInByZXZpZXdVcmwiOiJyb2xsdXAtZ2l0LWV4dGVuZC1mcy1hcGktcm9sbHVwLWpzLnZlcmNlbC5hcHAiLCJuZXh0Q29tbWl0U3RhdHVzIjoiREVQTE9ZRUQiLCJsaXZlRmVlZGJhY2siOnsicmVzb2x2ZWQiOjAsInVucmVzb2x2ZWQiOjAsInRvdGFsIjowLCJsaW5rIjoicm9sbHVwLWdpdC1leHRlbmQtZnMtYXBpLXJvbGx1cC1qcy52ZXJjZWwuYXBwIn0sInJvb3REaXJlY3RvcnkiOm51bGx9XSwicmVxdWVzdFJldmlld1VybCI6Imh0dHBzOi8vdmVyY2VsLmNvbS92ZXJjZWwtYWdlbnQvcmVxdWVzdC1yZXZpZXc/b3duZXI9cm9sbHVwJnJlcG89cm9sbHVwJnByPTY3MTkifQ== The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).  | Project | Deployment | Actions | Updated | | :--- | :----- | :------ | :------ | | <a href="https://vercel.com/rollup-js/r
+  > ### Thank you for your contribution! ❤️  You can try out this pull request locally by installing Rollup via  ```bash npm install rollup/rollup#extend-fs-api ```  Notice: To build the native dependencies, you need [Rustup](https://www.rust-lang.org/tools/install) installed; the required nightly toolchain is then picked up automatically from `rust-toolchain.toml`.  Or load it into the REPL: https://rollup-57k1dadso-rollup-js.vercel.app/repl/?pr=6719  _The REPL artefacts are built from commit `6f980a31c2759fac70626cbcc64926bb33c5019b`._
 
-- **Issue #6712** (2026-12-02): **Escape config file paths in transpiled import.meta**
-  *Symptoms*: This PR contains:  - [x] bugfix  Are tests included?  - [x] yes  Breaking Changes?  - [x] no  List any relevant issue numbers:  ### Description  Config files are bundled when `--bundleConfigAsCjs` or `--configPlugin` is used, and the `import.meta` replacements are generated as source text from the config file's absolute path. That text was built without escaping, so on Windows every backslash was read as an escape sequence (`C:\users\...` even became a syntax error) and a path containing a single quote could end the generated string literal and run the remainder of the path as code. The path is now escaped with the same helper used for other ids embedded in generated code.  _generated with AI_ 
+- **Issue #6718** (2026-12-04): **Only import fsevents on macOS, and only once**
+  *Symptoms*: This PR contains:  - [x] bugfix  Are tests included?  - [x] yes  Breaking Changes?  - [x] no  List any relevant issue numbers:  None filed.  Description  `watch()` calls `loadFsEvents()` on every invocation, so off macOS it attempts `import('fsevents')` on every watch and fails every time. Usually that only costs a failed resolution. When async ESM customization hooks are registered (`module.register()`, which `@tailwindcss/node` calls on Node versions without `registerHooks`), Node's `HooksProxy.makeAsyncRequest` throws from `#unwrapMessage` before `asyncCommChannel.port1.close()`. So every failed import leaks an open `MessagePort`. That's the case on current v22.x and v24.x; `main` no longer has async hooks.  The leaked port also carries the `AsyncLocalStorage` store of whatever was running. In a Nuxt dev server, where Nitro calls `watch()` on every restart, each leaked port kept a whole previous Nuxt + Nitro instance alive, about 130MB per restart. I found it with heap snapshots: the old instances were retained only via `MessagePort[kResourceStore]`, and an `async_hooks` creation stack pointed at `loadFsEvents → import('fsevents') → HooksProxy.makeAsyncRequest`.  This skips the import when `process.platform !== 'darwin'`, where chokidar never uses fsevents anyway, and doesn't retry after a result or an error. In the Nuxt app above, the per-restart port leak is gone with this change applied as a patch.  The test spies on `fsevents` resolution with `module.registerHooks` (sk
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -349,162 +352,129 @@ impl AstConverter<'_> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb74c351` (2026-12-01)
-**Commit Message**: Add a Security page documenting the limits of our guarantees (#6710)
+### Incident Patch 1: `b1ad2dc3` (2026-12-04)
+**Commit Message**: Fix bare dash values for CLI input and file (#6688)
 
-Repeated reports about crashes and resource exhaustion with hostile input showed that we never wrote down where our guarantees end. The page draws the line at the generated code, explains how writes can leave the output directory and why some native failures cannot be caught from JavaScript, and lists what a host that bundles untrusted code has to provide itself. SECURITY.md now carries the same model as policy.
+* Fix bare dash values for CLI input and file
 
-**File**: `SECURITY.md` (modified, +17/-3)
+yargs-parser 21 does not take a bare `-` as the value of a space-separated long
+option; this is fixed upstream in yargs/yargs-parser#472, which is merged but
+not yet released. Only `--input` and `--file` are rewritten, because a `-` after
+any other flag, e.g. a boolean one, must stay a positional stdin input.
+
+Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
+
+* Test that bare dashes stay positional where they are not option values
+
+`dash-after-boolean-flag` needs `main.js` as a second input: if a flag swallowed
+the `-` and nothing else were left, the non-TTY stdin fallback would add `-`
+back as the input and hide the regression.
+
+Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
+
+* Document explicit stdin input and `--file -`
+
+Other tools often treat `-o -` as stdout, so state that rollup writes a file
+named `-` instead.
+
+---------
+
+Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
+Co-authored-by: Lukas Taegert-Atkinson <[REDACTED_EMAIL]>
+
+**File**: `cli/cli.ts` (modified, +18/-1)
 ```diff
-@@ -1,7 +1,21 @@
--# Reporting a Vulnerability
-+# Security Policy
-+
-+## Reporting a Vulnerability
+@@ -7,7 +7,7 @@ import { commandAliases } from '../src/utils/options/mergeOptions';
+ import { flushOutput } from './logging';
+ import run from './run/index';
  
- To report a vulnerability, please open a private vulnerability report at https://github.com/rollup/rollup/security.
- 
--While the discovery of new vulnerabilities is rare, we also recommend always using the latest versions of Rollup and its official plugins to ensure your application remains as secure as possible.
-+We recommend always using the latest versions of Rollup and its official plugins to ensure your application remains as secure as possible.
+-const command = argParser(process.argv.slice(2), {
++const command = argParser(normalizeDashOptionValues(process.argv.slice(2)), {
+ 	alias: commandAliases,
+ 	configuration: { 'camel-case-expansion': false }
+ });
+@@ -25,3 +25,20 @@ if (command.help || (process.argv.length <= 2 && process.stdin.isTTY)) {
+ 		});
+ 	}
+ }
 +
-+## Generated code
-+
-+The security boundary of Rollup is the code it generates: if Rollup's own transformations introduce a security problem into the generated code that was not present in the sources, we treat that as a vulnerability. Such reports should come through the private channel above.
-+
-+Generated code trusts the document it runs in. In particular, when `amd`, `iife`, `umd` or CommonJS output runs in a browser, `import.meta.url` and emitted file URLs depend on the document base URL at runtime. Attacks that rely on injecting `<base>` elements into a page are therefore the responsibility of the embedding application. See [File URLs](https://rollupjs.org/plugin-development/#file-urls) for details and mitigations.
-+
-+## The Rollup process
-+
-+When running Rollup, everything beyond the generated code is best effort: keeping generated files inside the output directory, and not crashing or running out of memory on arbitrary input. Symlinks in the output location are followed, and certain inputs can terminate the process. We accept reports about such failures and assess them case by case; depending on the impact and the scope, we usually do not treat them as security vulnerabilities. Configuration files and plugins are trusted code and run with the full permissions of the process.
-+
-+## Running Rollup on untrusted input
- 
--Note that code generated by Rollup trusts the document it runs in. In particular, when `amd`, `iife`, `umd` or CommonJS output runs in a browser, `import.meta.url` and emitted file URLs depend on the document base URL at runtime. Attacks that rely on injecting `<base>` elements into a page are therefore the responsibility of the embedding application. See [File URLs](https://rollupjs.org/plugin-development/#file-urls) for details and mitigations.
-+Rollup is a build tool, not a sandbox. If you bundle code you did not write — pull requests from forks, package scanners, bundling services, REPL backends — you have to assume that Rollup can be crashed or made to exhaust memory, can read files the process can read, and can write outside the output directory. Isolating the build and bounding its resources is the responsibility of the application that runs Rollup. See [Security](https://rollupjs.org/security/) for what that requires.
++function normalizeDashOptionValues(cliArguments: string[]): string[] {
++	const normalizedArguments: string[] = [];
++	for (let index = 0; index < cliArguments.length; index++) {
++		const argument = cliArguments[index];
++		if (argument === '--') {
++			return normalizedArguments.concat(cliArguments.slice(index));
++		}
++		if ((argument === '--input' || argument === '--file') && cliArguments[index + 1] === '-') {
++			normalizedArguments.push(`${argument}=-`);
++			index++;
++		} else {
++			normalizedArguments.push(argument);
++		}
++	}
++	return normalizedArguments;
++}
 ```
 
-**File**: `docs/.vitepress/config.ts` (modified, +4/-0)
+**File**: `docs/command-line-interface/index.md` (modified, +2/-0)
 ```diff
-@@ -138,6 +138,10 @@ export default defineConfig({
- 						link: '/troubleshooting/',
- 						text: 'Troubleshooting'
- 					},
-+					{
-+						link: '/security/',
-+						text: 'Security'
-+					},
- 					{
- 						link: '/migration/',
- 						text: 'Migrating to Rollup 4'
+@@ -593,6 +593,8 @@ import foo from '-';
+ 
+ in any file will prompt Rollup to try to read the imported file from `stdin` and assign the default export to `foo`. You can pass the [`--no-stdin`](#no-stdin) CLI flag to Rollup to treat `-` as a regular file name instead.
+ 
++To pass stdin as the entry point explicitly, use `-` as the input, e.g. `echo "export const foo = 42;" | rollup --input - --format es`. A `-` passed to `--file` is a regular file name, so `rollup main.js --file -` writes the bundle to a file called `-`.
++
+ As some plugins rely on file extensions to process files, you can specify a file extension for stdin via `--stdin=ext` where `ext` is the desired extension. In that case, the virtual file name will be `-.ext`:
+ 
+ ```shell
 ```
 
-**File**: `docs/public/llms.txt` (modified, +1/-0)
+**File**: `test/cli/samples/dash-after-boolean-flag/-` (added, +1/-0)
 ```diff
-@@ -20,6 +20,7 @@
- - [Running Rollup in a Browser](https://rollupjs.org/browser/): Using Rollup's browser build to bundle in-browser
- - [Migrating to Rollup 4](https://rollupjs.org/migration/): Breaking changes and upgrade steps from Rollup 3 to 4
- - [Troubleshooting](https://rollupjs.org/troubleshooting/): Common errors and how to resolve them
-+- [Security](https://rollupjs.org/security/): What Rollup protects, and how to sandbox it when building untrusted code
- - [Frequently Asked Questions](https://rollupjs.org/faqs/): Answers to common questions about Rollup's behavior and design
- 
- ## Optional
+@@ -0,0 +1 @@
++console.log('DASH');
 ```
 
-**File**: `docs/security/index.md` (added, +52/-0)
+**File**: `test/cli/samples/dash-after-boolean-flag/_config.js` (added, +4/-0)
 ```diff
-@@ -0,0 +1,52 @@
-+---
-+title: Security
-+---
-+
-+# {{ $frontmatter.title }}
-+
-+[[toc]]
-+
-+Rollup bundles code that you chose to build. This page describes which part of that we treat as a security boundary, and what you need to take care of yourself when Rollup processes code from someone else, such as pull requests from forks, uploaded packages, scanner input or code submitted to a bundling service. To report a vulnerability, follow [SECURITY.md](https://github.com/rollup/rollup/blob/master/SECURITY.md).
-+
-+## Generated code is the security boundary
-+
-+We treat it as a security issue if Rollup's own transformations introduce a security problem into the generated code that was not present in the sources. That is the class of problem we want reported to us, and it is what the bundler is responsible for.
-+
-+The following sections are about the process that runs Rollup. There we do a best effort, but we cannot offer the same guarantees.
-+
-+## Writing outside the output directory
-+
-+Rollup writes generated files to [`output.file`](../configuration-options/index.md#output-file) or [`output.dir`](../configuration-options/index.md#output-dir) and checks that generated file names stay inside that directory, but this check is a safety net rather than a sandbox:
-+
-+- Symlinks are followed when writing. If the output directory, one of its parents or an existing file or subdirectory inside it is a symlink, files are written to the symlink target. Such symlinks can come from the source tree, for example when a pull request commits `dist/assets` as a symlink.
-+- The configuration file and plugins run arbitrary Node.js code with the permissions of the Rollup process and can write anywhere.
-+
-+With `output.file`, emitted assets are written relative to that file's directory. Do not treat the output directory as a boundary when the input is untrusted.
-+
-+## Crashes and resource exhaustion
-+
-+Parsing runs in native code, or in WebAssembly for `@rollup/wasm-node` and `@rollup/browser`. Certain inputs — deeply nested arrays, objects, parentheses or operator chains, for example — can exhaust the stack. With the native build, the operating system then terminates the process: there is no exception to catch, no `uncaughtException` handler runs, and no plugin hook such as [`buildEnd`](../plugin-development/index.md#buildend) or [`renderError`](../plugin-development/index.md#rendererror) is called. With the WebAssembly builds the failure surfaces as an error, but the shared parser can stay unusable, see below.
-+
-+Less extreme nesting instead surfaces as a regular `RangeError`, large inputs can exhaust memory, and some inputs or plugins can make a build run for arbitrarily long. The same applies when the parser is used directly through [`parseAst`, `parseAstAsync`](../javascript-api/index.md#accessing-the-parser) or [`this.parse`](../plugin-development/index.md#this-parse), and to [`rollup.watch`](../javascript-api/index.md#rollup-watch) or a long-running server that embeds Rollup.
-+
-+We cannot guarantee that Rollup will never crash or run out of memory on arbitrary input. We accept reports about these failures and assess them case by case; depending on the impact and the scope, we usually do not treat them as security vulnerabilities. See [SECURITY.md](https://github.com/rollup/rollup/blob/master/SECURITY.md) for the policy.
-+
-+## Running Rollup on untrusted code
-+
-+Rollup is a local build tool. Running it in a server is supported, but the server has to assume that Rollup can fail in ways the server cannot observe or catch. If the code is not trusted, assume that Rollup can be made to crash, exhaust memory or CPU, read files it should not see, or write outside the intended directory. The protections have to come from the surrounding system:
-+
-+- Run such builds in a disposable process, container or VM, never in the long-lived process that serves your users. A worker thread is not enough: a native crash takes down the whole process.
-+- Supervise the build from outside. Restart on abnormal exit and treat a vanished build process as a failed build; in-process error handling does not see the failures described above.
-+- Bound memory, CPU time and wall-clock time, and kill the build when it exceeds them.
-+- Expose only the files the build needs, read-only except where the build has to write, and deny network access.
-+- Write to an empty directory created by the build job, then copy the results out without following symlinks.
-+- Do not return raw error messages, code frames or source maps to whoever submitted the code unless that is acceptable to you; they can contain file contents.
-+- With `@rollup/wasm-node` and `@rollup/browser`, the parser is shared by everything in the same process, page or worker. After a failure, discard that process, page or worker, because the parser may keep throwing on valid input.
-+- If the configuration file or plugins come from the untrusted source, as in pull requests from forks, the build runs arbitrary code,
+@@ -0,0 +1,4 @@
++module.exports = defineTest({
++	description: 'keeps a bare dash a positional input when it follows a boolean flag',
++	spawnArgs: ['--silent', '-', 'main.js', '--no-stdin', '--dir', '_actual']
++});
 ```
 
-**File**: `docs/troubleshooting/index.md` (modified, +2/-0)
+**File**: `test/cli/samples/dash-after-boolean-flag/_expected/-.js` (added, +1/-0)
 ```diff
-@@ -8,6 +8,8 @@ title: Troubleshooting
- 
- If you get stuck, please try discussing the issue on the [Rollup Discord](https://is.gd/rollup_chat) or posting a question to [Stackoverflow](https://stackoverflow.com/questions/tagged/rollupjs). If you've found a bug, or Rollup can't meet your needs, please try [raising an issue](https://github.com/rollup/rollup/issues). Lastly, you may try contacting [@RollupJS](https://twitter.com/RollupJS) on Twitter.
- 
-+If you use Rollup to build code that you did not write yourself, see [Security](../security/index.md) for what Rollup does and does not guarantee and how to protect the build environment.
-+
- ## Avoiding `eval`
- 
- You probably already know that '`eval` is evil', at least according to some people. But it's particularly harmful with Rollup, because of how it works – unlike other module bundlers, which wrap each module in a function, Rollup puts all your code in the same scope.
+@@ -0,0 +1 @@
++console.log('DASH');
 ```
 
----
-
-### Incident Patch 2: `74a30ad7` (2026-12-02)
-**Commit Message**: Compile linux-x64 C code with the runner gcc
-
---use-napi-cross now exports CC_<target>, so CMake-built C dependencies such as mimalloc were compiled with the manylinux toolchain's GCC 4.8.5, which cannot compile C11 atomics. Pin the compiler to the runner gcc and keep the toolchain only for linking, preserving the glibc 2.17 floor.
-
-**File**: `.github/workflows/build-and-tests.yml` (modified, +5/-2)
+**File**: `test/cli/samples/dash-after-boolean-flag/_expected/main.js` (added, +1/-0)
 ```diff
-@@ -113,8 +113,11 @@ jobs:
-             target: x86_64-unknown-linux-gnu
-             cross: napi
-             env:
--              # As host and target match, cc ignores the napi cross compiler and uses the runner's
--              # gcc, which defaults to x86-64-v3 on Ubuntu 26.04
-+              # --use-napi-cross exports CC_<target> pointing at the manylinux toolchain's GCC 4.8.5,
-+              # which lacks the C11 atomics mimalloc needs. Use the runner gcc (x86-64-v3 by default
-+              # on Ubuntu 26.04) for C code and take only the linker from the toolchain.
-+              CC_x86_64_unknown_linux_gnu: /usr/bin/gcc
-+              CXX_x86_64_unknown_linux_gnu: /usr/bin/g++
-               CFLAGS_x86_64_unknown_linux_gnu: -march=x86-64
-           - host: ubuntu-latest
-             target: x86_64-unknown-linux-musl
+@@ -0,0 +1 @@
++console.log('MAIN');
+```
+
+**File**: `test/cli/samples/dash-after-boolean-flag/main.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++console.log('MAIN');
+```
+
+**File**: `test/cli/samples/end-of-options/-` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++console.log('bare dash');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6713** (2026-12-02): [v5.0] Match hook filters against rawId (@lukastaegert)
-- **PR #6712** (2026-12-02): Escape config file paths in transpiled import.meta (@lukastaegert)
-- **PR #6711** (2026-12-01): docs: illustrate multiple outputs with the JavaScript API (@lxj808624)
-- **PR #6710** (2026-12-01): Add a Security page documenting the limits of our guarantees (@lukastaegert)
-- **PR #6709** (2026-12-01): Only probe for MinGW when loading the Windows x64 binding (@marcpems)
-- **PR #6708** (2026-11-30): docs: clarify how to check internal documentation links (@jepharaujo)
+- **PR #6719** (2026-12-04): [v5.0] Extend this.fs with chmod and rm (@lukastaegert)
+- **PR #6718** (closed): Only import fsevents on macOS, and only once (@mikeporterdev)
+- **PR #6717** (closed): fix(cli): consume bare '-' as value for space-separated long options (@EnesKartal)
+- **PR #6716** (2026-12-04): Lock file maintenance (@renovate[bot])
+- **PR #6715** (2026-12-04): Update minor/patch updates (@renovate[bot])
+- **PR #6714** (2026-12-04): Preserve original messages in augmented logs (@clean99)
 
 ---
 
@@ -524,46 +494,48 @@ Repeated reports about crashes and resource exhaustion with hostile input showed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a Security page documenting the limits of our guarantees
+## X. bare dash values for CLI input and file
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rollup/rollup. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/cli.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rollup/rollup. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb74c351`: Add a Security page documenting the limits of our guarantees. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b1ad2dc3`: bare dash values for CLI input and file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/cli.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-# Security Policy
+const command = argParser(normalizeDashOptionValues(process.argv.slice(2)), {
 
-## Reporting a Vulnerability
-We recommend always using the latest versions of Rollup and its official plugins to ensure your application remains as secure as possible.
-
-## Generated code
-
-The security boundary of Rollup is the code it generates: if Rollup's own transformations introduce a security problem into the generated code that was not present in the sources, we treat that as a vulnerability. Such reports should come through the private channel above.
-
-Generated code trusts the document it runs in. In particular, when `amd`, `iife`, `umd` or CommonJS output runs in a browser, `import.meta.url` and emitted file URLs depend on the document base URL at runtime. Attacks that rely on injecting `<base>` elements into a page are therefore the responsibility of the embedding application. See [File URLs](https://rollupjs.org/plugin-development/#file-urls) for details and mitigations.
-
-## The Rollup process
-
-When running Rollup, everything beyond the generated code is best effort: keeping generated files inside the output directory, and not crashing or running out of memory on arbitrary input. Symlinks in the output location are followed, and certain inputs can termi
+function normalizeDashOptionValues(cliArguments: string[]): string[] {
+	const normalizedArguments: string[] = [];
+	for (let index = 0; index < cliArguments.length; index++) {
+		const argument = cliArguments[index];
+		if (argument === '--') {
+			return normalizedArguments.concat(cliArguments.slice(index));
+		}
+		if ((argument === '--input' || argument === '--file') && cliArguments[index + 1] === '-') {
+			normalizedArguments.push(`${argument}=-`);
+			index++;
+		} else {
+			normalizedArguments.push(argument);
+		}
+	}
+	return normalizedArguments;
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-# Reporting a Vulnerability
-While the discovery of new vulnerabilities is rare, we also recommend always using the latest versions of Rollup and its official plugins to ensure your application remains as secure as possible.
-Note that code generated by Rollup trusts the document it runs in. In particular, when `amd`, `iife`, `umd` or CommonJS output runs in a browser, `import.meta.url` and emitted file URLs depend on the document base URL at runtime. Attacks that rely on injecting `<base>` elements into a page are therefore the responsibility of the embedding application. See [File URLs](https://rollupjs.org/plugin-development/#file-urls) for details and mitigations.
+const command = argParser(process.argv.slice(2), {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb74c351` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b1ad2dc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T04:29:38.089Z",
+  "timestamp": "2026-12-07T16:00:18.203Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sxyazi-yazi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sxyazi-yazi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T04:29:38.089Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T16:00:18.203Z`  
 > **Learning ID**: `LEARN-EVO-sxyazi-yazi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
-> **Source Version**: `555c65be`  
+> **Source Version**: `6851a829`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:29:23.302Z  
+> **Timestamp**: 2026-12-07T15:59:56.584Z  
 > **Learning ID**: `learn-github-sxyazi-yazi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:29:23.296Z  
+> **Harvest Timestamp**: 2026-12-07T15:59:56.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 43908 stars
+- **Stars / Engagement**: 43953 stars
 
 ---
 
@@ -156,7 +156,7 @@ impl PluginOpt {
 	pub fn new(name: impl Into<CompactString>) -> Self {
 		let mut name = name.into();
 
-		name.truncate(name.strip_suffix(".main").unwrap_or(&name).len());
+		name.truncate(name.trim_suffix(".main").len());
 		Self { name, ..Default::default() }
 	}
 
@@ -427,11 +427,11 @@ pub struct Confirm {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4546** (2026-12-07): **Incorrect trashing behavior for mounted directories**
+  *Symptoms*: ### What system are you running Yazi on?  Linux Wayland  ### What terminal are you running Yazi in?  Ghostty 1.4.0  <details> <summary><h3><code>ya env</code> output</h3></summary>  ```Shell Yazi     Version: 26.9.1 (d827362 2026-12-06)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)     Backtrace: None  Ya     Version: 26.9.1 (d827362 2026-12-06)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)  Config     Init             : /home/$USER/.config/yazi/init.lua (51 chars)     Yazi             : /home/$USER/.config/yazi/yazi.toml (390 chars)     Keymap           : /home/$USER/.config/yazi/keymap.toml (3076 chars)     Theme            : /home/$USER/.config/yazi/theme.toml (4722 chars)     VFS              : /home/$USER/.config/yazi/vfs.toml (No such file or directory (os error 2))     Package          : /home/$USER/.config/yazi/package.toml (No such file or directory (os error 2))     Dark/light flavor: ArcSwapAny("") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : Some("tmux")     TERM_PROGRAM_VERSION: Some("3.8")     Brand.from_env      : None     Emulator.probe      : Emulator { brand: Ghostty, version: ArcSwapAny("ghostty 1.4.0"), csi_u: None, kgp: true, kgp_shm: true, sixel: false, background: Some([7710, 7710, 11822]), color_scheme: Some(true), csi_16t: (8, 18), force_16t: false, osc_5522: 
+
 - **Issue #4541** (2026-12-05): **Trying to permanently delete a folder in the trash fails**
   *Symptoms*: ### What system are you running Yazi on?  Linux X11  ### What terminal are you running Yazi in?  wezterm 20260820-095106-770d8e1a  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (7edd4cc 2026-12-03)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)     Backtrace: None  Ya     Version: 26.9.1 (7edd4cc2 2026-12-05)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)  Config     Init             : /home/drewl/.config/yazi/init.lua (1324 chars)     Yazi             : /home/drewl/.config/yazi/yazi.toml (795 chars)     Keymap           : /home/drewl/.config/yazi/keymap.toml (10827 chars)     Theme            : /home/drewl/.config/yazi/theme.toml (137 chars)     VFS              : /home/drewl/.config/yazi/vfs.toml (No such file or directory (os error 2))     Package          : /home/drewl/.config/yazi/package.toml (1490 chars)     Dark/light flavor: ArcSwapAny("nord") / ArcSwapAny("catppuccin-latte")  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : Some("WezTerm")     TERM_PROGRAM_VERSION: Some("20260820-095106-770d8e1a")     Brand.from_env      : Some(WezTerm)     Emulator.probe      : Emulator { brand: WezTerm, version: ArcSwapAny("WezTerm 20260820-095106-770d8e1a"), csi_u: None, kgp: true, kgp_shm: true, sixel: true, background: Some([11051, 10537, 11565]), color_scheme: None, csi_16t: (19, 44), force_16t: fals
-
-- **Issue #4509** (2026-11-18): **SFTP: copying a file to a Win32-OpenSSH server fails with "other error" and leaves a zero-padded file (setstat sends uid/gid 0)**
-  *Symptoms*: ### What system are you running Yazi on?  Windows  ### What terminal are you running Yazi in?   Windows Terminal  pwsh 7.6.3  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (8dd895c 2026-09-01)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)     Backtrace: None  Ya     Version: 26.9.1 (8dd895c 2026-09-01)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)  Config     Init             : C:\Users\me\AppData\Roaming\yazi\config\init.lua (976 chars)     Yazi             : C:\Users\me\AppData\Roaming\yazi\config\yazi.toml (1865 chars)     Keymap           : C:\Users\me\AppData\Roaming\yazi\config\keymap.toml (1497 chars)     Theme            : C:\Users\me\AppData\Roaming\yazi\config\theme.toml (3081 chars)     VFS              : C:\Users\me\AppData\Roaming\yazi\config\vfs.toml (458 chars)     Package          : C:\Users\me\AppData\Roaming\yazi\config\package.toml (122 chars)     Dark/light flavor: ArcSwapAny("") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Microsoft)     Emulator.probe      : Emulator { brand: Microsoft, version: ArcSwapAny(""), csi_u: None, kgp: false, kgp_shm: false, sixel: false, background: None, color_scheme: None, csi_16t: (0, 0), force_16t: false, osc_5522: false, cursor_blink: true, cursor_shape: Non
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -448,434 +448,47 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `555c65be` (2026-12-05)
-**Commit Message**: feat: drag and drop over SSH (#4543)
+### Incident Patch 1: `50d734e4` (2026-12-07)
+**Commit Message**: fix: add `--in-operating` to `s` keybind in input (#4533)
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `yazi-config/preset/keymap-default.toml` (modified, +10/-10)
 ```diff
-@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- - Compress files ([#4477])
- - Rclone integration ([#4383])
- - Archive extraction progress ([#4431])
-+- Drag and drop over SSH ([#4543])
- - Autocomplete VFS URLs and package IDs ([#4464], [#4535])
- - Custom border shape ([#4439])
- - Support copy/move/rename/create/symlink/etc. capabilities for the trash VFS ([#4514])
-@@ -1946,3 +1947,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- [#4530]: https://github.com/sxyazi/yazi/pull/4530
- [#4531]: https://github.com/sxyazi/yazi/pull/4531
- [#4535]: https://github.com/sxyazi/yazi/pull/4535
-+[#4543]: https://github.com/sxyazi/yazi/pull/4543
-```
-
-**File**: `Cargo.lock` (modified, +52/-410)
-```diff
-@@ -170,18 +170,6 @@ dependencies = [
-  "serde",
- ]
+@@ -297,16 +297,16 @@ keymap = [
+ 	{ on = "<C-Delete>",    run = "kill forward",  desc = "Kill forwards to the end of the current word" },
  
--[[package]]
--name = "argon2"
--version = "0.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
--dependencies = [
-- "base64ct",
-- "blake2",
-- "cpufeatures",
-- "password-hash",
--]
--
- [[package]]
- name = "array-init"
- version = "2.1.0"
-@@ -227,17 +215,6 @@ version = "1.8.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+ 	# Cut/Yank/Paste
+-	{ on = "d", run = "delete --cut",                                      desc = "Cut selected characters" },
+-	{ on = "D", run = [ "delete --cut", "move eol" ],                      desc = "Cut until EOL" },
+-	{ on = "c", run = "delete --cut --insert",                             desc = "Cut selected characters, and enter insert mode" },
+-	{ on = "C", run = [ "delete --cut --insert", "move eol" ],             desc = "Cut until EOL, and enter insert mode" },
+-	{ on = "s", run = [ "delete --cut --insert", "move 1" ],               desc = "Cut current character, and enter insert mode" },
+-	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ], desc = "Cut from BOL until EOL, and enter insert mode" },
+-	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],         desc = "Cut current character" },
+-	{ on = "y", run = "yank",                                              desc = "Copy selected characters" },
+-	{ on = "p", run = "paste",                                             desc = "Paste copied characters after the cursor" },
+-	{ on = "P", run = "paste --before",                                    desc = "Paste copied characters before the cursor" },
++	{ on = "d", run = "delete --cut",                                       desc = "Cut selected characters" },
++	{ on = "D", run = [ "delete --cut", "move eol" ],                       desc = "Cut until EOL" },
++	{ on = "c", run = "delete --cut --insert",                              desc = "Cut selected characters, and enter insert mode" },
++	{ on = "C", run = [ "delete --cut --insert", "move eol" ],              desc = "Cut until EOL, and enter insert mode" },
++	{ on = "s", run = [ "delete --cut --insert", "move 1 --in-operating" ], desc = "Cut current character, and enter insert mode" },
++	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ],  desc = "Cut from BOL until EOL, and enter insert mode" },
++	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],          desc = "Cut current character" },
++	{ on = "y", run = "yank",                                               desc = "Copy selected characters" },
++	{ on = "p", run = "paste",                                              desc = "Paste copied characters after the cursor" },
++	{ on = "P", run = "paste --before",                                     desc = "Paste copied characters before the cursor" },
  
--[[package]]
--name = "bcrypt-pbkdf"
--version = "0.11.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "144e573728da132683b9488acd528274c790e07fc06ff81ee29f9d8f8b1041e0"
--dependencies = [
-- "blowfish",
-- "pbkdf2",
-- "sha2",
--]
--
- [[package]]
- name = "bincode"
- version = "1.3.3"
-@@ -298,15 +275,6 @@ dependencies = [
-  "wyz",
- ]
- 
--[[package]]
--name = "blake2"
--version = "0.11.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f"
--dependencies = [
-- "digest",
--]
--
- [[package]]
- name = "block-buffer"
- version = "0.12.1"
-@@ -317,25 +285,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "block-padding"
--version = "0.4.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
--dependencies = [
-- "hybrid-array",
--]
--
--[[package]]
--name = "blowfish"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "62ce3946557b35e71d1bbe07ec385073ce9eda05043f95de134eb578fcf1a298"
--dependencies = [
-- "byteorder",
-- "cipher",
--]
--
- [[package]]
- name = "bon"
- version = "3.10.3"
-@@ -437,20 +386,11 @@ dependencies = [
-  "rustversion",
- ]
- 
--[[package]]
--name = "cbc"
--version = "0.2.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
--dependencies = [
-- "cipher",
--]
--
- [[package]]
- name = "cc"
--version = "1.12.0"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -561,9 +501,9 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- 
- [[package]]
- name = "clipboard-win"
--version = "5.4.3"
-+version = "5.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a"
-+checksum = "9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f"
- dependencies = [
-  "error-code",
- ]
-@@ -701,11 +641,9 @@ dependencies = [
-  "cpubits",
-  "ctutils",
-  "getrandom 0.4.3",
-- "hybrid-array",
-  "num-traits",
-  "rand_core 0.10.1",
-  "serdect",
-- "subtle",
-  "zeroize",
- ]
- 
-@@ -746,7 +684,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
- dependencies = [
-  "cmov",
-- "subtle",
- ]
- 
- [[package]]
-@@ -950,21 +887,6 @@ version = "1.0.20"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
- 
--[[package]]
--name = "ecdsa"
--version = "0.17.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
--dependencies = [
-- "der",
-- "digest",
-- "elliptic-curve",
-- "rfc6979",
-- "signature",
-- "spki",
-- "zeroize",
--]
--
- [[package]]
- name = "ed25519"
- version = "3.0.0"
-@@ -997,28 +919,6 @@ version = "1.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
- 
--[[package]]
--name = "elliptic-curve"
--version = "0.14.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "900f37e7e18d74a2347389af6cd69e3a30d5cc9e697f40004865679aa75e9c7c"
--dependencies = [
-- "base16ct",
-- "crypto-bigint",
-- "crypto-common",
-- "digest",
-- "ff",
-- "group",
-- "hkdf",
-- "hybrid-array",
-- "pem-rfc7468",
-- "pkcs8",
-- "rand_core 0.10.1",
-- "sec1",
-- "subtle",
-- "zeroize",
--]
--
- [[package]]
- name = "enum_dispatch"
- version = "0.3.13"
-@@ -1121,16 +1021,6 @@ dependencies = [
-  "thiserror 1.0.69",
- ]
- 
--[[package]]
--name = "ff"
--version = "0.14.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a1f686ab92a9fb0eaf188f6c6c87b89490baa6fdb0db4544ba4dc47f7942489f"
--dependencies = [
-- "rand_core 0.10.1",
-- "subtle",
--]
--
- [[package]]
- name = "fiat-crypto"
- version = "0.3.0"
-@@ -1139,9 +1029,9 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
- 
- [[package]]
- name = "find-msvc-tool
-```
-
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -78,9 +78,9 @@ ratatui-widgets        = { version = "0.3.2", default-features = false, features
- regex                  = "1.13.2"
- regex-syntax           = "0.8.12"
- reqwest                = { version = "0.13.5", default-features = false, features = [ "rustls-no-provider", "stream", "multipart" ] }
--rustls                 = { version = "0.23.47", default-features = false, features = [ "ring", "std" ] }
-+rustls                 = { version = "0.23.48", default-features = false, features = [ "ring", "std" ] }
- rustix                 = { version = "1.1.6", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event", "process", "system", "net" ] }
--russh                  = { version = "0.65.4", default-features = false, features = [ "ring", "rsa" ] }
-+russh                  = { version = "0.66.0", default-features = false, features = [ "ring", "rsa" ] }
- scopeguard             = "1.2.0"
- serde                  = { version = "1.0.229", features = [ "derive" ] }
- serde_json             = "1.0.154"
-```
-
-**File**: `README.md` (modified, +1/-8)
-```diff
-@@ -58,6 +58,7 @@ Yazi is currently in heavy development, expect breaking changes.
- | [Windows Terminal](https://github.com/microsoft/terminal) (>= v1.22.10352.0) | [Sixel graphics format][sixel]         | ✅ Built-in                            |
- | [st-graphics](https://github.com/sergei-grechanik/st-graphics)               | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
- | [Warp](https://www.warp.dev) (macOS/Linux only)                              | [Inline images protocol][iip]          | ✅ Built-in                            |
-+| [Rex](https://www.superlogical.com/rex)                                      | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
- | [Tabby](https://github.com/Eugeny/tabby)                                     | [Inline images protocol][iip]          | ✅ Built-in                            |
- | [VSCode](https://github.com/microsoft/vscode)                                | [Inline images protocol][iip]          | ✅ Built-in                            |
- | [Rio](https://github.com/raphamorim/rio) (>= 0.3.9)                          | [Kitty unicode placeholders][kgp]      | ✅ Built-in                            |
-@@ -81,14 +82,6 @@ See https://yazi-rs.github.io/docs/image-preview for details.
- [ueberzug]: https://github.com/jstkdng/ueberzugpp
- [chafa]: https://hpjansson.org/chafa/
- 
--## Special Thanks
--
--<img alt="RustRover logo" align="right" width="200" src="https://resources.jetbrains.com/storage/products/company/brand/logos/RustRover.svg">
--
--Thanks to RustRover team for providing open-source licenses to support the maintenance of Yazi.
--
--Active code contributors can contact @sxyazi to get a license (if any are still available).
--
- ## License
- 
- Yazi is MIT-licensed. For more information check the [LICENSE](LICENSE) file.
-```
-
-**File**: `yazi-actor/src/mgr/bulk_create.rs` (modified, +3/-4)
-```diff
-@@ -120,8 +120,7 @@ impl BulkCreate {
- 			for entry in todo {
- 				writeln!(w, "{entry}")?;
- 			}
--			write!(w, "Continue to create? (y/N): ")?;
--			w.flush()?;
-+			writef!(w, "Continue to create? (y/N): ")?;
- 		}
- 
- 		let mut buf = [0; 10];
-@@ -137,10 +136,10 @@ impl BulkCreate {
- 		for (entry, err) in failed {
- 			writeln!(stdout, "{entry}: {err}")?;
- 		}
--		writeln!(stdout, "\nPress ENTER to exit")?;
- 
--		stdout.flush()?;
-+		writef!(stdout, "\nPress ENTER to exit\n")?;
- 		TTY.reader().read_exact(&mut [0])?;
-+
- 		Ok(())
- 	}
- }
-```
-
-**File**: `yazi-actor/src/mgr/bulk_rename.rs` (modified, +3/-4)
-```diff
-@@ -171,8 +171,7 @@ impl BulkRename {
- 			for (old, new) in todo {
- 				writeln!(w, "{} -> {}", old.display(), new.display())?;
- 			}
--			write!(w, "Continue to rename? (y/N): ")?;
--			w.flush()?;
-+			writef!(w, "Continue to rename? (y/N): ")?;
- 		}
- 
- 		let mut buf = [0; 10];
-@@ -188,10 +187,10 @@ impl BulkRename {
- 		for (old, new, err) in failed {
- 			writeln!(stdout, "{} -> {}: {err}", old.display(), new.display())?;
- 		}
--		writeln!(stdout, "\nPress ENTER to exit")?;
- 
--		stdout.flush()?;
-+		writef!(stdout, "\nPress ENTER to exit\n")?;
- 		TTY.reader().read_exact(&mut [0])?;
-+
- 		Ok(())
- 	}
- 
-```
-
-**File**: `yazi-adapter/src/drivers/kgp.rs` (modified, +10/-9)
-```diff
-@@ -1,8 +1,7 @@
--use core::str;
- use std::{io::Write, path::PathBuf};
- 
- use anyhow::{Result, bail};
--use base64::{Engine, engine::general_purpose};
-+use base64::{display::Base64Display, encoded_len, engine::general_purpose::STANDARD};
- use image::DynamicImage;
- use ratatui_core::{layout::Rect, style::Color};
- use yazi_config::THEME;
-@@ -372,23 +371,25 @@ impl Kgp {
- 		}
- 
- 		fn output_b64(raw: &[u8], format: u8, (w, h): (u32, u32)) -> Result<KgpPayload> {
--			let b64 = general_purpose::STANDARD.encode(raw).into_bytes();
--			let mut it = b64.chunks(4096).peekable();
--			let mut pl = KgpPayload::new(b64.len() + it.len() * 50);
-+			let mut it = raw.chunks(3072).peekable();
-+			let mut pl = KgpPayload::new(encoded_len(raw.len(), true).unwrap_or(0) + it.len() * 50);
- 			if let Some(first) = it.next() {
- 				write!(
- 					pl,
- 					"{START}_Gq=2,a=T,C=1,U=1,f={format},s={w},v={h},i={},m={};{}{ESCAPE}\\{CLOSE}",
- 					kgp_id(),
- 					it.peek().is_some() as u8,
--					unsafe { str::from_utf8_unchecked(first) },
-+					Base64Display::new(first, &STANDARD),
- 				)?;
- 			}
- 
- 			while let Some(chunk) = it.next() {
--				write!(pl, "{START}_Gm={};{}{ESCAPE}\\{CLOSE}", it.peek().is_some() as u8, unsafe {
--					str::from_utf8_unchecked(chunk)
--				})?;
-+				write!(
-+					pl,
-+					"{START}_Gm={};{}{ESCAPE}\\{CLOSE}",
-+					it.peek().is_some() as u8,
-+					Base64Display::new(chunk, &STANDARD),
-+				)?;
- 			}
- 
- 			Ok(pl)
-```
-
-**File**: `yazi-adapter/src/drivers/kgp_old.rs` (modified, +10/-9)
-```diff
-@@ -1,8 +1,7 @@
--use core::str;
- use std::{io::Write, path::PathBuf};
- 
- use anyhow::{Result, bail};
--use base64::{Engine, engine::general_purpose};
-+use base64::{display::Base64Display, encoded_len, engine::general_purpose::STANDARD};
- use image::DynamicImage;
- use ratatui_core::layout::Rect;
- use yazi_emulator::{CLOSE, EMULATOR, ESCAPE, Emulator, START};
-@@ -73,23 +72,25 @@ impl KgpOld {
- 		}
- 
- 		fn output_b64(raw: &[u8], format: u8, (w, h): (u32, u32)) -> Result<KgpPayload> {
--			let b64 = general_purpose::STANDARD.encode(raw).into_bytes();
--			let mut it = b64.chunks(4096).peekable();
--			let mut pl = KgpPayload::new(b64.len() + it.len() * 50);
-+			let mut it = raw.chunks(3072).peekable();
-+			let mut pl = KgpPayload::new(encoded_len(raw.len(), true).unwrap_or(0) + it.len() * 50);
- 			if let Some(first) = it.next() {
- 				write!(
- 					pl,
- 					"{START}_Gq=2,a=t,i={},f={format},s={w},v={h},m={};{}{ESCAPE}\\{CLOSE}",
- 					kgp_id(),
- 					it.peek().is_some() as u8,
--					unsafe { str::from_utf8_unchecked(first) },
-+					Base64Display::new(first, &STANDARD),
- 				)?;
- 			}
- 
- 			while let Some(chunk) = it.next() {
--				write!(pl, "{START}_Gm={};{}{ESCAPE}\\{CLOSE}", it.peek().is_some() as u8, unsafe {
--					str::from_utf8_unchecked(chunk)
--				})?;
-+				write!(
-+					pl,
-+					"{START}_Gm={};{}{ESCAPE}\\{CLOSE}",
-+					it.peek().is_some() as u8,
-+					Base64Display::new(chunk, &STANDARD),
-+				)?;
- 			}
- 
- 			Ok(pl)
+ 	# Undo/Redo/Casefy
+ 	{ on = "u",     run = [ "undo", "casefy lower" ], desc = "Undo, or lowercase if in visual mode" },
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4547** (2026-12-07): feat: new `fs.hardlink()` API (@sxyazi)
+- **PR #4545** (2026-12-06): chore: recognize more Fennel files (@botantony)
 - **PR #4543** (2026-12-05): feat: drag and drop over SSH (@sxyazi)
 - **PR #4540** (closed): fix(input): keep the cursor at the selection start when replacing a selection with s (@ywt-helloworld)
 - **PR #4536** (2026-12-03): feat: dynamic candidates API for the `which` component (@sxyazi)
 - **PR #4535** (2026-12-03): feat: Nushell dynamic completions for `yazi` and `ya` (@sxyazi)
-- **PR #4531** (2026-12-02): feat: server-side file copies over SFTP (@sxyazi)
-- **PR #4530** (2026-12-02): feat: expand and complete `~username` paths on Unix and Windows (@sxyazi)
 
 ---
 
@@ -895,32 +508,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drag and drop over SSH
+## X. add `--in-operating` to `s` keybind in input
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yazi-config/preset/keymap-default.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `555c65be`: drag and drop over SSH. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50d734e4`: add `--in-operating` to `s` keybind in input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `yazi-config/preset/keymap-default.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Drag and drop over SSH ([#4543])
-[#4543]: https://github.com/sxyazi/yazi/pull/4543
+	{ on = "d", run = "delete --cut",                                       desc = "Cut selected characters" },
+	{ on = "D", run = [ "delete --cut", "move eol" ],                       desc = "Cut until EOL" },
+	{ on = "c", run = "delete --cut --insert",                              desc = "Cut selected characters, and enter insert mode" },
+	{ on = "C", run = [ "delete --cut --insert", "move eol" ],              desc = "Cut until EOL, and enter insert mode" },
+	{ on = "s", run = [ "delete --cut --insert", "move 1 --in-operating" ], desc = "Cut current character, and enter insert mode" },
+	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ],  desc = "Cut from BOL until EOL, and enter insert mode" },
+	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],          desc = "Cut current character" },
+	{ on = "y", run = "yank",                                               desc = "Copy selected characters" },
+	{ on = "p", run = "paste",                                              desc = "Paste copied characters after the cursor" },
+	{ on = "P", run = "paste --before",                                     desc = "Paste copied characters before the cursor" },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	{ on = "d", run = "delete --cut",                                      desc = "Cut selected characters" },
+	{ on = "D", run = [ "delete --cut", "move eol" ],                      desc = "Cut until EOL" },
+	{ on = "c", run = "delete --cut --insert",                             desc = "Cut selected characters, and enter insert mode" },
+	{ on = "C", run = [ "delete --cut --insert", "move eol" ],             desc = "Cut until EOL, and enter insert mode" },
+	{ on = "s", run = [ "delete --cut --insert", "move 1" ],               desc = "Cut current character, and enter insert mode" },
+	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ], desc = "Cut from BOL until EOL, and enter insert mode" },
+	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],         desc = "Cut current character" },
+	{ on = "y", run = "yank",                                              desc = "Copy selected characters" },
+	{ on = "p", run = "paste",                                             desc = "Paste copied characters after the cursor" },
+	{ on = "P", run = "paste --before",                                    desc = "Paste copied characters before the cursor" },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `555c65be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50d734e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T15:49:45.654Z",
-  "total_records": 3582,
+  "last_updated": "2026-12-07T16:00:21.616Z",
+  "total_records": 3584,
   "domains": {
     "A": {
       "total": 34,
@@ -1529,7 +1529,7 @@
       ]
     },
     "G": {
-      "total": 572,
+      "total": 574,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2102,7 +2102,9 @@
         "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
         "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants"
+        "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants",
+        "domain_intelligence-architecture-intelligence-rollup-rollup-core-invariants",
+        "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants"
       ]
     },
     "H": {
@@ -27162,8 +27164,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "3d5ba980d2dfc2032c7120230792faec01e1aecca87794fb3389f75ac7bc832c",
-      "created_at": "2026-11-27T00:41:43.426Z"
+      "content_hash": "41c7f23cb87766909b6c4da7ea3685defb19a8da749b3408fb7c48b326b6e19d",
+      "created_at": "2026-12-07T16:00:14.544Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -27189,8 +27191,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "68e3c2256e62b52b748a0c00ffd3767b10fc98f8d55f963e4c587c68ba557bdc",
-      "created_at": "2026-11-27T00:41:47.869Z"
+      "content_hash": "c5fffeab7b98b2270b8c97d098e4c90e48f7d4b3939d0fbd5c40a3cf42744141",
+      "created_at": "2026-12-07T16:00:21.616Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",
@@ -41065,8 +41067,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "1fb8fa076e509a4d8b329c23587e7b6bcded28450f150dcf641167ee6278497e",
-      "created_at": "2026-12-06T04:29:26.163Z"
+      "content_hash": "f2f056476e28761aa575eb43ddb9198e20e016c45e5573dc422d60db33d36b15",
+      "created_at": "2026-12-07T15:59:58.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -51296,8 +51298,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "82cc980dc2cf0742c83dde69534aa70b9fabc2864ddba294729b160d9046d898",
-      "created_at": "2026-12-06T04:29:38.743Z"
+      "content_hash": "a1a198d0d11bd95655078ea547e600f02fc5fcb17702fa63561e29d82c80d3af",
+      "created_at": "2026-12-07T16:00:18.625Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -62443,6 +62445,24 @@
       "repository": "stakater-reloader-learnings",
       "content_hash": "fb3b0a7edc9e0e673607dca4142378de102840800c920efee1947687788cfe79",
       "created_at": "2026-12-07T15:39:07.772Z"
+    },
+    "domain_intelligence-architecture-intelligence-rollup-rollup-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rollup-rollup-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: rollup/rollup Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rollup-rollup-architecture-intelligence-rollup-rollup-core-invariants.md",
+      "repository": "rollup/rollup",
+      "content_hash": "963df60903e0ea06b646b06534337def4ff5cdcea84025ab0dca86895bd0783e",
+      "created_at": "2026-12-07T16:00:02.731Z"
+    },
+    "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rollup-rollup-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: rollup-rollup-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rollup-rollup-learnings-architecture-intelligence-rollup-rollup-learnings-core-i.md",
+      "repository": "rollup-rollup-learnings",
+      "content_hash": "77eb758dc90f5314ae15dbfd901f05d40d969a60a47ac563db06f947db09f0ed",
+      "created_at": "2026-12-07T16:00:20.036Z"
     }
   }
 }

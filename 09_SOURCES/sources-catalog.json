@@ -1903,10 +1903,10 @@
     "repository": "rollup/rollup",
     "platform": "github",
     "sourceUrl": "https://github.com/rollup/rollup",
-    "sourceVersion": "db34bb08",
+    "sourceVersion": "a6d09466",
     "license": "NOASSERTION",
-    "contentHash": "35bc54d90b9f79da6c87284ab764edef46ccc31cc4f8b3aa8aec8d380402f505",
-    "lastHarvestedAt": "2026-12-03T08:41:40.547Z",
+    "contentHash": "722bd86262509bbf165c519be736d512996d4b179315e46d71b333f8afa8eda7",
+    "lastHarvestedAt": "2026-12-07T16:00:02.162Z",
     "learningId": "learn-github-rollup-rollup"
   },
   "rmax-scrapy-redis": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "38ca2b3e",
+    "sourceVersion": "56b6ef4d",
     "license": "NOASSERTION",
-    "contentHash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
-    "lastHarvestedAt": "2026-12-06T13:26:28.169Z",
+    "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
+    "lastHarvestedAt": "2026-12-07T16:00:13.965Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "555c65be",
+    "sourceVersion": "6851a829",
     "license": "MIT",
-    "contentHash": "7f58e0d4cefd957beb7fa071844c9921cd3b26ca9cc28b90f66fc7d0b01c0933",
-    "lastHarvestedAt": "2026-12-06T04:29:25.341Z",
+    "contentHash": "9a94a023cd4486ceb4df5f2e808cbbba3dcd0d2a416e45f75d7bcad9c5a3fdaa",
+    "lastHarvestedAt": "2026-12-07T15:59:58.157Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
