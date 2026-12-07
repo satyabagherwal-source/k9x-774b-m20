@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "91e19f97",
+    "sourceVersion": "62d643cc",
     "license": "Apache-2.0",
-    "contentHash": "4971f05b40760e1e7f95e252b46bc564a3393ad705e56a5ece303765e1d4c272",
-    "lastHarvestedAt": "2026-12-06T05:24:18.481Z",
+    "contentHash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
+    "lastHarvestedAt": "2026-12-07T16:57:20.213Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -10073,10 +10073,10 @@
     "repository": "preactjs/preact",
     "platform": "github",
     "sourceUrl": "https://github.com/preactjs/preact",
-    "sourceVersion": "05d9e9bf",
+    "sourceVersion": "78cec516",
     "license": "MIT",
-    "contentHash": "f1a1456f9f8e941a21fb0505543222d4c9114f0e3e6dee762314229d0306be82",
-    "lastHarvestedAt": "2026-12-03T09:40:46.558Z",
+    "contentHash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
+    "lastHarvestedAt": "2026-12-07T16:57:22.993Z",
     "learningId": "learn-github-preactjs-preact"
   },
   "alyssaxuu-later": {

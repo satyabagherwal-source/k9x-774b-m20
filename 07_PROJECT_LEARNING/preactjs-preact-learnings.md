@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/preactjs-preact-learnings.md`  
 > **Source**: github ([https://github.com/preactjs/preact](https://github.com/preactjs/preact))  
-> **Source Version**: `05d9e9bf`  
+> **Source Version**: `78cec516`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:40:44.852Z  
+> **Timestamp**: 2026-12-07T16:57:21.105Z  
 > **Learning ID**: `learn-github-preactjs-preact`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/preactjs-preact-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/preactjs/preact](https://github.com/preactjs/preact))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:40:44.844Z  
+> **Harvest Timestamp**: 2026-12-07T16:57:21.097Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚛️ Fast 3kB React alternative with the same modern API. Components & Virtual DOM.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 39035 stars
+- **Stars / Engagement**: 39045 stars
 
 ---
 
@@ -1069,7 +1069,7 @@ export interface Component extends Omit<
 
 export interface VNode extends Omit<PreactVNode, '_component'> {
 	_mask?: [string, number];
-	_component?: Component; // Override with our specific Component type
+	_component: Component | null;
 }
 
 export type HookState =
@@ -1290,394 +1290,214 @@ export function hydrate(vnode, parentDom) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05d9e9bf` (2026-11-30)
-**Commit Message**: Merge pull request #5426 from preactjs/fix/debug-nesting-foreign-content
+### Incident Patch 1: `78cec516` (2026-12-07)
+**Commit Message**: Merge pull request #5430 from preactjs/bump-deps
 
-Follow HTML parser namespaces in debug nesting checks
-
-**File**: `debug/src/debug.js` (modified, +80/-5)
+**File**: `.oxlintrc.json` (modified, +2/-10)
 ```diff
-@@ -15,26 +15,101 @@ import { isNaN } from './util';
- 
- const isWeakMapSupported = typeof WeakMap == 'function';
- 
-+const INTEGRATION_POINTS = new Set([
-+	'foreignObject',
-+	'desc',
-+	'title',
-+	'mi',
-+	'mo',
-+	'mn',
-+	'ms',
-+	'mtext'
-+]);
-+
-+const BREAKOUT_ELEMENTS = new Set([
-+	'b',
-+	'big',
-+	'blockquote',
-+	'body',
-+	'br',
-+	'center',
-+	'code',
-+	'dd',
-+	'div',
-+	'dl',
-+	'dt',
-+	'em',
-+	'embed',
-+	'h1',
-+	'h2',
-+	'h3',
-+	'h4',
-+	'h5',
-+	'h6',
-+	'head',
-+	'hr',
-+	'i',
-+	'img',
-+	'li',
-+	'listing',
-+	'menu',
-+	'meta',
-+	'nobr',
-+	'ol',
-+	'p',
-+	'pre',
-+	'ruby',
-+	's',
-+	'small',
-+	'span',
-+	'strong',
-+	'strike',
-+	'sub',
-+	'sup',
-+	'table',
-+	'tt',
-+	'u',
-+	'ul',
-+	'var'
-+]);
-+
- /**
-+ * Collects the HTML elements the parser would see below `vnode`. SVG and
-+ * MathML elements are skipped, except tags that break out of foreign content.
-  * @param {import('./internal').VNode} vnode
-+ * @param {boolean} [throughScope] Continue past SVG/MathML integration points,
-+ * which bound the scope the <p> and <button> checks rely on.
-+ * @param {boolean} [foreign]
-  * @returns {Array<string>}
-  */
--function getDomDescendants(vnode) {
-+function getDomDescendants(vnode, throughScope, foreign) {
- 	let domDescendants = /** @type {string[]} */ ([]);
- 
- 	if (!vnode._children) return domDescendants;
- 
- 	vnode._children.forEach(child => {
- 		if (!child) return;
-+		let childForeign = foreign;
- 		if (typeof child.type === 'function') {
- 			// Portal children are mounted into another DOM parent (v11 keeps
- 			// them in the vnode tree), so they are not DOM children of `vnode`.
- 			if (child.props._parentDom) return;
--			domDescendants.push.apply(domDescendants, getDomDescendants(child));
--		} else if (typeof child.type === 'string') {
-+		} else if (typeof child.type !== 'string') {
-+			return;
-+		} else if (!foreign) {
- 			domDescendants.push(child.type);
--			domDescendants.push.apply(domDescendants, getDomDescendants(child));
-+			childForeign = child.type === 'svg' || child.type === 'math';
-+		} else if (BREAKOUT_ELEMENTS.has(child.type)) {
-+			domDescendants.push(child.type);
-+			childForeign = false;
-+		} else if (INTEGRATION_POINTS.has(child.type)) {
-+			if (!throughScope) return;
-+			childForeign = false;
- 		}
-+		domDescendants.push.apply(
-+			domDescendants,
-+			getDomDescendants(child, throughScope, childForeign)
-+		);
- 	});
- 
- 	return domDescendants;
-@@ -477,7 +552,7 @@ export function initDebug() {
- 					);
- 				}
- 			} else if (type === 'a' || type === 'button') {
--				if (getDomDescendants(vnode).indexOf(type) !== -1) {
-+				if (getDomDescendants(vnode, type === 'a').indexOf(type) !== -1) {
- 					console.error(
- 						`Improper nesting of interactive content. Your <${type}>` +
- 							` should not have other ${type === 'a' ? 'anchor' : 'button'}` +
+@@ -2,12 +2,6 @@
+   "$schema": "./node_modules/oxlint/configuration_schema.json",
+   "ignorePatterns": ["**/dist/**", "benchmarks/**"],
+   "rules": {
+-    "camelcase": [
+-      1,
+-      {
+-        "allow": ["__test__*", "unstable_*", "UNSAFE_*"]
+-      }
+-    ],
+     "no-unused-vars": [
+       2,
+       {
+@@ -17,20 +11,18 @@
+       }
+     ],
+     "typescript/no-namespace": 0,
++    "typescript/no-unsafe-declaration-merging": 0,
++    "no-unused-expressions": 0,
+     "no-constant-binary-expression": 0,
+     "no-useless-catch": 0,
+     "no-empty-pattern": 0,
+     "prefer-rest-params": 0,
+     "prefer-spread": 0,
+     "no-cond-assign": 0,
+-    "react/jsx-no-bind": 0,
+     "react/no-danger": 0,
+     "react/no-danger-with-children": 0,
+-    "react/prefer-stateless-function": 0,
+-    "react/sort-comp": 0,
+     "jest/valid-expect": 0,
+     "jest/no-disabled-tests": 0,
+-    "jest/no-test-callback": 0,
+     "jest/expect-expect": 0,
+     "jest/no-standalone-expect": 0,
+     "jest/no-export": 0,
 ```
 
-**File**: `debug/test/browser/debug.test.jsx` (modified, +113/-1)
+**File**: `compat/test/browser/suspense.test.jsx` (modified, +2/-2)
 ```diff
-@@ -744,6 +744,76 @@ describe('debug', () => {
- 		});
+@@ -200,10 +200,10 @@ describe('suspense', () => {
+ 			rerender();
+ 
+ 			expect(scratch.innerHTML).to.contain('<div></div>');
+-			expect(errorSpy).toHaveBeenCalledOnce;
++			expect(errorSpy).toHaveBeenCalledOnce();
+ 		};
+ 
+-		resolve().then(assert).catch(assert);
++		return resolve().then(assert).catch(assert);
  	});
  
-+	describe('foreign content under a paragraph', () => {
-+		it('should not warn for a div inside foreignObject under a paragraph', () => {
-+			render(
-+				<p>
-+					<svg>
-+						<foreignObject>
-+							<div>Hello</div>
-+						</foreignObject>
-+					</svg>
-+				</p>,
-+				scratch
-+			);
-+			expect(console.error).not.toHaveBeenCalled();
-+		});
-+
-+		it('should not warn for a non-breakout tag inside SVG under a paragraph', () => {
-+			render(
-+				<p>
-+					<svg>
-+						<g>
-+							<section>Hello</section>
-+						</g>
-+					</svg>
-+				</p>,
-+				scratch
-+			);
-+			expect(console.error).not.toHaveBeenCalled();
-+		});
-+
-+		it('should warn for a div that breaks out of SVG under a paragraph', () => {
-+			render(
-+				<p>
-+					<svg>
-+						<div>Hello</div>
-+					</svg>
-+				</p>,
-+				scratch
-+			);
-+			expect(console.error).toHaveBeenCalledOnce();
-+		});
-+
-+		it('should warn for a div inside foreignObject without SVG under a paragraph', () => {
-+			render(
-+				<p>
-+					<foreignObject>
-+						<div>Hello</div>
-+					</foreignObject>
-+				</p>,
-+				scratch
-+			);
-+			expect(console.error).toHaveBeenCalledOnce();
-+		});
-+	});
-+
-+	describe('foreign content under a button', () => {
-+		it('should not warn for a button inside foreignObject under a button', () => {
-+			render(
-+				<button>
-+					<svg>
-+						<foreignObject>
-+							<button>Hello</button>
-+						</foreignObject>
-+					</svg>
-+				</button>,
-+				scratch
-+			);
-+			expect(console.error).not.toHaveBeenCalled();
-+		});
-+	});
-+
- 	describe('button nesting', () => {
- 		it('should not warn on a regular button', () => {
- 			const Button = () => <button>Hello world</button>;
-@@ -831,7 +901,7 @@ describe('debug', () => {
- 
- 			render(<Anchor />, scratch);
- 			expect(console.error).toHaveBeenCalledOnce();
--		})
-+		});
- 
- 		it('should warn for nesting illegal dom-nodes under an anchor as func', () => {
- 			const AnchorChild = ({ children }) => <a>{children}</a>;
-@@ -856,6 +926,48 @@ describe('debug', () => {
- 			render(<Anchor />, scratch);
- 			expect(console.error).not.toHaveBeenCalled();
- 		});
-+
-+		it('should not warn for an SVG anchor under an anchor', () => {
-+			render(
-+				<a href="#">
-+					<svg>
-+						<a href="#">
-+							<text>Hello</text>
-+						</a>
-+					</svg>
-+				</a>,
-+				scratch
-+			);
-+			expect(console.error).not.toHaveBeenCalled();
-+		});
-+
-+		it('should warn for an HTML anchor inside foreignObject under an anchor', () => {
-+			render(
-+				<a href="#">
-+					<svg>
-+						<foreignObject>
-+							<a href="#">Hello</a>
-+						</foreignObject>
-+					</svg>
-+				</a>,
-+				scratch
-+			);
-+			expect(console.error).toHaveBeenCalledOnce();
-+		});
-+
-+		it('should warn for an HTML anchor inside a MathML text element under an anchor', () => {
-+			render(
-+				<a href="#">
-+					<math>
-+						<mi>
-+							<a href="#">x</a>
-+						</mi>
-+					</math>
-+				</a>,
-+				scratch
-+			);
-+			expect(console.error).toHaveBeenCalledOnce();
-+		});
- 	});
- 
- 	describe('nesting across portals', () => {
+ 	it('should reset hooks when a component subtree suspends during mount', async () => {
 ```
 
----
-
-### Incident Patch 2: `56000427` (2026-11-30)
-**Commit Message**: Merge branch 'main' into fix/debug-nesting-foreign-content
-
-**File**: `compat/src/index.d.ts` (modified, +4/-2)
+**File**: `compat/test/browser/testUtils.js` (modified, +1/-1)
 ```diff
-@@ -330,8 +330,10 @@ declare namespace React {
- 		props?: any,
- 		...children: _preact.ComponentChildren[]
- 	) => _preact.VNode<any>;
--	export function isValidElement(element: any): element is _preact.VNode;
--	export function isElement(element: any): element is _preact.VNode;
-+	export function isValidElement<P = any>(
-+		element: any
-+	): element is _preact.VNode<P>;
-+	export function isElement<P = any>(element: any): element is _preact.VNode<P>;
- 	export function isFragment(element: any): boolean;
- 	export function isMemo(element: any): boolean;
- 	export function findDOMNode(
-```
-
-**File**: `src/diff/children.js` (modified, +2/-1)
-```diff
-@@ -134,7 +134,8 @@ export function diffChildren(
- 		// may have unmounted that node.
+@@ -7,9 +7,9 @@ export function getSymbol(name, fallback) {
+ 	let out = fallback;
+ 
+ 	try {
+-		// eslint-disable-next-line
  		if (
- 			childVNode._flags & INSERT_VNODE &&
--			(!oldDom ||
-+			(!childVNode._original ||
-+				!oldDom ||
- 				oldDom != oldVNode._dom ||
- 				typeof childVNode.type != 'function')
+ 			Function.prototype.toString
++				// oxlint-disable-next-line no-eval
+ 				.call((0, eval)('Symbol.for'))
+ 				.match(/\[native code\]/)
  		) {
 ```
 
-**File**: `test/browser/lifecycles/componentDidCatch.test.jsx` (modified, +48/-0)
+**File**: `compat/test/ts/index.tsx` (modified, +0/-1)
 ```diff
-@@ -1286,5 +1286,53 @@ describe('Lifecycle methods', () => {
- 			expect(App.prototype.componentDidCatch).toHaveBeenCalledOnce();
- 			expect(scratch.textContent).to.equal('Exampletest 1test 2test 3');
- 		});
-+
-+		it('should keep a keyed child that moves and throws in place', () => {
-+			let shouldThrow = false;
-+
-+			function Thrower() {
-+				if (shouldThrow) throw new Error('test error');
-+				return 'A';
-+			}
-+			const D = () => 'D';
-+			const E = () => null;
-+
-+			class Boundary extends Component {
-+				componentDidCatch() {
-+					shouldThrow = false;
-+					this.setState({});
-+				}
-+				render() {
-+					return this.props.children;
-+				}
-+			}
-+
-+			render(
-+				<Boundary>
-+					<div>
-+						<E key="e" />
-+						<Thrower key="a" />
-+					</div>
-+				</Boundary>,
-+				scratch
-+			);
-+			expect(scratch.textContent).to.equal('A');
-+
-+			shouldThrow = true;
-+			render(
-+				<Boundary>
-+					<div>
-+						<Thrower key="a" />
-+						<D key="d" />
-+						<E key="e" />
-+					</div>
-+				</Boundary>,
-+				scratch
-+			);
-+			expect(scratch.textContent).to.equal('AD');
-+
-+			rerender();
-+			expect(scratch.textContent).to.equal('AD');
-+		});
+@@ -54,7 +54,6 @@ React.Children.map([<div />], () => 'child', {});
+ React.Children.forEach([<div />], () => {}, {});
+ mappedChildren.length;
+ 
+-
+ // React-style attribute interfaces can be spread onto their element
+ export function TextField(props: React.InputHTMLAttributes<HTMLInputElement>) {
+ 	return <input {...props} />;
+```
+
+**File**: `compat/test/ts/tsconfig.json` (modified, +2/-1)
+```diff
+@@ -2,9 +2,10 @@
+   "compilerOptions": {
+     "target": "es6",
+     "module": "es6",
+-    "moduleResolution": "node",
++    "moduleResolution": "bundler",
+     "lib": ["es6", "dom"],
+     "strict": true,
++    "types": ["node"],
+     "forceConsistentCasingInFileNames": true,
+     "jsx": "react",
+     "noEmit": true,
+```
+
+**File**: `debug/test/browser/debug-suspense.test.jsx` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ describe('debug with suspense', () => {
+ 			throw Promise.resolve();
+ 		}
+ 
+-		expect(() => render(<Foo />, scratch)).to.throw;
++		expect(() => render(<Foo />, scratch)).to.throw();
  	});
- });
+ 
+ 	it('should throw an error when using lazy and missing Suspense', () => {
+```
+
+**File**: `demo/spiral.jsx` (modified, +1/-1)
+```diff
+@@ -68,7 +68,7 @@ export default class Spiral extends Component {
+ 			cursors = [];
+ 
+ 		// the advantage of JSX is that you can use the entirety of JS to "template":
+-		for (let i = max; i--; ) {
++		for (let i = max; i--;) {
+ 			let f = (i / max) * LOOPS,
+ 				θ = f * 2 * Math.PI,
+ 				m = 20 + i * 2,
+```
+
+**File**: `demo/tsconfig.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "compilerOptions": {
+     "experimentalDecorators": true,
++    "strict": false,
+     "jsx": "react",
+     "jsxFactory": "h",
+-    "baseUrl": ".",
+     "target": "es2018",
+     "module": "es2015",
+-    "moduleResolution": "node",
++    "moduleResolution": "bundler",
+     "paths": {
+       "preact/hooks": ["../hooks/src/index.js"],
+       "preact": ["../src/index.js"]
 ```
 
 ---
 
-### Incident Patch 3: `65f53b03` (2026-11-30)
-**Commit Message**: Merge pull request #5425 from preactjs/fix/compat-isvalidelement-props
+### Incident Patch 2: `fe9da242` (2026-12-07)
+**Commit Message**: Bump chai as well
 
-Keep props accessible when isValidElement narrows any
-
-**File**: `compat/src/index.d.ts` (modified, +4/-2)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -330,8 +330,10 @@ declare namespace React {
- 		props?: any,
- 		...children: _preact.ComponentChildren[]
- 	) => _preact.VNode<any>;
--	export function isValidElement(element: any): element is _preact.VNode;
--	export function isElement(element: any): element is _preact.VNode;
-+	export function isValidElement<P = any>(
-+		element: any
-+	): element is _preact.VNode<P>;
-+	export function isElement<P = any>(element: any): element is _preact.VNode<P>;
- 	export function isFragment(element: any): boolean;
- 	export function isMemo(element: any): boolean;
- 	export function findDOMNode(
+@@ -197,7 +197,7 @@
+     "@vitest/browser-playwright": "^5.1.2",
+     "@vitest/coverage-v8": "^5.1.2",
+     "babel-plugin-transform-rename-properties": "0.1.0",
+-    "chai": "^6.2.2",
++    "chai": "^6.3.0",
+     "cross-env": "^10.1.0",
+     "husky": "^9.1.7",
+     "kolorist": "^1.8.0",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +2/-8)
+```diff
+@@ -39,8 +39,8 @@ importers:
+         specifier: 0.1.0
+         version: 0.1.0(@babel/core@7.29.7)
+       chai:
+-        specifier: ^6.2.2
+-        version: 6.2.2
++        specifier: ^6.3.0
++        version: 6.3.0
+       cross-env:
+         specifier: ^10.1.0
+         version: 10.1.0
+@@ -1652,10 +1652,6 @@ packages:
+   caniuse-lite@1.0.30001810:
+     resolution: {integrity: sha512-TITQPUkaz+aVk5GL6NhOdwk1aEaNTSDPsGFWrTuhKGtjTF70jL/Oht2W4c6rXUe5fu7Ie19VIahAXHIIiWWNeg==}
+ 
+-  chai@6.2.2:
+-    resolution: {integrity: sha512-NUPRluOfOiTKBKvWPtSD4PhFvWCqOi0BGStNWs57X9js7XGTprSmFoz5F0tWhR4WPjNeR9jXqdC7/UpSJTnlRg==}
+-    engines: {node: '>=18'}
+-
+   chai@6.3.0:
+     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
+     engines: {node: '>=18'}
+@@ -3920,8 +3916,6 @@ snapshots:
+ 
+   caniuse-lite@1.0.30001810: {}
+ 
+-  chai@6.2.2: {}
+-
+   chai@6.3.0: {}
+ 
+   chokidar@5.0.0:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5430** (2026-12-07): Go to TS7 and bump some deps that resulted in "critical" warnings (@JoviDeCroock)
+- **PR #5429** (2026-12-05): 11.3.0 (@JoviDeCroock)
 - **PR #5426** (2026-11-30): Follow HTML parser namespaces in debug nesting checks (@JoviDeCroock)
 - **PR #5425** (2026-11-30): Keep props accessible when isValidElement narrows any (@JoviDeCroock)
 - **PR #5424** (2026-11-30): Move a keyed child that threw while being reordered (@JoviDeCroock)
 - **PR #5423** (2026-11-30): Don't double the useId prefix inside Suspense (@JoviDeCroock)
-- **PR #5422** (2026-11-30): Keep the DOM cursor valid when a reordered child unmounts the node it points at (@JoviDeCroock)
-- **PR #5421** (closed): fix: place moved keyed Fragment children before trailing siblings (@rome-xi)
 
 ---
 
@@ -1697,104 +1517,38 @@ Keep props accessible when isValidElement narrows any
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in debug.js
+## X. Empirical Invariant Guard in .oxlintrc.json
 
 **RULE**:
-When implementing operations in `debug/src/debug.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in preactjs/preact. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.oxlintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in preactjs/preact. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05d9e9bf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78cec516`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `debug/src/debug.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.oxlintrc.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const INTEGRATION_POINTS = new Set([
-	'foreignObject',
-	'desc',
-	'title',
-	'mi',
-	'mo',
-	'mn',
-	'ms',
-	'mtext'
-]);
-
-const BREAKOUT_ELEMENTS = new Set([
-	'b',
-	'big',
-	'blockquote',
-	'body',
-	'br',
-	'center',
-	'code',
-	'dd',
-	'div',
-	'dl',
-	'dt',
-	'em',
-	'embed',
-	'h1',
-	'h2',
-	'h3',
-	'h4',
-	'h5',
-	'h6',
-	'head',
-	'hr',
-	'i',
-	'img',
-	'li',
-	'listing',
-	'menu',
-	'meta',
-	'nobr',
-	'ol',
-	'p',
-	'pre',
-	'ruby',
-	's',
-	'small',
-	'span',
-	'strong',
-	'strike',
-	'sub',
-	'sup',
-	'table',
-	'tt',
-	'u',
-	'ul',
-	'var'
-]);
-
- * Collects the HTML elements the parser would see below `vnode`. SVG and
- * MathML elements are skipped, except tags that break out of foreign content.
- * @param {boolean} [throughScope] Continue past SVG/MathML integration points,
- * which bound the scope the <p> and <button> checks rely on.
- * @param {boolean} [foreign]
-function getDomDescendants(vnode, throughScope, foreign) {
-		let childForeign = foreign;
-		} else if (typeof child.type !== 'string') {
-			return;
-		} else if (!foreign) {
-			childForeign = child.type === 'svg' || child.type === 'math';
-		} else if (BREAKOUT_ELEMENTS.has(child.type)) {
-			domDescendants.push(child.type);
-			childForeign = false;
-		} else if
+    "typescript/no-unsafe-declaration-merging": 0,
+    "no-unused-expressions": 0,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-function getDomDescendants(vnode) {
-			domDescendants.push.apply(domDescendants, getDomDescendants(child));
-		} else if (typeof child.type === 'string') {
-			domDescendants.push.apply(domDescendants, getDomDescendants(child));
-				if (getDomDescendants(vnode).indexOf(type) !== -1) {
+    "camelcase": [
+      1,
+      {
+        "allow": ["__test__*", "unstable_*", "UNSAFE_*"]
+      }
+    ],
+    "react/jsx-no-bind": 0,
+    "react/prefer-stateless-function": 0,
+    "react/sort-comp": 0,
+    "jest/no-test-callback": 0,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05d9e9bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78cec516` are properly handled with clean fallback behavior.

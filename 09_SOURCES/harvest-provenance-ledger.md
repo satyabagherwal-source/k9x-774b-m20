@@ -16956,3 +16956,5 @@ Every entry in this ledger must capture:
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `06a8c1f1` | Multi-dimensional audit evidence | 2026-12-07T16:45:25.412Z |
 | `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `d03679b8` | Multi-dimensional audit evidence | 2026-12-07T16:45:27.433Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b08dbc7a` | Multi-dimensional audit evidence | 2026-12-07T16:45:38.125Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `62d643cc` | Multi-dimensional audit evidence | 2026-12-07T16:57:20.213Z |
+| `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `78cec516` | Multi-dimensional audit evidence | 2026-12-07T16:57:22.993Z |

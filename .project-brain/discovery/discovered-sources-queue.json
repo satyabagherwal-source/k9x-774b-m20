@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T16:45:45.662Z",
+  "updated_at": "2026-12-07T16:57:30.028Z",
   "stats": {
-    "total_discovered": 15404,
-    "approved_pending_harvest": 14643,
+    "total_discovered": 15405,
+    "approved_pending_harvest": 14644,
     "harvested_count": 0,
     "rejected_count": 761,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14641,
+      "COMMUNITY_AND_EXPERT": 14642,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -333591,6 +333591,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
         "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-C51EA894598A": {
+      "id": "SRC-C51EA894598A",
+      "url": "https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff",
+      "title": "https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T16:57:30.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
       }
     }
   }

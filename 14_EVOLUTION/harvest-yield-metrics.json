@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:45:38.132Z",
-  "total_cycles_completed": 15991,
-  "total_learnings_persisted": 15991,
-  "total_rules_promoted": 13858,
+  "last_updated": "2026-12-07T16:57:23.001Z",
+  "total_cycles_completed": 15993,
+  "total_learnings_persisted": 15993,
+  "total_rules_promoted": 13860,
   "history": [
-    {
-      "timestamp": "2026-12-06T13:05:23.444Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T13:05:25.098Z",
-      "repository": "Addy0-com/free-open-technical-SEO-crawler",
-      "learningId": "learn-github-addy0-com-free-open-technical-seo-crawler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T13:05:27.363Z",
       "repository": "pubkey/rxdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T16:45:38.132Z",
       "repository": "typedb/typedb",
       "learningId": "learn-github-typedb-typedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:57:20.220Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:57:23.001Z",
+      "repository": "preactjs/preact",
+      "learningId": "learn-github-preactjs-preact",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

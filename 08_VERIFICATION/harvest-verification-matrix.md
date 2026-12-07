@@ -16923,3 +16923,5 @@
 | `CYCLE-20261207-4E1Q` | `2026-12-07T16:45:25.406Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12800` | Yes (`3076b4fb...`) |
 | `CYCLE-20261207-4FLV` | `2026-12-07T16:45:27.427Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12801` | Yes (`45925941...`) |
 | `CYCLE-20261207-4NUV` | `2026-12-07T16:45:38.119Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12802` | Yes (`cce3a91a...`) |
+| `CYCLE-20261207-JPLB` | `2026-12-07T16:57:20.207Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12803` | Yes (`23cbe195...`) |
+| `CYCLE-20261207-JRQK` | `2026-12-07T16:57:22.988Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12804` | Yes (`6ada57c2...`) |

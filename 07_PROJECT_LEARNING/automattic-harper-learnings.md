@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `91e19f97`  
+> **Source Version**: `62d643cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:24:17.251Z  
+> **Timestamp**: 2026-12-07T16:57:18.374Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:24:17.247Z  
+> **Harvest Timestamp**: 2026-12-07T16:57:18.231Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18215 stars
+- **Stars / Engagement**: 18258 stars
 
 ---
 
@@ -1408,14 +1408,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5147** (2026-12-05): **Incorrect mass noun suggestion**
-  *Symptoms*: She valued him, the pictures proving it with these decryptions.  <img width="2613" height="297" alt="image" src="https://github.com/user-attachments/assets/4fa5730e-c93a-4a74-99c4-bb3cc8ba88ad" />  Says decryptions is a mass noun and shouldn't be pluralized. Kryptos refers to the decryptions as tasks she accomplished which makes it a plural noun (a task is a thing) and valid. Let me know what you think.
-  **Post-Mortem & Fix Analysis**:
-  > Confirmed. Merriam-Webster lists the plural:  <img width="349" height="154" alt="image" src="https://github.com/user-attachments/assets/44c66a90-9247-4d24-8a59-8acda9cc015c" />
-  > We should add `encryptions` as a use case too then--I saw it as well in another scene
+- **Issue #5168** (2026-12-06): **TheirToThere false positive**
+  *Symptoms*: ## What got flagged? This would violate <ins>their</ins> right as rational creatures to ...  ## Why is this incorrect? It's a possessive pronoun that means "belonging to them," and here it shows that the right belongs to the people the phrase is talking about.  The tool recognizes it as a "TheirToThere" rule, but "violate there right" and "violate there's right" wouldn't make any sense.  Posting it here because the builtin extension report failed to submit  ## Example of correct usage  their essays: the essays belong to the students there's a problem: there is a problem there wasn't: shows that something exists (or doesn't)
 
-- **Issue #5105** (2026-12-01): **False positive: "basketful" isn't in the dictionary**
-  *Symptoms*: ## What got flagged?  > basketful  ## Why is this incorrect? [Collins](https://www.collinsdictionary.com/dictionary/english/basketful) [Cambridge](https://dictionary.cambridge.org/dictionary/english/basketful)
+- **Issue #5151** (2026-12-06): **Possible wrong irregulat form suggestion**
+  *Symptoms*: ## What got flagged? Peridot takes notes through slitted eyes, Ruby’s fists bop the counter in repetition as Diamond tracks her pen across a tablet with the precision of a woman calculating whether murder charges are worth the satisfaction, and Sapphire’s head droops.  <img width="2605" height="308" alt="image" src="https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff" />  ## Why is this incorrect? Says slitted should be slit. I'm unsure, let me know.  ## Example of correct usage Unsure.
+  **Post-Mortem & Fix Analysis**:
+  > Confirmed. Another good find. Thank you!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1432,31 +1431,64 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a11edb26` (2026-12-05)
-**Commit Message**: fix: change "decryption" from mass noun to mass+count with plural (#5159)
+### Incident Patch 1: `62d643cc` (2026-12-06)
+**Commit Message**: fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (#5160)
 
-Fixes #5147
+* fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (#5151)
 
-**File**: `harper-core/dictionary.dict` (modified, +1/-1)
+* fix(dict): mark slitted as a past verb form like knitted instead of generating slit inflections
+
+The G and d affixes don't double the final consonant, so slit/~NgSVGdJ
+would add the misspellings 'sliting' and 'slited'. Follow the knit/knitted
+pattern: keep slit's flags and give slitted its own adjective + past verb
+entry (slitting/V6N already exists).
+
+* test: keep only the real-world slitted test
+
+---------
+
+Co-authored-by: Yi-111-a <[REDACTED_EMAIL]>
+
+**File**: `harper-core/dictionary.dict` (modified, +1/-0)
 ```diff
-@@ -20865,7 +20865,7 @@ decriminalisation/Nmg!_₹
- decriminalization/Nmg
- decry/VGdS
- decrypt/VGdS
--decryption/Nmg
-+decryption/NwgS
- dedicate/~VbGdSJNr
- dedication/~NwSg
- dedicator/NSg
+@@ -46010,6 +46010,7 @@ slipway/NSg
+ slit/~NgSVJ
+ slither/VGdSJNg
+ slithery/J
++slitted/JVj
+ slitter/N
+ slitting/V6N
+ sliver/NSgVGd
+```
+
+**File**: `harper-core/src/linting/regular_irregulars.rs` (modified, +10/-0)
+```diff
+@@ -364,6 +364,16 @@ mod tests {
+             );
+         }
+ 
++        #[test]
++        fn dont_flag_slitted_adjective() {
++            use crate::linting::tests::assert_no_lints;
++
++            assert_no_lints(
++                "Peridot takes notes through slitted eyes.",
++                RegularIrregulars::new(FstDictionary::curated()),
++            );
++        }
++
+         #[test]
+         fn fix_gatekepped() {
+             use crate::Dialect;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5172** (closed): Fix the failing check and merge upstream for PR 5160 (@hippietrail)
 - **PR #5161** (2026-12-06): feat: alienize → alienate (@hippietrail)
+- **PR #5160** (2026-12-06): fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (@Yi-111-a)
 - **PR #5159** (2026-12-05): fix: change "decryption" from mass noun to mass+count with plural (@hippietrail)
 - **PR #5149** (2026-12-04): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
 - **PR #5142** (closed): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
-- **PR #5139** (2026-12-04): feat(harper-editor): attach the website's editor build to each release (@JasonTheAdams)
-- **PR #5138** (2026-12-02): ci(docs): publish the docs when a release is published (@JasonTheAdams)
 
 ---
 
@@ -1476,13 +1508,13 @@ Fixes #5147
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. change "decryption" from mass noun to mass+count with plural
+## X. dict): add slitted as an adjective so RegularIrregulars stops suggesting slit
 
 **RULE**:
 When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a11edb26`: change "decryption" from mass noun to mass+count with plural. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62d643cc`: dict): add slitted as an adjective so RegularIrregulars stops suggesting slit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
@@ -1490,14 +1522,14 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-decryption/NwgS
+slitted/JVj
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-decryption/Nmg
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a11edb26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62d643cc` are properly handled with clean fallback behavior.

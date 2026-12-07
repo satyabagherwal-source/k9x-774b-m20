@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-XA3W",
-    "timestamp": "2026-12-05T11:00:37.868Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "961dcb33e9e63e8f0496ffe7f031bc2a04df3ac5b6719b9cd6e3dcd0d6ef3b14",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-XFXO",
-    "timestamp": "2026-12-05T11:00:45.420Z",
-    "repository": "JuulLabs/kable",
-    "learningId": "learn-github-juullabs-kable",
-    "contentHash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-YQ2O",
     "timestamp": "2026-12-05T11:01:45.216Z",
     "repository": "Minglink/dsh-infinite-gen-5",
@@ -7490,6 +7460,36 @@
     "repository": "typedb/typedb",
     "learningId": "learn-github-typedb-typedb",
     "contentHash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-JPLB",
+    "timestamp": "2026-12-07T16:57:20.207Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-JRQK",
+    "timestamp": "2026-12-07T16:57:22.988Z",
+    "repository": "preactjs/preact",
+    "learningId": "learn-github-preactjs-preact",
+    "contentHash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

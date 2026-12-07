@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T16:45:42.051Z",
-    "lastVerified": "2026-12-07T16:45:42.051Z",
+    "lastChecked": "2026-12-07T16:57:29.621Z",
+    "lastVerified": "2026-12-07T16:57:29.621Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T16:10:58.075Z",
+    "lastChecked": "2026-12-07T16:57:29.607Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T16:10:58.075Z"
+    "lastVerified": "2026-12-07T16:57:29.607Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -733,12 +733,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kube-rs-kube": {
-    "name": "kube-rs/kube",
+    "name": "kube",
     "officialUrl": "https://github.com/kube-rs/kube",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T17:42:53.363Z",
-    "lastVerified": "2026-12-06T17:42:53.363Z",
+    "lastChecked": "2026-12-07T16:57:22.337Z",
+    "lastVerified": "2026-12-07T16:57:22.337Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kube-rs-kube",
@@ -747,7 +747,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7ebcf95c"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -790,12 +791,12 @@
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T05:24:17.247Z",
-    "lastVerified": "2026-12-06T05:24:17.247Z",
+    "lastChecked": "2026-12-07T16:57:18.231Z",
+    "lastVerified": "2026-12-07T16:57:18.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "4971f05b40760e1e7f95e252b46bc564a3393ad705e56a5ece303765e1d4c272",
+    "contentHash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -919,9 +920,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-07T11:18:45.680Z",
+    "lastChecked": "2026-12-07T16:57:24.941Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-07T11:18:45.680Z"
+    "lastVerified": "2026-12-07T16:57:24.941Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -4682,9 +4683,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-06T15:02:18.807Z",
+    "lastChecked": "2026-12-07T16:57:27.109Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-06T15:02:18.807Z"
+    "lastVerified": "2026-12-07T16:57:27.109Z"
   },
   "actix-actix-web": {
     "name": "actix-web",
@@ -8982,9 +8983,9 @@
   "parthjadhav-app-store-screenshots": {
     "name": "app-store-screenshots",
     "officialUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "lastChecked": "2026-12-04T23:14:45.566Z",
+    "lastChecked": "2026-12-07T16:57:19.613Z",
     "revisionIdentifier": "e889033b",
-    "lastVerified": "2026-12-04T23:14:45.566Z"
+    "lastVerified": "2026-12-07T16:57:19.613Z"
   },
   "vercel-labs-agent-desktop": {
     "name": "agent-desktop",
@@ -11823,14 +11824,14 @@
     "officialUrl": "https://github.com/preactjs/preact",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T09:40:44.844Z",
-    "lastVerified": "2026-12-03T09:40:44.844Z",
+    "lastChecked": "2026-12-07T16:57:21.097Z",
+    "lastVerified": "2026-12-07T16:57:21.097Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-preactjs-preact",
-    "contentHash": "f1a1456f9f8e941a21fb0505543222d4c9114f0e3e6dee762314229d0306be82",
+    "contentHash": "6ada57c2b77f1edf85af70dd199c890664a9ad99808df1bd9c00607637600c18",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
