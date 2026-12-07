@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T11:43:49.704Z",
+  "last_updated": "2026-12-07T12:03:38.064Z",
   "total_verified_learnings": 9248,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31885,
+  "total_items": 31889,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "bfb1eeb3",
-      "content_hash": "9ed16d37d72111e7a1ee05745be4f175fb8be7617a356f89055a44c75cf69f17",
+      "content_hash": "b0861178e0d88b78b76b47d6b960ad580493f364e45c91c197bca204fccb7973",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T07:39:05.635Z"
+      "persisted_at": "2026-12-07T12:03:29.497Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "bfb1eeb3",
-      "content_hash": "00703bb1bf3a626173b4a8e868d0b6a26f40eaf827b7635fb8e353e8ab1f7ae4",
+      "content_hash": "e2c139ae31c5e67e73ffb09c621595f8f89ab8c7a1f6386726e7fdb5400afd45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:39:05.966Z"
+      "persisted_at": "2026-12-07T12:03:29.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "39b98c18f9f021ca7be6456337cf10f9204813d73437dab49e34c3406a62ddb3",
+      "content_hash": "2c44177778d5b4ee1a235ccede76001c787ff9b35cd157c870b4ad7094aa252b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:20:11.052Z"
+      "persisted_at": "2026-12-07T12:03:37.714Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -217144,13 +217144,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "bfb1eeb3",
-      "content_hash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "0678fa93705c245da3bf6314a82cc976579e18127586f8d4a3e0e9dea5f3e434",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217353,7 +217353,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:39:04.439Z",
+      "verified_at": "2026-12-07T12:03:28.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217367,26 +217367,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "bfb1eeb3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T07:39:04.439Z"
+      "verified_at": "2026-12-07T12:03:28.279Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LYJJ-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ZNV-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "057bd5d6db987ed34a1584cad9ff08d94ddd036571e1a22672f60642d744cb70",
+      "content_hash": "3cff2595e1dad4ff12f4ce7c0a040effdf7a17e119b1bf966c82a9f0057394d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T07:39:12.806Z"
+      "persisted_at": "2026-12-07T12:03:37.296Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -222703,9 +222703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "e882af0ff39d009fb99d16ce063a46d75c88bddae2442fb421c698262abb7b48",
+      "content_hash": "18af4c38ded143be077840f6788d93ef913b92191cf12f105dfa03c800b2c3b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:20:11.377Z"
+      "persisted_at": "2026-12-07T12:03:38.064Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -241135,8 +241135,8 @@
       "slug": "pola-rs-polars",
       "platform": "github",
       "source_url": "https://github.com/pola-rs/polars",
-      "source_version": "bb50785e",
-      "content_hash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
+      "source_version": "0606143a",
+      "content_hash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
       "dossier_path": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "promoted_rules": [
@@ -241214,6 +241214,11 @@
           "number": 12287,
           "title": "Store the resolved output dtype of anonymous functions on the IR node",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12745,
+          "title": "Read Parquet files with unknown `LogicalType` instead of erroring",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241221,7 +241226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:24:53.027Z",
+      "verified_at": "2026-12-07T12:03:17.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241263,10 +241268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "repository": "pola-rs/polars",
-      "source_version": "bb50785e",
-      "content_hash": "5cc93a6d0ae898614c3a2d56c05ea7929050a02610c4fc4013f1049e9169a9c9",
+      "source_version": "0606143a",
+      "content_hash": "988aabc3c8ae1a8e096c2c8b8c8a82cec6d567449c48fba03cdd2aceb482405a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T20:24:54.340Z"
+      "persisted_at": "2026-12-07T12:03:18.779Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars",
@@ -241275,10 +241280,10 @@
       "relative_path": "08_VERIFICATION/pola-rs-polars-verification-protocol-empirical-defect-shield-for-pola-rs-polars.md",
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs/polars",
       "repository": "pola-rs/polars",
-      "source_version": "bb50785e",
-      "content_hash": "26d37dee991c2c395cc75c410d5ea44a7cb0dc213f94b049eaaaa776d7c78a6a",
+      "source_version": "0606143a",
+      "content_hash": "d64cd9082b448955085e87de34c519adb9235b39d0b1b9e14f99bccb051a7a63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:24:54.691Z"
+      "persisted_at": "2026-12-07T12:03:19.155Z"
     },
     "learn-github-yugabyte-yugabyte-db": {
       "learning_id": "learn-github-yugabyte-yugabyte-db",
@@ -241483,9 +241488,9 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b09cb671df95dca2c61da9aa4af93a74fd6bf790b4411620c25b5c39f14b61d",
+      "content_hash": "dfc020d4ed5619fa37f202f7068f64376870d5b09a4baea08dc38968fb8971ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T20:25:08.196Z"
+      "persisted_at": "2026-12-07T12:03:33.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings",
@@ -241495,9 +241500,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs-polars-learnings",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "ceb87433aacf8b6408cd69600f31df011278e4723c4ae84a9c351006ab15c46d",
+      "content_hash": "70623c77505f3be94a1d8e8752d81c271a2c46cd8ea6e3d1ac8f0d0933e04d8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:25:08.506Z"
+      "persisted_at": "2026-12-07T12:03:34.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv",
@@ -403892,8 +403897,8 @@
       "slug": "linkwarden-linkwarden",
       "platform": "github",
       "source_url": "https://github.com/linkwarden/linkwarden",
-      "source_version": "45dbae62",
-      "content_hash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
+      "source_version": "a244b74b",
+      "content_hash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
       "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "promoted_rules": [
@@ -403906,6 +403911,11 @@
           "number": 12254,
           "title": "squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12746,
+          "title": "the i18n squash workflow's check and concurrency flaws",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -403913,7 +403923,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:23:14.675Z",
+      "verified_at": "2026-12-07T12:03:21.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403955,10 +403965,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "repository": "linkwarden/linkwarden",
-      "source_version": "45dbae62",
-      "content_hash": "75681dd78a06e297a959e13dda155e7d9988a79dbce380b563cdeb679e858bd3",
+      "source_version": "a244b74b",
+      "content_hash": "bedc82f62d70e15a95ecdce51ff026d5da660d0fd991e0f0feac375a5cf19955",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:23:15.931Z"
+      "persisted_at": "2026-12-07T12:03:23.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden",
@@ -403967,10 +403977,10 @@
       "relative_path": "08_VERIFICATION/linkwarden-linkwarden-verification-protocol-empirical-defect-shield-for-linkward.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden/linkwarden",
       "repository": "linkwarden/linkwarden",
-      "source_version": "45dbae62",
-      "content_hash": "f65d234c3cb505e030fbfac7c47225c619236a0808a50b7c839bb69888038e45",
+      "source_version": "a244b74b",
+      "content_hash": "445f52b2940d312bf24a9d48262568c8e18d747bcd694903ce45bec4b02598b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:23:16.344Z"
+      "persisted_at": "2026-12-07T12:03:23.563Z"
     },
     "rule-11718": {
       "learning_id": "rule-11718",
@@ -404032,9 +404042,9 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "31b4be183be8ebf7f1d683a64863040fd2d3b3848a22d469faeeba9208bef873",
+      "content_hash": "865858759a74f26dff7cdf5645ce86852971f95b5f03ad0ab734218cd042de17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:23:23.456Z"
+      "persisted_at": "2026-12-07T12:03:35.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning",
@@ -404044,9 +404054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden-linkwarden-learnings",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "6858259bf8275295041bf3732ed4af3be58294be664a47355dc36c8793a1ee0a",
+      "content_hash": "713b1e65b0a70a55d9cc791ae18a99670369299baf41406daf0b0a0696ac1382",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:23:23.804Z"
+      "persisted_at": "2026-12-07T12:03:35.798Z"
     },
     "rule-11720": {
       "learning_id": "rule-11720",
@@ -443123,6 +443133,58 @@
       "content_hash": "e0c8402a309f7acb9f49e2b8e8f8dd6eab2c1b3dedf8f2ca7414a7f92bb06ed3",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T11:43:46.465Z"
+    },
+    "rule-12745": {
+      "learning_id": "rule-12745",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12745,
+      "title": "Read Parquet files with unknown `LogicalType` instead of erroring",
+      "source_url": "https://github.com/pola-rs/polars",
+      "source_version": "0606143a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:03:17.471Z"
+    },
+    "candidate_directive-read-parquet-files-with-unknown-logicaltype-instead-of-erroring": {
+      "item_id": "candidate_directive-read-parquet-files-with-unknown-logicaltype-instead-of-erroring",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1WPS-read-parquet-files-with-unknown-logicaltype-instead-of-erroring.md",
+      "title": "Read Parquet files with unknown `LogicalType` instead of erroring",
+      "repository": "pola-rs-polars-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0cc47d0c617f84d78ea2ce41f7610723a6fdd76eb2ee0499b057f976fa36746f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T12:03:33.477Z"
+    },
+    "rule-12746": {
+      "learning_id": "rule-12746",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12746,
+      "title": "the i18n squash workflow's check and concurrency flaws",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "a244b74b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:03:21.894Z"
+    },
+    "candidate_directive-the-i18n-squash-workflow-s-check-and-concurrency-flaws": {
+      "item_id": "candidate_directive-the-i18n-squash-workflow-s-check-and-concurrency-flaws",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XYB-the-i18n-squash-workflow-s-check-and-concurrency-flaws.md",
+      "title": "the i18n squash workflow's check and concurrency flaws",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aed3c39e3b4a846843ee14b0decaef13e3b598fe6cada1bc055a8ef58b6b5f2a",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-07T12:03:35.075Z"
     }
   },
   "ai-builder-brain": {

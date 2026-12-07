@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T11:43:43.657Z",
-    "lastVerified": "2026-12-07T11:43:43.657Z",
+    "lastChecked": "2026-12-07T12:03:32.731Z",
+    "lastVerified": "2026-12-07T12:03:32.731Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T11:01:53.975Z",
-    "lastVerified": "2026-12-07T11:01:53.975Z",
+    "lastChecked": "2026-12-07T12:03:26.896Z",
+    "lastVerified": "2026-12-07T12:03:26.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1149,22 +1149,21 @@
     "revisionIdentifier": "fae01382"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T04:32:15.893Z",
-    "lastVerified": "2026-12-07T04:32:15.893Z",
+    "lastChecked": "2026-12-07T12:03:27.383Z",
+    "lastVerified": "2026-12-07T12:03:27.383Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e4e613f689f7c039ece1dfd5012d795cefd164995303e2187bf46bc21c65b1f7",
+    "contentHash": "0678fa93705c245da3bf6314a82cc976579e18127586f8d4a3e0e9dea5f3e434",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1c437cb9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -3125,8 +3124,8 @@
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:06:10.045Z",
-    "lastVerified": "2026-12-06T07:06:10.045Z",
+    "lastChecked": "2026-12-07T12:03:24.527Z",
+    "lastVerified": "2026-12-07T12:03:24.527Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
@@ -6379,9 +6378,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-06T09:02:18.557Z",
+    "lastChecked": "2026-12-07T12:03:19.753Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-06T09:02:18.557Z"
+    "lastVerified": "2026-12-07T12:03:19.753Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -8000,14 +7999,14 @@
     "officialUrl": "https://github.com/linkwarden/linkwarden",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T17:23:13.205Z",
-    "lastVerified": "2026-12-04T17:23:13.205Z",
+    "lastChecked": "2026-12-07T12:03:20.453Z",
+    "lastVerified": "2026-12-07T12:03:20.453Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkwarden-linkwarden",
-    "contentHash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
+    "contentHash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8712,22 +8711,21 @@
     "lastVerified": "2026-12-04T21:59:47.286Z"
   },
   "pola-rs-polars": {
-    "name": "polars",
+    "name": "pola-rs/polars",
     "officialUrl": "https://github.com/pola-rs/polars",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T01:18:41.433Z",
-    "lastVerified": "2026-12-06T01:18:41.433Z",
+    "lastChecked": "2026-12-07T12:03:15.777Z",
+    "lastVerified": "2026-12-07T12:03:15.777Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
+    "contentHash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "bb50785e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-vllm-sr-d3": {
     "name": "vllm-sr/d3",
@@ -11235,12 +11233,12 @@
     "lastVerified": "2026-12-05T19:15:43.162Z"
   },
   "urllib3-urllib3": {
-    "name": "urllib3/urllib3",
+    "name": "urllib3",
     "officialUrl": "https://github.com/urllib3/urllib3",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T05:03:42.698Z",
-    "lastVerified": "2026-12-03T05:03:42.698Z",
+    "lastChecked": "2026-12-07T12:03:14.402Z",
+    "lastVerified": "2026-12-07T12:03:14.402Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-urllib3-urllib3",
@@ -11249,7 +11247,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "90afd7d8"
   },
   "sdwebimage-sdwebimageswiftui": {
     "name": "SDWebImageSwiftUI",

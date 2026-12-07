@@ -16851,3 +16851,6 @@
 | `CYCLE-20261207-XTYF` | `2026-12-07T11:32:23.655Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12742` | Yes (`af886b2a...`) |
 | `CYCLE-20261207-XZ15` | `2026-12-07T11:32:30.233Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12743` | Yes (`93cdffc0...`) |
 | `CYCLE-20261207-C971` | `2026-12-07T11:43:36.589Z` | `psf/requests` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12744` | Yes (`93a27013...`) |
+| `CYCLE-20261207-1KQL` | `2026-12-07T12:03:17.949Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12745` | Yes (`b192a45e...`) |
+| `CYCLE-20261207-1O5V` | `2026-12-07T12:03:22.387Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12746` | Yes (`d71d3245...`) |
+| `CYCLE-20261207-1T0Y` | `2026-12-07T12:03:28.690Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`0678fa93...`) |

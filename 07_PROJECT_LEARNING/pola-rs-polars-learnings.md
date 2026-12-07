@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `bb50785e`  
+> **Source Version**: `0606143a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T20:24:51.638Z  
+> **Timestamp**: 2026-12-07T12:03:16.023Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:24:51.631Z  
+> **Harvest Timestamp**: 2026-12-07T12:03:15.777Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40716 stars
+- **Stars / Engagement**: 40779 stars
 
 ---
 
@@ -1720,770 +1720,530 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb50785e` (2026-12-04)
-**Commit Message**: fix: Store the resolved output dtype of anonymous functions on the IR node (#31380)
+### Incident Patch 1: `b19b8de8` (2026-12-07)
+**Commit Message**: fix: Read Parquet files with unknown `LogicalType` instead of erroring (#31365)
 
-**File**: `crates/polars-expr/src/planner.rs` (modified, +3/-6)
+**File**: `crates/polars-parquet/src/arrow/read/schema/convert.rs` (modified, +17/-13)
 ```diff
-@@ -585,16 +585,13 @@ fn create_physical_expr_inner(
-             function,
-             options,
-             fmt_str: _,
-+            output_field,
-         } => {
-             let is_scalar = is_scalar_ae(expression, expr_arena);
--            let output_field = expr_arena
--                .get(expression)
--                .to_field(&ToFieldContext::new(expr_arena, schema))?;
--
-             let input = create_physical_expressions_from_irs(&input, expr_arena, schema, state)?;
- 
-             let function = function.clone().materialize()?;
--            let function = function.into_inner().as_column_udf();
-+            let function = function.into_inner().as_column_udf(output_field.dtype());
- 
-             Ok(Arc::new(ApplyExpr::new(
-                 input,
-@@ -604,7 +601,7 @@ fn create_physical_expr_inner(
-                 options,
-                 state.allow_threading,
-                 schema.clone(),
--                output_field,
-+                Arc::unwrap_or_clone(output_field),
-                 is_scalar,
-                 true,
-                 false,
-```
-
-**File**: `crates/polars-plan/src/dsl/expr/anonymous/expr.rs` (modified, +4/-13)
-```diff
-@@ -10,9 +10,9 @@ use polars_error::{PolarsResult, feature_gated, polars_bail};
- use super::serde_expr;
- use crate::dsl::LazySerde;
- 
--pub trait AnonymousColumnsUdf: ColumnsUdf {
--    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf>;
--    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf>;
-+pub trait AnonymousColumnsUdf: Send + Sync {
-+    /// Returns the function to call, for an output dtype that `get_field` resolved earlier.
-+    fn as_column_udf(self: Arc<Self>, output_dtype: &DataType) -> Arc<dyn ColumnsUdf>;
- 
-     fn try_serialize(&self, _buf: &mut Vec<u8>) -> PolarsResult<()> {
-         polars_bail!(ComputeError: "serialization not supported for this 'opaque' function")
-@@ -60,12 +60,6 @@ impl<T> SpecialEq<T> {
+@@ -217,25 +217,22 @@ fn to_primitive_type_inner(
+     primitive_type: &PrimitiveType,
+     options: &SchemaInferenceOptions,
+ ) -> ArrowDataType {
++    let (logical_type, converted_type) = match primitive_type.logical_type {
++        // a logical type this reader doesn't know leaves only the physical type
++        Some(PrimitiveLogicalType::Unrecognized) => (None, None),
++        logical_type => (logical_type, primitive_type.converted_type),
++    };
+     match primitive_type.physical_type {
+         PhysicalType::Boolean => ArrowDataType::Boolean,
+-        PhysicalType::Int32 => {
+-            from_int32(primitive_type.logical_type, primitive_type.converted_type)
+-        },
+-        PhysicalType::Int64 => {
+-            from_int64(primitive_type.logical_type, primitive_type.converted_type)
+-        },
++        PhysicalType::Int32 => from_int32(logical_type, converted_type),
++        PhysicalType::Int64 => from_int64(logical_type, converted_type),
+         PhysicalType::Int96 => ArrowDataType::Timestamp(options.int96_coerce_to_timeunit, None),
+         PhysicalType::Float => ArrowDataType::Float32,
+         PhysicalType::Double => ArrowDataType::Float64,
+-        PhysicalType::ByteArray => {
+-            from_byte_array(&primitive_type.logical_type, &primitive_type.converted_type)
++        PhysicalType::ByteArray => from_byte_array(&logical_type, &converted_type),
++        PhysicalType::FixedLenByteArray(length) => {
++            from_fixed_len_byte_array(length, logical_type, converted_type)
+         },
+-        PhysicalType::FixedLenByteArray(length) => from_fixed_len_byte_array(
+-            length,
+-            primitive_type.logical_type,
+-            primitive_type.converted_type,
+-        ),
      }
  }
  
--impl SpecialEq<Arc<dyn AnonymousColumnsUdf>> {
--    pub fn deep_clone(self) -> Self {
--        SpecialEq(self.0.deep_clone())
--    }
--}
--
- impl<T: ?Sized> PartialEq for SpecialEq<Arc<T>> {
-     fn eq(&self, other: &Self) -> bool {
-         Arc::ptr_eq(&self.0, &other.0)
-@@ -126,12 +120,9 @@ where
-     F: Fn(&mut [Column]) -> PolarsResult<Column> + 'static + Send + Sync,
-     DT: Fn(&Schema, &[Field]) -> PolarsResult<Field> + 'static + Send + Sync,
- {
--    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf> {
-+    fn as_column_udf(self: Arc<Self>, _output_dtype: &DataType) -> Arc<dyn ColumnsUdf> {
-         self as _
-     }
--    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf> {
--        self
--    }
- 
-     fn get_field(&self, input_schema: &Schema, fields: &[Field]) -> PolarsResult<Field> {
-         (self.dt)(input_schema, fields)
+@@ -275,6 +272,13 @@ fn apply_leaf_arrow_hint(
+                 ..(**ext).clone()
+             }))
+         },
++        // A logical type this reader doesn't know leaves only the physical type (so an
++        // extension type, above, is kept only if its storage is that physical type)
++        (hint, _) if primitive_type.logical_type == Some(PrimitiveLogicalType::Unrecognized) => {
++            let is_physical = hint == dtype
++                || (is_byte_array && matches!(hint, D::Binary | D::LargeBinary | D::BinaryView));
++            return is_physical.then(|| dtype.clone());
++        },
+         (D::Dictionary(key, value, ordered), _) => match value.as_ref() {
+             D::Utf8 | D::LargeUtf8 | D::Utf8View if is_byte_array => {
+                 D::Dictionary(*key, Box::new(D::Utf8View), *ordered)
 ```
 
-**File**: `crates/polars-plan/src/dsl/python_dsl/python_udf.rs` (modified, +36/-53)
+**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/file_metadata_thrift.rs` (modified, +42/-12)
 ```diff
-@@ -27,7 +27,6 @@ pub use polars_utils::python_function::{PYTHON_SERDE_MAGIC_BYTE_MARK, PYTHON3_VE
- pub struct PythonUdfExpression {
-     python_function: Py<PyAny>,
-     output_type: Option<DataTypeExpr>,
--    materialized_field: OnceLock<Field>,
-     is_elementwise: bool,
-     returns_scalar: bool,
- }
-@@ -43,7 +42,6 @@ impl PythonUdfExpression {
-         Self {
-             python_function: lambda,
-             output_type,
--            materialized_field: OnceLock::new(),
-             is_elementwise,
-             returns_scalar,
+@@ -64,21 +64,25 @@ fn read_list<T>(
+ 
+ /// Walk a Thrift struct's fields, dispatching on id; unmatched ids skip.
+ /// `$f` exposes `f.id`, `f.field_type`, `f.bool_val` inside each arm.
++/// Evaluates to whether the struct had any field (for a union: a variant).
+ macro_rules! read_struct_fields {
+-    ($prot:ident, |$f:ident| { $($id:literal => $arm:expr),* $(,)? }) => {
++    ($prot:ident, |$f:ident| { $($id:literal => $arm:expr),* $(,)? }) => {{
+         let mut last_field_id = 0i16;
++        let mut has_fields = false;
+         loop {
+             let $f = $prot.read_field_begin(last_field_id)?;
+             if $f.field_type == FieldType::Stop {
+                 break;
+             }
++            has_fields = true;
+             match $f.id {
+                 $($id => { $arm; },)*
+                 _ => $prot.skip($f.field_type)?,
+             }
+             last_field_id = $f.id;
          }
-@@ -60,7 +58,8 @@ impl PythonUdfExpression {
+-    };
++        has_fields
++    }};
+ }
  
-         // Load UDF metadata
-         let mut reader = Cursor::new(buf);
--        let (output_type, materialized, is_elementwise, returns_scalar): (
-+        // The second value is unused; it was the cached output field.
-+        let (output_type, _, is_elementwise, returns_scalar): (
-             Option<DataTypeExpr>,
-             Option<Field>,
-             bool,
-@@ -70,12 +69,12 @@ impl PythonUdfExpression {
-         let buf = &buf[reader.position() as usize..];
-         let python_function = pl_serialize::python_object_deserialize(buf)?;
+ /// Decode a Parquet `FileMetaData` footer into [`CompactFileMetaData`].
+@@ -139,10 +143,23 @@ fn read_file_metadata(
+     let mut column_orders: Option<Vec<ColumnOrderTag>> = None;
+     let mut encryption_algorithm: Option<EncryptionAlgorithm> = None;
+     let mut footer_signing_key_metadata: Option<Vec<u8>> = None;
++    let mut unrecognized: Vec<usize> = Vec::new();
  
--        let mut udf = Self::new(python_function, output_type, is_elementwise, returns_scalar);
--        if let Some(materialized) = materialized {
--            udf.materialized_field = OnceLock::from(materialized);
--        }
--
--        Ok(Arc::new(udf))
-+        Ok(Arc::new(Self::new(
-+            python_function,
-+            output_type,
-+            is_elementwise,
-+            returns_scalar,
-+        )))
+     read_struct_fields!(prot, |f| {
+         1 => version = Some(prot.read_i32()?),
+-        2 => schema = Some(read_list(prot, read_schema_element)?),
++        2 => {
++            // a repeated `schema` replaces the earlier one, and so do its unrecognized indices
++            unrecognized.clear();
++            let mut index = 0;
++            schema = Some(read_list(prot, |p| {
++                let (element, is_unrecognized) = read_schema_element(p)?;
++                if is_unrecognized {
++                    unrecognized.push(index);
++                }
++                index += 1;
++                Ok(element)
++            })?);
++        },
+         3 => num_rows = Some(prot.read_i64()?),
+         4 => row_groups = Some(read_list(prot, |p| read_row_group(p, origin_ptr))?),
+         5 => key_value_metadata = Some(read_list(prot, read_key_value)?),
+@@ -155,6 +172,7 @@ fn read_file_metadata(
+     Ok(CompactFileMetaData {
+         version: version.require("FileMetaData.version")?,
+         schema: schema.require("FileMetaData.schema")?,
++        unrecognized,
+         num_rows: num_rows.require("FileMetaData.num_rows")?,
+         row_groups: row_groups.require("FileMetaData.row_groups")?,
+         key_value_metadata,
+@@ -228,12 +246,15 @@ fn read_aes_gcm_v1(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<Aes
+     })
+ }
+ 
+-/// Decode a `SchemaElement`.
++/// Decode a `SchemaElement`, and whether its `logical_type` holds a variant this
++/// reader doesn't know (which `polars_parquet_format::LogicalType` can't hold).
+ ///
+ /// Same shape as `polars_parquet_format::SchemaElement`. We keep the format
+ /// type because polars's `SchemaDescriptor::try_from_thrift` consumes it
+ /// directly and refactoring that crosses the format-crate boundary.
+-fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<SchemaElement> {
++fn read_schema_element(
++    prot: &mut ThriftSliceInputProtocol<'_>,
++) -> ParquetResult<(SchemaElement, bool)> {
+     use polars_parquet_format::{ConvertedType, FieldRepetitionType, LogicalType, Type};
+ 
+     let mut type_: Option<Type> = None;
+@@ -246,6 +267,7 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
+     let mut precision: Option<i32> = None;
+     let mut field_id: Option<i32> = None;
+     let mut logical_type: Option<LogicalType> = None;
++    let mut unrecognized_logical_type = false;
+ 
+     read_struct_fields!(prot, |f| {
+         1 => type_ = Some(Type(prot.read_i32()?)),
+@@ -257,10 +279,13 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
+         7 => scale = Some(prot.read_i32()?),
+         8 => precision = Some(prot.read_i32()?),
+         9 => field_id = Some(prot.read_i32()?),
+-        10 => logical_type = Some(read_logical_type(prot)?),
++        10 => {
++            logical_type = read_logical_type(prot)?;
++            unrecognized_logical_type = logical_type.is_none();
++        },
+     });
+ 
+-    Ok(SchemaElement {
++    let element = SchemaElement {
+         type_,
+         type_length,
+         repetition_type,
+@@ -271,7 +296,8 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
+         precision,
+         field_id,
+         logical_type,
+-    })
++    };
++    Ok((element, unrecognized_logical_type))
+ }
+ 
+ /// Decode a `RowGroup` into a [`CompactRowGroup`].
+@@ -643,17 +669,18 @@ fn read_column_order(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<C
+ ///
+ /// Kept as `polars_parquet_format::LogicalType` so polars's `SchemaElement`
+ /// consumer (`SchemaDescriptor::try_from_thrift`) sees the same shape it
+-/// always has.
++/// always has. A vari
+```
+
+**File**: `crates/polars-parquet/src/parquet/metadata/compact.rs` (modified, +3/-0)
+```diff
+@@ -145,6 +145,9 @@ pub(crate) struct CompactRowGroup {
+ pub(crate) struct CompactFileMetaData {
+     pub version: i32,
+     pub schema: Vec<SchemaElement>,
++    /// Ascending `schema` indices whose `logical_type` holds a variant
++    /// this reader doesn't know (so it decoded as `None`).
++    pub unrecognized: Vec<usize>,
+     pub num_rows: i64,
+     pub row_groups: Vec<CompactRowGroup>,
+     pub key_value_metadata: Option<Vec<KeyValue>>,
+```
+
+**File**: `crates/polars-parquet/src/parquet/metadata/file_metadata.rs` (modified, +37/-2)
+```diff
+@@ -10,7 +10,7 @@ use super::schema_descriptor::SchemaDescriptor;
+ use crate::parquet::encryption::decrypt::{FileDecryptor, decrypt_column_metadata};
+ use crate::parquet::error::ParquetResult;
+ use crate::parquet::metadata::get_sort_order;
+-use crate::parquet::schema::types::ParquetType;
++use crate::parquet::schema::types::{ParquetType, PrimitiveLogicalType};
+ pub use crate::parquet::thrift_format::KeyValue;
+ 
+ /// Metadata for a Parquet file.
+@@ -218,6 +218,7 @@ impl FileMetadata {
+         let CompactFileMetaData {
+             version,
+             schema,
++            unrecognized,
+             num_rows,
+             mut row_groups,
+             key_value_metadata,
+@@ -229,7 +230,7 @@ impl FileMetadata {
+             mut footer_buf,
+         } = compact;
+ 
+-        let schema_descr = SchemaDescriptor::try_from_thrift(&schema)?;
++        let schema_descr = SchemaDescriptor::try_from_thrift(&schema, &unrecognized)?;
+ 
+         if let Some(decryptor) = &decryptor
+             && let Some(buf) =
+@@ -240,6 +241,10 @@ impl FileMetadata {
+             footer_buf = buf;
+         }
+ 
++        if !unrecognized.is_empty() {
++            ignore_unrecognized_bounds(&mut row_groups, &schema_descr);
++        }
++
+         let mut max_row_group_height = 0;
+         let row_groups = row_groups
+             .into_iter()
+@@ -269,6 +274,36 @@ impl FileMetadata {
      }
  }
  
-@@ -103,45 +102,38 @@ impl DataFrameUdf for polars_utils::python_function::PythonFunction {
-     }
- }
- 
--impl ColumnsUdf for PythonUdfExpression {
-+/// A Python UDF with its output dtype resolved for one use.
-+struct ResolvedPythonUdf {
-+    udf: Arc<PythonUdfExpression>,
-+    output_dtype: DataType,
++/// Drops the min/max statistics of the leaves whose logical type this reader doesn't
++/// recognise, and truncates each row group's sorting columns at the first such leaf: they
++/// need not hold for the values it reads, which are only those of the physical type.
++fn ignore_unrecognized_bounds(row_groups: &mut [CompactRowGroup], schema_descr: &SchemaDescriptor) {
++    let is_unrecognized = |leaf: usize| {
++        schema_descr.columns().get(leaf).is_some_and(|column| {
++            column.descriptor.primitive_type.logical_type
++                == Some(PrimitiveLogicalType::Unrecognized)
++        })
++    };
++    for rg in row_groups {
++        for (leaf, chunk) in rg.columns.iter_mut().enumerate() {
++            if is_unrecognized(leaf)
++                && let Some(stats) = chunk.meta_data.as_mut().and_then(|m| m.statistics.as_mut())
++            {
++                stats.min_value = None;
++                stats.max_value = None;
++            }
++        }
++        // later sorting columns only order the ties of an earlier one
++        if let Some(sorting_columns) = &mut rg.sorting_columns
++            && let Some(end) = sorting_columns
++                .iter()
++                .position(|sorting| is_unrecognized(sorting.column_idx as usize))
++        {
++            sorting_columns.truncate(end);
++        }
++    }
 +}
 +
-+impl ColumnsUdf for ResolvedPythonUdf {
-     fn call_udf(&self, s: &mut [Column]) -> PolarsResult<Column> {
-         let func = CALL_PYTHON_COLUMNS_UDF.get().unwrap();
--        let field = self
--            .materialized_field
--            .get()
--            .expect("should have been materialized at this point");
--        let mut out = func(
--            s,
--            self.materialized_field.get().map(|f| f.dtype.clone()),
--            &self.python_function,
--        )?;
-+        let dtype = &self.output_dtype;
-+        let mut out = func(s, Some(dtype.clone()), &self.udf.python_function)?;
+ /// Parses [`ColumnOrder`] from Thrift definition. The list must hold one order
+ /// per leaf column; any other length says nothing about the leaves.
+ fn parse_column_orders(
+```
+
+**File**: `crates/polars-parquet/src/parquet/metadata/schema_descriptor.rs` (modified, +15/-3)
+```diff
+@@ -100,7 +100,16 @@ impl SchemaDescriptor {
+         &self.fields
+     }
  
--        let must_cast = out.dtype().matches_schema_type(field.dtype()).map_err(|_| {
-+        let must_cast = out.dtype().matches_schema_type(dtype).map_err(|_| {
-             polars_err!(
-                 SchemaMismatch: "expected output type '{:?}', got '{:?}'; set `return_dtype` to the proper datatype",
--                field.dtype(), out.dtype(),
-+                dtype, out.dtype(),
-             )
-         })?;
-         if must_cast {
--            out = out.cast(field.dtype())?;
-+            out = out.cast(dtype)?;
+-    pub(crate) fn into_thrift(self) -> Vec<SchemaElement> {
++    /// Errors where [`Self::into_thrift`] would (e.g. on a logical type the reader didn't
++    /// recognise), without cloning the schema.
++    pub(crate) fn check_writable(&self) -> ParquetResult<()> {
++        // the root element that `into_thrift` adds can't fail
++        self.fields
++            .iter()
++            .try_for_each(|field| field.to_thrift().map(drop))
++    }
++
++    pub(crate) fn into_thrift(self) -> ParquetResult<Vec<SchemaElement>> {
+         ParquetType::GroupType {
+             field_info: FieldInfo {
+                 name: self.name,
+@@ -123,8 +132,11 @@ impl SchemaDescriptor {
          }
+     }
  
-         Ok(out)
+-    pub(crate) fn try_from_thrift(elements: &[SchemaElement]) -> ParquetResult<Self> {
+-        let schema = ParquetType::try_from_thrift(elements)?;
++    pub(crate) fn try_from_thrift(
++        elements: &[SchemaElement],
++        unrecognized: &[usize],
++    ) -> ParquetResult<Self> {
++        let schema = ParquetType::try_from_thrift(elements, unrecognized)?;
+         Self::try_from_type(schema)
+     }
+ 
+```
+
+**File**: `crates/polars-parquet/src/parquet/metadata/sort.rs` (modified, +1/-1)
+```diff
+@@ -56,7 +56,7 @@ fn get_logical_sort_order(logical_type: &PrimitiveLogicalType) -> SortOrder {
+         Date => SortOrder::Signed,
+         Time { .. } => SortOrder::Signed,
+         Timestamp { .. } => SortOrder::Signed,
+-        Unknown => SortOrder::Undefined,
++        Unknown | Unrecognized => SortOrder::Undefined,
+         Uuid => SortOrder::Unsigned,
+         Float16 => SortOrder::Signed,
+     }
+```
+
+**File**: `crates/polars-parquet/src/parquet/parquet_bridge.rs` (modified, +29/-9)
+```diff
+@@ -370,26 +370,39 @@ pub enum PrimitiveLogicalType {
+         is_adjusted_to_utc: bool,
+     },
+     Integer(IntegerType),
++    /// Parquet's `UNKNOWN` logical type: a column whose values are always `Null`.
+     Unknown,
+     Json,
+     Bson,
+     Uuid,
+     Float16,
++    /// An unrecognised logical type (not the always-null `Unknown`);
++    /// the leaf is read as its physical type.
++    Unrecognized,
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+ #[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+ pub enum GroupLogicalType {
+     Map,
+     List,
++    /// An unrecognised logical type; the group is read as a plain struct.
++    Unrecognized,
+ }
+ 
+-impl From<GroupLogicalType> for ParquetLogicalType {
+-    fn from(type_: GroupLogicalType) -> Self {
+-        match type_ {
++impl TryFrom<GroupLogicalType> for ParquetLogicalType {
++    type Error = ParquetError;
++
++    fn try_from(type_: GroupLogicalType) -> Result<Self, Self::Error> {
++        Ok(match type_ {
+             GroupLogicalType::Map => ParquetLogicalType::MAP(Default::default()),
+             GroupLogicalType::List => ParquetLogicalType::LIST(Default::default()),
+-        }
++            GroupLogicalType::Unrecognized => {
++                return Err(ParquetError::not_supported(
++                    "Cannot write an unrecognized logical type",
++                ));
++            },
++        })
      }
  }
  
- impl AnonymousColumnsUdf for PythonUdfExpression {
--    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf> {
--        self as _
--    }
--    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf> {
--        Arc::new(Self {
--            python_function: Python::attach(|py| self.python_function.clone_ref(py)),
--            output_type: self.output_type.clone(),
--            materialized_field: OnceLock::new(),
--            is_elementwise: self.is_elementwise,
--            returns_scalar: self.returns_scalar,
--        }) as _
-+    fn as_column_udf(self: Arc<Self>, output_dtype: &DataType) -> Arc<dyn ColumnsUdf> {
-+        Arc::new(ResolvedPythonUdf {
-+            udf: self,
-+            output_dtype: output_dtype.clone(),
+@@ -471,9 +484,11 @@ impl TryFrom<ParquetLogicalType> for GroupLogicalType {
+     }
+ }
+ 
+-impl From<PrimitiveLogicalType> for ParquetLogicalType {
+-    fn from(type_: PrimitiveLogicalType) -> Self {
+-        match type_ {
++impl TryFrom<PrimitiveLogicalType> for ParquetLogicalType {
++    type Error = ParquetError;
++
++    fn try_from(type_: PrimitiveLogicalType) -> Result<Self, Self::Error> {
++        Ok(match type_ {
+             PrimitiveLogicalType::String => ParquetLogicalType::STRING(Default::default()),
+             PrimitiveLogicalType::Enum => ParquetLogicalType::ENUM(Default::default()),
+             PrimitiveLogicalType::Decimal(precision, scale) => {
+@@ -509,7 +524,12 @@ impl From<PrimitiveLogicalType> for ParquetLogicalType {
+             PrimitiveLogicalType::Bson => ParquetLogicalType::BSON(Default::default()),
+             PrimitiveLogicalType::Uuid => ParquetLogicalType::UUID(Default::default()),
+             PrimitiveLogicalType::Float16 => ParquetLogicalType::FLOAT16(Default::default()),
+-        }
++            PrimitiveLogicalType::Unrecognized => {
++                return Err(ParquetError::not_supported(
++                    "Cannot write an unrecognized logical type",
++                ));
++            },
 +        })
      }
+ }
  
-     #[cfg(feature = "serde")]
-@@ -156,7 +148,7 @@ impl AnonymousColumnsUdf for PythonUdfExpression {
-             &mut *buf,
-             &(
-                 self.output_type.clone(),
--                self.materialized_field.get().cloned(),
-+                None::<Field>,
-                 self.is_elementwise,
-                 self.returns_scalar,
-             ),
-@@ -167,28 +159,19 @@ impl AnonymousColumnsUdf for PythonUdfExpression {
-     }
+@@ -540,7 +560,7 @@ mod tests {
+             Uuid,
+         ];
+         for a in a {
+-            let c: ParquetLogicalType = a.into();
++            let c: ParquetLogicalType = a.try_into()?;
+             let e: PrimitiveLogicalType = c.try_into()?;
+             assert_eq!(e, a);
+         }
+```
+
+**File**: `crates/polars-parquet/src/parquet/schema/io_thrift/from_thrift.rs` (modified, +41/-17)
+```diff
+@@ -3,15 +3,26 @@ use polars_utils::pl_str::PlSmallStr;
  
-     fn get_field(&self, input_schema: &Schema, fields: &[Field]) -> PolarsResult<Field> {
--        let field = match self.materialized_field.get() {
--            Some(f) => f.clone(),
-+        let dtype = match self.output_type.as_ref() {
-             None => {
--                let dtype = match self.output_type.as_ref() {
--                    None => {
--                        let func = CALL_PYTHON_COLUMNS_UDF.get().unwrap();
--                        let f = |s: &[Column]| func(s, None, &self.python_function);
--                        try_infer_udf_output_dtype(&f as _, fields)?
--                    },
--                    Some(output_type) => output_type
--                        .clone()
--                        .into_dat
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/equality.rs` (modified, +1/-1)
-```diff
-@@ -93,7 +93,7 @@ impl AExpr {
-             E::SortBy { expr: _, by: l_by, sort_options: l_sort_options } => matches!(other, E::SortBy { expr: _, by: r_by, sort_options: r_sort_options } if l_by.len() == r_by.len() && l_sort_options == r_sort_options),
-             E::Agg(l_agg) => matches!(other, E::Agg(r_agg) if l_agg.is_agg_equal_shallow(r_agg)),
-             E::AnonymousAgg { input: l_input, fmt_str: l_fmt_str, function: l_function } => matches!(other, E::AnonymousAgg { input: r_input, fmt_str: r_fmt_str, function: r_function } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_fmt_str == r_fmt_str),
--            E::AnonymousFunction { input: l_input, function: l_function, options: l_options, fmt_str: l_fmt_str } => matches!(other, E::AnonymousFunction { input: r_input, function: r_function, options: r_options, fmt_str: r_fmt_str } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_options == r_options && l_fmt_str == r_fmt_str),
-+            E::AnonymousFunction { input: l_input, function: l_function, options: l_options, fmt_str: l_fmt_str, output_field: l_output_field } => matches!(other, E::AnonymousFunction { input: r_input, function: r_function, options: r_options, fmt_str: r_fmt_str, output_field: r_output_field } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_options == r_options && l_fmt_str == r_fmt_str && l_output_field == r_output_field),
-             E::Eval { expr: _, evaluation: _, variant: l_variant, columns: l_columns } => matches!(other, E::Eval { expr: _, evaluation: _, variant: r_variant, columns: r_columns } if l_variant == r_variant && cmp_arg_counts_names(l_columns, r_columns, true)),
-             E::Function { input: l_input, function: l_function, options: l_options } => matches!(other, E::Function { input: r_input, function: r_function, options: r_options } if cmp_arg_counts_names(l_input, r_input, l_function.output_depends_on_input_names()) && l_function == r_function && l_options == r_options),
-             #[cfg(feature = "dynamic_group_by")]
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/hash.rs` (modified, +1/-0)
-```diff
-@@ -27,6 +27,7 @@ impl Hash for AExpr {
-                 fmt_str,
-                 function,
-                 input: _,
-+                output_field: _,
-             } => {
-                 fmt_str.hash(state);
-                 options.hash(state);
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +2/-0)
-```diff
-@@ -237,6 +237,8 @@ pub enum AExpr {
-         function: OpaqueColumnUdf,
-         options: FunctionOptions,
-         fmt_str: Box<PlSmallStr>,
-+        /// Resolved when converting from the DSL, as it can depend on the input dtypes.
-+        output_field: FieldRef,
-     },
-     /// Evaluates the `evaluation` expression on the output of the `expr`.
-     ///
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/properties/expr_properties.rs` (modified, +1/-0)
-```diff
-@@ -190,6 +190,7 @@ impl ExprProperties {
-                 function: _,
-                 options: _,
-                 fmt_str: _,
-+                output_field: _,
+ use super::super::types::ParquetType;
+ use crate::parquet::error::{ParquetError, ParquetResult};
+-use crate::parquet::schema::types::FieldInfo;
++use crate::parquet::schema::types::{FieldInfo, GroupLogicalType, PrimitiveLogicalType};
+ 
+ impl ParquetType {
+-    /// Method to convert from Thrift.
+-    pub fn try_from_thrift(elements: &[SchemaElement]) -> ParquetResult<ParquetType> {
++    /// Method to convert from Thrift. `unrecognized` holds the ascending `elements`
++    /// indices whose logical type the footer reader didn't recognise; it errors if
++    /// they aren't ascending.
++    pub fn try_from_thrift(
++        elements: &[SchemaElement],
++        unrecognized: &[usize],
++    ) -> ParquetResult<ParquetType> {
++        // looked up by binary search, which misses indices that are out of order
++        if !unrecognized.is_sorted() {
++            return Err(ParquetError::InvalidParameter(
++                "unrecognized logical type indices must be ascending".to_string(),
++            ));
++        }
+         let mut index = 0;
+         let mut schema_nodes = Vec::new();
+         while index < elements.len() {
+-            let t = from_thrift_helper(elements, index)?;
++            let t = from_thrift_helper(elements, index, unrecognized)?;
+             index = t.0;
+             schema_nodes.push(t.1);
+         }
+@@ -33,6 +44,7 @@ impl ParquetType {
+ fn from_thrift_helper(
+     elements: &[SchemaElement],
+     index: usize,
++    unrecognized: &[usize],
+ ) -> ParquetResult<(usize, ParquetType)> {
+     // Whether or not the current node is root (message type).
+     // There is only one message type node in the schema tree.
+@@ -41,9 +53,13 @@ fn from_thrift_helper(
+     let element = elements
+         .get(index)
+         .ok_or_else(|| ParquetError::oos(format!("index {index} on SchemaElement is not valid")))?;
+-    let name = PlSmallStr::from_str(element.name.as_str());
+-    let converted_type = element.converted_type;
+ 
++    // A logical type this reader doesn't know voids the converted type too;
++    // a leaf is read by its physical type alone, a group as a plain struct
++    let is_unrecognized = unrecognized.binary_search(&index).is_ok();
++    let converted_type = element.converted_type.filter(|_| !is_unrecognized);
++
++    let name = PlSmallStr::from_str(element.name.as_str());
+     let id = element.field_id;
+     match element.num_children {
+         // empty root
+@@ -85,11 +101,15 @@ fn from_thrift_helper(
+                 })
+                 .transpose()?;
+ 
+-            let logical_type = element
+-                .logical_type
+-                .clone()
+-                .map(|x| x.try_into())
+-                .transpose()?;
++            let logical_type = if is_unrecognized {
++                Some(PrimitiveLogicalType::Unrecognized)
++            } else {
++                element
++                    .logical_type
++                    .clone()
++                    .map(|x| x.try_into())
++                    .transpose()?
++            };
+ 
+             let tp = ParquetType::try_from_primitive(
+                 name,
+@@ -106,7 +126,7 @@ fn from_thrift_helper(
+             let mut fields = vec![];
+             let mut next_index = index + 1;
+             for _ in 0..n {
+-                let child_result = from_thrift_helper(elements, next_index)?;
++                let child_result = from_thrift_helper(elements, next_index, unrecognized)?;
+                 next_index = child_result.0;
+                 fields.push(child_result.1);
              }
-             | AExpr::AnonymousAgg {
-                 input,
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/schema.rs` (modified, +1/-12)
-```diff
-@@ -270,18 +270,7 @@ impl AExpr {
-                 truthy.set_dtype(st);
-                 Ok(truthy)
-             },
--            AnonymousFunction {
--                input,
--                function,
--                fmt_str,
--                ..
--            } => {
--                let fields = func_args_to_fields(input, ctx)?;
--                polars_ensure!(!fields.is_empty(), ComputeError: "expression: '{}' didn't get any inputs", fmt_str);
--                let function = function.clone().materialize()?;
--                let out = function.get_field(ctx.schema, &fields)?;
--                Ok(out)
--            },
-+            AnonymousFunction { output_field, .. } => Ok(output_field.as_ref().clone()),
-             AnonymousAgg {
-                 input,
-                 function,
-```
-
----
-
-### Incident Patch 2: `e8dde264` (2026-12-04)
-**Commit Message**: perf: Probe all in-memory semi/anti join partitions in one pass (#31375)
-
-**File**: `crates/polars-expr/src/groups/binview.rs` (modified, +45/-0)
-```diff
-@@ -370,6 +370,51 @@ impl Grouper for BinviewHashGrouper {
-         }
-     }
+@@ -124,11 +144,15 @@ fn from_thrift_helper(
  
-+    /// # Safety
-+    /// All groupers must be a BinviewHashGrouper.
-+    unsafe fn mark_groups_partitioned_groupers(
-+        &self,
-+        groupers: &[Box<dyn Grouper>],
-+        hash_keys: &HashKeys,
-+        partitioner: &HashPartitioner,
-+        marks: &mut [MutableBitmap],
-+    ) {
-+        let HashKeys::Binview(hash_keys) = hash_keys else {
-+            unreachable!()
-+        };
-+        assert!(partitioner.num_partitions() == groupers.len());
-+        assert!(marks.len() == groupers.len());
-+
-+        unsafe {
-+            let null_p = partitioner.null_partition();
-+            let buffers = hash_keys.keys.data_buffers();
-+            let views = hash_keys.keys.views().as_slice();
-+            hash_keys.for_each_hash(|idx, opt_h| {
-+                let (p, group_idx) = if let Some(h) = opt_h {
-+                    let p = partitioner.hash_to_partition(h);
-+                    let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(p);
-+                    let grouper =
-+                        &*(dyn_grouper as *const dyn Grouper as *const BinviewHashGrouper);
-+                    let view = views.get_unchecked(idx as usize);
-+                    (p, grouper.group_idx(h, view, buffers))
-+                } else if hash_keys.null_is_valid {
-+                    let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(null_p);
-+                    let grouper =
-+                        &*(dyn_grouper as *const dyn Grouper as *const BinviewHashGrouper);
-+                    (null_p, grouper.null_group_idx())
+                 let converted_type = converted_type.map(|x| x.try_into()).transpose()?;
+ 
+-                let logical_type = element
+-                    .logical_type
+-                    .clone()
+-                    .map(|x| x.try_into())
+-                    .transpose()?;
++                let logical_type = if is_unrecognized {
++                    Some(GroupLogicalType::Unrecognized)
 +                } else {
-+                    (null_p, None)
++                    element
++                        .logical_type
++                        .clone()
++                        .map(|x| x.try_into())
++                        .transpose()?
 +                };
-+
-+                if let Some(group_idx) = group_idx {
-+                    marks
-+                        .get_unchecked_mut(p)
-+                        .set_unchecked(group_idx as usize, true);
-+                }
-+            });
-+        }
-+    }
-+
-     unsafe fn probe_subset(
-         &self,
-         hash_keys: &HashKeys,
-```
-
-**File**: `crates/polars-expr/src/groups/key_rows.rs` (modified, +24/-0)
-```diff
-@@ -191,6 +191,30 @@ impl Grouper for KeyRowHashGrouper {
-         }
-     }
  
-+    /// # Safety
-+    /// All groupers must be a KeyRowHashGrouper for the key schema of `keys`.
-+    unsafe fn mark_groups_partitioned_groupers(
-+        &self,
-+        groupers: &[Box<dyn Grouper>],
-+        keys: &HashKeys,
-+        partitioner: &HashPartitioner,
-+        marks: &mut [MutableBitmap],
-+    ) {
-+        let HashKeys::KeyRows(keys) = keys else {
-+            unreachable!()
-+        };
-+        assert!(marks.len() == groupers.len());
-+        unsafe {
-+            Self::probe_partitions(groupers, keys, partitioner, |_, found| {
-+                if let Some((p, group_idx)) = found {
-+                    marks
-+                        .get_unchecked_mut(p)
-+                        .set_unchecked(group_idx as usize, true);
-+                }
-+            });
-+        }
-+    }
-+
-     unsafe fn probe_subset(
-         &self,
-         keys: &HashKeys,
-```
-
-**File**: `crates/polars-expr/src/groups/mod.rs` (modified, +15/-0)
-```diff
-@@ -77,6 +77,21 @@ pub trait Grouper: Any + Send + Sync {
-         contains_key: &mut BitmapBuilder,
-     );
- 
-+    /// Marks the group of each key found in the groupers, in the marks of
-+    /// that group's partition. A null key whose nulls are not valid marks
-+    /// nothing.
-+    /// # Safety
-+    /// All groupers must be of the type of this grouper and made for the key
-+    /// encoding of `keys`, and marks[p] must have a bit for every group of
-+    /// groupers[p].
-+    unsafe fn mark_groups_partitioned_groupers(
-+        &self,
-+        groupers: &[Box<dyn Grouper>],
-+        keys: &HashKeys,
-+        partitioner: &HashPartitioner,
-+        marks: &mut [MutableBitmap],
-+    );
-+
-     /// Pushes the indices in `subset` of the keys found in this grouper, or of
-     /// those not found if `invert`. A null key whose nulls are not valid is
-     /// never found.
-```
-
-**File**: `crates/polars-expr/src/groups/row_encoded.rs` (modified, +41/-0)
-```diff
-@@ -233,6 +233,47 @@ impl Grouper for RowEncodedHashGrouper {
-         }
-     }
- 
-+    /// # Safety
-+    /// All groupers must be a RowEncodedHashGrouper.
-+    unsafe fn mark_groups_partitioned_groupers(
-+        &self,
-+        groupers: &[Box<dyn Grouper>],
-+        keys: &HashKeys,
-+        partitioner: &HashPartitioner,
-+        marks: &mut [MutableBitmap],
-+    ) {
-+        let HashKeys::RowEncoded(keys) = keys else {
-+            unreachable!()
-+        };
-+        assert!(partitioner.num_partitions() == groupers.len());
-+        assert!(marks.len() == groupers.len());
-+
-+        unsafe {
-+            let mut mark = |hash: u64, key: &[u8]| {
-+                let p = partitioner.hash_to_partition(hash);
-+                let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(p);
-+                let grouper = &*(dyn_grouper as *const dyn Grouper as *const RowEncodedHashGrouper);
-+                if let Some(group_idx) = grouper.group_idx(hash, key) {
-+                    marks
-+                        .get_unchecked_mut(p)
-+                        .set_unchecked(group_idx as usize, true);
-+                }
-+            };
-+
-+            if keys.keys.has_nulls() {
-+                for (idx, hash) in keys.hashes.values_iter().enumerate_idx() {
-+                    if let Some(key) = keys.keys.get_unchecked(idx as usize) {
-+                        mark(*hash, key);
-+                    }
-+                }
-+            } else {
-+                for (hash, key) in keys.hashes.values_iter().zip(keys.keys.values_iter()) {
-+                    mark(*hash, key);
-+                }
-+            }
-+        }
-+    }
-+
-     unsafe fn probe_subset(
-         &self,
-         keys: &HashKeys,
-```
-
-**File**: `crates/polars-expr/src/groups/single_key.rs` (modified, +19/-0)
-```diff
-@@ -516,6 +516,25 @@ where
-         });
-     }
- 
-+    /// # Safety
-+    /// All groupers must be a SingleKeyHashGrouper<T>.
-+    unsafe fn mark_groups_partitioned_groupers(
-+        &self,
-+        groupers: &[Box<dyn Grouper>],
-+        hash_keys: &HashKeys,
-+        partitioner: &HashPartitioner,
-+        marks: &mut [MutableBitmap],
-+    ) {
-+        assert!(marks.len() == groupers.len());
-+        Self::probe_partitions(groupers, hash_keys, partitioner, |_idx, found| {
-+            if let Some((p, group_idx)) = found {
-+                marks
-+                    .get_unchecked_mut(p)
-+                    .set_unchecked(group_idx as usize, true);
-+            }
-+        });
-+    }
-+
-     unsafe fn probe_subset(
-         &self,
-         hash_keys: &HashKeys,
-```
-
-**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/build.rs` (modified, +15/-4)
-```diff
-@@ -335,14 +335,25 @@ impl BuildState {
-         } else {
-             Vec::new()
-         };
--        // Ordered joins and `is_in` probe the groupers of all partitions at once.
--        let groupers = if can_store {
--            Vec::new()
--        } else {
-+        // Ordered joins and `is_in` probe the groupers of all partitions at once, and so do
-+        // unordered joins with several partitions, all in memory. Their tables keep an empty
-+        // grouper.
-+        let groupers = if !can_store {
-             partitions
-                 .drain(..)
-                 .map(|p| p.table.unwrap().grouper)
-                 .collect()
-+        } else if writers.is_empty() && partitions.len() > 1 {
-+            partitions
-+                .iter_mut()
-+                .map(|p| {
-+                    let table = p.table.as_mut().unwrap();
-+                    let empty = table.grouper.new_empty();
-+                    core::mem::replace(&mut table.grouper, empty)
-+                })
-+                .collect()
-+        } else {
-+            Vec::new()
-         };
-         Ok(ProbeState {
-             partitions,
-```
-
-**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/mod.rs` (modified, +2/-0)
-```diff
-@@ -820,6 +820,7 @@ impl ComputeNode for SemiAntiJoinNode {
-                             ProbeState::partition_and_mark(
-                                 recv,
-                                 partitions,
-+                                groupers,
-                                 marks,
-                                 partitioner,
-                                 writers.next(),
-@@ -840,6 +841,7 @@ impl ComputeNode for SemiAntiJoinNode {
-                                     recv,
-                                     send,
-                                     partitions,
-+                                    groupers,
-                                     partitioner,
-                                     writers.next(),
-                                     &self.params,
-```
-
-**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/probe.rs` (modified, +58/-23)
-```diff
-@@ -31,7 +31,8 @@ pub struct SemiAntiTable {
- pub struct ProbeState {
-     /// The partitions of an unordered join that outputs rows.
-     pub partitions: Vec<JoinPartition<SemiAntiTable>>,
--    /// The grouper of each partition of an ordered join or `is_in`.
-+    /// The grouper of each partition of an ordered join, `is_in`, or a join with several
-+    /// partitions, all in memory. Empty otherwise.
-     pub groupers: Vec<Box<dyn Grouper>>,
-     pub partitioner: HashPartitioner,
-     /// When the left side is built: per probe pipeline and partition, the groups of the tables in
-@@ -137,11 +138,14 @@ impl ProbeState {
-     }
- 
-     /// Probes the tables in memory with the left rows and writes the rows of the stored partitions
--    /// with `writer`. Returns the max morsel sequence sent.
-+    /// with `writer`. Probes `groupers` at once if they're given. Returns the max morsel sequence
-+    /// sent.
-+    #[allow(clippy::too_many_arguments)]
-     pub async fn partition_and_probe(
-         mut recv: PortReceiver,
-         mut send: PortSender,
-         partitions: &[JoinPartition<SemiAntiTable>],
-+        groupers: &[Box<dyn Grouper>],
-         partitioner: &HashPartitioner,
-         mut writer: Option<&mut PartitionedWriter>,
-         params: &SemiAntiJoinParams,
-@@ -179,29 +183,45 @@ impl ProbeState {
-                 keys,
-                 mask: None,
-             };
--            frame.frame.rechunk_mut();
--            let split = split(&frame.keys, None, partitioner, nulls);
--
-             probe_match.clear();
--            if params.is_anti
--                && let Some(split) = &split
--            {
--                probe_match.extend_from_slice(split.partition(partitioner.num_partitions()));
--            }
--            for p in partitions {
--                let Some(table) = &p.table else {
--                    continue;
--                };
--                let rows = split
--                    .as_ref()
--                    .map(|split| split.partition(p.stored.index()));
--                let rows = rows_or_all(rows, &mut all_rows, df_height);
-+            let split = if !groupers.is_empty() {
-                 unsafe {
--                    table
--                        .grouper
--                        .probe_subset(&frame.keys, rows, params.is_anti, &mut probe_match)
-+                    groupers[0].probe_partitioned_groupers(
-+                        groupers,
-+                        &frame.keys,
-+                        partitioner,
-+                        params.is_anti,
-+                        &mut probe_match,
-+                    )
-                 };
--            }
-+                None
-+            } else {
-+                frame.frame.rechunk_mut();
-+                let split = split(&frame.keys, None, partitioner, nulls);
-+                if params.is_anti
-+                    && let Some(split) = &split
-+                {
-+                    probe_match.extend_from_slice(split.partition(partitioner.num_partitions()));
-+                }
-+                for p in partitions {
-+                    let Some(table) = &p.table else {
-+                        continue;
-+                    };
-+                    let rows = split
-+                        .as_ref()
-+                        .map(|split| split.partition(p.stored.index()));
-+                    let rows = rows_or_all(rows, &mut all_rows, df_height);
-+                    unsafe {
-+                        table.grouper.probe_subset(
-+                            &frame.keys,
-+                            rows,
-+                            params.is_anti,
-+                            &mut probe_match,
-+                        )
-+                    };
-+                }
-+                split
-+            };
- 
-             if !probe_match.is_empty() {
-                 let out_df = unsafe { frame.frame.take_slice_unchecked(&probe_match) };
-@@ -226,10 +246,12 @@ impl ProbeState {
-     }
- 
-     /// Marks the groups of the tables in memory that the right rows match, and writes the rows of
--    /// the stored partitions with `writer`.
-+    /// the stored partitions with `writer`. Probes `groupers` at once if they're given.
-+    #[allow(clippy::too_many_arguments)]
-     pub async fn partition_and_mark(
-         mut recv: PortReceiver,
-         partitions: &[JoinPartition<SemiAntiTable>],
-+        groupers: &[Box<dyn Grouper>],
-         marks: &mut [MutableBitmap],
-         partitioner: &HashPartitioner,
-         mut writer: Option<&mut PartitionedWriter>,
-@@ -253,6 +275,18 @@ impl ProbeState {
-                 &state.in_memory_exec_state,
-             )
-             .await?;
-+            if !groupers.is_empty() {
-+                unsafe {
-+                    groupers[0].mark_groups_partitioned_groupers(
-+                        groupers,
-+                        &keys,
-+                        partitioner,
-+                        marks,
-+                    )
-+                };
-+                continue;
-+            }
-+
-             let 
-```
-
----
-
-### Incident Patch 3: `ab14f980` (2026-12-04)
-**Commit Message**: fix: Return a scalar from `gather` with a scalar index (#31340)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/expr_to_ir.rs` (modified, +1/-1)
-```diff
-@@ -215,7 +215,7 @@ fn to_aexpr_impl_inner(expr: &Expr, ctx: &mut ExprToIRContext) -> PolarsResult<(
-                 AExpr::Gather {
-                     expr,
-                     idx,
--                    returns_scalar: *returns_scalar,
-+                    returns_scalar: *returns_scalar || is_scalar_ae(idx, ctx.arena),
-                     null_on_oob: *null_on_oob,
-                 },
-                 output_name,
-```
-
-**File**: `py-polars/tests/unit/datatypes/test_list.py` (modified, +1/-1)
-```diff
-@@ -695,7 +695,7 @@ def test_list_series_construction_with_dtype_11849_11878() -> None:
- def test_as_list_logical_type() -> None:
-     df = pl.select(timestamp=pl.date(2000, 1, 1), value=0)
-     assert df.group_by(True).agg(
--        pl.col("timestamp").gather(pl.col("value").arg_max())
-+        pl.col("timestamp").gather(pl.col("value").arg_sort())
-     ).to_dict(as_series=False) == {"literal": [True], "timestamp": [[date(2000, 1, 1)]]}
- 
- 
-```
-
-**File**: `py-polars/tests/unit/operations/test_gather.py` (modified, +40/-0)
-```diff
-@@ -865,3 +865,43 @@ def test_gather_nulls_at_one_end_keeps_sorted_flag_30428() -> None:
-     all_null = s[pl.Series([None, 0], dtype=pl.UInt32).sort()]
-     assert all_null.to_list() == [None, None]
-     assert all_null.max() is None
-+
-+
-+def test_gather_scalar_index_is_scalar() -> None:
-+    lf = pl.LazyFrame({"g": [1, 1, 2, 2], "x": [1, 2, 3, 4]})
-+    x = pl.col("x")
-+
-+    q = lf.group_by("g", maintain_order=True).agg(
-+        lit=x.gather(1), agg=x.gather(x.arg_max())
-+    )
-+    expected = pl.DataFrame({"g": [1, 2], "lit": [2, 4], "agg": [2, 4]})
-+    assert q.collect_schema() == expected.schema
-+    assert_frame_equal(q.collect(), expected)
-+
-+    q = lf.select(
-+        over=x.gather(1).over("g"), broadcast=x.gather(1), index=x.get(x.gather(0))
-+    )
-+    expected = pl.DataFrame(
-+        {"over": [2, 2, 4, 4], "broadcast": [2] * 4, "index": [2] * 4}
-+    )
-+    assert q.collect_schema() == expected.schema
-+    assert_frame_equal(q.collect(), expected)
-+
-+
-+def test_gather_non_scalar_index_per_group() -> None:
-+    lf = pl.LazyFrame({"g": [1, 1, 2, 2], "x": [1, 2, 3, 4], "i": [1, 0, 0, 0]})
-+    x = pl.col("x")
-+
-+    q = lf.group_by("g", maintain_order=True).agg(
-+        column=x.gather(pl.col("i")), series=x.gather([1, 0]), one_row=x.gather([1])
-+    )
-+    expected = pl.DataFrame(
-+        {
-+            "g": [1, 2],
-+            "column": [[2, 1], [3, 3]],
-+            "series": [[2, 1], [4, 3]],
-+            "one_row": [[2], [4]],
-+        }
-+    )
-+    assert q.collect_schema() == expected.schema
-+    assert_frame_equal(q.collect(), expected)
+                 ParquetType::GroupType {
+                     field_info: FieldInfo {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #31447** (closed): fix: Do not drop UDF values when the inferred output dtype is Null (@hsuxu929)
+- **PR #31446** (2026-12-07): deps: Bump serde-json (@dsprenkels)
 - **PR #31380** (2026-12-04): fix: Store the resolved output dtype of anonymous functions on the IR node (@ritchie46)
 - **PR #31379** (closed): fix(rust): round ties half away from zero when casting to Decimal (@mia03ther)
 - **PR #31375** (2026-12-04): perf: Probe all in-memory semi/anti join partitions in one pass (@ritchie46)
 - **PR #31374** (2026-12-04): refactor: Share nested query scope tracking between SQL outer column visitors (@ritchie46)
-- **PR #31370** (2026-12-04): fix: Support SQL `UPDATE`, `DELETE` and `MERGE` on Iceberg tables with position delete files of several data files (@kdn36)
-- **PR #31369** (2026-12-04): perf: Push predicates past Binary to String cast projections (@ritchie46)
 
 ---
 
@@ -2503,35 +2263,56 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Store the resolved output dtype of anonymous functions on the IR node
+## X. Read Parquet files with unknown `LogicalType` instead of erroring
 
 **RULE**:
-When implementing operations in `crates/polars-expr/src/planner.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-parquet/src/arrow/read/schema/convert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb50785e`: Store the resolved output dtype of anonymous functions on the IR node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b19b8de8`: Read Parquet files with unknown `LogicalType` instead of erroring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-expr/src/planner.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/schema/convert.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            output_field,
-            let function = function.into_inner().as_column_udf(output_field.dtype());
-                Arc::unwrap_or_clone(output_field),
+    let (logical_type, converted_type) = match primitive_type.logical_type {
+        // a logical type this reader doesn't know leaves only the physical type
+        Some(PrimitiveLogicalType::Unrecognized) => (None, None),
+        logical_type => (logical_type, primitive_type.converted_type),
+    };
+        PhysicalType::Int32 => from_int32(logical_type, converted_type),
+        PhysicalType::Int64 => from_int64(logical_type, converted_type),
+        PhysicalType::ByteArray => from_byte_array(&logical_type, &converted_type),
+        PhysicalType::FixedLenByteArray(length) => {
+            from_fixed_len_byte_array(length, logical_type, converted_type)
+        // A logical type this reader doesn't know leaves only the physical type (so an
+        // extension type, above, is kept only if its storage is that physical type)
+        (hint, _) if primitive_type.logical_type == Some(PrimitiveLogicalType::Unrecognized) => {
+            let is_physical = hint == dtype
+                || (is_byte_array && matches!(hint, D::Binary | D::LargeBinary | D::BinaryView));
+            return is_physical.then(|| dtype.clone());
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let output_field = expr_arena
-                .get(expression)
-                .to_field(&ToFieldContext::new(expr_arena, schema))?;
-
-            let function = function.into_inner().as_column_udf();
-                output_field,
+        PhysicalType::Int32 => {
+            from_int32(primitive_type.logical_type, primitive_type.converted_type)
+        },
+        PhysicalType::Int64 => {
+            from_int64(primitive_type.logical_type, primitive_type.converted_type)
+        },
+        PhysicalType::ByteArray => {
+            from_byte_array(&primitive_type.logical_type, &primitive_type.converted_type)
+        PhysicalType::FixedLenByteArray(length) => from_fixed_len_byte_array(
+            length,
+            primitive_type.logical_type,
+            primitive_type.converted_type,
+        ),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb50785e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b19b8de8` are properly handled with clean fallback behavior.

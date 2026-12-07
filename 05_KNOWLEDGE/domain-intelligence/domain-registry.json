@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T11:43:49.453Z",
+  "last_updated": "2026-12-07T12:03:37.714Z",
   "total_records": 3563,
   "domains": {
     "A": {
@@ -9667,10 +9667,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "9ed16d37d72111e7a1ee05745be4f175fb8be7617a356f89055a44c75cf69f17",
-      "created_at": "2026-12-07T07:39:05.635Z"
+      "content_hash": "b0861178e0d88b78b76b47d6b960ad580493f364e45c91c197bca204fccb7973",
+      "created_at": "2026-12-07T12:03:29.497Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10902,8 +10902,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "39b98c18f9f021ca7be6456337cf10f9204813d73437dab49e34c3406a62ddb3",
-      "created_at": "2026-12-05T04:20:11.052Z"
+      "content_hash": "2c44177778d5b4ee1a235ccede76001c787ff9b35cd157c870b4ad7094aa252b",
+      "created_at": "2026-12-07T12:03:37.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -18445,8 +18445,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "5cc93a6d0ae898614c3a2d56c05ea7929050a02610c4fc4013f1049e9169a9c9",
-      "created_at": "2026-12-04T20:24:54.340Z"
+      "content_hash": "988aabc3c8ae1a8e096c2c8b8c8a82cec6d567449c48fba03cdd2aceb482405a",
+      "created_at": "2026-12-07T12:03:18.779Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -18463,8 +18463,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "6b09cb671df95dca2c61da9aa4af93a74fd6bf790b4411620c25b5c39f14b61d",
-      "created_at": "2026-12-04T20:25:08.196Z"
+      "content_hash": "dfc020d4ed5619fa37f202f7068f64376870d5b09a4baea08dc38968fb8971ad",
+      "created_at": "2026-12-07T12:03:33.879Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -54413,8 +54413,8 @@
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "repository": "linkwarden/linkwarden",
-      "content_hash": "75681dd78a06e297a959e13dda155e7d9988a79dbce380b563cdeb679e858bd3",
-      "created_at": "2026-12-04T17:23:15.931Z"
+      "content_hash": "bedc82f62d70e15a95ecdce51ff026d5da660d0fd991e0f0feac375a5cf19955",
+      "created_at": "2026-12-07T12:03:23.197Z"
     },
     "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
@@ -54422,8 +54422,8 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-learnings-architecture-intelligence-linkwarden-linkwarden-.md",
       "repository": "linkwarden-linkwarden-learnings",
-      "content_hash": "31b4be183be8ebf7f1d683a64863040fd2d3b3848a22d469faeeba9208bef873",
-      "created_at": "2026-12-04T17:23:23.456Z"
+      "content_hash": "865858759a74f26dff7cdf5645ce86852971f95b5f03ad0ab734218cd042de17",
+      "created_at": "2026-12-07T12:03:35.439Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",

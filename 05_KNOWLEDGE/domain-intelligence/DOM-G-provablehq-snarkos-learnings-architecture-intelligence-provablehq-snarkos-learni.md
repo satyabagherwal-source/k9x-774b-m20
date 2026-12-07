@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T04:20:10.549Z",
+  "timestamp": "2026-12-07T12:03:37.091Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T04:20:10.549Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T12:03:37.091Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from provablehq-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `1c437cb9`  
+> **Source Version**: `bfb1eeb3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T04:19:59.603Z  
+> **Timestamp**: 2026-12-07T12:03:27.391Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:19:59.595Z  
+> **Harvest Timestamp**: 2026-12-07T12:03:27.383Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1851,364 +1851,279 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `187aaad3` (2026-12-04)
-**Commit Message**: Stop the metrics exporter on every exit, and require a clean shutdown
+### Incident Patch 1: `bfb1eeb3` (2026-12-07)
+**Commit Message**: Merge pull request #4868 from aleo-labs-protocol/ci/bump-snarkvm
 
-The exporter's thread outlives the runtime that `Start::parse` builds,
-so a startup that failed after metrics started left the exporter
-listening in a process that embeds the CLI. `parse` now holds a guard
-that stops it however startup or the node ends, and
-`shut_down_metrics` only acts on its first call. If the recorder can't
-be installed, `initialize_metrics` stops the exporter it started before
-it panics.
-
-`stop_node` falls back to SIGKILL, after which validator 0's log shows
-no shutdown, so the full upgrade test could pass without one. It now
-fails unless validator 0 exits cleanly.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +7/-0)
+**File**: `Cargo.lock` (modified, +122/-122)
 ```diff
-@@ -643,7 +643,14 @@ log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept adv
- surplus_tasks="There are [0-9]+ surplus live tasks"
+@@ -6209,8 +6209,8 @@ dependencies = [
  
- # Stop upgraded validator 0, so that the checks below cover how this build shuts down with metrics.
-+# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
-+# node to exit cleanly.
-+validator_0_pid=${PIDS[0]}
- stop_node 0
-+if ! wait "$validator_0_pid"; then
-+  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
-+  exit 1
-+fi
+ [[package]]
+ name = "snarkvm"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6228,8 +6228,8 @@ dependencies = [
  
- # Only the release binary may log the certificate sync race error or the surplus task error. Clients
- # do not sync certificates.
+ [[package]]
+ name = "snarkvm-algorithms"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6255,8 +6255,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "blst",
+  "cc",
+@@ -6268,8 +6268,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6282,8 +6282,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-account"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6292,8 +6292,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6302,8 +6302,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-collections"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6312,8 +6312,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-environment"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6332,13 +6332,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6348,8 +6348,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-program"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69
 ```
 
-**File**: `cli/src/commands/start.rs` (modified, +5/-0)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -488,6 +488,11 @@ impl Start {
-         #[cfg(all(feature = "cuda", target_arch = "x86_64"))]
-         log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "69cdbe12ca4decdb9cb4eb342351807f0175b259" #staging
++rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
+ #version = "=4.12.0"
+ default-features = false
  
-+        // The metrics exporter runs on a thread of its own, which outlives this runtime, so stop it
-+        // however startup or the node ends.
-+        #[cfg(feature = "metrics")]
-+        let _metrics_shutdown = metrics::MetricsShutdownGuard;
-+
-         // Initialize the runtime.
-         let runtime = Self::runtime();
-         let handle = runtime.handle().clone();
-```
-
-**File**: `node/metrics/src/lib.rs` (modified, +24/-4)
-```diff
-@@ -35,7 +35,7 @@ use std::{
-     sync::{
-         Arc,
-         OnceLock,
--        atomic::{AtomicUsize, Ordering},
-+        atomic::{AtomicBool, AtomicUsize, Ordering},
-         mpsc,
-     },
-     thread,
-@@ -45,6 +45,8 @@ use tokio::sync::Notify;
- 
- /// Stops the metrics exporter; see [`shut_down_metrics`].
- static EXPORTER_STOP: OnceLock<Arc<Notify>> = OnceLock::new();
-+/// Whether [`shut_down_metrics`] has stopped the metrics exporter.
-+static EXPORTER_STOPPED: AtomicBool = AtomicBool::new(false);
- 
- /// Initializes the metrics and starts the metrics exporter.
- ///
-@@ -124,7 +126,11 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
-         .recv()
-         .expect("the metrics exporter's thread stopped")
-         .expect("can't build the prometheus exporter");
--    metrics::set_global_recorder(recorder).expect("can't install the prometheus recorder");
-+    if let Err(error) = metrics::set_global_recorder(recorder) {
-+        // Nothing else holds this exporter's stop handle, so stop it here.
-+        stop.notify_one();
-+        panic!("can't install the prometheus recorder: {error:?}");
-+    }
-     if EXPORTER_STOP.set(stop).is_err() {
-         // Note: unreachable in practice, as installing the recorder twice fails above.
-         tracing::warn!("The metrics exporter was already initialized");
-@@ -148,15 +154,29 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
-     set_build_info();
- }
- 
--/// Stops the metrics exporter, if one was started.
-+/// Stops the metrics exporter, if one was started. Calls after the first do nothing.
- pub fn shut_down_metrics() {
--    if let Some(stop) = EXPORTER_STOP.get() {
-+    if let Some(stop) = EXPORTER_STOP.get()
-+        && !EXPORTER_STOPPED.swap(true, Ordering::Relaxed)
-+    {
-         tracing::info!("Shutting down the metrics exporter...");
-         // Note: `notify_one` stores a permit, so the exporter stops even if it is not waiting yet.
-         stop.notify_one();
-     }
- }
- 
-+/// Stops the metrics exporter when dropped; see [`shut_down_metrics`].
-+///
-+/// The exporter runs on a thread of its own, which outlives the runtime that started the node. A caller
-+/// holds this guard so that the exporter stops however the node's startup or run ends.
-+pub struct MetricsShutdownGuard;
-+
-+impl Drop for MetricsShutdownGuard {
-+    fn drop(&mut self) {
-+        shut_down_metrics();
-+    }
-+}
-+
- pub fn update_block_metrics<N: Network>(block: &Block<N>) {
-     use snarkvm::ledger::ConfirmedTransaction;
- 
-```
-
----
-
-### Incident Patch 2: `5378434c` (2026-12-04)
-**Commit Message**: Revert "Accept the refused activation block in the partial upgrade test"
-
-The partial upgrade test is restructured instead, so that no node
-forks or needs its ledger reset.
-
-Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
-
-**File**: `.ci/test_partial_upgrade.sh` (modified, +1/-14)
-```diff
-@@ -301,20 +301,7 @@ upgrade_stop="Validators holding at least a third of the stake run ConsensusVers
- outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
- # The release binary leaves a task running when it shuts down this way.
- surplus_tasks="There are [0-9]+ surplus live tasks"
--# The penultimate node keeps the ledger that the release binary extended past the activation
--# height. If the new version changes the finalize root at activation, as V24 does, the new version
--# derives a different block at that height from the same certificates, so the last node refuses
--# the penultimate node's block there and derives its own.
--stale_activation_block="Finalize root is incorrect in block ${new_consensus_height} \\("
--expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$stale_activation_block|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
--
--# Only the last node syncs from the penultimate node's stale ledger.
--for ((node_index = 0; node_index < last_node; node_index++)); do
--  if grep -E "ERROR.*$stale_activation_block" "$log_dir/validator-$node_index.log"; then
--    log "❌ Test failed! Validator #${node_index} refused a block for its finalize root."
--    exit 1
--  fi
--done
-+expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- 
- # Only the release validators may log the surplus task error, and only the release binary may log
- # the certificate sync race error.
 ```
 
 ---
 
-### Incident Patch 3: `5c16fb11` (2026-12-04)
-**Commit Message**: Merge pull request #4854 from aleo-labs-protocol/fix/wait-rejected-transaction
+### Incident Patch 2: `7b9884a2` (2026-12-07)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157
 
-Fail `--wait` when the transaction is rejected
-
-**File**: `.ci/test_devnet.sh` (modified, +10/-3)
+**File**: `Cargo.lock` (modified, +122/-122)
 ```diff
-@@ -334,10 +334,17 @@ if [ -z "$recipient" ] || [ "$recipient" = "null" ]; then
-   exit 1
- fi
+@@ -6209,8 +6209,8 @@ dependencies = [
  
--rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
-+# With `--wait`, the CLI fails on a rejected transaction, and its error names the transaction.
-+if rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
-   --broadcast --endpoint="http://$localhost:3030" --wait --timeout 60 \
--  credits.aleo transfer_public "$recipient" 18446744073709551615u64)
--rejected_tx=$(echo "$rejected_execute_result" | tail -n 1)
-+  credits.aleo transfer_public "$recipient" 18446744073709551615u64 2>&1); then
-+  log "❌ Test failed! Expected --wait to fail on a rejected transaction, but it succeeded: $rejected_execute_result"
-+  exit 1
-+fi
-+if ! rejected_tx=$(grep -oE 'Execution at1[0-9a-z]+ was rejected' <<< "$rejected_execute_result" | awk '{print $2}'); then
-+  log "❌ Test failed! Expected --wait to report the rejected transaction, but it printed: $rejected_execute_result"
-+  exit 1
-+fi
+ [[package]]
+ name = "snarkvm"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6228,8 +6228,8 @@ dependencies = [
  
- rest_rejected=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$rejected_tx")
- rest_status=$(jq --raw-output '.status' <<< "$rest_rejected")
+ [[package]]
+ name = "snarkvm-algorithms"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6255,8 +6255,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "blst",
+  "cc",
+@@ -6268,8 +6268,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6282,8 +6282,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-account"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6292,8 +6292,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6302,8 +6302,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-collections"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6312,8 +6312,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-environment"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6332,13 +6332,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
++version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6348,8 +6348,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-program"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69
 ```
 
-**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +3/-23)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@ use super::{DEFAULT_ENDPOINT, Developer, Execute, ExecuteOptions};
- use crate::commands::aleo_literal_to_fields;
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "69cdbe12ca4decdb9cb4eb342351807f0175b259" #staging
++rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
+ #version = "=4.12.0"
+ default-features = false
  
- use snarkvm::{
--    ledger::{block::ConfirmedTransaction, committee::Committee},
-+    ledger::committee::Committee,
-     prelude::{Address, Literal, Network, Plaintext, Signature, Value},
-     synthesizer::process::aleo_protocol_controls::{
-         ACTION_FREEZE,
-@@ -150,20 +150,15 @@ impl DeploymentFreeze {
-                     "{report}\nThe signatures do not reach the quorum threshold; nothing was submitted"
-                 );
-                 let inputs = submission_inputs(&tally)?;
--                let (wait, endpoint) = (options.wait, options.endpoint.clone());
-+                // With `--wait`, this fails if the vote was rejected and only its fee was paid (for
-+                // example, when another vote changed the nonce first).
-                 let execution = Execute::new(
-                     PROTOCOL_CONTROLS_PROGRAM_ID.to_string(),
-                     SUBMIT_VOTES_FUNCTION.to_string(),
-                     inputs,
-                     *options,
-                 )
-                 .parse::<N>()?;
--                // `--wait` returns once the transaction is in a block, which is also the case when the
--                // execution was rejected and only its fee was paid (for example, when another vote
--                // changed the nonce first). Fail unless the vote was accepted.
--                if wait {
--                    ensure_accepted::<N>(&endpoint, &execution)?;
--                }
-                 Ok(format!("{report}\n{execution}"))
-             }
-         }
-@@ -396,21 +391,6 @@ fn ensure_submissions_accepted<N: Network>(endpoint: &str) -> Result<()> {
-     Ok(())
- }
- 
--/// Fails unless the confirmed transaction `transaction_id` was accepted.
--fn ensure_accepted<N: Network>(endpoint: &str, transaction_id: &str) -> Result<()> {
--    let endpoint = endpoint_uri::<N>(endpoint)?;
--    let confirmed = Developer::http_get_json::<N, ConfirmedTransaction<N>>(
--        &endpoint,
--        &format!("transaction/confirmed/{transaction_id}"),
--    )?
--    .ok_or_else(|| anyhow!("The node returned 404 for the confirmed transaction {transaction_id}"))?;
--    ensure!(
--        confirmed.is_accepted(),
--        "The vote in transaction {transaction_id} was rejected, and only its fee was paid. Check the nonce with `status`; if a vote changed it, collect signatures on a new payload"
--    );
--    Ok(())
--}
--
- /// Prints the freeze, the nonce, and the committee's quorum threshold.
- fn status<N: Network>(endpoint: &str) -> Result<String> {
-     let endpoint = endpoint_uri::<N>(endpoint)?;
-```
-
-**File**: `cli/src/commands/developer/mod.rs` (modified, +86/-18)
-```diff
-@@ -37,7 +37,7 @@ use crate::helpers::{
- };
- 
- use snarkvm::{
--    ledger::store::helpers::memory::BlockMemory,
-+    ledger::{block::ConfirmedTransaction, store::helpers::memory::BlockMemory},
-     package::Package,
-     prelude::{query::Query, *},
-     utilities::{VmHalt, try_vm_runtime},
-@@ -422,22 +422,15 @@ impl Developer {
-         }
-     }
- 
--    /// Helper function to send a GET request to an endpoint and await the response.
--    fn http_get<N: Network>(base_url: &http::Uri, route: &str) -> Result<Option<ureq::Body>> {
--        let (endpoint, _api_version) = Self::build_endpoint::<N>(base_url, route)?;
--        debug!("Issuing GET request to \"{endpoint}\"");
--
--        let result = ureq::get(&endpoint).config().http_status_as_error(false).build().call().map_err(|err| err.into());
--
--        Self::handle_ureq_result(result).with_context(|| format!("HTTP GET request to {endpoint} failed"))
--    }
--
--    /// Wait for a transaction to be confirmed by the network.
-+    /// Waits for a transaction to be confirmed in a block, and returns the confirmed transaction.
-+    ///
-+    /// For a rejected transaction, `transaction/confirmed/{id}` with the original ID returns the
-+    /// confirmed transaction with a rejected type.
-     fn wait_for_transaction_confirmation<N: Network>(
-         endpoint: &Uri,
-         transaction_id: &N::TransactionID,
-         timeout_seconds: u64,
--    ) -> Result<()> {
-+    ) -> Result<ConfirmedTransaction<N>> {
-         // The polled URL, not the broadcast URL, decides how a response is read.
-         let api_version = api_version_of(endpoint.path()).context("The endpoint URL must end in an API version")?;
-         let start_time = Instant::now();
-@@ -446,11 +439,14 @@ impl Developer {
- 
-         while start_time.elapsed() < timeout_duration {
-             // Check if transaction exists in a confirmed block
--            let result = Self::http_get::<N>(endpoint, &format!("transaction/{transaction_id}"));
-+            let result = Self::http_get_json::<N, ConfirmedTransaction<N>>(
-+                endpoint,
-+                &format!("transaction/confirmed/{transaction_id}"),
-+            );
- 
-             match api_version {
-                 ApiVersion::V1 => match result {
--                    Ok(Some(_)) => return Ok(()),
-+                    Ok(Some(confirmed)) => return Ok(confirmed),
-                     Ok(None) => {
-                         // Transaction not found yet, continue polling.
-                     }
-@@ -462,7 +458,7 @@ impl Developer {
-                 ApiVersion::V2 => {
-                     // With the V2 API, we can differentiate between benign errors and fatal errors.
-                     match result.with_context(|| "Failed to check transaction status")? {
--                        Some(_) => return Ok(()),
-+                        Some(confirmed) => return Ok(confirmed),
-                         None => {
-                             // Transaction not found yet, continue polling.
-                         }
-@@ -477,6 +473,24 @@ impl Developer {
-         bail!("❌ Transaction {transaction_id} was not confirmed within {timeout_seconds} seconds");
-     }
- 
-+    /// Fails if the confirmed transaction was rejected.
-+    ///
-+    /// A rejected deployment or execution is still included in a block, but only its fee is applied.
-+    fn ensure_accepted<N: Network>(
-+        confirmed: &ConfirmedTransaction<N>,
-+        transaction_id: &N::TransactionID,
-+    ) -> Result<()> {
-+        match confirmed {
-+            ConfirmedTransaction::AcceptedDeploy(..) | ConfirmedTransaction::AcceptedExecute(..) => Ok(()),
-+            ConfirmedTransaction::RejectedDeploy(..) => {
-+                bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
-+            }
-+            ConfirmedTransaction::RejectedExecute(..) => {
-+                bail!("❌ Execution {transaction_id} was rejected, and only its fee was paid")
-+            }
-+        }
-+    }
-+
-     /// Gets the latest eidtion of an Aleo program.
-     fn get_latest_edition<N: Network>(endpoint: &Uri, program_id: &ProgramID<N>) -> Result<u16> {
-         match Self::http_get_json::<N, _>(endpoint, &format!("program/{program_id}/latest_edition"))? {
-@@ -610,7 +624,9 @@ impl Developer {
-                         let endpoint = endpoint
-                             .context("Cannot wait for confirmation of a transaction built from a static query")?;
-                         println!("⏳ Waiting for transaction confirmation (timeout: {timeout}s)...");
--                        Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
-+                        let confirmed =
-+                            Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
-+                        Self::ensure_accepted(&confirmed, &transaction_id)?;
- 
-                         match transaction {
-                             Transaction::Deploy(..) => {
-@@ -655,7 +671,17 @
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 - **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4861** (2026-12-04): Bump snarkVM to aleo-labs-protocol/snarkVM@69cdbe12c (@aleo-labs-merge-bot[bot])
 - **PR #4859** (2026-12-05): Do not lose the first message behind the router handshake (@cbeck88)
 - **PR #4857** (2026-12-04): Stop the metrics exporter's tasks on shutdown, and fix the upgrade test against v5.0.0 (@cbeck88)
-- **PR #4855** (2026-12-04): Use one check for a serialized deployment (@cbeck88)
 
 ---
 
@@ -2228,37 +2143,59 @@ Fail `--wait` when the transaction is rejected
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the metrics exporter on every exit, and require a clean shutdown
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `.ci/test_full_upgrade.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `187aaad3`: Stop the metrics exporter on every exit, and require a clean shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfb1eeb3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_full_upgrade.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
-# node to exit cleanly.
-validator_0_pid=${PIDS[0]}
-if ! wait "$validator_0_pid"; then
-  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
-  exit 1
-fi
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `187aaad3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfb1eeb3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

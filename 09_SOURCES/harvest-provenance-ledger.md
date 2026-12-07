@@ -16884,3 +16884,6 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `3996a5a3` | Multi-dimensional audit evidence | 2026-12-07T11:32:23.663Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `1ac54e35` | Multi-dimensional audit evidence | 2026-12-07T11:32:30.240Z |
 | `learn-github-psf-requests` | `https://github.com/psf/requests` | `76dfda3d` | Multi-dimensional audit evidence | 2026-12-07T11:43:36.594Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `0606143a` | Multi-dimensional audit evidence | 2026-12-07T12:03:17.955Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `a244b74b` | Multi-dimensional audit evidence | 2026-12-07T12:03:22.393Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `bfb1eeb3` | Multi-dimensional audit evidence | 2026-12-07T12:03:28.697Z |

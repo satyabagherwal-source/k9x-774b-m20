@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "1c437cb9",
+    "sourceVersion": "bfb1eeb3",
     "license": "Apache-2.0",
-    "contentHash": "e4e613f689f7c039ece1dfd5012d795cefd164995303e2187bf46bc21c65b1f7",
-    "lastHarvestedAt": "2026-12-05T04:20:00.881Z",
+    "contentHash": "0678fa93705c245da3bf6314a82cc976579e18127586f8d4a3e0e9dea5f3e434",
+    "lastHarvestedAt": "2026-12-07T12:03:28.697Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -7483,10 +7483,10 @@
     "repository": "linkwarden/linkwarden",
     "platform": "github",
     "sourceUrl": "https://github.com/linkwarden/linkwarden",
-    "sourceVersion": "45dbae62",
+    "sourceVersion": "a244b74b",
     "license": "AGPL-3.0",
-    "contentHash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
-    "lastHarvestedAt": "2026-12-04T17:23:15.147Z",
+    "contentHash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
+    "lastHarvestedAt": "2026-12-07T12:03:22.393Z",
     "learningId": "learn-github-linkwarden-linkwarden"
   },
   "databendlabs-databend": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "bb50785e",
+    "sourceVersion": "0606143a",
     "license": "MIT",
-    "contentHash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
-    "lastHarvestedAt": "2026-12-04T20:24:53.404Z",
+    "contentHash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
+    "lastHarvestedAt": "2026-12-07T12:03:17.955Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {

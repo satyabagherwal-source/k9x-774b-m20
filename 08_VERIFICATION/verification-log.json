@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-DZYL",
-    "timestamp": "2026-12-05T05:37:42.477Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-QQJ9",
-    "timestamp": "2026-12-05T05:47:36.789Z",
-    "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "15f2acff402a3ac5cc1c3d7c556030510b381678eb0d9c67fbd5fb40bd1ffeae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-QRQV",
-    "timestamp": "2026-12-05T05:47:38.359Z",
-    "repository": "Orange-OpenSource/hurl",
-    "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "7f802a7bf169a327d312c1b4e570ac469d2ee24ba672f79634c890c5e5a3e134",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-56M1",
     "timestamp": "2026-12-05T05:58:50.810Z",
     "repository": "BAAI/bge-small-en-v1.5",
@@ -7490,6 +7445,51 @@
     "repository": "psf/requests",
     "learningId": "learn-github-psf-requests",
     "contentHash": "93a2701361634733117110b69870cca1c5bf5973476ab8a96010c71a745af8eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-1KQL",
+    "timestamp": "2026-12-07T12:03:17.949Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-1O5V",
+    "timestamp": "2026-12-07T12:03:22.387Z",
+    "repository": "linkwarden/linkwarden",
+    "learningId": "learn-github-linkwarden-linkwarden",
+    "contentHash": "d71d324524e6358441393f324bee3adcea178abf34ea00ff8972487270398107",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-1T0Y",
+    "timestamp": "2026-12-07T12:03:28.690Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "0678fa93705c245da3bf6314a82cc976579e18127586f8d4a3e0e9dea5f3e434",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

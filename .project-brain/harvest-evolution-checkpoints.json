@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T11:43:49.925Z",
+  "last_updated": "2026-12-07T12:03:38.435Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T05:32:52.942Z",
@@ -108,7 +108,7 @@
       "staged_for_review": 1
     },
     "pola-rs-polars-learnings.md": {
-      "processed_at": "2026-12-04T20:25:07.331Z",
+      "processed_at": "2026-12-07T12:03:32.970Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -418,7 +418,7 @@
       "staged_for_review": 1
     },
     "linkwarden-linkwarden-learnings.md": {
-      "processed_at": "2026-12-04T17:23:22.655Z",
+      "processed_at": "2026-12-07T12:03:34.654Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2058,7 +2058,7 @@
       "staged_for_review": 0
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-05T04:20:09.780Z",
+      "processed_at": "2026-12-07T12:03:36.179Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4543,7 +4543,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8610,
+  "total_dossiers_evaluated": 8613,
   "total_canonical_promoted": 799,
-  "total_staged_for_review": 6470
+  "total_staged_for_review": 6473
 }

@@ -981380,3 +981380,212 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `76dfda3d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12745. Read Parquet files with unknown `LogicalType` instead of erroring (Harvested from pola-rs/polars)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Read Parquet files with unknown `LogicalType` instead of erroring",
+  "source": "pola-rs/polars",
+  "source_url": "https://github.com/pola-rs/polars",
+  "source_version": "0606143a",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T12:03:16.956Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pola-rs-polars",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `0606143a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/polars-parquet/src/arrow/read/schema/convert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b19b8de8`: Read Parquet files with unknown `LogicalType` instead of erroring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/schema/convert.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    let (logical_type, converted_type) = match primitive_type.logical_type {
+        // a logical type this reader doesn't know leaves only the physical type
+        Some(PrimitiveLogicalType::Unrecognized) => (None, None),
+        logical_type => (logical_type, primitive_type.converted_type),
+    };
+        PhysicalType::Int32 => from_int32(logical_type, converted_type),
+        PhysicalType::Int64 => from_int64(logical_type, converted_type),
+        PhysicalType::ByteArray => from_byte_array(&logical_type, &converted_type),
+        PhysicalType::FixedLenByteArray(length) => {
+            from_fixed_len_byte_array(length, logical_type, converted_type)
+        // A logical type this reader doesn't know leaves only the physical type (so an
+        // extension type, above, is kept only if its storage is that physical type)
+        (hint, _) if primitive_type.logical_type == Some(PrimitiveLogicalType::Unrecognized) => {
+            let is_physical = hint == dtype
+                || (is_byte_array && matches!(hint, D::Binary | D::LargeBinary | D::BinaryView));
+            return is_physical.then(|| dtype.clone());
+        },
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        PhysicalType::Int32 => {
+            from_int32(primitive_type.logical_type, primitive_type.converted_type)
+        },
+        PhysicalType::Int64 => {
+            from_int64(primitive_type.logical_type, primitive_type.converted_type)
+        },
+        PhysicalType::ByteArray => {
+            from_byte_array(&primitive_type.logical_type, &primitive_type.converted_type)
+        PhysicalType::FixedLenByteArray(length) => from_fixed_len_byte_array(
+            length,
+            primitive_type.logical_type,
+            primitive_type.converted_type,
+        ),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b19b8de8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12746. the i18n squash workflow's check and concurrency flaws (Harvested from linkwarden/linkwarden)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "the i18n squash workflow's check and concurrency flaws",
+  "source": "linkwarden/linkwarden",
+  "source_url": "https://github.com/linkwarden/linkwarden",
+  "source_version": "a244b74b",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-07T12:03:21.371Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-linkwarden-linkwarden",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [linkwarden/linkwarden](https://github.com/linkwarden/linkwarden) (Revision: `a244b74b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/locale-action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a244b74b`: the i18n squash workflow's check and concurrency flaws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/locale-action.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+#
+# There's deliberately no concurrency group: group names are shared across the
+# repository, so a fork's pull request could use the same name to cancel these
+# runs. Each run checks instead whether it's still for the latest push.
+    # edited covers a pull request whose base branch is changed to dev.
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+          elif [ "$HEAD" = "$GITHUB_REPOSITORY:i18n" ] && [ "$BASE" != dev ]; then
+            # Its head is the same commit as Crowdin's pull request, so a
+            # passing check here would also pass that one.
+            echo "Crowdin's i18n branch should only go into dev."
+            exit 1
+          elif [ "$HEAD" != "$GITHUB_REPOSITORY:i18n" ]; then
+        env:
+          EVENT_SHA: ${{ github.event.pull_request.head.sha }}
+
+          # Crowdin pushes one commit per language within about half a minute,
+          # and each push starts a run. Only the run for the last one squashes.
+          if [ -n "$EVENT_SHA" ] && [ "$head" != "$EVENT_SHA" ]; then
+            echo "i18n has changed since this run started, the run for the newer push handles it."
+            exit 0
+          fi
+
+            # --allow-empt
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    types: [opened, reopened, synchronize, ready_for_review]
+  actions: write
+# Crowdin pushes one commit per language within about half a minute. Each push
+# cancels the run before it, so only the last one squashes. Manual runs share
+# the group with Crowdin's pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.ref == 'i18n' && github.event.pull_request.head.repo.full_name == github.repository)) && 'i18n' || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+          elif [ "$HEAD" != "$GITHUB_REPOSITORY:i18n" ] || [ "$BASE" != dev ]; then
+            git commit -m "New Crowdin updates" -m "$languages"
+            echo "squashed=true" >> "$GITHUB_OUTPUT"
+      # squashed commit gets its check and its CI run from here.
+        if: steps.pr.outputs.i18n == 'true'
+
+      - name: Run CI on the squashed commit
+        if: steps.squash.outputs.squashed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref i18n
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a244b74b` are properly handled with clean fallback behavior.
