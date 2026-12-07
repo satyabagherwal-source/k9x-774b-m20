@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-4XFV",
-    "timestamp": "2026-12-05T02:14:41.995Z",
-    "repository": "llamaindex/OCRia-1",
-    "learningId": "learn-huggingface-llamaindex-ocria-1",
-    "contentHash": "5c62d9b9b6fdceccb19132b1c051da9c2e416db1ab61284ed69c11c920296a40",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-4YTC",
-    "timestamp": "2026-12-05T02:14:43.776Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-56QC",
     "timestamp": "2026-12-05T02:14:54.036Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VBIS",
+    "timestamp": "2026-12-07T05:54:31.060Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-VLUV",
+    "timestamp": "2026-12-07T05:54:44.455Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

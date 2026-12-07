@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `75c5ade9`  
+> **Source Version**: `b8239997`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:05:14.741Z  
+> **Timestamp**: 2026-12-07T05:54:42.682Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:05:14.735Z  
+> **Harvest Timestamp**: 2026-12-07T05:54:42.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32490 stars
+- **Stars / Engagement**: 32564 stars
 
 ---
 
@@ -2025,17 +2025,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16368** (2026-12-06): **[Bug] MySQL 批量执行多条 INSERT 时报错，同一脚本在 DataGrip 中执行正常**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.0  ### 问题描述 / Problem description  在 DBX 中执行包含多条 INSERT 的 SQL 脚本时报错；相同脚本在 DataGrip 中可以正常执行。 DBX 显示的错误信息为：MySQL batch returned fewer results than expected (expected 5, received 1).  <img width="1111" height="902" alt="e7f611fbac2bc5b6a5aaf5b66cb2fb59" src="https://github.com/user-attachments/assets/c3a012e2-f751-454a-b306-316a0abde70f" /> 1.复现步骤 在 DBX 中连接 MySQL 数据库并打开 SQL 编辑器。 放入包含多条 INSERT 的 SQL 脚本，各语句之间使用分号分隔。 批量执行这些语句。 DBX 显示上述错误。 在 DataGrip 中连接同一数据库，执行相同脚本，可以正常执行。 2.预期结果 DBX 能正常执行包含多条 INSERT 的脚本，并正确展示各条语句的执行结果或受影响行数。  ### 支持信息 / Support information  DBX 版本: v0.6.77 (0.6.77-beta.20261201.1) 运行环境: 桌面端 操作系统: macOS 27.2 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: mysql, plugin, redis, sqlserver  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+
 - **Issue #16357** (2026-12-06): **[Bug] v0.6.77 开启侧边栏附加信息后树中不显示**
   *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 v0.6.77 中开启导航侧边栏的附加信息（注释和对象大小）后，树结构没有显示这些信息。  ### 原始描述 v0.6.77 开启导航里的侧边栏附加信息（注释+对象大小）后树中不显示 (=^・ω・^=)
   **Post-Mortem & Fix Analysis**:
   > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16325  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
   > 重新安装软件已解决，关闭lssues
-
-- **Issue #16325** (2026-12-06): **[Bug] 开启侧边栏附加信息后不显示**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### 数据库类型和版本 Oracle  ### AI 摘要 v0.6.77 桌面端 Windows 11 开启侧边栏附加信息后不显示。数据库类型: oracle, sqlserver; 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14。  ### 原始描述 v0.6.77 开启侧边栏附加信息后不显示 DBX 版本: v0.6.77 (0.6.77-beta.20261201.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 数据库类型: oracle, sqlserver 本地驱动版本: oracle 0.1.81, oracle-oci 0.1.14
-  **Post-Mortem & Fix Analysis**:
-  > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示  <img width="838" height="608" alt="image" src="https://github.com/user-attachments/assets/906a6043-2d19-4399-a859-d0f4eb2b922b" />  
-  > > 麻烦补充一下，具体是开启的哪个选项，没有展示对应信息？我这里选择注释+大小，实测可以显示 >  > <img alt="image" width="838" height="608" src="https://private-user-images.githubusercontent.com/33259379/730678272-906a6043-2d19-4399-a859-d0f4eb2b922b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY0ODQ0ODgsIm5iZiI6MTc5NjQ4NDE4OCwicGF0aCI6Ii8zMzI1OTM3OS83MzA2NzgyNzItOTA2YTYwNDMtMmQxOS00Mzk5LWE4NTktZDBmNGViMmI5MjJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMDUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjA1VDE1MjMwOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE1MzBmNDhiYjRhMzg0ZjE3OTFkOWI5NDU3ZTZkMDM2MWIzNjMyZmNkNWQzZjAyYTYxYTQyYTFiZmJjMmU1NDImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gxfY01kpnuZr9YwSiAalSgAt2gwO0NyBfHlRtyXfJ9A">  重新安装软件后已解决
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2052,420 +2049,698 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bc6bb7c` (2026-12-05)
-**Commit Message**: fix(redis): cancel value searches without blocking the connection (#16352)
+### Incident Patch 1: `55c3ac2c` (2026-12-07)
+**Commit Message**: fix(tabs): keep the new-query action slot independent of overflow state (#16063)
 
-**File**: `Cargo.lock` (modified, +1/-0)
+* fix(tabs): keep the new-query action slot independent of overflow state
+
+* fix(tabs): keep new-query and tab-list slots apart in wrap layouts
+
+* Keep pinned tab action controls aligned to the first row
+
+---------
+
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/components/layout/EditorGroupTabBar.vue` (modified, +8/-6)
 ```diff
-@@ -2470,6 +2470,7 @@ dependencies = [
-  "serde",
-  "serde_json",
-  "tokio",
-+ "tokio-util",
- ]
- 
- [[package]]
+@@ -236,6 +236,11 @@ const closeTabsAfterLabel = computed(() => t(isVerticalLayout.value ? "contextMe
+ const isTwoRowLayout = computed(() => !isVerticalLayout.value && settingsStore.editorSettings.tabGroupRows === "two-row" && settingsStore.editorSettings.tabGroupMode !== "none");
+ const isWrapLayout = computed(() => !isVerticalLayout.value && settingsStore.editorSettings.tabLayout === "wrap");
+ const hasWrapRowLimit = computed(() => isWrapLayout.value && settingsStore.editorSettings.tabWrapMaxRows > 0);
++// The new-query button may only join the flex flow when nothing overlays the
++// row's right edge. Two-row mode keeps its tab-list arrow visible even with
++// wrap enabled, so there the button must stay in the reserved overlay slot
++// (arrow at right-0, button at right-7) instead of being covered by it.
++const isNewQueryActionOverlay = computed(() => !isWrapLayout.value || isTwoRowLayout.value);
+ // The icon-only collapse only exists in the vertical toolbar; horizontal
+ // placements must ignore the persisted collapse state entirely.
+ const isTabBarCollapsed = computed(() => isVerticalLayout.value && !!props.tabBarCollapsed);
+@@ -2771,7 +2776,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
+     </div>
+     <div
+       class="relative flex w-full min-w-0 shrink-0 overflow-hidden"
+-      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': showOverflowControl && canNewQuery }]"
++      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': canNewQuery && !isVerticalLayout && isNewQueryActionOverlay }]"
+     >
+       <LightDropdown
+         v-if="!isVerticalLayout && !isTwoRowLayout"
+@@ -2815,10 +2820,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
+           <template v-for="section in stripSections" :key="section.key">
+             <div
+               class="tab-section-frame"
+-              :class="[
+-                isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''],
+-                { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && section.key === stripSections[0]?.key && showOverflowControl },
+-              ]"
++              :class="[isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''], { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && !isWrapLayout && section.key === stripSections[0]?.key }]"
+             >
+               <div
+                 v-if="!isWrapLayout && hasHorizontalFixedRows && (tabSectionScroll(section.key).hasTabOverflow.value || tabSectionHasOverflow(section.key))"
+@@ -3068,7 +3070,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
+             type="button"
+             data-new-query-tab
+             class="tab-bar-action-button inline-flex shrink-0 self-center items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+-            :class="showOverflowControl ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
++            :class="isNewQueryActionOverlay ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
+             :aria-label="t('toolbar.newQuery')"
+             @click="toolbar?.newQuery(groupId)"
+           >
 ```
 
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
+**File**: `apps/desktop/src/components/layout/__tests__/EditorGroupTabBar.behavior.spec.ts` (modified, +145/-0)
 ```diff
-@@ -1456,6 +1456,7 @@ dependencies = [
-  "serde",
-  "serde_json",
-  "tokio",
-+ "tokio-util",
- ]
- 
- [[package]]
-```
-
-**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.expiry.spec.ts` (modified, +5/-5)
-```diff
-@@ -2885,12 +2885,12 @@ describe("RedisKeyBrowser connection default key scope", () => {
-     expect(mocks.redisScanValues).not.toHaveBeenCalled();
-     expect(groupRowOrUndefined("order")).toBeDefined();
-     await submitKeySearch("value-needle");
--    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all");
-+    expect(mocks.redisScanValues).toHaveBeenCalledWith("connection", 0, 0, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
-     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1+ keys");
-     clickButtonWithText("redis.fetchAllKeys");
-     await settle();
-     await vi.waitFor(() => expect(document.body.textContent).not.toContain("redis.stopFetchAll"));
--    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all");
-+    expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 7, "order:*", "value-needle", 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
-     expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("2 keys");
-     expect(groupRowOrUndefined("session")).toBeUndefined();
-     await submitKeySearch("");
-@@ -3011,7 +3011,7 @@ describe("RedisKeyBrowser connection default key scope", () => {
-     }
-     const query = valueSearch ? "value-needle" : first.key_display;
-     await submitKeySearch(query);
--    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
-+    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
-     const scanCalls = valueSearch ? mocks.redisScanValues.mock.calls.length : mocks.redisScanKeysBatch.mock.calls.length;
-     mocks.redisGetValue.mockResolvedValue({ ...redisValue(created.key_raw), key_display: created.key_display });
-     await openCreateDialog();
-@@ -3020,11 +3020,11 @@ describe("RedisKeyBrowser connection default key scope", () => {
-     await submitCreate();
-     expect(mocks.redisSetString).toHaveBeenCalledWith("connection", 0, created.key_raw, "value");
-     expect(requiredElement<HTMLInputElement>("[data-redis-search-input]").value).toBe(query);
--    expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys");
-+    await vi.waitFor(() => expect(requiredElement<HTMLElement>(".redis-key-count").textContent).toBe("1 keys"));
-     expect(document.querySelector(`[data-redis-leaf="${created.key_raw}"]`)).toBeNull();
-     if (valueSearch) {
-       expect(mocks.redisScanValues).toHaveBeenCalledTimes(scanCalls + 1);
--      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all");
-+      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "order:*", query, 100, mode === "all", expect.objectContaining({ signal: expect.any(AbortSignal) }));
-     } else {
-       expect(mocks.redisScanKeysBatch).toHaveBeenCalledTimes(scanCalls + 1);
-       expect(mocks.redisScanKeysBatch.mock.calls[mocks.redisScanKeysBatch.mock.calls.length - 1]?.[3]).toBe(query);
-```
-
-**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.infiniteScroll.spec.ts` (modified, +74/-14)
-```diff
-@@ -691,6 +691,59 @@ function clickFetchAll(host: HTMLElement) {
-   button!.click();
- }
- 
-+describe("RedisKeyBrowser value search cancellation (issue #16301)", () => {
-+  it.each(["value", "all"] as const)("stops a pending %s page, retains its partial hits, and can resume from zero", async (mode) => {
-+    const aborted = vi.fn();
-+    mocks.redisScanValues
-+      .mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
-+        return new Promise((resolve) => {
-+          controls?.onProgress({ checked: 32, matched: 1 });
-+          controls?.signal.addEventListener("abort", () => {
-+            aborted();
-+            resolve({ cursor: 0, keys: [keyInfo("partial-match")], total_keys: 1000, cancelled: true });
-+          });
-+        });
-+      })
-+      .mockResolvedValueOnce({ cursor: 0, keys: [keyInfo("partial-match"), keyInfo("next-match")], total_keys: 1000 });
-+
-+    const host = mountBrowser();
-+    await settleThoroughly();
-+    await searchByValue(host, mode);
-+    expect(host.textContent).toContain("redis.valueSearchProgress");
-+    const stop = Array.from(host.querySelectorAll("button")).find((button) => button.textContent?.trim() === "redis.collectionSearchStop");
-+    expect(stop).toBeDefined();
-+    stop!.click();
-+    await vi.waitFor(() => expect(host.textContent).toContain("partial-match"));
-+
-+    expect(aborted).toHaveBeenCalledOnce();
-+    expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
-+    clickLoadMore(host);
-+    await vi.waitFor(() => expect(host.textContent).toContain("next-match"));
-+    expect(mocks.redisScanValues.mock.calls[1]?.[2]).toBe(0);
-+    expect(host.textContent?.match(/partial-match/g)).toHaveLength(1);
-+  });
-+
-+  it("cancels the old page when switching back to keys and ignores its late hits", async () => {
-+    const partialPage = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number; cancelled: boolean }>();
-+    const aborted = vi.fn();
-+    mocks.redisScanValues.mockImplementationOnce((_id, _db, _cursor, _pattern, _query, _count, _all, controls) => {
-+      controls?.signal.addEventListener("abort", aborted);
-+      return partialPage.promise;
-+    });
-+    const host = mountBrowser();
-+    await settleThoroughly();
-+    await searchByValue(host, "all");
-+
-+    mocks.redisScanKeysBatch.mockResolvedValue({ cursor: 0, keys: [keyInfo("needle-key")], total_keys: 1 });
-+    host.querySelectorAll<HTMLButtonElement>(".redis-search-mode-button")[0]!.click();
-+    await vi.waitFor(() => expect(host.textContent).toContain("needle-key"));
-+    expect(aborted).toHaveBeenCalledOnce();
-+    partialPage.resolve({ cursor: 0, keys: [keyInfo("stale-match")], total_keys: 1000, cancelled: true });
-+    await settleThoroughly();
-+    expect(host.textContent).not.toContain("stale-match");
-+  });
-+});
-+
- describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
-   describe.each([
-     ["value", false],
-@@ -710,14 +763,14 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
-       await settleThoroughly(10);
- 
-       expect(mocks.redisScanValues).toHaveBeenCalledTimes(1);
--      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth);
-+      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 0, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
-       expect(host.textContent).toContain("redis.fetchMoreKeys");
- 
-       clickLoadMore(host);
-       await settleThoroughly(10);
- 
-       expect(mocks.redisScanValues).toHaveBeenCalledTimes(2);
--      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth);
-+      expect(mocks.redisScanValues).toHaveBeenLastCalledWith("connection", 0, 41, "*", "needle", pageSize, searchBoth, expect.objectContaining({ signal: expect.any(AbortSignal) }));
-       expect(host.textContent).toContain("redis.fetchMoreKeys");
-     });
- 
-@@ -736,16 +789,23 @@ describe("RedisKeyBrowser bounded value search (issue #7779)", () => {
-       clickFetchAll(host);
-       await settleThoroughly();
- 
--      expect(mocks.redisScanValues.mock.calls).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
-+      expect(mocks.redisScanValues.mock.calls.map((args) => args.slice(0, 7))).toEqual([0, 11, 12].map((cursor) => ["connection", 0, cursor, "*", "needle", pageSize, searchBoth]));
-       expect(host.textContent).toContain("last");
-     });
- 
--    it("stops Fetch all after the in-flight configured page and retains its prior cursor", async () => {
-+    it("stops Fetch all during a page, publishes partial hits, and resumes at that page", async () => {
-       mocks.redisScanPageSize = 5000;
--      const pending = deferred<{ cursor: number; keys: RedisKeyInfo[]; total_keys: number }>();
-+      const aborted = vi.fn();
-       mocks.redisScanValues
-         .mockResolvedVal
-```
-
-**File**: `apps/desktop/src/components/redis/RedisKeyBrowser.vue` (modified, +69/-22)
-```diff
-@@ -69,6 +69,7 @@ import { redisFuzzySearchScanBudget, createRedisKeyPatternMatcher, redisKeySearc
- import { filterRedisKeyTemplates, resolveRedisKeyTemplates } from "@/lib/redis/redisKeyTemplates";
- import { forgetRedisKeySearchHistory, loadRedisKeySearchHistory, rememberRedisKeySearchHistory, type RedisKeySearchHistoryScope } from "@/lib/redis/redisKeySearchHistory";
- import { REDIS_SCAN_PAGE_SIZE_DEFAULT } from "@/lib/redis/redisKeyPattern";
-+import type { RedisValueScanProgress } from "@/lib/backend/redisValueScan";
- import { REDIS_FETCH_ALL_SCAN_COUNT, redisFetchAllShouldInlineMetadata, trimRedisMetadataBackfillQueue } from "@/lib/redis/redisKeyMetadata";
- import { chunkRedisKeyRaws, collectUniqueRedisKeys } from "@/lib/redis/redisKeyBatch";
- import { getRedisCreateKeyTypeHelp, redisCreateKeyTypeHelpOptionOnOpen, shouldActivateRedisCreateKeyTypeHelpOnFocus } from "@/lib/redis/redisCreateKeyTypeHelp";
-@@ -155,6 +156,8 @@ let flatKeyByRaw = new Map<string, RedisKeyInfo>();
- const loading = ref(false);
- const loadingMore = ref(false);
- const searchPending = ref(false);
-+const activeValueScan = shallowRef<{ controller: AbortController; progress: RedisValueScanProgress; stopping: boolean } | null>(null);
-+const valueSearchPaused = shallowRef(false);
- const isFetchingAll = ref(false);
- const fetchAllSnapshotComplete = ref(false);
- const fetchAllStopRequested = ref(false);
-@@ -1366,6 +1369,9 @@ function mergeTree(newKeys: RedisKeyInfo[]) {
- }
- 
- function invalidateScanRequests(resetAutoLoadBudget = true): number {
-+  const oldValueScan = activeValueScan.value;
-+  activeValueScan.value = null;
-+  oldValueScan?.controller.abort();
-   rollbackFetchAllPublication();
-   deactivateFetchAllVisibleRows();
-   // Keep invalidation authoritative even when the old Fetch All continuation
-@@ -1392,10 +1398,35 @@ function isCurrentScanOperation(requestId: number, operationId?: number): boolea
-   return requestId === searchRequestId && (operationId === undefined || operationId === loadMoreOperationId);
- }
- 
-+async function fetchValueScanPage(cursor: number, pattern: string): Promise<RedisScanResult> {
-+  const controller = new AbortController();
-+  activeValueScan.value = { controller, progress: { checked: 0, matched: 0 }, stopping: false };
-+  try {
-+    return await api.redisScanValues(props.connectionId, props.db, cursor, pattern, valueQuery.value, redisScanPageSize.value, searchMode.value === "all", {
-+      signal: controller.signal,
-+      onProgress(progress) {
-+        const scan = activeValueScan.value;
-+        if (scan?.controller === controller) activeValueScan.value = { ...scan, progress };
-+      },
-+    });
-+  } finally {
-+    if (activeValueScan.value?.controller === controller) activeValueScan.value = null;
-+  }
-+}
-+
-+function stopValueSearch() {
-+  const scan = activeValueScan.value;
-+  if (!scan || scan.stopping) return;
-+  valueSearchPaused.value = true;
-+  if (isFetchingAll.value) fetchAllStopRequested.value = true;
-+  activeValueScan.value = { ...scan, stopping: true };
-+  scan.controller.abort();
-+}
-+
- async function fetchScanPage(requestId = searchRequestId, operationId?: number, iterationBudget?: ScanIterationBudget): Promise<RedisScanResult> {
-   const pageSize = redisScanPageSize.value;
-   if (isValueSearchMode.value && valueQuery.value) {
--    return filterScanResultToScope(await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, pageSize, searchMode.value === "all"));
-+    return filterScanResultToScope(await fetchValueScanPage(scanCursor.value, defaultScopePattern.value));
-   }
- 
-   // Keep each backend call small so a changed search can cancel between calls.
-@@ -1479,10 +1510,8 @@ interface ScanBatchPage {
- /// Batch-scan variant that performs multiple SCAN iterations server-side.
- /// Dramatically reduces frontend↔backend roundtrips for bulk loading.
- async function fetchScanBatchPage(maxIterations: number, options: { count?: number; includeTypes?: boolean } = {}): Promise<ScanBatchPage> {
--  // Value search cannot be batched because each key requires a GET.
--  // Keep its configured COUNT independent of the key-only bulk override.
-   if (isValueSearchMode.value && valueQuery.value) {
--    const scanned = await api.redisScanValues(props.connectionId, props.db, scanCursor.value, defaultScopePattern.value, valueQuery.value, redisScanPageSize.value, searchMode.value === "all");
-+    const scanned = await fetchValueScanPage(scanCursor.value, defaultScopePattern.value);
-     // The value scan never asks for inline metadata.
-     return { result: filterScanResultToScope(scanned), metadataKeyCount: 0 };
-   }
-@@ -1502,12 +1531,12 @@ function appendScanResult(result: RedisScanResult, options: { updateTree?: boole
-   }
-   const loadedCount = flatKeys.value.length + (options.buffer?.length ?? 0);
-   scanCursor.value = result.cursor;
--  hasMore.value = result.cursor !== 0;
-+  hasMore.value = result.cursor !== 0 || result.cancelled === true;
-   
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
-```diff
-@@ -5931,6 +5931,7 @@ export default withEnglishFallback({
-     keys: "{count} açar",
-     loadedKeys: "{loaded} / {total} açar yüklənib",
-     loadingKeys: "Açarlar yüklənir...",
-+    valueSearchProgress: "{checked} açar yoxlanıldı · {matched} uyğunluq",
-     searchingValues: "Dəyərlər axtarılır...",
-     searchingAll: "Açarlar və dəyərlər axtarılır...",
-     fetchMoreKeys: "Daha çox açar götür",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
-```diff
-@@ -8530,6 +8530,7 @@ export default {
-     keys: "{count} keys",
-     loadedKeys: "{loaded} / {total} keys loaded",
-     loadingKeys: "Loading keys...",
-+    valueSearchProgress: "Checked {checked} keys · matched {matched}",
-     searchingValues: "Searching values...",
-     searchingAll: "Searching keys and values...",
-     fetchMoreKeys: "Fetch more keys",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
-```diff
-@@ -7578,6 +7578,7 @@ export default withEnglishFallback({
-     keys: "{count} claves",
-     loadedKeys: "{loaded} / {total} claves cargadas",
-     loadingKeys: "Cargando claves...",
-+    valueSearchProgress: "{checked} claves examinadas · {matched} coincidencias",
-     searchingValues: "Buscando por valor...",
-     searchingAll: "Buscando claves y valores...",
-     fetchMoreKeys: "Obtener más claves",
-```
-
----
-
-### Incident Patch 2: `4cea758e` (2026-12-06)
-**Commit Message**: fix(ci): gate stale docs export manifests on frontend changes
-
-**File**: `.github/workflows/ci.yml` (modified, +11/-0)
-```diff
-@@ -53,6 +53,17 @@ jobs:
-       - name: Rebuild the docs export bundle
-         run: pnpm build:docs-export
- 
-+      # The manifest records only source hashes and dependency versions, so it is
-+      # byte-identical on every platform. Its sources all live under apps/desktop,
-+      # which the Rust-gated `docs_export_bundle_is_current` test never sees on a
-+      # frontend-only PR; gate here so such a PR cannot leave main stale.
-+      - name: Check the docs export manifest is current
-+        run: |
-+          if ! git diff --exit-code -- crates/dbx-core/assets/docs-export.manifest.json; then
-+            echo "::error file=crates/dbx-core/assets/docs-export.manifest.json::The docs export bundle is stale. Run 'pnpm build:docs-export' and commit crates/dbx-core/assets/."
-+            exit 1
-+          fi
-+
-       # continue-on-error for one cycle: every reproducibility observation
-       # so far was same-platform, and this job is ubuntu-24.04 x86_64 like
-       # every contributor's toolchain is lockfile-pinned to expect. If a
-```
-
----
-
-### Incident Patch 3: `24371c1c` (2026-12-06)
-**Commit Message**: fix(document): let the grid cancel follow-up document loads
-
-**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +4/-0)
-```diff
-@@ -3175,6 +3175,9 @@ defineExpose({ focusSearch });
-       :editable="documentStoreEditable"
-       :custom-save-handler="customSaveHandler"
-       :loading="loading"
-+      show-cancel
-+      :cancelling="documentLoadCancelling"
-+      :cancel-disabled="!documentLoadExecutionId || documentLoadCancelling"
-       :sql="documentStoreLabels.queryPreview"
-       :page-offset="page * pageSize"
-       :page-limit="pageSize"
-@@ -3186,6 +3189,7 @@ defineExpose({ focusSearch });
-       :count-total-rows="countExactDocumentTotal"
-       :full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? exportAllDocumentStoreDocuments : undefined"
-       :capture-full-export-result="documentStoreProvider.kind === 'mongodb' || documentStoreProvider.kind === 'dynamodb' || documentStoreProvider.kind === 'elasticsearch' ? captureDocumentStoreExport : undefined"
-+      @cancel="cancelDocumentLoad"
-       @sort="onSort"
-       @reload="refreshDocuments"
-       @paginate="(offset: number, limit: number) => paginate(offset, limit)"
-```
-
-**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (modified, +30/-1)
-```diff
-@@ -19,6 +19,9 @@ const backend = vi.hoisted(() => ({
- const dataGrid = vi.hoisted(() => ({
-   rows: [] as unknown[],
-   columns: [] as string[],
-+  showCancel: undefined as boolean | undefined,
-+  cancelDisabled: undefined as boolean | undefined,
-+  cancel: undefined as (() => void) | undefined,
- }));
- 
- const settings = vi.hoisted(() => ({
-@@ -78,8 +81,12 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
-       pageOffset: { type: Number, required: false },
-       pageLimit: { type: Number, required: false },
-       pageSizePreference: { type: String, required: false },
-+      showCancel: { type: Boolean, required: false },
-+      cancelDisabled: { type: Boolean, required: false },
-     },
--    setup(props, { expose }) {
-+    emits: ["cancel"],
-+    setup(props, { expose, emit }) {
-+      dataGrid.cancel = () => emit("cancel");
-       expose({
-         visibleColumnCount: 2,
-         displayableColumnCount: 2,
-@@ -104,6 +111,8 @@ vi.mock("@/components/grid/DataGrid.vue", () => ({
-         const result = props.result as { rows: unknown[]; columns?: string[] };
-         dataGrid.rows = result.rows;
-         dataGrid.columns = result.columns ?? [];
-+        dataGrid.showCancel = props.showCancel;
-+        dataGrid.cancelDisabled = props.cancelDisabled;
-         return h("div", { "data-testid": "data-grid" });
-       };
-     },
-@@ -241,6 +250,26 @@ describe("DocumentBrowser MongoDB page fetch (issue #16206)", () => {
-     expect(dataGrid.columns).toContain("name");
+@@ -325,6 +325,151 @@ describe("EditorGroupTabBar behavior", () => {
+     host.remove();
    });
  
-+  it("lets the grid stop the rest of a page once its first chunk is shown", async () => {
-+    backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
-+      if (skip === 0) return Promise.resolve(documentResult(0, limit));
-+      return new Promise(() => undefined);
-+    });
-+    backend.cancelQuery.mockResolvedValue(undefined);
++  it("keeps the new query slot out of flow before any overflow is measured", async () => {
++    const store = useQueryStore();
++    const settings = useSettingsStore();
++    settings.editorSettings.appLayout = "separated";
++    settings.editorSettings.tabGroupMode = "connection";
++    settings.editorSettings.tabGroupRows = "single";
++    settings.editorSettings.tabLayout = "scroll";
++    settings.editorSettings.tabPlacement = "top";
++    const id = store.createTab("pg-1", "app", "users", "data", "public");
++    const actions = createNoopEditorToolbarActions();
++    actions.canNewQuery = ref(true);
++    const { app, host } = mountBar(store.groups[0].id, [id], id, pinia, undefined, undefined, actions);
++    await settle();
 +
-+    await mountBrowser();
-+    await vi.waitFor(() => expect(dataGrid.rows).toHaveLength(200));
-+    expect(dataGrid.showCancel).toBe(true);
-+    expect(dataGrid.cancelDisabled).toBe(false);
++    // happy-dom cannot report overflow, so this is the "fits" branch. The button
++    // must already occupy its reserved slot: letting it enter/leave flow changed
++    // the measured strip width by 16px, which flipped showOverflowControl every
++    // frame and made the icon flicker at a nearly full row (#16019).
++    const actionControls = host.querySelector<HTMLElement>(".has-tab-action-controls");
++    const button = host.querySelector<HTMLButtonElement>("[data-new-query-tab]")!;
++    expect(actionControls, "the action slot must be reserved for as long as the button exists").not.toBeNull();
++    expect(button.classList.contains("absolute"), "the button must stay an overlay, never in flow").toBe(true);
++    expect(button.classList.contains("right-7")).toBe(true);
++    expect(button.classList.contains("mx-0.5")).toBe(false);
 +
-+    const inFlightChunkId = backend.documentFindDocuments.mock.calls[1][9];
-+    dataGrid.cancel?.();
-+    await vi.waitFor(() => expect(backend.cancelQuery).toHaveBeenCalledWith(inFlightChunkId));
-+    await flushUi();
-+    expect(dataGrid.rows).toHaveLength(200);
-+    expect(dataGrid.cancelDisabled).toBe(true);
++    app.unmount();
++    host.remove();
 +  });
 +
-   it("keeps loaded rows and shows the failure in the table view when a later chunk fails", async () => {
-     backend.documentFindDocuments.mockImplementation((_c: string, _db: string, _col: string, skip: number, limit: number) => {
-       if (skip === 0) return Promise.resolve(documentResult(0, limit));
++  it("keeps the pinned row's overflow gutter independent of the overflow state", async () => {
++    const store = useQueryStore();
++    const settings = useSettingsStore();
++    settings.editorSettings.appLayout = "separated";
++    settings.editorSettings.tabGroupMode = "none";
++    settings.editorSettings.tabGroupRows = "single";
++    settings.editorSettings.tabLayout = "scroll";
++    settings.editorSettings.tabPlacement = "top";
++    const pinnedId = store.createTab("pg-1", "app", "Pinned", "query");
++    const regularId = store.createTab("pg-1", "app", "Regular", "query");
++    store.tabs.find((tab) => tab.id === pinnedId)!.pinned = true;
++    const actions = createNoopEditorToolbarActions();
++    actions.canNewQuery = ref(true);
++    const { app, host } = mountBar(store.groups[0].id, [pinnedId, regularId], regularId, pinia, undefined, undefined, actions);
++    await settle();
++
++    // The first row shares its right edge with the action controls. Its
++    // reservation changes the row's measured width, so it must not follow
++    // showOverflowControl (#16019).
++    const frames = Array.from(host.querySelectorAll<HTMLElement>(".tab-section-frame"));
++    expect(frames).toHaveLength(2);
++    expect(frames[0]!.classList.contains("tab-section-frame--with-overflow-control")).toBe(true);
++    expect(frames[1]!.classList.contains("tab-section-frame--with-overflow-control")).toBe(false);
++
++    app.unmount();
++    host.remove();
++  });
++
++  it("keeps the new query button in flow in wrap layout", async () => {
++    const store = useQueryStore();
++    const settings = useSettingsStore();
++    settings.editorSettings.appLayout = "separated";
++    settings.editorSettings.tabGroupMode = "connection";
++    settings.editorSettings.tabGroupRows = "single";
++    settings.editorSettings.tabLayout = "wrap";
++    settings.editorSettings.tabPlacement = "top";
++    const id = store.createTab("pg-1", "app", "users", "data", "public");
++    const actions = createNoopEditorToolbarActions();
++    actions.canNewQuery = ref(true);
++    const { app, host } = mountBar(store.groups[0].id, [id], id, pinia, undefined, undefined, actions);
++    await settle();
++
++    // Wrap layout has no overflow arrow, so nothing needs a reserved overlay
++    // slot; the button keeps trailing the multi-row strip in flow.
++    const button = host.querySelector<HTMLButtonElement>("[data-new-query-tab]")!;
++    expect(button.classList.contains("absolute")).toBe(false);
++    expect(button.classList.contains("mx-0.5")).toBe(true);
++    expect(host.querySelector(".has-tab-action-controls")).toBeNull();
++
++    app.unmount();
++    host.remove();
++  });
++
++  it("keeps the new query and tab-list controls in separate slots in two-row wrap", async () => {
++    const store = useQueryStore();
++    const settings = useSettingsStore();
++    settings.editorSettings.appLayout = "separated";
++    settings.editorSettings.tabGroupMode = "connection";
++    settings.editorSettings.tabGroupRows = "two-row";
++    settings.editorSettings.tabLayout = "wrap";
++    settings.editorSettings.tabPlacement = "top";
++    const id = store.createTab("pg-1", "app", "users", "data", "public");
++    const actions = createNoopEditorToolbarActions();
++    actions.canNewQuery = ref(true);
++    acti
+```
+
+**File**: `apps/desktop/src/components/layout/appTabBar.css` (modified, +20/-11)
+```diff
+@@ -75,6 +75,7 @@
+   height: 100% !important;
+   min-height: 0;
+   align-items: stretch;
++  padding-inline-end: 0;
+ }
+ 
+ .horizontal-fixed-tabs-scroll:not(.wrap-mode) {
+@@ -195,8 +196,13 @@
+  * the strip re-widened — an endless per-frame flicker. A constant reservation
+  * keeps hasTabOverflow stable, so the arrow becomes a pure overlay that never
+  * alters the layout it is measured from. The overflow control stays at the far
+- * right; when the new-query button is also visible, the strip reserves both
+- * adjacent 28px action slots. */
++ * right; the new-query action slot is reserved for as long as the button exists
++ * (canNewQuery), NOT only while the arrow shows. Gating the action slot on
++ * showOverflowControl made the button jump between flow and an absolute
++ * overlay, which changed the strip width by 16px and rebuilt the same loop for
++ * any tab row whose content landed in that band (#16019). Two-row mode keeps
++ * the arrow visible even with wrap enabled, so the action slot also stays
++ * reserved there — the button would otherwise sit in flow under the arrow. */
+ .app-tab-bar:not(.horizontal-fixed-tabs):not(.vertical-tab-layout):is(:not(.tab-wrap-mode), .tab-two-row-groups) .app-tab-strip {
+   padding-inline-end: 2.5rem;
+ }
+@@ -236,15 +242,13 @@
+ }
+ 
+ /* In the fixed-row layout, only the first row shares its right edge with the
+- * action controls. The fixed row must retain the full width of its own strip. */
+-.horizontal-fixed-tabs .has-tab-overflow-control .app-tab-strip {
+-  padding-inline-end: 0;
+-}
+-
+-.horizontal-fixed-tabs > .has-tab-overflow-control {
+-  padding-inline-end: 0;
+-}
+-
++ * action controls. The fixed row must retain the full width of its own strip.
++ * The frame's reservation is applied unconditionally to that first row (not
++ * only while the arrow is visible) for the same reason as the single-row
++ * reservation above — a state-dependent frame padding is itself a measurement
++ * feedback loop (#16019). Wrap mode renders neither the arrow nor the overlay
++ * button, so it never carries this class: the gutter would only steal width
++ * from the row. */
+ .horizontal-fixed-tabs-scroll .tab-section-frame--with-overflow-control {
+   padding-inline-end: 35px;
+ }
+@@ -265,6 +269,11 @@
+   inset-inline-end: 0;
+ }
+ 
++/* Align the new-query overlay with the center of the 2.25rem first row. */
++.horizontal-fixed-tabs:not(.tab-wrap-mode) [data-new-query-tab] {
++  top: 1.125rem;
++}
++
+ .horizontal-fixed-tabs .tab-overflow-control {
+   box-sizing: border-box;
+   width: 28px;
+```
+
+---
+
+### Incident Patch 2: `b5f442a6` (2026-12-06)
+**Commit Message**: fix(tunnel): surface HTTP tunnel connection failures (#16349)
+
+* fix(tunnel): surface HTTP tunnel connection failures
+
+* fix(tunnel): preserve SQL errors on normal session closure
+
+---------
+
+Co-authored-by: changqing.li <[REDACTED_EMAIL]>
+
+**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +31/-24)
+```diff
+@@ -2661,18 +2661,21 @@ impl AppState {
+         }
+ 
+         // A static tunnel has already chosen the TCP port, even if it is 1433.
+-        db::sqlserver::connect_with_port_explicit_and_init_script(
+-            host,
+-            port,
+-            config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
+-            &config.username,
+-            &config.password,
+-            config.database.as_deref(),
+-            config.url_params.as_deref(),
+-            config.init_script.as_deref(),
+-            connect_timeout,
+-        )
+-        .await?;
++        self.http_tunnels
++            .with_connection_errors(host, port, |port| {
++                db::sqlserver::connect_with_port_explicit_and_init_script(
++                    host,
++                    port,
++                    config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
++                    &config.username,
++                    &config.password,
++                    config.database.as_deref(),
++                    config.url_params.as_deref(),
++                    config.init_script.as_deref(),
++                    connect_timeout,
++                )
++            })
++            .await?;
+         Ok(ConnectionTestResult::success("Connection successful"))
+     }
+ 
+@@ -2704,18 +2707,22 @@ impl AppState {
+             return Ok(PoolKind::agent(client));
+         }
+ 
+-        let client = db::sqlserver::connect_with_port_explicit_and_init_script(
+-            host,
+-            port,
+-            config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
+-            &config.username,
+-            &config.password,
+-            config.database.as_deref(),
+-            config.url_params.as_deref(),
+-            config.init_script.as_deref(),
+-            connect_timeout,
+-        )
+-        .await?;
++        let client = self
++            .http_tunnels
++            .with_connection_errors(host, port, |port| {
++                db::sqlserver::connect_with_port_explicit_and_init_script(
++                    host,
++                    port,
++                    config.sqlserver_port_explicit() || config.has_effective_transport_layers(),
++                    &config.username,
++                    &config.password,
++                    config.database.as_deref(),
++                    config.url_params.as_deref(),
++                    config.init_script.as_deref(),
++                    connect_timeout,
++                )
++            })
++            .await?;
+         Ok(PoolKind::SqlServer(Arc::new(tokio::sync::Mutex::new(client))))
+     }
+ 
+```
+
+**File**: `crates/dbx-driver-support/src/http_tunnel.rs` (modified, +354/-67)
+```diff
+@@ -2,22 +2,31 @@ use bytes::Bytes;
+ use reqwest::header::{HeaderValue, AUTHORIZATION, CONTENT_TYPE};
+ use reqwest::{Client, StatusCode, Url};
+ use std::collections::HashMap;
++use std::future::Future;
+ use std::sync::Arc;
+ use tokio::io::{AsyncReadExt, AsyncWriteExt};
+ use tokio::net::{TcpListener, TcpStream};
+-use tokio::sync::Mutex;
++use tokio::sync::{mpsc, Mutex};
+ use tokio::task::JoinHandle;
+ use tokio::time::{timeout, Duration};
++use tokio_util::task::AbortOnDropHandle;
+ use uuid::Uuid;
+ 
+ const DEFAULT_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+ const TCP_READ_BUFFER_SIZE: usize = 16 * 1024;
+ const HTTP_READ_WAIT_MS: u64 = 1_000;
+ const HTTP_REQUEST_TIMEOUT: Duration = Duration::from_secs(15);
++const MAX_ERROR_BODY_BYTES: usize = 1024;
+ 
+ #[derive(Default)]
+ pub struct HttpTunnelManager {
+-    tunnels: Mutex<HashMap<String, (JoinHandle<()>, u16)>>,
++    tunnels: Mutex<HashMap<String, HttpTunnel>>,
++}
++
++struct HttpTunnel {
++    handle: JoinHandle<()>,
++    local_port: u16,
++    script_endpoint: Option<Arc<HttpTunnelEndpoint>>,
+ }
+ 
+ impl HttpTunnelManager {
+@@ -37,7 +46,13 @@ impl HttpTunnelManager {
+         if let Some(local_port) = self.local_port(connection_id).await {
+             return Ok(local_port);
+         }
+-        let local_port = portpicker::pick_unused_port().ok_or("No available port")?;
++        let listener = TcpListener::bind(("127.0.0.1", 0))
++            .await
++            .map_err(|error| format!("Failed to bind HTTP tunnel local port: {error}"))?;
++        let local_port = listener
++            .local_addr()
++            .map_err(|error| format!("Failed to read HTTP tunnel listener address: {error}"))?
++            .port();
+         log::info!(
+             "[http-tunnel] starting dbx_tcp connection_id={} local_port={} url={} target={}:{} timeout_secs={}",
+             connection_id,
+@@ -47,21 +62,17 @@ impl HttpTunnelManager {
+             remote_port,
+             connect_timeout_secs
+         );
+-        let listener = TcpListener::bind(("127.0.0.1", local_port))
+-            .await
+-            .map_err(|e| format!("Failed to bind HTTP tunnel local port: {e}"))?;
+-
+         let endpoint =
+             Arc::new(HttpTunnelEndpoint::new(tunnel_url, token, connect_timeout_secs, remote_host, remote_port)?);
+-        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint));
++        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint.clone(), None));
+ 
+         let mut tunnels = self.tunnels.lock().await;
+-        if let Some((_, existing_port)) = tunnels.get(connection_id) {
++        if let Some(existing) = tunnels.get(connection_id) {
+             handle.abort();
+-            return Ok(*existing_port);
++            return Ok(existing.local_port);
+         }
+ 
+-        tunnels.insert(connection_id.to_string(), (handle, local_port));
++        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: Some(endpoint) });
+         Ok(local_port)
+     }
+ 
+@@ -103,11 +114,11 @@ impl HttpTunnelManager {
+         )?;
+         let handle = tokio::spawn(crate::navicat_mysql_tunnel::serve(listener, endpoint));
+         let mut tunnels = self.tunnels.lock().await;
+-        if let Some((_, existing_port)) = tunnels.get(connection_id) {
++        if let Some(existing) = tunnels.get(connection_id) {
+             handle.abort();
+-            return Ok(*existing_port);
++            return Ok(existing.local_port);
+         }
+-        tunnels.insert(connection_id.to_string(), (handle, local_port));
++        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: None });
+         Ok(local_port)
+     }
+ 
+@@ -149,38 +160,81 @@ impl HttpTunnelManager {
+         )?;
+         let handle = tokio::spawn(crate::sqlyog_mysql_tunnel::serve(listener, endpoint));
+         let mut tunnels = self.tunnels.lock().await;
+-        if let Some((_, existing_port)) = tunnels.get(connection_id) {
++        if let Some(existing) = tunnels.get(connection_id) {
+             handle.abort();
+-            return Ok(*existing_port);
++            return Ok(existing.local_port);
+         }
+-        tunnels.insert(connection_id.to_string(), (handle, local_port));
++        tunnels.insert(connection_id.to_string(), HttpTunnel { handle, local_port, script_endpoint: None });
+         Ok(local_port)
+     }
+ 
+     pub async fn local_port(&self, connection_id: &str) -> Option<u16> {
+-        self.tunnels.lock().await.get(connection_id).map(|(_, port)| *port)
++        self.tunnels.lock().await.get(connection_id).map(|tunnel| tunnel.local_port)
++    }
++
++    /// Report the first HTTP script failure from this dial attempt, including its retries.
++    pub async fn with_connection_errors<T, F>(
++        &self,
++        host: &str,
++        port: u16,
++        connect: impl FnOnce(u16) -> F,
++    ) -> Result<T, String>
++    where
++        F: Future<Output = Result<T, String>>,
++    {
++        if host != "127.0.0.1" {
++            re
+```
+
+**File**: `deploy/dbx_tunnel.php` (modified, +39/-6)
+```diff
+@@ -89,16 +89,15 @@ function handle_open(): void
+     touch($dir . DIRECTORY_SEPARATOR . 'out.queue');
+ 
+     if ($workerStartMethod === 'fastcgi') {
+-        respond_json(['ok' => true], false);
+-        fastcgi_finish_request();
+-        run_worker($dir, $host, $port, $connectTimeout);
++        run_worker($dir, $host, $port, $connectTimeout, true);
+         exit;
+     }
+ 
+     if (spawn_worker($dir, $host, $port, $connectTimeout)) {
+         if (wait_for_worker_start($dir, 2000)) {
+-            respond_json(['ok' => true]);
++            wait_for_worker_connection($dir, $connectTimeout);
+         }
++        touch($dir . DIRECTORY_SEPARATOR . 'close');
+         respond_error(500, 'PHP tunnel worker did not start');
+     }
+ 
+@@ -165,7 +164,7 @@ function handle_close(): void
+     respond_json(['ok' => true]);
+ }
+ 
+-function run_worker(string $dir, string $host, int $port, int $connectTimeout): void
++function run_worker(string $dir, string $host, int $port, int $connectTimeout, bool $finishFastcgiOnConnect = false): void
+ {
+     global $DBX_TUNNEL_MAX_SESSION_SECONDS;
+ 
+@@ -185,12 +184,23 @@ function run_worker(string $dir, string $host, int $port, int $connectTimeout):
+         STREAM_CLIENT_CONNECT
+     );
+     if (!$socket) {
+-        write_error($dir, 'Failed to connect target database: ' . $errstr);
++        $message = 'Failed to connect target database: ' . $errstr;
++        write_error($dir, $message);
+         mark_closed($dir);
++        if ($finishFastcgiOnConnect) {
++            respond_error(502, $message);
++        }
+         return;
+     }
+ 
+     stream_set_blocking($socket, false);
++    if ($finishFastcgiOnConnect) {
++        respond_json(['ok' => true], false);
++        fastcgi_finish_request();
++    } else {
++        touch($dir . DIRECTORY_SEPARATOR . 'worker.connected');
++    }
++
+     $expiresAt = time() + $DBX_TUNNEL_MAX_SESSION_SECONDS;
+     $lastActivity = time();
+     $idlePolls = 0;
+@@ -320,6 +330,29 @@ function wait_for_worker_start(string $dir, int $timeoutMs): bool
+     return false;
+ }
+ 
++function wait_for_worker_connection(string $dir, int $connectTimeout): void
++{
++    $executionLimit = (int) ini_get('max_execution_time');
++    $workerWaitBudget = $connectTimeout + 15;
++    if ($executionLimit > 0 && $executionLimit < $workerWaitBudget && function_exists('set_time_limit')) {
++        @set_time_limit($workerWaitBudget);
++    }
++
++    $deadline = microtime(true) + $connectTimeout + 1;
++    do {
++        if (is_file($dir . DIRECTORY_SEPARATOR . 'worker.connected')) {
++            respond_json(['ok' => true]);
++        }
++        if (is_file($dir . DIRECTORY_SEPARATOR . 'closed')) {
++            ensure_session_alive($dir);
++        }
++        usleep(20000);
++    } while (microtime(true) < $deadline);
++
++    touch($dir . DIRECTORY_SEPARATOR . 'close');
++    respond_error(504, 'Timed out waiting for the tunnel worker to connect to the target database');
++}
++
+ function append_chunk(string $dir, string $name, string $data): void
+ {
+     if ($data === '') {
+```
+
+**File**: `deploy/tests/http_tunnel_worker_test.php` (modified, +85/-0)
+```diff
+@@ -37,6 +37,10 @@
+     $address = stream_socket_get_name($server, false);
+     $port = (int) substr((string) strrchr($address, ':'), 1);
+ 
++    if (PHP_OS_FAMILY !== 'Windows') {
++        assert_http_open_waits_for_target($baseDir, $server, $port);
++    }
++
+     $script = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'dbx_tunnel.php';
+     $command = escapeshellarg(PHP_BINARY)
+         . ' ' . escapeshellarg($script)
+@@ -110,6 +114,87 @@
+     }
+ }
+ 
++function assert_http_open_waits_for_target(string $baseDir, $target, int $targetPort): void
++{
++    $portProbe = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
++    if ($portProbe === false) {
++        throw new RuntimeException('Failed to reserve local HTTP test port: ' . $errstr);
++    }
++    $address = stream_socket_get_name($portProbe, false);
++    fclose($portProbe);
++
++    $stateDir = $baseDir . DIRECTORY_SEPARATOR . 'http';
++    $httpLog = $baseDir . DIRECTORY_SEPARATOR . 'php-http.log';
++    $token = bin2hex(random_bytes(16));
++    $http = proc_open(
++        [PHP_BINARY, '-S', $address, '-t', dirname(__DIR__)],
++        [1 => ['file', $httpLog, 'a'], 2 => ['file', $httpLog, 'a']],
++        $pipes,
++        null,
++        [
++            'DBX_TUNNEL_TOKEN' => $token,
++            'DBX_TUNNEL_DIR' => $stateDir,
++        ]
++    );
++    if (!is_resource($http)) {
++        throw new RuntimeException('Failed to start PHP HTTP tunnel test server');
++    }
++
++    try {
++        $deadline = microtime(true) + 3;
++        do {
++            $socket = @stream_socket_client('tcp://' . $address, $errno, $errstr, 0.1);
++            if ($socket !== false) {
++                fclose($socket);
++                break;
++            }
++            if (microtime(true) >= $deadline) {
++                throw new RuntimeException('PHP HTTP tunnel test server did not start: ' . $errstr);
++            }
++            usleep(10000);
++        } while (true);
++
++        // Reserve a separate TCP port without listening.
++        $closedTarget = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr, STREAM_SERVER_BIND);
++        if ($closedTarget === false) {
++            throw new RuntimeException('Failed to reserve closed target port: ' . $errstr);
++        }
++        try {
++            $closedAddress = stream_socket_get_name($closedTarget, false);
++            $closedPort = (int) substr((string) strrchr($closedAddress, ':'), 1);
++            $context = stream_context_create(['http' => [
++                'method' => 'POST',
++                'header' => "X-DBX-Tunnel-Token: $token\r\n",
++                'ignore_errors' => true,
++                'timeout' => 4,
++            ]]);
++            $script = 'http://' . $address . '/dbx_tunnel.php?';
++            $open = 'dbx_action=open&dbx_target_host=127.0.0.1&dbx_connect_timeout=1&dbx_target_port=';
++            $body = file_get_contents($script . $open . $closedPort . '&dbx_session=closed123', false, $context);
++            assert_same(true, str_contains($http_response_header[0] ?? '', ' 502 '), 'open reports a refused target');
++            assert_same(true, str_contains((string) $body, 'Failed to connect target database'), 'open retains the target error');
++
++            $body = file_get_contents($script . $open . $targetPort . '&dbx_session=ready123', false, $context);
++            assert_same(true, str_contains($http_response_header[0] ?? '', ' 200 '), 'open succeeds for a reachable target');
++            assert_same('{"ok":true}', $body, 'open preserves the success response');
++            $peer = stream_socket_accept($target, 1);
++            assert_same(true, is_resource($peer), 'worker connects to the target');
++            fclose($peer);
++            file_get_contents($script . 'dbx_action=close&dbx_session=ready123', false, $context);
++            wait_for_path($stateDir . '/ready123/closed', 2);
++        } finally {
++            fclose($closedTarget);
++        }
++    } finally {
++        proc_terminate($http);
++        proc_close($http);
++        foreach (glob($stateDir . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
++            remove_dir($dir);
++        }
++        @rmdir($stateDir);
++    }
++}
++
+ function read_exact_with_timeout($socket, int $length, float $timeoutSeconds): string
+ {
+     $data = '';
+```
+
+---
+
+### Incident Patch 3: `b8239997` (2026-12-07)
+**Commit Message**: fix(storage): log the failing stage of secret-store migration
+
+**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +12/-0)
+```diff
+@@ -2279,6 +2279,7 @@ impl Storage {
+         self.invalidate_secret_codec();
+         let mut backup_path: Option<String> = None;
+         let mut data_started = false;
++        let mut stage = "preflight";
+         let result = async {
+             let preflight = self.inspect_data_migration().await?;
+             if preflight.is_ready() {
+@@ -2296,6 +2297,7 @@ impl Storage {
+             if !preflight.key_provider_available && !preflight.key_creation_allowed {
+                 return Err(preflight.error_code.unwrap_or_else(|| "KEY_PROVIDER_UNAVAILABLE".to_string()));
+             }
++            stage = "mark-running";
+             self.set_migration_state(
+                 MigrationState::Running,
+                 None,
+@@ -2304,15 +2306,22 @@ impl Storage {
+                 Some(&migration_counts_json(&preflight)),
+             )
+             .await?;
++            stage = "backup";
+             backup_path = Some(self.create_migration_backup().await.map_err(|_| "BACKUP_FAILED".to_string())?);
+             let backup_path = backup_path.as_deref().unwrap();
+             self.set_migration_state(MigrationState::Running, Some(backup_path), None, None, None).await?;
+             data_started = true;
++            stage = "secret-codec";
+             let codec = self.secret_codec(preflight.key_creation_allowed)?;
++            stage = "database-legacy-migrations";
+             self.run_database_legacy_migrations(&codec).await?;
++            stage = "legacy-json-import";
+             self.migrate_from_json_staged(self.data_dir()).await?;
++            stage = "verify";
+             let verified = self.verify_migration().await?;
++            stage = "finalize-legacy-json";
+             let renamed = self.finalize_legacy_json_files().await?;
++            stage = "mark-succeeded";
+             self.set_migration_state(
+                 MigrationState::Succeeded,
+                 Some(backup_path),
+@@ -2351,6 +2360,9 @@ impl Storage {
+             Err(error) => {
+                 self.invalidate_secret_codec();
+                 let mut code = migration_error_code(&error).to_string();
++                // The status record only keeps a sanitized message, so the raw
++                // failure must reach the log or it cannot be diagnosed later.
++                log::error!("secret-store migration failed at stage '{stage}' (code {code}): {error}");
+                 if data_started {
+                     if let Some(path) = backup_path.as_deref() {
+                         if self.restore_database_backup(path).await.is_err() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16356** (2026-12-05): perf: page and virtualize huge database lists (ProxySQL with 50k databases) (@rilcydev)
-- **PR #16352** (2026-12-05): fix(redis): cancel value searches without blocking the connection (@lcq928)
-- **PR #16351** (2026-12-06): fix(docs): rebuild the export bundle for updated font tokens (@ThugKd)
-- **PR #16332** (2026-12-05): feat(objects): export selected tables as Excel files (@ThugKd)
-- **PR #16329** (2026-12-06): Use the existing alias in single-table column completions (@ThugKd)
-- **PR #16328** (closed): Stabilize the tab strip near the overflow boundary (@ThugKd)
+- **PR #16412** (closed): Restore Thai Oracle privilege-management translations (@efeire)
+- **PR #16411** (closed): Restore session and transaction monitoring translations (@efeire)
+- **PR #16409** (closed): Preserve desktop export files and stream completed web downloads (@efeire)
+- **PR #16408** (closed): Add per-export settings for table data (@efeire)
+- **PR #16407** (closed): Restore translations in the table import dialog (@efeire)
+- **PR #16406** (closed): Honor explicit SQL Server native encryption requirements (@efeire)
 
 ---
 
@@ -2485,28 +2760,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. redis): cancel value searches without blocking the connection
+## X. tabs): keep the new-query action slot independent of overflow state
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/layout/EditorGroupTabBar.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bc6bb7c`: redis): cancel value searches without blocking the connection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55c3ac2c`: tabs): keep the new-query action slot independent of overflow state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/layout/EditorGroupTabBar.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "tokio-util",
+// The new-query button may only join the flex flow when nothing overlays the
+// row's right edge. Two-row mode keeps its tab-list arrow visible even with
+// wrap enabled, so there the button must stay in the reserved overlay slot
+// (arrow at right-0, button at right-7) instead of being covered by it.
+const isNewQueryActionOverlay = computed(() => !isWrapLayout.value || isTwoRowLayout.value);
+      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': canNewQuery && !isVerticalLayout && isNewQueryActionOverlay }]"
+              :class="[isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''], { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && !isWrapLayout && section.key === stripSections[0]?.key }]"
+            :class="isNewQueryActionOverlay ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      :class="[isVerticalLayout ? ['min-h-0 flex-1 flex-col items-stretch'] : isClassicLayout ? 'h-9 items-stretch' : 'h-10 items-center px-2', { 'has-tab-overflow-control': showOverflowControl, 'has-tab-action-controls': showOverflowControl && canNewQuery }]"
+              :class="[
+                isVerticalLayout ? 'tab-section-frame--vertical' : ['tab-section-frame--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : ''],
+                { 'tab-section-frame--with-overflow-control': hasHorizontalFixedRows && section.key === stripSections[0]?.key && showOverflowControl },
+              ]"
+            :class="showOverflowControl ? ['absolute right-7', 'top-1/2 z-30 -translate-y-1/2'] : 'mx-0.5'"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bc6bb7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55c3ac2c` are properly handled with clean fallback behavior.

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T05:42:59.686Z",
-    "lastVerified": "2026-12-07T05:42:59.686Z",
+    "lastChecked": "2026-12-07T05:54:48.434Z",
+    "lastVerified": "2026-12-07T05:54:48.434Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:04:20.938Z",
-    "lastVerified": "2026-12-07T05:04:20.938Z",
+    "lastChecked": "2026-12-07T05:54:39.897Z",
+    "lastVerified": "2026-12-07T05:54:39.897Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1461,14 +1461,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T03:05:14.735Z",
-    "lastVerified": "2026-12-06T03:05:14.735Z",
+    "lastChecked": "2026-12-07T05:54:42.674Z",
+    "lastVerified": "2026-12-07T05:54:42.674Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
+    "contentHash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1598,9 +1598,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-07T00:18:24.975Z",
+    "lastChecked": "2026-12-07T05:54:35.173Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-07T00:18:24.975Z"
+    "lastVerified": "2026-12-07T05:54:35.173Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4916,8 +4916,8 @@
     "officialUrl": "https://github.com/aquasecurity/trivy",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T04:41:08.679Z",
-    "lastVerified": "2026-12-06T04:41:08.679Z",
+    "lastChecked": "2026-12-07T05:54:32.680Z",
+    "lastVerified": "2026-12-07T05:54:32.680Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aquasecurity-trivy",
@@ -6599,9 +6599,9 @@
   "lysine-dev-okio": {
     "name": "okio",
     "officialUrl": "https://github.com/lysine-dev/okio",
-    "lastChecked": "2026-12-04T11:12:37.826Z",
+    "lastChecked": "2026-12-07T05:54:29.981Z",
     "revisionIdentifier": "f0e3f479",
-    "lastVerified": "2026-12-04T11:12:37.826Z"
+    "lastVerified": "2026-12-07T05:54:29.981Z"
   },
   "juicedata-juicefs": {
     "name": "juicefs",
@@ -7734,22 +7734,21 @@
     "revisionIdentifier": "72d4da36"
   },
   "zvec-ai-zvec-grep": {
-    "name": "zvec-grep",
+    "name": "zvec-ai/zvec-grep",
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T21:29:52.932Z",
-    "lastVerified": "2026-12-05T21:29:52.932Z",
+    "lastChecked": "2026-12-07T05:54:29.111Z",
+    "lastVerified": "2026-12-07T05:54:29.111Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
+    "contentHash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ecd6fc9d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -10668,12 +10667,12 @@
     "lastVerified": "2026-12-05T14:51:18.272Z"
   },
   "scrapy-plugins-scrapy-zyte-api": {
-    "name": "scrapy-plugins/scrapy-zyte-api",
+    "name": "scrapy-zyte-api",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T01:16:13.202Z",
-    "lastVerified": "2026-12-03T01:16:13.202Z",
+    "lastChecked": "2026-12-07T05:54:27.434Z",
+    "lastVerified": "2026-12-07T05:54:27.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-scrapy-plugins-scrapy-zyte-api",
@@ -10682,7 +10681,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4ac4958b"
   },
   "rechsteiner-parchment": {
     "name": "Parchment",

@@ -16837,3 +16837,5 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-plugins-scrapy-playwright` | `https://github.com/scrapy-plugins/scrapy-playwright` | `f3fdcb71` | Multi-dimensional audit evidence | 2026-12-07T05:04:14.549Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `8bf44554` | Multi-dimensional audit evidence | 2026-12-07T05:15:57.177Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `84e77999` | Multi-dimensional audit evidence | 2026-12-07T05:32:45.240Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `202101f2` | Multi-dimensional audit evidence | 2026-12-07T05:54:31.066Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b8239997` | Multi-dimensional audit evidence | 2026-12-07T05:54:44.460Z |

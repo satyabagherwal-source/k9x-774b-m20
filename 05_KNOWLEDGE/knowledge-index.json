@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T05:43:03.559Z",
+  "last_updated": "2026-12-07T05:54:54.296Z",
   "total_verified_learnings": 9244,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31758,
+  "total_items": 31764,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2505c8eee344b6897d19476df67d9e4b12b01efb7f2ad7315da0c5b5b4a91f1",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:45:54.209Z"
+      "content_hash": "f4235ba0c6787ecf4e9e1541e45a3aa60213f62eaa08aff93f2ed4623edfd7e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:50.490Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f53cd69261c992611a33ab4688f6c22c8677724d33693ef896104ff5e24b42b1",
+      "content_hash": "4b05380d7b105b3b7b519cc6f82d18d58e475cbc8cf76dd27a3f08610726c478",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:45:54.520Z"
+      "persisted_at": "2026-12-07T05:54:50.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -215197,8 +215197,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "75c5ade9",
-      "content_hash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
+      "source_version": "b8239997",
+      "content_hash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215326,6 +215326,11 @@
           "number": 12518,
           "title": "cancel value searches without blocking the connection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12703,
+          "title": "keep the new-query action slot independent of overflow state",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215333,7 +215338,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:05:15.871Z",
+      "verified_at": "2026-12-07T05:54:44.072Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215375,10 +215380,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "75c5ade9",
-      "content_hash": "f03cea22a1a748cd2b30d1247c53b975a299d14a382dabac49327c6a4fec42d8",
+      "source_version": "b8239997",
+      "content_hash": "8c5bc3060d5705e8a151cb9b2e2988493d52de8e5b642a9bc09ec39dd50607f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:05:16.714Z"
+      "persisted_at": "2026-12-07T05:54:45.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215387,10 +215392,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "75c5ade9",
-      "content_hash": "c8d94ed42df48cc67013d126e9c14b4f030d580c3cd6e5a5e85513dd4d45ed6f",
+      "source_version": "b8239997",
+      "content_hash": "057ef2e05b2c33582caf63b0bcd3f8d71280d35d962a81f29eed01a7d9ed871f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:05:16.953Z"
+      "persisted_at": "2026-12-07T05:54:45.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -230373,8 +230378,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "ecd6fc9d",
-      "content_hash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
+      "source_version": "202101f2",
+      "content_hash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -230437,6 +230442,11 @@
           "number": 12233,
           "title": "drive embedding load with independent clients",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12702,
+          "title": "support EmbeddingGemma 2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230444,7 +230454,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T14:50:45.588Z",
+      "verified_at": "2026-12-07T05:54:30.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230498,10 +230508,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ecd6fc9d",
-      "content_hash": "7e4460f62620346f67fb3e1d06493d456e0571b5550cf9aa482ad80a0122c981",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:50:46.624Z"
+      "source_version": "202101f2",
+      "content_hash": "265ecddd1cffed79f2ee046ffaba02986af7f7b6430a8503ca9eadb257d254ba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:32.235Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -230510,10 +230520,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ecd6fc9d",
-      "content_hash": "d649b8d393a8989b03ab27dc2fe26b4d52179f5e68b934c6a3a4681a431258e2",
+      "source_version": "202101f2",
+      "content_hash": "956b79a9d2ebb1dfb0efe2c99b0614743347ec04699c047b4a0d889f92713bc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:50:46.821Z"
+      "persisted_at": "2026-12-07T05:54:32.526Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -233213,9 +233223,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a3b8f49c14a86e4017f839be59e5e1306aa25d9f173309538ea03810fd9b000",
+      "content_hash": "80517e768640932d43e31bf391d407f2a314f380296c5ce2d06ac851d67370c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:43:00.778Z"
+      "persisted_at": "2026-12-07T05:54:53.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233225,9 +233235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d9f73a98a5284349ec4a3dd7f107a35115c14126608c92796b21ab4fc25af36",
+      "content_hash": "2d2712fe2a852ed46752882c4f320116d3966022ce60573a154d5d130f965cfa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:43:01.030Z"
+      "persisted_at": "2026-12-07T05:54:54.296Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -253510,9 +253520,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "7131257a13a801e7c4a7dd6a10f231b4fcaa11c2c32bc7441fca754db6fb2dd1",
+      "content_hash": "0195fb3cc76d939031934095d008f3464d219fb7a4f06c0719d29e9a7738f4c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:05:22.737Z"
+      "persisted_at": "2026-12-07T05:54:52.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -253522,9 +253532,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "c89958255b62c7b8aa3a2d3351925d121fd2116e90fb069eedd5d1e225f6ec0a",
+      "content_hash": "05f0e52224451e9bb011fad94e4d0caa172f7d5b123156f999486d458009c847",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:05:22.973Z"
+      "persisted_at": "2026-12-07T05:54:52.506Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -308977,10 +308987,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "08e93f17",
-      "content_hash": "43b3d2a78add37ad1b198119c2a8f137ebb4bdc28f4173d6a1f63749cbf0474b",
+      "source_version": "202101f2",
+      "content_hash": "0827ca9c4066d23976dfebd58ee759d4238186b18b6f23d70ce7e450e96bbb71",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T06:37:42.682Z"
+      "persisted_at": "2026-12-07T05:54:31.892Z"
     },
     "rule-9370": {
       "learning_id": "rule-9370",
@@ -309028,9 +309038,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bcccc7c5e060cb96b0b1c038f3c3ba1d6d99fff88513d3f4249ad8bcde7a8bb",
+      "content_hash": "0b73f8c1986dfddf2fbc8eb3c00828252d171bb642a9eb33c5e4e3c6cac497b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T21:05:42.384Z"
+      "persisted_at": "2026-12-07T05:54:50.136Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -358854,13 +358864,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GJOJ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VSXZ-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c811eb73bb5c7cac00d6bdfde5c968e095cd0c6c99c8e865b99731bf7fb1bde0",
+      "content_hash": "22496619cd596b3d682acca37bb70fb3826119207a4cbfe2b0cc8aaa79ef1d7a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:43:01.795Z"
+      "persisted_at": "2026-12-07T05:54:53.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -441237,6 +441247,82 @@
       "content_hash": "c2d22659cee4e7bdf1911921d51baafbd0efc60c1dada5c642344cfec763b007",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T05:16:02.016Z"
+    },
+    "rule-12702": {
+      "learning_id": "rule-12702",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12702,
+      "title": "support EmbeddingGemma 2",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "202101f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T05:54:30.677Z"
+    },
+    "candidate_directive-support-embeddinggemma-2": {
+      "item_id": "candidate_directive-support-embeddinggemma-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBUV-support-embeddinggemma-2.md",
+      "title": "support EmbeddingGemma 2",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "202101f2",
+      "content_hash": "f18fdd7325cafdb088a2e22661f0a0ff32a322af5831679c0455b0fa593bdf31",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:31.496Z"
+    },
+    "rule-12703": {
+      "learning_id": "rule-12703",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12703,
+      "title": "keep the new-query action slot independent of overflow state",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "b8239997",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T05:54:44.072Z"
+    },
+    "candidate_directive-keep-the-new-query-action-slot-independent-of-overflow-state": {
+      "item_id": "candidate_directive-keep-the-new-query-action-slot-independent-of-overflow-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VM6S-keep-the-new-query-action-slot-independent-of-overflow-state.md",
+      "title": "keep the new-query action slot independent of overflow state",
+      "repository": "t8y2/dbx",
+      "source_version": "b8239997",
+      "content_hash": "67da857ae8e4808e311a75f3869b7ec634b28ce33fc042f1564cf7abb55794aa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:44.892Z"
+    },
+    "candidate_directive-models-support-embeddinggemma-2": {
+      "item_id": "candidate_directive-models-support-embeddinggemma-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPYW-models-support-embeddinggemma-2.md",
+      "title": "models): support EmbeddingGemma 2",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d9e74912c588ef4050d05a8fe2cd37866828c1f4ee0f114ea26a96c7630e423",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:49.786Z"
+    },
+    "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
+      "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRJA-tabs-keep-the-new-query-action-slot-independent-of-overflow-state.md",
+      "title": "tabs): keep the new-query action slot independent of overflow state",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11e7ebb9edcff2c541ee84319757bfd81d8ae1d8deeb622cd2e880af3737155b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T05:54:51.821Z"
     }
   },
   "ai-builder-brain": {

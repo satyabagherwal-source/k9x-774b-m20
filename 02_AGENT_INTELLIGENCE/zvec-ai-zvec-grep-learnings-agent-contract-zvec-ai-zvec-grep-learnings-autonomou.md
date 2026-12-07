@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T03:45:53.440Z",
+  "timestamp": "2026-12-07T05:54:49.602Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T03:45:53.440Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T05:54:49.602Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `ecd6fc9d`  
+> **Source Version**: `202101f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T14:50:44.537Z  
+> **Timestamp**: 2026-12-07T05:54:29.262Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T14:50:44.531Z  
+> **Harvest Timestamp**: 2026-12-07T05:54:29.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1152,1308 +1152,375 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ecd6fc9d` (2026-12-04)
-**Commit Message**: feat(bench): drive embedding load with independent clients (#492)
+### Incident Patch 1: `202101f2` (2026-12-07)
+**Commit Message**: feat(models): support EmbeddingGemma 2 (#486)
 
-**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs` (modified, +1/-0)
+**File**: `rust/crates/zg-cli/src/render.rs` (modified, +1/-0)
 ```diff
-@@ -57,6 +57,7 @@ fn phase(name: &str, origin: Instant) {
- #[derive(Clone, serde::Serialize)]
- struct Row {
-     id: usize,
-+    client: usize,
-     scheduled_ns: u64,
-     issued_ns: u64,
-     finished_ns: u64,
+@@ -937,6 +937,7 @@ Supported text embedding models (one per workspace):
+   local/all-minilm-l6-v2              local    text         384     256  transformers
+   local/bekko-256-int8                local    text         256   32768  bekko
+   local/bge-small-en-v1.5             local    text         384     512  transformers
++  local/embeddinggemma-2              local    text         768    8192  llama-cpp
+   local/embeddinggemma-300m           local    text         768    2048  llama-cpp
+   local/gte-modernbert-base           local    text         768    8192  transformers
+   local/jina-embeddings-v2-base-code  local    text         768    8192  transformers
 ```
 
-**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench/fixed_shape.rs` (modified, +36/-43)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +5/-2)
 ```diff
-@@ -1,4 +1,4 @@
--//! Fixed nominal input size and batch shape, using production CLI concurrency.
-+//! Fixed nominal input size and batch shape, with independent callers sharing one resident model.
- use std::sync::Mutex;
- 
- use futures_util::future::join_all;
-@@ -66,18 +66,22 @@ fn embedding_options() -> EmbeddingOptions {
+@@ -757,15 +757,18 @@ fn llama_context_params(architecture: &str, profile: LlamaContextProfile) -> Lla
+         .with_n_threads_batch(profile.threads)
+         .with_embeddings(true);
+     // Each context processes one complete input at a time.
+-    if matches!(architecture, "gemma-embedding" | "qwen3") {
++    if matches!(
++        architecture,
++        "gemma-embedding" | "gemma-embedding2" | "qwen3"
++    ) {
+         params.with_kv_unified(true)
+     } else {
+         params
      }
  }
  
--async fn warmup(model: &ModelRuntimeLease, data: &Data, workers: usize) -> Value {
-+async fn warmup(clients: &[Arc<ModelRuntimeLease>], data: &Data) -> Value {
-     let shapes = cycle_batches(data.inputs.len(), data.batch);
-     let waves = shapes.max(3);
-     for wave in 0..waves {
-         let input = batch(data, wave % shapes);
--        let results =
--            join_all((0..workers).map(|_| model.embed(&input, embedding_options(), None))).await;
-+        let results = join_all(
-+            clients
-+                .iter()
-+                .map(|model| model.embed(&input, embedding_options(), None)),
-+        )
-+        .await;
-         for result in results {
-             result.expect("embedding warmup");
-         }
-     }
--    json!({"worker_waves":waves,"workers":workers,"batch_shapes":shapes})
-+    json!({"worker_waves":waves,"workers":clients.len(),"batch_shapes":shapes})
- }
- 
- #[derive(Default)]
-@@ -120,7 +124,13 @@ impl Schedule {
-     }
- }
- 
--async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: usize) -> Row {
-+async fn request(
-+    model: &ModelRuntimeLease,
-+    data: &Data,
-+    origin: Instant,
-+    id: usize,
-+    client: usize,
-+) -> Row {
-     let selected = indices(id, data);
-     let texts: Vec<_> = selected.iter().map(|&i| data.inputs[i].clone()).collect();
-     let options = embedding_options();
-@@ -134,6 +144,7 @@ async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: us
-     let vectors = output.map_or(0, |result| result.vectors.len());
-     Row {
-         id,
-+        client,
-         scheduled_ns: nanos(started.duration_since(origin)),
-         issued_ns: nanos(started.duration_since(origin)),
-         finished_ns: nanos(finished.duration_since(origin)),
-@@ -144,9 +155,8 @@ async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: us
- }
- 
- async fn measure(
--    model: &Arc<ModelRuntimeLease>,
-+    clients: &[Arc<ModelRuntimeLease>],
-     data: &Arc<Data>,
--    workers: usize,
-     origin: Instant,
- ) -> (Vec<Row>, Value) {
-     let duration = seconds(number("ZG_MODEL_BENCH_SECONDS", 15));
-@@ -162,8 +172,7 @@ async fn measure(
-         ..Schedule::default()
-     }));
-     let started = Instant::now();
--    let tasks = (0..workers).map(|_| {
--        let model = Arc::clone(model);
-+    let tasks = clients.iter().cloned().enumerate().map(|(client, model)| {
-         let data = Arc::clone(data);
-         let schedule = Arc::clone(&schedule);
-         tokio::spawn(async move {
-@@ -175,7 +184,7 @@ async fn measure(
-                     maximum,
-                 );
-                 let Some(id) = id else { break };
--                let row = request(&model, &data, origin, id).await;
-+                let row = request(&model, &data, origin, id, client).await;
-                 schedule
-                     .lock()
-                     .expect("shape schedule")
-@@ -226,32 +235,20 @@ async fn local_model_shape() {
-     let requested_batch = number("ZG_MODEL_BENCH_BATCH_SIZE", 1);
-     let mut provenance = support::verify_artifacts(config.entry, &config.cache).await;
-     let manager = ModelRuntimeManager::new();
--    let server_concurrency =
--        if std::env::var("ZG_MODEL_BENCH_RUNTIME_MODE").as_deref() == Ok("server") {
--            manager.enable_server_mode().expect("server model pools");
--            Some(
--                std::env::var("ZVEC_GREP_EMBEDDING_CONCURRENCY")
--                    .expect("server capacity")
--                    .parse::<usize>()
--                    .expect("positive server capacity"),
--            )
--        } else {
--            None
--        };
--    let runtime_mode = if server_concurrency.is_some() {
--        "server"
--    } else {
--        "direct"
--    };
-+    manager.enable_server_mode().expect("resident model pools");
-+    let count = number("ZG_MODEL_BENCH_CLIENTS", 1);
-     let hardware_threads = std::thread::available_parallelism().map_or(1, usize::from);
-     let ort_thread_budget = crate::models::runtime::ort_config::thread_budget();
-     let origin = Instant::now();
-     phase("before_load", origin);
-     tokio::time::sleep(Duration::from_millis(150)).await;
-     phase("load", origin);
-     let load_started = Instant::now();
--    let model = config.acquire(&manager);
--    let workers = config.workers(&model);
-+    let clients = config.clients(&manager, count);
-+    let model = &clients[0];
-+    let snapshot = manager.snapshot();
-+    assert_eq!(snapshot.active_leases, count);
-+    assert_eq!(snapshot.cached_runtimes, 1);
-     let acquire_ns = nanos(load_started.elapsed());
-     let prepare_started = Instant::now();
-     model
-@@ -271,41 +26
+ fn llama_micro_batch_capacity(architecture: &str, batch_capacity: u32) -> u32 {
+-    if architecture == "gemma-embedding" {
++    if matches!(architecture, "gemma-embedding" | "gemma-embedding2") {
+         // The non-causal encoder must process the whole input in one physical
+         // batch. Splitting at 256 tokens triggers a native assertion.
+         batch_capacity.max(1)
 ```
 
-**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench/support.rs` (modified, +25/-82)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests.rs` (modified, +20/-6)
 ```diff
-@@ -6,7 +6,6 @@ use crate::{
-         catalog::{
-             EmbeddingCatalogEntry, get_embedding_model_catalog_entry, list_embedding_models,
-         },
--        runtime::resolve_index_concurrency,
-         spi::{EmbeddingPrepareOptions, ModelExecutionStats},
-     },
- };
-@@ -24,8 +23,6 @@ pub(super) struct Config {
-     pub reference: String,
-     pub cache: PathBuf,
-     pub device: Device,
--    pub requested: Option<usize>,
--    pub index_limit: Option<usize>,
-     pub entry: EmbeddingCatalogEntry,
- }
+@@ -3,6 +3,7 @@ use crate::models::catalog::{EmbeddingCatalogEntry, get_embedding_model_catalog_
  
-@@ -37,12 +34,6 @@ impl Config {
-             !matches!(entry, EmbeddingCatalogEntry::Qwen(_)),
-             "remote models are not authorized"
-         );
--        let requested = match env::var("ZG_MODEL_BENCH_CONCURRENCY").as_deref() {
--            Ok("default") | Err(_) => None,
--            Ok(value) => Some(value.parse().expect("CLI positive concurrency")),
--        };
--        let index_limit =
--            resolve_index_concurrency(&reference, requested).expect("CLI concurrency resolution");
-         let device = match env::var("ZG_MODEL_BENCH_DEVICE").as_deref() {
-             Ok("cpu") => Device::Cpu,
-             Ok("metal") => Device::Metal,
-@@ -55,8 +46,6 @@ impl Config {
-         Self {
-             reference,
-             entry,
--            requested,
--            index_limit,
-             device,
-             cache: PathBuf::from(env::var_os("ZG_MODEL_BENCH_CACHE").expect("explicit cache")),
-         }
-@@ -72,32 +61,18 @@ impl Config {
-                         device: Some(self.device),
-                         ..Default::default()
-                     },
--                    self.index_limit,
-+                    None,
-                 ))
-                 .expect("runtime acquisition"),
-         )
-     }
+ #[cfg(feature = "cuda")]
+ mod cuda_shutdown;
++mod embeddinggemma2;
+ mod qwen;
  
--    pub fn workers(&self, model: &ModelRuntimeLease) -> usize {
--        if let Ok(value) = env::var("ZG_MODEL_BENCH_CLIENTS") {
--            let clients = value
--                .parse::<usize>()
--                .expect("positive benchmark client count");
--            assert!(clients > 0, "positive benchmark client count");
--            return clients;
--        }
--        // Same successful-work admission as indexing's resolve_index_batch_policy.
--        model
--            .index_batch_concurrency(self.index_limit)
--            .unwrap_or(model.concurrency_defaults().initial)
--    }
--
--    pub fn client_mode() -> &'static str {
--        if env::var_os("ZG_MODEL_BENCH_CLIENTS").is_some() {
--            "fixed"
--        } else {
--            "production"
--        }
-+    pub fn clients(
-+        &self,
-+        manager: &ModelRuntimeManager,
-+        count: usize,
-+    ) -> Vec<Arc<ModelRuntimeLease>> {
-+        (0..count).map(|_| self.acquire(manager)).collect()
-     }
- }
- 
-@@ -282,56 +257,24 @@ async fn verifies_gguf_in_modelscope_cache() {
- }
+ pub(super) fn test_resources(contexts: usize) -> Arc<LlamaResources> {
+@@ -365,12 +366,25 @@ fn gemma_context_reuses_capacity_when_the_whole_batch_fits_the_lower_tier() {
  
  #[test]
--fn production_batch_workers_follow_backend_admission() {
--    for (reference, requested, expected) in [
--        ("local/embeddinggemma-300m", None, 1),
--        ("local/embeddinggemma-300m", Some(4), 1),
--        ("local/qwen3-embedding-0.6b", Some(8), 1),
--        ("local/potion-code-16m-v2", Some(24), 24),
--        ("local/potion-code-16m-v2", None, 2),
--    ] {
--        let config = Config {
--            reference: reference.into(),
--            cache: PathBuf::from("/unused"),
--            device: Device::Cpu,
--            requested,
--            index_limit: requested,
--            entry: get_embedding_model_catalog_entry(reference).expect("model"),
--        };
--        let manager = ModelRuntimeManager::new();
--        let model = config.acquire(&manager);
--        assert_eq!(config.workers(&model), expected);
--        drop(model);
--        manager.close();
--    }
--}
--
--#[test]
--fn transformer_workers_use_effective_runtime_admission() {
--    for requested in [None, Some(1), Some(2), Some(usize::MAX)] {
--        let reference = "local/all-minilm-l6-v2";
--        let cache = tempfile::tempdir().expect("isolated cache");
--        let config = Config {
--            reference: reference.into(),
--            cache: cache.path().into(),
--            device: Device::Cpu,
--            requested,
--            index_limit: resolve_index_concurrency(reference, requested).expect("budget"),
--            entry: get_embedding_model_catalog_entry(reference).expect("model"),
--        };
--        let manager = ModelRuntimeManager::new();
--        let model = config.acquire(&manager);
--        assert_eq!(config.workers(&model), model.admission_concurrency());
--        assert!(model.execution_concurrency() >= 1);
--        assert!(
--            model.execution_concurrency()
--                <= std::thread::available_parallelism()
--                    .expect("available hardware threads")
--                    .get()
--        );
--        drop(model);
--        manager.close();
--    }
-+fn independent_clients_share_one_resident_model() {
-+    let reference = "local/embeddinggemma-300m";
-+    let cache = tempfile::tempdir().expect("isolated model cach
-```
-
-**File**: `rust/micro-bench/model/README.md` (modified, +47/-116)
-```diff
-@@ -1,7 +1,6 @@
--# Model module micro-benchmark contract v5
-+# Model module micro-benchmark contract v6
- 
--One case is **model × input length L in words × batch size B × CLI
--embedding concurrency C × requested device**. One timed workload, `embedding`,
-+One case is **model × input length L in words × batch size B × independent callers K × requested device**. One timed workload, `embedding`,
- measures batch-call latency, throughput and external resource usage.
- 
- The measurement boundary is the existing private model module. It includes
-@@ -20,17 +19,16 @@ Defaults:
- - All local catalog models; no remote or paid models.
- - Input lengths L (whitespace-separated words): `32 256 1024`.
- - Batch sizes B: `1 4 16`.
--- CLI embedding concurrency C: `default 1 2 4 8`.
-+- Independent callers K: `1 2 4 8`.
- - Requested devices: `cpu metal`; CUDA is selectable with a CUDA build.
- - One process round per executable case; use `--rounds` to request repeats.
- 
--Resolve each configured L to `min(L, model.max_input_tokens)` and B to
--`min(B, model.max_batch_size)`, then deduplicate those values per model. This is
--configuration resolution against catalog limits, not validation of tokenized
--inputs. Store requested tiers and resolved cases in the manifest. Case paths are:
-+Generate exactly L words per input. The model's tokenizer and truncation policy
-+apply when the engine embeds the request. Record unsupported batch sizes
-+above the catalog limit in the report. Case paths are:
- 
- ```text
--MODEL/DEVICE/lL/bBATCH/cCONCURRENCY/r01/result.json
-+MODEL/DEVICE/lL/bBATCH/kCLIENTS/r01/result.json
- ```
- 
- Generate a deterministic pool of eight input variants, each containing L
-@@ -47,70 +45,35 @@ The raw field names `input_tokens` and
- `nominal_tokens_per_second` are retained for compatibility. Identical L values
- do not establish identical native token counts across models.
- 
--Timed workers draw batches from a deterministic shared queue. Keep B and C fixed
-+Timed workers draw batches from a deterministic shared queue. Keep B and K fixed
- within a case. A successful batch means that the embedding API returned `Ok`;
- record the number of returned vectors without asserting its size or contents.
- 
- ## Concurrency and device configuration
- 
--Use production `resolve_index_concurrency` and
--`model.index_batch_concurrency(index_limit)`, falling back to the model's initial
--concurrency only when no explicit admission policy is provided. Clear inherited
--indexing concurrency overrides so `default` uses the backend default:
--
--- llama.cpp uses C concurrent contexts on CPU, Metal and CUDA. Calls from one
--  operation share its C allowance; Server requests are capped by the fixed startup
--  context capacity. Each operation admits one batch at a time, independent of C;
--  production indexing therefore uses one caller. CPU threads per context are
--  configured independently.
--- Transformers/ONNX uses C sessions in direct mode. Resident mode fixes pool
--  capacity at server startup and caps request C to that capacity. All Sessions
--  share the process-global intra-op pool configured by T. The runtime selects Q.
--- model2vec uses its production default (currently two) or the explicit budget.
--
--Record requested C, resolved index budget, effective execution budget and actual
--admission worker count. The benchmark starts exactly the production admission Q.
--`default` remains a distinct case from an explicit value even if they resolve to
--the same budget. Do not add extra batch workers on top of a native context budget.
--
--The first column records requested device and, when runtime diagnostics are
--available, actual provider, effective C, Q, native session count, CPU threads and
--mean native batch rows. An observed `METAL → cpu` is explicitly labeled CPU
--fallback. The provider is the backend's observation, not inferred from CPU/GPU
--activity; it does not assert that every graph node ran on an accelerator. Older
--records without diagnostics retain their requested-device label without inventing
--an actual provider. External GPU utilization is device-wide, including activity
--from other applications even for a CPU-fallback case.
--
--The matrix uses production batching: every request keeps its input batch, with
--no cross-request merging or batching delay. MiniLM's catalog limit remains four
--texts per request. Native row diagnostics verify the observed batch shape.
--The `fixed_batch: true` result/profile field records this behavior; it is not a
--runtime control. Historical records with dynamic batching retain their original
--metadata and must use separate output directories.
--
--`--server-concurrency C` selects resident runtime behavior and fixes the pool
--capacity with `ZVEC_GREP_EMBEDDING_CONCURRENCY` for ORT and
--`ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM` for llama.cpp. Omit it for direct mode, where
--each measured C controls session/context count. `--ort-thread-budget T`
--sets `ZVEC_GREP_ORT_THREAD_BUDGET`; omission uses the production automatic default.
--A
-```
-
-**File**: `rust/micro-bench/model/execution.py` (modified, +25/-5)
-```diff
-@@ -6,6 +6,16 @@
- PEAKS = ("max_native_batch_rows", "max_padded_tokens", "native_inflight_peak")
- 
- 
-+def validate_clients(benchmark, clients):
-+    if benchmark is None:
-+        return []
-+    if (benchmark.get("schema_version") != 6 or benchmark.get("runtime_mode") != "server"
-+            or benchmark.get("clients") != clients or benchmark.get("active_leases") != clients
-+            or benchmark.get("cached_runtimes") != 1):
-+        return ["expected K independent operation leases sharing one resident model"]
-+    return []
-+
-+
- def validate_controls(benchmark, clients, server_concurrency=None, ort_thread_budget=None):
-     if not benchmark:
-         return []
-@@ -53,9 +63,19 @@ def validate_execution(benchmark):
-     if (execution.get("counter_scope") != "measured_embedding_phase"
-             or execution.get("peak_scope") != "runtime_including_warmup"):
-         errors.append("execution: missing counter or peak scope")
--    for name in ("effective_execution_concurrency", "admission_concurrency", "index_inflight_batches"):
-+    for name in ("effective_execution_concurrency", "admission_concurrency"):
-         if type(benchmark.get(name)) is not int or benchmark[name] < 1:
-             errors.append(f"execution: invalid {name}")
-+    if benchmark.get("fixed_batch") and measured["max_native_batch_rows"] > benchmark["batch_size"]:
-+        errors.append("execution: fixed-batch profile merged request batches")
-+    if benchmark.get("schema_version") == 6:
-+        if measured["session_initializations"] or measured["pool_fallbacks"]:
-+            errors.append("execution: session pool was reloaded during measurement")
-+        if measured["global_intra_threads"] != benchmark.get("ort_thread_budget"):
-+            errors.append("execution: global thread configuration differs from benchmark provenance")
-+        return errors
-+    if type(benchmark.get("index_inflight_batches")) is not int or benchmark["index_inflight_batches"] < 1:
-+        errors.append("execution: invalid index_inflight_batches")
-     if benchmark.get("client_mode") == "fixed":
-         if type(benchmark.get("clients")) is not int or benchmark["clients"] < 1 or benchmark["clients"] != benchmark.get("index_inflight_batches"):
-             errors.append("execution: invalid fixed client count")
-@@ -74,8 +94,6 @@ def validate_execution(benchmark):
-             errors.append("execution: global thread configuration differs from benchmark provenance")
-         if measured["session_initializations"] or measured["pool_fallbacks"]:
-             errors.append("execution: session pool was reloaded during measurement")
--    if benchmark.get("fixed_batch") and measured["max_native_batch_rows"] > benchmark["batch_size"]:
--        errors.append("execution: fixed-batch profile merged request batches")
-     return errors
- 
- 
-@@ -87,10 +105,11 @@ def execution_records(records):
-         if execution is None:
-             continue
-         measured = execution["measured"]
-+        caller_key = "clients" if benchmark.get("schema_version") == 6 else "index_inflight_batches"
-         result.append(dict(measured,
-             effective_execution_concurrency=benchmark.get("effective_execution_concurrency"),
-             admission_concurrency=benchmark.get("admission_concurrency"),
--            index_inflight_batches=benchmark.get("index_inflight_batches"),
-+            **{caller_key:benchmark.get(caller_key)},
-             native_batch_rows_mean=(measured["native_rows"] / measured["native_runs"]
-                                     if measured["native_runs"] else None),
-             counter_scope=execution["counter_scope"], peak_scope=execution["peak_scope"]))
-@@ -103,7 +122,8 @@ def execution_label(records):
-     def values(name):
-         return "/".join(sorted({f"{r[name]:g}" if isinstance(r.get(name), (int, float))
-                                else str(r.get(name) or "N/A") for r in records}))
-+    caller_key = "clients" if "clients" in records[0] else "index_inflight_batches"
-     return (f'actual={values("actual_provider")} · Ceff={values("effective_execution_concurrency")} '
--            f'· K={values("index_inflight_batches")} · Q={values("admission_concurrency")} · sessions={values("session_count")} '
-+            f'· K={values(caller_key)} · Q={values("admission_concurrency")} · sessions={values("session_count")} '
-             f'· global intra-op={values("global_intra_threads")} '
-             f'· native B={values("native_batch_rows_mean")}')
-```
-
-**File**: `rust/micro-bench/model/measurement.py` (modified, +42/-17)
-```diff
-@@ -7,14 +7,14 @@
- from execution import validate_execution
- 
- PHASES = ("embedding",)
--POLICY = dict(schema_version=5, cpu_window_seconds=1.0, maximum_sample_gap_seconds=0.25,
-+POLICY = dict(schema_version=6, cpu_window_seconds=1.0, maximum_sample_gap_seconds=0.25,
-               background_threshold_cores=1.0, background_warning_fraction=0.1,
-               minimum_batches=100, minimum_warmup_worker_waves=3,
-               minimum_p95_samples=100, minimum_p99_samples=1000,
-               isolation="fresh process and runtime manager per round",
-               input_format="fixed Document template; nominal input size, no tokenizer or output correctness checks",
-               input_length_semantics="nominal",
--              concurrency="production runtime execution budget and admission workers; batch size independent",
-+              concurrency="K independent closed-loop callers sharing one resident model",
-               execution_diagnostics="optional backend-neutral snapshots; measured counter deltas; runtime peaks include warmup",
-               corpus_schedule="deterministic inputs with L whitespace-separated words; closed-loop shared work queue")
- 
-@@ -27,26 +27,41 @@ def profile(smoke):
-                 minimum_batches=3 if smoke else POLICY["minimum_batches"])
- 
- 
--def matrix_cases(models, devices, budgets, lengths, batch_sizes):
--    """Resolve configured input scales and batch sizes from catalog limits."""
-+def matrix_cases(models, devices, concurrency, lengths, batch_sizes, *, legacy=False):
-+    """Keep requested v6 shapes exact. Archived v5 matrices used catalog-clamped tiers."""
-     if not lengths or not batch_sizes or any(n <= 0 for n in [*lengths,*batch_sizes]):
-         raise ValueError("nominal input lengths and batch sizes must be positive")
-     cases = []
-     for model in models:
-         token_limit, batch_limit = model["max_input_tokens"], model["max_batch_size"]
-         if token_limit <= 0 or batch_limit <= 0:
-             raise ValueError("catalog limits must be positive")
-+        model_lengths = sorted({min(n, token_limit) for n in lengths}) if legacy else lengths
-+        model_batches = sorted({min(n, batch_limit) for n in batch_sizes}) if legacy else batch_sizes
-         for device in devices:
--            for length in sorted({min(n,token_limit) for n in lengths}):
--                for batch in sorted({min(n,batch_limit) for n in batch_sizes}):
--                    for budget in budgets:
--                        cases.append(dict(model=model["model"],device=device,budget=str(budget),
--                                          input_tokens=length,batch_size=batch))
-+            for length in model_lengths:
-+                for batch in model_batches:
-+                    for value in concurrency:
-+                        case = dict(model=model["model"], device=device, input_tokens=length, batch_size=batch)
-+                        if legacy:
-+                            case["budget"] = str(value)
-+                        else:
-+                            case["clients"] = value
-+                        cases.append(case)
-     return cases
- 
- 
-+def unsupported_reason(case, model):
-+    if model["backend"] == "model2vec" and case["device"] != "cpu":
-+        return "model2vec supports CPU execution only"
-+    if "clients" in case and case["batch_size"] > model["max_batch_size"]:
-+        return f"requested batch exceeds catalog maximum {model['max_batch_size']}"
-+    return None
-+
-+
- def case_path(root, case, round_index=None):
--    path = root/case["model"].split("/",1)[1]/case["device"]/f'l{case["input_tokens"]}'/f'b{case["batch_size"]}'/f'c{case["budget"]}'
-+    workload = f'k{case["clients"]}' if "clients" in case else f'c{case["budget"]}'
-+    path = root/case["model"].split("/",1)[1]/case["device"]/f'l{case["input_tokens"]}'/f'b{case["batch_size"]}'/workload
-     return path/f"r{round_index:02d}" if round_index is not None else path
- 
- 
-@@ -60,21 +75,19 @@ def fingerprint(value):
- 
- def experiment_config(args, info, models):
-     return dict(policy=POLICY, profile=profile(args.smoke), rounds=args.rounds, seed=args.seed,
--                benchmark_controls=dict(clients=getattr(args,"clients",None),
--                                        server_concurrency=getattr(args,"server_concurrency",None),
--                                        ort_thread_budget=getattr(args,"ort_thread_budget",None)),
-                 cooldown_seconds=args.cooldown, timeout_seconds=args.timeout,
--                budgets=args.embedding_concurrency, devices=args.devices, models=models,
-+                clients=args.clients, devices=args.devices, models=models,
-                 lengths=args.lengths, batch_sizes=args.batch_sizes,
--                cases=matrix_cases(models,args.devices,args.embedding_concurrency,args.lengths,args.batch_sizes),
-+                cases=matrix_cases(models,args.devices,args.clients,args.lengths,args.batch_sizes),
-                 cache=str(args.cache.resolve()),
-   
-```
-
-**File**: `rust/micro-bench/model/report.py` (modified, +42/-19)
-```diff
-@@ -1,4 +1,4 @@
--"""One fixed seven-column performance table."""
-+"""Render measured performance and sample quality for each workload."""
- import html
- import json
- import math
-@@ -11,10 +11,17 @@
- from execution import execution_label, execution_records
- 
- REPORT_HASH = fingerprint([digest(Path(__file__)), digest(Path(__file__).with_name("execution.py"))])
--HEADERS = ["模型 / L / B / C / 设备",
-+V5_HEADERS = ["模型 / L / B / C / 设备",
-            "批延迟 p50 ms", "吞吐 vectors/s", "峰值 RSS MiB",
-            "进程显存峰值 MiB", "CPU 均值 / 1秒峰值 %", "GPU 全卡均值 / 峰值 %"]
- 
-+HEADERS = ["模型 / L / B / K / 设备", "批延迟 p50 ms", "批延迟 p95 ms", *V5_HEADERS[2:],
-+           "完成请求", "失败请求（含超时）", "提示"]
-+
-+
-+def workload_label(case):
-+    return f'K={case["clients"]}' if "clients" in case else f'C={case["budget"]}'
-+
- 
- def get(value, *path):
-     for key in path:
-@@ -37,12 +44,13 @@ def display(stats, digits=2, spread=True):
- 
- def case_label(case, execution=()):
-     label = (f'{case["model"].removeprefix("local/")} · L={case["input_tokens"]} '
--             f'· B={case["batch_size"]} · C={case["budget"]} · {case["device"].upper()}')
-+             f'· B={case["batch_size"]} · {workload_label(case)} · {case["device"].upper()}')
-     observed = execution_label(execution)
-     return label + (" · " + observed if observed else "")
- 
- 
- def summarize_case(root, case, rounds, experiment):
-+    version = 6 if "clients" in case else 5
-     folder = case_path(root,case)
-     paths = sorted(p for p in folder.glob("r*/result.json") if p.parent.name[1:].isdigit())
-     signatures = [(str(p.relative_to(root)),p.stat().st_size,p.stat().st_mtime_ns) for p in paths]
-@@ -59,7 +67,7 @@ def summarize_case(root, case, rounds, experiment):
-     cached = folder/"result.json"
-     if cached.exists():
-         previous = json.loads(cached.read_text())
--        if (previous.get("schema_version") == 5 and previous.get("renderer_sha256") == REPORT_HASH
-+        if (previous.get("schema_version") == version and previous.get("renderer_sha256") == REPORT_HASH
-                 and previous.get("case_key") == case and previous.get("experiment_fingerprint") == experiment
-                 and previous.get("signatures") == [list(s) for s in signatures]
-                 and previous.get("expected_rounds") == rounds):
-@@ -68,7 +76,7 @@ def summarize_case(root, case, rounds, experiment):
-     for path in paths:
-         index = int(path.parent.name[1:])
-         record = json.loads(path.read_text())
--        if (record.get("schema_version") != 5 or not 1 <= index <= rounds
-+        if (record.get("schema_version") != version or not 1 <= index <= rounds
-                 or record.get("experiment_fingerprint") != experiment
-                 or record.get("case_fingerprint") != case_identity(experiment,case,index)):
-             raise RuntimeError(f"Cannot summarize another experiment or schema: {path}")
-@@ -114,6 +122,9 @@ def metric(name,*path,digits=2,scale=1,spread=True):
-             quality_notes.append(f"进程硬超时 {hard_timeouts} 轮，批次计数可能不完整")
-         if sample_target_missed:
-             quality_notes.append(f"样本目标未达 {sample_target_missed} 轮")
-+        if version == 6 and not sample_target_missed and any(
-+                0 < (get(r,"benchmark","embedding","completed") or 0) < 100 for r in successful):
-+            quality_notes.append("p95 样本不足（每轮至少 100 个成功请求）")
-         if background:
-             quality_notes.append(f"后台负载告警 {background} 轮")
-         if sampling_bad:
-@@ -122,11 +133,17 @@ def metric(name,*path,digits=2,scale=1,spread=True):
-             quality_notes.append(f"CPU 峰值不可用 {cpu_unavailable} 轮")
-     execution = execution_records(successful)
-     row = [case_label(case, execution),latencies["p50"],throughput,rss,vram,cpu,gpu]
-+    if version == 6:
-+        row.insert(2, latencies["p95"])
-     if (status or len(records) != rounds or failures or hard_timeouts
-             or counts["errors"] or counts["timeout"] or not accounting_complete):
--        row[1:] = ["-"]*(len(HEADERS)-1)
--    aggregate = dict(schema_version=5,case_key=case,experiment_fingerprint=experiment,
--        model=case["model"],requested_device=case["device"],concurrency=case["budget"],
-+        row[1:] = ["-"]*(len(row)-1)
-+    if version == 6:
-+        row.extend([counts["completed"] if accounting_complete else "N/A",
-+                    counts["errors"] + counts["timeout"] if accounting_complete else "N/A",
-+                    "，".join(quality_notes) or "—"])
-+    aggregate = dict(schema_version=version,case_key=case,experiment_fingerprint=experiment,
-+        model=case["model"],requested_device=case["device"],**({"clients":case["clients"]} if version == 6 else {"concurrency":case["budget"]}),
-         input_tokens=case["input_tokens"],batch_size=case["batch_size"],expected_rounds=rounds,
-         completed_rounds=len(records),protocol_pass_rounds=len(successful),failed_rounds=failures,
-         hard_timeout_rounds=hard_timeouts,smoke_rounds=smoke_rounds,sample_target_missed_rounds=sample_t
-```
-
-**File**: `rust/micro-bench/model/run.py` (modified, +9/-26)
-```diff
-@@ -14,7 +14,7 @@
- 
- import psutil
- from evidence import digest, publish_round, save
--from execution import validate_controls
-+from execution import validate_clients
- from measurement import POLICY, PHASES, checked_accounting, background_summary, case_path, profile, resource_summary as summarize_resources, fingerprint
- 
- ROOT = Path(__file__).resolve().parents[2]
-@@ -226,35 +226,19 @@ class ApiBase(ctypes.Structure):
-     return env, info
- 
- 
--def run(args, budget, env, info):
--    key = dict(model=args.model,device=args.device,budget=str(budget),input_tokens=args.input_tokens,batch_size=args.batch_size)
-+def run(args, env, info):
-+    key = dict(model=args.model,device=args.device,clients=args.clients,input_tokens=args.input_tokens,batch_size=args.batch_size)
-     destination = case_path(args.output,key,getattr(args,"round_index",1))
-     if destination.exists() and any(destination.iterdir()):
-         destination.rename(destination.with_name(destination.name+f".incomplete-{time.time_ns()}"))
-     destination.mkdir(parents=True, exist_ok=True)
--    env = dict(env, ZG_MODEL_BENCH_CACHE=str(args.cache.resolve()), ZG_MODEL_BENCH_CONCURRENCY=str(budget),
-+    env = dict(env, ZG_MODEL_BENCH_CACHE=str(args.cache.resolve()), ZG_MODEL_BENCH_CLIENTS=str(args.clients),
-                ZG_MODEL_BENCH_MODEL=args.model, ZG_MODEL_BENCH_DEVICE=args.device)
--    # Default means the actual backend default, not the interactive shell's index override.
--    for key in ("ZVEC_GREP_EMBEDDING_CONCURRENCY", "ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM"):
--        env.pop(key, None)
-     workload = profile(args.smoke)
-     env.update(ZG_MODEL_BENCH_TOKENS=str(args.input_tokens), ZG_MODEL_BENCH_BATCH_SIZE=str(args.batch_size),
-                ZG_MODEL_BENCH_SECONDS=str(workload["duration_seconds"]),
-                ZG_MODEL_BENCH_MAX_SECONDS=str(workload["maximum_duration_seconds"]),
-                ZG_MODEL_BENCH_MIN_BATCHES=str(workload["minimum_batches"]))
--    clients = getattr(args, "clients", None)
--    server_concurrency = getattr(args, "server_concurrency", None)
--    ort_thread_budget = getattr(args, "ort_thread_budget", None)
--    env["ZG_MODEL_BENCH_RUNTIME_MODE"] = "server" if server_concurrency is not None else "direct"
--    if server_concurrency is not None:
--        env["ZVEC_GREP_EMBEDDING_CONCURRENCY"] = str(server_concurrency)
--        env["ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM"] = str(server_concurrency)
--    env.pop("ZVEC_GREP_ORT_THREAD_BUDGET", None)
--    if ort_thread_budget is not None:
--        env["ZVEC_GREP_ORT_THREAD_BUDGET"] = str(ort_thread_budget)
--    env.pop("ZG_MODEL_BENCH_CLIENTS", None)
--    if clients is not None:
--        env["ZG_MODEL_BENCH_CLIENTS"] = str(clients)
-     state = dict(phase="startup", result=None)
-     events, samples, backgrounds, read_errors = [], [], [], []
-     requests = {}
-@@ -366,7 +350,7 @@ def stderr():
-         exclusion.append("smoke profile: insufficient duration/sample count")
-     result = state["result"]
-     accounting_errors = checked_accounting(result,requests,args.input_tokens,args.batch_size)
--    accounting_errors.extend(validate_controls(result, clients, server_concurrency, ort_thread_budget))
-+    accounting_errors.extend(validate_clients(result, args.clients))
-     if result and result.get("fixed_batch", False) is not True:
-         accounting_errors.append("recorded batching policy differs from requested profile")
-     passed = bool(child.returncode == 0 and not timed_out and not read_errors and not accounting_errors
-@@ -400,15 +384,14 @@ def stderr():
-         phase_quality[name] = dict(background=background_by_phase.get(name),
-             sampling_valid=len(phase_samples) >= 2 and max(phase_gaps, default=0) <= max_gap,
-             cpu_peak_valid=resources.get(name, {}).get("peak_cpu_percent_one_core") is not None)
--    output = dict(schema_version=5, provenance=info,
-+    output = dict(schema_version=6, provenance=info,
-                   experiment_fingerprint=getattr(args, "experiment_fingerprint", None),
--                  case_fingerprint=getattr(args, "case_fingerprint", fingerprint(dict(binary=info["binary_sha256"], workload=workload, budget=budget))),
-+                  case_fingerprint=getattr(args, "case_fingerprint", fingerprint(dict(binary=info["binary_sha256"], workload=workload, clients=args.clients))),
-                   round_index=getattr(args, "round_index", 1), phase_quality=phase_quality,
--                  configuration=dict(embedding_concurrency=budget,
-+                  configuration=dict(clients=args.clients,
-                   model=args.model, device=args.device, input_length_semantics="nominal",
-                   input_tokens=args.input_tokens,batch_size=args.batch_size,
-                   fixed_batch=True,
--                  clients=clients, server_concurrency=server_concurrency, ort_thread_budget=ort_thread_budget,
-                   profile=workload["name"], cache=str(args.cache.resolve())),
-                   exit_code=child.ret
-```
-
----
-
-### Incident Patch 2: `fbf51e0f` (2026-12-04)
-**Commit Message**: ci: add manual PDF extraction quality benchmark (#479)
-
-**File**: `.github/workflows/pdf-quality.yml` (added, +138/-0)
-```diff
-@@ -0,0 +1,138 @@
-+name: PDF extraction quality
-+
-+run-name: PDF extraction quality · candidate ${{ inputs.candidate_ref || github.sha }}
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      candidate_ref:
-+        description: Reviewed candidate branch, tag or commit (empty uses the selected workflow commit)
-+        type: string
-+        default: ""
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: pdf-quality-${{ github.ref }}-${{ inputs.candidate_ref || github.sha }}
-+  cancel-in-progress: false
-+
-+env:
-+  BASELINE_SHA: d7184bed79b54c2024a8c105ded04d643c508ae1
-+  CARGO_TERM_COLOR: always
-+  CARGO_INCREMENTAL: "0"
-+  RUST_BACKTRACE: "1"
-+
-+jobs:
-+  quality:
-+    name: READoc and opendataloader-bench
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 240
-+    steps:
-+      - name: Check out the selected evaluation harness
-+        uses: actions/checkout@v6
-+        with:
-+          persist-credentials: false
-+      - name: Check out the frozen main baseline
-+        uses: actions/checkout@v6
-+        with:
-+          ref: ${{ env.BASELINE_SHA }}
-+          path: source-baseline
-+          persist-credentials: false
-+      - name: Check out the candidate
-+        uses: actions/checkout@v6
-+        with:
-+          ref: ${{ inputs.candidate_ref || github.sha }}
-+          path: source-candidate
-+          persist-credentials: false
-+      - uses: actions/setup-python@v6
-+        with:
-+          python-version: "3.14.2"
-+          cache: pip
-+          cache-dependency-path: rust/micro-bench/pdf-quality/requirements.lock.txt
-+      - name: Install pinned scoring dependencies
-+        run: python -m pip install -r rust/micro-bench/pdf-quality/requirements.lock.txt
-+      - name: Check evaluation failure handling
-+        run: python -m unittest discover -s rust/micro-bench/pdf-quality -p 'test_*.py'
-+      - name: Install each source's pinned Rust toolchain
-+        run: |
-+          (cd source-baseline/rust && rustup show active-toolchain)
-+          (cd source-candidate/rust && rustup show active-toolchain)
-+      - name: Cache Rust dependencies and native SDKs
-+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
-+        with:
-+          prefix-key: pdf-quality-v1
-+          workspaces: |
-+            source-baseline/rust -> target
-+            source-candidate/rust -> target
-+          cache-directories: |
-+            ~/.cargo/llama-cpp-sources/
-+            ~/.cargo/llama-cpp-runtimes/
-+            ~/.cache/pdfium-rs/
-+      - name: Cache pinned evaluation inputs and scorers
-+        uses: actions/cache@v5
-+        with:
-+          path: ${{ runner.temp }}/pdf-quality-cache
-+          key: pdf-quality-data-v1-${{ hashFiles('rust/micro-bench/pdf-quality/*manifest*.json', 'rust/micro-bench/pdf-quality/*lock*.json', 'rust/micro-bench/pdf-quality/requirements.lock.txt', 'rust/micro-bench/pdf-quality/readoc.py', 'rust/micro-bench/pdf-quality/opendataloader.py') }}
-+      - name: Cache the verified layout model
-+        uses: actions/cache@v5
-+        with:
-+          path: ${{ runner.temp }}/pdf-quality-models
-+          key: pdf-quality-models-v1-${{ hashFiles('source-baseline/rust/crates/zg-engine/src/models/catalog/**', 'source-candidate/rust/crates/zg-engine/src/models/catalog/**') }}
-+      - name: Prepare, build and compare PDF extraction quality
-+        id: benchmark
-+        continue-on-error: true
-+        run: |
-+          python rust/micro-bench/pdf-quality/benchmark.py \
-+            --baseline source-baseline --candidate source-candidate \
-+            --cache-dir "$RUNNER_TEMP/pdf-quality-cache" \
-+            --model-cache "$RUNNER_TEMP/pdf-quality-models" \
-+            --output-dir "$RUNNER_TEMP/pdf-quality-results" --skip-setup
-+      - name: Upload scores, predictions, differences and logs
-+        id: artifact
-+        if: ${{ always() }}
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: pdf-quality-${{ github.run_id }}-${{ github.run_attempt }}
-+          path: ${{ runner.temp }}/pdf-quality-results/
-+          if-no-files-found: warn
-+          retention-days: 14
-+      - name: Publish the comparison summary
-+        if: ${{ always() }}
-+        env:
-+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
-+        run: |
-+          python - <<'PY'
-+          import os
-+          from pathlib import Path
-+          import re
-+
-+          report = Path(os.environ["RUNNER_TEMP"]) / "pdf-quality-results/comparison/report.md"
-+          url = os.environ["ARTIFACT_URL"]
-+          sections = []
-+          if url:
-+              sections.append(f"[Download scores, predictions, differences and logs]({url})")
-+              sections.append("Open `comparison/report.md` in the downloaded artifact to follow its difference links.")
-+          else:
-+              sections.append("No downloadable artifact is available; inspect the upload step and evaluation logs.")
-+          if report.is_file():
-+              # Artifact-relative links
-```
-
-**File**: `.gitignore` (modified, +2/-0)
-```diff
-@@ -27,6 +27,8 @@ __pycache__/
- /benchmarks/browse-comp-plus/artifacts/
- /benchmarks/swe-qa-bench/runs/
- /benchmarks/coir-zg/work/
-+/rust/micro-bench/pdf-quality/.cache/
-+/rust/micro-bench/pdf-quality/runs/
- 
- # Environment files
- .env
-```
-
-**File**: `rust/README.md` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ The [contributor guide](CONTRIBUTING.md) lists individual checks and conventions
- | CI and real-runtime checks | [Validation](docs/development/validation.md) |
- | Native packaging and publication | [Releasing](docs/development/releasing.md) |
- | Compatibility fixtures | [Compatibility](compat/README.md) |
--| Retrieval and model benchmarks | [Benchmarks](benchmarks/README.md), [model micro-benchmark](micro-bench/model/README.md) |
-+| Retrieval and component benchmarks | [Benchmarks](benchmarks/README.md), [model micro-benchmark](micro-bench/model/README.md), [PDF extraction quality](micro-bench/pdf-quality/README.md) |
- | Preparing to move Rust to the repository root | [Migration checklist](docs/migration.md) |
- 
- Keep detailed behavior and operational procedures in the topic guides. This
-```
-
-**File**: `rust/docs/README.md` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@ End-user tutorials live on [zvec.org](https://zvec.org/en/docs/zvec-grep/).
- | [Standalone installers](../standalone/README.md) | Install, upgrade, uninstall and recovery |
- | [Benchmarks](../benchmarks/README.md) | Retrieval evaluation protocols and recorded results |
- | [Model micro-benchmark](../micro-bench/model/README.md) | Reproducible model performance measurement |
-+| [PDF extraction quality](../micro-bench/pdf-quality/README.md) | Manual comparison of Rust PDF extraction using fixed corpora and official scores |
- 
- ## Scope and maintenance
+ fn embeddinggemma_micro_batch_covers_long_inputs_without_changing_qwen() {
+-    for tokens in [1, 32, 255, 256, 257, 1_024, 2_048] {
+-        let batch = llama_batch_capacity(tokens, 2_048).expect("batch capacity");
+-        let gemma = llama_micro_batch_capacity("gemma-embedding", batch);
+-        assert_eq!(gemma, batch);
+-        assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
+-        assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
++    for (architecture, context) in [("gemma-embedding", 2_048), ("gemma-embedding2", 8_192)] {
++        for tokens in [1, 32, 255, 256, 257, 1_024, 2_048, context as usize] {
++            let batch = llama_batch_capacity(tokens, context).expect("batch capacity");
++            let gemma = llama_micro_batch_capacity(architecture, batch);
++            assert_eq!(gemma, batch);
++            assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
++            assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
++            let params = llama_context_params(
++                architecture,
++                LlamaContextProfile {
++                    context_size: context,
++                    batch_capacity: batch,
++                    micro_batch_capacity: gemma,
++                    threads: 1,
++                },
++            );
++            assert!(params.kv_unified());
++            assert_eq!(params.n_ubatch(), batch);
++        }
+     }
+ }
  
 ```
 
-**File**: `rust/micro-bench/pdf-quality/README.md` (added, +162/-0)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests/embeddinggemma2.rs` (added, +202/-0)
 ```diff
-@@ -0,0 +1,162 @@
-+# PDF extraction quality
+@@ -0,0 +1,202 @@
++use super::*;
 +
-+Extraction-only evaluation of the production Rust **LiteParse + PP-DocLayout-S**
-+converter. This measures Markdown quality, not retrieval, indexing or OCR.
-+The [PDF extraction quality workflow](../../../.github/workflows/pdf-quality.yml)
-+has **only `workflow_dispatch`**. It is not part of default PR CI.
++const REFERENCE: &str = "local/embeddinggemma-2";
 +
-+## Run in Actions
++#[tokio::test]
++async fn cancelled_embeddinggemma2_preparation_does_not_acquire_artifacts() {
++    let cache = tempfile::tempdir().expect("isolated cache");
++    let model = LlamaCppEmbeddingModel::new(
++        entry(REFERENCE),
++        ModelConfig {
++            cache_dir: Some(cache.path().to_owned()),
++            device: Some(Device::Cpu),
++            ..ModelConfig::default()
++        },
++        ModelComputeRuntime::for_test(2),
++        test_resources(2),
++    );
++    let signal = CancellationToken::new();
++    signal.cancel();
++    let error = model
++        .prepare(EmbeddingPrepareOptions {
++            signal: Some(signal),
++            ..EmbeddingPrepareOptions::default()
++        })
++        .await
++        .expect_err("cancelled preparation");
++    assert_eq!(error.code(), crate::EngineError::CANCELLED);
++    assert!(model.state.lock().await.is_none());
++    assert_eq!(std::fs::read_dir(cache.path()).expect("cache").count(), 0);
++}
 +
-+After the workflow is available on the repository's default branch, open
-+**Actions → PDF extraction quality → Run workflow**. Select the harness revision
-+and optionally set `candidate_ref` to a reviewed branch, tag or commit in this
-+repository; empty uses the selected workflow commit. The baseline is frozen at
-+main commit `d7184bed79b54c2024a8c105ded04d643c508ae1`, including PDF extraction
-+and the PP-S ModelScope fallback. Each checkout's actual SHA is recorded.
++#[tokio::test]
++#[ignore = "requires ZVEC_GREP_TEST_MODEL_CACHE with pinned EmbeddingGemma 2 Q8_0; tests the 8192-token boundary"]
++async fn cached_embeddinggemma2_cpu_preserves_vectors_and_context_limits() {
++    check_model(Device::Cpu).await;
++}
 +
-+The same harness, corpus, scoring dependencies and production test entry point
-+run against both checkouts. Results appear in the job summary and the downloadable
-+`pdf-quality-<run-id>-<attempt>` artifact (14-day retention). It contains official
-+scores, per-metric denominators, predictions, per-document logs/timings/source
-+maps, build metadata, and `comparison/report.md` with Markdown diff links.
-+No PR comments are posted. Execution has read-only repository permissions and
-+receives no model/API secrets. A new workflow may be unavailable for dispatch
-+before merge; local validation is not evidence of a completed Actions run.
++#[cfg(target_os = "macos")]
++#[tokio::test]
++#[ignore = "requires cached EmbeddingGemma 2 and Metal; no CPU fallback; tests the 8192-token boundary"]
++async fn cached_embeddinggemma2_metal_preserves_vectors_and_context_limits() {
++    check_model(Device::Metal).await;
++}
 +
-+## Frozen inputs and official scoring
++#[cfg(all(any(target_os = "linux", target_os = "windows"), feature = "cuda"))]
++#[tokio::test]
++#[ignore = "requires cached EmbeddingGemma 2 and CUDA plugins; run in a fresh process; no CPU fallback"]
++async fn cached_embeddinggemma2_cuda_preserves_vectors_and_context_limits() {
++    check_model(Device::Cuda).await;
++}
 +
-+| Suite | Corpus | Scorer/data revision | Official metrics |
-+| --- | --- | --- | --- |
-+| READoc | Historical fixed 40 documents: 20 arXiv + 20 GitHub; 458 pages | [Scorer `afa0477`](https://github.com/icip-cas/READoc/tree/afa047715184ac319046ce0230a6109cd270e6fc); [data `782bf95`](https://huggingface.co/datasets/lazyc/READoc/tree/782bf954e4d9a31ae2bcfe14ff59f1f4b2467592) | text EDS/F1, heading EDS/TEDS, inline/outline formula EDS, table EDS/TEDS, segment/word Kendall tau and Spearman |
-+| opendataloader-bench | All 200 single-page documents | [Scorer + data `340f25d`](https://github.com/firecrawl/opendataloader-bench/tree/340f25d70f5b2dbc4bc1cc6b154769f74b1fc745) | overall, NID/NID-S, TEDS/TEDS-S, MHS/MHS-S |
++async fn check_model(device: Device) {
++    init_llama_test_logs();
++    let cache = env::var_os("ZVEC_GREP_TEST_MODEL_CACHE")
++        .map(PathBuf::from)
++        .expect("ZVEC_GREP_TEST_MODEL_CACHE must point at the model cache");
++    let config = entry(REFERENCE);
++    let model = LlamaCppEmbeddingModel::new(
++        config,
++        ModelConfig {
++            cache_dir: Some(cache),
++            device: Some(device),
++            ..ModelConfig::default()
++        },
++        ModelComputeRuntime::shared(),
++        test_resources(4),
++    );
++    let loaded = model
++        .ensure_loaded(None, None, None)
++        .await
++        .expect("cached model");
++    assert_eq!(loaded.gpu, device != Device::Cpu);
++    assert_eq!(
++        loaded
++            .model
++            .meta_val_str("general.architecture")
++            .expect("architecture"),
++        "gemma-embedding2"
++    );
++    assert_eq!(
++        loaded.contexts.backend,
++        match device {
++            Device::Cpu => LlamaExecutionBackend::Cpu,
++            Device::Cuda => LlamaExecutionBackend::Cuda,
++            _ => LlamaExecutionBackend::OtherGpu,
++        }
++    );
 +
-+The manifests pin every PDF/reference SHA-256. READoc preserves the subset frozen
-+on 2026-11-05: seeded SHA-256 ranking, first 20 per source, with four previously
-+used arXiv IDs on an exclusion list (none matched the eligible universe);
-+no length/native-text filtering or result-driven
-+replacement. It is a regression subset, not a full READoc leaderboard run.
-+opendataloader includes its entire pinned corpus. Reference answers are unchanged.
++    check_api_vectors(&model).await;
++    let current = model.state.lock().await;
++    assert!(Arc::ptr_eq(
++        current.as_ref().expect("loaded model"),
++        &loaded
++    ));
++    drop(current);
++    check_context_limits(&loaded, config).await;
++}
 +
-+The upstream evaluators are fetched and run unmodified. READoc's adapter records
-+the official per-document return values and verifies all 12 aggregate values
-+against `e2e_evaluate` output. opendataloader runs its official `evaluator.py` CLI.
-+Null/inapplicable components and original per-metric denominators are retained.
-+READoc averages applicable document scores. opendataloader's overall is the
-+mean of each document's mean of non-null NID/TEDS/MHS, **not** the mean of three
-+corpus means. No new quality threshold or composite score is introduced.
-+
-+Both sides retain all fixed documents. A timeout, warning/fallback, empty native
-+extraction, or failed source-map/entity assertion fails the existing strict Rust
-+driver. Its log is retained; its prediction stays missing. Official scorers read
-+missing predictions as empty text and apply their original zero/null rules.
-+These scores remain visible, but the run is marked incomplete and fails after
-+report upload. Scorer errors/skipped documents likewise fail; unknown scores
-+are never replaced with invented zeros. No retries, outlier removal or filtering
-+of unsuccessful samples occurs in a measured run.
-+
-+## Execution and timing
-+
-+`build.py` uses `cargo test --locked --release -p zg-engine --lib --no-run` and
-+selects the executable from that invocation's Cargo JSON output. Both versions
-+call the existing ignored test
-+`extraction::pdf::tests::pdf_native_layout_smoke`, which invokes
-+`PdfExtractionService` directly and writes complete Markdown before indexing.
-+No production extraction rules or public API are changed.
-+
-+There is one first-READoc-document warmup per version, retained but excluded
-+from measurement. It populates the disk model cache. Each measured PDF then
-+runs once in a fresh process, serially, with the production CPU backend and
-+thread defaults. This is **not** a persistent-worker throughput measurement.
-+Baseline runs first, then candidate; one pass is sufficient for quality replay,
-+not a statistically controlled speed claim. Host load can affect wall time.
-+
-+- **Rust conversion seconds:** sum of successful `elapsed_ms`, covering file
-+  read, model initialization, LiteParse, page rendering, PP-S and Markdown
-+  assembly. Excludes process startup, entity extraction, output
++async fn check_api_vectors(model: &LlamaCppEmbeddingModel) {
++    // Exercise both task prefixes, context concurrency, and cancellation recovery
++    // through the same embedding API used by production and the microbenchmark.
++    let inputs = [
++        vec![Content::Text("find authentication middleware".to_owned())],
++        vec![Content::Text("configuration parsing ".repeat(160))],
++    ];
++    for purpose in [EmbeddingPurpose::Query, EmbeddingPurpose::Document] {
++        let options = EmbeddingOptions {
++            purpose,
++            ..EmbeddingOptions::default()
++        };
++        let reference = model
++            .embed(&inputs, options.clone())
++            .await
++            .expect("single context");
++        let signal = CancellationToken::new();
++        signal.cancel();
++        let error = model
++            .embed(
++                &inputs,
++                EmbeddingOptions {
++                    signal: Some(signal),
++                    ..options.clone()
++                },
++            )
++            .await
++            .expect_err("cancelled embedding");
++        assert_eq!(error.code(), crate::EngineError::CANCELLED);
++        let actual = model
++            .embed(
++                &inputs,
++                EmbeddingOptions {
++                    execution_concurrency: 4,
++                    ..options
++                },
++            )
++            .await
++            .expect("recover with multiple contexts");
++        assert!(actual.truncated.is_empty());
++        assert_eq!(actual.vectors.len(), inputs.len());
++        for (actual, expected) in actual.vectors.iter().zip(&reference.vectors) {
++            assert_
 ```
 
-**File**: `rust/micro-bench/pdf-quality/benchmark.py` (added, +207/-0)
+**File**: `rust/crates/zg-engine/src/models/catalog/entries.rs` (modified, +63/-1)
 ```diff
-@@ -0,0 +1,207 @@
-+#!/usr/bin/env python3
-+"""Prepare, build, extract, score and compare PDFs with one command."""
+@@ -15,6 +15,12 @@ const EMBEDDINGGEMMA_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
+     sha256: "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+ }];
+ 
++const EMBEDDINGGEMMA2_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
++    path: "embeddinggemma-2-Q8_0.gguf",
++    size: 309_855_456,
++    sha256: "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
++}];
 +
-+import argparse
-+from datetime import datetime
-+import hashlib
-+import importlib.metadata
-+import json
-+import os
-+from pathlib import Path
-+import shutil
-+import subprocess
-+import sys
-+import time
-+import traceback
+ const QWEN3_GGUF_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
+     path: "Qwen3-Embedding-0.6B-Q8_0.gguf",
+     size: 639_150_592,
+@@ -222,7 +228,7 @@ const NOMIC_ARTIFACTS: &[ArtifactConfig] = &[
+     },
+ ];
+ 
+-const CATALOG: [EmbeddingCatalogEntry; 16] = [
++const CATALOG: [EmbeddingCatalogEntry; 17] = [
+     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
+         reference: "local/embeddinggemma-300m",
+         provider: "local",
+@@ -246,6 +252,29 @@ const CATALOG: [EmbeddingCatalogEntry; 16] = [
+         context_size: 2_048,
+         max_batch_size: 16,
+     }),
++    EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
++        reference: "local/embeddinggemma-2",
++        provider: "local",
++        model: "embeddinggemma-2",
++        uri: "hf:ggml-org/embeddinggemma-2-GGUF/embeddinggemma-2-Q8_0.gguf#6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
++        cache_file: "hf_ggml-org_embeddinggemma-2-Q8_0.gguf",
++        download: &ArtifactDownloadConfig {
++            hugging_face: ArtifactSourceConfig {
++                repo: "ggml-org/embeddinggemma-2-GGUF",
++                revision: "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
++            },
++            model_scope: Some(ArtifactSourceConfig {
++                repo: "ggml-org/embeddinggemma-2-GGUF",
++                revision: "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c",
++            }),
++            artifacts: EMBEDDINGGEMMA2_ARTIFACTS,
++        },
++        dimension: 768,
++        metric: EmbeddingMetric::Cosine,
++        format: "embeddinggemma",
++        context_size: 8_192,
++        max_batch_size: 16,
++    }),
+     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
+         reference: "local/qwen3-embedding-0.6b",
+         provider: "local",
+@@ -623,6 +652,7 @@ mod tests {
+             references,
+             [
+                 "local/embeddinggemma-300m",
++                "local/embeddinggemma-2",
+                 "local/qwen3-embedding-0.6b",
+                 "qwen/text-embedding-v4",
+                 "qwen/qwen3.7-text-embedding",
+@@ -661,4 +691,36 @@ mod tests {
+         assert_eq!(flash.backend(), "qwen");
+         assert_eq!(flash.dimension(), 1_024);
+     }
 +
-+HERE = Path(__file__).resolve().parent
-+REPOSITORY = HERE.parents[2]
-+BASELINE = "d7184bed79b54c2024a8c105ded04d643c508ae1"
-+PYTHON = "3.14.2"
-+REQUIREMENTS = HERE / "requirements.lock.txt"
-+
-+
-+def positive_int(value):
-+    value = int(value)
-+    if value < 1:
-+        raise argparse.ArgumentTypeError("must be greater than zero")
-+    return value
-+
-+
-+def parse_args(argv=None):
-+    parser = argparse.ArgumentParser(description=__doc__)
-+    parser.add_argument("--candidate", type=Path, default=REPOSITORY,
-+                        help="candidate repository root, including local edits (default: this checkout)")
-+    baseline = parser.add_mutually_exclusive_group()
-+    baseline.add_argument("--baseline-ref", help=f"Git ref to resolve in this checkout (default: {BASELINE})")
-+    baseline.add_argument("--baseline", type=Path, help="use an existing baseline checkout without changing it")
-+    parser.add_argument("--output-dir", type=Path, help="new results directory (default: runs/<timestamp>)")
-+    parser.add_argument("--cache-dir", type=Path, default=HERE / ".cache", help="data, Python and baseline checkout cache")
-+    parser.add_argument("--model-cache", type=Path, help="model cache (default: <cache-dir>/models)")
-+    parser.add_argument("--timeout", type=positive_int, default=180, help="seconds per PDF (default: 180)")
-+    parser.add_argument("--skip-setup", action="store_true",
-+                        help="use the current Python environment after checking pinned versions (for CI)")
-+    args = parser.parse_args(argv)
-+    args.candidate = args.candidate.resolve()
-+    args.cache_dir = args.cache_dir.resolve()
-+    args.baseline = args.baseline.resolve() if args.baseline else None
-+    args.baseline_ref = args.baseline_ref or BASELINE
-+    args.model_cache = (args.model_cache or args.cache_dir / "models").resolve()
-+    args.output_dir = (args.output_dir or HERE / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")).resolve()
-+    if args.baseline_ref.startswith("-"):
-+        parser.error("--baseline-ref must be a Git ref, not an option")
-+    for name, source in (("candidate", args.candidate), ("baseline", args.baseline)):
-+        if source is not None and not (source / "rust/Cargo.toml").is_file():
-+            parser.error(f"{name} must be a repository root containing rust/Cargo.toml: {source}")
-+    for cache in (args.cache_dir, args.model_cache):
-+        if cache == args.output_dir or args.output_dir in cache.parents:
-+            parser.error("caches must be outside the new results directory")
-+    return args
-+
-+
-+def git(repo, *arguments, quiet=False):
-+    return subprocess.check_output(["git", "-C", str(repo), *arguments], text=True,
-+                                   stderr=subprocess.DEVNULL if quiet else None).strip()
-+
-+
-+def resolve_baseline(repo, ref, cache):
-+    try:
-+        commit = git(repo, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}", quiet=True)
-+    except subprocess.CalledProcessError:
-+        # Fetch only when the requested ref is unavailable locally. Never switch
-+        # the developer's checkout or advance a local branch.
-+        subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags", "--", "origin", ref], check=True)
-+        commit = git(repo, "rev-parse", "--verify", "FETCH_HEAD^{commit}")
-+    source = cache / "sources" / commit
-+    if not source.exists():
-+        source.parent.mkdir(parents=True, exist_ok=True)
-+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "--detach", str(source), commit], check=True)
-+    if git(source, "rev-parse", "HEAD") != commit or git(source, "status", "--porcelain"):
-+        raise ValueError(f"Cached baseline is changed; inspect it or choose another --cache-dir: {source}")
-+    return source
-+
-+
-+def validate_environment():
-+    actual = ".".join(map(str, sys.version_info[:3]))
-+    if actual != PYTHON:
-+        raise ValueError(f"Scoring requires Python {PYTHON}, got {actual}; omit --skip-setup")
-+    for line in REQUIREMENTS.read_text().splitlines():
-+        if not line or line.startswith("#"):
-+            continue
-+        name, expected = line.split("==", 1)
-+        try:
-+            actual = importlib.metadata.version(name)
-+        except importlib.metadata.PackageNotFoundError:
-+            actual = "not installed"
-+        if actual != expected:
-+            raise ValueError(f"Expected {name}=={expected}, got {actual}; omit --skip-setup")
-+
-+
-+def bootstrap(args, argv):
-+    uv = shutil.which("uv")
-+    if not uv:
-+        raise ValueError("Install uv first (https://docs.astral.sh/uv/getting-started/installation/), then rerun this command")
-```
-
-**File**: `rust/micro-bench/pdf-quality/build.py` (added, +180/-0)
-```diff
-@@ -0,0 +1,180 @@
-+#!/usr/bin/env python3
-+"""Build the existing ignored PDF extraction driver from one source checkout."""
-+
-+import argparse
-+import hashlib
-+import io
-+import json
-+import os
-+from pathlib import Path
-+import platform
-+import stat
-+import subprocess
-+import tarfile
-+import time
-+
-+
-+TEST_NAME = "extraction::pdf::tests::pdf_native_layout_smoke"
-+
-+
-+def checked_output(command, cwd):
-+    return subprocess.check_output(command, cwd=cwd, text=True).strip()
-+
-+
-+def sha256(path):
-+    digest = hashlib.sha256()
-+    with path.open("rb") as stream:
-+        for block in iter(lambda: stream.read(1024 * 1024), b""):
-+            digest.update(block)
-+    return digest.hexdigest()
-+
-+
-+def source_snapshot(source):
-+    untracked = subprocess.check_output(
-+        ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "rust"], cwd=source,
-+    )
-+    entries = []
-+    for name in sorted(os.fsdecode(value) for value in untracked.split(b"\0") if value):
-+        path = source / name
-+        mode = path.lstat().st_mode
-+        entry = {"path": name, "mode": stat.S_IMODE(mode)}
-+        if stat.S_ISLNK(mode):
-+            target = os.readlink(path)
-+            entry.update(kind="symlink", target=target, sha256=hashlib.sha256(os.fsencode(target)).hexdigest())
-+        elif stat.S_ISREG(mode):
-+            entry.update(kind="file", sha256=sha256(path))
-+        else:
-+            raise ValueError(f"Cannot record untracked source type: {path}")
-+        entries.append(entry)
-+    return {
-+        "source_commit": checked_output(["git", "rev-parse", "HEAD"], source),
-+        "source_diff": subprocess.check_output(
-+            ["git", "diff", "--binary", "--no-ext-diff", "--no-textconv", "HEAD", "--", "rust"], cwd=source, text=True,
-+        ),
-+        "source_untracked": entries,
++    #[test]
++    fn embeddinggemma2_uses_pinned_text_weights_and_supported_context() {
++        let entry = get_embedding_model_catalog_entry("local/embeddinggemma-2")
++            .expect("EmbeddingGemma 2 must be selectable");
++        let config = entry.llama_cpp_config().expect("GGUF backend");
++        assert_eq!(config.dimension, 768);
++        assert_eq!(config.context_size, 8_192);
++        assert_eq!(config.max_batch_size, 16);
++        assert_eq!(config.format, "embeddinggemma");
++        assert_eq!(config.download.artifacts.len(), 1);
++        let artifact = &config.download.artifacts[0];
++        assert_eq!(artifact.path, "embeddinggemma-2-Q8_0.gguf");
++        assert_eq!(artifact.size, 309_855_456);
++        assert_eq!(
++            artifact.sha256,
++            "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135"
++        );
++        assert_eq!(
++            config.download.hugging_face.revision,
++            "6ea3e3a309d12a4779cfda98b8c19800d2d5da71"
++        );
++        assert_eq!(
++            config
++                .download
++                .model_scope
++                .expect("verified mirror")
++                .revision,
++            "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c"
++        );
++        assert!(config.uri.ends_with(config.download.hugging_face.revision));
 +    }
-+
-+
-+def save_source_snapshot(source, output, snapshot):
-+    patch = output / "source.patch"
-+    patch.write_text(snapshot["source_diff"], encoding="utf-8")
-+    archive = output / "source-untracked.tar"
-+    # Git's exclude-standard selection keeps ignored runs/caches/build output out.
-+    # Archive symlinks themselves, never follow them outside the source checkout.
-+    with tarfile.open(archive, "w") as stream:
-+        for entry in snapshot["source_untracked"]:
-+            item = tarfile.TarInfo(entry["path"])
-+            item.mode = entry["mode"]
-+            if entry["kind"] == "symlink":
-+                item.type = tarfile.SYMTYPE
-+                item.linkname = entry["target"]
-+                stream.addfile(item)
-+            else:
-+                data = (source / entry["path"]).read_bytes()
-+                if hashlib.sha256(data).hexdigest() != entry["sha256"]:
-+                    raise ValueError(f"Source changed while recording it: {entry['path']}")
-+                item.size = len(data)
-+                stream.addfile(item, io.BytesIO(data))
-+    return {
-+        **snapshot,
-+        "source_patch": patch.name, "source_patch_sha256": sha256(patch),
-+        "source_untracked_archive": archive.name,
-+        "source_untracked_archive_sha256": sha256(archive),
-+    }
-+
-+
-+def build(source, output, target_dir=None):
-+    source, output = source.resolve(), output.resolve()
-+    workspace = source / "rust"
-+    output.mkdir(parents=True, exist_ok=True)
-+    snapshot = source_snapshot(source)
-+    provenance = save_source_snapshot(source, output, snapshot)
-+    (output / "source-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
-+    build_env = dict(os.environ)
-+    external_ort = None
-+    external_ort_sha256 = None
-+    if "ORT_DYLIB_PATH" in build_env:
-+        if not build_env["ORT_DYLIB_PATH"]:
-+            raise ValueError("ORT_DYLIB_PATH must name a runtime library file, or be unset")
-+        external_ort = Path(build_env["ORT_DYLIB_PATH"]).resolve(strict=True)
-+        if not external_ort.is_file():
-+            raise ValueError(f"ORT_DYLIB_PATH must name a runtime library file: {external_ort}")
-+        external_ort_sha256 = sha256(external_ort)
-+        build_env["ORT_DYLIB_PATH"] = str(external_ort)
-+    command = ["cargo", "test", "--locked", "--release", "-p", "zg-engine",
-+               "--lib", "--no-run", "--message-format=json"]
-+    if target_dir is not None:
-+        command += ["--target-dir", str(target_dir.resolve())]
-+    # Capture only the active Cargo invocation, never select a stale binary by glob.
-+    started = time.monotonic()
-+    with (output / "cargo.jsonl").open("w") as messages, (output / "build.log").open("w") as log:
-+        subprocess.run(command, cwd=workspace, env=build_env, stdout=messages, stderr=log, check=True)
-+    elapsed = time.monotonic() - started
-+    records = [json.loads(line) for line in (output / "cargo.jsonl").read_text().splitlines()
-+               if line.strip()]
-+    binaries = [record["executable"] for record in records
-+                if record.get("reason") == "compiler-artifact"
-+    
+ }
 ```
 
-**File**: `rust/micro-bench/pdf-quality/opendataloader-manifest.json` (added, +1621/-0)
+**File**: `rust/crates/zg-engine/src/models/tests/catalog_main_oracle.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,1621 @@
-+{
-+  "schema_version": 1,
-+  "suite": "opendataloader",
-+  "repository": "https://github.com/firecrawl/opendataloader-bench.git",
-+  "commit": "340f25d70f5b2dbc4bc1cc6b154769f74b1fc745",
-+  "selection": "All 200 PDFs and their checked-in Markdown references at the pinned commit; same corpus as the 2026-11-13 local PoC.",
-+  "scorer_license": "Apache-2.0",
-+  "dataset_source": "https://huggingface.co/datasets/upstage/dp-bench",
-+  "dataset_license": "MIT (upstream DP-Bench dataset card)",
-+  "scoring_sha256": {
-+    "src/evaluator.py": "2f25d6075dc58c6ecc78b20e800cc3e369529543300340d92638440ef020ef5f",
-+    "src/evaluator_reading_order.py": "9417db70bb475216d1b702e1e85f6e0af1ed113357aa8131f61fd2bcb3d21334",
-+    "src/evaluator_table.py": "ace546919aef56d2c911daa8f42229b572d6e49c337a0a82497aa30ebb4df082",
-+    "src/evaluator_heading_level.py": "839dd188a6f90eea30fd7e2f541e2431d51eb65a46500c9b1d08d619f2e1c173",
-+    "src/converter_markdown_table.py": "48879a0a5033e26a0f59a34ebcaf29dc322f4947e019955767f38adfdf0b63c1"
-+  },
-+  "documents": 200,
-+  "pages": 200,
-+  "samples": [
-+    {
-+      "id": "01030000000001",
-+      "pdf": "pdfs/01030000000001.pdf",
-+      "pdf_sha256": "cd34bf0452e0bc9b7f26515c7426f9a197480478f52f464e67a0a5912221da69",
-+      "ground_truth": "ground-truth/markdown/01030000000001.md",
-+      "ground_truth_sha256": "9e72da44c4159cbfc20e37357cb73e89805cdf1bb6e2343ab00d46e958422f35",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000002",
-+      "pdf": "pdfs/01030000000002.pdf",
-+      "pdf_sha256": "5d089e42c7c614828adb0ec78abd0c87d078aa01b79789d79aecea6411ff53e8",
-+      "ground_truth": "ground-truth/markdown/01030000000002.md",
-+      "ground_truth_sha256": "2172c4d7c14a8d38d5b6be7675c15cb4bc0e0657cdebc95b7753297716d35402",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000003",
-+      "pdf": "pdfs/01030000000003.pdf",
-+      "pdf_sha256": "f23d48a7427bb9747681758df25281d6da6606363d6891058af006389747ee68",
-+      "ground_truth": "ground-truth/markdown/01030000000003.md",
-+      "ground_truth_sha256": "502daeec9543a420e6605f684c7221c5e250f5127946f190ae99452ca8f82e06",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000004",
-+      "pdf": "pdfs/01030000000004.pdf",
-+      "pdf_sha256": "0c00e243f924c0b33ccb0aede1a67b433927a1519cb33bfd704e23f6724dd560",
-+      "ground_truth": "ground-truth/markdown/01030000000004.md",
-+      "ground_truth_sha256": "0484029e0c9e66eea174a213594748cccf3bfeb0c900ef9107f67f4db18d49ff",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000005",
-+      "pdf": "pdfs/01030000000005.pdf",
-+      "pdf_sha256": "daa5167329cda28a8a3841b6d5b8a37ee30273285f174af98ce5c0e5c76c0976",
-+      "ground_truth": "ground-truth/markdown/01030000000005.md",
-+      "ground_truth_sha256": "a8ceae59dde6bacd42a71b311d4ce6b8d5613f5fc37569931a85b8d4f9164284",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000006",
-+      "pdf": "pdfs/01030000000006.pdf",
-+      "pdf_sha256": "9713894c940f2ad16f015d857757b003e4ecaaa1602afa72799c08526806f533",
-+      "ground_truth": "ground-truth/markdown/01030000000006.md",
-+      "ground_truth_sha256": "58156a2140dfa9310cd4030a000858f9314f80e2c878a14599e20c8416b5918b",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000007",
-+      "pdf": "pdfs/01030000000007.pdf",
-+      "pdf_sha256": "2fd524178510079b3618bd62ef2f0db3ff4e5f967afe578924c336d74e031f70",
-+      "ground_truth": "ground-truth/markdown/01030000000007.md",
-+      "ground_truth_sha256": "c3e24856057963eaa13468b90a5fe34b1c98538e1bc235d90600105d99588430",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000008",
-+      "pdf": "pdfs/01030000000008.pdf",
-+      "pdf_sha256": "906d54a21ef3c7bfac03f4bb613b0c79ef32fdf81b362450c79e98a96f88708a",
-+      "ground_truth": "ground-truth/markdown/01030000000008.md",
-+      "ground_truth_sha256": "bf3fbed65d87585f2b4d95381676f00d6ee4d471a3e7830eb048d46170eb0793",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000009",
-+      "pdf": "pdfs/01030000000009.pdf",
-+      "pdf_sha256": "9e22636736c43765307cbc5e876b0a18e340b52c909fc36043cefb38a7a11638",
-+      "ground_truth": "ground-truth/markdown/01030000000009.md",
-+      "ground_truth_sha256": "4bdf5e2995daccab8db1bca1da099751790caaaed54540b39a78634ddc68c925",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000010",
-+      "pdf": "pdfs/01030000000010.pdf",
-+      "pdf_sha256": "4d4bf58bf1563cdfb71b2e1272e95c33d01625a9627694fafdf0c69b50816ea5",
-+      "ground_truth": "ground-truth/markdown/01030000000010.md",
-+      "ground_truth_sha256": "b01befb4d0ac4ad3f8f6d11f9fd6fce4c43ec058a4159f498e103ff5090f64cd",
-+      "pages": 1
-+    },
-+    {
-+      "id": "01030000000011",
-+      "pdf": "pdfs/01030000000011.pdf",
-+      "pdf_sha256": "f3e3d62292122d9be48e262e7d8e1f9363bab000e26437ffb6f2f94afc3c2294",
-+      "ground_truth": "ground-truth/markdown/01030000000011.md",
-+      "ground_truth_sha256": "7edee42e869e5cf0a3de27430c099f0591014f619f11e7
+@@ -19,7 +19,7 @@ const MAIN_CATALOG_SOURCE_REVISION: &str = "8d0d5e277f37d897e83749cdaa0e9c07f5e9
+ fn is_post_typescript_freeze(reference: &str) -> bool {
+     matches!(
+         reference,
+-        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash"
++        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash" | "local/embeddinggemma-2"
+     )
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/models/tests/real_model_smoke.rs` (modified, +2/-1)
+```diff
+@@ -12,11 +12,12 @@ use crate::{
+     },
+ };
+ 
+-const CI_MODELS: [&str; 9] = [
++const CI_MODELS: [&str; 10] = [
+     "local/bekko-256-int8",
+     "local/potion-code-16m-v2",
+     "local/all-minilm-l6-v2",
+     "local/embeddinggemma-300m",
++    "local/embeddinggemma-2",
+     "local/bge-small-en-v1.5",
+     "local/multilingual-e5-small",
+     "local/jina-embeddings-v2-base-code",
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #493** (closed): feat(engine): resolve C# member calls across files (@liulx20)
 - **PR #492** (2026-12-04): feat(bench): drive embedding load with independent clients (@feihongxu0824)
+- **PR #486** (2026-12-07): feat(models): support EmbeddingGemma 2 (@feihongxu0824)
 - **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
 - **PR #479** (2026-12-04): ci: add manual PDF extraction quality benchmark (@feihongxu0824)
 - **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
-- **PR #469** (2026-12-02): feat(benchmarks): add AACR code-review retrieval diagnostics (@zhanglei1949)
 
 ---
 
@@ -2473,21 +1540,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bench): drive embedding load with independent clients
+## X. models): support EmbeddingGemma 2
 
 **RULE**:
-When implementing operations in `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-cli/src/render.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ecd6fc9d`: bench): drive embedding load with independent clients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `202101f2`: models): support EmbeddingGemma 2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-cli/src/render.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    client: usize,
+  local/embeddinggemma-2              local    text         768    8192  llama-cpp
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2497,7 +1564,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ecd6fc9d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `202101f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

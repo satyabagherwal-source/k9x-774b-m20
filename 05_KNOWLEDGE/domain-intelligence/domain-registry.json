@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T05:43:03.278Z",
+  "last_updated": "2026-12-07T05:54:53.974Z",
   "total_records": 3552,
   "domains": {
     "A": {
@@ -11593,8 +11593,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "f03cea22a1a748cd2b30d1247c53b975a299d14a382dabac49327c6a4fec42d8",
-      "created_at": "2026-12-06T03:05:16.714Z"
+      "content_hash": "8c5bc3060d5705e8a151cb9b2e2988493d52de8e5b642a9bc09ec39dd50607f7",
+      "created_at": "2026-12-07T05:54:45.230Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -16343,8 +16343,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "2a3b8f49c14a86e4017f839be59e5e1306aa25d9f173309538ea03810fd9b000",
-      "created_at": "2026-12-07T05:43:00.778Z"
+      "content_hash": "80517e768640932d43e31bf391d407f2a314f380296c5ce2d06ac851d67370c0",
+      "created_at": "2026-12-07T05:54:53.974Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -21639,8 +21639,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "7131257a13a801e7c4a7dd6a10f231b4fcaa11c2c32bc7441fca754db6fb2dd1",
-      "created_at": "2026-12-06T03:05:22.737Z"
+      "content_hash": "0195fb3cc76d939031934095d008f3464d219fb7a4f06c0719d29e9a7738f4c4",
+      "created_at": "2026-12-07T05:54:52.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -34673,8 +34673,8 @@
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "43b3d2a78add37ad1b198119c2a8f137ebb4bdc28f4173d6a1f63749cbf0474b",
-      "created_at": "2026-11-27T06:37:42.682Z"
+      "content_hash": "0827ca9c4066d23976dfebd58ee759d4238186b18b6f23d70ce7e450e96bbb71",
+      "created_at": "2026-12-07T05:54:31.892Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -34682,8 +34682,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9bcccc7c5e060cb96b0b1c038f3c3ba1d6d99fff88513d3f4249ad8bcde7a8bb",
-      "created_at": "2026-12-01T21:05:42.384Z"
+      "content_hash": "0b73f8c1986dfddf2fbc8eb3c00828252d171bb642a9eb33c5e4e3c6cac497b8",
+      "created_at": "2026-12-07T05:54:50.136Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

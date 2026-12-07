@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "ecd6fc9d",
+    "sourceVersion": "202101f2",
     "license": "Apache-2.0",
-    "contentHash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
-    "lastHarvestedAt": "2026-12-04T14:50:45.866Z",
+    "contentHash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
+    "lastHarvestedAt": "2026-12-07T05:54:31.066Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "75c5ade9",
+    "sourceVersion": "b8239997",
     "license": "Apache-2.0",
-    "contentHash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
-    "lastHarvestedAt": "2026-12-06T03:05:16.171Z",
+    "contentHash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
+    "lastHarvestedAt": "2026-12-07T05:54:44.460Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {

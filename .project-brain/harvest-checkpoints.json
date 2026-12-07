@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T05:32:45.251Z",
+  "last_updated": "2026-12-07T05:54:44.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
-      "verified_at": "2026-12-04T14:50:45.874Z",
+      "content_hash": "3bf2452d0991859a2c92cdba943cf571dcd27a3eba515c3dab7570dd9a457007",
+      "verified_at": "2026-12-07T05:54:31.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T14:50:45.874Z"
+      "last_updated": "2026-12-07T05:54:31.077Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
-      "verified_at": "2026-12-06T03:05:16.180Z",
+      "content_hash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
+      "verified_at": "2026-12-07T05:54:44.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:05:16.180Z"
+      "last_updated": "2026-12-07T05:54:44.472Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T05:32:49.784Z",
+  "updated_at": "2026-12-07T05:54:51.343Z",
   "stats": {
-    "total_discovered": 15189,
-    "approved_pending_harvest": 14438,
+    "total_discovered": 15190,
+    "approved_pending_harvest": 14439,
     "harvested_count": 0,
     "rejected_count": 751,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14433,
+      "COMMUNITY_AND_EXPERT": 14434,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -328931,6 +328931,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
         "fileName": "tursodatabase-turso-learnings.md"
+      }
+    },
+    "SRC-58E7DBF1527F": {
+      "id": "SRC-58E7DBF1527F",
+      "url": "https://github.com/user-attachments/assets/c3a012e2-f751-454a-b306-316a0abde70f",
+      "title": "https://github.com/user-attachments/assets/c3a012e2-f751-454a-b306-316a0abde70f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:54:51.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
       }
     }
   }

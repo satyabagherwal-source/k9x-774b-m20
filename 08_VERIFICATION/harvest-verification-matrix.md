@@ -16804,3 +16804,5 @@
 | `CYCLE-20261207-2NYN` | `2026-12-07T05:04:14.543Z` | `scrapy-plugins/scrapy-playwright` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12700` | Yes (`d12f4cdb...`) |
 | `CYCLE-20261207-HQ44` | `2026-12-07T05:15:57.172Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12701` | Yes (`dd1db798...`) |
 | `CYCLE-20261207-3BXU` | `2026-12-07T05:32:45.234Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12678` | Yes (`f42d293f...`) |
+| `CYCLE-20261207-VBIS` | `2026-12-07T05:54:31.060Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12702` | Yes (`3bf2452d...`) |
+| `CYCLE-20261207-VLUV` | `2026-12-07T05:54:44.455Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12703` | Yes (`818ed67b...`) |

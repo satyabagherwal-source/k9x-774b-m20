@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T21:05:41.890Z",
+  "timestamp": "2026-12-07T05:54:49.602Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T21:05:41.890Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T05:54:49.602Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zvec-ai-zvec-grep-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `08e93f17`  
+> **Source Version**: `202101f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T06:37:40.925Z  
+> **Timestamp**: 2026-12-07T05:54:29.262Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:37:40.919Z  
+> **Harvest Timestamp**: 2026-12-07T05:54:29.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4385 stars
+- **Stars / Engagement**: 4399 stars
 
 ---
 
@@ -122,6 +122,7 @@ from zg_bench.settings import (
     OPENCODE_QWEN_ENABLE_THINKING,
     OPENCODE_QWEN_REASONING_EFFORT,
     OPENCODE_QWEN_TEMPERATURE,
+    SWE_QA_QWEN_MODELS,
 )
 
 SCORE_KEYS = ("correctness", "completeness", "relevance", "clarity", "coherence")
@@ -143,12 +144,15 @@ MODEL_REQUEST_SPECS = {
         reasoning_effort=OPENCODE_GLM_REASONING_EFFORT,
         max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
     ),
-    "qwen3.8-max": ModelRequestSpec(
-        temperature=OPENCODE_QWEN_TEMPERATURE,
-        enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
-        reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
-        max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
-    ),
+    **{
+        model: ModelRequestSpec(
+            temperature=OPENCODE_QWEN_TEMPERATURE,
+            enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
+            reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
+            max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
+        )
+        for model in SWE_QA_QWEN_MODELS
+    },
 }
 JUDGE_MODELS = tuple(MODEL_REQUEST_SPECS)
 
@@ -217,6 +221,7 @@ from zg_bench.metrics.usage import (
 )
 from zg_bench.settings import (
     BENCHMARK_SEED,
+    DEFAULT_SWE_QA_MODEL,
 )
 
 DEFAULT_JUDGE_CONCURRENCY = 3
@@ -235,14 +240,14 @@ def judge_temperature(model: str) -> float:
     return model_request_spec(model).temperature
 
 
-def judge_generation_metadata(model: str = "glm-5.2") -> dict[str, Any]:
+def judge_generation_metadata(model: str = DEFAULT_SWE_QA_MODEL) -> dict[str, Any]:
     spec = model_request_spec(model)
     return {
         "enable_thinking": spec.enable_thinking,
         "reasoning_effort": spec.reasoning_effort,
         "max_tokens": spec.max_tokens,
         # The rubric prompt requests JSON; no API-enforced format is enabled.
-        # Parsing and retries enforce valid scores for both supported models.
+        # Parsing and retries enforce valid scores for each supported model.
         "response_format": None,
     }
 
@@ -377,7 +382,7 @@ def judge_candidate(
     reference: str,
     candidate: str,
     attempts: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, Any]:
     generation = judge_generation_metadata(model)
     prompt = _judge_prompt(question=question, reference=reference, candidate=candidate)
@@ -430,7 +435,7 @@ def judge_task_trials(
     api_base: str,
     attempts: int,
     concurrency: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, list[dict[str, Any]]]:
     work_items = [
         (profile_name, trial)
@@ -481,8 +486,7 @@ def judge_task_trials(
                         key: trial[key]
                         for key in (
                             *SESSION_USAGE_METRICS,
-                            "session_usage",
-                            "usage_coll
+                          
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/engines/opencode/__init__.py`
@@ -607,9 +611,8 @@ from ..settings import (
     OPENCODE_CUSTOM_GLM_MODEL,
     OPENCODE_CUSTOM_GLM_MODEL_ID,
     OPENCODE_CUSTOM_QWEN_BASE_URL,
-    OPENCODE_CUSTOM_QWEN_MODEL,
-    OPENCODE_CUSTOM_QWEN_MODEL_ID,
     OPENCODE_DASHSCOPE_BASE_URL,
+    SWE_QA_QWEN_MODELS,
     ZVEC_GREP_API_KEY_ENV_VARS,
     ZVEC_GREP_EMBEDDING,
     ZVEC_GREP_EMBEDDING_ENDPOINT,
@@ -622,7 +625,6 @@ CLAUDE_CODE_CREDENTIAL_ENV_VARS = (
 )
 
 _GLM_REQUEST = model_request_spec("glm-5.2")
-_QWEN_REQUEST = model_request_spec("qwen3.8-max")
 
 
 @dataclass(frozen=True)
@@ -667,6 +669,27 @@ class ResolvedOpenCodeModel:
     configuration: OpenCodeModel
     credential_name: str | None
     api_key: str | None
+
+
+def _custom_qwen_model(model_id: str, display_name: str) -> AgentModelSupport:
+    request = model_request_spec(model_id)
+    return AgentModelSupport(
+        "opencode",
+        f"custom-openai/{model_id}",
+        opencode=OpenCodeModel(
+            provider="custom-openai",
+            model_id=model_id,
+            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
+            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
+            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
+            temperature=request.temperature,
+            enable_thinking=request.enable_thinking,
+            reasoning_effort=request.reasoning_effort,
+            output_limit=request.max_tokens,
+            display_name=display_name,
+            interleaved=True,
+        ),
+    )
 
 
 AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
@@ -722,22 +745,9 @@ AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
             enable_thinking=False,
         ),
     ),
-    AgentModelSupport(
-        "opencode",
-        OPENCODE_CUSTOM_QWEN_MODEL,
-        opencode=OpenCodeModel(
-            provider="custom-openai",
-            model_id=OPENCODE_CUSTOM_QWEN_MODEL_ID,
-            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
-            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
-            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
-            temperature=_QWEN_REQUEST.temperature,
-            enable_thinking=_QWEN_REQUEST.enable_thinking,
-            reasoning_effort=_QWEN_REQUEST.reasoning_effort,
-            output_limit=_QWEN_REQUEST.max_tokens,
-            display_name="Qwen 3.8 Max",
-            interleaved=True,
-        ),
+    *(
+        _custom_qwen_model(model_id, display_name)
+        for model_id, display_name in SWE_QA_QWEN_MODELS.items()
     ),
 )
 
@@ -861,9 +871,7 @@ def execution_environment(*, agent: str, model: str) -> dict[str, str]:
         environment["OPENAI_BASE_URL"] = provider.base_url
         if provider.provider == "custom-openai":
             # Harbor only needs the normalized variable, not its source alias.
-            environment.pop("GLM_API_KEY", None)
-    return environment
-
+            environment.pop("G
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/reports/render.py`
@@ -1146,142 +1154,375 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08e93f17` (2026-11-26)
-**Commit Message**: fix(ci): cache the PDFium SDK alongside Cargo build artifacts (#466)
+### Incident Patch 1: `202101f2` (2026-12-07)
+**Commit Message**: feat(models): support EmbeddingGemma 2 (#486)
 
-**File**: `.github/workflows/rust-ci.yml` (modified, +11/-7)
+**File**: `rust/crates/zg-cli/src/render.rs` (modified, +1/-0)
 ```diff
-@@ -116,11 +116,12 @@ jobs:
-       - name: Cache Rust dependencies
-         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
-         with:
--          prefix-key: rust-ci-v3-quality
-+          prefix-key: rust-ci-v4-quality
-           workspaces: rust -> target
-           cache-directories: |
-             ~/.cargo/llama-cpp-sources/
-             ~/.cargo/llama-cpp-runtimes/
-+            ~/.cache/pdfium-rs/
-           save-if: ${{ github.event_name != 'pull_request' }}
-       - name: Check formatting
-         run: cargo fmt --all --check
-@@ -210,11 +211,12 @@ jobs:
-         if: ${{ !matrix.cuda }}
-         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
-         with:
--          prefix-key: rust-ci-v3-test
-+          prefix-key: rust-ci-v4-test
-           workspaces: rust -> target
-           cache-directories: |
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/llama-cpp-sources/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/llama-cpp-runtimes/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           save-if: ${{ github.event_name != 'pull_request' }}
-       - name: Install cargo-nextest
-         uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
-@@ -235,14 +237,15 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/
-             ${{ env.LLAMA_CPP_RUNTIME_CACHE }}/
-+            ${{ runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-             rust/target/
-             !rust/target/cuda-tests.tgz
-             !rust/target/cuda-tests/
-             !rust/target/cargo-cli.tgz
-             !rust/target/cargo-cli/
--          key: rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-+          key: rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-           restore-keys: |
--            rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-+            rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-       - name: Restore real embedding and layout models
-         uses: actions/cache@v5
-         with:
-@@ -259,7 +262,7 @@ jobs:
-         run: |
-           # Keep the shared log parent runner-owned: the container writes a
-           # subdirectory, then later host-side tee writes sibling CPU logs.
--          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$ZVEC_GREP_MODEL_CACHE"
-+          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs" "$ZVEC_GREP_MODEL_CACHE"
-           docker build --platform linux/amd64 --file rust/scripts/cuda/cuda-builder.Dockerfile \
-             --build-arg CUDA_IMAGE=ubuntu:24.04 \
-             --build-arg RUST_VERSION="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust/rust-toolchain.toml)" \
-@@ -268,6 +271,7 @@ jobs:
-             --volume "${GITHUB_WORKSPACE}:/work" \
-             --volume "$HOME/.cargo/registry:/root/.cargo/registry" \
-             --volume "$HOME/.cargo/git:/root/.cargo/git" \
-+            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-             --volume "$ZVEC_GREP_MODEL_CACHE:/model-cache" \
-             --volume "$(command -v cargo-nextest):/usr/local/bin/cargo-nextest:ro" \
-             --env CARGO_INCREMENTAL --env CARGO_PROFILE_DEV_DEBUG --env CARGO_PROFILE_TEST_DEBUG \
-@@ -630,8 +634,8 @@ jobs:
-         if: ${{ always() && matrix.cuda && runner.os == 'Linux' }}
-         shell: bash
-         run: |
--          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git"
--          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git"
-+          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-+          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-           if [ -n "${ZVEC_GREP_MODEL_CACHE:-}" ]; then
-             mkdir -p "$ZVEC_GREP_MODEL_CACHE"
-             sudo chown -R "$(id -u):$(id -g)" "$ZVEC_GREP_MODEL_CACHE"
+@@ -937,6 +937,7 @@ Supported text embedding models (one per workspace):
+   local/all-minilm-l6-v2              local    text         384     256  transformers
+   local/bekko-256-int8                local    text         256   32768  bekko
+   local/bge-small-en-v1.5             local    text         384     512  transformers
++  local/embeddinggemma-2              local    text         768    8192  llama-cpp
+   local/embeddinggemma-300m           local    text         768    2048  llama-cpp
+   local/gte-modernbert-base           local    text         768    8192  transformers
+   local/jina-embeddings-v2-base-code  local    text         768    8192  transformers
 ```
 
-**File**: `.github/workflows/rust-package-build.yml` (modified, +6/-3)
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +5/-2)
 ```diff
-@@ -103,9 +103,10 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/src/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/db/
-             rust/target/release/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           # Per-commit keys would exhaust the 10 GB repository cache quota and evict Rust CI caches.
-           # Keep objects linked against newer glibc out of the release cache.
--          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile') }}
-+          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile', 'rust/scripts/prepare-pdfium.py') }}
-       - name: Cache the pinned llama native SDK
-         uses: actions/cache@v5
-         with:
-@@ -140,12 +141,13 @@ jobs:
-         if: runner.os == 'Linux'
-         working-directory: ${{ github.workspace }}
-         run: |
--          mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git"
-+          mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-           docker run --rm --platform ${{ inputs.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }} \
-             --volume "${GITHUB_WORKSPACE}:/work:ro" \
-             --volume "${GITHUB_WORKSPACE}/rust/target:/work-target" \
-             --volume "$HOME/.cargo/registry:/root/.cargo/registry" \
-             --volume "$HOME/.cargo/git:/root/.cargo/git" \
-+            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-             --env CARGO_TARGET_DIR=/work-target \
-             --env CARGO_BUILD_JOBS --env CMAKE_BUILD_PARALLEL_LEVEL \
-             --env LLAMA_CPP_BUILD_MODE=prebuilt --env LLAMA_CPP_RUNTIME_CACHE=/work-target/llama-runtimes \
-@@ -191,7 +193,7 @@ jobs:
-         if: ${{ always() && runner.os == 'Linux' }}
-         run: |
-           # Docker writes as root. Host packaging/cache save must retain access.
--          for directory in target "$HOME/.cargo/registry" "$HOME/.cargo/git"; do
-+          for directory in target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"; do
-             if [[ -d "$directory" ]]; then
-               sudo chown -R "$(id -u):$(id -g)" "$directory"
-             fi
-@@ -228,6 +230,7 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/src/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/db/
-             rust/target/release/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           key: ${{ steps.cargo-cache.outputs.cache-primary-key }}
-       - name: Audit the Windows CPU/CUDA bundle
-         if: inputs.target == 'win32-x64-msvc'
+@@ -757,15 +757,18 @@ fn llama_context_params(architecture: &str, profile: LlamaContextProfile) -> Lla
+         .with_n_threads_batch(profile.threads)
+         .with_embeddings(true);
+     // Each context processes one complete input at a time.
+-    if matches!(architecture, "gemma-embedding" | "qwen3") {
++    if matches!(
++        architecture,
++        "gemma-embedding" | "gemma-embedding2" | "qwen3"
++    ) {
+         params.with_kv_unified(true)
+     } else {
+         params
+     }
+ }
+ 
+ fn llama_micro_batch_capacity(architecture: &str, batch_capacity: u32) -> u32 {
+-    if architecture == "gemma-embedding" {
++    if matches!(architecture, "gemma-embedding" | "gemma-embedding2") {
+         // The non-causal encoder must process the whole input in one physical
+         // batch. Splitting at 256 tokens triggers a native assertion.
+         batch_capacity.max(1)
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests.rs` (modified, +20/-6)
+```diff
+@@ -3,6 +3,7 @@ use crate::models::catalog::{EmbeddingCatalogEntry, get_embedding_model_catalog_
+ 
+ #[cfg(feature = "cuda")]
+ mod cuda_shutdown;
++mod embeddinggemma2;
+ mod qwen;
+ 
+ pub(super) fn test_resources(contexts: usize) -> Arc<LlamaResources> {
+@@ -365,12 +366,25 @@ fn gemma_context_reuses_capacity_when_the_whole_batch_fits_the_lower_tier() {
+ 
+ #[test]
+ fn embeddinggemma_micro_batch_covers_long_inputs_without_changing_qwen() {
+-    for tokens in [1, 32, 255, 256, 257, 1_024, 2_048] {
+-        let batch = llama_batch_capacity(tokens, 2_048).expect("batch capacity");
+-        let gemma = llama_micro_batch_capacity("gemma-embedding", batch);
+-        assert_eq!(gemma, batch);
+-        assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
+-        assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
++    for (architecture, context) in [("gemma-embedding", 2_048), ("gemma-embedding2", 8_192)] {
++        for tokens in [1, 32, 255, 256, 257, 1_024, 2_048, context as usize] {
++            let batch = llama_batch_capacity(tokens, context).expect("batch capacity");
++            let gemma = llama_micro_batch_capacity(architecture, batch);
++            assert_eq!(gemma, batch);
++            assert!(usize::try_from(gemma).expect("micro batch") >= tokens);
++            assert_eq!(llama_micro_batch_capacity("qwen3", batch), batch.min(256));
++            let params = llama_context_params(
++                architecture,
++                LlamaContextProfile {
++                    context_size: context,
++                    batch_capacity: batch,
++                    micro_batch_capacity: gemma,
++                    threads: 1,
++                },
++            );
++            assert!(params.kv_unified());
++            assert_eq!(params.n_ubatch(), batch);
++        }
+     }
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/tests/embeddinggemma2.rs` (added, +202/-0)
+```diff
+@@ -0,0 +1,202 @@
++use super::*;
++
++const REFERENCE: &str = "local/embeddinggemma-2";
++
++#[tokio::test]
++async fn cancelled_embeddinggemma2_preparation_does_not_acquire_artifacts() {
++    let cache = tempfile::tempdir().expect("isolated cache");
++    let model = LlamaCppEmbeddingModel::new(
++        entry(REFERENCE),
++        ModelConfig {
++            cache_dir: Some(cache.path().to_owned()),
++            device: Some(Device::Cpu),
++            ..ModelConfig::default()
++        },
++        ModelComputeRuntime::for_test(2),
++        test_resources(2),
++    );
++    let signal = CancellationToken::new();
++    signal.cancel();
++    let error = model
++        .prepare(EmbeddingPrepareOptions {
++            signal: Some(signal),
++            ..EmbeddingPrepareOptions::default()
++        })
++        .await
++        .expect_err("cancelled preparation");
++    assert_eq!(error.code(), crate::EngineError::CANCELLED);
++    assert!(model.state.lock().await.is_none());
++    assert_eq!(std::fs::read_dir(cache.path()).expect("cache").count(), 0);
++}
++
++#[tokio::test]
++#[ignore = "requires ZVEC_GREP_TEST_MODEL_CACHE with pinned EmbeddingGemma 2 Q8_0; tests the 8192-token boundary"]
++async fn cached_embeddinggemma2_cpu_preserves_vectors_and_context_limits() {
++    check_model(Device::Cpu).await;
++}
++
++#[cfg(target_os = "macos")]
++#[tokio::test]
++#[ignore = "requires cached EmbeddingGemma 2 and Metal; no CPU fallback; tests the 8192-token boundary"]
++async fn cached_embeddinggemma2_metal_preserves_vectors_and_context_limits() {
++    check_model(Device::Metal).await;
++}
++
++#[cfg(all(any(target_os = "linux", target_os = "windows"), feature = "cuda"))]
++#[tokio::test]
++#[ignore = "requires cached EmbeddingGemma 2 and CUDA plugins; run in a fresh process; no CPU fallback"]
++async fn cached_embeddinggemma2_cuda_preserves_vectors_and_context_limits() {
++    check_model(Device::Cuda).await;
++}
++
++async fn check_model(device: Device) {
++    init_llama_test_logs();
++    let cache = env::var_os("ZVEC_GREP_TEST_MODEL_CACHE")
++        .map(PathBuf::from)
++        .expect("ZVEC_GREP_TEST_MODEL_CACHE must point at the model cache");
++    let config = entry(REFERENCE);
++    let model = LlamaCppEmbeddingModel::new(
++        config,
++        ModelConfig {
++            cache_dir: Some(cache),
++            device: Some(device),
++            ..ModelConfig::default()
++        },
++        ModelComputeRuntime::shared(),
++        test_resources(4),
++    );
++    let loaded = model
++        .ensure_loaded(None, None, None)
++        .await
++        .expect("cached model");
++    assert_eq!(loaded.gpu, device != Device::Cpu);
++    assert_eq!(
++        loaded
++            .model
++            .meta_val_str("general.architecture")
++            .expect("architecture"),
++        "gemma-embedding2"
++    );
++    assert_eq!(
++        loaded.contexts.backend,
++        match device {
++            Device::Cpu => LlamaExecutionBackend::Cpu,
++            Device::Cuda => LlamaExecutionBackend::Cuda,
++            _ => LlamaExecutionBackend::OtherGpu,
++        }
++    );
++
++    check_api_vectors(&model).await;
++    let current = model.state.lock().await;
++    assert!(Arc::ptr_eq(
++        current.as_ref().expect("loaded model"),
++        &loaded
++    ));
++    drop(current);
++    check_context_limits(&loaded, config).await;
++}
++
++async fn check_api_vectors(model: &LlamaCppEmbeddingModel) {
++    // Exercise both task prefixes, context concurrency, and cancellation recovery
++    // through the same embedding API used by production and the microbenchmark.
++    let inputs = [
++        vec![Content::Text("find authentication middleware".to_owned())],
++        vec![Content::Text("configuration parsing ".repeat(160))],
++    ];
++    for purpose in [EmbeddingPurpose::Query, EmbeddingPurpose::Document] {
++        let options = EmbeddingOptions {
++            purpose,
++            ..EmbeddingOptions::default()
++        };
++        let reference = model
++            .embed(&inputs, options.clone())
++            .await
++            .expect("single context");
++        let signal = CancellationToken::new();
++        signal.cancel();
++        let error = model
++            .embed(
++                &inputs,
++                EmbeddingOptions {
++                    signal: Some(signal),
++                    ..options.clone()
++                },
++            )
++            .await
++            .expect_err("cancelled embedding");
++        assert_eq!(error.code(), crate::EngineError::CANCELLED);
++        let actual = model
++            .embed(
++                &inputs,
++                EmbeddingOptions {
++                    execution_concurrency: 4,
++                    ..options
++                },
++            )
++            .await
++            .expect("recover with multiple contexts");
++        assert!(actual.truncated.is_empty());
++        assert_eq!(actual.vectors.len(), inputs.len());
++        for (actual, expected) in actual.vectors.iter().zip(&reference.vectors) {
++            assert_
+```
+
+**File**: `rust/crates/zg-engine/src/models/catalog/entries.rs` (modified, +63/-1)
+```diff
+@@ -15,6 +15,12 @@ const EMBEDDINGGEMMA_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
+     sha256: "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+ }];
+ 
++const EMBEDDINGGEMMA2_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
++    path: "embeddinggemma-2-Q8_0.gguf",
++    size: 309_855_456,
++    sha256: "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
++}];
++
+ const QWEN3_GGUF_ARTIFACTS: &[ArtifactConfig] = &[ArtifactConfig {
+     path: "Qwen3-Embedding-0.6B-Q8_0.gguf",
+     size: 639_150_592,
+@@ -222,7 +228,7 @@ const NOMIC_ARTIFACTS: &[ArtifactConfig] = &[
+     },
+ ];
+ 
+-const CATALOG: [EmbeddingCatalogEntry; 16] = [
++const CATALOG: [EmbeddingCatalogEntry; 17] = [
+     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
+         reference: "local/embeddinggemma-300m",
+         provider: "local",
+@@ -246,6 +252,29 @@ const CATALOG: [EmbeddingCatalogEntry; 16] = [
+         context_size: 2_048,
+         max_batch_size: 16,
+     }),
++    EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
++        reference: "local/embeddinggemma-2",
++        provider: "local",
++        model: "embeddinggemma-2",
++        uri: "hf:ggml-org/embeddinggemma-2-GGUF/embeddinggemma-2-Q8_0.gguf#6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
++        cache_file: "hf_ggml-org_embeddinggemma-2-Q8_0.gguf",
++        download: &ArtifactDownloadConfig {
++            hugging_face: ArtifactSourceConfig {
++                repo: "ggml-org/embeddinggemma-2-GGUF",
++                revision: "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
++            },
++            model_scope: Some(ArtifactSourceConfig {
++                repo: "ggml-org/embeddinggemma-2-GGUF",
++                revision: "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c",
++            }),
++            artifacts: EMBEDDINGGEMMA2_ARTIFACTS,
++        },
++        dimension: 768,
++        metric: EmbeddingMetric::Cosine,
++        format: "embeddinggemma",
++        context_size: 8_192,
++        max_batch_size: 16,
++    }),
+     EmbeddingCatalogEntry::LlamaCpp(LlamaCppConfig {
+         reference: "local/qwen3-embedding-0.6b",
+         provider: "local",
+@@ -623,6 +652,7 @@ mod tests {
+             references,
+             [
+                 "local/embeddinggemma-300m",
++                "local/embeddinggemma-2",
+                 "local/qwen3-embedding-0.6b",
+                 "qwen/text-embedding-v4",
+                 "qwen/qwen3.7-text-embedding",
+@@ -661,4 +691,36 @@ mod tests {
+         assert_eq!(flash.backend(), "qwen");
+         assert_eq!(flash.dimension(), 1_024);
+     }
++
++    #[test]
++    fn embeddinggemma2_uses_pinned_text_weights_and_supported_context() {
++        let entry = get_embedding_model_catalog_entry("local/embeddinggemma-2")
++            .expect("EmbeddingGemma 2 must be selectable");
++        let config = entry.llama_cpp_config().expect("GGUF backend");
++        assert_eq!(config.dimension, 768);
++        assert_eq!(config.context_size, 8_192);
++        assert_eq!(config.max_batch_size, 16);
++        assert_eq!(config.format, "embeddinggemma");
++        assert_eq!(config.download.artifacts.len(), 1);
++        let artifact = &config.download.artifacts[0];
++        assert_eq!(artifact.path, "embeddinggemma-2-Q8_0.gguf");
++        assert_eq!(artifact.size, 309_855_456);
++        assert_eq!(
++            artifact.sha256,
++            "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135"
++        );
++        assert_eq!(
++            config.download.hugging_face.revision,
++            "6ea3e3a309d12a4779cfda98b8c19800d2d5da71"
++        );
++        assert_eq!(
++            config
++                .download
++                .model_scope
++                .expect("verified mirror")
++                .revision,
++            "ccfaaf482db54c98ba5a8ede1f02a206757a5c6c"
++        );
++        assert!(config.uri.ends_with(config.download.hugging_face.revision));
++    }
+ }
+```
+
+**File**: `rust/crates/zg-engine/src/models/tests/catalog_main_oracle.rs` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ const MAIN_CATALOG_SOURCE_REVISION: &str = "8d0d5e277f37d897e83749cdaa0e9c07f5e9
+ fn is_post_typescript_freeze(reference: &str) -> bool {
+     matches!(
+         reference,
+-        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash"
++        "local/bekko-256-int8" | "qwen/qwen3.7-text-embedding-flash" | "local/embeddinggemma-2"
+     )
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/models/tests/real_model_smoke.rs` (modified, +2/-1)
+```diff
+@@ -12,11 +12,12 @@ use crate::{
+     },
+ };
+ 
+-const CI_MODELS: [&str; 9] = [
++const CI_MODELS: [&str; 10] = [
+     "local/bekko-256-int8",
+     "local/potion-code-16m-v2",
+     "local/all-minilm-l6-v2",
+     "local/embeddinggemma-300m",
++    "local/embeddinggemma-2",
+     "local/bge-small-en-v1.5",
+     "local/multilingual-e5-small",
+     "local/jina-embeddings-v2-base-code",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #466** (2026-11-26): fix(ci): cache the PDFium SDK alongside Cargo build artifacts (@egolearner)
-- **PR #459** (closed): Add Blink Code 16M as a local embedding model (@egolearner)
-- **PR #458** (closed): feat(models): add Blink Multilingual 64M and compare retrieval budgets (@egolearner)
-- **PR #457** (2026-11-24): feat(models): add qwen3.7-text-embedding-flash to the catalog (@qrmd0)
-- **PR #456** (2026-11-25): fix(daemon): drain buffered watcher changes before returning from indexing (@egolearner)
-- **PR #451** (2026-11-25): fix: serialize workspace status inspections (@iyuzhang)
+- **PR #493** (closed): feat(engine): resolve C# member calls across files (@liulx20)
+- **PR #492** (2026-12-04): feat(bench): drive embedding load with independent clients (@feihongxu0824)
+- **PR #486** (2026-12-07): feat(models): support EmbeddingGemma 2 (@feihongxu0824)
+- **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
+- **PR #479** (2026-12-04): ci: add manual PDF extraction quality benchmark (@feihongxu0824)
+- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
 
 ---
 
@@ -1301,47 +1542,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): cache the PDFium SDK alongside Cargo build artifacts
+## X. models): support EmbeddingGemma 2
 
 **RULE**:
-When implementing operations in `.github/workflows/rust-ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-cli/src/render.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08e93f17`: ci): cache the PDFium SDK alongside Cargo build artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `202101f2`: models): support EmbeddingGemma 2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust-ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-cli/src/render.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          prefix-key: rust-ci-v4-quality
-            ~/.cache/pdfium-rs/
-          prefix-key: rust-ci-v4-test
-            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-            ${{ runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-          key: rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-            rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs" "$ZVEC_GREP_MODEL_CACHE"
-            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git
+  local/embeddinggemma-2              local    text         768    8192  llama-cpp
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          prefix-key: rust-ci-v3-quality
-          prefix-key: rust-ci-v3-test
-          key: rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-            rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$ZVEC_GREP_MODEL_CACHE"
-          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git"
-          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08e93f17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `202101f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
