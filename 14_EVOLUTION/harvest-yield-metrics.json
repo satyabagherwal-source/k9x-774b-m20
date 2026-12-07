@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T05:15:57.185Z",
-  "total_cycles_completed": 15879,
-  "total_learnings_persisted": 15879,
-  "total_rules_promoted": 13750,
+  "last_updated": "2026-12-07T05:32:45.247Z",
+  "total_cycles_completed": 15880,
+  "total_learnings_persisted": 15880,
+  "total_rules_promoted": 13751,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:55:10.340Z",
-      "repository": "gee1k/uPic",
-      "learningId": "learn-github-gee1k-upic",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T03:05:00.821Z",
       "repository": "google/embeddinggemma-2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T05:15:57.185Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T05:32:45.247Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

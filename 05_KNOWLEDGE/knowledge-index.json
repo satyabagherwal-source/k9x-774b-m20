@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T05:16:05.996Z",
+  "last_updated": "2026-12-07T05:32:54.259Z",
   "total_verified_learnings": 9244,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc9b1da59adb3f119184c194ad89315e8077bf7c6419d4942fa811cd93b91086",
+      "content_hash": "ed4dca74b20879379d17f0d21667d56346c2cb6120efe528338900a60c2c6d72",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:04:25.523Z"
+      "persisted_at": "2026-12-07T05:32:53.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e63230e5a3beb405bc18d89c4326fc0c98a1553b781c24b93fdca0224f5cecdb",
+      "content_hash": "2ab9384d1aa45531222a6e5ee6b4aa436653b8a122289f9b44c524038c3dccb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:04:25.782Z"
+      "persisted_at": "2026-12-07T05:32:54.259Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
       "source_version": "84e77999",
-      "content_hash": "4abfc7071f81ceb054b6371fc4c1e1a0145e6d3f2af97965a99ab2cae4108d0c",
+      "content_hash": "2d35ec9b97689061d9d5ee9f9779ca576ac1f6b7bb82143d8be15a69208f169c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:31:40.856Z"
+      "persisted_at": "2026-12-07T05:32:46.005Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
       "source_version": "84e77999",
-      "content_hash": "002d7177f7a29747ef85f403edd754cdecdb114a6225c43d60e8293c955e6d44",
+      "content_hash": "b6a9d340d8338eb38f8375f6381adb67c32caece4eecf7ea71d157f2a0e68a86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:31:41.067Z"
+      "persisted_at": "2026-12-07T05:32:46.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fde52ee01f4a339813667d826d20c1928ce8e3dd4a34f75f68da4ff8ab7dbc1",
+      "content_hash": "65782e31e9b496d9b095db788079d3dd9c4c941abae4b5cf47141d3a41c97cc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:16:05.671Z"
+      "persisted_at": "2026-12-07T05:32:52.250Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bff2a052cf2048eac3d396097f46e062bca4804076d13cb6213620dc387736c2",
+      "content_hash": "63a53858b2cf8af7c660770e4bd8aa26a67066876a458a152350bc92773c1abf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:16:05.996Z"
+      "persisted_at": "2026-12-07T05:32:52.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214096,13 +214096,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_url": "https://github.com/tursodatabase/turso",
       "source_version": "84e77999",
-      "content_hash": "430ed870b5af99e6a34644201853521adb9f627b423e7d2111dada990f40d2f6",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "content_hash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214252,7 +214252,7 @@
         {
           "number": 12678,
           "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214260,7 +214260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T00:31:40.042Z",
+      "verified_at": "2026-12-07T05:32:44.858Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270442,9 +270442,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "e24a695f375c8d508dfe6a11809c68baa3ac50e0e0ad067bd4a507c33b722f67",
+      "content_hash": "b683209966da0a03de6a006d765beb3d217f90749d1f3f86800dec35410ec9cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:56:15.231Z"
+      "persisted_at": "2026-12-07T05:32:50.690Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -270454,9 +270454,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "53a89096ffaf145506a0b92446e123207055dd89117277f867500632a8fd7c5e",
+      "content_hash": "1cd30d441135d7986a64c613f8f35d8faf65151a3e1087cfa924598392d8ace6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:56:15.461Z"
+      "persisted_at": "2026-12-07T05:32:51.009Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -369847,13 +369847,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HWE1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3H3C-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e673ba62f5826cac537ac0014f93c8f65dcf6a66ba78fc6d98bc5477075d0e46",
+      "content_hash": "d59a85a7316d61f6b879cba123dc572a73d6f54f6ba36b3d0e56f10c86fd81a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:16:05.312Z"
+      "persisted_at": "2026-12-07T05:32:51.919Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437331,13 +437331,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2W8F-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3IE7-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "38601e8972c83aa66d44381eb21d350946f39fc293665af490f8a7b9077940fa",
+      "content_hash": "f86e40f329630c5426c84cff2db92f3b1147c17b03fecee4db07a5d61377c15a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:04:25.264Z"
+      "persisted_at": "2026-12-07T05:32:53.599Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -440253,26 +440253,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12678,
       "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
-      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_url": "https://github.com/tursodatabase/turso",
       "source_version": "84e77999",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T00:31:40.042Z"
+      "verified_at": "2026-12-07T05:32:44.858Z"
     },
     "candidate_directive-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor": {
       "item_id": "candidate_directive-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CRZ9-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FVG-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor.md",
       "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
-      "repository": "tursodatabase-limbo-learnings",
+      "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "280dc172360975ea1c56a637a2cea8b2d9c3830281723a03efb25d4ac31efff5",
+      "content_hash": "3980458933ae057f44e22adfe9dc03fea944062d147fdc4d8ebb9bbeddc33dd4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:32:10.163Z"
+      "persisted_at": "2026-12-07T05:32:50.340Z"
     },
     "rule-12679": {
       "learning_id": "rule-12679",

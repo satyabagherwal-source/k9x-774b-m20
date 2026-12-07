@@ -16836,3 +16836,4 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1383d5ae` | Multi-dimensional audit evidence | 2026-12-07T04:53:54.390Z |
 | `learn-github-scrapy-plugins-scrapy-playwright` | `https://github.com/scrapy-plugins/scrapy-playwright` | `f3fdcb71` | Multi-dimensional audit evidence | 2026-12-07T05:04:14.549Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `8bf44554` | Multi-dimensional audit evidence | 2026-12-07T05:15:57.177Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `84e77999` | Multi-dimensional audit evidence | 2026-12-07T05:32:45.240Z |

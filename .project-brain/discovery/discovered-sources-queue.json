@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T05:04:22.440Z",
+  "updated_at": "2026-12-07T05:32:49.784Z",
   "stats": {
-    "total_discovered": 15188,
-    "approved_pending_harvest": 14437,
+    "total_discovered": 15189,
+    "approved_pending_harvest": 14438,
     "harvested_count": 0,
     "rejected_count": 751,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14432,
+      "COMMUNITY_AND_EXPERT": 14433,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -328909,6 +328909,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
         "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-A5A19C739EE3": {
+      "id": "SRC-A5A19C739EE3",
+      "url": "https://github.com/nukesor/comfy-table",
+      "title": "https://github.com/nukesor/comfy-table",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:32:49.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
       }
     }
   }
