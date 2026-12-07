@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-PE2B",
-    "timestamp": "2026-12-05T02:02:37.043Z",
-    "repository": "sand-ai/MAGI-2-preview",
-    "learningId": "learn-huggingface-sand-ai-magi-2-preview",
-    "contentHash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-PFNU",
     "timestamp": "2026-12-05T02:02:39.114Z",
     "repository": "sharkdp/bat",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-2NYN",
+    "timestamp": "2026-12-07T05:04:14.543Z",
+    "repository": "scrapy-plugins/scrapy-playwright",
+    "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+    "contentHash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

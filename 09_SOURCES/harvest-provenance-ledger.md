@@ -16834,3 +16834,4 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `d890731b` | Multi-dimensional audit evidence | 2026-12-07T04:53:46.157Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `487f4ec5` | Multi-dimensional audit evidence | 2026-12-07T04:53:50.872Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1383d5ae` | Multi-dimensional audit evidence | 2026-12-07T04:53:54.390Z |
+| `learn-github-scrapy-plugins-scrapy-playwright` | `https://github.com/scrapy-plugins/scrapy-playwright` | `f3fdcb71` | Multi-dimensional audit evidence | 2026-12-07T05:04:14.549Z |

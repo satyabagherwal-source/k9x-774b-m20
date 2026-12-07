@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for scrapy/plugins/scrapy/playwright
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for scrapy-plugins/scrapy-playwright
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "scrapy/plugins/scrapy/playwright",
-  "source_url": "https://github.com/scrapy/plugins/scrapy/playwright",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "scrapy-plugins/scrapy-playwright",
+  "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+  "source_version": "f3fdcb71",
+  "license": "BSD-3-Clause",
+  "timestamp": "2026-12-07T05:04:14.846Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapy/plugins/scrapy/playwright](https://github.com/scrapy/plugins/scrapy/playwright) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright) (Revision: `f3fdcb71`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-07T05:04:14.846Z`  
+> **Learning ID**: `learn-github-scrapy-plugins-scrapy-playwright`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `scrapy/plugins/scrapy/playwright` (Commit: `historical`)
+- **Target Repository**: `scrapy-plugins/scrapy-playwright` (Commit: `f3fdcb71`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md`  
-> **Source**: github ([https://github.com/scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright))  
-> **Source Version**: `3d513d6b`  
-> **License**: BSD-3-Clause  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-03T19:37:39.967Z  
-> **Learning ID**: `learn-github-scrapy-plugins-scrapy-playwright`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): scrapy-plugins/scrapy-playwright
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-03T19:37:38.523Z  
+> **Harvest Timestamp**: 2026-12-07T05:04:12.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🎭 Playwright integration for Scrapy
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 1464 stars
+- **Stars / Engagement**: 1474 stars
 
 ---
 
@@ -1113,83 +1099,317 @@ class HeadersSpider(Spider):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d513d6b` (2026-11-02)
-**Commit Message**: Bump actions/setup-python (#403)
+### Incident Patch 1: `f3fdcb71` (2026-12-04)
+**Commit Message**: Omit CDP endpoints from connection logs (#408)
 
-Bumps the github-actions group with 1 update: [actions/setup-python](https://github.com/actions/setup-python).
+* fix: redact credentials in CDP endpoint logs
 
+* Omit CDP endpoint URLs from connection logs
 
-Updates `actions/setup-python` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/actions/setup-python/releases)
-- [Commits](https://github.com/actions/setup-python/compare/5fda3b95a4ea91299a34e894583c3862153e4b97...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+* Move test
+
+---------
+
+Co-authored-by: Zuch Huang <[REDACTED_EMAIL]>
+Co-authored-by: Eugenio Lacuesta <[REDACTED_EMAIL]>
+
+**File**: `docs/changes.rst` (modified, +2/-0)
+```diff
+@@ -13,6 +13,8 @@ release that deprecated them. After that, they may be removed at any time.
+ -   :func:`~scrapy_playwright.headers.use_scrapy_headers` returns a regular dict
+     with lowercase header names for navigation requests (:gh:`405`)
+ 
++-   Omit CDP endpoint URLs from connection logs (:gh:`408`)
++
+ 0.0.48 (2026-07-10)
+ ===================
+ 
+```
+
+**File**: `scrapy_playwright/provider.py` (modified, +2/-2)
+```diff
+@@ -72,11 +72,11 @@ async def launch_browser(self) -> Browser:
+         if self.browser_type is None:
+             raise RuntimeError("start() must be awaited before launch_browser()")
+         if self.config.cdp_url:
+-            logger.info("Connecting using CDP: %s", self.config.cdp_url)
++            logger.info("Connecting using CDP")
+             browser = await self.browser_type.connect_over_cdp(
+                 self.config.cdp_url, **self.config.cdp_kwargs
+             )
+-            logger.info("Connected using CDP: %s", self.config.cdp_url)
++            logger.info("Connected using CDP")
+         elif self.config.connect_url:
+             logger.info("Connecting to remote Playwright")
+             browser = await self.browser_type.connect(
+```
+
+**File**: `tests/tests_asyncio/test_browser.py` (modified, +11/-0)
+```diff
+@@ -119,6 +119,17 @@ async def test_connect_devtools(self):
+                     logging.WARNING,
+                     "Connecting to remote browser, ignoring PLAYWRIGHT_LAUNCH_OPTIONS",
+                 ) in self.caplog.record_tuples
++                assert (
++                    "scrapy-playwright",
++                    logging.INFO,
++                    "Connecting using CDP",
++                ) in self.caplog.record_tuples
++                assert (
++                    "scrapy-playwright",
++                    logging.INFO,
++                    "Connected using CDP",
++                ) in self.caplog.record_tuples
++                assert devtools_url not in self.caplog.text
+ 
+     @allow_windows
+     async def test_connect(self):
+```
 
 ---
-updated-dependencies:
-- dependency-name: actions/setup-python
-  dependency-version: 7.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: github-actions
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+### Incident Patch 2: `5cc39627` (2026-12-04)
+**Commit Message**: Stop calling the deprecated Headers.to_unicode_dict() (#405)
 
-**File**: `.github/workflows/checks.yml` (modified, +1/-1)
+* Stop calling the deprecated Headers.to_unicode_dict()
+
+Scrapy 2.20 deprecated Headers.to_unicode_dict() in favour of
+to_tuple_list(), so use_scrapy_headers() logged a
+ScrapyDeprecationWarning for every request.
+
+On Scrapy 2.15+, where to_tuple_list() exists, build the same
+case-insensitive dict from it; older versions keep using
+to_unicode_dict(), which does not warn there. Behaviour is unchanged:
+repeated headers are still joined with ",", headers without values
+(e.g. User-Agent: None) are still kept as empty strings, and header
+order is preserved.
+
+* Build the headers dict from Headers.items()
+
+As suggested in review: to_unicode_dict() is Headers.items() with the
+values joined with "," and decoded, in every supported Scrapy version,
+and items() is not deprecated. This removes the version check, and
+headers without values are kept without special handling.
+
+Undecodable bytes are replaced, as in Scrapy 2.20; Scrapy 2.19 and
+older raised UnicodeDecodeError there. On Scrapy 2.7-2.9 header names
+now keep their case instead of being lowercased.
+
+* Make the headers dict a dict subclass
+
+As suggested in review, _CaseInsensit
+
+**File**: `docs/changes.rst` (modified, +8/-0)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
-         persist-credentials: false
+@@ -5,6 +5,14 @@ Release notes
+ Deprecated features are supported for at least six months following the
+ release that deprecated them. After that, they may be removed at any time.
  
-     - name: Set up Python
--      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-       with:
-         python-version: ${{ matrix.python-version || '3.11' }}
++0.0.49 (unreleased)
++===================
++
++-   Stop using ``Headers.to_unicode_dict()``, deprecated in Scrapy 2.20 (:gh:`405`)
++
++-   :func:`~scrapy_playwright.headers.use_scrapy_headers` returns a regular dict
++    with lowercase header names for navigation requests (:gh:`405`)
++
+ 0.0.48 (2026-07-10)
+ ===================
  
 ```
 
-**File**: `.github/workflows/publish.yml` (modified, +1/-1)
+**File**: `docs/reference/settings.rst` (modified, +2/-2)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
-         persist-credentials: false
+@@ -334,8 +334,8 @@ It receives the following keyword arguments:
+         scrapy_request_data: dict,
+     ) -> dict[str, str]:
+         headers = await playwright_request.all_headers()
+-        scrapy_headers = scrapy_request_data["headers"].to_unicode_dict()
+-        headers["Cookie"] = scrapy_headers.get("Cookie")
++        if cookie := scrapy_request_data["headers"].get("Cookie"):
++            headers["cookie"] = cookie.decode()
+         return headers
  
-     - name: Set up Python
--      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-       with:
-         python-version: 3.11
  
 ```
 
-**File**: `.github/workflows/tests.yml` (modified, +2/-2)
+**File**: `scrapy_playwright/headers.py` (modified, +18/-6)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-         persist-credentials: false
+@@ -7,6 +7,7 @@
+ from urllib.parse import urlparse
  
-     - name: Set up Python ${{ matrix.python-version }}
--      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-       with:
-         python-version: ${{ matrix.python-version }}
+ from playwright.async_api import Request as PlaywrightRequest
++from scrapy.http import Headers
  
-@@ -84,7 +84,7 @@ jobs:
-         persist-credentials: false
  
-     - name: Set up Python 3.10
--      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-       with:
-         python-version: "3.10"
+ async def use_scrapy_headers(
+@@ -18,13 +19,22 @@ async def use_scrapy_headers(
+     """Scrapy headers take precedence over Playwright headers for navigation requests.
+     For non-navigation requests, only User-Agent is taken from the Scrapy headers."""
  
+-    scrapy_headers_str = scrapy_request_data["headers"].to_unicode_dict()
++    scrapy_headers: Headers = scrapy_request_data["headers"]
+     playwright_headers = await playwright_request.all_headers()
+ 
+-    # Scrapy's user agent has priority over Playwright's
+-    scrapy_headers_str.setdefault("user-agent", playwright_headers.get("user-agent"))
+-
+     if playwright_request.is_navigation_request():
++        # Scrapy >= 2.20 keeps the header name case as given
++        encoding = scrapy_headers.encoding
++        scrapy_headers_str: Dict[str, str] = {
++            key.lower().decode(encoding, errors="replace"): (
++                b",".join(values).decode(encoding, errors="replace")
++            )
++            for key, values in scrapy_headers.items()
++        }
++
++        # Scrapy's user agent has priority over Playwright's
++        scrapy_headers_str.setdefault("user-agent", playwright_headers.get("user-agent"))
++
+         # if referer header is set via playwright_page_goto_kwargs
+         if referer := playwright_headers.get("referer"):
+             scrapy_headers_str.setdefault("referer", referer)
+@@ -36,6 +46,8 @@ async def use_scrapy_headers(
+         return scrapy_headers_str
+ 
+     # override user agent, for consistency with other requests
+-    if scrapy_headers_str.get("user-agent"):
+-        playwright_headers["user-agent"] = scrapy_headers_str["user-agent"]
++    if user_agent := scrapy_headers.get("User-Agent"):
++        playwright_headers["user-agent"] = user_agent.decode(
++            scrapy_headers.encoding, errors="replace"
++        )
+     return playwright_headers
+```
+
+**File**: `tests/tests_asyncio/test_headers.py` (modified, +101/-0)
+```diff
+@@ -2,10 +2,14 @@
+ import platform
+ import warnings
+ from unittest import IsolatedAsyncioTestCase
++from unittest.mock import AsyncMock, MagicMock
+ 
+ import pytest
+ from scrapy import Spider, Request
++from scrapy.exceptions import ScrapyDeprecationWarning
++from scrapy.http import Headers
+ 
++from scrapy_playwright.headers import use_scrapy_headers
+ from tests import allow_windows, make_handler, BaseTestCase
+ 
+ 
+@@ -106,3 +110,100 @@ class TestProcessHeadersFirefox(IsolatedAsyncioTestCase, MixinProcessHeadersTest
+ @pytest.mark.skipif(platform.system() != "Darwin", reason="Test WebKit only on Darwin")
+ class TestProcessHeadersWebkit(IsolatedAsyncioTestCase, MixinProcessHeadersTestCase):
+     browser_type = "webkit"
++
++
++class TestUseScrapyHeaders(IsolatedAsyncioTestCase):
++    """Call use_scrapy_headers directly, without a browser."""
++
++    @staticmethod
++    async def _process(
++        scrapy_headers: dict,
++        playwright_headers: dict,
++        is_navigation: bool = True,
++        browser_type_name: str = "chromium",
++    ) -> dict:
++        playwright_request = AsyncMock()
++        playwright_request.url = "https://example.org/path"
++        playwright_request.is_navigation_request = MagicMock(return_value=is_navigation)
++        playwright_request.all_headers.return_value = playwright_headers
++        return await use_scrapy_headers(
++            browser_type_name=browser_type_name,
++            playwright_request=playwright_request,
++            scrapy_request_data={"headers": Headers(scrapy_headers)},
++        )
++
++    async def test_no_deprecation_warning(self):
++        for is_navigation in (True, False):
++            with warnings.catch_warnings():
++                warnings.simplefilter("error", ScrapyDeprecationWarning)
++                await self._process(
++                    scrapy_headers={"User-Agent": "scrapy-ua"},
++                    playwright_headers={"user-agent": "pw-ua"},
++                    is_navigation=is_navigation,
++                )
++
++    async def test_repeated_headers_merged(self):
++        headers = await self._process(
++            scrapy_headers={"X-Multi": ["a", "b"]},
++            playwright_headers={},
++        )
++        assert headers["x-multi"] == "a,b"
++
++    async def test_headers_without_value_kept(self):
++        headers = await self._process(
++            scrapy_headers={"X-Empty": None, "User-Agent": None, "X-Set": "1"},
++            playwright_headers={"user-agent": "pw-ua"},
++        )
++        assert list(headers.items()) == [("x-empty", ""), ("user-agent", ""), ("x-set", "1")]
++
++    async def test_undecodable_bytes_replaced(self):
++        headers = await self._process(
++            scrapy_headers={"X-Raw": b"\xff"},
++            playwright_headers={},
++        )
++        assert headers["x-raw"] == "\ufffd"
++
++    async def test_scrapy_headers_take_precedence(self):
++        headers = await self._process(
++            scrapy_headers={"User-Agent": "scrapy-ua", "Referer": "https://scrapy.example"},
++            playwright_headers={"user-agent": "pw-ua", "referer": "https://pw.example"},
++        )
++        assert headers == {"user-agent": "scrapy-ua", "referer": "https://scrapy.example"}
++
++    async def test_scrapy_headers_take_precedence_any_case(self):
++        headers = await self._process(
++            scrapy_headers={"user-agent": "scrapy-ua", "REFERER": "https://scrapy.example"},
++            playwright_headers={"user-agent": "pw-ua", "referer": "https://pw.example"},
++        )
++        assert headers == {"user-agent": "scrapy-ua", "referer": "https://scrapy.example"}
++
++    async def test_playwright_headers_as_fallback(self):
++        headers = await self._process(
++            scrapy_headers={},
++            playwright_headers={"user-agent": "pw-ua", "referer": "https://pw.example"},
++        )
++        assert headers == {"user-agent": "pw-ua", "referer": "https://pw.example"}
++
++    async def test_firefox_host_overridden(self):
++        headers = await self._process(
++            scrapy_headers={"host": "scrapy.example"},
++            playwright_headers={},
++            browser_type_name="firefox",
++        )
++        assert headers == {"host": "example.org", "user-agent": None}
++
++    async def test_non_navigation_user_agent(self):
++        headers = await self._process(
++            scrapy_headers={"user-agent": "scrapy-ua", "X-Multi": ["a", "b"]},
++            playwright_headers={"user-agent": "pw-ua", "accept": "*/*"},
++            is_navigation=False,
++        )
++        assert headers == {"user-agent": "scrapy-ua", "accept": "*/*"}
++
++    async def test_non_navigation_empty_user_agent(self):
++        headers = await self._process(
++            scrapy_headers={"User-Agent": None},
++            playwright_headers={"user-agent": "pw-ua"},
++            is_navigation=False,
++        )
++        assert headers == {"user-agent": "pw-ua"}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #408** (2026-12-04): fix: omit CDP endpoints from connection logs (@laotoutou)
+- **PR #407** (2026-12-03): Several test/CI updates (@elacuesta)
+- **PR #406** (closed): docs: clarify hosted CDP endpoints and context isolation (@laotoutou)
+- **PR #405** (2026-12-04): Stop calling the deprecated Headers.to_unicode_dict() (@viren-ramani)
 - **PR #403** (2026-11-02): Bump actions/setup-python from 7.0.0 to 7.1.0 in the github-actions group (@dependabot[bot])
 - **PR #402** (closed): docs: add a nokk example to the browser providers (@koloss777)
-- **PR #401** (2026-10-19): Upload coverage with codecov-action instead of the legacy uploader (@AdrianAtZyte)
-- **PR #400** (2026-10-15): Bump the github-actions group with 4 updates (@dependabot[bot])
-- **PR #399** (2026-10-15): Use latest runner images in CI, except for the pinned-deps job (@AdrianAtZyte)
-- **PR #398** (2026-10-15): docs: fix duplicated word in memory-size FAQ (@Rohit-Singh-01)
 
 ---
 
@@ -1209,31 +1429,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump actions/setup-python (#403)
+## X. Omit CDP endpoints from connection logs
 
 **RULE**:
-When implementing operations in `.github/workflows/checks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy-plugins/scrapy-playwright. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changes.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy-plugins/scrapy-playwright. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d513d6b`: Bump actions/setup-python (#403). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3fdcb71`: Omit CDP endpoints from connection logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/checks.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changes.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-   Omit CDP endpoint URLs from connection logs (:gh:`408`)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d513d6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3fdcb71` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T04:53:54.396Z",
-  "total_cycles_completed": 15877,
-  "total_learnings_persisted": 15877,
-  "total_rules_promoted": 13748,
+  "last_updated": "2026-12-07T05:04:14.555Z",
+  "total_cycles_completed": 15878,
+  "total_learnings_persisted": 15878,
+  "total_rules_promoted": 13749,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:45:02.042Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:55:01.200Z",
       "repository": "autotrust/GEV-26B-Decide",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T04:53:54.396Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T05:04:14.555Z",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

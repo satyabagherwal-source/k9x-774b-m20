@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T04:54:05.024Z",
-  "total_records": 3550,
+  "last_updated": "2026-12-07T05:04:25.523Z",
+  "total_records": 3552,
   "domains": {
     "A": {
       "total": 34,
@@ -2099,7 +2099,7 @@
       ]
     },
     "H": {
-      "total": 896,
+      "total": 898,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2996,7 +2996,9 @@
         "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-core-invaria",
         "domain_intelligence-technical-construction-intelligence-open-source-legal-opencontracts-learnings-co",
         "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-learnings-core-inv"
+        "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-learnings-core-inv",
+        "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari",
+        "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c"
       ]
     },
     "I": {
@@ -9365,8 +9367,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d3dcaba7c93044c024dcd388c912f752969b2aa1fdf445d405f62dbedd7c5979",
-      "created_at": "2026-12-07T04:11:48.700Z"
+      "content_hash": "fc9b1da59adb3f119184c194ad89315e8077bf7c6419d4942fa811cd93b91086",
+      "created_at": "2026-12-07T05:04:25.523Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10283,8 +10285,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "71aac2733d6da12aea115304f3f3ca6a7703753f56102be23dfb32dbe27c7091",
-      "created_at": "2026-12-07T04:11:47.466Z"
+      "content_hash": "fcc23a466f593702ab427b43689d79408e88c3bb214aadec92065ae574c00508",
+      "created_at": "2026-12-07T05:04:24.237Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -61867,6 +61869,24 @@
       "repository": "bytepioneer-ai-codex-host-learnings",
       "content_hash": "85ec290ba68a62374bb7db3735c99bb28a0fc5e8852e1808f4f64bf4f5ada928",
       "created_at": "2026-12-07T04:01:40.556Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: scrapy-plugins/scrapy-playwright Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-plugins-scrapy-playwright-technical-construction-intelligence-scrapy-plug.md",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "content_hash": "0a06b0a816d06ec0eaec2cb4b67cbdb4ae9dea8f3603397ac60d17277f4589ed",
+      "created_at": "2026-12-07T05:04:15.134Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: scrapy-plugins-scrapy-playwright-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-plugins-scrapy-playwright-learnings-technical-construction-intelligence-s.md",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "content_hash": "108e8fecd60a0a6cfca17cc8810325b78e1e2ace465a4acf4359f5fce2b5d8c5",
+      "created_at": "2026-12-07T05:04:23.057Z"
     }
   }
 }

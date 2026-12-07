@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T04:53:58.627Z",
-    "lastVerified": "2026-12-07T04:53:58.627Z",
+    "lastChecked": "2026-12-07T05:04:20.947Z",
+    "lastVerified": "2026-12-07T05:04:20.947Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T04:11:45.314Z",
-    "lastVerified": "2026-12-07T04:11:45.314Z",
+    "lastChecked": "2026-12-07T05:04:20.938Z",
+    "lastVerified": "2026-12-07T05:04:20.938Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1085,9 +1085,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-06T02:22:36.874Z",
+    "lastChecked": "2026-12-07T05:04:18.556Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-06T02:22:36.874Z"
+    "lastVerified": "2026-12-07T05:04:18.556Z"
   },
   "sharkdp-bat": {
     "name": "bat",
@@ -1359,9 +1359,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-06T23:33:51.303Z",
+    "lastChecked": "2026-12-07T05:04:16.321Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-06T23:33:51.303Z"
+    "lastVerified": "2026-12-07T05:04:16.321Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4681,9 +4681,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-06T03:57:07.829Z",
+    "lastChecked": "2026-12-07T05:04:13.497Z",
     "revisionIdentifier": "8b1be250",
-    "lastVerified": "2026-12-06T03:57:07.829Z"
+    "lastVerified": "2026-12-07T05:04:13.497Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -6357,9 +6357,9 @@
   "hungps-flutter_pokedex": {
     "name": "flutter_pokedex",
     "officialUrl": "https://github.com/hungps/flutter_pokedex",
-    "lastChecked": "2026-12-04T09:35:16.848Z",
+    "lastChecked": "2026-12-07T05:04:11.010Z",
     "revisionIdentifier": "7e2b6d49",
-    "lastVerified": "2026-12-04T09:35:16.848Z"
+    "lastVerified": "2026-12-07T05:04:11.010Z"
   },
   "cycloidio-terracognita": {
     "name": "terracognita",
@@ -7517,12 +7517,12 @@
     "revisionIdentifier": "c608fff7"
   },
   "restatedev-restate": {
-    "name": "restatedev/restate",
+    "name": "restate",
     "officialUrl": "https://github.com/restatedev/restate",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T20:42:37.254Z",
-    "lastVerified": "2026-12-05T20:42:37.254Z",
+    "lastChecked": "2026-12-07T05:04:06.026Z",
+    "lastVerified": "2026-12-07T05:04:06.026Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-restatedev-restate",
@@ -7531,7 +7531,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2741e36b"
   },
   "hf-canberkkkkkk-ema-lightning": {
     "name": "canberkkkkkk/ema-lightning",
@@ -10601,11 +10602,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "scrapy-plugins-scrapy-playwright": {
-    "name": "scrapy-playwright",
+    "name": "scrapy-plugins/scrapy-playwright",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-playwright",
-    "lastChecked": "2026-12-03T00:30:18.752Z",
-    "revisionIdentifier": "3d513d6b",
-    "lastVerified": "2026-12-03T00:30:18.752Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-07T05:04:12.876Z",
+    "lastVerified": "2026-12-07T05:04:12.876Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+    "contentHash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oblador-hush": {
     "name": "hush",

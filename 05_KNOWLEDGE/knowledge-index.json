@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T04:54:05.660Z",
-  "total_verified_learnings": 9243,
+  "last_updated": "2026-12-07T05:04:25.782Z",
+  "total_verified_learnings": 9244,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31750,
+  "total_items": 31756,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3dcaba7c93044c024dcd388c912f752969b2aa1fdf445d405f62dbedd7c5979",
+      "content_hash": "fc9b1da59adb3f119184c194ad89315e8077bf7c6419d4942fa811cd93b91086",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T04:11:48.700Z"
+      "persisted_at": "2026-12-07T05:04:25.523Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b40254f2b88b7472f531fd0496617ee9183ae93c8bc5be8664a87f9b5292ae35",
+      "content_hash": "e63230e5a3beb405bc18d89c4326fc0c98a1553b781c24b93fdca0224f5cecdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:11:48.949Z"
+      "persisted_at": "2026-12-07T05:04:25.782Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "71aac2733d6da12aea115304f3f3ca6a7703753f56102be23dfb32dbe27c7091",
+      "content_hash": "fcc23a466f593702ab427b43689d79408e88c3bb214aadec92065ae574c00508",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:11:47.466Z"
+      "persisted_at": "2026-12-07T05:04:24.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fa0e2fd213e636f463f7540c08e17381cd2dff8ce4e8e443f7b54317c9a8569",
+      "content_hash": "304ea62f4ef66a44fa4eca80e7f9213fe0a9576277e80ef564be4223dbcc4bfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:11:47.719Z"
+      "persisted_at": "2026-12-07T05:04:24.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -369842,13 +369842,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-77GX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2V8V-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f3a08fad9a1449e7a58cd7212e9a85bd5c5cc6393d2e6d7303ab1ef95318e23",
+      "content_hash": "a833c6c4239e1ef0e7bc43165300bc8a5c25f919c0da96f11ac4d10c50c30f81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:11:47.220Z"
+      "persisted_at": "2026-12-07T05:04:23.986Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437326,13 +437326,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-78F5-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2W8F-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c183d877d4547a72a4e9bf976b32c512ada1afe72ca2729b2111251d82b1c89",
+      "content_hash": "38601e8972c83aa66d44381eb21d350946f39fc293665af490f8a7b9077940fa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T04:11:48.449Z"
+      "persisted_at": "2026-12-07T05:04:25.264Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -441111,6 +441111,101 @@
       "content_hash": "003c1f79b272dd5f670c9bcabec4190a0b8b22c5842eab6ff57221ad85bcaefb",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T04:54:04.695Z"
+    },
+    "learn-github-scrapy-plugins-scrapy-playwright": {
+      "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "scrapy-plugins/scrapy-playwright",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "slug": "scrapy-plugins-scrapy-playwright",
+      "platform": "github",
+      "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "source_version": "f3fdcb71",
+      "content_hash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
+      "dossier_path": "07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12700,
+          "title": "Omit CDP endpoints from connection logs",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T05:04:14.227Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12700": {
+      "learning_id": "rule-12700",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12700,
+      "title": "Omit CDP endpoints from connection logs",
+      "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "source_version": "f3fdcb71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T05:04:14.227Z"
+    },
+    "candidate_directive-omit-cdp-endpoints-from-connection-logs": {
+      "item_id": "candidate_directive-omit-cdp-endpoints-from-connection-logs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UC0-omit-cdp-endpoints-from-connection-logs.md",
+      "title": "Omit CDP endpoints from connection logs",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6ca695fdff8f0898ee6b437b1f96ee66fa38921647065989bc1b3652cf4883ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T05:04:22.801Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-plugins-scrapy-playwright-technical-construction-intelligence-scrapy-plug.md",
+      "title": "Technical Construction Intelligence: scrapy-plugins/scrapy-playwright Core Invariants",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "source_version": "f3fdcb71",
+      "content_hash": "0a06b0a816d06ec0eaec2cb4b67cbdb4ae9dea8f3603397ac60d17277f4589ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T05:04:15.134Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-plugins-scrapy-playwrig": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-plugins-scrapy-playwrig",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/scrapy-plugins-scrapy-playwright-learnings-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for scrapy-plugins-scrapy-playwright-learnings",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c06557d70bd49a9e5f92007af566165c13a740d9436ad29f33edb473b75fec4f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T05:04:23.300Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-plugins-scrapy-playwright-learnings-technical-construction-intelligence-s.md",
+      "title": "Technical Construction Intelligence: scrapy-plugins-scrapy-playwright-learnings Core Invariants",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "108e8fecd60a0a6cfca17cc8810325b78e1e2ace465a4acf4359f5fce2b5d8c5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T05:04:23.057Z"
     }
   },
   "ai-builder-brain": {

@@ -9103,10 +9103,10 @@
     "repository": "scrapy-plugins/scrapy-playwright",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy-plugins/scrapy-playwright",
-    "sourceVersion": "3d513d6b",
+    "sourceVersion": "f3fdcb71",
     "license": "BSD-3-Clause",
-    "contentHash": "49d14ca2c24fcbcccffaf49f9fcf8b83e7e7f81144a822653fc9a6b71d05ca6e",
-    "lastHarvestedAt": "2026-11-03T19:37:40.589Z",
+    "contentHash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
+    "lastHarvestedAt": "2026-12-07T05:04:14.549Z",
     "learningId": "learn-github-scrapy-plugins-scrapy-playwright"
   },
   "rechsteiner-parchment": {

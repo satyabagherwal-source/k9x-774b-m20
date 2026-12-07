@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T04:53:54.401Z",
+  "last_updated": "2026-12-07T05:04:14.559Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13701,14 +13701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
-      "content_hash": "49d14ca2c24fcbcccffaf49f9fcf8b83e7e7f81144a822653fc9a6b71d05ca6e",
-      "verified_at": "2026-11-03T19:37:40.597Z",
+      "content_hash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
+      "verified_at": "2026-12-07T05:04:14.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-03T19:37:40.597Z"
+      "last_updated": "2026-12-07T05:04:14.558Z"
     },
     "rechsteiner/Parchment": {
       "repository": "rechsteiner/Parchment",

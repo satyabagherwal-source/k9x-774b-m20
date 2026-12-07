@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T04:54:02.768Z",
+  "updated_at": "2026-12-07T05:04:22.440Z",
   "stats": {
-    "total_discovered": 15178,
-    "approved_pending_harvest": 14428,
+    "total_discovered": 15188,
+    "approved_pending_harvest": 14437,
     "harvested_count": 0,
-    "rejected_count": 750,
+    "rejected_count": 751,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14423,
+      "COMMUNITY_AND_EXPERT": 14432,
       "OFFICIAL_DOCUMENTATION": 433,
-      "STANDARDS_AND_SPECIFICATIONS": 201,
+      "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
       "LEGAL_AND_REGULATORY": 3,
@@ -328696,6 +328696,219 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
         "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-2E317194FEB4": {
+      "id": "SRC-2E317194FEB4",
+      "url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "title": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:21.210Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-78B5982BDE78": {
+      "id": "SRC-78B5982BDE78",
+      "url": "https://github.com/microsoft/playwright-python/blob/v1.20.0/playwright/_impl/_helper.py",
+      "title": "https://github.com/microsoft/playwright-python/blob/v1.20.0/playwright/_impl/_helper.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:21.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-35FEA37B6FE8": {
+      "id": "SRC-35FEA37B6FE8",
+      "url": "http://books.toscrape.com/",
+      "title": "http://books.toscrape.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T05:04:21.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-17F5185AB29C": {
+      "id": "SRC-17F5185AB29C",
+      "url": "https://example.org/?foo=%7Bi",
+      "title": "https://example.org/?foo=%7Bi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:21.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-C712E96563E8": {
+      "id": "SRC-C712E96563E8",
+      "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "title": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:21.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-846301B3D741": {
+      "id": "SRC-846301B3D741",
+      "url": "https://httpbin.org/delay/10",
+      "title": "https://httpbin.org/delay/10",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:21.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-704D1BCD7FB4": {
+      "id": "SRC-704D1BCD7FB4",
+      "url": "https://httpbin.org/headers",
+      "title": "https://httpbin.org/headers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:22.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-AC6C03B658A3": {
+      "id": "SRC-AC6C03B658A3",
+      "url": "https://example.org/path",
+      "title": "https://example.org/path",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:22.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-D7D7ABF8EC5B": {
+      "id": "SRC-D7D7ABF8EC5B",
+      "url": "https://scrapy.example/",
+      "title": "https://scrapy.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:22.320Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-2FD8DA20B37D": {
+      "id": "SRC-2FD8DA20B37D",
+      "url": "https://pw.example/",
+      "title": "https://pw.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T05:04:22.440Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
       }
     }
   }
