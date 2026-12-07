@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T12:55:39.717Z",
-    "lastVerified": "2026-12-07T12:55:39.717Z",
+    "lastChecked": "2026-12-07T13:08:47.623Z",
+    "lastVerified": "2026-12-07T13:08:47.623Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T12:15:26.974Z",
+    "lastChecked": "2026-12-07T13:08:47.611Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T12:15:26.974Z"
+    "lastVerified": "2026-12-07T13:08:47.611Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1521,9 +1521,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-07T05:42:54.706Z",
+    "lastChecked": "2026-12-07T13:08:42.899Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-07T05:42:54.706Z"
+    "lastVerified": "2026-12-07T13:08:42.899Z"
   },
   "valeriansaliou-sonic": {
     "name": "valeriansaliou/sonic",
@@ -3428,9 +3428,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-06T07:59:17.258Z",
+    "lastChecked": "2026-12-07T13:08:45.203Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-06T07:59:17.258Z"
+    "lastVerified": "2026-12-07T13:08:45.203Z"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {
     "name": "ibm-granite/granite-docling-v2-500m",
@@ -6685,8 +6685,8 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T11:03:48.326Z",
-    "lastVerified": "2026-12-06T11:03:48.326Z",
+    "lastChecked": "2026-12-07T13:08:40.455Z",
+    "lastVerified": "2026-12-07T13:08:40.455Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
@@ -8149,9 +8149,9 @@
   "louiscad-splitties": {
     "name": "Splitties",
     "officialUrl": "https://github.com/LouisCAD/Splitties",
-    "lastChecked": "2026-12-04T18:40:04.665Z",
+    "lastChecked": "2026-12-07T13:08:37.622Z",
     "revisionIdentifier": "1ed56ba2",
-    "lastVerified": "2026-12-04T18:40:04.665Z"
+    "lastVerified": "2026-12-07T13:08:37.622Z"
   },
   "erkamyaman-unslop-anything": {
     "name": "erkamyaman/unslop-anything",
@@ -8883,9 +8883,9 @@
   "nguyenphutrong-quotio": {
     "name": "quotio",
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
-    "lastChecked": "2026-12-06T02:00:43.275Z",
+    "lastChecked": "2026-12-07T13:08:32.670Z",
     "revisionIdentifier": "3b797f02",
-    "lastVerified": "2026-12-06T02:00:43.275Z"
+    "lastVerified": "2026-12-07T13:08:32.670Z"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
     "name": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -11330,12 +11330,12 @@
     "lastVerified": "2026-12-05T20:10:32.937Z"
   },
   "rdflib-rdflib": {
-    "name": "RDFLib/rdflib",
+    "name": "rdflib",
     "officialUrl": "https://github.com/RDFLib/rdflib",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T05:54:33.370Z",
-    "lastVerified": "2026-12-03T05:54:33.370Z",
+    "lastChecked": "2026-12-07T13:08:35.299Z",
+    "lastVerified": "2026-12-07T13:08:35.299Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rdflib-rdflib",
@@ -11344,7 +11344,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3b32b155"
   },
   "elai950-alerttoast": {
     "name": "AlertToast",
