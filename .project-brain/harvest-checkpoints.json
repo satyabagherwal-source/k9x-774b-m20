@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T14:50:45.037Z",
+  "last_updated": "2026-12-07T15:02:00.884Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
-      "verified_at": "2026-12-04T21:22:29.897Z",
+      "content_hash": "87c2cf3c032650adbcba9a1753daa3df2b379d47393cb279434097de19e6cf5b",
+      "verified_at": "2026-12-07T15:01:59.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:22:29.897Z"
+      "last_updated": "2026-12-07T15:01:59.189Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -14946,14 +14946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-closure-compiler",
-      "content_hash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
-      "verified_at": "2026-12-03T07:36:40.765Z",
+      "content_hash": "5d8b9c22976a1a1c739ccf6b9a76b942a2f83698dfac2ff05a73b56e59a598f7",
+      "verified_at": "2026-12-07T15:01:56.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:36:40.766Z"
+      "last_updated": "2026-12-07T15:01:56.003Z"
     },
     "Shpigford/chops": {
       "repository": "Shpigford/chops",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
-      "verified_at": "2026-12-04T18:25:19.733Z",
+      "content_hash": "558b935eb740863a65d746329dcefcebaee0d2d838510e806051b2fb91617b86",
+      "verified_at": "2026-12-07T15:02:00.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:25:19.733Z"
+      "last_updated": "2026-12-07T15:02:00.883Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
-      "verified_at": "2026-12-06T03:35:36.631Z",
+      "content_hash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
+      "verified_at": "2026-12-07T15:01:53.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:35:36.631Z"
+      "last_updated": "2026-12-07T15:01:53.940Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

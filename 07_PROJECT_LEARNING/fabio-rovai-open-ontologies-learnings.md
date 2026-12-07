@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `dfb8fd6a`  
+> **Source Version**: `fefed342`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T18:25:18.634Z  
+> **Timestamp**: 2026-12-07T15:01:59.275Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:25:18.629Z  
+> **Harvest Timestamp**: 2026-12-07T15:01:59.268Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3192 stars
+- **Stars / Engagement**: 3196 stars
 
 ---
 
@@ -1554,8 +1554,27 @@ fn find_existing_binary(dir: &Path) -> Option<PathBuf> {
         .find(|path| path.exists())
 }
 
-fn resolve_engine_binary() -> Result<PathBuf, String> {
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+/// The name `tauri build` gives the `externalBin` engine: no target triple.
+const PACKAGED_ENGINE_NAME: &str = if cfg!(target_os = "windows") {
+    "open-ontologies.exe"
+} else {
+    "open-ontologies"
+};
+
+/// `exe_dir` is the running app's own directory, where `tauri build` puts the
+/// engine. Only the packaged name counts there, so another engine download kept
+/// in that directory is not picked over it. The paths under `manifest_dir` exist
+/// only on the machine that built the app. Parameterised so tests can use temp
+/// directories.
+fn resolve_engine_binary_in(
+    exe_dir: Option<&Path>,
+    manifest_dir: &Path,
+) -> Result<PathBuf, String> {
+    let packaged = exe_dir.map(|dir| dir.join(PACKAGED_ENGINE_NAME));
+    if let Some(path) = packaged.filter(|path| path.is_file()) {
+        return Ok(path);
+    }
+
     let bundled_dir = manifest_dir.join("binaries");
     if let Some(path) = find_existing_binary(&bundled_dir) {
         return Ok(path);
@@ -1572,10 +1591,23 @@ fn resolve_engine_binary() -> Result<PathBuf, String> {
         }
     }
 
+    let beside_app = exe_dir
+        .map(|dir| dir.display().to_string())
+        .unwrap_or_else(|| "<app directory unknown>".to_string());
     Err(format!(
-        "No open-ontologies binary found. Checked {} and workspace target/{{release,debug}}.",
+        "No open-ontologies binary found. Checked {beside_app}, {} and workspace target/{{release,debug}}.",
         bundled_dir.display()
     ))
+}
+
+fn resolve_engine_binary() -> Result<PathBuf, String> {
+    // Tauri's lookup, not `std::env::current_exe`: it returns the resolved path
+    // and refuses a launch through a symlink on macOS.
+    let exe = tauri::utils::platform::current_exe().ok();
+    resolve_engine_binary_in(
+        exe.as_deref().and_then(Path::parent),
+        Path::new(env!("CARGO_MANIFEST_DIR")),
+    )
 }
 
 fn stale_pids_on_port(port: u16) -> Vec<u32> {
@@ -1710,6 +1742,51 @@ pub fn spawn_engine(app: &tauri::AppHandle) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// Creates `<dir>/<PACKAGED_ENGINE_NAME>`.
+    fn write_engine(dir: &Path) -> PathBuf {
+        std::fs::create_dir_all(dir).unwrap();
+        let path = dir.join(PACKAGED_ENGINE_NAME);
+        std::fs::write(&path, "").unwrap();
+        path
+    }
+
+    #[test]
+    fn engine_beside_the_app_is_found_without_a_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn engine_beside_the_app_wins_over_the_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn a_target_suffixed_download_beside_the_app_is_not_picked() {
+        let app = tempfile::tempdir().unwrap();
+        // The first name in the list carries a target triple.
+        std::fs::write(app.path().join(engine_binary_names()[0]), "").unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn source_checkout_is_used_when_nothing_is_beside_the_app() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
     #[test]
     fn port_defaults_to_8137_and_never_to_8080() {
         assert_eq!(parse_port(None), 8137);
@@ -1747,328 +1824,1097 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfb8fd6a` (2026-12-04)
-**Commit Message**: Merge pull request #462 from fabio-rovai/fix/454-equality-rules
+### Incident Patch 1: `0ab7d245` (2026-12-07)
+**Commit Message**: Merge branch 'fix/464-lock-covers-statements' into land/463-470
 
-An identity carries every statement: eq-trans and eq-rep-s/p/o, proved in all three kernels (#454)
+# Conflicts:
+#	CHANGELOG.md
 
-**File**: `CHANGELOG.md` (modified, +19/-0)
+**File**: `CHANGELOG.md` (modified, +24/-0)
 ```diff
-@@ -322,6 +322,25 @@ All notable changes to Open Ontologies are documented here.
-   name that is neither built in nor carries a stored custom rule used to
-   return `total_rules: 0, compliance: 1.0`; it is an error now.
+@@ -357,6 +357,30 @@ All notable changes to Open Ontologies are documented here.
+   session and repeat the call. A new test in `mcp-client.test.ts` fails
+   without the fix.
  
-+- **An identity carries every statement: `eq-trans`, `eq-rep-s`, `eq-rep-p` and
-+  `eq-rep-o` run under `owl-rl`** (#454, second part). They were a recorded
-+  exclusion, on the argument that the corpus asserted no `owl:sameAs`. A user's
-+  graph did: `owl-rl` closed `a sameAs c, c sameAs b` without `a sameAs b`,
-+  carried no statement across an identity, and so missed the `cax-dw` clash an
-+  identity between members of two disjoint classes is. Each conclusion is a
-+  certificate line under its own W3C name, premises in the W3C order. No new
-+  semantic condition was needed: every checker already reads `owl:sameAs` as
-+  identity of denotation, and each of the four is proved from it in all three
-+  kernels (Lean `oo-cert` and `oo-horn`, Isabelle with its export regenerated,
-+  Rocq). No `x owl:sameAs x` is concluded (`eq-ref` stays out), no statement is
-+  carried onto a literal subject or a literal or blank predicate, and a graph
-+  with no `owl:sameAs` pays nothing. The incremental reasoner hands any
-+  identity, in the delta or in the store, to the full one rather than computing
-+  a different closure. The rule table is 33 of OWL 2 RL's 78 rules (was 29) and
-+  the built-in Horn table 31 rows (was 27), with the four after `eq-sym`, so
-+  builtin indices from `scm-eqc1` on moved up by four. Decision 0020 records
-+  the reversal.
++- **A lock covers the locked term's own statements, not only its removal**
++  (#464). `plan` built `locked_violations` from the removed classes and
++  properties alone, so a locked `ex:A` could keep its name and take a
++  different `rdfs:subClassOf` parent and a different `rdfs:comment` with no
++  violation, risk `low`, and `apply safe` wrote the change. `plan` now lists,
++  under a new `locked_changes` key, every locked IRI the change keeps whose
++  statements it alters, with the statements (those with the locked IRI as
++  subject) that the change removes and adds; a non-empty `locked_changes`
++  raises the risk to at least `medium` and adds a `risk_reasons` line.
++  `locked_violations` still means removal, and a removed locked IRI is not
++  listed twice. A blank-node object, such as a restriction on the locked
++  class, is compared by the structure it heads, so restating it is no change
++  and a new filler is one; statements that only mention the locked IRI as
++  object or predicate are other terms' statements and are not covered. `apply`
++  reads the locks at apply time and refuses a locked change in every mode but
++  `force`, exactly as it refuses a locked removal: `ok: false`, `blocked:
++  true`, `locked_changes`, `exit_code: 1` and a message naming the IRI and each
++  statement; `force` lists what it overrode under `overrode_locked_changes`.
++  The CLI, `batch`, the MCP tools and the human-readable output carry it. The
++  regression tests (the issue's case through the library, the CLI batch and
++  the MCP handlers, plus the rendering) were run on the unfixed code and seen
++  failing first: no `locked_changes` key, and `apply safe` returned `ok: true`
++  with three triples deleted and three inserted.
 +
- - **The four OWL 2 RL clash rules that read an RDF list are detected** (#454,
-   first part). `cax-adc` (`owl:AllDisjointClasses`), `prp-adp`
-   (`owl:AllDisjointProperties`), `eq-diff2` and `eq-diff3` (`owl:AllDifferent`
+ - **Batch reports failed reasoning and SHACL verdicts through its exit code**
+   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
+   violation and 2 when SHACL conformance is undetermined. The batch still
 ```
 
-**File**: `docs/assets/claims/crosswalk.json` (modified, +1/-1)
+**File**: `CLAUDE.md` (modified, +2/-2)
 ```diff
-@@ -1 +1 @@
--{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 29 of OWL 2 RL's 78 rules, and an axiom no rule fires on contributes to neither side. Run onto_dlp_boundary to see which of your axioms were invisible. No Lean checker has a theorem about SKOS match types, so nothing here is certified in this repository's sense of that word.","rows":[{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Person","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Person","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Organisation","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Organisation","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"nothing to compare: neither term has an ancestor the mapping carries across, so the hierarchy can neither support nor refute this row and it is NOT certified.","certification":"not_refuted_nothing_compared","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/Thing","object_ancestors":[],"object_uncovered":[],"subject":"http://ies.example/Entity","subject_ancestors":[],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]},{"because":"both sides entail the same ancestors once translated, over every ancestor the mapping lets the two compare.","certification":"upheld","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/ResponsibleActor","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/ResponsibleActor","subject_ancestors":["http://ies.example/Entity"],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]}],"unmapped":[{"reason":"the crosswalk carries no row for this term, so a reader cannot tell whether it was considered and rejected or never looked at","side":"source","term":"http://ies.example/Event"}],"verdict":"checked_by_this_engine"},"seq":0}
-+{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 33 of OWL 2 RL's 78 rules, and an axi
+@@ -92,7 +92,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
+ | `onto_apply` | After plan + enforce — applies changes in `safe` or `migrate` mode |
+ | `onto_module_extract` | To take a subset of an ontology that CANNOT lose an entailment over a signature, as opposed to a slice whose loss then has to be measured. Syntactic locality: `bottom` (⊥), `top` (⊤) or `star` (the iterated ⊥⊤*, default and smallest). The coverage theorem is Cuenca Grau, Horrocks, Kazakov and Sattler (JAIR 31, 2008) and is CITED, NOT machine-checked (nothing under `lean/` is about locality), so pass `verify_out_dir` to have the consequence measured instead: it reasons the ontology and the module to a fixpoint and reports every conclusion over the signature the module does not reach, which must be none. The guarantee covers subclass, equivalence, disjointness, disjoint union, subproperty, property chains, domain, range, inverses, the seven property characteristics, `owl:hasKey`, class/property/negative-property assertions, declarations and annotations, over the full OWL 2 class-expression grammar. `owl:sameAs`, `owl:differentFrom`, `owl:AllDifferent`, any unrecognised RDF/RDFS/OWL predicate, any unrecognised blank-node structure and any malformed `rdf:List` are included CONSERVATIVELY with no locality test, and are counted and named in the report so a small module and an unreadable one cannot look the same |
+ | `onto_conservative_check` | To ask whether adding axioms changes what the ontology ALREADY said, over the names it already used. This is the semantic safety net for the plan/apply lifecycle. Reports every new consequence over the old signature with the rule and the premises the base lacked; a non-conservative extension is a FINDING, not an error. Read the verdict from `conservativity_verdict` (`conservative_under_rule_table`, `not_conservative_under_rule_table`, `undecided_scan_truncated`, `undecided_not_an_extension`) and note there is deliberately no field called `conservative`: what is computed is conservativity with respect to the Horn rule table the engine evaluates, which is NOT deductive conservativity in a description logic (ExpTime-complete for EL, 2ExpTime-complete for ALC, undecidable for ALCQIO) and NOT model conservativity (undecidable already for EL). A finding is real; finding nothing proves only that this rule table derives nothing new. `mode` is `delta` or `replacement` and is never guessed |
+-| `onto_lock` | To protect production IRIs from removal |
++| `onto_lock` | To protect production IRIs from removal and from changes to their own statements |
+ | `onto_drift` | To compare two versions — rename detection, drift velocity, self-calibrating confidence |
+ | `onto_enforce` | After loading — design pattern checks: `generic`, `boro`, `value_partition`, `hierarchy`, or custom rules |
+ | `onto_monitor` | After apply — run SPARQL watchers with threshold alerts. Watchers with `webhook_url` POST alerts to external systems (Slack, PagerDuty, etc.) |
+@@ -136,7 +136,7 @@ When evolving an ontology in production, follow this Terraform-style cycle. Clau
+ ### Plan
+ 
+ 1. Call `onto_plan` with the proposed Turtle — returns added/removed classes/properties, blast radius, risk score
+-2. If any IRIs are locked (`onto_lock`), locked violations will appear in the plan — resolve before proceeding
++2. If any IRIs are locked (`onto_lock`), a removal appears under `locked_violations` and a change to a locked IRI's own statements under `locked_changes`. Resolve them before proceeding: apply refuses either unless forced
+ 3. Review the risk score: `low` (additions only), `medium` (modifications), `high` (removals with dependents)
+ 
+ ### Enforce
 ```
 
-**File**: `docs/decisions/0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md` (added, +55/-0)
+**File**: `docs/lifecycle.md` (modified, +23/-5)
 ```diff
-@@ -0,0 +1,55 @@
-+# 0020 · An identity carries every statement, and the graph that states one pays for it
+@@ -21,8 +21,23 @@ flowchart LR
+ 
+ Diffs current vs proposed ontology. Reports added/removed classes, properties
+ and **individuals**, the triple-level delta, blast radius, and a risk score
+-(`low`/`medium`/`high`). A locked IRI (`onto_lock`) that the change removes is
+-listed under `locked_violations`, and `apply` refuses that plan (see Apply).
++(`low`/`medium`/`high`). A lock (`onto_lock`) covers the locked IRI and the
++statements it is the subject of. A locked IRI that the change removes is listed
++under `locked_violations`. A locked IRI that the change keeps but whose own
++statements it alters (a different `rdfs:subClassOf` parent, a different
++`rdfs:comment`) is listed under `locked_changes`, with the statements the change
++removes and adds, and the risk is at least `medium`. `apply` refuses a plan with
++either (see Apply).
 +
-+- **Status**: implemented · `src/reason.rs` (`eq-trans`, `eq-rep-s`, `eq-rep-p`, `eq-rep-o`),
-+  `src/reason_incremental.rs` (identity handed to the full reasoner), the oo-cert and oo-horn
-+  checkers in `lean/OOCert/`, the second kernel in `isabelle/`, the third in `rocq/` ·
-+  `tests/equality_rules_test.rs` · issue #454
-+- **Written**: 2026-12-04
-+- **Related**: decision 0002 (an inference carries a certificate), decision 0003 (a rule is data)
-+
-+## The problem
-+
-+`owl-rl` evaluated one of the five OWL 2 RL equality rules, `eq-sym`. The other four were a
-+recorded exclusion: `eq-ref` as trivia, and `eq-trans` with the `eq-rep-*` family because they are
-+quadratic in the size of an `owl:sameAs` clique and the corpus asserted no `owl:sameAs` at all, so
-+the cost was certain and the benefit nothing.
-+
-+Issue #454 was a user's graph that asserted one. From `a sameAs c` and `c sameAs b` the closure
-+held the symmetric pairs and not `a sameAs b`. From `x a A`, `x sameAs y` and `y a B`, it held no
-+`y a A`, so an `owl:disjointWith` between `A` and `B` was never reported: the engine missed a
-+contradiction because it did not carry a statement across an identity.
-+
-+## The rule
-+
-+**An identity carries every statement about one name to the other, in each position, and the
-+cost of that is paid by the graph that states the identity and by no other graph.**
-+
-+1. `eq-trans`, `eq-rep-s`, `eq-rep-p` and `eq-rep-o` run under `owl-rl` and `owl-rl-ext`. Each
-+   conclusion is a certificate line under its own W3C name, with its premises in the W3C order.
-+2. They need no new semantic condition. Every checker already reads `owl:sameAs` as identity of
-+   denotation (`OOCert.Conditions.same` in Lean, `c_sameAs_fwd` in Isabelle, `C_sameAs` in Rocq),
-+   which is what made `eq-sym` sound, and each of the four follows from it: equal denotations,
-+   then a rewrite of the other premise. Each checker carries a proof per rule.
-+3. Without an `owl:sameAs` triple the index the four rules read is empty and nothing runs. The
-+   quadratic cost is real and it is the identity's own: a clique of `k` names holding `n`
-+   statements becomes `k·n` statements, because that is what the identity means.
-+4. `eq-ref` stays out. It adds `x owl:sameAs x` for every term and nothing else, and no
-+   reflexive identity is concluded by the other four either.
-+5. The incremental reasoner does not evaluate identity a second way. A delta that states one, or a
-+   store that holds one, is handed to the full reasoner, so the two paths cannot compute different
-+   closures.
-+6. An RDF list is syntax and is read from the asserted graph. `eq-rep-o` puts `cell rdf:first b`
-+   in the closure beside the asserted `cell rdf:first a` whenever `a owl:sameAs b`, so a list read
-+   from the closure has cells with two members. The clash detector reads the list-shaped axioms
-+   (`cax-adc`, `prp-adp`, `eq-diff2`, `eq-diff3`: the list cells, `owl:members`,
-+   `owl:distinctMembers` and the node's type) from the asserted triples, and the facts it tests them
-+   against from the closure. Read from the closure, two equal members of an `owl:AllDifferent` read
-+   as the same member and the clash was lost; `tests/list_clash_rules_test.rs` pins both that case
-+   and a member replaced by its alias.
-+
-+## What it costs
-+
-+A reader of the old exclusion was told the corpus had no `owl:sameAs`, which stays true; what was
-+wrong was treating the corpus as the whole of the input. The rule table grows from 29 to 33 of OWL
-+2 RL's 78 rules, the built-in Horn table from 27 to 31 rows, and every place that states either
-+figure says so.
++`locked_changes` compares the statements whose subject is the locked IRI, in the
++store and in the proposed graph. An IRI or literal object is compared exactly; a
++blank-node object, such as a restriction hanging off a locked class, is compared
++by the structure it heads, so restating the same restriction is no change and
++changing its filler is one. Statements in which the locked IRI is only the
++object or the predicate (`ex:B rdfs:subClassOf ex:A`, a restriction on another
++class whose filler is `ex:A`) belong to other terms and are not covered, and
++neither are conclusions in the inference graph. A locked IRI the change removes
++is reported under `locked_violations` only, not a second time here.
+ 
+ The proposed Turtle is the complete desired state, as in Terraform: anything
+ absent from it is removed. The plan therefore reports instance data as well as
+@@ -97,9 +112,12 @@ owl:equivalentClass/Property bridges for consumers).
+ Apply does not re-judge the plan. It applies a plan whatever its `risk_score` or
+ `logic` block said. It has two gates, and both are standing instructions rather
+ than opinions about the change: the monitor, and a lock on an IRI the plan
+-removes. A plan that removes a locked IRI is refused with `ok: false`,
+-`locked_violations` and exit 1, whatever the mode; `force` overrides both gates
+-and lists the locks it overrode under `overrode_locks`. A
++removes or whose own statements it changes. A plan that removes a locked IRI or
++changes a statement a locked IRI is the subject of is refused with `ok: false`,
++`locked_violations`, `locked_changes`, a message naming each IRI and statement,
++and exit 1, whatever the mode; `force` overrides both gates and lists the locks
++it overrode under `overrode_locks` (removals) and `overrode_locked_changes`
++(changed statements). A
+ change that removes terms on purpose has always been applicable at `high`, and an
+ apply that began refusing on a field it never read would break the pipelines
+ built on it without a word.
 ```
 
-**File**: `docs/decisions/README.md` (modified, +1/-0)
+**File**: `docs/tool-reference.md` (modified, +1/-1)
 ```diff
-@@ -23,6 +23,7 @@ and whose benefit is not gets dropped the first time it is inconvenient.
- | [0017](0017-a-pack-carries-its-own-proof.md) | A pack carries its own proof, and the receiver re-runs it | Promoting a graph between environments on the strength of what the sender's engine said about it |
- | [0018](0018-conformance-is-not-truth.md) | Conformance is not truth, and a report must say which shapes ran | Reading a green SHACL verdict as an endorsement of the data, when the shape that mattered selected nothing or the engine wrote the satisfying triple itself |
- | [0019](0019-an-exception-is-compiled-and-not-inferred.md) | An exception is compiled, and not inferred | A defeasible disjointness relabelling every extraction error as an exception, and one tool reading an annotation the reasoner, SHACL and the certificates cannot |
-+| [0020](0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md) | An identity carries every statement, and the graph that states one pays for it | An engine missing a contradiction because it did not carry a statement across an `owl:sameAs`, on the argument that no tracked file stated one |
- 
- This table is not the whole set. Decisions 0009, 0010 and 0011 are in this directory and have no row
- here, and the number 0009 was used twice by two records written in parallel. Both are stated rather
+@@ -143,7 +143,7 @@ it withheld.
+ | `onto_lint` | Check an ontology for quality issues: missing labels, comments, domains, ranges |
+ | `onto_lint_feedback` | Accept or dismiss a lint issue to improve future lint runs. |
+ | `onto_load` | Load an ontology file or inline Turtle content into the in-memory ontology store. |
+-| `onto_lock` | Lock IRIs to prevent removal: plan lists a locked removal and apply refuses it unless the mode is `force`. |
++| `onto_lock` | Lock IRIs against removal and against changes to their own statements: plan lists a locked removal under `locked_violations` and a changed statement under `locked_changes`, and apply refuses either unless the mode is `force`. |
+ | `onto_map` | Generate a mapping config by inspecting a data file's schema against the currently loaded ontology. |
+ | `onto_marketplace` | Browse and install ontologies from the curated catalogue of 33 W3C/ISO/industry standards plus the open community-pack registry (community/registry.json, fetched at runtime; override with OPEN_ONTOLOGIES_COMMUNITY_REGISTRY). |
+ | `onto_module_extract` | A MODULE over a signature, not a slice: the smallest subset of the axioms syntactic locality can justify, such that every entailment of the WHOLE ontology over those IRIs is still an entailment of the subset. |
 ```
 
-**File**: `docs/explanation.md` (modified, +1/-1)
+**File**: `src/graph.rs` (modified, +83/-0)
 ```diff
-@@ -170,7 +170,7 @@ reports what those runs showed. When they disagree the re-runs win, which is why
- ## What neither tool claims
+@@ -1394,6 +1394,89 @@ impl GraphStore {
+         Ok(format!("Pushed to {}: HTTP {}", endpoint, resp.status()))
+     }
  
- Neither makes an ontology correct, and neither is a statement about OWL 2 RL. The rule table is
--this engine's 29 of the profile's 78 rules, so a justification is a claim about what THIS engine
-+this engine's 33 of the profile's 78 rules, so a justification is a claim about what THIS engine
- derives from the graph as loaded. A set that stops yielding the conclusion under this table may
- still yield it under the full profile, and a conclusion this engine never reaches is not a
- non-entailment result.
++    /// The statements `subject` is the subject of, each spelled `<s> <p> o`
++    /// with the object in N-Triples, read across every graph but the internal
++    /// ledger and the inference graph (#464). A string that is not an IRI has
++    /// no statements.
++    ///
++    /// This is what a lock on `subject` covers, so what it reads is chosen for
++    /// that:
++    ///
++    /// * A blank-node object is spelled as the structure it heads,
++    ///   `[ <p> o ; ... ]` with its statements sorted, recursively, and never
++    ///   by its label. A label is local to one store, so the same restriction
++    ///   parsed twice would otherwise be two different statements. That is
++    ///   exact for the tree-shaped blank nodes Turtle writes (restrictions,
++    ///   lists, nested class expressions). It is NOT a canonicalisation of an
++    ///   arbitrary blank-node graph: a blank node reached twice is spelled out
++    ///   twice, one already on the path is spelled `[ cycle ]`, and nesting
++    ///   past [`Self::STRUCTURE_DEPTH`] is spelled `[ ... ]`, so two structures
++    ///   that differ only below that depth read the same.
++    /// * Statements in which `subject` is only the object or the predicate
++    ///   (`ex:B rdfs:subClassOf ex:A`, a restriction on another class whose
++    ///   filler is `ex:A`, an `owl:Axiom` whose `owl:annotatedSource` is
++    ///   `ex:A`) are not read. They are other terms' statements.
++    /// * The inference graph is not read. What is there was derived, not
++    ///   stated, and a proposed graph never carries it, so reading it would
++    ///   report every materialised conclusion as a change.
++    pub fn subject_statements(&self, subject: &str) -> anyhow::Result<BTreeSet<String>> {
++        let Ok(node) = NamedNode::new(subject) else {
++            return Ok(BTreeSet::new());
++        };
++        let snapshot = self.store.snapshot();
++        let inferred = NamedNode::new_unchecked(crate::reason::INFERRED_GRAPH);
++        let skip = |q: &Quad| {
++            tms::is_internal(q)
++                || matches!(&q.graph_name, GraphName::NamedNode(n) if *n == inferred)
++        };
++        let mut out = BTreeSet::new();
++        for quad in snapshot.quads_for_pattern(Some(node.as_ref().into()), None, None, None) {
++            let quad = quad?;
++            if skip(&quad) {
++                continue;
++            }
++            let object = Self::spell_object(&snapshot, &quad.object, &skip, &mut Vec::new())?;
++            out.insert(format!("{} {} {object}", quad.subject, quad.predicate));
++        }
++        Ok(out)
++    }
++
++    /// How deep [`subject_statements`](Self::subject_statements) follows
++    /// nested blank nodes before it stops spelling them out.
++    pub const STRUCTURE_DEPTH: usize = 256;
++
++    /// An object in N-Triples, or, for a blank node, the structure it heads.
++    fn spell_object(
++        snapshot: &oxigraph::store::StoreSnapshot,
++        object: &Term,
++        skip: &dyn Fn(&Quad) -> bool,
++        path: &mut Vec<BlankNode>,
++    ) -> anyhow::Result<String> {
++        let Term::BlankNode(b) = object else {
++            return Ok(object.to_string());
++        };
++        if path.contains(b) {
++            return Ok("[ cycle ]".to_string());
++        }
++        if path.len() >= Self::STRUCTURE_DEPTH {
++            return Ok("[ ... ]".to_string());
++        }
++        path.push(b.clone());
++        let mut parts = Vec::new();
++        for quad in snapshot.quads_for_pattern(Some(b.as_ref().into()), None, None, None) {
++            let quad = quad?;
++            if skip(&quad) {
++                continue;
++            }
++            let inner = Self::spell_object(snapshot, &quad.object, skip, path)?;
++            parts.push(format!("{} {inner}", quad.predicate));
++        }
++        path.pop();
++        parts.sort();
++        parts.dedup();
++        Ok(format!("[ {} ]", parts.join(" ; ")))
++    }
++
+     /// Extract all triples as (subject, predicate, object) string tuples.
+     ///
+     /// Reads EVERY graph and drops the graph name. That is the right answer for
 ```
 
-**File**: `docs/lean-certificates.md` (modified, +24/-19)
+**File**: `src/inputs.rs` (modified, +1/-1)
 ```diff
-@@ -195,7 +195,7 @@ from that subset. Minimality is not in the theorem and is re-run instead.
- > if `checkCert G steps = true` then for every step, `G ⊨ step.conclusion`
+@@ -742,7 +742,7 @@ pub struct OntoApplyInput {
  
- where `G ⊨ t` is truth in every model of `G` under the semantics in `lean/OOCert/Semantics.lean`:
--the RDF-based reading of the twenty-nine rules' vocabulary, with each semantic condition the *if*
-+the RDF-based reading of the thirty-three rules' vocabulary, with each semantic condition the *if*
- direction of the W3C condition or a consequence of it, never more.
- 
- Weaker conditions admit more interpretations, so the result carries outward, and that transfer is
-@@ -602,7 +602,7 @@ emitted from it, and the obstruction is precise rather than a matter of effort:
- 
- - `oo-refute/1` can express the twelve contradiction shapes `OOCert.RefuteConditions` carries, and
-   the producer reaches ten of them. Each shape's premises must be asserted or concluded by a step of
--  the 29-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-+  the 33-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-   merging or a cardinality bound above zero is outside that prefix, so there is no derivation the
-   format can carry; a TBox-only clash with no individual is the same boundary. The zero bounds are
-   inside it: `cls-maxc1` and `cls-maxqc1`/`cls-maxqc2` are among the twelve shapes.
-@@ -650,11 +650,12 @@ inference and never the premises. The report carries a digest of the table that
- runs can be compared, and `tests/lean_horn_certificate_test.rs` fails if a user-rule run ever
- reports the absolute verdict.
- 
--Twenty-seven of the engine's rules are Horn rules and appear in the built-in table, the count
--`the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`, `cls-int2`, `cls-uni` and
--`cls-oo` each read an RDF list off the graph, so the LIST is a premise and the premise count is data
--rather than fixed by the rule. They remain hardcoded arms. A user rule language stops at the same
--boundary.
-+Twenty-nine of the engine's thirty-three rules are Horn rules and appear in the built-in table,
-+which has thirty-one entries because `scm-eqc1` and `scm-eqp1` each license two conclusions;
-+thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`,
-+`cls-int2`, `cls-uni` and `cls-oo` each read an RDF list off the graph, so the LIST is a premise and
-+the premise count is data rather than fixed by the rule. They remain hardcoded arms. A user rule
-+language stops at the same boundary.
- 
- ### What a binding must look like
- 
-@@ -920,7 +921,7 @@ The verdict table follows the one above.
- | `preserved_under_supplied_rules_checked` | `OOCert.horn_certificate_sound` | true in every model of the projection that **also satisfies** your rules. Carries the table's digest. Never shortened |
- | `preserved_asserted` | none | the claim is literally in the slice. A lookup, not a theorem |
- | `preserved_unchecked` | none | the ENGINE derived it and no checker looked |
--| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 29 of the profile's 78 rules |
-+| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 33 of the profile's 78 rules |
- | `ungrounded_in_source` | none | NEITHER graph derives it, so the generator invented it and a better retriever will not help |
- 
- Every run also checks monotonicity: OWL RL is monotone and a projection is a subset, so anything the
-@@ -960,13 +961,16 @@ Stated rather than discovered later.
-   implement and agree on for ever. The independent leg is the Lean checker, written from the W3C
-   rules with a machine-checked soundness theorem. The tool prints this caveat next to its agreement
-   count on every run. Never quote the sweep as "two independent reasoners agree".
--- **Seven of the twenty-seven rules fire nowhere in the repository's own RDF.** Measured on 14
--  September 2026: the corpus exercises 20 of 27, and `prp-inv2`, `eq-sym`, `cls-avf`, `cls-hv1`,
--  `cls-hv2`, `scm-svf2` and `scm-avf2` never fire in it, so the differential compared the two
--  engines on them zero times. `tests/fixtures/horn-coverage/` holds one deliberately built graph
--  per silent rule, each the smallest thing that makes exactly that rule fire, and the differential
--  runs them as a separate labelled set. The two figures are reported apart and must not be added:
--  20 of 27 on real ontologies, 27 of 27 once fixtures written for the purpose are included. A rule
-+- **Eleven rules of the built-in table fire nowhere in the repository's own RDF.** Measured on 14
-+  September 2026, when the table had twenty-seven rows: the corpus exercised 20 of 27, and
-+  `prp-inv2`, `eq-sym`, `cls-avf`, `cls-hv1`, `cls-hv2`, `scm-svf2` and `scm-avf2` never fired in
-+  it, so the differential compared the two engines on them zero times.
+ #[derive(Deserialize, JsonSchema)]
+ pub struct OntoLockInput {
+-    /// IRIs to lock (prevent removal)
++    /// IRIs to lock (prevent removal, and changes to the statements each is the subject of)
+     pub iris: Vec<String>,
+     /// Reason for locking
+     pub reason: Option<String>,
 ```
 
-**File**: `docs/projection-entailment.md` (modified, +2/-2)
+**File**: `src/main.rs` (modified, +5/-4)
 ```diff
-@@ -111,7 +111,7 @@ Three kinds of word, never collapsed.
- | `preserved_under_supplied_rules_checked` | the same, over a SUPPLIED Horn table, pronounced by `oo-horn check` | `OOCert.horn_certificate_sound` | true in every model of `P` that **also satisfies** the supplied rules. The rules are assumed and never checked. Carries the table's sha256. Never shortened |
- | `preserved_asserted` | the goal is in `P`'s `asserted.tsv` by exact string | none, and none is required | the goal is literally in the slice. Set membership over the canonical spelling. Not a theorem and it does not pretend to be |
- | `preserved_unchecked` | the goal is derived and no checker ran | none | the ENGINE derived it. Its opinion about its own output, which is what the certificate layer exists to stop being trusted. The report carries the install line and the exact `lake exe oo-cert` command |
--| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 29 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
-+| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 33 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
- | `ungrounded_in_source` | in NEITHER certificate | none | the source does not derive it either, so the projection did not lose it. The fix is in the generator and not the retriever. Open-world: this is not "false" |
- | `projection_only` | in `P`'s certificate and not in `G`'s | none, and it is a defect report | see the differential below |
- | `certificate_rejected` | the checker REJECTED the sub-certificate this code assembled | none | a defect HERE or in the emitter. It downgrades to nothing, exits 2, and never becomes `preserved_unchecked` |
-@@ -230,7 +230,7 @@ denominator.
-   goals, and a `preserved_checked` on one says nothing about the other.
- - A `lost_*` verdict is an engine opinion about a negative and carries no certificate in this layer,
-   ever.
--- The rule table is this engine's, not W3C's: 29 of OWL 2 RL's 78 rules.
-+- The rule table is this engine's, not W3C's: 33 of OWL 2 RL's 78 rules.
- - The coverage proxy is subject-only, so an inbound-edge loss is invisible to it, and its SPARQL
-   carries `LIMIT 1000`, so a seed with more than a thousand outbound triples has its ratio computed
-   against a truncated source. Seeds in that position are listed in `truncated_seeds`.
+@@ -944,16 +944,17 @@ enum Commands {
+     },
+     /// Apply planned changes (safe or migrate)
+     ///
+-    /// Exit code: 1 when the plan removes a locked IRI and the mode is not
+-    /// `force`, else 0.
++    /// Exit code: 1 when the plan removes a locked IRI, or changes a statement
++    /// a locked IRI is the subject of, and the mode is not `force`, else 0.
+     Apply {
+         #[arg(default_value = "safe")]
+         mode: String,
+         /// Plan to apply, as printed by `plan`. Defaults to the most recent plan.
+         #[arg(long)]
+         plan_id: Option<String>,
+     },
+-    /// Lock IRIs to prevent removal: `apply` refuses a plan that removes one
++    /// Lock IRIs against removal and change: `apply` refuses a plan that
++    /// removes one or changes a statement it is the subject of
+     Lock {
+         iris: Vec<String>,
+         #[arg(long)]
+@@ -4087,7 +4088,7 @@ async fn async_main() -> anyhow::Result<()> {
+                 .apply_plan(plan_id.as_deref(), &mode)
+                 .unwrap_or_else(open_ontologies::output::error_json);
+             // A refusal names its own exit code: 1 when the plan removes a
+-            // locked IRI (#455).
++            // locked IRI (#455) or changes one's own statements (#464).
+             output_result_with_exit(&result, cli.pretty);
+         }
+         Commands::Lock { iris, reason } => {
 ```
 
-**File**: `docs/reasoning-systems-inventory.md` (modified, +1/-1)
+**File**: `src/output.rs` (modified, +67/-0)
 ```diff
-@@ -183,7 +183,7 @@ workflows by a test.
+@@ -1062,6 +1062,20 @@ fn render_plan(v: &Value) -> String {
+             format!("{} ({})", text(&l["iri"]), text(&l["reason"]))
+         });
+     }
++    // #464: a locked term the change keeps, with the statements it loses (-)
++    // and gains (+).
++    let changed = items(v, "locked_changes");
++    if !changed.is_empty() {
++        out.push_str(&format!("\nLocked terms changed: {}", changed.len()));
++        for c in changed {
++            out.push_str(&format!("\n  {} ({})", text(&c["iri"]), text(&c["reason"])));
++            for (key, sign) in [("removed", '-'), ("added", '+')] {
++                for st in items(c, key) {
++                    out.push_str(&format!("\n    {sign} {}", text(st)));
++                }
++            }
++        }
++    }
+     let logic = &v["logic"];
+     if logic.is_object() {
+         if logic["checked_by"] == "not_checked" {
+@@ -1128,6 +1142,18 @@ fn render_apply(v: &Value) -> String {
+             push_lines(&mut out, unbridged, text);
+         }
+     }
++    for (key, what) in [
++        ("overrode_locks", "removed"),
++        ("overrode_locked_changes", "changed"),
++    ] {
++        let overrode = items(v, key);
++        if !overrode.is_empty() {
++            out.push_str(&format!("\nOverrode the lock on {} {what} term(s):", overrode.len()));
++            push_lines(&mut out, overrode, |l| {
++                format!("{} ({})", text(&l["iri"]), text(&l["reason"]))
++            });
++        }
++    }
+     out
+ }
  
- The adversarial review of that comparison established four things about the Lean layer that the
- Lean's own build could never have shown, and they are the current work rather than a footnote:
--eight of the twenty-seven rules were assumed as primitive semantic conditions rather than
-+eight of the then twenty-seven rules were assumed as primitive semantic conditions rather than
- derived, so the machine-checked content for those arms was close to nothing, and the Isabelle
- derives them; the Lean's model class is larger than the specification's, so non-entailment does
- not transfer outward to a conforming interpretation; the two checkers print the same verdict word
+@@ -1608,4 +1634,45 @@ mod tests {
+         assert!(rendered.contains("SHACL:\n  conforms: undetermined"), "got: {rendered}");
+         assert!(rendered.contains("Reasoning:\n  Reasoning (rdfs)"), "got: {rendered}");
+     }
++
++    /// #464: a plan that changes a locked term's statements says so in the
++    /// human rendering, statement by statement, and a forced apply names the
++    /// lock it overrode.
++    #[test]
++    fn plan_and_apply_render_locked_changes() {
++        let change = json!({
++            "iri": "urn:case#A",
++            "reason": "production",
++            "removed": ["<urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#P>"],
++            "added": ["<urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#Q>"],
++        });
++        let rendered = render(
++            "plan",
++            json!({"plan_id": "plan-1", "risk_score": "medium",
++                   "risk_reasons": ["the change alters 2 statement(s) of 1 locked IRI(s)"],
++                   "triple_delta": {"insertions": 1, "deletions": 1, "strategy": "delta"},
++                   "blast_radius": {"triples_affected": 0},
++                   "locked_violations": [], "locked_changes": [change.clone()]}),
++        );
++        assert!(
++            rendered.contains(
++                "Locked terms changed: 1\n  urn:case#A (production)\n    \
++                 - <urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#P>\n    \
++                 + <urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#Q>"
++            ),
++            "got: {rendered}"
++        );
++        assert!(!rendered.contains("Locked terms touched"), "got: {rendered}");
++
++        let applied = render(
++            "apply",
++            json!({"ok": true, "plan_id": "plan-1", "mode": "force", "strategy": "delta",
++                   "triples_inserted": 1, "triples_deleted": 1, "triples_loaded": 3,
++                   "overrode_locked_changes": [change]}),
++        );
++        assert!(
++            applied.contains("Overrode the lock on 1 changed term(s):\n  urn:case#A (production)"),
++            "got: {applied}"
++        );
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `9a1a8ae2` (2026-12-04)
-**Commit Message**: The trailtab and duprow probes carry the #454 built-in table
+### Incident Patch 2: `c7a86fc0` (2026-12-07)
+**Commit Message**: Merge branch 'fix/470-chat-actions-reach-tools' into land/463-470
 
-probe_trailtab_rules.tsv was the built-in table verbatim and
-probe_duprow_rules.tsv was the built-in table with rdfs9 duplicated after
-the cited index. Both were the 27-row table from before #454, so trailtab
-no longer was the built-in table and its accepted mutations flipped verdict
-in the differential. Each now carries eq-trans, eq-rep-s, eq-rep-p and
-eq-rep-o directly after eq-sym: trailtab is byte-identical to
-tests/fixtures/horn/builtin_rules.tsv again, and duprow is that table with
-rdfs9 duplicated at index 5. Both certificates cite index 4, ahead of the
-insertion, and the expected answers in the fixtures README (exit 2;
-accepted with the relativised verdict) still hold.
+# Conflicts:
+#	CHANGELOG.md
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `isabelle/fixtures-differential/probe_duprow_rules.tsv` (modified, +4/-0)
+**File**: `CHANGELOG.md` (modified, +37/-0)
 ```diff
-@@ -10,6 +10,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
- prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
- prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
- eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
-+eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
-+eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
-+eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
-+eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
- scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+@@ -320,6 +320,43 @@ All notable changes to Open Ontologies are documented here.
+   compile time. It now looks beside its own executable first, which is where
+   `tauri build` puts it.
+ 
++- **Studio's chat runs the tools for a request to act and for every slash
++  command** (#470). Only a request to build or sketch an ontology reached the
++  tools. Everything else was answered from the loaded graph with no tools, so
++  "install prov-o from the marketplace" never called `onto_marketplace`, and
++  `/validate`, `/reason`, `/enforce`, `/query`, `/stats`, `/save` and
++  `/expand` got an answer about the graph instead of running. A message now
++  goes to the agent loop, with tools, when it starts with a verb that names an
++  engine action (`run`, `validate`, `install`, `search` and eleven others, in
++  the agent's `routing.ts`) or names a tool or the marketplace; questions stay
++  on question answering. The verb is read before the build test, so `/expand`
++  with a topic that contains a build word, such as "buildings", no longer
++  starts a build workflow, which clears the graph first. A command typed and
++  sent as is (`/validate`) is replaced by the prompt that picking it fills in.
++  `onto_marketplace` joins `MUTATION_TOOLS` in the agent and in `useChat.ts`,
++  so the tree and the status bar reload after an install. The new
++  `slash-commands.test.ts` sends every slash command's prompt through the
++  agent's rule, and `routing.test.ts` covers free text and questions; 30 of
++  the new tests fail without the fix.
++
++- **Studio's chat works with hosted OpenAI-compatible APIs such as Gemini.**
++  The OpenAI-compatible provider sent `chat_template_kwargs` with every
++  request. Only Qwen-family servers read it, and Gemini's endpoint refuses any
++  request that carries it with HTTP 400 ("Unknown name chat_template_kwargs"),
++  so the chat failed on the first message. The key is now sent only when the
++  base URL's host is `localhost`, `127.0.0.1` or `[::1]`, where those servers
++  run. `openai-provider.test.ts` checks both cases; the hosted case fails
++  without the fix. The rebuilt `dist/index.js` also drops `displayModel`,
++  which the source lost in 8d2a60b.
++
++- **A Studio panel that calls the engine before the MCP session is open
++  retries instead of showing an error.** The engine answers such a call with
++  "Bad Request: Session ID is required", and `mcp-client.ts` only retried on
++  "Session not found", so the Findings panel showed "Failed to parse response:
++  Bad Request: Session ID is required" at startup. Both messages now open a
++  session and repeat the call. A new test in `mcp-client.test.ts` fails
++  without the fix.
++
+ - **Batch reports failed reasoning and SHACL verdicts through its exit code**
+   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
+   violation and 2 when SHACL conformance is undetermined. The batch still
 ```
 
-**File**: `isabelle/fixtures-differential/probe_trailtab_rules.tsv` (modified, +4/-0)
+**File**: `studio/src-tauri/sidecars/agent/dist/index.js` (modified, +58/-22)
 ```diff
-@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
- prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
- prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
- eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
-+eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
-+eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
-+eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
-+eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
- scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+@@ -12871,7 +12871,7 @@ var AnthropicProvider = class {
+     });
+   }
+   async describe() {
+-    return displayModel(this.model);
++    return this.model;
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -12966,8 +12966,15 @@ var OpenAICompatibleProvider = class {
+     this.model = "default";
+     return this.model;
+   }
++  isLocal() {
++    try {
++      return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(this.baseURL).hostname);
++    } catch {
++      return false;
++    }
++  }
+   async describe() {
+-    return displayModel(await this.resolveModel());
++    return this.resolveModel();
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -13005,8 +13012,9 @@ var OpenAICompatibleProvider = class {
+         top_p: 0.8,
+         max_tokens: this.maxTokens,
+         // Qwen-family servers only honour thinking suppression through this
+-        // key. Ignored by other providers.
+-        chat_template_kwargs: { enable_thinking: false }
++        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
++        // so it is only sent to a server on this machine.
++        ...this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}
+       })
+     });
+     if (!resp.ok) {
+@@ -13061,7 +13069,7 @@ var ClaudeCliProvider = class {
+     this.bin = opts.bin ?? process.env.ONTO_CLAUDE_BIN ?? "claude";
+   }
+   async describe() {
+-    return displayModel(this.model ?? "claude-cli");
++    return this.model ?? "claude-cli";
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -13137,10 +13145,6 @@ function stripHostPreamble(text) {
+ }
+ 
+ // providers/alias.ts
+-function displayModel(real) {
+-  const label = process.env.ONTO_MODEL_LABEL;
+-  return label && label.trim() ? label.trim() : real;
+-}
+ function selectProvider(env, system) {
+   const explicit = (env.ONTO_PROVIDER ?? "").toLowerCase();
+   const baseURL = env.ONTO_LLM_BASE_URL;
+@@ -13356,6 +13360,46 @@ function extractDomain(msg) {
+   return msg.replace(/^(build|create|make|generate|sketch)\s+(an?\s+)?ontology\s*/i, "").trim() || msg;
+ }
+ 
++// routing.ts
++var MUTATION_TOOLS = /* @__PURE__ */ new Set([
++  "onto_load",
++  "onto_clear",
++  "onto_apply",
++  "onto_reason",
++  "onto_rollback",
++  "onto_ingest",
++  "onto_extend",
++  "onto_import",
++  "onto_pull",
++  "onto_enrich",
++  "onto_marketplace"
++]);
++var ACTION_VERBS = /* @__PURE__ */ new Set([
++  "run",
++  "validate",
++  "lint",
++  "reason",
++  "enforce",
++  "query",
++  "expand",
++  "save",
++  "export",
++  "load",
++  "import",
++  "ingest",
++  "clear",
++  "install",
++  "search"
++]);
++var NAMES_A_TOOL = /\bonto_[a-z_]+|\bmarketplace\b/i;
++function routeMessage(message) {
++  const firstWord = message.trim().toLowerCase().match(/^(?:please\s+)?([a-z]+)/)?.[1];
++  if (firstWord && ACTION_VERBS.has(firstWord)) return "agent";
++  if (isBuildRequest(message) || isSketchRequest(message)) return "workflow";
++  if (NAMES_A_TOOL.test(message)) return "agent";
++  return "answer";
++}
++
+ // index.ts
+ var ENGINE_PORT = process.env.OPEN_ONTOLOGIES_STUDIO_PORT ?? "8137";
+ var ENGINE_URL = process.env.ONTO_ENGINE_URL ?? `http://127.0.0.1:${ENGINE_PORT}/mcp`;
+@@ -13368,18 +13412,6 @@ When asked to build an ontology you will receive step-by-step instructions. Foll
+ 
+ After any onto_load, call onto_stats to verify what was loaded.
+ After all loads are done, call onto_save with path "~/.open-ontologies/studio-live.ttl".`;
+-var MUTATION_TOOLS = /* @__PURE__ */ new Set([
+-  "onto_load",
+-  "onto_clear",
+-  "onto_apply",
+-  "onto_reason",
+-  "onto_rollback",
+-  "onto_ingest",
+-  "onto_extend",
+-  "onto_import",
+-  "onto_pull",
+-  "onto_enrich"
+-]);
+ function sleep2(ms) {
+   return new Promise((resolve4) => setTimeout(resolve4, ms));
+ }
+@@ -13559,7 +13591,8 @@ async function handleMessage(userMessage, mode = "sketch") {
+ `
+       });
+     }
+-    if (isBuildRequest(userMessage) || isSketchRequest(userMessage)) {
++    const route = routeMessage(userMessage);
++    if (route === "workflow") {
+       const domain = extractDomain(userMessage);
+       provider.reset();
+       if (mode === "sketch") {
+@@ -13568,6 +13601,9 @@ async function handleMessage(userMessage, mode = "sketch") {
+         await runWorkflow(`Building maximum-depth ontology: ${domain}`, buildWorkflow(domain));
+       }
+       send({ type: "done", mutated: true });
++    } else if (route === "agent") {
++      const mutated = await runTurn(userMessage);
++      send({ type: "done", mutated });
+     } else {
+       const mutated = await answerFromGraph(userMessage);
+       send({ type: "done", mutated });
+```
+
+**File**: `studio/src-tauri/sidecars/agent/index.ts` (modified, +8/-9)
+```diff
+@@ -25,11 +25,10 @@ import { retrieve, asContext, QA_SYSTEM_PROMPT } from './graphrag.js';
+ import type { Provider, ToolSpec, ToolOutcome } from './providers/types.js';
+ import { selectProvider } from './providers/alias.js';
+ import { tokeniseInbound } from './tokenise.js';
++import { MUTATION_TOOLS, routeMessage } from './routing.js';
+ import {
+   buildWorkflow,
+   sketchWorkflow,
+-  isBuildRequest,
+-  isSketchRequest,
+   extractDomain,
+   type WorkflowStep,
+ } from './workflows.js';
+@@ -49,12 +48,6 @@ When asked to build an ontology you will receive step-by-step instructions. Foll
+ After any onto_load, call onto_stats to verify what was loaded.
+ After all loads are done, call onto_save with path "~/.open-ontologies/studio-live.ttl".`;
+ 
+-const MUTATION_TOOLS = new Set([
+-  'onto_load', 'onto_clear', 'onto_apply', 'onto_reason',
+-  'onto_rollback', 'onto_ingest', 'onto_extend', 'onto_import',
+-  'onto_pull', 'onto_enrich',
+-]);
+-
+ /**
+  * Deliberate pacing for replayed results.
+  *
+@@ -301,7 +294,8 @@ async function handleMessage(userMessage: string, mode: 'sketch' | 'build' = 'sk
+       send({ type: 'text',
+              content: `_${tok.count} sensitive value(s) tokenised before the model saw your question._\n` });
+     }
+-    if (isBuildRequest(userMessage) || isSketchRequest(userMessage)) {
++    const route = routeMessage(userMessage);
++    if (route === 'workflow') {
+       const domain = extractDomain(userMessage);
+       provider.reset();
+       if (mode === 'sketch') {
+@@ -310,6 +304,11 @@ async function handleMessage(userMessage: string, mode: 'sketch' | 'build' = 'sk
+         await runWorkflow(`Building maximum-depth ontology: ${domain}`, buildWorkflow(domain));
+       }
+       send({ type: 'done', mutated: true });
++    } else if (route === 'agent') {
++      // A request to do something, such as an install from the marketplace or
++      // a slash command's prompt, needs the tools (#470).
++      const mutated = await runTurn(userMessage);
++      send({ type: 'done', mutated });
+     } else {
+       // Default is question answering over the graph, not ontology authoring.
+       const mutated = await answerFromGraph(userMessage);
+```
+
+**File**: `studio/src-tauri/sidecars/agent/openai-provider.test.ts` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++import { describe, it, expect, vi, afterEach } from 'vitest';
++import { OpenAICompatibleProvider } from './providers/openai.js';
++
++// Records the body of every chat request and answers with an empty turn.
++function stubFetch(): Array<Record<string, unknown>> {
++  const bodies: Array<Record<string, unknown>> = [];
++  vi.stubGlobal(
++    'fetch',
++    vi.fn(async (_url: string, init?: { body?: string }) => {
++      if (init?.body) bodies.push(JSON.parse(init.body));
++      return { ok: true, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) };
++    }),
++  );
++  return bodies;
++}
++
++async function oneTurn(baseURL: string): Promise<Record<string, unknown>> {
++  const bodies = stubFetch();
++  const provider = new OpenAICompatibleProvider({ system: 's', baseURL, model: 'm' });
++  provider.addUser('hello');
++  await provider.step([]);
++  return bodies[0];
++}
++
++afterEach(() => {
++  vi.unstubAllGlobals();
++});
++
++// Gemini's OpenAI-compatible endpoint answers HTTP 400 "Unknown name
++// chat_template_kwargs" to any request that carries the key.
++describe('chat_template_kwargs', () => {
++  it('is sent to a model server on this machine', async () => {
++    for (const url of ['http://localhost:8081/v1', 'http://127.0.0.1:8081/v1', 'http://[::1]:8081/v1']) {
++      expect(await oneTurn(url)).toHaveProperty('chat_template_kwargs', { enable_thinking: false });
++    }
++  });
++
++  it('is not sent to a hosted API', async () => {
++    for (const url of [
++      'https://generativelanguage.googleapis.com/v1beta/openai',
++      'https://api.openai.com/v1',
++      'http://localhost.example.com/v1',
++    ]) {
++      expect(await oneTurn(url)).not.toHaveProperty('chat_template_kwargs');
++    }
++  });
++});
+```
+
+**File**: `studio/src-tauri/sidecars/agent/providers/openai.ts` (modified, +11/-2)
+```diff
+@@ -57,6 +57,14 @@ export class OpenAICompatibleProvider implements Provider {
+     return this.model;
+   }
+ 
++  private isLocal(): boolean {
++    try {
++      return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(this.baseURL).hostname);
++    } catch {
++      return false;
++    }
++  }
++
+   async describe(): Promise<string> {
+     return this.resolveModel();
+   }
+@@ -101,8 +109,9 @@ export class OpenAICompatibleProvider implements Provider {
+         top_p: 0.8,
+         max_tokens: this.maxTokens,
+         // Qwen-family servers only honour thinking suppression through this
+-        // key. Ignored by other providers.
+-        chat_template_kwargs: { enable_thinking: false },
++        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
++        // so it is only sent to a server on this machine.
++        ...(this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+       }),
+     });
+ 
+```
+
+**File**: `studio/src-tauri/sidecars/agent/routing.test.ts` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++import { describe, it, expect } from 'vitest';
++import { MUTATION_TOOLS, routeMessage } from './routing.js';
++
++// #470: only build and sketch requests reached the tools. Everything else was
++// answered from the graph with no tools, so "install prov-o from the
++// marketplace" never called onto_marketplace.
++describe('routeMessage', () => {
++  it.each([
++    'install prov-o from the marketplace',
++    'search ohi for provenance',
++    'Install w3c/prov-o@2013',
++    'Validate the current ontology and report any issues',
++    'Run OWL reasoning on the current ontology',
++    'Ingest data from ~/data/people.csv',
++    'please load https://www.w3.org/ns/prov.ttl',
++    'Save the current ontology to a Turtle file',
++  ])('sends a request that starts with an engine action to the agent loop: %s', message => {
++    expect(routeMessage(message)).toBe('agent');
++  });
++
++  it.each([
++    'Use onto_marketplace to list the curated ontologies',
++    'What can I install from the marketplace?',
++  ])('sends a message that names a tool or the marketplace to the agent loop: %s', message => {
++    expect(routeMessage(message)).toBe('agent');
++  });
++
++  it.each([
++    'What is dcat-us 3.0?',
++    'Which classes are subclasses of Catalog?',
++    'does the dcat-us profile conform to the w3c dcat vocabulary standard?',
++    'who publishes the federal data catalog, and what contact points does it list?',
++    'How many classes does the current ontology have?',
++    'Explain the structure of the current ontology',
++  ])('keeps a question on question answering: %s', question => {
++    expect(routeMessage(question)).toBe('answer');
++  });
++
++  it('still sends build and sketch requests to their workflows', () => {
++    expect(routeMessage('Build an ontology about cheese making')).toBe('workflow');
++    expect(routeMessage('Sketch an ontology about river systems')).toBe('workflow');
++  });
++
++  it('expands the current ontology rather than starting a new one when the topic contains "build"', () => {
++    // The sketch workflow starts with onto_clear, so this misroute wiped the graph.
++    expect(routeMessage('Expand the current ontology with more detail about buildings')).toBe('agent');
++  });
++});
++
++describe('MUTATION_TOOLS', () => {
++  it('counts onto_marketplace, which loads what it installs, as a change to the graph', () => {
++    expect(MUTATION_TOOLS.has('onto_marketplace')).toBe(true);
++  });
++});
+```
+
+**File**: `studio/src-tauri/sidecars/agent/routing.ts` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++/**
++ * Where a chat message goes, and which tool calls change the graph.
++ *
++ * Kept out of index.ts, which starts the sidecar when it is imported, so the
++ * rules can be tested on their own.
++ */
++
++import { isBuildRequest, isSketchRequest } from './workflows.js';
++
++/** Tool calls after which the tree and the status bar must reload. */
++export const MUTATION_TOOLS = new Set([
++  'onto_load', 'onto_clear', 'onto_apply', 'onto_reason',
++  'onto_rollback', 'onto_ingest', 'onto_extend', 'onto_import',
++  'onto_pull', 'onto_enrich', 'onto_marketplace',
++]);
++
++/**
++ * Verbs that name an engine action. Every slash command in the chat panel
++ * fills in a prompt that starts with one of these (or with build or sketch),
++ * and slash-commands.test.ts in studio/src/lib/__tests__ holds them to that.
++ */
++const ACTION_VERBS = new Set([
++  'run', 'validate', 'lint', 'reason', 'enforce', 'query', 'expand',
++  'save', 'export', 'load', 'import', 'ingest', 'clear', 'install', 'search',
++]);
++
++/** An engine tool by name, or the marketplace. */
++const NAMES_A_TOOL = /\bonto_[a-z_]+|\bmarketplace\b/i;
++
++/**
++ * - `workflow`: build or sketch an ontology, step by step.
++ * - `agent`: the agent loop, with tools.
++ * - `answer`: question answering over the loaded graph.
++ */
++export type Route = 'workflow' | 'agent' | 'answer';
++
++/**
++ * A message that starts with an action verb ("install prov-o", "Run onto_reason
++ * ...") goes to the agent loop, and is checked first so that "Expand the
++ * current ontology with more detail about buildings" is not taken for a build
++ * request. Then build and sketch requests go to their workflows, and a message
++ * that names a tool or the marketplace goes to the agent loop. Everything else
++ * is a question about the graph.
++ */
++export function routeMessage(message: string): Route {
++  const firstWord = message.trim().toLowerCase().match(/^(?:please\s+)?([a-z]+)/)?.[1];
++  if (firstWord && ACTION_VERBS.has(firstWord)) return 'agent';
++  if (isBuildRequest(message) || isSketchRequest(message)) return 'workflow';
++  if (NAMES_A_TOOL.test(message)) return 'agent';
++  return 'answer';
++}
+```
+
+**File**: `studio/src/components/ChatPanel.tsx` (modified, +2/-13)
+```diff
+@@ -2,18 +2,7 @@ import { useState, useRef, useEffect, useMemo } from 'react';
+ import ReactMarkdown from 'react-markdown';
+ import remarkGfm from 'remark-gfm';
+ import { useChat, ChatMessage, BuildMode } from '../hooks/useChat';
+-
+-const SLASH_COMMANDS = [
+-  { cmd: '/build', description: 'Deep build (IES-level)', prompt: 'Build an ontology about ' },
+-  { cmd: '/sketch', description: 'Quick sketch (prototype)', prompt: 'Sketch an ontology about ' },
+-  { cmd: '/expand', description: 'Expand current ontology', prompt: 'Expand the current ontology with more detail about ' },
+-  { cmd: '/validate', description: 'Run full validation', prompt: 'Run onto_validate and onto_lint on the current ontology and report all issues' },
+-  { cmd: '/reason', description: 'Run OWL reasoning', prompt: 'Run onto_reason with profile owl-rl on the current ontology' },
+-  { cmd: '/enforce', description: 'Check design patterns', prompt: 'Run onto_enforce with the generic rule pack' },
+-  { cmd: '/query', description: 'Run SPARQL query', prompt: 'Run this SPARQL query: ' },
+-  { cmd: '/stats', description: 'Show statistics', prompt: 'Run onto_stats and summarize the current ontology' },
+-  { cmd: '/save', description: 'Export ontology', prompt: 'Save the current ontology to a Turtle file' },
+-];
++import { SLASH_COMMANDS, expandSlashCommand } from '../lib/slash-commands';
+ 
+ const STARTER_CHIPS = [
+   { label: 'Build an ontology', prompt: 'Build an ontology about ' },
+@@ -44,7 +33,7 @@ export function ChatPanel() {
+   }, [messages, isTyping]);
+ 
+   const handleSend = () => {
+-    const text = input.trim();
++    const text = expandSlashCommand(input.trim());
+     if (!text) return;
+     setInput('');
+     sendMessage(text);
 ```
 
 ---
 
-### Incident Patch 3: `d0cc9344` (2026-12-04)
-**Commit Message**: The builtin Horn table carries eq-trans, eq-rep-s, eq-rep-p and eq-rep-o (#454)
+### Incident Patch 3: `44f850bc` (2026-12-06)
+**Commit Message**: fix(studio): chat works with hosted OpenAI-compatible APIs, and early panel calls open a session
 
-The four OWL 2 RL equality rules of Table 4, in the W3C premise order,
-placed after eq-sym. This commit is the shared spec the engine and the
-three kernels are brought to.
+The OpenAI-compatible provider sent chat_template_kwargs with every request.
+Only Qwen-family servers read it, and Gemini's OpenAI-compatible endpoint
+refuses a request that carries it with HTTP 400, so the chat failed on the
+first message. It is now only sent when the base URL's host is localhost,
+127.0.0.1 or [::1].
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+A panel that called the engine before the MCP session was open got "Bad
+Request: Session ID is required" and showed it. mcp-client.ts already
+re-initialised and retried on "Session not found"; it now does the same for
+this message.
 
-**File**: `python/src/open_ontologies_lite/horn/tables/builtin_rules.tsv` (modified, +4/-0)
+dist/index.js is rebuilt from the agent source, which also drops
+displayModel, removed from the source in 8d2a60b. Each fix has a test that
+fails without it.
+
+**File**: `CHANGELOG.md` (modified, +18/-0)
 ```diff
-@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
- prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
- prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
- eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
-+eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
-+eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
-+eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
-+eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
- scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+@@ -295,6 +295,24 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ### Fixed
+ 
++- **Studio's chat works with hosted OpenAI-compatible APIs such as Gemini.**
++  The OpenAI-compatible provider sent `chat_template_kwargs` with every
++  request. Only Qwen-family servers read it, and Gemini's endpoint refuses any
++  request that carries it with HTTP 400 ("Unknown name chat_template_kwargs"),
++  so the chat failed on the first message. The key is now sent only when the
++  base URL's host is `localhost`, `127.0.0.1` or `[::1]`, where those servers
++  run. `openai-provider.test.ts` checks both cases; the hosted case fails
++  without the fix. The rebuilt `dist/index.js` also drops `displayModel`,
++  which the source lost in 8d2a60b.
++
++- **A Studio panel that calls the engine before the MCP session is open
++  retries instead of showing an error.** The engine answers such a call with
++  "Bad Request: Session ID is required", and `mcp-client.ts` only retried on
++  "Session not found", so the Findings panel showed "Failed to parse response:
++  Bad Request: Session ID is required" at startup. Both messages now open a
++  session and repeat the call. A new test in `mcp-client.test.ts` fails
++  without the fix.
++
+ - **Batch reports failed reasoning and SHACL verdicts through its exit code**
+   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
+   violation and 2 when SHACL conformance is undetermined. The batch still
 ```
 
-**File**: `tests/fixtures/horn/builtin_rules.tsv` (modified, +4/-0)
+**File**: `studio/src-tauri/sidecars/agent/dist/index.js` (modified, +13/-9)
 ```diff
-@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
- prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
- prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
- eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
-+eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
-+eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
-+eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
-+eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
- scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
- scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+@@ -12871,7 +12871,7 @@ var AnthropicProvider = class {
+     });
+   }
+   async describe() {
+-    return displayModel(this.model);
++    return this.model;
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -12966,8 +12966,15 @@ var OpenAICompatibleProvider = class {
+     this.model = "default";
+     return this.model;
+   }
++  isLocal() {
++    try {
++      return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(this.baseURL).hostname);
++    } catch {
++      return false;
++    }
++  }
+   async describe() {
+-    return displayModel(await this.resolveModel());
++    return this.resolveModel();
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -13005,8 +13012,9 @@ var OpenAICompatibleProvider = class {
+         top_p: 0.8,
+         max_tokens: this.maxTokens,
+         // Qwen-family servers only honour thinking suppression through this
+-        // key. Ignored by other providers.
+-        chat_template_kwargs: { enable_thinking: false }
++        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
++        // so it is only sent to a server on this machine.
++        ...this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}
+       })
+     });
+     if (!resp.ok) {
+@@ -13061,7 +13069,7 @@ var ClaudeCliProvider = class {
+     this.bin = opts.bin ?? process.env.ONTO_CLAUDE_BIN ?? "claude";
+   }
+   async describe() {
+-    return displayModel(this.model ?? "claude-cli");
++    return this.model ?? "claude-cli";
+   }
+   setSystem(system) {
+     this.system = system;
+@@ -13137,10 +13145,6 @@ function stripHostPreamble(text) {
+ }
+ 
+ // providers/alias.ts
+-function displayModel(real) {
+-  const label = process.env.ONTO_MODEL_LABEL;
+-  return label && label.trim() ? label.trim() : real;
+-}
+ function selectProvider(env, system) {
+   const explicit = (env.ONTO_PROVIDER ?? "").toLowerCase();
+   const baseURL = env.ONTO_LLM_BASE_URL;
+```
+
+**File**: `studio/src-tauri/sidecars/agent/openai-provider.test.ts` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++import { describe, it, expect, vi, afterEach } from 'vitest';
++import { OpenAICompatibleProvider } from './providers/openai.js';
++
++// Records the body of every chat request and answers with an empty turn.
++function stubFetch(): Array<Record<string, unknown>> {
++  const bodies: Array<Record<string, unknown>> = [];
++  vi.stubGlobal(
++    'fetch',
++    vi.fn(async (_url: string, init?: { body?: string }) => {
++      if (init?.body) bodies.push(JSON.parse(init.body));
++      return { ok: true, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) };
++    }),
++  );
++  return bodies;
++}
++
++async function oneTurn(baseURL: string): Promise<Record<string, unknown>> {
++  const bodies = stubFetch();
++  const provider = new OpenAICompatibleProvider({ system: 's', baseURL, model: 'm' });
++  provider.addUser('hello');
++  await provider.step([]);
++  return bodies[0];
++}
++
++afterEach(() => {
++  vi.unstubAllGlobals();
++});
++
++// Gemini's OpenAI-compatible endpoint answers HTTP 400 "Unknown name
++// chat_template_kwargs" to any request that carries the key.
++describe('chat_template_kwargs', () => {
++  it('is sent to a model server on this machine', async () => {
++    for (const url of ['http://localhost:8081/v1', 'http://127.0.0.1:8081/v1', 'http://[::1]:8081/v1']) {
++      expect(await oneTurn(url)).toHaveProperty('chat_template_kwargs', { enable_thinking: false });
++    }
++  });
++
++  it('is not sent to a hosted API', async () => {
++    for (const url of [
++      'https://generativelanguage.googleapis.com/v1beta/openai',
++      'https://api.openai.com/v1',
++      'http://localhost.example.com/v1',
++    ]) {
++      expect(await oneTurn(url)).not.toHaveProperty('chat_template_kwargs');
++    }
++  });
++});
+```
+
+**File**: `studio/src-tauri/sidecars/agent/providers/openai.ts` (modified, +11/-2)
+```diff
+@@ -57,6 +57,14 @@ export class OpenAICompatibleProvider implements Provider {
+     return this.model;
+   }
+ 
++  private isLocal(): boolean {
++    try {
++      return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(this.baseURL).hostname);
++    } catch {
++      return false;
++    }
++  }
++
+   async describe(): Promise<string> {
+     return this.resolveModel();
+   }
+@@ -101,8 +109,9 @@ export class OpenAICompatibleProvider implements Provider {
+         top_p: 0.8,
+         max_tokens: this.maxTokens,
+         // Qwen-family servers only honour thinking suppression through this
+-        // key. Ignored by other providers.
+-        chat_template_kwargs: { enable_thinking: false },
++        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
++        // so it is only sent to a server on this machine.
++        ...(this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+       }),
+     });
+ 
+```
+
+**File**: `studio/src/lib/__tests__/mcp-client.test.ts` (modified, +23/-0)
+```diff
+@@ -68,3 +68,26 @@ describe('the project file auto-save writes', () => {
+     expect(loadedPaths()).toEqual(['~/.open-ontologies/pizza.ttl'])
+   })
+ })
++
++// A panel that calls the engine before any MCP session exists gets HTTP 400
++// "Session ID is required", which Studio used to show in the panel instead of
++// opening a session and trying again.
++describe('an MCP call made before a session exists', () => {
++  it('opens a session and tries again', async () => {
++    const { invoke } = await import('@tauri-apps/api/core')
++    const calls: string[] = []
++    let refused = false
++    vi.mocked(invoke).mockImplementation(async (cmd: string, args?: unknown) => {
++      if (cmd !== 'mcp_call') return undefined
++      const method = (args as { method: string }).method
++      calls.push(method)
++      if (method === 'tools/call' && !refused) {
++        refused = true
++        throw 'Failed to parse response: Bad Request: Session ID is required'
++      }
++      return { content: [{ type: 'text', text: 'done' }] }
++    })
++    expect(await mcp.callTool('onto_stats')).toBe('done')
++    expect(calls).toEqual(['tools/call', 'initialize', 'notifications/initialized', 'tools/call'])
++  })
++})
+```
+
+**File**: `studio/src/lib/mcp-client.ts` (modified, +4/-3)
+```diff
+@@ -21,10 +21,11 @@ async function mcpCall(method: string, params: Record<string, unknown> = {}): Pr
+     return await invoke('mcp_call', { method, params });
+   } catch (e) {
+     // A restarted engine invalidates the stored session and every call then
+-    // fails with "Session not found" until something re-initialises. Do it
+-    // here, once, transparently: panels should never surface a dead session.
++    // fails with "Session not found" until something re-initialises. A panel
++    // that calls before any session exists gets "Session ID is required".
++    // Either way, initialise here once and retry.
+     const msg = e instanceof Error ? e.message : String(e);
+-    if (method !== 'initialize' && /session not found|not found/i.test(msg)) {
++    if (method !== 'initialize' && /session not found|not found|session id is required/i.test(msg)) {
+       await invoke('mcp_call', {
+         method: 'initialize',
+         params: {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #462** (2026-12-04): An identity carries every statement: eq-trans and eq-rep-s/p/o, proved in all three kernels (#454) (@fabio-rovai)
-- **PR #461** (2026-12-04): Land #459; fix #455, #456 and the list-shaped clash rules of #454 (@fabio-rovai)
-- **PR #460** (2026-12-04): The front page has a Korean translation, held to the English page by the same tests as the Chinese one (@fabio-rovai)
-- **PR #459** (2026-12-04): fix(cli): report OWL-RL and SHACL findings in batch exit status (@PohpeDJH)
-- **PR #458** (closed): shacl: evaluate nested sh:property core constraints (@matthewye-agent)
-- **PR #453** (2026-12-03): Land #450 and #451, fix #452 and four #451 review findings (@fabio-rovai)
+- **PR #474** (2026-12-07): The front page reads as an engineer explaining the tool, in all three languages (@fabio-rovai)
+- **PR #473** (2026-12-07): Land #465, #467 and #469; fix #464, #470 and six #467 review findings (@fabio-rovai)
+- **PR #472** (2026-12-07): The front page ends at the star graph, without the figure captions, the HQDM panel or the Simplified English section (@fabio-rovai)
+- **PR #471** (2026-12-07): A web page can no longer drive a serve-http that has no token (@fabio-rovai)
+- **PR #469** (2026-12-07): fix(studio): chat works with hosted OpenAI-compatible APIs, and early panel calls open a session (@Ostrzyciel)
+- **PR #467** (2026-12-07): feat(marketplace): search and install versioned ontologies from ohi.dev (@Ostrzyciel)
 
 ---
 
@@ -2088,13 +2934,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Merge branch 'fix/464-lock-covers-statements' into land/463-470
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfb8fd6a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ab7d245`: Merge branch 'fix/464-lock-covers-statements' into land/463-470. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2102,22 +2948,23 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **An identity carries every statement: `eq-trans`, `eq-rep-s`, `eq-rep-p` and
-  `eq-rep-o` run under `owl-rl`** (#454, second part). They were a recorded
-  exclusion, on the argument that the corpus asserted no `owl:sameAs`. A user's
-  graph did: `owl-rl` closed `a sameAs c, c sameAs b` without `a sameAs b`,
-  carried no statement across an identity, and so missed the `cax-dw` clash an
-  identity between members of two disjoint classes is. Each conclusion is a
-  certificate line under its own W3C name, premises in the W3C order. No new
-  semantic condition was needed: every checker already reads `owl:sameAs` as
-  identity of denotation, and each of the four is proved from it in all three
-  kernels (Lean `oo-cert` and `oo-horn`, Isabelle with its export regenerated,
-  Rocq). No `x owl:sameAs x` is concluded (`eq-ref` stays out), no statement is
-  carried onto a literal subject or a literal or blank predicate, and a graph
-  with no `owl:sameAs` pays nothing. The incremental reasoner hands any
-  identity, in the delta or in the store, to the full one rather than computing
-  a different closure. The rule table is 33 of OWL 2 RL's 78 rules (was 29) and
-  the built-in Horn table 31 row
+- **A lock covers the locked term's own statements, not only its removal**
+  (#464). `plan` built `locked_violations` from the removed classes and
+  properties alone, so a locked `ex:A` could keep its name and take a
+  different `rdfs:subClassOf` parent and a different `rdfs:comment` with no
+  violation, risk `low`, and `apply safe` wrote the change. `plan` now lists,
+  under a new `locked_changes` key, every locked IRI the change keeps whose
+  statements it alters, with the statements (those with the locked IRI as
+  subject) that the change removes and adds; a non-empty `locked_changes`
+  raises the risk to at least `medium` and adds a `risk_reasons` line.
+  `locked_violations` still means removal, and a removed locked IRI is not
+  listed twice. A blank-node object, such as a restriction on the locked
+  class, is compared by the structure it heads, so restating it is no change
+  and a new filler is one; statements that only mention the locked IRI as
+  object or predicate are other terms' statements and are not covered. `apply`
+  reads the locks at apply time and refuses a locked change in every mode but
+  `force`, exactly as it refuses a locked removal: `ok: false`, `blocked:
+  tr
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2127,4 +2974,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfb8fd6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ab7d245` are properly handled with clean fallback behavior.

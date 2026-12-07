@@ -4,22 +4,22 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "9ea2cb82",
+  "source_version": "57b484bc",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-04T21:22:30.180Z",
+  "timestamp": "2026-12-07T15:01:59.577Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `9ea2cb82`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-04T21:22:30.180Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `57b484bc`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T15:01:59.577Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshtastic/Meshtastic-Android` (Commit: `9ea2cb82`)
+- **Target Repository**: `meshtastic/Meshtastic-Android` (Commit: `57b484bc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:22:28.656Z  
+> **Harvest Timestamp**: 2026-12-07T15:01:57.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1348,11 +1348,11 @@ class AndroidBluetoothRepository(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8069** (2026-11-27): **[Bug]: two chatrooms per Node**
-  *Symptoms*: ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (29322943) fdroid  ### Affected Android version  GrapheneOS Android 17  ### Affected phone model  Pixel 7 Pro  ### Affected node model  B&Q Consulting Station G2  ### Affected node firmware version  2.8.2.d5f1619  ### Steps to reproduce the bug  1. Go to the node list 2. Pick a node that has a green lock 3. Dm that node 4. See how a chat opens up, with a green lock at the top 5. Send a message 6. See how any replies from that node are in a seperate chat 7. The second chat has a yellow lock, indicating no encryption (?)  ### Actual behavior  _No response_  ### Expected behavior  Only a single chat with a green lock that contains all messages.  ### Screenshots/Screen recordings  <img width="1440" height="3120" alt="Screenshot_20261115-230428" src="
+- **Issue #8433** (2026-12-07): **[Bug]: Desktop (Linux .deb): jpackage launcher crashes with SIGSEGV before the JVM starts (JDK-8380085)**
+  *Symptoms*: ### Contact Details  roombobcat (Discord)  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.5 (meshtastic-desktop_2.8.5_amd64.deb, Linux desktop build)  ### Affected Android version  N/A - Linux desktop build, not Android. Arch Linux, glibc 2.43, KDE Plasma on Wayland  ### Affected phone model  N/A - desktop PC, x86-64  ### Affected node model  N/A - the crash happens before the JVM starts, so no node is involved  ### Affected node firmware version  N/A - not firmware related; the node on hand runs 2.7.26  ### Steps to reproduce the bug  1. Install `meshtastic-desktop_2.8.5_amd64.deb`. (I repackaged it for Arch, but the app image itself is unmodified and the .deb installs to the same `/opt/meshtastic-desktop` path either way.) 2. Run the bundled launcher in a loop. Pinning to one core makes the r
 
-- **Issue #7890** (2026-11-04): **[Bug]: Widget needs now too much blank space to display the same data info**
-  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (lateste github)  ### Affected Android version  Android 16  ### Affected phone model  Samsung   ### Affected node model  All  ### Affected node firmware version  2.8.2  ### Steps to reproduce the bug  about the widget, i saw the fix to 2x2, https://github.com/meshtastic/Meshtastic-Android/pull/7862 but for bigger area the widget needs more more space to display all data info.   ### Actual behavior  The widget needs a lot more space to display all data info, and add a lot of blank space at bottom  <img width="959" height="532" alt="Image" src="https://github.com/user-attachments/assets/29b38237-88ba-4874-b9ce-e6f67481da40" />  <img width="959" height="797" alt="Image" src="https://github.com/user-attachments/ass
+- **Issue #8430** (2026-12-07): **[Bug]: Meshtastic Desktop TAK Server sends periodic takPong heartbeats using incorrect CoT type t-x-d-d instead of t-x-c-t-r**
+  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.5  ### Affected Android version  N/A Desktop App running on linux  ### Affected phone model  N/A Lenovo Desktop running LMDE7  ### Affected node model  Heltec v3  ### Affected node firmware version   2.8.3.65961e2  ### Steps to reproduce the bug  ### Steps to Reproduce  1. Install and launch Meshtastic Desktop 2.8.5. 2. Connect a Meshtastic radio/node to the desktop application. 3. Navigate to Settings → Advanced → TAK Server. 4. Enable the built-in Local TAK Server. 5. Export the TAK Server configuration package and import it into a TAK client. 6. Configure TAK-X CIV 5.8.0 to connect to the Meshtastic TAK Server using the supplied TLS credentials and `127.0.0.1:8089`. 7. Establish the connection and leave it run
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1369,579 +1369,934 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60d23be9` (2026-12-03)
-**Commit Message**: fix(connections): neutral failure text for non-Bluetooth links (#8409)
+### Incident Patch 1: `557eae85` (2026-12-05)
+**Commit Message**: fix(xr): keep real summits in the terrain grid, add tile timeouts and retries (#8426)
 
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +1/-0)
+**File**: `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt` (modified, +4/-3)
 ```diff
-@@ -344,6 +344,7 @@ connection_failure_out_of_range
- connection_failure_pairing_failed
- connection_failure_pairing_required
- connection_failure_unknown
-+connection_failure_unreachable
- connection_phase_connecting
- connection_phase_handshake_config
- connection_phase_handshake_nodes
-```
-
-**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
-```diff
-@@ -383,6 +383,7 @@
-     <string name="connection_failure_pairing_failed">Pairing failed. The PIN shows on the radio's screen, or is the fixed PIN set in its Bluetooth config.</string>
-     <string name="connection_failure_pairing_required">The radio needs pairing. When the system asks for a PIN, enter the one on the radio's screen, or its fixed PIN if one is set.</string>
-     <string name="connection_failure_unknown">Connection failed.</string>
-+    <string name="connection_failure_unreachable">Could not connect. Make sure the radio is on and reachable.</string>
-     <string name="connection_phase_connecting">Connecting to the radio</string>
-     <string name="connection_phase_handshake_config">Loading radio config</string>
-     <string name="connection_phase_handshake_nodes">Loading node list</string>
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/ConnectionStatusDetail.kt` (modified, +3/-2)
-```diff
-@@ -32,6 +32,7 @@ import org.meshtastic.core.resources.connection_failure_out_of_range
- import org.meshtastic.core.resources.connection_failure_pairing_failed
- import org.meshtastic.core.resources.connection_failure_pairing_required
- import org.meshtastic.core.resources.connection_failure_unknown
-+import org.meshtastic.core.resources.connection_failure_unreachable
- import org.meshtastic.core.resources.connection_phase_connecting
- import org.meshtastic.core.resources.connection_phase_handshake_config
- import org.meshtastic.core.resources.connection_phase_handshake_nodes
-@@ -132,12 +133,12 @@ fun ConnectionState.toConnectionStatusDetail(
-         )
- }
- 
--/** A Bluetooth failure names its cause; other links say only that the connect failed. */
-+/** A Bluetooth failure names its cause; other links get transport-neutral text, not pairing advice. */
- private fun MeshtasticException.failureLabel(isBluetooth: Boolean, bluetoothNeedsLocation: Boolean): StringResource =
-     when {
-         this is MeshtasticException.HandshakeTimeout -> Res.string.connection_failure_unknown
-         isBluetooth -> classifyBleFailure().kind.label(bluetoothNeedsLocation)
--        else -> Res.string.connection_failure_connect_failed
-+        else -> Res.string.connection_failure_unreachable
+@@ -129,8 +129,9 @@ class SpatialHeightGrid(
      }
  
- private fun TransportFailureKind.label(bluetoothNeedsLocation: Boolean): StringResource = when (this) {
-```
-
-**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/ui/ConnectionStatusDetailTest.kt` (modified, +2/-2)
-```diff
-@@ -22,8 +22,8 @@ import org.meshtastic.core.resources.Res
- import org.meshtastic.core.resources.connection_failed
- import org.meshtastic.core.resources.connection_failure_bluetooth_or_location_unavailable
- import org.meshtastic.core.resources.connection_failure_bluetooth_unavailable
--import org.meshtastic.core.resources.connection_failure_connect_failed
- import org.meshtastic.core.resources.connection_failure_out_of_range
-+import org.meshtastic.core.resources.connection_failure_unreachable
- import org.meshtastic.core.resources.connection_phase_handshake_config
- import org.meshtastic.core.resources.connection_phase_handshake_nodes
- import org.meshtastic.core.resources.node_restarting
-@@ -74,7 +74,7 @@ class ConnectionStatusDetailTest {
-         val state = ConnectionState.Reconnecting(outOfRange, attempt = 1)
- 
-         assertEquals(
--            Res.string.connection_failure_connect_failed,
-+            Res.string.connection_failure_unreachable,
-             state.toConnectionStatusDetail(now, isBluetooth = false).failure,
-         )
-     }
-```
-
----
-
-### Incident Patch 2: `5cf47c6d` (2026-12-04)
-**Commit Message**: build(web): run wasm browser tests on the Kotlin browser test DSL (#8403)
-
-**File**: `.github/workflows/pull-request.yml` (modified, +2/-2)
-```diff
-@@ -276,8 +276,8 @@ jobs:
-     secrets: inherit
- 
-   # 2b. WEB: the wasmJs target is opt-in (-Pmeshtastic.web=true), so no other job compiles it. One job: the
--  # production executable link, where Kotlin/Wasm IR failures surface, and the wasmJs tests in headless Chrome
--  # (Karma finds the runner image's google-chrome).
-+  # production executable link, where Kotlin/Wasm IR failures surface, and the wasmJs tests in Playwright's headless
-+  # Chromium, which the Kotlin plugin installs on first run.
-   # It never runs wasm-opt (wasmJsBrowserDistribution), which alone takes several minutes.
-   web-check:
-     name: Web Check
-```
-
-**File**: `build-logic/convention/src/main/kotlin/RootConventionPlugin.kt` (modified, +2/-0)
-```diff
-@@ -24,6 +24,7 @@ import org.meshtastic.buildlogic.configureGraphTasks
- import org.meshtastic.buildlogic.configureKover
- import org.meshtastic.buildlogic.configureKoverAggregation
- import org.meshtastic.buildlogic.configureWasmToolingDownloads
-+import org.meshtastic.buildlogic.dropWasmNpmBinLinks
- import org.meshtastic.buildlogic.requireIsolatedProjectsOffForWeb
- import javax.inject.Inject
- 
-@@ -54,6 +55,7 @@ abstract class RootConventionPlugin @Inject constructor(private val buildFeature
-             registerKmpSmokeCompileTask()
-             registerBuildLogicLintTasks()
-             configureWasmToolingDownloads()
-+            dropWasmNpmBinLinks()
+     /**
+-     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
+-     * sit at the lowest covered height with a short feathered slope into it.
++     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
++     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
++     * short feathered slope into it.
+      */
+     fun cleaned(featherCells: Int = 6): SpatialHeightGrid {
+         val count = columns * rows
+@@ -153,7 +154,7 @@ class SpatialHeightGrid(
+                     }
+                 }
+                 val median = medianOfNine(window)
+-                filtered[index] = if (median < 0.5f) 0f else median
++                filtered[index] = if (median < 0.5f) 0f else clamped[index]
+             }
          }
+ 
+```
+
+**File**: `feature/map-terrain/src/commonTest/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialTerrainTest.kt` (modified, +28/-0)
+```diff
+@@ -142,6 +142,34 @@ class SpatialTerrainTest {
+         assertEquals(0f, grid.baseElevation)
      }
+ 
++    private fun coveredGrid(size: Int, height: (column: Int, row: Int) -> Float) = SpatialHeightGrid(
++        size,
++        size,
++        FloatArray(size * size) { height(it % size, it / size) },
++        BooleanArray(size * size) { true },
++        0f,
++        0f,
++    )
++
++    @Test
++    fun `cleaned keeps a one-cell summit and a one-cell ridge`() {
++        val summit =
++            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 400f else 100f }.cleaned(featherCells = 0)
++        assertEquals(400f, summit.heights[4 * 9 + 4])
++        assertEquals(400f, summit.maxElevation)
++
++        val ridge = coveredGrid(9) { column, _ -> if (column == 4) 250f else 100f }.cleaned(featherCells = 0)
++        for (row in 0 until 9) assertEquals(250f, ridge.heights[row * 9 + 4])
++    }
++
++    @Test
++    fun `cleaned flattens a spike on water`() {
++        val water =
++            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 12f else 0.3f }.cleaned(featherCells = 0)
++        assertTrue(water.heights.all { it == 0f })
++        assertEquals(0f, water.maxElevation)
++    }
++
+     @Test
+     fun `median of nine ignores a spike`() {
+         val window = floatArrayOf(5f, 5f, 5f, 5f, 900f, 5f, 5f, 5f, 5f)
+```
+
+**File**: `feature/xr/build.gradle.kts` (modified, +3/-0)
+```diff
+@@ -28,6 +28,7 @@ android {
+ 
+ dependencies {
+     implementation(projects.core.common)
++    implementation(projects.core.network)
+     implementation(projects.core.repository)
+     implementation(projects.core.resources)
+     implementation(projects.core.ui)
+@@ -51,6 +52,8 @@ dependencies {
+     implementation(libs.androidx.xr.scenecore)
+ 
+     testImplementation(kotlin("test-junit"))
++    testImplementation(libs.ktor.client.mock)
++    testImplementation(libs.kotlinx.coroutines.test)
+     // configureTestOptions() turns on useJUnitPlatform(), so the vintage engine is what runs JUnit 4 tests.
+     testRuntimeOnly(libs.junit.vintage.engine)
  }
 ```
 
-**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/WasmTooling.kt` (modified, +14/-0)
+**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialShell.kt` (modified, +2/-1)
 ```diff
-@@ -41,3 +41,17 @@ fun Project.configureWasmToolingDownloads() {
-         extensions.configure<BinaryenEnvSpec> { downloadBaseUrl.set(null as String?) }
-     }
- }
+@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+@@ -76,7 +77,7 @@ fun SpatialShell(
+     val context = LocalContext.current
+     val session = LocalSession.current
+     val openAtLaunch = remember(context) { opensMapAtLaunch(context) }
+-    var mapShown by remember { mutableStateOf(openAtLaunch) }
++    var mapShown by rememberSaveable { mutableStateOf(openAtLaunch) }
+     if (openAtLaunch && session != null) {
+         DisposableEffect(session) {
+             session.scene.requestFullSpace()
+```
+
+**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialTerrainMap.kt` (modified, +1/-1)
+```diff
+@@ -194,7 +194,7 @@ fun SpatialTerrainMap(
+     val circle = SpatialZoom.circle(full, maxZoom.pow(committed.toDouble()), null)
+     val motion = remember { SpatialWheelMotion() }
+     var ground by remember { mutableStateOf<Ground?>(null) }
+-    val http = remember { HttpClient() }
++    val http = remember { terrainHttpClient() }
+     val cache = remember(full) { TerrainCache() }
+     var layerId by rememberSaveable { mutableStateOf(imagery.firstOrNull()?.id) }
+     val layer = imagery.firstOrNull { it.id == layerId }
+```
+
+**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/TerrainHttp.kt` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.xr
++
++import io.ktor.client.HttpClient
++import io.ktor.client.HttpClientConfig
++import io.ktor.client.engine.okhttp.OkHttp
++import io.ktor.client.plugins.HttpRequestRetry
++import io.ktor.client.plugins.HttpTimeout
++import org.meshtastic.core.network.HttpClientDefaults
++import org.meshtastic.core.network.configureDefaultRetry
 +
 +/**
-+ * Deletes the npm bin links after the root wasm install. KGP 2.5's import map for the browser test DSL reads every
-+ * `node_modules` entry as a package and fails on `.bin`, which maplibre-gl's dependencies create; nothing here runs
-+ * them.
++ * The terrain tile client: the shared timeouts and retry policy, but its own instance so tile URLs, which place the
++ * mesh, never reach the app client's logging or telemetry.
 + */
-+fun Project.dropWasmNpmBinLinks() {
-+    plugins.withType<WasmYarnPlugin> {
-+        val binLinks = layout.buildDirectory.dir("wasm/node_modules/.bin")
-+        tasks
-+            .named { it == "kotlinWasmNpmInstall" }
-+            .configureEach { doLast { binLinks.get().asFile.deleteRecursively() } }
++internal fun terrainHttpClient(): HttpClient = HttpClient(OkHttp) { terrainDefaults() }
++
++/** The shared timeouts and retry policy. */
++internal fun HttpClientConfig<*>.terrainDefaults() {
++    // HttpRequestRetry must be installed before HttpTimeout so timed-out requests are retried.
++    install(HttpRequestRetry) { configureDefaultRetry() }
++    install(HttpTimeout) {
++        requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
++        connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
++        socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
 +    }
 +}
 ```
 
-**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/Web.kt` (modified, +121/-10)
+**File**: `feature/xr/src/test/kotlin/org/meshtastic/feature/xr/TerrainHttpTest.kt` (added, +71/-0)
 ```diff
-@@ -42,6 +42,7 @@ import org.gradle.kotlin.dsl.named
- import org.gradle.kotlin.dsl.register
- import org.gradle.kotlin.dsl.withType
- import org.gradle.work.DisableCachingByDefault
-+import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
- import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
- import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
- import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-@@ -51,10 +52,12 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
- import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
- import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation
- import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrLink
-+import org.jetbrains.kotlin.gradle.targets.js.npm.tasks.KotlinImportMapGenerateTask
- import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
- import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
- import java.time.Duration
- import javax.inject.Inject
-+import kotlin.time.Duration.Companion.minutes
- 
- /** The Gradle property that registers the wasmJs target and includes `:webApp`; `settings.gradle.kts` reads it too. */
- const val WEB_TARGET_PROPERTY = "meshtastic.web"
-@@ -63,6 +66,14 @@ private const val WASM_PARALLEL_LINKS = 2
- 
- private val BROWSER_TEST_TIMEOUT: Duration = Duration.ofMinutes(12)
- 
-+// One budget for a module's whole browser run, not per test; Playwright's 30 s default cuts the larger modules short.
-+private const val BROWSER_TEST_RUN_BUDGET_MINUTES = 5
-+private const val PLAYWRIGHT_INSTALL_TASK = "kotlinInstallPlaywrightChromium"
+@@ -0,0 +1,71 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.xr
 +
-+// Every web module links core:model.
-+private const val SHARED_PLAYWRIGHT_INSTALL = ":core:model:$PLAYWRIGHT_INSTALL_TASK"
-+private val BROWSER_TEST_RUN_BUDGET = BROWSER_TEST_RUN_BUDGET_MINUTES.minutes
++import io.ktor.client.HttpClient
++import io.ktor.client.engine.mock.MockEngine
++import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.HttpTimeout
++import io.ktor.http.HttpStatusCode
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.runBlocking
++import kotlinx.coroutines.test.runTest
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
 +
- /** Whether this build registers the wasmJs target (`-Pmeshtastic.web=true`). */
- val Project.webTargetEnabled: Boolean
-     get() = providers.gradleProperty(WEB_TARGET_PROPERTY).map(String::toBoolean).getOrElse(false)
-@@ -123,15 +134,15 @@ internal fun Project.configureKmpWebTarget() {
-     kotlin.apply {
-         if (webTargetEnabled) {
-             wasmJs {
--                // browser() on every module :webApp reaches, or KGP's root npm resolver fails. Karma until Kotlin 2.5's
--                // Playwright test DSL (KT-87082): Node.js cannot run these tests, because nearly every module links
-+                // browser() on every module :webApp reaches, or KGP's root npm resolver fails. Tests run in
-+                // Playwright's
-+                // Chromium (KT-87082): Node.js cannot run them, because nearly every module links
-                 // Compose through core:model, and skiko's wasm loader works only in a browser.
-                 browser {
--                    testTask {
--                        useKarma {
--                            useChromeHeadless()
--                            useConfigDirectory(isolated.rootProject.projectDirectory.dir("config/karma").asFile)
--                        }
-+                    @OptIn(ExperimentalJsTestDsl::class)
-+                    test {
-+                        chromium()
-+                        timeout.set(BROWSER_TEST_RUN_BUDGET)
-                     }
-                 }
-             }
-@@ -172,11 +183,18 @@ internal fun Project.configureKmpWebTarget() {
-             .configureEach {
-                 enabled = browserTests.get()
-                 exclusions.get().forEach { filter.excludeTestsMatching(it) }
--                // Karma stops itself at ten minutes and closes Chrome (config/karma); this backstop fails the task for
--                // a Karma that cannot, before CI's job limit kills Gradle and keeps no build scan.
-+                // Playwright stops a module's run at BROWSER_TEST_RUN_BUDGET; this backstop fails a run that hangs
-+                // before the browser starts, before CI's job limit kills Gradle and keeps no build scan.
-                 timeout.set(BROWSER_TEST_TIMEOUT)
-+                dependsOn(SHARED_PLAYWRIGHT_INSTALL)
-             }
-+        // Each module registers a Playwright install into one shared browser directory, and a test task fingerprinting
-+        // that directory while another module installs fails on the install's lock file, so one install serves them
-+        // all.
-+        tasks.named { it == PLAYWRIGHT_INSTALL_TASK }.configureEach { enabled = path == SHARED_PLAYWRIGHT_INSTALL }
-         configureSkikoForWasmTests(kotlin)
-+        addImportMapPackagePrefixes()
-+        serveSqliteWorkerToBrowserTests()
- 
-         // Compose registers this on every wasmJs browser() library and fails it without binaries.executable().
-         tasks.named { it == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }
-@@ -263,7 +281,7 @@ internal fun Project.configureWasmJsCompilations() {
-     tasks.withType<KotlinJsIrLink>().configureEach {
-         usesService(linkLimit)
-         // A relink over a warm build/klib/cache mixes callabl
-```
-
-**File**: `config/karma/meshtastic.js` (removed, +0/-28)
-```diff
-@@ -1,28 +0,0 @@
--// Every web module's wasmJs browser tests (meshtastic.kmp.web). Mocha's 2 s default is shorter than some coroutine
--// tests take in Chrome, and a large test bundle keeps the browser silent past Karma's 30 s while it loads.
--config.client.mocha = Object.assign({}, config.client.mocha, { timeout: 60000 });
--config.browserNoActivityTimeout = 300000;
--config.browserDisconnectTimeout = 300000;
--
--// A run whose reporting stops never exits, and those timeouts cover only a silent browser. After ten minutes, about
--// four times the slowest module, this stops Karma's own children, Chrome among them, and exits non-zero so the Gradle
--// task fails with a log. A SIGTERM would close Chrome too but exits 0, which the task reads as a pass with no tests.
--// Gradle's own task timeout is the backstop for a Karma that cannot stop; it kills only Node and leaves Chrome running.
--const KARMA_RUN_LIMIT_MS = 10 * 60 * 1000;
--setTimeout(() => {
--    // Karma's own logger, since the Kotlin plugin drops a plain console line from this process. Its path is Karma's
--    // internals, so a move there must not stop the cleanup below.
--    try {
--        require("karma/lib/logger")
--            .create("meshtastic")
--            .error(`Karma ran past ${KARMA_RUN_LIMIT_MS / 60000} minutes; stopping it and its browser`);
--    } catch (e) {
--        console.error(e);
--    }
--    try {
--        require("child_process").execFileSync("pkill", ["-TERM", "-P", String(process.pid)]);
--    } catch (e) {
--        // pkill exits non-zero when no child is left to stop.
--    }
--    process.exit(1);
--}, KARMA_RUN_LIMIT_MS).unref();
-```
-
-**File**: `core/database/worker/package.json` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
-   "name": "sqlite-wasm-worker",
-   "version": "0.0.0",
-   "license": "GPL-3.0-or-later",
-+  "main": "worker.js",
-   "dependencies": {
-     "@sqlite.org/sqlite-wasm": "^3.54.1-build1"
-   }
-```
-
-**File**: `core/ui/build.gradle.kts` (modified, +2/-1)
-```diff
-@@ -97,7 +97,8 @@ kotlin {
- 
- // These fail in headless Chrome. Some compute their expected text with the blocking getString(), which has no wasmJs
- // implementation; the others find no displayed node or cannot inject input. ScannedQrCodeDialogUiTest asserts on
--// rendered string resources, which Karma does not serve (404 on composeResources/.../strings.commonMain.cvr), and
-+// rendered string resources, which the browser test page does not serve (404 on
-+// composeResources/.../strings.commonMain.cvr), and
- // ScannedQrCodeViewModelTest asserts on a snackbar built from them.
- meshtasticWeb.browserTestExclusions.addAll(
-     "*DropDownPreferenceUiTest.*",
-```
-
-**File**: `feature/docs/build.gradle.kts` (modified, +2/-1)
-```diff
-@@ -111,7 +111,8 @@ val syncDocsToComposeResources =
- // Mapping the task provider carries the task dependency into every compose-resources task that reads the directory.
- compose.resources { customDirectory("commonMain", syncDocsToComposeResources.map { docsComposeResources.get() }) }
- 
--// Karma serves no compose resources: the bundled pages and core:resources' strings 404 there, so these read nothing.
-+// The browser test page serves no compose resources: the bundled pages and core:resources' strings 404 there, so these
-+// read nothing.
- // The served app loads both, which the browser check covers.
- meshtasticWeb.browserTestExclusions.addAll(
-     "*DocBundleLoaderTest.*",
++class TerrainHttpTest {
++    @Test
++    fun `a transient server error is retried before the tile is read`() = runTest {
++        val statuses = ArrayDeque(listOf(HttpStatusCode.ServiceUnavailable, HttpStatusCode.NotFound))
++        var requests = 0
++        val engine = MockEngine {
++            requests++
++            respond(content = "", status = statuses.removeFirst())
++        }
++
++        val tile =
++            HttpClient(engine) { terrainDefaults() }
++                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
++
++        assertNull(tile)
++        assertEquals(2, requests)
++    }
++
++    @Test
++    fun `a timed out request is retried before the tile is read`() = runBlocking {
++        var requests = 0
++        val engine = MockEngine {
++            requests++
++            if (requests == 1) {
++                delay(5_000)
++            }
++            respond(content = "", status = HttpStatusCode.NotFound)
++        }
++
++        val tile =
++            HttpClient(engine) {
++                terrainDefaults()
++                // Only shortens the timeout; plugin order still comes from terrainDefaults().
++                install(HttpTimeout) { requestTimeoutMillis = 200 }
++            }
++                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
++
++        assertNull(tile)
++        assertEquals(2, requests)
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `1b39feee` (2026-12-03)
-**Commit Message**: fix(settings): release route reads when a config screen is left (#8411)
+### Incident Patch 2: `57b484bc` (2026-12-07)
+**Commit Message**: fix(ui): derive SNR floor from active spreading factor (#8398)
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/navigation/SettingsNavigation.kt` (modified, +4/-2)
+**File**: `androidApp/src/google/kotlin/org/meshtastic/app/xr/SpatialShellViewModel.kt` (modified, +12/-12)
 ```diff
-@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.navigation
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.DisposableEffect
--import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.SideEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.produceState
-@@ -521,7 +520,10 @@ fun <R : Route> EntryProviderScope<NavKey>.configComposable(
-         // Remote settings need a blocking progress overlay from the first frame. Local settings already have their
-         // connect-time repository snapshot, so their route refresh stays non-blocking and does not flash a 0% overlay.
-         remember(viewModel, routeInfo) { viewModel.ensureLoadingForRemote().let { true } }
--        LaunchedEffect(viewModel, routeInfo) { viewModel.loadConfigRoute(routeInfo) }
-+        DisposableEffect(viewModel, routeInfo) {
-+            val reads = viewModel.loadConfigRoute(routeInfo)
-+            onDispose { viewModel.leaveConfigRoute(reads) }
+@@ -37,6 +37,7 @@ import org.meshtastic.app.map.offline.pmtiles.OfflineRegionStore
+ import org.meshtastic.core.common.util.LocaleUnitsProvider
+ import org.meshtastic.core.common.util.MeasurementSystem
+ import org.meshtastic.core.di.CoroutineDispatchers
++import org.meshtastic.core.model.snrLimit
+ import org.meshtastic.core.repository.NodeRepository
+ import org.meshtastic.core.repository.RadioConfigRepository
+ import org.meshtastic.core.repository.ServiceRepository
+@@ -60,13 +61,12 @@ private val INFRASTRUCTURE_ROLES =
+         Config.DeviceConfig.Role.CLIENT_BASE,
+     )
+ 
+-private fun signalOf(snr: Float, preset: Config.LoRaConfig.ModemPreset?): SpatialSignal =
+-    when (determineSignalQuality(snr, preset)) {
+-        Quality.GOOD -> SpatialSignal.GOOD
+-        Quality.FAIR -> SpatialSignal.FAIR
+-        Quality.BAD -> SpatialSignal.BAD
+-        Quality.NONE -> SpatialSignal.NONE
+-    }
++private fun signalOf(snr: Float, snrLimit: Float): SpatialSignal = when (determineSignalQuality(snr, snrLimit)) {
++    Quality.GOOD -> SpatialSignal.GOOD
++    Quality.FAIR -> SpatialSignal.FAIR
++    Quality.BAD -> SpatialSignal.BAD
++    Quality.NONE -> SpatialSignal.NONE
++}
+ 
+ /** Feeds the spatial shell: positioned nodes, the last trace route, contour units and the offline building source. */
+ @ViewModelKey
+@@ -81,12 +81,12 @@ class SpatialShellViewModel(
+     dispatchers: CoroutineDispatchers,
+ ) : ViewModel() {
+ 
+-    // The node list rates signal against the connected radio's preset, so the table does too.
+-    private val preset: Flow<Config.LoRaConfig.ModemPreset?> =
+-        radioConfigRepository.localConfigFlow.map { it.lora?.modem_preset }.distinctUntilChanged()
++    // The node list rates signal against the connected radio's demodulation floor, so the table does too.
++    private val snrLimit: Flow<Float> =
++        radioConfigRepository.localConfigFlow.map { it.lora.snrLimit }.distinctUntilChanged()
+ 
+     val snapshots: StateFlow<List<SpatialNodeSnapshot>> =
+-        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, preset) { nodes, ours, preset ->
++        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, snrLimit) { nodes, ours, snrLimit ->
+             nodes.values
+                 .filter { it.validPosition != null }
+                 .map {
+@@ -101,7 +101,7 @@ class SpatialShellViewModel(
+                         viaMqtt = it.viaMqtt,
+                         hopsAway = it.hopsAway,
+                         signal =
+-                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, preset) },
++                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, snrLimit) },
+                         isInfrastructure = it.user.role in INFRASTRUCTURE_ROLES,
+                         lastHeard = it.lastHeard,
+                     )
+```
+
+**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/ChannelOption.kt` (modified, +47/-12)
+```diff
+@@ -34,6 +34,51 @@ import org.meshtastic.proto.Config.LoRaConfig.RegionCode
+ val ModemPreset?.snrLimit: Float
+     get() = (ChannelOption.from(this) ?: ChannelOption.DEFAULT).snrLimit
+ 
++/**
++ * The demodulation floor of the radio running this LoRa config: its preset's with `use_preset` on, else its own
++ * `spread_factor`'s ([effectiveSpreadingFactor]). A null config (none received yet) falls back to LongFast.
++ */
++val LoRaConfig?.snrLimit: Float
++    get() = snrLimitForSpreadingFactor(this?.effectiveSpreadingFactor ?: ChannelOption.DEFAULT.spreadingFactor)
++
++/**
++ * The spreading factor the radio uses with this config, as firmware's `applyModemConfig` picks it: the preset's with
++ * `use_preset` on (LongFast's for a preset it doesn't know), else `spread_factor` ([validSpreadingFactor]).
++ */
++val LoRaConfig.effectiveSpreadingFactor: Int
++    get() =
++        if (use_preset) {
++            (ChannelOption.from(modem_preset) ?: ChannelOption.DEFAULT).spreadingFactor
++        } else {
++            validSpreadingFactor(spread_factor)
 +        }
-         val allowCustomDurations by viewModel.allowCustomDurations.collectAsStateWithLifecycle()
++
++/**
++ * The SNR (in dB) a packet sent with [spreadingFactor] needs to be demodulated: -7.5 dB at SF7, 2.5 dB lower per step.
++ * Bandwidth does not move it: a narrower channel lets in less noise, which already raises the SNR the radio reports. A
++ * spreading factor firmware would not run counts as the one it runs instead ([validSpreadingFactor]).
++ */
++fun snrLimitForSpreadingFactor(spreadingFactor: Int): Float =
++    SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (validSpreadingFactor(spreadingFactor) - SNR_FLOOR_ANCHOR_SF)
++
++/** [spreadingFactor] as firmware runs it: 5 through 12, anything else as 11 (firmware's `clampSpreadFactor`). */
++private fun validSpreadingFactor(spreadingFactor: Int): Int =
++    if (spreadingFactor in MIN_SPREADING_FACTOR..MAX_SPREADING_FACTOR) spreadingFactor else DEFAULT_SPREADING_FACTOR
++
++/** SF7's demodulation floor, the anchor for [snrLimitForSpreadingFactor]. */
++private const val SNR_FLOOR_SF7_DB = -7.5f
++
++/** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
++private const val SNR_FLOOR_PER_SF_DB = 2.5f
++
++/** The spreading factor [SNR_FLOOR_SF7_DB] describes. */
++private const val SNR_FLOOR_ANCHOR_SF = 7
++
++/** Firmware's spreading-factor range (`LORA_SF_MIN`, `LORA_SF_MAX`) and its fallback outside it (`LORA_SF_DEFAULT`). */
++private const val MIN_SPREADING_FACTOR = 5
++private const val MAX_SPREADING_FACTOR = 12
++private const val DEFAULT_SPREADING_FACTOR = 11
++
+ /**
+  * With `use_preset` on, keeps `coding_rate` only while it raises the preset's own coding rate, and stores 0 ("use the
+  * preset's") otherwise, so a value firmware ignores never sits in the config looking like it applies. A manual config,
+@@ -387,10 +432,9 @@ enum class ChannelOption(
+     TINY_SLOW(ModemPreset.TINY_SLOW, spreadingFactor = 8, codingRate = 6, minFirmware = FIRMWARE_2_8),
+     ;
+ 
+-    // Semtech demodulation floor: -7.5 dB at SF7, improving 2.5 dB per SF step.
+-    // Bandwidth changes sensitivity in dBm, not this SNR threshold.
++    /** This preset's demodulation floor ([snrLimitForSpreadingFactor]). */
+     val snrLimit: Float
+-        get() = SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (spreadingFactor - MIN_SPREADING_FACTOR)
++        get() = snrLimitForSpreadingFactor(spreadingFactor)
+ 
+     /**
+      * The coding rates `coding_rate` can raise this preset to while `use_preset` is on. Firmware applies it over the
+@@ -410,15 +454,6 @@ enum class ChannelOption(
+         /** The most redundant LoRa coding rate, 4/8. */
+         const val MAX_CODING_RATE = 8
+ 
+-        /** SF7's demodulation floor, the anchor for [snrLimit]. */
+-        private const val SNR_FLOOR_SF7_DB = -7.5f
+-
+-        /** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
+-        private const val SNR_FLOOR_PER_SF_DB = 2.5f
+-
+-        /** The lowest spreading factor any Meshtastic preset uses, and the anchor [SNR_FLOOR_SF7_DB] describes. */
+-        private const val MIN_SPREADING_FACTOR = 7
+-
+         /** The default channel option for new configurations. */
+         val DEFAULT = LONG_FAST
+ 
+```
+
+**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/ChannelOptionTest.kt` (modified, +41/-0)
+```diff
+@@ -117,6 +117,47 @@ class ChannelOptionTest {
+         assertEquals(manual, manual.normalizeCodingRateOverride())
+     }
+ 
++    @Test
++    fun a_custom_config_rates_against_its_own_spreading_factor() {
++        assertEquals(-7.5f, customConfig(spreadFactor = 7).snrLimit)
++        assertEquals(-20f, customConfig(spreadFactor = 12).snrLimit)
++        assertEquals(-2.5f, customConfig(spreadFactor = 5).snrLimit)
++    }
++
++    @Test
++    fun a_spreading_factor_firmware_would_not_run_counts_as_eleven() {
++        assertEquals(11, customConfig(spreadFactor = 0).effectiveSpreadingFactor)
++        assertEquals(11, customConfig(spreadFactor = 13).effectiveSpreadingFactor)
++        assertEquals(ModemPreset.LONG_FAST.snrLimit, snrLimitForSpreadingFactor(4))
++    }
++
++    @Test
++    fun a_preset_config_ignores_a_leftover_spread_factor() {
++        val config =
++            presetConfig(ModemPreset.SHORT_FAST, codingRate = 0)
++                .newBuilder()
++                .also { wb -> wb.spread_factor = 12 }
++                .build()
++
++        assertEquals(7, config.effectiveSpreadingFactor)
++        assertEquals(ModemPreset.SHORT_FAST.snrLimit, config.snrLimit)
++    }
++
++    @Test
++    fun no_config_rates_against_long_fast() {
++        val none: LoRaConfig? = null
++
++        assertEquals(ModemPreset.LONG_FAST.snrLimit, none.snrLimit)
++    }
++
++    private fun customConfig(spreadFactor: Int) = LoRaConfig.Builder()
++        .also { wb ->
++            wb.use_preset = false
++            wb.modem_preset = ModemPreset.LONG_FAST
++            wb.spread_factor = spreadFactor
++        }
++        .build()
++
+     private fun presetConfig(preset: ModemPreset, codingRate: Int) = LoRaConfig.Builder()
+         .also { wb ->
+             wb.use_preset = true
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/BuildNodeDescription.kt` (modified, +3/-3)
+```diff
+@@ -21,6 +21,7 @@ import androidx.compose.runtime.Immutable
+ import org.jetbrains.compose.resources.pluralStringResource
+ import org.jetbrains.compose.resources.stringResource
+ import org.meshtastic.core.common.util.DateFormatter
++import org.meshtastic.core.model.ChannelOption
+ import org.meshtastic.core.model.util.TimeConstants
+ import org.meshtastic.core.resources.Res
+ import org.meshtastic.core.resources.a11y_node_battery
+@@ -36,7 +37,6 @@ import org.meshtastic.core.resources.node_incomplete
+ import org.meshtastic.core.resources.now
+ import org.meshtastic.core.resources.unknown
+ import org.meshtastic.core.ui.util.formatAgo
+-import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+ 
+ private const val MAX_BATTERY_PERCENT = 100
+ 
+@@ -89,7 +89,7 @@ internal fun buildNodeDescription(
+     viaMqtt: Boolean,
+     strings: NodeDescriptionStrings,
+     lastHeardIsRelative: Boolean = true,
+-    modemPreset: ModemPreset? = null,
++    snrLimit: Float = ChannelOption.DEFAULT.snrLimit,
+     isUnknownUser: Boolean = false,
+ ): String = buildString {
+     append(name)
+@@ -132,7 +132,7 @@ internal fun buildNodeDescription(
+     // Rated from SNR alone: RSSI cannot indicate demodulability without the noise floor, and the old `rssi < 0` gate
+     // suppressed the announcement for a genuine 0 dBm reading.
+     if (hopsAway == 0 && !viaMqtt && snr != null) {
+-        val quality = determineSignalQuality(snr, modemPreset)
++        val quality = determineSignalQuality(snr, snrLimit)
+         append(", ")
+         append(strings.signal.replace("%s", quality.name.lowercase()))
+     }
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/LoraSignalIndicator.kt` (modified, +13/-18)
+```diff
+@@ -38,7 +38,6 @@ import org.jetbrains.compose.resources.StringResource
+ import org.jetbrains.compose.resources.stringResource
+ import org.jetbrains.compose.resources.vectorResource
+ import org.meshtastic.core.common.util.MetricFormatter
+-import org.meshtastic.core.model.snrLimit
+ import org.meshtastic.core.resources.Res
+ import org.meshtastic.core.resources.bad
+ import org.meshtastic.core.resources.fair
+@@ -57,8 +56,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
+ import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+ import org.meshtastic.core.ui.theme.StatusColors.StatusRed
+ import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
+-import org.meshtastic.core.ui.util.LocalModemPreset
+-import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
++import org.meshtastic.core.ui.util.LocalSnrLimit
+ 
+ // RSSI display bands match Apple's getRssiColor; quality needs SNR and a preset instead.
+ const val RSSI_GOOD_THRESHOLD = -115
+@@ -94,10 +92,10 @@ private const val SIZE_ICON_DP = 16
+ fun LoraSignalIndicator(
+     snr: Float?,
+     modifier: Modifier = Modifier,
+-    modemPreset: ModemPreset? = LocalModemPreset.current,
++    snrLimit: Float = LocalSnrLimit.current,
+     contentColor: Color = MaterialTheme.colorScheme.onSurface,
+ ) {
+-    val quality = snr?.let { determineSignalQuality(it, modemPreset) }
++    val quality = snr?.let { determineSignalQuality(it, snrLimit) }
+     Column(
+         verticalArrangement = Arrangement.Center,
+         horizontalAlignment = Alignment.CenterHorizontally,
+@@ -119,9 +117,9 @@ fun LoraSignalIndicator(
+ 
+ /** Renders nothing when [snr] is absent — 0 dB is a real reading, so it must not stand in for "no reading". */
+ @Composable
+-fun Snr(snr: Float?, modifier: Modifier = Modifier, modemPreset: ModemPreset? = LocalModemPreset.current) {
++fun Snr(snr: Float?, modifier: Modifier = Modifier, snrLimit: Float = LocalSnrLimit.current) {
+     if (snr == null) return
+-    val color: Color = determineSignalQuality(snr, modemPreset).color.invoke()
++    val color: Color = determineSignalQuality(snr, snrLimit).color.invoke()
+ 
+     Text(
+         modifier = modifier,
+@@ -151,32 +149,29 @@ fun Rssi(rssi: Int?, modifier: Modifier = Modifier, label: String = stringResour
+ }
+ 
+ /**
+- * Rates link quality from SNR relative to the active modem preset's demodulation floor ([ModemPreset.snrLimit]). A
+- * given SNR means different things per preset — e.g. -15 dB is excellent on LongSlow (SF12) but unusable on ShortFast
+- * (SF7) — so a fixed threshold mis-rates most presets.
++ * Rates link quality from SNR relative to the radio's demodulation floor, [snrLimit] (`LoRaConfig?.snrLimit`, set by
++ * its spreading factor). A given SNR means different things per spreading factor — e.g. -15 dB is excellent on LongSlow
++ * (SF12) but unusable on ShortFast (SF7) — so a fixed threshold mis-rates most presets.
+  *
+  * RSSI alone cannot indicate whether a signal is demodulable without knowing the noise floor, so it is ignored unless
+  * both [rssi] and [noiseFloor] are known (design#15, android#6826): when both are present, `(rssi - noiseFloor)` is
+- * rated against the same preset-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
++ * rated against the same floor-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
+  * a noisy channel is still a bad link. With either missing, the rating is SNR-only, unchanged from #5446.
+  *
+- * A null/unknown [modemPreset] falls back to the LongFast default limit.
+- *
+  * Without a noise floor, fixed RSSI thresholds cannot account for the preset's bandwidth, so rating stays SNR-only.
+  */
+-fun determineSignalQuality(snr: Float, modemPreset: ModemPreset?, rssi: Int? = null, noiseFloor: Int? = null): Quality {
+-    val limit = modemPreset.snrLimit
+-    val snrMargin = snr - limit
++fun determineSignalQuality(snr: Float, snrLimit: Float, rssi: Int? = null, noiseFloor: Int? = null): Quality {
++    val snrMargin = snr - snrLimit
+     val margin =
+         if (rssi != null && noiseFloor != null) {
+-            minOf(snrMargin, (rssi - noiseFloor) - limit)
++            minOf(snrMargin, (rssi - noiseFloor) - snrLimit)
+         } else {
+             snrMargin
+         }
+     return qualityForMargin(margin)
+ }
+ 
+-/** Classifies a demodulation-floor margin (dB above [ModemPreset.snrLimit]) into a [Quality] band. */
++/** Classifies a demodulation-floor margin (dB above the floor) into a [Quality] band. */
+ private fun qualityForMargin(margin: Float): Quality = when {
+     margin > 0f -> Quality.GOOD
+     margin > -SNR_FAIR_OFFSET -> Quality.FAIR
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticAppShell.kt` (modified, +5/-5)
+```diff
+@@ -28,8 +28,8 @@ import org.meshtastic.core.navigation.NodeDetailRoute
+ import org.meshtastic.core.navigation.NodesRoute
+ import org.meshtastic.core.ui.util.LocalMeasurementSystem
+ import org.meshtastic.core.ui.util.LocalMeshActivity
+-import org.meshtastic.core.ui.util.LocalModemPreset
+ import org.meshtastic.core.ui.util.LocalNoiseFloor
++import org.meshtastic.core.ui.util.LocalSnrLimit
+ import org.meshtastic.core.ui.viewmodel.UIViewModel
+ 
+ /**
+@@ -67,17 +67,17 @@ fun MeshtasticAppShell(
+         },
+     )
+ 
+-    // Provided once here so signal-quality rating is preset-relative (and blends in the noise floor, design#15) and
+-    // units follow the locale across all screens without per-screen plumbing.
+-    val modemPreset by uiViewModel.modemPreset.collectAsStateWithLifecycle()
++    // Provided once here so signal-quality rating is relative to the radio's demodulation floor (and blends in the
++    // noise floor, design#15) and units follow the locale across all screens without per-screen plumbing.
++    val snrLimit by uiViewModel.snrLimit.collectAsStateWithLifecycle()
+     val noiseFloor by uiViewModel.noiseFloor.collectAsStateWithLifecycle()
+     val measurementSystem by uiViewModel.measurementSystem.collectAsStateWithLifecycle()
+ 
+     MeshtasticSnackbarProvider(snackbarManager = uiViewModel.snackbarManager, hostModifier = hostModifier) {
+         // Provide the activity FLOW (stable ref) — not a collected value — so it costs no recomposition; only the
+         // local-node connection badge collects it, animating in the draw phase. See LocalMeshActivity.
          CompositionLocalProvider(
-             LocalSettingsFieldFocus provides
+-            LocalModemPreset provides modemPreset,
++            LocalSnrLimit provides snrLimit,
+             LocalNoiseFloor provides noiseFloor,
+             LocalMeasurementSystem provides measurementSystem,
+             LocalMeshActivity provides uiViewModel.meshActivity,
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt` (modified, +58/-8)
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItem.kt` (modified, +5/-5)
 ```diff
-@@ -334,6 +334,8 @@ open class RadioConfigViewModel(
-         val route: String,
-         /** Whether the link was up when the request was issued; with it down the app sends nothing. */
-         val linkUpAtIssue: Boolean,
-+        /** The config screen entry whose load issued this read, so leaving it retires only its own reads. */
-+        val owner: ConfigRouteReads? = null,
-     ) {
-         var job: Job? = null
+@@ -78,7 +78,7 @@ import org.meshtastic.core.ui.icon.Notes
+ import org.meshtastic.core.ui.icon.SignalOff
+ import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
+ import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+-import org.meshtastic.core.ui.util.LocalModemPreset
++import org.meshtastic.core.ui.util.LocalSnrLimit
+ import org.meshtastic.sdk.ConnectionState
  
-@@ -346,6 +348,15 @@ open class RadioConfigViewModel(
-         var unreachable = false
-     }
+ private const val GRID_COLUMNS = 3
+@@ -133,9 +133,9 @@ fun NodeItem(
+     // plain lambda.
+     val roleLabel = stringResource(thatNode.user.role.label)
+     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
+-    val modemPreset = LocalModemPreset.current
++    val snrLimit = LocalSnrLimit.current
+     val nodeDescription =
+-        remember(thatNode, distance, a11yStrings, modemPreset, roleLabel) {
++        remember(thatNode, distance, a11yStrings, snrLimit, roleLabel) {
+             buildNodeDescription(
+                 name = originalLongName,
+                 isOnline = thatNode.isOnline,
+@@ -148,7 +148,7 @@ fun NodeItem(
+                 snr = thatNode.snrOrNull,
+                 viaMqtt = thatNode.viaMqtt,
+                 strings = a11yStrings,
+-                modemPreset = modemPreset,
++                snrLimit = snrLimit,
+                 isUnknownUser = thatNode.isUnknownUser,
+             )
+         }
+@@ -324,7 +324,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
+                                 Snr(snr)
+                                 Rssi(rssi)
+                                 if (snr != null) {
+-                                    val quality = determineSignalQuality(snr, LocalModemPreset.current)
++                                    val quality = determineSignalQuality(snr, LocalSnrLimit.current)
+                                     IconInfo(
+                                         icon = vectorResource(quality.icon),
+                                         contentDescription = stringResource(Res.string.signal_quality),
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItemCompact.kt` (modified, +5/-5)
+```diff
+@@ -92,7 +92,7 @@ import org.meshtastic.core.ui.icon.Temperature
+ import org.meshtastic.core.ui.icon.Unmessageable
+ import org.meshtastic.core.ui.icon.role
+ import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
+-import org.meshtastic.core.ui.util.LocalModemPreset
++import org.meshtastic.core.ui.util.LocalSnrLimit
  
-+    /** Handle for the reads one [loadConfigRoute] call issued; pass it to [leaveConfigRoute] when that screen exits. */
-+    class ConfigRouteReads internal constructor(internal val route: String)
-+
-+    /** Owner stamped on reads registered while a [loadConfigRoute] call is issuing them. */
-+    private var issuingOwner: ConfigRouteReads? = null
-+
-+    /** The newest entry's owner: only it resets the response state on leave. */
-+    private var currentRouteOwner: ConfigRouteReads? = null
-+
-     // Main-dispatcher confined, like the rest of the request state.
-     private val pending = mutableListOf<PendingRequest>()
+ private const val COMPACT_ICON_SIZE_DP = 16
  
-@@ -979,9 +990,28 @@ open class RadioConfigViewModel(
-     }
+@@ -142,9 +142,9 @@ fun NodeItemCompact(
+     // plain lambda.
+     val roleLabel = stringResource(thatNode.user.role.label)
+     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
+-    val modemPreset = LocalModemPreset.current
++    val snrLimit = LocalSnrLimit.current
+     val nodeDescription =
+-        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, modemPreset) {
++        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, snrLimit) {
+             buildNodeDescription(
+                 name = longName,
+                 isOnline = thatNode.isOnline,
+@@ -158,7 +158,7 @@ fun NodeItemCompact(
+                 viaMqtt = thatNode.viaMqtt,
+                 strings = a11yStrings,
+                 lastHeardIsRelative = lastHeardIsRelative,
+-                modemPreset = modemPreset,
++                snrLimit = snrLimit,
+                 isUnknownUser = thatNode.isUnknownUser,
+             )
+         }
+@@ -359,7 +359,7 @@ private fun CompactHealthRow(
+         // Signal quality, rated from SNR alone — RSSI is not part of the rating (#5446), so it must not gate it.
+         val directSnr = thatNode.snrOrNull?.takeIf { thatNode.hopsAway == 0 && !thatNode.viaMqtt }
+         if (showSignal && directSnr != null) {
+-            val quality = determineSignalQuality(directSnr, LocalModemPreset.current)
++            val quality = determineSignalQuality(directSnr, LocalSnrLimit.current)
+             add(
+                 @Composable {
+                     IconInfo(
+```
+
+---
+
+### Incident Patch 3: `9be975e6` (2026-12-07)
+**Commit Message**: fix(network): retry timed-out and rate-limited API requests (#8436)
+
+**File**: `core/network/src/commonMain/kotlin/org/meshtastic/core/network/HttpClientDefaults.kt` (modified, +35/-10)
+```diff
+@@ -17,16 +17,21 @@
+ package org.meshtastic.core.network
  
-     /** Refreshes a config route while keeping the connect-time local snapshot visible. */
--    fun loadConfigRoute(route: Enum<*>) {
--        if (destNum == null && serviceRepository.connectionState.value != ConnectionState.Connected) return
--        setResponseStateLoading(route = route, showOverlay = destNum != null)
-+    fun loadConfigRoute(route: Enum<*>): ConfigRouteReads? {
-+        if (destNum == null && serviceRepository.connectionState.value != ConnectionState.Connected) return null
-+        val owner = ConfigRouteReads(route.name)
-+        issuingOwner = owner
-+        currentRouteOwner = owner
-+        try {
-+            setResponseStateLoading(route = route, showOverlay = destNum != null)
-+        } finally {
-+            issuingOwner = null
-+        }
-+        return owner
-+    }
-+
+ import io.ktor.client.HttpClientConfig
++import io.ktor.client.network.sockets.ConnectTimeoutException
++import io.ktor.client.network.sockets.SocketTimeoutException
+ import io.ktor.client.plugins.DefaultRequest
+ import io.ktor.client.plugins.HttpRequestRetry
+ import io.ktor.client.plugins.HttpRequestRetryConfig
++import io.ktor.client.plugins.HttpRequestTimeoutException
+ import io.ktor.client.plugins.HttpTimeout
+ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+ import io.ktor.client.plugins.logging.LogLevel
+ import io.ktor.client.plugins.logging.Logging
+ import io.ktor.client.request.header
+ import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpStatusCode
+ import io.ktor.serialization.kotlinx.json.json
++import kotlinx.coroutines.CancellationException
+ import kotlinx.serialization.json.Json
+ 
+ /**
+@@ -37,15 +42,21 @@ object HttpClientDefaults {
+     const val TIMEOUT_MS = 30_000L
+ 
+     /**
+-     * Timeout in milliseconds for a whole request. Deliberately generous: the API has been measured taking 20-60s to
+-     * serve `github/firmware/list` and `resource/deviceHardware`, and callers use stale-while-revalidate caching so
+-     * nothing user-facing waits on this deadline.
++     * Timeout in milliseconds for a whole request, applied to each attempt. Deliberately generous: the API has been
++     * measured taking 20-60s to serve `github/firmware/list` and `resource/deviceHardware`, and callers use
++     * stale-while-revalidate caching so nothing user-facing waits on this deadline.
+      */
+     const val REQUEST_TIMEOUT_MS = 90_000L
+ 
+-    /** Maximum number of automatic retries on server errors (5xx) and transient connection/IO failures. */
++    /** Maximum number of automatic retries on server errors (5xx), rate limiting (429) and transient IO failures. */
+     const val MAX_RETRIES = 3
+ 
 +    /**
-+     * Releases the reads [owner] issued when its config screen is left, so a pending or timed-out read cannot leave the
-+     * settings list disabled. Reads another entry issued for the same route, and any write, are untouched.
++     * A timeout is retried only while the request has failed fewer than this many times before, for any reason, so at
++     * most one more attempt than this waits out its own [REQUEST_TIMEOUT_MS].
 +     */
-+    fun leaveConfigRoute(owner: ConfigRouteReads?) {
-+        if (owner == null) return
-+        val latest = owner === currentRouteOwner
-+        if (latest) currentRouteOwner = null
-+        retireReadRequestsForRoute(owner.route, owner, resetState = latest)
++    const val MAX_TIMEOUT_RETRIES = 1
++
+     /**
+      * Base URL for the Meshtastic public API, installed via the `DefaultRequest` plugin.
+      *
+@@ -94,12 +105,13 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
+         url(HttpClientDefaults.API_BASE_URL)
+         if (userAgent != null) header(HttpHeaders.UserAgent, userAgent)
      }
- 
-     fun setResponseStateLoading(route: Enum<*>) {
-@@ -1222,7 +1252,14 @@ open class RadioConfigViewModel(
-         // A read belongs to the route on screen when it is issued; the state update below may clear that route.
-         val route = if (kind == RequestKind.READ) radioConfigState.value.route else ""
-         val linkUp = serviceRepository.connectionState.value == ConnectionState.Connected
--        val request = PendingRequest(tag, kind, route, linkUpAtIssue = linkUp)
-+        val request =
-+            PendingRequest(
-+                tag,
-+                kind,
-+                route,
-+                linkUpAtIssue = linkUp,
-+                owner = if (kind == RequestKind.READ) issuingOwner else null,
-+            )
-         pending += request
-         radioConfigState.update { state ->
-             if (state.responseState is ResponseState.Loading) {
-@@ -1360,10 +1397,16 @@ open class RadioConfigViewModel(
-     private fun hasPendingRequestRegistration(): Boolean =
-         active.isEmpty() && radioConfigState.value.responseState is ResponseState.Loading
- 
--    private fun retireReadRequestsForRoute(route: String) {
-+    private fun retireReadRequestsForRoute(
-+        route: String,
-+        owner: ConfigRouteReads? = null,
-+        resetState: Boolean = true,
-+    ) {
-         if (route.isEmpty()) return
--        pending.filter { it.kind == RequestKind.READ && it.route == route }.forEach(::retire)
--        if (active.isEmpty()) {
-+        pending
-+            .filter { it.kind == RequestKind.READ && it.route == route && (owner == null || it.owner === owner) }
-+            .forEach(::retire)
-+        if (resetState && active.isEmpty()) {
-             radioConfigState.update { state ->
-                 val resolvedLateRead =
-                     state.responseState is ResponseState.Loading || state.responseState is ResponseState.Error
-@@ -1440,7 +1483,14 @@ open class RadioConfigViewModel(
-         destNum: Int,
-     ) {
-         val route = radioConfigState.value.route
--        apply(value, late)
-+        // A read the answer starts (the next channel) belongs to the screen entry that issued this one.
-+        val previousOwner = issuingOwner
-+        issuingOwner = request.owner
-+        try {
-+            apply(value, late)
-+        } finally {
-+            issuingOwner = previousOwner
++    // Retry must be installed before HttpTimeout, or timeouts are never retried.
++    install(HttpRequestRetry) { configureDefaultRetry() }
+     install(HttpTimeout) {
+         requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
+         connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
+         socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
+     }
+-    install(HttpRequestRetry) { configureDefaultRetry() }
+     if (logRequests) {
+         install(Logging) {
+             logger = KermitHttpLogger
+@@ -111,12 +123,25 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
+ /**
+  * Shared [io.ktor.client.plugins.HttpRequestRetry] policy for every engine.
+  *
+- * Retries on 5xx server errors and on transient connection/IO failures (dropped sockets, DNS blips, read timeouts) —
+- * the common failure mode on flaky cellular — with exponential backoff. [HttpClientDefaults.MAX_RETRIES] applies to
+- * both rules.
++ * Retries 5xx server errors, 429 rate limiting and transient connection/IO failures (dropped sockets, DNS blips) up to
++ * [HttpClientDefaults.MAX_RETRIES] times with exponential backoff, honoring `Retry-After`. A timeout is retried only
++ * within the first [HttpClientDefaults.MAX_TIMEOUT_RETRIES] attempts, because Ktor counts every kind of retry together.
+  */
+ fun HttpRequestRetryConfig.configureDefaultRetry() {
+-    retryOnServerErrors(maxRetries = HttpClientDefaults.MAX_RETRIES)
+-    retryOnException(maxRetries = HttpClientDefaults.MAX_RETRIES, retryOnTimeout = true)
++    retryIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, response ->
++        response.status.value in SERVER_ERRORS || response.status == HttpStatusCode.TooManyRequests
++    }
++    retryOnExceptionIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, cause ->
++        when {
++            cause.isTimeout() -> retryCount <= HttpClientDefaults.MAX_TIMEOUT_RETRIES
++            cause is CancellationException -> false
++            else -> true
 +        }
-         if (late) {
-             // A late answer satisfies its single-response route, including any retry of th
++    }
+     exponentialDelay()
+ }
++
++private val SERVER_ERRORS = 500..599
++
++private fun Throwable.isTimeout(): Boolean = generateSequence(this) { it.cause }
++    .any { it is HttpRequestTimeoutException || it is ConnectTimeoutException || it is SocketTimeoutException }
 ```
 
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRequestLifecycleTest.kt` (modified, +133/-0)
+**File**: `core/network/src/commonTest/kotlin/org/meshtastic/core/network/InstallApiDefaultsTest.kt` (modified, +97/-0)
 ```diff
-@@ -666,4 +666,137 @@ class RadioConfigViewModelRequestLifecycleTest : RadioConfigViewModelTestBase()
+@@ -20,16 +20,23 @@ import io.ktor.client.HttpClient
+ import io.ktor.client.engine.mock.MockEngine
+ import io.ktor.client.engine.mock.respond
+ import io.ktor.client.plugins.HttpRequestRetry
++import io.ktor.client.plugins.HttpRequestTimeoutException
+ import io.ktor.client.plugins.HttpTimeout
+ import io.ktor.client.plugins.logging.Logging
+ import io.ktor.client.plugins.pluginOrNull
+ import io.ktor.client.request.HttpRequestData
+ import io.ktor.client.request.get
+ import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpStatusCode
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.delay
+ import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.withContext
++import kotlinx.io.IOException
+ import kotlinx.serialization.json.Json
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.test.assertFailsWith
+ import kotlin.test.assertNotNull
+ import kotlin.test.assertNull
  
-         assertTrue(readCancelled)
+@@ -68,6 +75,96 @@ class InstallApiDefaultsTest {
+         }
      }
-+
-+    // Catches: the next-channel read an answer starts carrying no owner, so leaving Channels mid-list strands it.
+ 
 +    @Test
-+    fun `leaving channels mid-list cancels the next channel read`() = runTest {
-+        remoteViewModel()
-+        everySuspend { adminController.getConfig(any(), any()) } calls { awaitCancellation() }
-+        var channelCalls = 0
-+        var nextChannelCancelled = false
-+        // Answered after loadConfigRoute returns, as a radio's reply is.
-+        val firstChannel = CompletableDeferred<AdminResult<Channel>>()
-+        everySuspend { adminController.getChannel(any(), any()) } calls
-+            {
-+                if (channelCalls++ == 0) {
-+                    firstChannel.await()
-+                } else {
-+                    try {
-+                        awaitCancellation()
-+                    } catch (e: CancellationException) {
-+                        nextChannelCancelled = true
-+                        throw e
++    fun aTimedOutRequestIsRetried() = runTest {
++        var attempts = 0
++        val client =
++            HttpClient(MockEngine) {
++                engine {
++                    addHandler {
++                        if (attempts++ == 0) delay(5_000)
++                        respond("{}")
 +                    }
 +                }
++                installApiDefaults(Json, userAgent = null, logRequests = false)
++                // Repeated install merges config and keeps the plugin's position; this only shortens the timeout.
++                install(HttpTimeout) { requestTimeoutMillis = 200 }
++                install(HttpRequestRetry) { delayMillis { 0 } }
 +            }
 +
-+        val reads = viewModel.loadConfigRoute(ConfigRoute.CHANNELS)
-+        runCurrent()
-+        firstChannel.complete(
-+            AdminResult.Success(
-+                Channel.Builder()
-+                    .also { cb ->
-+                        cb.index = 0
-+                        cb.role = Channel.Role.PRIMARY
++        // Ktor's request timeout runs on real time, not the test scheduler.
++        val status = withContext(Dispatchers.Default) { client.use { it.get("resource/deviceHardware").status } }
++
++        assertEquals(HttpStatusCode.OK, status)
++        assertEquals(2, attempts)
++    }
++
++    @Test
++    fun aRateLimitedRequestIsRetried() = runTest {
++        var attempts = 0
++        val client =
++            HttpClient(MockEngine) {
++                engine {
++                    addHandler {
++                        if (attempts++ == 0) respond("", HttpStatusCode.TooManyRequests) else respond("{}")
 +                    }
-+                    .build(),
-+            ),
-+        )
-+        runCurrent()
-+        assertEquals(2, channelCalls)
-+        assertFalse(nextChannelCancelled)
-+
-+        viewModel.leaveConfigRoute(reads)
-+        runCurrent()
-+
-+        assertTrue(nextChannelCancelled)
-+        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
-+    }
-+
-+    private fun remoteViewModel() {
-+        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
-+        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
-+        nodeRepository.setNodes(listOf(localNode, remoteNode))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
-+        viewModel = createViewModel(destNum = 456)
-+    }
-+
-+    // Catches: leaving a config route strands the settings list disabled, because the unanswered read's Loading and
-+    // later timeout Error are never dismissed.
-+    @Test
-+    fun `leaving a config route with an unanswered read resets to empty and stays empty past the timeout`() = runTest {
-+        remoteViewModel()
-+        everySuspend { adminController.getConfig(any(), any()) } calls { awaitCancellation() }
-+
-+        val reads = viewModel.loadConfigRoute(ConfigRoute.LORA)
-+        runCurrent()
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
-+
-+        viewModel.leaveConfigRoute(reads)
-+
-+        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
-+        advanceTimeBy(31_000)
-+        runCurrent()
-+        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
-+    }
-+
-+    // Catches: a superseded entry leaving cancels the re-opened entry's read instead of its own.
-+    @Test
-+    fun `leaving a superseded route entry cancels only its own read and the re-opened read still lands`() = runTest {
-+        remoteViewModel()
-+        val replies = listOf(CompletableDeferred<AdminResult<Config>>(), CompletableDeferred<AdminResult<Config>>())
-+        val cancelledCalls = mutableListOf<Int>()
-+        var issued = 0
-+        everySuspend { adminController.getConfig(any(), any()) } calls
-+            {
-+                val call = issued++
-+                try {
-+                    replies[call].await()
-+                } catch (e: CancellationException) {
-+                    cancelledCalls += call
-+                    throw e
 +                }
++                installApiDefaults(Json, userAgent = null, logRequests = false)
++                install(HttpRequestRetry) { delayMillis { 0 } }
 +            }
 +
-+        val first = viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+        assertEquals(2, issued)
-+        assertEquals(emptyList(), cancelledCalls)
++        val status = client.use { it.get("resource/deviceHardware").status }
 +
-+        viewModel.leaveConfigRoute(first)
-+        runCurrent()
-+
-+        assertEquals(listOf(0), cancelledCalls)
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
-+
-+        replies[1].complete(AdminResult.Success(Config.Builder().build()))
-+        runCurrent()
-+
-+        assertFalse(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++        assertEquals(HttpStatusCode.OK, status)
++        assertEquals(2, attempts)
 +    }
 +
-+    // Catches: an outgoing entry disposing after a re-opened one was refused wiping the fresh screen's Error.
 +    @Test
-+    fun `leaving a superseded route entry keeps the re-opened entry's error`() = runTest {
-+        remoteViewModel()
-+        var calls = 0
-+        everySuspend { adminController.getConfi
++    fun aRequestThatKeepsTimingOutIsTriedTwice() = runTest {
++        var attempts = 0
++        val client =
++            HttpClient(MockEngine) {
++                engine {
++                    addHandler {
++                        attempts++
++                        delay(5_000)
++                        respond("{}")
++                    }
++                }
++                installApiDefaults(Json, userAgent = null, logRequests = false)
++                install(HttpTimeout) { requestTimeoutMillis = 200 }
++                install(HttpRequestRetry) { delayMillis { 0 } }
++            }
++
++        withContext(Dispatchers.Default) {
++            client.use { assertFailsWith<HttpRequestTimeoutException> { it.get("resource/deviceHardware") } }
++        }
++
++        assertEquals(2, attempts)
++    }
++
++    @Test
++    fun anIoErrorIsRetriedThreeTimes() = runTest {
++        var attempts = 0
++        val client =
++            HttpClient(MockEngine) {
++                engine {
++                    addHandler {
++                        attempts++
++                        throw IOException("reset")
++                    }
++                }
++                installApiDefaults(Json, userAgent = null, logRequests = false)
++                install(HttpRequestRetry) { delayMillis { 0 } }
++            }
++
++        withContext(Dispatchers.Default) {
++            client.use { assertFailsWith<IOException> { it.get("resource/deviceHardware") } }
++        }
++
++        assertEquals(1 + HttpClientDefaults.MAX_RETRIES, attempts)
++    }
++
+     @Test
+     fun requestsAreLoggedOnlyWhenAsked() {
+         client(userAgent = null).use { assertNull(it.pluginOrNull(Logging)) }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8415** (2026-12-04): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8414** (2026-12-04): docs: update CHANGELOG.md (@jamesarich)
-- **PR #8413** (2026-12-04): feat(store): add Android TV listing screenshots and banner (@jamesarich)
-- **PR #8412** (2026-12-03): chore(deps): update vercel to v68.6.0 (@renovate[bot])
-- **PR #8411** (2026-12-03): fix(settings): release route reads when a config screen is left (@jamesarich)
-- **PR #8410** (2026-12-03): fix(navigation): accept unsigned and !hex node numbers in deep links (@jamesarich)
+- **PR #8439** (2026-12-07): fix(desktop): load device images in release builds (@jamesarich)
+- **PR #8438** (2026-12-07): build(desktop): ship the release app as one jar (@jamesarich)
+- **PR #8437** (2026-12-07): fix(tak): send the keepalive as a t-x-c-t-r pong (@jamesarich)
+- **PR #8436** (2026-12-07): fix(network): retry timed-out and rate-limited API requests (@jamesarich)
+- **PR #8435** (2026-12-07): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8434** (2026-12-07): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
 
 ---
 
@@ -1961,31 +2316,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connections): neutral failure text for non-Bluetooth links
+## X. xr): keep real summits in the terrain grid, add tile timeouts and retries
 
 **RULE**:
-When implementing operations in `.skills/compose-ui/strings-index.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60d23be9`: connections): neutral failure text for non-Bluetooth links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `557eae85`: xr): keep real summits in the terrain grid, add tile timeouts and retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.skills/compose-ui/strings-index.txt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-connection_failure_unreachable
+     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
+     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
+     * short feathered slope into it.
+                filtered[index] = if (median < 0.5f) 0f else clamped[index]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
+     * sit at the lowest covered height with a short feathered slope into it.
+                filtered[index] = if (median < 0.5f) 0f else median
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60d23be9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `557eae85` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -16890,3 +16890,7 @@
 | `CYCLE-20261207-0ROH` | `2026-12-07T14:50:37.985Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12775` | Yes (`e2884d04...`) |
 | `CYCLE-20261207-0X3X` | `2026-12-07T14:50:45.021Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12776` | Yes (`32bc3e45...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T14:51:26.559Z` | `erkamyaman-rust-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-25AA92E0` [Domain K] | Yes (`9f70eb81...`) |
+| `CYCLE-20261207-F98J` | `2026-12-07T15:01:53.923Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12777` | Yes (`63231b34...`) |
+| `CYCLE-20261207-FATX` | `2026-12-07T15:01:55.989Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12778` | Yes (`5d8b9c22...`) |
+| `CYCLE-20261207-FDAD` | `2026-12-07T15:01:59.173Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12779` | Yes (`87c2cf3c...`) |
+| `CYCLE-20261207-FELH` | `2026-12-07T15:02:00.869Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12780` | Yes (`558b935e...`) |

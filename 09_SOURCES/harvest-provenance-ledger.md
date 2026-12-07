@@ -16923,3 +16923,7 @@ Every entry in this ledger must capture:
 | `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `51405bfb` | Multi-dimensional audit evidence | 2026-12-07T14:50:37.990Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `24980420` | Multi-dimensional audit evidence | 2026-12-07T14:50:45.026Z |
 | `learn-dom-k-25aa92e0` | `project://erkamyaman-rust-anything` | `d5e30d86` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md` | 2026-12-07T14:51:26.559Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `941b03a7` | Multi-dimensional audit evidence | 2026-12-07T15:01:53.930Z |
+| `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `34afe221` | Multi-dimensional audit evidence | 2026-12-07T15:01:55.995Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `57b484bc` | Multi-dimensional audit evidence | 2026-12-07T15:01:59.180Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `fefed342` | Multi-dimensional audit evidence | 2026-12-07T15:02:00.874Z |

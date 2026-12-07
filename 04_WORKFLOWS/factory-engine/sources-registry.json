@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T14:18:54.884Z",
+    "lastChecked": "2026-12-07T15:02:02.155Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T14:18:54.884Z"
+    "lastVerified": "2026-12-07T15:02:02.155Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T14:50:48.900Z",
-    "lastVerified": "2026-12-07T14:50:48.900Z",
+    "lastChecked": "2026-12-07T15:02:04.722Z",
+    "lastVerified": "2026-12-07T15:02:04.722Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2352,12 +2352,12 @@
     "lastVerified": "2026-12-06T21:46:44.645Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T07:39:03.508Z",
-    "lastVerified": "2026-12-07T07:39:03.508Z",
+    "lastChecked": "2026-12-07T15:01:57.068Z",
+    "lastVerified": "2026-12-07T15:01:57.068Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2366,7 +2366,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bfb1eeb3"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -4066,9 +4067,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-06T11:25:31.082Z",
+    "lastChecked": "2026-12-07T15:01:59.607Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-06T11:25:31.082Z"
+    "lastVerified": "2026-12-07T15:01:59.607Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -7348,22 +7349,21 @@
     "lastVerified": "2026-12-07T08:17:14.367Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "open-ontologies",
+    "name": "fabio-rovai/open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T14:39:48.835Z",
-    "lastVerified": "2026-12-06T14:39:48.835Z",
+    "lastChecked": "2026-12-07T15:01:59.268Z",
+    "lastVerified": "2026-12-07T15:01:59.268Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
+    "contentHash": "558b935eb740863a65d746329dcefcebaee0d2d838510e806051b2fb91617b86",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "dfb8fd6a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -8557,14 +8557,14 @@
     "officialUrl": "https://github.com/meshtastic/Meshtastic-Android",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-04T21:22:28.656Z",
-    "lastVerified": "2026-12-04T21:22:28.656Z",
+    "lastChecked": "2026-12-07T15:01:57.638Z",
+    "lastVerified": "2026-12-07T15:01:57.638Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
+    "contentHash": "87c2cf3c032650adbcba9a1753daa3df2b379d47393cb279434097de19e6cf5b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9297,14 +9297,14 @@
     "officialUrl": "https://github.com/xevrion/hatchzip",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T03:35:35.202Z",
-    "lastVerified": "2026-12-06T03:35:35.202Z",
+    "lastChecked": "2026-12-07T15:01:52.179Z",
+    "lastVerified": "2026-12-07T15:01:52.179Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
+    "contentHash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11568,14 +11568,14 @@
     "officialUrl": "https://github.com/google/closure-compiler",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T07:36:39.399Z",
-    "lastVerified": "2026-12-03T07:36:39.399Z",
+    "lastChecked": "2026-12-07T15:01:54.374Z",
+    "lastVerified": "2026-12-07T15:01:54.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-closure-compiler",
-    "contentHash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
+    "contentHash": "5d8b9c22976a1a1c739ccf6b9a76b942a2f83698dfac2ff05a73b56e59a598f7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

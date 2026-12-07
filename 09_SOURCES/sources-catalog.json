@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "9ea2cb82",
+    "sourceVersion": "57b484bc",
     "license": "GPL-3.0",
-    "contentHash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
-    "lastHarvestedAt": "2026-12-04T21:22:29.890Z",
+    "contentHash": "87c2cf3c032650adbcba9a1753daa3df2b379d47393cb279434097de19e6cf5b",
+    "lastHarvestedAt": "2026-12-07T15:01:59.180Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -9933,10 +9933,10 @@
     "repository": "google/closure-compiler",
     "platform": "github",
     "sourceUrl": "https://github.com/google/closure-compiler",
-    "sourceVersion": "3eb2da18",
+    "sourceVersion": "34afe221",
     "license": "Apache-2.0",
-    "contentHash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
-    "lastHarvestedAt": "2026-12-03T07:36:40.757Z",
+    "contentHash": "5d8b9c22976a1a1c739ccf6b9a76b942a2f83698dfac2ff05a73b56e59a598f7",
+    "lastHarvestedAt": "2026-12-07T15:01:55.995Z",
     "learningId": "learn-github-google-closure-compiler"
   },
   "shpigford-chops": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "dfb8fd6a",
+    "sourceVersion": "fefed342",
     "license": "MIT",
-    "contentHash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
-    "lastHarvestedAt": "2026-12-04T18:25:19.724Z",
+    "contentHash": "558b935eb740863a65d746329dcefcebaee0d2d838510e806051b2fb91617b86",
+    "lastHarvestedAt": "2026-12-07T15:02:00.874Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "15630953",
+    "sourceVersion": "941b03a7",
     "license": "Apache-2.0",
-    "contentHash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
-    "lastHarvestedAt": "2026-12-06T03:35:36.622Z",
+    "contentHash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
+    "lastHarvestedAt": "2026-12-07T15:01:53.930Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

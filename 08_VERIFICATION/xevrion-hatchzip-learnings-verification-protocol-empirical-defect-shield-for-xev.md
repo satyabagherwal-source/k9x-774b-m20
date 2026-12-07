@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T03:35:46.974Z",
+  "timestamp": "2026-12-07T15:02:05.094Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T03:35:46.974Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T15:02:05.094Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `15630953`  
+> **Source Version**: `941b03a7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:35:35.208Z  
+> **Timestamp**: 2026-12-07T15:01:52.379Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:35:35.202Z  
+> **Harvest Timestamp**: 2026-12-07T15:01:52.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3385 stars
+- **Stars / Engagement**: 3484 stars
 
 ---
 
@@ -2468,17 +2468,15 @@ pub fn closing(hard_links: &[(&Path, &Path)]) -> Result<Vec<u8>> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #154** (2026-11-25): **Restart upon finishing**
-  *Symptoms*: ### Description  Well, when it reached the end of the process, my file which has 110gb, it restarted to the beginning. Idk why it happened, it still had plenty of space  ### HatchZip version  hactchzip 0.1.0  ### Operating system and version  Window 11  ### Filesystem of the disk the archive is on  Other (say which in additional context)  ### Archive format  zip  ### Approximate archive size and file count  110  ### The exact command  Just press extract  ### Full output  ```text Idk where ```  ### Was the run interrupted or resumed?  No, it ran in one go  ### Additional context  _No response_
+- **Issue #237** (2026-12-06): **GUI: the space panel stays stale after a run stops with no space**
+  *Symptoms*: The main window's runner callback does not set the plan from the task, and the panel marks itself stale only for done or failed phases. After `Update::NoSpace` the panel still shows the old plan, typically "Sufficient disk space", next to the footer's "Insufficient disk space". Direction: set the plan in the callback like the task window does, and mark the panel stale for `no_space` too. Pointers: `crates/gui/src/main_window.rs` (the Runner install callback), `crates/gui/ui/main-window.slint` (`SpacePanel stale`). 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for the report. `0.1.0` is from October 22; `0.1.10` is current (https://github.com/xevrion/hatchzip/releases/latest) and includes fixes for Windows free-space accounting after truncation and for the window flashing on 100 GB+ archives, so the first step is to retry with `0.1.10`.  To tell a display reset from a real restart, could you clarify:  - Did the progress bar go back to 0% while the archive kept shrinking, or did the app window close and reopen the archive? - Did Windows itself restart, or only HatchZip? - Were the extracted files still there when it started again, and is the archive still on disk? - How many entries does the ZIP have, and what made it (7-Zip, Explorer, another tool)?  If it happens on `0.1.10`, run `hatchzip-gui.exe` from PowerShell (`.\hatchzip-gui.exe`), reproduce the run, and paste what it prints. That output is the only log the app writes.
-  > Thanks @MudaSanzo for the report, and @011010 for the questions. One correction: the Windows free-space fix (#100) and the window-flashing fix (#125) landed after 0.1.10, so they ship in the next release, 0.1.11. 0.1.10 is still worth trying first.  One more thing that would explain what you saw: was "Check every file before deleting anything" turned on (in the menu in 0.1.0)? With it on, HatchZip first reads the whole archive to check it, and the bar reaches the end. Then it starts the real extraction and the bar goes back to 0%. That looks like a restart, but it's two passes, and nothing was lost.  So the answers to 011010's questions would help most: did the bar go back to 0% while the app stayed open, and were files appearing in the destination folder before that?
+  > Working on this. The fix will come in its own pull request with a regression test, and that pull request will close this.
 
-- **Issue #123** (2026-11-20): **Screen Flashing**
-  *Symptoms*: ### Description  Screen flashes while extracting and running a test mad trippy valve pls fix  ### HatchZip version  hatchzip 0.1.10  ### Operating system and version  WIN 11 25H2  ### Filesystem of the disk the archive is on  NTFS  ### Archive format  .zip  ### Approximate archive size and file count  140 gigs  ### The exact command  wgat  ### Full output  ```text -- ```  ### Was the run interrupted or resumed?  No, it ran in one go  ### Additional context  _No response_
+- **Issue #236** (2026-12-06): **GUI: two instances share settings.json.tmp and can lose every setting**
+  *Symptoms*: Saves write a fixed `settings.json.tmp` beside `settings.json` and rename it over. Two app instances can interleave: one can rename the other's half-written temp file into place, and the next load falls back to defaults. The whole struct is saved, so the last writer also reverts the other instance's changes. Direction: a per-process temp name and a merge or a lock. Pointer: `crates/gui/src/settings.rs` (`save_to`, `save`). 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for reporting this. Did you start the test from Explorer's right-click menu, the HatchZip app, or a terminal? What flashed: the HatchZip window, a terminal window, or the whole display? Did it happen once at startup or repeatedly while the test was running?  If you've already seen it with a smaller ZIP, knowing that would help narrow it down too. HatchZip's Test archive action leaves the archive unchanged. 
-  > Can add additional information, since the same bug is happening to me.  > Happened while using the Portable version (v 0.1.10)  > Win 11 26H2  > Entire display of the GUI was flashing throughout the entire extraction process > tested with a few 50GB / 100 GB / 150GB+ archives, all of them had the same flashing (entire GUI).  The hypothesis that its happening specifically through the extraction process is due to the fact of going into any top header menu (File / Settings / Help) suspends the extraction process and the flashing at the same time.  
+  > Working on this. The fix will come in its own pull request with a regression test, and that pull request will close this.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2495,372 +2493,614 @@ pub fn closing(hard_links: &[(&Path, &Path)]) -> Result<Vec<u8>> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1db58097` (2026-12-05)
-**Commit Message**: fix(cli): refuse a --keep-free too large to count (#211)
+### Incident Patch 1: `c506ccef` (2026-12-06)
+**Commit Message**: fix(core): refuse a damaged journal instead of trusting its numbers (#216)
 
-A size that saturates the u64 cast overflowed every space check that
-added it: a debug build crashed computing the plan, and a release one
-wrapped, so check reported that the archive fit. The parser now refuses
-a value that does not fit a u64, and the plan and its fits helpers add
-saturating, so a library caller passing one still gets a plan that
-says nothing fits.
+A journal is parsed before anything proves where it came from, so its
+fields are attacker's choice for anyone who can put one next to an
+archive:
 
-**File**: `crates/cli/src/cli.rs` (modified, +12/-1)
+- the window's hex decoder sliced the string by byte, which panics on a
+  multi-byte character cut in half, in release too;
+- a resume point naming a u64::MAX file panicked while rounding it to
+  the next block, and one claiming more bytes written than the entry
+  holds wrapped the remaining size;
+- the saved tail was read whole before any bound, and its part lengths
+  and end offset were added unchecked.
+
+Each is now a refusal with a message: hex is decoded by bytes, sizes use
+checked arithmetic, and the tail must fit the same 1 GB bound the ZIP
+index has.
+
+**File**: `crates/cli/tests/journal.rs` (modified, +20/-0)
 ```diff
-@@ -311,7 +311,13 @@ pub fn parse_size(s: &str) -> Result<u64, String> {
-         "T" | "TB" => 1e12,
-         _ => return Err(format!("unknown unit in '{s}'. Use B, KB, MB, GB or TB")),
-     };
--    Ok((num * mult) as u64)
-+    let bytes = num * mult;
-+    // Saturating to u64::MAX would overflow every space check that adds
-+    // the value, so a size that does not fit one is refused here.
-+    if bytes >= u64::MAX as f64 {
-+        return Err(format!("'{s}' is too large a size"));
-+    }
-+    Ok(bytes as u64)
- }
- 
- #[cfg(test)]
-@@ -333,5 +339,10 @@ mod tests {
-         assert_eq!(parse_size("1.5 TB"), Ok(1_500_000_000_000));
-         assert!(parse_size("ten").is_err());
-         assert!(parse_size("5PB").is_err());
-+        // A value that saturates would overflow every space check that
-+        // adds it, so it is refused here instead.
-+        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
-+            assert!(parse_size(absurd).is_err(), "{absurd}");
-+        }
-     }
- }
-```
-
-**File**: `crates/cli/src/main.rs` (modified, +5/-1)
-```diff
-@@ -387,7 +387,11 @@ fn report(
-             );
-         }
-     } else {
--        let short = human(plan.needed + plan.keep_free - plan.free);
-+        let short = human(
-+            plan.needed
-+                .saturating_add(plan.keep_free)
-+                .saturating_sub(plan.free),
-+        );
-         println!(
-             "{ERROR}Insufficient disk space:{ERROR:#} {short} more is required. Free up space or lower --keep-free."
-         );
-```
-
-**File**: `crates/cli/tests/keep.rs` (modified, +16/-0)
-```diff
-@@ -479,3 +479,19 @@ fn the_space_plan_for_keeping_counts_every_file() {
-     assert_tree(&out, &files);
-     assert_consumed(&archive);
+@@ -503,3 +503,23 @@ fn a_crash_while_cleaning_up_takes_the_journal_first() {
+         "the tail is never read again once the journal is gone"
+     );
  }
 +
-+/// A `--keep-free` too large to count is refused as a value. Added to the
-+/// space checks it overflowed, which made a debug build crash and a
-+/// release one wrap into a plan that said the archive fit.
++/// A saved tail past what any index can hold is refused before it is read:
++/// journals are read before anything proves where they came from, and
++/// loading a huge one would take the memory first. The bound is the same
++/// the engine keeps, so the test lowers it through the engine's knob
++/// instead of writing a gigabyte.
 +#[test]
-+fn an_absurd_keep_free_is_refused_as_a_value() {
++fn a_tail_past_the_index_bound_is_refused_unread() {
 +    let tmp = TempDir::new().unwrap();
-+    let archive = zip_of(tmp.path(), "game.zip", &sample_files());
-+    let a = archive.to_str().unwrap();
-+    for absurd in ["18446744073709551615", "99999999999999999999999"] {
-+        let run = hatchzip(&["check", a, "--keep-free", absurd], &[]);
-+        assert!(!run.status.success(), "{absurd}");
-+        let text = String::from_utf8_lossy(&run.stderr);
-+        assert!(text.contains("too large"), "{absurd}: {text}");
-+    }
-+}
-```
-
-**File**: `crates/core/src/session.rs` (modified, +5/-3)
-```diff
-@@ -782,11 +782,11 @@ pub struct SpacePlan {
- impl SpacePlan {
-     /// Whether an extraction that keeps the archive would fit too.
-     pub fn normal_fits(&self) -> bool {
--        self.free >= self.normal_needs + self.keep_free
-+        self.free >= self.normal_needs.saturating_add(self.keep_free)
-     }
- 
-     pub fn in_place_fits(&self) -> bool {
--        self.free >= self.in_place_needs + self.keep_free
-+        self.free >= self.in_place_needs.saturating_add(self.keep_free)
-     }
- }
- 
-@@ -865,7 +865,9 @@ pub fn plan(
-     } else {
-         (in_place_needs, in_place_end)
-     };
--    let fits = free >= needed + keep_free;
-+    // Saturating: a reserve of u64::MAX, which a library caller could
-+    // still pass, means nothing fits rather than everything.
-+    let fits = free >= needed.saturating_add(keep_free);
-     Ok(SpacePlan {
-         free,
-         needed,
-```
-
----
-
-### Incident Patch 2: `07f360da` (2026-12-05)
-**Commit Message**: fix(core): keep a listing's reserved margin from overflowing (#230)
-
-**File**: `crates/core/src/listing.rs` (modified, +18/-1)
-```diff
-@@ -194,7 +194,7 @@ impl Listing {
-         } else {
-             (in_place_needs, in_place_end)
-         };
--        let fits = free >= needed + keep_free;
-+        let fits = fits_with_margin(free, needed, keep_free);
-         Ok(SpacePlan {
-             free,
-             needed,
-@@ -217,6 +217,13 @@ impl Listing {
-     }
- }
- 
-+/// A caller supplies `keep_free` directly, without the CLI's size parser.
-+/// Adding it to `needed` must never wrap: a wrapped margin would report a
-+/// fit when the disk plainly cannot hold the files and the margin.
-+fn fits_with_margin(free: u64, needed: u64, keep_free: u64) -> bool {
-+    free >= needed.saturating_add(keep_free)
-+}
-+
- /// The entry as the engine extracts it, or `None` for a folder entry that
- /// names the output folder itself, such as the `./` at the top of many
- /// tarballs.
-@@ -319,6 +326,16 @@ mod tests {
-         format!("{:#}", zip_like(entries).err().expect("refused"))
-     }
- 
-+    /// A margin from a caller instead of the CLI must not wrap into a fit.
-+    /// Without saturating, 1 + u64::MAX wraps to 0 and any disk fits.
-+    #[test]
-+    fn a_margin_that_overflows_never_wraps_into_a_fit() {
-+        assert!(fits_with_margin(100, 40, 60));
-+        assert!(!fits_with_margin(100, 41, 60));
-+        assert!(!fits_with_margin(u64::MAX - 1, 1, u64::MAX));
-+        assert!(fits_with_margin(u64::MAX, 1, u64::MAX));
-+    }
-+
-     /// `a/../b` and `C:/evil` are refused here though the ZIP parser
-     /// resolves them inside the folder: the listing is the stricter one.
-     #[test]
-```
-
----
-
-### Incident Patch 3: `cbd62362` (2026-12-05)
-**Commit Message**: fix(core): refuse a run whose archive left before it finished (#210)
-
-**File**: `crates/cli/tests/common/mod.rs` (modified, +23/-0)
-```diff
-@@ -258,6 +258,29 @@ pub fn zip_of(dir: &Path, name: &str, files: &Files) -> PathBuf {
-     path
- }
- 
-+/// A ZIP of `files` with every entry stored, so the byte layout is exactly
-+/// the sizes written. Used where a test needs to know where a cut lands.
-+pub fn zip_of_stored(dir: &Path, name: &str, files: &Files) -> PathBuf {
-+    use std::io::Write;
-+    use zip::CompressionMethod;
-+    use zip::write::{SimpleFileOptions, ZipWriter};
-+
-+    let mut w = ZipWriter::new(std::io::Cursor::new(Vec::new()));
-+    w.add_directory(format!("{EMPTY_DIR}/"), SimpleFileOptions::default())
-+        .unwrap();
-+    for (n, data) in files {
-+        w.start_file(
-+            n,
-+            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
-+        )
-+        .unwrap();
-+        w.write_all(data).unwrap();
-+    }
-+    let path = dir.join(name);
-+    fs::write(&path, w.finish().unwrap().into_inner()).unwrap();
-+    path
-+}
-+
- /// A 7z at `<dir>/<name>`. Solid ones get three blocks, so there is
- /// something to commit between them.
- pub fn sevenz_of(dir: &Path, name: &str, files: &Files, solid: bool) -> PathBuf {
-```
-
-**File**: `crates/cli/tests/formats.rs` (modified, +57/-0)
-```diff
-@@ -1171,6 +1171,63 @@ fn assert_split_refused(given: &Path, first: &Path, says: &str) {
-     assert!(!stub_of(first).exists());
- }
- 
-+/// A split set whose first part goes missing while entries are still in it
-+/// is refused rather than finished: the run only ever shortens that part,
-+/// so the person took it, and putting it back resumes. Finishing as though
-+/// the extraction were done would delete the saved index the rest needs.
-+#[test]
-+fn a_missing_first_part_with_entries_left_is_refused() {
-+    // Six stored entries whose sizes place the 200_000-byte boundary of
-+    // `Split::default` inside the fifth, so the first four sit in `.z01`.
-+    let mut files = Files::new();
-+    for (i, size) in [40_000, 40_000, 40_000, 40_000, 100_000, 10_000]
-+        .into_iter()
-+        .enumerate()
-+    {
-+        files.insert(format!("game/a{i}"), noise(size, i as u64));
-+    }
-+    let tmp = TempDir::new().unwrap();
-+    let whole = zip_of_stored(tmp.path(), "whole.zip", &files);
-+    let bytes = fs::read(&whole).unwrap();
-+    fs::remove_file(&whole).unwrap();
-+    let first = write_split_zip(
-+        tmp.path(),
-+        "game",
-+        &split_zip_segments(&bytes, &Split::default()),
-+        false,
-+    );
++    let archive = zip_of(tmp.path(), "game.zip", &files());
 +    let out = tmp.path().join("out");
++    assert!(!extract(&archive, &out, &crash()).status.success());
++    let [journal, tail] = side_files(&archive);
 +
-+    // Three one-entry commits from the end: the cuts delete `.z02`, and
-+    // the crash lands before the third cut.
-+    let crashed = extract(
-+        &first,
-+        &out,
-+        &[
-+            ("HATCHZIP_BATCH_ENTRIES", "1"),
-+            ("HATCHZIP_CRASH_AT", "after-journal"),
-+            ("HATCHZIP_CRASH_AFTER", "3"),
-+        ],
-+    );
-+    assert!(!crashed.status.success());
-+
-+    let saved = fs::read(&first).unwrap();
-+    fs::remove_file(&first).unwrap();
-+    let run = extract(&first, &out, &[]);
-+    let text = String::from_utf8_lossy(&run.stderr);
-+    assert!(!run.status.success(), "{text}");
-+    assert!(text.contains("before the extraction finished"), "{text}");
-+    for p in side_files(&first) {
-+        assert!(p.exists(), "{} was removed", p.display());
-+    }
-+
-+    // The first part back, and the same command finishes the set.
-+    fs::write(&first, saved).unwrap();
-+    assert_ok(&extract(&first, &out, &[]));
-+    assert_tree(&out, &files);
-+    assert_split_gone(&first);
++    let run = extract(&archive, &out, &[("HATCHZIP_MAX_TAIL", "16")]);
++    let stderr = String::from_utf8_lossy(&run.stderr);
++    assert!(!run.status.success());
++    assert!(stderr.contains("larger than any saved index"), "{stderr}");
++    assert!(journal.exists() && tail.exists(), "nothing was removed");
 +}
-+
- #[test]
- fn a_native_split_zip_with_a_part_missing_or_extra_is_refused() {
-     let files = sample_files();
 ```
 
-**File**: `crates/cli/tests/replace.rs` (modified, +41/-0)
+**File**: `crates/cli/tests/targz.rs` (modified, +36/-0)
 ```diff
-@@ -236,6 +236,47 @@ fn a_crashed_run_resumes() {
-     }
+@@ -1200,3 +1200,39 @@ fn points_closer_than_a_block_still_free_space() {
+         "only {freed} bytes freed of {before}; points 50 KiB apart inside a 64 KiB punch unit freed nothing"
+     );
  }
- 
-+/// A run whose archive is moved or deleted partway through never pretends
-+/// to finish: it is refused until the archive comes back, and what it moved
-+/// aside waits in the folder instead of being deleted.
++
++/// A journal whose stream point names a file too large to pad is refused
++/// with an error. Sizing the padding panicked on it, and a journal is
++/// read before anything proves where it came from.
 +#[test]
-+fn a_missing_archive_is_refused_until_it_comes_back() {
-+    let (_tmp, archive, out) = setup();
-+    let crashed = replace(
++fn a_journal_pointing_at_an_impossible_file_size_is_refused() {
++    let tmp = TempDir::new().unwrap();
++    let files = files();
++    let archive = build(tmp.path(), &files);
++    let out = tmp.path().join("out");
++    let crashed = extract(
 +        &archive,
 +        &out,
-+        &[
-+            ("HATCHZIP_CRASH_AT", "set-aside"),
-+            ("HATCHZIP_CRASH_AFTER", "1"),
-+        ],
++        &stream_env(&[
++            ("HATCHZIP_CRASH_AT", "stream-after-journal"),
++            ("HATCHZIP_CRASH_AFTER", "2"),
++        ]),
 +    );
 +    assert!(!crashed.status.success());
-+    let aside = out.join(ASIDE);
-+    assert!(aside.is_dir(), "nothing was moved aside");
 +
-+    let saved = fs::read(&archive).unwrap();
-+    fs::remove_file(&archive).unwrap();
-+    let run = replace(&archive, &out, &[]);
-+    let text = stderr(&run);
-+    assert!(!run.status.success(), "{text}");
-+    assert!(text.contains("before the extraction finished"), "{text}");
-+    // The journal waits for the archive, and every file the person had is
-+    // either where it was or safe in the aside folder.
-+    assert!(archive.with_extension("zip.hatchzip").exists(), "journal");
-+    for (name, _) in old() {
-+        assert!(
-+            out.join(&name).exists() || aside.join(&name).exists(),
-+            "{name} was lost"
-+        );
++    let saved = side_files(&archive)[0].clone();
++    let mut j = journal(&archive);
++    let at = &mut j["resume"]["stream"]["at"];
++    assert!(
++        at.get("file").is_some(),
++        "the fixture's points must fall inside a file: {at}"
++    );
++    at["file"]["size"] = serde_json::json!(u64::MAX);
++    fs::write(&saved, serde_json::to_vec(&j).unwrap()).unwrap();
++
++    let run = extract(&archive, &out, &[]);
++    assert!(!run.status.success());
++    let stderr = String::from_utf8_lossy(&run.stderr);
++    assert!(stderr.contains("too large to pad"), "{stderr}");
++    assert!(stderr.contains("will not be modified"), "{stderr}");
++}
+```
+
+**File**: `crates/core/src/archive/tarbz2.rs` (modified, +5/-1)
+```diff
+@@ -185,7 +185,11 @@ pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
+         .unwrap_or_default()
+         .to_string_lossy()
+         .into_owned();
+-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
++    storage.expect_reads(
++        storage
++            .original_len()
++            .saturating_sub(from.map_or(0, |r| r.bit / 8)),
++    );
+     let (items, profile) = super::scan(&solid, from)
+         .map_err(|e| anyhow::Error::new(super::Damaged(e)))
+         .with_context(|| format!("checking {name} (nothing was changed)"))?;
+```
+
+**File**: `crates/core/src/archive/targz.rs` (modified, +42/-6)
+```diff
+@@ -592,7 +592,12 @@ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Opt
+                 item: item.clone(),
+                 data_start: *data_start,
+                 left: size - written,
+-                pad: size.next_multiple_of(512) - size,
++                pad: size.checked_next_multiple_of(512).ok_or_else(|| {
++                    anyhow!(
++                        "the journal's resume point names a file too large to pad; the \
++                             archive will not be modified"
++                    )
++                })? - size,
+             };
+             (state, Some((item, written)))
+         }
+@@ -688,7 +693,11 @@ pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
+         .unwrap_or_default()
+         .to_string_lossy()
+         .into_owned();
+-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
++    storage.expect_reads(
++        storage
++            .original_len()
++            .saturating_sub(from.map_or(0, |r| r.bit / 8)),
++    );
+     let (items, profile) = super::scan(&solid, from)
+         .map_err(|e| anyhow::Error::new(super::Damaged(e)))
+         .with_context(|| format!("checking {name} (nothing was changed)"))?;
+@@ -806,12 +815,19 @@ mod hex {
+ 
+     pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<u8>, D::Error> {
+         let s = String::deserialize(d)?;
+-        if !s.len().is_multiple_of(2) {
++        let b = s.as_bytes();
++        if !b.len().is_multiple_of(2) {
+             return Err(D::Error::custom("odd-length hex string"));
+         }
+-        (0..s.len())
+-            .step_by(2)
+-            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).map_err(D::Error::custom))
++        b.chunks(2)
++            .map(|pair| {
++                let high = (pair[0] as char).to_digit(16);
++                let low = (pair[1] as char).to_digit(16);
++                match (high, low) {
++                    (Some(h), Some(l)) => Ok((h * 16 + l) as u8),
++                    _ => Err(D::Error::custom("a hex string holds 0-9 and a-f")),
++                }
++            })
+             .collect()
+     }
+ }
+@@ -820,6 +836,26 @@ mod hex {
+ mod tests {
+     use super::*;
+ 
++    /// A window string that cuts a multi-byte character in half is refused
++    /// with an error. Slicing by byte index panicked, and a journal is
++    /// parsed before anything proves where it came from, so anyone who can
++    /// put one next to an archive chose the crash.
++    #[test]
++    fn a_window_that_cuts_a_character_is_refused() {
++        #[derive(Debug, serde::Deserialize)]
++        struct Window {
++            #[serde(with = "super::hex")]
++            window: Vec<u8>,
++        }
++        let err = serde_json::from_str::<Window>(r#"{"window":"a€"}"#);
++        assert!(err.is_err(), "a cut character was decoded: {err:?}");
++        let err = serde_json::from_str::<Window>(r#"{"window":"zz"}"#);
++        assert!(err.is_err(), "non-hex digits were decoded: {err:?}");
++        // The ordinary form still round-trips.
++        let w: Window = serde_json::from_str(r#"{"window":"00ff10"}"#).unwrap();
++        assert_eq!(w.window, [0x00, 0xff, 0x10]);
 +    }
 +
-+    // With the archive back, the same command finishes the run.
-+    fs::write(&archive, saved).unwrap();
-+    assert_ok(&replace(&archive, &out, &[]));
-+    assert_tree(&out, &expected());
+     /// 0.1.8 reads this journal structure and has no defaults for the gzip
+     /// fields, so a point must write them even at their defaults. Only the
+     /// fields added after it may stay out.
+```
+
+**File**: `crates/core/src/archive/tarxz.rs` (modified, +5/-1)
+```diff
+@@ -237,7 +237,11 @@ pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
+         .unwrap_or_default()
+         .to_string_lossy()
+         .into_owned();
+-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
++    storage.expect_reads(
++        storage
++            .original_len()
++            .saturating_sub(from.map_or(0, |r| r.bit / 8)),
++    );
+     let read = (|| -> Result<(Solid, Vec<Item>, Profile)> {
+         let solid = Solid::new(storage.clone(), from)?;
+         let (items, profile) = super::scan(&solid, from)?;
+```
+
+**File**: `crates/core/src/archive/tarzst.rs` (modified, +5/-1)
+```diff
+@@ -370,7 +370,11 @@ pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
+         .unwrap_or_default()
+         .to_string_lossy()
+         .into_owned();
+-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
++    storage.expect_reads(
++        storage
++            .original_len()
++            .saturating_sub(from.map_or(0, |r| r.bit / 8)),
++    );
+     let read = (|| -> Result<(Solid, Vec<Item>, Profile)> {
+         let solid = Solid::new(storage.clone(), from)?;
+         let (items, profile) = super::scan(&solid, from)?;
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +22/-8)
+```diff
+@@ -92,8 +92,9 @@ fn always_stream() -> bool {
+ const MAX_TOTAL_SIZE: u64 = 1 << 62;
+ 
+ /// The most an archive may hold after its last unit: the index and whatever
+-/// else is saved before the extraction starts.
+-fn max_tail() -> u64 {
++/// else is saved before the extraction starts. Journals use it too, so a
++/// saved tail larger than any index is refused before it is read.
++pub(crate) fn max_tail() -> u64 {
+     test_knob("HATCHZIP_MAX_TAIL").map_or(1_000_000_000, u64::from)
+ }
+ 
+@@ -371,8 +372,10 @@ fn first_not_apart<'a>(
+ }
+ 
+ /// The tail is read into memory when the extraction begins and stays there
+-/// until it ends. An index is nowhere near [`max_tail`], so a fresh
+-/// extraction of an archive that holds more after its last unit is refused.
++/// until it ends. An index is nowhere near [`max_tail`], so a new
++/// extraction of an archive that holds more after its last unit is refused,
++/// and a journal checks its saved tail against the same bound before
++/// reading it.
+ pub(crate) fn check_tail(len: u64, tail_start: u64) -> Result<()> {
+     if len.saturating_sub(tail_start) > max_tail() {
+         bail!(
+@@ -635,8 +638,10 @@ impl Job {
+         let storage = Arc::new(storage);
+         let opened = archive::open(&storage, None, password)?;
+         let top = storage.original_len();
+-        // A run that already began has the tail loaded, so only a new one
+-        // is refused.
++        // The tail is read into memory when the extraction begins and stays
++        // there until it ends. An index is nowhere near this big. A run
++        // that already began is refused at its journal, which checks the
++        // saved tail against the same bound before reading it.
+         check_tail(top, opened.tail_start)?;
+         Self::build(storage, opened, top)
+     }
+@@ -2585,7 +2590,14 @@ impl Run<'_> {
+         let step = stream_step();
+         let mut punching = self.job.punch_support();
+         let what = format!("'{}'", item.path.display());
+-        self.ensure_room(out, &what, item.size - written, punching)?;
++        let left = item.size.checked_sub(written).ok_or_else(|| {
++            anyhow!(
++                "the journal records more of '{}' written than the archive holds. The archive \
++                 will not be modified",
++                item.path.display()
++            )
++        })?;
++        self.ensure_room(out, &what, left, punching)?;
+ 
+         let mut buf = vec![0; BUF_SIZE];
+         loop {
+@@ -2885,7 +2897,9 @@ impl Run<'_> {
+                     let f = open
+                         .take()
+                         .ok_or_else(|| anyhow!("the tar stream ends a file it never began"))?;
+-                    let pad = f.item.size.next_multiple_of(4096) - f.item.size;
++                    let pad = f.item.size.checked_next_multiple_of(4096).ok_or_else(|| {
++                        anyhow!("'{}' has a size HatchZip cannot pad", f.item.path.display())
++                    })? - f.item.size;
+                     let path = f.item.path.clone();
+                     let parent = f.dest.parent().map(Path::to_path_buf);
+                     let whole = f.unread(false);
+```
+
+**File**: `crates/core/src/journal.rs` (modified, +25/-3)
+```diff
+@@ -656,11 +656,29 @@ impl Journal {
+             journal.skip_damaged,
+         );
+         journal.check_bound(paths)?;
++        // A file past what a saved index can hold is not one HatchZip
++        // wrote, and reading it whole would take the memory before any
++        // check could run: journals are read before their owner is.
++        let tail_size = fs::metadata(&paths.tail)
++            .with_context(|| format!("reading {}", paths.tail.display()))?
++            .len();
++        if tail_size > crate::engine::max_tail() {
++            bail!(
++                "{} is larger than any saved index HatchZip writes, so it does not belong to \
++                 {}. Nothing was modified",
++                paths.tail.display(),
++                paths.archive.display()
++            );
++        }
+         let tail =
+             fs::read(&paths.tail).with_context(|| format!("reading {}", paths.tail.display()))?;
+-        let len: u64 = journal.parts.iter().map(|(_, l)| l).sum();
++        let len = journal
++            .parts
++            .iter()
++            .try_fold(0u64, |sum, (_, l)| sum.checked_add(*l))
++            .ok_or_else(|| anyhow!("{} is damaged", paths.journal.display()))?;
+         if crc32fast::hash(&tail) != journal.tail_crc
+-            || journal.tail_start + tail.len() as u64 != len
++            || journal.tail_start.checked_add(tail.len() as u64) != Some(len)
+         {
+             bail!("{} does not match its journal", paths.tail.display());
+         }
+@@ -742,7 +760,11 @@ impl Journal {
+             }
+         }
+         // Restore only ever saves bytes it overwrites inside the archive.
+-        let len: u64 = self.parts.iter().map(|(_, l)| l).sum();
++        let len = self
++            .parts
++            .iter()
++            .try_fold(0u64, |sum, (_, l)| sum.checked_add(*l))
++            .ok_or_else(|| anyhow!("{} is damaged", paths.journal.display()))?;
+         let within = |(at, bytes): &(u64, Vec<u8>)| {
+             at.checked_add(bytes.len() as u64)
+                 .is_some_and(|end| end <= len)
+```
+
+---
+
+### Incident Patch 2: `9864f94d` (2026-12-06)
+**Commit Message**: fix(gui): merge settings saves from separate instances (#245)
+
+Two instances shared one settings.json.tmp and each wrote the whole struct, so one could rename the other's half-written file over the settings and the last writer reverted the other's choices. Saves now use a temp name unique per process and save, take a lock file while reading and replacing, and merge only the keys the change touched into what is on disk.
+
+**File**: `crates/gui/src/main_window.rs` (modified, +2/-1)
+```diff
+@@ -1026,9 +1026,10 @@ impl App {
+ 
+     fn change_settings(&self, f: impl FnOnce(&mut Settings)) {
+         let mut settings = self.settings.borrow_mut();
++        let before = settings.clone();
+         f(&mut settings);
+         if let Some(file) = &self.settings_file {
+-            settings.save(file);
++            settings.save(&before, file);
+         }
+     }
+ 
+```
+
+**File**: `crates/gui/src/settings.rs` (modified, +206/-17)
+```diff
+@@ -2,18 +2,62 @@
+ //! never an error: the app starts with the defaults and overwrites it on the
+ //! next change.
+ 
++use std::ffi::OsStr;
+ use std::path::{Path, PathBuf};
+ use std::sync::OnceLock;
++use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::mpsc::{Sender, channel};
+ 
+ use anyhow::{Context, Result};
+ use serde::de::DeserializeOwned;
+ use serde::{Deserialize, Deserializer, Serialize};
++use serde_json::{Map, Value};
+ 
+ use crate::platform;
+ 
+ pub const DEFAULT_KEEP_FREE: u64 = 2_000_000_000;
+ 
++/// Names the next temporary file. The process id alone repeats after a
++/// crash, and two saves on one process must not share a name either.
++static NEXT_TMP: AtomicU64 = AtomicU64::new(0);
++
++/// `settings.json.lock`, `settings.json.<pid>.<n>.tmp` and so on.
++fn beside(path: &Path, suffix: &str) -> PathBuf {
++    let mut name = path
++        .file_name()
++        .unwrap_or_else(|| OsStr::new("settings.json"))
++        .to_os_string();
++    name.push(suffix);
++    path.with_file_name(name)
++}
++
++fn read_object(path: &Path) -> Option<Map<String, Value>> {
++    let bytes = std::fs::read(path).ok()?;
++    match serde_json::from_slice(&bytes).ok()? {
++        Value::Object(object) => Some(object),
++        _ => None,
++    }
++}
++
++/// Writes the keys that changed between `before` and `new` into the object
++/// another instance may have written meanwhile, and leaves the rest alone.
++fn merge(before: &Map<String, Value>, new: &Map<String, Value>, disk: &mut Map<String, Value>) {
++    for (key, value) in new {
++        // A key this instance changed is its to write. Everything else on
++        // disk may be newer than this instance.
++        if before.get(key) != Some(value) {
++            disk.insert(key.clone(), value.clone());
++        }
++    }
++    for key in before.keys() {
++        // `language` and `destination_folder` vanish when set back to none,
++        // so dropping one is a change like any other.
++        if !new.contains_key(key) {
++            disk.remove(key);
++        }
++    }
++}
++
+ /// Light or dark, for every window.
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+@@ -178,57 +222,115 @@ impl Settings {
+             .unwrap_or_default()
+     }
+ 
+-    pub fn save_to(&self, path: &Path) -> Result<()> {
++    /// Saves this state, merging the keys that changed since `before` into
++    /// the file on disk. Another instance may have written the keys this one
++    /// did not touch, so those stay as they are.
++    pub fn save_to(&self, before: &Settings, path: &Path) -> Result<()> {
+         if let Some(dir) = path.parent() {
+             std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
+         }
+-        // Written aside and renamed over, so a crash never leaves half a file.
+-        let tmp = path.with_extension("json.tmp");
+-        let json = serde_json::to_vec_pretty(self)?;
+-        std::fs::write(&tmp, json).with_context(|| format!("writing {}", tmp.display()))?;
++        // Two instances read, merge and write the same file. The lock keeps
++        // one from replacing a file the other has not read yet, and it stays
++        // on disk: deleting it would race the next instance opening it.
++        let lock_path = beside(path, ".lock");
++        let lock = std::fs::OpenOptions::new()
++            .read(true)
++            .write(true)
++            .create(true)
++            .truncate(false)
++            .open(&lock_path)
++            .with_context(|| format!("opening {}", lock_path.display()))?;
++        lock.lock()
++            .with_context(|| format!("locking {}", lock_path.display()))?;
++
++        let before = serde_json::to_value(before)?;
++        let new = serde_json::to_value(self)?;
++        let before = before
++            .as_object()
++            .expect("a Settings always serializes as a JSON object");
++        let new_object = new
++            .as_object()
++            .expect("a Settings always serializes as a JSON object");
++        // A missing or broken file is replaced whole; there is nothing worth
++        // keeping in it.
++        let mut disk = read_object(path).unwrap_or_else(|| new_object.clone());
++        merge(before, new_object, &mut disk);
++
++        let json = serde_json::to_vec_pretty(&Value::Object(disk))?;
++        // Unique per process and save: a fixed name lets one instance rename
++        // another's half-written file into place.
++        let tmp = beside(
++            path,
++            &format!(
++                ".{}.{}.tmp",
++                std::process::id(),
++                NEXT_TMP.fetch_add(1, Ordering::Relaxed)
++            ),
++        );
++        if let Err(e) = std::fs::write(&tmp, json) {
++            let _ = std::fs::remove_file(&tmp);
++            return Err(e).with_context(|| format!("writing {}", tmp.display()));
++        }
+         // Windows refuses to replace a file another program has open, and a
+         // virus scanner 
+```
+
+---
+
+### Incident Patch 3: `526c2ba9` (2026-12-06)
+**Commit Message**: fix(core): patch the 7z start header before appending the restored index (#251)
+
+* fix(core): patch the 7z start header before appending the restored index
+
+A restored 7z gets its new header from sevenz-rust2, which can pack it
+larger than the header 7-Zip wrote. The archive then ends up longer than
+it started, and patching the start header afterwards went through
+write_at, which refuses a file that has grown, so the restore failed with
+"has grown since extraction started". Seen on a 4.7 GB 7z made by 7-Zip
+where the new header came out 69 bytes larger.
+
+The start header is now patched first, while the archive is still no
+longer than it was. Undo is unchanged: the old bytes are saved in the
+journal before either write.
+
+* docs(core): restore patches the 7z start header before the append
+
+**File**: `crates/cli/tests/restore.rs` (modified, +25/-0)
+```diff
+@@ -659,6 +659,31 @@ fn restores_a_split_7z() {
+     check_with_7z(&first, &listing);
+ }
+ 
++// Made by 7-Zip, whose header packs smaller than the one restore writes back.
++#[test]
++fn restores_a_7z_whose_new_header_is_larger_than_the_old() {
++    let tmp = TempDir::new().unwrap();
++    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/restore/grows.7z");
++    let archive = tmp.path().join("game.7z");
++    fs::copy(&src, &archive).unwrap();
++    let original = read_7z(fs::read(&archive).unwrap());
++    let size = fs::metadata(&archive).unwrap().len();
++    let out = tmp.path().join("out");
++
++    crash_extract(&archive, &out, "after-journal", 0);
++    assert_ok(&restore(&archive, &[]));
++    assert_side_files_gone(&archive);
++    assert!(fs::metadata(&archive).unwrap().len() > size);
++
++    let listing = read_7z(fs::read(&archive).unwrap());
++    assert_split_between(&out, &listing, &original.files);
++    check_with_7z(&archive, &listing);
++
++    assert_ok(&extract(&archive, &out, &[]));
++    assert_tree(&out, &original.files);
 +    assert_consumed(&archive);
 +}
 +
- fn restore(archive: &Path, out: &Path) -> Output {
-     run(&["restore"], archive, out, &[])
- }
-```
-
-**File**: `crates/core/src/engine.rs` (modified, +3/-2)
-```diff
-@@ -2196,8 +2196,9 @@ fn remove_after_extract(batch: &[Unit], out: &Path) {
- }
+ type Build = fn(&Path, &Files) -> PathBuf;
  
- /// A run that crashed after deleting the archive but before cleaning up only
--/// has its links and side files left to deal with. Returns a warning for the
--/// person if the folders could not be set.
-+/// has its links and side files left to deal with; `session::open` hands
-+/// one over only once every entry is journaled as extracted. Returns a
-+/// warning for the person if the folders could not be set.
- pub fn finish_orphaned(journal: &mut Journal, paths: &Paths) -> Result<Option<String>> {
-     let out = journal.output.clone();
-     make_links_and_settle(journal, paths, &out)?;
+ #[test]
 ```
 
-**File**: `crates/core/src/session.rs` (modified, +14/-0)
+**File**: `crates/core/src/restore.rs` (modified, +13/-9)
 ```diff
-@@ -223,6 +223,20 @@ pub fn open(
-                     paths.journal.display()
-                 );
-             }
-+            // The first part is only ever shortened, and deleted with the
-+            // rest once everything is out, so a run that never journaled
-+            // its last commit did not delete it: the person took it, and
-+            // the entries still in it can be extracted once it is back.
-+            // Finishing here instead would delete the saved index those
-+            // entries need and call the extraction complete.
-+            if !journal.done {
-+                bail!(
-+                    "{} was moved or deleted before the extraction finished. Put it back to \
-+                     resume, or delete {} to discard the progress",
-+                    journal.parts[0].0.display(),
-+                    paths.journal.display()
-+                );
-+            }
-             return Ok(State::Orphan(journal));
-         }
-         // The final commit was journaled: every unit is extracted, and only
+@@ -16,16 +16,19 @@
+ //! 3. Delete output files of batches that were never committed, as a resume
+ //!    does: those entries are still in the archive. Make the links the
+ //!    journal holds for entries already cut off.
+-//! 4. Save the journal with `restoring` set to the bytes step 6 overwrites.
++//! 4. Save the journal with `restoring` set to the bytes step 5 overwrites.
+ //!    From here on, any HatchZip run that finds the journal first cuts the
+ //!    archive back to `committed_len` and puts those bytes back.
+-//! 5. Append the new index at `committed_len` and flush it. A native split
++//! 5. Overwrite what has to change below `committed_len` (only the 7z start
++//!    header) and flush it. This comes before the append: a new index can be
++//!    larger than the one extraction cut off, and once the archive is longer
++//!    than it started, a write below its end is refused as a sign that
++//!    another program changed it.
++//! 6. Append the new index at `committed_len` and flush it. A native split
+ //!    ZIP whose `.zip` is gone gets a new `.zip` holding only the index
+ //!    instead, created where nothing is, as the disk after the last one
+ //!    left; undoing that is deleting it, as for any part past
+ //!    `committed_len`.
+-//! 6. Overwrite what has to change below it (only the 7z start header) and
+-//!    flush it.
+ //! 7. Open the result as a fresh archive with the same parsers extraction
+ //!    uses, and check it lists exactly the entries left. If not, undo.
+ //! 8. If the extraction replaced files, move them back to the paths step 3
+@@ -235,6 +238,12 @@ pub fn restore(archive: &Path, output: Option<&Path>) -> Result<Restored> {
+         journal.restoring = Some(undo);
+         journal.save(&paths)?;
+ 
++        // Patched before the append, which can leave the archive longer than write_at allows.
++        for (at, bytes) in &index.patches {
++            job.storage
++                .write_at(*at, bytes)
++                .context("writing the new index")?;
++        }
+         let written = match &new_last {
+             Some(last) => match write_new_part(last, &index.append) {
+                 // Another program put a file there after the check above.
+@@ -261,11 +270,6 @@ pub fn restore(archive: &Path, output: Option<&Path>) -> Result<Restored> {
+         };
+         written.context("writing the new index")?;
+         engine::crash_point("restore-appended");
+-        for (at, bytes) in &index.patches {
+-            job.storage
+-                .write_at(*at, bytes)
+-                .context("writing the new index")?;
+-        }
+         engine::crash_point("restore-written");
+ 
+         let found = reopen(&primary);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #238** (2026-12-05): feat: go past damaged entries with --skip-damaged, saving what decodes as name.damaged (@xevrion)
-- **PR #230** (2026-12-05): fix(core): keep a listing's reserved margin from overflowing (@nikkexe0-del)
-- **PR #229** (2026-12-05): refactor(core): move OS state paths into platform and fix stale docs (@nikkexe0-del)
-- **PR #228** (2026-12-05): feat(core): read each file back before its bytes are cut from the archive (@xevrion)
-- **PR #226** (2026-12-05): feat(core): map LZMA2 restart points in 7z solid blocks and report them in check (@xevrion)
-- **PR #225** (2026-12-05): docs: mark the archive folder tree shipped (@garvrao80)
+- **PR #262** (2026-12-06): docs(core): put the rename flush doc comments back on their functions (@xevrion)
+- **PR #261** (2026-12-06): fix(core): keep the archive's resolved path in its profile record (@xevrion)
+- **PR #260** (2026-12-06): fix(core): read file flags as 32 bits so the check builds on 32-bit ARM (@Xnick417x)
+- **PR #257** (2026-12-06): fix(gui): show the no-space plan without clearing the measured one (@011010)
+- **PR #256** (2026-12-06): fix(core): stop a link copy when a leftover part can't be removed (@xevrion)
+- **PR #255** (2026-12-06): fix(core): refuse shared pack-restore journals in restore (@samyyy2311)
 
 ---
 
@@ -2880,42 +3120,50 @@ says nothing fits.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): refuse a --keep-free too large to count
+## X. core): refuse a damaged journal instead of trusting its numbers
 
 **RULE**:
-When implementing operations in `crates/cli/src/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/tests/journal.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1db58097`: cli): refuse a --keep-free too large to count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c506ccef`: core): refuse a damaged journal instead of trusting its numbers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/cli.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/journal.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let bytes = num * mult;
-    // Saturating to u64::MAX would overflow every space check that adds
-    // the value, so a size that does not fit one is refused here.
-    if bytes >= u64::MAX as f64 {
-        return Err(format!("'{s}' is too large a size"));
-    }
-    Ok(bytes as u64)
-        // A value that saturates would overflow every space check that
-        // adds it, so it is refused here instead.
-        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
-            assert!(parse_size(absurd).is_err(), "{absurd}");
-        }
+
+/// A saved tail past what any index can hold is refused before it is read:
+/// journals are read before anything proves where they came from, and
+/// loading a huge one would take the memory first. The bound is the same
+/// the engine keeps, so the test lowers it through the engine's knob
+/// instead of writing a gigabyte.
+#[test]
+fn a_tail_past_the_index_bound_is_refused_unread() {
+    let tmp = TempDir::new().unwrap();
+    let archive = zip_of(tmp.path(), "game.zip", &files());
+    let out = tmp.path().join("out");
+    assert!(!extract(&archive, &out, &crash()).status.success());
+    let [journal, tail] = side_files(&archive);
+
+    let run = extract(&archive, &out, &[("HATCHZIP_MAX_TAIL", "16")]);
+    let stderr = String::from_utf8_lossy(&run.stderr);
+    assert!(!run.status.success());
+    assert!(stderr.contains("larger than any saved index"), "{stderr}");
+    assert!(journal.exists() && tail.exists(), "nothing was removed");
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    Ok((num * mult) as u64)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1db58097` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c506ccef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

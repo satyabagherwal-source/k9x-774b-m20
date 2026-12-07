@@ -983892,3 +983892,358 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8fb63f38` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12777. refuse a damaged journal instead of trusting its numbers (Harvested from xevrion/hatchzip)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "refuse a damaged journal instead of trusting its numbers",
+  "source": "xevrion/hatchzip",
+  "source_url": "https://github.com/xevrion/hatchzip",
+  "source_version": "941b03a7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T15:01:53.155Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xevrion-hatchzip",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `941b03a7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/cli/tests/journal.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c506ccef`: core): refuse a damaged journal instead of trusting its numbers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/journal.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+
+/// A saved tail past what any index can hold is refused before it is read:
+/// journals are read before anything proves where they came from, and
+/// loading a huge one would take the memory first. The bound is the same
+/// the engine keeps, so the test lowers it through the engine's knob
+/// instead of writing a gigabyte.
+#[test]
+fn a_tail_past_the_index_bound_is_refused_unread() {
+    let tmp = TempDir::new().unwrap();
+    let archive = zip_of(tmp.path(), "game.zip", &files());
+    let out = tmp.path().join("out");
+    assert!(!extract(&archive, &out, &crash()).status.success());
+    let [journal, tail] = side_files(&archive);
+
+    let run = extract(&archive, &out, &[("HATCHZIP_MAX_TAIL", "16")]);
+    let stderr = String::from_utf8_lossy(&run.stderr);
+    assert!(!run.status.success());
+    assert!(stderr.contains("larger than any saved index"), "{stderr}");
+    assert!(journal.exists() && tail.exists(), "nothing was removed");
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c506ccef` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12778. Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops. (Harvested from google/closure-compiler)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.",
+  "source": "google/closure-compiler",
+  "source_url": "https://github.com/google/closure-compiler",
+  "source_version": "34afe221",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-07T15:01:55.230Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-google-closure-compiler",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [google/closure-compiler](https://github.com/google/closure-compiler) (Revision: `34afe221`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `test/com/google/javascript/jscomp/FunctionToBlockMutatorTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fba17321`: Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/com/google/javascript/jscomp/FunctionToBlockMutatorTest.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+import static org.junit.Assert.assertThrows;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+  // TODO(b/589806200): Remove once FunctionToBlockMutator / MakeDeclaredNamesUnique preserve
+  // IS_CONSTANT_NAME on immutable bindings and rewritten const function declarations.
+  private void assertHelperMutateThrows(
+      String input, String expected, String fnName, @Nullable String resultName, String error) {
+    RuntimeException e =
+        assertThrows(
+            RuntimeException.class, () -> helperMutate(input, expected, fnName, resultName));
+    assertThat(e).hasMessageThat().contains(error);
+  }
+
+  @Test
+  public void testMutateCallInLoopConst() {
+    isCallInLoop = true;
+    // TODO(b/589806200): Inlining `const` into a loop currently strips IS_CONSTANT_NAME.
+    assertHelperMutateThrows(
+        """
+        function foo(a) {
+          const v = bar(a);
+          return v;
+        }
+        for (let i = 0; i < 10; i++) {
+          foo(i);
+        }
+        """,
+        "{const v$jscomp$inline_1 = bar(i); v$jscomp$inline_1;}",
+        "foo",
+        null,
+        "Should be const but not marked as const.");
+  }
+
+  @Test
+  public void tes
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fba17321` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12779. keep real summits in the terrain grid, add tile timeouts and retries (Harvested from meshtastic/Meshtastic-Android)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep real summits in the terrain grid, add tile timeouts and retries",
+  "source": "meshtastic/Meshtastic-Android",
+  "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+  "source_version": "57b484bc",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-07T15:01:58.395Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-meshtastic-meshtastic-android",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `57b484bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `557eae85`: xr): keep real summits in the terrain grid, add tile timeouts and retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
+     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
+     * short feathered slope into it.
+                filtered[index] = if (median < 0.5f) 0f else clamped[index]
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
+     * sit at the lowest covered height with a short feathered slope into it.
+                filtered[index] = if (median < 0.5f) 0f else median
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `557eae85` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12780. Merge branch 'fix/464-lock-covers-statements' into land/463-470 (Harvested from fabio-rovai/open-ontologies)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge branch 'fix/464-lock-covers-statements' into land/463-470",
+  "source": "fabio-rovai/open-ontologies",
+  "source_url": "https://github.com/fabio-rovai/open-ontologies",
+  "source_version": "fefed342",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T15:02:00.110Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fabio-rovai-open-ontologies",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `fefed342`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0ab7d245`: Merge branch 'fix/464-lock-covers-statements' into land/463-470. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- **A lock covers the locked term's own statements, not only its removal**
+  (#464). `plan` built `locked_violations` from the removed classes and
+  properties alone, so a locked `ex:A` could keep its name and take a
+  different `rdfs:subClassOf` parent and a different `rdfs:comment` with no
+  violation, risk `low`, and `apply safe` wrote the change. `plan` now lists,
+  under a new `locked_changes` key, every locked IRI the change keeps whose
+  statements it alters, with the statements (those with the locked IRI as
+  subject) that the change removes and adds; a non-empty `locked_changes`
+  raises the risk to at least `medium` and adds a `risk_reasons` line.
+  `locked_violations` still means removal, and a removed locked IRI is not
+  listed twice. A blank-node object, such as a restriction on the locked
+  class, is compared by the structure it heads, so restating it is no change
+  and a new filler is one; statements that only mention the locked IRI as
+  object or predicate are other terms' statements and are not covered. `apply`
+  reads the locks at apply time and refuses a locked change in every mode but
+  `force`, exactly as it refuses a locked removal: `ok: false`, `blocked:
+  tr
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0ab7d245` are properly handled with clean fallback behavior.

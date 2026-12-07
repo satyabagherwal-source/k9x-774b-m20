@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source**: github ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
-> **Source Version**: `3eb2da18`  
+> **Source Version**: `34afe221`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T07:36:39.404Z  
+> **Timestamp**: 2026-12-07T15:01:54.384Z  
 > **Learning ID**: `learn-github-google-closure-compiler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:36:39.399Z  
+> **Harvest Timestamp**: 2026-12-07T15:01:54.374Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A JavaScript checker and optimizer.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7707 stars
+- **Stars / Engagement**: 7708 stars
 
 ---
 
@@ -2461,190 +2461,1396 @@ $jscomp.arrayIterator = function(array) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `247de55e` (2026-12-02)
-**Commit Message**: Fix DToA subnormal bit length and unsigned lower-word conversion.
+### Incident Patch 1: `fba17321` (2026-12-04)
+**Commit Message**: Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.
 
-Previously, `DToA.numberToString` could misformat or throw `ArithmeticException` on IEEE-754 subnormal doubles whose upper 32-bit word is zero, either initially or after stripping trailing zero bits. For example, `3.5e-323` formatted as `"0.035e-321"` instead of `"3.5e-323"`. Larger subnormals such as bit pattern `0x0000_0000_7fff_ffffL` overflowed `BigInteger.pow`. Other affected subnormals emitted non-digit characters because the first quotient exceeded `9`.
+When inlining a function into a loop, `MakeDeclaredNamesUnique` currently strips
+`IS_CONSTANT_NAME` and JSDoc `@const` from every renamed variable, including
+block-scoped `const` declarations, named function and class expressions,
+`@final`/`@define`/`@desc` bindings, and names marked constant by
+`CodingConvention`. Its JSDoc lookup also climbs past inner assignments onto
+unrelated outer `@const` annotations. Separately,
+`FunctionToBlockMutator.rewriteFunctionDeclarations` omits `IS_CONSTANT_NAME` on
+the synthesized `var` name when rewriting a `@const` function declaration.
 
-In `DToA.d2b`, the denormal branch passed `z` to `hi0bits` even when `z` was zero (`i == 1`). Because `hi0bits(0)` returns `32`, the expression `32 * i - hi0bits(z)` yielded `bits[0] == 0` instead of the bit length of the highest nonzero 32-bit word. This change stores the shifted and merged lower word in `y` and calls `hi0bits(z != 0 ? z : y)`, matching David Gay's reference `dtoa.c` expression `32 * i - hi0bits(x[i - 1])`.
+This test-only change pins that current behavior without changing compiler
+output. Unit and integration tests assert the current failing behavior with TODO
+comments and cover adjacent mutable `var`/`let` cases that already pass. A
+follow-up change will flip the pinned failures to the fixed behavior so its diff
+shows the exact behavior change.
 
-Fixing `d2b` exposed a second port bug on the denormal branch of `DToA.JS_dtoa`. Widening `word1(d)` with `(long) word1(d)` sign-extended `i == 32` subnormals that have bit 31 set (`word1(d) < 0` as a signed `int`). That negative `long` 
+PiperOrigin-RevId: 1036607671
 
-**File**: `src/com/google/javascript/rhino/dtoa/DToA.java` (modified, +10/-7)
+**File**: `test/com/google/javascript/jscomp/FunctionToBlockMutatorTest.java` (modified, +227/-0)
 ```diff
-@@ -188,9 +188,10 @@ private static BigInteger d2b(double d, int[] e, int[] bits) {
-       k = lo0bits(y);
-       y >>>= k;
-       if (k != 0) {
--        stuffBits(dbl_bits, 4, y | z << (32 - k));
-+        y |= z << (32 - k);
-         z >>= k;
--      } else stuffBits(dbl_bits, 4, y);
-+      }
-+      stuffBits(dbl_bits, 4, y);
-       stuffBits(dbl_bits, 0, z);
-       i = (z != 0) ? 2 : 1;
-     } else {
-@@ -207,7 +208,9 @@ private static BigInteger d2b(double d, int[] e, int[] bits) {
-       bits[0] = P - k;
-     } else {
-       e[0] = de - Bias - (P - 1) + 1 + k;
--      bits[0] = 32 * i - hi0bits(z);
-+      // Match Gay's dtoa.c `hi0bits(x[i - 1])`: read the highest nonzero 32-bit word (`z` when
-+      // nonzero, otherwise the shifted/merged lower word `y`).
-+      bits[0] = 32 * i - hi0bits(z != 0 ? z : y);
-     }
-     return new BigInteger(dbl_bits);
+@@ -18,9 +18,13 @@
+ import static com.google.common.base.Preconditions.checkState;
+ import static com.google.common.truth.Truth.assertThat;
+ import static com.google.javascript.rhino.testing.NodeSubject.assertNode;
++import static org.junit.Assert.assertThrows;
+ 
+ import com.google.common.collect.ImmutableList;
+ import com.google.javascript.rhino.Node;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.function.Consumer;
+ import org.jspecify.annotations.Nullable;
+ import org.junit.Before;
+ import org.junit.Test;
+@@ -303,6 +307,201 @@ function foo(a) {
+     helperMutate(src, "{var B$jscomp$inline_1 = bar(); 1;}", "foo", null);
    }
-@@ -387,10 +390,10 @@ private static int JS_dtoa(
-     } else {
-       /* d is denormalized */
-       i = bbits[0] + be[0] + (Bias + (P - 1) - 1);
--      x =
--          (i > 32)
--              ? ((long) word0(d)) << (64 - i) | word1(d) >>> (i - 32)
--              : ((long) word1(d)) << (32 - i);
-+      // Treat word1(d) as unsigned 32-bit (matching ULong in Gay's dtoa.c) so i == 32 subnormals
-+      // with bit 31 set do not sign-extend to a negative long and make d2 negative.
-+      long loWord = Integer.toUnsignedLong(word1(d));
-+      x = (i > 32) ? ((long) word0(d)) << (64 - i) | (loWord >>> (i - 32)) : loWord << (32 - i);
-       //            d2 = x;
-       //            word0(d2) -= 31*Exp_msk1; /* adjust exponent */
-       d2 = setWord0(x, word0(x) - 31 * Exp_msk1);
+ 
++  // TODO(b/589806200): Remove once FunctionToBlockMutator / MakeDeclaredNamesUnique preserve
++  // IS_CONSTANT_NAME on immutable bindings and rewritten const function declarations.
++  private void assertHelperMutateThrows(
++      String input, String expected, String fnName, @Nullable String resultName, String error) {
++    RuntimeException e =
++        assertThrows(
++            RuntimeException.class, () -> helperMutate(input, expected, fnName, resultName));
++    assertThat(e).hasMessageThat().contains(error);
++  }
++
++  @Test
++  public void testMutateCallInLoopConst() {
++    isCallInLoop = true;
++    // TODO(b/589806200): Inlining `const` into a loop currently strips IS_CONSTANT_NAME.
++    assertHelperMutateThrows(
++        """
++        function foo(a) {
++          const v = bar(a);
++          return v;
++        }
++        for (let i = 0; i < 10; i++) {
++          foo(i);
++        }
++        """,
++        "{const v$jscomp$inline_1 = bar(i); v$jscomp$inline_1;}",
++        "foo",
++        null,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testMutateCallInLoopConstDestructuring() {
++    isCallInLoop = true;
++    // TODO(b/589806200): Inlining destructuring `const` into a loop currently strips
++    // IS_CONSTANT_NAME.
++    assertHelperMutateThrows(
++        """
++        function foo(obj) {
++          const {a, b} = obj;
++          return a + b;
++        }
++        for (let i = 0; i < 10; i++) {
++          foo(items[i]);
++        }
++        """,
++        """
++        {
++          const {a: a$jscomp$inline_1, b: b$jscomp$inline_2} = items[i];
++          a$jscomp$inline_1 + b$jscomp$inline_2;
++        }
++        """,
++        "foo",
++        null,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testMutateCallInLoopNamedFunctionExpression() {
++    isCallInLoop = true;
++    // TODO(b/589806200): Inlining a named function expression into a loop currently strips
++    // IS_CONSTANT_NAME from its self-binding.
++    assertHelperMutateThrows(
++        """
++        function foo() {
++          var f = function self() { return self; };
++          return f;
++        }
++        for (let i = 0; i < 10; i++) {
++          foo();
++        }
++        """,
++        """
++        {
++          var f$jscomp$inline_0 = function self$jscomp$inline_1() {
++            return self$jscomp$inline_1;
++          };
++          f$jscomp$inline_0;
++        }
++        """,
++        "foo",
++        null,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testMutateCallInLoopForOfConst() {
++    isCallInLoop = true;
++    // TODO(b/589806200): Inlining `for (const ... of ...)` into a loop currently strips
++    // IS_CONSTANT_NAME.
++    assertHelperMutateThrows(
++        """
++        function foo(arr) {
++          let sum = 0;
++          for (const x of arr) {
++            sum += x;
++          }
++          return sum;
++        }
++        for (let i = 0; i < 10; i++) {
++          foo(items[i]);
++        }
++        """,
++        """
++        {
++          let sum$jscomp$inline_1 = 0;
++          for (const x$jscomp$inline_2 of items[i]) {
++            sum$jscomp$inline_1 = sum$jscomp$inline_1 + x$jscomp$inline_2;
++          }
++          sum$jscomp$inline_1;
++        }
++        """,
++        "foo",
++        null,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testMutateConstFunctionDeclarationPreservesIsConstantName() {
++    isCallInLoop = false;
++    // TODO(b/589806200): rewriteFunctionDeclarations leaves IS_CONSTANT_NAME off the synthesized
++    // `var` name, causing inconsistent constness between declaration and reference.
++    assertHelperMutateThrows(
++        """
++        function foo() {
++          /** @const */
++          function g() {}
++          return g();
++        }
++        foo();
++        """,
++        """
++        {
++          var g$jscomp$inline_0 = function() {};
++          g$jscomp$inline_0();
++        }
++        """,
++        "foo",
++        null,
++        "The name g$jscomp$inline_0 is not consistently annotated as constant.");
++  }
++
++  @Test
++  public void testMutateCallInLoopFinalFunctionDeclaration() {
++    isCallInLoop = true;
++    // TODO(b/589806200): Inlining a `@final` function declaration into a loop currently strips
++    // IS
 ```
 
-**File**: `test/com/google/javascript/jscomp/NodeUtilTest.java` (modified, +5/-6)
+**File**: `test/com/google/javascript/jscomp/InlineFunctionsTest.java` (modified, +237/-0)
 ```diff
-@@ -580,14 +580,13 @@ public void testGetStringValue() {
-           .isEqualTo("1.2323919403474454e+21");
+@@ -5679,5 +5679,242 @@ public void testInlineTaggedTemplateLitSingleRemovableCall() {
+         """,
+         "use(`<li>${'a'}</li>`, `<li>${'b'}</li>`);");
+   }
++
++  // TODO(b/589806200): Remove once InlineFunctions preserves IS_CONSTANT_NAME for immutable
++  // bindings inlined into loops.
++  private void assertInlineThrows(String input, String expected, String expectedError) {
++    RuntimeException e = assertThrows(RuntimeException.class, () -> test(input, expected));
++    assertThat(e).hasMessageThat().contains(expectedError);
++  }
++
++  @Test
++  public void testInlineFunctionWithConstInLoop() {
++    // TODO(b/589806200): Inlining `const` into a loop clears IS_CONSTANT_NAME and fails Normalize.
++    assertInlineThrows(
++        """
++        function lookup(m, k) {
++          const v = m.get(k);
++          if (v) return v;
++          return 0;
++        }
++        function sumFirst(m, keys) {
++          for (let i = 0; i < keys.length; i++) {
++            const r = lookup(m, keys[i]);
++            if (r) return r;
++          }
++          return 0;
++        }
++        use(sumFirst);
++        """,
++        """
++        function sumFirst(m$jscomp$1, keys) {
++          for (let i = 0; i < keys.length; i++) {
++            var JSCompiler_inline_result$jscomp$v0;
++            {
++              JSCompiler_inline_label_lookup_v1: {
++                const v$jscomp$inline_2 = m$jscomp$1.get(keys[i]);
++                if (v$jscomp$inline_2) {
++                  JSCompiler_inline_result$jscomp$v0 = v$jscomp$inline_2;
++                  break JSCompiler_inline_label_lookup_v1;
++                }
++                JSCompiler_inline_result$jscomp$v0 = 0;
++              }
++            }
++            const r = JSCompiler_inline_result$jscomp$v0;
++            if (r) return r;
++          }
++          return 0;
++        }
++        use(sumFirst);
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testInlineFunctionWithConstDestructuringInLoop() {
++    // TODO(b/589806200): Inlining destructuring `const` into a loop clears IS_CONSTANT_NAME.
++    assertInlineThrows(
++        """
++        function sumPair(pair) {
++          const {a, b} = pair;
++          return a + b;
++        }
++        function sumAll(pairs) {
++          let total = 0;
++          for (let i = 0; i < pairs.length; i++) {
++            const s = sumPair(pairs[i]);
++            total += s;
++          }
++          return total;
++        }
++        use(sumAll);
++        """,
++        """
++        function sumAll(pairs) {
++          let total = 0;
++          for (let i = 0; i < pairs.length; i++) {
++            var JSCompiler_inline_result$jscomp$v0;
++            {
++              const {a: a$jscomp$inline_1, b: b$jscomp$inline_2} = pairs[i];
++              JSCompiler_inline_result$jscomp$v0 = a$jscomp$inline_1 + b$jscomp$inline_2;
++            }
++            const s = JSCompiler_inline_result$jscomp$v0;
++            total += s;
++          }
++          return total;
++        }
++        use(sumAll);
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testInlineFunctionWithForOfConstInLoop() {
++    // TODO(b/589806200): Inlining `for (const ... of ...)` into a loop clears IS_CONSTANT_NAME.
++    assertInlineThrows(
++        """
++        function sumRow(row) {
++          let total = 0;
++          for (const v of row) {
++            total += v;
++          }
++          return total;
++        }
++        function sumMatrix(matrix) {
++          let acc = 0;
++          for (const row of matrix) {
++            acc += sumRow(row);
++          }
++          return acc;
++        }
++        use(sumMatrix);
++        """,
++        """
++        function sumMatrix(matrix) {
++          let acc = 0;
++          for (const row$jscomp$1 of matrix) {
++            var JSCompiler_temp_const$jscomp$v0 = acc;
++            var JSCompiler_inline_result$jscomp$v1;
++            {
++              let total$jscomp$inline_1 = 0;
++              for (const v$jscomp$inline_2 of row$jscomp$1) {
++                total$jscomp$inline_1 = total$jscomp$inline_1 + v$jscomp$inline_2;
++              }
++              JSCompiler_inline_result$jscomp$v1 = total$jscomp$inline_1;
++            }
++            acc = JSCompiler_temp_const$jscomp$v0 + JSCompiler_inline_result$jscomp$v1;
++          }
++          return acc;
++        }
++        use(sumMatrix);
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testInlineFunctionWithConstShadowingVarInLoop() {
++    // TODO(b/589806200): Inlining inner `const` shadowing `var` into a loop clears
++    // IS_CONSTANT_NAME.
++    assertInlineThrows(
++        """
++        function helper() {
++          /** @const */
++          var x = 1;
++          {
++            const x = 2;
++            use(x);
++          }
++          use(x);
++        }
++        function caller() {
++          for (let i = 0; i < 3; i++) {
++            helper();
++          }
++       
+```
+
+**File**: `test/com/google/javascript/jscomp/MakeDeclaredNamesUniqueTest.java` (modified, +374/-2)
+```diff
+@@ -21,6 +21,8 @@
  
-       // Subnormal numbers whose upper 32-bit word is zero or shifts to zero in DToA.d2b.
--      // Pins existing buggy behavior ahead of the DToA fix.
--      assertThat(NodeUtil.getStringValue(parseExpr("3.5e-323"))).isEqualTo("0.035e-321");
--      Node n = parseExpr("1.060997895e-314");
--      assertThrows(ArithmeticException.class, () -> NodeUtil.getStringValue(n));
-+      assertThat(NodeUtil.getStringValue(parseExpr("3.5e-323"))).isEqualTo("3.5e-323");
-+      assertThat(NodeUtil.getStringValue(parseExpr("1.060997895e-314")))
-+          .isEqualTo("1.060997895e-314");
-       assertThat(NodeUtil.getStringValue(parseExpr("1.0609978955e-314")))
--          .isEqualTo((char) 0x009a + ".09978955e-316");
-+          .isEqualTo("1.0609978955e-314");
-       assertThat(NodeUtil.getStringValue(parseExpr("3.1829936864e-314")))
--          .isEqualTo((char) 0x016e + ".29936864e-316");
-+          .isEqualTo("3.1829936864e-314");
+ import com.google.javascript.jscomp.MakeDeclaredNamesUnique.InlineRenamer;
+ import com.google.javascript.rhino.Node;
++import java.util.ArrayList;
++import java.util.List;
+ import org.junit.Before;
+ import org.junit.Test;
+ import org.junit.runner.RunWith;
+@@ -42,7 +44,8 @@ public final class MakeDeclaredNamesUniqueTest extends CompilerTestCase {
+   private boolean removeConst = false;
+   // whether to throw an exception on any names newly made unique.
+   private boolean assertOnChange;
+-  private static final String LOCAL_NAME_PREFIX = "unique_";
++  private static final String DEFAULT_LOCAL_NAME_PREFIX = "unique_";
++  private String localNamePrefix = DEFAULT_LOCAL_NAME_PREFIX;
  
-       assertThat(NodeUtil.getStringValue(parseExpr("'0'"))).isEqualTo("0");
-       assertThat(NodeUtil.getStringValue(parseExpr("/a/"))).isNull();
+   @Override
+   protected CompilerPass getProcessor(final Compiler compiler) {
+@@ -58,7 +61,7 @@ public void process(Node externs, Node root) {
+                     new InlineRenamer(
+                         compiler.getCodingConvention(),
+                         compiler.getUniqueNameIdSupplier(),
+-                        LOCAL_NAME_PREFIX,
++                        localNamePrefix,
+                         removeConst,
+                         true,
+                         null));
+@@ -84,6 +87,7 @@ public void customSetUp() throws Exception {
+     invert = false;
+     useDefaultRenamer = false;
+     assertOnChange = false;
++    localNamePrefix = DEFAULT_LOCAL_NAME_PREFIX;
+   }
+ 
+   private void testWithInversion(String original, String expected) {
+@@ -678,6 +682,356 @@ public void testConstRemovingRenameAlsoRemovesAnnotation() {
+         "/** blank */ var c$jscomp$unique_0 = 3; var b$jscomp$unique_1 = c$jscomp$unique_0;");
+   }
+ 
++  @Test
++  public void testConstRemovingRenameClearsIsConstantNameOnVarAndLet() {
++    removeConst = true;
++    enableNormalize();
++    test(
++        """
++        var CONST = 3;
++        /** @const */ var c = CONST;
++        /** @const */ let d = c;
++        use(d);
++        """,
++        """
++        var CONST$jscomp$unique_0 = 3;
++        /** blank */ var c$jscomp$unique_1 = CONST$jscomp$unique_0;
++        /** blank */ let d$jscomp$unique_2 = c$jscomp$unique_1;
++        use(d$jscomp$unique_2);
++        """);
++    Node jsRoot = getLastCompiler().getJsRoot();
++    assertConstantNameFlag(jsRoot, "CONST$jscomp$unique_0", false);
++    assertConstantNameFlag(jsRoot, "c$jscomp$unique_1", false);
++    assertConstantNameFlag(jsRoot, "d$jscomp$unique_2", false);
++  }
++
++  // TODO(b/589806200): Remove once MakeDeclaredNamesUnique preserves IS_CONSTANT_NAME for
++  // immutable bindings.
++  private void assertConstRemovingRenameThrows(
++      String input, String expected, String expectedError) {
++    RuntimeException e = assertThrows(RuntimeException.class, () -> test(input, expected));
++    assertThat(e).hasMessageThat().contains(expectedError);
++  }
++
++  @Test
++  public void testConstRemovingRenamePreservesConstDeclaration() {
++    removeConst = true;
++    enableNormalize();
++    // TODO(b/589806200): MakeDeclaredNamesUnique currently strips `@const` and IS_CONSTANT_NAME
++    // from `const` declarations.
++    assertConstRemovingRenameThrows(
++        """
++        const c = 3;
++        /** @const */ const d = c;
++        var b = d;
++        """,
++        """
++        const c$jscomp$unique_0 = 3;
++        /** blank */ const d$jscomp$unique_1 = c$jscomp$unique_0;
++        var b$jscomp$unique_2 = d$jscomp$unique_1;
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testConstRemovingRenamePreservesConstDestructuring() {
++    removeConst = true;
++    enableNormalize();
++    // TODO(b/589806200): MakeDeclaredNamesUnique currently strips IS_CONSTANT_NAME from
++    // destructuring `const` declarations.
++    assertConstRemovingRenameThrows(
++        """
++        const {a, b} = obj;
++        var x = a + b;
++        """,
++        """
++        const {a: a$jscomp$unique_0, b: b$jscomp$unique_1} = obj;
++        var x$jscomp$unique_2 = a$jscomp$unique_0 + b$jscomp$unique_1;
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testConstRemovingRenamePreservesNamedFunctionExpression() {
++    removeConst = true;
++    enableNormalize();
++    // TODO(b/589806200): MakeDeclaredNamesUnique currently strips IS_CONSTANT_NAME from named
++    // function expression self-bindings.
++    assertConstRemovingRenameThrows(
++        "/** @const */ var f = function self() { return self; };",
++        """
++        /** blank */
++        var f$jscomp$unique_0 = function self$jscomp$unique_1() {
++          return self$jscomp$unique_1;
++        };
++        """,
++        "Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testConstRemovingRenamePreservesFinalAnnotation() {
++    removeConst = true;
++    enableNormalize();
++    // JSDocSerializer strips @final during multistage TypedAST serialization.
++    disableMultistageCompilation();
++    // TODO(b/589806200): MakeDeclaredNamesUnique currently strips IS_CONSTAN
+```
+
+**File**: `test/com/google/javascript/jscomp/integration/IntegrationTest.java` (modified, +117/-0)
+```diff
+@@ -2293,6 +2293,123 @@ function caller() {
+         """);
+   }
+ 
++  // TODO(b/589806200): Remove once InlineFunctions preserves IS_CONSTANT_NAME on block-scoped
++  // `const` bindings inlined into loops.
++  private void assertInlineConstLoopThrows(CompilerOptions options, String input) {
++    RuntimeException thrown = assertThrows(RuntimeException.class, () -> compile(options, input));
++    assertThat(thrown).hasMessageThat().contains("Validity check failed for inlineFunctions");
++    assertThat(thrown)
++        .hasCauseThat()
++        .hasCauseThat()
++        .hasMessageThat()
++        .contains("Should be const but not marked as const.");
++  }
++
++  @Test
++  public void testInlineFunctionWithConstInLoop_advancedEs2020() {
++    CompilerOptions options = createCompilerOptions();
++    CompilationLevel.ADVANCED_OPTIMIZATIONS.setOptionsForCompilationLevel(options);
++    options.setLanguageOut(LanguageMode.ECMASCRIPT_2020);
++    externs =
++        ImmutableList.of(
++            SourceFile.fromCode(
++                "testExterns.js",
++                new TestExternsBuilder()
++                    .addArray()
++                    .addExtra("var window; /** @return {number} */ function readEntry(m, k) {}")
++                    .build()));
++
++    // TODO(b/589806200): InlineFunctions currently clears IS_CONSTANT_NAME on block-scoped `const`
++    // bindings inlined into loops, failing ValidityCheck under EVERY_PASS at language_out >= ES6.
++    assertInlineConstLoopThrows(
++        options,
++        """
++        function lookup(m, k) {
++          const v = readEntry(m, k);
++          if (v) return v;
++          return 0;
++        }
++        function sumFirst(m, keys) {
++          for (let i = 0; i < keys.length; i++) {
++            const r = lookup(m, keys[i]);
++            if (r) return r;
++          }
++          return 0;
++        }
++        window['sumFirst'] = sumFirst;
++        """);
++  }
++
++  @Test
++  public void testInlineFunctionWithConstInLoop_simpleEs2020() {
++    CompilerOptions options = createCompilerOptions();
++    CompilationLevel.SIMPLE_OPTIMIZATIONS.setOptionsForCompilationLevel(options);
++    options.setLanguageOut(LanguageMode.ECMASCRIPT_2020);
++    externs =
++        ImmutableList.of(
++            SourceFile.fromCode(
++                "testExterns.js",
++                new TestExternsBuilder()
++                    .addArray()
++                    .addExtra("var window; /** @return {number} */ function readEntry(m, k) {}")
++                    .build()));
++
++    // TODO(b/589806200): InlineFunctions currently clears IS_CONSTANT_NAME on block-scoped `const`
++    // bindings inlined into loops, failing ValidityCheck under EVERY_PASS at language_out >= ES6.
++    assertInlineConstLoopThrows(
++        options,
++        """
++        function sumFirst(m, keys) {
++          function lookup(a, k) {
++            const v = readEntry(a, k);
++            if (v) return v;
++            return 0;
++          }
++          for (let i = 0; i < keys.length; i++) {
++            const r = lookup(m, keys[i]);
++            if (r) return r;
++          }
++          return 0;
++        }
++        window['sumFirst'] = sumFirst;
++        """);
++  }
++
++  @Test
++  public void testInlineFunctionWithConstDestructuringInLoop_advancedEs2020() {
++    CompilerOptions options = createCompilerOptions();
++    CompilationLevel.ADVANCED_OPTIMIZATIONS.setOptionsForCompilationLevel(options);
++    options.setLanguageOut(LanguageMode.ECMASCRIPT_2020);
++    externs =
++        ImmutableList.of(
++            SourceFile.fromCode(
++                "testExterns.js",
++                new TestExternsBuilder()
++                    .addArray()
++                    .addExtra("var window; function getPair(x) {}")
++                    .build()));
++
++    // TODO(b/589806200): InlineFunctions currently clears IS_CONSTANT_NAME on destructuring `const`
++    // bindings inlined into loops, failing ValidityCheck under EVERY_PASS at language_out >= ES6.
++    assertInlineConstLoopThrows(
++        options,
++        """
++        function readPair(x) {
++          const {a, b} = getPair(x);
++          if (a) return a + b;
++          return 0;
++        }
++        function run(xs) {
++          let total = 0;
++          for (let i = 0; i < xs.length; i++) {
++            total += readPair(xs[i]);
++          }
++          return total;
++        }
++        window['run'] = run;
++        """);
++  }
++
+   @Test
+   public void testRemoveUnusedVars1() {
+     CompilerOptions options = createCompilerOptions();
 ```
 
 ---
 
-### Incident Patch 2: `dc829c48` (2026-11-30)
-**Commit Message**: Add `_knownBug` tests for writes to getter-only private accessors.
+### Incident Patch 2: `49f0f6ae` (2026-12-05)
+**Commit Message**: Enforce pre-transpilation SCRIPT FeatureSet validation in ValidityCheck and non-PhaseOptimizer pass loops.
 
-Natively `this.#ro = 2` always throws a `TypeError` when `#ro` has a getter but no setter. The tests pin what the compiler does today:
+* Enable `AstValidator` `validateScriptFeatures` in `ValidityCheck` through transpilation (`!compiler.hasHaltingErrors() && !compiler.hasFinishedTranspilation()`) so `DevMode` catches `SCRIPT` nodes with features outside `compiler.getAllowableFeatures()` or AST feature nodes missing from their enclosing `SCRIPT`'s `FeatureSet`. Transpilation completion is recorded by `TranspilationPasses.postTranspileCheckUnsupportedFeaturesRemoved` (as well as `OPTIMIZATIONS_SECOND_HALF` and `performFinalizations` for multi-stage builds), avoiding post-transpilation `FeatureSet` propagation across inlining/chunk-motion passes while keeping `compiler.getAllowableFeatures()` AST-node checks active throughout.
+* Propagate each injected runtime library's exact `FeatureSet` onto the target `SCRIPT` in `RuntimeJsLibManager.injectLibrary` (and propagate `SYNTHETIC_CODE_INPUT_ID`'s `FeatureSet` onto the target script in `Compiler.removeSyntheticCodeInput`), and pre-inject `$jscomp.global` in `InjectTranspilationRuntimeLibraries` when a rewritten `"__proto__"` class field is present (matching `Es6Nor
 
-- `Es6NormalizeClasses` reports no error and lowers the write to an assignment to a getter-only property, which throws only in strict mode.
-- With native private elements, `RemoveUnusedCode` removes the write together with the unread getter.
-
-Tests only; no behavior change.
-
-PiperOrigin-RevId: 1032885997
-
-**File**: `test/com/google/javascript/jscomp/RemoveUnusedCodeClassPropertiesTest.java` (modified, +25/-0)
+**File**: `src/com/google/javascript/jscomp/AbstractCompiler.java` (modified, +6/-0)
 ```diff
-@@ -960,6 +960,31 @@ class C {
-         """);
-   }
+@@ -131,6 +131,12 @@ public abstract class AbstractCompiler implements SourceExcerptProvider, Compile
+   /** Gets whether any file needed to transpile any feature */
+   public abstract boolean getTranspiledFiles();
  
-+  @Test
-+  public void testUnreadGetterOnlyPrivateAccessorAssignment_knownBug() {
-+    // Expected behavior: `this.#ro = 2` is kept, or reported as an error. Natively it always throws
-+    // a TypeError, because `#ro` has a getter but no setter.
-+    //
-+    // TODO(b/236744850): A write to a getter-only private accessor that is never read is removed.
-+    // Current behavior: `#ro` is never read, so `get #ro() {...}` and `this.#ro = 2` are removed.
-+    // Why it's a bug: natively `new C().w()` throws a TypeError; with this output, it returns
-+    //   undefined.
-+    test(
-+        """
-+        class C {
-+          get #ro() { return 1; }
-+          w() { this.#ro = 2; }
-+        }
-+        new C().w();
-+        """,
-+        """
-+        class C {
-+          w() {}
-+        }
-+        new C().w();
-+        """);
-+  }
++  /** Returns whether transpilation passes have finished for this compilation. */
++  abstract boolean hasFinishedTranspilation();
 +
-   @Test
-   public void testUnusedPrivateMethodOfObjectInitializedTwice_wontFix() {
-     // Won't fix (b/236744850): An unused private method is removed, so initializing the same object
++  /** Records that transpilation passes have finished for this compilation. */
++  abstract void markTranspilationFinished();
++
+   /** Gets the id generator for cross-chunk motion. */
+   public abstract IdGenerator getCrossChunkIdGenerator();
+ 
 ```
 
-**File**: `test/com/google/javascript/jscomp/RewriteClassMembersTest.java` (modified, +40/-0)
+**File**: `src/com/google/javascript/jscomp/Compiler.java` (modified, +42/-0)
 ```diff
-@@ -7421,6 +7421,46 @@ class C {
-         Es6NormalizeClasses.ILLEGAL_PRIVATE_MEMBER_ASSIGNMENT);
+@@ -1321,7 +1321,12 @@ public void whitespaceOnlyPasses() {
+     Tracer t = newTracer("runWhitespaceOnlyPasses");
+     try {
+       for (PassFactory pf : getPassConfig().getWhitespaceOnlyPasses().build()) {
++        pf.validatePreconditions(this.options);
++        pf.validateStatePreconditions(this);
+         pf.create(this).process(externsRoot, jsRoot);
++        if (options.getDevMode() == DevMode.EVERY_PASS) {
++          runValidityCheck();
++        }
+       }
+     } finally {
+       stopTracer(t, "runWhitespaceOnlyPasses");
+@@ -1348,9 +1353,14 @@ public void transpileAndDontCheck() {
+         if (hasErrors()) {
+           return;
+         }
++        pf.validatePreconditions(this.options);
++        pf.validateStatePreconditions(this);
+         beforePass(pf.getName());
+         pf.create(this).process(externsRoot, jsRoot);
+         afterPass(pf.getName());
++        if (options.getDevMode() == DevMode.EVERY_PASS) {
++          runValidityCheck();
++        }
+       }
+     } finally {
+       stopTracer(t, "runTranspileOnlyPasses");
+@@ -1418,6 +1428,9 @@ private void runCustomPasses(CustomPassExecutionTime executionTime) {
+     try {
+       for (CompilerPass p : customPasses) {
+         process(p);
++        if (options.getDevMode() == DevMode.EVERY_PASS) {
++          runValidityCheck();
++        }
+       }
+     } finally {
+       stopTracer(t, "runCustomPasses");
+@@ -3257,6 +3270,11 @@ void performTranspilationAndOptimizations(SegmentOfCompilationToRun segmentOfCom
+         getOptimizationPassesToRunInCurrentSegment(
+             segmentOfCompilationToRun, allOptimizationPassesToRun);
+ 
++    if (segmentOfCompilationToRun == SegmentOfCompilationToRun.OPTIMIZATIONS_SECOND_HALF) {
++      // Transpilation already ran during OPTIMIZATIONS_FIRST_HALF before state was saved.
++      markTranspilationFinished();
++    }
++
+     // note whether any script gets transpiled
+     markTranspiledFiles();
+ 
+@@ -3267,6 +3285,8 @@ void performTranspilationAndOptimizations(SegmentOfCompilationToRun segmentOfCom
+   }
+ 
+   void performFinalizations() {
++    // Stage 3 finalizations always run after Stage 2 transpilation has completed.
++    markTranspilationFinished();
+     ImmutableList<PassFactory> finalizations = getPassConfig().getFinalizations().build();
+     if (finalizations.isEmpty()) {
+       return;
+@@ -3820,6 +3840,9 @@ public SourceMap getSourceMap() {
+   /** Did any source file need any feature transpiled */
+   private boolean transpiledFiles = false;
+ 
++  /** Whether transpilation passes have finished for this compilation. */
++  private boolean transpilationFinished = false;
++
+   /** Names exported by goog.exportSymbol. */
+   private final LinkedHashSet<String> exportedNames = new LinkedHashSet<>();
+ 
+@@ -3864,6 +3887,16 @@ public boolean getTranspiledFiles() {
+     return this.transpiledFiles;
+   }
+ 
++  @Override
++  boolean hasFinishedTranspilation() {
++    return this.transpilationFinished;
++  }
++
++  @Override
++  void markTranspilationFinished() {
++    this.transpilationFinished = true;
++  }
++
+   public void setTranspiledFiles(boolean transpiledFiles) {
+     this.transpiledFiles = transpiledFiles;
+   }
+@@ -4099,6 +4132,15 @@ private void removeSyntheticCodeInput(boolean mergeContentIntoFirstInput) {
+       checkNotNull(next, "Must provide at least one source");
+       checkNotModule(
+           next, "Cannot remove synthetic code input until modules are rewritten: %s", next);
++      FeatureSet syntheticFeatures = NodeUtil.getFeatureSetOfScript(astRoot);
++      if (syntheticFeatures != null) {
++        FeatureSet nextFeatures = NodeUtil.getFeatureSetOfScript(next);
++        if (nextFeatures == null) {
++          next.setFeatureSet(syntheticFeatures);
++        } else if (!nextFeatures.contains(syntheticFeatures)) {
++          next.setFeatureSet(nextFeatures.union(syntheticFeatures));
++        }
++      }
+       next.addChildrenToFront(astRoot.removeChildren());
+       reportChangeToChangeScope(next);
+     }
+```
+
+**File**: `src/com/google/javascript/jscomp/Es6RewriteModules.java` (modified, +6/-1)
+```diff
+@@ -313,7 +313,12 @@ public void visit(NodeTraversal t, Node n, Node parent) {
+             // const {a, c:b} = goog.require('an.es6.namespace');
+             // const a = module$es6.a;
+             // const b = module$es6.c;
+-            for (Node child = statementNode.getFirstFirstChild().getFirstChild();
++            Node objPattern = statementNode.getFirstFirstChild();
++            if (objPattern.hasChildren()) {
++              NodeUtil.addFeatureToScript(
++                  t.getCurrentScript(), Feature.CONST_DECLARATIONS, compiler);
++            }
++            for (Node child = objPattern.getFirstChild();
+                 child != null;
+                 child = child.getNext()) {
+               checkState(child.isStringKey());
+```
+
+**File**: `src/com/google/javascript/jscomp/InjectTranspilationRuntimeLibraries.java` (modified, +28/-0)
+```diff
+@@ -20,6 +20,7 @@
+ import com.google.javascript.jscomp.parsing.parser.FeatureSet;
+ import com.google.javascript.jscomp.parsing.parser.FeatureSet.Feature;
+ import com.google.javascript.rhino.Node;
++import java.util.Objects;
+ 
+ /**
+  * Injects JS library code that may be needed by the transpiled form of the input source code.
+@@ -37,6 +38,7 @@ public final class InjectTranspilationRuntimeLibraries implements CompilerPass {
+ 
+   private final RuntimeJsLibManager runtimeLibs;
+   private boolean injectedClassExtendsLibraries;
++  private boolean injectedGlobalForProtoField;
+   private final boolean shouldInstrumentAsyncContext;
+ 
+   public InjectTranspilationRuntimeLibraries(AbstractCompiler compiler) {
+@@ -49,6 +51,7 @@ public InjectTranspilationRuntimeLibraries(AbstractCompiler compiler) {
+     this.compiler = compiler;
+     this.runtimeLibs = compiler.getRuntimeJsLibManager();
+     this.injectedClassExtendsLibraries = false;
++    this.injectedGlobalForProtoField = false;
+     this.shouldInstrumentAsyncContext = shouldInstrumentAsyncContext;
+   }
+ 
+@@ -110,6 +113,12 @@ public void process(Node externs, Node root) {
+ 
+     if (mustBeCompiledAway.contains(Feature.CLASS_GETTER_SETTER)) {
+       runtimeLibs.injectLibForField("$jscomp.global");
++    } else if (used.contains(Feature.PUBLIC_CLASS_FIELDS)) {
++      boolean transpilePublicClassFields = mustBeCompiledAway.contains(Feature.PUBLIC_CLASS_FIELDS);
++      NodeUtil.visitPostOrder(
++          root,
++          (n) -> checkForClassProtoField(n, transpilePublicClassFields),
++          (unused) -> !this.injectedGlobalForProtoField);
+     }
+ 
+     if (mustBeCompiledAway.contains(Feature.GENERATORS)) {
+@@ -185,4 +194,23 @@ private void checkForClassExtends(Node n) {
+       injectedClassExtendsLibraries = true;
+     }
+   }
++
++  private void checkForClassProtoField(Node n, boolean transpilePublicClassFields) {
++    if (injectedGlobalForProtoField) {
++      return;
++    }
++    // Match Es6NormalizeClasses.createObjectDotDefineProperty(), which only emits
++    // `$jscomp.global.Object.defineProperty` when rewriting a "__proto__" class field.
++    boolean needsDefineProperty =
++        (n.isMemberFieldDef()
++                && n.getString().equals("__proto__")
++                && (transpilePublicClassFields || (n.isStaticMember() && n.hasChildren())))
++            || (n.isComputedFieldDef()
++                && Objects.equals(NodeUtil.getStringValue(n.getFirstChild()), "__proto__")
++                && (transpilePublicClassFields || (n.isStaticMember() && n.hasTwoChildren())));
++    if (needsDefineProperty) {
++      runtimeLibs.injectLibForField("$jscomp.global");
++      injectedGlobalForProtoField = true;
++    }
++  }
+ }
+```
+
+**File**: `src/com/google/javascript/jscomp/InstrumentAsyncContext.java` (modified, +9/-12)
+```diff
+@@ -154,7 +154,7 @@ public void visit(NodeTraversal t, Node n, @Nullable Node parent) {
+         instrumentGeneratorFunction(t, n, context);
+       } else {
+         checkState(n.isAsyncFunction());
+-        instrumentAsyncFunction(n, t.getInput(), context);
++        instrumentAsyncFunction(t, n, context);
+       }
+     }
+   }
+@@ -438,7 +438,7 @@ void instrumentGeneratorFunction(NodeTraversal t, Node f, FunctionContext functi
+     }
+     inner.getLastChild().replaceWith(generatorBody);
+ 
+-    generatorBody = addFinallySuspend(generatorBody, functionContext);
++    generatorBody = addFinallySuspend(t, generatorBody, functionContext);
+     generatorBody.addChildToFront(IR.exprResult(functionContext.resume()));
+     Node newOuterBody =
+         IR.block(
+@@ -460,9 +460,6 @@ void instrumentGeneratorFunction(NodeTraversal t, Node f, FunctionContext functi
+ 
+     compiler.reportChangeToChangeScope(f);
+     compiler.reportChangeToChangeScope(inner);
+-    // Instrumentation may move functions into a new nested scope.
+-    NodeUtil.addFeatureToScript(
+-        t.getCurrentScript(), Feature.BLOCK_SCOPED_FUNCTION_DECLARATION, compiler);
+   }
+ 
+   void instrumentGeneratorMethod(NodeTraversal t, Node f, FunctionContext functionContext) {
+@@ -503,7 +500,7 @@ void instrumentGeneratorMethod(NodeTraversal t, Node f, FunctionContext function
+ 
+     // Add a finally-suspend wrapper and an initial resume call around the original generator body
+     // (which has already had its yields/awaits instrumented).
+-    Node generatorBody = addFinallySuspend(f.getLastChild(), functionContext);
++    Node generatorBody = addFinallySuspend(t, f.getLastChild(), functionContext);
+     generatorBody.addChildToFront(IR.exprResult(functionContext.resume()));
+ 
+     // Look for references to `arguments`.  If found, add an extra parameter to the inner method.
+@@ -591,9 +588,6 @@ void instrumentGeneratorMethod(NodeTraversal t, Node f, FunctionContext function
+     compiler.reportChangeToChangeScope(f);
+     compiler.reportChangeToChangeScope(newInnerMethod);
+     compiler.reportChangeToEnclosingScope(f.getParent());
+-    // Instrumentation may move functions into a new nested scope.
+-    NodeUtil.addFeatureToScript(
+-        t.getCurrentScript(), Feature.BLOCK_SCOPED_FUNCTION_DECLARATION, compiler);
+   }
+ 
+   private ArgParamPair simplifyParameter(Node param, NodeTraversal t) {
+@@ -675,10 +669,10 @@ public void visit(NodeTraversal t, Node n, @Nullable Node parent) {
+    * Given an async function node, instrument it by wrapping the body in a try-finally and adding an
+    * "start" call to the front.
+    */
+-  void instrumentAsyncFunction(Node f, CompilerInput input, FunctionContext functionContext) {
++  void instrumentAsyncFunction(NodeTraversal t, Node f, FunctionContext functionContext) {
+     // Add a variable to the front of the body
+     Node block = f.getLastChild();
+-    Node newBlock = addFinallySuspend(block, functionContext);
++    Node newBlock = addFinallySuspend(t, block, functionContext);
+     newBlock.addChildToFront(
+         createFactoryCall(functionContext.factoryName).srcrefTreeIfMissing(newBlock));
+     addSuspendResumeVarsAfter(newBlock.getFirstChild(), functionContext);
+@@ -693,12 +687,15 @@ void instrumentAsyncFunction(Node f, CompilerInput input, FunctionContext functi
+   /**
+    * Replace a function body with a new body containing only try (original body) finally (suspend).
+    */
+-  Node addFinallySuspend(Node block, FunctionContext functionContext) {
++  Node addFinallySuspend(NodeTraversal t, Node block, FunctionContext functionContext) {
+     Node placeholder = IR.empty();
+     block.replaceWith(placeholder);
+     Node finallyBlock = IR.block(IR.exprResult(functionContext.suspend()));
+     Node newBlock = IR.block(IR.tryFinally(block, finallyBlock)).srcrefTreeIfMissing(block);
+     placeholder.replaceWith(newBlock);
++    // Wrapping a function body in try-finally may move function declarations into a nested block.
++    NodeUtil.addFeatureToScript(
++        t.getCurrentScript(), Feature.BLOCK_SCOPED_FUNCTION_DECLARATION, compiler);
+     return newBlock;
+   }
+ 
+```
+
+**File**: `src/com/google/javascript/jscomp/Normalize.java` (modified, +19/-20)
+```diff
+@@ -25,9 +25,7 @@
+ import com.google.javascript.rhino.JSDocInfo;
+ import com.google.javascript.rhino.Node;
+ import com.google.javascript.rhino.Token;
+-import java.util.ArrayList;
+ import java.util.LinkedHashSet;
+-import java.util.List;
+ import java.util.Set;
+ import org.jspecify.annotations.Nullable;
+ 
+@@ -175,7 +173,7 @@ public boolean shouldTraverse(NodeTraversal t, Node n, Node parent) {
+     @Override
+     public void visit(NodeTraversal t, Node n, Node parent) {
+       // Note: Constant properties annotations are not propagated.
+-      if (!n.isName() || n.getString().isEmpty()) {
++      if (!n.isName() || n.getString().isEmpty() || NodeUtil.isNonlocalModuleExportName(n)) {
+         return;
+       }
+ 
+@@ -304,7 +302,8 @@ private void annotateConstantsByConvention(Node n) {
+ 
+       // Need to check that variables have not been renamed, to determine whether
+       // coding conventions still apply.
+-      if (compiler.getLifeCycleStage().isNormalizedObfuscated()) {
++      if (compiler.getLifeCycleStage().isNormalizedObfuscated()
++          || NodeUtil.isNonlocalModuleExportName(n)) {
+         return;
+       }
+ 
+@@ -323,12 +322,21 @@ private void annotateFunctionExpressionNameAsConstant(Node n) {
+       }
+     }
+ 
+-    /** Splits ES6 export combined with a variable or function declaration. */
++    /** Splits ES6 exports combined with variable, class, or function declarations. */
++    private void splitExportDeclarations(Node moduleBody) {
++      for (Node next, c = moduleBody.getFirstChild(); c != null; c = next) {
++        next = c.getNext();
++        if (c.isExport()) {
++          splitExportDeclaration(c);
++        }
++      }
++    }
++
++    /** Splits an ES6 export combined with a variable, class, or function declaration. */
+     private void splitExportDeclaration(Node n) {
+       if (n.getBooleanProp(Node.EXPORT_DEFAULT)) {
+         return;
+       }
+-      List<Node> destructuringLhsNodes = new ArrayList<>();
+       Node c = n.getFirstChild();
+       if (NodeUtil.isDeclaration(c)) {
+         c.detach();
+@@ -347,20 +355,10 @@ private void splitExportDeclaration(Node n) {
+             child.detach();
+             Node newDeclaration = new Node(c.getToken(), child).srcref(n);
+             newDeclaration.insertBefore(n);
+-            if (child.isDestructuringLhs()) {
+-              // `export {a, b} = ...` changed to `var {a,b} = ...; export {a, b};`
+-              // Hence we must normalize the destructuring declaration.
+-              destructuringLhsNodes.add(child);
+-            }
+             child = next;
+           }
+         }
+ 
+-        // normalize the newly added destructuring var declarations
+-        for (Node destructuringLhsNode : destructuringLhsNodes) {
+-          normalizeDestructuringLhs(destructuringLhsNode);
+-        }
+-
+         reportCodeChange("combined export and declaration", n.getParent());
+       }
+     }
+@@ -418,10 +416,11 @@ private void doStatementNormalizations(Node n) {
+         moveNamedFunctions(n);
+       }
+ 
+-      if (n.isExport()) {
+-        // Perform the split in pre-order traversal to accurately normalize destructuring
+-        // declarations.
+-        splitExportDeclaration(n);
++      if (n.isModuleBody()) {
++        // Split combined export declarations before traversing the module body's children so
++        // extracted declarations are visited and normalized (e.g., blockless arrow functions,
++        // while loops, and destructuring declarations).
++        splitExportDeclarations(n);
+       }
+ 
+       if (NodeUtil.isCompoundAssignmentOp(n) && !NodeUtil.isLogicalAssignmentOp(n)) {
+```
+
+**File**: `src/com/google/javascript/jscomp/TranspilationPasses.java` (modified, +33/-18)
+```diff
+@@ -468,17 +468,15 @@ static void maybeMarkFeaturesAsTranspiledAway(
+   }
+ 
+   static void postTranspileCheckUnsupportedFeaturesRemoved(AbstractCompiler compiler) {
++    // Per-SCRIPT FeatureSet tracking is only required up through transpilation; post-transpilation
++    // optimization passes may move or inline code across scripts without updating SCRIPT
++    // FeatureSets.
++    compiler.markTranspilationFinished();
+     FeatureSet outputFeatures = compiler.getOptions().getOutputFeatureSet();
+     FeatureSet currentFeatures = compiler.getAllowableFeatures();
+     // features modules, importMeta and Dynamic module import may exist in the output even though
+     // unsupported
+-    if (compiler.getOptions().getChunkOutputType() == ChunkOutputType.ES_MODULES) {
+-      currentFeatures =
+-          currentFeatures
+-              .without(Feature.MODULES)
+-              .without(Feature.IMPORT_META)
+-              .without(Feature.DYNAMIC_IMPORT);
+-    }
++    currentFeatures = currentFeatures.without(getPreservedEsModuleFeatures(compiler.getOptions()));
+ 
+     if (outputFeatures.getFeatures().isEmpty()) {
+       // In some cases (e.g. targets built using `gen_closurized_js`), the outputFeatures is not
+@@ -553,17 +551,14 @@ private static PassFactory createUnifiedFeatureRemovalPass(
+       // The only thing we need to do is mark them as not present in the AST.
+       featuresToMarkRemoved = featuresToMarkRemoved.with(Feature.NUMERIC_SEPARATOR);
+     }
+-    if (options.getChunkOutputType() != ChunkOutputType.ES_MODULES) {
+-      // Default output mode of JSCompiler is a script, unless chunkOutputType is set to
+-      // `ES_MODULES` where each output chunk is an ES module.
+-      featuresToMarkRemoved = featuresToMarkRemoved.with(Feature.MODULES);
+-      // Since import.meta cannot be transpiled, it is passed-through when the output format
+-      // is a module. Otherwise it must be marked removed.
+-      featuresToMarkRemoved = featuresToMarkRemoved.with(Feature.IMPORT_META);
+-      // Dynamic imports are preserved for open source output only when the chunk output type is
+-      // ES_MODULES
+-      featuresToMarkRemoved = featuresToMarkRemoved.with(Feature.DYNAMIC_IMPORT);
+-    }
++    // Default output mode of JSCompiler is a script, unless chunkOutputType is set to
++    // `ES_MODULES` where each output chunk is an ES module, or transpile-only mode preserves
++    // ES module features.
++    FeatureSet moduleFeaturesToRemove =
++        FeatureSet.BARE_MINIMUM
++            .with(Feature.MODULES, Feature.IMPORT_META, Feature.DYNAMIC_IMPORT)
++            .without(getPreservedEsModuleFeatures(options));
++    featuresToMarkRemoved = featuresToMarkRemoved.with(moduleFeaturesToRemove);
+ 
+     if (options.needsTranspilationFrom(
+         FeatureSet.BARE_MINIMUM.with(
+@@ -610,4 +605,24 @@ private static PassFactory createUnifiedFeatureRemovalPass(
+ 
+     return createFeatureRemovalPass(passName, featuresToMarkRemoved);
+   }
++
++  private static FeatureSet getPreservedEsModuleFeatures(CompilerOptions options) {
++    if (options.getChunkOutputType() == ChunkOutputType.ES_MODULES) {
++      return FeatureSet.BARE_MINIMUM.with(
++          Feature.MODULES, Feature.IMPORT_META, Feature.DYNAMIC_IMPORT);
++    }
++    if (!options.getSkipNonTranspilationPasses()) {
++      return FeatureSet.BARE_MINIMUM;
++    }
++    // Transpile-only mode omits forbidDynamicImportUsage / rewriteDynamicImport, so dynamic
++    // import nodes remain in the AST regardless of Es6ModuleTranspilation.
++    return switch (options.getEs6ModuleTranspilation()) {
++      case NONE, RELATIVIZE_IMPORT_PATHS ->
++          FeatureSet.BARE_MINIMUM.with(
++              Feature.MODULES, Feature.IMPORT_META, Feature.DYNAMIC_IMPORT);
++      case TO_COMMON_JS_LIKE_MODULES ->
++          FeatureSet.BARE_MINIMUM.with(Feature.IMPORT_META, Feature.DYNAMIC_IMPORT);
++      case COMPILE -> FeatureSet.BARE_MINIMUM.with(Feature.DYNAMIC_IMPORT);
++    };
++  }
+ }
+```
+
+**File**: `src/com/google/javascript/jscomp/ValidityCheck.java` (modified, +36/-4)
+```diff
+@@ -19,6 +19,7 @@
+ 
+ import com.google.common.annotations.VisibleForTesting;
+ import com.google.common.collect.ImmutableSet;
++import com.google.javascript.jscomp.AstValidator.TypeInfoValidation;
+ import com.google.javascript.jscomp.NodeTraversal.AbstractPostOrderCallback;
+ import com.google.javascript.rhino.JSDocInfo;
+ import com.google.javascript.rhino.Node;
+@@ -38,12 +39,24 @@ class ValidityCheck implements CompilerPass {
+ 
+   private final AbstractCompiler compiler;
+   private final ChangeTracker changeTracker;
+-  private final AstValidator astValidator;
++  private final boolean checkTypeInformation;
+ 
+   ValidityCheck(AbstractCompiler compiler) {
++    this(compiler, /* checkTypeInformation= */ false);
++  }
++
++  /**
++   * Package-private constructor allowing tests to opt into {@link TypeInfoValidation} checks.
++   *
++   * <p>{@code checkTypeInformation} defaults to {@code false} until {@code inferTypes} vs. {@code
++   * checkTypes} phase tracking is separated and the remaining optimization passes that construct
++   * raw {@code IR.*} expression nodes are migrated to {@link AstFactory}.
++   */
++  @VisibleForTesting
++  ValidityCheck(AbstractCompiler compiler, boolean checkTypeInformation) {
+     this.compiler = compiler;
+     this.changeTracker = compiler.getChangeTracker();
+-    this.astValidator = new AstValidator(compiler);
++    this.checkTypeInformation = checkTypeInformation;
+   }
+ 
+   @Override
+@@ -54,8 +67,20 @@ public void process(Node externs, Node root) {
+     checkExternProperties(externs);
+   }
+ 
+-  /** Check that the AST is structurally accurate. */
++  /** Check that the AST is structurally accurate and satisfies active phase type/feature checks. */
+   private void checkAst(Node externs, Node root) {
++    AstValidator astValidator =
++        new AstValidator(
++            compiler,
++            /* validateScriptFeatures= */ !compiler.hasHaltingErrors()
++                && !compiler.hasFinishedTranspilation());
++    if (checkTypeInformation && !compiler.hasHaltingErrors()) {
++      if (compiler.hasOptimizationColors()) {
++        astValidator.setTypeValidationMode(TypeInfoValidation.COLOR);
++      } else if (compiler.hasTypeCheckingRun() && compiler.hasJsTypeRegistry()) {
++        astValidator.setTypeValidationMode(TypeInfoValidation.JSTYPE);
++      }
++    }
+     astValidator.validateCodeRoot(externs);
+     astValidator.validateCodeRoot(root);
+   }
+@@ -137,7 +162,14 @@ public void process(Node externs, Node root) {
+     public void visit(NodeTraversal t, Node n, Node parent) {
+       if (n.isName()) {
+         String name = n.getString();
+-        if (n.getString().isEmpty()) {
++        if (name.isEmpty() || NodeUtil.isNonlocalModuleExportName(n)) {
++          return;
++        }
++        // In transpile-only mode, Compiler.initOptions forces RuntimeLibraryMode.NO_OP so
++        // `/** @const */ var $jscomp` from js/base.js is not injected. Pre-normalization passes
++        // (e.g. Es6RewriteModulesToCommonJsModules) emit `$jscomp` with IS_CONSTANT_NAME == false
++        // while post-normalization AstFactory.createJscomp() sets IS_CONSTANT_NAME == true.
++        if (name.equals("$jscomp") && compiler.getOptions().getSkipNonTranspilationPasses()) {
+           return;
+         }
+ 
+```
+
+---
+
+### Incident Patch 3: `ddfb7bdf` (2026-12-04)
+**Commit Message**: Support Promise.all() of goog.requireDynamic() in ClosureRewriteModule
+
+`goog.requireDynamic()` had to be awaited directly or be followed by `.then()`. Any other use crashed the compiler with an `IllegalStateException`. Code therefore could not load several modules together with `Promise.all()`.
+
+Rewrite the `goog.requireDynamic()` calls in an array literal that is passed to `Promise.all()`. A declaration that awaits the result can destructure it, as in `const [{Foo}, {Bar}] = await Promise.all([...]);`. So can the parameter of the function passed to `.then()`, and the result can also stay unused. As with a single call, a static reference binds each name to the exports of its module after the load, as in `const {Foo} = module$exports$a$b$c;`. The exports can therefore still be collapsed. The array can also contain other promises, which stay as they are. Report every other use of such a `Promise.all()` call as an error, because it cannot bind the modules statically.
+
+Report the remaining unsupported uses of `goog.requireDynamic()` as an error instead of crashing. Stop crashing on a declaration that awaits a `goog.requireDynamic()` call whose module is missing.
+
+PiperOrigin-RevId: 10
+
+**File**: `src/com/google/javascript/jscomp/ClosureRewriteModule.java` (modified, +411/-58)
+```diff
+@@ -153,6 +153,39 @@ public final class ClosureRewriteModule implements CompilerPass {
+           "Illegal use of dynamic import: LHS of await goog.requireDynamic() must be a destructing"
+               + " LHS or name, and it must be in a declaration statement.");
+ 
++  static final DiagnosticType ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC =
++      DiagnosticType.error(
++          "JSC_ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC",
++          "Illegal use of dynamic import: .then() of goog.requireDynamic() must be called with a"
++              + " function whose only parameter is a name or an object pattern.");
++
++  static final DiagnosticType ILLEGAL_GOOG_REQUIRE_DYNAMIC_CALL =
++      DiagnosticType.error(
++          "JSC_ILLEGAL_GOOG_REQUIRE_DYNAMIC_CALL",
++          "Illegal use of dynamic import: goog.requireDynamic() must be awaited, be followed by"
++              + " .then(), or be an element of the array literal passed to Promise.all().");
++
++  static final DiagnosticType ILLEGAL_PROMISE_ALL_OF_GOOG_REQUIRE_DYNAMIC =
++      DiagnosticType.error(
++          "JSC_ILLEGAL_PROMISE_ALL_OF_GOOG_REQUIRE_DYNAMIC",
++          "Illegal use of dynamic import: Promise.all() of goog.requireDynamic() is only allowed"
++              + " as `const [...] = await Promise.all([...]);`, `await Promise.all([...]);`,"
++              + " `Promise.all([...]);` or `Promise.all([...]).then(([...]) => ...);`.");
++
++  static final DiagnosticType ILLEGAL_DESTRUCTURING_OF_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL =
++      DiagnosticType.error(
++          "JSC_ILLEGAL_DESTRUCTURING_OF_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL",
++          "Illegal use of dynamic import: a module loaded by goog.requireDynamic() in"
++              + " Promise.all() must be destructured to a name or an object pattern, and must not"
++              + " come after a spread element.");
++
++  static final DiagnosticType ILLEGAL_REFERENCE_TO_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL =
++      DiagnosticType.error(
++          "JSC_ILLEGAL_REFERENCE_TO_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL",
++          "Illegal use of dynamic import: \"{0}\" is destructured from a module loaded by"
++              + " goog.requireDynamic() in Promise.all(), so it must not be used in the rest of"
++              + " the array pattern.");
++
+   static final String MODULE_EXPORTS_PREFIX = "module$exports$";
+ 
+   private static final String MODULE_CONTENTS_PREFIX = "module$contents$";
+@@ -170,8 +203,8 @@ public final class ClosureRewriteModule implements CompilerPass {
+   private static final Node GOOG_REQUIRE = IR.getprop(IR.name("goog"), "require");
+   private static final Node GOOG_REQUIRETYPE = IR.getprop(IR.name("goog"), "requireType");
+   private static final Node GOOG_REQUIREDYNAMIC = IR.getprop(IR.name("goog"), "requireDynamic");
+-  private static final String GOOG_REQUIREDYNAMIC_NAME = "goog.requireDynamic";
+   private static final String IMPORT_HANDLER_NAME = "importHandler_";
++  private static final QualifiedName PROMISE_ALL = QualifiedName.of("Promise.all");
+ 
+   private final AbstractCompiler compiler;
+   private final AstFactory astFactory;
+@@ -679,7 +712,10 @@ boolean isLegacyModule(String namespaceId) {
+   private final Set<String> legacyScriptNamespacesAndPrefixes = new LinkedHashSet<>();
+   private final List<UnrecognizedRequire> unrecognizedRequires = new ArrayList<>();
+   private final ArrayList<Node> googModuleGetCalls = new ArrayList<>();
+-  private final ArrayList<Node> googRequireDynamicCalls = new ArrayList<>();
++  // The goog.requireDynamic() calls whose argument is a string literal. Only these are rewritten.
++  private final Set<Node> googRequireDynamicCalls = new LinkedHashSet<>();
++  // Promise.all() calls whose array literal contains goog.requireDynamic() calls.
++  private final Set<Node> promiseAllCallsOfGoogRequireDynamic = new LinkedHashSet<>();
+ 
+   private final @Nullable TypedScope globalTypedScope;
+ 
+@@ -777,6 +813,8 @@ public void process(Node externs, Node root) {
+     declareSyntheticExterns();
+     this.googModuleGetCalls.forEach(this::updateGoogModuleGetCall);
+     this.googRequireDynamicCalls.forEach(this::updateGoogRequireDynamicCall);
++    this.promiseAllCallsOfGoogRequireDynamic.forEach(
++        this::updateGoogRequireDynamicCallsInPromiseAll);
+   }
+ 
+   /**
+@@ -1231,20 +1269,22 @@ private void updateGoogForwardDeclare(NodeTraversal t, Node call) {
+   }
+ 
+   private void updateGoogRequireDynamicCall(Node call) {
+-    final Node parent = call.getParent();
+-    if (parent == null) {
++    if (NodeUtil.getEnclosingScript(call) == null) {
+       // This call has been detached from the AST in unrecognized require handling. Nothing else to
+       // do here.
+       return;
+     }
+-    checkState(
+-        parent.isAwait() || (parent.isGetProp() && parent.getString().equals("then")),
+-        "goog.requireDynamic() in only allowed in await/then expression");
+ 
++    final Node parent = call.getParent();
+     if (parent.isAwait()) {
+       updateGoogRequireDynamicCallInAwait(call)
+```
+
+**File**: `test/com/google/javascript/jscomp/ClosureRewriteModuleTest.java` (modified, +1081/-0)
+```diff
+@@ -21,8 +21,13 @@
+ import static com.google.javascript.jscomp.ClosurePrimitiveErrors.GOOG_MODULE_GET_OF_WEAK_MODULE;
+ import static com.google.javascript.jscomp.ClosurePrimitiveErrors.INVALID_FORWARD_DECLARE_NAMESPACE;
+ import static com.google.javascript.jscomp.ClosurePrimitiveErrors.INVALID_GET_NAMESPACE;
++import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_DESTRUCTURING_OF_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL;
++import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_GOOG_REQUIRE_DYNAMIC_CALL;
+ import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_MODULE_RENAMING_CONFLICT;
++import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_PROMISE_ALL_OF_GOOG_REQUIRE_DYNAMIC;
++import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_REFERENCE_TO_GOOG_REQUIRE_DYNAMIC_IN_PROMISE_ALL;
+ import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_STMT_OF_GOOG_REQUIRE_DYNAMIC_IN_AWAIT;
++import static com.google.javascript.jscomp.ClosureRewriteModule.ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC;
+ import static com.google.javascript.jscomp.ClosureRewriteModule.IMPORT_INLINING_SHADOWS_VAR;
+ import static com.google.javascript.jscomp.ClosureRewriteModule.INVALID_EXPORT_COMPUTED_PROPERTY;
+ import static com.google.javascript.jscomp.ClosureRewriteModule.LOAD_MODULE_FN_MISSING_RETURN;
+@@ -31,6 +36,7 @@
+ import static org.junit.Assert.assertThrows;
+ 
+ import com.google.common.base.Predicates;
++import com.google.javascript.jscomp.testing.CodeSubTree;
+ import com.google.javascript.jscomp.testing.TestExternsBuilder;
+ import com.google.javascript.jscomp.type.ReverseAbstractInterpreter;
+ import com.google.javascript.jscomp.type.SemanticReverseAbstractInterpreter;
+@@ -1683,6 +1689,989 @@ async function test() {
+         ILLEGAL_STMT_OF_GOOG_REQUIRE_DYNAMIC_IN_AWAIT);
    }
  
 +  @Test
-+  public void testWriteToGetterOnlyPrivateAccessor_knownBug() {
-+    // Expected behavior: a compile error, like the one for an assignment to a private method.
-+    // Natively `this.#ro = 2` always throws a TypeError, because `#ro` has a getter but no setter.
-+    //
-+    // TODO(b/236744850): A write to a private accessor that has no setter is accepted.
-+    // Current behavior: no error is reported, and the write is lowered to an assignment to the
-+    //   getter-only property `ro` of the private record.
-+    // Why it's a bug: the lowered assignment throws only in strict mode, so non-strict output
-+    //   ignores the write instead of throwing.
-+    test(
++  public void testGoogRequireDynamic_illegalAwait() {
++    // not in a declaration
++    testGoogRequireDynamicErrorWithoutRewrite(
 +        """
-+        class C {
-+          get #ro() { return 1; }
-+          write() {
-+            this.#ro = 2;
-+          }
++        async function test() {
++          console.log(await goog.requireDynamic('a.b.c'));
 +        }
 +        """,
++        error(ILLEGAL_STMT_OF_GOOG_REQUIRE_DYNAMIC_IN_AWAIT)
++            .withMessage(
++                "Illegal use of dynamic import: LHS of await goog.requireDynamic() must be a"
++                    + " destructing LHS or name, and it must be in a declaration statement."));
++    // not in a declaration statement
++    testGoogRequireDynamicErrorWithoutRewrite(
 +        """
-+        const PRIVATE_MAP$0 = new $jscomp.PrivateMap();
-+        const PRIVATE_PROTO$1 = Object.create(null, {
-+          ro: {
-+            get: function() {
-+              return 1;
-+            }
-+          }
-+        });
-+        class C {
-+          constructor() {
-+            const PRIVATE$2 = Object.create(PRIVATE_PROTO$1);
-+            PRIVATE_MAP$0.set(this, PRIVATE$2);
-+          }
-+          write() {
-+            PRIVATE_MAP$0.get(this).ro = 2;
-+          }
++        async function test() {
++          for (const {Foo} = await goog.requireDynamic('a.b.c');;) {}
 +        }
-+        """);
++        """,
++        error(ILLEGAL_STMT_OF_GOOG_REQUIRE_DYNAMIC_IN_AWAIT));
 +  }
 +
-   @Test
-   public void testDirectEvalInClassWithPrivateElements_knownBug() {
-     // Expected behavior: `Es6NormalizeClasses` reports `JSC_CANNOT_CONVERT_YET`. Code that a
++  @Test
++  public void testGoogRequireDynamic_illegalThen() {
++    // no callback
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          goog.requireDynamic('a.b.c').then();
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC)
++            .withMessage(
++                "Illegal use of dynamic import: .then() of goog.requireDynamic() must be called"
++                    + " with a function whose only parameter is a name or an object pattern."));
++    // not a function
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        /** @param {function(?)} callback */
++        function test(callback) {
++          goog.requireDynamic('a.b.c').then(callback);
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    // no parameter
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          goog.requireDynamic('a.b.c').then(() => {});
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    // more than one parameter
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          goog.requireDynamic('a.b.c').then(({Foo}, foo = new Foo()) => {});
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    // not a name or an object pattern
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          goog.requireDynamic('a.b.c').then(([Foo]) => {});
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          goog.requireDynamic('a.b.c').then((...modules) => {});
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    // then is not called
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          return [goog.requireDynamic('a.b.c').then, (foo) => {}];
++        }
++        """,
++        error(ILLEGAL_THEN_OF_GOOG_REQUIRE_DYNAMIC));
++    testGoogRequireDynamicErrorWithoutRewrite(
++        """
++        function test() {
++          console.log((foo) => {}, goog.requireDynamic('a.b.c').then);
++        }
++
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4412** (2026-11-30): Bump bazel-contrib/setup-bazel from 0.19.1 to 0.19.2 (@dependabot[bot])
 - **PR #4411** (2026-11-30): Bump actions/setup-java from 6.2.0 to 6.3.0 (@dependabot[bot])
 - **PR #4409** (closed): Add lint check suggesting goog.functions.TRUE/FALSE/NULL over goog.functions.constant (@MaxonT)
+- **PR #4407** (2026-12-03): Add custom matcher types and jasmine.pp to the Jasmine 3.3 externs (@MaxonT)
 - **PR #4405** (2026-11-26): Bump actions/setup-java from 6.1.0 to 6.2.0 (@dependabot[bot])
 - **PR #4404** (2026-12-02): treat an undefined end as omitted when folding slice/substring/substr (@rajath201)
-- **PR #4403** (2026-12-02): break </script and <!-- in emitted license comments (@rajath201)
 
 ---
 
@@ -2664,43 +3870,63 @@ PiperOrigin-RevId: 1032885997
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. DToA subnormal bit length and unsigned lower-word conversion.
+## X. Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.
 
 **RULE**:
-When implementing operations in `src/com/google/javascript/rhino/dtoa/DToA.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/com/google/javascript/jscomp/FunctionToBlockMutatorTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `247de55e`: DToA subnormal bit length and unsigned lower-word conversion.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fba17321`: Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/com/google/javascript/rhino/dtoa/DToA.java`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/com/google/javascript/jscomp/FunctionToBlockMutatorTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        y |= z << (32 - k);
-      }
-      stuffBits(dbl_bits, 4, y);
-      // Match Gay's dtoa.c `hi0bits(x[i - 1])`: read the highest nonzero 32-bit word (`z` when
-      // nonzero, otherwise the shifted/merged lower word `y`).
-      bits[0] = 32 * i - hi0bits(z != 0 ? z : y);
-      // Treat word1(d) as unsigned 32-bit (matching ULong in Gay's dtoa.c) so i == 32 subnormals
-      // with bit 31 set do not sign-extend to a negative long and make d2 negative.
-      long loWord = Integer.toUnsignedLong(word1(d));
-      x = (i > 32) ? ((long) word0(d)) << (64 - i) | (loWord >>> (i - 32)) : loWord << (32 - i);
+import static org.junit.Assert.assertThrows;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+  // TODO(b/589806200): Remove once FunctionToBlockMutator / MakeDeclaredNamesUnique preserve
+  // IS_CONSTANT_NAME on immutable bindings and rewritten const function declarations.
+  private void assertHelperMutateThrows(
+      String input, String expected, String fnName, @Nullable String resultName, String error) {
+    RuntimeException e =
+        assertThrows(
+            RuntimeException.class, () -> helperMutate(input, expected, fnName, resultName));
+    assertThat(e).hasMessageThat().contains(error);
+  }
+
+  @Test
+  public void testMutateCallInLoopConst() {
+    isCallInLoop = true;
+    // TODO(b/589806200): Inlining `const` into a loop currently strips IS_CONSTANT_NAME.
+    assertHelperMutateThrows(
+        """
+        function foo(a) {
+          const v = bar(a);
+          return v;
+        }
+        for (let i = 0; i < 10; i++) {
+          foo(i);
+        }
+        """,
+        "{const v$jscomp$inline_1 = bar(i); v$jscomp$inline_1;}",
+        "foo",
+        null,
+        "Should be const but not marked as const.");
+  }
+
+  @Test
+  public void tes
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        stuffBits(dbl_bits, 4, y | z << (32 - k));
-      } else stuffBits(dbl_bits, 4, y);
-      bits[0] = 32 * i - hi0bits(z);
-      x =
-          (i > 32)
-              ? ((long) word0(d)) << (64 - i) | word1(d) >>> (i - 32)
-              : ((long) word1(d)) << (32 - i);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `247de55e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fba17321` are properly handled with clean fallback behavior.

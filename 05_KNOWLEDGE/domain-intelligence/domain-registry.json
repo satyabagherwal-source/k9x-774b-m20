@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T14:51:31.730Z",
-  "total_records": 3572,
+  "last_updated": "2026-12-07T15:02:08.783Z",
+  "total_records": 3573,
   "domains": {
     "A": {
       "total": 34,
@@ -2105,7 +2105,7 @@
       ]
     },
     "H": {
-      "total": 908,
+      "total": 909,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3014,7 +3014,8 @@
         "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants",
         "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-apache-eventmesh-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-apache-eventmesh-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-apache-eventmesh-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-fabio-rovai-open-ontologies-core-invariants"
       ]
     },
     "I": {
@@ -27065,8 +27066,8 @@
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "repository": "google/closure-compiler",
-      "content_hash": "0b3dbccf91e816899ed9732cd43af6a1c4712f04818c4bb71491cf69f5357a67",
-      "created_at": "2026-12-03T07:36:41.293Z"
+      "content_hash": "c72909f4f147d00046d7ad67a34ec74da4b5e899e855c0ec90a052decde413dc",
+      "created_at": "2026-12-07T15:01:56.590Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar",
@@ -27074,8 +27075,8 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-learnings-technical-construction-intelligence-google-clo.md",
       "repository": "google-closure-compiler-learnings",
-      "content_hash": "1434a68777e8ffd67202ddf6f0da53dcfb5c22671f13ed80dde9fea4069bf5d5",
-      "created_at": "2026-12-03T07:36:56.490Z"
+      "content_hash": "0a7d7438cba206c911ba8e6f13d5dbb88d5e0e3f03208949d7b14c1248acd44f",
+      "created_at": "2026-12-07T15:02:07.575Z"
     },
     "DOM-H-7AD63040": {
       "record_id": "DOM-H-7AD63040",
@@ -34807,8 +34808,8 @@
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "5d430d30d61d5847ff92597278f623c1894a6636d7a07216cca506b8ac9de6a4",
-      "created_at": "2026-12-06T03:35:37.166Z"
+      "content_hash": "c48607c02d9f53c39a2d3f8106f8cd76afd28a9e798e621234ff3e911142e938",
+      "created_at": "2026-12-07T15:01:54.650Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -34816,8 +34817,8 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-learnings-technical-construction-intelligence-xevrion-hatchzip-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "98b9ef074494fce590106cb9ba76269a56cc921eb92e0a7c1057a42669d4d869",
-      "created_at": "2026-12-06T03:35:47.390Z"
+      "content_hash": "feb55fc20dc3e646d6a5f028728ef8a290792122f50a59c862d4785440520789",
+      "created_at": "2026-12-07T15:02:05.551Z"
     },
     "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -34906,8 +34907,8 @@
       "title": "Quality & Verification Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-quality-verification-intelligence-meshtastic-mesht.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "f306890e7fe8cf6957cb24daf5b539372fda05719b89522e4e3a94ef8ea339eb",
-      "created_at": "2026-12-02T08:57:17.100Z"
+      "content_hash": "3b1c932bf1c778573059ef3dfa443e5724392ec655090e2e9417c3d0ddab2ae3",
+      "created_at": "2026-12-07T15:01:59.862Z"
     },
     "DOM-H-D41DA63C": {
       "record_id": "DOM-H-D41DA63C",
@@ -34957,8 +34958,8 @@
       "title": "Quality & Verification Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-learnings-quality-verification-intelligence-meshta.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "2c7a86f57a9c7112a6cf0eee87513d1cd1bd83b117bfeb751b288ef7766563ff",
-      "created_at": "2026-12-02T08:57:26.914Z"
+      "content_hash": "718dd255f4c808282363a1aa7ac6d7b4806711108ac873bdff387d9959f61574",
+      "created_at": "2026-12-07T15:02:08.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor",
@@ -62219,6 +62220,15 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T14:51:26.512Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fabio-rovai-open-ontologies-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fabio-rovai-open-ontologies-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fabio-rovai/open-ontologies Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fabio-rovai-open-ontologies-technical-construction-intelligence-fabio-rovai-open.md",
+      "repository": "fabio-rovai/open-ontologies",
+      "content_hash": "477e0c3769b04a932ef4ba3204d46f4434100da09f7165b587890a738a6c47e9",
+      "created_at": "2026-12-07T15:02:01.474Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T14:51:31.353Z",
+  "last_updated": "2026-12-07T15:02:08.516Z",
   "directives": [
     {
       "id": "CD-001",
@@ -118934,6 +118934,81 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-F9IH",
+      "directive_title": "refuse a damaged journal instead of trusting its numbers",
+      "source_repo": "xevrion/hatchzip",
+      "source_commit": "941b03a7",
+      "staged_file": "11_INBOX/candidate-directives/CD-F9IH-refuse-a-damaged-journal-instead-of-trusting-its-numbers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FJJT",
+      "directive_title": "Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.",
+      "source_repo": "google-closure-compiler-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FJJT-pin-makedeclarednamesunique-and-inlinefunctions-const-stripping-in-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FDLI",
+      "directive_title": "keep real summits in the terrain grid, add tile timeouts and retries",
+      "source_repo": "meshtastic/Meshtastic-Android",
+      "source_commit": "57b484bc",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDLI-keep-real-summits-in-the-terrain-grid-add-tile-timeouts-and-retries.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FEUC",
+      "directive_title": "Merge branch 'fix/464-lock-covers-statements' into land/463-470",
+      "source_repo": "fabio-rovai/open-ontologies",
+      "source_commit": "fefed342",
+      "staged_file": "11_INBOX/candidate-directives/CD-FEUC-merge-branch-fix-464-lock-covers-statements-into-land-463-470.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FHZJ",
+      "directive_title": "core): refuse a damaged journal instead of trusting its numbers",
+      "source_repo": "xevrion-hatchzip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FHZJ-core-refuse-a-damaged-journal-instead-of-trusting-its-numbers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0BAE49",
+      "directive_title": "Pin MakeDeclaredNamesUnique and InlineFunctions const stripping in loops.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-closure-compiler",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0BAE49-pin-makedeclarednamesunique-and-inlinefu.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-FKHS",
+      "directive_title": "xr): keep real summits in the terrain grid, add tile timeouts and retries",
+      "source_repo": "meshtastic-meshtastic-android-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FKHS-xr-keep-real-summits-in-the-terrain-grid-add-tile-timeouts-and-retries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
     }
   ]
 }
