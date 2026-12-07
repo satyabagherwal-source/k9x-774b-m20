@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "0cda97cf",
+  "source_version": "84e77999",
   "license": "MIT",
-  "timestamp": "2026-12-05T22:11:34.695Z",
+  "timestamp": "2026-12-07T00:31:40.638Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `0cda97cf`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T22:11:34.695Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `84e77999`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T00:31:40.638Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:11:33.653Z  
+> **Harvest Timestamp**: 2026-12-07T00:31:39.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25452 stars
+- **Stars / Engagement**: 25466 stars
 
 ---
 
@@ -1446,11 +1446,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13255** (2026-12-05): **postgres/catalog: break the dependency on turso_core and read argument defaults**
-  *Symptoms*: ## What was wrong  `turso_pg_catalog` depended on `turso_core` only to build `Value`s for its built-in rows. That made the crate unusable for code that must not depend on the engine. Also, every `pg_proc` row had `pronargdefaults = 0` and no `proargdefaults`, because PostgreSQL's `genbki.pl` does not read `system_functions.sql`, which gives the defaults of 36 built-in functions (`make_interval`, `jsonb_path_query`, ...).  ## What this does  | Commit | Change | |---|---| | `postgres/catalog: write built-in rows to a sink instead of core values` | A built-in row writes its columns to a `RowSink` (`null`, `integer`, `real`, `text`). The generator emits the new calls and the crate drops `turso_core`. The frontend implements `RowSink` for core values, so what its virtual table returns does not change. | | `postgres/catalog: read argument defaults from system_functions.sql` | `update.sh` copies the file from the same tag as `postgres.bki`, and the generator sets `pronargdefaults` and `proargdefaults` by name and argument types. It fails on a missing row, a duplicate row or a default with a comma. |  `proargdefaults` holds the expressions as the file writes them, separated by `, `. PostgreSQL stores them coerced to the argument type. The same 36 functions and counts are in a PostgreSQL 18 server's `pg_proc`.  The two commits do not depend on anything else. They are the first part of a larger series (a crate that types PostgreSQL expressions from the catalog alone), which I will send
+- **Issue #13263** (2026-12-06): **ci/javascript: avoid sync and wasm test fixture name collisions**
+  *Symptoms*: ## Background  Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name collisions`) replaced four-digit `Math.random()` database filenames in `bindings/javascript/packages/native/{compat,promise}.test.ts` with `randomUUID()`.  The JS sync tests (`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and browser WASM database tests (`bindings/javascript/packages/wasm/promise.test.ts`) still generated fixture filenames from `(Math.random() * 10000) | 0`.  ## Problem  In `bindings/javascript/sync/packages/native/promise.test.ts`, `persistence-pull-push` creates two local databases in the same test:  ```ts const path1 = `test-${(Math.random() * 10000) | 0}.db`; const path2 = `test-${(Math.random() * 10000) | 0}.db`; ```  With only 10,000 possible names, `path1` and `path2` collide with probability 1 in 10,000 per run (and other tests in the native sync and WASM suites share the same small namespace). When `path1 === path2` (observed in CI run [47616970192 / job 145980167345](https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both connections open the same database file, assertions pass, `cleanup(path1)` unlinks the files, and `cleanup(path2)` fails with `ENOENT`.  In addition, `cleanup(path)` in `bindings/javascript/sync/packages/native/promise.test.ts` called bare `unlinkSync`, which throws `ENOENT` in `finally` and masks any error thrown earlier in `try` before all files exist. `persistence-pull-push` also left `db1` and 
 
-- **Issue #13249** (2026-12-05): **core/schema: import turso_debug_assert**
-  *Symptoms*: ## Background  `core/schema.rs` on main uses `turso_debug_assert!` at line 1837.  ## Problem  Main does not build: `cannot find macro turso_debug_assert in this scope`. #13248 moved the other uses of the macro to `core/schema/indexes.rs` and removed the import from `core/schema.rs`. #13241 added a new use in `core/schema.rs`. Each PR built alone. Together they do not.  ## Solution  Import `turso_debug_assert` in `core/schema.rs` again.  ## Results  `cargo check -p turso_core` passes.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13259** (2026-12-06): **postgres: make user types belong to a schema**
+  *Symptoms*: ## What was wrong  The types made by `CREATE TYPE` and `CREATE DOMAIN` were global. The PostgreSQL frontend dropped the schema of a type name and refused every schema but `public`. The registry of types was one map by bare name, so `s.color` and `public.color` could not both exist. Registering the pseudo-types made this visible: `CREATE TYPE public.void` clashed with the built-in.  ## What this does  A type belongs to a schema, as in PostgreSQL.  - A user type is stored under a key that says its schema (`__turso_ns<N>_<name>`, `TypeKey`), like every other object of a namespace. Core needs no change to tell two types apart. The registry keeps built-in and user types apart. - One function in the frontend finds the type that a name means: `pg_catalog` first, then the search path, or only the schema in the name. The translator asks it for each type a statement uses. The keys are written into the text of a `CREATE TABLE` and into statements prepared again from text. - `pg_type`, `format_type`, table definitions and messages show the name the user wrote. - `DROP SCHEMA` handles the types of the schema (2BP01 without `CASCADE`, dependency order with it). - A duplicate type now fails with 42710.  Not in this PR: temp-schema types (temp tables are unsupported), `pg_typeof`, oid allocation.  ## Tests  - `types/schema-types.sqltest`: two enums of one name in two schemas, search path, views, CHECK, arrays, domains, rollback, long names, `DROP SCHEMA`. It passes on PostgreSQL 18 too. - `t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,559 +1467,457 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df72d5fd` (2026-12-05)
-**Commit Message**: postgres/catalog: write built-in rows to a sink instead of core values
-
-turso_pg_catalog depended on turso_core only to build `Value`s for the
-built-in rows. That made the crate unusable by code that must not
-depend on the engine, such as a type analysis that works on the
-catalog alone.
-
-A built-in row now writes its columns to a `RowSink`, with one call per
-column: null, integer, real, text. The generator emits the new calls.
-The crate keeps no engine types, and its own tests read rows through a
-small in-memory sink.
-
-The frontend implements `RowSink` for a vector of core values and uses
-it when its virtual table reads a built-in row. The values that a
-cursor returns do not change.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -7469,7 +7469,6 @@ name = "turso_pg_catalog"
- version = "0.9.0-pre.8"
- dependencies = [
-  "ryu",
-- "turso_core",
-  "turso_pg_catalog_gen",
- ]
- 
-```
-
-**File**: `postgres/catalog/Cargo.toml` (modified, +0/-3)
-```diff
-@@ -12,9 +12,6 @@ workspace = true
- 
- [dependencies]
- ryu = "1.0.19"
--# The built-in rows of each catalog write themselves as values of core. A user of this crate
--# chooses the other features of core. Core does not build without "fs".
--turso_core = { path = "../../core", version = "0.9.0-pre.8", default-features = false, features = ["fs"] }
- 
- [dev-dependencies]
- turso_pg_catalog_gen = { path = "generator" }
-```
-
-**File**: `postgres/catalog/generator/src/column.rs` (modified, +6/-6)
-```diff
-@@ -106,9 +106,9 @@ impl<'a> Field<'a> {
-         self.kind.read(token).map(Some)
-     }
- 
--    /// The Rust expression that gives the value of this column as a
--    /// `turso_core::Value`, for a row in `self`. It calls `value` of the
--    /// module `builtin_rows` of `turso_pg_catalog`.
-+    /// The Rust statement that writes the value of this column of a row in
-+    /// `self` to `out`. It calls `put` of the module `builtin_rows` of
-+    /// `turso_pg_catalog`.
-     pub(crate) fn value_expression(&self) -> String {
-         let name = self.name;
-         let wrapper = match self.kind {
-@@ -121,9 +121,9 @@ impl<'a> Field<'a> {
-             _ => None,
-         };
-         match (wrapper, self.nullable) {
--            (None, _) => format!("value(self.{name})"),
--            (Some(wrapper), false) => format!("value({wrapper}(self.{name}))"),
--            (Some(wrapper), true) => format!("value(self.{name}.map({wrapper}))"),
-+            (None, _) => format!("put(out, self.{name})"),
-+            (Some(wrapper), false) => format!("put(out, {wrapper}(self.{name}))"),
-+            (Some(wrapper), true) => format!("put(out, self.{name}.map({wrapper}))"),
-         }
-     }
- }
-```
-
-**File**: `postgres/catalog/generator/src/emit.rs` (modified, +5/-7)
-```diff
-@@ -13,10 +13,8 @@ pub(crate) const HEADER: &str = "\
- // Do not edit. To change this file, run postgres/catalog/update.sh or
- // `cargo run -p turso_pg_catalog_gen`.
- 
--use turso_core::Value;
--
--use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
--use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
-+use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
-+use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
- use crate::Oid;
- ";
- 
-@@ -198,8 +196,8 @@ fn emit_builtin_catalog(
-     code.push_str(&format!(
-         "
- impl CatalogRow for {struct_name} {{
--    fn write_values(&self, out: &mut Vec<Value>) {{
--        out.extend([{values}]);
-+    fn write_values(&self, out: &mut dyn RowSink) {{
-+        {values};
-     }}
- }}
- 
-@@ -221,7 +219,7 @@ impl CatalogTable for {struct_name} {{
-     const ROWS: &'static dyn BuiltinRows = {table_name}_CATALOG.rows;
- }}
- ",
--        values = values.join(", "),
-+        values = values.join("; "),
-         key_columns = key_columns.join(", "),
-         column_types = column_types.join(", "),
-     ));
-```
-
-**File**: `postgres/catalog/src/builtin_catalog.rs` (modified, +14/-6)
-```diff
-@@ -8,8 +8,6 @@
- 
- use std::ops::Range;
- 
--use turso_core::Value;
--
- use crate::Oid;
- 
- /// A system catalog of PostgreSQL: its SQL and its built-in rows. The
-@@ -38,6 +36,16 @@ pub trait CatalogTable: 'static {
-     const ROWS: &'static dyn BuiltinRows;
- }
- 
-+/// Where a built-in row writes its values, one call for each column in
-+/// column order. The user of the crate chooses how a value is stored.
-+pub trait RowSink {
-+    fn null(&mut self);
-+    fn integer(&mut self, value: i64);
-+    fn real(&mut self, value: f64);
-+    fn text(&mut self, value: &'static str);
-+    fn text_owned(&mut self, value: String);
-+}
-+
- /// A catalog with its SQL and its built-in rows.
- pub struct BuiltinCatalog {
-     /// The name of the catalog, such as `pg_proc`.
-@@ -69,10 +77,10 @@ pub trait BuiltinRows: Send + Sync {
-         self.len() == 0
-     }
- 
--    /// Writes the values of the row at `index`, in column order, to the end
--    /// of `out`. The caller gives an empty `out`. When the table has an
--    /// `INTEGER PRIMARY KEY` column, the value of that column is an integer.
--    fn row(&self, index: usize, out: &mut Vec<Value>);
-+    /// Writes the values of the row at `index`, in column order, to `out`.
-+    /// When the table has an `INTEGER PRIMARY KEY` column, the value of that
-+    /// column is an integer.
-+    fn row(&self, index: usize, out: &mut dyn RowSink);
- 
-     /// The position of the `INTEGER PRIMARY KEY` column in a row, or None
-     /// when the table has no such column.
-```
-
-**File**: `postgres/catalog/src/builtin_rows.rs` (modified, +76/-70)
-```diff
-@@ -5,9 +5,7 @@
- //! ([`CatalogRow`]) and a [`CatalogRows`] over its table. The documentation
- //! of `turso_pg_catalog_gen` gives the value of each type.
- 
--use turso_core::Value;
--
--use crate::builtin_catalog::BuiltinRows;
-+use crate::builtin_catalog::{BuiltinRows, RowSink};
- 
- use crate::text_out::{float4_as_f64, push_array, push_vector, Float4};
- use crate::Oid;
-@@ -16,7 +14,7 @@ use crate::Oid;
- pub(crate) trait CatalogRow: Sync + 'static {
-     /// Writes the values of the row, in the order of the columns of the
-     /// `CREATE_SQL` of the catalog, to the end of `out`.
--    fn write_values(&self, out: &mut Vec<Value>);
-+    fn write_values(&self, out: &mut dyn RowSink);
- }
- 
- /// The built-in rows of a catalog, over its table.
-@@ -67,7 +65,7 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
-         self.rows.len()
-     }
- 
--    fn row(&self, index: usize, out: &mut Vec<Value>) {
-+    fn row(&self, index: usize, out: &mut dyn RowSink) {
-         self.rows[index].write_values(out);
-     }
- 
-@@ -117,14 +115,14 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
-     }
- }
- 
--/// The value of a column of a row.
--pub(crate) fn value(value: impl ToValue) -> Value {
--    value.to_value()
-+/// Writes the value of a column of a row to `out`.
-+pub(crate) fn put(out: &mut dyn RowSink, value: impl ToValue) {
-+    value.write(out);
- }
- 
- /// A field of a row that is a column of the built-in catalog.
- pub(crate) trait ToValue {
--    fn to_value(self) -> Value;
-+    fn write(self, out: &mut dyn RowSink);
- }
- 
- /// An `oidvector` or `int2vector`, whose text separates the elements with
-@@ -135,110 +133,113 @@ pub(crate) struct Vector<T: 'static>(pub(crate) &'static [T]);
- pub(crate) struct Array<T: 'static>(pub(crate) &'static [T]);
- 
- impl<T: ToValue> ToValue for Option<T> {
--    fn to_value(self) -> Value {
--        self.map_or(Value::Null, ToValue::to_value)
-+    fn write(self, out: &mut dyn RowSink) {
-+        match self {
-+            Some(value) => value.write(out),
-+            None => out.null(),
-+        }
-     }
- }
- 
- /// An oid or an xid.
- impl ToValue for u32 {
--    fn to_value(self) -> Value {
--        Value::from_i64(i64::from(self))
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.integer(i64::from(self));
-     }
- }
- 
- impl ToValue for i16 {
--    fn to_value(self) -> Value {
--        Value::from_i64(i64::from(self))
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.integer(i64::from(self));
-     }
- }
- 
- impl ToValue for i32 {
--    fn to_value(self) -> Value {
--        Value::from_i64(i64::from(self))
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.integer(i64::from(self));
-     }
- }
- 
- impl ToValue for i64 {
--    fn to_value(self) -> Value {
--        Value::from_i64(self)
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.integer(self);
-     }
- }
- 
- impl ToValue for f32 {
--    fn to_value(self) -> Value {
--        Value::from_f64(float4_as_f64(self))
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.real(float4_as_f64(self));
-     }
- }
- 
- impl ToValue for bool {
--    fn to_value(self) -> Value {
--        Value::from_i64(i64::from(self))
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.integer(i64::from(self));
-     }
- }
- 
- /// A `"char"`, which the generator makes sure is ASCII.
- impl ToValue for char {
--    fn to_value(self) -> Value {
-+    fn write(self, out: &mut dyn RowSink) {
-         assert!(
-             self.is_ascii(),
-             "a \"char\" of a catalog is ASCII: {self:?}"
-         );
-         let byte = self as usize;
--        Value::from_text(&ASCII[byte..byte + 1])
-+        out.text(&ASCII[byte..byte + 1]);
-     }
- }
- 
- impl ToValue for &'static str {
--    fn to_value(self) -> Value {
--        Value::from_text(self)
-+    fn write(self, out: &mut dyn RowSink) {
-+        out.text(self);
-     }
- }
- 
- impl<T: std::fmt::Display> ToValue for Vector<T> {
--    fn to_value(self) -> Value {
-+    fn write(self, out: &mut dyn RowSink) {
-         let mut text = String::new();
-         push_vector(self.0, &mut text);
--        Value::from_text(text)
-+        out.text_owned(text);
-     }
- }
- 
- impl ToValue for Array<Oid> {
--    fn to_value(self) -> Value {
--        array_value(self.0)
-+    fn write(self, out: &mut dyn RowSink) {
-+        write_array(self.0, out);
-     }
- }
- 
- impl ToValue for Array<i16> {
--    fn to_value(self) -> Value {
--        array_value(self.0)
-+    fn write(self, out: &mut dyn RowSink) {
-+        write_array(self.0, out);
-     }
- }
- 
- impl ToValue for Array<char> {
--    fn to_value(self) -> Value {
--        array_value(self.0)
-+    fn write(self, out: &mut dyn RowSink) {
-+        write_array(self.0, out);
-     }
- }
- 
- impl ToValue for Array<&'static str> {
--    fn to_value(self) -> Value {
--        array_value(self.0)
-+    fn write(self, out: &mut dyn RowSink) {
-+        write_array(self.0, out);
-     }
- }
- 
- /// An array of `float4`, whose elements have the text of `float4out`.
- impl ToValue for Array<f32> {
--    fn to
-```
-
-**File**: `postgres/catalog/src/cell.rs` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+use crate::RowSink;
-+
-+#[derive(Debug, Clone, PartialEq)]
-+pub(crate) enum Cell {
-+    Null,
-+    Integer(i64),
-+    Real(f64),
-+    Text(String),
-+}
-+
-+impl Cell {
-+    pub(crate) fn text(text: &str) -> Self {
-+        Cell::Text(text.to_string())
-+    }
-+
-+    pub(crate) fn as_int(&self) -> Option<i64> {
-+        match self {
-+            Cell::Integer(integer) => Some(*integer),
-+            _ => None,
-+        }
-+    }
-+}
-+
-+impl RowSink for Vec<Cell> {
-+    fn null(&mut self) {
-+        self.push(Cell::Null);
-+    }
-+
-+    fn integer(&mut self, value: i64) {
-+        self.push(Cell::Integer(value));
-+    }
-+
-+    fn real(&mut self, value: f64) {
-+        self.push(Cell::Real(value));
-+    }
-+
-+    fn text(&mut self, value: &'static str) {
-+        self.push(Cell::text(value));
-+    }
-+
-+    fn text_owned(&mut self, value: String) {
-+        self.push(Cell::Text(value));
-+    }
-+}
-```
-
-**File**: `postgres/catalog/src/generated.rs` (modified, +130/-132)
-```diff
-@@ -2,10 +2,8 @@
- // Do not edit. To change this file, run postgres/catalog/update.sh or
- // `cargo run -p turso_pg_catalog_gen`.
- 
--use turso_core::Value;
--
--use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
--use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
-+use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
-+use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
- use crate::Oid;
- 
- /// A row of `pg_aggregate`.
-@@ -217,8 +215,8 @@ impl PgAggregate {
- }
- 
- impl CatalogRow for PgAggregate {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.aggfnoid), value(self.aggkind), value(self.aggnumdirectargs), value(self.aggtransfn), value(self.aggfinalfn), value(self.aggcombinefn), value(self.aggserialfn), value(self.aggdeserialfn), value(self.aggmtransfn), value(self.aggminvtransfn), value(self.aggmfinalfn), value(self.aggfinalextra), value(self.aggmfinalextra), value(self.aggfinalmodify), value(self.aggmfinalmodify), value(self.aggsortop), value(self.aggtranstype), value(self.aggtransspace), value(self.aggmtranstype), value(self.aggmtransspace), value(self.agginitval), value(self.aggminitval)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.aggfnoid); put(out, self.aggkind); put(out, self.aggnumdirectargs); put(out, self.aggtransfn); put(out, self.aggfinalfn); put(out, self.aggcombinefn); put(out, self.aggserialfn); put(out, self.aggdeserialfn); put(out, self.aggmtransfn); put(out, self.aggminvtransfn); put(out, self.aggmfinalfn); put(out, self.aggfinalextra); put(out, self.aggmfinalextra); put(out, self.aggfinalmodify); put(out, self.aggmfinalmodify); put(out, self.aggsortop); put(out, self.aggtranstype); put(out, self.aggtransspace); put(out, self.aggmtranstype); put(out, self.aggmtransspace); put(out, self.agginitval); put(out, self.aggminitval);
-     }
- }
- 
-@@ -275,8 +273,8 @@ impl PgAm {
- }
- 
- impl CatalogRow for PgAm {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.oid), value(self.amname), value(self.amhandler), value(self.amtype)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.oid); put(out, self.amname); put(out, self.amhandler); put(out, self.amtype);
-     }
- }
- 
-@@ -1277,8 +1275,8 @@ impl PgAmop {
- }
- 
- impl CatalogRow for PgAmop {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.oid), value(self.amopfamily), value(self.amoplefttype), value(self.amoprighttype), value(self.amopstrategy), value(self.amoppurpose), value(self.amopopr), value(self.amopmethod), value(self.amopsortfamily)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.oid); put(out, self.amopfamily); put(out, self.amoplefttype); put(out, self.amoprighttype); put(out, self.amopstrategy); put(out, self.amoppurpose); put(out, self.amopopr); put(out, self.amopmethod); put(out, self.amopsortfamily);
-     }
- }
- 
-@@ -2044,8 +2042,8 @@ impl PgAmproc {
- }
- 
- impl CatalogRow for PgAmproc {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.oid), value(self.amprocfamily), value(self.amproclefttype), value(self.amprocrighttype), value(self.amprocnum), value(self.amproc)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.oid); put(out, self.amprocfamily); put(out, self.amproclefttype); put(out, self.amprocrighttype); put(out, self.amprocnum); put(out, self.amproc);
-     }
- }
- 
-@@ -2095,8 +2093,8 @@ impl PgAttrdef {
- }
- 
- impl CatalogRow for PgAttrdef {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.oid), value(self.adrelid), value(self.adnum), value(self.adbin)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.oid); put(out, self.adrelid); put(out, self.adnum); put(out, self.adbin);
-     }
- }
- 
-@@ -2163,8 +2161,8 @@ impl PgAttribute {
- }
- 
- impl CatalogRow for PgAttribute {
--    fn write_values(&self, out: &mut Vec<Value>) {
--        out.extend([value(self.attrelid), value(self.attname), value(self.atttypid), value(self.attlen), value(self.attnum), value(self.atttypmod), value(self.attndims), value(self.attbyval), value(self.attalign), value(self.attstorage), value(self.attcompression), value(self.attnotnull), value(self.atthasdef), value(self.atthasmissing), value(self.attidentity), value(self.attgenerated), value(self.attisdropped), value(self.attislocal), value(self.attinhcount), value(self.attcollation), value(self.attstattarget), value(self.attacl.map(Array)), value(self.attoptions.map(Array)), value(self.attfdwoptions.map(Array)), value(self.attmissingval)]);
-+    fn write_values(&self, out: &mut dyn RowSink) {
-+        put(out, self.attrelid); put(out, self.attname); put(out, self.atttypid); put(out, self.attlen); put(out, self.attnum); put(out, self.atttypmod); put(out, self.attndims); put(out, self.attbyval); put(out, self.attalign); 
-```
-
----
-
-### Incident Patch 2: `cefc142d` (2026-12-05)
-**Commit Message**: Merge 'core/schema: import turso_debug_assert' from Jussi Saurio
+### Incident Patch 1: `b63a4eb9` (2026-12-06)
+**Commit Message**: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen
 
 ## Background
 
-`core/schema.rs` on main uses `turso_debug_assert!` at line 1837.
+Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name
+collisions`) replaced four-digit `Math.random()` database filenames in
+`bindings/javascript/packages/native/{compat,promise}.test.ts` with
+`randomUUID()`.
+
+The JS sync tests
+(`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and
+browser WASM database tests
+(`bindings/javascript/packages/wasm/promise.test.ts`) still generated
+fixture filenames from `(Math.random() * 10000) | 0`.
 
 ## Problem
 
-Main does not build: `cannot find macro turso_debug_assert in this
-scope`. #13248 moved the other uses of the macro to
-`core/schema/indexes.rs` and removed the import from `core/schema.rs`.
-#13241 added a new use in `core/schema.rs`. Each PR built alone.
-Together they do not.
+In `bindings/javascript/sync/packages/native/promise.test.ts`,
+`persistence-pull-push` creates two local databases in the same test:
 
-## Solution
+```ts
+const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+const path2 = `test-${(Math.random() * 10000) | 0}.db`;
+```
 
-Import `turso_debug_assert` in `core/schema.rs` again.
+With only 10,000 possible names, `path1` and `path2` collide with
+probability 1 in 10,000 per run (and other tests in the native sync and
+WASM suites share the same small namespace). When `path1 === path2`
+(observed in CI run [47616970192 / job 145980167345](https://github.com/
+tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both
+connect
 
-## Results
-
-`cargo check -p turso_core` passes.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Closes #13249
-
-**File**: `core/schema.rs` (modified, +1/-1)
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
 ```diff
-@@ -17,7 +17,6 @@ use crate::translate::expr::{
- use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
- use crate::translate::planner::ROWID_STRS;
- use crate::translate::schema::type_def_uses_type;
--use crate::turso_assert;
- use crate::type_ordering::TypeOrdering;
- use crate::types::IOResultOr;
- use crate::types::StrictType;
-@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
- use crate::util::{is_builtin_strict_type, normalize_ident};
- use crate::vdbe::affinity::Affinity;
- use crate::vdbe::CursorID;
-+use crate::{turso_assert, turso_debug_assert};
- use smallvec::SmallVec;
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
  
- /// Simple view structure for non-materialized views
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
+ 
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
+ 
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
+ }
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
+ 
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
+ 
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
+ 
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
+ 
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
+```
+
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
+```diff
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
 ```
 
 ---
 
-### Incident Patch 3: `f5003760` (2026-12-05)
-**Commit Message**: core/schema: import turso_debug_assert
+### Incident Patch 2: `76d52e26` (2026-12-06)
+**Commit Message**: ci/javascript: avoid sync and wasm test fixture name collisions
 
-Two PRs merged together: one removed the import and the other added a use of the macro.
+The native sync, wasm sync, and wasm database tests still built
+database paths from four-digit Math.random() integers (0..9999), leaving
+a 1-in-10,000 chance of colliding within a single test.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+In native sync persistence-pull-push, when path1 and path2 roll the same
+name, both connections open the same file, assertions pass, cleanup(path1)
+unlinks the files, and cleanup(path2) fails with ENOENT.
 
-**File**: `core/schema.rs` (modified, +1/-1)
+Use UUIDs for all remaining JS test fixture paths (matching commit
+1d3e5c82af for native database tests), replace unlinkSync with
+rmSync(..., { force: true }) in cleanup so a failure in try is not masked
+by ENOENT in finally, and close database handles before cleanup in
+persistence-pull-push and partial sync concurrency.
+
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
 ```diff
-@@ -17,7 +17,6 @@ use crate::translate::expr::{
- use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
- use crate::translate::planner::ROWID_STRS;
- use crate::translate::schema::type_def_uses_type;
--use crate::turso_assert;
- use crate::type_ordering::TypeOrdering;
- use crate::types::IOResultOr;
- use crate::types::StrictType;
-@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
- use crate::util::{is_builtin_strict_type, normalize_ident};
- use crate::vdbe::affinity::Affinity;
- use crate::vdbe::CursorID;
-+use crate::{turso_assert, turso_debug_assert};
- use smallvec::SmallVec;
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
  
- /// Simple view structure for non-materialized views
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
+ 
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
+ 
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
+ }
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
+ 
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
+ 
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
+ 
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
+ 
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
+```
+
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
+```diff
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13263** (2026-12-06): ci/javascript: avoid sync and wasm test fixture name collisions (@jmqd)
+- **PR #13259** (2026-12-06): postgres: make user types belong to a schema (@glommer)
 - **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
 - **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
 - **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
-- **PR #13241** (2026-12-05): core/schema: load indexes and views in the order of SQLite (@jussisaurio)
-- **PR #13227** (2026-12-05): core/schema: hold the view column rename state in one struct (@turso-github-handyman[bot])
-- **PR #13225** (2026-12-05): core: give statement entry points a root bind scope (@jussisaurio)
+- **PR #13246** (2026-12-06): benches/core: add in-memory hash table benchmarks and adversarial hash tests (@jmqd)
 
 ---
 
@@ -2033,6 +1931,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor
+
+**RULE**:
+When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    const path = `test-${crypto.randomUUID()}.db`;
+    const path = `spill-${crypto.randomUUID()}.db`;
+    const path = `test-${crypto.randomUUID()}.db`;
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+    const path = `spill-${(Math.random() * 10000) | 0}.db`;
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

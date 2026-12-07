@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "1f03b579",
+  "source_version": "84e77999",
   "license": "MIT",
-  "timestamp": "2026-12-04T23:34:53.479Z",
+  "timestamp": "2026-12-07T00:31:40.644Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `1f03b579`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T23:34:53.479Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `84e77999`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T00:31:40.644Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `1f03b579`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `84e77999`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:34:51.851Z  
+> **Harvest Timestamp**: 2026-12-07T00:31:39.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25445 stars
+- **Stars / Engagement**: 25466 stars
 
 ---
 
@@ -1443,11 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13195** (2026-12-04): **postgres: fail with 42601 for a modifier on a type that takes none**
-  *Symptoms*: ## What was wrong  `text(5)`, `uuid(2)` and `date(2)` failed with 0A000 in a column and in a cast. (`int(3)` is not an example: main already gave 42601 `syntax error at or near "("` for it, because `int` is a keyword. `int4(3)` shows the same failure as `text(5)`.) PostgreSQL gives 42601 and `type modifier is not allowed for type "int4"`. The translator refused every modifier that it did not know, because it cannot see `pg_type`.  ## What this does  The frontend gives the translator a check that reads `typmodin` of `pg_type` by the name of the type. When `typmodin` is 0, a modifier in a column, in a cast or in `CREATE DOMAIN` fails with 42601 and PostgreSQL's message. An array is decided by the row of its array: `text(3)[]` reads `_text`, which has `typmodin` 0, and the message names `text[]`, as PostgreSQL does. `CREATE DOMAIN` checks the modifier before it refuses an array base type. For any other type, such as `timestamp(0)` and `bit(8)`, and for a type that `pg_type` does not have, the modifier is refused with 0A000 as before.  The translator gets one new builder method, `with_type_modifier_check`, like the other checks that the frontend passes to it. `postgres/COMPAT.md` has the new row.  ## Tests  `types/type-modifiers.sqltest` is generated from PostgreSQL 18's answers and passes on PostgreSQL 18 and on tursopg. It also checks that `varchar(n)`, `char(n)` and `numeric(p, s)` still take their modifier. The new cases cover arrays in a column and in a cast, a two-dimension
+- **Issue #13263** (2026-12-06): **ci/javascript: avoid sync and wasm test fixture name collisions**
+  *Symptoms*: ## Background  Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name collisions`) replaced four-digit `Math.random()` database filenames in `bindings/javascript/packages/native/{compat,promise}.test.ts` with `randomUUID()`.  The JS sync tests (`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and browser WASM database tests (`bindings/javascript/packages/wasm/promise.test.ts`) still generated fixture filenames from `(Math.random() * 10000) | 0`.  ## Problem  In `bindings/javascript/sync/packages/native/promise.test.ts`, `persistence-pull-push` creates two local databases in the same test:  ```ts const path1 = `test-${(Math.random() * 10000) | 0}.db`; const path2 = `test-${(Math.random() * 10000) | 0}.db`; ```  With only 10,000 possible names, `path1` and `path2` collide with probability 1 in 10,000 per run (and other tests in the native sync and WASM suites share the same small namespace). When `path1 === path2` (observed in CI run [47616970192 / job 145980167345](https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both connections open the same database file, assertions pass, `cleanup(path1)` unlinks the files, and `cleanup(path2)` fails with `ENOENT`.  In addition, `cleanup(path)` in `bindings/javascript/sync/packages/native/promise.test.ts` called bare `unlinkSync`, which throws `ENOENT` in `finally` and masks any error thrown earlier in `try` before all files exist. `persistence-pull-push` also left `db1` and 
 
-- **Issue #13191** (2026-12-04): **postgres/frontend: take the oids of enum labels from the oid counter**
-  *Symptoms*: ## Background  The PostgreSQL frontend gives an oid to each relation, index, row-level security policy and enum label. PostgreSQL has one oid counter for a database, so no two objects have the same oid. [tursodatabase/turso#13175](https://github.com/tursodatabase/turso/pull/13175) adds the oid counter of the frontend, the sequence `__turso_internal_oids`, and gives the oids of relations and policies from it.  ## Problem  An enum label took its oid from the rowids of `pg_enum`, not from the counter. Both started at 16384, so the first table and the first enum label of a database had the same oid. The stored `pg_catalog` tables that will hold the schema identify objects by oid.  ## Solution  The row of a label gets its oid from `CatalogWriter::alloc_row_with_oid`, as a class row does. The code that took the next rowid of `pg_enum` and kept it at or above 16384 is removed.  One behavior changes: a rolled-back statement gives the oid of its label back. The transaction is exclusive, so no other transaction can take an oid in the meantime, and no stored row has the oid.  ## Results  - The test of the counter is now `relations_enum_labels_and_policies_take_their_oids_from_one_counter` (also under MVCC): two tables, an index, three labels and a policy get the oids 16384 to 16390 in the order of creation. - `a_rolled_back_statement_leaves_no_row_with_its_oid` replaces the test that expected a rolled-back oid to be lost. - `cargo test -p turso_pg`, `cargo test -p turso_pg_tests` (895) 
+- **Issue #13259** (2026-12-06): **postgres: make user types belong to a schema**
+  *Symptoms*: ## What was wrong  The types made by `CREATE TYPE` and `CREATE DOMAIN` were global. The PostgreSQL frontend dropped the schema of a type name and refused every schema but `public`. The registry of types was one map by bare name, so `s.color` and `public.color` could not both exist. Registering the pseudo-types made this visible: `CREATE TYPE public.void` clashed with the built-in.  ## What this does  A type belongs to a schema, as in PostgreSQL.  - A user type is stored under a key that says its schema (`__turso_ns<N>_<name>`, `TypeKey`), like every other object of a namespace. Core needs no change to tell two types apart. The registry keeps built-in and user types apart. - One function in the frontend finds the type that a name means: `pg_catalog` first, then the search path, or only the schema in the name. The translator asks it for each type a statement uses. The keys are written into the text of a `CREATE TABLE` and into statements prepared again from text. - `pg_type`, `format_type`, table definitions and messages show the name the user wrote. - `DROP SCHEMA` handles the types of the schema (2BP01 without `CASCADE`, dependency order with it). - A duplicate type now fails with 42710.  Not in this PR: temp-schema types (temp tables are unsupported), `pg_typeof`, oid allocation.  ## Tests  - `types/schema-types.sqltest`: two enums of one name in two schemas, search path, views, CHECK, arrays, domains, rollback, long names, `DROP SCHEMA`. It passes on PostgreSQL 18 too. - `t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,326 +1464,457 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45735fc0` (2026-12-04)
-**Commit Message**: Merge 'core: remove the built-in SQLite types' from Glauber Costa
+### Incident Patch 1: `b63a4eb9` (2026-12-06)
+**Commit Message**: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen
 
-Stacked on #13114. The base is `pg-varchar`, so the diff shows one
-commit. Retarget to `main` when #13114 merges.
+## Background
 
-## What was wrong
+Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name
+collisions`) replaced four-digit `Math.random()` database filenames in
+`bindings/javascript/packages/native/{compat,promise}.test.ts` with
+`randomUUID()`.
 
-`core/types/builtin.rs` registered `uuid`, `boolean`, `json`, `jsonb`,
-`smallint`, `bigint` and `bytea` as custom types of SQLite. SQLite
-custom types are deprecated. tursopg registers its own versions of all
-of these in the frontend. `varchar` was the last one that still needed
-the core registration, and #13114 removes that need.
+The JS sync tests
+(`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and
+browser WASM database tests
+(`bindings/javascript/packages/wasm/promise.test.ts`) still generated
+fixture filenames from `(Math.random() * 10000) | 0`.
 
-## What this does
+## Problem
 
-- Deletes `core/types/builtin.rs` and the code that registered its types
-in `schema_builder`.
-- The `expr_type` tests used the built-in `smallint`. They use a small
-test type now.
+In `bindings/javascript/sync/packages/native/promise.test.ts`,
+`persistence-pull-push` creates two local databases in the same test:
 
-I did not build or run tests locally before opening this PR. CI is the
-check.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Closes #13122
-
-**File**: `COMPAT.md` (modified, +1/-1)
-```diff
-@@ -303,7 +303,7 @@ PRAGMAs that exist only in Turso and have no SQLite equivalent. Visible via `PRA
- | PRAGMA cipher                           | Reports the immutable open-time encryption cipher. Assignments are rejected.     |
- | PRAGMA hexkey                           | Reports whether the connection has a key, without returning key material. Assignments are rejected. |
- | PRAGMA data_sync_retry                  | Retry policy for disk sync failures (boolean).                                                   |
--| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
-+| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
- | PRAGMA mvcc_checkpoint_threshold        | MVCC checkpoint tuning. |
- | PRAGMA require_where                    | Safety: when enabled, refuses `UPDATE`/`DELETE` without a `WHERE` clause.                        |
- | PRAGMA i_am_a_dummy                     | Alias of `require_where` (homage to MySQL).                              |
+```ts
+const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+const path2 = `test-${(Math.random() * 10000) | 0}.db`;
 ```
 
-**File**: `ast/fmt.rs` (modified, +0/-6)
-```diff
-@@ -733,7 +733,6 @@ impl WriteSql for Stmt {
-                         base,
-                         encode,
-                         coerce,
--                        decode,
-                         operators,
-                         default,
-                     } => {
-@@ -764,11 +763,6 @@ impl WriteSql for Stmt {
-                             s.text("COERCE")?;
-                             coerce.write_sql(s, context)?;
-                         }
--                        // DECODE
--                        if let Some(ref decode) = decode {
--                            s.text("DECODE")?;
--                            decode.write_sql(s, context)?;
--                        }
-                         // DEFAULT
-                         if let Some(ref default) = default {
-                             s.text("DEFAULT")?;
-```
+With only 10,000 possible names, `path1` and `path2` collide with
+probability 1 in 10,000 per run (and other tests in the native sync and
+WASM suites share the same small namespace). When `path1 === path2`
+(observed in CI run [47616970192 / job 145980167345](https://github.com/
+tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both
+connect
 
-**File**: `ast/lib.rs` (modified, +3/-5)
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
 ```diff
-@@ -529,7 +529,7 @@ pub enum Expr {
-     Register {
-         /// The register.
-         register: usize,
--        /// The custom type of the decoded column value the register holds, so
-+        /// The custom type of the column value the register holds, so
-         /// that operators on it work as they do on the column.
-         custom_type: Option<Box<Type>>,
-     },
-@@ -766,7 +766,7 @@ pub enum ParameterKind {
-     /// it. A statement binds the parameters of the other kinds, and the
-     /// Variable opcode reads them.
-     CallerColumn {
--        /// The custom type of the decoded column value.
-+        /// The custom type of the column value.
-         custom_type: Option<Box<Type>>,
-         /// The collation of the column. Comparisons of the parameter use it
-         /// like they use a column's collation.
-@@ -1885,7 +1885,7 @@ pub struct DomainConstraint {
- #[derive(Clone, Debug, PartialEq, Eq)]
- #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
- pub enum CreateTypeBody {
--    /// Custom type with encode/decode (e.g., varchar, email)
-+    /// Custom type with encode (e.g., varchar, email)
-     CustomType {
-         /// type parameters, e.g. `(value text, maxlen integer)` for varchar
-         params: Vec<TypeParam>,
-@@ -1897,8 +1897,6 @@ pub enum CreateTypeBody {
-         /// type parameters). Rounds or rejects the encoded `value` to fit the
-         /// type parameters, which only this expression can reference.
-         coerce: Option<Box<Expr>>,
--        /// decode expression (called on read), uses `value` placeholder for input
--        decode: Option<Box<Expr>>,
-         /// operator-to-function mappings
-         operators: Vec<TypeOperator>,
-         /// default expression for columns of this type
-```
-
-**File**: `core/connection.rs` (modified, +0/-24)
-```diff
-@@ -3485,30 +3485,6 @@ impl Connection {
-         }
-     }
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
  
--    /// Each type of the main database as `(name, is built-in, kind of value
--    /// it is declared to read as, kind of value its DECODE gives)`, with the
--    /// kinds in their debug form.
--    #[cfg(feature = "test_helper")]
--    pub fn type_read_kinds(&self) -> std::vec::Vec<(String, bool, String, String)> {
--        let syms = self.syms.read();
--        self.with_schema(MAIN_DB_ID, |schema| {
--            schema
--                .type_registry
--                .iter()
--                .map(|(name, type_def)| {
--                    let decoded =
--                        crate::translate::expr::expr_type::value_type(type_def, schema, &syms);
--                    (
--                        name.clone(),
--                        type_def.is_builtin,
--                        format!("{:?}", Some(type_def.value_type())),
--                        format!("{decoded:?}"),
--                    )
--                })
--                .collect()
--        })
--    }
--
-     /// Clone the shared schema for `database_id`, bypassing the connection-local cache.
-     ///
-     /// Panics if `database_id` is neither main nor an attached database.
-```
-
-**File**: `core/dialect/mod.rs` (modified, +5/-6)
-```diff
-@@ -261,8 +261,8 @@ pub trait Dialect: Send + Sync + 'static {
-     }
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
  
-     /// Starts the schema a database of this dialect has before its objects
--    /// are read from the file. The default has the catalog tables and
--    /// built-in types that every dialect has. A dialect with catalog tables
-+    /// are read from the file. The default has the catalog tables that
-+    /// every dialect has. A dialect with catalog tables
-     /// of its own adds them to the default (constructed with
-     /// [`crate::VirtualTable::new_internal`], which requires no connection).
-     ///
-@@ -320,7 +320,7 @@ pub trait Dialect: Send + Sync + 'static {
-         Err(LimboError::ParseError(format!("no such function: {name}")))
-     }
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
  
--    /// Whether this dialect needs the custom-type machinery (DECODE/ENCODE,
-+    /// Whether this dialect needs the custom-type machinery (ENCODE,
-     /// affinity metadata) regardless of the experimental database flag.
-     /// A dialect whose type system leans on custom types (e.g. PostgreSQL)
-     /// returns true so its databases never open with the machinery off.
-@@ -793,9 +793,8 @@ pub trait Dialect: Send + Sync + 'static {
-     /// Whether constraint errors report the values that broke the constraint.
-     ///
-     /// PostgreSQL shows them in the error DETAIL, so custom type and array
--    /// values are decoded before the error is raised. SQLite's messages name
--    /// only the columns, so no decode runs, and a DECODE that fails cannot
--    /// replace the constraint error.
-+    /// values are written with their OUTPUT before the error is raised.
-+    /// SQLite's messages name only the columns, so no OUTPUT runs.
-     fn constraint_errors_show_values(&self) -> bool {
-         false
-     }
-```
-
-**File**: `core/function.rs` (modified, +6/-16)
-```diff
-@@ -287,8 +287,7 @@ impl ExtFunc {
- 
- impl ExternalFunc {
-     /// `return_type` is the kind of value the function returns, when it
--    /// declares one, so that the type of a call to it is known, as in a
--    /// custom type's DECODE.
-+    /// declares one, so that the type of a call to it is known.
-     #[allow(clippy::too_many_arguments)]
-     pub fn new_scalar(
-         name: String,
-@@ -1088,7 +1087,6 @@ pub enum ScalarFunc {
-     SequenceWatermark,
-     // Test type functions (for custom type system testing)
-     TestUintEncode,
--    TestUintDecode,
-     /// Test-only: returns a monotonically increasing 64-bit integer on every
-     /// evaluation. Used to verify that the planner does not deduplicate
-     /// equivalent SQL calls that contain nondeterministic functions.
-@@ -1212,9 +1210,7 @@ impl Deterministic for ScalarFunc {
-             ScalarFunc::ConnTxnId => false, // depends on connection state
-             ScalarFunc::IsAutocommit => false, // depends on connection state
-             ScalarFunc::SequenceWatermark => false, // depends on active MVCC transactions
--            ScalarFunc::TestUintEncode | ScalarFunc::TestUintDecode | ScalarFunc::StringReverse => {
--                true
--            }
-+            ScalarFunc::TestUintEncode | ScalarFunc::StringReverse => true,
-             ScalarFunc::Gcd
-             | ScalarFunc::Lcm
-             | ScalarFunc::Repeat
-@@ -1263,8 +1259,7 @@ impl ScalarFunc {
-             Self::Nullif
-             | Self::Likely
-             | Self::Unlikely
--            | Self::Likelihood
--            | Self::TestUintDecode => ResultType::FirstArgument,
-+            | Self::Likelihood => ResultType::FirstArgument,
-             Self::Abs => ResultType::AbsOfTheFirstArgument,
-             // A real for a real argument; see MathFunc::result_type.
-             Self::Round => ResultType::RealForARealArgument,
-@@ -1459,7 +1454,6 @@ impl ScalarFunc {
-             | Self::IsAutocommit
-             | Self::SequenceWatermark
-             | Self::TestUintEncode
--            | Self::TestUintDecode
-             | Self::StringReverse
-             | Self::Gcd
-             | Self::Lcm
-@@ -1582,7 +1576,6 @@ impl Display for ScalarFunc {
-             Self::IsAutocommit => "is_autocommit",
-             Self::SequenceWatermark => "sequence_watermark_experimental",
-             Self::TestUintEncode => "test_uint_encode",
--            Self::TestUintDecode => "test_uint_decode",
-             #[cfg(feature = "test_helper")]
-             Self::TestNondetCounter => "test_nondet_counter",
-             Self::StringReverse => "string_reverse",
-@@ -1753,7 +1746,7 @@ impl ScalarFunc {
-             Self::Gcd | Self::Lcm | Self::Repeat => &[2],
-             Self::Lpad | Self::Rpad => &[2, 3],
-             // Test functions for custom types
--            Self::TestUintEncode | Self::TestUintDecode | Self::StringReverse => &[1],
-+            Self::TestUintEncode | Self::StringReverse => &[1],
-             // Built-in type functions
-             Self::BooleanToInt | Self::IntToBoolean => &[1],
-             Self::EnumInvalidLabel => &[2],
-@@ -2066,8 +2059,7 @@ pub enum ReturnType {
-     Text,
-     Blob,
-     /// A type created with CREATE TYPE, such as `date` or `uuid`. The function
--    /// returns the value the way reading a column of that type gives it, after
--    /// the type's DECODE: a uuid is returned as text, not as its stored blob.
-+    /// returns the value the way reading a column of that type gives it.
-     Custom(&'static str),
-     /// An array. Its elements have the type of the elements of the function's
-     /// array argument.
-@@ -2077,9 +2069,7 @@ pub enum ReturnType {
- /// How the type of a function's result follows from the types of its
- /// arguments. Query typing (`type_of`) and the STRICT CHECK checker
- /// (`resolve_func_return_type`) both read it, so each function states its rule
--/// once. They still read a few rules differently, because a CHECK constraint
--/// sees a custom-type column as its stored value, such as numeric's blob, while
--/// a query sees the decoded value.
-+/// once.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum ResultType {
-     /// Every non-NULL result has this type, whatever the arguments.
-```
-
-**File**: `core/functions/builtin.rs` (modified, +0/-8)
-```diff
-@@ -375,7 +375,6 @@ pub(crate) fn resolve_builtin_function_name(
-         "fts_highlight" => Ok(Some(Func::Fts(FtsFunc::Highlight))),
-         // Test type functions (for custom type system testing)
-         "test_uint_encode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintEncode))),
--        "test_uint_decode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintDecode))),
-         #[cfg(feature = "test_helper")]
-         "test_nondet_counter" => Ok(Some(Func::Scalar(ScalarFunc::TestNondetCounter))),
-         "string_reverse" | "reverse" => Ok(Some(Func::Scalar(ScalarFunc::StringReverse))),
-@@ -990,13 +989,6 @@ pub fn call_builtin_scalar(
-                 }
-             })
-         }
--        ScalarFunc::TestUintDecode => {
--            check_arg_count(args, 1)?;
--            Ok(match args[0].get_value() {
--                Value::Null => Value::Null,
--                other => other.clone(),
--            })
--        }
-         ScalarFunc::StringReverse => {
-             check_arg_count(args, 1)?;
-             Ok(match args[0].get_value() {
-```
-
-**File**: `core/incremental/vdbe_maintenance/binding.rs` (modified, +2/-2)
-```diff
-@@ -115,7 +115,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
-             default: None,
-         });
-         let bound = remap_bound_expr(expr, remap)?;
--        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg, false);
-+        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg);
-     }
-     turso_assert!(
-         channel.binding_rowid_columns.len() == channel.schema.bindings.len(),
-@@ -149,7 +149,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
-             database: None,
-             table: phase_id,
-         };
--        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg, false);
-+        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg);
-     }
-     Ok(())
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
  }
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
+ 
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
+ 
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
+ 
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
+ 
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
+```
+
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
+```diff
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+```
+
+---
+
+### Incident Patch 2: `76d52e26` (2026-12-06)
+**Commit Message**: ci/javascript: avoid sync and wasm test fixture name collisions
+
+The native sync, wasm sync, and wasm database tests still built
+database paths from four-digit Math.random() integers (0..9999), leaving
+a 1-in-10,000 chance of colliding within a single test.
+
+In native sync persistence-pull-push, when path1 and path2 roll the same
+name, both connections open the same file, assertions pass, cleanup(path1)
+unlinks the files, and cleanup(path2) fails with ENOENT.
+
+Use UUIDs for all remaining JS test fixture paths (matching commit
+1d3e5c82af for native database tests), replace unlinkSync with
+rmSync(..., { force: true }) in cleanup so a failure in try is not masked
+by ENOENT in finally, and close database handles before cleanup in
+persistence-pull-push and partial sync concurrency.
+
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+```diff
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
+ 
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
+ 
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
+ 
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
+ }
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
+ 
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
+ 
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
+ 
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
+ 
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
+```
+
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
+```diff
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13195** (2026-12-04): postgres: fail with 42601 for a modifier on a type that takes none (@glommer)
-- **PR #13191** (2026-12-04): postgres/frontend: take the oids of enum labels from the oid counter (@pedrocarlo)
-- **PR #13187** (2026-12-04): docs: clarify PostgreSQL frontend backward-compatibility policy (@pedrocarlo)
-- **PR #13183** (2026-12-04): postgres: type literals and conditions as PostgreSQL types (@glommer)
-- **PR #13182** (2026-12-04): core: remove the BASE form of CREATE TYPE (@glommer)
-- **PR #13180** (2026-12-04): core/translate: bundle the RowSets of a multi-index scan in one type (@LeMikaelF)
+- **PR #13263** (2026-12-06): ci/javascript: avoid sync and wasm test fixture name collisions (@jmqd)
+- **PR #13259** (2026-12-06): postgres: make user types belong to a schema (@glommer)
+- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
+- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
+- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
+- **PR #13246** (2026-12-06): benches/core: add in-memory hash table benchmarks and adversarial hash tests (@jmqd)
 
 ---
 
@@ -1803,31 +1934,35 @@ Closes #13122
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core: remove the built-in SQLite types' from Glauber Costa
+## X. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor
 
 **RULE**:
-When implementing operations in `COMPAT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45735fc0`: Merge 'core: remove the built-in SQLite types' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMPAT.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
+    const path = `test-${crypto.randomUUID()}.db`;
+    const path = `spill-${crypto.randomUUID()}.db`;
+    const path = `test-${crypto.randomUUID()}.db`;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+    const path = `spill-${(Math.random() * 10000) | 0}.db`;
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45735fc0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

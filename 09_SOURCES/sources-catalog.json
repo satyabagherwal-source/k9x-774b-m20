@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "e2f40fe2",
+    "sourceVersion": "3f4ab4a1",
     "license": "MIT",
-    "contentHash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
-    "lastHarvestedAt": "2026-12-04T04:44:25.367Z",
+    "contentHash": "a5f5df4387b9bc16cd7ac5ca44bf56c69ec78e835f31e8d140d1df703d7ec2bd",
+    "lastHarvestedAt": "2026-12-07T00:31:30.125Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "0cda97cf",
+    "sourceVersion": "84e77999",
     "license": "MIT",
-    "contentHash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
-    "lastHarvestedAt": "2026-12-05T22:11:34.403Z",
+    "contentHash": "430ed870b5af99e6a34644201853521adb9f627b423e7d2111dada990f40d2f6",
+    "lastHarvestedAt": "2026-12-07T00:31:40.346Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T00:18:46.033Z",
+  "last_updated": "2026-12-07T00:32:11.964Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31682,
+  "total_items": 31685,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113018,22 +113018,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "0cda97cf",
-      "content_hash": "0eb3ce3c1d7778d4e64bf2861ee8d931bb72da05edb964c4b4debd2273e0315c",
+      "source_version": "84e77999",
+      "content_hash": "4abfc7071f81ceb054b6371fc4c1e1a0145e6d3f2af97965a99ab2cae4108d0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:11:34.699Z"
+      "persisted_at": "2026-12-07T00:31:40.856Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "287d936f",
-      "content_hash": "34f8f7b64892347122cbc9a7e6d9def465c5bf15440e49c6091882c98ddb1380",
+      "source_version": "84e77999",
+      "content_hash": "002d7177f7a29747ef85f403edd754cdecdb114a6225c43d60e8293c955e6d44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:56:09.279Z"
+      "persisted_at": "2026-12-07T00:31:41.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214094,8 +214094,8 @@
       "slug": "tursodatabase-limbo",
       "platform": "github",
       "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "0cda97cf",
-      "content_hash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
+      "source_version": "84e77999",
+      "content_hash": "430ed870b5af99e6a34644201853521adb9f627b423e7d2111dada990f40d2f6",
       "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
@@ -214243,6 +214243,11 @@
           "number": 12354,
           "title": "Merge 'core/translate: build aggregate steps and attach aggregate calls in one p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12678,
+          "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214250,7 +214255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:11:34.086Z",
+      "verified_at": "2026-12-07T00:31:40.042Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221013,9 +221018,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2033f6674bd0abff96445c09b8f30024587a7d3fd63372d4808aeae4d3d6d54",
+      "content_hash": "d2523dd4ac8da3015784dc1c6b3df720510ebb78b65828d5a8ce34ebc3fbbb96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:13:38.993Z"
+      "persisted_at": "2026-12-07T00:32:11.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221025,9 +221030,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "29e689b005a5bd47806edba1ff41d01c0f4e0330cee60762e70493b16c589e72",
+      "content_hash": "bdb1b48186ac0f9c688b8f59275b986536b6a8268b3f9a40c7260986c3993da2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:13:39.381Z"
+      "persisted_at": "2026-12-07T00:32:11.964Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -235213,8 +235218,8 @@
       "slug": "czy0729-bangumi",
       "platform": "github",
       "source_url": "https://github.com/czy0729/Bangumi",
-      "source_version": "e2f40fe2",
-      "content_hash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
+      "source_version": "3f4ab4a1",
+      "content_hash": "a5f5df4387b9bc16cd7ac5ca44bf56c69ec78e835f31e8d140d1df703d7ec2bd",
       "dossier_path": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "promoted_rules": [
@@ -235242,6 +235247,11 @@
           "number": 12173,
           "title": "update AltStore source",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12677,
+          "title": "- [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235249,7 +235259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:44:25.067Z",
+      "verified_at": "2026-12-07T00:31:29.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235291,10 +235301,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "repository": "czy0729/Bangumi",
-      "source_version": "e2f40fe2",
-      "content_hash": "6837353083096ca111bc0cde3be68c47356943c068349ebd03531bca9e71cd8e",
+      "source_version": "3f4ab4a1",
+      "content_hash": "7e69cb680183c9661347272a03e396b71ec616e0741d4bc82521ec8e54806413",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:44:25.930Z"
+      "persisted_at": "2026-12-07T00:31:30.626Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi",
@@ -235303,10 +235313,10 @@
       "relative_path": "08_VERIFICATION/czy0729-bangumi-verification-protocol-empirical-defect-shield-for-czy0729-bangum.md",
       "title": "Verification Protocol: Empirical Defect Shield for czy0729/Bangumi",
       "repository": "czy0729/Bangumi",
-      "source_version": "e2f40fe2",
-      "content_hash": "fd01046282300f0be4b9144ebd61f68826e21b4060175c598c9704cc5afb6484",
+      "source_version": "3f4ab4a1",
+      "content_hash": "825c13eafd414b9ecd9456f80e3939c0809936d835d5bc63886a2fccbc8c4c90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:44:26.162Z"
+      "persisted_at": "2026-12-07T00:31:30.835Z"
     },
     "learn-github-peerdb-io-peerdb": {
       "learning_id": "learn-github-peerdb-io-peerdb",
@@ -235542,9 +235552,9 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "0db4950fdc9e565bf2144c24af568ae8ee5a23096c6e6df9f8c608d701c58090",
+      "content_hash": "53de12e16455108cfbe221f1880fc3c7eee858df41ade11b3620189e5622215d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:44:37.946Z"
+      "persisted_at": "2026-12-07T00:31:44.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings",
@@ -235554,9 +235564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for czy0729-bangumi-learnings",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "93f098c271c012cbe066a060f7a3b15b693a607a5746a98092251058f20f7aaf",
+      "content_hash": "47d184fe6c8786efc108c473196ccb72f180b7169505251e037d0e05b3823053",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:44:38.185Z"
+      "persisted_at": "2026-12-07T00:31:45.207Z"
     },
     "learn-huggingface-intfloat-multilingual-e5-small": {
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
@@ -267136,9 +267146,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "35ad6b6ea5301ea00c2147b80f8f258e9be599f3bfd0d320bd40b94afbe611a4",
+      "content_hash": "28b1577f6313d62a97ff3c6499c387712d580b300196efc9b453ef63f7f8b1e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:12:10.642Z"
+      "persisted_at": "2026-12-07T00:32:10.407Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -267148,9 +267158,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "85b94b444217b07b853c1c4787f4e6216338f22f3db96e43179ce87cf56f966c",
+      "content_hash": "1886205fcca7deb9638f2aea7d866bb03da10ab8cf948d9ad0c8f3d2252a6daa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:16:35.567Z"
+      "persisted_at": "2026-12-07T00:32:10.652Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -292540,13 +292550,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DHMI-.md",
-      "title": "修复旧版下载播放与插件说明并支持双语更新",
-      "repository": "maotoumao-musicfree-learnings",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8BZ-.md",
+      "title": "- [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测",
+      "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "b922cc7818a712a2343b0f366e4a2b65b1245aca7cab680d07c6e5f7d1ecd78b",
+      "content_hash": "c4c4b3b8034a9b4f0b0e38b14ab371f0aaeff227aa69782c03a175d525ab5d0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T11:28:54.144Z"
+      "persisted_at": "2026-12-07T00:31:44.688Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -358739,13 +358749,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JSIC-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CSZO-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe3f24d3fbfe9302263bc110fa4c913335e13c14027ed899beea60143cd979cd",
+      "content_hash": "8e0cc49b68999f321c41a75c4bef7316bdd397fdae415fc146e98c81eda99cc4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:13:38.581Z"
+      "persisted_at": "2026-12-07T00:32:11.460Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -440113,6 +440123,46 @@
       "content_hash": "494c82b78a8f598a4ff094ae54ae11738443a32213c2858c91ce9defdf341c68",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T00:18:42.737Z"
+    },
+    "rule-12677": {
+      "learning_id": "rule-12677",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12677,
+      "title": "- [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测",
+      "source_url": "https://github.com/czy0729/Bangumi",
+      "source_version": "3f4ab4a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T00:31:29.874Z"
+    },
+    "rule-12678": {
+      "learning_id": "rule-12678",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12678,
+      "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "84e77999",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T00:31:40.042Z"
+    },
+    "candidate_directive-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor": {
+      "item_id": "candidate_directive-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CRZ9-merge-ci-javascript-avoid-sync-and-wasm-test-fixture-name-collisions-from-jor.md",
+      "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "280dc172360975ea1c56a637a2cea8b2d9c3830281723a03efb25d4ac31efff5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T00:32:10.163Z"
     }
   },
   "ai-builder-brain": {

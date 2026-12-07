@@ -16807,3 +16807,6 @@ Every entry in this ledger must capture:
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `604c21e7` | Multi-dimensional audit evidence | 2026-12-06T23:56:39.339Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `9dd491cb` | Multi-dimensional audit evidence | 2026-12-07T00:06:56.629Z |
 | `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `9abc89c6` | Multi-dimensional audit evidence | 2026-12-07T00:18:37.087Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `3f4ab4a1` | Multi-dimensional audit evidence | 2026-12-07T00:31:30.125Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `84e77999` | Multi-dimensional audit evidence | 2026-12-07T00:31:40.346Z |
+| `learn-dom-h-b110d5f7` | `project://tursodatabase-limbo` | `84e77999` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-07T00:32:08.380Z |

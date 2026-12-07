@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T00:18:37.094Z",
-  "total_cycles_completed": 15852,
-  "total_learnings_persisted": 15852,
-  "total_rules_promoted": 13724,
+  "last_updated": "2026-12-07T00:31:40.356Z",
+  "total_cycles_completed": 15854,
+  "total_learnings_persisted": 15854,
+  "total_rules_promoted": 13726,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:57:34.228Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T01:07:34.044Z",
-      "repository": "BAAI/bge-base-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T01:07:36.581Z",
       "repository": "astral-sh/uv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T00:18:37.094Z",
       "repository": "tursodatabase/libsql",
       "learningId": "learn-github-tursodatabase-libsql",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T00:31:30.130Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T00:31:40.356Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

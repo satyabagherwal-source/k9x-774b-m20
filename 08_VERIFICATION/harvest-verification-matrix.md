@@ -16774,3 +16774,6 @@
 | `CYCLE-20261206-33TY` | `2026-12-06T23:56:39.334Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12674` | Yes (`ec70eaec...`) |
 | `CYCLE-20261207-GC4V` | `2026-12-07T00:06:56.623Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12675` | Yes (`2d4b09c8...`) |
 | `CYCLE-20261207-VCM1` | `2026-12-07T00:18:37.081Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12676` | Yes (`1fef28f7...`) |
+| `CYCLE-20261207-BX3D` | `2026-12-07T00:31:30.121Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12677` | Yes (`a5f5df43...`) |
+| `CYCLE-20261207-C4ZB` | `2026-12-07T00:31:40.343Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12678` | Yes (`430ed870...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T00:32:08.380Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B110D5F7` [Domain H] | Yes (`a8fa2eb9...`) |

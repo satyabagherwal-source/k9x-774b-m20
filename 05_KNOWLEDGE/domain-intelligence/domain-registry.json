@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T00:18:45.694Z",
-  "total_records": 3544,
+  "last_updated": "2026-12-07T00:32:11.726Z",
+  "total_records": 3545,
   "domains": {
     "A": {
       "total": 34,
@@ -2098,7 +2098,7 @@
       ]
     },
     "H": {
-      "total": 891,
+      "total": 892,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2990,7 +2990,8 @@
         "DOM-H-87EBB5D4",
         "DOM-H-6926910D",
         "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-core-inva",
-        "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings"
+        "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings",
+        "DOM-H-B110D5F7"
       ]
     },
     "I": {
@@ -9755,8 +9756,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "0eb3ce3c1d7778d4e64bf2861ee8d931bb72da05edb964c4b4debd2273e0315c",
-      "created_at": "2026-12-05T22:11:34.699Z"
+      "content_hash": "4abfc7071f81ceb054b6371fc4c1e1a0145e6d3f2af97965a99ab2cae4108d0c",
+      "created_at": "2026-12-07T00:31:40.856Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -12935,8 +12936,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a2033f6674bd0abff96445c09b8f30024587a7d3fd63372d4808aeae4d3d6d54",
-      "created_at": "2026-12-06T23:13:38.993Z"
+      "content_hash": "d2523dd4ac8da3015784dc1c6b3df720510ebb78b65828d5a8ce34ebc3fbbb96",
+      "created_at": "2026-12-07T00:32:11.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16779,8 +16780,8 @@
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "6837353083096ca111bc0cde3be68c47356943c068349ebd03531bca9e71cd8e",
-      "created_at": "2026-12-04T04:44:25.930Z"
+      "content_hash": "7e69cb680183c9661347272a03e396b71ec616e0741d4bc82521ec8e54806413",
+      "created_at": "2026-12-07T00:31:30.626Z"
     },
     "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants",
@@ -16857,8 +16858,8 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-learnings-technical-construction-intelligence-czy0729-bangumi-le.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "0db4950fdc9e565bf2144c24af568ae8ee5a23096c6e6df9f8c608d701c58090",
-      "created_at": "2026-12-04T04:44:37.946Z"
+      "content_hash": "53de12e16455108cfbe221f1880fc3c7eee858df41ade11b3620189e5622215d",
+      "created_at": "2026-12-07T00:31:44.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants",
@@ -25216,8 +25217,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "35ad6b6ea5301ea00c2147b80f8f258e9be599f3bfd0d320bd40b94afbe611a4",
-      "created_at": "2026-12-05T22:12:10.642Z"
+      "content_hash": "28b1577f6313d62a97ff3c6499c387712d580b300196efc9b453ef63f7f8b1e9",
+      "created_at": "2026-12-07T00:32:10.407Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -61743,6 +61744,54 @@
       "repository": "libsql-libsql-learnings",
       "content_hash": "0c0407052f6b7669fe9bd0626578ac884c1874e697dce6658a6f0f63ddce3989",
       "created_at": "2026-12-07T00:18:42.413Z"
+    },
+    "DOM-H-B110D5F7": {
+      "record_id": "DOM-H-B110D5F7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+      "content": "When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a8fa2eb95433e0024249ade2cdae48b979625f36514fca9ece3a13d84803cf85",
+      "summary": "Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jord -> When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, sa",
+      "provenance": {
+        "source_uri": "project://tursodatabase-limbo/tursodatabase-limbo-learnings.md",
+        "source_version": "84e77999",
+        "observed_at": "2026-12-07T00:31:39.113Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-limbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tursodatabase-limbo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T00:32:08.333Z"
     }
   }
 }

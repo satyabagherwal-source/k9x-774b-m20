@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T00:18:41.578Z",
+  "updated_at": "2026-12-07T00:32:09.726Z",
   "stats": {
-    "total_discovered": 15137,
-    "approved_pending_harvest": 14389,
+    "total_discovered": 15138,
+    "approved_pending_harvest": 14390,
     "harvested_count": 0,
     "rejected_count": 748,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14382,
+      "COMMUNITY_AND_EXPERT": 14383,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -327808,6 +327808,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/libsql-libsql-learnings.md",
         "fileName": "libsql-libsql-learnings.md"
+      }
+    },
+    "SRC-85CDBD5FFC5F": {
+      "id": "SRC-85CDBD5FFC5F",
+      "url": "https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345",
+      "title": "https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T00:32:09.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
       }
     }
   }

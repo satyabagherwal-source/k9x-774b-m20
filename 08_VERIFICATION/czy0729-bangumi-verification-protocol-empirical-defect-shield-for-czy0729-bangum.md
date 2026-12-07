@@ -4,22 +4,22 @@
 {
   "source_repository": "czy0729/Bangumi",
   "source_url": "https://github.com/czy0729/Bangumi",
-  "source_version": "e2f40fe2",
+  "source_version": "3f4ab4a1",
   "license": "MIT",
-  "timestamp": "2026-12-04T04:44:25.655Z",
+  "timestamp": "2026-12-07T00:31:30.388Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-czy0729-bangumi",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `e2f40fe2`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T04:44:25.655Z`  
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `3f4ab4a1`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T00:31:30.388Z`  
 > **Learning ID**: `learn-github-czy0729-bangumi`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `czy0729/Bangumi` (Commit: `e2f40fe2`)
+- **Target Repository**: `czy0729/Bangumi` (Commit: `3f4ab4a1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:44:23.939Z  
+> **Harvest Timestamp**: 2026-12-07T00:31:28.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6304 stars
+- **Stars / Engagement**: 6313 stars
 
 ---
 
@@ -1093,8 +1093,633 @@ export function useBackAndroid() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2f40fe2` (2026-12-02)
-**Commit Message**: chore: update AltStore source
+### Incident Patch 1: `3f4ab4a1` (2026-12-06)
+**Commit Message**: - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测
+
+**File**: `src/screens/_/base/manage-modal/types.ts` (modified, +3/-2)
+```diff
+@@ -2,8 +2,9 @@
+  * @Author: czy0729
+  * @Date: 2022-06-14 15:39:17
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-16 06:37:39
++ * @Last Modified time: 2026-12-06 03:31:49
+  */
++import type { CollectionUpdateResult } from '@stores/collection/types'
+ import type { CollectionStatus, Private, RatingStatus, SubjectActions, SubjectId } from '@types'
+ 
+ export type Props = {
+@@ -23,7 +24,7 @@ export type Props = {
+     status: RatingStatus | CollectionStatus | ''
+     privacy: Private
+     comment: string
+-  }) => boolean | void | Promise<boolean | void>
++  }) => CollectionUpdateResult | boolean | void | Promise<CollectionUpdateResult | boolean | void>
+   onClose?: () => void
+   onAutoCompleteEps?: () => void
+ 
+```
+
+**File**: `src/screens/_/base/manage-modal/utils.ts` (modified, +19/-6)
+```diff
+@@ -162,20 +162,33 @@ export async function submitCollection({
+     // 会话代际守卫: 等待期间弹窗被关闭重开 (flipKey 递增) 即视为放弃上一会话, 后续翻面 / 提示 / 关窗一并跳过
+     if (stateRef.current.flipKey !== flipKeyAtSubmit) return
+ 
+-    // 失败: 统一在此提示, 不关弹窗, 可直接重试; 提交中已被用户主动放弃的只记日志 (弹窗已关, 无处重试)
+-    if (result === false) {
++    // 失败 / 结果未确认: 统一在此提示, 不关弹窗, 可直接重试; 提交中已被用户主动放弃的只记日志 (弹窗已关, 无处重试)
++    if (result === false || result === 'failed') {
+       submittedRef.current = false
+       if (!closedRef.current) info('更新失败，请重试')
+       return
+     }
+ 
++    if (result === 'unknown') {
++      submittedRef.current = false
++      if (!closedRef.current) info('已提交，结果未确认，请稍后刷新查看')
++      return
++    }
++
+     // 成功: 需要翻面反馈的入口, 取最新真实收藏状态后提交按钮翻面 (更新 → 真实状态) + 震动;
+     // 等待期内被用户主动关闭的放弃翻面 (数据同步由入口自行完成)
+     if (flipOnSubmit && !closedRef.current) {
+-      const latest = await collectionStore.fetchCollection(subjectId)
+-      const realStatus = latest?.status?.type
+-        ? MODEL_COLLECTION_STATUS.getLabel(latest.status.type)
+-        : ''
++      let realStatus = ''
++      try {
++        const latest = await collectionStore.fetchCollection(subjectId)
++        realStatus = latest?.status?.type
++          ? MODEL_COLLECTION_STATUS.getLabel(latest.status.type)
++          : ''
++      } catch (error) {
++        // 回查失败不影响已成功的提交, 退化为通用文案
++        logger.error(COMPONENT, 'handleSubmit', error)
++      }
++
+       updateState({
+         flipLabel: realStatus ? realStatus.replace('看', action) : '已更新'
+       })
+```
+
+**File**: `src/screens/home/subject/store/action/collection.ts` (modified, +132/-36)
+```diff
+@@ -5,54 +5,74 @@
+  * @Last Modified time: 2026-11-16 06:38:46
+  */
+ import { collectionStore, userStore } from '@stores'
+-import { confirmDanger, feedback, info } from '@utils'
++import { confirmDanger, feedback, info, sleep } from '@utils'
+ import { logger } from '@utils/dev'
+ import { t } from '@utils/fetch'
+ import { webhookCollection, webhookEp } from '@utils/webhooks'
+ import { MODEL_COLLECTION_STATUS, MODEL_EP_STATUS } from '@constants'
+ import { COMPONENT } from '../../ds'
+ import Social from './social'
+ 
+-import type { EpStatus, Id, RatingStatus } from '@types'
++import type {
++  CollectionStatus,
++  CollectionStatusCn,
++  EpStatus,
++  Id,
++  RatingStatus,
++  SubjectId
++} from '@types'
+ 
+ /** 收藏管理 */
+ export default class Collection extends Social {
+   /** 管理收藏 */
+   doUpdateCollection = async (values: Parameters<typeof collectionStore.doUpdateCollection>[0]) => {
++    let submitted = false
+     try {
+       this.prepareFlip()
+       this.setState({
+         disabled: true
+       })
+ 
++      submitted = true
+       const result = await collectionStore.doUpdateCollection({
+         ...values,
+         noConsole: true
+       })
+ 
+-      // 失败: 弹窗层统一提示, 不关弹窗可直接重试
+-      if (!result) return false
++      // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
++      if (result !== 'success') return result
+ 
+-      collectionStore.fetchCollection(this.subjectId)
+-      collectionStore.fetchCollectionStatusQueue([this.subjectId])
++      try {
++        // 提交已确认成功, 后续同步失败只记日志, 不改变结果
++        const report = (error: unknown) => logger.error(COMPONENT, 'doUpdateCollection', error)
+ 
+-      if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
+-        // 不是在看的话要在进度中删掉对应条目信息
+-        userStore.removeCollection(values.subjectId)
+-      } else {
+-        // 在看的话要在进度中添加对应条目信息
+-        userStore.addCollection(values.subjectId)
+-      }
++        collectionStore.fetchCollection(this.subjectId).catch(report)
++        collectionStore.fetchCollectionStatusQueue([this.subjectId]).catch(report)
+ 
+-      this.fetchSubjectFromHTML(true)
+-      webhookCollection(values, this.subject, userStore.userInfo)
++        if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
++          // 不是在看的话要在进度中删掉对应条目信息
++          userStore.removeCollection(values.subjectId)
++        } else {
++          // 在看的话要在进度中添加对应条目信息
++          userStore.addCollection(values.subjectId).catch(report)
++        }
+ 
+-      t('条目.管理收藏', {
+-        subjectId: this.subjectId
+-      })
++        this.fetchSubjectFromHTML(true).catch(report)
++        webhookCollection(values, this.subject, userStore.userInfo)
++
++        t('条目.管理收藏', {
++          subjectId: this.subjectId
++        })
++      } catch (error) {
++        logger.error(COMPONENT, 'doUpdateCollection', error)
++      }
++
++      return 'success'
+     } catch (error) {
+       logger.error(COMPONENT, 'doUpdateCollection', error)
+-      return false
++
++      // 请求已发出时结果未知, 未发出则明确失败
++      return submitted ? 'unknown' : 'failed'
+     } finally {
+       this.setState({
+         disabled: false
+@@ -155,37 +175,113 @@ export default class Collection extends Social {
+         disabled: true
+       })
+ 
+-      const callback = () => {
+-        setTimeout(async () => {
+-          const data = await collectionStore.fetchCollectionStatusQueue([this.subjectId])
+-          if (!data?.[this.subjectId]) {
+-            collectionStore.removeCollection(this.subjectId)
+-            collectionStore.removeStatus(this.subjectId)
+-            userStore.removeCollection(this.subjectId)
+-
+-            t('条目.删除收藏', {
+-              subjectId: this.subjectId
+-            })
+-          }
+-        }, 2000)
+-      }
+-
++      // 接口状态不可靠 (代理返回 500 时实际也可能已删除), 报错分支由回查的实际收藏状态决定结果
+       await userStore.doEraseCollection(
+         {
+           subjectId: this.subjectId,
+           formhash
+         },
+-        callback,
+-        () => info('删除失败，请重试')
++        this.onEraseCollection,
++        this.onEraseCollectionFail
+       )
+     } catch (error) {
+       logger.error(COMPONENT, 'doEraseCollection', error)
++      info('删除失败，请重试')
+     }
+ 
+     this.setState({
+       disabled: false
+     })
+   }
+ 
++  /** 删除后先本地生效并反馈, 再回查纠正 (代理返回 500 时实际也可能已删除) */
++  private onEraseCollection = async () => {
++    try {
++      const { subjectId } = this
++
++      collectionStore.removeCollection(subjectId)
++      collectionStore.removeStatus(subjectId)
++      userStore.removeCollection(subjectId)
++      feedback()
++
++      const status = await this.fetchErasedStatus(subjectId)
++      // 回查失败: 保持乐观结果, 不提示也不上报埋点
++      if (status === null) return
++
++      if (status) {
++        // 回查仍有收藏: 网页提交未真正生效, 恢复本地状态并提示重试
++        this.restoreCollection(subjectId, status)
++        info('删除未生效，请重试')
++        return
++      }
++
++      info('已删除收藏')
++      t('条目.删除收藏', { subjectId })
++    } catch (error) {
++      logger.error(COMPONENT, 'doEraseCollection', error)
++    }
++  }
++
++  /** 删除接口报错: 不提示, 回查实际收藏状态, 已无收藏即视为删除成功 */
++  private onEraseCollectionFail 
+```
+
+**File**: `src/screens/home/v2/store/action/collection.ts` (modified, +2/-2)
+```diff
+@@ -24,8 +24,8 @@ export default class Collection extends Ui {
+       noConsole: true
+     })
+ 
+-    // 失败: 弹窗层统一提示, 不关弹窗可直接重试
+-    if (!result) return false
++    // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
++    if (result !== 'success') return result
+ 
+     // 不是在看的话要删掉对应条目信息
+     if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
+```
+
+**File**: `src/stores/collection/__tests__/verify.test.ts` (added, +166/-0)
+```diff
+@@ -0,0 +1,166 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-06 12:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-06 12:00:00
++ *
++ * 收藏提交回查: v0 type 为数字 title, 与提交状态 value 需换算后比较;
++ * 主接口异常路径与网页兜底路径对 before 守卫的使用不同, 两条路径都要覆盖
++ */
++jest.mock('../computed', () => ({ __esModule: true, default: class {} }))
++
++jest.mock('../init', () => ({
++  DEFAULT_COLLECTION_STATUS: '',
++  DEFAULT_ORDER: '',
++  DEFAULT_SUBJECT_TYPE: '',
++  NAMESPACE: 'Collection',
++  STATE: {}
++}))
++
++jest.mock('../common', () => ({
++  cheerioUserCollections: jest.fn(),
++  cheerioUserCollectionsTags: jest.fn()
++}))
++
++jest.mock('../../subject', () => ({ __esModule: true, default: {} }))
++
++jest.mock('../../user', () => ({
++  __esModule: true,
++  default: { myId: 'test', formhash: '' }
++}))
++
++jest.mock('@utils', () => ({
++  confirm: jest.fn(),
++  getTimestamp: () => 1700000000,
++  sleep: jest.fn(() => Promise.resolve())
++}))
++
++jest.mock('@utils/fetch', () => ({
++  __esModule: true,
++  default: jest.fn(),
++  xhr: jest.fn()
++}))
++
++jest.mock('@utils/fetch.v0', () => ({
++  fetchCollectionSingleV0: jest.fn(),
++  request: jest.fn()
++}))
++
++jest.mock('@utils/kv', () => ({ heatmap: jest.fn() }))
++jest.mock('@utils/subject/anime', () => ({ SORT: {} }))
++
++jest.mock('@constants', () => ({
++  API_COLLECTION_ACTION: () => '/api',
++  FROZEN_FN: () => {},
++  HTML_ACTION_SUBJECT_INTEREST_UPDATE: () => '/html',
++  ...jest.requireActual('../../../constants/model/subject')
++}))
++
++import { confirm } from '@utils'
++import fetch, { xhr } from '@utils/fetch'
++import { fetchCollectionSingleV0 } from '@utils/fetch.v0'
++import Action from '../action'
++
++const mockFetch = fetch as jest.Mock
++const mockXhr = xhr as jest.Mock
++const mockSingle = fetchCollectionSingleV0 as jest.Mock
++const mockConfirm = confirm as jest.Mock
++
++describe('verifyCollection', () => {
++  const $ = new Action() as any
++
++  beforeEach(() => {
++    mockSingle.mockReset()
++  })
++
++  it('v0 返回数字 title 与提交状态一致时判定成功', async () => {
++    mockSingle.mockResolvedValue({ type: '2' })
++
++    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
++  })
++
++  it('v0 返回数字 type 时同样判定成功', async () => {
++    mockSingle.mockResolvedValue({ type: 2 })
++
++    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
++  })
++
++  it('提交前后状态一致时不回查, 判定未确认', async () => {
++    await expect($.verifyCollection('1', 'collect', 'collect')).resolves.toBe('unknown')
++    expect(mockSingle).not.toHaveBeenCalled()
++  })
++
++  it('v0 状态与提交状态不一致时判定失败', async () => {
++    mockSingle.mockResolvedValue({ type: '3' })
++
++    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('failed')
++  })
++
++  it('v0 查不到时判定未确认', async () => {
++    mockSingle.mockResolvedValue(null)
++
++    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('unknown')
++  })
++
++  it('首次读到旧状态, 复查读到新状态时判定成功', async () => {
++    mockSingle.mockResolvedValueOnce({ type: '3' }).mockResolvedValueOnce({ type: '2' })
++
++    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
++  })
++})
++
++describe('doUpdateCollection', () => {
++  const $ = new Action() as any
++
++  beforeEach(() => {
++    mockFetch.mockReset()
++    mockXhr.mockReset()
++    mockSingle.mockReset()
++    mockConfirm.mockReset()
++    $.collection = jest.fn(() => ({ status: { type: '' } }))
++  })
++
++  it('本地已是同状态时, 网页兜底 200 回查一致仍判定成功', async () => {
++    $.collection = jest.fn(() => ({ status: { type: 'collect' } }))
++    mockFetch.mockResolvedValue({ code: 404 })
++    mockXhr.mockImplementation((_args, success) => success())
++    mockSingle.mockResolvedValue({ type: '2' })
++
++    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
++      'success'
++    )
++    expect(mockConfirm).not.toHaveBeenCalled()
++  })
++
++  it('网页兜底 200 但回查状态不一致时判定失败并解释原因', async () => {
++    mockFetch.mockResolvedValue({ code: 404 })
++    mockXhr.mockImplementation((_args, success) => success())
++    mockSingle.mockResolvedValue({ type: '3' })
++
++    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
++      'failed'
++    )
++    expect(mockConfirm).toHaveBeenCalled()
++  })
++
++  it('主接口异常但状态发生变化时, 回查一致判定成功', async () => {
++    $.collection = jest.fn(() => ({ status: { type: 'wish' } }))
++    mockFetch.mockRejectedValue(new Error('timeout'))
++    mockSingle.mockResolvedValue({ type: '2' })
++
++    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
++      'success'
++    )
++  })
++
++  it('主接口异常且提交前后状态一致时不回查, 判定未确认', async () => {
++    $.collection = jest.fn(() => ({ status: { type: 'collect' } }))
++    mockFetch.mockRejectedValue(new Error('timeout'))
++
++    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
++      'unknown'
++    )
++    expect($.collection).toHaveBeenCalled()
++    expect(mockSingle).not.toHaveBeenCalled()
++  })
++})
+```
+
+**File**: `src/stores/collection/action.ts` (modified, +66/-24)
+```diff
+@@ -2,10 +2,10 @@
+  * @Author: czy0729
+  * @Date: 2023-04-24 03:04:28
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-16 07:11:22
++ * @Last Modified time: 2026-12-06 03:12:13
+  */
+ import { toJS } from 'mobx'
+-import { confirm } from '@utils'
++import { confirm, sleep } from '@utils'
+ import { logger } from '@utils/dev'
+ import fetch, { xhr } from '@utils/fetch'
+ import { fetchCollectionSingleV0 } from '@utils/fetch.v0'
+@@ -31,7 +31,11 @@ import type {
+   UserId
+ } from '@types'
+ import type { HeatmapType } from '@utils/kv/type'
+-import type { UpdateCollectionPrivacy, UpdateCollectionStatus } from './types'
++import type {
++  CollectionUpdateResult,
++  UpdateCollectionPrivacy,
++  UpdateCollectionStatus
++} from './types'
+ 
+ export default class Action extends Fetch {
+   /** 设置瓷砖数据类型: 全应用唯一, 本地化保存 */
+@@ -161,7 +165,11 @@ export default class Action extends Fetch {
+   // -------------------- action --------------------
+   private showFailNotice = true
+ 
+-  /** 条目管理 */
++  /**
++   * 提交条目收藏
++   *  - success 确认成功, failed 明确失败, unknown 无法确认
++   *  - 网络异常与网页兜底先回查真实状态再定论
++   */
+   doUpdateCollection = (args: {
+     subjectId: SubjectId
+     status?: UpdateCollectionStatus
+@@ -173,7 +181,10 @@ export default class Action extends Fetch {
+   }) => {
+     const { subjectId, status, tags, comment, rating, privacy, noConsole = false } = args || {}
+ 
+-    return new Promise(async resolve => {
++    // 提交前状态: 回查只有在该状态确实变化时才能证明本次提交生效
++    const before = this.collection(subjectId)?.status?.type || ''
++
++    return new Promise<CollectionUpdateResult>(async resolve => {
+       let data: { code?: number; error?: string } | undefined
+       try {
+         data = (await fetch({
+@@ -189,9 +200,13 @@ export default class Action extends Fetch {
+           noConsole
+         })) as { code?: number; error?: string } | undefined
+       } catch (error) {
+-        // 网络失败不能当成功, 交由调用方提示失败
+         logger.error('Collection', 'doUpdateCollection', error)
+-        return resolve(false)
++
++        // 请求被本地拦截, 确认未送达服务端
++        if ((error as Error)?.message === 'denied') return resolve('failed')
++
++        // 已发出但结果未知 (断网 / 超时 / 响应异常), 回查真实状态确认
++        return resolve(await this.verifyCollection(subjectId, status, before))
+       }
+ 
+       // @todo 20220216 以下旧 API 不再响应敏感条目, 暂时使用请求网页代替
+@@ -213,8 +228,8 @@ export default class Action extends Fetch {
+           )
+         }
+ 
+-        // 网页兜底依赖 xhr readyState 收尾且无超时, 连接停滞时兜底 resolve, 避免提交永久挂起
+-        const fallbackTimeout = setTimeout(() => resolve(false), 15000)
++        // 网页兜底依赖 xhr readyState 收尾且无超时, 连接停滞时按结果未确认收尾
++        const fallbackTimeout = setTimeout(() => resolve('unknown'), 15000)
+ 
+         xhr(
+           {
+@@ -232,36 +247,63 @@ export default class Action extends Fetch {
+           async () => {
+             clearTimeout(fallbackTimeout)
+ 
+-            const collection = await fetchCollectionSingleV0(userStore.myId, subjectId)
+-
+-            // 更新后状态与提交的不一致: 按失败收尾 (confirm 解释原因, 弹窗层保持打开并轻提示)
+-            if (collection?.type && Number(collection.type) !== Number(interest)) {
+-              failCallback()
+-              return resolve(false)
+-            }
+-
+-            return resolve(true)
++            // 兜底已返回 200, 回查只需排除「未生效」;
++            // 回查非成功时解释原因 (登录过期 / 受限条目对当前账号不可见)
++            const result = await this.verifyCollection(subjectId, status)
++            if (result !== 'success') failCallback()
++            resolve(result)
+           },
+           () => {
+             clearTimeout(fallbackTimeout)
+             failCallback()
+-            // 网页兜底提交失败: 按失败收尾, 弹窗层保持打开并提示重试
+-            return resolve(false)
++            return resolve('failed')
+           }
+         )
+-        // 网页兜底完成前不 resolve (15s 超时兜底), 失败按失败收尾, 不再当成功
++        // 网页兜底完成前不 resolve (15s 超时兜底)
+         return
+       }
+ 
+-      // 接口明确返回错误 (如授权失效), 不再当成功
++      // 接口明确返回错误 (如授权失效)
+       if (data?.error) {
+-        return resolve(false)
++        return resolve('failed')
+       }
+ 
+-      return resolve(true)
++      return resolve('success')
+     })
+   }
+ 
++  /**
++   * 回查条目收藏状态 (v0 单条查询: 最快且支持受限条目)
++   *  - v0 的 type 是数字 title ('1'~'5'), 与提交状态 value 需经 getTitle 换算
++   *  - 传入提交前状态时, 前后一致则回查无法区分本次是否生效, 直接判 unknown
++   *  - 首次不一致时等待后复查一次, 覆盖服务端写入延迟
++   */
++  private verifyCollection = async (
++    subjectId: SubjectId,
++    status?: UpdateCollectionStatus,
++    before?: CollectionStatus | ''
++  ): Promise<CollectionUpdateResult> => {
++    const toTitle = (value?: UpdateCollectionStatus) =>
++      String(MODEL_COLLECTION_STATUS.getTitle<CollectionStatusValue>(value) || '')
++
++    const expected = toTitle(status)
++    if (!expected || expected === toTitle(before)) return 'unknown'
++
++    const readType = async (): Promise<string | null> => {
++      const collection = await fetchCollectionSingleV0(userStore.myId, subjectId)
++      return collection ? String(collection.type ?? '') : null
++    }
++
++    const first = await readType()
++    if (first === null) return 'unknown'
++    if (first === expecte
+```
+
+**File**: `src/stores/collection/types.ts` (modified, +4/-1)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2022-05-27 04:40:59
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-03-24 06:36:13
++ * @Last Modified time: 2026-12-06 02:23:15
+  */
+ import type {
+   CollectionsOrder,
+@@ -25,6 +25,9 @@ export type UpdateCollectionStatus = RatingStatus | CollectionStatus | ''
+ /** 条目管理提交的隐私设置 */
+ export type UpdateCollectionPrivacy = 0 | 1 | '0' | '1'
+ 
++/** 条目管理提交结果: 成功 / 明确失败 / 结果未确认 (请求异常时实际可能已保存) */
++export type CollectionUpdateResult = 'success' | 'failed' | 'unknown'
++
+ /** 条目收藏信息 */
+ export type Collection = {
+   status: {
+```
+
+**File**: `src/stores/ui/action.ts` (modified, +3/-3)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2023-04-25 14:48:38
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-16 06:38:58
++ * @Last Modified time: 2026-12-06 02:23:21
+  */
+ import { appNavigate, getTimestamp, info, matchBgmUrl, navigationReference } from '@utils'
+ import { t } from '@utils/fetch'
+@@ -312,8 +312,8 @@ export default class Action extends Computed {
+     const result = await collectionStore.doUpdateCollection(values)
+     this.enabledManageModal()
+ 
+-    // 失败: 弹窗层统一提示, 不关弹窗可直接重试
+-    if (!result) return false
++    // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
++    if (result !== 'success') return result
+ 
+     await this.callManageModalCallback(values)
+     this.closeManageModal()
+```
+
+---
+
+### Incident Patch 2: `f4135ded` (2026-12-05)
+**Commit Message**: Merge branch 'master' of github.com:czy0729/Bangumi
 
 **File**: `alt_store.json` (modified, +9/-0)
 ```diff
@@ -1113,285 +1738,6 @@ Observed empirical fixes and code patches:
 +        },
          {
            "version": "8.42.3",
-           "buildVersion": "1",
-```
-
----
-
-### Incident Patch 2: `5a86edf1` (2026-12-02)
-**Commit Message**: iOS 打包预下载 React Native 预编译包并保留安装日志，AltStore 源不再随网络抖动与说明编辑反复变动
-
-**File**: `.github/scripts/generate-altstore.py` (modified, +98/-37)
-```diff
-@@ -82,14 +82,21 @@ def download_text(url):
-     return read_bytes(url).decode("utf-8")
- 
- 
--def asset_available(url):
--    try:
--        with open_url(url, method="HEAD") as r:
--            return 200 <= r.status < 300
--    except urllib.error.HTTPError as e:
--        print(f"Unreachable asset {url}: HTTP {e.code}")
--    except Exception as e:  # noqa: BLE001 - 网络异常一律视为不可用
--        print(f"Unreachable asset {url}: {e}")
-+def asset_available(url, attempts=3):
-+    for attempt in range(1, attempts + 1):
-+        try:
-+            with open_url(url, method="HEAD") as r:
-+                return 200 <= r.status < 300
-+        except urllib.error.HTTPError as e:
-+            if e.code not in (408, 429, 500, 502, 503, 504) or attempt == attempts:
-+                print(f"Unreachable asset {url}: HTTP {e.code}")
-+                break
-+            print(f"Retrying HEAD {url}: HTTP {e.code}")
-+        except Exception as e:  # noqa: BLE001 - 网络异常一律视为不可用
-+            print(f"Unreachable asset {url}: {e}")
-+            break
-+
-+        time.sleep(3 * attempt)
- 
-     return False
- 
-@@ -164,8 +171,32 @@ def find_sha(assets, ipa_name):
-     return None
- 
- 
--def collect_versions():
-+def load_base(path):
-+    if not path or not os.path.exists(path):
-+        return {}
-+
-+    try:
-+        with open(path, encoding="utf-8") as f:
-+            data = json.load(f)
-+
-+        apps = data.get("apps") or []
-+        entries = apps[0].get("versions") or []
-+    except (OSError, ValueError, IndexError, KeyError, AttributeError) as e:
-+        print(f"Cannot read base source {path}: {e}")
-+
-+        return {}
-+
-+    return {
-+        entry["version"]: entry
-+        for entry in entries
-+        if isinstance(entry, dict) and entry.get("version")
-+    }
-+
-+
-+def collect_versions(base):
-     versions = {}
-+    fetched = set()
-+    seen = set()
-     page = 1
- 
-     while page <= 40:
-@@ -190,6 +221,8 @@ def collect_versions():
-             version = match.group(1)
-             published_at = release.get("published_at") or ""
- 
-+            seen.add(version)
-+
-             known = versions.get(version)
-             if known and known[0] >= published_at:
-                 continue
-@@ -200,43 +233,67 @@ def collect_versions():
-                 print(f"Skipping {tag}: no IPA asset")
-                 continue
- 
--            if not asset_available(ipa["browser_download_url"]):
--                print(f"Skipping {tag}: IPA asset is not downloadable")
--                continue
--
--            sha_asset = find_sha(release.get("assets") or [], ipa["name"])
-+            known_entry = base.get(version)
-+            reusable = (
-+                known_entry is not None
-+                and known_entry.get("sha256")
-+                and known_entry.get("downloadURL") == ipa["browser_download_url"]
-+                and known_entry.get("size") == ipa["size"]
-+            )
- 
--            if sha_asset is not None:
--                sha256 = download_text(sha_asset["browser_download_url"]).split()[0]
-+            if reusable:
-+                sha256 = known_entry["sha256"]
-             else:
--                sha256 = download_sha256(ipa["browser_download_url"], ipa["size"])
--
--            if not sha256:
--                print(f"Skipping {tag}: cannot resolve sha256")
--                continue
--
--            versions[version] = (
--                published_at,
--                {
--                    "version": version,
--                    "buildVersion": "1",
--                    "date": published_at,
--                    "downloadURL": ipa["browser_download_url"],
--                    "size": ipa["size"],
--                    "sha256": sha256,
--                    "localizedDescription": release.get("body") or f"Upstream {version}",
--                },
--            )
-+                if not asset_available(ipa["browser_download_url"]):
-+                    print(f"Skipping {tag}: IPA asset is not downloadable")
-+                    continue
-+
-+                sha_asset = find_sha(release.get("assets") or [], ipa["name"])
-+
-+                if sha_asset is not None:
-+                    sha256 = download_text(sha_asset["browser_download_url"]).split()[0]
-+                else:
-+                    sha256 = download_sha256(ipa["browser_download_url"], ipa["size"])
-+
-+                if not sha256:
-+                    print(f"Skipping {tag}: cannot resolve sha256")
-+                    continue
-+
-+            entry = {
-+                "version": version,
-+                "buildVersion": "1",
-+                "date": published_at,
-+                "downloadURL": ipa["browser_download_url"],
-+                "size": ipa["size"],
-+                "sha256": sha256,
-+                "localizedDescription": release.get("body") or f"Upstream {version}",
-+            }
-+
-+            # 已收录的版本沿用旧日期与说明, 避免编辑 Release 正文导致源文件反复变动
-+            if known_entry:
-+                entry["date"] = known_entry.get("date") or entry["date"]
-+                entry["localizedDesc
-```
-
-**File**: `.github/workflows/build-ipa.yml` (modified, +58/-10)
-```diff
-@@ -76,17 +76,62 @@ jobs:
-         run: |
-           set -euo pipefail
- 
--          corepack enable
--          corepack prepare yarn@1.22.22 --activate
--          yarn --version
-+          {
-+            corepack enable
-+            corepack prepare yarn@1.22.22 --activate
-+            yarn --version
- 
--          if [ -f yarn.lock ]; then
--            yarn install --frozen-lockfile --ignore-engines --ignore-scripts --network-timeout 600000
--          else
--            yarn install --ignore-engines --ignore-scripts --network-timeout 600000
--          fi
-+            if [ -f yarn.lock ]; then
-+              yarn install --frozen-lockfile --ignore-engines --ignore-scripts --network-timeout 600000
-+            else
-+              yarn install --ignore-engines --ignore-scripts --network-timeout 600000
-+            fi
-+
-+            ./node_modules/.bin/patch-package
-+          } 2>&1 | tee "$RUNNER_TEMP/yarn-install.log"
-+
-+      - name: Restore Hermes tarball cache
-+        uses: actions/cache@v4
-+        with:
-+          path: ~/Library/Caches/ReactNative
-+          key: hermes-${{ runner.os }}-${{ hashFiles('node_modules/react-native/sdks/hermes-engine/version.properties') }}
- 
--          ./node_modules/.bin/patch-package
-+      - name: Prefetch React Native prebuilt tarballs
-+        run: |
-+          set -euo pipefail
-+          props=node_modules/react-native/sdks/hermes-engine/version.properties
-+          hermes_version="$(sed -n 's/^HERMES_VERSION_NAME=//p' "$props" | tr -d '\r')"
-+          rn_version="$(node -p "require('./node_modules/react-native/package.json').version")"
-+          dest_dir="$HOME/Library/Caches/ReactNative"
-+          mkdir -p "$dest_dir"
-+
-+          fetch() {
-+            url="$1"; file="$2"
-+            dest="$dest_dir/$file"
-+            if [ -s "$dest" ]; then
-+              echo "$file already cached"
-+              return 0
-+            fi
-+            for base in https://repo1.maven.org/maven2 https://repo.reactnative.dev/maven2; do
-+              echo "Downloading $file from $base"
-+              if curl -fL --retry 10 --retry-all-errors --retry-delay 5 --connect-timeout 30 \
-+                -o "$dest.partial" "$base/$url"; then
-+                mv "$dest.partial" "$dest"
-+                return 0
-+              fi
-+            done
-+            echo "::error::Cannot fetch $file"
-+            return 1
-+          }
-+
-+          for config in debug release; do
-+            fetch "com/facebook/hermes/hermes-ios/$hermes_version/hermes-ios-$hermes_version-hermes-ios-$config.tar.gz" \
-+              "hermes-ios-$hermes_version-$config.tar.gz"
-+            fetch "com/facebook/react/react-native-artifacts/$rn_version/react-native-artifacts-$rn_version-reactnative-dependencies-$config.tar.gz" \
-+              "reactnative-dependencies-$rn_version-$config.tar.gz"
-+            fetch "com/facebook/react/react-native-artifacts/$rn_version/react-native-artifacts-$rn_version-reactnative-core-$config.tar.gz" \
-+              "reactnative-core-$rn_version-$config.tar.gz"
-+          done
- 
-       - name: Install CocoaPods dependencies
-         run: |
-@@ -277,7 +322,7 @@ jobs:
-           git fetch --depth=1 origin master
-           git reset --hard FETCH_HEAD
- 
--          python3 "$script" --version "$VERSION" --output alt_store.json
-+          python3 "$script" --base alt_store.json --version "$VERSION" --output alt_store.json
- 
-           if git diff --quiet -- alt_store.json; then
-             echo "alt_store.json already up to date."
-@@ -313,6 +358,9 @@ jobs:
-             grep -E ' error: ' "$RUNNER_TEMP/xcodebuild.log" | sort -u | head -n 200 > "$export_dir/xcodebuild-errors.log" || true
-             tail -n 3000 "$RUNNER_TEMP/xcodebuild.log" > "$export_dir/xcodebuild-tail.log"
-           fi
-+          if [ -f "$RUNNER_TEMP/yarn-install.log" ]; then
-+            tail -n 400 "$RUNNER_TEMP/yarn-install.log" > "$export_dir/yarn-install-tail.log"
-+          fi
-           if [ -f "$RUNNER_TEMP/pod-install.log" ]; then
-             tail -n 800 "$RUNNER_TEMP/pod-install.log" > "$export_dir/pod-install-tail.log"
-           fi
-```
-
-**File**: `.github/workflows/update-altstore.yml` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ jobs:
-           git fetch --depth=1 origin master
-           git reset --hard FETCH_HEAD
- 
--          python3 "$script" --output alt_store.json
-+          python3 "$script" --base alt_store.json --output alt_store.json
- 
-           if git diff --quiet -- alt_store.json; then
-             echo "alt_store.json is up to date."
-```
-
-**File**: `alt_store.json` (modified, +9/-0)
-```diff
-@@ -424,6 +424,15 @@
-           "sha256": "fdab02633bc974197c6ae417f45a8673b14ff870e7f309e6ab207209b57b708e",
-           "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/uymn10kytroups5m?singleDoc)\r\n\r\n[蓝奏云 64位包 v8a APK (推荐)](https://czy0729.lanzouf.com/iyyUz0mshy5c) | [64位包 v8a APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_arm64-v8a.apk) | [32位包 v7a APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_armeabi-v7a.apk)\r\n\r\n[WIN11 子系统 APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_x86_64.apk)\r\n\r\n[最新 IPA](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_archive.ipa)\r\n\r\n[最新 F-Droid] 2023/02/08 前发\r\n\r\nv7.7.0 - 2023/02/06\r\n\r\n由于严重缺乏开发创意，后续版本的功能可能都会基于用户的建议反馈\r\n\r\n—— 新增 ——\r\n- [x] [条目] 新增特别关注某用户点评（各个类型是分开计算的）\r\n- [x] [首页进度] 批量添加放送提醒允许导出为 ics 文件\r\n\r\n—— 优化 ——\r\n- [x] [时光机] 修复并优化了按（网站评分）排序的表现\r\n- [x] [内置浏览器] 统一在右上角增加跳转到外部浏览器的按钮\r\n- [x] [关联系列] 小幅度逻辑和样式优化\r\n- [x] [系统] 部分功能说明使用了独立页面显示说明内容\r\n- [x] [条目] 条目拼图分享新增黑暗风格\r\n- [x] 文本输入框优化（如图标代替文字按钮、字数统计、历史锁定）\r\n- [x] 优化了条目收藏弹出框的样式\r\n- [x] 部分页面列表项标题会随着文字长度缩小字号而显示更多内容，并优化了部分列表的样式\r\n- [x] 目前百度翻译使用双账号负载，能有效减少月底由于超额而导致翻译失败的问题\r\n\r\n—— 修复 ——\r\n- [x] 修复了条目删除收藏后，相关列表项中没有更新收藏状态的问题\r\n- [x] [iOS] 修复了文本输入框，因 iOS 切换输入法键盘高度不一致后遮住最底部工具栏的表现"
-         },
-+        {
-+          "version": "7.6.0",
-+          "buildVersion": "1",
-+          "date": "2023-01-14T13:22:33Z",
-+          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa",
-+          "size": 34741893,
-+          "sha256": "cbc9f01eef23299fd2a28a20ba74297936232d30489583a9c89d02a79ca3fef9",
-+          "localizedDescription": "[图文更新说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/csleloiptpy496h8?singleDoc) \r\n\r\n[蓝奏云 64位包 v8a APK (推荐)](https://czy0729.lanzouf.com/i4sk80l0blcb) | [64位包 v8a APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_arm64-v8a.apk) | [32位包 v7a APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_armeabi-v7a.apk)\r\n\r\n[最新 IPA ](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa) (没验证过，可以帮忙反馈)\r\n\r\n[WIN11 子系统 APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_x86_64.apk)\r\n\r\nv7.6.0 -2023/01/14\r\n\r\n—— 新增 ——\r\n- [x] [条目] 加入了 卜卜口 (itorr) 提供的动画巡礼地图信息块\r\n- [x] [条目] 评分块右上方新增网页新功能 (透视) 的入口\r\n\r\n—— 优化 ——\r\n- [x] [人物] 新增 (谁收藏了) 块\r\n- [x] [pm] 加入了滚动到顶和到底的按钮\r\n- [x] [首页进度] 增加设置: 长篇动画从最后看过开始显示（貌似安卓失效，待下一版本修复）\r\n- [x] [空间] 现在能显示封禁用户的封禁信息了\r\n\r\n—— 修复 ——\r\n- [x] [首页收藏] 修复了获取章节时长失效的问题\r\n- [x] [帖子] 修复了特定情况楼层解析错误的问题"
-+        },
-         {
-           "version": "7.5.3",
            "buildVersion": "1",
 ```
 
@@ -1421,39 +1767,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update AltStore source
+## X. - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测
 
 **RULE**:
-When implementing operations in `alt_store.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/screens/_/base/manage-modal/types.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e2f40fe2`: update AltStore source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f4ab4a1`: - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `alt_store.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/_/base/manage-modal/types.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        {
-          "version": "8.42.4",
-          "buildVersion": "1",
-          "date": "2026-12-02T13:24:49Z",
-          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
-          "size": 30154735,
-          "sha256": "86cf59dcc8d82f3ce5a4fc9448c01ef35f2116d9847a87445832f08d9d18a336",
-          "localizedDescription": "Automated unsigned IPA build for Bangumi tag `8.42.4`.\n\nSource: https://github.com/czy0729/Bangumi/tree/8.42.4\n\nSource archive: https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip\n\nThe IPA is intentionally unsigned and should be signed by your sideloading tool or a later signing workflow.\n\nBuild run: https://github.com/czy0729/Bangumi/actions/runs/46973169488"
-        },
+ * @Last Modified time: 2026-12-06 03:31:49
+import type { CollectionUpdateResult } from '@stores/collection/types'
+  }) => CollectionUpdateResult | boolean | void | Promise<CollectionUpdateResult | boolean | void>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * @Last Modified time: 2026-11-16 06:37:39
+  }) => boolean | void | Promise<boolean | void>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2f40fe2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f4ab4a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

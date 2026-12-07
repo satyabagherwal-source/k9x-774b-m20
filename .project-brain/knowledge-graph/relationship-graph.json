@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T22:36:18.522Z",
+  "updated_at": "2026-12-07T00:32:08.377Z",
   "statistics": {
-    "total_nodes": 800,
-    "total_edges": 299,
+    "total_nodes": 801,
+    "total_edges": 301,
     "domain_distribution": {
       "D": 442,
       "M": 1,
-      "H": 177,
+      "H": 178,
       "J": 27,
       "K": 61,
       "L": 14,
@@ -22,8 +22,8 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 292,
-      "VERIFIED_BY_TEST": 3,
+      "CONSTRAINED_BY_ARCHITECTURE": 293,
+      "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -17845,6 +17845,30 @@
       ],
       "created_at": "2026-12-06T22:36:18.522Z",
       "updated_at": "2026-12-06T22:36:18.522Z"
+    },
+    "DOM-H-B110D5F7": {
+      "id": "DOM-H-B110D5F7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+      "summary": "Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jord -> When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, sa",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tursodatabase-limbo/tursodatabase-limbo-learnings.md",
+        "source_version": "84e77999",
+        "observed_at": "2026-12-07T00:31:39.113Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-limbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-07T00:32:08.376Z",
+      "updated_at": "2026-12-07T00:32:08.376Z"
     }
   },
   "edges": [
@@ -20837,6 +20861,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-J-774AE610 [J] with Domain K",
       "created_at": "2026-12-06T13:26:57.000Z"
+    },
+    {
+      "id": "EDGE-605BF9257960",
+      "sourceId": "DOM-H-B110D5F7",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-B110D5F7 [H] with Domain G",
+      "created_at": "2026-12-07T00:32:08.377Z"
+    },
+    {
+      "id": "EDGE-4514A0A71684",
+      "sourceId": "DOM-H-B110D5F7",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-B110D5F7 [H] with Domain K",
+      "created_at": "2026-12-07T00:32:08.377Z"
     }
   ]
 }

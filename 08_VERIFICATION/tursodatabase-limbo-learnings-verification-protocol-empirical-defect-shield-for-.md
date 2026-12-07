@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T01:16:35.001Z",
+  "timestamp": "2026-12-07T00:32:10.025Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T01:16:35.001Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T00:32:10.025Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `b16c93b1`  
+> **Source Version**: `84e77999`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:16:26.560Z  
+> **Timestamp**: 2026-12-07T00:31:39.113Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:16:26.555Z  
+> **Harvest Timestamp**: 2026-12-07T00:31:39.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25428 stars
+- **Stars / Engagement**: 25466 stars
 
 ---
 
@@ -1457,13 +1457,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13012** (2026-12-02): **postgres/tests: unlock the gap test for dropping a foreign key column**
-  *Symptoms*: A merge on main made DROP COLUMN drop the REFERENCES clause with the column. The gap test for E-123 still expected the old SQLSTATE 42601 error, so it failed in CI.  The test is now a normal test. It checks the PostgreSQL result: the drop succeeds, the foreign key is gone, and user 1 can be deleted.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > Closing: this was already fixed elsewhere.
+- **Issue #13263** (2026-12-06): **ci/javascript: avoid sync and wasm test fixture name collisions**
+  *Symptoms*: ## Background  Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name collisions`) replaced four-digit `Math.random()` database filenames in `bindings/javascript/packages/native/{compat,promise}.test.ts` with `randomUUID()`.  The JS sync tests (`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and browser WASM database tests (`bindings/javascript/packages/wasm/promise.test.ts`) still generated fixture filenames from `(Math.random() * 10000) | 0`.  ## Problem  In `bindings/javascript/sync/packages/native/promise.test.ts`, `persistence-pull-push` creates two local databases in the same test:  ```ts const path1 = `test-${(Math.random() * 10000) | 0}.db`; const path2 = `test-${(Math.random() * 10000) | 0}.db`; ```  With only 10,000 possible names, `path1` and `path2` collide with probability 1 in 10,000 per run (and other tests in the native sync and WASM suites share the same small namespace). When `path1 === path2` (observed in CI run [47616970192 / job 145980167345](https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both connections open the same database file, assertions pass, `cleanup(path1)` unlinks the files, and `cleanup(path2)` fails with `ENOENT`.  In addition, `cleanup(path)` in `bindings/javascript/sync/packages/native/promise.test.ts` called bare `unlinkSync`, which throws `ENOENT` in `finally` and masks any error thrown earlier in `try` before all files exist. `persistence-pull-push` also left `db1` and 
 
-- **Issue #13009** (2026-12-02): **fix CI on main: ast-grep rest patterns and stale E-123 gap test**
-  *Symptoms*: ## Background  CI on main runs the ast-grep rules in the clippy job. One rule is `no-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A gap test asserts the old, wrong behavior of tursopg.  ## Problem  Run 46949133247 on main (7d38ad9606) failed in two jobs:  * clippy: three `..` patterns on `ast::Expr` in `core/translate/optimizer/constraints.rs` came from the merge of 205ab0f6ad. The rule rejects them. * nextest: `gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema` expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the `REFERENCES` clause, so the statement now succeeds.  The two merges did not conflict, so each passed CI alone.  ## Solution  * Name every field of `FunctionCall`, `InList` and `SubqueryResult` in the three patterns. No behavior change. * Replace the gap test with a normal test. It drops the column, checks the rows, and deletes user 1 as PostgreSQL does.  ## Results  * `scripts/lint/run.sh`: exit 0. * `cargo fmt --check`: exit 0. * `cargo test -p turso_pg_tests --test integration_tests -- cross_schema_foreign_keys`: 99 passed, 0 failed, and the new test is among them. * Not run: the full nextest suite and clippy.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13259** (2026-12-06): **postgres: make user types belong to a schema**
+  *Symptoms*: ## What was wrong  The types made by `CREATE TYPE` and `CREATE DOMAIN` were global. The PostgreSQL frontend dropped the schema of a type name and refused every schema but `public`. The registry of types was one map by bare name, so `s.color` and `public.color` could not both exist. Registering the pseudo-types made this visible: `CREATE TYPE public.void` clashed with the built-in.  ## What this does  A type belongs to a schema, as in PostgreSQL.  - A user type is stored under a key that says its schema (`__turso_ns<N>_<name>`, `TypeKey`), like every other object of a namespace. Core needs no change to tell two types apart. The registry keeps built-in and user types apart. - One function in the frontend finds the type that a name means: `pg_catalog` first, then the search path, or only the schema in the name. The translator asks it for each type a statement uses. The keys are written into the text of a `CREATE TABLE` and into statements prepared again from text. - `pg_type`, `format_type`, table definitions and messages show the name the user wrote. - `DROP SCHEMA` handles the types of the schema (2BP01 without `CASCADE`, dependency order with it). - A duplicate type now fails with 42710.  Not in this PR: temp-schema types (temp tables are unsupported), `pg_typeof`, oid allocation.  ## Tests  - `types/schema-types.sqltest`: two enums of one name in two schemas, search path, views, CHECK, arrays, domains, rollback, long names, `DROP SCHEMA`. It passes on PostgreSQL 18 too. - `t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1480,376 +1478,457 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ea6ae88` (2026-12-02)
-**Commit Message**: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot
-
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.4 to
-11.0.10. <details> <summary>Release notes</summary> <p><em>Sourced from
-<a href="https://github.com/isaacs/minimatch/releases">minimatch's
-releases</a>.</em></p> <blockquote> <h2>v11.0.7</h2> <ul> <li>Quadratic
-compile time for long wildcard patterns (regression in 11.0.0
-<code>mergeRows</code>)</li> </ul> <p>Fixes GHSA-cf2h-pxjq-68xw: <a
-href="https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-
-pxjq-68xw">https://github.com/isaacs/minimatch/security/advisories/GHSA-
-cf2h-pxjq-68xw</a></p> </blockquote> </details> <details>
-<summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/m
-inimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"><code>07a8e3d<
-/code></a> 11.0.10</li> <li><a href="https://github.com/isaacs/minimatch
-/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"><code>1c11986</code></
-a> cache: copy options to an object with no prototype</li> <li><a href="
-https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe
-878dac54c68"><code>fbeb5
-
-**File**: `serverless/javascript/differential/package-lock.json` (modified, +10/-10)
-```diff
-@@ -29,10 +29,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -41,7 +41,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@isaacs/fs-minipass": {
-@@ -58,9 +58,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -1339,13 +1339,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.4",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
--      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
-```
-
----
-
-### Incident Patch 2: `280ebc4c` (2026-12-02)
-**Commit Message**: Merge 'testing/conformance: override tar to 8 to fix the pax header parser' from Pekka Enberg
+### Incident Patch 1: `b63a4eb9` (2026-12-06)
+**Commit Message**: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen
 
 ## Background
 
-The JavaScript conformance tests in `testing/conformance/javascript` use
-ava as the test runner. ava 6.4.1 depends on `@vercel/nft`, which
-depends on `@mapbox/node-pre-gyp`, which depends on `tar@^7.4.0`. The
-lockfile had tar 7.5.22. `@vercel/nft` uses node-pre-gyp only to find
-the path of a native binary. It does not pack or extract archives.
+Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name
+collisions`) replaced four-digit `Math.random()` database filenames in
+`bindings/javascript/packages/native/{compat,promise}.test.ts` with
+`randomUUID()`.
+
+The JS sync tests
+(`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and
+browser WASM database tests
+(`bindings/javascript/packages/wasm/promise.test.ts`) still generated
+fixture filenames from `(Math.random() * 10000) | 0`.
 
 ## Problem
 
-tar 7.x reads a pax extended header one line at a time and does not use
-the record lengths. A file name that contains a newline lets an archive
-drop the real record and inject a forged path, size or linkpath (GHSA-
-rgjp-p5j7-w36x, Dependabot alert #802). Fifteen more tar advisories are
-open for the same lockfile (alerts #787 to #803). tar 8.0.2 is the first
-release that fixes all of them.
+In `bindings/javascript/sync/packages/native/promise.test.ts`,
+`persistence-pull-push` creates two local databases in the same test:
 
-Dependabot cannot make the update. No node-pre-gyp release accepts tar
-8, and no ava release removes the dependency. The only update path that
-npm finds is a downgrade of ava from 6.4.1 to 5.3.1.
-
-## Solution
-
-Add an npm override in `testing/conformance/javascript/package.json`
-that replaces tar 7.x with `^8.0.2`. The lockfile now has t
-
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +7/-52)
-```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -30,7 +30,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "../../../serverless/javascript": {
-@@ -44,17 +44,6 @@
-         "typescript": "^5.9.2"
-       }
-     },
--    "node_modules/@isaacs/fs-minipass": {
--      "version": "4.0.1",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "minipass": "^7.0.4"
--      },
--      "engines": {
--        "node": ">=18.0.0"
--      }
--    },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
-       "version": "1.0.3",
-       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-@@ -1673,17 +1662,6 @@
-         "node": ">=16 || 14 >=14.17"
-       }
-     },
--    "node_modules/minizlib": {
--      "version": "3.1.0",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "minipass": "^7.1.2"
--      },
--      "engines": {
--        "node": ">= 18"
--      }
--    },
-     "node_modules/mkdirp-classic": {
-       "version": "0.5.3",
-       "license": "MIT"
-@@ -2232,20 +2210,13 @@
-       }
-     },
-     "node_modules/tar": {
--      "version": "7.5.22",
--      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
--      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
-+      "version": "8.0.5",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
--      "dependencies": {
--        "@isaacs/fs-minipass": "^4.0.0",
--        "chownr": "^3.0.0",
--        "minipass": "^7.1.2",
--        "minizlib": "^3.1.0",
--        "yallist": "^5.0.0"
--      },
-       "engines": {
--        "node": ">=18"
-+        "node": ">=22"
-       }
-     },
-     "node_modules/tar-fs": {
-@@ -2274,14 +2245,6 @@
-         "node": ">=6"
-       }
-     },
--    "node_modules/tar/node_modules/chownr": {
--      "version": "3.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/temp-dir": {
-       "version": "3.0.0",
-       "dev": true,
-@@ -2507,14 +2470,6 @@
-         "node": ">=10"
-       }
-     },
--    "node_modules/yallist": {
--      "version": "5.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/yargs": {
-       "version": "17.7.2",
-       "dev": true,
+```ts
+const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+const path2 = `test-${(Math.random() * 10000) | 0}.db`;
 ```
 
-**File**: `testing/conformance/javascript/package.json` (modified, +2/-1)
+With only 10,000 possible names, `path1` and `path2` collide with
+probability 1 in 10,000 per run (and other tests in the native sync and
+WASM suites share the same small namespace). When `path1 === path2`
+(observed in CI run [47616970192 / job 145980167345](https://github.com/
+tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both
+connect
+
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
 ```diff
-@@ -22,6 +22,7 @@
-     "@libsql/client": "^0.15.15"
-   },
-   "overrides": {
--    "glob@>=10 <14": "^14.0.3"
-+    "glob@>=10 <14": "^14.0.3",
-+    "tar@>=7 <8": "^8.0.2"
-   }
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
+ 
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
+ 
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
+ 
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
  }
-```
-
----
-
-### Incident Patch 3: `7097e838` (2026-12-02)
-**Commit Message**: Merge 'fix CI on main: ast-grep rest patterns and stale E-123 gap test' from Nikita Sivukhin
-
-## Background
-
-CI on main runs the ast-grep rules in the clippy job. One rule is `no-
-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A
-gap test asserts the old, wrong behavior of tursopg.
-
-## Problem
-
-Run 46949133247 on main (7d38ad9606) failed in two jobs:
-
-* clippy: three `..` patterns on `ast::Expr` in
-`core/translate/optimizer/constraints.rs` came from the merge of
-205ab0f6ad. The rule rejects them.
-* nextest:
-`gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema`
-expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the
-`REFERENCES` clause, so the statement now succeeds.
-
-The two merges did not conflict, so each passed CI alone.
-
-## Solution
-
-* Name every field of `FunctionCall`, `InList` and `SubqueryResult` in
-the three patterns. No behavior change.
-* Replace the gap test with a normal test. It drops the column, checks
-the rows, and deletes user 1 as PostgreSQL does.
-
-## Results
-
-* `scripts/lint/run.sh`: exit 0.
-* `cargo fmt --check`: exit 0.
-* `cargo test -p turso_pg_tests --test integration_tests --
-cross_schema_foreign_keys`: 99 pa
-
-**File**: `core/translate/optimizer/constraints.rs` (modified, +17/-7)
-```diff
-@@ -1664,11 +1664,17 @@ fn null_test(expr: &ast::Expr) -> Option<(&ast::Expr, bool)> {
- /// Port of SQLite's `sqlite3ExprIsIIF` (expr.c).
- fn iif_condition(expr: &ast::Expr) -> Option<&ast::Expr> {
-     let (condition, otherwise) = match unwrap_parens(expr).unwrap_or(expr) {
--        ast::Expr::FunctionCall { name, args, .. }
--            if matches!(
--                Func::resolve_function(name.as_str(), args.len()),
--                Ok(Some(Func::Scalar(ScalarFunc::Iif)))
--            ) =>
-+        ast::Expr::FunctionCall {
-+            name,
-+            args,
-+            distinctness: _distinctness,
-+            order_by: _order_by,
-+            within_group: _within_group,
-+            filter_over: _filter_over,
-+        } if matches!(
-+            Func::resolve_function(name.as_str(), args.len()),
-+            Ok(Some(Func::Scalar(ScalarFunc::Iif)))
-+        ) =>
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
+ 
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
+ 
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
+ 
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
          {
-             match args.as_slice() {
-                 [condition, _] => (condition, None),
-@@ -1729,15 +1735,19 @@ fn expr_implies_not_null(expr: &ast::Expr, operand: &ast::Expr, when_not_null: b
-     match expr {
-         // `x IN (...)` and `x NOT IN (...)` are NULL for a NULL x, unless the
-         // list is empty.
--        ast::Expr::InList { lhs, rhs, .. } => !rhs.is_empty() && implies(lhs, true),
-+        ast::Expr::InList {
-+            lhs,
-+            rhs,
-+            not: _not,
-+        } => !rhs.is_empty() && implies(lhs, true),
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
  
-         // A subquery can return no rows. `x IN (...)` is then FALSE for a
-         // NULL x, and `x NOT IN (...)` is TRUE.
-         ast::Expr::SubqueryResult {
-             lhs: Some(lhs),
-             not_in: false,
-             query_type: ast::SubqueryType::In { .. },
--            ..
-+            subquery_id: _subquery_id,
-         } => !when_not_null && implies(lhs, true),
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
  
-         // `x BETWEEN y AND z` can be FALSE when one of its inputs is NULL.
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
 ```
 
-**File**: `postgres/tests/integration/postgres/cross_schema_foreign_keys/schema_changes.rs` (modified, +6/-14)
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
 ```diff
-@@ -379,26 +379,18 @@ fn gap_e_122_tursopg_returns_wrong_result_alter_table_adds_a_column_that_referen
-     );
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+```
+
+---
+
+### Incident Patch 2: `76d52e26` (2026-12-06)
+**Commit Message**: ci/javascript: avoid sync and wasm test fixture name collisions
+
+The native sync, wasm sync, and wasm database tests still built
+database paths from four-digit Math.random() integers (0..9999), leaving
+a 1-in-10,000 chance of colliding within a single test.
+
+In native sync persistence-pull-push, when path1 and path2 roll the same
+name, both connections open the same file, assertions pass, cleanup(path1)
+unlinks the files, and cleanup(path2) fails with ENOENT.
+
+Use UUIDs for all remaining JS test fixture paths (matching commit
+1d3e5c82af for native database tests), replace unlinkSync with
+rmSync(..., { force: true }) in cleanup so a failure in try is not masked
+by ENOENT in finally, and close database handles before cleanup in
+persistence-pull-push and partial sync concurrency.
+
+**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+```diff
+@@ -133,7 +133,7 @@ test('implicit connect', async () => {
+ })
+ 
+ test('on-disk db large inserts', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await (await db1.prepare("CREATE TABLE t(x)")).run();
+     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
+@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
+ // the cache can hold. While the bug is present it hangs and fails via the
+ // per-test timeout; it passes once the spill write becomes non-blocking.
+ test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
+-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
++    const path = `spill-${crypto.randomUUID()}.db`;
+     const db = await connect(path);
+     await db.exec("PRAGMA cache_size=200");
+     await db.exec("PRAGMA cache_spill=ON");
+@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
+ })
+ 
+ test('on-disk db', async () => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect(path);
+     await db1.exec("CREATE TABLE t(x)");
+     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
+```
+
+**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
+```diff
+@@ -1,4 +1,5 @@
+-import { statSync, unlinkSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import { rmSync, statSync } from "node:fs";
+ import { test as baseTest, expect } from 'vitest'
+ import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
+ import { TursoServer } from './turso-server.js'
+@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
+ });
+ 
+ function cleanup(path: string) {
+-    unlinkSync(path);
+-    unlinkSync(`${path}-wal`);
+-    unlinkSync(`${path}-info`);
+-    unlinkSync(`${path}-changes`);
+-    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
++    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
++        rmSync(`${path}${suffix}`, { force: true });
++    }
  }
  
--// E-123: DROP COLUMN of a foreign key column
--// tursopg: SQLSTATE 42601, the column cannot be dropped because the foreign
--// key names it.
--// PostgreSQL: drops the column and its foreign key. After that, user 1 can be
--// deleted.
- #[turso_macros::test]
--fn gap_e_123_tursopg_returns_wrong_result_drop_of_the_column_of_a_foreign_key_to_another_schema(
--    db: TempDatabase,
--) {
-+fn drop_of_the_column_of_a_foreign_key_to_another_schema_drops_the_foreign_key(db: TempDatabase) {
-     // GIVEN: users 1 and 2 in `auth`, and profile 10 of user 1 in `public`.
-     let conn = connect_to_users_and_profiles(&db);
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
+@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
+         await db.close();
+     }
  
-     // WHEN: the column `user_id` of `profiles` is dropped.
--    let error = conn
--        .execute("ALTER TABLE profiles DROP COLUMN user_id")
--        .unwrap_err();
-+    conn.execute("ALTER TABLE profiles DROP COLUMN user_id")
-+        .unwrap();
+-    const dbs = [];
+-    for (let i = 0; i < 16; i++) {
+-        dbs.push(await connect({
+-            path: 'partial-1.db',
+-            url: server.dbUrl(),
+-            longPollTimeoutMs: 100,
+-            partialSyncExperimental: {
+-                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
+-                segmentSize: 128 * 1024,
+-            },
+-        }));
+-    }
+-    const qs = [];
+-    for (const db of dbs) {
+-        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++    const path = `partial-1-${randomUUID()}.db`;
++    const dbs: Database[] = [];
++    try {
++        for (let i = 0; i < 16; i++) {
++            dbs.push(await connect({
++                path,
++                url: server.dbUrl(),
++                longPollTimeoutMs: 100,
++                partialSyncExperimental: {
++                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
++                    segmentSize: 128 * 1024,
++                },
++            }));
++        }
++        const qs = [];
++        for (const db of dbs) {
++            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
++        }
++        const values = await Promise.all(qs);
++        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
++    } finally {
++        try {
++            await Promise.all(dbs.map(db => db.close()));
++        } finally {
++            cleanup(path);
++        }
+     }
+-    const values = await Promise.all(qs);
+-    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
+ })
  
--    // THEN: the statement fails, and the column and the foreign key stay.
--    assert_eq!(error.sqlstate, "42601");
--    assert_eq!(rows(&conn, "SELECT id, user_id FROM profiles"), "10|1");
-+    // THEN: the column is gone, and user 1 can be deleted.
-+    assert_eq!(rows(&conn, "SELECT id FROM profiles"), "10");
-+    conn.execute("DELETE FROM auth.users WHERE id = 1").unwrap();
- }
+ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
+@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
+         await db.close();
+     }
  
- // E-124: ALTER TABLE SET SCHEMA
+-    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
++    const path = `partial-checkpoint-${randomUUID()}.db`;
+     try {
+         const db = await connect({
+             path,
+@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db1 = await connect({ path: path, url: server.dbUrl() });
+@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
+ })
+ 
+ test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${randomUUID()}.db`;
+     try {
+         {
+             const db = await connect({ path: path, url: server.dbUrl() });
+@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${randomUUID()}.db`;
++    const path2 = `test-${randomUUID()}.db`;
++    let db1: Database | undefined;
++    let db2: Database | undefined;
+     try {
+-        const db1 = await connect({ path: path1, url: server.dbUrl() });
++        db1 = await connect({ path: path1, url: server.dbUrl() });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+         const stats1 = await db1.stats();
+ 
+-        const db2 = await connect({ path: path2, url: server.dbUrl() });
++        db2 = await connect({ pat
+```
+
+**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
+```diff
+@@ -464,7 +464,7 @@ test('persistence-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path = `test-${(Math.random() * 10000) | 0}.db`;
++    const path = `test-${crypto.randomUUID()}.db`;
+     {
+         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
+         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
+         await db.push();
+         await db.close();
+     }
+-    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
+-    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
++    const path1 = `test-${crypto.randomUUID()}.db`;
++    const path2 = `test-${crypto.randomUUID()}.db`;
+     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
+     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
+     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
-- **PR #13009** (2026-12-02): fix CI on main: ast-grep rest patterns and stale E-123 gap test (@sivukhin)
-- **PR #12991** (2026-12-02): testing/conformance: override tar to 8 to fix the pax header parser (@penberg)
-- **PR #12985** (2026-12-02): core/translate/optimizer: pass the join order search inputs as one struct (@turso-github-handyman[bot])
-- **PR #12984** (2026-12-02): core: make CREATE TABLE AS and view column names unique like a subquery (@LeMikaelF)
-- **PR #12983** (closed): core/io: cut per-I/O heap allocations and unused locks (@jmqd)
+- **PR #13263** (2026-12-06): ci/javascript: avoid sync and wasm test fixture name collisions (@jmqd)
+- **PR #13259** (2026-12-06): postgres: make user types belong to a schema (@glommer)
+- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
+- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
+- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
+- **PR #13246** (2026-12-06): benches/core: add in-memory hash table benchmarks and adversarial hash tests (@jmqd)
 
 ---
 
@@ -1869,49 +1948,35 @@ cross_schema_foreign_keys`: 99 pa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/jav
+## X. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor
 
 **RULE**:
-When implementing operations in `serverless/javascript/differential/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ea6ae88`: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `serverless/javascript/differential/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "0.9.0-pre.8",
-        "@tursodatabase/database-common": "^0.9.0-pre.8"
-        "vitest": "^4.1.12"
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-      "version": "11.0.10",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+    const path = `test-${crypto.randomUUID()}.db`;
+    const path = `spill-${crypto.randomUUID()}.db`;
+    const path = `test-${crypto.randomUUID()}.db`;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "0.9.0-pre.2",
-        "@tursodatabase/database-common": "^0.9.0-pre.2"
-        "vitest": "^4.1.11"
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-      "version": "11.0.4",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
-      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+    const path = `spill-${(Math.random() * 10000) | 0}.db`;
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ea6ae88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

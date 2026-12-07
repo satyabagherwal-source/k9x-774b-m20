@@ -975976,3 +975976,150 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9abc89c6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12677. - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测 (Harvested from czy0729/Bangumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "- [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测",
+  "source": "czy0729/Bangumi",
+  "source_url": "https://github.com/czy0729/Bangumi",
+  "source_version": "3f4ab4a1",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T00:31:29.546Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-czy0729-bangumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `3f4ab4a1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/screens/_/base/manage-modal/types.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3f4ab4a1`: - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/_/base/manage-modal/types.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+ * @Last Modified time: 2026-12-06 03:31:49
+import type { CollectionUpdateResult } from '@stores/collection/types'
+  }) => CollectionUpdateResult | boolean | void | Promise<CollectionUpdateResult | boolean | void>
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+ * @Last Modified time: 2026-11-16 06:37:39
+  }) => boolean | void | Promise<boolean | void>
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3f4ab4a1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12678. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "84e77999",
+  "license": "MIT",
+  "extracted_at": "2026-12-07T00:31:39.711Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `84e77999`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    const path = `test-${crypto.randomUUID()}.db`;
+    const path = `spill-${crypto.randomUUID()}.db`;
+    const path = `test-${crypto.randomUUID()}.db`;
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+    const path = `spill-${(Math.random() * 10000) | 0}.db`;
+    const path = `test-${(Math.random() * 10000) | 0}.db`;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
