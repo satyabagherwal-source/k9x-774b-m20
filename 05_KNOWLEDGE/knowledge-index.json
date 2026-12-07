@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T10:34:40.641Z",
+  "last_updated": "2026-12-07T11:01:59.290Z",
   "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31863,
+  "total_items": 31865,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d1bb692cd46f81793d76af873f802b6543187624a8afcb45a2f718796643f76",
+      "content_hash": "9f1ec7000f26e53b85b8f3aed9ca489957bfa656ada632c353aefbf3a853488e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T10:34:40.419Z"
+      "persisted_at": "2026-12-07T11:01:57.285Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "014875f34b52c9c007ecc7e75ee76b9b6204bd9e7c247c45ec0072634becbdd9",
+      "content_hash": "92fb97431fe0bce04f69b18c684e1a00d4248c3a3e0ad50adf1976ff5612bf25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T10:34:40.641Z"
+      "persisted_at": "2026-12-07T11:01:57.493Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -239556,8 +239556,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "123543c4",
-      "content_hash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+      "source_version": "d98e9b53",
+      "content_hash": "7a03befdbc659206a135b4ea548b2c5f4c27cdef6b2e51c3ac314424dfb8ad33",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -239620,6 +239620,11 @@
           "number": 12273,
           "title": "[ty] Reuse narrowing constraints across short-circuit branches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12738,
+          "title": "[ty] Reduce the number of input sizes in regression benchmarks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239627,7 +239632,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:36:15.259Z",
+      "verified_at": "2026-12-07T11:01:46.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239681,10 +239686,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "123543c4",
-      "content_hash": "b9d2d9eb80ed20807a4ef8cb87e727178f2b21b030931105085680af8f2b2345",
+      "source_version": "d98e9b53",
+      "content_hash": "116d2425b87bea1cc655828aefe1e16e6ee0872c2328a68a7403fa9c6f1e5ff0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:36:16.878Z"
+      "persisted_at": "2026-12-07T11:01:47.348Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -239799,9 +239804,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb3e70685c54bfbebdb2af829e505e4a34b376be27b97ffb5fea53e40dc419a1",
+      "content_hash": "bfda58f33766f255c6a7ca57fdf2c5feea29a6278cfe5dd1b9550937ea7f7b1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:36:26.279Z"
+      "persisted_at": "2026-12-07T11:01:55.818Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -244354,9 +244359,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c80bc25dcf8e0371bc3bbda1e78b3c7a5801965d27d4eae4757c05d5e92c005",
+      "content_hash": "a9e6edf1155478c53a13181eef42b9c8596c2cc121fd5f5033923aacf23af73e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:32:14.661Z"
+      "persisted_at": "2026-12-07T11:01:59.290Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -267607,10 +267612,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "123543c4",
-      "content_hash": "28c27c5ccd581f8908ecd53a159d67001728e99e6fa878010ee4e7ec10655c64",
+      "source_version": "d98e9b53",
+      "content_hash": "65b77d6cbed35b525e5316bab159d339c4f8ba8f4152f728cd625f0a3473177c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:36:16.520Z"
+      "persisted_at": "2026-12-07T11:01:47.110Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -267620,9 +267625,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf05849700cf19a1ccb19ef9b6b8a5ffd8728a8836c4e92e3f1411e3441ef0fd",
+      "content_hash": "b55b7663cee630dae72463507dbfdcd193c2e6387c60d3748788a892c6db7267",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:36:25.943Z"
+      "persisted_at": "2026-12-07T11:01:55.580Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -309188,9 +309193,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2ef17ec04aee51fbe85ced7bc1c0496ada298cc5b3fbd1f094cfb1ed95825bb",
+      "content_hash": "fc442d6e715789cb6aa0cd937677033d6664992d28428eba276285c035c04f9c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T10:34:40.152Z"
+      "persisted_at": "2026-12-07T11:01:57.036Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -441464,13 +441469,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VLAP-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UOC5-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a89fa55457424b8d01400236f5fd4d26a77955d5ccdb89adbd2fe892a781ddb0",
+      "content_hash": "99ec2d2ae0f0e22a747e0f8b3b72df27cd1d15f631ba8518d719e47abd8b28a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T10:34:39.889Z"
+      "persisted_at": "2026-12-07T11:01:56.789Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -442794,6 +442799,32 @@
       "content_hash": "6b4e73e292ae831d165dc35afe014331baa1f800901085963ec84fc17685530d",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T10:34:38.332Z"
+    },
+    "rule-12738": {
+      "learning_id": "rule-12738",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12738,
+      "title": "[ty] Reduce the number of input sizes in regression benchmarks",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "d98e9b53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T11:01:46.258Z"
+    },
+    "candidate_directive-ty-reduce-the-number-of-input-sizes-in-regression-benchmarks": {
+      "item_id": "candidate_directive-ty-reduce-the-number-of-input-sizes-in-regression-benchmarks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UN7B-ty-reduce-the-number-of-input-sizes-in-regression-benchmarks.md",
+      "title": "[ty] Reduce the number of input sizes in regression benchmarks",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16e10be09f832ca73e641e44eba51fff3dd406cbb75decf97d0d7e3e9d183a9e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T11:01:55.324Z"
     }
   },
   "ai-builder-brain": {

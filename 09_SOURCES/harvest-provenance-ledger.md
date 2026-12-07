@@ -16877,3 +16877,4 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `e42c2153` | Multi-dimensional audit evidence | 2026-12-07T10:14:14.503Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `7b60a6b3` | Multi-dimensional audit evidence | 2026-12-07T10:34:21.115Z |
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `09797716` | Multi-dimensional audit evidence | 2026-12-07T10:34:32.736Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `d98e9b53` | Multi-dimensional audit evidence | 2026-12-07T11:01:46.566Z |

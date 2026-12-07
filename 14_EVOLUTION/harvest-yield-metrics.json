@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T10:34:32.742Z",
-  "total_cycles_completed": 15919,
-  "total_learnings_persisted": 15919,
-  "total_rules_promoted": 13789,
+  "last_updated": "2026-12-07T11:01:46.572Z",
+  "total_cycles_completed": 15920,
+  "total_learnings_persisted": 15920,
+  "total_rules_promoted": 13790,
   "history": [
-    {
-      "timestamp": "2026-12-06T05:24:23.496Z",
-      "repository": "chocoford/ExcalidrawZ",
-      "learningId": "learn-github-chocoford-excalidrawz",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T05:24:31.409Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T10:34:32.742Z",
       "repository": "giancarloerra/SocratiCode",
       "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T11:01:46.572Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

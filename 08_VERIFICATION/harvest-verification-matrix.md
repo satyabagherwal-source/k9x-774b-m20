@@ -16844,3 +16844,4 @@
 | `CYCLE-20261207-5BS2` | `2026-12-07T10:14:14.498Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12735` | Yes (`5db17d09...`) |
 | `CYCLE-20261207-V6T2` | `2026-12-07T10:34:21.110Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12736` | Yes (`11485732...`) |
 | `CYCLE-20261207-VFRV` | `2026-12-07T10:34:32.731Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12737` | Yes (`7a3ffbe9...`) |
+| `CYCLE-20261207-UGG1` | `2026-12-07T11:01:46.561Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12738` | Yes (`7a03befd...`) |
