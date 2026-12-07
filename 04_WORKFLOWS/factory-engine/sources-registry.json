@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T02:03:30.040Z",
-    "lastVerified": "2026-12-07T02:03:30.040Z",
+    "lastChecked": "2026-12-07T02:14:16.104Z",
+    "lastVerified": "2026-12-07T02:14:16.104Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -110,8 +110,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T20:25:59.003Z",
-    "lastVerified": "2026-12-06T20:25:59.003Z",
+    "lastChecked": "2026-12-07T02:14:11.049Z",
+    "lastVerified": "2026-12-07T02:14:11.049Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T01:31:00.138Z",
-    "lastVerified": "2026-12-07T01:31:00.138Z",
+    "lastChecked": "2026-12-07T02:14:16.095Z",
+    "lastVerified": "2026-12-07T02:14:16.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -3839,9 +3839,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-06T01:30:31.399Z",
+    "lastChecked": "2026-12-07T02:14:08.498Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-06T01:30:31.399Z"
+    "lastVerified": "2026-12-07T02:14:08.498Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -5445,9 +5445,9 @@
   "benoitvallon-react-native-nw-react-calculator": {
     "name": "react-native-nw-react-calculator",
     "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
-    "lastChecked": "2026-12-04T06:16:36.503Z",
+    "lastChecked": "2026-12-07T02:14:05.972Z",
     "revisionIdentifier": "4f9628fa",
-    "lastVerified": "2026-12-04T06:16:36.503Z"
+    "lastVerified": "2026-12-07T02:14:05.972Z"
   },
   "bridgecrewio-checkov": {
     "name": "checkov",
@@ -6643,9 +6643,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-05T18:08:49.655Z",
+    "lastChecked": "2026-12-07T02:14:01.001Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-05T18:08:49.655Z"
+    "lastVerified": "2026-12-07T02:14:01.001Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -7838,8 +7838,8 @@
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-05T23:49:23.039Z",
-    "lastVerified": "2026-12-05T23:49:23.039Z",
+    "lastChecked": "2026-12-07T02:14:13.503Z",
+    "lastVerified": "2026-12-07T02:14:13.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -10329,9 +10329,9 @@
   "giuucmp-seoaudit": {
     "name": "seoaudit",
     "officialUrl": "https://github.com/giuucmp/seoaudit",
-    "lastChecked": "2026-12-02T22:05:31.590Z",
+    "lastChecked": "2026-12-07T02:14:03.515Z",
     "revisionIdentifier": "9d5b0d4f",
-    "lastVerified": "2026-12-02T22:05:31.590Z"
+    "lastVerified": "2026-12-07T02:14:03.515Z"
   },
   "juullabs-kable": {
     "name": "JuulLabs/kable",
