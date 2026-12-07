@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T13:08:54.447Z",
+  "last_updated": "2026-12-07T13:20:32.249Z",
   "total_verified_learnings": 9249,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31916,
+  "total_items": 31919,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "16004bb91a91ad05017235f2ac550ab73ea9fb561238bbd5cbe59d401c9bc13f",
+      "content_hash": "30b6df2627f4529f6bf8351df89534360c3c6ae4bc26982d7deebf66f460593e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:08:49.632Z"
+      "persisted_at": "2026-12-07T13:20:30.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "18f09c2c4efde67351702ddedf55c6412a84ec7f486098e33bc9fc41176e4679",
+      "content_hash": "4a7c10d37b0c8c4db6a73f304ca94b53d8a49a3a67e7ebc3fc41d04bca9c3f34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:08:49.914Z"
+      "persisted_at": "2026-12-07T13:20:30.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -221068,9 +221068,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b704d82a685244d551feeba993c5caf6d974dc414a4b4f066372305967c9d308",
+      "content_hash": "352f1754985e3400e6d0208b83e39d87a4829d12bcdfc0c0654addc7669ef70b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:15:36.227Z"
+      "persisted_at": "2026-12-07T13:20:31.919Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221080,9 +221080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "57128ba98e2d81af9c364173bb5f9ea9aee2419ac59d1b637bdf2775c56aae0a",
+      "content_hash": "934a2bc9c81fcc86b6548ec44b5fe6621ebf46122549ae88198582a22589dd3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:15:36.570Z"
+      "persisted_at": "2026-12-07T13:20:32.249Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -243186,8 +243186,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "baaab2d8",
-      "content_hash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
+      "source_version": "3819cd03",
+      "content_hash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -243260,6 +243260,11 @@
           "number": 12300,
           "title": "docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gat",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12758,
+          "title": "resolve npm and Rust security advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243267,7 +243272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:49:52.648Z",
+      "verified_at": "2026-12-07T13:20:17.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243309,10 +243314,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "baaab2d8",
-      "content_hash": "b12ac3edf12265beb9556fd5e7e74ac4d62afc37854a72366921f1cd4a5ca6e6",
+      "source_version": "3819cd03",
+      "content_hash": "0e33848cb04aeca774765b86d98e335e485a6e2fac885d00d3ba4617468ac7d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T21:49:53.516Z"
+      "persisted_at": "2026-12-07T13:20:18.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -243321,10 +243326,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "baaab2d8",
-      "content_hash": "730ec6e3343e3fd3796d09f4e438c864d54c4e2a9554b2a79f0cec36ab3f9095",
+      "source_version": "3819cd03",
+      "content_hash": "135d05878c149402f4299afdef9945a3615ab44e6dfcd9778090513675d400a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:49:53.732Z"
+      "persisted_at": "2026-12-07T13:20:18.768Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -243525,9 +243530,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "064fe0c80a14aa4eafc31fc18de26149bceeab4b08561ba9f7618911af885ad0",
+      "content_hash": "d88e0d262fb583af8180c5c945db824dc4930237108a4428f3815718df14ab02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T21:50:03.499Z"
+      "persisted_at": "2026-12-07T13:20:27.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -243537,9 +243542,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "e296b5e78bfa7d44f6c0d52557cca228eaaf144835e9e5eaaa76ac79a29f1d51",
+      "content_hash": "a6132fe86ac1488ee1b9a3c7c0022f339d164c8d24f78db5b30fc11b777ecef8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:50:03.730Z"
+      "persisted_at": "2026-12-07T13:20:28.160Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -309273,9 +309278,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c6bc7f2aea1db24c12c61f4a99a2421cebf99fd8fe185e5ddb1e76ea0c67ebf",
+      "content_hash": "352545af49eaa85f5f86f6f598c3736e1b431c4b7ef974ce46fb8a8b0d372c9c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:08:49.314Z"
+      "persisted_at": "2026-12-07T13:20:29.877Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -359104,13 +359109,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DXNN-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SW2D-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9a07e872eb458a85ff9afe7e4791f12ed78bce8677d598ea6a73d93167a6e45",
+      "content_hash": "ecee908fba2ea337ffaa8b2d8411bd0b7e74aa2aa90a518daad9b3388865ad40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:08:53.796Z"
+      "persisted_at": "2026-12-07T13:20:31.573Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -441559,13 +441564,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DTX3-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SUHO-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5065d534bd1b3ee6205ef7d609286cb12f7ded50af4855dc470bdfdeae7359b7",
+      "content_hash": "e12ef8ae437498ca27a5479b4c3ab0e5fa03b671843602a736b8316ce00b410c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:08:48.952Z"
+      "persisted_at": "2026-12-07T13:20:29.533Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -443599,6 +443604,44 @@
       "content_hash": "1bda888389701011e9b9239c1e5f1bf96bcbe8c21c7a467fa332d75f5352d27d",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T12:55:42.547Z"
+    },
+    "rule-12758": {
+      "learning_id": "rule-12758",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12758,
+      "title": "resolve npm and Rust security advisories",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "3819cd03",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:20:17.246Z"
+    },
+    "candidate_directive-resolve-npm-and-rust-security-advisories": {
+      "item_id": "candidate_directive-resolve-npm-and-rust-security-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SLMQ-resolve-npm-and-rust-security-advisories.md",
+      "title": "resolve npm and Rust security advisories",
+      "repository": "tw93/Pake",
+      "source_version": "3819cd03",
+      "content_hash": "defd8659372dd0224653f1f870e44de9103be1c26c88710450d36b644d89f78a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:20:18.051Z"
+    },
+    "candidate_directive-deps-resolve-npm-and-rust-security-advisories": {
+      "item_id": "candidate_directive-deps-resolve-npm-and-rust-security-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SSW0-deps-resolve-npm-and-rust-security-advisories.md",
+      "title": "deps): resolve npm and Rust security advisories",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb40cf43df38b69cf4db56075f5b68353a47405c9dcace7a042c10654fdc51b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:20:27.458Z"
     }
   },
   "ai-builder-brain": {

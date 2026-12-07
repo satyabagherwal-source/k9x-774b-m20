@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T13:08:54.128Z",
+  "last_updated": "2026-12-07T13:20:31.919Z",
   "total_records": 3567,
   "domains": {
     "A": {
@@ -12958,8 +12958,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b704d82a685244d551feeba993c5caf6d974dc414a4b4f066372305967c9d308",
-      "created_at": "2026-12-07T12:15:36.227Z"
+      "content_hash": "352f1754985e3400e6d0208b83e39d87a4829d12bcdfc0c0654addc7669ef70b",
+      "created_at": "2026-12-07T13:20:31.919Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18920,8 +18920,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "b12ac3edf12265beb9556fd5e7e74ac4d62afc37854a72366921f1cd4a5ca6e6",
-      "created_at": "2026-12-04T21:49:53.516Z"
+      "content_hash": "0e33848cb04aeca774765b86d98e335e485a6e2fac885d00d3ba4617468ac7d9",
+      "created_at": "2026-12-07T13:20:18.402Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -18938,8 +18938,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "064fe0c80a14aa4eafc31fc18de26149bceeab4b08561ba9f7618911af885ad0",
-      "created_at": "2026-12-04T21:50:03.499Z"
+      "content_hash": "d88e0d262fb583af8180c5c945db824dc4930237108a4428f3815718df14ab02",
+      "created_at": "2026-12-07T13:20:27.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -34697,8 +34697,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "7c6bc7f2aea1db24c12c61f4a99a2421cebf99fd8fe185e5ddb1e76ea0c67ebf",
-      "created_at": "2026-12-07T13:08:49.314Z"
+      "content_hash": "352545af49eaa85f5f86f6f598c3736e1b431c4b7ef974ce46fb8a8b0d372c9c",
+      "created_at": "2026-12-07T13:20:29.877Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "baaab2d8",
+    "sourceVersion": "3819cd03",
     "license": "GPL-3.0",
-    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
-    "lastHarvestedAt": "2026-12-04T21:49:53.025Z",
+    "contentHash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
+    "lastHarvestedAt": "2026-12-07T13:20:17.643Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {

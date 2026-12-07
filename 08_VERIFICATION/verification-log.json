@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-2AST",
-    "timestamp": "2026-12-05T06:52:35.501Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-ETVG",
     "timestamp": "2026-12-05T07:02:20.092Z",
     "repository": "black-forest-labs/flung-8b",
@@ -7490,6 +7475,21 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-SLB9",
+    "timestamp": "2026-12-07T13:20:17.637Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T13:08:47.623Z",
-    "lastVerified": "2026-12-07T13:08:47.623Z",
+    "lastChecked": "2026-12-07T13:20:26.444Z",
+    "lastVerified": "2026-12-07T13:20:26.444Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T12:27:45.957Z",
-    "lastVerified": "2026-12-07T12:27:45.957Z",
+    "lastChecked": "2026-12-07T13:20:26.429Z",
+    "lastVerified": "2026-12-07T13:20:26.429Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1604,9 +1604,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-07T05:54:35.173Z",
+    "lastChecked": "2026-12-07T13:20:21.629Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-07T05:54:35.173Z"
+    "lastVerified": "2026-12-07T13:20:21.629Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3496,8 +3496,8 @@
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-06T08:10:00.443Z",
-    "lastVerified": "2026-12-06T08:10:00.443Z",
+    "lastChecked": "2026-12-07T13:20:23.919Z",
+    "lastVerified": "2026-12-07T13:20:23.919Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
@@ -6739,9 +6739,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-06T11:25:25.928Z",
+    "lastChecked": "2026-12-07T13:20:19.341Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-06T11:25:25.928Z"
+    "lastVerified": "2026-12-07T13:20:19.341Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -8207,9 +8207,9 @@
   "touchlab-kampkit": {
     "name": "KaMPKit",
     "officialUrl": "https://github.com/touchlab/KaMPKit",
-    "lastChecked": "2026-12-04T18:58:29.855Z",
+    "lastChecked": "2026-12-07T13:20:16.472Z",
     "revisionIdentifier": "4af02006",
-    "lastVerified": "2026-12-04T18:58:29.855Z"
+    "lastVerified": "2026-12-07T13:20:16.472Z"
   },
   "pamburus-hl": {
     "name": "hl",
@@ -8912,22 +8912,21 @@
     "lastVerified": "2026-12-04T22:54:38.878Z"
   },
   "tw93-pake": {
-    "name": "Pake",
+    "name": "tw93/Pake",
     "officialUrl": "https://github.com/tw93/Pake",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T02:11:14.516Z",
-    "lastVerified": "2026-12-06T02:11:14.516Z",
+    "lastChecked": "2026-12-07T13:20:15.158Z",
+    "lastVerified": "2026-12-07T13:20:15.158Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-pake",
-    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
+    "contentHash": "62d52464c99f1a94a5d8b1e75959476023ca68f2fec958090a573c724b35e882",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "baaab2d8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
     "name": "black-forest-labs/flux-3-image-klein-comfy",
@@ -11357,9 +11356,9 @@
   "rdflib-pyshacl": {
     "name": "pySHACL",
     "officialUrl": "https://github.com/RDFLib/pySHACL",
-    "lastChecked": "2026-12-03T06:04:08.479Z",
+    "lastChecked": "2026-12-07T13:20:13.945Z",
     "revisionIdentifier": "df57bd43",
-    "lastVerified": "2026-12-03T06:04:08.479Z"
+    "lastVerified": "2026-12-07T13:20:13.945Z"
   },
   "iplug2-iplug2": {
     "name": "iPlug2/iPlug2",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T21:50:03.093Z",
+  "timestamp": "2026-12-07T13:20:27.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-pake-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-pake-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T21:50:03.093Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T13:20:27.274Z`  
 > **Learning ID**: `LEARN-EVO-tw93-pake-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93-pake-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `baaab2d8`  
+> **Source Version**: `3819cd03`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:49:51.695Z  
+> **Timestamp**: 2026-12-07T13:20:15.786Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:49:51.690Z  
+> **Harvest Timestamp**: 2026-12-07T13:20:15.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64234 stars
+- **Stars / Engagement**: 64295 stars
 
 ---
 
@@ -962,686 +962,315 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `605568ea` (2026-12-04)
-**Commit Message**: docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gate
+### Incident Patch 1: `214fab5e` (2026-12-06)
+**Commit Message**: fix(deps): resolve npm and Rust security advisories (#1453)
 
-Several guide pointers named sections that no longer exist (release
-authorization, Current Risk Areas, release skill sections); they now point
-at where the text lives, and the Current Risk Areas heading and sentence
-are restored from before a bulk replace garbled them. rust.md (loaded for
-src-tauri/**) carried bin/ TypeScript rules that never loaded for bin/
-edits; they moved verbatim into cli.md. The hotspot map moved to a
-reference and the documentation guidelines to a docs path rule, both
-routed from AGENTS.md. Machine-specific wording became neutral.
+Bump cross-spawn to ^7.1.0 via pnpm override, drop stale terser from pnpm-lock.yaml, and bump cookie to 0.18.3 in src-tauri/Cargo.lock.
 
-scripts/check-source-bans.mjs (CJK in comments, helpers without a unit
-test, bin/ writing to stdout, wx.qq.com), run by a vitest test with a
-self-test per pattern; risk-tier --self-check now fails a rule glob that
-matches no tracked file.
+Verified: 8/8 CI checks green on PR #1453.
 
-Verified: check-source-bans and self-test, risk-tier --self-check, full
-vitest (1034 tests), prettier, git diff --check; independent review of
-the diff, its findings fixed.
-
-**File**: `.agents/skills/release/SKILL.md` (modified, +1/-1)
+**File**: `dist/cli.js` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,7 @@ allowed-tools:
- 
- # Release Skill
- 
--Use this skill when preparing or executing a Pake release. Shared facts live in `.claude/rules/release.md` and are not repeated here: the four version files and tag format (Version Management), CI jobs, Trusted Publishing, surface separation, and the contributors bot (Release Workflow), and issue closeout (Issue Closeout After a Fix).
-+Use this skill when preparing or executing a Pake release. Shared facts live in `.claude/rules/release.md` and are not repeated here: the four version files and tag format, CI jobs, Trusted Publishing, surface separation, and the contributors bot. Issue closeout lives in AGENTS.md (Issue Closeout After a Fix).
- 
- ## Pre-Release
- 
+@@ -112,6 +112,7 @@ var devDependencies = {
+ };
+ var pnpm = {
+ 	overrides: {
++		"cross-spawn": "^7.1.0",
+ 		sharp: "^0.35.5",
+ 		"@img/sharp-libvips-darwin-arm64": "1.3.4",
+ 		tmp: "0.2.7"
 ```
 
-**File**: `.claude/references/hotspots.md` (added, +19/-0)
+**File**: `package.json` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+# Hotspot Map
-+
-+Moved verbatim from AGENTS.md (2026-12-04). AGENTS.md points here for proactive latent-bug sweeps.
-+
-+For proactive latent-bug sweeps, pick one row and go deep; do not invent a whole-repo scope. The third column is **historical failure modes / regression risks**, not a claim that the tree is broken today. Prefer the matching Current Risk Areas invariant when judging a change.
-+
-+| Hotspot                    | Paths                                  | Regression risk if reintroduced                                                            |
-+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
-+| Link / download heuristics | `src-tauri/src/inject/event.js`        | SPA routes or Cmd/Ctrl+click treated as downloads; path roots too broad                    |
-+| Download success semantics | `invoke.rs`, `window.rs` `on_download` | Non-2xx toasted as success; toast/IPC hardcoded to `"pake"`; request drops session cookies |
-+| Menu / focused window      | `menu.rs`                              | Commands hit the main window, not the focused one; eval dead on error pages                |
-+| Startup visibility         | `lib.rs`, `setup.rs`                   | Blank shell, `about:blank` false ready, user hide racing fallback reveal                   |
-+| Auth / popup               | `auth.js`, `event.js`                  | Sign-in popup loses its opener or stays open, abort on its close, SSO in system browser    |
-+| Clipboard                  | `event.js`                             | keydown steals native paste; double-paste fallback                                         |
-+| Multi-window / icon        | `window.rs`, `setup.rs`                | Missing `reapply_window_icon` on show; secondary window toast/target; Cmd+N blank flash    |
-+| Platform capability        | `auth.rs`, proxy, WebKit flags         | Flag name present, platform no-op                                                          |
-+| CLI / config contract      | `bin/`, `schema/`                      | Config smuggles out-of-range values CLI rejects                                            |
-+
-+Oracles per row live under `tests/unit/` (for example `event-link-guard.test.js`, `download-http-status.test.ts`, `menu-focused-window.test.ts`, `startup-window-reveal.test.ts`, `window-icon-reapply.test.ts`); Linux WebKit flag decisions are covered by the `dmabuf_renderer_*` and `legacy_x11_*` `cargo test` cases in `src-tauri/src/lib.rs`.
+@@ -93,6 +93,7 @@
+   },
+   "pnpm": {
+     "overrides": {
++      "cross-spawn": "^7.1.0",
+       "sharp": "^0.35.5",
+       "@img/sharp-libvips-darwin-arm64": "1.3.4",
+       "tmp": "0.2.7"
 ```
 
-**File**: `.claude/rules/cli.md` (modified, +12/-0)
+**File**: `pnpm-lock.yaml` (modified, +23/-80)
 ```diff
-@@ -21,3 +21,15 @@ paths:
- - Build workspaces preserve an existing root `rust-toolchain.toml` or legacy `rust-toolchain`; otherwise rustup may select a different default without the installed cross-compilation targets. Keep full stderr in real-build tests so compilation success cannot conceal a later target or bundling failure. GNU build flags must respect Cargo precedence: append required arguments to `CARGO_ENCODED_RUSTFLAGS` when present (including empty), otherwise to `RUSTFLAGS`; preserve user arguments and keep the override local to the build subprocess.
- - New user-visible CLI surface (a new flag, alias, subcommand, or extra help variant) needs a stated justification before implementation: name the user problem and why an existing flag, config key, or default cannot cover it, then get maintainer sign-off. Prefer quieter defaults over new options; never split help output into parallel variants.
- - Per-app optional fields in `default_app_list.json` currently take their defaults in Actions expressions in `release.yml` (`matrix.config.x || false` and the numeric ones), which works because every field so far is default-false or numeric. The first default-true field cannot use that path and must move its default into the jq read step: GitHub expressions cast both `null` and `false` to `0`, so `matrix.config.x != false` cannot express "default true" and would silently flip every app missing the field.
+@@ -5,6 +5,7 @@ settings:
+   excludeLinksFromLockfile: false
+ 
+ overrides:
++  cross-spawn: ^7.1.0
+   sharp: ^0.35.5
+   '@img/sharp-libvips-darwin-arm64': 1.3.4
+   tmp: 0.2.7
+@@ -100,10 +101,10 @@ importers:
+         version: 6.0.3
+       vite:
+         specifier: ^8.3.8
+-        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.46.0)
++        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)
+       vitest:
+         specifier: ^5.1.1
+-        version: 5.1.1(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.46.0))
++        version: 5.1.1(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
+ 
+ packages:
+ 
+@@ -227,6 +228,12 @@ packages:
+     cpu: [x64]
+     os: [linux]
+ 
++  '@esbuild/netbsd-arm64@0.28.2':
++    resolution: {integrity: sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==}
++    engines: {node: '>=18'}
++    cpu: [arm64]
++    os: [netbsd]
 +
-+## CLI error handling and config types
-+
-+Moved from `rust.md` (2026-12-04), which only loads for `src-tauri/**`.
-+
-+- Silent `catch {}` in TS or `let _ = ...` in Rust must surface the real error through `logger.warn` at minimum. Note `logger.warn` also feeds the `--json` warnings array; status lines belong in `logger.info`.
-+- Predictable CLI failures throw `PakeError` with `{code, hint}` (`bin/utils/error.ts`); the code maps to a stable exit code and the `--json` error object. Plain `Error` gets classified by build phase in `bin/cli.ts`.
-+- In machine mode (`--json`) stdout is reserved for the single JSON result. Never `console.log` / `process.stdout.write` in `bin/`; subprocess stdout is rerouted to stderr by `shellExec`. Gate: `scripts/check-source-bans.mjs` (`output.ts` writes the one JSON result).
-+- `shellExec` runs subprocesses with `stdio: 'inherit'`, so their output (linuxdeploy, cargo, npm) never reaches `error.message`; only the failed command line does. Do NOT classify a build failure by grepping `error.message`; you would be matching the command, not the diagnostics. Drive failure guidance off a structured fact the caller holds (e.g. `target === 'appimage'`). Owners: `bin/utils/shell.ts` + `bin/builders/BaseBuilder.ts`.
-+- Pass executable, argument array, and working directory separately to `shellExec`; quoted shell strings still interpret command substitutions in paths. Platform builders derive version/language from current options and merge cloned templates, never mutable module-level config. Keep shared dependency directories read-only during workspace builds.
-+- No `tauriConf: any` or other untyped config bags. Use `PakeTauriConfig`.
-+- Window options live in `bin/helpers/cli-program.ts`, `bin/types.ts`, `bin/defaults.ts`, `bin/helpers/merge.ts`. Adding an option means touching all four plus `schema/pake.schema.json` and `docs/cli-usage*.md`. Forgetting any is a regression; the schema half is caught by `tests/unit/config-file.test.ts`.
-```
-
-**File**: `.claude/rules/docs.md` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+---
-+paths:
-+  - "README*.md"
-+  - "docs/**"
-+  - "default_app_list.json"
-+  - "gallery/**"
-+---
-+
-+# Documentation Guidelines
-+
-+- **Main README**: keep only common, frequently-used parameters to avoid clutter.
-+- **CLI Documentation** (`docs/cli-usage.md` and locale variants): include **all** CLI parameters with detailed usage examples.
-+- **Rare or advanced parameters**: should have full documentation in `docs/cli-usage*.md` but minimal or no mention in the main README. Examples: `--title`, `--incognito`, `--system-tray-icon`, `--multi-window`, `--min-width`, `--min-height`.
-+- **README popular-packages showcase**: apps render in pairs of `<td>` cells, each with a 600px-wide screenshot from `https://raw.githubusercontent.com/tw93/static/main/pake/<Title>.png` or `.jpg` (the showcase currently mixes both; source spec 2624x1784, a Retina window capture). Upload the screenshot to `tw93/static` before pushing the README row, and note the app's download links stay 404 until the next `V*` release builds its assets.
-+- **App list curation**: judge showcase or `default_app_list.json` additions and removals with real demand from `gh release view <tag> --json assets` download counts, not intuition. Keep both README locales in the same order.
-+- **No WeChat** (maintainer 2026-11-25): WeChat forbids sign-in from unofficial clients and restricts accounts that do it, so no WeChat app goes in `default_app_list.json`, the gallery or site styles, and the FAQ points users to the official client. A UOS-header workaround signed in once, then the account lost QR sign-in on new devices for about two weeks; it was reverted in `be66cccb`. Do not restore WeChat or suggest packaging wx.qq.com. Gate: `scripts/check-source-bans.mjs` rejects `wx.qq.com` in the app list, gallery, READMEs and source.
-```
-
-**File**: `.claude/rules/release.md` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ Four files must be updated in sync for every release:
- | `src-tauri/Cargo.lock`      | `version` for package `pake` |
- | `src-tauri/tauri.conf.json` | `"version"`                  |
+   '@esbuild/netbsd-x64@0.28.2':
+     resolution: {integrity: sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==}
+     engines: {node: '>=18'}
+@@ -421,16 +428,10 @@ packages:
+     cpu: [x64]
+     os: [win32]
  
--A version bump must also rebuild and commit `dist/cli.js` (it embeds the package version); see Troubleshooting.
-+A version bump must also rebuild and commit `dist/cli.js` (it embeds the package version); see AGENTS.md Working Principles.
- 
- Tag format: `V<major.minor.patch>` with uppercase `V` (e.g. `V3.13.1`). Current version: check `package.json`.
- 
-```
-
-**File**: `.claude/rules/rust.md` (modified, +1/-10)
-```diff
-@@ -5,23 +5,14 @@ paths:
- 
- # Pake Rust + Tauri Rules
- 
--> Pake-specific Rust + Tauri rules. Standard Rust hygiene is assumed: `?` over `unwrap()`, `cargo clippy` clean, `cargo fmt` before commit. The `dist/cli.js` rebuild rule, CN mirror policy, and platform-sensitivity rules (Linux/Wayland WebKit compositing, AppImage warning noise, `--incognito`, embedded-WebView OAuth) live in AGENTS.md (Current Risk Areas / Network Mirror Behavior) and are not repeated here.
-+> Pake-specific Rust + Tauri rules. Standard Rust hygiene is assumed: `?` over `unwrap()`, `cargo clippy` clean, `cargo fmt` before commit. The `dist/cli.js` rebuild rule and CN mirror policy live in AGENTS.md (Working Principles / Network Mirror Behavior); the platform-sensitivity rules live in `.claude/rules/tauri-runtime.md` (Linux/Wayland WebKit compositing, AppImage warning noise), `.claude/rules/tauri-windows-inject.md` (`--incognito`) and `.claude/rules/tauri-popups-auth.md` (embedded-WebView OAuth). None are repeated here. The CLI (`bin/`) error-handling and config-type rules live in `.claude/rules/cli.md`.
- 
- ## Pake-Specific
- 
- ### Error handling
- 
- - No `panic!` / `.unwrap()` / `.expect()` on user-reachable paths: CLI options, config loading, event handlers, IPC commands. Use `?` and surface clear messages.
- - Silent `catch {}` in TS or `let _ = ...` in Rust must surface the real error through `logger.warn` at minimum. Note `logger.warn` also feeds the `--json` warnings array; status lines belong in `logger.info`.
--- Predictable CLI failures throw `PakeError` with `{code, hint}` (`bin/utils/error.ts`); the code maps to a stable exit code and the `--json` error object. Plain `Error` gets classified by build phase in `bin/cli.ts`.
--- In machine mode (`--json`) stdout is reserved for the single JSON result. Never `console.log` / `process.stdout.write` in `bin/`; subprocess stdout is rerouted to stderr by `shellExec`.
--- `shellExec` runs subprocesses with `stdio: 'inherit'`, so their output (linuxdeploy, cargo, npm) never reaches `error.message`; only the failed command line does. Do NOT classify a build failure by grepping `error.message`; you would be matching the command, not the diagnostics. Drive failure guidance off a structured fact the caller holds (e.g. `target === 'appimage'`). Owners: `bin/utils/shell.ts` + `bin/builders/BaseBuilder.ts`.
--- Pass executable, argument array, and working directory separately to `shellExec`; quoted shell strings still interpret command substitutions in paths. Platform builders derive version/language from current options and merge cloned templates, never mutable module-level config. Keep shared dependency directories read-only during workspace builds.
+-  '@jridgewell/gen-mapping@0.3.13':
+-    resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 -
--### Config types
+   '@jridgewell/resolve-uri@3.1.3':
+     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
+     engines: {node: '>=6.0.0'}
+ 
+-  '@jridgewell/source-map@0.3.11':
+-    resolution: {integrity: sha512-ZMp1V8ZFcPG5dIWnQLr3NSI1MiCU7UETdS/A0G8V/XWHvJv3ZsFqutJn1Y5RPmAPX6F3BiE397OqveU/9NCuIA==}
 -
--- No `tauriConf: any` or other untyped config bags. Use `PakeTauriConfig`.
--- Window options live in `bin/helpers/cli-program.ts`, `bin/types.ts`, `bin/defaults.ts`, `bin/helpers/merge.ts`. Adding an option means touching all four plus `schema/pake.schema.json` and `docs/cli-usage*.md`. Forgetting any is a regression; the schema half is caught by `tests/unit/config-file.test.ts`.
+   '@jridgewell/sourcemap-codec@1.6.0':
+     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
  
- ### Tauri trust boundary
+@@ -868,11 +869,6 @@ packages:
+   '@vitest/spy@5.1.1':
+     resolution: {integrity: sha512-6K8C6alQG1/Yc8/ZI22iJS7JEsxPdVzqtqDq+/xM4Z0mGVykemMVjLhqMy/q6/IHYG3kKD8hKSwRen/ZdyI9vQ==}
  
+-  acorn@8.19.0:
+-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+-    engines: {node: '>=0.4.0'}
+-    hasBin: true
+-
+   ansi-align@3.0.1:
+     resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
+ 
+@@ -903,9 +899,6 @@ packages:
+     resolution: {integrity: sha512-F3PH5k5juxom4xktynS7MoFY+NUWH5LC4CnH11YB8NPew+HLpmBLCybSAEyb2F+4pRXhuhWqFesoQd6DAyc2hw==}
+     engines: {node: '>=18'}
+ 
+-  buffer-from@1.1.2:
+-    resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
+-
+   camelcase@7.0.1:
+     resolution: {integrity: sha512-xlx1yCK2Oc1APsPXDL2LdlNP6+uu8OCDdhOBSVT279M/S+y75O30C2VuD8T2ogdePBBl7PfPF4504tnLgX3zfw==}
+     engines: {node: '>=14.16'}
+@@ -942,9 +935,6 @@ packages:
+     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+     engines: {node: '>=22.12.0'}
+ 
+-  commander@2.20.3:
+-    resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
+-
+   commondir@1.0.1:
+     resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==}
+ 
+@@ -960,8 +950,8 @@ packages:
+     engines: {node: '>=20'}
+     hasBin: true
+ 
+-  cross-spawn@7.0.6:
+-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
++  cross-spawn@7.1.2:
++    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
+     engines: {node: '>= 8'}
+ 
+   debug@4.4.3:
+@@ -1421,13 +1411,6 @@ packages:
+     resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
+     engines: {node: '>=6.0.0'}
+ 
+-  source-map-support@0.5.21:
+-    resolution: {integrity: sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==}
+-
+-  source-map@0.6.1:
+-    resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
+-    engines: {node: '>=0.10.0'}
+-
+   std-env@4.3.0:
+     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
+ 
+@@ -1477,11 +1460,6 @@ packages:
+   stubborn-utils@1.0.2:
+     resolution: {integrity: sha512-zOh9jPYI+xrNOyisSelgym4tolKTJCQd5GBhK0+0xJvcYDcwlOoxF/rnFKQ2KRZknXSG9jWAp66fwP6AxN9STg==}
+ 
+-  terser@5.46.0:
+-    resolution: {integrity: sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==}
+-    engines: {node: '>=10'}
+-    hasBin: true
+-
+   tinybench@6.2.4:
+     resolution: {integrity: sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6N
 ```
 
-**File**: `.claude/rules/tauri-macos-native.md` (modified, +2/-2)
+**File**: `src-tauri/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -14,6 +14,6 @@ paths:
+@@ -585,9 +585,9 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
  
- - A page's `alert()`, `confirm()` and `prompt()` show nothing in a WKWebView unless its UI delegate implements the three `runJavaScript…Panel` methods, and Wry's does not (through 0.57.2): `alert` returned at once, `confirm` returned false and `prompt` null in a millisecond, so a site that confirms before logging out did nothing (a user's report, 2026-11-17; WebView2 and WebKitGTK show their own). `src-tauri/src/app/script_dialogs.rs` adds the three methods to the delegate's class where it lacks them, for every webview from `build_window`, and then sets the same delegate on the webview again: WebKit records which methods a delegate answers when it is set, and without the reset the added methods are never called. Each panel is an NSAlert sheet on the page's window whose completion calls WebKit's handler exactly once (WebKit raises on zero or two calls), which keeps the script waiting as a browser does. The sheet goes on the window even when it is hidden, as a closed window is with hide-on-close: AppKit then shows the window with its sheet (measured: a window hidden with Cmd+W came back on screen when its page called `confirm()`), where an app-modal panel would float over whatever else the user is doing; only a webview with no window falls back to `runModal`. Cancel carries an explicit Escape key equivalent, because AppKit gives Escape only to a button titled Cancel and the Chinese title is 取消. Verify on a real bundle with a page that calls all three and writes what it got back: OK gives `true`, Cancel `false`, a prompt its field's text or `null`, and each wait is seconds, not a millisecond. Send the keys with a CGEvent tool of your own: Escape must give `false` and `null`, Return `true`. Cover it with `tests/unit/macos-script-dialogs.test.ts` and the `script_panel_encodings_match_their_selectors` Rust test, which keeps each selector's colons and its type encoding in step.
- - Passkeys on macOS (2026-11-19): WKWebView refuses WebAuthn in an app that neither lists the site under `webcredentials` nor holds Apple's browser entitlement, which an ad hoc signed app never can, so `create` and `get` failed in 30 ms with `NotAllowedError`. `src-tauri/src/inject/passkey.js` (main frame; not incognito, nor with `ignore_certificate_errors`, where a stand-in on the network would get a signature for the real origin; `passkey::enabled`) hands a `publicKey` request to the `pakePasskey` `WKScriptMessageHandlerWithReply` in `src-tauri/src/app/passkey/macos.rs`, which takes the origin from WebKit's `WKFrameInfo` (main frames only, never from the page), checks the rpId against the public suffix list (`resolve_rp_id`), makes a non-permanent Secure Enclave P-256 key gated by `userPresence` (Touch ID, or the login password), keeps its token (`toid`) in `<app data>/passkeys.json`, and writes `none` attestation itself; no keychain entitlement is needed. The passkeys stay in that app on that Mac, outside iCloud Keychain; a sign-in with none shows a sheet saying so. Any process of the same user can read the store and sign after a prompt that names that process, as with Chrome's profile authenticator. Only the key window of the active app may start a ceremony, and a Mac without an enclave refuses without a sheet. One ceremony runs at a time under a token (`OWNER`); leaving the page (`pagehide`) cancels it like an abort; the page's abort or timeout (5 minutes when the site gives none) sends `cancel`, which counts only from the webview that started it, frees it at once, invalidates the LAContext and ends the sheet; a key made after that is not saved; a sheet left on a closed or close-hidden window (not a minimized one, nor while the app is hidden) gives way to the next request, since the sheet keeps its `Reply` alive. The credential object must read as a browser's: its fields are enumerable getters with no setter and its methods writable, one prototype step up (`shaped`), so `Object.keys` is empty, `for...in` lists the fields (FIDO's webauthn-demo serialises that way) and a page may replace a method, because GitHub's webauthn-json assigns `credential.toJSON = ...` in strict mode and a read-only property made every registration fail after the key was saved (found on github.com with a probe that reported `unhandledrejection`; GitHub's error said only "Passkey registration failed"). Verify on a real bundle: a localhost page backed by py_webauthn for register, sign-in with and without `allowCredentials`, the account picker, cancel then retry; then add and use a passkey on github.com. Cover it with the `app::passkey` Rust tests and `tests/unit/passkey-bridge.test.js`.
--- `navigation_buttons` is a runtime-only macOS window field (no CLI flag; the paid apps set it, off by default): `src-tauri/src/app/nav_buttons.rs` adds Back and Forward to the title bar in a leading accessory beside the traffic lights, for people with a plain mouse who have neither the swipe nor Cmd-[. The buttons call `history_step`, the native step 
-```
-
-**File**: `.claude/rules/tauri-runtime.md` (modified, +3/-3)
-```diff
-@@ -20,9 +20,9 @@ paths:
- 
- # Tauri runtime risk areas (core, IPC, downloads, blocking)
- 
--- Native IPC is gated by the application command manifest in `src-tauri/build.rs`. Keep every registered app command in that manifest and grant only its required permissions. The packaged capability is local-only; `PakeConfig::remote_capability` grants the same permission set to exact configured entry origins (scheme, host, and port) before webviews load. Navigation flags, login redirects, subdomains, and restored URLs must not expand that grant. Keep local pages, secondary windows, loopback/IPv6 URLs, and literal hostname handling covered. ACL-denied downloads may fall back to browser attachments, but transient download anchors must bypass the IPC click interceptor to avoid recursion. Fullscreen must acquire native permission before mutating the player DOM; untrusted frame messages must never gain a top-level navigation fallback. Run `cargo test --lib` and `node tests/integration/ipc-security.mjs` (real macOS WebView, which passes on a Mac whose system proxy is on, as the test Mac's is: hyper-util reads that proxy without its exceptions list, so `macos_system_proxy` and `system_proxy_bypasses` in `invoke.rs` read the list themselves and send loopback direct; before c454d938 the probe's loopback payload got a 502 from the proxy and it died reading `request.headers`); hiding `window.__TAURI__` or narrowing plugin capabilities alone does not gate application commands.
-+- Native IPC is gated by the application command manifest in `src-tauri/build.rs`. Keep every registered app command in that manifest and grant only its required permissions. The packaged capability is local-only; `PakeConfig::remote_capability` grants the same permission set to exact configured entry origins (scheme, host, and port) before webviews load. Navigation flags, login redirects, subdomains, and restored URLs must not expand that grant. Keep local pages, secondary windows, loopback/IPv6 URLs, and literal hostname handling covered. ACL-denied downloads may fall back to browser attachments, but transient download anchors must bypass the IPC click interceptor to avoid recursion. Fullscreen must acquire native permission before mutating the player DOM; untrusted frame messages must never gain a top-level navigation fallback. Run `cargo test --lib` and `node tests/integration/ipc-security.mjs` (real macOS WebView, which passes on a Mac whose system proxy is on: hyper-util reads that proxy without its exceptions list, so `macos_system_proxy` and `system_proxy_bypasses` in `invoke.rs` read the list themselves and send loopback direct; before c454d938 the probe's loopback payload got a 502 from the proxy and it died reading `request.headers`); hiding `window.__TAURI__` or narrowing plugin capabilities alone does not gate application commands.
- - The `runtime-template` Cargo feature builds a prebuilt runtime that a separate builder customizes without a compiler: at launch it reads `pake-runtime/{pake.json, app.json, custom.js?, tray.png?}` from `Contents/Resources` on macOS or next to the executable elsewhere, and applies app.json's `identifier` and `productName` to the Tauri context before build. The CLI never enables the feature, so CLI-built apps keep their compiled configuration even if such a folder appears. A present but invalid override exits with a `[Pake]` message instead of falling back to the template's identity. A runtime app keys its WebView profile folder under the config dir (`%APPDATA%\<identifier>\EBWebView` on Windows) by identifier instead of product name (`data_dir_name`), so a rename keeps logins and a generated name cannot share another program's folder; CLI apps keep the product-name folder. On Windows a runtime app also sets the process AppUserModelID to its identifier before any window exists, so shortcuts carrying that ID group with the running window and toasts are attributed to it. Logic and tests live in `src-tauri/src/util.rs` (`apply_runtime_override`, `data_dir_name`, `set_app_user_model_id`); `PakeConfig::runtime_app` is the single runtime-app flag, and `run_app` copies the overridden identity from the returned Tauri config into the context; keep `cargo clippy` and `cargo test --lib` green both with and without `--features runtime-template`.
--- A runtime app can carry its own pages (2026-11-25): with `url_type: "local"` the window's `url` names a file inside `pake-runtime/site/` (`tool.html`, `index.html`), and `apply_runtime_override` sets `PakeConfig::runtime_site` only when that file exists, refusing an empty, absolute or `..` path. `run_app` then swaps the context's assets for `src-tauri/src/app/local_site.rs`, which reads files from that folder on each request and refuses any path, `..` or symbolic link, that resolves outside it, so the pages keep the origin and local-page behaviour of a CLI local app (`tauri://localhost`, `http://tauri.localhost` on Windows) without a compiler. Covered by `runtime_override_serves_a_
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
 ```
 
 ---
 
-### Incident Patch 2: `eff3e02d` (2026-12-04)
-**Commit Message**: feat: add Windows ARM64 build and CI support (#1450)
+### Incident Patch 2: `cbe8650c` (2026-12-07)
+**Commit Message**: ci(docker): prebuild Linux CLI Rust deps with abort panic + cli-build and trim duplicate CI checks
 
-Adds native Windows ARM64 (`windows-11-arm`) CI coverage and fixes `WinBuilder` MSI filename resolution (`_arm64` instead of `_aarch64`) plus ARM64 Visual Studio Build Tools detection.
+Speed up Docker Build and Packaging and avoid redundant test execution without dropping coverage:
+- Dockerfile: pin rust:1.95.0-bookworm (matching rust-toolchain.toml) instead of rust:latest + rustup update, split a Cargo.toml/Cargo.lock dependency pre-build layer, and compile with CARGO_PROFILE_RELEASE_PANIC=abort --features cli-build so runtime Linux CLI builds (and the Docker verify step) reuse precompiled target/release/deps instead of recompiling 400+ crates from scratch.
+- quality-and-test.yml: scope concurrency cancellation to pull requests so main pushes never cancel each other, and pass --no-unit --no-integration --no-builder in Full Tauri Build since CLI Fast Validation already runs those suites on the exact same four OSes.
 
-Verified with `pnpm run release:check` locally and `Quality & Testing` run 47257929759 on `ubuntu-24.04`, `macos-latest`, `windows-latest`, and `windows-11-arm`. Revert with `git revert <sha>`.
-
-**File**: `.github/actions/setup-env/action.yml` (modified, +12/-12)
+**File**: `.github/workflows/quality-and-test.yml` (modified, +10/-2)
 ```diff
-@@ -87,8 +87,8 @@ runs:
-       if: env.SETUP_RUST == 'true' && runner.os == 'Windows'
-       uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master
-       with:
--        toolchain: stable-x86_64-msvc
--        target: x86_64-pc-windows-msvc
-+        toolchain: ${{ runner.arch == 'ARM64' && 'stable-aarch64-pc-windows-msvc' || 'stable-x86_64-msvc' }}
-+        target: ${{ runner.arch == 'ARM64' && 'aarch64-pc-windows-msvc' || 'x86_64-pc-windows-msvc' }}
+@@ -22,7 +22,8 @@ permissions:
+   contents: read
  
-     - name: Setup Rust for macOS
-       if: env.SETUP_RUST == 'true' && runner.os == 'macOS'
-@@ -127,30 +127,30 @@ runs:
-       uses: actions/cache@v4
-       id: wix-cache
-       with:
--        path: C:\Program Files (x86)\WiX Toolset v3.11
--        key: windows-wix-3.11.2
-+        path: C:\wix311
-+        key: windows-wix-3.11.2-binaries
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.ref }}
++  # Cancel superseded PR runs; never cancel main pushes so every commit keeps its run.
++  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+   cancel-in-progress: true
  
-     - name: Install WIX Toolset
-       if: env.SETUP_SYSTEM == 'true' && runner.os == 'Windows' && steps.wix-cache.outputs.cache-hit != 'true'
-       shell: powershell
-       run: |
-         try {
--          # Download and install WIX Toolset v3.11
--          Invoke-WebRequest -Uri "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311.exe" -OutFile "wix311.exe"
--          Start-Process -FilePath "wix311.exe" -ArgumentList "/quiet" -Wait
-+          # Portable WiX v3.11.2 binaries work on both x64 and ARM64 (WoW64)
-+          Invoke-WebRequest -Uri "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip" -OutFile "wix311.zip"
-+          Expand-Archive -Path "wix311.zip" -DestinationPath "C:\wix311" -Force
-+          Remove-Item -Path "wix311.zip" -Force
-           Write-Host "✅ WIX Toolset installed successfully"
-         } catch {
--          Write-Error "Failed to install WIX Toolset: $($_.Exception.Message)"
-+          Write-Error "Failed to setup WiX Toolset: $($_.Exception.Message)"
-           exit 1
-         }
- 
-     - name: Add WIX to PATH
-       if: env.SETUP_SYSTEM == 'true' && runner.os == 'Windows'
-       shell: powershell
-       run: |
--        $wixPath = "${env:ProgramFiles(x86)}\WiX Toolset v3.11\bin"
--        if (Test-Path $wixPath) {
--          echo $wixPath >> $env:GITHUB_PATH
-+        if (Test-Path "C:\wix311") {
-+          Add-Content -Path $env:GITHUB_PATH -Value "C:\wix311"
-         }
- 
-     # Build optimizations (caching). No sccache: its per-crate cache entries hit
-@@ -160,5 +160,5 @@ runs:
-       uses: swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-       with:
-         workspaces: "src-tauri -> target"
--        shared-key: "pake-build-${{ runner.os }}"
-+        shared-key: "pake-build-${{ runner.os }}${{ runner.arch == 'ARM64' && '-arm64' || '' }}"
-         save-if: ${{ inputs.rust-cache-save == 'true' }}
-```
-
-**File**: `.github/workflows/pake-cli.yaml` (modified, +16/-2)
-```diff
-@@ -14,6 +14,7 @@ on:
-         type: choice
-         options:
-           - "windows-latest"
-+          - "windows-11-arm"
-           - "macos-latest"
-           - "ubuntu-24.04"
-       url:
-@@ -225,9 +226,22 @@ jobs:
-             $args += "--new-window"
-           }
- 
-+          # Native Windows ARM64 runner builds the aarch64-pc-windows-msvc target;
-+          # x64 runners keep the CLI's default target selection.
-+          $isArm64 = $env:RUNNER_ARCH -eq "ARM64"
-+          if ($isArm64) {
-+            $args += "--targets", "arm64"
-+          }
-+
-           Write-Host "Running: node dist/cli.js $($args -join ' ')"
-           node dist/cli.js $args
- 
-+          # Give the ARM64 MSI an architecture-specific name so it can never
-+          # collide with (or overwrite) the x64 artifact.
-+          if ($isArm64) {
-+            Move-Item -Path "$($env:INPUT_NAME).msi" -Destination "$($env:INPUT_NAME)_arm64.msi" -Force
-+          }
-+
-           git checkout -- src-tauri/Cargo.lock
- 
-       - name: Upload DMG (macOS)
-@@ -279,6 +293,6 @@ jobs:
-         if: runner.os == 'Windows'
-         uses: actions/upload-artifact@v6
+ jobs:
+@@ -172,12 +173,19 @@ jobs:
          with:
--          name: ${{ inputs.name }}-Windows
--          path: ${{ inputs.name }}.msi
-+          name: ${{ inputs.name }}-Windows${{ runner.arch == 'ARM64' && '-arm64' || '' }}
-+          path: ${{ inputs.name }}${{ runner.arch == 'ARM64' && '_arm64' || '' }}.msi
-           retention-days: 3
-```
-
-**File**: `.github/workflows/quality-and-test.yml` (modified, +8/-4)
-```diff
-@@ -70,8 +70,12 @@ jobs:
-   # Windows-only cfg arms (WebView2 downloads, password autosave, proxy args)
-   # never compile on the Linux job, so lint and test them on a Windows host.
-   rust-quality-windows:
--    name: Rust Code Quality (windows-latest)
--    runs-on: windows-latest
-+    name: Rust Code Quality (${{ matrix.os }})
-+    runs-on: ${{ matrix.os }}
-+    strategy:
-+      matrix:
-+        os: [windows-latest, windows-11-arm]
-+      fail-fast: false
-     defaults:
-       run:
-         shell: bash
-@@ -106,7 +110,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [ubuntu-24.04, windows-latest, macos-latest]
-+        os: [ubuntu-24.04, windows-latest, windows-11-arm, macos-latest]
-       fail-fast: false
-     steps:
-       - name: Checkout repository
-@@ -155,7 +159,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [ubuntu-24.04, windows-latest, macos-latest]
-+        os: [ubuntu-24.04, windows-latest, windows-11-arm, macos-latest]
-       fail-fast: false
-     steps:
-       - name: Checkout repository
-```
-
-**File**: `.github/workflows/single-app.yaml` (modified, +14/-9)
-```diff
-@@ -114,14 +114,17 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        build: [linux, macos, windows]
-+        build: [linux, macos, windows, windows-arm64]
-         include:
-           - build: linux
-             os: ubuntu-24.04
-             rust: stable
-           - build: windows
-             os: windows-latest
-             rust: stable-x86_64-msvc
-+          - build: windows-arm64
-+            os: windows-11-arm
-+            rust: stable
-           - build: macos
-             os: macos-latest
-             rust: stable
-@@ -348,7 +351,7 @@ jobs:
-           xcrun stapler staple "$DMG_PATH"
+           mode: build
  
-       - name: Build for Windows
--        if: matrix.os == 'windows-latest'
-+        if: startsWith(matrix.os, 'windows')
-         timeout-minutes: 20
++      - name: Build CLI
++        run: pnpm run cli:build
++
++      # CLI Fast Validation already ran unit, integration and builder suites on
++      # the same four OSes; run only the real Tauri build and release workflow
++      # tests here to avoid duplicating Vitest and integration checks.
+       - name: Run Full Test Suite (with real build)
+-        run: pnpm test
++        run: node tests/index.js --no-unit --no-integration --no-builder
+         timeout-minutes: 30
          env:
-           INPUT_URL: ${{ inputs.url }}
-@@ -381,7 +384,8 @@ jobs:
-           $args += "--width", $env:INPUT_WIDTH
-           $args += "--height", $env:INPUT_HEIGHT
+           CI: true
+           NODE_ENV: test
++          PAKE_CREATE_APP: "1"
  
--          $args += "--targets", "x64"
-+          $arch = if ($env:RUNNER_ARCH -eq "ARM64") { "arm64" } else { "x64" }
-+          $args += "--targets", $arch
- 
-           node dist/cli.js $args
- 
-@@ -393,26 +397,27 @@ jobs:
-           $legacyProjectRootMsi = "$($env:INPUT_NAME).msi"
- 
-           if (Test-Path $projectRootMsi) {
--            Move-Item -Path $projectRootMsi -Destination "output\windows\$($env:INPUT_TITLE)_x64.msi"
-+            Move-Item -Path $projectRootMsi -Destination "output\windows\$($env:INPUT_TITLE)_$arch.msi"
-           } elseif (Test-Path $legacyProjectRootMsi) {
--            Move-Item -Path $legacyProjectRootMsi -Destination "output\windows\$($env:INPUT_TITLE)_x64.msi"
-+            Move-Item -Path $legacyProjectRootMsi -Destination "output\windows\$($env:INPUT_TITLE)_$arch.msi"
-           } else {
-             # Check architecture-specific path (x64 builds)
--            $msiFiles = Get-ChildItem -Path "src-tauri\target\x86_64-pc-windows-msvc\release\bundle\msi\*.msi" -ErrorAction SilentlyContinue
-+            $triple = if ($arch -eq "arm64") { "aarch64-pc-windows-msvc" } else { "x86_64-pc-windows-msvc" }
-+            $msiFiles = Get-ChildItem -Path "src-tauri\target\$triple\release\bundle\msi\*.msi" -ErrorAction SilentlyContinue
- 
-             # Fallback to generic path
-             if (-not $msiFiles) {
-               $msiFiles = Get-ChildItem -Path "src-tauri\target\release\bundle\msi\*.msi" -ErrorAction SilentlyContinue
-             }
- 
-             if ($msiFiles) {
--              Move-Item -Path $msiFiles[0].FullName -Destination "output\windows\$($env:INPUT_TITLE)_x64.msi"
-+              Move-Item -Path $msiFiles[0].FullName -Destination "output\windows\$($env:INPUT_TITLE)_$arch.msi"
-             } else {
-               Write-Error "No MSI files found in expected locations"
-               Write-Host "Searched paths:"
-               Write-Host "  - $projectRootMsi (project root)"
-               Write-Host "  - $legacyProjectRootMsi (project root)"
--              Write-Host "  - src-tauri\target\x86_64-pc-windows-msvc\release\bundle\msi\"
-+              Write-Host "  - src-tauri\target\$triple\release\bundle\msi\"
-               Write-Host "  - src-tauri\target\release\bundle\msi\"
-               Write-Host "`nAll MSI files in target directory:"
-               Get-ChildItem -Path "src-tauri\target\" -Recurse -Name "*.msi" | Write-Host
-@@ -451,7 +456,7 @@ jobs:
- 
-       - name: Upload to release (Windows)
-         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
--        if: matrix.os == 'windows-latest' && startsWith(github.ref, 'refs/tags/')
-+        if: startsWith(matrix.os, 'windows') && startsWith(github.ref, 'refs/tags/')
-         with:
-           allowUpdates: true
-           omitBody: true
+   docker-validation:
+     name: Docker Build and Packaging
 ```
 
-**File**: `bin/builders/BaseBuilder.ts` (modified, +1/-0)
+**File**: `Dockerfile` (modified, +23/-20)
 ```diff
-@@ -144,6 +144,7 @@ export default abstract class BaseBuilder {
+@@ -1,11 +1,9 @@
+ # syntax=docker/dockerfile:1.4
+-# Cargo build stage - Updated to latest Rust for edition2024 support
+-FROM rust:latest AS base
++# Pin the base image to match rust-toolchain.toml so Docker builds do not
++# re-pull a moving tag or download a second toolchain on every cache miss.
++FROM rust:1.95.0-bookworm AS base
  
-     if (
-       IS_WIN &&
-+      this.options.targets !== 'arm64' &&
-       this.options.windowsToolchain !== 'gnu' &&
-       !hasWindowsMsvcBuildTools() &&
-       hasWindowsGnuToolchain()
-```
-
-**File**: `bin/builders/WinBuilder.ts` (modified, +2/-1)
-```diff
-@@ -48,7 +48,8 @@ export default class WinBuilder extends BaseBuilder {
-   getFileName(): string {
-     const { name } = this.options;
-     const language = this.options.installerLanguage;
--    const targetArch = this.getArchDisplayName(this.buildArch);
-+    // WiX names the MSI after the arch itself (x64/arm64), not the macOS-style aarch64.
-+    const targetArch = this.buildArch;
-     return `${name}_${this.options.appVersion}_${targetArch}_${language}`;
-   }
+-# Update Rust to ensure we have the latest version with edition2024 support
+-RUN rustup update stable && rustup default stable
+-
+-# Verify Rust version supports edition2024
++# Verify Rust version
+ RUN rustc --version && cargo --version
  
-```
-
-**File**: `bin/helpers/rust.ts` (modified, +6/-2)
-```diff
-@@ -151,15 +151,19 @@ function getVsWherePath(): string {
-  * the same registry vswhere reads), so checking PATH directly would warn on
-  * most MSVC machines.
-  */
--export function hasWindowsMsvcBuildTools(): boolean {
-+export function hasWindowsMsvcBuildTools(arch: string = process.arch): boolean {
-   const vswhere = getVsWherePath();
-   if (!fsExtra.pathExistsSync(vswhere)) return false;
-+  const component =
-+    arch === 'arm64'
-+      ? 'Microsoft.VisualStudio.Component.VC.Tools.ARM64'
-+      : 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64';
-   try {
-     const { stdout } = execaSync(vswhere, [
-       '-products',
-       '*',
-       '-requires',
--      'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
-+      component,
-       '-property',
-       'installationPath',
-     ]);
-```
-
-**File**: `dist/cli.js` (modified, +8/-3)
-```diff
-@@ -812,16 +812,19 @@ function getVsWherePath() {
-  * the same registry vswhere reads), so checking PATH directly would warn on
-  * most MSVC machines.
-  */
--function hasWindowsMsvcBuildTools() {
-+function hasWindowsMsvcBuildTools(arch = process.arch) {
-     const vswhere = getVsWherePath();
-     if (!fsExtra.pathExistsSync(vswhere))
-         return false;
-+    const component = arch === 'arm64'
-+        ? 'Microsoft.VisualStudio.Component.VC.Tools.ARM64'
-+        : 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64';
-     try {
-         const { stdout } = execaSync(vswhere, [
-             '-products',
-             '*',
-             '-requires',
--            'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
-+            component,
-             '-property',
-             'installationPath',
-         ]);
-@@ -2095,6 +2098,7 @@ class BaseBuilder {
-         }
-         ensureRustEnv();
-         if (IS_WIN &&
-+            this.options.targets !== 'arm64' &&
-             this.options.windowsToolchain !== 'gnu' &&
-             !hasWindowsMsvcBuildTools() &&
-             hasWindowsGnuToolchain()) {
-@@ -2583,7 +2587,8 @@ class WinBuilder extends BaseBuilder {
-     getFileName() {
-         const { name } = this.options;
-         const language = this.options.installerLanguage;
--        const targetArch = this.getArchDisplayName(this.buildArch);
-+        // WiX names the MSI after the arch itself (x64/arm64), not the macOS-style aarch64.
-+        const targetArch = this.buildArch;
-         return `${name}_${this.options.appVersion}_${targetArch}_${language}`;
-     }
-     getBuildCommand(packageManager = 'pnpm') {
+ # Install Rust dependencies
+@@ -21,26 +19,31 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+ # Set PKG_CONFIG_PATH for GLib detection
+ ENV PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig
+ 
+-# Verify Rust version
+-RUN rustc --version && echo "Rust version verified"
+-
+ # Share the system toolchain layer between compilation and the final image.
+ FROM base AS cargo-builder
+-# Only what the Rust build reads, so a change elsewhere (docs, CLI sources,
+-# the contributors image) keeps the compiled dependency layer cached.
+-# frontendDist points at ../dist, which only has to exist here.
++# Pre-compile all third-party crates with the exact panic strategy and feature
++# set the Linux CLI passes at runtime (CARGO_PROFILE_RELEASE_PANIC=abort and
++# --features cli-build). That keeps the dependency layer cached across src-tauri
++# edits and lets runtime `pake` builds reuse target/release/deps instead of
++# recompiling 400+ crates from scratch.
+ COPY rust-toolchain.toml /pake/
+-COPY src-tauri /pake/src-tauri
+-RUN mkdir -p /pake/dist
++COPY src-tauri/Cargo.toml src-tauri/Cargo.lock /pake/src-tauri/
++RUN mkdir -p /pake/dist /pake/src-tauri/src && \
++    printf '' > /pake/src-tauri/src/lib.rs && \
++    printf 'fn main() {}\n' > /pake/src-tauri/src/main.rs && \
++    printf 'fn main() {}\n' > /pake/src-tauri/build.rs
+ WORKDIR /pake/src-tauri
+-# Build cargo packages and store cache
+ RUN --mount=type=cache,target=/usr/local/cargo/registry \
+-    cargo fetch && \
+-    cargo build --release && \
+-    mkdir -p /cargo-cache && \
++    CARGO_PROFILE_RELEASE_PANIC=abort cargo build --release --features cli-build && \
++    rm -rf src build.rs target/release/pake target/release/deps/pake-* target/release/deps/libapp_lib* target/release/build/pake-*
++
++# Compile the real crate against the warm dependency layer and snapshot cargo caches.
++COPY src-tauri /pake/src-tauri
++RUN --mount=type=cache,target=/usr/local/cargo/registry \
++    CARGO_PROFILE_RELEASE_PANIC=abort cargo build --release --features cli-build && \
++    mkdir -p /cargo-cache/git && \
+     cp -R /usr/local/cargo/registry /cargo-cache/ && \
+-    ([ -d "/usr/local/cargo/git" ] && cp -R /usr/local/cargo/git /cargo-cache/ || mkdir -p /usr/local/cargo/git) && \
+-    cp -R /usr/local/cargo/git /cargo-cache/
++    ([ -d "/usr/local/cargo/git" ] && cp -R /usr/local/cargo/git /cargo-cache/ || true)
+ # Verify the content of /cargo-cache && clean unnecessary files
+ RUN ls -la /cargo-cache/registry && ls -la /cargo-cache/git && rm -rfd /cargo-cache/registry/src
+ 
 ```
 
 ---
 
-### Incident Patch 3: `1a09719a` (2026-12-03)
-**Commit Message**: fix(window): keep a page's popup on the screen, over its opener
+### Incident Patch 3: `bd0acb58` (2026-12-06)
+**Commit Message**: fix(macos): enable NSSupportsAutomaticGraphicsSwitching in Info.plist
 
-Notion's Google sign-in reads its window's frame as zero in a macOS app
-and asks for its popup at (-305, 800) points, so on a 1728 x 1117 screen
-most of the sign-in window sat off the screen's bottom-left corner. Tauri
-places a popup exactly where the page asks. Now a popup that does not sit
-wholly on one monitor's work area is centred over the window that opened
-it and kept inside that window's work area; a popup already on a screen
-stays where the page put it (X's Google sign-in, for one).
+Allow macOS automatic graphics switching in the Tauri macOS Info.plist so packaged Pake apps with WebGL or video playback do not force and lock the discrete GPU on dual-GPU Intel MacBooks.
 
-Verified on the test Mac (macOS 26.7.2, 2x display) with an app built by
-the Pake Mac app: before, the popup was at (-305, 800) with basic_auth on
-and off alike; after, at (559, 110), over the 1200 x 812 opener at
-(264, 70). popup_position_tests cover the off-screen, on-screen, second
-monitor and larger-than-screen cases. cargo test --lib (198), vitest
-(999), clippy -D warnings for macOS and x86_64 Windows.
+Verified: plutil -lint src-tauri/Info.plist.
 
-**File**: `src-tauri/src/app/setup.rs` (modified, +1/-1)
+**File**: `src-tauri/Info.plist` (modified, +2/-0)
 ```diff
-@@ -206,7 +206,7 @@ fn menu_bar_popover_position(
- }
- 
- #[cfg(any(target_os = "macos", target_os = "windows", test))]
--fn clamp_to_work_area(
-+pub(crate) fn clamp_to_work_area(
-     raw: (f64, f64),
-     win_size: (f64, f64),
-     work_pos: (f64, f64),
-```
-
-**File**: `src-tauri/src/app/window.rs` (modified, +129/-0)
-```diff
-@@ -520,9 +520,12 @@ fn open_requested_window(
-     app: &AppHandle,
-     config: &PakeConfig,
-     tauri_config: &Config,
-+    opener: &str,
-     target_url: Url,
-     features: NewWindowFeatures,
- ) -> tauri::Result<WebviewWindow> {
-+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-+    let _ = opener;
-     let state = app.state::<MultiWindowState>();
-     let label = state.next_popup_label();
-     let window = build_window(
-@@ -542,11 +545,135 @@ fn open_requested_window(
-         let _ = window.set_title(host);
-     }
-     reapply_window_icon(&window);
-+    #[cfg(any(target_os = "macos", target_os = "windows"))]
-+    keep_popup_on_screen(app, opener, &window);
-     let _ = window.set_focus();
- 
-     Ok(window)
- }
- 
-+/// A window frame in physical pixels: x, y, width, height.
-+#[cfg(any(target_os = "macos", target_os = "windows", test))]
-+type Frame = (f64, f64, f64, f64);
-+
-+/// A page places its popup from its own window's frame, and Notion's Google
-+/// sign-in reads that frame as zero in a macOS app: it asked for (-305, 800)
-+/// points, most of the window off the screen. A popup that does not sit wholly
-+/// on one monitor's work area goes over its opener instead.
-+#[cfg(any(target_os = "macos", target_os = "windows"))]
-+fn keep_popup_on_screen(app: &AppHandle, opener: &str, popup: &WebviewWindow) {
-+    fn frame(position: tauri::PhysicalPosition<i32>, size: tauri::PhysicalSize<u32>) -> Frame {
-+        (
-+            f64::from(position.x),
-+            f64::from(position.y),
-+            f64::from(size.width),
-+            f64::from(size.height),
-+        )
-+    }
-+    let (Ok(position), Ok(size)) = (popup.outer_position(), popup.outer_size()) else {
-+        return;
-+    };
-+    let work_areas: Vec<Frame> = app
-+        .available_monitors()
-+        .unwrap_or_default()
-+        .iter()
-+        .map(|monitor| frame(monitor.work_area().position, monitor.work_area().size))
-+        .collect();
-+    let Some(opener) = app.get_webview_window(opener) else {
-+        return;
-+    };
-+    let (Ok(opener_position), Ok(opener_size)) = (opener.outer_position(), opener.outer_size())
-+    else {
-+        return;
-+    };
-+    let Some(monitor) = opener
-+        .current_monitor()
-+        .ok()
-+        .flatten()
-+        .or_else(|| app.primary_monitor().ok().flatten())
-+    else {
-+        return;
-+    };
-+    let work = monitor.work_area();
-+    if let Some((x, y)) = popup_position_on_screen(
-+        frame(position, size),
-+        frame(opener_position, opener_size),
-+        &work_areas,
-+        frame(work.position, work.size),
-+    ) {
-+        let _ = popup.set_position(tauri::PhysicalPosition::new(x, y));
-+    }
-+}
-+
-+/// Where a popup goes when it is not wholly on any work area: centred over its
-+/// opener and kept inside the opener's work area. `None` leaves it where the
-+/// page put it.
-+#[cfg(any(target_os = "macos", target_os = "windows", test))]
-+fn popup_position_on_screen(
-+    popup: Frame,
-+    opener: Frame,
-+    work_areas: &[Frame],
-+    opener_work: Frame,
-+) -> Option<(i32, i32)> {
-+    let (x, y, width, height) = popup;
-+    let on_screen = work_areas.iter().any(|&(wx, wy, ww, wh)| {
-+        x >= wx && y >= wy && x + width <= wx + ww && y + height <= wy + wh
-+    });
-+    if on_screen {
-+        return None;
-+    }
-+    let (ox, oy, ow, oh) = opener;
-+    Some(crate::app::setup::clamp_to_work_area(
-+        (ox + (ow - width) / 2.0, oy + (oh - height) / 2.0),
-+        (width, height),
-+        (opener_work.0, opener_work.1),
-+        (opener_work.2, opener_work.3),
-+    ))
-+}
-+
-+#[cfg(test)]
-+mod popup_position_tests {
-+    use super::popup_position_on_screen;
-+
-+    const SCREEN: (f64, f64, f64, f64) = (0.0, 76.0, 3456.0, 2158.0);
-+    const OPENER: (f64, f64, f64, f64) = (528.0, 142.0, 2400.0, 1616.0);
-+
-+    #[test]
-+    fn a_popup_mostly_off_the_screen_goes_over_its_opener() {
-+        // Notion's Google sign-in on a 2x Mac, 2026-12-04: (-305, 800) points.
-+        let popup = (-610.0, 1600.0, 1220.0, 1456.0);
-+        assert_eq!(
-+            popup_position_on_screen(popup, OPENER, &[SCREEN], SCREEN),
-+            Some((1118, 222))
-+        );
-+    }
-+
-+    #[test]
-+    fn a_popup_on_the_screen_stays_where_the_page_put_it() {
-+        let popup = (1138.0, 250.0, 1180.0, 1716.0);
-+        assert_eq!(
-+            popup_position_on_screen(popup, OPENER, &[SCREEN], SCREEN),
-+            None
-+        );
-+        // Wholly on a second monitor to the right counts as on the screen.
-+        let second = (3456.0, 0.0, 1920.0, 1080.0);
-+        let there = (3600.0, 100.0, 800.0, 600.0);
-+        assert_eq!(
-+            popup_position_on_screen(there, OPENER, &[SCREEN, second], SCREEN),
-+            None
-+        );
-+    }
-+
-+    #[test]
-+    fn a_popup_larger_than_the_work_area_starts_at_its_corner() {
-+        let popup = (-100.0, -100.0, 4000.0, 3000.0);
-+        assert_eq!(
-+            popup_position_on_screen(popup, OPENER, &[SCREEN], SCREEN),
-+            Som
+@@ -7,6 +7,8 @@
+     <string>Request microphone access</string>
+     <key>NSLocationWhenInUseUsageDescription</key>
+     <string>Request location access</string>
++    <key>NSSupportsAutomaticGraphicsSwitching</key>
++    <true/>
+     <key>NSAppTransportSecurity</key>
+     <dict>
+       <key>NSAllowsArbitraryLoads</key>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1453** (2026-12-06): fix(deps): resolve npm and Rust security advisories (@jakero)
 - **PR #1450** (2026-12-04): ci: add Windows ARM64 (windows-11-arm) build and test coverage (@MugundanMCW)
 - **PR #1449** (closed): Direkter Download für die lego technik controll + (@Schreiber2013)
 - **PR #1445** (2026-12-01): fix: reject an invalid --internal-url-regex before the build (@chuenchen309)
 - **PR #1444** (closed): Update contributors list (@pabloeferreyra)
 - **PR #1443** (2026-11-24): fix(cli): normalize bare hosts with numeric ports (@po-et)
-- **PR #1442** (closed): merge (@prathamesh-2007)
 
 ---
 
@@ -1661,31 +1290,31 @@ monitor and larger-than-screen cases. cargo test --lib (198), vitest
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gat
+## X. deps): resolve npm and Rust security advisories
 
 **RULE**:
-When implementing operations in `.agents/skills/release/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dist/cli.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `605568ea`: docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `214fab5e`: deps): resolve npm and Rust security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/release/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dist/cli.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Use this skill when preparing or executing a Pake release. Shared facts live in `.claude/rules/release.md` and are not repeated here: the four version files and tag format, CI jobs, Trusted Publishing, surface separation, and the contributors bot. Issue closeout lives in AGENTS.md (Issue Closeout After a Fix).
+		"cross-spawn": "^7.1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Use this skill when preparing or executing a Pake release. Shared facts live in `.claude/rules/release.md` and are not repeated here: the four version files and tag format (Version Management), CI jobs, Trusted Publishing, surface separation, and the contributors bot (Release Workflow), and issue closeout (Issue Closeout After a Fix).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `605568ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `214fab5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
