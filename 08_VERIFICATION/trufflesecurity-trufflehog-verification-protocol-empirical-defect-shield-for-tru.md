@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "f0e85943",
+  "source_version": "bc2dac4e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-04T20:12:31.422Z",
+  "timestamp": "2026-12-07T14:29:19.708Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `f0e85943`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T20:12:31.422Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `bc2dac4e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T14:29:19.708Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `f0e85943`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `bc2dac4e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:12:29.634Z  
+> **Harvest Timestamp**: 2026-12-07T14:29:17.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29876 stars
+- **Stars / Engagement**: 29907 stars
 
 ---
 
@@ -1151,888 +1151,504 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0e85943` (2026-12-04)
-**Commit Message**: Resume GCS units after a restart (#5626)
+### Incident Patch 1: `bc2dac4e` (2026-12-07)
+**Commit Message**: Move CircleCI source to API v3 (#5622)
 
-* Resume GCS units after a restart
+* Move CircleCI source to API v3
 
-* Simplify GCS bucket resume tracking
+v1.1 only listed the newest 30 builds. v3 pages through runs (last 90 days
+by default) and also scans stderr, parallel executions, step commands and
+artifacts. Run config comes from v2, since v3 has no endpoint for it. Adds
+--all-org-projects, --all-history and per project and total counts in logs.
 
-**File**: `pkg/sources/gcs/gcs.go` (modified, +32/-2)
+* Regenerate man page for new CircleCI flags
+
+* Stop downloading skipped CircleCI artifacts
+
+**File**: `docs/man/trufflehog.1` (modified, +7/-1)
 ```diff
-@@ -62,7 +62,7 @@ func (s *Source) JobID() sources.JobID {
- type objectManager interface {
- 	ListBuckets(context.Context) ([]string, error)
- 	ListObjects(context.Context) (chan io.Reader, error)
--	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
-+	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
- 	Attributes(ctx context.Context) (*attributes, error)
- }
- 
-@@ -346,28 +346,58 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
- // in the unit's bucket. A failed object listing is reported against the unit,
- // as S3 does. An object that can't be read or scanned is only logged, as in
- // Chunks.
-+//
-+// Progress is saved per bucket under its unit ID. A restarted job restores it,
-+// so a bucket scanned to the end is skipped, and any other bucket lists from
-+// its saved watermark instead of from the top.
- func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
- 	gcsUnit, ok := unit.(GCSSourceUnit)
- 	if !ok {
- 		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
- 	}
- 	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
- 
-+	unitID, _ := gcsUnit.SourceUnitID()
-+	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
-+		s.SetEncodedResumeInfoFor(unitID, encoded)
-+	})
-+	if resume.done() {
-+		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
-+		return nil
-+	}
-+
- 	var wg sync.WaitGroup
--	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
-+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
-+		resume.start(o.name)
- 		wg.Add(1)
- 		s.objectPool.Go(func() error {
- 			defer wg.Done()
-+			// After a pause or stop, objects still waiting for a worker are
-+			// left unfinished for the restart instead of being started.
-+			if ctx.Err() != nil {
-+				return nil
-+			}
- 			objCtx := context.WithValue(ctx, "object", o.name)
- 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
- 			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
- 				objCtx.Logger().Error(err, "Error scanning object")
- 			}
-+			// A scan cut short by a pause or stop is not finished, so a
-+			// restart scans the object again.
-+			if objCtx.Err() == nil {
-+				resume.finish(o.name)
-+			}
- 			return nil
- 		})
- 	})
- 	wg.Wait()
- 
-+	if listErr == nil && ctx.Err() == nil {
-+		resume.markDone()
-+	} else {
-+		resume.flush()
-+	}
-+
- 	// A pause or stop cuts the listing off. That is not a failure of the bucket.
- 	if listErr == nil || ctx.Err() != nil {
- 		return nil
+@@ -408,11 +408,17 @@ Path to TLS key.
+ \fB--format=FORMAT\fR
+ Log format. Can be rfc3164 or rfc5424
+ .SS
+-\fBcircleci --token=TOKEN\fR
++\fBcircleci --token=TOKEN [<flags>]\fR
+ Scan CircleCI
+ .TP
+ \fB--token=TOKEN\fR
+ CircleCI token. Can also be provided with environment variable
++.TP
++\fB--all-org-projects\fR
++Scan every project in your CircleCI orgs, not only the projects you follow.
++.TP
++\fB--all-history\fR
++Scan all run history, not only the last 90 days.
+ .SS
+ \fBdocker [<flags>]\fR
+ Scan Docker Image
 ```
 
-**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +7/-6)
+**File**: `main.go` (modified, +10/-3)
 ```diff
-@@ -575,13 +575,14 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
- 	return ch
- }
+@@ -211,8 +211,10 @@ var (
+ 	syslogTLSKey   = syslogScan.Flag("key", "Path to TLS key.").String()
+ 	syslogFormat   = syslogScan.Flag("format", "Log format. Can be rfc3164 or rfc5424").Required().String()
  
--// BucketObjects lists one bucket's objects and passes each one to emit. It
--// returns a failed listing as an error. An object that can't be read is logged
--// and skipped.
--func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
--	bkt := bucket{name: name}
-+// BucketObjects lists one bucket's objects, starting at the object named
-+// startOffset (or the first object when it is empty), and passes each one to
-+// emit in listing order. It returns a failed listing as an error. An object
-+// that can't be read is logged and skipped.
-+func (g *gcsManager) BucketObjects(ctx context.Context, name, startOffset string, emit func(object)) error {
-+	bkt := bucket{name: name, startOffset: startOffset}
- 	g.setupBktHandle(ctx, &bkt)
--	ctx.Logger().V(2).Info("Listing objects in bucket")
-+	ctx.Logger().V(2).Info("Listing objects in bucket", "start_offset", startOffset)
- 	return g.bucketObjects(ctx, &bkt, emit)
- }
+-	circleCiScan      = cli.Command("circleci", "Scan CircleCI")
+-	circleCiScanToken = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
++	circleCiScan           = cli.Command("circleci", "Scan CircleCI")
++	circleCiScanToken      = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
++	circleCiAllOrgProjects = circleCiScan.Flag("all-org-projects", "Scan every project in your CircleCI orgs, not only the projects you follow.").Bool()
++	circleCiAllHistory     = circleCiScan.Flag("all-history", "Scan all run history, not only the last 90 days.").Bool()
  
-```
-
-**File**: `pkg/sources/gcs/gcs_test.go` (modified, +10/-2)
-```diff
-@@ -219,6 +219,8 @@ type mockObjectManager struct {
- 	wantErr    bool
- 	// listErr is returned by BucketObjects after it emits its objects.
- 	listErr error
-+	// names, when set, renames the objects BucketObjects emits, in order.
-+	names []string
- }
- 
- func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
-@@ -228,12 +230,18 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
- 	return m.buckets, nil
- }
- 
--func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
-+func (m *mockObjectManager) BucketObjects(_ context.Context, _, startOffset string, emit func(object)) error {
- 	if m.wantErr {
- 		return fmt.Errorf("some error")
- 	}
- 	for i := 0; i < m.numObjects; i++ {
--		emit(createTestObject(i))
-+		obj := createTestObject(i)
-+		if i < len(m.names) {
-+			obj.name = m.names[i]
+ 	dockerScan              = cli.Command("docker", "Scan Docker Image")
+ 	dockerScanImages        = dockerScan.Flag("image", "Docker image to scan. Use the file:// prefix to point to a local tarball, the docker:// prefix to point to the docker daemon, otherwise an image registry is assumed.").Strings()
+@@ -1099,7 +1101,12 @@ func runSingleScan(ctx context.Context, cmd string, cfg engine.Config) (metrics,
+ 			refs = []sources.JobProgressRef{ref}
+ 		}
+ 	case circleCiScan.FullCommand():
+-		if ref, err := eng.ScanCircleCI(ctx, *circleCiScanToken); err != nil {
++		cfg := sources.CircleCIConfig{
++			Token:          *circleCiScanToken,
++			AllOrgProjects: *circleCiAllOrgProjects,
++			AllHistory:     *circleCiAllHistory,
 +		}
-+		if obj.name >= startOffset {
-+			emit(obj)
-+		}
- 	}
- 	return m.listErr
- }
++		if ref, err := eng.ScanCircleCI(ctx, cfg); err != nil {
+ 			return scanMetrics, fmt.Errorf("failed to scan CircleCI: %v", err)
+ 		} else {
+ 			refs = []sources.JobProgressRef{ref}
 ```
 
-**File**: `pkg/sources/gcs/resume.go` (added, +133/-0)
+**File**: `pkg/engine/circleci.go` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,133 @@
-+package gcs
+@@ -13,11 +13,13 @@ import (
+ )
+ 
+ // ScanCircleCI scans CircleCI logs.
+-func (e *Engine) ScanCircleCI(ctx context.Context, token string) (sources.JobProgressRef, error) {
++func (e *Engine) ScanCircleCI(ctx context.Context, c sources.CircleCIConfig) (sources.JobProgressRef, error) {
+ 	connection := &sourcespb.CircleCI{
+ 		Credential: &sourcespb.CircleCI_Token{
+-			Token: token,
++			Token: c.Token,
+ 		},
++		AllOrgProjects: c.AllOrgProjects,
++		AllHistory:     c.AllHistory,
+ 	}
+ 
+ 	var conn anypb.Any
+```
+
+**File**: `pkg/pb/sourcespb/sources.pb.validate.go` (modified, +4/-0)
+```diff
+@@ -919,6 +919,10 @@ func (m *CircleCI) validate(all bool) error {
+ 		errors = append(errors, err)
+ 	}
+ 
++	// no validation rules for AllOrgProjects
++
++	// no validation rules for AllHistory
++
+ 	switch v := m.Credential.(type) {
+ 	case *CircleCI_Token:
+ 		if v == nil {
+```
+
+**File**: `pkg/sources/circleci/README.md` (modified, +69/-31)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ ## Overview
+ 
+-The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It scans every project accessible by the provided API token, walking each project's build history, job steps, and build configuration.
++The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It uses the CircleCI v3 API (CircleCI Cloud only). By default it scans the projects the token's user follows, walking the last 90 days of runs, their jobs, each step's output and command, and each job's artifacts.
+ 
+ ## CircleCI Fundamentals
+ 
+@@ -15,19 +15,22 @@ CircleCI is a continuous integration and delivery (CI/CD) platform that automate
+ | Term | Description |
+ |------|-------------|
+ | **Project** | A repository connected to CircleCI, identified by VCS type, org/username, and repo name |
+-| **Build** | A single execution of a project's pipeline, identified by an incrementing build number |
+-| **Job** | A defined unit of work within a build (e.g., `build`, `test`, `deploy`) |
+-| **Step** | An individual command or action executed within a job |
+-| **Action** | The underlying execution unit CircleCI's v1.1 API returns per step, with a link to its output |
+-| **circle.yml** | The build configuration used for a given build (legacy v1.1 naming for `config.yml`) |
++| **Run** | One execution of a project's pipeline (called a pipeline in the CircleCI app), with an incrementing number |
++| **Workflow** | A group of jobs inside a run |
++| **Job** | A defined unit of work within a workflow (e.g., `build`, `test`, `deploy`), with a number that increments per project |
++| **Parallel execution** | A copy of a job when it runs with `parallelism` above 1. Each has its own output |
++| **Step** | An individual command executed within a job |
++| **Artifact** | A file a job stored with `store_artifacts` |
+ | **API Token** | A personal or project token used to authenticate against the CircleCI API |
+ 
+ ## Features
+ 
+-- **Full Project Discovery**: Automatically lists every project visible to the provided token
+-- **Build History Scanning**: Iterates through all builds for each discovered project
+-- **Job Step Output Scanning**: Fetches and scans the output of every action within every build step
+-- **Build Configuration Scanning**: Scans the `circle.yml`/`config.yml` used for each build
++- **Project Discovery**: Lists the projects the token's user follows, or with `--all-org-projects` every project in the user's orgs
++- **Run History Scanning**: Pages through each project's runs, the last 90 days by default or all of them with `--all-history`
++- **Step Output Scanning**: Scans stdout and stderr of every step in every parallel execution
++- **Step Command Scanning**: Scans the command each step ran
++- **Artifact Scanning**: Downloads and scans each job's artifacts up to 10MB, unpacking archives
++- **Config Scanning**: Scans the config source each run was started with
+ - **Concurrent Processing**: Projects are scanned in parallel using a bounded worker pool
+ - **CIRCLE_SHA1 Redaction**: Strips the `CIRCLE_SHA1=` environment line from scanned output to avoid noisy commit-SHA false positives
+ 
+@@ -42,6 +45,8 @@ CircleCI only supports token-based authentication.
+ trufflehog circleci --token cci_xxxxxxxxxxxxxxxxxxxx
+ ```
+ 
++The v3 API takes the token as a Bearer token. Use a personal API token.
++
+ The token can also be provided via the `CIRCLECI_TOKEN` environment variable:
+ 
+ ```bash
+@@ -58,6 +63,8 @@ sources:
+ - connection:
+     '@type': type.googleapis.com/sources.CircleCI
+     token: "cci_xxxxxxxxxxxxxxxxxxxx"
++    allOrgProjects: false
++    allHistory: false
+   name: circleci-scan
+   type: SOURCE_TYPE_CIRCLECI
+   verify: true
+@@ -69,31 +76,54 @@ Note: as of this writing, `pkg/config/config.go` does not have a case for `SOURC
+ 
+ ### Scanning Process
+ 
+-1. **Project Listing**: Fetches all projects the token can access via `GET /projects`
+-2. **Build Listing**: For each project, lists all builds via `GET /project/:vcs/:org/:repo`
+-3. **Job/Step Retrieval**: For each build, fetches step and action details via `GET /project/:vcs/:org/:repo/:build_num`
+-4. **Action Output Scanning**: Downloads and scans the output of every action's `output_url`
+-5. **Build Config Scanning**: Scans the build's `circle.yml` content
+-6. **Chunk Generation**: Emits chunks of data to the detection engine, tagged with VCS type, username, repository, build number, and step name
++All calls go to `https://circleci.com/api/v3`, except the run config, which comes from `https://circleci.com/api/v2` (see below). Lists are paged with `page[cursor]`.
++
++1. **Orgs**: `GET /orgs`, for each org's VCS provider
++2. **Projects**: `GET /projects?filter[following]=true`, or with `--all-org-projects` `GET /projects?filter[org_id]=...` per org
++3. **Runs**: per project, `GET /runs?filter[project_id]=...`, newest first, stopping at the first run older than 90 days unless `--all-histo
+```
+
+**File**: `pkg/sources/circleci/chunk.go` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++package circleci
 +
 +import (
-+	"encoding/json"
-+	"sync"
-+	"time"
-+)
-+
-+// bucketCheckpoint is what ChunkUnit saves for one bucket, under its unit ID.
-+type bucketCheckpoint struct {
-+	// Watermark is an object name. Every object that sorts before it has been
-+	// scanned, so a resumed scan lists from it.
-+	Watermark string `json:"watermark,omitempty"`
-+	// Done marks a bucket scanned to the end, so a restarted job skips it.
-+	// Clearing the checkpoint instead would not work: an empty one means
-+	// start the bucket over.
-+	Done bool `json:"done,omitempty"`
-+}
-+
-+// bucketResume tracks how far ChunkUnit got through one bucket, so a restarted
-+// job skips objects it already scanned.
-+//
-+// GCS lists objects in lexicographic order by name, and a listing can start at
-+// a given name. Objects are scanned concurrently and finish out of order, so
-+// the watermark is the smallest name still in flight. When none is in flight
-+// it is the last object scanned, which a resumed scan lists again. Objects
-+// past the watermark may be scanned twice, but none are missed.
-+//
-+// Progress is saved at most once a second and when the unit returns, not as
-+// each object finishes, since each save encodes the resume info of every unit
-+// in the job.
-+type bucketResume struct {
-+	mu         sync.Mutex
-+	checkpoint bucketCheckpoint
-+	// inFlight holds the objects started and not yet finished. last is the
-+	// last object started.
-+	inFlight map[string]struct{}
-+	last     string
-+	changed  bool
-+	lastSave time.Time
-+	persist  func(encoded string)
-+}
-+
-+// newBucketResume loads a saved checkpoint. A checkpoint that can't be read
-+// starts the bucket over rather than risk skipping objects.
-+func newBucketResume(encoded string, persist func(encoded string)) *bucketResume {
-+	r := &bucketResume{inFlight: make(map[string]struct{}), persist: persist}
-+	if encoded == "" {
-+		return r
-+	}
-+
-+	var cp bucketCheckpoint
-+	if err := json.Unmarshal([]byte(encoded), &cp); err != nil {
-+		return r
-+	}
-+	r.checkpoint = cp
-+	return r
-+}
-+
-+func (r *bucketResume) done() bool {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	return r.checkpoint.Done
-+}
-+
-+// startOffset returns the object to list from, or "" to list the whole bucket.
-+func (r *bucketResume) startOffset() string {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	return r.checkpoint.Watermark
-+}
-+
-+// start records that an object is about to be scanned. It must be called in
-+// listing order, before the object's scan begins.
-+func (r *bucketResume) start(name string) {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.inFlight[name] = struct{}{}
-+	r.last = name
-+}
-+
-+// finish records that an object's scan ended, whether or not it could be
-+// read. It must not be called for an object whose scan was cut short by
-+// cancellation, so the watermark never passes an object that was not fully
-+// scanned.
-+func (r *bucketResume) finish(name string) {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	delete(r.inFlight, name)
-+
-+	watermark := r.last
-+	for n := range r.inFlight {
-+		watermark = min(watermark, n)
-+	}
-+	if watermark != r.checkpoint.Watermark {
-+		r.checkpoint.Watermark = watermark
-+		r.changed = true
-+	}
-+	if time.Since(r.lastSave) >= time.Second {
-+		r.save()
-+	}
-+}
-+
-+// flush saves the progress made since the last save.
-+func (r *bucketResume) flush() {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.save()
-+}
-+
-+// markDone records that the whole bucket was scanned.
-+func (r *bucketResume) markDone() {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.checkpoint = bucketCheckpoint{Done: true}
-+	r.changed = true
-+	r.save()
-+}
-+
-+// save persists the checkpoint if it changed. The caller must hold mu, so
-+// saves land in the order the checkpoint changed.
-+func (r *bucketResume) save() {
-+	if !r.changed {
-+		return
-+	}
-+	encoded, err := json.Marshal(r.checkpoint)
-+	if err != nil {
-+		return
-+	}
-+	r.persist(string(encoded))
-+	r.changed = false
-+	r.lastSave = time.Now()
-+}
-```
-
-**File**: `pkg/sources/gcs/resume_test.go` (added, +330/-0)
-```diff
-@@ -0,0 +1,330 @@
-+package gcs
-+
-+import (
++	"bytes"
 +	"fmt"
-+	"sync"
-+	"testing"
++	"io"
++	"net/url"
 +
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
 +	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
 +	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
 +)
 +
-+// savedCheckpoints records every checkpoint a bucketResume saves.
-+type savedCheckpoints struct {
-+	mu    sync.Mutex
-+	saves []string
++// jobRef is where a chunk came from, for its metadata and link.
++type jobRef struct {
++	proj       project
++	runNumber  int
++	workflowID string
++	jobNumber  int
 +}
 +
-+func (s *savedCheckpoints) save(encoded string) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	s.saves = append(s.saves, encoded)
-+}
-+
-+func (s *savedCheckpoints) last() string {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if len(s.saves) == 0 {
-+		return ""
++func (s *Source) newChunk(ref jobRef, stepName string) *sources.Chunk {
++	return &sources.Chunk{
++		SourceType: s.Type(),
++		SourceName: s.name,
++		SourceID:   s.SourceID(),
++		JobID:      s.JobID(),
++		SourceMetadata: &source_metadatapb.MetaData{
++			Data: &source_metadatapb.MetaData_Circleci{
++				Circleci: &source_metadatapb.CircleCI{
++					VcsType:     ref.proj.provider,
++					Username:    ref.proj.References.Org.Attributes.Name,
++					Repository:  ref.proj.Attributes.Name,
++					BuildNumber: int64(ref.jobNumber),
++					BuildStep:   stepName,
++					Link:        jobLink(ref),
++				},
++			},
++		},
++		SourceVerify: s.verify,
 +	}
-+	return s.saves[len(s.saves)-1]
 +}
 +
-+func TestNewBucketResume(t *testing.T) {
-+	t.Parallel()
++// jobLink builds the job's page in the CircleCI app, or the run's page when
++// there is no job (the config). GitHub and Bitbucket projects use names in the
++// URL, CircleCI-native projects use IDs.
++func jobLink(ref jobRef) string {
++	org, proj := ref.proj.References.Org.ID, ref.proj.ID
++	provider := ref.proj.provider
++	switch provider {
++	case "github", "bitbucket":
++		org, proj = ref.proj.References.Org.Attributes.Name, ref.proj.Attributes.Name
++	default:
++		provider = "circleci"
++	}
++	link := fmt.Sprintf("https://app.circleci.com/pipelines/%s/%s/%s/%d",
++		provider, url.PathEscape(org), url.PathEscape(proj), ref.runNumber)
++	if ref.workflowID == "" {
++		return link
++	}
++	return fmt.Sprintf("%s/workflows/%s/jobs/%d", link, ref.workflowID, ref.jobNumber)
++}
 +
++func (s *Source) chunk(ctx context.Context, ref jobRef, stepName string, data io.Reader, chunksChan chan *sources.Chunk) error {
++	chunkReader := sources.NewChunkReader()
++	for res := range chunkReader(ctx, data) {
++		if err := res.Error(); err != nil {
++			return err
++		}
++		chunk := s.newChunk(ref, stepName)
++		chunk.Data = res.Bytes()
++		if err := common.CancellableWrite(ctx, chunksChan, chunk); err != nil {
++			return err
++		}
++	}
++
++	return nil
++}
++
++func removeCircleSha1Line(input []byte) []byte {
++	// Split the input slice into a slice of lines.
++	lines := bytes.Split(input, []byte("\n"))
++
++	// Iterate over the lines and add the ones that don't contain "CIRCLE_SHA1=" to the result slice.
++	result := make([][]byte, 0, len(lines))
++	for _, line := range lines {
++		if !bytes.Contains(line, []byte("CIRCLE_SHA1=")) {
++			result = append(result, line)
++		}
++	}
++
++	// Join the lines in the result slice and return the resulting slice.
++	return bytes.Join(result, []byte("\n"))
++}
+```
+
+**File**: `pkg/sources/circleci/chunk_test.go` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++package circleci
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestRemoveCircleSha1Line(t *testing.T) {
 +	tests := []struct {
-+		name            string
-+		encoded         string
-+		wantStartOffset string
-+		wantDone        bool
++		name  string
++		input string
++		want  string
 +	}{
-+		{name: "nothing saved"},
-+		{name: "watermark", encoded: `{"watermark":"logs/2026/01.txt"}`, wantStartOffset: "logs/2026/01.txt"},
-+		{name: "done", encoded: `{"done":true}`, wantDone: true},
-+		{name: "unreadable starts over", encoded: `not json`},
++		{
++			name:  "removes line containing CIRCLE_SHA1",
++			input: "export PATH=/usr/bin\nexport CIRCLE_SHA1=abcdef123456\necho done",
++			want:  "export PATH=/usr/bin\necho done",
++		},
++		{
++			name:  "no CIRCLE_SHA1 line present",
++			input: "line one\nline two",
++			want:  "line one\nline two",
++		},
++		{
++			name:  "removes multiple CIRCLE_SHA1 lines",
++			input: "a\nCIRCLE_SHA1=111\nb\nCIRCLE_SHA1=222\nc",
++			want:  "a\nb\nc",
++		},
++		{
++			name:  "empty input",
++			input: "",
++			want:  "",
++		},
 +	}
 +
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			r := newBucketResume(tt.encoded, func(string) {})
-+			assert.Equal(t, tt.wantStartOffset, r.startOffset())
-+			assert.Equal(t, tt.wantDone, r.done())
++			got := removeCircleSha1Line([]byte(tt.input))
++			assert.Equal(t, tt.want, string(got))
 +		})
 +	}
 +}
 +
-+func TestBucketResumeWatermarkWaitsForInFlightObjects(t *testing.T) {
-+	t.Parallel()
++func TestJobLink(t *testing.T) {
++	ref := jobRef{runNumber: 3, workflowID: "w1", jobNumber: 9}
++	ref.proj.ID = "p1"
++	ref.proj.Attributes.Name = "app"
++	ref.proj.References.Org.ID = "o1"
++	ref.proj.References.Org.Attributes.Name = "org"
 +
-+	r := newBucketResume("", func(string) {})
-+	for _, name := range []string{"a", "b", "c"} {
-+		r.start(name)
-+	}
++	ref.proj.provider = "bitbucket"
++	assert.Equal(t, "https://app.circleci.com/pipelines/bitbucket/org/app/3/workflows/w1/jobs/9", jobLink(ref))
 +
-+	// c finishing first can't move the watermark past a and b.
-+	r.finish("c")
-+	assert.Equal(t, "a", r.startOffset())
-+
-+	r.finish("a")
-+	assert.Equal(t, "b", r.startOffset())
-+
-+	// With nothing in flight, the watermark is the last object scanned.
-+	r.finish("b")
-+	assert.Equal(t, "c", r.startOffset())
++	// Orgs with no VCS provider, like CircleCI-native ones, use IDs.
++	ref.proj.provider = ""
++	assert.Equal(t, "https://app.circleci.com/pipelines/circleci/o1/p1/3/workflows/w1/jobs/9", jobLink(ref))
 +}
-+
-+func TestBucketResumeCancelledObjectHoldsWatermark(t *testing.T) {
-+	t.Parallel()
-+
-+	saved := new(savedCheckpoints)
-+	r := newBucketResume("", saved.save)
-+	for _, name := range []string{"a", "b", "c"} {
-+		r.start(name)
-+	}
-+
-+	// a was cut short by cancellation, so finish is never called for it.
-+	r.finish("b")
-+	r.finish("c")
-+	r.flush()
-+
-+	assert.Equal(t, `{"watermark":"a"}`, saved.last())
-+}
-+
-+func TestBucketResumeSavesAtMostOnceASecond(t *testing.T) {
-+	t.Parallel()
-+
-+	saved := new(savedCheckpoints)
-+	r := newBucketResume("", saved.save)
-+	for i := range 100 {
-+		name := fmt.Sprintf("obj-%03d", i)
-+		r.start(name)
-+		r.finish(name)
-+	}
-+	assert.Len(t, saved.saves, 1)
-+
-+	r.flush()
-+	assert.Len(t, saved.saves, 2)
-+	assert.Equal(t, `{"watermark":"obj-099"}`, saved.last())
-+
-+	// Nothing changed, so nothing is saved.
-+	r.flush()
-+	assert.Len(t, saved.saves, 2)
-+}
-+
-+func TestBucketResumeMarkDone(t *testing.T) {
-+	t.Parallel()
-+
-+	saved := new(savedCheckpoints)
-+	r := newBucketResume("", saved.save)
-+	r.start("a")
-+	r.finish("a")
-+	r.markDone()
-+
-+	assert.Equal(t, `{"done":true}`, saved.last())
-+	assert.True(t, r.done())
-+	assert.Empty(t, r.startOffset())
-+}
-+
-+// cancelAfterReporter records chunks and cancels the scan once it has n. Like
-+// the source manager's reporter, it drops a chunk reported after the cancel,
-+// so an object cut off partway counts as not scanned.
-+type cancelAfterReporter struct {
-+	testChunkReporter
-+	n      int
-+	cancel func()
-+}
-+
-+func (r *cancelAfterReporter) ChunkOk(ctx context.Context, chunk sources.Chunk) error {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	if err := ctx.Err(); err != nil {
-+		return err
-+	}
-+	r.chunks = append(r.chunks, chunk)
-+	if len(r.chunks) == r.n {
-+		r.cancel()
-+	}
-+	return nil
-+}
-+
-+func resumeTestBucket(n int) map[string]map[string]string {
-+	objects := make(map[string]string, n)
-+	for i := range n {
-+		objects[fmt.Sprintf("obj-%02d.txt", i)] = fmt.Sprintf("object %d", i)
-+	}
-+	return map[string]map[string]string{"resume-bkt": objects}
-+}
-+
-+// TestChunkUnitResumesAfterInterrupt stops a bucket scan partway, restarts it
-+// from the saved progress the way a restarted job does, and checks that every
-+// object is scanned by one run or the other. With one worker the resume point
-+// is exact. With several, objects finish out of order, which is where a
-+// watermark could skip one.
-+func TestChunkUnitResumesAfterInterrupt(t *testing.T) {
-+	const numObjects = 30
-+	buckets := resumeTestBucket(numObjects)
-+	conn := &sourcespb.GCS{ProjectId: testProjectID, Credential: &sourcespb.GCS_Adc{}}
-+	unit := GCSSourceUnit{Bucket: "resume-bkt"}
-+
-+	for _, workers := range []int{1, 4} {
-+		for _, cutAfter := range []int{1, 8, 15, 29} {
-+			t.Run(fmt.Sprintf("%d workers, cut after %d chunks", workers, cutAfter), func(t *testing.T) {
-+				first := newFakeProjectSource(t, buckets, conn)
-+				first.objectPool = newObjectPool(workers)
-+
-+				ctx, cancel := context.WithCancel(context.Background())
-+				defer cancel()
-+				interr
 ```
 
-**File**: `pkg/sources/gcs/unit_test.go` (modified, +7/-2)
+**File**: `pkg/sources/circleci/circleci.go` (modified, +62/-305)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"errors"
+@@ -1,82 +1,49 @@
+ package circleci
+ 
+ import (
+-	"bytes"
+-	"encoding/json"
  	"fmt"
- 	"io"
-+	"maps"
+-	"io"
  	"net/http"
- 	"net/http/httptest"
  	"net/url"
-@@ -139,9 +140,13 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied .
- 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
- 				return
- 			}
-+			// Like GCS, list in name order, from startOffset when it is set.
-+			startOffset := r.URL.Query().Get("startOffset")
- 			items := make([]map[string]any, 0, len(objects))
--			for name := range objects {
--				items = append(items, attrs(bkt, name))
-+			for _, name := range slices.Sorted(maps.Keys(objects)) {
-+				if name >= startOffset {
-+					items = append(items, attrs(bkt, name))
-+				}
- 			}
- 			_ = json.NewEncoder(w).Encode(map[string]any{"items": items})
- 			return
-```
-
----
-
-### Incident Patch 2: `173059f7` (2026-12-04)
-**Commit Message**: Implement ChunkUnit for the GCS source (#5624)
-
-**File**: `pkg/sources/gcs/gcs.go` (modified, +51/-6)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
- 	"golang.org/x/oauth2"
- 	"golang.org/x/oauth2/endpoints"
-+	"golang.org/x/sync/errgroup"
+-	"strings"
+ 	"sync/atomic"
++	"time"
+ 
+ 	"github.com/go-errors/errors"
+-	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"golang.org/x/sync/errgroup"
  	"google.golang.org/protobuf/proto"
  	"google.golang.org/protobuf/types/known/anypb"
  
-@@ -36,11 +37,9 @@ const (
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
+-	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
  )
  
+ const (
+ 	SourceType = sourcespb.SourceType_SOURCE_TYPE_CIRCLECI
+-)
+ 
+-// CircleCI has released API v2, but we're continuing to use v1.1
+-// Because v1.1 still supports listing endpoints and remains officially supported.
+-// It is a var so tests can point it at a fake server.
+-var baseURL = "https://circleci.com/api/v1.1"
+-
+-// errOutputExpired means a step's output is gone. CircleCI deletes step output
+-// after its retention period, so old builds return 403 or 404 for it. That is
+-// expected, so the step is skipped instead of reported as an error.
+-var errOutputExpired = errors.New("step output expired")
++	// maxRunAge limits how far back runs are scanned unless all history is
++	// asked for. Old runs are mostly past CircleCI's output retention anyway.
++	maxRunAge = 90 * 24 * time.Hour
++)
+ 
+ type Source struct {
+-	name     string
+-	token    string
+-	sourceId sources.SourceID
+-	jobId    sources.JobID
+-	verify   bool
+-	jobPool  *errgroup.Group
++	name           string
++	token          string
++	sourceId       sources.SourceID
++	jobId          sources.JobID
++	verify         bool
++	allOrgProjects bool
++	allHistory     bool
++	jobPool        *errgroup.Group
+ 	sources.Progress
+ 	client *http.Client
+ 	sources.CommonSourceUnitUnmarshaller
+ }
+ 
+-// CircleCI API Response types
+-type project struct {
+-	VCS      string `json:"vcs_type"`
+-	Username string `json:"username"`
+-	Reponame string `json:"reponame"`
+-	VcsUrl   string `json:"vcs_url"`
+-}
+-
+-type BuildNum int
+-
+-type buildJobs struct {
+-	CircleYaml struct {
+-		YamlString string `json:"string"`
+-	} `json:"circle_yml"`
+-	Steps []buildStep `json:"steps"`
+-}
+-
+-type buildStep struct {
+-	Name    string   `json:"name"`
+-	Actions []action `json:"actions"`
+-}
+-
+-type action struct {
+-	OutputUrl string `json:"output_url"`
+-}
+-
  // Ensure the Source satisfies the interfaces at compile time.
--// SourceUnitChunker is not implemented yet, which keeps SourceManager on the
--// non-unit Chunks path for scans.
- var (
- 	_ sources.Source                 = (*Source)(nil)
--	_ sources.SourceUnitEnumerator   = (*Source)(nil)
-+	_ sources.SourceUnitEnumChunker  = (*Source)(nil)
- 	_ sources.SourceUnitUnmarshaller = (*Source)(nil)
- )
+ var _ sources.Source = (*Source)(nil)
++
+ var _ sources.SourceUnitUnmarshaller = (*Source)(nil)
  
-@@ -63,6 +62,7 @@ func (s *Source) JobID() sources.JobID {
- type objectManager interface {
- 	ListBuckets(context.Context) ([]string, error)
- 	ListObjects(context.Context) (chan io.Reader, error)
-+	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
- 	Attributes(ctx context.Context) (*attributes, error)
- }
+ // Type returns the type of source.
+@@ -101,7 +68,7 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
+ 	s.verify = verify
+ 	s.jobPool = &errgroup.Group{}
+ 	s.jobPool.SetLimit(concurrency)
+-	s.client = common.RetryableHTTPClientTimeout(3, common.WithAPILogHooks("circleci"))
++	s.client = common.RetryableHTTPClientTimeout(30, common.WithAPILogHooks("circleci"))
  
-@@ -77,6 +77,9 @@ type Source struct {
- 	gcsManager objectManager
- 	stats      *attributes
- 	chunksCh   chan *sources.Chunk
-+	// objectPool caps how many objects ChunkUnit scans at once, across all
-+	// units, since SourceManager chunks several units in parallel.
-+	objectPool *errgroup.Group
- 
- 	mu               sync.Mutex
- 	sources.Progress // progress is not thread safe
-@@ -134,6 +137,7 @@ func (s *Source) Init(aCtx context.Context, name string, id sources.JobID, sourc
- 		return err
+ 	var conn sourcespb.CircleCI
+ 	if err := anypb.UnmarshalTo(connection, &conn, proto.UnmarshalOptions{}); err != nil {
+@@ -115,315 +82,105 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
+ 		log.RedactGlobally(s.token)
+ 		authType = "token"
  	}
- 	s.gcsManager = gcsManager
-+	s.objectPool = newObjectPool(gcsManager.concurrency)
++	s.allOrgProjects = conn.GetAllOrgProjects()
++	s.allHistory = conn.GetAllHistory()
  
- 	aCtx.Logger().V(1).Info("GCS source initialized",
- 		"auth_method", authMethod(&conn),
-@@ -338,6 +342,47 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
- 	return unit, nil
- }
+-	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency)
++	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency,
++		"all_org_projects", s.allOrgProjects, "all_history", s.allHistory)
  
-+// ChunkUnit implements the SourceUnitChunker interface. It scans every object
-+// in the unit's bucket. A failed object listing is reported against the unit,
-+// as S3 does. An object that can't be read or scanned is only logged, as in
-+// Chunks.
-+func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
-+	gcsUnit, ok := unit.(GCSSourceUnit)
-+	if !ok {
-+		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
-+	}
-+	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
-+
-+	var wg sync.WaitGroup
-+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
-+		wg.Add(1)
-+		s.objectPool.Go(func() error {
-+			defer wg.Done()
-+			objCtx := context.WithValue(ctx, "object", o.name)
-+			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
-+			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
-+				objCtx.Logger().Error(err, "Error scanning object")
-+			}
-+			return nil
-+		})
-+	})
-+	wg.Wait()
-+
-+	// A pause or stop cuts the listing off. That is not a failure of the bucket.
-+	if listErr == nil || ctx.Err() != nil {
-+		return nil
-+	}
-+	// Reports are stored outside the logs, so log redaction doesn't cover
-+	// them. Drop the request URL, which carries an API key.
-+	return reporter.ChunkErr(ctx, fmt.Errorf("failed to list objects in bucket %q: %s", gcsUnit.Bucket, errWithoutURL(listErr)))
-+}
-+
-+func newObjectPool(limit int) *errgroup.Group {
-+	pool := new(errgroup.Group)
-+	pool.SetLimit(limit)
-+	return pool
-+}
-+
- // Chunks emits chunks of bytes over a channel.
- func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
- 	persistableCache := s.setupCache(ctx)
-@@ -368,7 +413,7 @@ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ .
- 
- 			objCtx := context.WithValues(ctx, "bucket", o.bucket, "object", o.name)
- 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
--			if err := s.processObject(objCtx, o); err != nil {
-+			if err := s.processObject(objCtx, o, sources.ChanReporter{Ch: s.chunksCh}); err != nil {
- 				if objCtx.Err() == nil {
- 					objCtx.Logger().Error(err, "Error scanning object")
- 				}
-@@ -419,7 +464,7 @@ func (s *Source) completeProgress(ctx context.Context) {
- 	s.Message = fmt.Sprintf("GCS source finished processing %d objects", s.stats.numObjects)
- }
- 
--func (s *Source) processObject(ctx context.Context, o object) error {
-+func (s *Source) processObject(ctx context.Context, o object, reporter sources.ChunkReporter) error {
- 	chunkSkel := &sources.Chunk{
- 		SourceName:   s.name,
- 		SourceType:   s.Type(),
-@@ -442,5 +487,5 @@ func (s *Source) processObject(ctx context.Context, o object) error {
- 		},
- 	}
- 
--	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, sources.ChanReporter{Ch: s.chunksCh})
-+	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, reporter)
- }
-```
-
-**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +17/-6)
-```diff
-@@ -567,13 +567,24 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
- 		// TODO (ahrav): Look to extend gcsManager to allow for exact buckets/objects
- 		// include filters. This will increase performance substantially
- 
--		if err := g.bucketObjects(ctx, bkt, ch); err != nil && ctx.Err() == nil {
-+		emit := func(o object) { ch <- o }
-+		if err := g.bucketObjects(ctx, bkt, emit); err != nil && ctx.Err() == nil {
- 			ctx.Logger().Error(err, "Failed to list bucket objects")
- 		}
- 	}()
- 	return ch
- }
- 
-+// BucketObjects lists one bucket's objects and passes each one to emit. It
-+// returns a failed listing as an error. An object that can't be read is logged
-+// and skipped.
-+func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
-+	bkt := bucket{name: name}
-+	g.setupBktHandle(ctx, &bkt)
-+	ctx.Logger().V(2).Info("Listing objects in bucket")
-+	return g.bucketObjects(ctx, &bkt, emit)
-+}
-+
- func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
- 	b := g.client.Bucket(bkt.name).Retryer(
- 		storage.WithBackoff(gax.Backoff{
-@@ -585,25 +596,25 @@ func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
- 		storage.WithErrorFunc(func(err error) bool {
- 			retry := storage.ShouldRetry(err)
- 			if retry {
--				ctx.Logger().V(4).Info("Retrying GCS request", "error", retryError(err))
-+				ctx.Logger().V(4).Info("Retrying GCS request", "error", errWithoutURL(err))
- 			}
- 			return retry
- 		}),
- 	)
- 	bkt.BucketHandle = b
- }
- 
--// retryError returns the error text without the request URL, since an API key is
-+// errWithoutURL returns the error text without the request URL, since an API key is
- // sent in the URL query.
--func retryError(err error) string {
-+func errWithoutURL(err error) string {
- 	var urlErr *url.Error
- 	if errors.As(err, &urlErr) {
- 		return urlErr.Err.Error()
- 	}
- 	return err.Error()
- }
- 
--func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- io.Reader) error {
-+func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, emit func(object)) error {
- 	q, err := setObjectQuery(bkt)
- 	if err != nil {
- 		return fmt.Errorf("failed to set object query: %w", err)
-@@ -644,7 +655,7 @@ func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- i
- 			continue
- 		}
- 		listed++
--		ch <- o
-+		emit(o)
- 	}
  	return nil
  }
-```
-
-**File**: `pkg/sources/gcs/gcs_test.go` (modified, +12/-0)
-```diff
-@@ -217,6 +217,8 @@ type mockObjectManager struct {
- 	numObjects int
- 	buckets    []string
- 	wantErr    bool
-+	// listErr is returned by BucketObjects after it emits its objects.
-+	listErr error
- }
  
- func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
-@@ -226,6 +228,16 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
- 	return m.buckets, nil
- }
+ // Chunks emits chunks of bytes over a channel.
+ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
+-	// TODO: list Artifacts, list checkout-keys, list env-variables
+-
+-	projects, err := s.listAllProjects(ctx)
++	projects, err := s.listProjects(ctx)
+ 	if err != nil {
+ 		return fmt.Errorf("error getting projects: %w", err)
+ 	}
  
-+func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
-+	if m.wantErr {
-+		return fmt.Errorf("some error")
-+	}
-+	for i := 0; i < m.numObjects; i++ {
-+		emit(createTestObject(i))
-+	}
-+	return m.listErr
-+}
-+
- func (m *mockObjectManager) Attributes(_ context.Context) (*attributes, error) {
- 	if m.wantErr {
- 		return nil, fmt.Errorf("some error")
-```
-
-**File**: `pkg/sources/gcs/unit_test.go` (modified, +178/-4)
-```diff
-@@ -10,11 +10,13 @@ import (
- 	"io"
- 	"net/http"
- 	"net/http/httptest"
-+	"net/url"
- 	"slices"
- 	"strconv"
- 	"strings"
- 	"sync"
- 	"testing"
-+	"time"
- 
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-@@ -59,9 +61,40 @@ func (r *testUnitReporter) unitIDs(t *testing.T) []string {
- 	return ids
- }
- 
-+// testChunkReporter records everything ChunkUnit reports.
-+type testChunkReporter struct {
-+	mu     sync.Mutex
-+	chunks []sources.Chunk
-+	errs   []error
-+}
-+
-+func (r *testChunkReporter) ChunkOk(_ context.Context, chunk sources.Chunk) error {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.chunks = append(r.chunks, chunk)
-+	return nil
-+}
-+
-+func (r *testChunkReporter) ChunkErr(_ context.Context, err error) error {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.errs = append(r.errs, err)
-+	return nil
-+}
-+
-+func (r *testChunkReporter) filenames() []string {
-+	names := make([]string, 0, len(r.chunks))
-+	for _, chunk := range r.chunks {
-+		names = append(names, chunk.SourceMetadata.GetGcs().GetFilename())
-+	}
-+	slices.Sort(names)
-+	return names
-+}
-+
- // fakeGCSProject serves the GCS JSON and XML API calls the source makes, for a
--// project holding the given buckets and their objects.
--func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptest.Server {
-+// project holding the given buckets and their objects. Listing the objects of
-+// a denied bucket fails with a 403.
-+func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied ...string) *httptest.Server {
- 	t.Helper()
- 
- 	const api = "/storage/v1/b"
-@@ -96,6 +129,11 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
- 				http.NotFound(w, r)
- 				return
- 			}
-+			if slices.Contains(denied, bkt) {
-+				w.WriteHeader(http.StatusForbidden)
-+				_, _ = io.WriteString(w, `{"error":{"code":403,"message":"access denied"}}`)
-+				return
-+			}
- 			name := strings.TrimPrefix(strings.TrimPrefix(rest, "o"), "/")
- 			if name != "" {
- 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
-@@ -123,10 +161,10 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
- 
- // newFakeProjectSource starts a fake GCS project and returns a source
- // initialized against it.
--func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS) *Source {
-+func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS, denied ...string) *Source {
- 	t.Helper()
- 
--	srv := fakeGCSProject(t, buckets)
-+	srv := fakeGCSProject(t, buckets, denied...)
- 	t.Cleanup(srv.Close)
- 	t.Setenv("STORAGE_EMULATOR_HOST", srv.Listener.Addr().String())
- 
-@@ -291,6 +329,142 @@ func TestEnumerateMatchesChunks(t *testing.T) {
- 	assert.Equal(t, before.unitIDs(t), after.unitIDs(t), "unit IDs must be stable across runs")
- }
- 
-+func TestChunkUnit(t *testing.T) {
-+	t.Parallel()
-+
-+	ctx := context.Background()
-+	s := &Source{
-+		gcsManager: &mockObjectManager{numObjects: 3},
-+		objectPool: newObjectPool(2),
++	var since time.Time
++	if !s.allHistory {
++		since = time.Now().Add(-maxRunAge)
 +	}
 +
-+	reporter := new(testChunkReporter)
-+	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
-+
-+	assert.Equal(t, []string{"object0", "object1", "object2"}, reporter.filenames())
-+	assert.Empty(t, reporter.errs)
-+}
-+
-+func TestChunkUnitReportsListError(t *testing.T) {
-+	t.Parallel()
-+
-+	ctx := context.Background()
-+	s := &Source{
-+		gcsManager: &mockObjectManager{wantErr: true},
-+		objectPool: newObjectPool(2),
-+	}
-+
-+	reporter := new(testChunkReporter)
-+	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
-+
-+	assert.Empty(t, reporter.chunks)
-+	require.Len(t, reporter.errs, 1)
-+	assert.ErrorContains(t, reporter.errs[0], testBucket)
-+	assert.ErrorContains(t, reporter.errs[0], "some error")
-+}
-+
-+func TestChunkUnitListErrorHidesAPIKey(t *testing.T) {
-+	t.Parallel()
-+
-+	const apiKey = "gcsunittestapikey"
-+	listErr := fmt.Errorf("failed to retrieve object iterator: %w", &url.Error{
-+		Op:  "Get",
-+		URL: "https://storage.googleapis.com/storage/v1/b/" + testBucket + "/o?key=" + apiKey,
-+		Err: errors.New("connection reset by peer"),
-+	})
-+
-+	ctx := context.Background()
-+	s := &Source{
-+		gcsManager: &mockObjectManager{numObjects: 1, listErr: listErr},
-+		objectPool: newObjectPool(2),
-+	}
-+
-+	reporter := new(testChunkReporter)
-+	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
-+
-+	// Objects listed before the failure are still scanned.
-+	assert.Equal(t, []string{"object0"}, reporter.filenames())
-+	require.Len(t, reporter.errs, 1)
-+	assert.ErrorContains(t, reporter.errs[0], "connection reset by peer")
-+	assert.NotContains(t, reporter.errs[0].Error(), apiKey)
-+}
-+
-+func TestChunkUnitIgnoresListErrorAfterCancel(t *testing.T) {
-+	t.Parallel()
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	s := &Source{
-+		gcsManager: &mockObjectManager{wantErr: true},
-+		objectPool: newObjectPool(2),
-+	}
-+
-+	reporter := new(testChunkReporter)
-+	require.No
+ 	var countOfProjectsScanned atomic.Uint64
+ 	scanErrs := sources.NewScanErrors()
++	var total scanStats
+ 
+-	for _, project := range projects {
+-		projectCtx := context.WithValues(ctx, "repository_name", project.Reponame)
++	for _, proj := range projects {
++		projectCtx := context.WithValues(ctx, "repository_name", proj.Attributes.Name, "org_name", proj.References.Org.Attributes.Name)
+ 
+ 		s.jobPool.Go(func() error {
+ 			projectCtx.Logger().V(2).Info("Scanning project")
+-			projectBuilds, err := s.listProjectBuilds(projectCtx, &project)
+-			if err != nil {
+-				projectCtx.Logger().Error(err, "Failed to list builds for project")
++			ps := &projectScan{proj: proj, since: since, chunks: chunksChan, errs: scanErrs, stats: &scanStats{}}
++			if err := s.scanProject(projectCtx
 ```
 
 #### Recent Merged Pull Requests:
@@ -2061,63 +1677,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Resume GCS units after a restart
+## X. Move CircleCI source to API v3
 
 **RULE**:
-When implementing operations in `pkg/sources/gcs/gcs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/man/trufflehog.1`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0e85943`: Resume GCS units after a restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc2dac4e`: Move CircleCI source to API v3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/gcs/gcs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/man/trufflehog.1`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
-//
-// Progress is saved per bucket under its unit ID. A restarted job restores it,
-// so a bucket scanned to the end is skipped, and any other bucket lists from
-// its saved watermark instead of from the top.
-	unitID, _ := gcsUnit.SourceUnitID()
-	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
-		s.SetEncodedResumeInfoFor(unitID, encoded)
-	})
-	if resume.done() {
-		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
-		return nil
-	}
-
-	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
-		resume.start(o.name)
-			// After a pause or stop, objects still waiting for a worker are
-			// left unfinished for the restart instead of being started.
-			if ctx.Err() != nil {
-				return nil
-			}
-			// A scan cut short by a pause or stop is not finished, so a
-			// restart scans the object again.
-			if objCtx.Err() == nil {
-				resume.finish(o.name)
-			}
-	if listErr == nil && ctx.Err() == nil {
-		resume.markDone()
-	} else {
-		resume.flush()
-	}
-
+\fBcircleci --token=TOKEN [<flags>]\fR
+.TP
+\fB--all-org-projects\fR
+Scan every project in your CircleCI orgs, not only the projects you follow.
+.TP
+\fB--all-history\fR
+Scan all run history, not only the last 90 days.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
-	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
+\fBcircleci --token=TOKEN\fR
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0e85943` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc2dac4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

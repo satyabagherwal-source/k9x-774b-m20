@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T14:18:47.444Z",
-  "total_cycles_completed": 15954,
-  "total_learnings_persisted": 15954,
-  "total_rules_promoted": 13822,
+  "last_updated": "2026-12-07T14:29:19.435Z",
+  "total_cycles_completed": 15957,
+  "total_learnings_persisted": 15957,
+  "total_rules_promoted": 13825,
   "history": [
-    {
-      "timestamp": "2026-12-06T07:59:08.098Z",
-      "repository": "vllm-sr/d3",
-      "learningId": "learn-huggingface-vllm-sr-d3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T07:59:15.733Z",
-      "repository": "appwrite/appwrite",
-      "learningId": "learn-github-appwrite-appwrite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T08:10:05.431Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T08:10:47.545Z",
       "repository": "laurent22/joplin",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T14:18:47.444Z",
       "repository": "goose3/goose3",
       "learningId": "learn-github-goose3-goose3",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:29:11.065Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:29:17.983Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T14:29:19.435Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

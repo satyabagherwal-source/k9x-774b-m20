@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "f0e85943",
+    "sourceVersion": "bc2dac4e",
     "license": "AGPL-3.0",
-    "contentHash": "a5361d1008eea668b074ee9f29aa8a485ecfb8433b8b5243979e2d36d5f81972",
-    "lastHarvestedAt": "2026-12-04T20:12:31.116Z",
+    "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
+    "lastHarvestedAt": "2026-12-07T14:29:19.429Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "7beb4ed1",
+    "sourceVersion": "de68359f",
     "license": "Apache-2.0",
-    "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
-    "lastHarvestedAt": "2026-12-06T13:40:34.419Z",
+    "contentHash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
+    "lastHarvestedAt": "2026-12-07T14:29:17.976Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "4f6dd8a7",
+    "sourceVersion": "b5ba364b",
     "license": "NOASSERTION",
-    "contentHash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
-    "lastHarvestedAt": "2026-12-06T03:05:04.224Z",
+    "contentHash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
+    "lastHarvestedAt": "2026-12-07T14:29:11.058Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

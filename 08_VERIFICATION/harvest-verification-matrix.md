@@ -16881,3 +16881,6 @@
 | `CYCLE-20261207-I5JI` | `2026-12-07T14:08:09.870Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12766` | Yes (`d8e07554...`) |
 | `CYCLE-20261207-VRQ5` | `2026-12-07T14:18:45.149Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12767` | Yes (`2da437ac...`) |
 | `CYCLE-20261207-VTHL` | `2026-12-07T14:18:47.433Z` | `goose3/goose3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12768` | Yes (`fb3e0e7e...`) |
+| `CYCLE-20261207-96OD` | `2026-12-07T14:29:11.053Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12769` | Yes (`7c9e96dd...`) |
+| `CYCLE-20261207-9C0H` | `2026-12-07T14:29:17.969Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12770` | Yes (`4e4c5af8...`) |
+| `CYCLE-20261207-9D4X` | `2026-12-07T14:29:19.425Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12771` | Yes (`77dcf5fe...`) |

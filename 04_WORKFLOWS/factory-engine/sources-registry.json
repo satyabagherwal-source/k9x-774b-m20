@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T14:18:54.895Z",
-    "lastVerified": "2026-12-07T14:18:54.895Z",
+    "lastChecked": "2026-12-07T14:29:22.887Z",
+    "lastVerified": "2026-12-07T14:29:22.887Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T13:41:55.745Z",
-    "lastVerified": "2026-12-07T13:41:55.745Z",
+    "lastChecked": "2026-12-07T14:29:18.758Z",
+    "lastVerified": "2026-12-07T14:29:18.758Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2125,22 +2125,21 @@
     "lastVerified": "2026-12-06T21:07:20.398Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T07:01:47.797Z",
-    "lastVerified": "2026-12-07T07:01:47.797Z",
+    "lastChecked": "2026-12-07T14:29:17.867Z",
+    "lastVerified": "2026-12-07T14:29:17.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "a5361d1008eea668b074ee9f29aa8a485ecfb8433b8b5243979e2d36d5f81972",
+    "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f0e85943"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3899,9 +3898,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-06T10:22:44.558Z",
+    "lastChecked": "2026-12-07T14:29:15.898Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-06T10:22:44.558Z"
+    "lastVerified": "2026-12-07T14:29:15.898Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -7147,14 +7146,14 @@
     "officialUrl": "https://github.com/envoyproxy/envoy",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-06T13:40:33.138Z",
-    "lastVerified": "2026-12-06T13:40:33.138Z",
+    "lastChecked": "2026-12-07T14:29:16.607Z",
+    "lastVerified": "2026-12-07T14:29:16.607Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
+    "contentHash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8422,9 +8421,9 @@
   "mrkai77-loop": {
     "name": "Loop",
     "officialUrl": "https://github.com/mrkai77/Loop",
-    "lastChecked": "2026-12-04T20:38:59.550Z",
+    "lastChecked": "2026-12-07T14:29:08.317Z",
     "revisionIdentifier": "5d72ca42",
-    "lastVerified": "2026-12-04T20:38:59.550Z"
+    "lastVerified": "2026-12-07T14:29:08.317Z"
   },
   "oxc-project-oxc": {
     "name": "oxc-project/oxc",
@@ -9112,14 +9111,14 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-12-06T03:05:02.788Z",
-    "lastVerified": "2026-12-06T03:05:02.788Z",
+    "lastChecked": "2026-12-07T14:29:09.561Z",
+    "lastVerified": "2026-12-07T14:29:09.561Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
+    "contentHash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 22,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11482,9 +11481,9 @@
   "mozilla-readability": {
     "name": "readability",
     "officialUrl": "https://github.com/mozilla/readability",
-    "lastChecked": "2026-12-03T07:06:10.858Z",
+    "lastChecked": "2026-12-07T14:29:05.827Z",
     "revisionIdentifier": "ab4027a8",
-    "lastVerified": "2026-12-03T07:06:10.858Z"
+    "lastVerified": "2026-12-07T14:29:05.827Z"
   },
   "alexdrone-render": {
     "name": "Render",

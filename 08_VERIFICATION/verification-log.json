@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-LVY4",
-    "timestamp": "2026-12-05T07:35:48.988Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-XDXL",
-    "timestamp": "2026-12-05T07:44:45.513Z",
-    "repository": "Contrastive-LM/CLM-v0.1-8B",
-    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-XLNM",
-    "timestamp": "2026-12-05T07:44:55.522Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-BQF6",
     "timestamp": "2026-12-05T07:55:54.882Z",
     "repository": "nvidia/Nemotron-3-Diarization",
@@ -7490,6 +7445,51 @@
     "repository": "goose3/goose3",
     "learningId": "learn-github-goose3-goose3",
     "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-96OD",
+    "timestamp": "2026-12-07T14:29:11.053Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-9C0H",
+    "timestamp": "2026-12-07T14:29:17.969Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-9D4X",
+    "timestamp": "2026-12-07T14:29:19.425Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T14:19:00.063Z",
+  "last_updated": "2026-12-07T14:29:30.084Z",
   "total_records": 3571,
   "domains": {
     "A": {
@@ -12023,8 +12023,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "154a42c60bcc8196d474ee9e010a431e03f6a7b22b8d960d41aafe8d6959794e",
-      "created_at": "2026-12-06T13:40:34.925Z"
+      "content_hash": "0c3ece8ded2d2a757f6f08c03a177f8666927ffa107af8b72ba45d464df649d0",
+      "created_at": "2026-12-07T14:29:18.606Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12143,8 +12143,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "4d9ce386493857bb3bb8204aaf94215b08e2ce0e4dbcbdff6526d0d271e751df",
-      "created_at": "2026-12-06T13:40:42.769Z"
+      "content_hash": "ddd358f57b08fdba219bc9f430b84ed1861d0b55dc20c3498a9352436c8d2c44",
+      "created_at": "2026-12-07T14:29:27.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -14285,8 +14285,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "66d7df47188af48f4a42b4a0a09a7b65ecebcb4095a98c9707915e5148322308",
-      "created_at": "2026-12-04T01:06:55.491Z"
+      "content_hash": "dcc288ff042b6b9473b68e217a251f8c8cbb8a0276fd113fa631d4e171e2b895",
+      "created_at": "2026-12-07T14:29:19.938Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -21907,8 +21907,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "9d1b554867928c5ea4cfc10227b24ba669c28fddfe4f2ec9fa57083a4a33a729",
-      "created_at": "2026-12-06T03:05:04.763Z"
+      "content_hash": "ace5027f65b248c9e73cf130172df094f165d553897e3014d27e8b9694e38cc4",
+      "created_at": "2026-12-07T14:29:11.611Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -21934,8 +21934,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "ad07f4c585d191b6c1ab08bfc24c3b60b808c00fa28de2a1e5adaae901cabcca",
-      "created_at": "2026-12-06T03:05:20.811Z"
+      "content_hash": "788845450592c849168473b7b4c3c8950615d7f8adddf13af52067bebeec12e7",
+      "created_at": "2026-12-07T14:29:24.824Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -24029,8 +24029,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "ecd544da3c096511f04e1922fd654efa634175ebffaf9d1ce865ba2c2789bec9",
-      "created_at": "2026-12-04T01:07:01.805Z"
+      "content_hash": "ad6d65c001870c6108bc8698d684d82280e280f1c1e72ad4922098a88e38bc91",
+      "created_at": "2026-12-07T14:29:30.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",

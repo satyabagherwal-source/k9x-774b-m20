@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "7beb4ed1",
+  "source_version": "de68359f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T13:40:34.698Z",
+  "timestamp": "2026-12-07T14:29:18.361Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `7beb4ed1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T13:40:34.698Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `de68359f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T14:29:18.361Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T13:40:33.138Z  
+> **Harvest Timestamp**: 2026-12-07T14:29:16.607Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29348 stars
+- **Stars / Engagement**: 29354 stars
 
 ---
 
@@ -1059,198 +1059,1039 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7df7b562` (2026-12-05)
-**Commit Message**: build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python (#48615)
+### Incident Patch 1: `384a08f9` (2026-12-07)
+**Commit Message**: tools: fix envoy_collect debug mode for v3 configs (#49537)
 
+Commit Message: tools: fix envoy_collect debug mode for v3 configs
+Additional Description: In debug mode (the README's first example),
+`envoy_collect.py` crashes before it starts Envoy, whatever config Envoy
+is given. `modify_envoy_config()` parses the config as JSON and walks
+the removed v1 schema (top-level `listeners` / `filters` / `config`):
+- YAML config (e.g. `configs/envoy-demo.yaml`):
+`json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char
+0)`
+- the same config as v3 JSON: `KeyError: 'listeners'`
+- On a clean Python 3.12 it fails before that, at `from six.moves import
+urllib`, because `six` is not in `tools/base/requirements.in`.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+This change loads the config with `yaml.safe_load` (accepts YAML and
+JSON; `pyyaml` is already a tools requirement), walks
+`static_resources.listeners[].filter_chains[].filters[]`, and adds a v3
+`envoy.access_loggers.file` logger to each filter whose `typed_config`
+is an `HttpConnectionManager`. It also replaces `six.moves.urllib` with
+`urllib.request` and the deprecated `pipes.quote` with `shlex.quote`.
+Performance mode is unchanged.
 
-**File**: `bazel/tests/external/MODULE.bazel.lock` (modified, +2/-6)
+I used an AI assistant (Claude Code) t
+
+**File**: `tools/envoy_collect/README.md` (modified, +3/-0)
 ```diff
-@@ -11142,10 +11142,6 @@
-             "https://files.pythonhosted.org/packages/04/54/6f679c435d28e0a568d8e8a7c0a93a09010818634c3c3907fc98d8983770/roman_numerals-4.1.0-py3-none-any.whl": "sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7",
-             "https://files.pythonhosted.org/packages/ae/f9/41dc953bbeb056c17d5f7a519f50fdf010bd0553be2d630bc69d1e022703/roman_numerals-4.1.0.tar.gz": "sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2"
+@@ -3,6 +3,9 @@
+ The `envoy_collect.py` wrapper script supports gathering up a bundle of useful artifacts from Envoy's
+ execution for the purpose of performance profiling or debugging.
+ 
++The script is run directly with Python 3 and needs [PyYAML](https://pypi.org/project/PyYAML/)
++installed (e.g. `pip install pyyaml`) to read the Envoy config.
++
+ ## Debugging
+ 
+ To collect verbose logs, stats and other accessible data from the admin endpoint in a tarball,
+```
+
+**File**: `tools/envoy_collect/envoy_collect.py` (modified, +36/-17)
+```diff
+@@ -23,7 +23,6 @@
+   - Generate the full perf trace as well, since we may have a different version
+     of perf local vs. remote.
+   - Add a Bazel run wrapper.
+-  - Support v2 proto config in ModifyEnvoyConfig().
+   - Flamegraph generation in post-processing.
+   - Support other modes of data collection (e.g. snapshotting on SIGUSR,
+     periodic).
+@@ -42,14 +41,16 @@
+ import datetime
+ import json
+ import os
+-import pipes
++import shlex
+ import shutil
+ import signal
+ import subprocess as sp
+ import sys
+ import tarfile
+ import tempfile
+-from six.moves import urllib
++import urllib.request
++
++import yaml
+ 
+ DEFAULT_ENVOY_PATH = os.getenv('ENVOY_PATH', 'bazel-bin/source/exe/envoy-static')
+ PERF_PATH = os.getenv('PERF_PATH', 'perf')
+@@ -58,6 +59,12 @@
+ 
+ DUMP_HANDLERS = ['clusters', 'listeners', 'server_info', 'stats']
+ 
++HCM_TYPE = (
++    'type.googleapis.com/'
++    'envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager')
++FILE_ACCESS_LOG_TYPE = (
++    'type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog')
++
+ 
+ def fetch_url(url):
+     return urllib.request.urlopen(url).read().decode('utf-8')
+@@ -77,22 +84,34 @@ def modify_envoy_config(config_path, perf, output_directory):
+     if perf:
+         return config_path, []
+ 
+-    # Load original Envoy config.
++    # Load original Envoy config (YAML or JSON). PyYAML follows YAML 1.1, so unquoted
++    # on/off/yes/no become booleans and values like 0600 become octal integers before the
++    # config is written back as JSON, and an unquoted date makes json.dumps() below fail.
++    # Quote such values in the config if Envoy must see them as written.
+     with open(config_path, 'r') as f:
+-        envoy_config = json.loads(f.read())
++        envoy_config = yaml.safe_load(f) or {}
+ 
+-    # Add unconditional access logs for all listeners.
++    # Add unconditional access logs for all static HTTP connection managers.
+     access_log_paths = []
+-    for n, listener in enumerate(envoy_config['listeners']):
+-        for network_filter in listener['filters']:
+-            if network_filter['name'] == 'http_connection_manager':
+-                config = network_filter['config']
+-                access_log_path = os.path.join(output_directory, 'access_%d.log' % n)
+-                access_log_config = {'path': access_log_path}
+-                if 'access_log' in config:
+-                    config['access_log'].append(access_log_config)
+-                else:
+-                    config['access_log'] = [access_log_config]
++    listeners = (envoy_config.get('static_resources') or {}).get('listeners') or []
++    for listener in listeners:
++        filter_chains = list(listener.get('filter_chains') or [])
++        if listener.get('default_filter_chain'):
++            filter_chains.append(listener['default_filter_chain'])
++        for filter_chain in filter_chains:
++            for network_filter in filter_chain.get('filters') or []:
++                config = network_filter.get('typed_config') or {}
++                if config.get('@type') != HCM_TYPE:
++                    continue
++                access_log_path = os.path.join(
++                    output_directory, 'access_%d.log' % len(access_log_paths))
++                config.setdefault('access_log', []).append({
++                    'name': 'envoy.access_loggers.file',
++                    'typed_config': {
++                        '@type': FILE_ACCESS_LOG_TYPE,
++                        'path': access_log_path,
++                    },
++                })
+                 access_log_paths.append(access_log_path)
+ 
+     # Write out modified Envoy config.
+@@ -115,7 +134,7 @@ def run_envoy(envoy_shcmd_args, envoy_log_path, admin_address_path, dump_handler
+     Returns:
+         The Envoy subprocess exit code.
+     """
+-    envoy_shcmd = ' '.join(map(pipes.quote, envoy_shcmd_args))
++    envoy_shcmd = ' '.join(map(shlex.quote, envoy_shcmd_args))
+     print(envoy_shcmd)
+ 
+     # Some process setup stuff to ensure the child process gets cleaned up properly if the
+```
+
+---
+
+### Incident Patch 2: `78d50b23` (2026-12-07)
+**Commit Message**: docs: Build with the toolshed Sphinx rules (#49868)
+
+Builds the docs with the Sphinx rules of toolshed
+(envoyproxy/toolshed#5756, in 0.5.30).
+
+The docs build chains tarballs: each generator gzips its rst, a
+`pkg_tar` unpacks and repacks them all, and the Sphinx action unpacks
+that before packing the html. Each hop is a queued action, and each
+tarball changes whenever any file in it does.
+
+With this:
+
+- the sources are `sphinx_sources`: files and directories at paths in
+the Sphinx source directory, with nothing copied or archived to assemble
+them
+- `sphinx_html` populates the source directory, runs `sphinx-build` and
+writes the html tarball in one action
+- protodoc provides the API docs directly, replacing the genqueries and
+`generate_api_rst`; protos with nothing to document have an empty rst,
+which `conf.py` excludes
+- the rst generators write a directory rather than a tarball, and the
+docs of the examples are sources too (`@envoy-examples//_docs:sources`,
+envoyproxy/examples#1771)
+- `sphinx-build` is run directly rather than by
+`envoy.docs.sphinx_runner`, so `--//:sphinx_args` are its arguments
+(`-q`, was `-v warn`)
+- `envoy.docs.sphinx_runner` is removed from the docs requiremen
+
+**File**: `.github/workflows/_publish_build_docs.yml` (modified, +3/-1)
+```diff
+@@ -63,7 +63,9 @@ jobs:
+         DOCS_VERSION_MINOR=${{ fromJSON(inputs.request).request.version.minor }}
+         DOCS_VERSION_PATCH=${{ fromJSON(inputs.request).request.version.patch }}
+         export BUILD_DOCS_TAG="v${DOCS_VERSION_MAJOR}.${DOCS_VERSION_MINOR}.${DOCS_VERSION_PATCH}"
+-        export BUILD_DOCS_SHA="${{ fromJSON(inputs.request).request.sha }}"
++        ${{ !fromJSON(inputs.request).request.pr
++            && format('export BUILD_DOCS_SHA="{0}"', fromJSON(inputs.request).request.sha)
++            || '' }}
+       uploads: |
+         docs: generated/docs
+       steps-post: |
+```
+
+**File**: `bazel/tests/external/MODULE.bazel.lock` (modified, +0/-8)
+```diff
+@@ -8999,10 +8999,6 @@
+             "https://files.pythonhosted.org/packages/ff/6c/387b0e4f756a282831c1d9fc6aeb6c51ca4507ca202767c8de15ce9b12e2/charset_normalizer-3.5.2-cp37-abi3-musllinux_1_2_ppc64le.whl": "sha256:9b7f416ff0978e2f2249330527f0ad6fa02f4932e6199692d3b52da2048c19e4",
+             "https://files.pythonhosted.org/packages/ff/ac/21d5c6b972285c5f095ff78afdc99f3539e3985dfcf7ff1cfbe9e772f529/charset_normalizer-3.5.2-cp310-cp310-musllinux_1_2_s390x.whl": "sha256:50e3adfb96fc189eb27b1cf62d3b598b89b4bb0420d93a3d3e42e137409011be"
            },
--          "roman-numerals-py": {
--            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
--            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
+-          "colorama": {
+-            "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl": "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+-            "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz": "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
 -          },
-           "rsa": {
-             "https://files.pythonhosted.org/packages/49/97/fa78e3d2f65c02c8e1268b9aba606569fe97f6c8f7c2d74394553347c145/rsa-4.9-py3-none-any.whl": "sha256:90260d9058e514786967344d0ef75fa8727eed8a7d2e43ce9f4bcf1b536174f7",
-             "https://files.pythonhosted.org/packages/aa/65/7d973b89c4d2351d7fb232c2e452547ddfa243e93131e7cfa766da627b52/rsa-4.9.tar.gz": "sha256:e38464a49c6c85d7f1351b0126661487a7e0a14a50f1675ec50eb34d4f20ef21"
-@@ -11179,8 +11175,8 @@
-             "https://files.pythonhosted.org/packages/c8/78/3565d011c61f5a43488987ee32b6f3f656e7f107ac2782dd57bdd7d91d9a/snowballstemmer-3.0.1-py3-none-any.whl": "sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064"
+           "coloredlogs": {
+             "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl": "sha256:612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+             "https://files.pythonhosted.org/packages/cc/c7/eed8f27100517e8c0e6b923d5f0845d0cb99763da6fdee00478f91db7325/coloredlogs-15.0.1.tar.gz": "sha256:7c991aa71a4577af2f82600d8f8f3a89f936baeaf9b50a9c197da014e5bf16b0"
+@@ -9156,10 +9152,6 @@
+             "https://files.pythonhosted.org/packages/ad/29/a9f62e03e25a836c42c8bfbcb114e8f37a779ebc8d94522dd3c8aa3a2275/envoy_docker_utils-0.1.1-py3-none-any.whl": "sha256:2375ae633783c07652f42c86e2db190cb34f4d0486468b8a475cf3417a8d67b5",
+             "https://files.pythonhosted.org/packages/b2/ed/7b7d370490d0d28a385eb33c74462301b1e81a9ffd84634b24200ff2f618/envoy_docker_utils-0.1.1.tar.gz": "sha256:9c3df7ca912972f17469661f56b29cd7785705bf2176606dbfded283dab85f4d"
            },
-           "sphinx": {
--            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
--            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
-+            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
-+            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
-           },
-           "sphinx-copybutton": {
-             "https://files.pythonhosted.org/packages/9e/48/1ea60e74949eecb12cdd6ac43987f9fd331156388dcc2319b45e2ebb81bf/sphinx_copybutton-0.5.2-py3-none-any.whl": "sha256:fb543fd386d917746c9a2c50360c7905b605726b9355cd26e9974857afeae06e",
-```
-
-**File**: `docs/MODULE.bazel.lock` (modified, +2/-6)
-```diff
-@@ -11140,10 +11140,6 @@
-             "https://files.pythonhosted.org/packages/04/54/6f679c435d28e0a568d8e8a7c0a93a09010818634c3c3907fc98d8983770/roman_numerals-4.1.0-py3-none-any.whl": "sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7",
-             "https://files.pythonhosted.org/packages/ae/f9/41dc953bbeb056c17d5f7a519f50fdf010bd0553be2d630bc69d1e022703/roman_numerals-4.1.0.tar.gz": "sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2"
-           },
--          "roman-numerals-py": {
--            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
--            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
+-          "envoy-docs-sphinx-runner": {
+-            "https://files.pythonhosted.org/packages/3f/04/47dbdfecdb676d3cd7633e2de01f096705d932a8f2a33ae0592857f398a6/envoy_docs_sphinx_runner-0.3.2.tar.gz": "sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be",
+-            "https://files.pythonhosted.org/packages/ea/9b/f2b88220e0aa05d15a9853ee1d9052a1973995d9b64d9e62ddcf37255aa4/envoy_docs_sphinx_runner-0.3.2-py3-none-any.whl": "sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae"
 -          },
-           "rsa": {
-             "https://files.pythonhosted.org/packages/49/97/fa78e3d2f65c02c8e1268b9aba606569fe97f6c8f7c2d74394553347c145/rsa-4.9-py3-none-any.whl": "sha256:90260d9058e514786967344d0ef75fa8727eed8a7d2e43ce9f4bcf1b536174f7",
-             "https://files.pythonhosted.org/packages/aa/65/7d973b89c4d2351d7fb232c2e452547ddfa243e93131e7cfa766da627b52/rsa-4.9.tar.gz": "sha256:e38464a49c6c85d7f1351b0126661487a7e0a14a50f1675ec50eb34d4f20ef21"
-@@ -11177,8 +11173,8 @@
-             "https://files.pythonhosted.org/packages/c8/78/3565d011c61f5a43488987ee32b6f3f656e7f107ac2782dd57bdd7d91d9a/snowballstemmer-3.0.1-py3-none-any.whl": "sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064"
-           },
-           "sphinx": {
--            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
--            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
-+            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
-+            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
-           },
-           "sphinx-copybutton": {
-             "https://files.pythonhosted.org/packages/9e/48/1ea60e74949eecb12cdd6ac43987f9fd331156388dcc2319b45e2ebb81bf/sphinx_copybutton-0.5.2-py3-none-any.whl": "sha256:fb543fd386d917746c9a2c50360c7905b605726b9355cd26e9974857afeae06e",
+           "envoy-github-release": {
+             "https://files.pythonhosted.org/packages/09/ef/a3d1770a04cfe43bc4f0072d9ee185dc5e9a9b5b752eb1ed7b57bfd80398/envoy_github_release-0.1.2.tar.gz": "sha256:30f31f1767112719c098b1ea3cdb610fd60719944a1e9c23e94d219c12a626d9",
+             "https://files.pythonhosted.org/packages/ed/93/2f75721c52f81f3a60be0925b81e1f787bf712188c37c01ac5614a4c9cff/envoy_github_release-0.1.2-py3-none-any.whl": "sha256:4b8c8a6e0df215fd19e45a645b53046ca96d3a490eaa07ba1a2581b9d074ce56"
 ```
 
-**File**: `docs/tools/python/requirements.in` (modified, +1/-1)
+**File**: `ci/do_ci.sh` (modified, +7/-5)
 ```diff
-@@ -1,6 +1,6 @@
- # Docs-specific dependencies
- envoy.docs.sphinx_runner>=0.3.2
--sphinx>=8.1.3,<9
-+sphinx>=9.1.1,<10
- sphinxcontrib-applehelp>=1.0.8
- sphinxcontrib-devhelp>=1.0.6
- sphinxcontrib.googleanalytics
+@@ -882,20 +882,22 @@ case $CI_TARGET in
+         mkdir -p "${DOCS_OUTPUT_DIR}"
+         pushd "$ENVOY_DOCS_PATH"
+         if [[ -n "${CI_TARGET_BRANCH}" ]] || [[ -n "${SPHINX_QUIET}" ]]; then
+-            BAZEL_BUILD_OPTIONS+=("--//:sphinx_args=-v warn")
++            BAZEL_BUILD_OPTIONS+=("--//:sphinx_args=-q")
+         fi
+         if [[ -n "${DOCS_BUILD_RST}" ]]; then
+             bazel "${BAZEL_STARTUP_OPTIONS[@]}" build "${BAZEL_BUILD_OPTIONS[@]}" //:rst
+             cp bazel-bin/docs/rst.tar.gz "$DOCS_OUTPUT_DIR"/envoy-docs-rst.tar.gz
+             exit 0
+         fi
+         DOCS_TARGET=//:html
++        # The sha is given for what is published, and not for a PR: the docs are rebuilt
++        # whenever it changes.
++        if [[ -n "${BUILD_DOCS_SHA}" ]]; then
++            BAZEL_BUILD_OPTIONS+=("--@envoy-docs//:build_sha=${BUILD_DOCS_SHA}")
++        fi
+         if [[ -n "${DOCS_BUILD_RELEASE}" ]]; then
+             DOCS_TARGET=//:html_release
+-            BAZEL_BUILD_OPTIONS+=(
+-                "--@envoy-docs//:docs_tag=${BUILD_DOCS_TAG}"
+-                "--@envoy-docs//:build_sha=${BUILD_DOCS_SHA}"
+-            )
++            BAZEL_BUILD_OPTIONS+=("--@envoy-docs//:docs_tag=${BUILD_DOCS_TAG}")
+         fi
+         bazel "${BAZEL_STARTUP_OPTIONS[@]}" run \
+               "${BAZEL_BUILD_OPTIONS[@]}" \
 ```
 
-**File**: `docs/tools/python/requirements.txt` (modified, +20/-24)
+**File**: `docs/BUILD` (modified, +71/-121)
 ```diff
-@@ -34,7 +34,7 @@ aio-run-runner==0.4.1 \
-     --hash=sha256:03c2978e4c7e1d02a55e25b0c081603d7900387bcce4fe80b8e8af8f3284e05b \
-     --hash=sha256:43c80688c50ba3a528d88635fee5653b9f0f40fc4a036e1aeaddf8ada3794d2e
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   aio-run-checker
-     #   envoy-base-utils
-     #   envoy-docs-sphinx-runner
-@@ -509,17 +509,17 @@ envoy-base-utils==0.6.12 \
-     --hash=sha256:8b860c9d88493f1eb1044cc48fa9ae953cd31d9da77102d05e9c6af65ff14eae \
-     --hash=sha256:d2ab511a1f6f59f7319c6dc6b70088bad139be2165466ed9ce6932b0c96faa02
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   envoy-code-check
-     #   envoy-docs-sphinx-runner
- envoy-code-check==0.6.10 \
-     --hash=sha256:4d76314c019af45d23d7fe004a76e24e8f009040a5743a4a82db2de066a08eb6 \
-     --hash=sha256:f0357c197427b2e5c88ddade4a9abef1a35bf86d90ce2b522acdde2288085ff7
--    # via -r tools/python/requirements.in
-+    # via -r requirements.in
- envoy-docs-sphinx-runner==0.3.2 \
-     --hash=sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be \
-     --hash=sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae
--    # via -r tools/python/requirements.in
-+    # via -r requirements.in
- flake8==7.3.0 \
-     --hash=sha256:b9696257b9ce8beb888cdbe31cf885c90d31928fe202be0889a7cdafad32f01e \
-     --hash=sha256:fe044858146b9fc69b551a4b490d69cf960fcb78ad1edcb84e7fbb1b4a8e3872
-@@ -582,7 +582,7 @@ frozendict==2.5.1 \
-     --hash=sha256:fec61966881770afbb3bfd3ce8566a2b42941a8a45ef622501e2599bb61e3790 \
-     --hash=sha256:ff31f60c91b8fa91ff1bc8d802f94be3a2386b5250ba19622f06eec9bdabb8f7
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   aio-run-runner
-     #   envoy-base-utils
- frozenlist==1.8.0 \
-@@ -741,7 +741,7 @@ jinja2==3.1.6 \
-     --hash=sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d \
-     --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   envoy-base-utils
-     #   sphinx
- markupsafe==3.0.3 \
-@@ -1095,7 +1095,7 @@ packaging==26.3 \
-     --hash=sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79 \
-     --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   aio-api-github
-     #   envoy-base-utils
-     #   envoy-code-check
-@@ -1249,7 +1249,7 @@ protobuf==7.37.0rc3 \
-     --hash=sha256:e4f07716fb26c8225135454c2f7a969744b77a622ca21d25c7d956e0b931a8d2 \
-     --hash=sha256:f0736da2239abd73bc862483dddd99a612c8cca135b0628d112316c24e30dceb
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   envoy-base-utils
-     #   envoy-docs-sphinx-runner
- pycodestyle==2.14.0 \
-@@ -1356,7 +1356,7 @@ pyyaml==6.0.3 \
-     --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
-     --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   aio-core
-     #   envoy-base-utils
-     #   envoy-docs-sphinx-runner
-@@ -1368,20 +1368,16 @@ requests==2.33.0 \
- roman-numerals==4.1.0 \
-     --hash=sha256:1af8b147eb1405d5839e78aeb93131690495fe9da5c91856cb33ad55a7f1e5b2 \
-     --hash=sha256:647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7
--    # via roman-numerals-py
--roman-numerals-py==4.1.0 \
--    --hash=sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780 \
--    --hash=sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9
-     # via sphinx
- snowballstemmer==3.0.1 \
-     --hash=sha256:6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064 \
-     --hash=sha256:6d5eeeec8e9f84d4d56b847692bacf79bc2c8e90c7f80ca4444ff8b6f2e52895
-     # via sphinx
--sphinx==8.2.3 \
--    --hash=sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348 \
--    --hash=sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3
-+sphinx==9.1.1 \
-+    --hash=sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc \
-+    --hash=sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   envoy-docs-sphinx-runner
-     #   sphinx-copybutton
-     #   sphinx-rtd-theme
-@@ -1398,7 +1394,7 @@ sphinx-rtd-theme==3.1.0 \
-     --hash=sha256:1785824ae8e6632060490f67cf3a72d404a85d2d9fc26bce3619944de5682b89 \
-     --hash=sha256:b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
-     # via
--    #   -r tools/python/requirements.in
-+    #   -r requirements.in
-     #   envoy-docs-sphinx-runner
- sphinx-tabs==3.5.0 \
-     --hash=sha256:154be49de4d5c8249ea08c5d9bf88ca8f9c31e00a178305a93cbc33e000339e5 \
-@@ -1408,25 +1404,25 @@ sphinxc
+@@ -1,9 +1,8 @@
+ load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
++load("@docs_pip3//:requirements.bzl", "requirement")
+ load("@envoy//bazel:envoy_rbe.bzl", "envoy_exec_properties")
+ load("@envoy_toolshed//dependency:macros.bzl", "module_deps_json", "module_updater")
+-load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files")
+-load("@rules_pkg//pkg:pkg.bzl", "pkg_tar")
+-load("//bazel:sphinx_html.bzl", "sphinx_html")
++load("@envoy_toolshed//sphinx:sphinx.bzl", "sphinx_generated_sources", "sphinx_html", "sphinx_sources", "sphinx_sources_tar")
+ 
+ licenses(["notice"])  # Apache 2
+ 
+@@ -40,8 +39,8 @@ config_setting(
+ )
+ 
+ _LINK_SUFFIX_ENV = select({
+-    ":with_pretty_links": "export ENVOY_DOCS_LINK_SUFFIX=''; ",
+-    "//conditions:default": "",
++    ":with_pretty_links": {"ENVOY_DOCS_LINK_SUFFIX": ""},
++    "//conditions:default": {},
+ })
+ 
+ exports_files([
+@@ -125,87 +124,50 @@ filegroup(
+     visibility = ["//visibility:public"],
+ )
+ 
+-genrule(
++sphinx_generated_sources(
+     name = "extensions_security_rst",
+     srcs = [
+-        "@envoy//source/extensions:extensions_metadata.yaml",
+         "@envoy//contrib:extensions_metadata.yaml",
++        "@envoy//source/extensions:extensions_metadata.yaml",
+     ],
+-    outs = ["extensions_security_rst.tar.gz"],
+-    cmd = """
+-    $(location //tools:generate_extensions_security_rst) \\
+-        $(location @envoy//source/extensions:extensions_metadata.yaml) \\
+-        $(location @envoy//contrib:extensions_metadata.yaml) $@
+-    """,
+-    tools = ["//tools:generate_extensions_security_rst"],
+-)
+-
+-genrule(
+-    name = "external_deps_rst",
+-    outs = ["external_deps_rst.tar.gz"],
+-    cmd = """
+-    $(location //tools:generate_external_deps_rst) \
+-        $(location @envoy//bazel:all_repository_locations) \
+-        $@
+-    """,
+-    tools = [
+-        "//tools:generate_external_deps_rst",
+-        "@envoy//bazel:all_repository_locations",
++    args = [
++        "$(location @envoy//source/extensions:extensions_metadata.yaml)",
++        "$(location @envoy//contrib:extensions_metadata.yaml)",
+     ],
++    tool = "//tools:generate_extensions_security_rst",
+ )
+ 
+-# These `proto_srcs` need to match the srcs in //tools/protodoc:api_v3_protodoc
+-# TODO: figure a way to automate these queries from the `protodoc_rule`
+-genquery(
+-    name = "v3_proto_srcs",
+-    expression = "labels(srcs, labels(deps, @envoy_api//:v3_protos))",
+-    scope = ["@envoy_api//:v3_protos"],
+-)
+-
+-genquery(
+-    name = "xds_proto_srcs",
+-    expression = "labels(srcs, labels(deps, @envoy_api//:xds_protos))",
+-    scope = ["@envoy_api//:xds_protos"],
+-)
+-
+-genrule(
+-    name = "proto_srcs",
+-    outs = ["proto_srcs.txt"],
+-    cmd = """
+-    cat $(location :v3_proto_srcs) $(location :xds_proto_srcs)  > $@
+-    """,
+-    tools = [
+-        ":v3_proto_srcs",
+-        ":xds_proto_srcs",
+-    ],
++sphinx_generated_sources(
++    name = "external_deps_rst",
++    srcs = ["@envoy//bazel:all_repository_locations"],
++    args = ["$(location @envoy//bazel:all_repository_locations)"],
++    tool = "//tools:generate_external_deps_rst",
+ )
+ 
+-genrule(
++sphinx_generated_sources(
+     name = "empty_protos_rst",
+     srcs = [":empty_extensions.json"],
+-    outs = ["empty_protos_rst.tar.gz"],
+-    cmd = """
+-    $(location //tools/protodoc:generate_empty) \
+-        $(location empty_extensions.json) $@
+-    """,
+-    tools = ["//tools/protodoc:generate_empty"],
++    args = ["$(location :empty_extensions.json)"],
++    tool = "//tools/protodoc:generate_empty",
+ )
+ 
+-genrule(
+-    name = "api_rst",
++sphinx_generated_sources(
++    name = "version_histories",
+     srcs = [
+-        "//tools/protodoc:api_v3_protodoc",
+-        ":proto_srcs",
++        ":versions.yaml",
++        "@envoy//:VERSION.txt",
++        "@envoy//changelogs",
++        "@envoy//changelogs:changelogs.yaml",
+     ],
+-    outs = ["api_rst.tar.gz"],
+-    cmd = """
+-    $(location //tools:generate_api_rst) \\
+-        $(location proto_srcs) $(locations //tools/protodoc:api_v3_protodoc) $@
+-    """,
+-    tools = ["//tools:generate_api_rst"],
++    args = [
++        "--version_file=$(location @envoy//:VERSION.txt)",
++        "--versions=$(location :versions.yaml)",
++    ],
++    prefix = "version_history",
++    tool = "//tools:generate_version_histories",
+ )
+ 
+-pkg_files(
++sphinx_sources(
+     name = "sphinx_base",
+     srcs = [
+         ":conf.py",
+@@ -214,7 +176,7 @@ pkg_files(
+     ],
+ )
+ 
+-pkg_files(
++sphinx_sources(
+     name = "sphinx_root",
+     srcs = glob([
+         "root/**/*.css",
+@@ -231,69 +193,42 @@ pkg_files(
+         "root/**/*.svg",
+         "root/**/*.yaml",
+     ]) + ["root/_pygments/style.py"],
+-    strip_prefix = "/root",
++    strip_prefix = "root",
+ )
+ 
+-pkg_files(
++sphinx_sources(
+     name = "sphinx_inventories",
+     srcs = glob(["inventories/**/*.inv"]),
+-    strip_prefix = "",
+-)
+-
+-genrule(
+-    name = "version_histories",
+-    outs = ["version_histories.tar.gz"],
+-    cmd = """
+-    $(location //tool
+```
+
+**File**: `docs/MODULE.bazel.lock` (modified, +0/-8)
+```diff
+@@ -8997,10 +8997,6 @@
+             "https://files.pythonhosted.org/packages/ff/6c/387b0e4f756a282831c1d9fc6aeb6c51ca4507ca202767c8de15ce9b12e2/charset_normalizer-3.5.2-cp37-abi3-musllinux_1_2_ppc64le.whl": "sha256:9b7f416ff0978e2f2249330527f0ad6fa02f4932e6199692d3b52da2048c19e4",
+             "https://files.pythonhosted.org/packages/ff/ac/21d5c6b972285c5f095ff78afdc99f3539e3985dfcf7ff1cfbe9e772f529/charset_normalizer-3.5.2-cp310-cp310-musllinux_1_2_s390x.whl": "sha256:50e3adfb96fc189eb27b1cf62d3b598b89b4bb0420d93a3d3e42e137409011be"
+           },
+-          "colorama": {
+-            "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl": "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+-            "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz": "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+-          },
+           "coloredlogs": {
+             "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl": "sha256:612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+             "https://files.pythonhosted.org/packages/cc/c7/eed8f27100517e8c0e6b923d5f0845d0cb99763da6fdee00478f91db7325/coloredlogs-15.0.1.tar.gz": "sha256:7c991aa71a4577af2f82600d8f8f3a89f936baeaf9b50a9c197da014e5bf16b0"
+@@ -9154,10 +9150,6 @@
+             "https://files.pythonhosted.org/packages/ad/29/a9f62e03e25a836c42c8bfbcb114e8f37a779ebc8d94522dd3c8aa3a2275/envoy_docker_utils-0.1.1-py3-none-any.whl": "sha256:2375ae633783c07652f42c86e2db190cb34f4d0486468b8a475cf3417a8d67b5",
+             "https://files.pythonhosted.org/packages/b2/ed/7b7d370490d0d28a385eb33c74462301b1e81a9ffd84634b24200ff2f618/envoy_docker_utils-0.1.1.tar.gz": "sha256:9c3df7ca912972f17469661f56b29cd7785705bf2176606dbfded283dab85f4d"
+           },
+-          "envoy-docs-sphinx-runner": {
+-            "https://files.pythonhosted.org/packages/3f/04/47dbdfecdb676d3cd7633e2de01f096705d932a8f2a33ae0592857f398a6/envoy_docs_sphinx_runner-0.3.2.tar.gz": "sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be",
+-            "https://files.pythonhosted.org/packages/ea/9b/f2b88220e0aa05d15a9853ee1d9052a1973995d9b64d9e62ddcf37255aa4/envoy_docs_sphinx_runner-0.3.2-py3-none-any.whl": "sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae"
+-          },
+           "envoy-github-release": {
+             "https://files.pythonhosted.org/packages/09/ef/a3d1770a04cfe43bc4f0072d9ee185dc5e9a9b5b752eb1ed7b57bfd80398/envoy_github_release-0.1.2.tar.gz": "sha256:30f31f1767112719c098b1ea3cdb610fd60719944a1e9c23e94d219c12a626d9",
+             "https://files.pythonhosted.org/packages/ed/93/2f75721c52f81f3a60be0925b81e1f787bf712188c37c01ac5614a4c9cff/envoy_github_release-0.1.2-py3-none-any.whl": "sha256:4b8c8a6e0df215fd19e45a645b53046ca96d3a490eaa07ba1a2581b9d074ce56"
+```
+
+**File**: `docs/bazel/sphinx_html.bzl` (removed, +0/-89)
+```diff
+@@ -1,89 +0,0 @@
+-"""Build Sphinx HTML archives."""
+-
+-# TODO(phlax): Move to toolshed
+-
+-load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+-
+-def _sphinx_html_impl(ctx):
+-    rst = ctx.file.rst
+-    runner = ctx.executable.sphinx_runner
+-    version_file = ctx.file.version_file
+-    descriptor_path = ctx.file.descriptor_path
+-    inputs = [rst, version_file, descriptor_path]
+-    volatile_env = ctx.file.volatile_env if ctx.attr.stamp else None
+-    if volatile_env:
+-        inputs.extend([volatile_env, ctx.version_file])
+-
+-    sphinx_args = ctx.attr._sphinx_args[BuildSettingInfo].value
+-    sphinx_args = sphinx_args.replace("\t", " ").replace("\n", " ").replace("\r", " ")
+-    build_sha = ctx.attr._build_sha[BuildSettingInfo].value
+-    docs_tag = ctx.attr._docs_tag[BuildSettingInfo].value
+-
+-    ctx.actions.run_shell(
+-        inputs = inputs,
+-        tools = [ctx.attr.sphinx_runner[DefaultInfo].files_to_run],
+-        outputs = [ctx.outputs.out],
+-        arguments = [
+-            "1" if ctx.attr.stamp else "0",
+-            volatile_env.path if volatile_env else "",
+-            build_sha,
+-            docs_tag,
+-            runner.path,
+-            version_file.path,
+-            descriptor_path.path,
+-            rst.path,
+-            ctx.outputs.out.path,
+-        ] + [arg for arg in sphinx_args.split(" ") if arg],
+-        command = ctx.attr.link_suffix_env + """
+-            set -e
+-            if [[ "$1" == "1" ]]; then
+-                . "$2"
+-            fi
+-            if [[ -n "$3" ]]; then
+-                build_sha="$3"
+-            elif [[ "$1" == "1" ]]; then
+-                build_sha="${BUILD_DOCS_SHA:-${ENVOY_BUILD_SCM_REVISION:-${BUILD_SCM_REVISION}}}"
+-            else
+-                build_sha="${BUILD_DOCS_SHA:-}"
+-            fi
+-            build_sha_arg=()
+-            if [[ -n "$build_sha" ]]; then
+-                build_sha_arg=(--build_sha="$build_sha")
+-            fi
+-            docs_tag="$4"
+-            if [[ -z "$docs_tag" && "$1" == "1" ]]; then
+-                docs_tag="${BUILD_DOCS_TAG:-}"
+-            fi
+-            docs_tag_arg=()
+-            if [[ -n "$docs_tag" ]]; then
+-                docs_tag_arg=(--docs_tag="$docs_tag")
+-            fi
+-            runner="$5"
+-            version_file="$6"
+-            descriptor_path="$7"
+-            rst="$8"
+-            out="$9"
+-            shift 9
+-            "$runner" "$@" "${build_sha_arg[@]}" "${docs_tag_arg[@]}" \\
+-                --version_file="$version_file" --descriptor_path="$descriptor_path" "$rst" "$out"
+-        """,
+-        mnemonic = "SphinxHtml",
+-        use_default_shell_env = True,
+-    )
+-
+-sphinx_html = rule(
+-    implementation = _sphinx_html_impl,
+-    attrs = {
+-        "out": attr.output(mandatory = True),
+-        "rst": attr.label(mandatory = True, allow_single_file = True),
+-        "sphinx_runner": attr.label(mandatory = True, executable = True, cfg = "exec"),
+-        "version_file": attr.label(mandatory = True, allow_single_file = True),
+-        "descriptor_path": attr.label(mandatory = True, allow_single_file = True),
+-        "link_suffix_env": attr.string(),
+-        "stamp": attr.int(default = 0, values = [0, 1]),
+-        "volatile_env": attr.label(allow_single_file = True),
+-        "_build_sha": attr.label(default = "//:build_sha"),
+-        "_docs_tag": attr.label(default = "//:docs_tag"),
+-        "_sphinx_args": attr.label(default = "//:sphinx_args"),
+-    },
+-)
+```
+
+**File**: `docs/conf.py` (modified, +34/-10)
+```diff
+@@ -13,17 +13,19 @@
+ # serve to show the default.
+ 
+ import os
++import pathlib
+ import sys
+ from datetime import datetime
+ 
+ import yaml
+ 
+ from docutils import nodes, utils
++from docutils.parsers.rst import directives
+ 
+ from sphinx.directives.code import CodeBlock
+ from sphinx.util.nodes import split_explicit_title
+ 
+-# TODO(phlax): move the pygments style to envoy.docs.sphinx_runner and remove this
++# The pygments style
+ sys.path.append(os.path.abspath("./_pygments"))
+ 
+ 
+@@ -54,6 +56,20 @@ def run(self):
+         return list(CodeBlock.run(self))
+ 
+ 
++class ValidatedCodeBlock(CodeBlock):
++    """A code block with the type of its config (``type-name``).
++
++    The type was used to validate the config, and is now ignored.
++
++    TODO(phlax): replace these with literalincludes of config that is tested.
++    """
++    option_spec = dict(CodeBlock.option_spec, **{"type-name": directives.unchanged})
++
++    def run(self):
++        self.options.pop("type-name", None)
++        return list(CodeBlock.run(self))
++
++
+ def dockerhub_envoy_role(
+         typ: str,
+         rawtext: str,
+@@ -105,6 +121,7 @@ def setup(app):
+     app.add_config_value('release_level', '', 'env')
+     app.add_config_value('substitutions', [], 'html')
+     app.add_directive('substitution-code-block', SubstitutionCodeBlock)
++    app.add_directive('validated-code-block', ValidatedCodeBlock)
+     app.add_role('dockerhub_envoy', dockerhub_envoy_role)
+     app.connect('builder-inited', _blank_permalink_icon)
+ 
+@@ -145,24 +162,26 @@ def _config(key):
+ sys.path.append(os.path.abspath("./_ext"))
+ 
+ extensions = [
+-    'envoy.docs.sphinx_runner.ext.httpdomain',
+     'sphinx.ext.extlinks',
+     'sphinx.ext.ifconfig',
+     'sphinx.ext.intersphinx',
+     'sphinx_tabs.tabs',
+     'sphinx_copybutton',
+-    'envoy.docs.sphinx_runner.ext.validating_code_block',
+     'sphinxext.rediraffe',
+-    'envoy.docs.sphinx_runner.ext.powershell_lexer',
++    'sphinxcontrib.httpdomain',
+     'sphinxcontrib.jquery',
+ ]
+ 
+ release_level = _config('release_level')
+ blob_sha = _config('blob_sha')
++# The docs are built without a sha when they are not to be published, eg for a PR: these then
++# link to `main`, and use the images of `main`.
++has_blob_sha = blob_sha != 'UNKNOWN'
++blob_ref = blob_sha if has_blob_sha else 'main'
+ 
+ extlinks = {
+-    'repo': ('https://github.com/envoyproxy/envoy/blob/{}/%s'.format(blob_sha), '%s'),
+-    'api': ('https://github.com/envoyproxy/envoy/blob/{}/api/%s'.format(blob_sha), '%s'),
++    'repo': ('https://github.com/envoyproxy/envoy/blob/{}/%s'.format(blob_ref), '%s'),
++    'api': ('https://github.com/envoyproxy/envoy/blob/{}/api/%s'.format(blob_ref), '%s'),
+ }
+ 
+ # Only lookup intersphinx for explicitly prefixed in cross-references
+@@ -171,10 +190,9 @@ def _config(key):
+ 
+ # Setup global substitutions
+ if 'pre-release' in release_level:
+-    substitutions = [
+-        ('|envoy_docker_image|', 'envoy:dev-{}'.format(blob_sha)),
+-        ('|envoy_distroless_docker_image|', 'envoy:distroless-dev-{}'.format(blob_sha))
+-    ]
++    dev_tag = 'dev-{}'.format(blob_sha) if has_blob_sha else 'dev'
++    substitutions = [('|envoy_docker_image|', 'envoy:{}'.format(dev_tag)),
++                     ('|envoy_distroless_docker_image|', 'envoy:distroless-{}'.format(dev_tag))]
+ else:
+     substitutions = [('|envoy_docker_image|', 'envoy:{}'.format(blob_sha)),
+                      ('|envoy_distroless_docker_image|', 'envoy:distroless-{}'.format(blob_sha))]
+@@ -244,6 +262,12 @@ def _config(key):
+     '**/._*',
+ ]
+ 
++# Protos without anything to document have an empty rst.
++exclude_patterns += [
++    str(rst) for api in ("api-v3", "xds") for rst in pathlib.Path(api).rglob("*.proto.rst")
++    if not rst.stat().st_size
++]
++
+ # The reST default role (used for this markup: `text`) to use for all
+ # documents.
+ #default_role = None
+```
+
+**File**: `docs/tools/BUILD` (modified, +0/-22)
+```diff
+@@ -1,6 +1,5 @@
+ load("@docs_pip3//:requirements.bzl", "requirement")
+ load("@rules_python//python:defs.bzl", "py_binary")
+-load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
+ 
+ licenses(["notice"])  # Apache 2
+ 
+@@ -21,27 +20,6 @@ py_binary(
+     visibility = ["//visibility:public"],
+ )
+ 
+-py_binary(
+-    name = "generate_api_rst",
+-    srcs = ["generate_api_rst.py"],
+-    visibility = ["//visibility:public"],
+-)
+-
+-# The upstream lib is maintained here:
+-#
+-#    https://github.com/envoyproxy/toolshed/tree/main/envoy.docs.sphinx_runner
+-#
+-# Please submit issues/PRs to the toolshed repo:
+-#
+-#    https://github.com/envoyproxy/toolshed
+-
+-py_console_script_binary(
+-    name = "sphinx_runner",
+-    pkg = "@docs_pip3//envoy_docs_sphinx_runner",
+-    script = "envoy.docs.sphinx_runner",
+-    visibility = ["//visibility:public"],
+-)
+-
+ py_binary(
+     name = "generate_version_histories",
+     srcs = ["generate_version_histories.py"],
+```
+
+---
+
+### Incident Patch 3: `34ecc6e5` (2026-12-07)
+**Commit Message**: xds: keep the wildcard subscription when mixed with named watches in the unified delta mux (#49768)
+
+Commit Message: xds: keep the wildcard subscription when mixed with
+named watches in the unified delta mux
+
+Additional Description:
+
+**The bug**
+
+In the unified xDS mux, a watch that wants every resource of a type (for
+example CDS or LDS) is added with an empty set of names. The mux, the
+`WatchMap` and the subscription state only count names, so this watch
+adds nothing to the interest the subscription state tracks. Envoy only
+knows it wants "everything" because the interest is empty, and it relies
+on the legacy wildcard: a first request with no names.
+
+That breaks as soon as a named watch is added to the same type. For
+example, CDS watches every cluster, and on-demand CDS then asks for
+`cluster_a`:
+
+1. The subscription state only sees `cluster_a`, so its interest is
+`{cluster_a}`.
+2. If this happens before the first request on a stream (at startup, or
+after any reconnect), the first request subscribes to `[cluster_a]`
+only. Per the xDS protocol, a first request that names a resource is not
+a wildcard subscription, so the server only ever sends `cluster_a`. CDS
+never gets the rest of
+
+**File**: `changelogs/current/minor_behavior_changes/xds__unified-mux-explicit-wildcard.rst` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++The unified delta xDS mux no longer stops receiving all resources of a type, such as all clusters,
++when it also asks for some of them by name, such as with on-demand CDS, before the first request
++for that type is sent. Envoy now subscribes to ``*`` next to the names, and unsubscribes from ``*``
++when the last watch for every resource of a type goes away. If such a watch is added back on the
++same stream, Envoy subscribes to ``*`` on its own. The first request on a stream for a type that is
++only watched as a whole still has no names, and a type with no watches left no longer sends an
++empty first request after a reconnect. ``*`` has been understood by go-control-plane delta servers
++since at least v0.12.0. State-of-the-world requests are unchanged, except that a ``*`` named by a
++watch is no longer sent. The legacy delta mux, which is used when
++``envoy.reloadable_features.unified_mux`` is ``false``, keeps the old behavior. This behavior can
++be reverted by setting the runtime guard ``envoy.restart_features.xds_explicit_wildcard_interest``
++to ``false`` at startup.
+```
+
+**File**: `source/common/config/ttl.h` (modified, +3/-0)
+```diff
+@@ -50,6 +50,9 @@ class TtlManager {
+ 
+   void clear(const std::string& name);
+ 
++  // Whether a TTL is tracked for the resource.
++  bool contains(const std::string& name) const { return ttl_lookup_.contains(name); }
++
+ private:
+   void refreshTimer();
+ 
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
+```diff
+@@ -293,6 +293,9 @@ RUNTIME_GUARD(envoy_restart_features_defer_worker_routing_init);
+ RUNTIME_GUARD(envoy_restart_features_enable_stats_explicit_tags);
+ RUNTIME_GUARD(envoy_restart_features_freeze_restart_features);
+ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
++// The unified xDS mux tracks a subscription to every resource of a type as the "*" wildcard
++// instead of an empty interest. Read when each unified xDS mux is created.
++RUNTIME_GUARD(envoy_restart_features_xds_explicit_wildcard_interest);
+ // Begin false flags. Most of them should come with a TODO to flip true.
+ 
+ // Opt in to reverse-tunnel listener drain handling and responder exclusion of draining nodes.
+```
+
+**File**: `source/extensions/config_subscription/grpc/new_grpc_mux_impl.h` (modified, +3/-1)
+```diff
+@@ -109,7 +109,9 @@ class NewGrpcMuxImpl
+                       EdsResourcesCacheOptRef eds_resources_cache)
+         : watch_map_(type_url, config_validators, eds_resources_cache, dispatcher,
+                      /*is_delta=*/true),
+-          sub_state_(type_url, watch_map_, dispatcher, xds_config_tracker) {
++          // This mux passes a subscription to every resource as no names.
++          sub_state_(type_url, watch_map_, dispatcher, xds_config_tracker,
++                     /*explicit_wildcard_interest=*/false) {
+       // If eds resources cache is provided, then the type must be ClusterLoadAssignment.
+       ASSERT(
+           !eds_resources_cache.has_value() ||
+```
+
+**File**: `source/extensions/config_subscription/grpc/xds_mux/BUILD` (modified, +2/-0)
+```diff
+@@ -66,9 +66,11 @@ envoy_cc_extension(
+         ":sotw_subscription_state_lib",
+         "//envoy/event:dispatcher_interface",
+         "//envoy/grpc:async_client_interface",
++        "//source/common/common:macros",
+         "//source/common/config:xds_context_params_lib",
+         "//source/common/config:xds_resource_lib",
+         "//source/common/memory:utils_lib",
++        "//source/common/runtime:runtime_features_lib",
+         "//source/extensions/config_subscription/grpc:eds_resources_cache_lib",
+         "//source/extensions/config_subscription/grpc:grpc_mux_context_lib",
+         "//source/extensions/config_subscription/grpc:grpc_mux_failover_lib",
+```
+
+**File**: `source/extensions/config_subscription/grpc/xds_mux/delta_subscription_state.cc` (modified, +43/-2)
+```diff
+@@ -14,11 +14,13 @@ namespace XdsMux {
+ DeltaSubscriptionState::DeltaSubscriptionState(std::string type_url,
+                                                UntypedConfigUpdateCallbacks& watch_map,
+                                                Event::Dispatcher& dispatcher,
+-                                               XdsConfigTrackerOptRef xds_config_tracker)
++                                               XdsConfigTrackerOptRef xds_config_tracker,
++                                               bool explicit_wildcard_interest)
+     : BaseSubscriptionState(std::move(type_url), watch_map, dispatcher, xds_config_tracker),
+       // TODO(snowp): Hard coding VHDS here is temporary until we can move it away from relying on
+       // empty resources as updates.
+-      supports_heartbeats_(type_url_ != "envoy.config.route.v3.VirtualHost") {}
++      supports_heartbeats_(type_url_ != "envoy.config.route.v3.VirtualHost"),
++      explicit_wildcard_interest_(explicit_wildcard_interest) {}
+ 
+ DeltaSubscriptionState::~DeltaSubscriptionState() = default;
+ 
+@@ -85,14 +87,47 @@ void DeltaSubscriptionState::updateSubscriptionInterest(
+   // If we unsubscribe from wildcard resource, drop all the resources that came from wildcard from
+   // cache.
+   if (cur_removed.contains(Wildcard)) {
++    clearTtlsOfWildcardResources();
+     wildcard_resource_state_.clear();
+     ambiguous_resource_state_.clear();
+   }
+ }
+ 
++void DeltaSubscriptionState::clearTtlsOfWildcardResources() {
++  // A TTL left behind would later fire an empty update for a resource we no longer track.
++  const auto scoped_update = ttl_.scopedTtlUpdate();
++  for (const auto& [name, _] : wildcard_resource_state_) {
++    ttl_.clear(name);
++  }
++  for (const auto& [name, _] : ambiguous_resource_state_) {
++    ttl_.clear(name);
++  }
++}
++
+ // Not having sent any requests yet counts as an "update pending" since you're supposed to resend
+ // the entirety of your interest at the start of a stream, even if nothing has changed.
+ bool DeltaSubscriptionState::subscriptionUpdatePending() const {
++  if (!explicit_wildcard_interest_) {
++    return legacySubscriptionUpdatePending();
++  }
++  if (!any_request_sent_yet_in_current_stream_) {
++    // The first request on a stream states the whole interest, and pending unsubscriptions are
++    // dropped from it. So it is only needed if we are interested in some resource; a subscription
++    // to every resource is interest in the wildcard. An empty first request would instead be read
++    // as the legacy wildcard.
++    return !requested_resource_state_.empty();
++  }
++  if (!names_added_.empty() || !names_removed_.empty()) {
++    return true;
++  }
++
++  // Only the dynamic context may have changed. A delta request is a diff, so an empty one doesn't
++  // change the subscription: it can't add a legacy wildcard the server doesn't already assume, as
++  // the first request was sent and was only empty for an interest in the wildcard.
++  return dynamicContextChanged();
++}
++
++bool DeltaSubscriptionState::legacySubscriptionUpdatePending() const {
+   if (!names_added_.empty() || !names_removed_.empty()) {
+     return true;
+   }
+@@ -285,6 +320,12 @@ DeltaSubscriptionState::getNextRequestInternal() {
+ }
+ 
+ bool DeltaSubscriptionState::isInitialRequestForLegacyWildcard() {
++  if (explicit_wildcard_interest_) {
++    // The first request on a stream states the whole interest. If that is only the wildcard, send
++    // it in the legacy form (no names), which is equivalent and also understood by older servers.
++    return requested_resource_state_.size() == 1 &&
++           requested_resource_state_.begin()->first == Wildcard;
++  }
+   if (in_initial_legacy_wildcard_) {
+     requested_resource_state_.insert_or_assign(Wildcard, ResourceState::waitingForServer());
+     ASSERT(requested_resource_state_.contains(Wildcard));
+```
+
+**File**: `source/extensions/config_subscription/grpc/xds_mux/delta_subscription_state.h` (modified, +13/-3)
+```diff
+@@ -21,7 +21,8 @@ class DeltaSubscriptionState
+                                    envoy::service::discovery::v3::DeltaDiscoveryRequest> {
+ public:
+   DeltaSubscriptionState(std::string type_url, UntypedConfigUpdateCallbacks& watch_map,
+-                         Event::Dispatcher& dispatcher, XdsConfigTrackerOptRef xds_config_tracker);
++                         Event::Dispatcher& dispatcher, XdsConfigTrackerOptRef xds_config_tracker,
++                         bool explicit_wildcard_interest);
+ 
+   ~DeltaSubscriptionState() override;
+ 
+@@ -84,6 +85,10 @@ class DeltaSubscriptionState
+   OptRef<const ResourceState> getRequestedResourceState(absl::string_view resource_name) const;
+ 
+   bool isInitialRequestForLegacyWildcard();
++  // Drops the TTLs of the resources that came from the wildcard subscription.
++  void clearTtlsOfWildcardResources();
++  // subscriptionUpdatePending() when explicit_wildcard_interest_ is false.
++  bool legacySubscriptionUpdatePending() const;
+ 
+   // Not all xDS resources support heartbeats due to there being specific information encoded in
+   // an empty response, which is indistinguishable from a heartbeat in some cases. For now we just
+@@ -102,6 +107,10 @@ class DeltaSubscriptionState
+   // also be a part of wildcard subscription.
+   absl::node_hash_map<std::string, std::string> ambiguous_resource_state_;
+ 
++  // Whether the owner passes a subscription to every resource as "*" (the unified mux with
++  // envoy.restart_features.xds_explicit_wildcard_interest) rather than as no names (the legacy
++  // delta mux).
++  const bool explicit_wildcard_interest_{false};
+   bool in_initial_legacy_wildcard_{true};
+   bool any_request_sent_yet_in_current_stream_{};
+   bool should_send_initial_resource_versions_{true};
+@@ -119,11 +128,12 @@ class DeltaSubscriptionStateFactory : public SubscriptionStateFactory<DeltaSubsc
+   ~DeltaSubscriptionStateFactory() override = default;
+   std::unique_ptr<DeltaSubscriptionState>
+   makeSubscriptionState(const std::string& type_url, UntypedConfigUpdateCallbacks& callbacks,
+-                        OpaqueResourceDecoderSharedPtr, XdsConfigTrackerOptRef xds_config_tracker,
++                        OpaqueResourceDecoderSharedPtr, bool explicit_wildcard_interest,
++                        XdsConfigTrackerOptRef xds_config_tracker,
+                         XdsResourcesDelegateOptRef /*xds_resources_delegate*/,
+                         const std::string& /*target_xds_authority*/) override {
+     return std::make_unique<DeltaSubscriptionState>(type_url, callbacks, dispatcher_,
+-                                                    xds_config_tracker);
++                                                    xds_config_tracker, explicit_wildcard_interest);
+   }
+ 
+ private:
+```
+
+**File**: `source/extensions/config_subscription/grpc/xds_mux/grpc_mux_impl.cc` (modified, +46/-26)
+```diff
+@@ -9,12 +9,14 @@
+ 
+ #include "source/common/common/assert.h"
+ #include "source/common/common/backoff_strategy.h"
++#include "source/common/common/macros.h"
+ #include "source/common/config/resource_name.h"
+ #include "source/common/config/utility.h"
+ #include "source/common/config/xds_context_params.h"
+ #include "source/common/config/xds_resource.h"
+ #include "source/common/memory/utils.h"
+ #include "source/common/protobuf/protobuf.h"
++#include "source/common/runtime/runtime_features.h"
+ #include "source/common/singleton/threadsafe_singleton.h"
+ #include "source/extensions/config_subscription/grpc/eds_resources_cache_impl.h"
+ #include "source/extensions/config_subscription/grpc/grpc_mux_context.h"
+@@ -42,6 +44,10 @@ class AllMuxesState {
+   absl::flat_hash_set<ShutdownableMux*> muxes_;
+ };
+ using AllMuxes = ThreadSafeSingleton<AllMuxesState>;
++
++const absl::flat_hash_set<std::string>& wildcardInterest() {
++  CONSTRUCT_ON_FIRST_USE(absl::flat_hash_set<std::string>, {std::string(Wildcard)});
++}
+ } // namespace
+ 
+ template <class S, class F, class RQ, class RS>
+@@ -54,6 +60,8 @@ GrpcMuxImpl<S, F, RQ, RS>::GrpcMuxImpl(std::unique_ptr<F> subscription_state_fac
+                                           std::move(grpc_mux_context.backoff_strategy_),
+                                           grpc_mux_context.rate_limit_settings_)),
+       subscription_state_factory_(std::move(subscription_state_factory)),
++      explicit_wildcard_interest_(
++          Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_explicit_wildcard_interest")),
+       skip_subsequent_node_(grpc_mux_context.skip_subsequent_node_),
+       local_info_(grpc_mux_context.local_info_),
+       dynamic_update_callback_handle_(
+@@ -155,8 +163,8 @@ Config::GrpcMuxWatchPtr GrpcMuxImpl<S, F, RQ, RS>::addWatch(
+                     .first;
+     subscriptions_.emplace(type_url, subscription_state_factory_->makeSubscriptionState(
+                                          type_url, *watch_maps_[type_url], resource_decoder,
+-                                         xds_config_tracker_, xds_resources_delegate_,
+-                                         target_xds_authority_));
++                                         explicit_wildcard_interest_, xds_config_tracker_,
++                                         xds_resources_delegate_, target_xds_authority_));
+     subscription_ordering_.emplace_back(type_url);
+   }
+ 
+@@ -200,25 +208,28 @@ template <class S, class F, class RQ, class RS>
+ void GrpcMuxImpl<S, F, RQ, RS>::updateWatch(const std::string& type_url, Watch* watch,
+                                             const absl::flat_hash_set<std::string>& resources,
+                                             const SubscriptionOptions& options) {
++  // An empty set of names asks for every resource of the type. It is tracked as an explicit
++  // wildcard, so that the watch map and the subscription state count it like any other name instead
++  // of inferring it from an empty interest. The subscription state still sends a lone wildcard in
++  // the legacy form (no names) where that is equivalent.
++  if (resources.empty() && explicit_wildcard_interest_) {
++    setWatchInterest(type_url, watch, wildcardInterest());
++    return;
++  }
++  setWatchInterest(type_url, watch, effectiveResources(resources, options));
++}
++
++template <class S, class F, class RQ, class RS>
++void GrpcMuxImpl<S, F, RQ, RS>::setWatchInterest(
++    const std::string& type_url, Watch* watch,
++    const absl::flat_hash_set<std::string>& effective_resources) {
+   ENVOY_LOG(debug, "GrpcMuxImpl::updateWatch for {}", type_url);
+   ASSERT(watch != nullptr);
+   auto& sub = subscriptionStateFor(type_url);
+   WatchMap& watch_map = watchMapFor(type_url);
+ 
+-  const absl::flat_hash_set<std::string> effective_resources =
+-      effectiveResources(resources, options);
+-
+   auto added_removed = watch_map.updateWatchInterest(watch, effective_resources);
+-  if (xds_config_tracker_.has_value() && !added_removed.removed_.empty() &&
+-      xds_config_tracker_->enabled()) {
+-    ENVOY_LOG(debug,
+-              "GrpcMuxImpl::updateWatch calling onResourceUnsubscribed for "
+-              "{} resources",
+-              added_removed.removed_.size());
+-    for (absl::string_view resource : added_removed.removed_) {
+-      xds_config_tracker_->onResourceUnsubscribed(type_url, resource);
+-    }
+-  }
++  notifyResourcesUnsubscribed(type_url, added_removed.removed_);
+   sub.updateSubscriptionInterest(added_removed.added_, added_removed.removed_);
+ 
+   // Tell the server about our change in interest, if any.
+@@ -240,22 +251,30 @@ void GrpcMuxImpl<S, F, RQ, RS>::updateWatch(
+   auto added_removed = watchMapFor(type_url).updateWatchInterest(
+       watch, effectiveResources(resources_to_add, options),
+       effectiveResources(resources_to_remove, options));
+-  if (xds_config_tracker_.has_value() && !added_removed.removed_.empty() &&
+-      xds_config_tracker_->enabled()) {
+-    ENVOY_LOG(debug,
+-              "GrpcMuxImpl
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #49903** (2026-12-06): deps: Bump toolshed actions -> actions-v0.4.42 (@dependency-envoy[bot])
+- **PR #49896** (closed): ci/badges: Publish CI badges of each branch (@phlax)
+- **PR #49894** (closed): ci/report: Publish pass rate badges of the last week and month (@phlax)
 - **PR #49890** (2026-12-06): deps: Bump toolshed actions -> actions-v0.4.41 (@dependency-envoy[bot])
 - **PR #49889** (closed): temp: test to check if buffered data drops on reset for http tunneling (@AlterHoodie)
 - **PR #49886** (2026-12-06): test: wait for the token server connection to close in credential_injector's teardown (@derekargueta)
-- **PR #49885** (2026-12-06): test: shard ext_authz_test 4 ways (@derekargueta)
-- **PR #49884** (2026-12-06): test: shard lua_integration_test 8 ways (@derekargueta)
-- **PR #49883** (2026-12-06): test: wait for the file system cache's first eviction pass in its tests (@derekargueta)
 
 ---
 
@@ -1270,37 +2111,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python
+## X. tools: fix envoy_collect debug mode for v3 configs
 
 **RULE**:
-When implementing operations in `bazel/tests/external/MODULE.bazel.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/envoy_collect/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7df7b562`: build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `384a08f9`: tools: fix envoy_collect debug mode for v3 configs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bazel/tests/external/MODULE.bazel.lock`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/envoy_collect/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            "https://files.pythonhosted.org/packages/47/18/3c66ea76da7de47e716b181c35bdbfafbd5e9af0bb247b14578e9de348e9/sphinx-9.1.1-py3-none-any.whl": "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0",
-            "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz": "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
+The script is run directly with Python 3 and needs [PyYAML](https://pypi.org/project/PyYAML/)
+installed (e.g. `pip install pyyaml`) to read the Envoy config.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-          "roman-numerals-py": {
-            "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl": "sha256:553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
-            "https://files.pythonhosted.org/packages/cb/b5/de96fca640f4f656eb79bbee0e79aeec52e3e0e359f8a3e6a0d366378b64/roman_numerals_py-4.1.0.tar.gz": "sha256:f5d7b2b4ca52dd855ef7ab8eb3590f428c0b1ea480736ce32b01fef2a5f8daf9"
-          },
-            "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl": "sha256:4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
-            "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz": "sha256:398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7df7b562` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `384a08f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

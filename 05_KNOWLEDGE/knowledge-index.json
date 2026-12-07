@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T14:19:00.335Z",
+  "last_updated": "2026-12-07T14:29:30.309Z",
   "total_verified_learnings": 9251,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31955,
+  "total_items": 31963,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215942,9 +215942,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9f793cb332f1a8ae2ab6152eb998c8209dd87589ed92094359e659d6fc1fefb",
+      "content_hash": "78369f2fd8ca95aa9adde096f036d3ba7f16ba23fbbc5087d725c12ba3a7cb98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:12:43.667Z"
+      "persisted_at": "2026-12-07T14:29:30.309Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -216989,8 +216989,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "7beb4ed1",
-      "content_hash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
+      "source_version": "de68359f",
+      "content_hash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217103,6 +217103,11 @@
           "number": 12630,
           "title": "build(deps): bump sphinx from 8.2.3 to 9.1.1 in /docs/tools/python",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12770,
+          "title": "fix envoy_collect debug mode for v3 configs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217110,7 +217115,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:40:34.114Z",
+      "verified_at": "2026-12-07T14:29:17.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217152,10 +217157,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "7beb4ed1",
-      "content_hash": "154a42c60bcc8196d474ee9e010a431e03f6a7b22b8d960d41aafe8d6959794e",
+      "source_version": "de68359f",
+      "content_hash": "0c3ece8ded2d2a757f6f08c03a177f8666927ffa107af8b72ba45d464df649d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:34.925Z"
+      "persisted_at": "2026-12-07T14:29:18.606Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -217164,10 +217169,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "7beb4ed1",
-      "content_hash": "8b6dcdf7461c032316322fd274f23ce4ffd4c9244442b7f00cf186a30cf24a28",
+      "source_version": "de68359f",
+      "content_hash": "9cc2fcbb91b03b564d5f3fedcb8c769c6d1a29e3f875e062d55dd1a7390e2ec4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:35.147Z"
+      "persisted_at": "2026-12-07T14:29:18.838Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217613,9 +217618,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d9ce386493857bb3bb8204aaf94215b08e2ce0e4dbcbdff6526d0d271e751df",
+      "content_hash": "ddd358f57b08fdba219bc9f430b84ed1861d0b55dc20c3498a9352436c8d2c44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:42.769Z"
+      "persisted_at": "2026-12-07T14:29:27.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217625,9 +217630,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "6048075f0e42630028b550d13f82fe6159fa8095fedcbed400c19bb0ef0fa3a3",
+      "content_hash": "c7051e7c08f0145ed4dc2a2947852bb47a1fd453ebd13fc6dc1bea6e87fa17ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:43.048Z"
+      "persisted_at": "2026-12-07T14:29:27.756Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -226122,8 +226127,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "f0e85943",
-      "content_hash": "a5361d1008eea668b074ee9f29aa8a485ecfb8433b8b5243979e2d36d5f81972",
+      "source_version": "bc2dac4e",
+      "content_hash": "77dcf5febb24b49ad4aebc733227bbb8801d5c4f755868a217f3434b5df5bae8",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -226211,6 +226216,11 @@
           "number": 12285,
           "title": "Resume GCS units after a restart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12771,
+          "title": "Move CircleCI source to API v3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226218,7 +226228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:12:30.793Z",
+      "verified_at": "2026-12-07T14:29:19.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226260,10 +226270,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "02cfdef9",
-      "content_hash": "012a81c2dac00482ddacdf2cefc8aa94ce56c8e39d24533b043a194444bc5dc8",
+      "source_version": "bc2dac4e",
+      "content_hash": "dcc288ff042b6b9473b68e217a251f8c8cbb8a0276fd113fa631d4e171e2b895",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:10:53.045Z"
+      "persisted_at": "2026-12-07T14:29:19.938Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -226272,10 +226282,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "f0e85943",
-      "content_hash": "9b505c4a1533ad0d09e87d754fbd4fae9ea4f6e7dcc26abc734b3a855a46c6b8",
+      "source_version": "bc2dac4e",
+      "content_hash": "b5d75394c000009480a85789da5ab5f04c0d82578c10cb0d751131da0c85f092",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:12:31.925Z"
+      "persisted_at": "2026-12-07T14:29:20.156Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -254425,8 +254435,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "4f6dd8a7",
-      "content_hash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
+      "source_version": "b5ba364b",
+      "content_hash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -254514,6 +254524,11 @@
           "number": 12517,
           "title": "seed the encrypted volume before waiting for the sandbox daemon",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12769,
+          "title": "add an operator tier to host SSH grants",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254521,7 +254536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:05:03.908Z",
+      "verified_at": "2026-12-07T14:29:10.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254563,10 +254578,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "4f6dd8a7",
-      "content_hash": "9d1b554867928c5ea4cfc10227b24ba669c28fddfe4f2ec9fa57083a4a33a729",
+      "source_version": "b5ba364b",
+      "content_hash": "ace5027f65b248c9e73cf130172df094f165d553897e3014d27e8b9694e38cc4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T03:05:04.763Z"
+      "persisted_at": "2026-12-07T14:29:11.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -254575,10 +254590,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "4f6dd8a7",
-      "content_hash": "264bd6e66dabf5f122c2ce994de7e55aad152b1eff57b49ac3ffa386949e5386",
+      "source_version": "b5ba364b",
+      "content_hash": "64cb6000ae3018777977a6c8a92b7d574795eb511f969808c46c4ed80dfd5f23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:05:04.994Z"
+      "persisted_at": "2026-12-07T14:29:11.824Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -254886,9 +254901,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad07f4c585d191b6c1ab08bfc24c3b60b808c00fa28de2a1e5adaae901cabcca",
+      "content_hash": "788845450592c849168473b7b4c3c8950615d7f8adddf13af52067bebeec12e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T03:05:20.811Z"
+      "persisted_at": "2026-12-07T14:29:24.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -254898,9 +254913,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fc29d6cfd5578eec2f21ebd84b7058872df85c2dbd3fa227cc30ef9105484e3",
+      "content_hash": "2f58654f7010c47396596c2896d5534e3ef63b687cb8d7cef18168da11f01d62",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:05:21.050Z"
+      "persisted_at": "2026-12-07T14:29:25.041Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -261638,9 +261653,9 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecd544da3c096511f04e1922fd654efa634175ebffaf9d1ce865ba2c2789bec9",
+      "content_hash": "ad6d65c001870c6108bc8698d684d82280e280f1c1e72ad4922098a88e38bc91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:07:01.805Z"
+      "persisted_at": "2026-12-07T14:29:30.084Z"
     },
     "learn-huggingface-microsoft-florence-2-base": {
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -444176,6 +444191,108 @@
       "content_hash": "3b81c0ca57364d26d02252df4e17c8e1123778feeb3c59e1f14904270ef00d6a",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T14:18:58.911Z"
+    },
+    "rule-12769": {
+      "learning_id": "rule-12769",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12769,
+      "title": "add an operator tier to host SSH grants",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "b5ba364b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:29:10.772Z"
+    },
+    "candidate_directive-add-an-operator-tier-to-host-ssh-grants": {
+      "item_id": "candidate_directive-add-an-operator-tier-to-host-ssh-grants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-96WP-add-an-operator-tier-to-host-ssh-grants.md",
+      "title": "add an operator tier to host SSH grants",
+      "repository": "tuist/tuist",
+      "source_version": "b5ba364b",
+      "content_hash": "dc91f5c316ff8350c1261ff968f97ac2929e6ad929d26d3f95ea79b18bc21202",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T14:29:11.355Z"
+    },
+    "rule-12770": {
+      "learning_id": "rule-12770",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12770,
+      "title": "fix envoy_collect debug mode for v3 configs",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "de68359f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:29:17.670Z"
+    },
+    "candidate_directive-fix-envoy_collect-debug-mode-for-v3-configs": {
+      "item_id": "candidate_directive-fix-envoy_collect-debug-mode-for-v3-configs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9CBC-fix-envoy_collect-debug-mode-for-v3-configs.md",
+      "title": "fix envoy_collect debug mode for v3 configs",
+      "repository": "envoyproxy/envoy",
+      "source_version": "de68359f",
+      "content_hash": "68e96965bb31e3cc572914d94c5b60cb1b1eb84a2b064ba4d01c832396449c14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T14:29:18.366Z"
+    },
+    "rule-12771": {
+      "learning_id": "rule-12771",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12771,
+      "title": "Move CircleCI source to API v3",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "bc2dac4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T14:29:19.156Z"
+    },
+    "candidate_directive-move-circleci-source-to-api-v3": {
+      "item_id": "candidate_directive-move-circleci-source-to-api-v3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9L6O-move-circleci-source-to-api-v3.md",
+      "title": "Move CircleCI source to API v3",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b01d3f042ca8c9cb0a6e4141532951096c0b679958ffa13b8d06efabe001e2ae",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T14:29:29.857Z"
+    },
+    "candidate_directive-tuist-ops-add-an-operator-tier-to-host-ssh-grants": {
+      "item_id": "candidate_directive-tuist-ops-add-an-operator-tier-to-host-ssh-grants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9H44-tuist-ops-add-an-operator-tier-to-host-ssh-grants.md",
+      "title": "tuist-ops): add an operator tier to host SSH grants",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8bfb95df616a782254e4bf7d1781d628bcc8fd03fdf05dd6e0a2fb9fa8ce90e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T14:29:24.581Z"
+    },
+    "candidate_directive-tools-fix-envoy_collect-debug-mode-for-v3-configs": {
+      "item_id": "candidate_directive-tools-fix-envoy_collect-debug-mode-for-v3-configs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9J7O-tools-fix-envoy_collect-debug-mode-for-v3-configs.md",
+      "title": "tools: fix envoy_collect debug mode for v3 configs",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d469de0416d44a8f199eaa685efedc7992429af5732dee361c32ecb6e403f745",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T14:29:27.303Z"
     }
   },
   "ai-builder-brain": {

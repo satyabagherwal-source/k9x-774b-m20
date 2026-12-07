@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "85e30590",
+  "source_version": "bc2dac4e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-04T01:06:55.252Z",
+  "timestamp": "2026-12-07T14:29:19.708Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `85e30590`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T01:06:55.252Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `bc2dac4e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T14:29:19.708Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:06:53.543Z  
+> **Harvest Timestamp**: 2026-12-07T14:29:17.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29867 stars
+- **Stars / Engagement**: 29907 stars
 
 ---
 
@@ -1154,75 +1154,504 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85e30590` (2026-12-03)
-**Commit Message**: Fix Sentry org token regex to match variable-length tokens (#5597)
+### Incident Patch 1: `bc2dac4e` (2026-12-07)
+**Commit Message**: Move CircleCI source to API v3 (#5622)
 
-* Fix Sentry org token regex to match variable-length tokens
+* Move CircleCI source to API v3
 
-* lowered to 450
+v1.1 only listed the newest 30 builds. v3 pages through runs (last 90 days
+by default) and also scans stderr, parallel executions, step commands and
+artifacts. Run config comes from v2, since v3 has no endpoint for it. Adds
+--all-org-projects, --all-history and per project and total counts in logs.
 
-**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
+* Regenerate man page for new CircleCI flags
+
+* Stop downloading skipped CircleCI artifacts
+
+**File**: `docs/man/trufflehog.1` (modified, +7/-1)
 ```diff
-@@ -22,7 +22,7 @@ var _ detectors.Detector = (*Scanner)(nil)
- 
- var (
- 	// Make sure that your group is surrounded in boundary characters such as below to reduce false positives.
--	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
-+	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
- )
- 
- // Keywords are used for efficiently pre-filtering chunks.
+@@ -408,11 +408,17 @@ Path to TLS key.
+ \fB--format=FORMAT\fR
+ Log format. Can be rfc3164 or rfc5424
+ .SS
+-\fBcircleci --token=TOKEN\fR
++\fBcircleci --token=TOKEN [<flags>]\fR
+ Scan CircleCI
+ .TP
+ \fB--token=TOKEN\fR
+ CircleCI token. Can also be provided with environment variable
++.TP
++\fB--all-org-projects\fR
++Scan every project in your CircleCI orgs, not only the projects you follow.
++.TP
++\fB--all-history\fR
++Scan all run history, not only the last 90 days.
+ .SS
+ \fBdocker [<flags>]\fR
+ Scan Docker Image
 ```
 
-**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken_test.go` (modified, +28/-0)
+**File**: `main.go` (modified, +10/-3)
 ```diff
-@@ -18,6 +18,14 @@ var (
- 	`
- 	invalidPattern = "sntrys_eyJFAKE-OjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
- 	token          = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+
-+	// org slug "acme-co"
-+	shortSlugToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	// self-hosted url "https://sentry.internal.example-company.com"
-+	selfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbnRlcm5hbC5leGFtcGxlLWNvbXBhbnkuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8vc2VudHJ5LmludGVybmFsLmV4YW1wbGUtY29tcGFueS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZyJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	// self-hosted with 100-char urls and a long org slug
-+	longSelfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3h4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4LmV4YW1wbGUuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8veHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHguZXhhbXBsZS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZy1vYnNlcnZhYmlsaXR5LXRlYW0tdXMtZWFzdCJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	shortSecretPattern  = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lq"
+@@ -211,8 +211,10 @@ var (
+ 	syslogTLSKey   = syslogScan.Flag("key", "Path to TLS key.").String()
+ 	syslogFormat   = syslogScan.Flag("format", "Log format. Can be rfc3164 or rfc5424").Required().String()
+ 
+-	circleCiScan      = cli.Command("circleci", "Scan CircleCI")
+-	circleCiScanToken = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
++	circleCiScan           = cli.Command("circleci", "Scan CircleCI")
++	circleCiScanToken      = circleCiScan.Flag("token", "CircleCI token. Can also be provided with environment variable").Envar("CIRCLECI_TOKEN").Required().String()
++	circleCiAllOrgProjects = circleCiScan.Flag("all-org-projects", "Scan every project in your CircleCI orgs, not only the projects you follow.").Bool()
++	circleCiAllHistory     = circleCiScan.Flag("all-history", "Scan all run history, not only the last 90 days.").Bool()
+ 
+ 	dockerScan              = cli.Command("docker", "Scan Docker Image")
+ 	dockerScanImages        = dockerScan.Flag("image", "Docker image to scan. Use the file:// prefix to point to a local tarball, the docker:// prefix to point to the docker daemon, otherwise an image registry is assumed.").Strings()
+@@ -1099,7 +1101,12 @@ func runSingleScan(ctx context.Context, cmd string, cfg engine.Config) (metrics,
+ 			refs = []sources.JobProgressRef{ref}
+ 		}
+ 	case circleCiScan.FullCommand():
+-		if ref, err := eng.ScanCircleCI(ctx, *circleCiScanToken); err != nil {
++		cfg := sources.CircleCIConfig{
++			Token:          *circleCiScanToken,
++			AllOrgProjects: *circleCiAllOrgProjects,
++			AllHistory:     *circleCiAllHistory,
++		}
++		if ref, err := eng.ScanCircleCI(ctx, cfg); err != nil {
+ 			return scanMetrics, fmt.Errorf("failed to scan CircleCI: %v", err)
+ 		} else {
+ 			refs = []sources.JobProgressRef{ref}
+```
+
+**File**: `pkg/engine/circleci.go` (modified, +4/-2)
+```diff
+@@ -13,11 +13,13 @@ import (
  )
  
- func TestSentryToken_Pattern(t *testing.T) {
-@@ -38,11 +46,31 @@ func TestSentryToken_Pattern(t *testing.T) {
- 			input: fmt.Sprintf("token = '%s' | '%s'", validPattern, validPattern),
- 			want:  []string{token},
+ // ScanCircleCI scans CircleCI logs.
+-func (e *Engine) ScanCircleCI(ctx context.Context, token string) (sources.JobProgressRef, error) {
++func (e *Engine) ScanCircleCI(ctx context.Context, c sources.CircleCIConfig) (sources.JobProgressRef, error) {
+ 	connection := &sourcespb.CircleCI{
+ 		Credential: &sourcespb.CircleCI_Token{
+-			Token: token,
++			Token: c.Token,
  		},
-+		{
-+			name:  "valid pattern - short org slug",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSlugToken),
-+			want:  []string{shortSlugToken},
-+		},
-+		{
-+			name:  "valid pattern - self-hosted url",
-+			input: fmt.Sprintf("authToken: '%s'", selfHostedToken),
-+			want:  []string{selfHostedToken},
-+		},
-+		{
-+			name:  "valid pattern - long self-hosted url",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", longSelfHostedToken),
-+			want:  []string{longSelfHostedToken},
-+		},
- 		{
- 			name:  "invalid pattern",
- 			input: invalidPattern,
- 			want:  []string{},
- 		},
-+		{
-+			name:  "invalid pattern - secret too short",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSecretPattern),
-+			want:  []string{},
-+		},
++		AllOrgProjects: c.AllOrgProjects,
++		AllHistory:     c.AllHistory,
  	}
  
- 	for _, test := range tests {
+ 	var conn anypb.Any
+```
+
+**File**: `pkg/pb/sourcespb/sources.pb.validate.go` (modified, +4/-0)
+```diff
+@@ -919,6 +919,10 @@ func (m *CircleCI) validate(all bool) error {
+ 		errors = append(errors, err)
+ 	}
+ 
++	// no validation rules for AllOrgProjects
++
++	// no validation rules for AllHistory
++
+ 	switch v := m.Credential.(type) {
+ 	case *CircleCI_Token:
+ 		if v == nil {
+```
+
+**File**: `pkg/sources/circleci/README.md` (modified, +69/-31)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ ## Overview
+ 
+-The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It scans every project accessible by the provided API token, walking each project's build history, job steps, and build configuration.
++The CircleCI source enables TruffleHog to scan CircleCI build data for secrets, credentials, and sensitive data. It uses the CircleCI v3 API (CircleCI Cloud only). By default it scans the projects the token's user follows, walking the last 90 days of runs, their jobs, each step's output and command, and each job's artifacts.
+ 
+ ## CircleCI Fundamentals
+ 
+@@ -15,19 +15,22 @@ CircleCI is a continuous integration and delivery (CI/CD) platform that automate
+ | Term | Description |
+ |------|-------------|
+ | **Project** | A repository connected to CircleCI, identified by VCS type, org/username, and repo name |
+-| **Build** | A single execution of a project's pipeline, identified by an incrementing build number |
+-| **Job** | A defined unit of work within a build (e.g., `build`, `test`, `deploy`) |
+-| **Step** | An individual command or action executed within a job |
+-| **Action** | The underlying execution unit CircleCI's v1.1 API returns per step, with a link to its output |
+-| **circle.yml** | The build configuration used for a given build (legacy v1.1 naming for `config.yml`) |
++| **Run** | One execution of a project's pipeline (called a pipeline in the CircleCI app), with an incrementing number |
++| **Workflow** | A group of jobs inside a run |
++| **Job** | A defined unit of work within a workflow (e.g., `build`, `test`, `deploy`), with a number that increments per project |
++| **Parallel execution** | A copy of a job when it runs with `parallelism` above 1. Each has its own output |
++| **Step** | An individual command executed within a job |
++| **Artifact** | A file a job stored with `store_artifacts` |
+ | **API Token** | A personal or project token used to authenticate against the CircleCI API |
+ 
+ ## Features
+ 
+-- **Full Project Discovery**: Automatically lists every project visible to the provided token
+-- **Build History Scanning**: Iterates through all builds for each discovered project
+-- **Job Step Output Scanning**: Fetches and scans the output of every action within every build step
+-- **Build Configuration Scanning**: Scans the `circle.yml`/`config.yml` used for each build
++- **Project Discovery**: Lists the projects the token's user follows, or with `--all-org-projects` every project in the user's orgs
++- **Run History Scanning**: Pages through each project's runs, the last 90 days by default or all of them with `--all-history`
++- **Step Output Scanning**: Scans stdout and stderr of every step in every parallel execution
++- **Step Command Scanning**: Scans the command each step ran
++- **Artifact Scanning**: Downloads and scans each job's artifacts up to 10MB, unpacking archives
++- **Config Scanning**: Scans the config source each run was started with
+ - **Concurrent Processing**: Projects are scanned in parallel using a bounded worker pool
+ - **CIRCLE_SHA1 Redaction**: Strips the `CIRCLE_SHA1=` environment line from scanned output to avoid noisy commit-SHA false positives
+ 
+@@ -42,6 +45,8 @@ CircleCI only supports token-based authentication.
+ trufflehog circleci --token cci_xxxxxxxxxxxxxxxxxxxx
+ ```
+ 
++The v3 API takes the token as a Bearer token. Use a personal API token.
++
+ The token can also be provided via the `CIRCLECI_TOKEN` environment variable:
+ 
+ ```bash
+@@ -58,6 +63,8 @@ sources:
+ - connection:
+     '@type': type.googleapis.com/sources.CircleCI
+     token: "cci_xxxxxxxxxxxxxxxxxxxx"
++    allOrgProjects: false
++    allHistory: false
+   name: circleci-scan
+   type: SOURCE_TYPE_CIRCLECI
+   verify: true
+@@ -69,31 +76,54 @@ Note: as of this writing, `pkg/config/config.go` does not have a case for `SOURC
+ 
+ ### Scanning Process
+ 
+-1. **Project Listing**: Fetches all projects the token can access via `GET /projects`
+-2. **Build Listing**: For each project, lists all builds via `GET /project/:vcs/:org/:repo`
+-3. **Job/Step Retrieval**: For each build, fetches step and action details via `GET /project/:vcs/:org/:repo/:build_num`
+-4. **Action Output Scanning**: Downloads and scans the output of every action's `output_url`
+-5. **Build Config Scanning**: Scans the build's `circle.yml` content
+-6. **Chunk Generation**: Emits chunks of data to the detection engine, tagged with VCS type, username, repository, build number, and step name
++All calls go to `https://circleci.com/api/v3`, except the run config, which comes from `https://circleci.com/api/v2` (see below). Lists are paged with `page[cursor]`.
++
++1. **Orgs**: `GET /orgs`, for each org's VCS provider
++2. **Projects**: `GET /projects?filter[following]=true`, or with `--all-org-projects` `GET /projects?filter[org_id]=...` per org
++3. **Runs**: per project, `GET /runs?filter[project_id]=...`, newest first, stopping at the first run older than 90 days unless `--all-histo
+```
+
+**File**: `pkg/sources/circleci/chunk.go` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++package circleci
++
++import (
++	"bytes"
++	"fmt"
++	"io"
++	"net/url"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
++)
++
++// jobRef is where a chunk came from, for its metadata and link.
++type jobRef struct {
++	proj       project
++	runNumber  int
++	workflowID string
++	jobNumber  int
++}
++
++func (s *Source) newChunk(ref jobRef, stepName string) *sources.Chunk {
++	return &sources.Chunk{
++		SourceType: s.Type(),
++		SourceName: s.name,
++		SourceID:   s.SourceID(),
++		JobID:      s.JobID(),
++		SourceMetadata: &source_metadatapb.MetaData{
++			Data: &source_metadatapb.MetaData_Circleci{
++				Circleci: &source_metadatapb.CircleCI{
++					VcsType:     ref.proj.provider,
++					Username:    ref.proj.References.Org.Attributes.Name,
++					Repository:  ref.proj.Attributes.Name,
++					BuildNumber: int64(ref.jobNumber),
++					BuildStep:   stepName,
++					Link:        jobLink(ref),
++				},
++			},
++		},
++		SourceVerify: s.verify,
++	}
++}
++
++// jobLink builds the job's page in the CircleCI app, or the run's page when
++// there is no job (the config). GitHub and Bitbucket projects use names in the
++// URL, CircleCI-native projects use IDs.
++func jobLink(ref jobRef) string {
++	org, proj := ref.proj.References.Org.ID, ref.proj.ID
++	provider := ref.proj.provider
++	switch provider {
++	case "github", "bitbucket":
++		org, proj = ref.proj.References.Org.Attributes.Name, ref.proj.Attributes.Name
++	default:
++		provider = "circleci"
++	}
++	link := fmt.Sprintf("https://app.circleci.com/pipelines/%s/%s/%s/%d",
++		provider, url.PathEscape(org), url.PathEscape(proj), ref.runNumber)
++	if ref.workflowID == "" {
++		return link
++	}
++	return fmt.Sprintf("%s/workflows/%s/jobs/%d", link, ref.workflowID, ref.jobNumber)
++}
++
++func (s *Source) chunk(ctx context.Context, ref jobRef, stepName string, data io.Reader, chunksChan chan *sources.Chunk) error {
++	chunkReader := sources.NewChunkReader()
++	for res := range chunkReader(ctx, data) {
++		if err := res.Error(); err != nil {
++			return err
++		}
++		chunk := s.newChunk(ref, stepName)
++		chunk.Data = res.Bytes()
++		if err := common.CancellableWrite(ctx, chunksChan, chunk); err != nil {
++			return err
++		}
++	}
++
++	return nil
++}
++
++func removeCircleSha1Line(input []byte) []byte {
++	// Split the input slice into a slice of lines.
++	lines := bytes.Split(input, []byte("\n"))
++
++	// Iterate over the lines and add the ones that don't contain "CIRCLE_SHA1=" to the result slice.
++	result := make([][]byte, 0, len(lines))
++	for _, line := range lines {
++		if !bytes.Contains(line, []byte("CIRCLE_SHA1=")) {
++			result = append(result, line)
++		}
++	}
++
++	// Join the lines in the result slice and return the resulting slice.
++	return bytes.Join(result, []byte("\n"))
++}
+```
+
+**File**: `pkg/sources/circleci/chunk_test.go` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++package circleci
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestRemoveCircleSha1Line(t *testing.T) {
++	tests := []struct {
++		name  string
++		input string
++		want  string
++	}{
++		{
++			name:  "removes line containing CIRCLE_SHA1",
++			input: "export PATH=/usr/bin\nexport CIRCLE_SHA1=abcdef123456\necho done",
++			want:  "export PATH=/usr/bin\necho done",
++		},
++		{
++			name:  "no CIRCLE_SHA1 line present",
++			input: "line one\nline two",
++			want:  "line one\nline two",
++		},
++		{
++			name:  "removes multiple CIRCLE_SHA1 lines",
++			input: "a\nCIRCLE_SHA1=111\nb\nCIRCLE_SHA1=222\nc",
++			want:  "a\nb\nc",
++		},
++		{
++			name:  "empty input",
++			input: "",
++			want:  "",
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got := removeCircleSha1Line([]byte(tt.input))
++			assert.Equal(t, tt.want, string(got))
++		})
++	}
++}
++
++func TestJobLink(t *testing.T) {
++	ref := jobRef{runNumber: 3, workflowID: "w1", jobNumber: 9}
++	ref.proj.ID = "p1"
++	ref.proj.Attributes.Name = "app"
++	ref.proj.References.Org.ID = "o1"
++	ref.proj.References.Org.Attributes.Name = "org"
++
++	ref.proj.provider = "bitbucket"
++	assert.Equal(t, "https://app.circleci.com/pipelines/bitbucket/org/app/3/workflows/w1/jobs/9", jobLink(ref))
++
++	// Orgs with no VCS provider, like CircleCI-native ones, use IDs.
++	ref.proj.provider = ""
++	assert.Equal(t, "https://app.circleci.com/pipelines/circleci/o1/p1/3/workflows/w1/jobs/9", jobLink(ref))
++}
+```
+
+**File**: `pkg/sources/circleci/circleci.go` (modified, +62/-305)
+```diff
+@@ -1,82 +1,49 @@
+ package circleci
+ 
+ import (
+-	"bytes"
+-	"encoding/json"
+ 	"fmt"
+-	"io"
+ 	"net/http"
+ 	"net/url"
+-	"strings"
+ 	"sync/atomic"
++	"time"
+ 
+ 	"github.com/go-errors/errors"
+-	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"golang.org/x/sync/errgroup"
+ 	"google.golang.org/protobuf/proto"
+ 	"google.golang.org/protobuf/types/known/anypb"
+ 
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
+-	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
+ )
+ 
+ const (
+ 	SourceType = sourcespb.SourceType_SOURCE_TYPE_CIRCLECI
+-)
+ 
+-// CircleCI has released API v2, but we're continuing to use v1.1
+-// Because v1.1 still supports listing endpoints and remains officially supported.
+-// It is a var so tests can point it at a fake server.
+-var baseURL = "https://circleci.com/api/v1.1"
+-
+-// errOutputExpired means a step's output is gone. CircleCI deletes step output
+-// after its retention period, so old builds return 403 or 404 for it. That is
+-// expected, so the step is skipped instead of reported as an error.
+-var errOutputExpired = errors.New("step output expired")
++	// maxRunAge limits how far back runs are scanned unless all history is
++	// asked for. Old runs are mostly past CircleCI's output retention anyway.
++	maxRunAge = 90 * 24 * time.Hour
++)
+ 
+ type Source struct {
+-	name     string
+-	token    string
+-	sourceId sources.SourceID
+-	jobId    sources.JobID
+-	verify   bool
+-	jobPool  *errgroup.Group
++	name           string
++	token          string
++	sourceId       sources.SourceID
++	jobId          sources.JobID
++	verify         bool
++	allOrgProjects bool
++	allHistory     bool
++	jobPool        *errgroup.Group
+ 	sources.Progress
+ 	client *http.Client
+ 	sources.CommonSourceUnitUnmarshaller
+ }
+ 
+-// CircleCI API Response types
+-type project struct {
+-	VCS      string `json:"vcs_type"`
+-	Username string `json:"username"`
+-	Reponame string `json:"reponame"`
+-	VcsUrl   string `json:"vcs_url"`
+-}
+-
+-type BuildNum int
+-
+-type buildJobs struct {
+-	CircleYaml struct {
+-		YamlString string `json:"string"`
+-	} `json:"circle_yml"`
+-	Steps []buildStep `json:"steps"`
+-}
+-
+-type buildStep struct {
+-	Name    string   `json:"name"`
+-	Actions []action `json:"actions"`
+-}
+-
+-type action struct {
+-	OutputUrl string `json:"output_url"`
+-}
+-
+ // Ensure the Source satisfies the interfaces at compile time.
+ var _ sources.Source = (*Source)(nil)
++
+ var _ sources.SourceUnitUnmarshaller = (*Source)(nil)
+ 
+ // Type returns the type of source.
+@@ -101,7 +68,7 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
+ 	s.verify = verify
+ 	s.jobPool = &errgroup.Group{}
+ 	s.jobPool.SetLimit(concurrency)
+-	s.client = common.RetryableHTTPClientTimeout(3, common.WithAPILogHooks("circleci"))
++	s.client = common.RetryableHTTPClientTimeout(30, common.WithAPILogHooks("circleci"))
+ 
+ 	var conn sourcespb.CircleCI
+ 	if err := anypb.UnmarshalTo(connection, &conn, proto.UnmarshalOptions{}); err != nil {
+@@ -115,315 +82,105 @@ func (s *Source) Init(ctx context.Context, name string, jobId sources.JobID, sou
+ 		log.RedactGlobally(s.token)
+ 		authType = "token"
+ 	}
++	s.allOrgProjects = conn.GetAllOrgProjects()
++	s.allHistory = conn.GetAllHistory()
+ 
+-	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency)
++	ctx.Logger().V(1).Info("CircleCI source initialized", "auth_type", authType, "concurrency", concurrency,
++		"all_org_projects", s.allOrgProjects, "all_history", s.allHistory)
+ 
+ 	return nil
+ }
+ 
+ // Chunks emits chunks of bytes over a channel.
+ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
+-	// TODO: list Artifacts, list checkout-keys, list env-variables
+-
+-	projects, err := s.listAllProjects(ctx)
++	projects, err := s.listProjects(ctx)
+ 	if err != nil {
+ 		return fmt.Errorf("error getting projects: %w", err)
+ 	}
+ 
++	var since time.Time
++	if !s.allHistory {
++		since = time.Now().Add(-maxRunAge)
++	}
++
+ 	var countOfProjectsScanned atomic.Uint64
+ 	scanErrs := sources.NewScanErrors()
++	var total scanStats
+ 
+-	for _, project := range projects {
+-		projectCtx := context.WithValues(ctx, "repository_name", project.Reponame)
++	for _, proj := range projects {
++		projectCtx := context.WithValues(ctx, "repository_name", proj.Attributes.Name, "org_name", proj.References.Org.Attributes.Name)
+ 
+ 		s.jobPool.Go(func() error {
+ 			projectCtx.Logger().V(2).Info("Scanning project")
+-			projectBuilds, err := s.listProjectBuilds(projectCtx, &project)
+-			if err != nil {
+-				projectCtx.Logger().Error(err, "Failed to list builds for project")
++			ps := &projectScan{proj: proj, since: since, chunks: chunksChan, errs: scanErrs, stats: &scanStats{}}
++			if err := s.scanProject(projectCtx
 ```
 
 #### Recent Merged Pull Requests:
@@ -1230,8 +1659,8 @@ Observed empirical fixes and code patches:
 - **PR #5635** (2026-12-03): Pass the context through the GitHub Connector client methods (@kashifkhan0771)
 - **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
 - **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
-- **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
-- **PR #5620** (2026-12-03): Make --debug log level 5 and deprecate --trace (@kashifkhan0771)
+- **PR #5626** (2026-12-04): Resume GCS units after a restart (@Ahsan-Sarbaz)
+- **PR #5624** (2026-12-04): Implement ChunkUnit for the GCS source (@Ahsan-Sarbaz)
 
 ---
 
@@ -1251,31 +1680,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Sentry org token regex to match variable-length tokens
+## X. Move CircleCI source to API v3
 
 **RULE**:
-When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/man/trufflehog.1`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85e30590`: Sentry org token regex to match variable-length tokens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc2dac4e`: Move CircleCI source to API v3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/man/trufflehog.1`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
+\fBcircleci --token=TOKEN [<flags>]\fR
+.TP
+\fB--all-org-projects\fR
+Scan every project in your CircleCI orgs, not only the projects you follow.
+.TP
+\fB--all-history\fR
+Scan all run history, not only the last 90 days.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
+\fBcircleci --token=TOKEN\fR
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85e30590` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc2dac4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

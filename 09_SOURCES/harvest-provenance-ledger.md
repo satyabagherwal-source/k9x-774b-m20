@@ -16914,3 +16914,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1ceef9dd` | Multi-dimensional audit evidence | 2026-12-07T14:08:09.875Z |
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `4b7a6226` | Multi-dimensional audit evidence | 2026-12-07T14:18:45.154Z |
 | `learn-github-goose3-goose3` | `https://github.com/goose3/goose3` | `a5e0a466` | Multi-dimensional audit evidence | 2026-12-07T14:18:47.438Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `b5ba364b` | Multi-dimensional audit evidence | 2026-12-07T14:29:11.058Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `de68359f` | Multi-dimensional audit evidence | 2026-12-07T14:29:17.976Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `bc2dac4e` | Multi-dimensional audit evidence | 2026-12-07T14:29:19.429Z |
