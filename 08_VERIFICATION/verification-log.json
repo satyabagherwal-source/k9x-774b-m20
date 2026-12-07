@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-Y7I7",
-    "timestamp": "2026-12-05T01:41:28.831Z",
-    "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-    "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-    "contentHash": "616e2fbd5ee62366cc8f15752b22a999a0cfb42542138a87877e6ccbfa88584b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-YEXH",
     "timestamp": "2026-12-05T01:41:38.453Z",
     "repository": "kgateway-dev/kgateway",
@@ -7490,6 +7475,21 @@
     "repository": "domcyrus/rustnet",
     "learningId": "learn-github-domcyrus-rustnet",
     "contentHash": "66ffad56392b97498d6941c9f3f080c43b3c06d579379e3f12f079c495997dd6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-XG1C",
+    "timestamp": "2026-12-07T04:32:11.376Z",
+    "repository": "topgrade-rs/topgrade",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "09584ec43befe11e8d6d8370e59c234c205ccdd2b28e33cc772bcea6aa693e5a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

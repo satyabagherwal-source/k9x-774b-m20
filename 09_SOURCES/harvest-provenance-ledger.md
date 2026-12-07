@@ -16830,3 +16830,4 @@ Every entry in this ledger must capture:
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `ea518ef3` | Multi-dimensional audit evidence | 2026-12-07T03:35:23.541Z |
 | `learn-github-bytepioneer-ai-codex-host` | `https://github.com/BytePioneer-AI/codex-host` | `84bc0489` | Multi-dimensional audit evidence | 2026-12-07T04:01:26.052Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `bd21f6e2` | Multi-dimensional audit evidence | 2026-12-07T04:21:48.642Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `94310bd7` | Multi-dimensional audit evidence | 2026-12-07T04:32:11.380Z |

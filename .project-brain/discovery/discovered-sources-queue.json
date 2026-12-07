@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T04:01:39.969Z",
+  "updated_at": "2026-12-07T04:32:22.086Z",
   "stats": {
-    "total_discovered": 15164,
-    "approved_pending_harvest": 14414,
+    "total_discovered": 15169,
+    "approved_pending_harvest": 14419,
     "harvested_count": 0,
     "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14409,
+      "COMMUNITY_AND_EXPERT": 14414,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -328388,6 +328388,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bytepioneer-ai-codex-host-learnings.md",
         "fileName": "bytepioneer-ai-codex-host-learnings.md"
+      }
+    },
+    "SRC-3C2D41439988": {
+      "id": "SRC-3C2D41439988",
+      "url": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater",
+      "title": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:32:21.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-5EBA9E92E169": {
+      "id": "SRC-5EBA9E92E169",
+      "url": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/blob/HEAD/CHANGELOG.md",
+      "title": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/blob/HEAD/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:32:21.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-D8D37596F538": {
+      "id": "SRC-D8D37596F538",
+      "url": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/compare/v6.0.1...v7.0.0",
+      "title": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/compare/v6.0.1...v7.0.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:32:21.797Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-53E66F569A6D": {
+      "id": "SRC-53E66F569A6D",
+      "url": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/pull/169",
+      "title": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/pull/169",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:32:21.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-876AF73AB62C": {
+      "id": "SRC-876AF73AB62C",
+      "url": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/pull/167",
+      "title": "https://redirect.github.com/GideonBear/jetbrains-toolbox-updater/pull/167",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:32:22.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
       }
     }
   }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T04:21:57.968Z",
-    "lastVerified": "2026-12-07T04:21:57.968Z",
+    "lastChecked": "2026-12-07T04:32:20.907Z",
+    "lastVerified": "2026-12-07T04:32:20.907Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T03:45:49.181Z",
-    "lastVerified": "2026-12-07T03:45:49.181Z",
+    "lastChecked": "2026-12-07T04:32:20.896Z",
+    "lastVerified": "2026-12-07T04:32:20.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -931,8 +931,8 @@
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T02:00:55.927Z",
-    "lastVerified": "2026-12-06T02:00:55.927Z",
+    "lastChecked": "2026-12-07T04:32:18.393Z",
+    "lastVerified": "2026-12-07T04:32:18.393Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
@@ -1154,8 +1154,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T23:13:32.624Z",
-    "lastVerified": "2026-12-06T23:13:32.624Z",
+    "lastChecked": "2026-12-07T04:32:15.893Z",
+    "lastVerified": "2026-12-07T04:32:15.893Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4549,9 +4549,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-06T03:35:39.223Z",
+    "lastChecked": "2026-12-07T04:32:13.530Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-06T03:35:39.223Z"
+    "lastVerified": "2026-12-07T04:32:13.530Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -6225,9 +6225,9 @@
   "komi-store-komi-store": {
     "name": "komi-store",
     "officialUrl": "https://github.com/komi-store/komi-store",
-    "lastChecked": "2026-12-04T08:49:14.377Z",
+    "lastChecked": "2026-12-07T04:32:10.870Z",
     "revisionIdentifier": "19eb7447",
-    "lastVerified": "2026-12-04T08:49:14.377Z"
+    "lastVerified": "2026-12-07T04:32:10.870Z"
   },
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
@@ -7360,12 +7360,12 @@
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T20:22:16.693Z",
-    "lastVerified": "2026-12-05T20:22:16.693Z",
+    "lastChecked": "2026-12-07T04:32:09.614Z",
+    "lastVerified": "2026-12-07T04:32:09.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "6f7cf672eb656bf3b0cc96c53a3448e14087aa1e2345fe6b7d74d61e2573d55c",
+    "contentHash": "09584ec43befe11e8d6d8370e59c234c205ccdd2b28e33cc772bcea6aa693e5a",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -10549,9 +10549,9 @@
   "santifer-santifer-irepair": {
     "name": "santifer-irepair",
     "officialUrl": "https://github.com/santifer/santifer-irepair",
-    "lastChecked": "2026-12-03T00:08:44.008Z",
+    "lastChecked": "2026-12-07T04:32:08.415Z",
     "revisionIdentifier": "5c1ce0b2",
-    "lastVerified": "2026-12-03T00:08:44.008Z"
+    "lastVerified": "2026-12-07T04:32:08.415Z"
   },
   "gonzalezreal-swift-markdown-ui": {
     "name": "swift-markdown-ui",

@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "d55e9472",
+    "sourceVersion": "94310bd7",
     "license": "GPL-3.0",
-    "contentHash": "6f7cf672eb656bf3b0cc96c53a3448e14087aa1e2345fe6b7d74d61e2573d55c",
-    "lastHarvestedAt": "2026-12-05T20:22:18.588Z",
+    "contentHash": "09584ec43befe11e8d6d8370e59c234c205ccdd2b28e33cc772bcea6aa693e5a",
+    "lastHarvestedAt": "2026-12-07T04:32:11.380Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {

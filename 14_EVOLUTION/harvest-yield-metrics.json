@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T04:21:48.648Z",
-  "total_cycles_completed": 15873,
-  "total_learnings_persisted": 15873,
-  "total_rules_promoted": 13744,
+  "last_updated": "2026-12-07T04:32:11.387Z",
+  "total_cycles_completed": 15874,
+  "total_learnings_persisted": 15874,
+  "total_rules_promoted": 13745,
   "history": [
-    {
-      "timestamp": "2026-12-06T02:44:47.792Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T02:44:49.820Z",
       "repository": "matthart1983/netwatch",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-07T04:21:48.648Z",
       "repository": "domcyrus/rustnet",
       "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T04:32:11.387Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
