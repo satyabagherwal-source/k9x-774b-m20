@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T17:18:34.428Z",
+    "lastChecked": "2026-12-07T18:02:02.108Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T17:18:34.428Z"
+    "lastVerified": "2026-12-07T18:02:02.108Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T17:50:55.945Z",
-    "lastVerified": "2026-12-07T17:50:55.945Z",
+    "lastChecked": "2026-12-07T18:02:06.840Z",
+    "lastVerified": "2026-12-07T18:02:06.840Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1229,22 +1229,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pingcap-tidb": {
-    "name": "tidb",
+    "name": "pingcap/tidb",
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T18:57:43.112Z",
-    "lastVerified": "2026-12-06T18:57:43.112Z",
+    "lastChecked": "2026-12-07T18:02:01.814Z",
+    "lastVerified": "2026-12-07T18:02:01.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
+    "contentHash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "86e528b3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
     "name": "freenet/freenet-core",
@@ -1367,14 +1366,14 @@
     "officialUrl": "https://github.com/Hmbown/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T06:31:14.517Z",
-    "lastVerified": "2026-12-06T06:31:14.517Z",
+    "lastChecked": "2026-12-07T18:01:53.592Z",
+    "lastVerified": "2026-12-07T18:01:53.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
+    "contentHash": "0a01bbed0c7fa32dffd0bb8d5a1407c86fbc3a36f4ffbf49c363f72f99d758be",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5057,9 +5056,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-06T16:56:14.212Z",
+    "lastChecked": "2026-12-07T18:01:59.024Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-06T16:56:14.212Z"
+    "lastVerified": "2026-12-07T18:01:59.024Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -9240,9 +9239,9 @@
   "siteline-swiftui-introspect": {
     "name": "swiftui-introspect",
     "officialUrl": "https://github.com/siteline/swiftui-introspect",
-    "lastChecked": "2026-12-05T00:14:34.927Z",
+    "lastChecked": "2026-12-07T18:01:51.481Z",
     "revisionIdentifier": "ddf68494",
-    "lastVerified": "2026-12-05T00:14:34.927Z"
+    "lastVerified": "2026-12-07T18:01:51.481Z"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {
     "name": "alesha-pro/Looped-Qwen3.8-Flash-Next",
@@ -12041,11 +12040,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mswjs-msw": {
-    "name": "msw",
+    "name": "mswjs/msw",
     "officialUrl": "https://github.com/mswjs/msw",
-    "lastChecked": "2026-12-03T11:12:12.996Z",
-    "revisionIdentifier": "0f87d469",
-    "lastVerified": "2026-12-03T11:12:12.996Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-07T18:01:54.312Z",
+    "lastVerified": "2026-12-07T18:01:54.312Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mswjs-msw",
+    "contentHash": "bc75150529a74293eda580f874e5e5c89e9e27b6c73c34f4c55227ccbd784b96",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "wcandillon-react-native-skia": {
     "name": "react-native-skia",
@@ -15057,8 +15066,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T12:43:31.085Z",
-    "lastVerified": "2026-12-07T12:43:31.085Z",
+    "lastChecked": "2026-12-07T18:01:56.988Z",
+    "lastVerified": "2026-12-07T18:01:56.988Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",

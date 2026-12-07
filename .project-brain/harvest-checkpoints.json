@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T17:50:48.645Z",
+  "last_updated": "2026-12-07T18:02:03.277Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
-      "verified_at": "2026-12-07T09:29:46.420Z",
+      "content_hash": "0a01bbed0c7fa32dffd0bb8d5a1407c86fbc3a36f4ffbf49c363f72f99d758be",
+      "verified_at": "2026-12-07T18:01:54.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T09:29:46.420Z"
+      "last_updated": "2026-12-07T18:01:54.893Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
-      "verified_at": "2026-12-04T22:12:51.001Z",
+      "content_hash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
+      "verified_at": "2026-12-07T18:02:03.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:12:51.001Z"
+      "last_updated": "2026-12-07T18:02:03.277Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -15276,14 +15276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mswjs-msw",
-      "content_hash": "9d13aee3899d966511eb360304996cc3f8f8926fce9468ada745da469329afdb",
-      "verified_at": "2026-11-28T12:35:45.654Z",
+      "content_hash": "bc75150529a74293eda580f874e5e5c89e9e27b6c73c34f4c55227ccbd784b96",
+      "verified_at": "2026-12-07T18:01:55.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T12:35:45.654Z"
+      "last_updated": "2026-12-07T18:01:55.887Z"
     },
     "signerlabs/Klee": {
       "repository": "signerlabs/Klee",

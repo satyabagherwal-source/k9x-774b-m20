@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T17:50:48.642Z",
-  "total_cycles_completed": 16007,
-  "total_learnings_persisted": 16007,
-  "total_rules_promoted": 13872,
+  "last_updated": "2026-12-07T18:02:03.274Z",
+  "total_cycles_completed": 16010,
+  "total_learnings_persisted": 16010,
+  "total_rules_promoted": 13875,
   "history": [
-    {
-      "timestamp": "2026-12-06T15:31:28.759Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T15:48:57.477Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T15:49:11.453Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T16:39:44.833Z",
       "repository": "seo-skills/seo-audit-skill",
@@ -1403,6 +1382,27 @@
       "repository": "DevExpress/testcafe",
       "learningId": "learn-github-devexpress-testcafe",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:01:54.890Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:01:55.885Z",
+      "repository": "mswjs/msw",
+      "learningId": "learn-github-mswjs-msw",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T18:02:03.274Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

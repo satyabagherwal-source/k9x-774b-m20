@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "72791552",
+  "source_version": "b9c05e66",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T20:47:01.571Z",
+  "timestamp": "2026-12-07T18:02:03.573Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `72791552`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T20:47:01.571Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `b9c05e66`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T18:02:03.573Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:46:59.960Z  
+> **Harvest Timestamp**: 2026-12-07T18:02:01.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40782 stars
+- **Stars / Engagement**: 40811 stars
 
 ---
 
@@ -1940,11 +1940,14 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #73887** (2026-11-27): **planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73782  The virtual `LOWER(TEXT)` filter can stay in TiDB when the table has a common handle. A regular TiFlash table scan carries its clustered primary index as handle metadata, so the planner's existing check skips virtual-column expansion. A correlated `EXISTS` can then be evaluated as a root semi-join.  ### What changed and how does it work?  Allow the MPP filter expansion on ordinary TiFlash scans that carry clustered primary-key metadata. Keep the existing expression and MPP protocol checks.  ### Check List  - [x] Unit test - [x] Manual test  The new planner regression fails with the old guard and passes with the fix. It verifies an MPP hash semi-join and the pushed filter on a table with a composite clustered primary key in V3. It also checks that V2 retains the existing behavior.  On a local TiDB and TiFlash pair with seeded tables, `EXPLAIN ANALYZE` placed the filter and hash semi-join in TiFlash MPP V3, and the query returned the same rows as TiKV.  ### Release note  ```release-note Fix virtual LOWER(TEXT) filter pushdown to TiFlash MPP V3 for tables with composite clustered primary keys. ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Improved distributed query planning for filters on virtual text columns in TiFlash scans of tables with composite primary keys. Eligible filters can now be evaluat
+- **Issue #74286** (2026-12-07): **OWNERS: Auto Sync OWNERS files from community membership**
+  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->    <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links to ownership guidance and community membership references.   * Refreshed the listed approvers and reviewers, including changes to membership and ordering.   * Removed inline descriptions from several approval-group entries; the listed members remain unchanged. No user-facing product behavior changes are included.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [time-and-fate](https://github.com/time-and-fate) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/release-8.5-20261207-v8.5.4/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["time-and-fate"]} -->
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/pingcap/tidb/pull/74286?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: failure by coderabbit.ai -->  > [!CAUTION] > ## Review failed >  > <!-- failure_reason_start --> > The pull request is closed. > <!-- failure_reaso
 
-- **Issue #73857** (2026-11-27): **util: preserve accumulated null rejection in hash join keys (backport #71205)**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #71197  Problem Summary:  Hash join v1 can produce incorrect `EXISTS` and `NOT EXISTS` results when ordinary equality (`=`) and null-safe equality (`<=>`) join keys contain NULLs. A later null-safe key clears the null-rejection flag set by an earlier ordinary equality key.  Backport #71205 to `feature/release-8.5-materialized-view`.  ### What changed and how does it work?  Accumulate `isNull` with logical OR in all 13 NULL-handling branches of `HashChunkSelected`, preserving null rejection across join keys. Hash bytes and row selection are unchanged; `HashContext.InitHash` resets the flags between batches.  Carry over the original unit regression for 12 NULL field types and selected/unselected rows, plus SQL cases for both key orders, `EXISTS`/`NOT EXISTS`, all-null-safe keys, and ordinary matching/nonmatching rows. The four-file patch has the same stable patch-id as the original fix; no adaptation was needed.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - 
+- **Issue #74216** (2026-12-07): **executor: extend adaptive limit scan to nested index joins**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #74215  Problem Summary:  `tidb_enable_adaptive_limit_scan` attaches an admission controller to an ordered IndexJoin under `LIMIT` only when the join's outer child is a reader. For `Limit -> IndexJoin -> IndexJoin -> reader(keep order)` nothing is attached, so both joins fetch and probe with the normal doubling batches and read far more rows than the LIMIT needs.  ### What changed and how does it work?  - `AdaptiveLimitController` gets a nested mode (`NewAdaptiveLimitNestedJoinController(config, parent)`). A nested join admits outer rows only, like the existing single-read mode, but it has no LIMIT of its own:   - it never stops itself on its output count; only the parent stops it;   - its output demand is the parent's current outer window, so its own window is that demand divided by its observed yield (no extra headroom, the parent's window already has it);   - the parent reports its window after each `ObserveJoinProgress`; `Stop` and `Reset` cascade to the child. The parent never calls the child while holding its own lock and the child never calls the parent, so the two locks are never held together. - `attachAdaptiveLimitController` walks the outer side of the Limit's IndexJoin: a chain of `AdaptiveLimitEligible` IndexLookUpJoins (projections skipped) that ends in a reader accepted by `adaptiveLimitSingleReadEligible`. Each join in the chain gets a nested controller linked to the one above it. Any other shape is lef
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,909 +1964,280 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b1bb528` (2026-11-27)
-**Commit Message**: ddl: fix affinity cleanup after out-of-place MV cutover (#73720)
+### Incident Patch 1: `5c04db44` (2026-12-07)
+**Commit Message**: ddl: persist materialized view build results for metadata retries (#74102)
 
-close pingcap/tidb#72068
+close pingcap/tidb#74055
 
-**File**: `pkg/ddl/affinity_test.go` (modified, +69/-0)
+**File**: `pkg/ddl/mview_worker.go` (modified, +217/-32)
 ```diff
-@@ -67,6 +67,7 @@ type truncateAffinityPDClient struct {
- 	lastCreatedGroups atomic.Value
- 	createCalls       atomic.Int64
- 	createFailures    atomic.Int64
-+	deleteCalls       atomic.Int64
- 	nilDeleteContext  atomic.Bool
- 	deleteHasDeadline atomic.Bool
- 	afterCreate       func(context.Context) error
-@@ -168,6 +169,7 @@ func (c *truncateAffinityPDClient) createPartially(ctx context.Context, groups m
- }
+@@ -16,6 +16,7 @@ package ddl
  
- func (c *truncateAffinityPDClient) BatchDeleteAffinityGroups(ctx context.Context, ids []string, _ bool) error {
-+	c.deleteCalls.Add(1)
- 	// Match the real HTTP client's context validation; the mock manager ignores it.
- 	if _, err := http.NewRequestWithContext(ctx, http.MethodDelete, "http://pd/affinity-groups", nil); err != nil {
- 		c.nilDeleteContext.Store(ctx == nil)
-@@ -240,6 +242,73 @@ func (s *affinityDDLTest) groupsOf(t *testing.T, info *model.TableInfo) map[stri
- 	return groups
- }
- 
-+func TestAffinityMViewOutOfPlaceCutoverCleanup(t *testing.T) {
-+	for _, tc := range []struct {
-+		name           string
-+		oldAffinity    bool
-+		shadowAffinity bool
-+		failDelete     bool
-+	}{
-+		{name: "without_affinity"},
-+		{name: "with_affinity", oldAffinity: true, shadowAffinity: true},
-+		{name: "shadow_only", shadowAffinity: true},
-+		{name: "old_only", oldAffinity: true},
-+		{name: "cleanup_failure", oldAffinity: true, shadowAffinity: true, failDelete: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			s := newAffinityDDLTest(t)
-+			s.tk.MustExec("set tidb_mview_enable = on")
-+			s.tk.MustExec("create table source (a int not null)")
-+			s.tk.MustExec("create materialized view log on source (a)")
-+			s.tk.MustExec("create materialized view mv (a, cnt) as select a, count(*) from source group by a")
-+			oldMV := s.tableInfo(t, "mv")
-+			if tc.oldAffinity {
-+				oldMV.Affinity = &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
-+				require.NoError(t, kv.RunInNewTxn(context.Background(), s.store, true, func(_ context.Context, txn kv.Transaction) error {
-+					return meta.NewMutator(txn).UpdateTable(s.schemaID, oldMV)
-+				}))
-+				require.NoError(t, affinity.CreateGroupsIfNotExists(context.Background(), s.groupsOf(t, oldMV)))
-+				require.NoError(t, s.dom.Reload())
-+			}
-+			shadowName := ast.NewCIStr("__mv_shadow_affinity_cleanup")
-+			shadow, err := ddl.BuildTableInfoWithLike(ast.Ident{Name: shadowName}, oldMV, &ast.CreateTableStmt{})
-+			require.NoError(t, err)
-+			shadow.MaterializedViewShadow = &model.MaterializedViewShadowInfo{SourceMViewID: oldMV.ID}
-+			// The cleanup decision must describe the retired table, even when the
-+			// internal DDL API is given a shadow with different affinity metadata.
-+			shadow.Affinity = nil
-+			if tc.shadowAffinity {
-+				shadow.Affinity = &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
-+			}
-+			require.NoError(t, s.dom.DDLExecutor().CreateMaterializedViewShadowTable(s.tk.Session(), s.schemaID, ast.NewCIStr("test"), shadow))
-+			shadow = s.tableInfo(t, shadowName.O)
-+			source := s.tableInfo(t, "source")
-+			sources := []model.MViewRefreshSource{{TableID: source.ID, MLogID: source.MaterializedViewBase.MLogID}}
-+			s.tk.MustExec("update mysql.tidb_mview_refresh_info set last_success_read_tso = null where mview_id = ?", oldMV.ID)
-+			s.tk.Session().SetValue(sessionctx.QueryString, "REFRESH MATERIALIZED VIEW mv COMPLETE OUT OF PLACE")
-+			s.cli.deleteCalls.Store(0)
-+			s.cli.failDelete.Store(tc.failDelete)
-+			require.NoError(t, s.dom.DDLExecutor().RefreshMaterializedViewCompleteOutOfPlaceCutover(
-+				s.tk.Session(), s.schemaID, ast.NewCIStr("test"), oldMV.Name, oldMV.ID, shadow.ID,
-+				123456789, sources, nil, 0, true, nil, false,
-+			))
-+			s.cli.failDelete.Store(false)
-+			require.Equal(t, shadow.ID, s.tableInfo(t, "mv").ID, "cleanup failure must not undo cutover")
-+			if tc.oldAffinity {
-+				require.Positive(t, s.cli.deleteCalls.Load())
-+				require.False(t, s.cli.nilDeleteContext.Load())
-+				require.True(t, s.cli.deleteHasDeadline.Load(), "post-commit cleanup must have a deadline")
-+				requireAffinityGroupsWithLabelRules(t, s.cli, s.groupsOf(t, oldMV), tc.failDelete, "only the retired MV's group is eligible for cleanup")
-+			} else {
-+				require.Zero(t, s.cli.deleteCalls.Load(), "an MV without affinity must not issue deletion RPCs")
-+			}
-+			if tc.shadowAffinity {
-+				requireAffinityGroupsWithLabelRules(t, s.cli, s.groupsOf(t, shadow), true, "cutover must preserve the replacement MV's group")
-+			}
-+		})
-+	}
-+}
-+
- func TestAffinityCancelledCreateOnEntryTooLarge(t *testing.T) {
- 	for _, action := range []model.ActionType{model.ActionCreateTable, model.ActionCreateMaterializedViewShadow} {
- 		t.Run(action.String(), func(t *testing.T) {
-```
-
-**File**: `pkg/ddl/table.go` (modified, +15/-9)
-```diff
-@@ -77,15 +77,19 @@ func (w *worker) cleanupMViewOutOfPlaceCutoverAfterCommit(jobCtx *jobContext, jo
- 		)
- 	}
- 
--	// Materialized views in Stage-1 are non-partitioned, so their table-level
--	// affinity group ID is derived directly from the old physical table ID.
--	groupID := GetTableAffinityGroupID(jobCtx.store.GetCodec(), args.OldMViewID)
--	if err := affinity.DeleteGroupsWithRetry(jobCtx.ctx, []string{groupID}); err != nil {
--		logutil.DDLLogger().Warn(
--			"failed to delete old materialized view affinity group after cutover",
--			zap.Int64("tableID", args.OldMViewID),
--			zap.Error(err),
--		)
-+	if args.OldMViewHasAffinity {
-+		// Stage-1 MVs are non-partitioned. Post-commit cleanup must not use
-+		// the step context, which may already be canceled.
-+		ctx, cancel := context.WithTimeout(jobCtx.ctx, affinityCleanupTimeout)
-+		defer cancel()
-+		groupID := GetTableAffinityGroupID(jobCtx.store.GetCodec(), args.OldMViewID)
-+		if err := affinity.DeleteGroupsWithRetry(ctx, []string{groupID}); err != nil {
-+			logutil.DDLLogger().Warn(
-+				"failed to delete old materialized view affinity group after cutover",
-+				zap.Int64("tableID", args.OldMViewID),
-+				zap.Error(err),
-+			)
-+		}
- 	}
- 
- 	// Stage-1 MVs and MLogs are non-partitioned. Retain their progress until
-@@ -2608,6 +2612,8 @@ func (w *worker) onRefreshMaterializedViewCompleteOutOfPlaceCutover(jobCtx *jobC
- 	if err := asyncNotifyEvent(jobCtx, notifier.NewMViewRefreshOutOfPlaceCutoverEvent(newMViewTblInfo, oldMViewTblInfo, newMLog, oldMLog), job, noSubJob, w.sess); err != nil {
- 		return ver, errors.Trace(err)
- 	}
-+	args.OldMViewHasAffinity = oldMViewTblInfo.Affinity != nil
-+	job.FillArgs(args)
- 	job.FinishTableJob(model.JobStateDone, model.StatePublic, ver, newMViewTblInfo)
- 	return ver, nil
- }
-```
-
-**File**: `pkg/meta/model/job_args.go` (modified, +4/-2)
-```diff
-@@ -811,18 +811,20 @@ type RefreshMaterializedViewCompleteOutOfPlaceCutoverArgs struct {
- 	ExpectedLastSuccessReadTSONull     bool                 `json:"expected_last_success_read_tso_null,omitempty"`
- 	NextRefreshUnixSeconds             *int64               `json:"next_refresh_unix_seconds,omitempty"`
- 	ShouldUpdateNextRefreshUnixSeconds bool                 `json:"should_update_next_refresh_unix_seconds,omitempty"`
-+	// OldMViewHasAffinity is recorded at cutover for post-commit cleanup.
-+	OldMViewHasAffinity bool `json:"old_mview_has_affinity,omitempty"`
- }
- 
- func (a *RefreshMaterializedViewCompleteOutOfPlaceCutoverArgs) getArgsV1(*Job) []any {
- 	return []any{a.OldMViewID, a.ShadowTableID, a.BuildReadTSO, a.ExpectedLastSuccessReadTSO,
- 		a.ExpectedLastSuccessReadTSONull, a.NextRefreshUnixSeconds, a.ShouldUpdateNextRefreshUnixSeconds,
--		a.ExpectedOldMViewRevision, a.BuildSources, a.OldMLogID, a.NewMLogID}
-+		a.ExpectedOldMViewRevision, a.BuildSources, a.OldMLogID, a.NewMLogID, a.OldMViewHasAffinity}
- }
- 
- func (a *RefreshMaterializedViewCompleteOutOfPlaceCutoverArgs) decodeV1(job *Job) error {
- 	return errors.Trace(job.decodeArgs(&a.OldMViewID, &a.ShadowTableID, &a.BuildReadTSO,
- 		&a.ExpectedLastSuccessReadTSO, &a.ExpectedLastSuccessReadTSONull, &a.NextRefreshUnixSeconds,
--		&a.ShouldUpdateNextRefreshUnixSeconds, &a.ExpectedOldMViewRevision, &a.BuildSources, &a.OldMLogID, &a.NewMLogID))
-+		&a.ShouldUpdateNextRefreshUnixSeconds, &a.ExpectedOldMViewRevision, &a.BuildSources, &a.OldMLogID, &a.NewMLogID, &a.OldMViewHasAffinity))
- }
- 
- // GetRefreshMaterializedViewCompleteOutOfPlaceCutoverArgs gets cutover args.
-```
-
-**File**: `pkg/meta/model/job_args_test.go` (modified, +1/-0)
-```diff
-@@ -701,6 +701,7 @@ func TestGetRefreshMaterializedViewCompleteOutOfPlaceCutoverArgs(t *testing.T) {
- 			ExpectedLastSuccessReadTSONull:     false,
- 			NextRefreshUnixSeconds:             &nextRefreshUnixSeconds,
- 			ShouldUpdateNextRefreshUnixSeconds: true,
-+			OldMViewHasAffinity:                true,
- 		},
- 		{
- 			OldMViewID:                         101,
-```
-
----
-
-### Incident Patch 2: `cfb54f9e` (2026-11-27)
-**Commit Message**: executor: preserve query timeout errors during result fetching (#73478)
-
-ref pingcap/tidb#68097
-
-**File**: `pkg/executor/adapter.go` (modified, +2/-0)
-```diff
-@@ -209,6 +209,8 @@ func (a *recordSet) Next(ctx context.Context, req *chunk.Chunk) (err error) {
- 
- 	err = a.stmt.next(ctx, e, req)
- 	if err != nil {
-+		// A kill can cancel an in-flight fetch after the SQLKiller check above.
-+		err = NormalizeStmtCancellationError(a.stmt.Ctx.GetSessionVars(), err)
- 		if errors.Cause(err) == context.DeadlineExceeded {
- 			if maxExecErr := checkMaxExecutionTimeExceeded(a.stmt.Ctx); maxExecErr != nil {
- 				err = maxExecErr
-```
-
-**File**: `pkg/executor/adapter_internal_test.go` (modified, +32/-0)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"github.com/pingcap/kvproto/pkg/meta_storagepb"
- 	"github.com/pingcap/tidb/pkg/domain"
- 	"github.com/pingcap/tidb/pkg/domain/infosync"
-+	"github.com/pingcap/tidb/pkg/executor/internal/exec"
- 	"github.com/pingcap/tidb/pkg/expression"
- 	"github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/parser"
-@@ -158,6 +159,37 @@ func TestRecordSetNextAfterFinish(t *testing.T) {
- 	require.True(t, exeerrors.ErrQueryInterrupted.Equal(err), err)
- }
- 
-+type recordSetNextHookExecutor struct {
-+	exec.BaseExecutor
-+	next func() error
-+}
-+
-+func (e *recordSetNextHookExecutor) Next(context.Context, *chunk.Chunk) error {
-+	return e.next()
-+}
-+
-+func TestRecordSetNextTimeoutDuringFetch(t *testing.T) {
-+	sctx := mock.NewContext()
-+	vars := sctx.GetSessionVars()
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+
-+	rs := &recordSet{
-+		stmt: &ExecStmt{Ctx: sctx},
-+		executor: &recordSetNextHookExecutor{
-+			BaseExecutor: exec.NewBaseExecutor(sctx, nil, 0),
-+			next: func() error {
-+				// Cancellation can wake a blocked fetch after the initial SQLKiller checks.
-+				vars.SQLKiller.SendKillSignal(sqlkiller.MaxExecTimeExceeded)
-+				cancel()
-+				return ctx.Err()
-+			},
-+		},
-+	}
-+	err := rs.Next(ctx, rs.NewChunk(nil))
-+	require.True(t, exeerrors.ErrMaxExecTimeExceeded.Equal(err), "%v", err)
-+}
-+
- func TestCheckMaxExecutionTimeExceededPreservesPendingKillReason(t *testing.T) {
- 	sctx := &maxExecutionTimeTestContext{
- 		Context: mock.NewContext(),
-```
-
-**File**: `pkg/server/conn_test.go` (modified, +46/-0)
-```diff
-@@ -1151,6 +1151,52 @@ func TestConnExecutionTimeout(t *testing.T) {
- 	require.NoError(t, err)
- }
- 
-+func TestConnCopRPCExecutionTimeout(t *testing.T) {
-+	store := testkit.CreateMockStore(t)
-+	tk := testkit.NewTestKit(t, store)
-+	tk.MustExec("create table test.cop_rpc_timeout (v int)")
-+	tk.MustExec("insert into test.cop_rpc_timeout values (1)")
-+	srv := CreateMockServer(t, store)
-+	defer srv.Close()
-+
-+	// The inline Cop worker delivers the error returned by SendRequest.
-+	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/distsql/TryCopLiteWorker", "return(0)")
-+	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/store/mockstore/unistore/unistoreRPCClientSendHook", "return(true)")
-+	query := append([]byte{mysql.ComQuery}, "select /*+ MAX_EXECUTION_TIME(100000) */ v from test.cop_rpc_timeout"...)
-+
-+	for _, timedOut := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("sql timeout=%t", timedOut), func(t *testing.T) {
-+			conn := CreateMockConn(t, srv)
-+			defer conn.Close()
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+
-+			var sent atomic.Bool
-+			hook := func(req *tikvrpc.Request) {
-+				if req.Type != tikvrpc.CmdCop || req.Cop().GetConnectionId() != conn.ID() || !sent.CompareAndSwap(false, true) {
-+					return
-+				}
-+				if timedOut {
-+					srv.Kill(conn.ID(), true, true, false)
-+				} else {
-+					cancel()
-+				}
-+			}
-+			previousHook := unistore.UnistoreRPCClientSendHook.Swap(&hook)
-+			t.Cleanup(func() { unistore.UnistoreRPCClientSendHook.Store(previousHook) })
-+
-+			err := conn.Dispatch(ctx, query)
-+			require.True(t, sent.Load(), "Cop RPC did not reach SendRequest")
-+			if timedOut {
-+				require.ErrorIs(t, err, exeerrors.ErrMaxExecTimeExceeded)
-+			} else {
-+				require.ErrorIs(t, err, context.Canceled)
-+			}
-+			require.NoError(t, conn.Dispatch(context.Background(), query))
-+		})
-+	}
-+}
-+
- func TestConnDMLExecutionTimeout(t *testing.T) {
- 	const dmlTimeout = 500
- 
-```
-
-**File**: `pkg/store/copr/BUILD.bazel` (modified, +3/-0)
-```diff
-@@ -106,6 +106,7 @@ go_test(
-         "//pkg/store/driver/backoff",
-         "//pkg/store/driver/error",
-         "//pkg/testkit/testsetup",
-+        "//pkg/util/dbterror/exeerrors",
-         "//pkg/util/logutil",
-         "//pkg/util/paging",
-         "//pkg/util/tiflash",
-@@ -129,7 +130,9 @@ go_test(
-         "@com_github_tikv_client_go_v2//util/async",
-         "@com_github_tikv_pd_client//:client",
-         "@com_github_tikv_pd_client//clients/gc",
-+        "@com_github_tikv_pd_client//clients/router",
-         "@com_github_tikv_pd_client//constants",
-+        "@com_github_tikv_pd_client//opt",
-         "@com_github_tikv_pd_client//pkg/caller",
-         "@org_uber_go_goleak//:goleak",
-         "@org_uber_go_zap//:zap",
-```
-
-**File**: `pkg/store/copr/batch_coprocessor.go` (modified, +7/-1)
-```diff
-@@ -39,6 +39,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/store/driver/backoff"
- 	derr "github.com/pingcap/tidb/pkg/store/driver/error"
-+	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
- 	"github.com/pingcap/tidb/pkg/util/intest"
- 	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"github.com/pingcap/tidb/pkg/util/tiflash"
-@@ -1243,7 +1244,7 @@ func (c *CopClient) sendBatch(ctx context.Context, req *kv.Request, vars *tikv.V
- 
- 	if req.MaxExecutionTime > 0 {
- 		// If MaxExecutionTime is set, we need to set the deadline for the whole batch coprocessor request context.
--		ctxWithTimeout, cancel := context.WithTimeout(bo.GetCtx(), time.Duration(req.MaxExecutionTime)*time.Millisecond)
-+		ctxWithTimeout, cancel := context.WithTimeoutCause(bo.GetCtx(), time.Duration(req.MaxExecutionTime)*time.Millisecond, exeerrors.ErrMaxExecTimeExceeded)
- 		defer cancel()
- 		bo.TiKVBackoffer().SetCtx(ctxWithTimeout)
- 	}
-@@ -1266,6 +1267,11 @@ func (c *CopClient) sendBatch(ctx context.Context, req *kv.Request, vars *tikv.V
- 	}
- 
- 	if err != nil {
-+		// Region lookup may format cancellation errors as text, losing the error chain.
-+		// Check the context cause to recover the statement timeout.
-+		if context.Cause(bo.GetCtx()) == exeerrors.ErrMaxExecTimeExceeded {
-+			return copErrorResponse{exeerrors.ErrMaxExecTimeExceeded.GenWithStackByArgs()}
-+		}
- 		return copErrorResponse{err}
- 	}
- 	it := &batchCopIterator{
-```
-
-**File**: `pkg/store/copr/coprocessor.go` (modified, +7/-2)
-```diff
-@@ -157,7 +157,7 @@ func (c *CopClient) BuildCopIterator(ctx context.Context, req *kv.Request, vars
- 	if req.MaxExecutionTime > 0 {
- 		// If the request has a MaxExecutionTime, we need to set the deadline of the context.
- 		var cancel context.CancelFunc
--		boCtx, cancel = context.WithTimeout(boCtx, time.Duration(req.MaxExecutionTime)*time.Millisecond)
-+		boCtx, cancel = context.WithTimeoutCause(boCtx, time.Duration(req.MaxExecutionTime)*time.Millisecond, exeerrors.ErrMaxExecTimeExceeded)
- 		defer func() {
- 			cancel()
- 		}()
-@@ -570,6 +570,11 @@ func buildCopTasks(bo *Backoffer, ranges *KeyRanges, opt *buildCopTaskOpt) ([]*c
- 		locs, err = cache.SplitKeyRangesByBuckets(bo, ranges)
- 	}
- 	if err != nil {
-+		// Region lookup may format cancellation errors as text, losing the error chain.
-+		// Check the context cause to recover the statement timeout.
-+		if context.Cause(ctx) == exeerrors.ErrMaxExecTimeExceeded {
-+			return nil, exeerrors.ErrMaxExecTimeExceeded.GenWithStackByArgs()
-+		}
- 		return nil, errors.Trace(err)
- 	}
- 	if opt.skipBuckets {
-@@ -1689,7 +1694,7 @@ func chooseBackoffer(ctx context.Context, backoffermap map[uint64]*Backoffer, ta
- 	var cancel context.CancelFunc
- 	boCtx := ctx
- 	if worker.req.MaxExecutionTime > 0 {
--		boCtx, cancel = context.WithTimeout(boCtx, time.Duration(worker.req.MaxExecutionTime)*time.Millisecond)
-+		boCtx, cancel = context.WithTimeoutCause(boCtx, time.Duration(worker.req.MaxExecutionTime)*time.Millisecond, exeerrors.ErrMaxExecTimeExceeded)
- 	}
- 	newbo := backoff.NewBackofferWithVars(boCtx, boMaxSleep, worker.vars)
- 	backoffermap[task.region.GetID()] = newbo
-```
-
-**File**: `pkg/store/copr/coprocessor_test.go` (modified, +101/-1)
-```diff
-@@ -29,6 +29,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/resourcegroup"
- 	"github.com/pingcap/tidb/pkg/store/driver/backoff"
- 	derr "github.com/pingcap/tidb/pkg/store/driver/error"
-+	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
- 	"github.com/pingcap/tidb/pkg/util/paging"
- 	"github.com/pingcap/tidb/pkg/util/trxevents"
- 	"github.com/stretchr/testify/require"
-@@ -39,7 +40,9 @@ import (
- 	tikvutil "github.com/tikv/client-go/v2/util"
- 	pd "github.com/tikv/pd/client"
- 	pdgc "github.com/tikv/pd/client/clients/gc"
-+	"github.com/tikv/pd/client/clients/router"
- 	"github.com/tikv/pd/client/constants"
-+	"github.com/tikv/pd/client/opt"
- 	"github.com/tikv/pd/client/pkg/caller"
- )
- 
-@@ -753,7 +756,13 @@ func TestBuildPagingTasks(t *testing.T) {
- 	require.Equal(t, tasks[0].pagingSize, paging.MinPagingSize)
- }
- 
--func TestBuildCopTaskDoesNotCancelBoCtx(t *testing.T) {
-+func TestBuildCopTaskContext(t *testing.T) {
-+	t.Run("does not cancel backoffer context", testBuildCopTaskDoesNotCancelBoCtx)
-+	t.Run("statement timeout during PD region scan", testBuildCopTasksTimeoutDuringPDRegionScan)
-+	t.Run("batch statement timeout during PD region scan", testBuildBatchCopTasksTimeoutDuringPDRegionScan)
-+}
-+
-+func testBuildCopTaskDoesNotCancelBoCtx(t *testing.T) {
- 	// nil --- 'g' --- 'n' --- 't' --- nil
- 	// <-  0  -> <- 1 -> <- 2 -> <- 3 ->
- 	mockClient, cluster, pdClient, err := testutils.NewMockTiKV("", nil)
-@@ -788,6 +797,97 @@ func TestBuildCopTaskDoesNotCancelBoCtx(t *testing.T) {
- 	require.False(t, contextDone, "buildCopTasks should not cancel bo context")
- }
- 
-+type cancelRegionScanPDClient struct {
-+	pd.Client
-+}
-+
-+func (c cancelRegionScanPDClient) WithCallerComponent(caller.Component) pd.Client {
-+	return c
-+}
-+
-+func (c cancelRegionScanPDClient) BatchScanRegions(ctx context.Context, ranges []router.KeyRange, limit int, opts ...opt.GetRegionOption) ([]*router.Region, error) {
-+	if _, ok := ctx.Deadline(); !ok {
-+		return c.Client.BatchScanRegions(ctx, ranges, limit, opts...)
-+	}
-+	<-ctx.Done()
-+	return nil, ctx.Err()
-+}
-+
-+func testBuildCopTasksTimeoutDuringPDRegionScan(t *testing.T) {
-+	mockClient, cluster, pdClient, err := testutils.NewMockTiKV("", nil)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { require.NoError(t, mockClient.Close()) })
-+	testutils.BootstrapWithSingleStore(cluster)
-+	pdCli := tikv.NewCodecPDClient(tikv.ModeTxn, cancelRegionScanPDClient{Client: pdClient})
-+	t.Cleanup(pdCli.Close)
-+	cache := NewRegionCache(tikv.NewRegionCache(pdCli))
-+	t.Cleanup(cache.Close)
-+
-+	req := &kv.Request{MaxExecutionTime: 1}
-+	worker := &copIteratorWorker{req: req}
-+	build := func(ctx context.Context) error {
-+		bo, cancel := chooseBackoffer(ctx, make(map[uint64]*Backoffer), &copTask{}, worker)
-+		defer cancel()
-+		_, err := buildTestCopTasks(bo, cache, buildCopRanges("a", "c"), req, nil)
-+		return err
-+	}
-+	t.Run("statement deadline", func(t *testing.T) {
-+		require.ErrorIs(t, build(context.Background()), exeerrors.ErrMaxExecTimeExceeded)
-+	})
-+	t.Run("caller deadline", func(t *testing.T) {
-+		ctx, cancel := context.WithTimeout(context.Background(), 0)
-+		defer cancel()
-+		err := build(ctx)
-+		require.ErrorContains(t, err, "batchScanRegion from PD failed")
-+		require.False(t, exeerrors.ErrMaxExecTimeExceeded.Equal(err))
-+	})
-+}
-+
-+func testBuildBatchCopTasksTimeoutDuringPDRegionScan(t *testing.T) {
-+	mockClient, cluster, pdClient, err := testutils.NewMockTiKV("", nil)
-+	require.NoError(t, err)
-+	testutils.BootstrapWithSingleStore(cluster)
-+	tikvStore, err := tikv.NewTestTiKVStore(mockClient, cancelRegionScanPDClient{Client: pdClient}, nil, nil, 0)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { require.NoError(t, tikvStore.Close()) })
-+	copStore, err := NewStore(tikvStore, nil)
-+	require.NoError(t, err)
-+	t.Cleanup(copStore.Close)
-+	client := &CopClient{store: copStore}
-+
-+	for _, partitioned := range []bool{false, true} {
-+		name := "non-partitioned"
-+		if partitioned {
-+			name = "partitioned"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			build := func(ctx context.Context) error {
-+				req := &kv.Request{StoreType: kv.TiFlash, MaxExecutionTime: 1}
-+				ranges := BuildKeyRanges("a", "c")
-+				if partitioned {
-+					req.PartitionIDAndRanges = []kv.PartitionIDAndRanges{{ID: 1, KeyRanges: ranges}}
-+				} else {
-+					req.KeyRanges = kv.NewNonPartitionedKeyRanges(ranges)
-+				}
-+				resp := client.sendBatch(ctx, req, kv.NewVariables(nil), &kv.ClientSendOption{})
-+				defer func() { require.NoError(t, resp.Close()) }()
-+				_, err := resp.Next(ctx)
-+				return err
-+			}
-+			t.Run("statement deadline", func(t *testing.T) {
-+				require.ErrorIs(t, build(context.Background()), exeerrors.ErrMaxExecTimeExceeded)
-+			})
-+			t.Run("caller deadline", func(t *testing.T) {
-+				ctx, cancel := context.WithTimeout(context.Background(), 0)
-+				defer cancel()
-+				err := build(ctx)
-+				require.ErrorContains(t, err, "batchScanRegion from PD failed")
-+				require.False(t, exeerrors.ErrMaxExecTimeExceeded.Equal(err))
-+			})
-+		})
-+	}
-+}
-+
-```
-
----
-
-### Incident Patch 3: `72791552` (2026-11-27)
-**Commit Message**: *: fix affinity group creation and SHOW AFFINITY (#73804)
-
-ref pingcap/tidb#72064
-
-**File**: `docs/agents/ddl/08-partition-ddl.md` (modified, +15/-10)
-```diff
-@@ -109,13 +109,14 @@ State machine (`job.SchemaState`):
- 
- Key behaviors:
- 
--- Affinity groups for replacement partitions are prepared in `StatePublic`, before
--  new partition IDs are published. Preparation uses the replacement IDs for the
--  old IDs that still match a current partition. A queued job can carry IDs that
--  an earlier truncate has replaced. Preparation errors use the rollback cleanup
--  path because PD may have created groups before its response failed. Rollback
--  deletes only replacement partition groups and uses a 10-second timeout
--  derived from the DDL owner's context so it can run after step cancellation.
-+- In `StatePublic`, the worker prepares the full set of affinity groups that
-+  will be needed after the truncate. It uses replacement IDs only for partitions
-+  that still match and backfills missing groups for untouched partitions. It
-+  persists `AffinityGroupsPrepared` in the job arguments before publishing new
-+  partition IDs. During an upgrade, `StateWriteOnly` prepares any job missing
-+  this flag before publishing. Rollback deletes only replacement groups and
-+  uses a 10-second timeout derived from the DDL owner's context so cleanup can
-+  run after step cancellation.
- - It replaces old partition IDs with new ones in table metadata:
-   - ID replacement helper: `pkg/ddl/partition.go:replaceTruncatePartitions`
- - During intermediate states, it sets flags to filter global index reads/writes correctly:
-@@ -124,9 +125,13 @@ Key behaviors:
- - The job keeps the queued ID pairs for retries and cancellation. If none of the
-   old IDs still match, no partition is replaced and existing rows are preserved.
- - At finalization, `DroppingDefinitions` limits global-index cleanup, the schema
--  diff, and delete-range GC to the partitions this job replaced. The truncate
--  notification pairs each dropped definition with the replacement ID originally
--  assigned to its old ID.
-+  diff, and delete-range GC to the partitions this job replaced. Only jobs
-+  published by an older owner without `AffinityGroupsPrepared` create groups in
-+  this step. For partition affinity they request groups for all current
-+  partitions, including untouched ones. They retry creation errors with a delay
-+  because the replacement IDs are already visible. The truncate notification
-+  pairs each dropped definition with the replacement ID originally assigned to
-+  its old ID.
- 
- ## REORGANIZE PARTITION (`ActionReorganizePartition`)
- 
-```
-
-**File**: `pkg/ddl/affinity.go` (modified, +3/-1)
-```diff
-@@ -115,7 +115,9 @@ func collectAffinityGroupIDs(groups map[string][]pdhttp.AffinityGroupKeyRange) [
- 
- // createTableAffinityGroupsInPD creates affinity groups for a table in PD.
- // With no partition definitions, it uses all partitions of the table.
--// This is a critical operation. If it fails, the DDL should fail.
-+// Callers that intend to create groups for only selected partitions must skip
-+// this call if their selection is empty. Callers must handle creation errors
-+// according to whether the DDL can still be rolled back.
- // Used by: CREATE TABLE, ALTER TABLE AFFINITY = 'xxx', TRUNCATE TABLE, TRUNCATE PARTITION.
- func createTableAffinityGroupsInPD(jobCtx *jobContext, tblInfo *model.TableInfo, partitionDefs ...model.PartitionDefinition) error {
- 	if tblInfo == nil || tblInfo.Affinity == nil {
-```
-
-**File**: `pkg/ddl/affinity_test.go` (modified, +242/-43)
-```diff
-@@ -37,6 +37,7 @@ import (
+ import (
+ 	"context"
++	"encoding/json"
+ 	"fmt"
+ 	"strings"
+ 	"time"
+@@ -25,21 +26,29 @@ import (
+ 	"github.com/pingcap/tidb/pkg/ddl/logutil"
+ 	"github.com/pingcap/tidb/pkg/ddl/notifier"
+ 	sess "github.com/pingcap/tidb/pkg/ddl/session"
++	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
++	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
+ 	"github.com/pingcap/tidb/pkg/infoschema"
+ 	"github.com/pingcap/tidb/pkg/meta"
  	"github.com/pingcap/tidb/pkg/meta/model"
  	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/terror"
+ 	"github.com/pingcap/tidb/pkg/privilege"
  	"github.com/pingcap/tidb/pkg/sessionctx"
 +	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/table"
- 	"github.com/pingcap/tidb/pkg/tablecodec"
- 	"github.com/pingcap/tidb/pkg/testkit"
-@@ -67,16 +68,19 @@ type truncateAffinityPDClient struct {
- 	lastCreatedGroups atomic.Value
- 	createCalls       atomic.Int64
- 	createFailures    atomic.Int64
-+	notFoundCreates   atomic.Int64
-+	legacyPD          atomic.Bool
-+	attemptedGroups   sync.Map
- 	deleteCalls       atomic.Int64
- 	nilDeleteContext  atomic.Bool
- 	deleteHasDeadline atomic.Bool
- 	afterCreate       func(context.Context) error
- 	// labelRules maps a group ID to its key ranges. PD stores them in a label
- 	// rule that is created and force-deleted together with the group.
- 	labelRules sync.Map
--	// partialCreateLimit, when positive, makes a creation request commit at
--	// most that many of its groups and then fail, after partialCreateSkip
--	// requests have succeeded. partialCreatedIDs records the committed IDs.
-+	// partialCreateLimit, when positive, fails a request once it commits that
-+	// many groups, after partialCreateSkip requests have succeeded.
-+	// partialCreatedIDs records the committed IDs.
- 	partialCreateLimit atomic.Int64
- 	partialCreateSkip  atomic.Int64
- 	partialCreatedIDs  atomic.Value
-@@ -92,6 +96,19 @@ func (c *truncateAffinityPDClient) requireEverCreated(t *testing.T, groups map[s
- 	}
- }
+ 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
++	"github.com/pingcap/tidb/pkg/util/backoff"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
+ 	"github.com/pingcap/tidb/pkg/util/mviewutil"
+ 	"github.com/pingcap/tidb/pkg/util/sqlescape"
+ 	"go.uber.org/zap"
+ )
  
-+// newlyRequestedGroups excludes groups that already belonged to the table.
-+func newlyRequestedGroups(
-+	requested, original map[string][]pdhttp.AffinityGroupKeyRange,
-+) map[string][]pdhttp.AffinityGroupKeyRange {
-+	newGroups := make(map[string][]pdhttp.AffinityGroupKeyRange)
-+	for id, ranges := range requested {
-+		if _, exists := original[id]; !exists {
-+			newGroups[id] = ranges
-+		}
-+	}
-+	return newGroups
-+}
-+
- func (c *truncateAffinityPDClient) labelRule(id string) ([]pdhttp.AffinityGroupKeyRange, bool) {
- 	ranges, ok := c.labelRules.Load(id)
- 	if !ok {
-@@ -109,6 +126,10 @@ func (c *truncateAffinityPDClient) CreateAffinityGroups(ctx context.Context, gro
- 		c.retryFailures.Add(-1)
- 		return nil, c.retryError.Load().(error)
- 	}
-+	if c.notFoundCreates.Load() > 0 {
-+		c.notFoundCreates.Add(-1)
-+		return nil, fmt.Errorf("request pd http api failed with status: '404 Not Found', body: 'unsupported affinity POST'")
-+	}
- 	if c.fail503Once.Swap(false) {
- 		c.createFailures.Add(1)
- 		return nil, fmt.Errorf("request pd http api failed with status: '503 Service Unavailable', body: 'injected transient creation failure'")
-@@ -118,23 +139,38 @@ func (c *truncateAffinityPDClient) CreateAffinityGroups(ctx context.Context, gro
- 		return nil, fmt.Errorf("injected affinity creation failure")
- 	}
- 	if c.partialCreateLimit.Load() > 0 && c.partialCreateSkip.Add(-1) < 0 {
--		return nil, c.createPartially(ctx, groups, int(c.partialCreateLimit.Swap(0)))
-+		return c.createPartially(ctx, groups, int(c.partialCreateLimit.Swap(0)))
- 	}
--	err := c.manager.CreateAffinityGroupsIfNotExists(ctx, groups)
--	if err == nil {
--		for id, ranges := range groups {
--			c.labelRules.LoadOrStore(id, ranges)
--			c.everCreated.Store(id, struct{}{})
-+	if c.legacyPD.Load() {
-+		conflict := false
-+		for id := range groups {
-+			c.attemptedGroups.Store(id, struct{}{})
-+			_, exists := c.labelRules.Load(id)
-+			conflict = conflict || exists
- 		}
--		c.lastCreatedGroups.Store(groups)
--		if c.failAfterCreate.Swap(false) {
--			return nil, c.exhaustCreationRetries(fmt.Errorf("injected response loss after affinity creation"))
-+		if conflict {
-+			return nil, fmt.Errorf("request pd http api failed with status: '409 Conflict', body: 'affinity group already exists'")
- 		}
--		if c.afterCreate != nil {
--			return nil, c.afterCreate(ctx)
-+	}
-+	if err := c.manager.CreateAffinityGroupsIfNotExists(ctx, groups); err != nil {
-+		return nil, err
-+	}
-+	ids := make([]string, 0, len(groups))
-+	for id, ranges := range groups {
-+		ids = append(ids, id)
-+		c.labelRules.LoadOrStore(id, ranges)
-+		c.everCreated.Store(id, struct{}{})
-+	}
-+	c.lastCreatedGroups.Store(groups)
-+	if c.failAfterCreate.Swap(false) {
-+		return nil, c.exhaustCreationRetries(fmt.Errorf("injected response loss after affinity creation"))
-+	}
-+	if c.afterCreate != nil {
-+		if err := c.afterCreate(ctx); err != nil {
-+			return nil, err
- 		}
- 	}
--	return nil, err
-+	return c.manager.GetAffinityGroups(ctx, ids)
- }
+-const materializedViewInfoDeleteBatchSize = 1000
++const (
++	materializedViewInfoDeleteBatchSize = 1000
++	mviewBuildElementType               = "_mvb_"
++)
  
- func (c *truncateAffinityPDClient) exhaustCreationRetries(err error) error {
-@@ -143,10 +179,10 @@ func (c *truncateAffinityPDClient) exhaustCreationRetries(err error) error {
- 	return err
- }
- 
--// createPartially commits the first limit groups in ID order and then fails.
-+// createPartially commits groups in ID order and fails if it reaches limit.
- // PD does this when a request spans several etcd transactions and a later one
- // fails after the earlier ones have committed.
--func (c *truncateAffinityPDClient
-```
-
-**File**: `pkg/ddl/ddl_test.go` (modified, +7/-4)
-```diff
-@@ -968,16 +968,19 @@ func TestDetectAndUpdateClassicCompatibility(t *testing.T) {
- 	t.Cleanup(func() { require.NoError(t, store.Close()) })
- 	d := &ddl{ddlCtx: &ddlCtx{ctx: ctx, store: store}}
- 
-+	originalJobVersion := model.GetJobVerInUse()
-+	originalGlobalIndexV1 := model.GetGlobalIndexV1Supported()
- 	originalDisabled := vardef.IsLegacyECDSASessionTokenDisabled()
-+	t.Cleanup(func() {
-+		model.SetJobVerInUse(originalJobVersion)
-+		model.SetGlobalIndexV1Supported(originalGlobalIndexV1)
-+		vardef.SetLegacyECDSASessionTokenDisabled(originalDisabled)
-+	})
- 	reset := func() {
- 		model.SetJobVerInUse(model.JobVersion1)
- 		model.SetGlobalIndexV1Supported(false)
- 		vardef.SetLegacyECDSASessionTokenDisabled(kerneltype.IsNextGen())
- 	}
--	t.Cleanup(func() {
--		reset()
--		vardef.SetLegacyECDSASessionTokenDisabled(originalDisabled)
--	})
- 	// other ut in the same address space might change it
- 	reset()
- 	require.Equal(t, model.JobVersion1, model.GetJobVerInUse())
-```
-
-**File**: `pkg/ddl/job_worker.go` (modified, +6/-2)
-```diff
-@@ -923,9 +923,13 @@ func (w *worker) transitOneJobStep(
- 	}
- 	jobCtx.addUnSynced(job.ID)
- 
--	// If error is non-retryable, we can ignore the sleep.
--	if runJobErr != nil && isRetryableJobError(runJobErr, job.ErrorCount) {
-+	// If error is non-retryable, we can ignore the sleep unless the job is in a
-+	// non-rollbackable state and must keep retrying to roll forward.
-+	retryableErr := runJobErr != nil && isRetryableJobError(runJobErr, job.ErrorCount)
-+	if retryableErr {
- 		metrics.RetryableErrorCount.WithLabelValues(runJobErr.Error()).Inc()
-+	}
-+	if retryableErr || (runJobErr != nil && job.State == model.JobStateRunning && !job.IsRollbackable()) {
- 		jobCtx.logger.Info("run DDL job failed, sleeps a while then retries it.",
- 			zap.Duration("waitTime", GetWaitTimeWhenErrorOccurred()), zap.Error(runJobErr))
- 		// wait a while to retry again. If we don't wait here, DDL will retry this job immediately,
-```
-
-**File**: `pkg/ddl/partition.go` (modified, +33/-11)
-```diff
-@@ -2727,7 +2727,11 @@ func (w *worker) onTruncateTablePartition(jobCtx *jobContext, job *model.Job) (i
- 	}
- 
- 	if job.IsRollingback() {
--		return convertTruncateTablePartitionJob2RollbackJob(jobCtx, job, dbterror.ErrCancelledDDLJob, tblInfo)
-+		rollbackErr := error(dbterror.ErrCancelledDDLJob)
-+		if job.Error != nil {
-+			rollbackErr = job.Error
-+		}
-+		return convertTruncateTablePartitionJob2RollbackJob(jobCtx, job, rollbackErr, tblInfo)
- 	}
- 
- 	failpoint.Inject("truncatePartCancel1", func(val failpoint.Value) {
-@@ -2741,14 +2745,19 @@ func (w *worker) onTruncateTablePartition(jobCtx *jobContext, job *model.Job) (i
- 	switch job.SchemaState {
- 	case model.StatePublic:
- 		// A queued job can still reference partitions a previous DDL has replaced.
--		_, replacements := replaceTruncatePartitions(slices.Clone(pi.Definitions), oldIDs, newIDs)
--		// Prepare the replacement groups while cancellation is still safe.
--		// Publishing new partition IDs before this succeeds can lose data if a
--		// later PD failure cancels the job instead of finishing the truncate.
--		if tblInfo.Affinity != nil && len(replacements) > 0 {
--			if err = createTableAffinityGroupsInPD(jobCtx, tblInfo, replacements...); err != nil {
-+		postDefs := slices.Clone(pi.Definitions)
-+		_, replacements := replaceTruncatePartitions(postDefs, oldIDs, newIDs)
-+		// Prepare the full post-truncate affinity group set while cancellation is
-+		// still safe. Publishing new partition IDs before this succeeds can lose
-+		// data if a later PD failure cancels the job instead of finishing the
-+		// truncate, and passing postDefs also backfills missing groups for
-+		// untouched partitions (e.g. tables created before PD supported affinity).
-+		if tblInfo.Affinity != nil {
-+			if err = createTableAffinityGroupsInPD(jobCtx, tblInfo, postDefs...); err != nil {
- 				return convertTruncateTablePartitionJob2RollbackJob(jobCtx, job, err, tblInfo)
- 			}
-+			args.AffinityGroupsPrepared = true
-+			job.FillArgs(args)
- 		}
- 		// IDsInDDLToIgnore uses these IDs to filter global index entries.
- 		pi.NewPartitionIDs = getPartitionIDsFromDefinitions(replacements)
-@@ -2759,6 +2768,19 @@ func (w *worker) onTruncateTablePartition(jobCtx *jobContext, job *model.Job) (i
- 		return updateVersionAndTableInfo(jobCtx, job, tblInfo, true)
- 	case model.StateWriteOnly:
- 		// We can still rollback here, since we have not yet started to write to the new partitions!
-+		// During a rolling upgrade, an older DDL owner can advance a job to
-+		// StateWriteOnly without preparing affinity groups. Prepare them here
-+		// before publishing new partition IDs so PD errors can still roll back
-+		// cleanly instead of retrying indefinitely in StateDeleteReorganization.
-+		if tblInfo.Affinity != nil && !args.AffinityGroupsPrepared {
-+			postDefs := slices.Clone(pi.Definitions)
-+			replaceTruncatePartitions(postDefs, oldIDs, newIDs)
-+			if err = createTableAffinityGroupsInPD(jobCtx, tblInfo, postDefs...); err != nil {
-+				return convertTruncateTablePartitionJob2RollbackJob(jobCtx, job, err, tblInfo)
-+			}
-+			args.AffinityGroupsPrepared = true
-+			job.FillArgs(args)
-+		}
- 		oldDefinitions, newDefinitions := replaceTruncatePartitions(pi.Definitions, oldIDs, newIDs)
- 		if len(newDefinitions) > 0 {
- 			if err = clearTruncatePartitionTiflashStatus(tblInfo, newDefinitions, getPartitionIDsFromDefinitions(oldDefinitions)); err != nil {
-@@ -2836,10 +2858,10 @@ func (w *worker) onTruncateTablePartition(jobCtx *jobContext, job *model.Job) (i
- 		pi.DDLState = model.StateNone
- 		pi.DDLAction = model.ActionNone
- 
--		// Also prepare groups for jobs started by an older TiDB version. The
--		// replacement is already visible, so failures here must retry rather
--		// than cancel the job and leave the partition metadata unfinished.
--		if tblInfo.Affinity != nil {
-+		// Backfill groups for all current partitions if an older owner already
-+		// published the replacement without preparing affinity groups.
-+		// Retry on failure because the replacement is already visible.
-+		if tblInfo.Affinity != nil && !args.AffinityGroupsPrepared {
- 			if err = createTableAffinityGroupsInPD(jobCtx, tblInfo); err != nil {
- 				return ver, errors.Trace(err)
- 			}
-```
-
-**File**: `pkg/ddl/rollingback.go` (modified, +11/-3)
-```diff
-@@ -364,10 +364,11 @@ func convertTruncateTablePartitionJob2RollbackJob(jobCtx *jobContext, job *model
+ func (w *worker) onCreateMaterializedViewLog(jobCtx *jobContext, job *model.Job) (ver int64, _ error) {
+ 	args, err := model.GetCreateMaterializedViewLogArgs(job)
+@@ -279,35 +288,46 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
  		return ver, nil
- 	}
- 	pi := tblInfo.Partition
-+	args, argsErr := model.GetTruncateTableArgs(job)
- 	if tblInfo.Affinity != nil && tblInfo.Affinity.Level == ast.TableAffinityLevelPartition {
- 		// PD may have created groups before the replacement IDs reached table metadata.
--		args, deleteErr := model.GetTruncateTableArgs(job)
--		if deleteErr == nil && len(args.NewPartitionIDs) != 0 {
-+		deleteErr := argsErr
-+		if deleteErr == nil && args != nil && len(args.NewPartitionIDs) != 0 {
- 			deleteErr = deleteTableAffinityGroupsWithTimeout(jobCtx, tblInfo, partitionDefinitionsFromIDs(args.NewPartitionIDs))
+ 
+ 	case model.StateWriteReorganization:
++		var buildReadTS uint64
+ 		if w.getReorgCtx(job.ID) == nil {
+-			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+-			if checkErr != nil {
+-				job.State = model.JobStateRollingback
+-				return ver, errors.Trace(checkErr)
++			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
++			if err != nil {
++				return ver, errors.Trace(err)
+ 			}
+-			if hasRows {
+-				job.State = model.JobStateRollingback
+-				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
++			if buildReadTS == 0 {
++				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
++				if checkErr != nil {
++					job.State = model.JobStateRollingback
++					return ver, errors.Trace(checkErr)
++				}
++				if hasRows {
++					job.State = model.JobStateRollingback
++					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
++				}
+ 			}
  		}
- 		if deleteErr != nil {
-@@ -380,11 +381,18 @@ func convertTruncateTablePartitionJob2RollbackJob(jobCtx *jobContext, job *model
- 		tblInfo.Partition.NewPartitionIDs = nil
- 		tblInfo.Partition.DDLAction = model.ActionNone
- 		tblInfo.Partition.DDLState = model.StateNone
-+		// Transitioning into JobStateRollingback makes runOneJobStep re-encode job
-+		// arguments, so refill the decoded args first to keep V1/V2 partition IDs intact.
-+		if argsErr == nil && args != nil {
-+			jobCtx.jobArgs = args
-+			job.FillArgs(args)
-+		}
- 		ver, err = updateVersionAndTableInfo(jobCtx, job, tblInfo, true)
- 		if err != nil {
+-		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+-		storeName := ""
+-		if jobCtx.store != nil {
+-			storeName = jobCtx.store.Name()
+-		}
+-		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
+-			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
+-		})
+-		if err != nil {
+-			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
+-				return ver, nil
++		if buildReadTS != 0 {
++			job.SnapshotVer = buildReadTS
++		} else {
++			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
++			storeName := ""
++			if jobCtx.store != nil {
++				storeName = jobCtx.store.Name()
+ 			}
+-			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
++			err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
++				return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
++			})
++			if err != nil {
++				if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
++					return ver, nil
++				}
++				if isCreateMaterializedViewCancelledErr(jobCtx, err) {
++					job.State = model.JobStateRollingback
++					return ver, nil
++				}
+ 				job.State = model.JobStateRollingback
+-				return ver, nil
++				return ver, errors.Trace(err)
+ 			}
+-			job.State = model.JobStateRollingback
+-			return ver, errors.Trace(err)
+ 		}
+ 		failpoint.Inject("mockCreateMaterializedViewPostBuildRetryableErr", func(val failpoint.Value) {
+ 			if val.(bool) {
+@@ -331,11 +351,15 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
+ 			mlogIDs = append(mlogIDs, base.MaterializedViewBase.MLogID)
+ 		}
+ 		if err = w.upsertCreateMaterializedViewRefreshInfo(jobCtx, job.SchemaName, mviewTableInfo, job.SnapshotVer); err != nil {
+-			job.State = model.JobStateRollingback
++			if !isRetryableJobError(err, job.ErrorCount) {
++				job.State = model.JobStateRollingback
++			}
  			return ver, errors.Trace(err)
  		}
--		return ver, nil
-+		job.State = model.JobStateRollingback
-+		return ver, errors.Trace(otherwiseErr)
- 	}
- 	// No change yet, just cancel the job.
- 	job.State = model.JobStateCancelled
+ 		if err := w.insertMViewRefreshSourceInfo(jobCtx, mviewTableInfo.ID, mlogIDs); err != nil {
+-			job.State = model.JobStateRollingback
++			if !isRetryableJobError(err, job.ErrorCount) {
++				job.State = model.JobStateRollingback
++			}
+ 			return ver, errors.Trace(err)
+ 		}
+ 		failpoint.InjectCall("afterCreateMaterializedVie
 ```
 
-**File**: `pkg/domain/affinity/BUILD.bazel` (modified, +1/-1)
+**File**: `pkg/ddl/tests/materializedview/BUILD.bazel` (modified, +4/-0)
 ```diff
-@@ -26,7 +26,7 @@ go_test(
+@@ -26,15 +26,19 @@ go_test(
+         "//pkg/meta/model",
+         "//pkg/parser/ast",
+         "//pkg/parser/auth",
++        "//pkg/parser/terror",
+         "//pkg/sessionctx",
+         "//pkg/table",
+         "//pkg/testkit",
+         "//pkg/testkit/testfailpoint",
+         "//pkg/testkit/testsetup",
+         "//pkg/util/mviewutil",
+         "@com_github_pingcap_failpoint//:failpoint",
++        "@com_github_pingcap_log//:log",
+         "@com_github_stretchr_testify//require",
+         "@com_github_tikv_client_go_v2//tikv",
+         "@org_uber_go_goleak//:goleak",
++        "@org_uber_go_zap//:zap",
++        "@org_uber_go_zap//zaptest/observer",
      ],
-     embed = [":affinity"],
-     flaky = True,
--    shard_count = 17,
-+    shard_count = 19,
-     deps = [
-         "//pkg/errno",
-         "//pkg/parser/terror",
+ )
+```
+
+**File**: `pkg/ddl/tests/materializedview/materialized_view_create_test.go` (modified, +278/-7)
+```diff
+@@ -25,16 +25,20 @@ import (
+ 	"time"
+ 
+ 	"github.com/pingcap/failpoint"
++	"github.com/pingcap/log"
+ 	"github.com/pingcap/tidb/pkg/ddl"
+ 	ddlsess "github.com/pingcap/tidb/pkg/ddl/session"
+ 	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
+ 	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/terror"
+ 	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
+ 	"github.com/stretchr/testify/require"
++	"go.uber.org/zap"
++	"go.uber.org/zap/zaptest/observer"
+ )
+ 
+ func newMViewTestKit(t testing.TB, store kv.Storage) *testkit.TestKit {
+@@ -419,6 +423,257 @@ func TestCreateMaterializedViewRefreshInfoUpsertFailureRollback(t *testing.T) {
+ 	require.Empty(t, baseTable.Meta().MaterializedViewBase.MViewIDs)
+ }
+ 
++func TestCreateMaterializedViewRetryUsesBuildResult(t *testing.T) {
++	for _, tc := range []struct {
++		name             string
++		failpoint        string
++		failResultCommit bool
++		ambiguousCommit  bool
++		exhaustRetries   bool
++		failResultRead   bool
++		cancelRetry      bool
++		abortRetry       bool
++		uncertainAbsent  bool
++		errorLimit       int
++		observeRollback  bool
++		invalidResult    string
++		wantErr          string
++		failFinalTxn     bool
++		failRefreshInfo  bool
++		empty            bool
++	}{
++		{name: "successful result commit", observeRollback: true},
++		{name: "after build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr"},
++		{name: "after refresh info", failpoint: "mockCreateMaterializedViewPostBuildAfterRefreshInfoUpsertRetryableErr"},
++		{name: "final metadata transaction", failFinalTxn: true},
++		{name: "refresh info write", failRefreshInfo: true},
++		{name: "result commit", failResultCommit: true},
++		{name: "ambiguous result commit", ambiguousCommit: true, observeRollback: true},
++		{name: "ambiguous result commit retry exhaustion", ambiguousCommit: true, exhaustRetries: true},
++		{name: "ambiguous result commit read retry", ambiguousCommit: true, exhaustRetries: true, failResultRead: true},
++		{name: "result commit retry exhaustion", failResultCommit: true, exhaustRetries: true},
++		{name: "result commit read retry", failResultCommit: true, exhaustRetries: true, failResultRead: true},
++		{name: "known aborted retry budget", failResultCommit: true, exhaustRetries: true, abortRetry: true, errorLimit: 2, wantErr: kv.ErrTxnRetryable.Error()},
++		{name: "uncertain commit missing result", ambiguousCommit: true, exhaustRetries: true, failResultRead: true, uncertainAbsent: true, errorLimit: 1},
++		{name: "cancel result retry", exhaustRetries: true, cancelRetry: true},
++		{name: "conflicting result", ambiguousCommit: true, exhaustRetries: true, invalidResult: "conflict", wantErr: "conflicting persisted build read tso"},
++		{name: "invalid result json", ambiguousCommit: true, exhaustRetries: true, invalidResult: "invalid", wantErr: "decode persisted build result"},
++		{name: "missing result tso", ambiguousCommit: true, exhaustRetries: true, invalidResult: "missing", wantErr: "invalid persisted build read tso"},
++		{name: "empty build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr", empty: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			store, dom := testkit.CreateMockStoreAndDomain(t)
++			tk := newMViewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t (a int, b int not null)")
++			if !tc.empty {
++				tk.MustExec("insert into t values (1, 10), (1, 5), (null, 7), (null, 3)")
++			}
++			tk.MustExec("create materialized view log on t (a, b) purge next date_add(now(), interval 1 hour)")
++			if tc.failpoint != "" {
++				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/"+tc.failpoint, "1*return(true)")
++			}
++			if tc.exhaustRetries {
++				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/fastCreateMaterializedViewBuildResultRetry", "return(true)")
++			}
++			if tc.errorLimit != 0 {
++				originalLimit := tk.MustQuery("select @@global.tidb_ddl_error_count_limit").Rows()[0][0]
++				tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %d", tc.errorLimit))
++				t.Cleanup(func() { tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %v", originalLimit)) })
++			}
++			var builds, resultAttempts, resultLoads atomic.Int32
++			var readTS atomic.Uint64
++			var jobID atomic.Int64
++			var changedTS, uncommittedVisible, committedMissing atomic.Bool
++			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/createMaterializedViewBuildMaintainMemQuotaApplied", func(int64) {
++				builds.Add(1)
++			})
++			checkTK := newMViewTestKit(t, store)
++			checkSession := ddlsess.NewSession(checkTK.Session())
++			callbackErrors := make(chan error, 1)
++			recordCallbackError := func(err error) {
++				if err != nil {
++					select {
++					case callbackErrors <- err:
++					default:
++					}
++				}
++			}
++			assertNoCallbackError := func() {
++				t.Helper()
++		
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #73887** (2026-11-27): planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73857** (2026-11-27): util: preserve accumulated null rejection in hash join keys (backport #71205) (@windtalker)
-- **PR #73847** (2026-11-27): objstore: enable S3 SDK request/response logging only at DEBUG level (@joechenrh)
-- **PR #73829** (2026-11-26): executor: redact temporal input values in INSERT diagnostics (@YangKeao)
-- **PR #73827** (2026-11-26): planner: expand value-preserving virtual filters in MPP | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73826** (2026-11-26): server: route PATCH status requests to HTTP (@D3Hunter)
+- **PR #74286** (2026-12-07): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #74216** (2026-12-07): executor: extend adaptive limit scan to nested index joins (@terry1purcell)
+- **PR #74214** (2026-12-07): planner: estimate LIKE per pattern on general_ci columns and by pattern length (@terry1purcell)
+- **PR #74166** (2026-12-04): lightning: configure MySQL charset across driver versions (@sdojjy)
+- **PR #74159** (2026-12-03): planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740) (@King-Dylan)
+- **PR #74158** (2026-12-03): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
 
 ---
 
@@ -2883,58 +2257,86 @@ ref pingcap/tidb#72064
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: fix affinity cleanup after out-of-place MV cutover
+## X. ddl: persist materialized view build results for metadata retries
 
 **RULE**:
-When implementing operations in `pkg/ddl/affinity_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/mview_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b1bb528`: ddl: fix affinity cleanup after out-of-place MV cutover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c04db44`: ddl: persist materialized view build results for metadata retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/affinity_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/mview_worker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	deleteCalls       atomic.Int64
-	c.deleteCalls.Add(1)
-func TestAffinityMViewOutOfPlaceCutoverCleanup(t *testing.T) {
-	for _, tc := range []struct {
-		name           string
-		oldAffinity    bool
-		shadowAffinity bool
-		failDelete     bool
-	}{
-		{name: "without_affinity"},
-		{name: "with_affinity", oldAffinity: true, shadowAffinity: true},
-		{name: "shadow_only", shadowAffinity: true},
-		{name: "old_only", oldAffinity: true},
-		{name: "cleanup_failure", oldAffinity: true, shadowAffinity: true, failDelete: true},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			s := newAffinityDDLTest(t)
-			s.tk.MustExec("set tidb_mview_enable = on")
-			s.tk.MustExec("create table source (a int not null)")
-			s.tk.MustExec("create materialized view log on source (a)")
-			s.tk.MustExec("create materialized view mv (a, cnt) as select a, count(*) from source group by a")
-			oldMV := s.tableInfo(t, "mv")
-			if tc.oldAffinity {
-				oldMV.Affinity = &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
-				require.NoError(t, kv.RunInNewTxn(context.Background(), s.store, true, func(_ context.Context, txn kv.Transaction) error {
-					return meta.NewMutator(txn).UpdateTable(s.schemaID, oldMV)
-				}))
-				r
+	"encoding/json"
+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
+	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
+	"github.com/pingcap/tidb/pkg/parser/terror"
+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+	"github.com/pingcap/tidb/pkg/util/backoff"
+const (
+	materializedViewInfoDeleteBatchSize = 1000
+	mviewBuildElementType               = "_mvb_"
+)
+		var buildReadTS uint64
+			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
+			if err != nil {
+				return ver, errors.Trace(err)
+			if buildReadTS == 0 {
+				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+				if checkErr != nil {
+					job.State = model.JobStateRollingback
+					return ver, errors.Trace(checkErr)
+				}
+				if hasRows {
+					job.State = model.JobStateRollingback
+					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
+				}
+		if buildReadTS != 0 {
+			job.SnapshotVer = buildReadTS
+		} else {
+			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+			storeName := ""
+			if jobCtx.store != nil {
+				storeName = jobCtx.store.Name()
+			err = 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+const materializedViewInfoDeleteBatchSize = 1000
+			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+			if checkErr != nil {
+				job.State = model.JobStateRollingback
+				return ver, errors.Trace(checkErr)
+			if hasRows {
+				job.State = model.JobStateRollingback
+				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
+		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+		storeName := ""
+		if jobCtx.store != nil {
+			storeName = jobCtx.store.Name()
+		}
+		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
+			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
+		})
+		if err != nil {
+			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
+				return ver, nil
+			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
+				return ver, nil
+			job.State = model.JobStateRollingback
+			return ver, errors.Trace(err)
+			job.State = model.JobStateRollingback
+			job.State = model.JobStateRollingback
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b1bb528` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c04db44` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

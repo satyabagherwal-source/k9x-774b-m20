@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T17:51:32.021Z",
+  "last_updated": "2026-12-07T18:02:40.237Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32085,
+  "total_items": 32090,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223940,8 +223940,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "86e528b3",
-      "content_hash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
+      "source_version": "b9c05e66",
+      "content_hash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -224049,6 +224049,11 @@
           "number": 12304,
           "title": "support null-aware LeftOuterSemiJoin in HashJoinV1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12816,
+          "title": "persist materialized view build results for metadata retries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224056,7 +224061,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:12:50.610Z",
+      "verified_at": "2026-12-07T18:02:02.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224110,10 +224115,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "86e528b3",
-      "content_hash": "b6d543bc0e1f84947fef2aa3bbc035dacec461d334465078ab43b4a5ec3e2711",
+      "source_version": "b9c05e66",
+      "content_hash": "550767bbe2245edf374d26a106cb20a47f6b6c613b17064f4f2bb772aa2ab642",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:12:52.033Z"
+      "persisted_at": "2026-12-07T18:02:04.099Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -224197,9 +224202,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cd80e897dc38650da1b57edf319ed3aabca2e83f60700bce8717724d7146d0b",
+      "content_hash": "4734a5b08c4d8da259c0268b718cffcdbe00e22ca03b6aaa5b68ae2d0cd711f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:13:04.479Z"
+      "persisted_at": "2026-12-07T18:02:40.237Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -237156,13 +237161,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "28d25ca9",
-      "content_hash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "7e949e61",
+      "content_hash": "0a01bbed0c7fa32dffd0bb8d5a1407c86fbc3a36f4ffbf49c363f72f99d758be",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -237327,7 +237332,7 @@
         {
           "number": 12731,
           "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237335,7 +237340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T09:29:46.109Z",
+      "verified_at": "2026-12-07T18:01:54.537Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237374,25 +237379,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "28d25ca9",
-      "content_hash": "8d2a80d3d0efe19b1e3630155a4ecb20737e8f8a2884353d7c7a4445d47b6c87",
+      "source_version": "7e949e61",
+      "content_hash": "426c0a73dcc2740e89dfb9c27026f2ca93678da9292a189e0aa9d1192bf59cff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:46.996Z"
+      "persisted_at": "2026-12-07T18:01:55.466Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "28d25ca9",
-      "content_hash": "ff7ff5a46bd6762ba2156bea26e00a0a2db51a4d13929baf8fe226af9c42d5c1",
+      "source_version": "7e949e61",
+      "content_hash": "d38facb03fe56ade496754f5befe7ec4a451f76e1ba16ea3d2417fa9ef21bdb5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:47.241Z"
+      "persisted_at": "2026-12-07T18:01:55.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -247929,9 +247934,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c98f90ff18618dec60f48eda75cedc3421c2e6cac4efc48b073253de8c604dd",
+      "content_hash": "dce204b1a724272a8cd9dd12a166d9b14d9367b385ef18d4b2e29878ad8447a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:26.482Z"
+      "persisted_at": "2026-12-07T18:02:07.761Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -247953,9 +247958,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3acd023ea23d334166800142de11fb265dee93e8af2060e5fe74376ab38091ae",
+      "content_hash": "a5c56b58a52b4cde6d17102d222625120d0aee6b2ad7ced843da403385e49f16",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:26.715Z"
+      "persisted_at": "2026-12-07T18:02:08.007Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -247965,9 +247970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "60516513baed431ae33862d388e036902cefbc654ccd3fae5c74070c77d585eb",
+      "content_hash": "e233d9ab6ffa8ad63c1f2448bb555866d5673f6f33fde281e4e0d6333af673f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:31:26.921Z"
+      "persisted_at": "2026-12-07T18:02:08.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -282271,10 +282276,10 @@
       "relative_path": "08_VERIFICATION/mswjs-msw-verification-protocol-empirical-defect-shield-for-mswjs-msw.md",
       "title": "Verification Protocol: Empirical Defect Shield for mswjs/msw",
       "repository": "mswjs/msw",
-      "source_version": "0f87d469",
-      "content_hash": "0b8172ce01eb6e6814dabbb0570787ff73c615621f4d602fe4483829d1cab99c",
+      "source_version": "77c08f3e",
+      "content_hash": "cf77d8dcc282e06c749edd066d6c47b657a5ec8ac86d9d4f471df0453edfc293",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:35:46.331Z"
+      "persisted_at": "2026-12-07T18:01:56.745Z"
     },
     "learn-github-zarf-dev-zarf": {
       "learning_id": "learn-github-zarf-dev-zarf",
@@ -282459,9 +282464,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mswjs-msw-learnings",
       "repository": "mswjs-msw-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d84f52e12ed1c5c443dd4e97713b431bed73b875a2629d134562d7e5551a437",
+      "content_hash": "1df26b3928fc995ec27d6a60a1f8a87c9aee464aa3b9ee0d13fb7eeef3120a33",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:36:03.162Z"
+      "persisted_at": "2026-12-07T18:02:38.279Z"
     },
     "domain_intelligence-architecture-intelligence-zarf-dev-zarf-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zarf-dev-zarf-learnings-core-invariants",
@@ -324340,10 +324345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-architecture-intelligence-mswjs-msw-core-invariants.md",
       "title": "Architecture Intelligence: mswjs/msw Core Invariants",
       "repository": "mswjs/msw",
-      "source_version": "0f87d469",
-      "content_hash": "0fca5ccc6a142bc496ed683d87738343bd28892a07a9ccd9366dfa17381a59dc",
+      "source_version": "77c08f3e",
+      "content_hash": "31aa6eea8fec6ee7cd4dda5b9649106c37238560cabc0964432f744108adf7c4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T12:35:46.119Z"
+      "persisted_at": "2026-12-07T18:01:56.479Z"
     },
     "agent_contract-agent-contract-mswjs-msw-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-mswjs-msw-autonomous-specialist-persona",
@@ -324365,9 +324370,9 @@
       "title": "Architecture Intelligence: mswjs-msw-learnings Core Invariants",
       "repository": "mswjs-msw-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fc3bd95e253ae4614b1004dc33422f9174220f6713a8bd996efbec399d4cf42",
+      "content_hash": "631b99bb2d150f39501ef2fec2e71ae44130bcaf28a3e2e14751e6cdcb8d9bfc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T12:36:02.953Z"
+      "persisted_at": "2026-12-07T18:02:38.015Z"
     },
     "agent_contract-agent-contract-mswjs-msw-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-mswjs-msw-learnings-autonomous-specialist-persona",
@@ -370618,10 +370623,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "72791552",
-      "content_hash": "71bb15d3a4109fc63dbe93ead8ce345d59f7a80790a5838695d60615af5d6c3c",
+      "source_version": "b9c05e66",
+      "content_hash": "6096733c639ef1e62014663a3048e690076b91f90787c100432ad022744ce1a8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T20:47:01.811Z"
+      "persisted_at": "2026-12-07T18:02:03.856Z"
     },
     "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting": {
       "item_id": "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting",
@@ -370643,9 +370648,9 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a273eff284dd499d0766d7cc1dfaede414fbe8bb8d5c2674f814b11dfe40254",
+      "content_hash": "4955c2717cd8a7e4c551896e3efef05f992c3ab4ea6e5fc74d7f8e980ddde772",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T20:47:07.076Z"
+      "persisted_at": "2026-12-07T18:02:39.977Z"
     },
     "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci": {
       "item_id": "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci",
@@ -442923,26 +442928,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12731,
       "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "28d25ca9",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "7e949e61",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T09:29:46.109Z"
+      "verified_at": "2026-12-07T18:01:54.537Z"
     },
     "candidate_directive-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0": {
       "item_id": "candidate_directive-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K8J8-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V123-engine-tui-preserve-tool-result-wire-contiguity-for-harness-meter-and-ship-0.md",
       "title": "engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0",
-      "repository": "codewhale-hq-codewhale-learnings",
+      "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b33cc36a53438b25b602793ca708f175b3b68e25ef442d1ebaf75977c1a944e",
+      "content_hash": "2db08af56715120d1cec888edb894acbad96e2934619017417411f6c84985488",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T09:29:50.904Z"
+      "persisted_at": "2026-12-07T18:02:07.520Z"
     },
     "candidate_directive-ios-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha": {
       "item_id": "candidate_directive-ios-follow-system-timezone-in-calendarmodule-instead-of-hardcoded-asia-shangha",
@@ -446072,6 +446077,68 @@
       "content_hash": "ea563ad99d6ca30f87fa67b264d252d80dbaea5bb7ad3bbfa61309ed4e15d809",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T17:50:56.945Z"
+    },
+    "candidate_directive-add-server-first-socket-in-handler-regression-test": {
+      "item_id": "candidate_directive-add-server-first-socket-in-handler-regression-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-USBI-add-server-first-socket-in-handler-regression-test.md",
+      "title": "add server-first socket in handler regression test",
+      "repository": "mswjs/msw",
+      "source_version": "77c08f3e",
+      "content_hash": "e7101e558d898b7cda7517158fdc038d77249580ada4b3cc52762a9c6aa330b1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T18:01:56.191Z"
+    },
+    "rule-12816": {
+      "learning_id": "rule-12816",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12816,
+      "title": "persist materialized view build results for metadata retries",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "b9c05e66",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T18:02:02.962Z"
+    },
+    "candidate_directive-persist-materialized-view-build-results-for-metadata-retries": {
+      "item_id": "candidate_directive-persist-materialized-view-build-results-for-metadata-retries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UY0K-persist-materialized-view-build-results-for-metadata-retries.md",
+      "title": "persist materialized view build results for metadata retries",
+      "repository": "pingcap/tidb",
+      "source_version": "b9c05e66",
+      "content_hash": "3afa5b3e42ccd1ce2192f2c6e2324f173eb9c532b870bb13dd53da4b7c21280c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T18:02:03.576Z"
+    },
+    "candidate_directive-test-add-server-first-socket-in-handler-regression-test": {
+      "item_id": "candidate_directive-test-add-server-first-socket-in-handler-regression-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VODN-test-add-server-first-socket-in-handler-regression-test.md",
+      "title": "test: add server-first socket in handler regression test",
+      "repository": "mswjs-msw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4758d9f881eeb206914a80ea74045f2fb48baf29f5fb5f51e20b3af51d745e1f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T18:02:37.740Z"
+    },
+    "candidate_directive-ddl-persist-materialized-view-build-results-for-metadata-retries": {
+      "item_id": "candidate_directive-ddl-persist-materialized-view-build-results-for-metadata-retries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPW8-ddl-persist-materialized-view-build-results-for-metadata-retries.md",
+      "title": "ddl: persist materialized view build results for metadata retries",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "add964fefb2ffd41aa8e7e8e85f207f473bae478eafbd43b0dc7e9932f83e567",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T18:02:39.714Z"
     }
   },
   "ai-builder-brain": {

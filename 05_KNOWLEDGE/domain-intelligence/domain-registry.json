@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T17:51:31.745Z",
-  "total_records": 3588,
+  "last_updated": "2026-12-07T18:02:39.977Z",
+  "total_records": 3589,
   "domains": {
     "A": {
       "total": 34,
@@ -3322,7 +3322,7 @@
       ]
     },
     "K": {
-      "total": 270,
+      "total": 271,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3593,7 +3593,8 @@
         "domain_intelligence-quality-verification-intelligence-stakater-reloader-core-invariants",
         "DOM-K-569F4710",
         "domain_intelligence-quality-verification-intelligence-vitejs-vite-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-stakater-reloader-learnings-core-invariants",
+        "DOM-K-E64933D3"
       ]
     },
     "L": {
@@ -17427,10 +17428,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "8d2a80d3d0efe19b1e3630155a4ecb20737e8f8a2884353d7c7a4445d47b6c87",
-      "created_at": "2026-12-07T09:29:46.996Z"
+      "content_hash": "426c0a73dcc2740e89dfb9c27026f2ca93678da9292a189e0aa9d1192bf59cff",
+      "created_at": "2026-12-07T18:01:55.466Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19920,8 +19921,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "8c98f90ff18618dec60f48eda75cedc3421c2e6cac4efc48b073253de8c604dd",
-      "created_at": "2026-12-06T06:31:26.482Z"
+      "content_hash": "dce204b1a724272a8cd9dd12a166d9b14d9367b385ef18d4b2e29878ad8447a5",
+      "created_at": "2026-12-07T18:02:07.761Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -38466,8 +38467,8 @@
       "title": "Architecture Intelligence: mswjs/msw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-architecture-intelligence-mswjs-msw-core-invariants.md",
       "repository": "mswjs/msw",
-      "content_hash": "0fca5ccc6a142bc496ed683d87738343bd28892a07a9ccd9366dfa17381a59dc",
-      "created_at": "2026-11-28T12:35:46.119Z"
+      "content_hash": "31aa6eea8fec6ee7cd4dda5b9649106c37238560cabc0964432f744108adf7c4",
+      "created_at": "2026-12-07T18:01:56.479Z"
     },
     "DOM-H-0664FD36": {
       "record_id": "DOM-H-0664FD36",
@@ -38509,8 +38510,8 @@
       "title": "Architecture Intelligence: mswjs-msw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-learnings-architecture-intelligence-mswjs-msw-learnings-core-invariant.md",
       "repository": "mswjs-msw-learnings",
-      "content_hash": "2fc3bd95e253ae4614b1004dc33422f9174220f6713a8bd996efbec399d4cf42",
-      "created_at": "2026-11-28T12:36:02.953Z"
+      "content_hash": "631b99bb2d150f39501ef2fec2e71ae44130bcaf28a3e2e14751e6cdcb8d9bfc",
+      "created_at": "2026-12-07T18:02:38.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants",
@@ -48003,8 +48004,8 @@
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "71bb15d3a4109fc63dbe93ead8ce345d59f7a80790a5838695d60615af5d6c3c",
-      "created_at": "2026-11-27T20:47:01.811Z"
+      "content_hash": "6096733c639ef1e62014663a3048e690076b91f90787c100432ad022744ce1a8",
+      "created_at": "2026-12-07T18:02:03.856Z"
     },
     "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -48012,8 +48013,8 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-learnings-architecture-intelligence-pingcap-tidb-learnings-core-inv.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "3a273eff284dd499d0766d7cc1dfaede414fbe8bb8d5c2674f814b11dfe40254",
-      "created_at": "2026-11-27T20:47:07.076Z"
+      "content_hash": "4955c2717cd8a7e4c551896e3efef05f992c3ab4ea6e5fc74d7f8e980ddde772",
+      "created_at": "2026-12-07T18:02:39.977Z"
     },
     "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -62569,6 +62570,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T17:51:29.259Z"
+    },
+    "DOM-K-E64933D3": {
+      "record_id": "DOM-K-E64933D3",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: add server-first socket in handler regression test",
+      "content": "When implementing operations in `test/regressions/2842-server-first-socket-in-handler.node.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "36aec666c6b6dc798ffc4f13df5456058313279adaf4fb36fa5e8f27c47d2ef7",
+      "summary": "Prevents defects observed in production commit `e5a918bb`: test: add server-first socket in handler regression test. Unvalidated execution p -> When implementing operations in `test/regressions/2842-server-first-socket-in-handler.node.test.ts`, engineers MUST enforce rigorous boundar",
+      "provenance": {
+        "source_uri": "project://mswjs-msw/mswjs-msw-learnings.md",
+        "source_version": "77c08f3e",
+        "observed_at": "2026-12-07T18:01:54.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mswjs-msw)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mswjs-msw"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.87,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T18:02:35.366Z"
     }
   }
 }

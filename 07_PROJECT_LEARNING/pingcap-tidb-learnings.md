@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `86e528b3`  
+> **Source Version**: `b9c05e66`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T22:12:49.237Z  
+> **Timestamp**: 2026-12-07T18:02:01.819Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:12:49.230Z  
+> **Harvest Timestamp**: 2026-12-07T18:02:01.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40807 stars
+- **Stars / Engagement**: 40811 stars
 
 ---
 
@@ -1926,11 +1926,14 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74166** (2026-12-04): **lightning: configure MySQL charset across driver versions**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #74067  Problem Summary:  Lightning writes the default connection character set to `mysql.Config.Params`. When a consumer links go-sql-driver/mysql v1.9 or later, `NewConnector` treats `charset` as a session variable and emits `SET charset = utf8mb4`. This fails with error 1193 before prechecks can query the target.  ### What changed and how does it work?  Initialize the driver config from a fixed DSN containing the charset option, so both TiDB’s pinned v1.7.1 and newer drivers store the option in the correct place. Keep all other connection settings, including the direct connector path and the TLS config, unchanged. This PR is scoped to Lightning and does not bump the driver dependency or change the other call sites tracked in the issue.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test   - `GOFLAGS=-p=4 ./tools/check/failpoint-go-test.sh pkg/lightning/common -run TestMySQLConnectParamCharset -count=1` passed.   - Ran the regression against the extracted `MySQL
+- **Issue #74286** (2026-12-07): **OWNERS: Auto Sync OWNERS files from community membership**
+  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->    <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links to ownership guidance and community membership references.   * Refreshed the listed approvers and reviewers, including changes to membership and ordering.   * Removed inline descriptions from several approval-group entries; the listed members remain unchanged. No user-facing product behavior changes are included.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [time-and-fate](https://github.com/time-and-fate) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/release-8.5-20261207-v8.5.4/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["time-and-fate"]} -->
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/pingcap/tidb/pull/74286?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: failure by coderabbit.ai -->  > [!CAUTION] > ## Review failed >  > <!-- failure_reason_start --> > The pull request is closed. > <!-- failure_reaso
 
-- **Issue #74159** (2026-12-03): **planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740)**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73738  Backport #73744 and #73740 to `release-8.5-20261204-v8.5.8`. A query can perform a table lookup even when a covering index can return all the required rows and columns.  ### What changed and how does it work?  - Recompute single-scan eligibility after the final round of column pruning so that a predicate pushed below a join does not leave the index path marked as requiring a lookup. - For an ordinary index reader, recognize when membership in a partial index proves the exact `IS NOT NULL` filter. Keep the lookup when the parent needs the predicate column or another filter needs data outside the index. Keep the shared path for index joins and index merge. - Use the v8.5.8 covering-index helpers and retain this branch's partial-index constraint normalization. The two commits reference their upstream cherry-pick SHAs.  - On v8.5 a logical TopN forwards its child schema. For a projection over TopN, preserve the projected columns, order keys, and partition keys in child order when an eligible partial index is present. The ordered-limit alternative uses the same output.  ### Check List  - [x] Unit tests included: `TestSingleScanUnderJoin` and `TestPartialIndexCoversItsCondition`. They check plan shape and returned rows for covered and non-covered paths.  Local validation on Go 1.25.12 with the `intest` build tag: all 12 top-level tests in `./pkg/planner/core/casetest/index` passed, including both upstream regression te
+- **Issue #74216** (2026-12-07): **executor: extend adaptive limit scan to nested index joins**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #74215  Problem Summary:  `tidb_enable_adaptive_limit_scan` attaches an admission controller to an ordered IndexJoin under `LIMIT` only when the join's outer child is a reader. For `Limit -> IndexJoin -> IndexJoin -> reader(keep order)` nothing is attached, so both joins fetch and probe with the normal doubling batches and read far more rows than the LIMIT needs.  ### What changed and how does it work?  - `AdaptiveLimitController` gets a nested mode (`NewAdaptiveLimitNestedJoinController(config, parent)`). A nested join admits outer rows only, like the existing single-read mode, but it has no LIMIT of its own:   - it never stops itself on its output count; only the parent stops it;   - its output demand is the parent's current outer window, so its own window is that demand divided by its observed yield (no extra headroom, the parent's window already has it);   - the parent reports its window after each `ObserveJoinProgress`; `Stop` and `Reset` cascade to the child. The parent never calls the child while holding its own lock and the child never calls the parent, so the two locks are never held together. - `attachAdaptiveLimitController` walks the outer side of the Limit's IndexJoin: a chain of `AdaptiveLimitEligible` IndexLookUpJoins (projections skipped) that ends in a reader accepted by `adaptiveLimitSingleReadEligible`. Each join in the chain gets a nested controller linked to the one above it. Any other shape is lef
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1947,884 +1950,280 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `477d296c` (2026-12-04)
-**Commit Message**: executor: support null-aware LeftOuterSemiJoin in HashJoinV1 (#73853)
+### Incident Patch 1: `5c04db44` (2026-12-07)
+**Commit Message**: ddl: persist materialized view build results for metadata retries (#74102)
 
-ref pingcap/tidb#62957, close pingcap/tidb#73852
+close pingcap/tidb#74055
 
-**File**: `pkg/executor/join/BUILD.bazel` (modified, +1/-0)
+**File**: `pkg/ddl/mview_worker.go` (modified, +217/-32)
 ```diff
-@@ -83,6 +83,7 @@ go_test(
-         "anti_semi_join_probe_test.go",
-         "bench_test.go",
-         "concurrent_map_test.go",
-+        "hash_join_v1_null_aware_test.go",
-         "hash_table_v1_test.go",
-         "hash_table_v2_test.go",
-         "index_lookup_join_test.go",
-```
-
-**File**: `pkg/executor/join/hash_join_v1.go` (modified, +46/-47)
-```diff
-@@ -452,8 +452,10 @@ func (w *ProbeWorkerV1) joinMatchedProbeSideRow2ChunkForOuterHashJoin(probeKey u
- 	return true, waitTime, joinResult
- }
+@@ -16,6 +16,7 @@ package ddl
  
--// joinNAALOSJMatchProbeSideRow2Chunk implement the matching logic for NA-AntiLeftOuterSemiJoin
--func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, probeKeyNullBits *bitmap.ConcurrentBitmap, probeSideRow chunk.Row, hCtx *HashContext, joinResult *hashjoinWorkerResult) (bool, int64, *hashjoinWorkerResult) {
-+// joinNAOuterSemiMatchProbeSideRow2Chunk implements the matching logic for NA-LeftOuterSemiJoin
-+// and NA-AntiLeftOuterSemiJoin. Both share identical bucket-matching priority and delegate
-+// the exact scalar result (1/0/NULL) to their respective null-aware joiner.
-+func (w *ProbeWorkerV1) joinNAOuterSemiMatchProbeSideRow2Chunk(probeKey uint64, probeKeyNullBits *bitmap.ConcurrentBitmap, probeSideRow chunk.Row, hCtx *HashContext, joinResult *hashjoinWorkerResult) (bool, int64, *hashjoinWorkerResult) {
- 	var (
- 		err error
- 		ok  bool
-@@ -462,9 +464,9 @@ func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, prob
- 	oneWaitTime := int64(0)
- 	if probeKeyNullBits == nil {
- 		// step1: match the same key bucket first.
--		// because AntiLeftOuterSemiJoin cares about the scalar value. If we both have a match from null
--		// bucket and same key bucket, we should return the result as <rhs-row, 0> from same-key bucket
--		// rather than <rhs-row, null> from null bucket.
-+		// Both LeftOuterSemiJoin and AntiLeftOuterSemiJoin care about the scalar value. If we have matches
-+		// in both the same-key bucket and the null bucket, the same-key match takes precedence:
-+		// <lhs, 1> for LeftOuterSemiJoin and <lhs, 0> for AntiLeftOuterSemiJoin, rather than <lhs, null>.
- 		w.buildSideRows, err = w.rowContainerForProbe.GetMatchedRows(probeKey, probeSideRow, hCtx, w.buildSideRows)
- 		buildSideRows := w.buildSideRows
- 		if err != nil {
-@@ -481,7 +483,7 @@ func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, prob
- 					return false, waitTime, joinResult
- 				}
- 				// here matched means: there is a valid same-key bucket row from right side.
--				// as said in the comment, once we meet a same key (NOT IN semantic) in CNF, we can determine the result as <rhs, 0>.
-+				// once we meet a same key, the scalar result is determined (<lhs, 1> for IN, <lhs, 0> for NOT IN).
- 				if matched {
- 					return true, waitTime, joinResult
- 				}
-@@ -502,8 +504,7 @@ func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, prob
- 			return false, waitTime, joinResult
- 		}
- 		if len(buildSideRows) == 0 {
--			// when reach here, it means we couldn't find a valid same key match from same-key bucket yet
--			// and the null bucket is empty. so the result should be <rhs, 1>.
-+			// no valid same-key match and no compatible null-bucket row: <lhs, 0> for IN, <lhs, 1> for NOT IN.
- 			w.Joiner.OnMissMatch(false, probeSideRow, joinResult.chk)
- 			return true, waitTime, joinResult
- 		}
-@@ -515,8 +516,7 @@ func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, prob
- 				joinResult.err = err
- 				return false, waitTime, joinResult
- 			}
--			// here matched means: there is a valid null bucket row from right side.
--			// as said in the comment, once we meet a null in CNF, we can determine the result as <rhs, null>.
-+			// here matched means: there is a valid compatible null-bucket row from right side -> <lhs, null>.
- 			if matched {
- 				return true, waitTime, joinResult
- 			}
-@@ -528,17 +528,17 @@ func (w *ProbeWorkerV1) joinNAALOSJMatchProbeSideRow2Chunk(probeKey uint64, prob
- 				}
- 			}
- 		}
--		// step3: if we couldn't return it quickly in null bucket and same key bucket, here means two cases:
--		// case1: x NOT IN (empty set): if other key bucket don't have the valid rows yet.
--		// case2: x NOT IN (l,m,n...): if other key bucket do have the valid rows.
--		// both cases mean the result should be <rhs, 1>
-+		// step3: no valid row matched in either same-key bucket or null bucket:
-+		// case1: x IN/NOT IN (empty set)
-+		// case2: x IN/NOT IN (l,m,n...) without x and compatible null
-+		// <lhs, 0> for IN, <lhs, 1> for NOT IN.
- 		w.Joiner.OnMissMatch(false, probeSideRow, joinResult.chk)
- 		return true, waitTime, joinResult
- 	}
--	// when left side has null values, all we want is to find a valid build side rows (past other condition)
-+	// when left side has null values, all we want is to find a compatible valid build side row (past other condition)
- 	// so we can return it as soon as possible. here means two cases:
--	// case1: <?, null> NOT IN (empty set):             ----------------------> result is <rhs, 1>.
--	// case2: <?, null> NOT IN (at least a valid inner row) ------------------> result is <rhs, null>.
-+	// case1: <?, null> IN/NOT IN (no compatible valid inner row) --> <lhs, 0> for IN, <lhs, 1> for NOT IN.
-+	// case2: <?, null> IN/NOT IN (at least a compatible valid inner row) --> <lhs, null>.
- 	// Step1: mat
-```
-
-**File**: `pkg/executor/join/hash_join_v1_null_aware_test.go` (added, +781/-0)
-```diff
-@@ -0,0 +1,781 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package join
-+
-+import (
-+	"context"
-+	"math/rand"
-+	"sort"
-+	"testing"
-+
-+	"github.com/pingcap/tidb/pkg/executor/internal/exec"
-+	"github.com/pingcap/tidb/pkg/expression"
-+	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/mysql"
-+	"github.com/pingcap/tidb/pkg/planner/core/base"
-+	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-+	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
-+	"github.com/pingcap/tidb/pkg/types"
-+	"github.com/pingcap/tidb/pkg/util/chunk"
-+	"github.com/pingcap/tidb/pkg/util/codec"
-+	"github.com/pingcap/tidb/pkg/util/memory"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// NOTE: These tests manually construct HashJoinV1Exec and a reference evaluator because
-+// the planner does not yet emit null-aware LeftOuterSemiJoin plans. Once planner support
-+// is in place, this test scaffolding can be simplified (e.g. replaced with SQL-level tests).
-+
-+type chunkSliceExec struct {
-+	exec.BaseExecutor
-+	chunks []*chunk.Chunk
-+	cursor int
-+}
-+
-+func newChunkSliceExec(ctx sessionctx.Context, fields []*types.FieldType, chunks []*chunk.Chunk) *chunkSliceExec {
-+	schema := buildSchema(fields)
-+	for i, col := range schema.Columns {
-+		col.Index = i
-+	}
-+	return &chunkSliceExec{
-+		BaseExecutor: exec.NewBaseExecutor(ctx, schema, 0),
-+		chunks:       chunks,
-+	}
-+}
-+
-+func (e *chunkSliceExec) Open(context.Context) error {
-+	e.cursor = 0
-+	return nil
-+}
-+
-+func (e *chunkSliceExec) Next(_ context.Context, req *chunk.Chunk) error {
-+	req.Reset()
-+	if e.cursor >= len(e.chunks) {
-+		return nil
-+	}
-+	src := e.chunks[e.cursor]
-+	e.cursor++
-+	for i := range src.NumRows() {
-+		req.AppendRow(src.GetRow(i))
-+	}
-+	return nil
-+}
-+
-+func (e *chunkSliceExec) Close() error {
-+	return nil
-+}
-+
-+type hashJoinV1NAConfig struct {
-+	ctx             sessionctx.Context
-+	joinType        base.JoinType
-+	leftTypes       []*types.FieldType
-+	rightTypes      []*types.FieldType
-+	leftNAKeyIdx    []int
-+	rightNAKeyIdx   []int
-+	probeKeyTypes   []*types.FieldType
-+	buildKeyTypes   []*types.FieldType
-+	outerFilter     expression.CNFExprs
-+	otherConditions expression.CNFExprs
-+	childrenUsed    [][]int
-+	concurrency     uint
-+	spill           bool
-+}
-+
-+func buildChunksFromRows(t *testing.T, fields []*types.FieldType, rows [][]any, chunkSize int) []*chunk.Chunk {
-+	t.Helper()
-+	if len(rows) == 0 {
-+		return nil
-+	}
-+	if chunkSize <= 0 {
-+		chunkSize = len(rows)
-+	}
-+	var chunks []*chunk.Chunk
-+	for start := 0; start < len(rows); start += chunkSize {
-+		end := min(start+chunkSize, len(rows))
-+		chk := chunk.New(fields, end-start, max(end-start, 1))
-+		for _, r := range rows[start:end] {
-+			require.Len(t, r, len(fields))
-+			for colIdx, val := range r {
-+				if val == nil {
-+					chk.AppendNull(colIdx)
-+					continue
-+				}
-+				switch fields[colIdx].GetType() {
-+				case mysql.TypeLonglong, mysql.TypeLong, mysql.TypeTiny:
-+					chk.AppendInt64(colIdx, val.(int64))
-+				case mysql.TypeVarchar, mysql.TypeString:
-+					chk.AppendString(colIdx, val.(string))
-+				default:
-+					t.Fatalf("unsupported test field type %v", fields[colIdx].GetType())
-+				}
-+			}
-+		}
-+		chunks = append(chunks, chk)
-+	}
-+	return chunks
-+}
-+
-+func buildHashJoinV1NAExec(cfg *hashJoinV1NAConfig, leftChunks, rightChunks []*chunk.Chunk) *HashJoinV1Exec {
-+	concurrency := cfg.concurrency
-+	if concurrency == 0 {
-+		concurrency = 2
-+	}
-+	leftExec := newChunkSliceExec(cfg.ctx, cfg.leftTypes, leftChunks)
-+	rightExec := newChunkSliceExec(cfg.ctx, cfg.rightTypes, rightChunks)
-+
-+	outTypes := make([]*types.FieldType, 0, len(cfg.leftTypes)+1)
-+	if cfg.childrenUsed != nil {
-+		for _, idx := range cfg.childrenUsed[0] {
-+			outTypes = append(outTypes, cfg.leftTypes[idx])
-+		}
-+	} else {
-+		outTypes = append(outTypes, cfg.leftTypes...)
-+	}
-+	outTypes = append(outTypes, types.NewFieldType(mysql.TypeTiny))
-+	outSchema := buildSchema(outTypes)
-+
-+	probeKeyTypes := cfg.probeKeyTypes
-+	if probeKeyTypes == nil {
-+		probeKeyTypes = make([]*types.FieldType, len(cfg.leftNAKeyIdx))
-+		for i, colIdx := range cfg.leftNAKeyIdx {
-+			probeKeyTypes[i] = cfg.leftTypes[colIdx].Clone()
-+		}
-+	}
-+	buildKeyTypes := cfg.buildKeyTypes
-+	if buildKeyTypes == nil {
-+		buildKeyTypes = make([]*types.FieldType, len(cfg.rightNAKeyIdx))
-+		for i, colIdx := range cfg.rightNAKeyIdx {
-+			buildKeyTypes[i] = cfg.rightTypes[colIdx]
-```
-
-**File**: `pkg/executor/join/joiner.go` (modified, +66/-40)
-```diff
-@@ -33,7 +33,7 @@ var (
- 	_ Joiner = &nullAwareAntiSemiJoiner{}
- 	_ Joiner = &leftOuterSemiJoiner{}
- 	_ Joiner = &antiLeftOuterSemiJoiner{}
--	_ Joiner = &nullAwareAntiLeftOuterSemiJoiner{}
-+	_ Joiner = &nullAwareOuterSemiJoiner{}
- 	_ Joiner = &leftOuterJoiner{}
- 	_ Joiner = &rightOuterJoiner{}
- 	_ Joiner = &innerJoiner{}
-@@ -125,7 +125,7 @@ type Joiner interface {
- 
- // JoinerType returns the join type of a Joiner.
- func JoinerType(j Joiner) plannerbase.JoinType {
--	switch j.(type) {
-+	switch j := j.(type) {
- 	case *semiJoiner:
- 		return plannerbase.SemiJoin
- 	case *antiSemiJoiner:
-@@ -134,6 +134,11 @@ func JoinerType(j Joiner) plannerbase.JoinType {
- 		return plannerbase.LeftOuterSemiJoin
- 	case *antiLeftOuterSemiJoiner:
- 		return plannerbase.AntiLeftOuterSemiJoin
-+	case *nullAwareOuterSemiJoiner:
-+		if j.anti {
-+			return plannerbase.AntiLeftOuterSemiJoin
-+		}
-+		return plannerbase.LeftOuterSemiJoin
- 	case *leftOuterJoiner:
- 		return plannerbase.LeftOuterJoin
- 	case *rightOuterJoiner:
-@@ -192,11 +197,14 @@ func NewJoiner(ctx sessionctx.Context, joinType plannerbase.JoinType,
- 		return &antiSemiJoiner{base}
- 	case plannerbase.LeftOuterSemiJoin:
- 		base.shallowRow = chunk.MutRowFromTypes(shallowRowType)
-+		if isNA {
-+			return newNullAwareOuterSemiJoiner(base, false)
-+		}
- 		return &leftOuterSemiJoiner{base}
- 	case plannerbase.AntiLeftOuterSemiJoin:
- 		base.shallowRow = chunk.MutRowFromTypes(shallowRowType)
- 		if isNA {
--			return &nullAwareAntiLeftOuterSemiJoiner{baseJoiner: base}
-+			return newNullAwareOuterSemiJoiner(base, true)
- 		}
- 		return &antiLeftOuterSemiJoiner{base}
- 	case plannerbase.LeftOuterJoin, plannerbase.RightOuterJoin, plannerbase.InnerJoin:
-@@ -488,7 +496,7 @@ func (j *semiJoiner) Clone() Joiner {
- 	return &semiJoiner{baseJoiner: j.baseJoiner.Clone()}
- }
- 
--// NAAJType is join detail type only used by null-aware AntiLeftOuterSemiJoin.
-+// NAAJType is join detail type used by null-aware LeftOuterSemiJoin and AntiLeftOuterSemiJoin.
- type NAAJType byte
- 
- const (
-@@ -728,38 +736,53 @@ func (j *leftOuterSemiJoiner) Clone() Joiner {
- 	return &leftOuterSemiJoiner{baseJoiner: j.baseJoiner.Clone()}
- }
- 
--type nullAwareAntiLeftOuterSemiJoiner struct {
-+type nullAwareOuterSemiJoiner struct {
- 	baseJoiner
-+
-+	anti       bool  // false: IN; true: NOT IN
-+	matchValue int64 // Result for a non-NULL exact match (1 for IN, 0 for NOT IN).
-+}
-+
-+func newNullAwareOuterSemiJoiner(base baseJoiner, anti bool) *nullAwareOuterSemiJoiner {
-+	matchValue := int64(1)
-+	if anti {
-+		matchValue = 0
-+	}
-+	return &nullAwareOuterSemiJoiner{
-+		baseJoiner: base,
-+		anti:       anti,
-+		matchValue: matchValue,
-+	}
- }
- 
--func (naal *nullAwareAntiLeftOuterSemiJoiner) TryToMatchInners(outer chunk.Row, inners chunk.Iterator, chk *chunk.Chunk, opt ...NAAJType) (matched bool, _ bool, err error) {
-+func (j *nullAwareOuterSemiJoiner) TryToMatchInners(outer chunk.Row, inners chunk.Iterator, chk *chunk.Chunk, opt ...NAAJType) (matched bool, _ bool, err error) {
- 	if inners.Len() == 0 {
- 		return false, false, nil
- 	}
--	// Difference between nullAwareAntiLeftOuterSemiJoiner and AntiLeftOuterSemiJoiner.
--	// AntiLeftOuterSemiJoiner conditions contain NA-EQ and inner filters. In EvalBool, once either side has a null value in NA-EQ
--	//     column operand, it will lead a false matched, and a true value of isNull. (which only admit not-null same key match)
--	// nullAwareAntiLeftOuterSemiJoiner conditions only contain inner filters. in EvalBool, any filter null or false will contribute
--	//     to false matched, in other words, the isNull is permanently false.
--	if len(naal.conditions) == 0 {
--		naal.addJoinedRow()
--		// no inner filter other condition means all matched. (inners are valid source)
--		naal.onMatch(outer, chk, opt...)
-+	// Difference between nullAwareOuterSemiJoiner and leftOuterSemiJoiner/antiLeftOuterSemiJoiner:
-+	// Non-null-aware outer semi joiner conditions contain NA-EQ and inner filters; in EvalBool, once either side
-+	//     has a null value in a NA-EQ operand, it yields matched=false and isNull=true.
-+	// nullAwareOuterSemiJoiner conditions only contain inner filters; in EvalBool, any false or null filter means
-+	//     the inner row is excluded from the subquery set, so isNull is always false.
-+	if len(j.conditions) == 0 {
-+		j.addJoinedRow()
-+		// no inner filter other condition means all matched (inners are valid source).
-+		j.onMatch(outer, chk, opt...)
- 		inners.ReachEnd()
- 		return true, false, nil
- 	}
- 
--	evalCtx := naal.ctx.GetExprCtx().GetEvalCtx()
-+	evalCtx := j.ctx.GetExprCtx().GetEvalCtx()
- 	for inner := inners.Current(); inner != inners.End(); inner = inners.Next() {
--		naal.makeShallowJoinRow(false, inner, outer)
-+		j.makeShallowJoinRow(false, inner, outer)
- 
--		valid, _, err := expression.EvalBool(evalCtx, naal.conditions, naal.shallowRow.ToRow())
-+		valid, _, err := expression.EvalBool(evalCtx, j.conditions, j.shallowRow.ToRow())
- 		if err != nil {
- 			return false, false, err
- 		}
- 		if valid {
--		
-```
-
-**File**: `pkg/executor/join/joiner_test.go` (modified, +208/-0)
-```diff
-@@ -19,8 +19,10 @@ import (
- 	"strconv"
- 	"testing"
- 
-+	"github.com/pingcap/errors"
- 	"github.com/pingcap/tidb/pkg/domain"
- 	"github.com/pingcap/tidb/pkg/expression"
-+	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
- 	"github.com/pingcap/tidb/pkg/planner/core/base"
+ import (
+ 	"context"
++	"encoding/json"
+ 	"fmt"
+ 	"strings"
+ 	"time"
+@@ -25,21 +26,29 @@ import (
+ 	"github.com/pingcap/tidb/pkg/ddl/logutil"
+ 	"github.com/pingcap/tidb/pkg/ddl/notifier"
+ 	sess "github.com/pingcap/tidb/pkg/ddl/session"
++	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
++	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
+ 	"github.com/pingcap/tidb/pkg/infoschema"
+ 	"github.com/pingcap/tidb/pkg/meta"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/terror"
+ 	"github.com/pingcap/tidb/pkg/privilege"
  	"github.com/pingcap/tidb/pkg/sessionctx"
-@@ -275,3 +277,209 @@ func genTestChunk(maxChunkSize int, numRows int, fields []*types.FieldType) *chu
- type joinedRowsPanicIterator struct{ chunk.Iterator }
++	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+ 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
++	"github.com/pingcap/tidb/pkg/util/backoff"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
+ 	"github.com/pingcap/tidb/pkg/util/mviewutil"
+ 	"github.com/pingcap/tidb/pkg/util/sqlescape"
+ 	"go.uber.org/zap"
+ )
  
- func (*joinedRowsPanicIterator) Next() chunk.Row { panic("iterator panic") }
-+
-+type errIterator struct {
-+	chunk.Iterator
-+	err error
-+}
-+
-+func (e *errIterator) Error() error { return e.err }
-+
-+func TestNullAwareOuterSemiJoiner(t *testing.T) {
-+	ctx := defaultCtx()
-+	intType := types.NewFieldType(mysql.TypeLonglong)
-+	flagType := types.NewFieldType(mysql.TypeTiny)
-+	lfields := []*types.FieldType{intType, intType}
-+	rfields := []*types.FieldType{intType, intType}
-+	outFields := []*types.FieldType{intType, intType, flagType}
-+
-+	makeRows := func(fields []*types.FieldType, rows [][]any) *chunk.Chunk {
-+		chk := chunk.New(fields, max(len(rows), 1), max(len(rows), 1))
-+		for _, r := range rows {
-+			for colIdx, v := range r {
-+				if v == nil {
-+					chk.AppendNull(colIdx)
-+				} else {
-+					chk.AppendInt64(colIdx, v.(int64))
-+				}
-+			}
-+		}
-+		return chk
-+	}
-+
-+	variants := []struct {
-+		name     string
-+		joinType base.JoinType
-+		anti     bool
-+		matchVal int64
-+		missVal  int64
-+	}{
-+		{
-+			name:     "left outer semi",
-+			joinType: base.LeftOuterSemiJoin,
-+			anti:     false,
-+			matchVal: 1,
-+			missVal:  0,
-+		},
-+		{
-+			name:     "anti left outer semi",
-+			joinType: base.AntiLeftOuterSemiJoin,
-+			anti:     true,
-+			matchVal: 0,
-+			missVal:  1,
-+		},
-+	}
-+
-+	for _, v := range variants {
-+		t.Run(v.name, func(t *testing.T) {
-+			t.Run("no other conditions", func(t *testing.T) {
-+				j := NewJoiner(ctx, v.joinType, false, nil, nil, lfields, rfields, nil, true)
-+				naJoiner, ok := j.(*nullAwareOuterSemiJoiner)
-+				require.True(t, ok)
-+				require.Equal(t, v.anti, naJoiner.anti)
-+				require.Equal(t, v.matchVal, naJoiner.matchValue)
-+				require.Equal(t, v.joinType, JoinerType(j))
-+				require.True(t, j.isSemiJoinWithoutCondition())
-+
-+				cloned := j.Clone()
-+				clonedNA, ok := cloned.(*nullAwareOuterSemiJoiner)
-+				require.True(t, ok)
-+				require.Equal(t, v.anti, clonedNA.anti)
-+				require.Equal(t, v.matchVal, clonedNA.matchValue)
-+				require.Equal(t, v.joinType, JoinerType(cloned))
-+
-+				outerChk := makeRows(lfields, [][]any{{int64(10), int64(20)}})
-+				outerRow := outerChk.GetRow(0)
-+				innerChk := makeRows(rfields, [][]any{{int64(10), int64(30)}, {int64(10), int64(40)}})
-+				emptyChk := chunk.New(rfields, 1, 1)
-+
-+				// Empty inners yields unmatched and appends nothing.
-+				res := chunk.New(outFields, 8, 8)
-+				emptyIter := chunk.NewIterator4Chunk(emptyChk)
-+				emptyIter.Begin()
-+				matched, hasNull, err := j.TryToMatchInners(outerRow, emptyIter, res, LeftNotNullRightNotNull)
-+				require.NoError(t, err)
-+				require.False(t, matched)
-+				require.False(t, hasNull)
-+				require.Equal(t, 0, res.NumRows())
-+
-+				cases := []struct {
-+					opt      NAAJType
-+					wantNull bool
-+					wantVal  int64
-+				}{
-+					{LeftNotNullRightNotNull, false, v.matchVal},
-+					{LeftNotNullRightHasNull, true, 0},
-+					{LeftHasNullRightHasNull, true, 0},
-+					{LeftHasNullRightNotNull, true, 0},
-+				}
-+				for _, target := range []Joiner{j, cloned} {
-+					for _, tc := range cases {
-+						res.Reset()
-+						iter := chunk.NewIterator4Chunk(innerChk)
-+						iter.Begin()
-+						matched, hasNull, err := target.TryToMatchInners(outerRow, iter, res, tc.opt)
-+						require.NoError(t, err)
-+						require.True(t, matched)
-+						require.False(t, hasNull)
-+						require.Equal(t, iter.End(), iter.Current())
-+						require.Equal(t, 1, res.NumRows())
-+						row := res.GetRow(0)
-+						require.Equal(t, int64(10), row.GetInt64(0))
-+						require.Equal(t, int64(20), row.GetInt64(1))
-+						require.Equal(t, tc.wantNull, row.IsNull(2))
-+						if !tc.wantNull {
-+							require.Equal(t, tc.wantVal, row.GetInt64(2))
-+						}
-+					}
-+
-+					// OnMissMatch always appends (outer, missVal) regardless of hasNull flag.
-+					res.Reset()
-+					target.OnMissMatch(false, outerRow, res)
-+					target.OnMissMatch(true, outerRow, res)
-+					require.Equal(t, 2, res.NumRows())
-+					for i := range 2 {
-+						row := res.GetRow(i)
-+						require.Equal(t, int64(10), row.GetInt64(0))
-+						require.Equal(t, int64(20), row.GetInt64(1))
-+						require.False(t, row.IsNull(2))
-+						require.Equal(t, v.missVal, row.GetInt64(2))
-+					}
-+				}
-+			})
-+
-+			t.Run("with other conditions and inline projection", func(t *testing.T) {
-+				// Condition: lhs.col1 < rhs.col1 (indices 1 and 3 in shallow row [lhs0, lhs1, rhs0, rhs1]).
-+				cond, err := expression.NewFunction(
-+					ctx.GetExprCtx(), ast.LT, types.NewFieldType(mysql.TypeTiny),
-+				
-```
-
----
-
-### Incident Patch 2: `185ec0a0` (2026-12-04)
-**Commit Message**: executor: fix apply cache admission and memory accounting (#73672)
-
-close pingcap/tidb#50360
-
-**File**: `pkg/executor/internal/applycache/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ go_test(
-     ],
-     embed = [":applycache"],
-     flaky = True,
--    shard_count = 2,
-+    shard_count = 4,
-     deps = [
-         "//pkg/config",
-         "//pkg/meta/autoid",
-```
-
-**File**: `pkg/executor/internal/applycache/apply_cache.go` (modified, +25/-28)
-```diff
-@@ -26,20 +26,25 @@ import (
- // ApplyCache is used in the apply executor. When we get the same value of the outer row.
- // We fetch the inner rows in the cache not to fetch them in the inner executor.
- type ApplyCache struct {
--	cache       *kvcache.SimpleLRUCache // cache.Get/Put are not thread-safe, so it's protected by the lock above
-+	cache       *kvcache.SimpleLRUCache // protected by lock, together with memory accounting
- 	memTracker  *memory.Tracker         // track memory usage.
- 	memCapacity int64
- 	lock        syncutil.Mutex
- }
+-const materializedViewInfoDeleteBatchSize = 1000
++const (
++	materializedViewInfoDeleteBatchSize = 1000
++	mviewBuildElementType               = "_mvb_"
++)
  
-+type applyCacheEntry struct {
-+	value *chunk.List
-+	mem   int64
-+}
-+
- type applyCacheKey []byte
+ func (w *worker) onCreateMaterializedViewLog(jobCtx *jobContext, job *model.Job) (ver int64, _ error) {
+ 	args, err := model.GetCreateMaterializedViewLogArgs(job)
+@@ -279,35 +288,46 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
+ 		return ver, nil
  
- func (key applyCacheKey) Hash() []byte {
- 	return key
- }
- 
- func applyCacheKVMem(key applyCacheKey, value *chunk.List) int64 {
--	return int64(len(key)) + value.GetMemTracker().BytesConsumed()
-+	return int64(len(key)) + value.MemoryUsage()
- }
- 
- // NewApplyCache creates a new ApplyCache.
-@@ -55,49 +60,41 @@ func NewApplyCache(ctx sessionctx.Context) (*ApplyCache, error) {
- 	return &c, nil
- }
- 
--func (c *ApplyCache) get(key applyCacheKey) (value kvcache.Value, ok bool) {
--	c.lock.Lock()
--	defer c.lock.Unlock()
--	return c.cache.Get(key)
--}
--
--func (c *ApplyCache) put(key applyCacheKey, val kvcache.Value) {
--	c.lock.Lock()
--	defer c.lock.Unlock()
--	c.cache.Put(key, val)
--}
--
--func (c *ApplyCache) removeOldest() (kvcache.Key, kvcache.Value, bool) {
--	c.lock.Lock()
--	defer c.lock.Unlock()
--	return c.cache.RemoveOldest()
--}
--
- // Get gets a cache item according to cache key. It's thread-safe.
- func (c *ApplyCache) Get(key applyCacheKey) (*chunk.List, error) {
--	value, hit := c.get(key)
-+	c.lock.Lock()
-+	defer c.lock.Unlock()
-+	value, hit := c.cache.Get(key)
- 	if !hit {
- 		return nil, nil
- 	}
--	typedValue := value.(*chunk.List)
--	return typedValue, nil
-+	return value.(*applyCacheEntry).value, nil
- }
- 
--// Set inserts an item to the cache. It's thread-safe.
-+// Set inserts or replaces an item in the cache. It's thread-safe.
-+// The key and list contents must not be modified while they are cached.
- func (c *ApplyCache) Set(key applyCacheKey, value *chunk.List) (bool, error) {
- 	mem := applyCacheKVMem(key, value)
- 	if mem > c.memCapacity { // ignore this kv pair if its size is too large
- 		return false, nil
- 	}
--	for mem+c.memTracker.BytesConsumed() > c.memCapacity {
--		evictedKey, evictedValue, evicted := c.removeOldest()
-+	c.lock.Lock()
-+	defer c.lock.Unlock()
-+
-+	// Release the old charge before choosing victims for a replacement.
-+	if old, ok := c.cache.Peek(key); ok {
-+		c.cache.Delete(key)
-+		c.memTracker.Consume(-old.(*applyCacheEntry).mem)
-+	}
-+	for mem > c.memCapacity-c.memTracker.BytesConsumed() {
-+		_, evictedValue, evicted := c.cache.RemoveOldest()
- 		if !evicted {
- 			return false, nil
- 		}
--		c.memTracker.Consume(-applyCacheKVMem(evictedKey.(applyCacheKey), evictedValue.(*chunk.List)))
-+		c.memTracker.Consume(-evictedValue.(*applyCacheEntry).mem)
- 	}
-+	c.cache.Put(key, &applyCacheEntry{value: value, mem: mem})
- 	c.memTracker.Consume(mem)
--	c.put(key, value)
- 	return true, nil
- }
- 
-```
-
-**File**: `pkg/executor/internal/applycache/apply_cache_test.go` (modified, +217/-54)
-```diff
-@@ -29,10 +29,6 @@ import (
- 
- func TestApplyCache(t *testing.T) {
- 	ctx := mock.NewContext()
--	ctx.GetSessionVars().MemQuotaApplyCache = 100
--	applyCache, err := NewApplyCache(ctx)
--	require.NoError(t, err)
--
- 	fields := []*types.FieldType{types.NewFieldType(mysql.TypeLonglong)}
- 	value := make([]*chunk.List, 3)
- 	key := make([][]byte, 3)
-@@ -44,9 +40,11 @@ func TestApplyCache(t *testing.T) {
- 		value[i].AppendRow(srcRow)
- 		key[i] = []byte(strings.Repeat(strconv.Itoa(i), 100))
- 
--		// TODO: *chunk.List.GetMemTracker().BytesConsumed() is not accurate, fix it later.
--		require.Equal(t, int64(100), applyCacheKVMem(key[i], value[i]))
-+		require.Equal(t, int64(100)+value[i].GetChunk(0).MemoryUsage(), applyCacheKVMem(key[i], value[i]))
- 	}
-+	ctx.GetSessionVars().MemQuotaApplyCache = int64(len(key[0])) + value[0].GetChunk(0).MemoryUsage()
-+	applyCache, err := NewApplyCache(ctx)
-+	require.NoError(t, err)
- 
- 	ok, err := applyCache.Set(key[0], value[0])
- 	require.NoError(t, err)
-@@ -79,60 +77,225 @@ func TestApplyCache(t *testing.T) {
- 	require.Nil(t, result)
- }
- 
--func TestApplyCacheConcurrent(t *testing.T) {
--	ctx := mock.NewContext()
--	ctx.GetSessionVars().MemQuotaApplyCache = 100
--	applyCache, err := NewApplyCache(ctx)
--	require.NoError(t, err)
--
--	fields := []*types.FieldType{types.NewFieldType(mysql.TypeLonglong)}
--	value := make([]*chunk.List, 2)
--	key := make([][]byte, 2)
--	for i := range 2 {
--		value[i] = chunk.NewList(fields, 1, 1)
--		srcChunk := chunk.NewChunkWithCapacity(fields, 1)
--		srcChunk.AppendInt64(0, int64(i))
--		srcRow := srcChunk.GetRow(0)
--		value[i].AppendRow(srcRow)
--		key[i] = []byte(strings.Repeat(strconv.Itoa(i), 100))
--
--		// TODO: *chunk.List.GetMemTracker().BytesConsumed() is not accurate, fix it later.
--		require.Equal(t, int64(100), applyCacheKVMem(key[i], value[i]))
-+func TestApplyCacheMemoryAccounting(t *testing.T) {
-+	fields := []*types.FieldType{types.NewFieldType(mysql.TypeVarchar)}
-+	key := []byte("key")
-+	newChunk := func(size int) *chunk.Chunk {
-+		chk := chunk.NewChunkWithCapacity(fields, 1)
-+		chk.AppendString(0, strings.Repeat("x", size))
-+		return chk
- 	}
-+	t.Run("quota includes row memory", func(t *testing.T) {
-+		value := chunk.NewList(fields, 1, 1)
-+		value.AppendRow(newChunk(128).GetRow(0))
-+		mem := int64(len(key)) + value.GetChunk(0).MemoryUsage()
-+		for _, quota := range []int64{0, int64(len(key)), mem - 1, mem} {
-+			ctx := mock.NewContext()
-+			ctx.GetSessionVars().MemQuotaApplyCache = quota
-+			cache, err := NewApplyCache(ctx)
-+			require.NoError(t, err)
-+			ok, err := cache.Set(key, value)
-+			require.NoError(t, err)
-+			require.Equal(t, quota >= mem, ok)
-+			if ok {
-+				require.Equal(t, mem, cache.GetMemTracker().BytesConsumed())
-+			} else {
-+				require.Zero(t, cache.GetMemTracker().BytesConsumed())
-+			}
-+		}
-+	})
- 
--	applyCache.Set(key[0], value[0])
--	var wg sync.WaitGroup
--	wg.Add(2)
--	var func1 = func() {
--		for range 100 {
--			for {
--				result, err := applyCache.Get(key[0])
--				require.NoError(t, err)
--				if result != nil {
--					applyCache.Set(key[1], value[1])
--					break
--				}
-+	t.Run("append and add", func(t *testing.T) {
-+		value := chunk.NewList(fields, 2, 2)
-+		require.Equal(t, int64(len(key)), applyCacheKVMem(key, value))
-+		for _, size := range []int{1, 4096, 1} {
-+			value.AppendRow(newChunk(size).GetRow(0))
-+			mem := int64(len(key))
-+			for i := range value.NumChunks() {
-+				mem += value.GetChunk(i).MemoryUsage()
+ 	case model.StateWriteReorganization:
++		var buildReadTS uint64
+ 		if w.getReorgCtx(job.ID) == nil {
+-			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+-			if checkErr != nil {
+-				job.State = model.JobStateRollingback
+-				return ver, errors.Trace(checkErr)
++			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
++			if err != nil {
++				return ver, errors.Trace(err)
  			}
-+			require.Equal(t, mem, applyCacheKVMem(key, value))
+-			if hasRows {
+-				job.State = model.JobStateRollingback
+-				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
++			if buildReadTS == 0 {
++				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
++				if checkErr != nil {
++					job.State = model.JobStateRollingback
++					return ver, errors.Trace(checkErr)
++				}
++				if hasRows {
++					job.State = model.JobStateRollingback
++					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
++				}
+ 			}
  		}
--		wg.Done()
--	}
--	var func2 = func() {
--		for range 100 {
--			for {
--				result, err := applyCache.Get(key[1])
--				require.NoError(t, err)
--				if result != nil {
--					applyCache.Set(key[0], value[0])
--					break
--				}
-+		mem := int64(len(key)) + value.GetChunk(0).MemoryUsage() + value.GetChunk(1).MemoryUsage()
-+		added := newChunk(128)
-+		value.Add(added)
-+		mem += added.MemoryUsage()
-+		require.Equal(t, mem, applyCacheKVMem(key, value))
-+
-+		ctx := mock.NewContext()
-+		ctx.GetSessionVars().MemQuotaApplyCache = mem - 1
-+		cache, err := NewApplyCache(ctx)
-+		require.NoError(t, err)
-+		ok, err := cache.Set(key, value)
-+		require.NoError(t, err)
-+		require.False(t, ok)
-+		require.Zero(t, cache.GetMemTracker().BytesConsumed())
-+	})
-+
-+	t.Run("shared tracker", func(t *testing.T) {
-+		first := chunk.NewList(fields, 1, 1)
-+		first.Add(newChunk(128))
-+		value := chunk.NewListWithMemTracker(fields, 1, 1, first.GetMemTracker())
-+		value.Add(newChunk(256))
-+		mem := int64(len(key)) + value.GetChunk(0).MemoryUsage()
-+		require.Equal(t, mem, applyCacheKVMem(key, value))
-+		ctx := mock.NewContext()
-+		ctx.GetSessionVars().MemQuotaApplyCache = mem
-+		cache, err := NewApplyCache(ctx)
-+		require.NoError(t, err)
-+		ok, err := cache.Set(key, value)
-+		require.NoError(t, err)
-+		require.True(t, ok)
-+		first.Add(newChunk(4096))
-+		require.Equal(t, mem, applyCacheKVMem(key, value))
-+		require.Equal(t, mem, cache.GetMemTracker().BytesConsumed())
-+
-+		replacement := chunk.NewList
+-		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+-		storeName := ""
+-		if jobCtx.store != nil {
+-			storeName = jobCtx.store.Name()
+-		}
+-		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
+-			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
+-		})
+-		if err != nil {
+-			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
+-				return ver, nil
++		if buildReadTS != 0 {
++			job.SnapshotVer = buildReadTS
++		} else {
++			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
++			storeName := ""
++			if jobCtx.store != nil {
++				storeName = jobCtx.store.Name()
+ 			}
+-			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
++			err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
++				return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
++			})
++			if err != nil {
++				if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
++					return ver, nil
++				}
++				if isCreateMaterializedViewCancelledErr(jobCtx, err) {
++					job.State = model.JobStateRollingback
++					return ver, nil
++				}
+ 				job.State = model.JobStateRollingback
+-				return ver, nil
++				return ver, errors.Trace(err)
+ 			}
+-			job.State = model.JobStateRollingback
+-			return ver, errors.Trace(err)
+ 		}
+ 		failpoint.Inject("mockCreateMaterializedViewPostBuildRetryableErr", func(val failpoint.Value) {
+ 			if val.(bool) {
+@@ -331,11 +351,15 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
+ 			mlogIDs = append(mlogIDs, base.MaterializedViewBase.MLogID)
+ 		}
+ 		if err = w.upsertCreateMaterializedViewRefreshInfo(jobCtx, job.SchemaName, mviewTableInfo, job.SnapshotVer); err != nil {
+-			job.State = model.JobStateRollingback
++			if !isRetryableJobError(err, job.ErrorCount) {
++				job.State = model.JobStateRollingback
++			}
+ 			return ver, errors.Trace(err)
+ 		}
+ 		if err := w.insertMViewRefreshSourceInfo(jobCtx, mviewTableInfo.ID, mlogIDs); err != nil {
+-			job.State = model.JobStateRollingback
++			if !isRetryableJobError(err, job.ErrorCount) {
++				job.State = model.JobStateRollingback
++			}
+ 			return ver, errors.Trace(err)
+ 		}
+ 		failpoint.InjectCall("afterCreateMaterializedVie
 ```
 
-**File**: `pkg/util/chunk/list.go` (modified, +13/-0)
+**File**: `pkg/ddl/tests/materializedview/BUILD.bazel` (modified, +4/-0)
 ```diff
-@@ -67,6 +67,19 @@ func (l *List) GetMemTracker() *memory.Tracker {
- 	return l.memTracker
- }
- 
-+// MemoryUsage returns the memory retained by active and reusable chunks.
-+// Unlike the tracker, it includes the current append chunk and excludes memory
-+// belonging to other lists that share the tracker.
-+func (l *List) MemoryUsage() (sum int64) {
-+	for _, chk := range l.chunks {
-+		sum += chk.MemoryUsage()
-+	}
-+	for _, chk := range l.freelist {
-+		sum += chk.MemoryUsage()
-+	}
-+	return
-+}
-+
- // Len returns the length of the List.
- func (l *List) Len() int {
- 	return l.length
+@@ -26,15 +26,19 @@ go_test(
+         "//pkg/meta/model",
+         "//pkg/parser/ast",
+         "//pkg/parser/auth",
++        "//pkg/parser/terror",
+         "//pkg/sessionctx",
+         "//pkg/table",
+         "//pkg/testkit",
+         "//pkg/testkit/testfailpoint",
+         "//pkg/testkit/testsetup",
+         "//pkg/util/mviewutil",
+         "@com_github_pingcap_failpoint//:failpoint",
++        "@com_github_pingcap_log//:log",
+         "@com_github_stretchr_testify//require",
+         "@com_github_tikv_client_go_v2//tikv",
+         "@org_uber_go_goleak//:goleak",
++        "@org_uber_go_zap//:zap",
++        "@org_uber_go_zap//zaptest/observer",
+     ],
+ )
 ```
 
-**File**: `pkg/util/chunk/list_test.go` (modified, +14/-0)
+**File**: `pkg/ddl/tests/materializedview/materialized_view_create_test.go` (modified, +278/-7)
 ```diff
-@@ -103,16 +103,30 @@ func TestListMemoryUsage(t *testing.T) {
+@@ -25,16 +25,20 @@ import (
+ 	"time"
  
- 	list := NewList(fieldTypes, maxChunkSize, maxChunkSize*2)
- 	require.Equal(t, int64(0), list.GetMemTracker().BytesConsumed())
-+	require.Zero(t, list.MemoryUsage())
+ 	"github.com/pingcap/failpoint"
++	"github.com/pingcap/log"
+ 	"github.com/pingcap/tidb/pkg/ddl"
+ 	ddlsess "github.com/pingcap/tidb/pkg/ddl/session"
+ 	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
+ 	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/terror"
+ 	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
+ 	"github.com/stretchr/testify/require"
++	"go.uber.org/zap"
++	"go.uber.org/zap/zaptest/observer"
+ )
  
- 	list.AppendRow(srcChk.GetRow(0))
- 	require.Equal(t, int64(0), list.GetMemTracker().BytesConsumed())
- 
- 	memUsage := list.chunks[0].MemoryUsage()
-+	require.Equal(t, memUsage, list.MemoryUsage())
- 	list.Reset()
- 	require.Equal(t, memUsage, list.GetMemTracker().BytesConsumed())
-+	require.Equal(t, memUsage, list.MemoryUsage())
- 
- 	list.Add(srcChk)
- 	require.Equal(t, memUsage+srcChk.MemoryUsage(), list.GetMemTracker().BytesConsumed())
-+	require.Equal(t, memUsage+srcChk.MemoryUsage(), list.MemoryUsage())
-+
-+	// A shared tracker must not make another list account for these chunks.
-+	other := NewListWithMemTracker(fieldTypes, maxChunkSize, maxChunkSize*2, list.GetMemTracker())
-+	require.Zero(t, other.MemoryUsage())
-+	other.AppendRow(srcChk.GetRow(0))
-+	require.Equal(t, other.GetChunk(0).MemoryUsage(), other.MemoryUsage())
-+	require.Equal(t, memUsage+srcChk.MemoryUsage(), list.MemoryUsage())
-+
-+	list.Clear()
-+	require.Zero(t, list.MemoryUsage())
+ func newMViewTestKit(t testing.TB, store kv.Storage) *testkit.TestKit {
+@@ -419,6 +423,257 @@ func TestCreateMaterializedViewRefreshInfoUpsertFailureRollback(t *testing.T) {
+ 	require.Empty(t, baseTable.Meta().MaterializedViewBase.MViewIDs)
  }
  
- func BenchmarkListMemoryUsage(b *testing.B) {
++func TestCreateMaterializedViewRetryUsesBuildResult(t *testing.T) {
++	for _, tc := range []struct {
++		name             string
++		failpoint        string
++		failResultCommit bool
++		ambiguousCommit  bool
++		exhaustRetries   bool
++		failResultRead   bool
++		cancelRetry      bool
++		abortRetry       bool
++		uncertainAbsent  bool
++		errorLimit       int
++		observeRollback  bool
++		invalidResult    string
++		wantErr          string
++		failFinalTxn     bool
++		failRefreshInfo  bool
++		empty            bool
++	}{
++		{name: "successful result commit", observeRollback: true},
++		{name: "after build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr"},
++		{name: "after refresh info", failpoint: "mockCreateMaterializedViewPostBuildAfterRefreshInfoUpsertRetryableErr"},
++		{name: "final metadata transaction", failFinalTxn: true},
++		{name: "refresh info write", failRefreshInfo: true},
++		{name: "result commit", failResultCommit: true},
++		{name: "ambiguous result commit", ambiguousCommit: true, observeRollback: true},
++		{name: "ambiguous result commit retry exhaustion", ambiguousCommit: true, exhaustRetries: true},
++		{name: "ambiguous result commit read retry", ambiguousCommit: true, exhaustRetries: true, failResultRead: true},
++		{name: "result commit retry exhaustion", failResultCommit: true, exhaustRetries: true},
++		{name: "result commit read retry", failResultCommit: true, exhaustRetries: true, failResultRead: true},
++		{name: "known aborted retry budget", failResultCommit: true, exhaustRetries: true, abortRetry: true, errorLimit: 2, wantErr: kv.ErrTxnRetryable.Error()},
++		{name: "uncertain commit missing result", ambiguousCommit: true, exhaustRetries: true, failResultRead: true, uncertainAbsent: true, errorLimit: 1},
++		{name: "cancel result retry", exhaustRetries: true, cancelRetry: true},
++		{name: "conflicting result", ambiguousCommit: true, exhaustRetries: true, invalidResult: "conflict", wantErr: "conflicting persisted build read tso"},
++		{name: "invalid result json", ambiguousCommit: true, exhaustRetries: true, invalidResult: "invalid", wantErr: "decode persisted build result"},
++		{name: "missing result tso", ambiguousCommit: true, exhaustRetries: true, invalidResult: "missing", wantErr: "invalid persisted build read tso"},
++		{name: "empty build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr", empty: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			store, dom := testkit.CreateMockStoreAndDomain(t)
++			tk := newMViewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t (a int, b int not null)")
++			if !tc.empty {
++				tk.MustExec("insert into t values (1, 10), (1, 5), (null, 7), (null, 3)")
++			}
++			tk.MustExec("create materialized view log on t (a, b) purge next date_add(now(), interval 1 hour)")
++			if tc.failpoint != "" {
++				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/"+tc.failpoint, "1*return(true)")
++			}
++			if tc.exhaustRetries {
++				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/fastCreateMaterializedViewBuildResultRetry", "return(true)")
++			}
++			if tc.errorLimit != 0 {
++				originalLimit := tk.MustQuery("select @@global.tidb_ddl_error_count_limit").Rows()[0][0]
++				tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %d", tc.errorLimit))
++				t.Cleanup(func() { tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %v", originalLimit)) })
++			}
++			var builds, resultAttempts, resultLoads atomic.Int32
++			var readTS atomic.Uint64
++			var jobID atomic.Int64
++			var changedTS, uncommittedVisible, committedMissing atomic.Bool
++			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/createMaterializedViewBuildMaintainMemQuotaApplied", func(int64) {
++				builds.Add(1)
++			})
++			checkTK := newMViewTestKit(t, store)
++			checkSession := ddlsess.NewSession(checkTK.Session())
++			callbackErrors := make(chan error, 1)
++			recordCallbackError := func(err error) {
++				if err != nil {
++					select {
++					case callbackErrors <- err:
++					default:
++					}
++				}
++			}
++			assertNoCallbackError := func() {
++				t.Helper()
++		
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #74286** (2026-12-07): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #74216** (2026-12-07): executor: extend adaptive limit scan to nested index joins (@terry1purcell)
+- **PR #74214** (2026-12-07): planner: estimate LIKE per pattern on general_ci columns and by pattern length (@terry1purcell)
 - **PR #74166** (2026-12-04): lightning: configure MySQL charset across driver versions (@sdojjy)
 - **PR #74159** (2026-12-03): planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740) (@King-Dylan)
 - **PR #74158** (2026-12-03): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74136** (2026-12-04): [release-nextgen-202603] build: prepare Bazel tooling for Go 1.27 (@ti-chi-bot[bot])
-- **PR #74135** (2026-12-04): [release-nextgen-202603] util: prepare map ABI support for Go 1.27 (@ti-chi-bot[bot])
-- **PR #74134** (2026-12-04): [release-nextgen-202609] build: prepare Bazel tooling for Go 1.27 (@ti-chi-bot[bot])
 
 ---
 
@@ -2844,28 +2243,83 @@ close pingcap/tidb#50360
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: support null-aware LeftOuterSemiJoin in HashJoinV1
+## X. ddl: persist materialized view build results for metadata retries
 
 **RULE**:
-When implementing operations in `pkg/executor/join/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/mview_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `477d296c`: executor: support null-aware LeftOuterSemiJoin in HashJoinV1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c04db44`: ddl: persist materialized view build results for metadata retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/join/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/mview_worker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "hash_join_v1_null_aware_test.go",
+	"encoding/json"
+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
+	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
+	"github.com/pingcap/tidb/pkg/parser/terror"
+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+	"github.com/pingcap/tidb/pkg/util/backoff"
+const (
+	materializedViewInfoDeleteBatchSize = 1000
+	mviewBuildElementType               = "_mvb_"
+)
+		var buildReadTS uint64
+			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
+			if err != nil {
+				return ver, errors.Trace(err)
+			if buildReadTS == 0 {
+				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+				if checkErr != nil {
+					job.State = model.JobStateRollingback
+					return ver, errors.Trace(checkErr)
+				}
+				if hasRows {
+					job.State = model.JobStateRollingback
+					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
+				}
+		if buildReadTS != 0 {
+			job.SnapshotVer = buildReadTS
+		} else {
+			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+			storeName := ""
+			if jobCtx.store != nil {
+				storeName = jobCtx.store.Name()
+			err = 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+const materializedViewInfoDeleteBatchSize = 1000
+			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
+			if checkErr != nil {
+				job.State = model.JobStateRollingback
+				return ver, errors.Trace(checkErr)
+			if hasRows {
+				job.State = model.JobStateRollingback
+				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
+		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
+		storeName := ""
+		if jobCtx.store != nil {
+			storeName = jobCtx.store.Name()
+		}
+		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
+			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
+		})
+		if err != nil {
+			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
+				return ver, nil
+			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
+				return ver, nil
+			job.State = model.JobStateRollingback
+			return ver, errors.Trace(err)
+			job.State = model.JobStateRollingback
+			job.State = model.JobStateRollingback
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `477d296c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c04db44` are properly handled with clean fallback behavior.

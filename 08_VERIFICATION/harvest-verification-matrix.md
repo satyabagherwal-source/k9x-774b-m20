@@ -16941,3 +16941,7 @@
 | `CYCLE-20261207-GFTW` | `2026-12-07T17:50:46.820Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12814` | Yes (`a5f73b23...`) |
 | `CYCLE-20261207-GH86` | `2026-12-07T17:50:48.630Z` | `DevExpress/testcafe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md` | Yes (`a7f580e3...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T17:51:29.304Z` | `devexpress-testcafe` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F005DFDE` [Domain D] | Yes (`c9cb1f4f...`) |
+| `CYCLE-20261207-URB2` | `2026-12-07T18:01:54.878Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12731` | Yes (`0a01bbed...`) |
+| `CYCLE-20261207-US2P` | `2026-12-07T18:01:55.873Z` | `mswjs/msw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12815` | Yes (`bc751505...`) |
+| `CYCLE-20261207-UXRY` | `2026-12-07T18:02:03.262Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12816` | Yes (`07156462...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T18:02:35.408Z` | `mswjs-msw` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E64933D3` [Domain K] | Yes (`36aec666...`) |

@@ -16974,3 +16974,7 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `10f33263` | Multi-dimensional audit evidence | 2026-12-07T17:50:46.826Z |
 | `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `7a10d5c1` | Multi-dimensional audit evidence | 2026-12-07T17:50:48.636Z |
 | `learn-dom-d-f005dfde` | `project://devexpress-testcafe` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md` | 2026-12-07T17:51:29.304Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `7e949e61` | Multi-dimensional audit evidence | 2026-12-07T18:01:54.884Z |
+| `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `77c08f3e` | Multi-dimensional audit evidence | 2026-12-07T18:01:55.879Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `b9c05e66` | Multi-dimensional audit evidence | 2026-12-07T18:02:03.268Z |
+| `learn-dom-k-e64933d3` | `project://mswjs-msw` | `77c08f3e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mswjs-msw-learnings.md` | 2026-12-07T18:02:35.408Z |

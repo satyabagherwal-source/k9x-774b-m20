@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "c3d9af26",
+    "sourceVersion": "7e949e61",
     "license": "MIT",
-    "contentHash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
-    "lastHarvestedAt": "2026-12-06T06:31:15.955Z",
+    "contentHash": "0a01bbed0c7fa32dffd0bb8d5a1407c86fbc3a36f4ffbf49c363f72f99d758be",
+    "lastHarvestedAt": "2026-12-07T18:01:54.884Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "86e528b3",
+    "sourceVersion": "b9c05e66",
     "license": "Apache-2.0",
-    "contentHash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
-    "lastHarvestedAt": "2026-12-04T22:12:50.991Z",
+    "contentHash": "07156462e95d08869c142c2ed6b22ba2fd1de0deef263fa3e47c68d1cf208334",
+    "lastHarvestedAt": "2026-12-07T18:02:03.268Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -10153,10 +10153,10 @@
     "repository": "mswjs/msw",
     "platform": "github",
     "sourceUrl": "https://github.com/mswjs/msw",
-    "sourceVersion": "0f87d469",
+    "sourceVersion": "77c08f3e",
     "license": "MIT",
-    "contentHash": "9d13aee3899d966511eb360304996cc3f8f8926fce9468ada745da469329afdb",
-    "lastHarvestedAt": "2026-11-28T12:35:45.646Z",
+    "contentHash": "bc75150529a74293eda580f874e5e5c89e9e27b6c73c34f4c55227ccbd784b96",
+    "lastHarvestedAt": "2026-12-07T18:01:55.879Z",
     "learningId": "learn-github-mswjs-msw"
   },
   "signerlabs-klee": {

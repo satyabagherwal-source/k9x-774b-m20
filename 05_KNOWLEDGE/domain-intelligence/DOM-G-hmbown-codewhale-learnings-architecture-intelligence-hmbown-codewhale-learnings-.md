@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T06:31:26.055Z",
+  "timestamp": "2026-12-07T18:02:07.351Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T06:31:26.055Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T18:02:07.351Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from hmbown-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `c3d9af26`  
+> **Source Version**: `7e949e61`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T06:31:14.522Z  
+> **Timestamp**: 2026-12-07T18:01:53.753Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T06:31:14.517Z  
+> **Harvest Timestamp**: 2026-12-07T18:01:53.592Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41218 stars
+- **Stars / Engagement**: 41219 stars
 
 ---
 
@@ -1902,11 +1902,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7654** (2026-12-05): **bug(engine): the 1800 s Tools-phase stall bound fires on a turn parked on request_user_input**
-  *Symptoms*: ### What happened?  A `request_user_input` form with three questions was on screen and unanswered. It sat there for **30 minutes** — the whole of the watchdog's 1802 s — and then the turn was killed without the user touching anything:  ``` ╭ ✕ • tool failed · request_user_input · questions: <3 items> │ ▏ result: Tool execution cancelled: Request cancelled while awaiting user input Turn interrupted after 55m 30s of work. ```  The turn had run ~25.5 minutes before the form appeared, so 25.5 + 30 ≈ the 55m30s in the transcript line — the form was up for the entire second half. The crash record written at that moment:  ``` Kind: turn-stall Source: engine Phase: while running tools Detail: request_user_input Turn: 9299586f-34d9-42d6-a028-72bb54bf06b5 No progress for: 1802s Phase bound: 1800s ```  So a watchdog on the engine side fired at the phase bound while the turn was parked on a human. The form was gone afterwards and the answer could not be submitted.  ### Steps to reproduce  1. Ask for something that makes the model call `request_user_input` with a multi-question form. 2. Leave the form unanswered for 30 minutes. 3. The engine records a `turn-stall` with `Detail: request_user_input`, `No progress for ~1802s`, and    ends the turn.  Observed once, on this build; not re-run, because the 30-minute wait is the whole repro.  My `[tools]` table has no `user_input_timeout_seconds`. Per #6003 that should mean an indefinite wait, which I did not verify in this build — but the record
+- **Issue #7673** (2026-12-06): **delegated durable store still rejects sub-agent state on HarmonyOS hmdfs despite #7168**
+  *Symptoms*: ### Before you start  - [x] I searched existing issues and this is not a duplicate. 我已搜索过现有 issue。  ### What happened? 发生了什么？  在 HarmonyOS PC 上启动 Codewhale 会话后，启动输出出现告警：      Warn [transient] Failed to close sub-agent session <uuid>; session was not switched:     delegated durable store admission failed (private directory     "/storage/Users/currentUser/MyProjects/TLFHMES/.codewhale/state" is owned by uid 20001006     but this process runs as uid 20020069)  实际行为：  - 子代理的 durable state 准入被拒绝，只是打了 transient 告警，会话本身继续可用； - 该目录由本进程创建也会被报告为 uid 20001006，因此这不是 chown 能解决的问题； - 结果：HarmonyOS 上子代理无法跨 turn 持久化状态，且失败是静默降级的，排查成本高。  预期行为（任一即可）：  1. 像 #7168 的 private_footing 那样，把所有权校验记为 "unverifiable" 后放行该目录； 2. 或明确报错并指出这是 uid 合成的挂载点，给出受支持的配置方式，而不是藏在 transient 告警里。  关键证据：  - /proc/self/mountinfo 显示 /storage/Users/currentUser 挂的是 hmdfs； - 以 uid 20020069 新建文件，回读属主：/tmp (tmpfs) -> 20020069；hmdfs -> 20001006； - 对 hmdfs 上的对象 chmod 返回 EPERM，说明是 uid/mode 合成而非 mode 不支持； - v0.10.4 二进制里仍存在 "ownership guard cannot be verified; relying on the mount's own   access control for this private directory" 的 fallback 文案，说明 fallback 有实现但此路径未命中。  关联：#7168（已合并，2026-10-31）、#7195（HarmonyOS 说明文档）。   ### Steps to reproduce 复现步骤   1. 在 HarmonyOS PC 上，把工作区放在 hmdfs 用户目录下，例如    /storage/Users/currentUser/MyProjects/<project>。 2. 确认进程 uid 与文件回读属主不同：    - 进程 uid：20020069（本机沙箱 id）    - ls -ln <workspace>/.codewhale/state  ->  20001006 3. 用 codewhale 0.10.4 在该工作区启动一次会话，并触发任意 sub-agent 任务    （例如让它派发一个 worker）。 4. 观察启动后/子代理结束时
 
-- **Issue #7653** (2026-12-05): **bug(session): a linear session whose trunk exceeds 8 MiB is unopenable, and the refusal names no remedy**
-  *Symptoms*: ### What happened?  A saved session stopped opening after a reboot:  ``` error: selected saved history could not be captured; no mutation attempted   caused by: session is 20.7 MiB and the full-history transport limit is 8.0 MiB;              archiving its off-branch history and pruning ended operations would still              hand over 11.7 MiB, counting the conversation once, so nothing was changed ```  This is the residual case #6955 left refused on purpose (maintainer comment: https://github.com/codewhale-hq/Codewhale/issues/6955#issuecomment-6139299399). Its remedies target abandoned branches and ended Work Graph operations; this session has essentially neither, so both run and remove almost nothing. Measured on the file:  | Part | Size | |---|---| | whole document | **21,745,256 bytes (20.74 MiB)** | | `journal.entries` (1 908 entries) | 9.40 MiB | | `messages` (1 908 messages) | 9.06 MiB | | `metadata` — almost entirely `cost` (1.95 MiB) | 1.95 MiB | | `work_state` | 0.30 MiB | | **carried after `transport_form`** | **11.68 MiB** |  (These are compact-JSON sizes; the file is 20.74 MiB because of framing and pretty structures, so the column need not sum to the first row exactly. The carried figure is measured as file minus the dropped `messages`: 12,242,617 bytes.)  `messages` and `journal.entries` hold the same conversation, and `SavedSession::transport_form` (`crates/engine/src/session_manager.rs:2092`) drops `messages` when the two are equal. That is exactly what th
+- **Issue #7672** (2026-12-06): **error: Selected Fleet is missing or unreadable**
+  *Symptoms*: ### Before you start  - [x] I searched existing issues and this is not a duplicate. 我已搜索过现有 issue。  ### What happened? 发生了什么？  I keep encountering the error: "error: Selected Fleet is missing or unreadable; inspect /fleet and repair or clear the selection." When I first turn on my computer, I can open Codewhale, but after a while, it inevitably throws this error and becomes inaccessible.  ### Steps to reproduce 复现步骤  1. Run Codewhale  ### Codewhale version 版本  codewhale 0.10.1  ### Where did it happen? 在哪里出现？  Desktop app  ### Operating system 操作系统  Windows  ### How did you get Codewhale? 获取方式  Official script (codewhale.net/install.sh)  ### Provider and model 提供商和模型  _No response_  ### Terminal and shell 终端  _No response_  ### codewhale doctor --full (optional)  ```text  ```  ### Logs, screenshots, anything else (optional)  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1923,1065 +1923,1135 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b4c6134` (2026-12-06)
-**Commit Message**: fix(config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent store (#7680, #7673, #7656, #7692)
+### Incident Patch 1: `610872e7` (2026-12-07)
+**Commit Message**: fix(engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0.10.5 polish
 
-Widen the O_PATH ancestor-walk cfg in PrivateDirectory::open_owned_directory
-to include target_os = "android" so Termux does not open "/" with O_RDONLY,
-and switch delegated subagent store admission calls to open_trusting_mount /
-inspect_trusting_mount so HarmonyOS hmdfs synthetic-UID mounts admit cleanly
-while preserving no-follow and lock invariants. Add regression tests proving
-compact non-empty store serialization shrinks pretty payloads with fail-closed
-16 MiB overflow preservation (#7656) and measuring durable admission under
-the manager write lock (#7692).
+- Keep the request-scoped [harness] meter out of trailing Role::User messages that carry ContentBlock::ToolResult (pushing a separate trailing Role::User message instead), preventing OpenAI Chat Completions (client/chat.rs) from dropping tool-call/result batches on step > 0, and fold trailing user text into the tool_result turn in Anthropic Messages (client/anthropic.rs) so strict user/assistant alternation is preserved across all wire dialects.
+- Skip injecting [harness] on the single immediate post-compaction step (turn.last_compaction_step == Some(turn.step)) so post-compaction request estimates match the compaction receipt's tokens_after.
+- Remove the full-row protected_rows mask in render_ambient_life (ambient_life.rs) so Underwater fish/creatures continue swimming in open right-hand water beside full-height transcripts while Habitat::open_water enforces 2-col/1-row clearance around text; update thinking_stream_pty.rs clearance check accordingly.
+- Silence recurring bottom-right warning toasts for expected workspace snapshot policy gates (WorkspaceTooLarge, TooManyFiles, UnsafeLoc
 
-No-behaviour-change: subagents
-
-Checks:
-- cargo test -p codewhale-config --lib private_directory: 19 passed, 0 failed
-- cargo test -p codewhale-engine --lib compact_durable_store_serialization_shrinks_pretty_payload durable_admission_under_write_lock_preserves_ordering: 2 passed, 0 failed
-
-**File**: `crates/config/src/private_directory.rs` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -607,9 +607,9 @@ fn open_owned_directory(
-     let resolved = resolve_ancestors(directory);
-     let directory = resolved.as_path();
-     let directory_flags = libc::O_DIRECTORY | libc::O_CLOEXEC | libc::O_NOFOLLOW;
--    #[cfg(target_os = "linux")]
-+    #[cfg(any(target_os = "linux", target_os = "android"))]
-     let ancestor_flags = directory_flags | libc::O_PATH;
--    #[cfg(not(target_os = "linux"))]
-+    #[cfg(not(any(target_os = "linux", target_os = "android")))]
-     let ancestor_flags = directory_flags | libc::O_RDONLY;
-     // SAFETY: the literal root path contains no interior NUL and the returned
-     // descriptor is immediately owned by `File`.
+@@ -15,6 +15,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+ - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
++- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+ - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
+ - Model-assisted `prune_context` deferred tool (`inspect` / `apply` with `offload` and `remove`, auto-activated at `>=50%` context with active-turn and tool-pair protection), `DEFAULT_COMPACTION_TRIGGER_PERCENT` raised to `85%` (keeping the `75%` high-pressure warning boundary), and calm wall-clock context-drop feedback in the TUI metrics line honoring `Hold still` and `ascii_safe`.
+ - Cross-platform `codewhale mcp` CLI enhancements: `codewhale mcp servers` alias and `--json`, `codewhale mcp tools <server> [tool] [--json]` schema inspection with app-only visibility filtering, `codewhale mcp call <server> <tool> [json] [--args-file <path|->] [--json]` with temp-dir binary attachment saving, a 1-line CLI discovery hint in the MCP runtime summary when shell access is enabled, and `ToolSurfaceBudget::Compact` updated to defer active secondary tools.
 ```
 
-**File**: `crates/engine/src/tools/subagent/mod.rs` (modified, +10/-5)
+**File**: `crates/engine/src/client/anthropic.rs` (modified, +66/-4)
 ```diff
-@@ -14178,7 +14178,8 @@ fn open_store_private_file(root: &Path, path: &Path) -> Result<fs::File> {
-         .file_name()
-         .and_then(std::ffi::OsStr::to_str)
-         .ok_or_else(|| anyhow!("delegated store lock has no UTF-8 name"))?;
--    let directory = codewhale_config::private_directory::PrivateDirectory::open(parent)?;
-+    let directory =
-+        codewhale_config::private_directory::PrivateDirectory::open_trusting_mount(parent)?;
-     let file = directory.open_internal_file(name)?;
-     anyhow::ensure!(
-         directory.is_at_selected_path()?,
-@@ -14290,14 +14291,16 @@ fn ensure_subagent_store_cutover(root: &Path, path: &Path) -> Result<()> {
-             legacy.is_dir(),
-             "delegated v3 store lost its legacy-write tombstone; inspect retained data before continuing"
-         );
--        let _ = codewhale_config::private_directory::PrivateDirectory::inspect(&legacy)?;
-+        let _ =
-+            codewhale_config::private_directory::PrivateDirectory::inspect_trusting_mount(&legacy)?;
-         return Ok(());
-     }
-     let staging = parent.join("subagents.v1.cutover");
-     let backup_name = "legacy.json";
-     let original_name = "original.json";
-     if !legacy.is_dir() {
--        let staged = codewhale_config::private_directory::PrivateDirectory::open(&staging)?;
-+        let staged =
-+            codewhale_config::private_directory::PrivateDirectory::open_trusting_mount(&staging)?;
-         let original = staging.join(original_name);
-         let backup = staging.join(backup_name);
-         let source = if legacy.is_file() {
-@@ -14350,7 +14353,8 @@ fn ensure_subagent_store_cutover(root: &Path, path: &Path) -> Result<()> {
-         fs::rename(&staging, &legacy)?;
-         sync_subagent_store_directory(parent)?;
-     }
--    let tombstone = codewhale_config::private_directory::PrivateDirectory::inspect(&legacy)?;
-+    let tombstone =
-+        codewhale_config::private_directory::PrivateDirectory::inspect_trusting_mount(&legacy)?;
-     let raw = read_subagent_state_file(root, &legacy.join(backup_name))?;
-     let state = decode_subagent_store(&raw, true)?.state;
-     anyhow::ensure!(
-@@ -14391,7 +14395,8 @@ fn store_writer_is_live(path: &Path, writer: &str) -> bool {
-     let Some(directory) = path.parent() else {
-         return true;
-     };
--    let Ok(parent) = codewhale_config::private_directory::PrivateDirectory::inspect(directory)
-+    let Ok(parent) =
-+        codewhale_config::private_directory::PrivateDirectory::inspect_trusting_mount(directory)
-     else {
-         return true;
-     };
-```
-
-**File**: `crates/engine/src/tools/subagent/tests.rs` (modified, +94/-0)
-```diff
-@@ -31085,3 +31085,97 @@ async fn delegated_subagent_refuses_saved_acp_profile_in_start_and_roster() {
-         "{entry}"
-     );
- }
-+
-+#[test]
-+fn compact_durable_store_serialization_shrinks_pretty_payload_and_preserves_last_good_on_overflow() {
-+    let tmp = tempdir().expect("tempdir");
-+    let state_dir = tmp.path().join(".codewhale").join("state");
-+    std::fs::create_dir_all(&state_dir).expect("state dir");
-+    let store_path = state_dir.join("subagents.v3.custom.json");
-+
-+    let mut manager =
-+        SubAgentManager::new(tmp.path().to_path_buf(), 4).with_state_path(store_path.clone());
-+    let (input_tx, _input_rx) = mpsc::unbounded_channel();
-+    let mut agent = SubAgent::new(
-+        "worker-compact".into(),
-+        FleetRole::Reviewer,
-+        "compact check".into(),
-+        make_assignment(),
-+        "deepseek-v4-flash".into(),
-+        None,
-+        None,
-+        input_tx,
-+        tmp.path().to_path_buf(),
-+        manager.session_boot_id().into(),
-+    );
-+    agent.status = SubAgentStatus::Completed;
-+    agent.result = Some("o".repeat(64 * 1024));
-+    manager.agents.insert("worker-compact".into(), agent);
-+    manager
-+        .persist_state_synchronously()
-+        .expect("initial compact persist");
-+
-+    let committed_bytes = std::fs::read(&store_path).expect("read committed");
-+    let committed_store: DurableSubAgentStore =
-+        serde_json::from_slice(&committed_bytes).expect("parse committed store");
-+    let pretty = serde_json::to_vec_pretty(&committed_store).expect("pretty");
-+    let compact = serialize_durable_store(&committed_store).expect("compact");
-+    assert!(
-+        compact.len() < pretty.len(),
-+        "non-empty durable store must serialize compactly (compact={} pretty={})",
-+        compact.len(),
-+        pretty.len()
-+    );
-+    assert_eq!(committed_bytes, compact);
-+
-+    let mut oversized = committed_store.clone();
-+    oversized.state.agents[0].result = Some("x".repeat((MAX_SUBAGENT_STATE_BYTES as usize) + 1024));
-+    assert!(
-+        write_json_atomic(tmp.path(), &store_path, &oversized).is_err(),
-+        "compact payload exceeding 16 MiB must fail closed"
-+    );
-+    assert_eq!(
-+        std::fs::read(&store_path).expect("re-read committed"),
-+        committed_bytes,
-+        "failed oversized write must leave last committed file byte-for-byte intact"
-+    );
-+}
-+
-+#[tokio::test]
-+async fn durable_admission_under_write_lock_preserves_ordering_and_measures_contention() {
-+    let tmp = tempdir().expect("tempdir");
-+    let state_dir = tmp.path().join(".codewhale").join("state");
-+    std::fs::create_dir_all(&state_dir).expect("state dir");
-+    let store_path = state_dir.join("subagents.v3.contention.json");
-+    let manager = Arc::new(tokio::sync::RwLock::new(
-+        SubAgentManager::new(tmp.path().to_path_buf(), 4).with_state_path(store_path.clone()),
-+    ));
-+
-+    let started = std::time::Instant::now();
-+    {
-+        let mut guard = manager.write().await;
-+        guard
-+            .admitted_store_authority()
-+            .expect("admit durable store");
-+        guard
-+            .persist_state_synchronously()
-+            .expect("initial synchronous durable persist");
-+    }
-+    let persist_elapsed = started.elapsed();
-+
-+    let reader_manager = Arc::clone(&manager);
-+    let reader = tokio::spawn(async move {
-+        let t0 = std::time::Instant::now();
-+        let guard = reader_manager.read().await;
-+        let count = guard.agents.len();
-+        (count, t0.elapsed())
-+    });
-+
-+    let (count, read_wait) = reader.await.expect("reader join");
-+    assert_eq!(count, 0);
-+    assert!(store_path.is_file());
-+    assert!(
-+        persist_elapsed < Duration::from_secs(5) && read_wait < Duration::from_secs(5),
-+        "durable admission ({persist_elapsed:?}) and subsequent read ({read_wait:?}) stayed bounded"
-+    );
-+}
-```
-
----
-
-### Incident Patch 2: `e13a2baf` (2026-12-06)
-**Commit Message**: fix(models,tui): preserve bare-object required notes, disambiguate picker, harden serve launch, bound macOS paste (#7693, #7694, #7672, #7695)
-
-- Report dropped required names on typed bare objects without properties via
-  constraint_note on relaxed/MFJS routes and keep Exact non-strict untouched
-  (#7693).
-- Leave selected_model unset when multiple case-distinct custom model IDs
-  match a stored preference case-insensitively (#7694).
-- Log and continue in codewhale serve --http when fleets/selected is missing
-  or unreadable so Desktop never locks out, while keeping CLI fail-closed with
-  a --model recovery hint (#7672).
-- Share a bounded, timeout-enforced command reader for Wayland wl-paste and
-  macOS pbpaste so plain-text reads reject oversized payloads before unbounded
-  allocation (#7695).
-
-Checks:
-- cargo test -p codewhale-models --lib schema_sanitize: 61 passed, 0 failed
-- cargo test -p codewhale-tui --lib preferred_model_selection / bounded_clipboard_command / selected_fleet_operator: 5 passed, 0 failed
-
-**File**: `crates/models/src/schema_sanitize.rs` (modified, +152/-2)
-```diff
-@@ -160,6 +160,7 @@ pub fn sanitize_for_responses(schema: &mut Value) -> Option<String> {
-     let constraint_note = schema
-         .as_object()
-         .and_then(root_composition_constraint_note);
-+    let bare_required_note = bare_object_required_constraint_note(schema);
-     let dependent_note = drop_dependent_keywords(schema);
- 
-     sanitize(schema);
-@@ -169,7 +170,10 @@ pub fn sanitize_for_responses(schema: &mut Value) -> Option<String> {
-     }
- 
-     let Some(obj) = schema.as_object_mut() else {
--        return combine_constraint_notes(constraint_note, dependent_note);
-+        return combine_constraint_notes(
-+            combine_constraint_notes(constraint_note, bare_required_note),
-+            dependent_note,
-+        );
-     };
- 
-     merge_root_composition_properties(obj);
-@@ -181,15 +185,95 @@ pub fn sanitize_for_responses(schema: &mut Value) -> Option<String> {
-     obj.remove("not");
-     ensure_properties_object(obj);
-     prune_dangling_required(schema);
--    combine_constraint_notes(constraint_note, dependent_note)
-+    combine_constraint_notes(
-+        combine_constraint_notes(constraint_note, bare_required_note),
-+        dependent_note,
-+    )
- }
- 
- pub fn strict_schema_supported(schema: &Value) -> bool {
-+    if has_bare_object_required(schema) {
-+        return false;
-+    }
-     let mut normalized = schema.clone();
-     sanitize(&mut normalized);
-     !has_strict_incompatible_composition(&normalized, true)
- }
- 
-+fn has_bare_object_required(schema: &Value) -> bool {
-+    let Some(obj) = schema.as_object() else {
-+        return false;
-+    };
-+    let is_bare_object_with_required = obj.get("type").and_then(Value::as_str) == Some("object")
-+        && !obj.contains_key("properties")
-+        && obj
-+            .get("required")
-+            .and_then(Value::as_array)
-+            .is_some_and(|arr| arr.iter().any(|v| v.as_str().is_some()));
-+    if is_bare_object_with_required {
-+        return true;
-+    }
-+    any_schema_child(obj, has_bare_object_required)
-+}
-+
-+fn collect_bare_object_required_names(schema: &Value, out: &mut Vec<String>) {
-+    let Some(obj) = schema.as_object() else {
-+        return;
-+    };
-+    if obj.get("type").and_then(Value::as_str) == Some("object")
-+        && !obj.contains_key("properties")
-+        && let Some(required) = obj.get("required").and_then(Value::as_array)
-+    {
-+        for entry in required {
-+            if let Some(name) = entry.as_str()
-+                && !out.iter().any(|existing| existing == name)
-+            {
-+                out.push(name.to_string());
-+            }
-+        }
-+    }
-+    for key in SCHEMA_MAP_KEYWORDS {
-+        if let Some(map) = obj.get(key).and_then(Value::as_object) {
-+            for child in map.values() {
-+                collect_bare_object_required_names(child, out);
-+            }
-+        }
-+    }
-+    for key in SCHEMA_VALUE_KEYWORDS {
-+        if let Some(child) = obj.get(key)
-+            && child.is_object()
-+        {
-+            collect_bare_object_required_names(child, out);
-+        }
-+    }
-+    for key in SCHEMA_ARRAY_KEYWORDS {
-+        if let Some(arr) = obj.get(key).and_then(Value::as_array) {
-+            for child in arr {
-+                if child.is_object() {
-+                    collect_bare_object_required_names(child, out);
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+fn bare_object_required_constraint_note(schema: &Value) -> Option<String> {
-+    let mut names = Vec::new();
-+    collect_bare_object_required_names(schema, &mut names);
-+    if names.is_empty() {
-+        return None;
-+    }
-+    let formatted = names
-+        .iter()
-+        .take(12)
-+        .map(|name| format!("`{name}`"))
-+        .collect::<Vec<_>>()
-+        .join(", ");
-+    Some(format!(
-+        "Parameter constraint: object schema without declared `properties` requires field(s) {formatted}."
-+    ))
-+}
-+
- fn has_strict_incompatible_composition(schema: &Value, is_root: bool) -> bool {
-     let Some(obj) = schema.as_object() else {
-         return false;
-@@ -3214,4 +3298,70 @@ mod kimi_tests {
-         assert!(!error.to_string().contains("private-scalar-name-4831"));
-         assert_eq!(schema, original, "a rejected schema must never be emitted");
-     }
-+
-+    #[test]
-+    fn typed_bare_object_required_is_preserved_on_exact_and_reported_when_relaxed() {
-+        use crate::tool_projection::{
-+            RouteToolProjection, ToolSchemaProjection, project_tool_schema,
-+        };
-+
-+        let typed_bare = json!({
-+            "type": "object",
-+            "required": ["patch", "target"]
-+        });
-+        assert!(!strict_schema_supported(&typed_bare));
-+
-+        match project_tool_schema(
-+            RouteToolProjection::Exact {
-+                strict_honored: true,
-+            },
-+            &typed_bare,
-+            Some(true),
-+        ) {
-+            ToolSchemaProjection::Exact { parameters, .. }
-+            | ToolSchemaProjection::Relaxed { parameters, .. } => {
-+      
-```
-
-**File**: `crates/tui/src/lib.rs` (modified, +9/-3)
-```diff
-@@ -3288,12 +3288,18 @@ async fn run_async_main_dispatch(
-                         codewhale_runtime::config::explicit_launch_provider_override().is_some()
-                             || codewhale_runtime::config::explicit_launch_model_override()
-                                 .is_some();
--                    apply_selected_fleet_operator_for_launch(
-+                    if let Err(error) = apply_selected_fleet_operator_for_launch(
-                         &mut config,
-                         &workspace,
-                         explicit_route_override,
-                         false,
--                    )?;
-+                    ) {
-+                        tracing::warn!(
-+                            target: "codewhale_tui::serve",
-+                            error = %codewhale_runtime::safe_label::safe_error_text(&error.to_string()),
-+                            "skipping unreadable selected Fleet operator during Runtime HTTP server startup"
-+                        );
-+                    }
-                     let cors_origins = resolve_cors_origins(&config, &args.cors_origin);
-                     let bind_host = resolve_serve_bind_host(args.mobile, args.host);
-                     if args.web && bind_host.host != "127.0.0.1" {
-@@ -11757,7 +11763,7 @@ fn apply_selected_fleet_operator_for_launch(
-     }
-     let Some(selected) = codewhale_engine::fleet::store::resolve_selected_fleet(workspace).map_err(|_| {
-         anyhow!(
--            "Selected Fleet is missing or unreadable; inspect /fleet and repair or clear the selection."
-+            "Selected Fleet is missing or unreadable; inspect /fleet and repair or clear the selection, or launch with --model to bypass it."
-         )
-     })?
-     else {
-```
-
-**File**: `crates/tui/src/tui/clipboard.rs` (modified, +91/-15)
-```diff
-@@ -69,9 +69,17 @@ const MAX_CLIPBOARD_HTML_BYTES: usize = 1024 * 1024;
-     all(target_os = "linux", not(target_env = "ohos"))
- ))]
- const MAX_CLIPBOARD_TEXT_BYTES: usize = 16 * 1024 * 1024;
--#[cfg(any(all(test, unix), all(target_os = "linux", not(target_env = "ohos"))))]
-+#[cfg(any(
-+    all(test, unix),
-+    target_os = "macos",
-+    all(target_os = "linux", not(target_env = "ohos"))
-+))]
- const WAYLAND_CLIPBOARD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(2);
--#[cfg(any(all(test, unix), all(target_os = "linux", not(target_env = "ohos"))))]
-+#[cfg(any(
-+    all(test, unix),
-+    target_os = "macos",
-+    all(target_os = "linux", not(target_env = "ohos"))
-+))]
- const WL_PASTE_MAX_BYTES: u64 = MAX_CLIPBOARD_TEXT_BYTES as u64;
- #[cfg(any(not(test), all(test, unix)))]
- const TMUX_CLIPBOARD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(2);
-@@ -903,6 +911,24 @@ fn read_native_clipboard(workspace: &Path, prefer_markdown: bool) -> Option<Clip
-         return Some(ClipboardContent::Text(text));
-     }
- 
-+    #[cfg(all(target_os = "macos", not(test)))]
-+    if !prefer_markdown {
-+        match read_text_with_pbpaste() {
-+            Ok(text) if !text.is_empty() => return Some(ClipboardContent::Text(text)),
-+            Ok(_) => {}
-+            Err(error) => {
-+                let message = error.to_string();
-+                if message.contains("returned more than") {
-+                    tracing::warn!(
-+                        target: "codewhale_tui::clipboard",
-+                        "read: {message}"
-+                    );
-+                    return None;
-+                }
-+            }
-+        }
-+    }
-+
-     #[cfg(any(
-         target_os = "macos",
-         target_os = "windows",
-@@ -996,6 +1022,11 @@ fn write_text_with_wlcopy(text: &str) -> Result<()> {
-     write_text_with_wlcopy_using_argv("wl-copy", text)
- }
- 
-+#[cfg(all(target_os = "macos", not(test)))]
-+fn read_text_with_pbpaste() -> Result<String> {
-+    read_text_from_bounded_command("pbpaste", &[], WAYLAND_CLIPBOARD_TIMEOUT, WL_PASTE_MAX_BYTES)
-+}
-+
- #[cfg(all(target_os = "linux", not(target_env = "ohos"), not(test)))]
- fn read_text_with_wlpaste() -> Result<String> {
-     read_text_with_wlpaste_using_argv("wl-paste")
-@@ -1027,21 +1058,28 @@ fn wait_bounded_clipboard_child(
-     }
- }
- 
--#[cfg(any(all(test, unix), all(target_os = "linux", not(target_env = "ohos"))))]
-+#[cfg(all(target_os = "linux", not(target_env = "ohos"), not(test)))]
- fn wait_wayland_clipboard_child(
-     child: std::process::Child,
-     program: &str,
- ) -> Result<std::process::ExitStatus> {
-     wait_bounded_clipboard_child(child, program, WAYLAND_CLIPBOARD_TIMEOUT)
- }
- 
--#[cfg(any(all(test, unix), all(target_os = "linux", not(target_env = "ohos"))))]
--fn read_text_with_wlpaste_using_argv(program: &str) -> Result<String> {
-+#[cfg(any(
-+    all(test, unix),
-+    target_os = "macos",
-+    all(target_os = "linux", not(target_env = "ohos"))
-+))]
-+fn read_text_from_bounded_command(
-+    program: &str,
-+    args: &[&str],
-+    timeout: std::time::Duration,
-+    max_bytes: u64,
-+) -> Result<String> {
-     use std::io::Read;
-     let mut child = Command::new(program)
--        .arg("--no-newline")
--        .arg("--type")
--        .arg("text/plain")
-+        .args(args)
-         .stdin(Stdio::null())
-         .stdout(Stdio::piped())
-         .stderr(Stdio::null())
-@@ -1050,11 +1088,11 @@ fn read_text_with_wlpaste_using_argv(program: &str) -> Result<String> {
-     let stdout = child.stdout.take();
-     let (tx, rx) = std::sync::mpsc::sync_channel(1);
-     if let Err(error) = std::thread::Builder::new()
--        .name("wl-paste-output".to_string())
-+        .name("clipboard-cmd-output".to_string())
-         .spawn(move || {
-             let mut bytes = Vec::new();
-             let read = match stdout {
--                Some(stdout) => stdout.take(WL_PASTE_MAX_BYTES + 1).read_to_end(&mut bytes),
-+                Some(stdout) => stdout.take(max_bytes + 1).read_to_end(&mut bytes),
-                 None => Ok(0),
+@@ -784,9 +784,9 @@ fn compat_thinking_budget(effort: Option<&str>, max_tokens: u32) -> Option<u32>
+ /// `user{result_b}`. Anthropic wants every result in the user turn right after
+ /// the `tool_use`s, and the repair below reads only that turn: it would answer
+ /// `use_b` with an error placeholder while the real result sits in the next
+-/// message. Only turns carrying a `tool_result` are folded, so any other
+-/// consecutive user turns keep their shape; inside the merged turn the results
+-/// stay ahead of other content so they still lead it.
++/// message. Adjacent user turns are folded when either turn carries a
++/// `tool_result`, so any other consecutive user turns keep their shape; inside
++/// the merged turn the results stay ahead of other content so they still lead it.
+ fn merge_split_tool_results(messages: &mut Vec<Value>) {
+     let is_user = |message: &Value| message.get("role").and_then(Value::as_str) == Some("user");
+     let is_tool_result =
+@@ -800,16 +800,18 @@ fn merge_split_tool_results(messages: &mut Vec<Value>) {
+     let mut merged: Vec<Value> = Vec::with_capacity(messages.len());
+     for mut message in messages.drain(..) {
+         if is_user(&message)
+-            && carries_tool_result(&message)
+             && let Some(previous) = merged.last_mut()
+             && is_user(previous)
++            && (carries_tool_result(&message) || carries_tool_result(previous))
+         {
+             let mut blocks = match previous["content"].take() {
+                 Value::Array(blocks) => blocks,
++                Value::String(text) => vec![json!({ "type": "text", "text": text })],
+                 other => vec![other],
              };
-             let _ = tx.send(read.map(|_| bytes));
-@@ -1064,18 +1102,28 @@ fn read_text_with_wlpaste_using_argv(program: &str) -> Result<String> {
-         let _ = child.wait();
-         bail!("Failed to spawn {program} output reader thread: {error}");
-     }
--    let status = wait_wayland_clipboard_child(child, program)?;
-+    let status = wait_bounded_clipboard_child(child, program, timeout)?;
-     let bytes = rx
--        .recv_timeout(WAYLAND_CLIPBOARD_TIMEOUT)
-+        .recv_timeout(timeout)
-         .map_err(|_| anyhow::anyhow!("{program} output did not close"))?
-         .map_err(|e| anyhow::anyhow!("Failed to read {program} output: {e}"))?;
--    if bytes.len() as u64 > WL_PASTE_MAX_BYTES {
--        bail!("{program} returned more than {WL_PASTE_MAX_BYTES} bytes");
-+    if bytes.len() as u64 > max_bytes {
-+        bail!("{program} returned more than {max_bytes} bytes");
-     }
-     if !status.success() {
-         bail!("{prog
-```
-
-**File**: `crates/tui/src/tui/provider_picker.rs` (modified, +69/-20)
-```diff
-@@ -3059,28 +3059,11 @@ impl ProviderPickerView {
-             target == model.trim() || !listed.contains(&target)
-         });
-         let preferred_wire = wire(&preferred);
--        let selected = models
--            .iter()
--            .position(|model| model == preferred.trim())
--            .or_else(|| {
--                models
--                    .iter()
--                    .position(|model| model == preferred_wire.trim())
--            })
--            .or_else(|| {
--                models
--                    .iter()
--                    .position(|model| model.eq_ignore_ascii_case(preferred.trim()))
--            })
--            .or_else(|| {
--                models
--                    .iter()
--                    .position(|model| model.eq_ignore_ascii_case(preferred_wire.trim()))
--            })
--            .unwrap_or(0);
-+        let (selected, selected_model) =
-+            select_preferred_model_option(&models, preferred.trim(), preferred_wire.trim());
-         self.model_options = models;
-         self.model_selected_idx = selected.min(self.model_options.len().saturating_sub(1));
--        self.selected_model = self.model_options.get(self.model_selected_idx).cloned();
-+        self.selected_model = selected_model;
+             match message["content"].take() {
+                 Value::Array(incoming) => blocks.extend(incoming),
++                Value::String(text) => blocks.push(json!({ "type": "text", "text": text })),
+                 other => blocks.push(other),
+             }
+             // Stable sort: results keep their order and lead the turn.
+@@ -1942,6 +1944,66 @@ mod tests {
+         assert!(!body.to_string().contains(UNEXECUTED_TOOL_RESULT), "{body}");
      }
  
-     fn selected_kimi_code_k3(&self) -> bool {
-@@ -12078,4 +12061,70 @@ api_key = "fixture-moonshot-key"
-         assert!(picker.handle_paste("anthropic\r\n"));
-         assert_eq!(picker.query, "anthropic");
-     }
-+
 +    #[test]
-+    fn preferred_model_selection_distinguishes_exact_unique_and_ambiguous_case_matches() {
-+        let models = vec![
-+            "Acme-Model".to_string(),
-+            "acme-model".to_string(),
-+            "Unique-Model".to_string(),
++    fn merge_split_tool_results_folds_trailing_user_text_into_tool_result_turn() {
++        let client = anthropic_test_client(None);
++        let mut request = request_with("claude-sonnet-4-6", None, None, None);
++        request.messages = vec![
++            Message {
++                role: Role::User,
++                content: vec![ContentBlock::Text {
++                    text: "Read a.txt".to_string(),
++                    cache_control: None,
++                }],
++            },
++            Message {
++                role: Role::Assistant,
++                content: vec![
++                    ContentBlock::Text {
++                        text: "Reading a.txt.".to_string(),
++                        cache_control: None,
++                    },
++                    ContentBlock::ToolUse {
++                        execution_id: None,
++                        id: "toolu_a".to_string(),
++                        name: "read".to_string(),
++                        input: json!({ "path": "a.txt" }),
++                        caller: None,
++                        thought_signature: None,
++                    },
++                ],
++            },
++            Message {
++                role: Role::User,
++                content: vec![ContentBlock::ToolResult {
++                    execution_id: None,
++                    tool_use_id: "toolu_a".to_string(),
++                    content: "content of file A".to_string(),
++                    is_error: Some(false),
++                    content_blocks: None,
++                }],
++            },
++            Message {
++                role: Role::User,
++                content: vec![ContentBlock::Text {
++                    text: "[harness] step 2/10".to_string(),
++                    cache_control: None,
++                }],
++            },
 +        ];
 +
-+        assert_eq!(
-+            select_preferred_model_option(&models, "acme-model", "acme-model"),
-+            (1, Some("acme-model".to_string()))
-+        );
-+        assert_eq!(
-+            select_preferred_model_option(&models, "Acme-Model", "Acme-Model"),
-+            (0, Some("Acme-Model".to_string()))
-+        );
-+        assert_eq!(
-+            select_preferred_model_option(&models, "unique-model", "unique-model"),
-+            (2, Some("Unique-Model".to_string()))
-+        );
-+        assert_eq!(
-+            select_preferred_model_option(&models, "ACME-MODEL", "ACME-MODEL"),
-+            (0, None)
-+        );
++        let body = client.build_anthropic_body(&request, true);
++        let messages = body["messages"].as_array().expect("messages array");
++        assert_eq!(messages.len(), 3, "{body}");
++        assert_eq!(messages[2]["role"], "user");
++        let blocks = messages[2]["content"].as_array().expect("user content");
++        assert_eq!(blocks.len(), 2, "{body}");
++        assert_eq!(blocks[0]["type"], "tool_result");
++        assert_eq!(blocks[0]["tool_use_id"], "toolu_a");
++        assert_eq!(blocks[1]["type"], "text");
++        assert_eq!(blocks[1]["text"], "[harness] step 2/10");
 +    }
-+}
 +
-+fn unique_ascii_case_insensitive_index(models: &[String], target: &str) -> Result<Option<usize>, ()> {
-+    if target.is_empty() {
-+        return Ok(None);
-+    }
-+    let mut matched = None;
-+    for (idx, model) in models.iter().enumerate() {
-+        if model.eq_ignore_ascii_case(target) {
-+            if matched.is_some() {
-+                return Err(());
-+            }
-+            matched = Some(idx);
-+        }
-+    }
-+    Ok(matched)
-+}
-+
-+fn select_preferred_model_option(
-+    models: &[String],
-+    preferred: &str,
-+    preferred_wire: &str,
-+) -> (usize, Option<String>) {
-+    if let Some(idx) = models.iter().position(|model| model == preferred) {
-+        return (idx, models.get(idx).cloned());
-+    }
-+    if let Some(idx) = models.iter().position(|model| model == preferred_wire) {
-+        return (idx, models.get(idx).cloned());
-+    }
-+    match unique_ascii_case_insensitive_index(models, preferred) {
-+        Ok(Some(idx)) => return (idx, models.get(idx).cloned()),
-+        Err(()) => return (0, None),
-+        Ok(None) => {}
-+    }
-+    match unique_ascii_case_insensitive_index(models, preferred_wire) {
-+        Ok(Some(idx)) => return (idx, models.get(idx).cloned()),
-+        Err(()) => return (0, None),
-+        Ok(None) => {}
-+    }
-+    (0, models.first().cloned())
- }
+     fn anthropic_test_client(base_url: Option<&str>) -> CodewhaleClient {
+         let _ = rustls::crypto::ring::default_provider().install_default();
+         let config = {
 ```
 
----
-
-### Incident Patch 3: `2d235146` (2026-12-06)
-**Commit Message**: fix(plugins,app-server): authorize bundled Agent Teams UI on a fresh profile (#7696)
-
-Bundled Agent Teams now finalizes its materialized snapshot root read-only,
-skips redundant runtime restaging when already staged at its canonical bundle
-root, ships its verified codewhale.plugin-conversion.v1 DSH client closure,
-and admits default bundled state authority when plugins/state.json and its
-lock do not exist yet while preserving managed policy, disable, revocation,
-and CODEWHALE_DISABLE_BUNDLED_AGENT_TEAMS fail-closed checks.
-
-Checks:
-- cargo test -p codewhale-plugins --lib: 301 passed, 0 failed, 1 ignored
-- cargo test -p codewhale-app-server --lib bundled_agent_teams_authorizes_workpane_ui_on_fresh_profile_and_revokes_on_disable: 1 passed, 0 failed
-
-**File**: `crates/app-server/src/runtime_api/plugins.rs` (modified, +3/-3)
+**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +99/-4)
 ```diff
-@@ -791,7 +791,7 @@ struct PluginUiGrant {
-     service: Arc<tokio::sync::OnceCell<PluginRouteService>>,
-     selector: String,
-     authority: codewhale_config::PluginAuthority,
--    state_file: Arc<std::fs::File>,
-+    state_file: Option<Arc<std::fs::File>>,
-     root: PathBuf,
-     root_file: Arc<std::fs::File>,
-     ui_prefix: PathBuf,
-@@ -955,7 +955,7 @@ fn admit_ui_grant(
+@@ -1025,9 +1025,14 @@ impl Engine {
+         if harness_meter_disabled() {
+             return None;
+         }
++        if turn.last_compaction_step == Some(turn.step) {
++            return None;
++        }
++        let rate_limit_pressure = codewhale_runtime::retry_status::recent_rate_limit_pressure();
+         if turn.step == 0
+             && self.session.total_usage.input_tokens == 0
+             && self.session.total_usage.output_tokens == 0
++            && rate_limit_pressure.is_none()
+         {
+             return None;
+         }
+@@ -1092,6 +1097,7 @@ impl Engine {
+             cost_usd,
+             elapsed_secs: turn.started_at.elapsed().as_secs(),
+             include_prune_tip,
++            rate_limit_pressure,
+         }))
      }
-     codewhale_plugins::registry::capture_plugin_state_authority(
-         &grant.authority,
--        Some(&grant.state_file),
-+        grant.state_file.as_deref(),
-     )
-     .map_err(|_| ui_stale_revision())?;
-     ui_root_matches(grant).map_err(|_| ui_stale_revision())?;
-@@ -1336,7 +1336,7 @@ fn load_plugin_ui(state: &RuntimeApiState, selector: &str) -> Result<LoadedPlugi
-         service: Default::default(),
-         selector: selector.to_string(),
-         authority,
--        state_file: Arc::new(state_file),
-+        state_file: state_file.map(Arc::new),
-         root,
-         root_file: Arc::new(root_file),
-         ui_prefix: PathBuf::new(),
-```
-
-**File**: `crates/app-server/src/runtime_api/tests/plugin_ui.rs` (modified, +107/-0)
-```diff
-@@ -1141,3 +1141,110 @@ async fn plugin_settings_round_trip_conflicts_and_security_boundaries() -> Resul
-     handle.abort();
-     Ok(())
  }
-+
-+#[tokio::test]
-+async fn bundled_agent_teams_authorizes_workpane_ui_on_fresh_profile_and_revokes_on_disable()
-+-> Result<()> {
-+    let _policy = codewhale_plugins::activation::TestPolicyGuard::extension_host(true);
-+    let temp = tempfile::tempdir()?;
-+    let home = temp.path().join("home");
-+    let workspace = temp.path().join("workspace");
-+    fs::create_dir_all(&home)?;
-+    fs::create_dir_all(&workspace)?;
-+
-+    let snapshot = codewhale_plugins::builtin::materialize_at_home(&home)?
-+        .context("bundled agent-teams snapshot")?;
-+    let discovery_config = codewhale_plugins::discovery::DiscoveryConfig {
-+        workspace: workspace.clone(),
-+        user_plugins_dir: home.join("plugins"),
-+        workspace_plugins_dir: workspace.join(".codewhale/plugins"),
-+        builtin_plugin_dirs: vec![snapshot],
-+        state_path: home.join("plugins/state.json"),
-+    };
-+    assert!(!discovery_config.state_path.exists());
-+
-+    let mut config = Config::default();
-+    config.set_feature("extension_host", true)?;
-+
-+    let (addr, _, handle) = spawn_test_server_with_root_token_mobile_workspace_and_overrides(
-+        temp.path().join("runtime"),
-+        temp.path().join("sessions"),
-+        None,
-+        false,
-+        workspace,
-+        TestServerOverrides {
-+            config: Some(config),
-+            plugin_discovery: Some(
-+                codewhale_plugins::PluginDiscoveryContext::from_config_and_environment(
-+                    &discovery_config,
-+                    codewhale_plugins::HostEnvironment::from_entries(Vec::new()),
-+                ),
-+            ),
-+            ..TestServerOverrides::default()
-+        },
-+    )
-+    .await?
-+    .context("bundled plugin UI test requires loopback")?;
-+
-+    let client = reqwest::Client::builder().no_proxy().build()?;
-+    let base = format!("http://{addr}/v1/apps/plugins");
-+    let (probe_status, probe_body) = ui(&client, &base, "agent-teams", "slot=workpane.panel").await?;
-+    assert_eq!(probe_status, 400, "{probe_body}");
-+    assert_eq!(probe_body["error"]["code"], "plugin_ui_dsh_slot_required");
-+
-+    let (status, grant) = ui(
-+        &client,
-+        &base,
-+        "agent-teams",
-+        "slot=workpane.panel&dsh_slot=sidebar.right.pane.tab",
-+    )
-+    .await?;
-+    assert_eq!(status, 200, "{grant}");
-+    assert_eq!(grant["slot"], "workpane.panel");
-+    assert_eq!(grant["dsh_slot"], "sidebar.right.pane.tab");
-+    assert_eq!(grant["entry"], "__codewhale_dsh_bootstrap.js");
-+    assert_eq!(grant["bridge"]["kind"], "dsh-client");
-+    let revision = grant["revision"].as_str().context("grant revision")?;
-+
-+    let bootstrap = client
-+        .get(format!("{base}/agent-teams/ui/__codewhale_dsh_bootstrap.js"))
-+        .header("If-Match", revision)
-+        .send()
-+        .await?;
-+    assert_eq!(bootstrap.status(), StatusCode::OK);
-+    let bootstrap_text = bootstrap.text().await?;
-+    assert!(bootstrap_text.contains("@nanmicoder/dsh-agent-teams"));
-+
-+    let asset = client
-+        .get(format!("{base}/agent-teams/ui/assets/agent-teams/team-lead-v2.png"))
-+        .header("If-Match", revision)
-+        .send()
-+        .await?;
-+    assert_eq!(asset.status(), StatusCode::OK);
-+    assert!(!asset.bytes().await?.is_empty());
-+
-+    let _ = send_json_ok(
-+        client.post(format!("{base}/agent-teams/disable")),
-+        "disable bundled agent-teams",
-+    )
-+    .await?;
-+
-+    let after_disable = client
-+        .get(format!("{base}/agent-teams/ui/assets/agent-teams/team-lead-v2.png"))
-+        .header("If-Match", revision)
-+        .send()
-+        .await?;
-+    assert_eq!(after_disable.status(), StatusCode::PRECONDITION_FAILED);
-+
-+    let (reopen_status, _) = ui(
-+        &client,
-+        &base,
-+        "agent-teams",
-+        "slot=workpane.panel&dsh_slot=sidebar.right.pane.tab",
-+    )
-+    .await?;
-+    assert_eq!(reopen_status, 400);
-+
-+    handle.abort();
-+    Ok(())
-+}
-```
-
-**File**: `crates/plugins/assets/agent-teams/CONVERSION.json` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+{
-+  "schema": "codewhale.plugin-conversion.v1",
-+  "source": {
-+    "dialect": "dsh",
-+    "package": "@nanmicoder/dsh-agent-teams",
-+    "version": "0.1.29"
-+  },
-+  "client_closures": [
-+    {
-+      "root": "",
-+      "package": "@nanmicoder/dsh-agent-teams",
-+      "entry": "lib/client.js",
-+      "bytes": 253098,
-+      "files": {
-+        "lib/client.js": "2dc205fba3a148a14c0c48d8d8e4761c3f55ea14170aa0483a05b7d57e617c7e"
-+      },
-+      "imports": {
-+        "lib/client.js": {
-+          "@deepseek-ai/dsh-client-ui-primitives": null,
-+          "react": null,
-+          "react/jsx-runtime": null
-+        }
-+      },
-+      "host_provided": [
-+        "@deepseek-ai/dsh-client-ui-primitives",
-+        "react",
-+        "react/jsx-runtime"
-+      ]
-+    }
-+  ]
-+}
-```
-
-**File**: `crates/plugins/src/builtin.rs` (modified, +9/-0)
-```diff
-@@ -25,6 +25,7 @@ macro_rules! agent_teams_file {
+@@ -1107,6 +1113,7 @@ struct HarnessMeterInput {
+     cost_usd: Option<f64>,
+     elapsed_secs: u64,
+     include_prune_tip: bool,
++    rate_limit_pressure: Option<(u32, Option<Duration>)>,
  }
  
- const AGENT_TEAMS_FILES: &[(&str, &[u8])] = &[
-+    agent_teams_file!("CONVERSION.json"),
-     agent_teams_file!("LICENSE"),
-     agent_teams_file!("package.json"),
-     agent_teams_file!("plugin.json"),
-@@ -243,7 +244,11 @@ pub(crate) fn write_bundle(
-             cursor = dir.parent();
-         }
+ fn is_harness_meter_disabled_value(raw: &str) -> bool {
+@@ -1189,12 +1196,27 @@ fn format_harness_meter_line(input: &HarnessMeterInput) -> String {
+     if input.include_prune_tip {
+         parts.push("tip: call prune_context to drop stale outputs".to_string());
      }
-+    let bundle_root = destination.join(name);
-     if verify_snapshot(&destination, &directories, &expected).is_ok() {
-+        if super::registry::verify_finalized_stage_root(&bundle_root, None).is_err() {
-+            super::registry::harden_staged_tree(&bundle_root).map_err(io::Error::other)?;
++    if let Some((hits, active_backoff)) = input.rate_limit_pressure {
++        let hit_label = if hits == 1 { "429" } else { "429s" };
++        match active_backoff.map(|d| d.as_secs().max(1)) {
++            Some(secs) => parts.push(format!(
++                "rate-limited ({hits} recent {hit_label}, {secs}s backoff; throttle parallel spawns)"
++            )),
++            None => parts.push(format!(
++                "rate-limited ({hits} recent {hit_label}; throttle parallel spawns)"
++            )),
 +        }
-         mark_snapshot_used(&destination);
-         return Ok(destination);
-     }
-@@ -262,12 +267,16 @@ pub(crate) fn write_bundle(
-     match publish_snapshot(&stage_path, &destination) {
-         Ok(()) => {
-             verify_snapshot(&destination, &directories, &expected)?;
-+            super::registry::harden_staged_tree(&bundle_root).map_err(io::Error::other)?;
-             mark_snapshot_used(&destination);
-             Ok(destination)
-         }
-         Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
-             let _ = fs::remove_dir_all(&stage_path);
-             verify_snapshot(&destination, &directories, &expected)?;
-+            if super::registry::verify_finalized_stage_root(&bundle_root, None).is_err() {
-+                super::registry::harden_staged_tree(&bundle_root).map_err(io::Error::other)?;
-+            }
-             mark_snapshot_used(&destination);
-             Ok(destination)
-         }
-```
-
-**File**: `crates/plugins/src/builtin_tests.rs` (modified, +58/-0)
-```diff
-@@ -69,3 +69,61 @@ fn bundled_agent_teams_materializes_trusted_and_enabled_by_default_with_off_swit
-         crate::types::PluginTrustStatus::Trusted
-     );
++    }
+     format!("[harness] {}", parts.join(" | "))
  }
-+
-+#[test]
-+fn bundled_agent_teams_verifies_authority_without_persisted_state_and_revokes_on_disable() {
-+    let temp = tempfile::tempdir().unwrap();
-+    let home = temp.path().join("home");
-+    let workspace = temp.path().join("workspace");
-+    fs::create_dir_all(&home).unwrap();
-+    fs::create_dir_all(&workspace).unwrap();
-+
-+    let snapshot = materialize_at_home(&home)
-+        .unwrap()
-+        .expect("bundled agent-teams snapshot");
-+    let discovery = crate::discovery::DiscoveryConfig {
-+        workspace: workspace.clone(),
-+        user_plugins_dir: home.join("plugins"),
-+        workspace_plugins_dir: workspace.join(".codewhale/plugins"),
-+        builtin_plugin_dirs: vec![snapshot],
-+        state_path: home.join("plugins/state.json"),
-+    };
-+    assert!(!discovery.state_path.exists());
-+
-+    let mut registry = crate::discovery::discover_with_config(&discovery);
-+    let plugin = registry.get(AGENT_TEAMS_BUNDLE_NAME).expect("agent-teams");
-+    assert!(plugin.enabled && plugin.trusted() && plugin.staged_root.is_some());
-+    assert!(
-+        !plugin
-+            .diagnostics
+ 
+ fn append_harness_meter_to_messages(messages: &mut Vec<Message>, meter: String) {
+     if let Some(last) = messages.last_mut()
+         && last.role == codewhale_models::Role::User
++        && !last
++            .content
 +            .iter()
-+            .any(|item| item.code == "runtime-snapshot-recovery-failed"),
-+        "unexpected recovery diagnostic: {:?}",
-+        plugin.diagnostics
-+    );
++            .any(|block| matches!(block, ContentBlock::ToolResult { .. }))
+     {
+         last.content.push(ContentBlock::Text {
+             text: format!("\n{meter}"),
+@@ -1228,6 +1250,7 @@ mod harness_meter_tests {
+             cost_usd: Some(0.142),
+             elapsed_secs: 125,
+             include_prune_tip: false,
++            rate_limit_pressure: None,
+         });
+         assert_eq!(
+             line,
+@@ -1248,6 +1271,7 @@ mod harness_meter_tests {
+             cost_usd: Some(1.25),
+             elapsed_secs: 42,
+             include_prune_tip: true,
++            rate_limit_pressure: None,
+         });
+         assert!(line.starts_with("[harness] step 6 | ctx 110.0k/200.0k (55%)"));
+         assert!(line.contains("$1.25 | 42s"));
+@@ -1256,6 +1280,36 @@ mod harness_meter_tests {
+ 
+     #[test]
+     fn harness_meter_appends_to_trailing_user_message_without_breaking_alternation() {
++        let mut messages = vec![
++            Message {
++                role: codewhale_models::Role::Assistant,
++                content: vec![ContentBlock::Text {
++                    text: "previous reply".to_string(),
++                    cache_control: None,
++                }],
++            },
++            Message {
++                role: codewhale_models::Role::User,
++                content: vec![ContentBlock::Text {
++                    text: "follow up".to_string(),
++                    cache_control: None,
++                }],
++            },
++        ];
 +
-+    let authority = registry
-+        .authority_for(AGENT_TEAMS_BUNDLE_NAME)
-+        .expect("bundled authority");
-+    assert!(
-+        crate::registry::capture_plugin_state_authority(&authority, None)
-+            .expect("fresh-profile state authority")
-+            .is_none()
-+    );
-+    crate::registry::verify_plugin_state_authority(&authority)
-+        .expect("fresh-profile verify_plugin_state_authority");
-+    crate::registry::verify_plugin_authority(&authority)
-+        .expect("fresh-profile verify_plugin_authority");
-+    let record = crate::registry::reviewed_record(&authority).expect("fresh-profile record");
-+    assert!(record.host_services.is_empty());
++        append_harness_meter_to_messages(&mut messages, "[harness] step 2/10".to_string());
 +
-+    registry.disable(AGENT_TEAMS_BUNDLE_NAME).unwrap();
-+    assert!(
-+        crate::registry::capture_plugin_state_authority(&authority, None).is_err(),
-+        "disabled bundled plugin must fail closed"
-+    );
-+    assert!(
-+        crate::registry::verify_plugin_authority(&authority).is_err(),
-+        "disabled bundled plugin must fail verify_plugin_authority"
-+    );
-+}
++        assert_eq!(messages.len(), 2);
++        assert_eq!(messages[1].role, codewhale_models::Role::User);
++        assert_eq!(messages[1].content.len(), 2);
++        assert!(matches!(
++            &messages[1].content[1],
++            ContentBlock::Text { text, .. } if text == "\n[harness] step 2/10"
++        ));
++    }
++
++    #[test]
++    fn harness_meter_pushes_separate_user_message_after_tool_result() {
+         let mut messages = vec![
+             Message {
+                 role: codewhale_models::Role::Assistant,
+@@ -1278,12 +1332,13 @@ mod harness_meter_tests {
+ 
+         append_harness_meter_to_messages(&mut messages, "[harness] step 2/10".to_string());
+ 
+-        assert_eq!(messages.len(), 2);
++        assert_eq!(messages.len(), 3);
+         assert_eq!(messages[1].role, codewhale_models::Role::User);
+-        assert_eq!(messages[1].content.len(), 2);
++        assert_eq!(messages[1].content.len(), 1);
++        assert_eq!(messages[2].role, codewhale_models::Role::User);
+         assert!(matches!(
+-            &messages[1].content[1],
+-            ContentBlock::Text { text, .. } if text == "\n[harness] step 2/10"
++            &messages[2].content[0],
++            ContentBlock::Text { text, .. } if text == "[harness] step 2/10"
+         ));
+     }
+ 
+@@ -1316,4 +1371,44 @@ mod harness_meter_tests {
+             assert!(!is_harness_meter_disabled_
 ```
 
-**File**: `crates/plugins/src/registry.rs` (modified, +87/-28)
+**File**: `crates/engine/src/runtime_handoff.rs` (modified, +7/-2)
 ```diff
-@@ -1036,6 +1036,8 @@ impl PluginRegistry {
-                     || !plugin.trusted()
-                     || !plugin.applicable
-                     || !plugin.inventory.can_activate_supported_components()
-+                    || (super::builtin::is_bundled_agent_teams(plugin.scope, plugin.name())
-+                        && plugin.staged_root.as_deref() == Some(plugin.canonical_root.as_path()))
-                     || plugin
-                         .diagnostics
-                         .iter()
-@@ -3531,7 +3533,7 @@ pub fn verify_plugin_state_authority(authority: &PluginAuthority) -> Result<(),
- pub fn capture_plugin_state_authority(
-     authority: &PluginAuthority,
-     expected: Option<&fs::File>,
--) -> Result<fs::File, String> {
-+) -> Result<Option<fs::File>, String> {
-     read_active_receipt(authority, expected).map(|(state_file, _)| state_file)
+@@ -286,13 +286,18 @@ fn fleet_coordination_event_body(enabled: bool) -> &'static str {
+         concat!(
+             "Fleet mode is active in this conversation. You are the selected coordinator for this chat, ",
+             "keeping the prior conversation, model, and current permissions and approvals. ",
+-            "Decide whether to answer a clarification directly or coordinate named workers and an independent verifier ",
+-            "with the `agent` tool (`action=\"roster\"` to inspect saved members and models, ",
++            "Answer simple clarifications directly, but for substantive multi-step or multi-area work ",
++            "delegate promptly to scoped named workers and an independent verifier with the `agent` tool ",
++            "(`action=\"roster\"` to inspect saved members and models, ",
+             "`action=\"start\"` for scoped briefs and verification ownership, ",
+             "`action=\"status\"` or `action=\"peek\"` to inspect workers, ",
+             "`action=\"message\"` or `action=\"followup\"` to steer running or parked workers, ",
+             "`action=\"wait\"` to collect results, `action=\"claim\"` or `action=\"release\"` for write scopes, ",
+             "and `action=\"interrupt\"` or `action=\"cancel\"` to stop them). ",
++            "Check `action=\"status\"` before starting more workers and never spawn duplicate or overlapping ",
++            "workers for the same scope; steer or wait on existing workers instead. ",
++            "When `[harness]` reports provider rate limits (`429`), throttle new parallel spawns and wait for ",
++            "in-flight workers to settle. ",
+             "Include relevant context in worker briefs, collect real verification evidence before reporting completion, ",
+             "and synthesize one clear answer here. Joining Fleet mode grants no new filesystem, provider, or tool permissions; ",
+             "report unavailable capabilities or missing evidence plainly.",
+```
+
+**File**: `crates/engine/src/tools/registry/tests.rs` (modified, +2/-1)
+```diff
+@@ -1810,7 +1810,8 @@ fn agent_tools_with_shell_policy_readonly_exposes_only_run_only_bash() {
+             "justification",
+             "read_only",
+             "sandbox_permissions",
+-            "timeout"
++            "timeout",
++            "timeout_s"
+         ]
+         .into_iter()
+         .map(str::to_string)
+```
+
+**File**: `crates/runtime/src/retry_status.rs` (modified, +74/-14)
+```diff
+@@ -37,7 +37,14 @@ use std::time::{Duration, Instant};
+ /// another provider, a local runtime, or a sub-agent on a different route.
+ // Keep a duration relative to its observation time: even a valid u64-second
+ // server minimum may be outside the representable Instant range.
+-type RateLimitPauses = HashMap<String, (Instant, Duration)>;
++#[derive(Default)]
++struct RateLimitState {
++    pauses: HashMap<String, (Instant, Duration)>,
++    recent_hits: Vec<Instant>,
++}
++
++const RATE_LIMIT_PRESSURE_WINDOW: Duration = Duration::from_secs(60);
++const MAX_RECENT_RATE_LIMIT_HITS: usize = 64;
+ 
+ /// One in-flight retry attempt. `deadline` is the wall-clock time the
+ /// next request will fire — the UI subtracts `Instant::now()` from it
+@@ -108,10 +115,10 @@ fn with_state<R>(f: impl FnOnce(&mut RetryState) -> R) -> R {
  }
  
-@@ -3552,10 +3554,22 @@ pub fn reviewed_record(authority: &PluginAuthority) -> Result<ReviewedRecord, St
+ #[cfg(not(any(test, all(feature = "test-thread-scoped-state", debug_assertions))))]
+-fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitPauses) -> R) -> R {
+-    static STATE: OnceLock<Mutex<RateLimitPauses>> = OnceLock::new();
++fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitState) -> R) -> R {
++    static STATE: OnceLock<Mutex<RateLimitState>> = OnceLock::new();
+     let mut state = STATE
+-        .get_or_init(|| Mutex::new(HashMap::new()))
++        .get_or_init(|| Mutex::new(RateLimitState::default()))
+         .lock()
+         .unwrap_or_else(|error| error.into_inner());
+     f(&mut state)
+@@ -151,9 +158,8 @@ fn with_state<R>(f: impl FnOnce(&mut RetryState) -> R) -> R {
+ }
+ 
+ #[cfg(any(test, all(feature = "test-thread-scoped-state", debug_assertions)))]
+-fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitPauses) -> R) -> R {
+-    static STATE: OnceLock<Mutex<HashMap<std::thread::ThreadId, RateLimitPauses>>> =
+-        OnceLock::new();
++fn with_rate_limit<R>(f: impl FnOnce(&mut RateLimitState) -> R) -> R {
++    static STATE: OnceLock<Mutex<HashMap<std::thread::ThreadId, RateLimitState>>> = OnceLock::new();
+     let mut by_thread = STATE
+         .get_or_init(|| Mutex::new(HashMap::new()))
+         .lock()
+@@ -179,40 +185,77 @@ pub const MAX_PROVIDER_PAUSE: Duration = Duration::from_secs(3600);
+ /// holds at most the providers currently rate limited.
+ pub fn note_rate_limit(scope: &str, delay: Duration) {
+     let delay = delay.min(MAX_PROVIDER_PAUSE);
+-    with_rate_limit(|pauses| {
++    with_rate_limit(|state| {
+         let now = Instant::now();
+-        pauses.retain(|_, (observed, delay)| {
++        state.pauses.retain(|_, (observed, delay)| {
+             !delay
+                 .saturating_sub(now.saturating_duration_since(*observed))
+                 .is_zero()
+         });
+-        let current = pauses.entry(scope.to_string()).or_insert((now, delay));
++        let current = state
++            .pauses
++            .entry(scope.to_string())
++            .or_insert((now, delay));
+         if current
+             .1
+             .saturating_sub(now.saturating_duration_since(current.0))
+             < delay
+         {
+             *current = (now, delay);
+         }
++        state
++            .recent_hits
++            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
++        state.recent_hits.push(now);
++        if state.recent_hits.len() > MAX_RECENT_RATE_LIMIT_HITS {
++            let excess = state.recent_hits.len() - MAX_RECENT_RATE_LIMIT_HITS;
++            state.recent_hits.drain(0..excess);
++        }
+     });
+ }
+ 
+ /// Remaining rate-limit pause for `scope`, if any.
+ #[must_use]
+ pub fn rate_limit_remaining(scope: &str) -> Option<Duration> {
+     let now = Instant::now();
+-    with_rate_limit(|pauses| {
+-        let (observed, delay) = pauses.get(scope).copied()?;
++    with_rate_limit(|state| {
++        let (observed, delay) = state.pauses.get(scope).copied()?;
+         let remaining = delay.saturating_sub(now.saturating_duration_since(observed));
+         if remaining.is_zero() {
+-            pauses.remove(scope);
++            state.pauses.remove(scope);
+             None
+         } else {
+             Some(remaining)
+         }
      })
  }
  
-+fn default_bundled_trust_receipt(authority: &PluginAuthority) -> TrustReceipt {
-+    TrustReceipt {
-+        content_hash: authority.content_hash.clone(),
-+        capability_hash: authority.capability_hash.clone(),
-+        reviewed_capabilities: PluginInventory::default(),
-+        reviewed_at: String::new(),
-+        version: 0,
-+        approved_by: None,
-+        host_services: Vec::new(),
++#[must_use]
++pub fn recent_rate_limit_pressure() -> Option<(u32, Option<Duration>)> {
++    let now = Instant::now();
++    with_rate_limit(|state| {
++        state
++            .recent_hits
++            .retain(|ts| now.saturating_duration_since(*ts) <= RATE_LIMIT_PRESSURE_WINDOW);
++        let mut max_remaining: Option<Duration> = None;
++        state.pauses.retain(|_, (observed, delay)| {
++            let remaining = delay.saturating_sub(now.saturating_duration_since(*observed));
++            if remaining.is_zero() {
++                false
++            } else {
++                max_remaining = Some(max_remaining.map_or(remaining, |cur| cur.max(remaining)));
++                true
++            }
++        });
++        let count = u32::try_from(state.recent_hits.len()).unwrap_or(u32::MAX);
++        if count == 0 && max_remaining.is_none() {
++            None
++        } else {
++            Some((count.max(1), max_re
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+ - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
++- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
+ - Request-scoped per-turn `[harness]` telemetry meter (step, context window usage, cumulative input/cached/output tokens, estimated cost, elapsed time, and `>=50%` `prune_context` hint) injected after step 0 without mutating session history or invalidating the frozen KV prefix (`CODEWHALE_HARNESS_METER=0` opts out), plus `"lean"` verbosity support and a tighter `CORE_EXECUTION_PROFILE_PROMPT`.
+ - Model-assisted `prune_context` deferred tool (`inspect` / `apply` with `offload` and `remove`, auto-activated at `>=50%` context with active-turn and tool-pair protection), `DEFAULT_COMPACTION_TRIGGER_PERCENT` raised to `85%` (keeping the `75%` high-pressure warning boundary), and calm wall-clock context-drop feedback in the TUI metrics line honoring `Hold still` and `ascii_safe`.
+ - Cross-platform `codewhale mcp` CLI enhancements: `codewhale mcp servers` alias and `--json`, `codewhale mcp tools <server> [tool] [--json]` schema inspection with app-only visibility filtering, `codewhale mcp call <server> <tool> [json] [--args-file <path|->] [--json]` with temp-dir binary attachment saving, a 1-line CLI discovery hint in the MCP runtime summary when shell access is enabled, and `ToolSurfaceBudget::Compact` updated to defer active secondary tools.
+```
+
+**File**: `crates/tui/src/commands/fixtures/diagnostics/context_json.txt` (modified, +2/-2)
+```diff
+@@ -68,7 +68,7 @@ message:
+       "label": "Core execution discipline",
+       "source_path": null,
+       "activation_reason": "always_on",
+-      "estimated_tokens": 296,
++      "estimated_tokens": 268,
+       "counting_confidence": "high",
+       "authority_tier": 3,
+       "truncation_reason": null
+@@ -144,7 +144,7 @@ message:
+       "truncation_reason": "no API messages yet"
+     }
+   ],
+-  "total_estimated_tokens": 1890,
++  "total_estimated_tokens": 1862,
+   "active_context_estimated_tokens": 48,
+   "overflow_guard_estimated_tokens": 48,
+   "context_window_tokens": 1000000,
+```
+
+---
+
+### Incident Patch 2: `1efd520f` (2026-12-07)
+**Commit Message**: feat(tui,engine): add live Fleet board Overview/Board views, dock goal/feed, and @worker routing
+
+- Add session-scoped LiveFleetBoardState on App (cleared on new session, session switch, fork, /clear, and startup/runtime external ACP attach) updated live from MailboxMessage::{FleetBoardPost, FleetPlanUpdated, FleetMemberState}.
+- Upgrade /fleet board (FleetMissionsView) to 3 tabs (Overview | Board | Missions) with live sync while open: Overview groups workers by Outcome Threads with live working/waiting/done/stopped/killed badges, Enter peek, and c cancel; Board shows chronological #seq feed with scrolling and f author/#channel filter; Missions preserves durable .codewhale/fleet.jsonl zero-write inspection.
+- Upgrade the bottom Fleet dock (work_surface/model.rs) to show the live Goal banner and latest Board posts opening /fleet board while preserving the legacy Subagents layout when no live Fleet board state exists.
+- Add direct @<worker> <message> composer routing in dispatch.rs (matching only known session workers, never @file paths) via non-blocking Op::FollowUpSubAgent, and mirror user steers onto FleetBoardState in engine.rs.
+- Fold in Slice 0 CI fixes: simplify boolean assign
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Added
+ 
++- Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
+ - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+ - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
+```
+
+**File**: `crates/engine/src/core/engine.rs` (modified, +39/-4)
+```diff
+@@ -4742,6 +4742,7 @@ impl Engine {
+                             let manager = Arc::clone(&manager_handle);
+                             let session = active_session_id.clone();
+                             let target = agent_id.clone();
++                            let mirror_fleet = self.turn_fleet_coordination;
+                             let result =
+                                 codewhale_runtime::runtime_control::owner_work(move || {
+                                     let mut manager = manager.blocking_write();
+@@ -4754,13 +4755,47 @@ impl Engine {
+                                             &text,
+                                         )
+                                         .map_err(|err| err.to_string());
+-                                    Ok((outcome, agent_list_event(&manager, &session)))
++                                    let board_post = if outcome.is_ok()
++                                        && (mirror_fleet
++                                            || manager.fleet_board_snapshot(&session).is_some())
++                                    {
++                                        let display =
++                                            manager.fleet_board_resolve_caller_name(Some(&target));
++                                        Some(manager.fleet_board_post(
++                                            &session,
++                                            "user".to_string(),
++                                            None,
++                                            vec![display.clone()],
++                                            format!("@{display} {text}"),
++                                            crate::tools::subagent::FleetBoardPostKind::Message,
++                                        ))
++                                    } else {
++                                        None
++                                    };
++                                    Ok((outcome, agent_list_event(&manager, &session), board_post))
+                                 })
+                                 .await;
+-                            let (outcome, refresh) = match result {
+-                                Ok((outcome, refresh)) => (outcome, Some(refresh)),
+-                                Err(error) => (Err(error.to_string()), None),
++                            let (outcome, refresh, board_post) = match result {
++                                Ok((outcome, refresh, board_post)) => {
++                                    (outcome, Some(refresh), board_post)
++                                }
++                                Err(error) => (Err(error.to_string()), None, None),
+                             };
++                            if let Some(post) = board_post {
++                                let seq = post.seq;
++                                let _ = self
++                                    .send_event(Event::SubAgentMailbox {
++                                        owner_session_id: active_session_id.clone(),
++                                        turn_id: "fleet_board".to_string(),
++                                        seq,
++                                        message:
++                                            crate::tools::subagent::MailboxMessage::FleetBoardPost {
++                                                agent_id: "user".to_string(),
++                                                post,
++                                            },
++                                    })
++                                    .await;
++                            }
+                             let _ = self
+                                 .send_event(Event::SubAgentFollowUp {
+                                     owner_session_id: active_session_id,
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Added
+ 
++- Upgraded `/fleet board` and the bottom `Fleet` dock to live Swarm views: `/fleet board` now offers tabbed `Overview` (mission goal, outcome threads, live `working`/`waiting`/`done`/`stopped`/`killed` member badges, `Enter` transcript peek, `c` cancel), `Board` (live chronological `#seq` public feed with `f` author/`#channel` filter), and `Missions` (durable runs); the bottom `Fleet` dock surfaces the live `Goal:` banner and latest `Board` posts; and typing `@<worker> <message>` in the composer routes directly to matching session workers via `Op::FollowUpSubAgent` while mirroring the steer onto the Fleet board.
+ - Shared session-scoped Fleet board in the engine (`agent` actions `post_board`, `read_board`, `wait_board`, `plan`, and `switch_model`): Fleet spawns auto-post public `@<worker>` briefs, workers can read/post/park-wait on `@mentions` without polling while non-spawning Fleet workers remain authority-gated from spawn/cancel/plan/model-switch actions, `@mention` posts route directly into live peer channels, `switch_model` hot-switches a worker's model from its checkpoint while preserving conversation history, and live board/plan/member updates stream over `MailboxMessage`.
+ - Qualified Windows x64 Computer Use preview downloads (`windows-preview.json`, `SHA256SUMS-windows.txt`, and `HEAD` asset size verification) in the `/computer-use` receipt-fallback path so the Windows download button and checksum links appear reliably even when unauthenticated GitHub API lookups are rate-limited.
+ - Updated `/computer-use`, `/plugins`, and product availability on `codewhale.net` for Computer Use `v0.17.4` with macOS + Windows x64 parity, direct Windows x64 preview download qualification (`windows-preview.json` + SHA-256 verification), Windows PowerShell MCP setup commands, and refreshed marketplace catalog version metadata.
+```
+
+**File**: `crates/tui/src/commands/traits.rs` (modified, +1/-1)
+```diff
+@@ -478,7 +478,7 @@ mod usage_subcommand_tests {
+             (
+                 "fleet",
+                 vec![
+-                    "off", "members", "setup", "teams", "workers", "context", "board", "help",
++                    "on", "off", "board", "members", "setup", "teams", "workers", "context", "help",
+                 ],
+             ),
+             (
+```
+
+**File**: `crates/tui/src/tui/app.rs` (modified, +49/-0)
+```diff
+@@ -1329,6 +1329,53 @@ pub struct SidebarHoverState {
+     pub sections: Vec<SidebarHoverSection>,
+ }
+ 
++#[derive(Debug, Clone, Default)]
++pub struct LiveFleetBoardState {
++    pub plan: Option<codewhale_engine::tools::subagent::FleetPlan>,
++    pub posts: std::collections::VecDeque<codewhale_engine::tools::subagent::FleetBoardPost>,
++    pub members: std::collections::BTreeMap<
++        String,
++        codewhale_engine::tools::subagent::FleetBoardMemberCursor,
++    >,
++}
++
++impl LiveFleetBoardState {
++    #[must_use]
++    pub fn is_empty(&self) -> bool {
++        self.plan.is_none() && self.posts.is_empty() && self.members.is_empty()
++    }
++
++    pub fn clear(&mut self) {
++        self.plan = None;
++        self.posts.clear();
++        self.members.clear();
++    }
++
++    pub fn apply_post(&mut self, post: codewhale_engine::tools::subagent::FleetBoardPost) {
++        if self.posts.iter().any(|existing| existing.seq == post.seq) {
++            return;
++        }
++        if self.posts.len() >= codewhale_engine::tools::subagent::board::MAX_BOARD_POSTS {
++            self.posts.pop_front();
++        }
++        self.posts.push_back(post);
++    }
++
++    pub fn apply_plan(&mut self, plan: codewhale_engine::tools::subagent::FleetPlan) {
++        self.plan = Some(plan);
++    }
++
++    pub fn apply_member(
++        &mut self,
++        member: codewhale_engine::tools::subagent::FleetBoardMemberCursor,
++    ) {
++        let key = codewhale_engine::tools::subagent::board::normalize_member_key(&member.name);
++        if !key.is_empty() {
++            self.members.insert(key, member);
++        }
 +    }
 +}
 +
- fn read_active_receipt(
-     authority: &PluginAuthority,
-     expected: Option<&fs::File>,
--) -> Result<(fs::File, TrustReceipt), String> {
-+) -> Result<(Option<fs::File>, TrustReceipt), String> {
-     let policy_path = authority
-         .managed_policy_source
-         .as_deref()
-@@ -3582,26 +3596,64 @@ fn read_active_receipt(
-             );
+ /// Per-row metadata for sidebar detail popovers.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum SidebarRowAction {
+@@ -2804,6 +2851,7 @@ pub struct App {
+     pub window_title: Option<String>,
+     pub composer_color: Option<String>,
+     pub fleet_coordination_mode: bool,
++    pub fleet_board: LiveFleetBoardState,
+     /// Default tab/window title from the `title` config key (or a profile
+     /// overlay). Used when the current session has no explicit
+     /// [`window_title`](Self::window_title).
+@@ -5937,6 +5985,7 @@ impl App {
+             self.agent_roster_session_id = None;
+             self.agent_roster_print_requested = false;
+             self.coordination_detail = None;
++            self.fleet_board.clear();
+             self.work_surface.reset_session_state(session_id.as_deref());
          }
+         self.current_session_id = session_id;
+```
+
+**File**: `crates/tui/src/tui/app/init.rs` (modified, +1/-0)
+```diff
+@@ -1290,6 +1290,7 @@ impl App {
+             window_title: None,
+             composer_color: None,
+             fleet_coordination_mode: false,
++            fleet_board: LiveFleetBoardState::default(),
+             title_default: config
+                 .title
+                 .as_deref()
+```
+
+**File**: `crates/tui/src/tui/external_agent.rs` (modified, +1/-0)
+```diff
+@@ -285,6 +285,7 @@ pub(crate) async fn switch_to_external_agent(
+         .replace("{agent}", &session.agent_name);
+     app.external_agent = Some(session);
+     app.fleet_coordination_mode = false;
++    app.fleet_board.clear();
+     app.add_message(HistoryCell::System {
+         content: notice.clone(),
+     });
+```
+
+**File**: `crates/tui/src/tui/ui/apply.rs` (modified, +3/-0)
+```diff
+@@ -3162,6 +3162,8 @@ async fn apply_command_result_inner(
+                         .push(crate::tui::views::fleet_missions::FleetMissionsView::new(
+                             app.workspace.clone(),
+                             app.ui_locale,
++                            app.fleet_board.clone(),
++                            app.fleet_coordination_mode,
+                         ));
+                 }
+                 app.maybe_show_feature_intro();
+@@ -5592,6 +5594,7 @@ pub(crate) fn apply_loaded_session_with_goal(
+     app.window_title = session.window_title;
+     app.composer_color = session.composer_color;
+     app.fleet_coordination_mode = session.fleet_coordination_mode && app.external_agent.is_none();
++    app.fleet_board.clear();
+     app.workspace_context = None;
+     app.workspace_is_linked_worktree = false;
+     app.workspace_context_refreshed_at = None;
+```
+
+---
+
+### Incident Patch 3: `9f53019a` (2026-12-07)
+**Commit Message**: fix(engine,commands,tui): port execute_tools tests to Python and restore /fleet menu with inline trigger
+
+- Rewrite the 6 remaining legacy JS scripts in crates/engine/src/core/engine/approval.rs execute_tools_* tests to Monty Python, keeping all approval, denial, and posture assertions intact.
+- Restore bare /fleet to open the Fleet roster menu (FleetAction::OpenRoster), add /fleet on to toggle Fleet coordination mode explicitly, and keep /fleet <task>, /fleet off, /fleet board, and all other verbs intact.
+- Add standalone inline /fleet detection in TUI composer submission (dispatch.rs + event_loop.rs), skipping code blocks/spans, paths, and '/fleet off' prose, refusing external ACP sessions cleanly, and propagating fleet_coordination on held drafts.
+- Sync CHANGELOG.md and crates/tui/CHANGELOG.md via scripts/sync-changelog.sh.
+
+Checks:
+- cargo test --locked -p codewhale-engine --lib core::engine::approval::tests::execute_tools_: 9 passed, 0 failed
+- cargo test --locked -p codewhale-commands --lib fleet: 3 passed, 0 failed
+- cargo test --locked -p codewhale-tui --lib fleet: 204 passed, 0 failed
+- cargo test --locked -p codewhale-tui --lib inline_fleet_trigger: 1 passed, 0 failed
+- 
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - The **Agents** section in `/model` lists external agents such as Antigravity and Devin. Search by agent name or type `agents`. The route column shows whether an installed agent uses ACP or direct CLI.
+ - Use `/agents edit <id>` or `/whales edit <id>` to create or update a named personal ACP agent. Choose a runnable harness such as Antigravity or Devin, then its default or a model offered by that harness. The profile list and `/agents show <id>` display the saved harness, transport and model.
+ - Saved whales can use an explicit ACP transport and the agent’s default or an exact offered model. A withdrawn or unconfirmed model stops the session before its first prompt. Open these whales interactively, since Fleet cannot enforce delegated tool permissions in the external agent.
+-- In the terminal, enter `/fleet` to coordinate work with the selected agent in this chat, or `/fleet <task>` to start immediately. Follow-ups go to that agent. `/fleet off` returns to ordinary chat and `/fleet board` opens the mission view.
++- Bare `/fleet` now reopens the Fleet roster menu, while `/fleet <task>` and inline `/fleet` anywhere in a message (outside code blocks and paths) activate Fleet coordination mode and dispatch the request immediately; `/fleet on` and `/fleet off` toggle Fleet coordination explicitly, and the remaining `execute_tools` nested approval tests now run valid Monty Python programs.
+ - The `bash` tool’s optional `skill_script` parameter can launch a native skill’s local JavaScript or shell companion and record its path and the SHA-256 of the entry source supplied to the interpreter. Companion checks read from the resolved skill directory.
+ - In `/model`, click **Pin** or **Unpin** beside the highlighted model. Press **Enter** to use it for this session, or choose **Set startup** to use it now and save it for future sessions. The actions stay beside the model while searching and in terminals as small as 40 columns by 12 rows.
+ - Connecting a provider from `/model` returns you to model selection after setup or sign-in. Codewhale highlights the model you started with if the provider offers it. The model step shows when the provider accepted the key. An empty provider catalog keeps the picker open, and a refreshed account list asks you to confirm your selection.
+```
+
+**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +4/-3)
+```diff
+@@ -6,7 +6,7 @@ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+ use codewhale_command_contract::model_setup::resolve_action;
+ use codewhale_command_contract::outcome::CommandResult;
+ 
+-const PRIMARY_USAGE: &str = "/fleet [<task>|off|members|setup|teams|workers|context|board|help]";
++const PRIMARY_USAGE: &str = "/fleet [<task>|on|off|board|members|setup|teams|workers|context|help]";
+ 
+ const COMMAND_INFO: CommandInfo = CommandInfo {
+     name: "fleet",
+@@ -45,7 +45,7 @@ fn help_text(operations: &[ControlOperationHelp]) -> String {
+     let mut out = format!(
+         "Usage: {PRIMARY_USAGE}\n\n\
+          Coordinate work with the selected agent in this conversation:\n\
+-         /fleet enters coordination mode. /fleet <task> starts a coordinated request. /fleet off exits the mode. /fleet board opens the mission view. /fleet members opens the roster — each member's role, model, and access; \
++         /fleet opens the Fleet roster menu. /fleet <task> (or mentioning /fleet anywhere in a message) enters coordination mode and starts a coordinated request. /fleet on enters coordination mode; /fleet off exits it. /fleet board opens the live Fleet board and mission view. /fleet members opens the roster — each member's role, model, and access; \
+          Enter on a member row opens that member's editor. /fleet setup opens the authoring \
+          wizard. /fleet teams (or fleets/saved/manage) switches between named saved teams. \
+          /fleet workers (and /subagents) shows sub-agents in the current TUI session only, \
+@@ -83,7 +83,7 @@ where
+     A::Error: std::fmt::Display,
+ {
+     let Some((verb, target)) = split_verb(arg) else {
+-        return resolve_action(FleetAction::Coordinate(None), None);
++        return resolve_action(FleetAction::OpenRoster, None);
+     };
+     match verb {
+         "save" | "update" => {
+@@ -186,6 +186,7 @@ where
+                 CommandResult::message(outcome.rendered)
+             }
+         }
++        "on" if target.is_none() => resolve_action(FleetAction::Coordinate(None), None),
+         "off" if target.is_none() => resolve_action(FleetAction::EndCoordination, None),
+         "board" if target.is_none() => resolve_action(FleetAction::OpenMissions, None),
+         "board" => {
+```
+
+**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +4/-1)
+```diff
+@@ -190,7 +190,10 @@ mod tests {
+             panic!("expected contextual");
+         };
+         let open = handler(CommandContexts::empty(), None);
+-        assert_eq!(open.action, Some(FleetAction::Coordinate(None)));
++        assert_eq!(open.action, Some(FleetAction::OpenRoster));
++
++        let on = handler(CommandContexts::empty(), Some("on"));
++        assert_eq!(on.action, Some(FleetAction::Coordinate(None)));
+ 
+         let off = handler(CommandContexts::empty(), Some("off"));
+         assert_eq!(off.action, Some(FleetAction::EndCoordination));
+```
+
+**File**: `crates/engine/src/core/engine/approval.rs` (modified, +59/-32)
+```diff
+@@ -1542,12 +1542,17 @@ mod tests {
+     #[tokio::test]
+     async fn execute_tools_nested_approval_suspends_resumes_and_denies_one_call() {
+         let code = format!(
+-            "const first = await tools.call('{COUNTER_TOOL}', {{}}); \
+-             let denied = null; \
+-             try {{ await tools.call('{COUNTER_TOOL}', {{}}); }} \
+-             catch (e) {{ denied = String(e.message || e); }} \
+-             const listed = await tools.call('list_mcp_resources', {{}}); \
+-             return {{ first: first.content, denied, mcp: listed.truncated === null }};"
++            concat!(
++                "first = await tools.call('{counter}', {{}})\n",
++                "denied = None\n",
++                "try:\n",
++                "    await tools.call('{counter}', {{}})\n",
++                "except Exception as e:\n",
++                "    denied = str(e)\n",
++                "listed = await tools.call('list_mcp_resources', {{}})\n",
++                "return {{'first': first['content'], 'denied': denied, 'mcp': listed['truncated'] is None}}"
++            ),
++            counter = COUNTER_TOOL
+         );
+         let mut turn = start_nested_program_turn(&code);
+         let events = turn.events.clone();
+@@ -1645,11 +1650,15 @@ mod tests {
+         );
+         let sent_before = manager.host_requests_started().expect("host running");
+ 
+-        let code = "const first = await tools.call('slow_wait', { ms: 20 }); \
+-             let denied = null; \
+-             try { await tools.call('slow_wait', { ms: 20 }); } \
+-             catch (e) { denied = String(e.message || e); } \
+-             return { first: first.content, denied };";
++        let code = concat!(
++            "first = await tools.call('slow_wait', {'ms': 20})\n",
++            "denied = None\n",
++            "try:\n",
++            "    await tools.call('slow_wait', {'ms': 20})\n",
++            "except Exception as e:\n",
++            "    denied = str(e)\n",
++            "return {'first': first['content'], 'denied': denied}"
++        );
+         let mut turn = start_nested_program_turn_with(
+             code,
+             NestedTurnOptions {
+@@ -1728,12 +1737,16 @@ mod tests {
+     #[tokio::test]
+     async fn execute_tools_nested_call_is_refused_after_the_posture_narrows() {
+         let code = format!(
+-            "const errors = []; \
+-             for (let i = 0; i < 2; i++) {{ \
+-               try {{ await tools.call('{COUNTER_TOOL}', {{}}); }} \
+-               catch (e) {{ errors.push(String(e.message || e)); }} \
+-             }} \
+-             return {{ errors }};"
++            concat!(
++                "errors = []\n",
++                "for _ in range(2):\n",
++                "    try:\n",
++                "        await tools.call('{counter}', {{}})\n",
++                "    except Exception as e:\n",
++                "        errors.append(str(e))\n",
++                "return {{'errors': errors}}"
++            ),
++            counter = COUNTER_TOOL
+         );
+         let mut turn = start_nested_program_turn(&code);
+         let events = turn.events.clone();
+@@ -1796,12 +1809,19 @@ mod tests {
+             hold: Some((started.clone(), release.clone())),
+             ..NestedFixtureTool::new("held_fixture", &executions)
+         };
+-        let code = "const errors = []; let first = null; \
+-             try { first = (await tools.call('held_fixture', {})).content; } \
+-             catch (e) { errors.push(String(e.message || e)); } \
+-             try { await tools.call('held_fixture', {}); } \
+-             catch (e) { errors.push(String(e.message || e)); } \
+-             return { first, errors };";
++        let code = concat!(
++            "errors = []\n",
++            "first = None\n",
++            "try:\n",
++            "    first = (await tools.call('held_fixture', {}))['content']\n",
++            "except Exception as e:\n",
++            "    errors.append(str(e))\n",
++            "try:\n",
++            "    await tools.call('held_fixture', {})\n",
++            "except Exception as e:\n",
++            "    errors.append(str(e))\n",
++            "return {'first': first, 'errors': errors}"
++        );
+         let mut turn = start_nested_program_turn_with(
+             code,
+             NestedTurnOptions {
+@@ -1854,14 +1874,21 @@ mod tests {
+     #[tokio::test]
+     async fn execute_tools_refuses_direct_only_tools_reached_by_another_spelling() {
+         let executions = Arc::new(AtomicUsize::new(0));
+-        let code = "const errors = []; \
+-             for (const [name, args] of [['Agent', {}], ['WorkflowTool', {}], \
+-                                         ['BASH', { interactive: true }], \
+-                                         ['bash-tool', { interactive: true }]]) { \
+-               try { await tools.call(name, args); errors.push(null); } \
+-               catch (e) { errors.push(String(e.message || e)); } \
+-             } \
+-             return { errors };";
++        let code = concat!(
++            "err
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - The **Agents** section in `/model` lists external agents such as Antigravity and Devin. Search by agent name or type `agents`. The route column shows whether an installed agent uses ACP or direct CLI.
+ - Use `/agents edit <id>` or `/whales edit <id>` to create or update a named personal ACP agent. Choose a runnable harness such as Antigravity or Devin, then its default or a model offered by that harness. The profile list and `/agents show <id>` display the saved harness, transport and model.
+ - Saved whales can use an explicit ACP transport and the agent’s default or an exact offered model. A withdrawn or unconfirmed model stops the session before its first prompt. Open these whales interactively, since Fleet cannot enforce delegated tool permissions in the external agent.
+-- In the terminal, enter `/fleet` to coordinate work with the selected agent in this chat, or `/fleet <task>` to start immediately. Follow-ups go to that agent. `/fleet off` returns to ordinary chat and `/fleet board` opens the mission view.
++- Bare `/fleet` now reopens the Fleet roster menu, while `/fleet <task>` and inline `/fleet` anywhere in a message (outside code blocks and paths) activate Fleet coordination mode and dispatch the request immediately; `/fleet on` and `/fleet off` toggle Fleet coordination explicitly, and the remaining `execute_tools` nested approval tests now run valid Monty Python programs.
+ - The `bash` tool’s optional `skill_script` parameter can launch a native skill’s local JavaScript or shell companion and record its path and the SHA-256 of the entry source supplied to the interpreter. Companion checks read from the resolved skill directory.
+ - In `/model`, click **Pin** or **Unpin** beside the highlighted model. Press **Enter** to use it for this session, or choose **Set startup** to use it now and save it for future sessions. The actions stay beside the model while searching and in terminals as small as 40 columns by 12 rows.
+ - Connecting a provider from `/model` returns you to model selection after setup or sign-in. Codewhale highlights the model you started with if the provider offers it. The model step shows when the provider accepted the key. An empty provider catalog keeps the picker open, and a refreshed account list asks you to confirm your selection.
+```
+
+**File**: `crates/tui/src/commands/groups/core/fleet.rs` (modified, +9/-4)
+```diff
+@@ -145,13 +145,17 @@ mod tests {
      }
-+    let is_default_bundled = super::builtin::is_bundled_agent_teams_id(
-+        authority.plugin_id.as_str(),
-+        &authority.plugin_name,
-+    ) && authority.state_generation == 0
-+        && super::builtin::bundled_agent_teams_default_enabled();
-     let state_parent = authority
-         .state_path
-         .parent()
-         .filter(|parent| !parent.as_os_str().is_empty())
-         .ok_or_else(|| "Plugin authority state has no private parent directory".to_string())?;
--    validate_plugin_state_directory_for_read(state_parent).map_err(|_| {
--        "Plugin authority state directory is not private; the bundle is disabled fail-closed"
--            .to_string()
--    })?;
-+    match fs::symlink_metadata(state_parent) {
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-+            if is_default_bundled && expected.is_none() {
-+                return Ok((None, default_bundled_trust_receipt(authority)));
-+            }
-+            return Err(
-+                "Plugin authority state directory is not private; the bundle is disabled fail-closed"
-+                    .to_string(),
-+            );
-+        }
-+        Err(_) => {
-+            return Err(
-+                "Plugin authority state directory is not private; the bundle is disabled fail-closed"
-+                    .to_string(),
-+            );
-+        }
-+        Ok(_) => {
-+            validate_plugin_state_directory_for_read(state_parent).map_err(|_| {
-+                "Plugin authority state directory is not private; the bundle is disabled fail-closed"
-+                    .to_string()
-+            })?;
+ 
+     #[test]
+-    fn fleet_command_enters_coordination_mode_and_board_opens_missions() {
++    fn fleet_command_opens_roster_and_toggles_coordination_mode() {
+         let mut app = test_app();
+ 
+         let result = crate::commands::execute("/fleet", &mut app);
+-        assert_eq!(result.action, Some(AppAction::CoordinateFleet(None)));
++        assert_eq!(result.action, Some(AppAction::OpenFleetRoster));
+         assert!(result.message.is_none());
+ 
++        let on = crate::commands::execute("/fleet on", &mut app);
++        assert_eq!(on.action, Some(AppAction::CoordinateFleet(None)));
++        assert!(on.message.is_none());
++
+         let board = crate::commands::execute("/fleet board", &mut app);
+         assert_eq!(board.action, Some(AppAction::OpenFleetMissions));
+         assert!(board.message.is_none());
+@@ -369,7 +373,7 @@ mod tests {
+     fn fleet_dispatches_and_retired_pod_does_not() {
+         let mut app = test_app();
+         let result = crate::commands::execute("/fleet", &mut app);
+-        assert_eq!(result.action, Some(AppAction::CoordinateFleet(None)));
++        assert_eq!(result.action, Some(AppAction::OpenFleetRoster));
+         assert!(!result.is_error);
+ 
+         assert!(crate::commands::get_command_info("pod").is_none());
+@@ -419,7 +423,8 @@ mod tests {
+         assert_eq!(
+             verbs,
+             [
+-                "<task>", "off", "members", "setup", "teams", "workers", "context", "board", "help"
++                "<task>", "on", "off", "board", "members", "setup", "teams", "workers", "context",
++                "help"
+             ],
+             "the usage line is exactly the primary set"
+         );
+```
+
+**File**: `crates/tui/src/tui/ui/dispatch.rs` (modified, +163/-0)
+```diff
+@@ -199,6 +199,165 @@ pub(crate) fn replace_matching_assistant_text(
+     false
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum InlineFleetTrigger {
++    NotPresent,
++    Activated,
++    BlockedExternal,
++}
++
++fn is_inline_fleet_before_boundary(ch: Option<char>) -> bool {
++    match ch {
++        None => true,
++        Some(c) => {
++            c.is_whitespace()
++                || matches!(
++                    c,
++                    '(' | '[' | '{' | '"' | '\'' | ',' | ';' | ':' | '—' | '–'
++                )
 +        }
 +    }
-     let lock_path = state_lock_path(&authority.state_path);
--    let lock_file = open_state_lock(&lock_path, false).map_err(|_| {
--        "Plugin authority state lock is missing; review and enable the bundle again".to_string()
--    })?;
-+    let lock_file = match open_state_lock(&lock_path, false) {
-+        Ok(file) => file,
-+        Err(_) if is_default_bundled && expected.is_none() && !authority.state_path.exists() => {
-+            return Ok((None, default_bundled_trust_receipt(authority)));
++}
++
++fn is_inline_fleet_after_boundary(ch: Option<char>) -> bool {
++    match ch {
++        None => true,
++        Some(c) => {
++            c.is_whitespace()
++                || matches!(
++                    c,
++                    '.' | ',' | '!' | '?' | ':' | ';' | ')' | ']' | '}' | '"' | '\''
++                )
 +        }
-+        Err(_) => {
-+            return Err(
-+                "Plugin authority state lock is missing; review and enable the bundle again"
-+                    .to_string(),
-+            );
-+        }
-+    };
-     let lock = fd_lock::RwLock::new(lock_file);
-     let _guard = lock
-         .read()
-         .map_err(|_| "Plugin authority state could not be read safely".to_string())?;
--    let state_file = open_existing_regular_file(&authority.state_path, false)
-+    let Some(state_file) = open_existing_regular_file(&authority.state_path, false)
-         .map_err(|_| "Plugin authority state could not be opened safely".to_string())?
--        .ok_or_else(|| "Plugin authority state is missing".to_string())?;
++    }
++}
++
++fn is_followed_by_off_word(rest: &str) -> bool {
++    let trimmed = rest.trim_start_matches([' ', '\t']);
++    if trimmed.len() == rest.len() {
++        return false;
++    }
++    let Some(tail) = trimmed
++        .get(..3)
++        .filter(|prefix| prefix.eq_ignore_ascii_case("off"))
++        .map(|_| &trimmed[3..])
 +    else {
-+        if is_default_bundled && expected.is_none() {
-+            return Ok((None, default_bundled_trust_receipt(authority)));
-+        }
-+        return Err("Plugin authority state is missing".to_string());
++        return false;
 +    };
-     if let Some(expected) = expected
-         && !codewhale_util::files::same_file(expected, &state_file)
-             .map_err(|_| "Plugin
++    is_inline_fleet_after_boundary(tail.chars().next())
++}
++
++pub(crate) fn contains_inline_fleet_trigger(input: &str) -> bool {
++    let bytes = input.as_bytes();
++    let len = bytes.len();
++    let mut i = 0;
++    let mut in_fenced_code = false;
++    let mut line_start = true;
++    while i < len {
++        if line_start {
++            let mut j = i;
++            while j < len && matches!(bytes[j], b' ' | b'\t') {
++                j += 1;
++            }
++            if bytes.get(j..j + 3) == Some(b"```") {
++                in_fenced_code = !in_fenced_code;
++                while i < len && bytes[i] != b'\n' {
++                    i += 1;
++                }
++                if i < len {
++                    i += 1;
++                }
++                line_start = true;
++                continue;
++            }
++        }
++        if in_fenced_code {
++            if bytes[i] == b'\n' {
++                line_start = true;
++            } else {
++                line_start = false;
++            }
++            i += 1;
++            continue;
++        }
++        if bytes[i] == b'`' {
++            let mut ticks = 0;
++            while i + ticks < len && bytes[i + ticks] == b'`' {
++                ticks += 1;
++            }
++            i += ticks;
++            line_start = false;
++            while i < len {
++                if bytes[i] == b'\n' {
++                    line_start = true;
++                } else {
++                    line_start = false;
++                }
++                if bytes[i] == b'`' {
++                    let mut close_ticks = 0;
++                    while i + close_ticks < len && bytes[i + close_ticks] == b'`' {
++                        close_ticks += 1;
++                    }
++                    i += close_ticks;
++                    if close_ticks == ticks {
++                        break;
++                    }
++                    continue;
++                }
++                i += 1;
++            }
++            continue;
++        }
++        if input[i..].starts_with("/fleet") {
++            let before = input[..i].chars().next_back();
++            let after_idx = i + "/fleet".len();
++            let after = input[after_idx..].chars().next();
++            if is_inline_fleet_before_boundary(before)
++                && is_inline_fleet_after_boundary(after)
++                && !is_followed_by_off_word(&input[after_idx..])
++            {
++                return true;
++            }
++        }
++        let ch = input[i..].chars().next().unwrap_or('\0');
++        line_start = ch == '\n';
++        i += ch.len_utf8().max(1);
++    }
++    false
++}
++
++pub(crate) fn apply_inline_fleet_trigger(app: &mut App, input: &str) -> InlineFleetTrigger {
++    let external = app.external_agent.is_some();
++    apply_inline_fleet_trigger_with_external(app, input, external)
++}
++
++pub(crate) fn apply_inline_fleet_trigger_with_external(
++    app: &mut App,
++    input: &str,
++    external_agent_active: bool,
++) -> InlineFleetTrigger {
++    if !contains_inline_fleet_trigger(input) {
++        return InlineFleetTrigger::NotPresent;
++    }
++    if external_agent_active {
++        app.fleet_coordination_mode = false;
++        app.show_command_result(
++            app.tr(MessageId::FleetCoordinationExternalUnavailable)
++                .into_owned(),
++            StatusToastLevel::Error,
++        );
++        return InlineFleetTrigger::BlockedExternal;
++    }
++    if !app.fleet_coordination_mode {
++        crate::commands::contract::persist_fleet_coordination_mode(app, true);
++        app.show_command_result(
++            app.tr(MessageId::FleetCoordinationEnabled).into_owned(),
++            StatusToastLevel::Info,
++        );
++    }
++    InlineFleetTrigger::Activated
++}
++
+ pub(crate)
+```
+
+**File**: `crates/tui/src/tui/ui/event_loop.rs` (modified, +3/-0)
+```diff
+@@ -2039,6 +2039,9 @@ async fn dispatch_submitted_composer_message(
+     if let Some(result) = edit_replacement_result(app, &input) {
+         return apply_command_result(terminal, app, engine_handle, config, result).await;
+     }
++    if apply_inline_fleet_trigger(app, &input) == InlineFleetTrigger::BlockedExternal {
++        return Ok(false);
++    }
+     let (queued, recovery) = message_from_submitted_input(app, input);
+     dispatch_composer_message(app, config, engine_handle, queued, recovery, action).await?;
+     Ok(false)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7689** (closed): fix(skills): mark a superseded skills snapshot, and correct the always_load docs (@SparkofSpike)
-- **PR #7678** (closed): feat(metrics): per-role usage and cost for Fleet roles from the worker's saved session (@ruanchaves)
-- **PR #7677** (closed): docs(memory): describe the authoritative store.sqlite3 and candidate captures (@kevinWangSheng)
-- **PR #7675** (closed): Add MiniMax HTTP synthesis to the speech tool (@octo-patch)
-- **PR #7674** (closed): docs(keybindings): say tui.toml is folded into settings.toml, not a pending keymap store (@kevinWangSheng)
-- **PR #7652** (closed): fix(engine): hide shell tools in Plan mode (@zhuowp)
+- **PR #7735** (2026-12-06): fix(shell): fall back to the Windows ANSI code page after strict UTF-8 decoding fails (@asto18089)
+- **PR #7734** (2026-12-06): Support SEP-1865 MCP Apps metadata, app-only tool isolation, and runtime routes (@Hmbown)
+- **PR #7733** (2026-12-06): fix(subagent): worktree children confer isolation and serialize against their containing worktree (@asto18089)
+- **PR #7731** (2026-12-06): fix(shell): decode raw shell deltas and tails with persistent UTF-8 state across polls (@asto18089)
+- **PR #7730** (2026-12-06): feat(engine): classify terminal turn errors by source (model vs runtime) (@asto18089)
+- **PR #7729** (2026-12-06): fix(tui): use display-width padding and CJK-aware truncation in approval, fleet roster, phase strip, and skills manager (@luochen211)
 
 ---
 
@@ -3001,33 +3071,31 @@ Checks:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent
+## X. engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0
 
 **RULE**:
-When implementing operations in `crates/config/src/private_directory.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b4c6134`: config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent store (#7680, #7673, #7656, #7692). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `610872e7`: engine,tui): preserve tool-result wire contiguity for [harness] meter and ship 0.10.5 polish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/config/src/private_directory.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[cfg(any(target_os = "linux", target_os = "android"))]
-    #[cfg(not(any(target_os = "linux", target_os = "android")))]
+- Underwater ambient life now keeps swimming in open right-hand water beside full-height transcripts (relying on `Habitat`'s cell-level text clearance rather than masking entire text rows), expected workspace snapshot policy gates (`WorkspaceTooLarge`, `TooManyFiles`, `UnsafeLocation`) no longer pop recurring bottom-right warning toasts (keeping the durable notice in `/status` and `/undo` while still toasting unexpected snapshot failures/repairs), and the `[harness]` meter now stays separate from trailing `tool_result` messages (preserving OpenAI Chat Completions tool-call/result contiguity) while surfacing live HTTP 429 rate-limit pressure alongside tighter `/fleet` coordinator guidance to avoid overlapping duplicate worker spawns.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    #[cfg(target_os = "linux")]
-    #[cfg(not(target_os = "linux"))]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b4c6134` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `610872e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

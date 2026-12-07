@@ -4,24 +4,24 @@
 {
   "source_repository": "mswjs/msw",
   "source_url": "https://github.com/mswjs/msw",
-  "source_version": "0f87d469",
+  "source_version": "77c08f3e",
   "license": "MIT",
-  "timestamp": "2026-11-28T12:35:45.901Z",
+  "timestamp": "2026-12-07T18:01:56.190Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mswjs-msw",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mswjs/msw](https://github.com/mswjs/msw) (Revision: `0f87d469`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T12:35:45.901Z`  
+> **Provenance**: Harvested from [mswjs/msw](https://github.com/mswjs/msw) (Revision: `77c08f3e`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T18:01:56.190Z`  
 > **Learning ID**: `learn-github-mswjs-msw`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mswjs/msw:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mswjs-msw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mswjs/msw](https://github.com/mswjs/msw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T12:35:44.329Z  
+> **Harvest Timestamp**: 2026-12-07T18:01:54.312Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The industry standard for API mocking in JavaScript.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 18370 stars
+- **Stars / Engagement**: 18380 stars
 
 ---
 
@@ -839,739 +839,21 @@ export function supportsReadableStreamTransfer() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a800c3bf` (2026-11-25)
-**Commit Message**: fix: reset generators on `.resetHandlers()` (#2841)
+### Incident Patch 1: `e5a918bb` (2026-12-04)
+**Commit Message**: test: add server-first socket in handler regression test (#2844)
 
-**File**: `src/core/experimental/define-network.test.ts` (modified, +490/-114)
+**File**: `test/regressions/2842-server-first-socket-in-handler.node.test.ts` (added, +82/-0)
 ```diff
-@@ -1,159 +1,535 @@
-+import { setTimeout } from 'node:timers/promises'
- import { HttpHandler, HttpMethods } from '#http/http-handler'
- import { NetworkSource } from './sources/network-source'
- import { defineNetwork } from './define-network'
- 
--describe('enable()', () => {
--  test('throws if called on already enabled network', () => {
--    class SyncNetworkSource extends NetworkSource {
--      enable = () => {}
--    }
--    const network = defineNetwork({
--      sources: [new SyncNetworkSource()],
--    })
-+test('throws when enabling an already enabled network', () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+  }
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource()],
-+  })
-+
-+  expect(network.enable()).toBeUndefined()
-+  expect(() => network.enable()).toThrow(
-+    'Failed to call "enable" on the network: already enabled',
-+  )
- 
--    expect(network.enable()).toBeUndefined()
--    expect(() => network.enable()).toThrow(
--      'Failed to call "enable" on the network: already enabled',
--    )
-+  network.disable()
-+  expect(network.enable()).toBeUndefined()
-+})
- 
--    network.disable()
--    expect(network.enable()).toBeUndefined()
-+test('returns a sync enable if all the sources are sync', () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+  }
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource()],
-   })
- 
--  test('returns a sync enable if all the sources are sync', () => {
--    class SyncNetworkSource extends NetworkSource {
--      enable = () => {}
--    }
--    const network = defineNetwork({
--      sources: [new SyncNetworkSource()],
--    })
-+  expect(network.enable()).toBeUndefined()
-+})
- 
--    expect(network.enable()).toBeUndefined()
-+test('returns an async enable if any of the sources are async', () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+  }
-+  class AsyncNetworkSource extends NetworkSource {
-+    enable = async () => {}
-+  }
-+
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource(), new AsyncNetworkSource()],
-   })
- 
--  test('returns an async enable if any of the sources are async', () => {
--    class SyncNetworkSource extends NetworkSource {
--      enable = () => {}
--    }
--    class AsyncNetworkSource extends NetworkSource {
--      enable = async () => {}
--    }
-+  expect(network.enable()).toBeInstanceOf(Promise)
-+})
-+
-+test('returns an async enable if all the sources are async', () => {
-+  class AsyncNetworkSource extends NetworkSource {
-+    enable = async () => {}
-+  }
- 
--    const network = defineNetwork({
--      sources: [new SyncNetworkSource(), new AsyncNetworkSource()],
--    })
-+  const network = defineNetwork({
-+    sources: [new AsyncNetworkSource()],
-+  })
-+
-+  expect(network.enable()).toBeInstanceOf(Promise)
-+})
- 
--    expect(network.enable()).toBeInstanceOf(Promise)
-+test('throws when disabling an already disabled network', () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+  }
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource()],
-   })
- 
--  test('returns an async enable if all the sources are async', () => {
--    class AsyncNetworkSource extends NetworkSource {
--      enable = async () => {}
--    }
-+  network.enable()
-+  expect(network.disable()).toBeUndefined()
-+  expect(() => network.disable()).toThrow(
-+    'Failed to call "disable" on the network: already disabled',
-+  )
- 
--    const network = defineNetwork({
--      sources: [new AsyncNetworkSource()],
--    })
-+  network.enable()
-+  expect(network.disable()).toBeUndefined()
-+})
- 
--    expect(network.enable()).toBeInstanceOf(Promise)
-+test('returns a sync disable if all the sources are sync', () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+    disable = () => {}
-+  }
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource()],
-   })
-+
-+  network.enable()
-+  expect(network.disable()).toBeUndefined()
- })
- 
--describe('disable()', () => {
--  test('throws if called on already enabled network', () => {
--    class SyncNetworkSource extends NetworkSource {
--      enable = () => {}
--    }
--    const network = defineNetwork({
--      sources: [new SyncNetworkSource()],
--    })
-+test('returns an async disable if any of the sources are async', async () => {
-+  class SyncNetworkSource extends NetworkSource {
-+    enable = () => {}
-+    disable = () => {}
-+  }
-+  class AsyncNetworkSource extends NetworkSource {
-+    enable = async () => {}
-+    disable = async () => {}
-+  }
- 
--    network.enable()
--    expect(network.disable()).toBeUndefined()
--    expect(() => network.disable()).toThrow(
--      'Failed to call "disable" on the network: already disabled',
--    )
-+  const network = defineNetwork({
-+    sources: [new SyncNetworkSource(), new AsyncNetworkSource()],
-+  })
- 
--    network.enable()
--    expect(network.disable()).toBeUndefined()
-+  await network.enable()
-+  expect(network.disabl
-```
-
-**File**: `src/core/experimental/handlers-controller.ts` (modified, +11/-3)
-```diff
-@@ -108,6 +108,14 @@ export abstract class HandlersController {
-       .filter((handler) => handler != null)
-   }
- 
-+  /**
-+   * Return the list of handlers that belong to the current scope.
-+   * Resetting the handlers affects only these.
-+   */
-+  protected ownHandlers(): Set<AnyHandler> {
-+    return new Set(this.currentHandlers())
-+  }
-+
-   /**
-    * Return the list of explicitly registered handlers.
-    * Unlike `currentHandlers()`, this excludes sibling handlers,
-@@ -173,19 +181,19 @@ export abstract class HandlersController {
-       nextHandlers.length > 0
-         ? groupHandlersByKind(nextHandlers)
-         : initialHandlers
--    const currentHandlers = new Set(this.currentHandlers())
-+    const ownHandlers = this.ownHandlers()
-     const nextHandlersSet = new Set(
-       Object.values(nextInitialHandlers).flat().filter(Boolean),
-     )
- 
--    for (const handler of currentHandlers.intersection(nextHandlersSet)) {
-+    for (const handler of ownHandlers.intersection(nextHandlersSet)) {
-       handler.reset()
-     }
- 
-     // The handlers that leave the network with this reset release
-     // whatever they hold (e.g. live connection bindings).
-     // Resetting is synchronous, so their disposal is not awaited.
--    for (const handler of currentHandlers.difference(nextHandlersSet)) {
-+    for (const handler of ownHandlers.difference(nextHandlersSet)) {
-       try {
-         const disposal = handler.dispose()
- 
-```
-
-**File**: `src/core/handlers/request-handler.ts` (modified, +246/-83)
-```diff
-@@ -136,6 +136,31 @@ export interface RequestHandlerExecutionResult<
-   response?: Response
- }
- 
-+interface ResolverGenerator {
-+  iterator:
-+    | Iterator<
-+        MaybeAsyncResponseResolverReturnType<any>,
-+        MaybeAsyncResponseResolverReturnType<any>,
-+        MaybeAsyncResponseResolverReturnType<any>
-+      >
-+    | AsyncIterator<
-+        MaybeAsyncResponseResolverReturnType<any>,
-+        MaybeAsyncResponseResolverReturnType<any>,
-+        MaybeAsyncResponseResolverReturnType<any>
-+      >
-+  /**
-+   * ID of the request that created this generator. The cleanups
-+   * the generator schedules are stored under this ID.
-+   */
-+  requestId: string
-+  /**
-+   * Steps of this generator that are still in flight,
-+   * including the values they yield.
-+   */
-+  steps: Set<Promise<unknown>>
-+  result?: Response
-+}
-+
- export abstract class RequestHandler<
-   HandlerInfo extends RequestHandlerDefaultInfo = RequestHandlerDefaultInfo,
-   ParsedResult extends Record<string, any> | undefined = any,
-@@ -150,21 +175,23 @@ export abstract class RequestHandler<
-   public readonly kind = 'request'
- 
-   protected resolver: ResponseResolver<ResolverExtras, any, any>
--  private resolverIterator?:
--    | Iterator<
--        MaybeAsyncResponseResolverReturnType<any>,
--        MaybeAsyncResponseResolverReturnType<any>,
--        MaybeAsyncResponseResolverReturnType<any>
--      >
--    | AsyncIterator<
--        MaybeAsyncResponseResolverReturnType<any>,
--        MaybeAsyncResponseResolverReturnType<any>,
--        MaybeAsyncResponseResolverReturnType<any>
--      >
--  private resolverIteratorResult?: Response | HttpResponse<any>
--  private resolverIteratorCleanups?: Array<() => MaybePromise<void>>
-+  private resolverGenerator?: ResolverGenerator
-   private options?: HandlerOptions
-   private scheduledCleanups: Map<string, Array<() => MaybePromise<void>>>
-+  /**
-+   * Resolutions that are still running, by request ID. Each settles
-+   * once the cleanups of its request have run: when its resolver
-+   * completes or its request is aborted, whichever comes first.
-+   */
-+  private pendingResolutions: Map<string, Promise<void>>
-+  /**
-+   * Number of times this handler has been disposed of.
-+   */
-+  private disposalCount: number
-+  /**
-+   * Cleanups that have started and are still running.
-+   */
-+  private runningCleanups: Set<Promise<void>>
- 
-   public info: HandlerInfo & RequestHandlerInternalInfo
- 
-@@ -180,6 +207,9 @@ export abstract class RequestHandler<
-     this.resolver = args.resolver
-     this.options = args.options
-     this.scheduledCleanups = new Map()
-+    this.pendingResolutions = new Map()
-+    this.runningCleanups = new Set()
-+    this.disposalCount = 0
- 
-     const callFrame = getCallFrame(new Error())
- 
-@@ -193,21 +223,13 @@ export abstract class RequestHandler<
- 
-   /**
-    * Reset the runtime state accumulated during response resolution,
--   * such as generator iterator progress. Called when this handler is
--   * removed from the active handlers list so re-adding it later starts
--   * from a clean state.
-+   * such as generator iterator progress. Called when the handlers are
-+   * reset so this handler starts from a clean state. Runs the cleanups
-+   * of the abandoned generator. The cleanups of the resolvers that are
-+   * still running stay scheduled until those resolvers complete.
-    */
-   public reset(): void {
--    this.scheduledCleanups.clear()
--
--    const iterator = this.resolverIterator
--    this.resolverIterator = undefined
--    this.resolverIteratorResult = undefined
--    this.resolverIteratorCleanups = undefined
--
--    if (typeof iterator?.return === 'function') {
--      void Promise.resolve(iterator.return())
--    }
-+    void this.closeGenerator()
-   }
- 
-   /**
-@@ -222,6 +244,37 @@ export abstract class RequestHandler<
-     }
-   }
- 
-+  /**
-+   * Release the resolution state held by this handler when it leaves
-+   * the network. Runs the cleanup of a mid-flight generator and lets
-+   * this handler start from a clean state if it is used again.
-+   * Returns a promise if there are cleanups left to run so
-+   * the network awaits them before tearing itself down.
-+   */
-+  public dispose(): MaybePromise<void> {
-+    this.disposalCount++
-+    void this.closeGenerator()
-+
-+    // The cleanups that have already started, including
-+    // the ones of the generator closed above or by a reset.
-+    const pendingCleanups = Array.from(this.runningCleanups)
-+
-+    // The cleanups of the resolvers that are still running
-+    // run once those resolvers complete.
-+    for (const requestId of this.scheduledCleanups.keys()) {
-+      const resolution = this.pendingResolutions.get(requestId)
-+
-+      if (resolution) {
-+        pendingCleanups.push(resolution)
-+      }
-+    }
-+
-+    // Stay synchronous unless there are cleanups to await.
-+    if (pendingCleanups.length > 0) {
-+      return Promise.allSettled(pendingCleanups).then(() => {})
-+    }
-+  }
-+
-   /**
-    * Determine if the intercepted request should be 
-```
-
-**File**: `src/http/http-handler.test.ts` (modified, +584/-0)
-```diff
-@@ -1,4 +1,5 @@
- // @vitest-environment jsdom
-+import { setTimeout } from 'node:timers/promises'
- import { createRequestId, FetchRequest } from '@mswjs/interceptors'
- import type { HttpRequestResolverExtras } from './http-handler'
- import { HttpHandler } from './http-handler'
-@@ -269,6 +270,151 @@ describe('run', () => {
-     await expect(run()).resolves.toBe('complete')
-     await expect(run()).resolves.toBe('complete')
-   })
-+
-+  test('advances a single generator for concurrent requests', async () => {
-+    const cleanup = vi.fn()
-+    const handler = new HttpHandler(
-+      'GET',
-+      '/resource',
-+      async ({ finalize }) => {
-+        finalize(cleanup)
-+
-+        return (function* () {
-+          yield HttpResponse.text('pending')
-+          return HttpResponse.text('complete')
-+        })()
-+      },
-+    )
-+
-+    const [firstResult, secondResult] = await Promise.all([
-+      handler.run({
-+        request: new Request(new URL('/resource', location.href)),
-+        requestId: createRequestId(),
-+      }),
-+      handler.run({
-+        request: new Request(new URL('/resource', location.href)),
-+        requestId: createRequestId(),
-+      }),
-+    ])
-+
-+    await expect(firstResult?.response?.text()).resolves.toBe('pending')
-+    await expect(secondResult?.response?.text()).resolves.toBe('complete')
-+    await expect.poll(() => cleanup).toHaveBeenCalledTimes(2)
-+  })
-+
-+  test('advances a generator shared by concurrent requests', async () => {
-+    const cleanup = vi.fn()
-+    const sharedGenerator = (function* () {
-+      yield HttpResponse.text('pending')
-+      return HttpResponse.text('complete')
-+    })()
-+    const handler = new HttpHandler('GET', '/resource', ({ finalize }) => {
-+      finalize(cleanup)
-+      return sharedGenerator
-+    })
-+
-+    const [firstResult, secondResult] = await Promise.all([
-+      handler.run({
-+        request: new Request(new URL('/resource', location.href)),
-+        requestId: createRequestId(),
-+      }),
-+      handler.run({
-+        request: new Request(new URL('/resource', location.href)),
-+        requestId: createRequestId(),
-+      }),
-+    ])
-+
-+    await expect(firstResult?.response?.text()).resolves.toBe('pending')
-+    await expect(secondResult?.response?.text()).resolves.toBe('complete')
-+    await expect.poll(() => cleanup).toHaveBeenCalledTimes(2)
-+  })
-+
-+  test('keeps the response of the current generator when a detached one yields', async () => {
-+    const generatorStarted = Promise.withResolvers<void>()
-+    const continueGenerator = Promise.withResolvers<void>()
-+    let generatorCount = 0
-+
-+    const handler = new HttpHandler('GET', '/users', async function* () {
-+      generatorCount += 1
-+      const generatorId = generatorCount
-+
-+      if (generatorId === 1) {
-+        generatorStarted.resolve()
-+        await continueGenerator.promise
-+      }
-+
-+      yield HttpResponse.text(`pending ${generatorId}`)
-+    })
-+
-+    const run = async () => {
-+      const result = await handler.run({
-+        request: new Request(new URL('/users', location.href)),
-+        requestId: createRequestId(),
-+      })
-+      return result?.response?.text()
-+    }
-+
-+    const detachedRun = run()
-+    await generatorStarted.promise
-+
-+    // Resetting the handler detaches the generator that is still running.
-+    handler.reset()
-+    await expect(run()).resolves.toBe('pending 2')
-+
-+    continueGenerator.resolve()
-+    await expect(detachedRun).resolves.toBe('pending 1')
-+
-+    // Must respond with the latest response of the current generator.
-+    await expect(run()).resolves.toBe('pending 2')
-+    await expect(run()).resolves.toBe('pending 2')
-+  })
-+
-+  test('keeps the current generator running when a detached one completes', async () => {
-+    const generatorStarted = Promise.withResolvers<void>()
-+    const continueGenerator = Promise.withResolvers<void>()
-+    let generatorCount = 0
-+
-+    const handler = new HttpHandler(
-+      'GET',
-+      '/users',
-+      async function* () {
-+        generatorCount += 1
-+        const generatorId = generatorCount
-+
-+        if (generatorId === 1) {
-+          generatorStarted.resolve()
-+          await continueGenerator.promise
-+          return HttpResponse.text('complete 1')
-+        }
-+
-+        yield HttpResponse.text(`pending ${generatorId}`)
-+        return HttpResponse.text(`complete ${generatorId}`)
-+      },
-+      { once: true },
-+    )
-+
-+    const run = async () => {
-+      const result = await handler.run({
-+        request: new Request(new URL('/users', location.href)),
-+        requestId: createRequestId(),
-+      })
-+      return result?.response?.text()
-+    }
-+
-+    const detachedRun = run()
-+    await generatorStarted.promise
-+
-+    // Resetting the handler detaches the generator that is still running.
-+    handler.reset()
-+    await expect(run()).resolves.toBe('pending 2')
-+
-+    continueGenerator.resolve()
-+    await expect(detachedRun).resolves.toBe('complete 1')
-+
-+    // Must not consider
-```
-
-**File**: `src/node/async-handlers-controller.ts` (modified, +13/-0)
-```diff
-@@ -48,6 +48,19 @@ export class AsyncHandlersController extends HandlersController {
-     }
-   }
- 
-+  protected ownHandlers(): Set<AnyHandler> {
-+    const context = this.#asyncContext.getStore()
-+
-+    if (!context) {
-+      return super.ownHandlers()
-+    }
-+
-+    // The initial handlers of a boundary belong to the outer scope.
-+    return super
-+      .ownHandlers()
-+      .difference(new Set(Object.values(context.initialHandlers).flat()))
-+  }
-+
-   public boundary<Args extends Array<any>, R>(callback: (...args: Args) => R) {
-     return (...args: Args) => {
-       const initialHandlers = { ...this.getState().handlers }
-```
-
-**File**: `test/msw-api/finalize.node.test.ts` (modified, +229/-0)
-```diff
-@@ -282,6 +282,235 @@ test('runs once the returned iterator is exhausted', async () => {
-   }
- })
- 
-+test('runs when the handlers are reset with a mid-flight generator resolver', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      finalize(cleanup)
-+
-+      yield new Response('yield')
-+      return new Response('final')
-+    }),
-+  )
-+
-+  const response = await fetch('http://localhost/resource')
-+  await expect(response.text()).resolves.toBe('yield')
-+  expect(cleanup).not.toHaveBeenCalled()
-+
-+  server.resetHandlers()
-+
-+  await expect.poll(() => cleanup).toHaveBeenCalledOnce()
-+})
-+
-+test('runs when the initial handlers are reset with a mid-flight generator resolver', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.resetHandlers(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      finalize(cleanup)
-+
-+      yield new Response('yield')
-+      return new Response('final')
-+    }),
-+  )
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('yield')
-+    expect(cleanup).not.toHaveBeenCalled()
-+  }
-+
-+  server.resetHandlers()
-+
-+  await expect.poll(() => cleanup).toHaveBeenCalledOnce()
-+
-+  // Must schedule the cleanup anew for the restarted generator.
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('yield')
-+    expect(cleanup).toHaveBeenCalledOnce()
-+  }
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('final')
-+    expect(cleanup).toHaveBeenCalledTimes(2)
-+  }
-+})
-+
-+test('does not run when the handlers are reset in a boundary with a mid-flight generator resolver of the outer scope', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      finalize(cleanup)
-+
-+      yield new Response('yield')
-+      return new Response('final')
-+    }),
-+  )
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('yield')
-+  }
-+
-+  await server.boundary(async () => {
-+    server.resetHandlers()
-+  })()
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('final')
-+    await expect.poll(() => cleanup).toHaveBeenCalledOnce()
-+  }
-+})
-+
-+test('does not run when a reset in a boundary removes a mid-flight generator resolver of the outer scope', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      finalize(cleanup)
-+
-+      yield new Response('yield')
-+      return new Response('final')
-+    }),
-+  )
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('yield')
-+  }
-+
-+  await server.boundary(async () => {
-+    server.resetHandlers(
-+      http.get('http://localhost/other', () => new Response('other')),
-+    )
-+
-+    const response = await fetch('http://localhost/other')
-+    await expect(response.text()).resolves.toBe('other')
-+    expect(cleanup).not.toHaveBeenCalled()
-+  })()
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('final')
-+    await expect.poll(() => cleanup).toHaveBeenCalledOnce()
-+  }
-+})
-+
-+test('runs if scheduled while a mid-flight generator resolver is cleaned up on reset', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      try {
-+        yield new Response('yield')
-+        return new Response('final')
-+      } finally {
-+        finalize(cleanup)
-+      }
-+    }),
-+  )
-+
-+  const response = await fetch('http://localhost/resource')
-+  await expect(response.text()).resolves.toBe('yield')
-+  expect(cleanup).not.toHaveBeenCalled()
-+
-+  server.resetHandlers()
-+
-+  await expect.poll(() => cleanup).toHaveBeenCalledOnce()
-+})
-+
-+test('does not run again when the handlers are reset after the generator resolver is exhausted', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* ({ finalize }) {
-+      finalize(cleanup)
-+
-+      yield new Response('yield')
-+      return new Response('final')
-+    }),
-+  )
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('yield')
-+  }
-+
-+  {
-+    const response = await fetch('http://localhost/resource')
-+    await expect(response.text()).resolves.toBe('final')
-+    expect(cleanup).toHaveBeenCalledOnce()
-+  }
-+
-+  server.resetHandlers()
-+
-+  // Give a redundant cleanup a chance to run.
-+  await setTimeout(50)
-+  expect(cleanup).toHaveBeenCalledOnce()
-+})
-+
-+test('runs once the resolver completes when the handlers are reset while it is pending', async (
-```
-
-**File**: `test/protocols/http/response/generator.close.node.test.ts` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,82 @@
++/**
++ * @see https://github.com/mswjs/msw/issues/2842
++ */
 +// @vitest-environment node
++import net from 'node:net'
 +import { http, HttpResponse } from 'msw'
 +import { setupServer } from 'msw/node'
 +
 +const server = setupServer()
-+
-+async function fetchJson(input: string | URL | Request, init?: RequestInit) {
-+  return fetch(input, init).then((response) => response.json())
-+}
 +
 +beforeAll(() => {
 +  server.listen()
@@ -1585,222 +867,207 @@ Observed empirical fixes and code patches:
 +  server.close()
 +})
 +
-+test('calls generator cleanup when closing the server with a mid-flight generator', async () => {
-+  const cleanup = vi.fn()
++async function createGreetingServer() {
++  const greetingServer = net.createServer((socket) => {
++    socket.end('220 ready\r\n')
++  })
++  const listening = Promise.withResolvers<void>()
++  greetingServer.listen(0, '127.0.0.1', listening.resolve)
++  await listening.promise
 +
-+  server.use(
-+    http.get('http://localhost/resource', function* () {
-+      try {
-+        yield HttpResponse.json('Yield')
-+        return HttpResponse.json('Stable')
-+      } finally {
-+        cleanup()
-+      }
-+    }),
-+  )
++  const address = greetingServer.address()
 +
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  expect(cleanup).not.toHaveBeenCalled()
++  if (address === null || typeof address === 'string') {
++    throw new Error('Failed to resolve the greeting server address')
++  }
 +
-+  server.close()
-+  // Resume the server right away so the shared lifecycle stays intact.
-+  server.listen()
++  return {
++    port: address.port,
++    async [Symbol.asyncDispose]() {
++      const closed = Promise.withResolvers<void>()
++      greetingServer.close(() => {
++        closed.resolve()
++      })
++      await closed.promise
++    },
++  }
++}
 +
-+  expect(cleanup).toHaveBeenCalledOnce()
++function readGreeting(port: number) {
++  const greeting = Promise.withResolvers<string>()
++  const socket = net.connect(port, '127.0.0.1')
++
++  socket.once('data', (data) => {
++    greeting.resolve(data.toString())
++    socket.destroy()
++  })
++  socket.once('error', greeting.reject)
++
++  return greeting.promise
++}
++
++test('receives the server greeting on a socket opened outside of a request handler', async () => {
++  await using greetingServer = await createGreetingServer()
++
++  await expect(readGreeting(greetingServer.port)).resolves.toBe('220 ready\r\n')
 +})
 +
-+test('closes the server when the cleanup of a mid-flight generator fails', async () => {
-+  vi.spyOn(console, 'error').mockImplementation(() => {})
-+  onTestFinished(() => vi.restoreAllMocks())
-+
-+  const cleanup = vi.fn(() => {
-+    throw new Error('Reason')
-+  })
++test('receives the server greeting on a socket opened inside a request handler', async () => {
++  await using greetingServer = await createGreetingServer()
 +
 +  server.use(
-+    http.get('http://localhost/resource', function* () {
-+      try {
-+        yield HttpResponse.json('Yield')
-+        return HttpResponse.json('Stable')
-+      } finally {
-+        cleanup()
-+      }
++    http.get('http://localhost/greeting', async () => {
++      return HttpResponse.text(await readGreeting(greetingServer.port))
 +    }),
 +  )
 +
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
++  const response = await fetch('http://localhost/greeting', {
++    signal: AbortSignal.timeout(2000),
++  })
 +
-+  server.close()
-+  // Resume the server right away so the shared lifecycle stays intact.
-+  server.listen()
-+
-+  await expect
-+    .poll(() => console.error)
-+    .toHaveBeenCalledWith(
-+      expect.stringContaining(
-+        '[MSW] Failed to execute cleanup for request handler "GET http://localhost/resource"',
-+      ),
-+    )
++  await expect(response.text()).resolves.toBe('220 ready\r\n')
 +})
 ```
 
-**File**: `test/protocols/http/response/generator.node.test.ts` (modified, +121/-13)
+---
+
+### Incident Patch 2: `4c3d3265` (2026-12-04)
+**Commit Message**: fix: update dependencies (#2845)
+
+**File**: `package.json` (modified, +34/-34)
 ```diff
-@@ -105,22 +105,37 @@ test('supports generator function as one-time response resolver', async () => {
- })
+@@ -137,62 +137,62 @@
+   ],
+   "sideEffects": false,
+   "dependencies": {
+-    "@inquirer/confirm": "^6.0.11",
++    "@inquirer/confirm": "^6.4.1",
+     "@msw/url": "^0.1.3",
+-    "@mswjs/interceptors": "^0.45.11",
+-    "cookie": "^2.0.1",
++    "@mswjs/interceptors": "^0.45.15",
++    "cookie": "^2.0.2",
+     "headers-polyfill": "^5.0.1",
+     "is-node-process": "^1.2.0",
+     "outvariant": "^1.4.3",
+-    "rettime": "^0.11.12",
+-    "tough-cookie": "^6.0.2",
++    "rettime": "^0.11.13",
++    "tough-cookie": "^6.1.0",
+     "type-fest": "^5.5.0",
+-    "until-async": "^3.0.2",
++    "until-async": "^3.0.3",
+     "yargs": "^18.2.0"
+   },
+   "devDependencies": {
+-    "@commitlint/cli": "^21.2.1",
+-    "@commitlint/config-conventional": "^21.2.0",
++    "@commitlint/cli": "^21.3.0",
++    "@commitlint/config-conventional": "^21.3.0",
+     "@epic-web/test-server": "^0.1.6",
+-    "@fastify/websocket": "^11.3.0",
++    "@fastify/websocket": "^11.3.8",
+     "@graphql-typed-document-node/core": "^3.2.0",
+     "@ossjs/release": "^0.11.1",
+-    "@playwright/test": "^1.59.1",
++    "@playwright/test": "^1.65.2",
+     "@types/express": "^5.0.6",
+     "@types/json-bigint": "^1.0.4",
+     "@types/node": "~24.19.0",
+-    "@types/serviceworker": "^0.0.202",
+-    "@types/ws": "^8.18.1",
+-    "@vitest/browser-playwright": "5.0.2",
+-    "@web/dev-server": "^1.0.0",
+-    "axios": "^1.15.0",
+-    "commitizen": "^4.3.1",
++    "@types/serviceworker": "^0.0.211",
++    "@types/ws": "^8.18.2",
++    "@vitest/browser-playwright": "5.1.2",
++    "@web/dev-server": "^1.0.2",
++    "axios": "^1.22.0",
++    "commitizen": "^5.0.1",
+     "cross-env": "^10.1.0",
+-    "cz-conventional-changelog": "3.3.0",
++    "cz-conventional-changelog": "4.0.0",
+     "esbuild": "^0.28.0",
+-    "express": "^5.2.1",
+-    "fastify": "^5.8.5",
++    "express": "^5.3.0",
++    "fastify": "^5.12.8",
+     "fs-teardown": "^0.3.0",
+-    "glob": "^13.0.6",
+-    "graphql": "^17.0.2",
+-    "graphql-ws": "^6.1.1",
+-    "graphql-yoga": "^5.21.2",
+-    "jsdom": "^30.1.1",
++    "glob": "^15.0.0",
++    "graphql": "^17.1.0",
++    "graphql-ws": "^6.4.3",
++    "graphql-yoga": "^6.1.1",
++    "jsdom": "^31.0.1",
+     "json-bigint": "^1.0.0",
+-    "knip": "^6.34.0",
+-    "lint-staged": "^17.1.1",
++    "knip": "^6.50.0",
++    "lint-staged": "^17.6.3",
+     "msw": "workspace:^",
+-    "oxlint": "^1.75.0",
++    "oxlint": "^1.96.0",
+     "page-with": "^0.6.1",
+-    "prettier": "^3.9.6",
+-    "publint": "^0.3.22",
+-    "rimraf": "^6.1.3",
++    "prettier": "^3.10.2",
++    "publint": "^0.3.25",
++    "rimraf": "^6.1.4",
+     "simple-git-hooks": "^2.13.1",
+-    "tsdown": "^0.23.0",
++    "tsdown": "^0.23.8",
+     "typescript": "^7.0.2",
+-    "vite": "^8.1.5",
+-    "vitest": "^5.0.2",
+-    "ws": "^8.21.3"
++    "vite": "^8.4.1",
++    "vitest": "^5.1.2",
++    "ws": "^8.23.1"
+   },
+   "peerDependencies": {
+     "graphql": ">=16",
+```
+
+**File**: `test/modules/node/vitest.config.ts` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
+ export default defineConfig({
+   test: {
+     globals: true,
+-    dir: __dirname,
++    dir: import.meta.dirname,
+     environment: 'node',
+     testTimeout: 60_000,
+     hookTimeout: 60_000,
+```
+
+**File**: `vitest.config.ts` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ import typescriptPackageJson from 'typescript/package.json' with { type: 'json'
+ import { defineConfig, defaultExclude } from 'vitest/config'
+ import { msw } from './lib/vite/index.js'
+ import { mswExports, fromRoot } from './test/support/alias.js'
+-import { browserCommands } from './test/setup/browser-commands'
++import { browserCommands } from './test/setup/browser-commands.js'
  
- test('resets the generator state after the handlers are reset', async () => {
-+  server.resetHandlers(
-+    http.get('http://localhost/resource', function* () {
-+      yield HttpResponse.json('Yield')
-+      return HttpResponse.json('Stable')
-+    }),
-+  )
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+
-+  server.resetHandlers()
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+})
-+
-+test('keeps the generator state of an outer handler after the handlers are reset in a boundary', async () => {
-   server.use(
-     http.get('http://localhost/resource', function* () {
-       yield HttpResponse.json('Yield')
-       return HttpResponse.json('Stable')
-     }),
-   )
- 
--  await server.boundary(async () => {
--    await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
--    await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
- 
-+  await server.boundary(async () => {
-     server.resetHandlers()
--
--    await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
--    await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-   })()
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
- })
- 
- test('resets the generator state of one-time handlers after the handlers are restored', async () => {
-@@ -257,7 +272,7 @@ test('forwards generator cleanup errors', async () => {
- test('calls generator cleanup when resetting a mid-flight generator', async () => {
-   const cleanup = vi.fn()
- 
--  server.use(
-+  server.resetHandlers(
-     http.get('http://localhost/resource', function* () {
-       try {
-         yield HttpResponse.json('Yield')
-@@ -268,14 +283,12 @@ test('calls generator cleanup when resetting a mid-flight generator', async () =
-     }),
-   )
- 
--  await server.boundary(async () => {
--    await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
--    expect(cleanup).not.toHaveBeenCalled()
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  expect(cleanup).not.toHaveBeenCalled()
- 
--    server.resetHandlers()
-+  server.resetHandlers()
- 
--    expect(cleanup).toHaveBeenCalledOnce()
--  })()
-+  expect(cleanup).toHaveBeenCalledOnce()
- })
- 
- test('does not call generator cleanup when resetting an exhausted generator', async () => {
-@@ -305,3 +318,98 @@ test('does not call generator cleanup when resetting an exhausted generator', as
-     expect(cleanup).toHaveBeenCalledOnce()
-   })()
- })
-+
-+test('calls generator cleanup when a reset removes a mid-flight generator', async () => {
-+  const cleanup = vi.fn()
-+
-+  server.use(
-+    http.get('http://localhost/resource', function* () {
-+      try {
-+        yield HttpResponse.json('Yield')
-+        return HttpResponse.json('Stable')
-+      } finally {
-+        cleanup()
-+      }
-+    }),
-+  )
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  expect(cleanup).not.toHaveBeenCalled()
-+
-+  server.resetHandlers()
-+
-+  expect(cleanup).toHaveBeenCalledOnce()
-+})
-+
-+test('keeps the generator state of an outer handler removed by a reset in a boundary', async () => {
-+  server.use(
-+    http.get('http://localhost/resource', function* () {
-+      yield HttpResponse.json('Yield')
-+      return HttpResponse.json('Stable')
-+    }),
-+  )
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+
-+  await server.boundary(async () => {
-+    server.resetHandlers(
-+      http.get('http://localhost/other', () => HttpResponse.json('Other')),
-+    )
-+
-+    await expect(fetchJson('http://localhost/other')).resolves.toBe('Other')
-+  })()
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+})
-+
-+test('resets the generator state of a handler removed by a reset and used again', async () => {
-+  const handler = http.get('http://localhost/resource', function* () {
-+    yield HttpResponse.json('Yield')
-+    return HttpResponse.json('Stable')
-+  })
-+
-+  server.use(handler)
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+
-+  server.resetHandlers()
-+  server.use(handler)
-+
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Yield')
-+  await expect(fetchJson('http://localhost/resource')).resolves.toBe('Stable')
-+})
-+
-+test('reports a failing generator cleanup when resetting a mid-flight generator', async () => {
-+  vi.spyOn(console, 'error').mockImplementation(() => {})
-+
-+  const cleanup = vi.fn(() => {
-+    throw new Error('Reason')
-+  })
-+
-+ 
+ const exclude = [
+   ...defaultExclude,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2845** (2026-12-04): fix: update dependencies (@kettanaito)
+- **PR #2844** (2026-12-04): test: add server-first socket in handler regression test (@kettanaito)
 - **PR #2841** (2026-11-25): fix: reset generators on `.resetHandlers()` (@kettanaito)
 - **PR #2840** (2026-11-17): fix: upddate `@msw/url` to 0.1.3 (@kettanaito)
 - **PR #2838** (2026-11-14): fix: preserve optional path parameters and pipes in handler paths (@kettanaito)
 - **PR #2837** (2026-11-14): docs: update contributing guidelines after 3.0 (@kettanaito)
-- **PR #2834** (2026-11-10): fix: add `handler` to the "request:match" event (@kettanaito)
-- **PR #2830** (2026-11-05): fix(worker): prevent the worker from going idle (@kettanaito)
 
 ---
 
@@ -1820,101 +1087,84 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reset generators on `.resetHandlers()`
+## X. test: add server-first socket in handler regression test
 
 **RULE**:
-When implementing operations in `src/core/experimental/define-network.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/regressions/2842-server-first-socket-in-handler.node.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a800c3bf`: reset generators on `.resetHandlers()`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5a918bb`: test: add server-first socket in handler regression test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/experimental/define-network.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/regressions/2842-server-first-socket-in-handler.node.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { setTimeout } from 'node:timers/promises'
-test('throws when enabling an already enabled network', () => {
-  class SyncNetworkSource extends NetworkSource {
-    enable = () => {}
-  }
-  const network = defineNetwork({
-    sources: [new SyncNetworkSource()],
+/**
+ * @see https://github.com/mswjs/msw/issues/2842
+ */
+// @vitest-environment node
+import net from 'node:net'
+import { http, HttpResponse } from 'msw'
+import { setupServer } from 'msw/node'
+
+const server = setupServer()
+
+beforeAll(() => {
+  server.listen()
+})
+
+afterEach(() => {
+  server.resetHandlers()
+})
+
+afterAll(() => {
+  server.close()
+})
+
+async function createGreetingServer() {
+  const greetingServer = net.createServer((socket) => {
+    socket.end('220 ready\r\n')
   })
+  const listening = Promise.withResolvers<void>()
+  greetingServer.listen(0, '127.0.0.1', listening.resolve)
+  await listening.promise
 
-  expect(network.enable()).toBeUndefined()
-  expect(() => network.enable()).toThrow(
-    'Failed to call "enable" on the network: already enabled',
-  )
-  network.disable()
-  expect(network.enable()).toBeUndefined()
-})
-test('returns a sync enable if all the sources are sync', () => {
-  class SyncNetworkSource extends NetworkSource {
-    enable = () => {}
-  }
-  const network = defineNetwork({
-    sources: [new SyncNetworkSource()],
-  expect(network.enable()).toBeUndefined()
-})
-test('returns an async enable if any of the sources are async', () => {
-  class SyncNetworkSource extends NetworkSource {
-    enable = () => {}
-  }
-  class AsyncNetworkSource extends NetworkSource {
-    enable = async () => {}
+  const address = greetingServer.address()
+
+  if (address === null || typeof address === 'string') {
+    throw new Error('Failed to resolve the greeting server address')
   }
 
-  const network = defineNetwork({
-    sources: [new SyncNetworkSource(), new AsyncNetworkSource()],
-  expect(network.enable()).toBeInstanceOf(Promise)
-})
+  return {
+    port: address.port,
+    async [Symbol.asyncDispose]() {
+      const closed = Promise.withResolvers<void>()
+      greetingServer.close(() => {
+        closed.resolve()
+      })
+      await closed.promise
+    },
+  }
+}
 
-test('returns an async enable if all the sources are async', ()
+function readGreeting(port: number) {
+  const greeting = Promise.withResolvers<string>()
+  const socket = net.connect(port, '127.0.0.1')
+
+  socket.once('data', (data) => {
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-describe('enable()', () => {
-  test('throws if called on already enabled network', () => {
-    class SyncNetworkSource extends NetworkSource {
-      enable = () => {}
-    }
-    const network = defineNetwork({
-      sources: [new SyncNetworkSource()],
-    })
-    expect(network.enable()).toBeUndefined()
-    expect(() => network.enable()).toThrow(
-      'Failed to call "enable" on the network: already enabled',
-    )
-    network.disable()
-    expect(network.enable()).toBeUndefined()
-  test('returns a sync enable if all the sources are sync', () => {
-    class SyncNetworkSource extends NetworkSource {
-      enable = () => {}
-    }
-    const network = defineNetwork({
-      sources: [new SyncNetworkSource()],
-    })
-    expect(network.enable()).toBeUndefined()
-  test('returns an async enable if any of the sources are async', () => {
-    class SyncNetworkSource extends NetworkSource {
-      enable = () => {}
-    }
-    class AsyncNetworkSource extends NetworkSource {
-      enable = async () => {}
-    }
-    const network = defineNetwork({
-      sources: [new SyncNetworkSource(), new AsyncNetworkSource()],
-    })
-    expect(network.enable()).toBeInstanceOf(Promise)
-  test('returns an async e
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a800c3bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5a918bb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

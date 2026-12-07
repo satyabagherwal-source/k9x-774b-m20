@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T17:51:29.299Z",
+  "updated_at": "2026-12-07T18:02:35.404Z",
   "statistics": {
-    "total_nodes": 812,
-    "total_edges": 304,
+    "total_nodes": 813,
+    "total_edges": 305,
     "domain_distribution": {
       "D": 446,
       "M": 1,
       "H": 180,
       "J": 27,
-      "K": 65,
+      "K": 66,
       "L": 14,
       "G": 1,
       "F": 47,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 296,
+      "CONSTRAINED_BY_ARCHITECTURE": 297,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -18114,6 +18114,29 @@
       ],
       "created_at": "2026-12-07T17:51:29.299Z",
       "updated_at": "2026-12-07T17:51:29.299Z"
+    },
+    "DOM-K-E64933D3": {
+      "id": "DOM-K-E64933D3",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: add server-first socket in handler regression test",
+      "summary": "Prevents defects observed in production commit `e5a918bb`: test: add server-first socket in handler regression test. Unvalidated execution p -> When implementing operations in `test/regressions/2842-server-first-socket-in-handler.node.test.ts`, engineers MUST enforce rigorous boundar",
+      "confidence": 0.87,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mswjs-msw/mswjs-msw-learnings.md",
+        "source_version": "77c08f3e",
+        "observed_at": "2026-12-07T18:01:54.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mswjs-msw)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-07T18:02:35.403Z",
+      "updated_at": "2026-12-07T18:02:35.403Z"
     }
   },
   "edges": [
@@ -21156,6 +21179,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-569F4710 [K] with Domain G",
       "created_at": "2026-12-07T15:39:04.446Z"
+    },
+    {
+      "id": "EDGE-FF413D00E132",
+      "sourceId": "DOM-K-E64933D3",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-E64933D3 [K] with Domain G",
+      "created_at": "2026-12-07T18:02:35.404Z"
     }
   ]
 }
