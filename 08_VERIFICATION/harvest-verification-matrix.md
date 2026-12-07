@@ -16850,3 +16850,4 @@
 | `CYCLE-20261207-XTKB` | `2026-12-07T11:32:23.147Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12741` | Yes (`935769af...`) |
 | `CYCLE-20261207-XTYF` | `2026-12-07T11:32:23.655Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12742` | Yes (`af886b2a...`) |
 | `CYCLE-20261207-XZ15` | `2026-12-07T11:32:30.233Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12743` | Yes (`93cdffc0...`) |
+| `CYCLE-20261207-C971` | `2026-12-07T11:43:36.589Z` | `psf/requests` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12744` | Yes (`93a27013...`) |

@@ -16883,3 +16883,4 @@ Every entry in this ledger must capture:
 | `learn-github-axios-axios` | `https://github.com/axios/axios` | `1ac7a189` | Multi-dimensional audit evidence | 2026-12-07T11:32:23.154Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `3996a5a3` | Multi-dimensional audit evidence | 2026-12-07T11:32:23.663Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `1ac54e35` | Multi-dimensional audit evidence | 2026-12-07T11:32:30.240Z |
+| `learn-github-psf-requests` | `https://github.com/psf/requests` | `76dfda3d` | Multi-dimensional audit evidence | 2026-12-07T11:43:36.594Z |

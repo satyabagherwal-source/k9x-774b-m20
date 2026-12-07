@@ -9613,10 +9613,10 @@
     "repository": "psf/requests",
     "platform": "github",
     "sourceUrl": "https://github.com/psf/requests",
-    "sourceVersion": "3c7baaa0",
+    "sourceVersion": "76dfda3d",
     "license": "Apache-2.0",
-    "contentHash": "8a9e5b457c612ba9289bf4fb4ec5a7d78a75a114704169ef359af2b93807d1b5",
-    "lastHarvestedAt": "2026-10-27T13:31:49.696Z",
+    "contentHash": "93a2701361634733117110b69870cca1c5bf5973476ab8a96010c71a745af8eb",
+    "lastHarvestedAt": "2026-12-07T11:43:36.594Z",
     "learningId": "learn-github-psf-requests"
   },
   "williewangwei-swiftui-tutorials": {

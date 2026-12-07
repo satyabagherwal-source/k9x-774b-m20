@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T11:32:40.997Z",
+  "updated_at": "2026-12-07T11:43:45.493Z",
   "stats": {
-    "total_discovered": 15276,
-    "approved_pending_harvest": 14521,
+    "total_discovered": 15288,
+    "approved_pending_harvest": 14533,
     "harvested_count": 0,
     "rejected_count": 755,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14519,
-      "OFFICIAL_DOCUMENTATION": 434,
+      "COMMUNITY_AND_EXPERT": 14530,
+      "OFFICIAL_DOCUMENTATION": 435,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
@@ -330817,6 +330817,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
         "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-0D1A89C543BA": {
+      "id": "SRC-0D1A89C543BA",
+      "url": "https://github.com/psf/requests",
+      "title": "https://github.com/psf/requests",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:43.913Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-2E253FD3E7AE": {
+      "id": "SRC-2E253FD3E7AE",
+      "url": "https://github.com/python/cpython/issues/145331",
+      "title": "https://github.com/python/cpython/issues/145331",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-3A612D3B0026": {
+      "id": "SRC-3A612D3B0026",
+      "url": "https://www.python.org/",
+      "title": "https://www.python.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-D105F5885A42": {
+      "id": "SRC-D105F5885A42",
+      "url": "https://httpbin.org/post",
+      "title": "https://httpbin.org/post",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.295Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-9DF27F82BCEF": {
+      "id": "SRC-9DF27F82BCEF",
+      "url": "https://requests.readthedocs.io/",
+      "title": "https://requests.readthedocs.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.438Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-B7D258B99073": {
+      "id": "SRC-B7D258B99073",
+      "url": "https://github.com/psf/requests/issues/3772",
+      "title": "https://github.com/psf/requests/issues/3772",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.599Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-31D9D7DE8246": {
+      "id": "SRC-31D9D7DE8246",
+      "url": "https://api.github.com/events",
+      "title": "https://api.github.com/events",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-B182803AE756": {
+      "id": "SRC-B182803AE756",
+      "url": "https://stackoverflow.com/a/71770718/2726538",
+      "title": "https://stackoverflow.com/a/71770718/2726538",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:44.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-EC3C8342DD2E": {
+      "id": "SRC-EC3C8342DD2E",
+      "url": "https://github.com/actions/setup-python/compare/5fda3b95a4ea91299a34e894583c3862153e4b97...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "title": "https://github.com/actions/setup-python/compare/5fda3b95a4ea91299a34e894583c3862153e4b97...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:45.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-F9BE265C4F02": {
+      "id": "SRC-F9BE265C4F02",
+      "url": "https://github.com/zizmorcore/zizmor-action/releases",
+      "title": "https://github.com/zizmorcore/zizmor-action/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:45.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-984641980985": {
+      "id": "SRC-984641980985",
+      "url": "https://github.com/zizmorcore/zizmor-action/compare/85b2b9fb8e3325e7a23d7d0a9d7ba5ae0f999e3e...53290badfa369cb0bf7ad16342cb62c2fa47ac7b",
+      "title": "https://github.com/zizmorcore/zizmor-action/compare/85b2b9fb8e3325e7a23d7d0a9d7ba5ae0f999e3e...53290badfa369cb0bf7ad16342cb62c2fa47ac7b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:45.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-7AF046FE7589": {
+      "id": "SRC-7AF046FE7589",
+      "url": "https://github.com/astral-sh/ruff-pre-commit",
+      "title": "https://github.com/astral-sh/ruff-pre-commit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T11:43:45.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
+        "fileName": "psf-requests-learnings.md"
       }
     }
   }

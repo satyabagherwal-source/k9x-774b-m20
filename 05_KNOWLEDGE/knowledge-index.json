@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T11:32:42.723Z",
-  "total_verified_learnings": 9247,
+  "last_updated": "2026-12-07T11:43:49.704Z",
+  "total_verified_learnings": 9248,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31878,
+  "total_items": 31885,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233253,9 +233253,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3426ae2ad20280e4e8efb3e3041426138b3ca2faf5d4950da20e3ab6b88cd33",
+      "content_hash": "7472e27cc9319b302f55a8190568f253581430eb5442c0c2b305eba5efdbfa34",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:51:47.923Z"
+      "persisted_at": "2026-12-07T11:43:49.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233265,9 +233265,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab5029ee31f4fa1bbeeb6056e4724906ad8a90ac4505f2bded8dda2fd6b2f151",
+      "content_hash": "b5a85f977e516f1ed89ef95cf921c823809a70038f3ed0f13d62b9486eaa40ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:51:48.159Z"
+      "persisted_at": "2026-12-07T11:43:49.704Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -244364,9 +244364,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9e6edf1155478c53a13181eef42b9c8596c2cc121fd5f5033923aacf23af73e",
+      "content_hash": "4c00341e0d978d27ce17a19d621a7dcb635628f384e48df3a21091d4b71c619d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:01:59.290Z"
+      "persisted_at": "2026-12-07T11:43:48.302Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -359049,13 +359049,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZMU6-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CIX7-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "659b9ac7bd1b3cafe7f2e6cc1b3c753e33e00ee08fd734dd5889708a5905496c",
+      "content_hash": "151e1cc1ed4ef2121dfb3e364ea07369cd921765797b32014b50a29744fb9cd6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T08:17:50.431Z"
+      "persisted_at": "2026-12-07T11:43:49.196Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -443016,6 +443016,113 @@
       "content_hash": "a3a5a85bf6b6bddb006a7d2937a0c3386d867aca90af40701d3f542b7ac65d6b",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T11:32:38.682Z"
+    },
+    "learn-github-psf-requests": {
+      "learning_id": "learn-github-psf-requests",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "psf/requests",
+      "repository": "psf/requests",
+      "slug": "psf-requests",
+      "platform": "github",
+      "source_url": "https://github.com/psf/requests",
+      "source_version": "76dfda3d",
+      "content_hash": "93a2701361634733117110b69870cca1c5bf5973476ab8a96010c71a745af8eb",
+      "dossier_path": "07_PROJECT_LEARNING/psf-requests-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/psf-requests-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12744,
+          "title": "Bump the actions group with 2 updates",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T11:43:36.278Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12744": {
+      "learning_id": "rule-12744",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12744,
+      "title": "Bump the actions group with 2 updates",
+      "source_url": "https://github.com/psf/requests",
+      "source_version": "76dfda3d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T11:43:36.278Z"
+    },
+    "candidate_directive-bump-the-actions-group-with-2-updates": {
+      "item_id": "candidate_directive-bump-the-actions-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CGF1-bump-the-actions-group-with-2-updates.md",
+      "title": "Bump the actions group with 2 updates",
+      "repository": "psf-requests-learnings",
+      "source_version": "HEAD",
+      "content_hash": "433ba334f84e13d93e7f4f85ee7028debbe210e140e31e6866a18e4184b14239",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:43:45.950Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-technical-construction-intelligence-psf-requests-core-invariants.md",
+      "title": "Technical Construction Intelligence: psf/requests Core Invariants",
+      "repository": "psf/requests",
+      "source_version": "76dfda3d",
+      "content_hash": "40fd46cd46e7ea414faf87e26666a437111d85f12feca159726db5f99f10a82e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:43:37.151Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/psf-requests-verification-protocol-empirical-defect-shield-for-psf-requests.md",
+      "title": "Verification Protocol: Empirical Defect Shield for psf/requests",
+      "repository": "psf/requests",
+      "source_version": "76dfda3d",
+      "content_hash": "5f1f08a2c0a22e49c3f0545f750b1c5cb6dc8f1f45de68eef34d1847ea3ace11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T11:43:37.401Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-learnings-technical-construction-intelligence-psf-requests-learning.md",
+      "title": "Technical Construction Intelligence: psf-requests-learnings Core Invariants",
+      "repository": "psf-requests-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0eb6f1e84cafd5d39b6a1194d8627dcc0e5a3efce916e6e3a2270e0b4357feed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:43:46.219Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/psf-requests-learnings-verification-protocol-empirical-defect-shield-for-psf-req.md",
+      "title": "Verification Protocol: Empirical Defect Shield for psf-requests-learnings",
+      "repository": "psf-requests-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0c8402a309f7acb9f49e2b8e8f8dd6eab2c1b3dedf8f2ca7414a7f92bb06ed3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T11:43:46.465Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T11:32:42.327Z",
-  "total_records": 3561,
+  "last_updated": "2026-12-07T11:43:49.453Z",
+  "total_records": 3563,
   "domains": {
     "A": {
       "total": 34,
@@ -2102,7 +2102,7 @@
       ]
     },
     "H": {
-      "total": 904,
+      "total": 906,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3007,7 +3007,9 @@
         "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mikepenz-aboutlibraries-learnings-core-invar",
         "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants"
       ]
     },
     "I": {
@@ -16352,8 +16354,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d3426ae2ad20280e4e8efb3e3041426138b3ca2faf5d4950da20e3ab6b88cd33",
-      "created_at": "2026-12-07T06:51:47.923Z"
+      "content_hash": "7472e27cc9319b302f55a8190568f253581430eb5442c0c2b305eba5efdbfa34",
+      "created_at": "2026-12-07T11:43:49.453Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19211,8 +19213,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a9e6edf1155478c53a13181eef42b9c8596c2cc121fd5f5033923aacf23af73e",
-      "created_at": "2026-12-07T11:01:59.290Z"
+      "content_hash": "4c00341e0d978d27ce17a19d621a7dcb635628f384e48df3a21091d4b71c619d",
+      "created_at": "2026-12-07T11:43:48.302Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -62010,6 +62012,24 @@
       "repository": "rehypejs-rehype-learnings",
       "content_hash": "04cb11b4877d9a3a1c514ef063b57a4413ae6d6a18ac456ff1362087601f225b",
       "created_at": "2026-12-07T09:12:17.128Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-psf-requests-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: psf/requests Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-technical-construction-intelligence-psf-requests-core-invariants.md",
+      "repository": "psf/requests",
+      "content_hash": "40fd46cd46e7ea414faf87e26666a437111d85f12feca159726db5f99f10a82e",
+      "created_at": "2026-12-07T11:43:37.151Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: psf-requests-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-learnings-technical-construction-intelligence-psf-requests-learning.md",
+      "repository": "psf-requests-learnings",
+      "content_hash": "0eb6f1e84cafd5d39b6a1194d8627dcc0e5a3efce916e6e3a2270e0b4357feed",
+      "created_at": "2026-12-07T11:43:46.219Z"
     }
   }
 }
