@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T11:43:43.648Z",
+    "lastChecked": "2026-12-07T12:43:36.237Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T11:43:43.648Z"
+    "lastVerified": "2026-12-07T12:43:36.237Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T12:27:55.375Z",
-    "lastVerified": "2026-12-07T12:27:55.375Z",
+    "lastChecked": "2026-12-07T12:43:38.263Z",
+    "lastVerified": "2026-12-07T12:43:38.263Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -3309,9 +3309,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-06T07:38:44.646Z",
+    "lastChecked": "2026-12-07T12:43:33.750Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-06T07:38:44.646Z"
+    "lastVerified": "2026-12-07T12:43:33.750Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -6562,22 +6562,21 @@
     "lastVerified": "2026-12-07T05:42:49.643Z"
   },
   "argoproj-argo-workflows": {
-    "name": "argo-workflows",
+    "name": "argoproj/argo-workflows",
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T10:22:39.555Z",
-    "lastVerified": "2026-12-06T10:22:39.555Z",
+    "lastChecked": "2026-12-07T12:43:33.122Z",
+    "lastVerified": "2026-12-07T12:43:33.122Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
+    "contentHash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cc0332b8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
@@ -8121,14 +8120,14 @@
     "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-04T18:11:19.483Z",
-    "lastVerified": "2026-12-04T18:11:19.483Z",
+    "lastChecked": "2026-12-07T12:43:29.812Z",
+    "lastVerified": "2026-12-07T12:43:29.812Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crosspaste-crosspaste-desktop",
-    "contentHash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
+    "contentHash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11297,9 +11296,9 @@
   "digitalbazaar-jsonld.js": {
     "name": "jsonld.js",
     "officialUrl": "https://github.com/digitalbazaar/jsonld.js",
-    "lastChecked": "2026-12-03T05:33:53.358Z",
+    "lastChecked": "2026-12-07T12:43:23.752Z",
     "revisionIdentifier": "7a93609e",
-    "lastVerified": "2026-12-03T05:33:53.358Z"
+    "lastVerified": "2026-12-07T12:43:23.752Z"
   },
   "simibac-confettiswiftui": {
     "name": "ConfettiSwiftUI",
@@ -15044,8 +15043,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:15:49.167Z",
-    "lastVerified": "2026-12-07T05:15:49.167Z",
+    "lastChecked": "2026-12-07T12:43:31.085Z",
+    "lastVerified": "2026-12-07T12:43:31.085Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
@@ -16343,6 +16342,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
     "contentHash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-dealignai-qwen4-35b-a3b-uncensored-gguf": {
+    "name": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "officialUrl": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-07T12:43:21.092Z",
+    "lastVerified": "2026-12-07T12:43:21.092Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

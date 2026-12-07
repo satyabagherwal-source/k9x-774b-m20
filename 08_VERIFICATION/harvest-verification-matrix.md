@@ -16860,3 +16860,8 @@
 | `CYCLE-20261207-WXFW` | `2026-12-07T12:27:40.748Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12750` | Yes (`eaf5cbb4...`) |
 | `CYCLE-20261207-WZR7` | `2026-12-07T12:27:43.747Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12751` | Yes (`05f533d4...`) |
 | `CYCLE-20261207-X5NM` | `2026-12-07T12:27:51.394Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`a4d3660f...`) |
+| `CYCLE-20261207-H3NS` | `2026-12-07T12:43:21.928Z` | `dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md` | Yes (`c223c1fe...`) |
+| `CYCLE-20261207-HAX1` | `2026-12-07T12:43:31.333Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12752` | Yes (`595286c5...`) |
+| `CYCLE-20261207-HDH8` | `2026-12-07T12:43:34.652Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12753` | Yes (`bac765c7...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T12:44:10.334Z` | `hf-dealignai-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-762A77CD` [Domain D] | Yes (`38d52e86...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T12:44:54.884Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-ABBCA2E5` [Domain K] | Yes (`92143964...`) |

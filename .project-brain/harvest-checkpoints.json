@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T12:27:51.411Z",
+  "last_updated": "2026-12-07T12:43:34.667Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
-      "verified_at": "2026-12-05T13:02:12.392Z",
+      "content_hash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
+      "verified_at": "2026-12-07T12:43:34.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T13:02:12.392Z"
+      "last_updated": "2026-12-07T12:43:34.666Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
-      "verified_at": "2026-12-04T18:11:21.227Z",
+      "content_hash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
+      "verified_at": "2026-12-07T12:43:31.348Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:11:21.227Z"
+      "last_updated": "2026-12-07T12:43:31.348Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
@@ -21719,6 +21719,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-07T07:50:32.244Z"
+    },
+    "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF": {
+      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+      "content_hash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
+      "verified_at": "2026-12-07T12:43:21.944Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-07T12:43:21.944Z"
     }
   },
   "repos": {

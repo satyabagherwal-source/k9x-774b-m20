@@ -16893,3 +16893,8 @@ Every entry in this ledger must capture:
 | `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `7496f903` | Multi-dimensional audit evidence | 2026-12-07T12:27:40.754Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `45ccee75` | Multi-dimensional audit evidence | 2026-12-07T12:27:43.753Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `b2d1a6af` | Multi-dimensional audit evidence | 2026-12-07T12:27:51.400Z |
+| `learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-07T12:43:21.935Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `56488e62` | Multi-dimensional audit evidence | 2026-12-07T12:43:31.339Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `6e6e6005` | Multi-dimensional audit evidence | 2026-12-07T12:43:34.658Z |
+| `learn-dom-d-762a77cd` | `project://hf-dealignai-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-07T12:44:10.334Z |
+| `learn-dom-k-abbca2e5` | `project://argoproj-argo-workflows` | `6e6e6005` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-07T12:44:54.884Z |

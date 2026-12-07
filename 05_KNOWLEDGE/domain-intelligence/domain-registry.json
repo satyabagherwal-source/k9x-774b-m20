@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T12:28:02.170Z",
-  "total_records": 3563,
+  "last_updated": "2026-12-07T12:44:57.796Z",
+  "total_records": 3567,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1250,
+      "total": 1253,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1351,7 +1351,10 @@
         "DOM-D-5C3C793D",
         "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-strata-core-inva",
         "DOM-D-3998706F",
-        "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni"
+        "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni",
+        "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv",
+        "DOM-D-762A77CD",
+        "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn"
       ]
     },
     "E": {
@@ -3305,7 +3308,7 @@
       ]
     },
     "K": {
-      "total": 262,
+      "total": 263,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3568,7 +3571,8 @@
         "DOM-K-74213EFA",
         "DOM-K-98572027",
         "DOM-K-225C7595",
-        "DOM-K-BCACC86A"
+        "DOM-K-BCACC86A",
+        "DOM-K-ABBCA2E5"
       ]
     },
     "L": {
@@ -31807,8 +31811,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "8d82c07c2ee8972e890ad8ad3b37c222dc24af907ea37e18b2b7250092b46946",
-      "created_at": "2026-12-02T06:44:45.341Z"
+      "content_hash": "2c8b3818a989e027649d3b6c518d17b685d25587f39fcee9ffdd9e7869aadc31",
+      "created_at": "2026-12-07T12:43:31.907Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -31970,8 +31974,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "8400170eff119e13c93585c4e8def49dc2715400a75252208ae2f52be13a7f9e",
-      "created_at": "2026-12-02T06:44:58.677Z"
+      "content_hash": "081779d2f6c6a16da27155f5d6b4de75d58f16332a8ee598979fe2415adec122",
+      "created_at": "2026-12-07T12:44:12.436Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -41906,8 +41910,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "a6e3f2c165010d2f11584ed8fb76d43518a38d32d3ef24d407204e210794b94c",
-      "created_at": "2026-12-05T13:02:12.926Z"
+      "content_hash": "29d01973bfc5a4a5cec8822807d34cc58a245fc72c47f3f25056f05476899b62",
+      "created_at": "2026-12-07T12:43:35.237Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -41915,8 +41919,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "658bd7f60fc9bc52cc993a748573a4a2caa377bf7854658e37f6e4fa81fdddb3",
-      "created_at": "2026-12-05T13:02:23.345Z"
+      "content_hash": "bcdcf93248835292c65e229c08c395d80d30a667ea942390b4d488f35682e4d6",
+      "created_at": "2026-12-07T12:44:57.796Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -62030,6 +62034,108 @@
       "repository": "psf-requests-learnings",
       "content_hash": "0eb6f1e84cafd5d39b6a1194d8627dcc0e5a3efce916e6e3a2270e0b4357feed",
       "created_at": "2026-12-07T11:43:46.219Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-research-knowledge-intelligence-deali.md",
+      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "content_hash": "de64783cbd64520bd8a4db12d2363b1dfb66e826f6fae967b2252f3a2d952a83",
+      "created_at": "2026-12-07T12:43:22.231Z"
+    },
+    "DOM-D-762A77CD": {
+      "record_id": "DOM-D-762A77CD",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF))  \n> **Source Version**: `hf-",
+      "content_hash": "38d52e869cd33cfc7364e27f8185c354cd0d4a34aaa527c91336a35fb7906f2d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface",
+      "provenance": {
+        "source_uri": "project://hf-dealignai-qwen4-35b-a3b-uncensored-gguf/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T12:43:38.432Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-dealignai-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-dealignai-qwen4-35b-a3b-uncensored-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T12:44:10.279Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings-research-knowledge-intellig.md",
+      "repository": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "content_hash": "e0ef7c7a8abf3afec611c7175d65a33c6782e1a634dd53d9a18526498f6b0aa2",
+      "created_at": "2026-12-07T12:44:10.837Z"
+    },
+    "DOM-K-ABBCA2E5": {
+      "record_id": "DOM-K-ABBCA2E5",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test(e2e): fix race condition in cron tests",
+      "content": "When implementing operations in `test/e2e/cron_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "921439649700ab2df820f623cfb90344e03f2933fe6dd7ac7d3d9102123f6f2f",
+      "summary": "Prevents defects observed in production commit `326329b3`: test(e2e): fix race condition in cron tests. Unvalidated execution paths cause ru -> When implementing operations in `test/e2e/cron_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and me",
+      "provenance": {
+        "source_uri": "project://argoproj-argo-workflows/argoproj-argo-workflows-learnings.md",
+        "source_version": "6e6e6005",
+        "observed_at": "2026-12-07T12:43:33.127Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (argoproj-argo-workflows)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of argoproj-argo-workflows"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T12:44:54.843Z"
     }
   }
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-XDZ4",
-    "timestamp": "2026-12-05T06:20:46.720Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "cdf5d982d0bff5dddecc9dd99358d8a294d326526fe82d409218b26bd53678dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9YHA",
-    "timestamp": "2026-12-05T06:30:33.166Z",
-    "repository": "deepseek-ai/DeepSeek-R1",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-    "contentHash": "0e4a283688c75cd1aff3275426e5c1fbb30da929372551f762a75671141a7120",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-9Z4I",
-    "timestamp": "2026-12-05T06:30:34.002Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "f5dc3105866a20a103f260ea6e8cb958a9b68645a26cdd14254982eaba931049",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-MZ2H",
     "timestamp": "2026-12-05T06:40:40.457Z",
     "repository": "moonshotai/Kimi-K3",
@@ -7490,6 +7445,51 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "a4d3660f8b99d115d182a2e06d1519f1c6f38f13f2fec4be9e03af5b9be345b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-H3NS",
+    "timestamp": "2026-12-07T12:43:21.928Z",
+    "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-HAX1",
+    "timestamp": "2026-12-07T12:43:31.333Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-HDH8",
+    "timestamp": "2026-12-07T12:43:34.652Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

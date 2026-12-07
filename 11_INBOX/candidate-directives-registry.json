@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T12:28:01.776Z",
+  "last_updated": "2026-12-07T12:44:57.494Z",
   "directives": [
     {
       "id": "CD-001",
@@ -118328,6 +118328,37 @@
       "source_repo": "microsoft-react-native-windows",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-91A717--main-bump-cross-spawn.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-I6E6",
+      "directive_title": ":memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I6E6-memo-sync-2-3-2-2845-changelog-entries-and-glama-dockerfile-defaults.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-J5DY",
+      "directive_title": "test(e2e): fix race condition in cron tests",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J5DY-test-e2e-fix-race-condition-in-cron-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7126D6",
+      "directive_title": ":memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7126D6--memo-sync-2-3-2-2845-changelog-entries-.md",
       "staged_date": "2026-12-07"
     }
   ]

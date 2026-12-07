@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T13:02:22.929Z",
+  "timestamp": "2026-12-07T12:44:57.304Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T13:02:22.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T12:44:57.304Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `cc0332b8`  
+> **Source Version**: `6e6e6005`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T13:02:10.983Z  
+> **Timestamp**: 2026-12-07T12:43:33.127Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T13:02:10.978Z  
+> **Harvest Timestamp**: 2026-12-07T12:43:33.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17139 stars
+- **Stars / Engagement**: 17143 stars
 
 ---
 
@@ -1141,11 +1141,15 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17803** (2026-12-04): **chore(deps): drop unused cenkalti/backoff/v5 from go.mod**
-  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  No issue; this fixes main.  ### Motivation  `go mod tidy` on main removes `github.com/cenkalti/backoff/v5`, so the Lint job's `git diff --exit-code` step fails on every branch based on current main ([example](https://github.com/argoproj/argo-workflows/actions/runs/47343834317/job/145078404486)).  The OpenTelemetry exporter updates in #17783, #17784, #17785, #17792 and #17793 were each tidy against their own base. Together they removed the last module that needed `backoff/v5`. The main CI runs after those merges were cancelled, so main hasn't reported the failure yet.  ### Modifications  - `go mod tidy`: drops `github.com/cenkalti/backoff/v5` from `go.mod` and `go.sum`. - Removes the matching `gomod2nix.toml` entry. I ran upstream gomod2nix, which drops only this entry, but it also reformats the whole file, so I made the one 
+- **Issue #17827** (2026-12-07): **chore(deps): update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.73.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp](https://redirect.github.com/open-telemetry/opentelemetry-go-contrib) | `v0.72.0` → `v0.73.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.73.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.73.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.72.0/v0.73.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.72.0/v0.73.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and yo
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17827?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 65.47%. Comparing base ([`eb4fcec`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/eb4fcec4b0c63ba1b2781875275cd52414c652fd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`e74dd0f`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/e74dd0fc9341bd9f3ae628d555e9121a8bc11e42?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff      
 
-- **Issue #17802** (2026-12-04): **chore(deps): update dependency cron-parser to v5 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [cron-parser](https://redirect.github.com/harrisiirak/cron-parser) | [`^4.9.0` → `^5.0.0`](https://renovatebot.com/diffs/npm/cron-parser/4.9.0/5.10.7) | ![age](https://developer.mend.io/api/mc/badges/age/npm/cron-parser/5.10.7?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/cron-parser/5.10.7?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/cron-parser/4.9.0/5.10.7?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/cron-parser/4.9.0/5.10.7?slim=true) |  ---  ### Release Notes  <details> <summary>harrisiirak/cron-parser (cron-parser)</summary>  ### [`v5.10.7`](https://redirect.github.com/harrisiirak/cron-parser/blob/HEAD/CHANGELOG.md#v5107---2026-11-25)  [Compare Source](https://redirect.github.com/harrisiirak/cron-parser/compare/v5.10.6...v5.10.7)  ##### What's Changed  - fix: handle times repeated by a fall-back in prev() and includesDate() by [@&#8203;spokodev](https://redirect.github.com/spokodev) in [#&#8203;446](https://redirect.github.com/harrisiirak/cron-parser/pull/446) - fix: accept ? as an unrestricted day field in strict mode by [@&#8203;Enesuygurs]
+- **Issue #17824** (2026-12-07): **chore(deps): update module go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc to v0.73.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc](https://redirect.github.com/open-telemetry/opentelemetry-go-contrib) | `v0.72.0` → `v0.73.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.73.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.73.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.72.0/v0.73.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.72.0/v0.73.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or yo
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17824?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 65.47%. Comparing base ([`934b355`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/934b35515c9125e72884c174ffc47b9eabf9ffe1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`ce7ba7b`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/ce7ba7b6c1694e271d1a69f0ea70a268f870fb2f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #17824      +/-   
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1162,247 +1166,507 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc0332b8` (2026-12-04)
-**Commit Message**: fix(api)!: carry embedded Kubernetes types as k8sproto messages (#17693)
+### Incident Patch 1: `326329b3` (2026-12-07)
+**Commit Message**: test(e2e): fix race condition in cron tests (#17795)
 
-Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
 Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
-Co-authored-by: Tim Collins <[REDACTED_EMAIL]>
 
-**File**: `.codecov.yml` (modified, +1/-0)
+**File**: `test/e2e/cron_test.go` (modified, +1/-1)
 ```diff
-@@ -13,6 +13,7 @@ ignore:
- - "**/*.pb.gw.go"
- - "**/*generated.go"
- - "**/*generated.deepcopy.go"
-+- "**/zz_generated.*.go"
- - "**/*_test.go"
- # mockery output
- - "**/mocks/**"
+@@ -238,7 +238,7 @@ spec:
+           args: ["sleep", "300s"]`).
+ 			When().
+ 			CreateCronWorkflow().
+-			WaitForWorkflowListCount(3*time.Minute, 2).
++			WaitForCronWorkflowActiveCount(3*time.Minute, 2).
+ 			Then().
+ 			ExpectCron(func(t *testing.T, cronWf *wfv1.CronWorkflow) {
+ 				assert.Len(t, cronWf.Status.Active, 2)
 ```
 
-**File**: `.github/workflows/ci-build.yaml` (modified, +1/-4)
+**File**: `test/e2e/fixtures/when.go` (modified, +15/-4)
 ```diff
-@@ -109,6 +109,7 @@ jobs:
-               - hack/docs/**
-               - hack/manifests/**
-               - hack/gen-protomessage.sh
-+              - hack/k8sprotogen/**
-               - .clang-format
-               - .mockery.yaml
-               - go.mod
-@@ -209,10 +210,6 @@ jobs:
-           # one, where 20 parallel test binaries run out of memory.
-           GO_TEST_PARALLELISM: ${{ github.event.repository.private && '4' || '20' }}
-           KUBECONFIG: /dev/null
--          # This job runs go test directly (not through make), so it must set the
--          # tag the Makefile normally exports: without it, Kubernetes v0.35 types
--          # lack ProtoMessage() and pkg/apiclient's startup probe fails.
--          GOFLAGS: -tags=kubernetes_protomessage_one_more_release
-       - name: Upload coverage report
-         # runs on PRs as well as main so codecov can comment a coverage report on the PR
-         if: github.repository == 'argoproj/argo-workflows'
-```
-
-**File**: `.oss-scanner/Dockerfile` (modified, +3/-7)
-```diff
-@@ -5,13 +5,9 @@
- FROM docker.io/library/golang:1.27-trixie
+@@ -430,15 +430,26 @@ func (w *When) WaitForWorkflowListFailedCount(count int) *When {
  
- # Unit tests expect no cluster: KUBECONFIG=/dev/null is what `make test` uses.
--# GOFLAGS matches what the Makefile exports: without the build tag, k8s.io types lack ProtoMessage() and
--# pkg/apiclient panics at startup. Keep it in step with the Makefile, since `go build` here does not go through make.
--# The patched vendor tree (see `make vendor` below) is the other half of how release builds handle this.
- ENV DEBIAN_FRONTEND=noninteractive \
-     CGO_ENABLED=0 \
--    KUBECONFIG=/dev/null \
--    GOFLAGS=-tags=kubernetes_protomessage_one_more_release
-+    KUBECONFIG=/dev/null
+ func (w *When) WaitForCronWorkflowCompleted(timeout time.Duration) *When {
+ 	w.t.Helper()
+-	return w.waitForCronWorkflow(timeout+timeoutBias, Label+","+common.LabelKeyCronWorkflowCompleted+"=true", false)
++	return w.waitForCronWorkflow(timeout+timeoutBias, Label+","+common.LabelKeyCronWorkflowCompleted+"=true", anyActiveCount)
+ }
  
- RUN apt-get update && apt-get install -y --no-install-recommends \
-       ca-certificates curl git make jq procps \
-@@ -29,8 +25,8 @@ COPY . /src
- WORKDIR /src
+ func (w *When) WaitForCronWorkflow() *When {
+ 	w.t.Helper()
+-	return w.waitForCronWorkflow(defaultTimeout, Label, true)
++	return w.waitForCronWorkflow(defaultTimeout, Label, 1)
+ }
  
- # Go dependencies. If go.mod asks for a newer Go than this image has, the toolchain is downloaded here and stays
--# in the module cache for offline use. Release builds use the vendor tree that `make vendor` creates and patches
--# (hack/vendor-patches.sh), so build from the same tree; Go then uses vendor/ automatically.
-+# in the module cache for offline use. Release builds use the vendor tree that `make vendor` creates, so build from
-+# the same tree; Go then uses vendor/ automatically.
- RUN go mod download \
-     && make vendor
- 
-```
-
-**File**: `.oss-scanner/threat_model.md` (modified, +3/-4)
-```diff
-@@ -108,8 +108,7 @@ Operator security notes: `docs/security.md`, `docs/workflow-restrictions.md`, `d
- - Executor and artifact plugin code, as above.
- - Vulnerabilities in dependencies (Go modules, npm packages, container images) that are not reachable
-   through Argo Workflows code. Dependency CVEs reported only from a version number are out of scope.
--  `vendor/` is generated by `make vendor` and is third-party code, apart from the small patches that
--  `hack/vendor-patches.sh` applies to it.
-+  `vendor/` is generated by `make vendor` and is third-party code.
- - `test/`, `hack/`, `docs/`, `examples/`, `dev/` and `sdks/`.
- 
- ## Known weak areas
-@@ -144,8 +143,8 @@ Many past advisories were incomplete fixes, so look for siblings of these:
-   tests that fetch remote content also fail, for example `TestGitArtifactDriver_Load` in
-   `workflow/artifacts/git` and `TestHTTPArtifactDriver_Load` and `TestArtifactoryArtifactDriver_Load` in
-   `workflow/artifacts/http`, which reach github.com.
--- Builds go through the patched `vendor/` tree and `GOFLAGS=-tags=kubernetes_protomessage_one_more_release`,
--  both set up in the image as release builds use them. Plain `go build` and `go test` in `/src` pick both up.
-+- Builds go through the `vendor/` tree, set up in the image as release builds use it. Plain `go build` and
-+  `go test` in `/src` pick it up.
- 
- ## How we rate severity
- 
-```
-
-**File**: `AGENTS.md` (modified, +3/-3)
-```diff
-@@ -14,8 +14,7 @@ Per-directory guidance lives in nested AGENTS.md files: `workflow/controller/AGE
- - Local dev stack (k3d + Tilt, everything in-cluster with hot reload), ports, profiles, debugging: see docs/running-locally.md.
- - Lint: `make lint` (golangci-lint `--fix` + UI lint — commit what `--fix` changes; CI runs `git diff --exit-code`).
- - Codegen: `make codegen -B`. Pre-PR: `make pre-commit -B` (= codegen, lint, docs).
--- Vendoring: use `make vendor`, never plain `go mod vendor` — the make target also runs `hack/vendor-patches.sh`, which patches vendored `google.golang.org/protobuf` so messages embedding Kubernetes types keep marshalling once Kubernetes v1.36 removes `ProtoMessage()`.
--  Builds driven through make are also covered by the `kubernetes_protomessage_one_more_release` build tag the Makefile exports, but plain `go build`/`go test`/gopls get no tag and rely on the patched vendor tree — plain `go mod vendor` silently reverts the patch, and the only runtime safety net is the startup probe in `pkg/apiclient/protocompat.go`.
-+- Vendoring: use `make vendor`.
- 
- ## Conventions
- 
-@@ -26,7 +25,7 @@ Per-directory guidance lives in nested AGENTS.md files: `workflow/controller/AGE
- 
- ### Generated files — never hand-edit, regenerate with `make codegen -B`
- 
--CI regenerates and fails on diff: `pkg/client/`, `*.pb.go`, `generated.proto`, `zz_generated.deepcopy.go`, `openapi_generated.go`, `*.swagger.json`, `api/openapi-spec/`, `api/jsonschema/`, `manifests/install*.yaml`, `manifests/quick-start-*.yaml`, CRDs under `manifests/base/crds/`, `**/mocks/` (mockery), `sdks/java/client`, `sdks/go` — plus several docs/ pages generated from Go source that carry no DO-NOT-EDIT header (see docs/AGENTS.md).
-+CI regenerates and fails on diff: `pkg/client/`, `*.pb.go`, `generated.proto`, `zz_generated.deepcopy.go`, `zz_generated.k8sproto.go`, `openapi_generated.go`, `*.swagger.json`, `api/openapi-spec/`, `api/jsonschema/`, `manifests/install*.yaml`, `manifests/quick-start-*.yaml`, CRDs under `manifests/base/crds/`, `**/mocks/` (mockery), `sdks/java/client`, `sdks/go` — plus several docs/ pages generated from Go source that carry no DO-NOT-EDIT header (see docs/AGENTS.md).
- 
- `examples/` are validated by a unit test (a malformed example fails `make test`) and feed the generated `docs/fields.md`.
- 
-@@ -47,6 +46,7 @@ A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `St
- `server/apiserver` serves gRPC and grpc-gateway HTTP on one port; artifact up/download endpoints and the embedded UI (`ui/embed.go`) are mounted directly. Auth (`server/auth`) is chosen per-request from the Authorization header: `client` (caller's k8s token, their RBAC), `server` (server's service account), `sso` (OIDC claims mapped to service accounts via RBAC labels); gatekeeper interceptors stash per-request clients in ctx (`auth.GetWfClient(ctx)`). Workflow archive lives in `server/workflowarchive` over `persist/sqldb` (Postgres/MySQL).
- 
- `pkg/apiclient` gives every CLI command four transports behind one interface: argo-server gRPC, HTTP1 fallback, offline (lint without a cluster), and direct-kube (no server — service logic runs in-process against the k8s API).
-+Kubernetes types embedded in Argo Server API messages are generated wrappers in `pkg/apiclient/k8sproto` (Kubernetes API types aren't google.golang.org/protobuf messages); convert with `k8sproto.<Type>From` and `.K8s()`.
- 
- ### Shared layers
- 
-```
-
-**File**: `Makefile` (modified, +12/-14)
-```diff
-@@ -1,16 +1,5 @@
- export SHELL:=bash
- export SHELLOPTS:=$(if $(SHELLOPTS),$(SHELLOPTS):)pipefail:errexit
--# Kubernetes v1.35 (k8s.io/* v0.35) moved ProtoMessage() behind this build tag;
--# k8s v1.36 removes it entirely. With the tag, k8s types keep satisfying
--# protoiface.MessageV1, so the protoadapt legacy bridge works. This export only
--# reaches builds driven through make — plain `go build`/`go test`/gopls get no
--# tag and instead rely on the patched vendor tree from hack/vendor-patches.sh
--# (which `make vendor` maintains; plain `go mod vendor` silently reverts it).
--# Module consumers of pkg/apiclient get neither: see the compatibility probe in
--# pkg/apiclient/protocompat.go and docs/upgrading.md.
--# Note: because Go takes the last -tags flag, a caller-supplied GOFLAGS=-tags=x
--# is overridden by this append for make-driven builds.
--export GOFLAGS += -tags=kubernetes_protomessage_one_more_release
- 
- .PHONY: help
- help: ## Showcase the help instructions for all documented `make` commands (not an exhaustive list)
-@@ -249,7 +238,6 @@ proto-vendor: proto_vendor
- .PHONY: vendor
- vendor:
- 	go mod vendor
--	hack/vendor-patches.sh
- override LDFLAGS += \
-   -X github.com/argoproj/argo-workflows/v4.version=$(VERSION) \
-   -X github.com/argoproj/argo-workflows/v4.buildDate=$(BUILD_DATE) \
-@@ -313,6 +301,11 @@ vendor/modules.txt: go.mod go.sum
- # _.primary/_.secondary.swagger.json are not built via protoc, so are excluded.
- $(filter-out pkg/apiclient/_.%,$(SWAGGER_FILES)) pkg/apiclient/artifact/artifact.swagger.json: vendor/modules.txt
- 
-+# The Kubernetes types embedded in API messages are generated as Go types in
-+# pkg/apiclient/k8sproto, which the protobuf runtime can marshal; see its doc.go.
-+K8SPROTO_GO_PKG := github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto
-+K8SPROTO_MAP    := Mk8s.io/apimachinery/pkg/apis/meta/v1/generated.proto=$(K8SPROTO_GO_PKG),Mk8s.io/api/core/v1/generated.proto=$(K8SPROTO_GO_PKG)
+-func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string, onlyActive bool) *When {
++// WaitForCronWorkflowActiveCount waits until the cron workflow's status.active lists count workflows.
++// The controller creates a workflow before it records it in status.active, so wait for this
++// rather than for the workflow list before checking status.active.
++func (w *When) WaitForCronWorkflowActiveCount(timeout time.Duration, count int) *When {
++	w.t.Helper()
++	return w.waitForCronWorkflow(timeout+timeoutBias, Label, count)
++}
 +
- # protoc,my.proto
- define protoc
- 	# protoc $(1)
-@@ -328,7 +321,7 @@ define protoc
-       -I /usr/local/include \
-       -I $(CURDIR) \
-       -I $(CURDIR)/proto_vendor \
--      --go_out=paths=source_relative:. \
-+      --go_out=paths=source_relative,$(K8SPROTO_MAP):. \
-       --go-grpc_out=require_unimplemented_servers=false,paths=source_relative:. \
-       --grpc-gateway_out=paths=source_relative:. \
-       --openapiv2_out=openapi_naming_strategy=fqn:. \
-@@ -477,7 +470,12 @@ endif
- endif
- 
- .PHONY: types
--types: check-pwd pkg/apis/workflow/v1alpha1/generated.proto pkg/apis/workflow/v1alpha1/openapi_generated.go pkg/apis/workflow/v1alpha1/zz_generated.deepcopy.go
-+types: check-pwd pkg/apiclient/k8sproto/zz_generated.k8sproto.go pkg/apis/workflow/v1alpha1/generated.proto pkg/apis/workflow/v1alpha1/openapi_generated.go pkg/apis/workflow/v1alpha1/zz_generated.deepcopy.go
++// anyActiveCount tells waitForCronWorkflow not to check status.active.
++const anyActiveCount = -1
 +
-+# The wrappers mirror the vendored Kubernetes types, so regenerate them before
-+# anything compiles pkg/apiclient against new k8s.io/* versions.
-+pkg/apiclient/k8sproto/zz_generated.k8sproto.go: hack/k8sprotogen/main.go vendor/modules.txt
-+	cd pkg/apiclient/k8sproto && go generate .
- 
- .PHONY: swagger
- swagger: \
++func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string, activeCount int) *When {
+ 	w.t.Helper()
+ 	if w.cronWf == nil {
+ 		w.t.Fatal("No cron workflow")
+@@ -460,7 +471,7 @@ func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string,
+ 				w.t.Error(err)
+ 				return w
+ 			}
+-			if len(cronWfList.Items) == 1 && (!onlyActive || len(cronWfList.Items[0].Status.Active) == 1) {
++			if len(cronWfList.Items) == 1 && (activeCount == anyActiveCount || len(cronWfList.Items[0].Status.Active) == activeCount) {
+ 				_, _ = fmt.Printf("Condition met after %s\n", time.Since(start).Truncate(time.Second))
+ 				return w
+ 			}
 ```
 
-**File**: `cmd/argo/commands/archive/list.go` (modified, +2/-1)
+---
+
+### Incident Patch 2: `317d2b67` (2026-12-07)
+**Commit Message**: refactor(executor): run resources via the task harness. Fixes #17815 (#17482)
+
+Signed-off-by: isubasinghe <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -10,6 +10,7 @@ import (
+@@ -39,7 +39,7 @@ Cross-cutting invariants: the executor never writes the Workflow object — outp
  
- 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/client"
- 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/common"
-+	"github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto"
- 	workflowarchivepkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflowarchive"
- 	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
- 	"github.com/argoproj/argo-workflows/v4/util/logging"
-@@ -69,7 +70,7 @@ func listArchivedWorkflows(ctx context.Context, serviceClient workflowarchivepkg
- 	for {
- 		logger := logging.RequireLoggerFromContext(ctx)
- 		logger.WithField("listOpts", listOpts).Debug(ctx, "Listing archived workflows")
--		resp, err := serviceClient.ListArchivedWorkflows(ctx, &workflowarchivepkg.ListArchivedWorkflowsRequest{Namespace: namespace, ListOptions: listOpts})
-+		resp, err := serviceClient.ListArchivedWorkflows(ctx, &workflowarchivepkg.ListArchivedWorkflowsRequest{Namespace: namespace, ListOptions: k8sproto.ListOptionsFrom(listOpts)})
- 		if err != nil {
- 			return nil, err
- 		}
+ `argoexec emissary` is PID 1 wrapping the user command in every container: writes `/var/run/argo/ctr/<name>/exitcode`, waits on ContainerSet dependencies, reads the template from `/var/run/argo/template`. `init`/`wait` (legacy pod layout) or `supervisor` (init-less beta) stage input artifacts before main and run the shared `PostMain` capture sequence after (script result → parameters/artifacts/logs → report outputs). Output capture deliberately uses a background context so termination doesn't lose outputs.
+ 
+-A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `Stage`s. Every stage is declared in `workflow/executor/stages.go` (the registry, enforced by a test) and plans are selected per template and `Layout` (legacy pod, init-less pod, hot worker pool pod) in `workflow/executor/plan.go`. A `Role` is the part of a task's flow one process runs; roles are declared in `workflow/executor/roles.go` (also a registry), and the `init`, `wait` and `supervisor` commands are each one call to `RunHarness` (`cmd/argoexec/executor/harness.go`) with their role. The `Harness` (`workflow/executor/harness.go`) builds a fresh executor and `ResultSink` (`workflow/executor/sink.go`) per task and owns panic recovery and failure reporting. In a pod, main's `emissary` runs outside the harness, through `workflow/executor/maindriver`. In a hot worker pool pod, the `worker` command runs `PoolRole` for each task it claims (`cmd/argoexec/executor/worker.go`) and hands the task to main's looping `emissary --loop` through `workflow/executor/poolpod`. New executor behaviour is a new stage, plan or role, not a new hand-written sequence in a command.
++A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `Stage`s. Every stage is declared in `workflow/executor/stages.go` (the registry, enforced by a test) and plans are selected per template and `Layout` (legacy pod, init-less pod, hot worker pool pod) in `workflow/executor/plan.go`. A `Role` is the part of a task's flow one process runs; roles are declared in `workflow/executor/roles.go` (also a registry), and the `init`, `wait`, `supervisor` and `resource` commands are each one call to `RunHarness` (`cmd/argoexec/executor/harness.go`) with their role. The `Harness` (`workflow/executor/harness.go`) builds a fresh executor and `ResultSink` (`workflow/executor/sink.go`) per task and owns panic recovery and failure reporting. In a pod, main's `emissary` runs outside the harness, through `workflow/executor/maindriver`. In a hot worker pool pod, the `worker` command runs `PoolRole` for each task it claims (`cmd/argoexec/executor/worker.go`) and hands the task to main's looping `emissary --loop` through `workflow/executor/poolpod`. New executor behaviour is a new stage, plan or role, not a new hand-written sequence in a command.
+ 
+ ### Server (`server/`)
+ 
 ```
 
-**File**: `cmd/argo/commands/archive/list_label_values.go` (modified, +2/-1)
+**File**: `cmd/argoexec/commands/resource.go` (modified, +8/-86)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -1,100 +1,22 @@
+ package commands
  
- 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/client"
-+	"github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto"
- 	workflowarchivepkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflowarchive"
- 	"github.com/argoproj/argo-workflows/v4/util/errors"
+ import (
+-	"context"
+-	"fmt"
+-
+ 	"github.com/spf13/cobra"
+ 
+-	"github.com/argoproj/argo-workflows/v4/util/logging"
+-	"github.com/argoproj/argo-workflows/v4/workflow/common"
+-
+-	"github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
+-	"github.com/argoproj/argo-workflows/v4/workflow/executor/tracing"
++	argoexecexecutor "github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
++	wfexecutor "github.com/argoproj/argo-workflows/v4/workflow/executor"
  )
-@@ -31,7 +32,7 @@ func NewListLabelValueCommand() *cobra.Command {
- 			if err != nil {
- 				return err
- 			}
--			labels, err := serviceClient.ListArchivedWorkflowLabelValues(ctx, &workflowarchivepkg.ListArchivedWorkflowLabelValuesRequest{ListOptions: listOpts})
-+			labels, err := serviceClient.ListArchivedWorkflowLabelValues(ctx, &workflowarchivepkg.ListArchivedWorkflowLabelValuesRequest{ListOptions: k8sproto.ListOptionsFrom(listOpts)})
- 			if err != nil {
- 				return err
- 			}
+ 
+ func NewResourceCommand() *cobra.Command {
+ 	command := cobra.Command{
+-		Use:   "resource (get|create|apply|delete) MANIFEST",
++		Use:   "resource",
+ 		Short: "update a resource and wait for resource conditions",
+-		Args:  cobra.ExactArgs(1),
+-		RunE: func(cmd *cobra.Command, args []string) error {
+-			err := execResource(cmd.Context(), args[0])
+-			if err != nil {
+-				return fmt.Errorf("%w", err)
+-			}
+-			return nil
++		// The controller passes the action, which older versions read. This version reads it from the template.
++		Args: cobra.MaximumNArgs(1),
++		RunE: func(cmd *cobra.Command, _ []string) error {
++			// Returned unwrapped: main() reads the exit code with a type assertion.
++			return argoexecexecutor.RunHarness(cmd.Context(), clientConfig, varRunArgo, wfexecutor.ResourceContainerRole)
+ 		},
+ 	}
+ 	return &command
+ }
+-
+-//nolint:contextcheck
+-func execResource(ctx context.Context, action string) (err error) {
+-	ctx = tracing.InjectTraceContext(ctx)
+-	wfExecutor := executor.Init(ctx, clientConfig, varRunArgo)
+-	defer func() {
+-		if shutdownErr := wfExecutor.Tracing.Shutdown(context.WithoutCancel(ctx)); shutdownErr != nil {
+-			logging.RequireLoggerFromContext(ctx).WithError(shutdownErr).Error(ctx, "Failed to shutdown tracing")
+-		}
+-	}()
+-
+-	// Don't allow cancellation to impact capture of results, parameters, artifacts, or defers.
+-	//nolint:contextcheck
+-	bgCtx := tracing.InjectTraceContext(logging.RequireLoggerFromContext(ctx).NewBackgroundContext())
+-
+-	wfExecutor.InitializeOutput(bgCtx)
+-	errHandler := wfExecutor.HandleError(bgCtx)
+-	defer errHandler()
+-	// A resource template that archives its logs also runs a wait container,
+-	// which reports the logs after this container exits and completes the
+-	// task result then. Otherwise this container's report is the last, and
+-	// FinalizeOutput writes it.
+-	finalReport := !wfExecutor.Template.SaveLogsAsArtifact()
+-	if finalReport {
+-		// Writes the outputs with LabelKeyReportOutputsCompleted set to true.
+-		defer func() { err = wfExecutor.FinalizeOutputFor(bgCtx, err) }()
+-	}
+-	err = wfExecutor.StageFiles(ctx)
+-	if err != nil {
+-		wfExecutor.AddError(ctx, err)
+-		return err
+-	}
+-
+-	isDelete := action == "delete"
+-	if isDelete && (wfExecutor.Template.Resource.SuccessCondition != "" || wfExecutor.Template.Resource.FailureCondition != "" || len(wfExecutor.Template.Outputs.Parameters) > 0) {
+-		err = fmt.Errorf("successCondition, failureCondition and outputs are not supported for delete action")
+-		wfExecutor.AddError(ctx, err)
+-		return err
+-	}
+-	manifestPath := common.ExecutorResourceManifestPath
+-	if wfExecutor.Template.Resource.ManifestFrom != nil {
+-		targetArtName := wfExecutor.Template.Resource.ManifestFrom.Artifact.Name
+-		for _, art := range wfExecutor.Template.Inputs.Artifacts {
+-			if art.Name == targetArtName {
+-				manifestPath = art.Path
+-				break
+-			}
+-		}
+-	}
+-	resourceNamespace, resourceName, selfLink, err := wfExecutor.ExecResource(ctx,
+-		action, manifestPath, wfExecutor.Template.Resource.Flags,
+-	)
+-	if err != nil {
+-		wfExecutor.AddError(ctx, err)
+-		return err
+-	}
+-	if !isDelete {
+-		err = wfExecutor.WaitResource(ctx, resourceNamespace, resourceName, selfLink)
+-		if err != nil {
+-			wfExecutor.AddError(ctx, err)
+-			return err
+-		}
+-		err = wfExecutor.SaveResourceParameters(ctx, resourceNamespace, resourceName, finalReport)
+-		if err != nil {
+-			wfExecutor.AddError(ctx, err)
+-			return err
+-		}
+-	}
+-	return nil
+-}
+```
+
+**File**: `cmd/argoexec/executor/harness.go` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ func podSink(process *executor.Process) func(executor.Task) executor.ResultSink
+ }
+ 
+ // RunHarness runs the pod's task through role: the composition root for
+-// the init, wait and supervisor commands. The task's spans continue the
++// the init, wait, supervisor and resource commands. The task's spans continue the
+ // trace context the controller gave the pod, which the task carries
+ // (executor.TaskConfig.TraceContext).
+ func RunHarness(ctx context.Context, clientConfig clientcmd.ClientConfig, varRunArgo string, role executor.Role) error {
+```
+
+**File**: `cmd/argoexec/executor/init.go` (modified, +1/-1)
+```diff
+@@ -114,7 +114,7 @@ func TaskConfigFromEnv(varRunArgo string) executor.TaskConfig {
+ func Init(ctx context.Context, clientConfig clientcmd.ClientConfig, varRunArgo string) *executor.WorkflowExecutor {
+ 	process := InitProcess(ctx, clientConfig)
+ 	task, _, _ := (&PodSource{VarRunArgo: varRunArgo}).Next(ctx) // yields once and never errors
+-	// This process only runs the resource or data action. The pod's plan,
++	// This process only runs the data action. The pod's plan,
+ 	// and every read of main's files, is in its wait or supervisor
+ 	// container, which takes its own layout, so the layout here is unused.
+ 	return process.NewExecutor(task, executor.LayoutLegacy, podSink(process)(task))
+```
+
+**File**: `docs/tracing.md` (modified, +14/-0)
+```diff
+@@ -85,6 +85,7 @@ flowchart TD
+     ReconcileTaskResults[<a href='#reconcile_task_results'>reconcile_task_results</a>]
+     RunInitContainer[<a href='#run_init_container'>run_init_container</a>]
+     RunMainContainer[<a href='#run_main_container'>run_main_container</a>]
++    RunResourceContainer[<a href='#run_resource_container'>run_resource_container</a>]
+     RunSupervisorContainer[<a href='#run_supervisor_container'>run_supervisor_container</a>]
+     RunWaitContainer[<a href='#run_wait_container'>run_wait_container</a>]
+     RunWorkload[<a href='#run_workload'>run_workload</a>]
+@@ -114,6 +115,7 @@ flowchart TD
+     ReconcileWorkflow --> ReconcileTaskResults
+     CreateWorkflowPod --> RunInitContainer
+     CreateWorkflowPod --> RunMainContainer
++    CreateWorkflowPod --> RunResourceContainer
+     CreateWorkflowPod --> RunSupervisorContainer
+     CreateWorkflowPod --> RunWaitContainer
+     RunMainContainer --> RunWorkload
+@@ -122,18 +124,21 @@ flowchart TD
+     RunWaitContainer --> SaveLogs
+     RunSupervisorContainer --> SaveLogs
+     RunInitContainer --> StageFiles
++    RunResourceContainer --> StageFiles
+     RunSupervisorContainer --> StageFiles
+     RunWaitContainer --> WaitWorkload
+     RunSupervisorContainer --> WaitWorkload
+     RunWaitContainer --> CaptureScriptResult
+     RunSupervisorContainer --> CaptureScriptResult
+     RunWaitContainer --> CreateTaskResult
+     RunMainContainer --> CreateTaskResult
++    RunResourceContainer --> CreateTaskResult
+     RunSupervisorContainer --> CreateTaskResult
+     RunInitContainer --> LoadArtifacts
+     RunSupervisorContainer --> LoadArtifacts
+     RunWaitContainer --> PatchTaskResult
+     RunMainContainer --> PatchTaskResult
++    RunResourceContainer --> PatchTaskResult
+     RunSupervisorContainer --> PatchTaskResult
+     RunMainContainer --> ProcessDataTemplate
+     ReconcileTaskResults --> ReconcileTaskResult
+@@ -284,6 +289,15 @@ Run the main container of a workload.
+ | `name`      | The name of the workflow              |
+ | `namespace` | The namespace that the Workflow is in |
+ 
++#### `run_resource_container`
++
++Run the main container of a resource template's pod (`argoexec resource`).
++
++|  attribute  |              explanation              |
++|-------------|---------------------------------------|
++| `name`      | The name of the workflow              |
++| `namespace` | The namespace that the Workflow is in |
++
+ #### `run_supervisor_container`
+ 
+ Run the supervisor container of a workload (init-less mode).
+```
+
+**File**: `util/telemetry/builder/values.yaml` (modified, +9/-3)
+```diff
+@@ -635,7 +635,7 @@ spans:
+     description: Creating the WorkflowTaskResult
+     attributes:
+       - name: TaskResultMarksCompleted
+-    parents: [RunWaitContainer, RunMainContainer, RunSupervisorContainer, RunWorkerTask]
++    parents: [RunWaitContainer, RunMainContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
+   - name: CreateWorkflowPod
+     description: Creating a workflow pod for a node
+     parents: [Node]
+@@ -672,7 +672,7 @@ spans:
+     description: Patching the WorkflowTaskResult
+     attributes:
+       - name: TaskResultMarksCompleted
+-    parents: [RunWaitContainer, RunMainContainer, RunSupervisorContainer, RunWorkerTask]
++    parents: [RunWaitContainer, RunMainContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
+   - name: PersistUpdates
+     description: Persisting workflow status updates to Kubernetes
+     parents: [Workflow]
+@@ -714,6 +714,12 @@ spans:
+     attributes:
+       - name: WorkflowName
+       - name: WorkflowNamespace
++  - name: RunResourceContainer
++    description: Run the main container of a resource template's pod (`argoexec resource`)
++    parents: [CreateWorkflowPod]
++    attributes:
++      - name: WorkflowName
++      - name: WorkflowNamespace
+   - name: RunSupervisorContainer
+     description: Run the supervisor container of a workload (init-less mode)
+     parents: [CreateWorkflowPod]
+@@ -756,7 +762,7 @@ spans:
+     parents: [RunWaitContainer, RunSupervisorContainer, RunWorkerTask]
+   - name: StageFiles
+     description: Staging script or manifest files for execution
+-    parents: [RunInitContainer, RunSupervisorContainer, RunWorkerTask]
++    parents: [RunInitContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
+   - name: StartupCacheSync
+     description: Controllers informer caches have been synchronized
+     parents: [StartupController]
+```
+
+**File**: `util/telemetry/traces_list.go` (modified, +36/-7)
+```diff
+@@ -87,8 +87,8 @@ func (t *Tracing) StartCreateTaskResult(ctx context.Context, taskResultMarksComp
+ 	parent := trace.SpanFromContext(ctx)
+ 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
+ 		parentName := roParent.Name()
+-		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
+-			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartCreateTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
++		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runResourceContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
++			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartCreateTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runResourceContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
+ 		}
+ 	}
+ 	attribs := []attribute.KeyValue{
+@@ -99,7 +99,7 @@ func (t *Tracing) StartCreateTaskResult(ctx context.Context, taskResultMarksComp
+ 
+ var SpanCreateWorkflowPod = Span{
+ 	name:     "createWorkflowPod",
+-	children: []*Span{&SpanRunInitContainer, &SpanRunMainContainer, &SpanRunSupervisorContainer, &SpanRunWaitContainer},
++	children: []*Span{&SpanRunInitContainer, &SpanRunMainContainer, &SpanRunResourceContainer, &SpanRunSupervisorContainer, &SpanRunWaitContainer},
+ 	attributes: []BuiltinAttribute{
+ 		{
+ 			name: AttribNodeID,
+@@ -252,8 +252,8 @@ func (t *Tracing) StartPatchTaskResult(ctx context.Context, taskResultMarksCompl
+ 	parent := trace.SpanFromContext(ctx)
+ 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
+ 		parentName := roParent.Name()
+-		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
+-			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartPatchTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
++		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runResourceContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
++			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartPatchTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runResourceContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
+ 		}
+ 	}
+ 	attribs := []attribute.KeyValue{
+@@ -451,6 +451,35 @@ func (t *Tracing) StartRunMainContainer(ctx context.Context, workflowName string
+ 	return t.tracer.Start(ctx, "runMainContainer", trace.WithAttributes(attribs...), trace.WithSpanKind(trace.SpanKindInternal))
+ }
+ 
++var SpanRunResourceContainer = Span{
++	name:     "runResourceContainer",
++	children: []*Span{&SpanCreateTaskResult, &SpanPatchTaskResult, &SpanStageFiles},
++	attributes: []BuiltinAttribute{
++		{
++			name: AttribWorkflowName,
++		},
++		{
++			name: AttribWorkflowNamespace,
++		},
++	},
++}
++
++// StartRunResourceContainer starts a run_resource_container span
++func (t *Tracing) StartRunResourceContainer(ctx context.Context, workflowName string, workflowNamespace string) (context.Context, trace.Span) {
++	parent := trace.SpanFromContext(ctx)
++	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
++		parentName := roParent.Name()
++		if parentName != "createWorkflowPod" {
++			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartRunResourceContainer", "expectedParents": "createWorkflowPod", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
++		}
++	}
++	attribs := []attribute.KeyValue{
++		attribute.String(AttribWorkflowName, workflowName),
++		attribute.String(AttribWorkflowNamespace, workflowNamespace),
++	}
++	return t.tracer.Start(ctx, "runResourceContainer", trace.WithAttributes(attribs...), trace.WithSpanKind(trace.SpanKindInternal))
++}
++
+ var SpanRunSupervisorContainer = Span{
+ 	name:     "runSupervisorContainer",
+ 	children: []*Span{&SpanCaptureScriptResult, &SpanCreateTaskResult, &SpanLoadArtifacts, &SpanPatchTaskResult, &SpanSaveArtifacts, &SpanSaveLogs, &SpanStageFiles, &SpanWaitWorkload},
+@@ -615,8 +644,8 @@ func (t *Tracing) StartStageFiles(ctx context.Context) (context.Context, trace.S
+ 	parent := trace.SpanFromContext(ctx)
+ 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
+ 		parentName := roParent.Name()
+-		if parentName != "runInitContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
+-			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartStage
+```
+
+**File**: `workflow/executor/harness_test.go` (modified, +73/-0)
+```diff
+@@ -3,6 +3,8 @@ package executor
+ import (
+ 	"context"
+ 	"errors"
++	"os"
++	"path/filepath"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -354,6 +356,7 @@ func TestRoles_Finally(t *testing.T) {
+ 	assert.Equal(t, []string{"kill-artifact-sidecars", "finalize-output"}, names(WaitRole.Finally))
+ 	assert.Equal(t, []string{"kill-artifact-sidecars", "finalize-output"}, names(SupervisorRole.Finally))
+ 	assert.Equal(t, []string{"complete-pool-task", "remove-pool-task", "wipe-empty-dirs"}, names(PoolRole.Finally))
++	assert.Equal(t, []string{"finalize-resource-output"}, names(ResourceContainerRole.Finally))
+ }
+ 
+ // Each task's spans continue the trace context it came with.
+@@ -405,3 +408,73 @@ func TestHarness_TaskSpanContinuesItsTraceContext(t *testing.T) {
+ 	assert.Equal(t, "b7ad6b7169203331", span.Parent().SpanID().String())
+ 	assert.True(t, span.Parent().IsRemote())
+ }
++
++// The resource container marks its outputs complete itself, unless the
++// template archives its logs: then the wait container does.
++func TestResourceContainerRole(t *testing.T) {
++	var calls [][]string
++	stubKubectl(t, fakeKubectl(&calls))
++
++	manifest := filepath.Join(t.TempDir(), "manifest.yaml")
++	require.NoError(t, os.WriteFile(manifest, []byte("kind: Foo"), 0o644))
++	manifestFrom := &wfv1.ManifestFrom{Artifact: &wfv1.Artifact{Name: "manifest"}}
++	run := func(t *testing.T, tmpl wfv1.Template) (*finalizingSink, error) {
++		calls = nil
++		tmpl.Inputs.Artifacts = wfv1.Artifacts{{Name: "manifest", Path: manifest}}
++		task := Task{Config: TaskConfig{NodeID: "a", Template: tmpl}, Paths: PodPaths()}
++		ctx, h, _ := newTestHarness(t, &sliceSource{tasks: []Task{task}}, ResourceContainerRole)
++		s := &finalizingSink{}
++		h.Sink = func(Task) ResultSink { return s }
++		return s, h.Run(ctx)
++	}
++	deletion := &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom}
++	archived := &wfv1.ArtifactLocation{ArchiveLogs: new(true)}
++	nameOutput := wfv1.Outputs{Parameters: []wfv1.Parameter{{Name: "name", ValueFrom: &wfv1.ValueFrom{JSONPath: "{.metadata.name}"}}}}
++
++	t.Run("Finalizes", func(t *testing.T) {
++		s, err := run(t, wfv1.Template{Resource: deletion})
++		require.NoError(t, err)
++		assert.Equal(t, 1, s.started)
++		assert.Equal(t, 1, s.finalized)
++	})
++	t.Run("LeavesFinalizeToWaitWhenLogsAreArchived", func(t *testing.T) {
++		s, err := run(t, wfv1.Template{Resource: deletion, ArchiveLocation: archived})
++		require.NoError(t, err)
++		assert.Equal(t, 1, s.started)
++		assert.Equal(t, 0, s.finalized)
++	})
++	t.Run("ApplyHoldsItsOutputsForFinalize", func(t *testing.T) {
++		apply := &wfv1.ResourceTemplate{Action: "apply", ManifestFrom: manifestFrom}
++		s, err := run(t, wfv1.Template{Resource: apply, Outputs: nameOutput})
++		require.NoError(t, err)
++		require.Len(t, calls, 2)
++		assert.Contains(t, calls[1], "pod./my-pod")
++		require.Len(t, s.reports, 1)
++		assert.Equal(t, "my-pod", s.reports[0].Outputs.Parameters[0].Value.String())
++		assert.Empty(t, s.sends)
++		assert.Equal(t, 1, s.finalized)
++	})
++	t.Run("ApplySendsItsOutputsWhenLogsAreArchived", func(t *testing.T) {
++		apply := &wfv1.ResourceTemplate{Action: "apply", ManifestFrom: manifestFrom}
++		s, err := run(t, wfv1.Template{Resource: apply, Outputs: nameOutput, ArchiveLocation: archived})
++		require.NoError(t, err)
++		assert.Empty(t, s.reports)
++		require.Len(t, s.sends, 1)
++		assert.Equal(t, "my-pod", s.sends[0].Outputs.Parameters[0].Value.String())
++		assert.Equal(t, 1, s.started)
++		assert.Equal(t, 0, s.finalized)
++	})
++	for name, tmpl := range map[string]wfv1.Template{
++		"DeleteWithSuccessConditionFails": {Resource: &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom, SuccessCondition: "status.phase == Done"}},
++		"DeleteWithFailureConditionFails": {Resource: &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom, FailureCondition: "status.phase == Failed"}},
++		"DeleteWithOutputsFails":          {Resource: deletion, Outputs: nameOutput},
++	} {
++		t.Run(name, func(t *testing.T) {
++			s, err := run(t, tmpl)
++			require.EqualError(t, err, "successCondition, failureCondition and outputs are not supported for delete action")
++			assert.Equal(t, []string{err.Error()}, s.failures)
++			assert.Empty(t, calls)
++			assert.Equal(t, 1, s.finalized)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17803** (2026-12-04): chore(deps): drop unused cenkalti/backoff/v5 from go.mod (@Joibel)
-- **PR #17802** (closed): chore(deps): update dependency cron-parser to v5 (main) (@renovate[bot])
-- **PR #17801** (2026-12-04): chore(deps): update dependency copy-webpack-plugin to v14 (main) (@renovate[bot])
-- **PR #17797** (closed): chore(deps): update dependency chartjs-plugin-annotation to v3 (main) (@renovate[bot])
-- **PR #17796** (closed): chore(deps): update dependency chart.js to v4 (main) (@renovate[bot])
-- **PR #17794** (2026-12-04): chore(deps): update nixbuild/nix-quick-install-action action to v36 (main) (@renovate[bot])
+- **PR #17827** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.73.0 (main) (@renovate[bot])
+- **PR #17824** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc to v0.73.0 (main) (@renovate[bot])
+- **PR #17821** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws to v0.73.0 (main) (@renovate[bot])
+- **PR #17814** (closed): chore(deps): bump cross-spawn from 6.0.5 to 6.0.10 in /ui in the deps group across 1 directory (@dependabot[bot])
+- **PR #17811** (2026-12-07): chore(deps): update module github.com/colinmarc/hdfs/v2 to v2.10.0 (main) (@renovate[bot])
+- **PR #17810** (closed): chore(deps): update dependency eslint to v10 (main) (@renovate[bot])
 
 ---
 
@@ -1422,31 +1686,31 @@ Co-authored-by: Tim Collins <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api)!: carry embedded Kubernetes types as k8sproto messages
+## X. test(e2e): fix race condition in cron tests
 
 **RULE**:
-When implementing operations in `.codecov.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/e2e/cron_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc0332b8`: api)!: carry embedded Kubernetes types as k8sproto messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `326329b3`: test(e2e): fix race condition in cron tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.codecov.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/cron_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- "**/zz_generated.*.go"
+			WaitForCronWorkflowActiveCount(3*time.Minute, 2).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			WaitForWorkflowListCount(3*time.Minute, 2).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc0332b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `326329b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

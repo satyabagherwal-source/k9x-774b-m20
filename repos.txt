@@ -5756,3 +5756,7 @@ https://github.com/BytePioneer-AI/codex-host
 # --- Automatically Discovered by AI Scout Engine [2026-12-07T07:50:25.345Z] ---
 # [HUGGINGFACE-AI-MODELS] SC117/Qwen4-35B-A3B-abliterated-Strata (4280 score) - Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-Strata (228 likes, 
 https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-07T12:43:15.602Z] ---
+# [HUGGINGFACE-AI-MODELS] dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF (3980 score) - Verified Hugging Face Model: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF (198 likes,
+https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF

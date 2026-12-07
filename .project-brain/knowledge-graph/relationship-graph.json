@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T07:51:31.455Z",
+  "updated_at": "2026-12-07T12:44:54.880Z",
   "statistics": {
-    "total_nodes": 803,
-    "total_edges": 301,
+    "total_nodes": 805,
+    "total_edges": 302,
     "domain_distribution": {
-      "D": 443,
+      "D": 444,
       "M": 1,
       "H": 178,
       "J": 27,
-      "K": 61,
+      "K": 62,
       "L": 14,
       "G": 1,
       "F": 47,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 293,
+      "CONSTRAINED_BY_ARCHITECTURE": 294,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -17913,6 +17913,51 @@
       ],
       "created_at": "2026-12-07T07:51:31.455Z",
       "updated_at": "2026-12-07T07:51:31.455Z"
+    },
+    "DOM-D-762A77CD": {
+      "id": "DOM-D-762A77CD",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-dealignai-qwen4-35b-a3b-uncensored-gguf/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T12:43:38.432Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-dealignai-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-07T12:44:10.330Z",
+      "updated_at": "2026-12-07T12:44:10.330Z"
+    },
+    "DOM-K-ABBCA2E5": {
+      "id": "DOM-K-ABBCA2E5",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(e2e): fix race condition in cron tests",
+      "summary": "Prevents defects observed in production commit `326329b3`: test(e2e): fix race condition in cron tests. Unvalidated execution paths cause ru -> When implementing operations in `test/e2e/cron_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and me",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://argoproj-argo-workflows/argoproj-argo-workflows-learnings.md",
+        "source_version": "6e6e6005",
+        "observed_at": "2026-12-07T12:43:33.127Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (argoproj-argo-workflows)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-07T12:44:54.880Z",
+      "updated_at": "2026-12-07T12:44:54.880Z"
     }
   },
   "edges": [
@@ -20925,6 +20970,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-B110D5F7 [H] with Domain K",
       "created_at": "2026-12-07T00:32:08.377Z"
+    },
+    {
+      "id": "EDGE-E5AF41ACE43F",
+      "sourceId": "DOM-K-ABBCA2E5",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-ABBCA2E5 [K] with Domain G",
+      "created_at": "2026-12-07T12:44:54.880Z"
     }
   ]
 }

@@ -23476,5 +23476,17 @@
     "downloads": 165048,
     "qualityScore": 4280,
     "discoveredAt": "2026-12-07T07:48:17.328Z"
+  },
+  {
+    "name": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "fullName": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "url": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF (198 likes, 167622 downloads)",
+    "likes": 198,
+    "downloads": 167622,
+    "qualityScore": 3980,
+    "discoveredAt": "2026-12-07T12:41:07.346Z"
   }
 ]

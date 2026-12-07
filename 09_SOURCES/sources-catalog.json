@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "cc0332b8",
+    "sourceVersion": "6e6e6005",
     "license": "Apache-2.0",
-    "contentHash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
-    "lastHarvestedAt": "2026-12-05T13:02:12.384Z",
+    "contentHash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
+    "lastHarvestedAt": "2026-12-07T12:43:34.658Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "75656821",
+    "sourceVersion": "56488e62",
     "license": "AGPL-3.0",
-    "contentHash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
-    "lastHarvestedAt": "2026-12-04T18:11:21.216Z",
+    "contentHash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
+    "lastHarvestedAt": "2026-12-07T12:43:31.339Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {
@@ -14348,5 +14348,15 @@
     "contentHash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
     "lastHarvestedAt": "2026-12-07T07:50:32.233Z",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata"
+  },
+  "hf-dealignai-qwen4-35b-a3b-uncensored-gguf": {
+    "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "sourceVersion": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "license": "Open-Source",
+    "contentHash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
+    "lastHarvestedAt": "2026-12-07T12:43:21.935Z",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf"
   }
 }
