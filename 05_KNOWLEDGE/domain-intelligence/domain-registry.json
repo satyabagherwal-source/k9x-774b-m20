@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T03:25:17.838Z",
+  "last_updated": "2026-12-07T03:35:30.737Z",
   "total_records": 3548,
   "domains": {
     "A": {
@@ -20738,8 +20738,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "f7c830272a1340c1cdcd9ec3a2661f47a30a45e69c3eaf112491efe859e8e4e0",
-      "created_at": "2026-12-04T00:55:18.038Z"
+      "content_hash": "0663adc1bd6ecf2996912b7870c62fbf12e9935e62022afa0124cca7a924faad",
+      "created_at": "2026-12-07T03:35:24.036Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -24719,8 +24719,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3e07fe3e03e18cffc16ec17e458513d9c6943c56104f691a3303207d29bda7c4",
-      "created_at": "2026-12-07T03:25:17.838Z"
+      "content_hash": "651d4d0705d0d9600075cf958d67b2ccf9f2930bc312e64332d2a47f7f0269b4",
+      "created_at": "2026-12-07T03:35:30.737Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -34765,8 +34765,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "596c7e48821fa4f9e85d5302b76a588aae2074951d0c0c5f28a11e04adcc1ae0",
-      "created_at": "2026-12-01T11:43:40.218Z"
+      "content_hash": "16f1f19a5f944c24a7e126ece3214256fb255eb23d72d7e096dd996c515fbba1",
+      "created_at": "2026-12-07T03:35:29.084Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -48032,8 +48032,8 @@
       "title": "Quality & Verification Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-callstack-agent-device-quality-verification-intelligence-callstack-agent-device-.md",
       "repository": "callstack/agent-device",
-      "content_hash": "ec877280177c95b58b1616f2a0fc711711e7fd3c06bbc77230bab813915bf309",
-      "created_at": "2026-11-27T04:18:24.319Z"
+      "content_hash": "efa75b1aec40b898a0bf23d56fab6257603973b760daab1250b34075cf0a9275",
+      "created_at": "2026-12-07T03:35:16.359Z"
     },
     "domain_intelligence-quality-verification-intelligence-callstack-agent-device-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-callstack-agent-device-learnings-core-invarian",
@@ -48041,8 +48041,8 @@
       "title": "Quality & Verification Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-callstack-agent-device-learnings-quality-verification-intelligence-callstack-age.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "8014fac58c243c3cabe232b24a6f205823f5aea8b2402ebbcece25cdd6fdc03f",
-      "created_at": "2026-11-27T04:18:38.089Z"
+      "content_hash": "7107b4ca264fb1945fd4302d56617986c4791b958d3ee3a2caebb17ce1e2a0b9",
+      "created_at": "2026-12-07T03:35:27.722Z"
     },
     "domain_intelligence-content-information-intelligence-geoportapp-geoport-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-geoportapp-geoport-core-invariants",

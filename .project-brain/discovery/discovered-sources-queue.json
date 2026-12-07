@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T02:29:27.407Z",
+  "updated_at": "2026-12-07T03:35:28.540Z",
   "stats": {
-    "total_discovered": 15160,
-    "approved_pending_harvest": 14410,
+    "total_discovered": 15161,
+    "approved_pending_harvest": 14411,
     "harvested_count": 0,
     "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14405,
+      "COMMUNITY_AND_EXPERT": 14406,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -328300,6 +328300,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
         "fileName": "apache-shardingsphere-learnings.md"
+      }
+    },
+    "SRC-DC9D79FBDC8B": {
+      "id": "SRC-DC9D79FBDC8B",
+      "url": "https://developer.pageindex.ai/api-keys",
+      "title": "https://developer.pageindex.ai/api-keys",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T03:35:28.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
+        "fileName": "vectifyai-pageindex-learnings.md"
       }
     }
   }

@@ -16826,3 +16826,5 @@ Every entry in this ledger must capture:
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `e41240c4` | Multi-dimensional audit evidence | 2026-12-07T02:41:03.076Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d8a30ac5` | Multi-dimensional audit evidence | 2026-12-07T02:41:04.353Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6af72fa2` | Multi-dimensional audit evidence | 2026-12-07T03:25:09.182Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `202d1350` | Multi-dimensional audit evidence | 2026-12-07T03:35:15.838Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `ea518ef3` | Multi-dimensional audit evidence | 2026-12-07T03:35:23.541Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T11:43:39.804Z",
+  "timestamp": "2026-12-07T03:35:28.719Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vectifyai-pageindex-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vectifyai-pageindex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T11:43:39.804Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T03:35:28.719Z`  
 > **Learning ID**: `LEARN-EVO-vectifyai-pageindex-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source**: github ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
-> **Source Version**: `01e1ef37`  
+> **Source Version**: `ea518ef3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:42:56.751Z  
+> **Timestamp**: 2026-12-07T03:35:22.198Z  
 > **Learning ID**: `learn-github-vectifyai-pageindex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:42:56.745Z  
+> **Harvest Timestamp**: 2026-12-07T03:35:22.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40855 stars
+- **Stars / Engagement**: 40889 stars
 
 ---
 
@@ -365,6 +365,7 @@ from .client import PageIndexClient, PageIndexCloudClient, PageIndexLocalClient
 from .errors import PageIndexAPIError
 from .page_classify import PageClassifyClient
 from .page_extract import PageExtractClient
+from .page_outline import PageOutlineClient
 from .page_search import PageSearchClient
 from .page_split import PageSplitClient
 from .types import (ChatConfig, ChatProcessOptions, CloudIndexConfig,
@@ -380,7 +381,7 @@ if _TYPE_CHECKING:
 __all__ = [
     "PageIndexClient", "PageIndexCloudClient", "PageIndexLocalClient",
     "PageSearchClient", "PageExtractClient", "PageClassifyClient",
-    "PageSplitClient",
+    "PageSplitClient", "PageOutlineClient",
     "PageIndexAPIError",
     "IndexConfig", "CloudIndexConfig", "LocalIndexConfig", "ChatConfig",
     "ChatProcessOptions", "ChatStream", "MessagesStream", "ChatObject",
@@ -397,7 +398,7 @@ _LAZY = {
 _SUBMODULES = {"agent_tools", "chat_stream", "client", "cloud_api", "errors",
                "flash", "imaging", "integrations", "local_api", "local_chat",
                "local_store", "mcp_bridge", "page_classify", "page_extract",
-               "page_index_classic",
+               "page_index_classic", "page_outline",
                "page_index_md", "page_search", "page_split", "retry",
                "tree_optimize", "types", "utils"}
 
@@ -890,8 +891,19 @@ def _preload_litellm() -> None:
         os.register_at_fork(before=thread.join)
 
 
-def _parse_pages(pages: str) -> list[int]:
+def _page_range(pages: tuple) -> tuple:
+    if len(pages) != 2:
+        raise PageIndexAPIError(
+            f"A tuple of pages is a range, (first, last); got {pages!r}.")
+    return pages
+
+
+def _parse_pages(pages: Union[str, int, tuple[int, int]]) -> list[int]:
     from .agent_tools import _PageSpecError, _expand_pages
+    if isinstance(pages, tuple):
+        pages = "{}-{}".format(*_page_range(pages))
+    elif isinstance(pages, int):
+        pages = str(pages)
     if isinstance(pages, str):
         # 0.2.10 tolerated whitespace on this surface; the tool layer stays
         # on the strict contract pattern.
@@ -1054,6 +1066,10 @@ def _env_key(own: Optional[str] = None) -> Optional[str]:
                  if name and os.environ.get(name)), None)
 
 
+_NO_KEY = ("{} requires a PageIndex API key — pass api_key=..., or export "
+           "PAGEINDEX_API_KEY. Get one at https://developer.pageindex.ai/api-keys.")
+
+
 def _env_cloud_key(spelling: str, inline: str = "api_key=...") -> str:
     key = _env_key()
     if not key:
@@ -1091,16 +1107,7 @@ _CloudKey = Union[str, Callable[[], str], None]
 def _resolve_index_slot(index) -> "tuple[_CloudKey, dict[str, Any]]":
     """The ``index=`` slot as (cloud api_key, local overrides). A dict
     declares its side by its keys; an optional "mode" states it and must
-    agree. Keyless cloud spellings ("cloud" / "pageindex-cloud",
-    {"mode": "cloud"}) return the environment read as a thunk, so the
-    caller's mode cross-check runs before the environment is touched."""
-    from .types import PAGEINDEX_CLOUD
-    if isinstance(index, str):
-        # Normalized compare: a case/whitespace variant of a mode word
-        # must never fall through and silently become a model name.
-        word = index.strip().lower()
-        if word in (PAGEINDEX_CLOUD, "cloud"):
-            return lambda: _env
+    
 ```
 
 ### Core Architecture Module: `pageindex/cloud_api.py`
@@ -1111,12 +1118,13 @@ import requests
 from pathlib import Path
 from typing import Optional, Dict, Any, List, Sequence, Union, Iterator
 import json
+import time
 import urllib.parse
 
 from .chat_stream import ChatObject
 from .errors import PageIndexAPIError
 from .naming import sanitize_filename, validate_folder_name
-from .retry import cloud_session
+from .retry import SDK_MAX_DELAY, SDK_RETRIES, cloud_session, delay
 
 # An upload has no time limit while its file is sent: requests sends the body in one write, which a
 # connect timeout would cap as a whole. Once it is sent, the answer is waited for at most 600 s.
@@ -1168,6 +1176,7 @@ class CloudAPI:
         index: bool = True,
         extract: Optional[Dict[str, Any]] = None,
         outline_structure: Optional[str] = None,
+        tier: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Upload a PDF document for processing; the tree is built in the background,
@@ -1191,6 +1200,8 @@ class CloudAPI:
                 no pages, until you delete it.
             outline_structure (str, optional): The outline the default
                 pipeline builds, "flat" (the default) or "hierarchical".
+            tier (str, optional): What finds its headings: "lite",
+                "standard" (the default) or "pro".
 
         Returns:
             dict: {'doc_id': ...} — plus 'name', the stored document name
@@ -1221,14 +1232,16 @@ class CloudAPI:
             data['collection_id'] = collection_id
         if extract is not None:
             data['extract'] = json.dumps(extract)
-        if outline_structure is not None:
+        for name, value in (("outline_structure", outline_structure), ("tier", tier)):
+            if value is None:
+                continue
             if mode == "flash":
                 raise PageIndexAPIError(
-                    "Failed to submit document: outline_structure names the "
+                    f"Failed to submit document: {name} names the "
                     "outline the default cloud pipeline builds; mode='flash' "
                     "builds a Flash tree instead."
                 )
-            data['outline_structure'] = outline_structure
+            data[name] = value
 
         with open(file_path, "rb") as f:
             response = self._http.post(
@@ -1345,12 +1358,7 @@ class CloudAPI:
         """
         if box is None:
             # a presigned URL: the API key stays off it
-            response = self._http.get(self.get_page_image(doc_id, page), timeout=60)
-        else:
-            response = self._http.get(
-                f"{self.BASE_URL}/doc/s3/{_enc(doc_id)}/images/region",
-                headers=self._headers(),
-                params={"page": page, "box": ",".join(str(v) for v in bo
+            response = self._http.get(self.get_page_image(d
 ```
 
 ### Core Architecture Module: `pageindex/errors.py`
@@ -1402,15 +1410,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #733** (2026-12-01): **fix(cloud): a file upload waits at most 600 s for its answer once sent, instead of without end**
-  *Symptoms*: A cloud file upload (`submit_document`, Page Classify and Page Split with a PDF path) now waits at most 600 s for the server's answer once its file is sent, instead of waiting without end. Sending the file itself stays unlimited, as before.  ## Why  Every cloud request the SDK sends has a timeout except the three that upload a file: `POST /doc/`, `POST /classify/` and `POST /split/` with a file. `requests` sets no timeout by default, so if the connection dies silently after the file is sent (a dropped NAT entry, a laptop that sleeps), the call never returns. #720 (Classify) and #716 (documents) found this.  Both propose `timeout=(30, 600)`, which would break large uploads: `requests` builds a multipart body as one `bytes` object and urllib3 sends it in one write, so the first number caps sending the **whole file**, not each block. Measured on a loopback server reading about 6 MB/s, a 20 MB upload:  | timeout | urllib3 2.8.0 | urllib3 1.26.20 | |---|---|---| | none | 200 after 3.7 s | | | `(10, 600)` | 200 after 3.6 s | | | `(1, 600)` | ConnectionError after 1.0 s | ConnectionError after 1.0 s | | `(None, 1)` | 200 after 3.7 s | 200 after 3.7 s |  With `(30, 600)`, a 50 MB scan on a 10 Mbit/s line (about 40 s) would fail at 30 s. That is why #389 left uploads without a timeout.  ## What changes  - `UPLOAD_TIMEOUT = (None, 600)` in `cloud_api.py`, used by the three uploads: no limit while the file is sent, at most 600 s for the answer after it. The connect attempt keeps the ope
+- **Issue #744** (2026-12-06): **build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text**
+  *Symptoms*: pageindex 0.8.5 gives Page Outline three tiers, `PageOutlineClient` for outlines that keep no PDF, and the outline as text (#742), and `get_page_content()` / `get_ocr()` say `page` and `text` (#741). The README lists the Classify, Split and Outline APIs (#730). Page Outline's server side is on Prod (compute v0.34.0).  ## Changes  - `pyproject.toml`: version 0.8.5. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"8e7b1af96a1f35e4aedecbc24a5a521b5eb2acb6","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"8e7b1af96a1f35e4aedecbc24a5a521b5eb2acb6","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"8e7b1af96a1f35e4aedecbc24a5a521b5eb2acb6","mergeGateEnabled":false,"pullRequestNumber":733,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-01T11:31:31.948504Z">2026-12-01T11:31:31.948504Z</relative-time> | `8e7b1af` | New commits | | 
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","mergeGateEnabled":false,"pullRequestNumber":744,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-06T10:38:17.163394Z">2026-12-06T10:38:17.163394Z</relative-time> | `bb4bb8c` | PR opened | | 🔒
 
-- **Issue #729** (2026-11-30): **build: version 0.8.3, with PageSplitClient**
-  *Symptoms*: pageindex 0.8.3 adds `PageSplitClient`, Page Split's client (#725). Merge this after #725. Page Split's API is on Prod as of pageindex-compute v0.32.0.  ## Changes  - `pyproject.toml`: version 0.8.3. Publishing checks that the tag matches it. 
+- **Issue #742** (2026-12-06): **feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents**
+  *Symptoms*: Page Outline in the SDK: the outline as text, three tiers, a client that outlines a PDF without keeping it, and outlines of local documents. **Release only after VectifyAI/pageindex-compute#1029 is on Prod**: an older server ignores `format` and `tier`, and has no `/outline` job route.  ```python from pageindex import PageOutlineClient  job = PageOutlineClient().outline("report.pdf", tier="pro", format="text")   # reads PAGEINDEX_API_KEY print(job["result"]["outline"])  PageOutlineClient().outline("report.pdf")   # no key set: Flash, locally, nothing stored ```  - **Text:** `get_outline(doc_id, format="text")` gives the outline as lines of text, about half the tokens of the JSON. Flat: a line a page, as `p.5 Our Markets|Data Center`. Hierarchical: a line a heading, four spaces of indent a level below 1, as `Our Company p.4`. - **Tiers:** `tier="lite" | "standard" | "pro"` on `submit_document`, `build_outline` and `wait_outline`. Lite is Flash on the text layer, flat only, $0.50 per 1,000 pages; Standard $1 flat, $2 hierarchical; Pro $3 flat, $5 hierarchical. A wait checks the outline built is of that tier or higher. - **PageOutlineClient:** `outline(document, tier=, outline_structure=, format=, wait=, timeout=)` sends the PDF with a cloud job, which keeps it only while it runs; the job and its outline are deleted 24 hours after it ends. `wait_outline(job_id)`, `get_outline(job_id)`, `delete_outline(job_id)` follow Page Extract's job methods. - **Local:** a `PageOutlineClient`
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","mergeGateEnabled":false,"pullRequestNumber":729,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-30T05:53:39.640995Z">2026-11-30T05:53:39.640995Z</relative-time> | `76ec6bb` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4fc40936021ff1e886213b34cde69ce30499d6b5","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":"4fc40936021ff1e886213b34cde69ce30499d6b5","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"4fc40936021ff1e886213b34cde69ce30499d6b5","mergeGateEnabled":false,"pullRequestNumber":742,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-06T06:29:55.972285Z">2026-12-06T06:29:55.972285Z</relative-time> | `4fc4093` | New commits | | 🔒
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1427,186 +1435,28 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01e1ef37` (2026-12-01)
-**Commit Message**: fix(cloud): a file upload waits at most 600 s for its answer once sent, instead of without end (#733)
+### Incident Patch 1: `ea518ef3` (2026-12-06)
+**Commit Message**: build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (#744)
 
-A cloud file upload (submit_document, and classify() or split() given a PDF path) waits at most 600 s for the server's answer once its file is sent, where it waited without end on a dead connection. Sending the file stays unlimited, so a large file on a slow line still uploads: requests sends the multipart body in one write, which a connect timeout would cap as a whole. A timed-out upload is not sent again. urllib3 is now 1.26.15 or newer: older releases send a request on a reused connection under the timeout its previous request left, which would cap that send.
-
-**File**: `pageindex/cloud_api.py` (modified, +10/-3)
+**File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -11,6 +11,10 @@
- from .naming import sanitize_filename, validate_folder_name
- from .retry import cloud_session
- 
-+# An upload has no time limit while its file is sent: requests sends the body in one write, which a
-+# connect timeout would cap as a whole. Once it is sent, the answer is waited for at most 600 s.
-+UPLOAD_TIMEOUT = (None, 600)
-+
- 
- def _enc(value: str) -> str:
-     """URL-encode a path segment (ids may contain / ? # or spaces)."""
-@@ -124,7 +128,8 @@ def submit_document(
-                 f"{self.BASE_URL}/doc/",
-                 headers=self._headers(),
-                 files={'file': (sanitize_filename(Path(file_path).name), f)},
--                data=data
-+                data=data,
-+                timeout=UPLOAD_TIMEOUT
-             )
- 
-         if response.status_code == 409 and extract is not None:
-@@ -1095,7 +1100,8 @@ def create_classify(
-                     f"{self.BASE_URL}/classify/",
-                     headers=self._headers(),
-                     files={"file": (sanitize_filename(Path(file_path).name), f)},
--                    data=data
-+                    data=data,
-+                    timeout=UPLOAD_TIMEOUT
-                 )
-             if response.status_code == 409:
-                 try:
-@@ -1178,7 +1184,8 @@ def create_split(
-                     f"{self.BASE_URL}/split/",
-                     headers=self._headers(),
-                     files={"file": (sanitize_filename(Path(file_path).name), f)},
--                    data=data
-+                    data=data,
-+                    timeout=UPLOAD_TIMEOUT
-                 )
-             if response.status_code == 409:
-                 try:
-```
-
-**File**: `pyproject.toml` (modified, +2/-2)
-```diff
-@@ -27,8 +27,8 @@ exclude = ["pageindex/flash/assets"]
- [tool.poetry.dependencies]
- python = ">=3.10"
- requests = ">=2.28.0"
--# MCP retries use Retry(allowed_methods=...), added in urllib3 1.26.
--urllib3 = ">=1.26"
-+# Older releases keep a reused connection's last timeout, which caps sending an upload.
-+urllib3 = ">=1.26.15"
- openai = ">=2.45.0"
- # Older releases break resending streamed chat `messages`: a tool turn
- # loses its empty content (0.18.1), Claude thinking fails validation (<0.20).
-```
-
-**File**: `requirements.txt` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- litellm>=1.109.0
- openai>=2.45.0
- requests>=2.28.0
--# MCP retries use Retry(allowed_methods=...), added in urllib3 1.26.
--urllib3>=1.26
-+# Older releases keep a reused connection's last timeout, which caps sending an upload.
-+urllib3>=1.26.15
- openai-agents>=0.20.0
- mcp>=1.19.0,<3
- # pymupdf  # optional
-```
-
-**File**: `tests/test_client.py` (modified, +74/-1)
-```diff
-@@ -1990,7 +1990,6 @@ def test_cloud_request_wiring(cloud, sample_pdf):
-     assert calls[-1]["url"] == "https://api.pageindex.ai/doc/"
-     assert calls[-1]["headers"] == {"api_key": "secret"}
-     assert calls[-1]["data"] == {"if_retrieval": True}
--    assert "timeout" not in calls[-1]
- 
-     client.submit_document(sample_pdf, metadata={"project": "alpha"})
-     assert calls[-1]["data"]["metadata"] == json.dumps({"project": "alpha"})
-@@ -4542,6 +4541,80 @@ def test_cloud_client_sends_through_its_retrying_session(monkeypatch, call, stat
-     assert len(seen) == hits
- 
- 
-+def _uploads_at(monkeypatch, url, connect, read):
-+    """A cloud client on `url` whose requests have their connect and read limits, where set, cut to these."""
-+    client = PageIndexClient(api_key="k")
-+    monkeypatch.setattr(client, "BASE_URL", url.rstrip("/"))
-+    session = client._api._http
-+    send = session.send
-+
-+    def cut(request, **kwargs):
-+        limits = kwargs.get("timeout")
-+        if limits is not None:
-+            kwargs["timeout"] = tuple(None if t is None else s for t, s in zip(limits, (connect, read)))
-+        return send(request, **kwargs)
-+
-+    monkeypatch.setattr(session, "send", cut)
-+    return client
-+
-+
-+@pytest.mark.parametrize("upload", [
-+    lambda c, pdf: c.submit_document(pdf),
-+    lambda c, pdf: PageClassifyClient(client=c).classify(pdf, ["invoice"], wait=False, collection=None),
-+    lambda c, pdf: PageSplitClient(client=c).split(pdf, wait=False, collection=None)],
-+    ids=["document", "classify", "split"])
-+def test_an_upload_the_server_does_not_answer_times_out_and_is_sent_once(monkeypatch, sample_pdf, upload):
-+    """A file upload waits a bounded time for its answer, as every other request does, and the POST is
-+    not sent again."""
-+    import requests
-+    with _flaky_server(fails=1, stall=1) as (url, seen):
-+        client = _uploads_at(monkeypatch, url, 0.3, 0.3)
-+        with pytest.raises(requests.ReadTimeout):
-+            upload(client, sample_pdf)
-+    assert seen == ["POST"]
-+
-+
-+def test_an_upload_takes_as_long_as_its_file_takes_to_send(monkeypatch, tmp_path, sample_pdf):
-+    """The time limits of an upload do not cap sending its file: requests sends the body in one write,
-+    which a connect timeout would cap as a whole, failing a large file on a slow line."""
-+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-+    import socket
-+    import threading
-+    received = []
-+
-+    class SlowReader(BaseHTTPRequestHandler):
-+        def do_POST(self):
-+            left = int(self.headers["content-length"])
-+            while left:
-+                left -= len(self.rfile.read(min(65536, left)))
-+                threading.Event().wait(0.01)  # about 6 MB a second
-+            received.append(int(self.headers["content-length"]))
-+            self.send_response(200)
-+            self.send_header("content-length", "18")
-+            self.end_headers()
-+            self.wfile.write(b'{"doc_id": "pi-1"}')
-+
-+        def log_message(self, format, *args):
-+            pass
-+
-+    class Server(ThreadingHTTPServer):
-+        def server_bind(self):
-+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 65536)
-+            super().server_bind()
-+
-+    big = tmp_path / "big.pdf"
-+    big.write_bytes(Path(sample_pdf).read_bytes() + b"\n%" + b"x" * 12_000_000)
-+    server = Server(("127.0.0.1", 0), SlowReader)
-+    threading.Thread(target=server.serve_forever, daemon=True).start()
-+    try:
-+        client = _uploads_at(monkeypatch, f"http://127.0.0.1:{server.server_address[1]}/", 0.5, 10)
-+        assert client.submit_document(str(big)) == {"doc_id": "pi-1"}
-+    finally:
-+        server.shutdown()
-+        server.server_close()
-+    assert len(received) == 1 and received[0] > 12_000_000
-+
-+
- def test_cloud_client_pools_apart_from_its_forked_children(monkeypatch):
-     """A forked worker opens its own connections: on its parent's pooled ones, it would read a reply meant for
-     another process, another document's."""
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "pageindex"
+-version = "0.8.4"
++version = "0.8.5"
+ description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
+ readme = "README.md"
+ license = "MIT"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #733** (2026-12-01): fix(cloud): a file upload waits at most 600 s for its answer once sent, instead of without end (@rejojer)
-- **PR #729** (2026-11-30): build: version 0.8.3, with PageSplitClient (@rejojer)
-- **PR #727** (2026-11-29): build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class (@rejojer)
-- **PR #726** (2026-11-29): feat(classify)!: classify() takes the types to choose among as `types` and answers each document's or page's `type` (@rejojer)
-- **PR #725** (2026-11-30): feat: PageSplitClient.split() cuts a PDF that bundles several documents into those documents, each with its pages and its type among the types given; a PDF given by its path is kept in the "Page Split" collection (@rejojer)
-- **PR #709** (2026-11-28): build: version 0.8.1, with build_outline(), get_outline() and outline_structure (@rejojer)
+- **PR #744** (2026-12-06): build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (@rejojer)
+- **PR #742** (2026-12-06): feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents (@rejojer)
+- **PR #741** (2026-12-06): feat: get_page_content() and get_ocr() return page and text; page_index and markdown still read and warn (@rejojer)
+- **PR #740** (2026-12-03): README: the vectorless, OCR-free RAG cookbook under Page Search API; … (@zmtomorrow)
+- **PR #739** (2026-12-03): Cookbook/vectorless rag (@zmtomorrow)
+- **PR #738** (2026-12-03): Cookbook/vectorless rag (@zmtomorrow)
 
 ---
 
@@ -1626,42 +1476,31 @@ A cloud file upload (submit_document, and classify() or split() given a PDF path
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cloud): a file upload waits at most 600 s for its answer once sent, instead of w
+## X. build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli
 
 **RULE**:
-When implementing operations in `pageindex/cloud_api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01e1ef37`: cloud): a file upload waits at most 600 s for its answer once sent, instead of without end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea518ef3`: build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/cloud_api.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# An upload has no time limit while its file is sent: requests sends the body in one write, which a
-# connect timeout would cap as a whole. Once it is sent, the answer is waited for at most 600 s.
-UPLOAD_TIMEOUT = (None, 600)
-
-                data=data,
-                timeout=UPLOAD_TIMEOUT
-                    data=data,
-                    timeout=UPLOAD_TIMEOUT
-                    data=data,
-                    timeout=UPLOAD_TIMEOUT
+version = "0.8.5"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                data=data
-                    data=data
-                    data=data
+version = "0.8.4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01e1ef37` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea518ef3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

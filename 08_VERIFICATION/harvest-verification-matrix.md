@@ -16793,3 +16793,5 @@
 | `CYCLE-20261207-YIQN` | `2026-12-07T02:41:03.071Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12690` | Yes (`bddecebb...`) |
 | `CYCLE-20261207-YJQ4` | `2026-12-07T02:41:04.348Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c56db624...`) |
 | `CYCLE-20261207-J8HL` | `2026-12-07T03:25:09.177Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12691` | Yes (`695a90d3...`) |
+| `CYCLE-20261207-W8L5` | `2026-12-07T03:35:15.833Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12692` | Yes (`51557f0e...`) |
+| `CYCLE-20261207-WEJ5` | `2026-12-07T03:35:23.537Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12693` | Yes (`9858faff...`) |

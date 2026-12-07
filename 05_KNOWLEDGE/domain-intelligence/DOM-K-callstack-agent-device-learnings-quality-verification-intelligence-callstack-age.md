@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T04:18:37.695Z",
+  "timestamp": "2026-12-07T03:35:27.352Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T04:18:37.695Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T03:35:27.352Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-agent-device-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `3e0814c5`  
+> **Source Version**: `202d1350`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T04:18:22.603Z  
+> **Timestamp**: 2026-12-07T03:35:14.473Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T04:18:22.596Z  
+> **Harvest Timestamp**: 2026-12-07T03:35:14.270Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5524 stars
+- **Stars / Engagement**: 5651 stars
 
 ---
 
@@ -309,18 +309,19 @@ const GESTURE_NUMERIC_FLAG_MAP = new Map<string, 'pointerCount' | 'holdMs' | 'co
 const TYPING_NUMERIC_FLAG_MAP = new Map<string, 'delayMs'>([['--delay-ms', 'delayMs']]);
 
 /**
- * `scroll`'s stop condition, in the script grammar beside its `recorded: true`
- * declaration (#3197): the hunt for an off-screen element IS the step, so a
- * recorded `scroll down --until <selector>` carries it and a hand-written script
- * can say the same. Without this the tokens fall through as positionals and the
- * daemon reads `--until` as the scroll amount. Distance stays a positional
- * (`scroll down 0.8`): `--pixels` and `--duration-ms` are `recorded: false`, and a
- * script grammar that accepted a flag the recorder cannot carry would write a line
- * the recording path could never reproduce.
+ * `scroll`'s stop condition and explicit distance, in the script grammar beside their
+ * `recorded: true` declarations (#3197, #5298): the hunt for an off-screen element IS
+ * the step, so a recorded `scroll down --until <selector>` carries it and a hand-written
+ * script can say the same. Without this the tokens fall through as positionals and the
+ * daemon reads `--until` as the scroll amount. Relative distance stays a positional
+ * (`scroll down 0.8`), while explicit pixel distance uses `--pixels <n>`. `--duration-ms`
+ * remains `recorded: false`, and a script grammar that accepted a flag the recorder cannot
+ * carry would write a line the recording path could never reproduce.
  */
 const SCROLL_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--until', { key: 'until', kind: 'string' }],
   ['--max-passes', { key: 'maxPasses', kind: 'int' }],
+  ['--pixels', { key: 'pixels', kind: 'int', min: 1, max: 100_000 }],
 ]);
 
 /**
@@ -342,8 +343,10 @@ const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
 
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
-  key: 'until' | 'maxPasses' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
+  key: 'until' | 'maxPasses' | 'pixels' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
   kind: 'boolean' | 'int' | 'string';
+  min?: number;
+  max?: number;
 };
 
 /** The commands whose script line carries flags (`scroll`, `wait`). */
@@ -391,6 +394,20 @@ function isScriptFlagCommand(command: string): command is ScriptFlagCommand {
  * declared script flags and, for a value kind, a value token follows; anything
  * else stays positional, so a hand-written target or text value is untouched.
  */
+function parseScriptIntFlag(entry: ScriptFlagEntry, token: string): number | null {
+  return entry.min !== undefined || entry.max !== undefined
+    ? parseIntTokenInRange(token, entry.min ?? 0, entry.max)
+    : parseNonNegativeIntToken(token);
+}
+
+function parseScriptFlagValue(
+  entry: ScriptFlagEntry,
+  nextArg: string | undefined,
+): string | number | null {
+  if (nextArg === undefined) return null;
+  return entry.kind === 'int' ? parseScriptIntFlag(entry, nextArg) : nextArg;
+}
+
 export function parseReplayCommandFlags(
   command: ScriptFlagCommand,
   args: string[],
@@ -402,8 +419,7 @@ export function parseReplayCommandFlags(
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]!;
     const entry = flagMap.get(token);
-    const nextArg = args[index + 1];
-    if (entry === undefined || (entry.kind !== 'boolean' && nextArg === undefined)) {
+    if (entry === undefined) {
       positionals.push(token);
       continue;
     }
@@ -411,16 +427,12 @@ export function parseReplayCommandFlags(
       Object.assign(flags, { [entry.key]: true });
       continue;
     }
-    if (entry.kind === 'int') {
-      const parsed = parseNonNegativeIntToken(nextArg);
-      if (parsed === null) {
-        positionals.push(token);
-        continue;
-      }
-      Object.assign(flags, { [entry.key]: parsed });
-    } else {
-      Object.assign(flags, { [entry.key]: nextArg });
+    const value = parseScriptFlagValue(entry, args[index + 1]);
+    if (value === null) {
+      positionals.push(token);
+      continue;
     }
+    Object.assign(flags, { [entry.key]: value });
     index += 1;
   }
 
@@ -481,18 +493,7 @@ type DivergenceActionLabelInput = {
  * merely redacted-if-secret-shaped. The target (selector / @ref / point)
  * still shows so the caller can see WHICH field failed.
  */
-export function formatDivergenceActionLabel(action: DivergenceActionLabelInput): string {
-  if (!TYPED_TEXT_COMMANDS.has(action.command)) {
-    const values = action.positionals.map((value) => formatScriptArg(value));
-    return [action.command, ...values].join(' ');
-  }
-  const targetTokens = divergenceTypingTargetTokens(action);
-  const targetLabel = targetTokens.map((value) => formatScriptArg(value)).join(' ');
-  return [action.command, targetLabel, '<text>'].filter((part) => part.length > 0).join(' ');
-}
-
-/**
- * The identifying (non-text) posi
+export function formatDivergenceActionLabel(action: DivergenceActionLabelI
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1771,13 +1772,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5074** (2026-11-26): **iOS simulator: refuse notifications permission with a hint to alert accept|dismiss**
-  *Symptoms*: ## Problem  On an iOS simulator, `settings permission grant|deny|reset notifications` sends `simctl privacy <udid> <action> notifications <bundle>`. `simctl privacy` does not list a `notifications` service, so the call fails and `isIosPrivacyServiceRefusal` classifies the failure as a refusal.  - Service map: `packages/platform-apple/src/core/simctl-settings.ts:75` maps `notifications` to `'notifications'`. - Refusal hint: `packages/platform-apple/src/core/simctl-settings.ts:255-258` tells the user to use the `all` target. For notifications, `all` cannot help either.  The working path is to answer the notification prompt with `alert accept` or `alert dismiss`. That path works on local simulators, physical iOS devices and Limrun. The refusal does not name it.  Context: #5046 and #4668 (closed as not planned for core).  ## Required behavior  - An iOS simulator request for the `notifications` permission refuses before it calls `simctl`. - The refusal has its own typed reason, for example `ios-notification-permission-unsupported`. - The hint tells the user to answer the prompt with `alert accept` or `alert dismiss`. - The settings catalog help and the user docs for permissions say the same. - Other permission targets and other platforms do not change.  ## Verification  - A unit test for the iOS simulator settings plan shows that `notifications` refuses with the new reason and hint, and that no `simctl` call is made. - The docs and help text name `alert accept|dismiss` for notific
-  **Post-Mortem & Fix Analysis**:
-  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports that `settings permission ... notifications` calls `simctl privacy ... notifications` on iOS, but `simctl privacy` does not support a notifications service, causing the failure to be classified as a refusal instead of an unsupported/need-alert flow. It also specifies concrete file locations, a typed refusal reason, hint text, docs, and verification, so a maintainer can act on it.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+- **Issue #5418** (2026-12-06): **Text snapshot drops the value of labeled non-editable nodes, so sliders and picker wheels print without their state**
+  *Symptoms*: ## Summary  The text output of `snapshot` and `snapshot -i` drops a node's `value` when the node also has a label, unless its role is `text-field`, `text-view` or `search`. For adjustable controls the value is the state, like a slider's percentage or a picker wheel's selected item. An agent reading the text output can't see it.  Flutter exposes its adjustable widgets as XCUIElementType `Other` with both a label and a value. So every labeled Flutter slider or picker wheel prints as `[other] "<label>"` with no value.  The same rule makes value changes invisible elsewhere:  - `get text` returns the label. - Settle diffs and `diff snapshot` key lines on the same display label. Moving a slider from 60% to 96% gives `+0 -0` in the settled diff.  Only `--raw`, `--json`, `get attrs` and the `value=` selector expose the value.  ## Environment  - agent-device 0.21.46, installed globally from npm. That is the latest npm release. `displayLabel` is unchanged on `main` at `dcb78c4`. - Xcode 27.2 (27B52), macOS 26.6.2, Node 22.22.3 - iPhone 17 simulator, iOS 27.2 (24B8117) - Flutter 3.47.9, debug build  ## Repro  A Flutter app with a labeled slider and a labeled picker wheel. Both are one semantics node with a label and a value, as an accessible app would label them.  <details> <summary><code>lib/main.dart</code> (after <code>flutter create</code>)</summary>  ```dart import 'package:flutter/cupertino.dart'; import 'package:flutter/material.dart';  void main() => runApp(const MaterialApp(hom
 
-- **Issue #5023** (2026-11-24): **iOS Duo: press/scroll/longpress fail with APP_SCREEN_WINDOW_UNRESOLVED on a deep AX tree**
-  *Symptoms*: > Written by an AI agent on behalf of @Elehiggle.  ### Problem  On the iPhone Duo simulator, gestures fail without dispatching when the AX tree is deep enough that XCTest rejects the app root. On the test app's heavy feed, `press 'id="heavy-post-0-like"' --json` returns (trimmed):  ```json {   "code": "COMMAND_FAILED",   "message": "Neither the target app nor the system surface resolved a window, so no display could be named.",   "hint": "The capture follows the display that owns a window, so this is a runtime that is answering no window for any process; runner.log names the window frame and the query answer it refused.",   "details": { "runnerErrorCode": "APP_SCREEN_WINDOW_UNRESOLVED", "dispatched": "no" } } ```  `get text` still reads the screen. In the runner log, XCTest rejects the app's tree right before the lit-panel walk reports an empty window list:  ``` AGENT_DEVICE_RUNNER_COMMAND_ACCEPTED command=tap AGENT_DEVICE_RUNNER_AX_SNAPSHOT_ISSUE_SUPPRESSED count=4 description=Failed to resolve query: Error kAXErrorIllegalArgument getting snapshot for element <AXUIElementRef …> {pid=<app>} {uid=[ID:1 hash:0x0]} AGENT_DEVICE_RUNNER_LIT_PANEL_WINDOW lit=1(466x678) windows=0 outcome=no resolved application window frame=(inf,inf 0x0) AGENT_DEVICE_RUNNER_COMMAND_COMPLETED command=tap  ok=0 ```  Before the feed opened, the same walk found `windows=2` on the Settings screen.  From reading main (not traced at runtime): `RunnerCopyWindowList` returns nil when the query throws or retu
+- **Issue #5403** (2026-12-05): **Maestro text selectors ignore accessibility value when a node has a label**
+  *Symptoms*: ## Summary  `matchesMaestroVisibleText` (packages/maestro/src/internal/runtime-target-policy.ts, around line 67 on `main`) matches a Maestro text selector against `[node.label, extractNodeText(node), node.identifier]`. It never checks `node.value`, so a node whose visible text is exposed as its accessibility **value** (text inputs, controls with a separate label) does not match when it also has a label.  ## Effect  Maestro-dialect flows that use `assertVisible: "<text>"` or `tapOn: "<text>"` for text shown in such a node fail under `agent-device test --maestro`, while the same flow passes in Maestro, which matches on value as well.  ## Observed in  agent-device 0.21.36 through 0.21.46, iOS 26.5 simulator.  ## Suggested fix  ```ts function matchesMaestroVisibleText(node: SnapshotNode, query: string): boolean {   return [node.label, node.value, extractNodeText(node), node.identifier]     .filter((value): value is string => Boolean(value))     .some((value) => matchesMaestroSelectorValue(value, query)); } ```  We have run this as a local patch since 2026-11-13 and are happy to open a PR. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,1630 +1793,846 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d29b6d6` (2026-11-26)
-**Commit Message**: fix(daemon-client): name a sandbox-denied connect and leave that daemon alone (#5095)
+### Incident Patch 1: `b90ea553` (2026-12-05)
+**Commit Message**: fix(ios): reuse modal resolution for coordinate tap routing (#5397)
 
-* fix(daemon-client): name a sandbox-denied connect and leave that daemon alone
+* fix(ios): reuse modal resolution for coordinate tap routing
 
-A reachability probe answered a boolean, so a loopback connect the host
-refused (EPERM or EACCES under a sandbox around the client) read exactly like a
-daemon that answers nothing. The client then judged a healthy daemon dead and
-tried to replace it, and reported "Daemon replacement could not be confirmed."
-The replacement attempt could also kill the daemon it could not reach.
+* fix(ios): give refused coordinate taps a retry hint
 
-Probes now answer a verdict, and a refusal carried by EPERM or EACCES is a
-denial, not an answer about the daemon. The takeover ladder answers a new
-connectDenied decision for it, and every client that hears it throws
-details.reason daemon-connect-denied with the errno, transport, port, and daemon
-identity, plus the host-access hint the denied listen already used. Nothing is
-spawned, retired, or signaled on that answer.
+* docs(ios): explain coordinate tap refusals
 
-The probe layer moves to daemon-client-loopback-probe.ts, which owns the
-denial set, so the transport module stays under the lint file-size limit.
+* fix(ios): type blocking system modal results separately
 
-* fix(daemon-client): leave a daemon alone on every refused connect
+* test(ios): exercise the real modal routing probe
 
-A host-de
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-ensure-drain.test.ts` (modified, +41/-0)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift` (modified, +3/-3)
 ```diff
-@@ -287,6 +287,47 @@ test('a daemon still running past the deadline that answers a probe is left alon
-   }
- });
- 
-+// The escalation route: a daemon still running at the drain deadline that answers no probe gets force
-+// retired. A connect the HOST refused is not a missed probe, so this route names the sandbox instead.
-+test('a drain that outlives the deadline with a probe the host refused signals nothing', async (t) => {
-+  if (!(await withLoopback(t))) return;
-+  const { stateDir, paths } = stateDirAndPaths();
-+  let childPid = 0;
-+  const drain = installVirtualDrain(() => childPid);
-+  const stale = await startScriptedDaemon(draining, {
-+    afterRpc: () => {
-+      drain.begin(undefined);
-+      void closeLoopbackServer(stale.server);
-+    },
-+  });
-+  const { child } = await registerDaemon(paths, {
-+    httpPort: stale.port,
-+    version: '0.0.0-stale',
-+    capabilities: ['quiesce'],
-+  });
-+  childPid = child.pid;
-+  const liveness = await import('../daemon-client-liveness-probe.ts');
-+  vi.spyOn(liveness, 'answersLivenessProbe').mockResolvedValue({
-+    reachable: false,
-+    denial: { errno: 'EPERM', transport: 'socket', port: stale.port },
-+  });
-+
-+  try {
-+    await assert.rejects(ensureDaemon({ stateDir, daemonTransport: 'http' }), (error: unknown) => {
-+      assert.ok(error instanceof AppError);
-+      assert.equal(error.details?.reason, 'daemon-connect-denied');
-+      assert.equal(error.details?.errno, 'EPERM');
-+      return true;
-+    });
-+
-+    assert.deepEqual(drain.signals, []);
-+    assert.equal(isProcessAlive(childPid), true);
-+    assert.equal(spawn.mock.calls.length, 0);
-+  } finally {
-+    drain.end();
-+  }
-+});
-+
- test('an embedded host that outlives the deadline and answers no probe is never signaled', async (t) => {
-   if (!(await withLoopback(t))) return;
-   const { stateDir, paths } = stateDirAndPaths();
+@@ -43,10 +43,10 @@ extension RunnerTests {
+ #endif
+     do {
+ #if !os(macOS)
+-      let systemResolution = resolveBlockingSystemModal(deadline: deadline)
+-      switch systemResolution {
++      switch resolveBlockingSystemModal(deadline: deadline) {
+       case .absent: break
+-      case .resolved, .unresolved, .notActionable: return systemResolution
++      case .unresolved: return .unresolved
++      case .resolved(let alert): return .resolved(alert)
+       }
+ #endif
+       let state = try readModalValue(deadline: deadline) { activeApp.state }
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-ensure-explicit-lifecycle.test.ts` (modified, +35/-0)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+BlockingSystemModalResolution.swift` (modified, +7/-1)
 ```diff
-@@ -564,6 +564,41 @@ test('ensureDaemon retires a daemon that timed out on quiesce and answers no liv
-   }
- });
+@@ -2,7 +2,13 @@ import XCTest
+ import AgentDeviceSnapshotPresentation
  
-+// The route that force-retires a daemon which timed out on quiesce and answered no probe. A connect
-+// the HOST refused is not a missed probe, so this daemon is neither retired nor spawned over.
-+test('ensureDaemon reports a host denial instead of retiring a daemon whose quiesce timed out', async (t) => {
-+  if (!(await withLoopback(t))) return;
-+  const { stateDir, paths } = stateDirAndPaths();
-+  const stale = await startScriptedDaemon(okResult({}));
-+  const { child } = await registerDaemon(paths, {
-+    httpPort: stale.port,
-+    version: '0.0.0-stale',
-+    capabilities: ['quiesce'],
-+  });
-+  vi.spyOn(transport, 'sendRequest').mockRejectedValueOnce(
-+    new AppError('COMMAND_FAILED', 'Daemon request timed out', {
-+      reason: 'daemon_transport_timeout',
-+    }),
-+  );
-+  const liveness = await import('../daemon-client-liveness-probe.ts');
-+  vi.spyOn(liveness, 'answersLivenessProbe').mockResolvedValue({
-+    reachable: false,
-+    denial: { errno: 'EPERM', transport: 'socket', port: stale.port },
-+  });
-+
-+  try {
-+    const error = await failureOf(ensureDaemon({ stateDir, daemonTransport: 'http' }));
-+
-+    assert.equal(error.details?.reason, 'daemon-connect-denied');
-+    assert.equal(error.details?.errno, 'EPERM');
-+    assert.match(String(error.details?.hint), /A sandbox around this command/);
-+    assert.equal(isProcessAlive(child.pid), true, 'a refused probe authorizes no signal');
-+    assert.equal(spawn.mock.calls.length, 0, 'a daemon this client cannot see is not replaced');
-+  } finally {
-+    await closeLoopbackServer(stale.server);
+ extension RunnerTests {
+-  func resolveBlockingSystemModal(deadline: Date) -> AlertResolution {
++  enum BlockingSystemModalResolution {
++    case absent
++    case unresolved
++    case resolved(RunnerAlert)
 +  }
-+});
 +
- test('ensureDaemon keeps a daemon that timed out on quiesce but still answers a probe', async (t) => {
-   if (!(await withLoopback(t))) return;
-   const { stateDir, paths } = stateDirAndPaths();
++  func resolveBlockingSystemModal(deadline: Date) -> BlockingSystemModalResolution {
+     guard Self.hasSpringBoardSystemModalHost else { return .absent }
+     do {
+       guard let modal = try firstBlockingSystemModal(in: springboard, deadline: deadline) else {
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-liveness-probe.test.ts` (modified, +48/-10)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+CommandDispatch.swift` (modified, +20/-8)
 ```diff
-@@ -6,9 +6,10 @@
- // absolute deadline exist for) spend wall-clock, and each stays inside the unit budget.
+@@ -1,5 +1,4 @@
+ import XCTest
+-import AgentDeviceSnapshotPresentation
  
- import net from 'node:net';
-+import EventEmitter from 'node:events';
- import http from 'node:http';
- import assert from 'node:assert/strict';
--import { test } from 'vitest';
-+import { test, vi } from 'vitest';
- 
- import { PUBLIC_COMMANDS } from '@agent-device/command-registry/catalog';
- import { resolveCommandTimeoutPolicy } from '@agent-device/command-registry/registry';
-@@ -73,7 +74,7 @@ test('a daemon answering /health is responsive', async (t) => {
-     res.end('{}');
-   });
-   await withLoopback(server, async (port) => {
--    assert.equal(await probeDaemonResponsive(daemonInfo({ httpPort: port })), true);
-+    assert.equal((await probeDaemonResponsive(daemonInfo({ httpPort: port }))).reachable, true);
-     assert.deepEqual(requestedUrls, ['/health']);
-   });
- });
-@@ -89,7 +90,7 @@ test('a 5xx answer is still an answer: the finding is liveness, not reachability
-     res.end('overloaded');
-   });
-   await withLoopback(server, async (port) => {
--    assert.equal(await probeDaemonResponsive(daemonInfo({ httpPort: port })), true);
-+    assert.equal((await probeDaemonResponsive(daemonInfo({ httpPort: port }))).reachable, true);
-   });
- });
- 
-@@ -110,7 +111,7 @@ test('headers alone answer: a daemon that stalls mid-body is still served', asyn
-   await withLoopback(stallingBodyServer, async (port) => {
-     const startedAt = Date.now();
-     assert.equal(
--      await probeDaemonResponsive(daemonInfo({ httpPort: port })),
-+      (await probeDaemonResponsive(daemonInfo({ httpPort: port }))).reachable,
-       true,
-       'a stalled body must not be read as an unresponsive daemon',
-     );
-@@ -158,7 +159,7 @@ test('the health leg rides a fresh connection, never the keep-alive pool', async
-       request.end();
-     });
-     assert.equal(clientSockets.size, 1, 'the prime must have connected');
--    assert.equal(await probeDaemonResponsive(daemonInfo({ httpPort: port })), true);
-+    assert.equal((await probeDaemonResponsive(daemonInfo({ httpPort: port }))).reachable, true);
-     assert.equal(probeRequests, 1, 'the health leg must actually have been asked');
-     assert.equal(
-       clientSockets.size,
-@@ -179,14 +180,44 @@ test('a refused endpoint is negative, not a hang: the verdict arrives well insid
-   });
-   await withLoopback(server, async (port) => {
-     const startedAt = Date.now();
--    assert.equal(await probeDaemonResponsive(daemonInfo({ port })), false);
-+    assert.equal((await probeDaemonResponsive(daemonInfo({ port }))).reachable, false);
-     assert.ok(
-       Date.now() - startedAt < LIVENESS_PROBE_BUDGET_MS / 2,
-       'refusal must settle the probe immediately, not by spending the window',
-     );
-   });
- });
- 
-+// The verdict that authorizes a reset. A connect the HOST refused (EPERM or EACCES under a sandbox
-+// around this client) is not a missed probe: read as silence it would SIGKILL a daemon only this
-+// client's sandbox cannot reach, which is the same mistake #3177 removed for a live peer.
-+test.for(['EPERM', 'EACCES'] as const)(
-+  'a %s refusal is reported as a denial, not as an unresponsive daemon',
-+  async (code) => {
-+    const socket = Object.assign(new EventEmitter(), {
-+      destroy: () => {},
-+      setEncoding: () => {},
-+      setTimeout: () => socket,
-+      write: () => {},
-+    });
-+    const createConnection = vi.spyOn(net, 'createConnection').mockImplementation(((
-+      _options: unknown,
-+      _listener?: () => void,
-+    ) => {
-+      setImmediate(() => socket.emit('error', Object.assign(new Error(code), { code })));
-+      return socket;
-+    }) as unknown as typeof net.createConnection);
-+    try {
-+      assert.deepEqual(await probeDaemonResponsive(daemonInfo({ port: 65_530 })), {
-+        reachable: false,
-+        denial: { errno: code, transport: 'socket', port: 65_530 },
-+      });
-+    } finally {
-+      createConnection.mockRestore();
+ extension RunnerTests {
+   // MARK: - Main Thread Dispatch
+@@ -189,10 +188,17 @@ extension RunnerTests {
+     // Resolve this before the command's outer main-thread block. If the bounded probe abandons
+     // slow XCTest enumeration, return the established recoverable response instead of queueing
+     // command preparation behind work that may outlive the 30-second command watchdog.
+-    let routeToSpringboard = shouldRouteToSpringboardBlockingSystemModal(command)
++    let springboardRoute = springboardBlockingSystemModalRoute(command)
+     if let unavailable = runnerUnavailableResponse(command: command) {
+       return unavailable
+     }
++    guard let routeToSpringboard = springboardRoute else {
++      return Response(ok: false, error: ErrorPayload(
++        code: RunnerWireErrorCode.alertUnresolved,
++        message: "Tap was not sent because the runner could not read the system prompt state.",
++        hint: "Inspect the screen before retrying the tap."
++      ))
 +    }
-+  },
-+);
-+
- test('a silent HTTP leg cannot veto a live socket leg', async (t) => {
-   if (await skipWhenLoopbackUnavailable(t)) return;
-   // The regression the concurrent-legs design exists for: sequential probing lets the first
-@@ -222,7 +253,7 @@ test('a silent HTTP leg cannot veto a live socket leg', async (t) => {
-     await withLoopback(liveSocketServer, async (port) => {
-       const startedAt = Date.now();
-       assert.equal(
--        await probeDaemonResponsive(daemonInfo({ port, httpPort })),
-+        (await probeDaemonResponsive(daemonInfo({ port, httpPort }))).reachable,
-         true,
-         'the socket answer alone is the finding; the silent HTTP leg must not outweigh it',
-       );
-@@ -252,7 +283,11 @@ async function expectMalformedLegAnswersNotThisOne(
-     () => null,
-     (error: unknown) => error,
-   );
--  assert.equal(await probe, expectResponsive, `${name}: the malformed leg answers 'not this one'`);
-+  assert.equal(
-+    (await probe).reachable,
-+    expectResponsive,
-+    `${name}: th
-```
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-loopback-probe-connect-denied.test.ts` (added, +373/-0)
-```diff
-@@ -0,0 +1,373 @@
-+import assert from 'node:assert/strict';
-+import EventEmitter from 'node:events';
-+import fs from 'node:fs';
-+import net from 'node:net';
-+import { afterEach, test, vi } from 'vitest';
-+import { runCmdBackground, runCmdDetachedMonitored } from '@agent-device/host-kit/command';
-+import {
-+  isProcessAlive,
-+  readProcessCommand,
-+  readProcessStartTime,
-+  waitForProcessExit,
-+} from '@agent-device/host-kit/process';
-+import { AppError } from '@agent-device/kernel/errors';
-+import { readVersion } from '@agent-device/host-kit/version';
-+import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
-+import {
-+  closeLoopbackServer,
-+  listenOnLoopback,
-+  mkdtempForTestSync,
-+  skipWhenLoopbackUnavailable,
-+} from '@agent-device/test-kit';
-+import { sendToDaemon } from '../index.ts';
-+import { probeLoopbackPort, readAdvertisedConnectDenial } from '../daemon-client-loopback-probe.ts';
-+import {
-+  finishRegisteredDaemonFixture,
-+  finishRegisteredDaemonFixtures,
-+  planRegisteredDaemonLaunches,
-+} from './registered-daemon-fixture.ts';
-+import { currentDaemonCodeSignature } from './code-signature-fixture.ts';
-+
-+// A loopback connect the HOST refused (EPERM under a macOS Seatbelt sandbox around this client) is
-+// evidence about this client, not about the registered daemon. These cases pin that the client names
-+// that refusal instead of judging the daemon dead and trying to replace it.
-+
-+const DENIED_ERRNO = 'EPERM';
-+
-+/** A host refusal to answer a probe with, naming the errno and endpoint family it refused. */
-+type DeniedProbe = Readonly<{ errno: 'EPERM' | 'EACCES'; transport: 'socket' | 'http' }>;
-+
-+const { mockProbeAnswers } = vi.hoisted(() => ({
-+  /**
-+   * What each probe of the registered daemon answers, in order: `'silent'`, or the refusal the host
-+   * gave. `null` stands for silence so the list reads as answers, not as verdict shapes.
-+   */
-+  mockProbeAnswers: [] as (DeniedProbe | null)[],
-+}));
-+
-+function denied(errno: DeniedProbe['errno'], transport: DeniedProbe['transport']): DeniedProbe {
-+  return { errno, transport };
-+}
-+
-+vi.mock('../daemon-client-transport.ts', async (importOriginal) => {
-+  const actual = await importOriginal<typeof import('../daemon-client-transport.ts')>();
-+  return {
-+    ...actual,
-+    probeDaemonReachability: async (...args: Parameters<typeof actual.probeDaemonReachability>) => {
-+      const answer = mockProbeAnswers.shift();
-+      if (!answer) return { reachable: false };
-+      // The port is the one this probe aimed at, as the real probe reports it.
-+      const port = answer.transport === 'http' ? (args[0].httpPort ?? 0) : (args[0].port ?? 0);
-+      return { reachable: false, denial: { ...answer, port } };
-+    },
-+  };
-+});
-+
-+vi.mock('@agent-device/host-kit/command', async (importOriginal) => ({
-+  ...(await importOriginal<typeof import('@agent-device/host-kit/command')>()),
-+  runCmdDetachedMonitored: vi.fn(),
-+}));
-+
-+const spawnDaemon = vi.mocked(runCmdDetachedMonitored);
-+
-+afterEach(async () => {
-+  mockProbeAnswers.length = 0;
-+  spawnDaemon.mockReset();
-+  await finishRegisteredDaemonFixtures();
-+});
-+
-+/**
-+ * A stand-in for the daemon running OUTSIDE the sandbox: a live process, plus a registration this
-+ * client wrote by hand that points at loopback endpoints and this pid. The process is a plain `node
-+ * -e` stand-in, not a daemon build: what makes it a daemon is the registration and the live pid, and
-+ * `readProcessCommand` is read only as a skip guard for environments where process inspection is
-+ * unavailable. The client never started this lifetime, so an unreachable judgement lands as a
-+ * retirement it may not confirm.
-+ */
-+async function withRegisteredStandIn(
-+  t: { skip: (reason: string) => void },
-+  body: (input: { stateDir: string; pid: number; port: number; httpPort: number }) => Promise<void>,
-+): Promise<void> {
-+  if (await skipWhenLoopbackUnavailable(t)) return;
-+  const stateDir = mkdtempForTestSync('agent-device-connect-denied-');
-+  const standIn = runCmdBackground(process.execPath, ['-e', 'setInterval(() => {}, 1000);'], {
-+    stdio: 'ignore',
-+    allowFailure: true,
-+    captureOutput: false,
-+  });
-+  void standIn.wait.catch(() => {});
-+  const pid = standIn.child.pid;
-+  assert.ok(pid, 'the stand-in has a pid');
-+  const server = net.createServer((socket) => socket.on('error', () => {}));
-+  const httpServer = net.createServer((socket) => socket.on('error', () => {}));
-+  try {
-+    await new Promise((resolve) => setTimeout(resolve, 50));
-+    const processStartTime = readProcessStartTime(pid) ?? undefined;
-+    const command = readProcessCommand(pid);
-+    if (command === null || processStartTime === undefined) {
-+      t.skip('process command/start inspection is unavailable in this environment');
-+      return;
+     // Past the last fast refusal, this command's work is going to the device, so its `commandId` is
+     // spent for a non-read command. Finished reads can run again after a lost reply. Only the
+     // `.execute` verdict reaches this line, so a repeat of a spent id is refused at the transport and no
+@@ -756,9 +762,10 @@ extension RunnerTests {
+ #endif
+   }
+ 
+-  func shouldRouteToSpringboardBlockingSystemModal(
++  /// Nil means the probe could not establish a safe route for the tap.
++  func springboardBlockingSystemModalRoute(
+     _ command: Command
+-  ) -> Bool {
++  ) -> Bool? {
+ #if os(iOS)
+     guard isCoordinateOnlyTap(command) else {
+       return false
+@@ -773,11 +780,16 @@ extension RunnerTests {
+     // read across the main boundary: the penalty an abandoned probe arms carries the identity main
+     // holds once the probe starts, not one whose write was still queued behind the block that
+     // occupied main (#2781).
+-    return boundedBlockingSystemAlertSnapshot(
++    return boundedSystemModalProbe(
+       deadline: probeDeadline,
+-      penaltyTarget: .mainOwnedTarget,
+-      options: PresentationOptions(interactiveOnly: false, depth: nil, scope: nil, raw: false)
+-    ) != nil
++      penaltyTarget: .mainOwnedTarget
++    ) { deadline in
++      switch self.resolveBlockingSystemModal(deadline: deadline) {
++      case .resolved: return true
++      case .absent: return false
++      case .unresolved: return nil
++      }
 +    }
-+    const port = await listenOnLoopback(server);
-+    const httpPort = await listenOnLoopback(httpServer);
-+    const paths = resolveDaemonPaths(
+ #else
+     return false
+ #endif
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-loopback-probe-pooled-socket.test.ts` (added, +121/-0)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Snapshot.swift` (modified, +5/-9)
 ```diff
-@@ -0,0 +1,121 @@
-+import assert from 'node:assert/strict';
-+import http from 'node:http';
-+import net from 'node:net';
-+import { afterEach, test, vi, type Mock } from 'vitest';
-+import {
-+  closeLoopbackServer,
-+  listenOnLoopback,
-+  skipWhenLoopbackUnavailable,
-+} from '@agent-device/test-kit';
-+import * as hostTransport from '@agent-device/host-kit/transport';
-+import { probeDaemonReachability } from '../daemon-client-transport.ts';
-+
-+// A reachability probe must not be answered around by a keep-alive socket an earlier command left in
-+// the pool: a caller reads this verdict before it retires a daemon, and a pooled socket proves only
-+// that SOME connect was allowed at SOME point, not that one is allowed NOW.
-+//
-+// This case owns a file because it patches `Socket.prototype.connect` for every socket made while the
-+// patch is on and leans on the process-wide keep-alive pool. Vitest gives each file a worker of its
-+// own, so the refusal cannot reach a case elsewhere that is mid-request on a shared socket, and
-+// `afterEach` hands the prototype back before this file runs anything else.
-+
-+let server: http.Server | undefined;
-+let connect: Mock<net.Socket['connect']> | undefined;
-+const askedUrls: string[] = [];
-+
-+afterEach(async () => {
-+  connect?.mockRestore();
-+  connect = undefined;
-+  askedUrls.length = 0;
-+  if (server) await closeLoopbackServer(server);
-+  server = undefined;
-+});
-+
-+test('a fresh connect the host refused is not answered around by a pooled socket', async (t) => {
-+  if (await skipWhenLoopbackUnavailable(t)) return;
-+  server = http.createServer((req, res) => {
-+    askedUrls.push(String(req.url));
-+    res.end('{}');
-+  });
-+  const port = await listenOnLoopback(server);
-+  // The pool may still hold a socket for THIS port from a server this worker already closed, and the
-+  // OS hands loopback ports out again. Riding one would write the prime to a peer that never answers,
-+  // so this endpoint's pooled sockets go first.
-+  destroyPooledSockets(http.globalAgent, port);
-+
-+  // Prime the pool the way an earlier command primes it: one health request whose socket returns to
-+  // the agent. It goes through the SAME module object the probe loads, or no candidate lands in the
-+  // pool and the case proves nothing. The request is bounded so a pool this case does not control
-+  // cannot hold it open to the test budget.
-+  const requester = await hostTransport.loadNodeHttpRequester('http:');
-+  await new Promise<void>((resolve, reject) => {
-+    const request = requester.request(
-+      { host: '127.0.0.1', port, path: '/health', method: 'GET', timeout: 2_000 },
-+      (res) => {
-+        res.resume();
-+        res.on('end', resolve);
-+      },
-+    );
-+    request.on('timeout', () => {
-+      request.destroy(new Error(`the prime reached no daemon on port ${port}`));
-+    });
-+    request.on('error', reject);
-+    request.end();
-+  });
-+  // A pool that took nothing in would leave the probe with nothing to ride, and a `reachable: false`
-+  // verdict would then mean nothing.
-+  assert.ok(
-+    freeSocketCountFor(http.globalAgent, port) > 0,
-+    'the prime left a keep-alive socket in the pool for this endpoint',
-+  );
-+
-+  // A host that refuses a connect answers it immediately, with no round trip: the socket ends with
-+  // the errno and carries no request. The connect is the real one, so the socket has a handle and the
-+  // errno reaches the requester — destroying a socket that never connected reports only a closed
-+  // socket. The refusal lands on a later turn, after the requester has put its listener on it.
-+  const realConnect = net.Socket.prototype.connect;
-+  connect = vi.spyOn(net.Socket.prototype, 'connect').mockImplementation(function (
-+    this: net.Socket,
-+    ...args: Parameters<net.Socket['connect']>
-+  ) {
-+    const socket = realConnect.apply(this, args as never) as net.Socket;
-+    setImmediate(() => socket.destroy(Object.assign(new Error('EPERM'), { code: 'EPERM' })));
-+    return socket;
-+  });
-+
-+  assert.deepEqual(
-+    await probeDaemonReachability({ token: 'secret', pid: 1, httpPort: port }, 'http'),
-+    { reachable: false, denial: { errno: 'EPERM', transport: 'http', port } },
-+  );
-+  assert.deepEqual(askedUrls, ['/health'], 'only the prime reached the daemon');
-+
-+  // The primed socket is back in the pool now, pointed at a server about to close. Drop this
-+  // endpoint's entry so nothing downstream rides it.
-+  destroyPooledSockets(http.globalAgent, port);
-+});
-+
-+/** Drops the keep-alive sockets the pool holds for one loopback port, and only those. */
-+function destroyPooledSockets(agent: http.Agent, port: number): void {
-+  // Node types the pool as read-only, and this is the one place a test has to empty it.
-+  const free = agent.freeSockets as Record<string, net.Socket[] | undefined>;
-+  for (const [key, sockets] of Object.entries(free)) {
-+    if (!isPooledEndpointForPort(key, port)) continue;
-+    for (const socket of sockets ?? []) socket
-```
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-timeout-route.test.ts` (modified, +48/-0)
-```diff
-@@ -514,6 +514,54 @@ test('request-timeout route: an attach client leaves a daemon that answers no pr
+@@ -423,7 +423,7 @@ extension RunnerTests {
+     penaltyTarget: SnapshotProbePenaltyTarget,
+     options: PresentationOptions
+   ) -> DataPayload? {
+-    boundedBlockingSystemAlertSnapshotBody(
++    boundedSystemModalProbe(
+       deadline: deadline,
+       penaltyTarget: penaltyTarget
+     ) { probeDeadline in
+@@ -436,16 +436,12 @@ extension RunnerTests {
+     }
    }
- });
  
-+// A sandboxed client whose RPC times out AND whose probe connect the host refused holds no evidence
-+// about the daemon, so the timeout's own hint must not claim its session survived. The refusal is the
-+// finding worth reporting: it replaces the timeout's reason and carries the shared host-access hint.
-+// EPERM and EACCES cannot be produced by a stand-in server, so the probe seam answers with the refusal
-+// this client's host really gave it.
-+test('a timeout whose liveness probe the host refused reports the refusal, not a kept-alive session', async (t) => {
-+  if (await skipWhenLoopbackUnavailable(t)) return;
-+  const daemon = await startStandIn('socket', 'refuse');
-+  const paths = dummyStatePaths();
-+  const info = await registeredOwner(paths, daemon.port, 'socket');
-+  const liveness = await import('../daemon-client-liveness-probe.ts');
-+  vi.spyOn(liveness, 'answersLivenessProbe').mockResolvedValue({
-+    reachable: false,
-+    denial: { errno: 'EPERM', transport: 'socket', port: daemon.port },
-+  });
-+  try {
-+    const error = await expectRouteError(
-+      sendRequest(
-+        info,
-+        buildRequest(RESET_POLICY_COMMAND, undefined),
-+        'socket',
-+        paths,
-+        TIMEOUT_MS,
-+        { host: createTestHostEnvironment() },
-+      ),
-+      /sandbox around this command/,
-+    );
-+
-+    assert.equal(error.details?.reason, 'daemon-connect-denied');
-+    assert.equal(error.details?.errno, 'EPERM');
-+    assert.equal(error.details?.port, daemon.port);
-+    // The refusal replaces the timeout's REASON, not its facts: this request had already been written,
-+    // so the error still says the daemon may have run it. Without `daemonRequestSent` the disclosure
-+    // seam would call a request that dispatched `no`, and a retrying caller would run it twice.
-+    assert.equal(error.details?.daemonRequestSent, true);
-+    assert.equal(error.details?.dispatched, 'unknown');
-+    assert.ok(
-+      !/kept alive|survive/i.test(String(error.details?.hint)),
-+      'the hint claims no session this client could not have reached',
-+    );
-+    assert.equal(isProcessAlive(info.pid), true, 'a refused probe authorizes no signal');
-+    assert.ok(fs.existsSync(paths.infoPath), 'the registration is left in place');
-+    assert.ok(fs.existsSync(paths.lockPath), 'the lock is left in place');
-+  } finally {
-+    await closeLoopbackServer(daemon.server);
-+  }
-+});
-+
- test('request-timeout route: the reset acts on the resolved state paths, not the request flags', async (t) => {
-   if (await skipWhenLoopbackUnavailable(t)) return;
-   // Path resolution happens upstream of `sendRequest`, which receives the state paths the caller
+-  /// The real bounding/hook machinery used by `boundedBlockingSystemAlertSnapshot` above: the
+-  /// probe closure it's given always calls `self.blockingSystemAlertSnapshot` in production, and
+-  /// in unit-test builds may first consult `systemModalProbeOverrideForTesting`. Keeping this in
+-  /// one place means the main-thread dispatch and its penalty hook can never drift between what
+-  /// production runs and what the unit tests exercise.
+-  private func boundedBlockingSystemAlertSnapshotBody(
++  /// Bounds both the capture and tap-routing probes and accounts for abandoned XCTest work.
++  func boundedSystemModalProbe<Result>(
+     deadline: Date,
+     penaltyTarget: SnapshotProbePenaltyTarget,
+-    probe: @escaping @MainActor (Date) throws -> DataPayload?
+-  ) -> DataPayload? {
++    probe: @escaping @MainActor (Date) throws -> Result?
++  ) -> Result? {
+     #if os(macOS)
+       return nil
+     #else
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-transport.test.ts` (modified, +43/-7)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/UnitTests/RunnerTests+CommandDispatchTests.swift` (modified, +26/-7)
 ```diff
-@@ -23,8 +23,8 @@ import {
- } from '@agent-device/contracts/daemon-http';
- import { sendToDaemon } from '../index.ts';
- import {
--  canConnect,
-   isDaemonTransportUnavailableError,
-+  probeDaemonReachability,
-   sendRequest,
- } from '../daemon-client-transport.ts';
- import { DAEMON_UNAVAILABLE_REASONS } from '../daemon-lifecycle-errors.ts';
-@@ -62,7 +62,13 @@ test('auto health probing reserves time for a healthy fallback when HTTP hangs',
-     const httpPort = await listenOnLoopback(httpServer);
-     const port = await listenOnLoopback(socketServer);
-     assert.equal(
--      await canConnect({ token: 'secret', pid: 1, transport: 'http', httpPort, port }, 'auto', 120),
-+      (
-+        await probeDaemonReachability(
-+          { token: 'secret', pid: 1, transport: 'http', httpPort, port },
-+          'auto',
-+          120,
-+        )
-+      ).reachable,
-       true,
-     );
-   } finally {
-@@ -71,6 +77,34 @@ test('auto health probing reserves time for a healthy fallback when HTTP hangs',
+@@ -477,7 +477,7 @@ extension RunnerTests {
+ 
+     let preparation = prepareActiveCommandContext(
+       command: tap,
+-      routeToSpringboard: shouldRouteToSpringboardBlockingSystemModal(tap)
++      routeToSpringboard: try XCTUnwrap(springboardBlockingSystemModalRoute(tap))
+     )
+ 
+     guard case .context(let context) = preparation else {
+@@ -487,6 +487,25 @@ extension RunnerTests {
+     XCTAssertTrue(context.app === springboard)
    }
- });
  
-+// A reachability probe shape that a boolean "unreachable" would report wrongly, and that a caller
-+// reads before it retires a daemon: a fallback leg that answers AFTER the deadline must not bury the
-+// refusal the first leg already proved.
-+test('a fallback leg answering past the deadline still reports the first leg as a denial', async () => {
-+  const probe = await import('../daemon-client-loopback-probe.ts');
-+  const denial = { errno: 'EPERM', transport: 'socket', port: 41_234 } as const;
-+  // "Late" is spent, not faked: the budget is 20 ms and the socket leg answers after 40 ms, so the
-+  // deadline has provably passed by the time the fallback's answer lands.
-+  const socketLeg = vi.spyOn(probe, 'probeLoopbackPort').mockImplementation(async () => {
-+    await sleep(40);
-+    return { reachable: false, denial };
-+  });
-+  const httpLeg = vi.spyOn(probe, 'probeHttpEndpoint').mockResolvedValue({ reachable: true });
-+  try {
-+    assert.deepEqual(
-+      await probeDaemonReachability(
-+        { token: 'secret', pid: 1, transport: 'dual', port: 41_234, httpPort: 41_235 },
-+        'auto',
-+        20,
-+      ),
-+      { reachable: false, denial },
-+    );
-+  } finally {
-+    socketLeg.mockRestore();
-+    httpLeg.mockRestore();
-+  }
-+});
++  @MainActor
++  func testCoordinateTapRefusesDispatchWhenModalQueryFails() throws {
++    modalElementsQueryOverrideForTesting = {
++      NSException(name: .internalInconsistencyException, reason: "injected modal query failure", userInfo: nil).raise()
++      return []
++    }
++    defer { modalElementsQueryOverrideForTesting = nil }
++    let tap = try runnerCommandFixture(
++      #"{"command":"tap","commandId":"unreadable-modal-tap","x":10,"y":20}"#
++    )
 +
- test('the health deadline includes requester loading and forbids a late request', async (t) => {
-   if (await skipWhenLoopbackUnavailable(t)) return;
-   let requests = 0;
-@@ -93,10 +127,12 @@ test('the health deadline includes requester loading and forbids a late request'
-   try {
-     const httpPort = await listenOnLoopback(server);
-     let settled = false;
--    probing = canConnect({ token: 'secret', pid: 1, httpPort }, 'http', 40).then((reachable) => {
--      settled = true;
--      return reachable;
--    });
-+    probing = probeDaemonReachability({ token: 'secret', pid: 1, httpPort }, 'http', 40).then(
-+      (probe) => {
-+        settled = true;
-+        return probe.reachable;
-+      },
-+    );
-     await sleep(90);
-     assert.equal(settled, true, 'loading must not extend the probe deadline');
-     assert.equal(await probing, false);
-@@ -560,7 +596,7 @@ test.for([
++    let response = try execute(command: tap)
++
++    XCTAssertEqual(response.error?.code, RunnerWireErrorCode.alertUnresolved)
++    guard case .execute = commandJournal.accept(command: tap) else {
++      return XCTFail("a tap refused before dispatch must leave its command ID executable")
++    }
++  }
++
+   func testExecuteDispatchedReturnsBusyBeforeBlockingSystemModalProbeDrains() throws {
+     app.launch()
+     MainActor.assumeIsolated {
+@@ -498,7 +517,7 @@ extension RunnerTests {
+         mainOwned.app = nil
+         mainOwned.bundleId = nil
+       }
+-      systemModalProbeOverrideForTesting = nil
++      modalElementsQueryOverrideForTesting = nil
+       clearSnapshotXCTestChannelPenalty(reason: "test-cleanup")
+       app.terminate()
+     }
+@@ -516,10 +535,10 @@ extension RunnerTests {
+     let verificationFinished = expectation(description: "command recovery and modal probe drain verified")
+     let probeReleaseGate = DispatchSemaphore(value: 0)
+     let commandFinishedGate = DispatchSemaphore(value: 0)
+-    systemModalProbeOverrideForTesting = { _ in
++    modalElementsQueryOverrideForTesting = {
+       probeStarted.fulfill()
+       _ = probeReleaseGate.wait(timeout: .now() + 15)
+-      return DataPayload(message: "late system modal")
++      return []
+     }
  
- test('an endpoint missing for the requested transport rejects with a typed reason the classifier accepts', async () => {
-   const socketOnly = { port: 1, token: 't', pid: 1 };
--  const error = await canConnect(socketOnly, 'http').then(
-+  const error = await probeDaemonReachability(socketOnly, 'http').then(
-     () => undefined,
-     (error: unknown) => error,
-   );
+     let command = try runnerCommandFixture(
+@@ -586,7 +605,7 @@ extension RunnerTests {
+     snapshotXCTestPenaltyWarmupExemption.isPending = false
+     clearSnapshotXCTestChannelPenalty(reason: "test-setup")
+     defer {
+-      systemModalProbeOverrideForTesting = nil
++      modalElementsQueryOverrideForTesting = nil
+       clearSnapshotXCTestChannelPenalty(reason: "test-cleanup")
+       MainActor.assumeIsolated {
+         invalidateCachedTarget(reason: "unit_test_cleanup")
+@@ -604,11 +623,11 @@ extension RunnerTests {
+ 
+     let probeStarted = expectation(description: "system-modal routing probe started")
+     let probeReleaseGate = DispatchSemaphore(value: 0)
+-    systemModalProbeOverrideForTesting = { _ in
++    modalElementsQueryOverrideForTesting = {
+       probeStarted.fulfill()
+       // Outlives the probe's own slice, so the abandonment hook is what arms the penalty.
+       _ = probeReleaseGate.wait(timeout: .now() + 15)
+-      return nil
++      return []
+     }
+     let tap = try runnerCommandFixture(
+       #"{"command":"tap","commandId":"tap-pending-target-write","x":10,"y":20}"#
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-launch-spec.test.ts` (modified, +118/-5)
+**File**: `contracts/fixtures/dispatch-disclosure.json` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,7 @@ import {
-   type DaemonReachability,
-   resolveLocalDaemonCodeIdentity,
- } from '../daemon-launch-spec.ts';
-+import type { DaemonProbeVerdict } from '../daemon-client-loopback-probe.ts';
- import { isSourceCheckoutProjectRoot, readVersion } from '@agent-device/host-kit/version';
- import { resetAllProcessMemosForTests } from '@agent-device/kernel/ttl-memo';
+@@ -226,7 +226,7 @@
+   {
+     "id": "ios-runner.reply.ALERT_UNRESOLVED",
+     "producer": "ios-runner",
+-    "trigger": "structured runner reply with code ALERT_UNRESOLVED: required alert acquisition failed, exhausted its deadline, or found an app surface without actionable controls, refused before any activation",
++    "trigger": "structured runner reply with code ALERT_UNRESOLVED: required alert acquisition failed, exhausted its deadline, or found an app surface without actionable controls and the runner refused before activation. A coordinate tap is refused before dispatch when the blocking system prompt probe is inconclusive",
+     "dispatched": "no"
+   },
+   {
+```
+
+**File**: `src/commands/schema/cli-help-workflows.ts` (modified, +1/-1)
+```diff
+@@ -131,7 +131,7 @@ Alerts:
+   If alert reports no alert but a sheet is visible, alert did not recognize it. Press the button by the ref snapshot -i prints (@e3 is an example):
+     agent-device snapshot -i
+     agent-device press @e3
+-  ALERT_UNRESOLVED means alert could not finish reading the prompt state or found an app alert, Safari dialog, or dismiss-popup window without actionable controls. Inspect it with screenshot, then snapshot -i.
++  ALERT_UNRESOLVED means alert could not finish reading the prompt state or found an app alert, Safari dialog, or dismiss-popup window without actionable controls. Inspect it with screenshot, then snapshot -i. On iOS, a coordinate press can also return ALERT_UNRESOLVED before tapping if the check for a blocking system prompt is inconclusive. Inspect the screen with screenshot before retrying.
+   Do not use settings permission to answer a dialog already on screen. Reserve settings permission for setup/resetting permission state before a flow.
  
-@@ -128,15 +129,37 @@ test('a version mismatch is decided without asking the client transport', async
-   const decision = await resolveDaemonTakeover(runningDaemon({ version: '0.0.1' }), {
-     onClientTransport: async () => {
-       asked = true;
--      return false;
-+      return silent;
-     },
--    onAnyAdvertisedTransport: async () => false,
-+    onAnyAdvertisedTransport: async () => silent,
-+    refusedByHost: async () => undefined,
-   });
- 
-   assert.equal(decision.kind, 'replace');
-   assert.equal(asked, false);
- });
- 
-+// The guard a replacement asks for is a PERMISSION question, not a liveness one: it must be a bare
-+// connect, so it costs no health request, no retry and no wait step. Reaching for the reachability
-+// probe here would put a `/health` request and the probe's retries on every mismatched-daemon takeover.
-+test('the guard before a replacement asks only whether the host refuses the connect', async () => {
-+  let probedLiveness = 0;
-+  const decision = await resolveDaemonTakeover(runningDaemon({ version: '0.0.1' }), {
-+    onClientTransport: async () => {
-+      probedLiveness += 1;
-+      return silent;
-+    },
-+    onAnyAdvertisedTransport: async () => {
-+      probedLiveness += 1;
-+      return silent;
-+    },
-+    refusedByHost: async () => undefined,
-+  });
-+
-+  assert.equal(decision.kind, 'replace');
-+  assert.equal(probedLiveness, 0, 'a version mismatch is replaced without a reachability probe');
-+});
-+
- test('a newer daemon alive only on a transport the client does not prefer is still refused', async () => {
-   assert.deepEqual(
-     await resolveDaemonTakeover(runningDaemon({ version: '999.0.0' }), onlyOnAnotherTransport()),
-@@ -156,6 +179,58 @@ test('a same-version daemon the client transport cannot reach is replaced', asyn
-   );
- });
- 
-+test('a same-version daemon the host refused to connect to is not judged unreachable', async () => {
-+  useClientTree(false);
-+
-+  assert.deepEqual(
-+    await resolveDaemonTakeover(runningDaemon({ codeOrigin: 'installed' }), denied()),
-+    { kind: 'connectDenied', denial: DENIAL },
-+  );
-+});
-+
-+// The unreachable branch retires too, so it asks the same permission question even when the client's
-+// own transport leg answered only silence: a managed client pinned to a leg the daemon does not serve
-+// would otherwise replace a daemon it was never allowed to reach.
-+test('a daemon unreachable on the client transport but refused by the host is not replaced', async () => {
-+  useClientTree(false);
-+
-+  assert.deepEqual(
-+    await resolveDaemonTakeover(
-+      runningDaemon({ codeOrigin: 'installed' }),
-+      silentButRefusedOnTheGuard(),
-+    ),
-+    { kind: 'connectDenied', denial: DENIAL },
-+  );
-+});
-+
-+// A replacement retires a live process, so no branch of the ladder may answer it on the record alone.
-+// Before this, only a NEWER daemon was probed: an older or code-mismatched one was replaced without
-+// ever being seen, which let a client whose sandbox refuses the connect kill a healthy daemon.
-+test('a version mismatch the host refused to probe is a denial, not a replacement', async () => {
-+  assert.deepEqual(await resolveDaemonTakeover(runningDaemon({ version: '0.0.1' }), denied()), {
-+    kind: 'connectDenied',
-+    denial: DENIAL,
-+  });
-+});
-+
-+test('a code mismatch the host refused to probe is a denial, not a replacement', async () => {
-+  useClientTree(false);
-+
-+  assert.deepEqual(
-+    await resolveDaemonTakeover(runningDaemon({ codeOrigin: 'checkout' }), denied()),
-+    { kind: 'connectDenied', denial: DENIAL },
-+  );
-+});
-+
-+// The refusal outranks the newer-daemon refusal: both stop the daemon being touched, and only
-+// `connectDenied` says the reason is this client's sandbox rather than the daemon's version.
-+test('a connect the host refused never reads as a newer daemon to refuse', async () => {
-+  assert.deepEqual(await resolveDaemonTakeover(runningDaemon({ version: '999.0.0' }), denied()), {
-+    kind: 'connectDenied',
-+    denial: DENIAL,
-+  });
-+});
-+
- test('a reachable daemon older than the client is replaced', async () => {
-   assert.deepEqual(await resolveDaemonTakeover(runningDaemon({ version: '0.0.1' }), reachable()), {
-     kind: 'replace',
-@@ -175,17 +250,55 @@ function useClientTree(sourceCheckout: boolean): void {
- }
- 
- function reachable(): DaemonReachability {
--  return { onClientTransport: async () => true, onAnyAdvertisedTransport: async () => true };
-+  return {
-+    onClientTransport: async () => answered,
-+    onAnyAdvertisedTransport: async () => answered,
-+    refusedByHost: async () => undefined,
-+  };
- }
- 
- function unreachab
+ Diagnostics and traces:
+```
+
+**File**: `website/docs/docs/commands.md` (modified, +1/-1)
+```diff
+@@ -964,7 +964,7 @@ Handle system alerts:
+ - `accept` and `dismiss` are sent once and never replayed, even if the response is lost. A closed alert does not prove that a permission was granted, so verify the app outcome.
+ - `accept` picks the lasting grant, such as `Allow While Using App` over `Allow Once`, or "Allow all" on Android's partial-media sheet. On iOS, `dismiss` presses only a recognized decline button, such as `Cancel` or `Don't Allow`. iOS simulators also recognize these labels in the device's preferred languages; on physical iOS devices, tvOS, and visionOS the runner cannot read the OS strings, so it recognizes the system prompts' Simplified Chinese wording from a built-in table, at the rank of the English label each entry translates; wording the table does not cover stays unknown.
+ - On iOS and Android, an unrecognized or ambiguous button fails with `ALERT_BUTTON_NOT_FOUND` or `alert_button_undecided`, and nothing is pressed. Read the labels with `alert get`, then press your choice with `snapshot -i` and `press @ref`. macOS falls back to the default or cancel button, then the first or last button.
+-- `ALERT_UNRESOLVED` means the runner found an alert it cannot act on. Inspect it with `screenshot` and `snapshot -i`, then `press @ref` on the visible button.
++- With `alert`, `ALERT_UNRESOLVED` means the runner could not finish reading the prompt or found one without actionable controls. Inspect it with `screenshot` and `snapshot -i`, then `press @ref` if the visible button has a ref. On iOS, the same error can stop a coordinate press before it taps when the check for a blocking system prompt is inconclusive. Inspect the screen with `screenshot` before retrying.
+ - `alert-window-expired`, `ALERT_CONFIRMATION_UNAVAILABLE`, `ALERT_DEADLINE_EXCEEDED`, and `dispatched: unknown` mean the press may have happened. Run `alert get` before you act again.
+ - An `alert get` that fails with `runner_main_thread_timeout` does not mean there is no alert. Run `alert get` again.
+ - A screen with no alert answers `alert get --json` with `status`: `none`, on every platform that serves `alert`. Branch on `status`, not on the message.
 ```
 
 ---
 
-### Incident Patch 2: `5d6c2f4b` (2026-11-25)
-**Commit Message**: fix(ios): read and press deep trees on physical devices through private AX (#5093)
+### Incident Patch 2: `e3efaa73` (2026-12-04)
+**Commit Message**: fix(ios): refuse a press when a hit test shows another element receives the touch (#5370)
 
-* fix(ios): recover deep trees on physical devices through the private-AX tier
+* fix(ios): refuse a press when a hit test shows another element receives the touch
 
-On a physical iPad, one deep screen failed every snapshot tier with
-kAXErrorIllegalArgument. The AX server limits the depth of each snapshot
-request, and XCUIElement.snapshot() and the query sweep both ask for the
-whole tree in one request. The runner's private-AX tier already works
-around this limit: it steps down a depth ladder and re-roots requests at
-the depth-capped frontier nodes. It was compiled for iOS Simulators only.
+On an iOS simulator, admission now reads what a touch at the tap point
+reaches before every daemon-resolved press. The runner hit-tests through
+testmanagerd and walks up to the first element that holds the target.
+Another receiver refuses with target_covered, a nested touch control with
+target_not_hittable, and a read that cannot tell with
+target_receiver_unconfirmed. Physical devices read nested controls only.
 
-The tier uses only XCTest's own in-process AX client
-(XCUIDevice.accessibilityInterface, requestSnapshotForElement), which is
-also present on a device. So the runner now offers it on iOS physical
-devices too. tvOS, visionOS, watchOS, and macOS still do not get it: a
-new otherApplePlatform environment keeps them on the XCTest backends,
-which is what they had when they were mapped to physicalDevice.
+Fixes #5367
 
-Consequences on a physical device: a capture that the tree and query
-tiers cannot serve falls through to private AX, and a penalized XCTest
-channel defers to private AX instead of a bounded XCTest probe
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+AXSnapshotFallback.swift` (modified, +28/-13)
+* test(provider-scenarios): type the touch receiver result request
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(ios): confirm the touch receiver by name and nested frame
+
+The smoke press on `automation-press` refused as covered by itself: the
+snapshot clips a partly scrolled-out rect to the visible area, and the live
+hit test answers the whole frame. A named target now needs an element that
+carries its identifier (or its label when either side has no identifier)
+and whose frame nests with the snapshot rect. An element witho
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.h` (modified, +10/-0)
 ```diff
-@@ -166,7 +166,7 @@ extension RunnerTests {
-     hint: CaptureHint,
-     deadline: Date = .distantFuture
-   ) -> SnapshotAcquisition? {
--    #if os(iOS) && targetEnvironment(simulator)
-+    #if os(iOS)
-       let app = target.app
-       let requestedDepth = hint.rawTraversalDepth ?? 64
-       // An explicit --depth request is honored as asked: no accepted-depth
-@@ -220,6 +220,7 @@ extension RunnerTests {
-       let viewport = privateAXSnapshotViewport(
-         app: app,
-         bundleId: target.bundleId,
-+        soleScreenSize: target.soleScreenSize,
-         rootFrame: rootFrame
-       )
-       let nodes = privateAXAcquisition(
-@@ -275,14 +276,15 @@ extension RunnerTests {
+@@ -107,6 +107,16 @@ FOUNDATION_EXPORT NSString *const RunnerAXSnapshotCustomActionsBlockedKey;
+ + (NSInteger)processIdentifierOfElementAtPoint:(CGPoint)point
+   NS_SWIFT_NAME(processIdentifierOfElement(at:));
  
-   /// The app's reported viewport when XCTest can read it, else the bridge's own root frame. That root
-   /// is `.derived`, which cannot establish a screen origin or anchor a rotation, so its local
--  /// coordinates cannot authorize input (#4399), unless AXRuntime proves the app fills the screen.
-+  /// coordinates cannot authorize input (#4399), unless the root is the full-screen proof frame.
-   private func privateAXSnapshotViewport(
-     app: XCUIApplication,
-     bundleId: String?,
-+    soleScreenSize: CGSize,
-     rootFrame: CGRect
-   ) -> SnapshotViewport {
-     let fallback = {
--      let fullScreenFrame = Self.fullScreenFrame(of: app)
-+      let fullScreenFrame = Self.fullScreenFrame(of: app, soleScreenSize: { soleScreenSize })
-       let viewport = Self.privateAXRootViewport(rootFrame: rootFrame, fullScreenFrame: fullScreenFrame)
-       let kind: String
-       switch viewport {
-@@ -319,19 +321,32 @@ extension RunnerTests {
-     }
++/// The element that testmanagerd hit-tests at a screen point, then its accessibility ancestors,
++/// nearest first. Each entry holds `rect` and, when set, `identifier` and `label`. The walk
++/// ends at the first element larger than `targetFrame` that holds it, or at the root. Call it
++/// on the main thread. Nil when the hit test or any read fails, when the walk visits
++/// `RunnerAXTouchReceiverMaxElements` (32) elements without ending, or when it does not end
++/// within one second.
+++ (nullable NSArray<NSDictionary<NSString *, id> *> *)touchReceiverChainAtPoint:(CGPoint)point
++                                                                    targetFrame:(CGRect)targetFrame
++  NS_SWIFT_NAME(touchReceiverChain(at:targetFrame:));
++
+ /// The frontier-extension loop, exposed for the runner unit bundle: a frontier whose element
+ /// vanished or whose re-rooted request fails must count as missed, never as drained.
+ + (nullable NSDictionary *)extendSnapshotFrontiers:(NSMutableArray<RunnerAXSnapshotFrontier *> *)frontiers
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.m` (modified, +144/-16)
+```diff
+@@ -29,6 +29,12 @@
+ // swallow the whole capture's budget and starve every remaining candidate.
+ static const NSTimeInterval RunnerAXCustomActionReadTimeout = 1.0;
+ static const NSTimeInterval RunnerAXElementAtPointTimeout = 1.0;
++// Bounds the whole touch receiver walk: the hit test and every read of every element it visits.
++static const NSTimeInterval RunnerAXTouchReceiverTimeout = 1.0;
++// The walk visits the hit element and at most this many ancestors in all.
++static const NSUInteger RunnerAXTouchReceiverMaxElements = 32;
++// Points by which an element's frame may miss the target's and still hold it.
++static const CGFloat RunnerAXTouchReceiverFrameTolerance = 1.0;
+ 
+ // The AX call is a synchronous XPC round trip that cannot be cancelled once issued, so the
+ // timeout above only frees the caller — the call keeps running. Containment needs both parts:
+@@ -716,36 +722,158 @@ + (NSInteger)processIdentifierForApplication:(XCUIApplication *)application
+ 
+ + (NSInteger)processIdentifierOfElementAtPoint:(CGPoint)point
+ {
+-  // The AX client's own hit test is macOS-only; on iOS the runner daemon session asks testmanagerd.
++  NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:RunnerAXElementAtPointTimeout];
++  id element = [self elementAtPoint:point before:deadline];
++  return nil == element ? 0 : [self integerFrom:element selectorName:@"processIdentifier"];
++}
++
++// Sends one request to testmanagerd through the runner daemon session and waits for its reply until
++// `deadline`. The session replies on its own queue, so the wait blocks only the caller. On timeout
++// the box is never read, so a late reply cannot race this thread. Nil on timeout, when the session
++// lacks `selector`, when the send raises, or when the reply carries nothing.
+++ (nullable id)daemonSessionReplyTo:(SEL)selector
++                             before:(NSDate *)deadline
++                               send:(void (^)(id session, void (^reply)(id _Nullable value)))send
++{
+   Class sessionClass = NSClassFromString(@"XCTRunnerDaemonSession");
+   id session = [self objectFrom:sessionClass selectorName:@"sharedSession"];
+-  SEL selector = NSSelectorFromString(@"requestElementAtPoint:reply:");
+   if (nil == session || ![session respondsToSelector:selector]) {
+-    return 0;
++    return nil;
    }
+-  // The reply is asynchronous, so the wait is bounded. On timeout the box is never read, so a late
+-  // reply cannot race this thread.
+   NSMutableArray *box = [NSMutableArray array];
+   dispatch_semaphore_t finished = dispatch_semaphore_create(0);
+-  typedef void (*RunnerAXElementAtPointMsgSend)(id, SEL, CGPoint, void (^)(id, NSError *));
+-  RunnerAXElementAtPointMsgSend send = (RunnerAXElementAtPointMsgSend)objc_msgSend;
+   @try {
+-    send(session, selector, point, ^(id element, NSError *error) {
+-      if (nil != element) {
+-        [box addObject:element];
++    send(session, ^(id value) {
++      if (nil != value) {
++        [box addObject:value];
+       }
+       dispatch_semaphore_signal(finished);
+     });
+   } @catch (NSException *exception) {
+-    return 0;
++    return nil;
+   }
++  NSTimeInterval remaining = MAX(0, deadline.timeIntervalSinceNow);
+   long waited = dispatch_semaphore_wait(
+-    finished,
+-    dispatch_time(DISPATCH_TIME_NOW, (int64_t)(RunnerAXElementAtPointTimeout * NSEC_PER_SEC)));
+-  if (waited != 0 || nil == box.firstObject) {
+-    return 0;
++    finished, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(remaining * NSEC_PER_SEC)));
++  return waited == 0 ? box.firstObject : nil;
++}
++
++// The AX client's own hit test is macOS-only; on iOS the runner daemon session asks testmanagerd,
++// which answers on a physical device too.
+++ (nullable id)elementAtPoint:(CGPoint)point before:(NSDate *)deadline
++{
++  SEL selector = NSSelectorFromString(@"requestElementAtPoint:reply:");
++  return [self daemonSessionReplyTo:selector
++                             before:deadline
++                               send:^(id session, void (^reply)(id)) {
++    typedef void (*RunnerAXElementAtPointMsgSend)(id, SEL, CGPoint, void (^)(id, NSError *));
++    ((RunnerAXElementAtPointMsgSend)objc_msgSend)(session, selector, point, ^(id element, NSError *error) {
++      reply(element);
++    });
++  }];
++}
++
++// The AX client's synchronous read waits on this request for the AX IPC timeout (60 seconds by
++// default) with no shorter bound, so the walk sends it directly and bounds the wait itself.
+++ (nullable NSDictionary *)attributes:(NSArray<NSString *> *)attributes
++                            ofElement:(id)element
++                               before:(NSDate *)deadline
++{
++  SEL selector = NSSelectorFromString(@"fetchAttributes:forElement:reply:");
++  id values = [self daemonSessionReplyTo:selector
++                                  before:deadline
++                                    send:^(id session, void (^reply)(id)) {
++    typedef void (*RunnerAXFetchAttributesMsgSend)(id, SEL, id, id, void (^)(id, NSError *));
++    ((RunnerAXFetchAttributesMsgSend
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerSurfacePolicy.swift` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ extension CommandType {
+     switch self {
+     case .mouseClick, .remotePress, .desktopScroll, .snapshotBridge, .home, .rotate,
+       .actionButton, .volumeUp, .volumeDown, .lockScreen, .unlockScreen, .keyboardReturn,
+-      .recordStop, .status, .uptime, .appState, .pasteboardWrite, .activate, .terminate,
++      .recordStop, .status, .uptime, .appState, .touchReceiver, .pasteboardWrite, .activate, .terminate,
+       .targetReset, .shutdown:
+       return .none
+     case .tap, .longPress, .drag, .type, .swipe, .scroll, .findText, .querySelector, .readText,
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+AXSnapshotFallback.swift` (modified, +7/-3)
+```diff
+@@ -323,10 +323,14 @@ extension RunnerTests {
  
--  /// The screen's frame when AXRuntime reports `app` as the primary app filling it, else `.null`.
--  static func fullScreenFrame(of app: XCUIApplication) -> CGRect {
-+  /// The frame `app`'s root must equal, at the origin, to prove that the app fills the screen, else
-+  /// `.null` (`RunnerFullScreenProofFrame`). `soleScreenSize` is read only when the AXRuntime probe
-+  /// proves nothing.
-+  static func fullScreenFrame(of app: XCUIApplication, soleScreenSize: () -> CGSize) -> CGRect {
+   /// The frame `app`'s root must equal, at the origin, to prove that the app fills the screen, else
+   /// `.null` (`RunnerFullScreenProofFrame`). `soleScreenSize` is read only when the AXRuntime probe
+-  /// proves nothing.
+-  static func fullScreenFrame(of app: XCUIApplication, soleScreenSize: () -> CGSize) -> CGRect {
++  /// proves nothing. `evidence`, when set, receives what the probe proved.
++  static func fullScreenFrame(
++    of app: XCUIApplication,
++    soleScreenSize: () -> CGSize,
++    evidence: UnsafeMutablePointer<RunnerFullScreenEvidence>? = nil
++  ) -> CGRect {
      #if os(iOS)
--      return RunnerFullScreenApplicationFrame(app)
-+      return RunnerFullScreenApplicationFrame(app, soleScreenSize)
+-      return RunnerFullScreenApplicationFrame(app, soleScreenSize)
++      return RunnerFullScreenApplicationFrame(app, soleScreenSize, evidence)
      #else
        return .null
      #endif
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+CommandExecution.swift` (modified, +9/-0)
+```diff
+@@ -444,6 +444,15 @@ extension RunnerTests {
+         return try probeElementHittability(app: activeApp, selectorKey: selectorKey, selectorValue: selectorValue)
+       }
+       return try queryElement(app: activeApp, selectorKey: selectorKey, selectorValue: selectorValue)
++    case .touchReceiver:
++      guard let x = command.x, let y = command.y, let target = command.targetRect else {
++        return Response(ok: false, error: ErrorPayload(message: "touchReceiver requires x, y and targetRect"))
++      }
++      return probeTouchReceiver(
++        app: activeApp,
++        point: CGPoint(x: x, y: y),
++        targetFrame: target.cgRect
++      )
+     case .readText:
+       guard let x = command.x, let y = command.y else {
+         return Response(ok: false, error: ErrorPayload(message: "readText requires x and y"))
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Interaction.swift` (modified, +37/-0)
+```diff
+@@ -537,6 +537,43 @@ extension RunnerTests {
+     )
    }
  
--  /// The viewport a private AX root establishes without XCTest. A root that is exactly the screen
--  /// AXRuntime reports the app filling, at the origin, is `.reported`: two independent reads agree
--  /// that window space is screen space, as on every iPhone app. Any other root stays `.derived`,
--  /// including a placed iPad window's local root (#4399) and a root that is the screen rotated.
-+  /// The device's only screen in portrait points, read at most once per command
-+  /// (`soleDisplayPortraitSize`). `.zero` when the read fails or the platform has no such screen.
++  /// The pre-dispatch touch receiver read: what testmanagerd hit-tests at the tap point, walked up to
++  /// the first element that holds the target's frame. Snapshot rects and tap points are in the app's
++  /// space and the hit test is in screen space, so the read is measured only while the app fills
++  /// the screen.
 +  @MainActor
-+  func commandSoleScreenSize() -> CGSize {
-+    #if os(iOS)
-+      return soleDisplayPortraitSize() ?? .zero
-+    #else
-+      return .zero
-+    #endif
++  func probeTouchReceiver(app: XCUIApplication, point: CGPoint, targetFrame: CGRect) -> Response {
++#if os(iOS)
++    var evidence = RunnerFullScreenEvidence.unknown
++    let fullScreenFrame = Self.fullScreenFrame(
++      of: app,
++      soleScreenSize: { commandSoleScreenSize() },
++      evidence: &evidence
++    )
++    if let read = Self.unmeasuredTouchReceiverRead(fullScreenFrame: fullScreenFrame, evidence: evidence) {
++      return Response(ok: true, data: DataPayload(receiverRead: read))
++    }
++    if let chain = RunnerAXSnapshotBridge.touchReceiverChain(at: point, targetFrame: targetFrame) {
++      let elements = chain.compactMap(TouchReceiverElementPayload.init)
++      if elements.count == chain.count {
++        return Response(ok: true, data: DataPayload(receiverRead: "measured", receiverChain: elements))
++      }
++    }
++#endif
++    return Response(ok: true, data: DataPayload(receiverRead: "failed"))
 +  }
 +
-+  /// The viewport a private AX root establishes without XCTest. A root that is exactly the
-+  /// full-screen proof frame, at the origin, is `.reported`: two independent reads agree that window
-+  /// space is screen space, as on every iPhone app. Any other root stays `.derived`, including a
-+  /// placed iPad window's local root (#4399) and a root that is the screen rotated.
-   static func privateAXRootViewport(rootFrame: CGRect, fullScreenFrame: CGRect) -> SnapshotViewport {
-     // CONSERVATIVE: orientation is unknown here, so a landscape root (the portrait screen with width
-     // and height swapped) stays `.derived` rather than guess which way to rotate it.
-@@ -341,9 +356,9 @@ extension RunnerTests {
-     return .reported(box: rootFrame, interfaceOrientation: RunnerInterfaceOrientation.unknown)
-   }
- 
--  /// True when `frame` is exactly the screen AXRuntime reports the app filling, at the origin: the one
--  /// case where window space is screen space without a live XCTest read. `fullScreenFrame` is `.null`
--  /// when the app does not fill the screen.
-+  /// True when `frame` is exactly the full-screen proof frame, at the origin: the one case where
-+  /// window space is screen space without a live XCTest read. `fullScreenFrame` is `.null` when no
-+  /// read proves that the app fills the screen.
-   static func isFullScreenAtOrigin(_ frame: CGRect, fullScreenFrame: CGRect) -> Bool {
-     !fullScreenFrame.isNull && frame.origin == .zero && frame == fullScreenFrame
-   }
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+SnapshotAcquisition.swift` (modified, +5/-3)
-```diff
-@@ -145,7 +145,9 @@ extension RunnerTests {
-     if requestLitPanel == nil,
-       let frame = Self.fullScreenWindowFrame(
-         windowFrames: rootSnapshot.children.filter { $0.elementType == .window }.map(\.frame),
--        fullScreenFrame: Self.fullScreenFrame(of: app)
-+        fullScreenFrame: Self.fullScreenFrame(of: app) {
-+          (try? runOnMainActor { self.commandSoleScreenSize() }.get()) ?? .zero
-+        }
-       )
-     {
-       return .reported(box: frame, interfaceOrientation: capturedInterfaceOrientation(app: app))
-@@ -154,10 +156,10 @@ extension RunnerTests {
-   }
- 
-   /// The first usable window frame of a snapshot, the window `resolveRunnerWindowElement` resolves,
--  /// when it is exactly the screen AXRuntime reports the app filling, at the origin. Nil keeps the
-+  /// when it is exactly the full-screen proof frame, at the origin. Nil keeps the
-   /// live read: a placed iPad window (#4399), an offset window, and a landscape window, whose frame
-   /// is the portrait screen with width and height swapped.
--  /// `fullScreenFrame` runs its AXRuntime probe only once a usable window is found.
-+  /// `fullScreenFrame` runs its probe only once a usable window is found.
-   static func fullScreenWindowFrame(windowFrames: [CGRect], fullScreenFrame: @autoclosure () -> CGRect) -> CGRect? {
-     guard
-       let window = windowFrames.first(where: { !$0.isEmpty }),
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+SnapshotBackendCapabilities.swift` (modified, +6/-2)
-```diff
-@@ -3,6 +3,8 @@ import XCTest
- enum SnapshotBackendEnvironment {
-   case simulator
-   case physicalDevice
-+  /// tvOS, visionOS, watchOS, and macOS builds of the runner.
-+  case otherApplePlatform
- }
- 
- /// How a backend's acquisition relates to a regular `--depth` request. Every backend serves the
-@@ -72,8 +74,10 @@ enum SnapshotBackendKind: String, CaseIterable {
-   var isAvailableOnCurrentPlatform: Bool {
-     #if os(iOS) && targetEnvironment(simulator)
-       return isAvailable(on: .simulator)
--    #else
-+    #elseif os(iOS)
-       return isAvailable(on: .physicalDevice)
-+    #else
-+      return isAvailable(on: .otherApplePlatform)
-     #endif
-   }
- 
-@@ -82,7 +86,7 @@ enum SnapshotBackendKind: String, CaseIterable {
-     case .recursiveTree, .querySweep:
-       return true
-     case .privateAX:
--      return environment == .simulator
-+      return environment != .otherApplePlatform
-     }
-   }
- }
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+SnapshotCapturePlan.swift` (modified, +3/-2)
-```diff
-@@ -153,8 +153,9 @@ extension RunnerTests {
-     let suppressXCTestPenalty = snapshotXCTestPenaltyWarmupExemption.consume()
-     var xCTestTierRan = false
- 
--    // Reorder is iOS-only: physical devices have no independent semantic backend, so a penalized
--    // channel there uses the bounded probe instead of deferral.
-+    // Only iOS runners penalize the channel. Every iOS runner, Simulator or physical device, has
-+    // the private-AX backend, so a penalized regular visible plan defers to it. Raw and lit-panel
-+    // plans keep their order.
-     var xCTestChannelPenalized = false
-     var breakerPenalized = false
-     var xCTestRecoveryProbeDue = false
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+SnapshotCaptureTarget.swift` (modified, +5/-0)
-```diff
-@@ -17,6 +17,11 @@ struct SnapshotCaptureTarget {
-   /// Set on an observe-only capture, whose answer asserts app provenance: the system-alert tier then
-   /// refuses the capture instead of answering with the SpringBoard tree (#3348).
-   var refusesSystemAlertSubstitution = false
-+  /// The device's only screen in portrait points, read on main because `XCUIScreen` is main-actor
-+  /// isolated. The off-main private-AX tier proves a full-screen root against it. `.zero` when the read
-+  /// failed, the platform has no such screen, or the request names a lit panel (its plan has no
-+  /// private-AX tier).
-+  var soleScreenSize: CGSize = .zero
- }
- 
- /// The system-alert tier would have answered a capture that must come from the app.
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+SnapshotExecution.swift` (modified, +6/-0)
-```diff
-@@ -33,6 +33,12 @@ extension RunnerTests {
-           )
-         target.litPanelSurface = self.litPanelState.surface
-         target.refusesSystemAlertSubstitution = context.observation != nil
-+        // Snapshot commands skip `executePrepared`, which starts every other command without a
-+        // cached screen size, so a display change between snapshots is read again.
-+        self.mainOwned.soleDisplayPortraitSize = nil
-+        if self.requestLitPanel == nil {
-+          target.soleScreenSize = self.commandSoleScreenSize()
-+        }
-         return .capture(
-           target,
-           systemSurface: context.systemSurface,
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerXCTestEventBridge.h` (modified, +19/-4)
-```diff
-@@ -133,11 +133,26 @@ FOUNDATION_EXPORT RunnerFullScreenEvidence RunnerFullScreenEvidenceFromForegroun
-   CGRect screenFrame
- );
- 
--// The screen's frame when AXRuntime reports `application` as the primary app filling it, else
--// `CGRectNull`. The same probe the sole-screen route admits a non-phone app with; it reads two frames
--// and walks no tree, so it answers while XCTest's accessibility channel is penalized.
-+// The frame an app's own root must equal, at the origin, to prove that the app fills the screen.
-+// Fills-screen evidence answers the screen AXRuntime read. Not-primary-app and windowed evidence
-+// answer `CGRectNull`. Unknown evidence answers the sole XCTest screen in native portrait points,
-+// because no window smaller than the screen equals it: AXRuntime answers no app from a runner on a
-+// physical device. A missing, empty, or landscape sole screen answers `CGRectNull`.
-+FOUNDATION_EXPORT CGRect RunnerFullScreenProofFrame(
-+  RunnerFullScreenEvidence evidence,
-+  CGRect probedScreenFrame,
-+  CGSize soleScreenSize
-+);
++  /// The touch receiver read that answers without a hit test, or nil when the app fills the screen.
++  /// Evidence that the app does not fill the screen answers `windowed`. A proof that failed answers
++  /// `failed`, so the press refuses instead of dispatching unchecked.
++  static func unmeasuredTouchReceiverRead(
++    fullScreenFrame: CGRect,
++    evidence: RunnerFullScreenEvidence
++  ) -> String? {
++    guard fullScreenFrame.isNull else { return nil }
++    return evidence == .unknown ? "failed" : "windowed"
++  }
 +
-+// The frame `RunnerFullScreenProofFrame` decides for `application`, from the AXRuntime probe and,
-+// only when that probe proves nothing, `soleScreenSize`. Neither read walks the app's tree, so it
-+// answers while XCTest's accessibility channel is penalized. `XCUIScreen` is main-actor isolated, so
-+// a caller off the main thread supplies a size that was read on main.
- #if TARGET_OS_IOS
--FOUNDATION_EXPORT CGRect RunnerFullScreenApplicationFrame(id application);
-+FOUNDATION_EXPORT CGRect RunnerFullScreenApplicationFrame(
-+  id application,
-+  CGSize (^NS_NOESCAPE soleScreenSize)(void)
-+);
- #endif
- 
- FOUNDATION_EXPORT NSString * _Nullable RunnerRequireClass(
+   func queryElement(app: XCUIApplication, selectorKey: String, selectorValue: String) throws -> Response {
+     // querySelector is a read — it backs get/is/wait and the offscreen-refusal
+     // double-check, none of which mutate. The fail-closed raw-match rule exists
 ```
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerXCTestEventBridge.m` (modified, +34/-5)
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Models.swift` (modified, +31/-1)
 ```diff
-@@ -375,6 +375,30 @@ RunnerFullScreenEvidence RunnerFullScreenEvidenceFromForeground(
-     : RunnerFullScreenEvidenceWindowed;
- }
+@@ -15,6 +15,8 @@ enum CommandType: String, Codable, CaseIterable {
+   case findText
+   case querySelector
+   case readText
++  /// Hit-tests the screen at a point and reads the receiving element up to the target's frame.
++  case touchReceiver
+   case snapshot
+   case accessibilityAudit
+   case screenshot
+@@ -252,6 +254,8 @@ struct Command: Codable {
+   let selectorValue: String?
+   /// `querySelector` only: answer the lean per-element hittability read instead of a node.
+   let hittabilityProbe: Bool?
++  /// `touchReceiver` only: the frame of the element the press means to reach.
++  let targetRect: SnapshotRect?
+   let allowNonHittableCoordinateFallback: Bool?
+   let delayMs: Int?
+   let textEntryMode: String?
+@@ -306,7 +310,8 @@ extension Command {
+          .keyboardDismiss, .keyboardReturn, .sequence, .gesture:
+       return .interaction
  
-+CGRect RunnerFullScreenProofFrame(
-+  RunnerFullScreenEvidence evidence,
-+  CGRect probedScreenFrame,
-+  CGSize soleScreenSize
-+) {
-+  switch (evidence) {
-+    case RunnerFullScreenEvidenceFillsScreen:
-+      return probedScreenFrame;
-+    case RunnerFullScreenEvidenceNotPrimaryApp:
-+    case RunnerFullScreenEvidenceWindowed:
-+      return CGRectNull;
-+    case RunnerFullScreenEvidenceUnknown:
-+      break;
-+  }
-+  CGRect soleScreen = CGRectMake(0, 0, soleScreenSize.width, soleScreenSize.height);
-+  // CONSERVATIVE: a landscape root is the portrait screen with width and height swapped, and no
-+  // read here says which way to rotate it.
-+  if (!AgentDeviceForegroundFrameIsMeasurable(soleScreen) ||
-+      soleScreenSize.height < soleScreenSize.width) {
-+    return CGRectNull;
-+  }
-+  return soleScreen;
+-    case .findText, .readText, .gestureViewport, .keyboardStatus, .accessibilityAudit:
++    case .findText, .readText, .touchReceiver, .gestureViewport, .keyboardStatus,
++         .accessibilityAudit:
+       return .appRead(retainsJournalResponseJson: true)
+ 
+     case .snapshot:
+@@ -601,6 +606,31 @@ struct DataPayload: Codable {
+   var matchCount: Int?
+   var hittable: Bool?
+   var rect: SnapshotRect?
++  /// The `touchReceiver` read: `measured` beside `receiverChain`, `windowed` when the app does
++  /// not fill the screen, or `failed` when the hit test or a read failed.
++  var receiverRead: String?
++  /// The element hit-tested at the point, then its ancestors, nearest first, up to the first
++  /// one whose frame holds the target's frame.
++  var receiverChain: [TouchReceiverElementPayload]?
 +}
 +
++/// One element of a `touchReceiver` chain, in screen points.
++struct TouchReceiverElementPayload: Codable, Equatable {
++  let identifier: String?
++  let label: String?
++  let rect: SnapshotRect
++
++  init?(_ entry: [String: Any]) {
++    guard let rect = entry["rect"] as? [String: Any],
++      let x = (rect["x"] as? NSNumber)?.doubleValue,
++      let y = (rect["y"] as? NSNumber)?.doubleValue,
++      let width = (rect["width"] as? NSNumber)?.doubleValue,
++      let height = (rect["height"] as? NSNumber)?.doubleValue
++    else { return nil }
++    self.identifier = entry["identifier"] as? String
++    self.label = entry["label"] as? String
++    self.rect = SnapshotRect(x: x, y: y, width: width, height: height)
++  }
+ }
+ 
+ /// Mirrors the TS `FillVerificationTarget`; its nullable identity fields encode as explicit nulls.
+```
+
+**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerXCTestEventBridge.h` (modified, +5/-2)
+```diff
+@@ -150,11 +150,14 @@ FOUNDATION_EXPORT CGRect RunnerFullScreenProofFrame(
+ // The frame `RunnerFullScreenProofFrame` decides for `application`, from the AXRuntime probe and,
+ // only when that probe proves nothing, `soleScreenSize`. Neither read walks the app's tree, so it
+ // answers while XCTest's accessibility channel is penalized. `XCUIScreen` is main-actor isolated, so
+-// a caller off the main thread supplies a size that was read on main.
++// a caller off the main thread supplies a size that was read on main. When `evidence` is set, it
++// receives the probe's evidence, so a caller can tell a proof that failed from a proof that the app
++// does not fill the screen.
  #if TARGET_OS_IOS
- 
- // The private AXElement class the shared protocol describes comes from AXRuntime; the bridge guest
-@@ -481,12 +505,17 @@ static RunnerFullScreenEvidence RunnerProbeApplicationFillsScreen(id application
-   return RunnerProbeApplicationFillsScreenFrame(application, NULL);
- }
- 
--CGRect RunnerFullScreenApplicationFrame(id application) {
-+CGRect RunnerFullScreenApplicationFrame(
-+  id application,
-+  CGSize (^NS_NOESCAPE soleScreenSize)(void)
-+) {
-   CGRect screen = CGRectNull;
--  if (RunnerProbeApplicationFillsScreenFrame(application, &screen) != RunnerFullScreenEvidenceFillsScreen) {
--    return CGRectNull;
--  }
--  return screen;
-+  RunnerFullScreenEvidence evidence = RunnerProbeApplicationFillsScreenFrame(application, &screen);
-+  return RunnerFullScreenProofFrame(
-+    evidence,
-+    screen,
-+    evidence == RunnerFullScreenEvidenceUnknown ? soleScreenSize() : CGSizeZero
-+  );
- }
- 
+ FOUNDATION_EXPORT CGRect RunnerFullScreenApplicationFrame(
+   id application,
+-  CGSize (^NS_NOESCAPE soleScreenSize)(void)
++  CGSize (^NS_NOESCAPE soleScreenSize)(void),
++  RunnerFullScreenEvidence *_Nullable evidence
+ );
  #endif
+ 
 ```
 
 ---
 
-### Incident Patch 3: `24f8181c` (2026-11-25)
-**Commit Message**: fix(metro): reload the app's own dev server instead of assuming port 8081 (#5098)
+### Incident Patch 3: `1d5d2e52` (2026-12-06)
+**Commit Message**: fix(snapshot): print the value of labeled non-editable nodes (#5422)
 
-* fix(metro): reload the app's own dev server instead of assuming port 8081
+* fix(snapshot): print the value of labeled non-editable nodes
 
-A flagless metro reload resolved localhost:8081 whenever the session had bound no
-dev server, which reloaded whichever project owned that port, or failed as a bare
-fetch error. It now resolves in order: the session or explicit binding, the address
-the app itself stored (RCT_jsLocation in an iOS simulator's preferences), then a
-local dev server whose X-React-Native-Project-Root matches this directory. When
-nothing resolves, it fails with details.reason metro_dev_server_unresolved naming
-the address the fallback would have used. Only a session whose app runs on a local
-simulator or emulator runs the lookups; a remote or physical device keeps the
-previous default. Sessions that bind no address now record the app they opened so
-the reload has something to look that app's address up from.
+A labeled node prints its label and drops its value unless its role is
+editable, so a slider's percentage or a picker wheel's selection never
+reaches the text snapshot, and a value-only change diffs as +0 -0.
+Emit [value:"…"] when the value differs from the label, and key the
+diff on the same marker.
 
-* test(metro): cover discovery branches and refuse a foreign app-reported server
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Splits the pure reads out of dev-server discovery — lsof and netstat port
-tables, the app's stored preferences, the project-root header, host:port, and
-root overl
+* fix(snapshot): never print a secure field's value, skip checkable values
 
-**File**: `packages/client/src/__tests__/index-metro-open-hosted-locally.test.ts` (added, +90/-0)
+valueMarker skipped only the text-field, text-view and search display
+roles, so an iOS SecureTextField (role securetextfield) or any node the
+producer flags password:true printed [value:"…"], leaking the secret's
+masked length and a diff line per keystroke. Make isEditableRole the
+one predicate for displayLabel and valueMarker, and have it cover
+securetextfield and the editable/password facts. displayLabel prints a
+secure field's label instead of its value. A checkable control already
+prints its state, so it gets no value marker either.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude S
+
+**File**: `packages/capture-kit/src/snapshot/__tests__/snapshot-lines-value.test.ts` (added, +85/-0)
 ```diff
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,85 @@
++import assert from 'node:assert/strict';
 +import { test } from 'vitest';
-+import assert from 'node:assert/strict';
-+import fs from 'node:fs';
-+import path from 'node:path';
-+import { createAgentDeviceClient } from '../index.ts';
-+import { createClientTransport, mkdtempForTestSync } from '@agent-device/test-kit';
++import type { SnapshotNode } from '@agent-device/kernel/snapshot';
++import { formatRole } from '@agent-device/kernel/snapshot';
++import { buildSnapshotDiff } from '../snapshot-diff.ts';
++import { formatSnapshotLine } from '../snapshot-lines.ts';
 +
-+// `open` records where the session's device runs, and that is what lets a later flagless
-+// `metro reload` read this machine's simulator containers and listening ports at all. These pin the
-+// mapping from the daemon's device-selection answer to that trait, through the real open path.
-+
-+type RecordedApp = {
-+  platform: string;
-+  deviceId: string;
-+  appId: string;
-+  hostedLocally?: boolean;
-+};
-+
-+/** An `open` answered by a local daemon, as the given device-selection metadata reports it. */
-+async function openWith(selection: unknown): Promise<{ stateDir: string; app: RecordedApp }> {
-+  const stateDir = mkdtempForTestSync('agent-device-client-open-host-');
-+  const setup = createClientTransport(async () => ({
-+    ok: true,
-+    data: {
-+      session: 'qa',
-+      platform: 'ios',
-+      id: 'UDID-1',
-+      device: 'iPhone Air',
-+      kind: 'simulator',
-+      appBundleId: 'com.example.app',
-+      ...(selection === undefined ? {} : { selection }),
-+    },
-+  }));
-+  const client = createAgentDeviceClient(
-+    { ...setup.config, stateDir, daemonBaseUrl: 'http://127.0.0.1:1' },
-+    { transport: setup.transport, host: { env: {}, cwd: stateDir } },
-+  );
-+
-+  await client.apps.open({ app: 'com.example.app', platform: 'ios' });
-+
-+  const record = JSON.parse(
-+    fs.readFileSync(path.join(stateDir, 'metro-sessions', 'qa.json'), 'utf8'),
-+  ) as { app?: RecordedApp };
-+  assert.ok(record.app, 'open records the app a later reload looks the dev server up from');
-+  return { stateDir, app: record.app };
++function slider(value?: string, label = 'Brightness', type = 'Other'): SnapshotNode {
++  return {
++    ref: 'e3',
++    index: 0,
++    depth: 0,
++    type,
++    kind: formatRole(type),
++    label,
++    ...(value === undefined ? {} : { value }),
++    enabled: true,
++    hittable: true,
++  };
 +}
 +
-+function selectionWith(source: string) {
-+  return { reason: 'single-booted-local', source, candidateCount: 1, bootOccurred: false };
-+}
-+
-+test('an open that resolved the device locally records it as hosted here', async () => {
-+  const { stateDir, app } = await openWith(selectionWith('local'));
-+  try {
-+    assert.equal(app.hostedLocally, true);
-+    assert.equal(app.deviceId, 'UDID-1');
-+  } finally {
-+    fs.rmSync(stateDir, { recursive: true, force: true });
-+  }
-+});
-+
-+test('an open of a provider device records it as not hosted here', async () => {
-+  const { stateDir, app } = await openWith(selectionWith('provider'));
-+  try {
-+    // A provider's device can be anywhere, so a reload may not read this machine's state for it.
-+    assert.equal(app.hostedLocally, false);
-+  } finally {
-+    fs.rmSync(stateDir, { recursive: true, force: true });
-+  }
-+});
-+
-+test('an open that says nothing about the device records no host trait at all', async () => {
-+  // `session` means the device was carried over from an earlier request: that says nothing about where
-+  // it runs, so it must stay unproven rather than claim either way.
-+  const { stateDir, app } = await openWith(selectionWith('session'));
-+  try {
-+    assert.equal('hostedLocally' in app, false);
-+  } finally {
-+    fs.rmSync(stateDir, { recursive: true, force: true });
-+  }
-+});
-+
-+test('an open response without a selection block records no host trait either', async () => {
-+  const { stateDir, app } = await openWith(undefined);
-+  try {
-+    assert.equal('hostedLocally' in app, false);
-+  } finally {
-+    fs.rmSync(stateDir, { recursive: true, force: true });
-+  }
-+});
-```
-
-**File**: `packages/client/src/__tests__/index-metro-reload-discovery.test.ts` (added, +271/-0)
-```diff
-@@ -0,0 +1,271 @@
-+import { test, vi } from 'vitest';
-+import assert from 'node:assert/strict';
-+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-+import { createServer } from 'node:http';
-+import path from 'node:path';
-+import { createAgentDeviceClient } from '../index.ts';
-+import { AppError } from '@agent-device/kernel/errors';
-+import {
-+  closeLoopbackServer,
-+  listenOnLoopback,
-+  mkdtempForTestSync,
-+  writeMetroSessionFixture,
-+} from '@agent-device/test-kit';
-+import type { MetroAppTarget } from '@agent-device/react-native';
-+
-+// `metro reload` may look a dev server up on this machine only when the client's daemon is local and
-+// the session's app is recorded as hosted here. These pin that decision through the real client path.
-+// The port listing is answered from a table, so a test sweeps its own ports instead of the machine's,
-+// and never reaches the default port a refused search would otherwise call.
-+
-+const listing = vi.hoisted(() => ({ ports: [] as number[], commands: [] as string[] }));
-+
-+vi.mock('@agent-device/host-kit/command', async (importOriginal) => ({
-+  ...(await importOriginal<typeof import('@agent-device/host-kit/command')>()),
-+  runCmd: async (cmd: string) => {
-+    listing.commands.push(cmd);
-+    return cmd === 'lsof'
-+      ? {
-+          stdout: listing.ports.map((port) => `n127.0.0.1:${port}`).join('\n'),
-+          stderr: '',
-+          exitCode: 0,
-+        }
-+      : { stdout: '', stderr: '', exitCode: 1 };
++test.each([[false], [true]])(
++  'a labeled non-editable node prints its differing value (summarize=%s)',
++  (summarizeTextSurfaces) => {
++    const line = formatSnapshotLine(slider('60%'), 0, false, undefined, { summarizeTextSurfaces });
++    assert.equal(line, '@e3 [other] "Brightness" [value:"60%"]');
 +  },
-+}));
++);
 +
-+const localApp = {
-+  platform: 'android',
-+  deviceKind: 'emulator',
-+  deviceId: 'emulator-5554',
-+  appId: 'com.example.app',
-+  hostedLocally: true,
-+} as const satisfies MetroAppTarget;
++test.each([
++  ['no value', slider()],
++  ['value equal to the label', slider('Brightness')],
++  ['unlabeled node, value already shown as the label', slider('60%', '')],
++  ['editable node, value already shown as the label', slider('hello', 'Name', 'TextField')],
++  [
++    'checkable node, value already shown as its state',
++    { ...slider('1', 'Wi-Fi', 'Switch'), checked: true },
++  ],
++])('no value marker for %s', (_name, node) => {
++  const line = formatSnapshotLine(node, 0, false, undefined, { summarizeTextSurfaces: true });
++  assert.doesNotMatch(line, /\[value:/);
++});
 +
-+function devServer(projectRoot: string) {
-+  const requests: string[] = [];
-+  const server = createServer((req, res) => {
-+    const url = req.url ?? '';
-+    requests.push(url);
-+    if (url.startsWith('/status')) {
-+      res.setHeader('x-react-native-project-root', projectRoot);
-+      res.end('packager-status:running');
-+      return;
-+    }
-+    if (url.startsWith('/reload')) {
-+      res.end('RELOADED');
-+      return;
-+    }
-+    res.statusCode = 404;
-+    res.end('not found');
-+  });
-+  return { server, requests };
-+}
-+
-+function workspace(name: string) {
-+  const root = mkdtempForTestSync(`agent-device-client-reload-${name}`);
-+  const projectRoot = path.join(root, 'project');
-+  mkdirSync(projectRoot, { recursive: true });
-+  writeFileSync(path.join(projectRoot, 'package.json'), '{"name":"p","private":true}');
-+  return { stateDir: path.join(root, 'state'), projectRoot };
-+}
-+
-+/** A client whose daemon is local unless `daemonBaseUrl` says otherwise, and that never gets a command. */
-+function clientFor(options: { stateDir: string; projectRoot: string; daemonBaseUrl: string }) {
-+  return createAgentDeviceClient(
-+    {
-+      session: 'qa',
-+      stateDir: options.stateDir,
-+      cwd: options.projectRoot,
-+      daemonBaseUrl: options.daemonBaseUrl,
-+    },
-+    {
-+      transport: async () => {
-+        throw new Error('flagless metro reload must stay local and never call the daemon');
-+      },
-+      host: { env: {}, cwd: options.projectRoot },
-+    },
++test('a long value with quotes and backslashes is escaped and truncated', () => {
++  const value = `say "hi" C:\\dir ${'x'.repeat(60)}`;
++  const line = formatSnapshotLine(slider(value), 0, false, undefined, {});
++  assert.equal(
++    line,
++    `@e3 [other] "Brightness" [value:"say \\"hi\\" C:\\\\dir ${'x'.repeat(29)}..."]`,
 +  );
-+}
-+
-+async function withDevServer<T>(
-+  projectRoot: string,
-+  ports: boolean,
-+  run: (port: number, requests: string[]) => Promise<T>,
-+): Promise<T> {
-+  const { server, requests } = devServer(projectRoot);
-+  const port = await listenOnLoopback(server);
-+  listing.ports = ports ? [port] : [];
-+  listing.commands = [];
-+  try {
-+    return await run(port, requests);
-+  } finally {
-+    listing.ports = [];
-+    listing.commands = [];
-+    await closeLoopbackServer(server);
-+  }
-+}
-+
-+test('a local daemon reload reloads the local dev server that serves this project', async () => {
-+  const { stateDir, projectRoot } = workspace('local-found');
-+  writeMetroSessionFixture({ stateDir, session: 'qa', hints: { app: localApp } });
-+  try {
-+    await withDevServer(projectRoot, true, async (port, requests) => {
-+      const client = clientFor({
-+        stateDir,
-+        projectRoot,
-+        daemonBaseUrl: `http://127.0.0.1:${port}`,
-+      });
-+      const result = await client.metro.reload();
-+      assert.equal(result.reloadUrl, `http://127.0.0.1:${port}/reload`);
-+      assert.equal(result.body, 'RELOADED');
-+      assert.deepEqual(listing.commands, ['lsof']);
-+      assert.ok(requests.some((url) => url.startsWith('/status')));
-+    });
-+  } finally {
-+    rmSync(path.dirname(stateDir), { recursive: true, force: true });
-+  }
 +});
 +
-+test('a local daemon reload refuses another project’s server and fails typed', async () => {
-+  const { stateDir, projectRoot } = workspace('local-foreign');
-+  writeMetroSessionFixture({ stateDir, session: 'qa', hints: { app: localApp } });
-+  try {
-+    await withDevServer('/someone/else/project', true, async (port, requests) => {
-+      const client = clientFor({
-+        stateDir,
-+        projectRoot,
-+        daemonBaseUrl: `http://127.
++test.each([
++  [
++    'a labeled SecureTextField',
++    { ...slider('••••••••', 'Password', 'SecureTextField'), password: true },
++  ],
++  ['a password node under a non-field role', { ...slider('hunter2', 'PIN'), password: true }],
++])('%s never prints its value', (_name, node) => {
++  for (const summarizeTextSurfaces of [false, true]) {
++    const line = formatSnapshotLine(node, 0, false, undefined, { summarizeTextSurfaces });
++    assert.doesNotMatch(line, /\[value:|••|hunter2/);
++  }
++  const diff = buildSnapshotDiff([node], [{ ...node, value: `${node.value}x` }]);
++  assert.equal(diff.summary.unchanged, 1);
++});
++
++test('a value-only change diffs as changed lines that read differently', () => {
++  const diff = buildSnapshotDiff([slider('60%')], [slider('96%')]);
++  const changed = diff.lines.filter((line) => line.kind !== 'unchanged');
++
++  assert.equal(diff.summary.unchanged, 0);
++  assert.equal(diff.summary.additions, 1);
++  assert.equal(diff.summary.removals, 1);
++  assert.match(changed[0]!.text, /\[value:"60%"\]/);
++  assert.match(changed.at(-1)!.text, /\[value:"96%"\]/);
++});
++
++test('a still value diffs as unchanged', () => {
++  const diff = buildSnapshotDiff([slider('60%')], [slider('60%')]);
++  assert.equal(
++    diff.lines.every((line) => line.kind === 'unchanged'),
++    true,
++  );
++});
 ```
 
-**File**: `packages/client/src/index.ts` (modified, +85/-13)
+**File**: `packages/capture-kit/src/snapshot/snapshot-diff.ts` (modified, +3/-1)
 ```diff
-@@ -19,6 +19,7 @@ import type {
-   CaptureSnapshotResult,
-   DaemonBinding,
-   DaemonLifecycle,
-+  DeviceSelectionMetadata,
-   FlingOptions,
-   MaterializationReleaseOptions,
-   PanOptions,
-@@ -63,8 +64,12 @@ import {
- } from '@agent-device/command-surface';
- import type { CommandResult } from '@agent-device/command-registry/command-result';
- import { createDaemonTransport, createRequestGuard } from '@agent-device/daemon-client';
--import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
-+import {
-+  daemonBaseUrlIsLocal,
-+  resolveDaemonPaths,
-+} from '@agent-device/daemon-contracts/daemon-resolution';
- import * as devServer from '@agent-device/react-native';
-+import type { MetroAppTarget } from '@agent-device/react-native';
- import {
-   asOptionalRecord,
-   readPresentedSurfaceFact,
-@@ -114,6 +119,8 @@ export function createAgentDeviceClient(
-   ) => devServer.recordOpenedMetroSession(withHost(options), input);
-   const readMetroSessionRuntime = (options: { session: string; stateDir?: string }) =>
-     devServer.readMetroSessionRuntime(withHost(options));
-+  const readMetroSessionAppTarget = (options: { session: string; stateDir?: string }) =>
-+    devServer.readMetroSessionAppTarget(withHost(options));
+@@ -6,6 +6,7 @@ import {
+   formatRole,
+   formatSnapshotLine,
+   stateMarkers,
++  valueMarker,
+ } from './snapshot-lines.ts';
  
-   // A non-default responseLevel (digest/full) makes the daemon return a leveled
-   // shape; the per-command client normalizers assume the default shape, so the
-@@ -338,17 +345,23 @@ export function createAgentDeviceClient(
-       open: async (options: AppOpenOptions) => {
-         const session = resolveRequestSession(options);
-         const data = await executeCommand<Record<string, unknown>>('open', options);
-+        const device = normalizeOpenDevice(data);
-+        const appBundleId = readOptionalString(data, 'appBundleId');
-+        const appId = appBundleId;
-+        const selection = normalizeDeviceSelection(data.selection);
-         await recordOpenedMetroSession(
-           { ...mergeClientOptions(config, options), session },
-           {
-             explicitRuntime: options.runtime !== undefined,
-             runtime: mergeClientOptions(config, options).runtime,
-             sessionReused: data.sessionReused === true,
-+            app: metroAppTargetFromOpen(
-+              device,
-+              appBundleId,
-+              appHostedLocally(config, host, selection),
-+            ),
-           },
-         );
--        const device = normalizeOpenDevice(data);
--        const appBundleId = readOptionalString(data, 'appBundleId');
--        const appId = appBundleId;
-         return {
-           session,
-           ...readScriptDeliveryDisclosure(data),
-@@ -359,7 +372,7 @@ export function createAgentDeviceClient(
-           appName: readOptionalString(data, 'appName'),
-           appBundleId,
-           appId,
--          selection: normalizeDeviceSelection(data.selection),
-+          selection,
-           startup: normalizeStartupSample(data.startup),
-           runtime: normalizeRuntimeHints(data.runtime),
-           device,
-@@ -430,15 +443,26 @@ export function createAgentDeviceClient(
-         );
-         return result;
-       },
--      reload: async (options = {}) =>
--        await reloadMetro({
-+      reload: async (options = {}) => {
-+        const session = resolveSessionName(config.session);
-+        const sessionOptions = { ...config, session };
-+        // Discovery reads this machine: an app's stored address in a simulator container, and this
-+        // host's listening ports. A client aimed at a non-loopback daemon drives devices on another
-+        // machine, so its reload keeps the address its hints resolve to and probes nothing here.
-+        if (!daemonIsLocal(config, host)) {
-+          return await reloadMetro({
-+            ...options,
-+            runtime: (await readMetroSessionRuntime(sessionOptions)) ?? config.runtime,
-+          });
-+        }
-+        return await reloadMetro({
-           ...options,
--          runtime:
--            (await readMetroSessionRuntime({
--              ...config,
--              session: resolveSessionName(config.session),
--            })) ?? config.runtime,
--        }),
-+          runtime: (await readMetroSessionRuntime(sessionOptions)) ?? config.runtime,
-+          host,
-+          projectRoot: config.cwd ?? host.cwd,
-+          app: await readMetroSessionAppTarget(sessionOptions),
-+        });
-+      },
-     },
-     capture: {
-       snapshot: async (options: CaptureSnapshotOptions = {}) => {
-@@ -566,6 +590,54 @@ function centeredGestureInput(
-   };
+ export type SnapshotDiffResult = {
+@@ -31,14 +32,15 @@ function snapshotNodeToComparableLine(node: SnapshotNode, depthOverride?: number
+   // The states the rendered line prints are the states the key compares, from one function, so a
+   // fact the diff weighs is always visible in the line it prints.
+   const statePart = stateMarkers(node).join(',');
++  const valuePart = valueMarker(node, role) ?? '';
+   const hittablePart = node.hittable === true ? 'hittable' : 'not-hittable';
+   const depthPart = String(depthOverride ?? node.depth ?? 0);
+   // The rendered line carries the actions list, so the comparable key has to as
+   // well: otherwise an action-only change diffs as 'unchanged' while its text
+   // silently differs from the baseline's. JSON-encoded because the names are
+   // app-authored and may contain the field separator.
+   const actionsPart = node.actions ? JSON.stringify(node.actions) : '';
+-  return [depthPart, role, textPart, statePart, hittablePart, actionsPart].join('|');
++  return [depthPart, role, textPart, statePart, valuePart, hittablePart, actionsPart].join('|');
  }
  
+ export function buildSnapshotDiff(
+```
+
+**File**: `packages/capture-kit/src/snapshot/snapshot-lines.ts` (modified, +38/-6)
+```diff
+@@ -145,8 +145,9 @@ export function displayLabel(node: SnapshotNode, type: string): string {
+     return '';
+   }
+   const value = node.value?.trim();
+-  if (isEditableRole(type)) {
+-    if (value) return value;
++  if (isEditableRole(node, type)) {
++    // A secure field's value is the secret, or its masked length: the label stands in for it.
++    if (value && node.password !== true) return value;
+     if (label) return label;
+   } else if (label) {
+     return label;
+@@ -178,8 +179,37 @@ export function stateMarkers(node: SnapshotNode): string[] {
+   return markers;
+ }
+ 
+-function isEditableRole(type: string): boolean {
+-  return type === 'text-field' || type === 'text-view' || type === 'search';
 +/**
-+ * Whether this client talks to a daemon on this machine. Discovery in `metro reload` reads local
-+ * state — a simulator container file, this host's listening ports — so it is only meaningful when
-+ * the devices the session drives are hosted here too, which for a client is the daemon's machine.
++ * A labeled node prints its label, so a non-editable node's `value` (a slider's percentage, a picker
++ * wheel's selection) would otherwise never reach the text line. It rides along as metadata only when
++ * nothing else in the line carries it: editable nodes print the value as their label, an unlabeled
++ * node falls back to its value, a checkable control prints its state, and a secure field's value is
++ * never printed. Shared with the diff key so a value-only change reads as a changed pair, not as
++ * `+0 -0`.
 + */
-+function daemonIsLocal(config: AgentDeviceClientConfig, host: HostEnvironment): boolean {
-+  return daemonBaseUrlIsLocal(config.daemonBaseUrl ?? host.env.
-```
-
-**File**: `packages/command-surface/src/metro/index.ts` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ export const metroCommandFacet = defineCommandFacet({
-     summary: 'Prepare the dev server or reload apps',
-     searchHint: 'bundler',
-     cliDetail:
--      "reload with no --metro-host/--metro-port/--bundle-url resolves against the dev server this session last bound via metro prepare or open's metro hint flags (falling back to localhost:8081 only when the session never bound one), so it never silently reloads a different project's server on the default port; pass an explicit flag to override the session hint for one call. After prepare, reload uses the local server address independently of the public or proxy address given to the device; a fresh open preserves it only when its client-config runtime points to the prepared device server, while explicit reload flags override it. For open or an explicit bundle URL, reload removes a .bundle/.jsbundle/.js entry filename and keeps the remaining path as the server mount, and when the server has no HTTP /reload route (Expo) the reload is broadcast over its /message websocket instead of trusting the app-page fallback. The binding is cleared when the session closes, and a fresh open without hint flags also clears any leftover binding from a previous same-name session. --kind expo (detected or forced) requests the virtual-entry bundle URL (.expo/.virtual-metro-entry.bundle) instead of index.bundle, since index.bundle 404s/500s against Expo dev servers in monorepos. Dependency install auto-detects the package manager from the nearest yarn.lock/pnpm-lock.yaml/bun.lock/bun.lockb/package-lock.json walking up from --project-root (bounded at the repo root), so Yarn/pnpm workspace monorepos with the lockfile at the repo root do not wrongly fall back to npm install (which fails on workspace: dependency specifiers); if install still fails, pass --no-install-deps when dependencies are already installed (for example via a monorepo root install).",
-+      "reload with no --metro-host/--metro-port/--bundle-url resolves against the dev server this session last bound via metro prepare or open's metro hint flags. When the session never bound one, and the daemon that answered open reported the session's device as one of its own local devices, reload then reads the dev-server address the app itself stored (RCT_jsLocation in the app's preferences; an iOS simulator only) and accepts it when a running dev server there reports a project root that is this project's root or a parent or child of it. Failing that, it probes the ports a local process is listening on for a dev server whose X-React-Native-Project-Root is this project's root or a parent or child of it (a monorepo server reports the repo root), so it never silently reloads a different project's server. Run it from the project's own directory, or pass --metro-port, since a local search matches the working directory. When nothing resolves, reload fails with details.reason 'metro_dev_server_unresolved' naming the address it would have used, instead of calling localhost:8081, which belongs to whichever project owns that port. A session this machine cannot prove hosts its device — a provider device, a device inherited from an earlier request, or an app-less session — skips the local lookups and keeps the default address. Pass an explicit flag to override the session hint for one call. After prepare, reload uses the local server address independently of the public or proxy address given to the device; a fresh open preserves it only when its client-config runtime points to the prepared device server, while explicit reload flags override it. For open or an explicit bundle URL, reload removes a .bundle/.jsbundle/.js entry filename and keeps the remaining path as the server mount, and when the server has no HTTP /reload route (Expo) the reload is broadcast over its /message websocket instead of trusting the app-page fallback. The binding is cleared when the session closes, and a fresh open without hint flags also clears any leftover binding from a previous same-name session. --kind expo (detected or forced) requests the virtual-entry bundle URL (.expo/.virtual-metro-entry.bundle) instead of index.bundle, since index.bundle 404s/500s against Expo dev servers in monorepos. Dependency install auto-detects the package manager from the nearest yarn.lock/pnpm-lock.yaml/bun.lock/bun.lockb/package-lock.json walking up from --project-root (bounded at the repo root), so Yarn/pnpm workspace monorepos with the lockfile at the repo root do not wrongly fall back to npm install (which fails on workspace: dependency specifiers); if install still fails, pass --no-install-deps when dependencies are already installed (for example via a monorepo root install).",
-   },
-   metadata: metroCommandMetadata,
-   run: async (client, input): Promise<MetroPrepareResult | MetroReloadResult> =>
-```
-
-**File**: `packages/daemon-client/src/daemon-client-lifecycle.ts` (modified, +1/-17)
-```diff
-@@ -5,7 +5,6 @@ import type {
-   EnsureDaemonOptions,
- } from '@agent-device/contracts/client';
- import type { DaemonResponse } from '@agent-device/kernel/contracts';
--import net from 'node:net';
- import { AppError, normalizeError, type NormalizedError } from '@agent-device/kernel/errors';
- import type { EnvMap, HostEnvironment } from '@agent-device/kernel/source-value';
- import { readReplayDivergenceResume } from '@agent-device/ad-replay/divergence';
-@@ -16,6 +15,7 @@ import {
-   type OwnedReplayStateDir,
- } from '@agent-device/daemon-contracts/daemon-registration-owner';
- import {
-+  isLoopbackHostname,
-   resolveDaemonPaths,
-   resolveDaemonServerMode,
-   resolveDaemonTransportPreference,
-@@ -72,11 +72,6 @@ export type EnsuredDaemon = {
-   startedByClient: boolean;
- };
- 
--const LOOPBACK_BLOCK_LIST = new net.BlockList();
--LOOPBACK_BLOCK_LIST.addSubnet('127.0.0.0', 8, 'ipv4');
--LOOPBACK_BLOCK_LIST.addAddress('::1', 'ipv6');
--LOOPBACK_BLOCK_LIST.addSubnet('::ffff:127.0.0.0', 104, 'ipv6');
--
- /**
-  * Whether a timed-out request may retire the daemon it was waiting on. An attach client never may: the
-  * daemon is not its to kill, and `ensureDaemon` reuses a compatible daemon that accepts a connection
-@@ -546,17 +541,6 @@ function validateRemoteDaemonTrust(
-   );
- }
- 
--function isLoopbackHostname(hostname: string): boolean {
--  const normalized = hostname
--    .trim()
--    .toLowerCase()
--    .replace(/^\[(.*)\]$/, '$1');
--  if (normalized === 'localhost') return true;
--  if (net.isIPv4(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv4');
--  if (net.isIPv6(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv6');
--  return false;
--}
--
- export function attachSessionAddressHints(
-   response: DaemonResponse,
-   req: Omit<DaemonWireRequest, 'token'>,
-```
-
-**File**: `packages/daemon-contracts/src/daemon-resolution-loopback.test.ts` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+import { expect, test } from 'vitest';
-+import { daemonBaseUrlIsLocal, isLoopbackHostname } from './daemon-resolution.ts';
-+
-+test('a daemon base URL on loopback addresses this machine', () => {
-+  expect(daemonBaseUrlIsLocal(undefined)).toBe(true);
-+  expect(daemonBaseUrlIsLocal('')).toBe(true);
-+  expect(daemonBaseUrlIsLocal('http://localhost:4560')).toBe(true);
-+  expect(daemonBaseUrlIsLocal('http://127.0.0.1:4560/rpc')).toBe(true);
-+  expect(daemonBaseUrlIsLocal('http://[::1]:4560')).toBe(true);
-+});
-+
-+test('a daemon base URL off loopback addresses another machine', () => {
-+  expect(daemonBaseUrlIsLocal('https://fleet.example.test')).toBe(false);
-+  expect(daemonBaseUrlIsLocal('http://10.0.0.7:4560')).toBe(false);
-+  // An unusable base URL is refused when the transport resolves it; here it is treated as remote.
-+  expect(daemonBaseUrlIsLocal('not a url')).toBe(false);
-+});
-+
-+test('loopback hostnames are recognized in each spelling a base URL carries', () => {
-+  expect(isLoopbackHostname('LocalHost ')).toBe(true);
-+  expect(isLoopbackHostname('127.0.0.1')).toBe(true);
-+  expect(isLoopbackHostname('[::1]')).toBe(true);
-+  expect(isLoopbackHostname('::ffff:127.0.0.1')).toBe(true);
-+  expect(isLoopbackHostname('0.0.0.0')).toBe(false);
-+  expect(isLoopbackHostname('127.1.2.3')).toBe(true);
-+  expect(isLoopbackHostname('localhost.example.test')).toBe(false);
-+  expect(isLoopbackHostname('')).toBe(false);
-+});
-```
-
-**File**: `packages/daemon-contracts/src/daemon-resolution.ts` (modified, +34/-0)
-```diff
-@@ -1,5 +1,6 @@
- import crypto from 'node:crypto';
- import fs from 'node:fs';
-+import net from 'node:net';
- import path from 'node:path';
- import {
-   admitPrivateRoot,
-@@ -258,6 +259,39 @@ export function resolveDaemonServerMode(raw: string | undefined): DaemonServerMo
-   return 'socket';
- }
- 
-+const LOOPBACK_BLOCK_LIST = new net.BlockList();
-+LOOPBACK_BLOCK_LIST.addSubnet('127.0.0.0', 8, 'ipv4');
-+LOOPBACK_BLOCK_LIST.addAddress('::1', 'ipv6');
-+LOOPBACK_BLOCK_LIST.addSubnet('::ffff:127.0.0.0', 104, 'ipv6');
++export function valueMarker(node: SnapshotNode, type: string): string | undefined {
++  if (isEditableRole(node, type) || node.checked !== undefined) return undefined;
++  const label = node.label?.trim();
++  if (!label || shouldSuppressScrollContainerLabel(type, label)) return undefined;
++  const value = collapseControlCharacters(node.value ?? '');
++  if (!value || value === collapseControlCharacters(label)) return undefined;
++  return `value:"${escapePreviewText(buildTextPreview(value))}"`;
++}
 +
 +/**
-+ * Whether a daemon base URL addresses this machine. A caller on a non-loopback daemon drives devices
-+ * hosted elsewhere, so it must not read this machine's state to answer a question about them.
++ * The one predicate for "this node's value is its text": `displayLabel` prints the value first for
++ * these nodes and `valueMarker` skips them, so the two cannot drift. Secure fields count, by role
++ * or by the producer's `password` / `editable` facts, whatever display role their type maps to.
 + */
-+export function daemonBaseUrlIsLocal(raw: string | undefined): boolean {
-+  if (!raw) return true;
-+  let hostname: string;
-+  try {
-+    hostname = new URL(raw).hostname;
-+  } catch {
-+    // An unusable base URL is refused when the transport resolves it; treat it as remote here.
-+    return false;
-+  }
-+  return isLoopbackHostname(hostname);
-+}
-+
-+/** Whether an address names this machine: `localhost` or a loopback literal. */
-+export function isLoopbackHostname(hostname: string): boolean {
-+  const normalized = hostname
-+    .trim()
-+    .toLowerCase()
-+    .replace(/^\[(.*)\]$/, '$1');
-+  if (normalized === 'localhost') return true;
-+  if (net.isIPv4(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv4');
-+  if (net.isIPv6(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv6');
-+  return false;
-+}
-+
- export function resolveDaemonTransportPreference(
-   raw: string | undefined,
- ): DaemonTransportPreference {
-```
-
-**File**: `packages/react-native/src/index.ts` (modified, +9/-0)
-```diff
-@@ -1,4 +1,5 @@
- import type { MetroSessionOptions, MetroSessionOpenInput } from './metro/metro-session-hints.ts';
-+import type { MetroAppTarget } from './metro/metro-dev-server-discovery.ts';
- import type { SessionRuntimeHints } from '@agent-device/kernel/contracts';
- import type { HostEnvironment } from '@agent-device/kernel/source-value';
- import { resolveRuntimeTransportHints } from '@agent-device/host-kit/runtime-transport-hints';
-@@ -10,6 +11,7 @@ import type { ReactDevtoolsOutput } from './react-devtools/react-devtools-output
- 
- export type { PrepareMetroRuntimeOptions, ReloadMetroOptions } from './metro/client-metro.ts';
- export type { PrepareMetroRuntimeResult, ReloadMetroResult } from '@agent-device/contracts/remote';
-+export type { MetroAppTarget } from './metro/metro-dev-server-discovery.ts';
- export type { MetroBridgeDescriptor } from './metro/metro-types.ts';
- export type { ReactDevtoolsCommandOptions } from './react-devtools/react-devtools-connection.ts';
- export type { ReactDevtoolsOutput } from './react-devtools/react-devtools-output.ts';
-@@ -96,6 +98,13 @@ export async function readMetroSessionRuntime(
-   return session.readMetroSessionRuntime(options);
++function isEditableRole(node: SnapshotNode, type: string): boolean {
++  return (
++    type === 'text-field' ||
++    type === 'text-view' ||
++    type === 'search' ||
++    type === 'securetextfield' ||
++    node.editable === true ||
++    node.password === true
++  );
  }
  
-+export async function readMetroSessionAppTarget(
-+  options: MetroSessionOptions,
-+): Promise<MetroAppTarget | undefined> {
-+  const session = await import('./metro/metro-session-hints.ts');
-+  return session.readMetroSessionAppTarget(options);
-+}
-+
- export async function clearMetroSessionHintsQuietly(options: MetroSessionOptions): Promise<void> {
-   const session = await import('./metro/metro-session-hints.ts');
-   session.clearMetroSessionHintsQuietly(options);
+ function shouldSuppressScrollContainerLabel(type: string, label: string): boolean {
+@@ -216,13 +246,15 @@ function buildLineMetadata(
+   textSurface: { text: string; isLargeSurface: boolean; shouldSummarize: boolean },
+ ): string[] {
+   const metadata = [...stateMarkers(node), ...(node.presentationHints ?? [])];
++  const value = valueMarker(node, type);
++  if (value) metadata.push(value);
+   if (!options.summarizeTextSurfaces) {
+     return uniqueMetadata(metadata);
+   }
+   if (node.focused === true) metadata.push('focused');
+-  if (isEditableRole(type)) metadata.push('editable');
++  if (isEditableRole(node, type)) metadata.push('editable');
+   const placeholder = collapseControlCharacters(node.placeholder ?? '');
+-  if (isEditableRole(type) && !trimText(node.label) && !trimText(node.value) && placeholder) {
++  if (isEditableRole(node, type) && !trimText(node.label) && !trimText(node.value) && placeholder) {
+     metadata.push(`placeholder:"${escapePreviewText(placeholder)}"`);
+   }
+   if (looksScrollable(node, type)) metadata.push('scrollable');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5130** (2026-11-26): perf(ios-runner): settle post-snapshot interactions on a deadline, not a fixed sleep (@imranbarbhuiya)
-- **PR #5128** (2026-11-26): fix(plugins): preserve pins in provider recovery (@thymikee)
-- **PR #5127** (2026-11-26): feat(settings): set the time zone on iOS simulators and Android (@imranbarbhuiya)
-- **PR #5126** (2026-11-26): fix(cli): bound hosted refusal amounts by the --max-usd width (@thymikee)
-- **PR #5124** (2026-11-26): fix(sdk): expose the version-matched ref pin formatter (@thymikee)
-- **PR #5119** (2026-11-26): perf(android): run settings permission all in one adb shell per batch (@imranbarbhuiya)
+- **PR #5424** (2026-12-06): fix(apple): pin C locale for perf ps reads on macOS (@pcbeingused33)
+- **PR #5422** (2026-12-06): fix(snapshot): print the value of labeled non-editable nodes (@pcbeingused33)
+- **PR #5414** (2026-12-05): ci: give release and signing paths a code owner on 0.22 (@thymikee)
+- **PR #5413** (2026-12-05): feat(connect): send the client stage timings with the readiness receipt (@thymikee)
+- **PR #5412** (2026-12-05): fix(maestro): match text selectors against accessibility value (@pcbeingused33)
+- **PR #5411** (2026-12-05): fix(ios): resolve dotless installed bundle ids (@diadiushko)
 
 ---
 
@@ -3437,59 +2652,35 @@ root overl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemon-client): name a sandbox-denied connect and leave that daemon alone
+## X. ios): reuse modal resolution for coordinate tap routing
 
 **RULE**:
-When implementing operations in `packages/daemon-client/src/__tests__/daemon-client-ensure-drain.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d29b6d6`: daemon-client): name a sandbox-denied connect and leave that daemon alone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b90ea553`: ios): reuse modal resolution for coordinate tap routing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/daemon-client/src/__tests__/daemon-client-ensure-drain.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// The escalation route: a daemon still running at the drain deadline that answers no probe gets force
-// retired. A connect the HOST refused is not a missed probe, so this route names the sandbox instead.
-test('a drain that outlives the deadline with a probe the host refused signals nothing', async (t) => {
-  if (!(await withLoopback(t))) return;
-  const { stateDir, paths } = stateDirAndPaths();
-  let childPid = 0;
-  const drain = installVirtualDrain(() => childPid);
-  const stale = await startScriptedDaemon(draining, {
-    afterRpc: () => {
-      drain.begin(undefined);
-      void closeLoopbackServer(stale.server);
-    },
-  });
-  const { child } = await registerDaemon(paths, {
-    httpPort: stale.port,
-    version: '0.0.0-stale',
-    capabilities: ['quiesce'],
-  });
-  childPid = child.pid;
-  const liveness = await import('../daemon-client-liveness-probe.ts');
-  vi.spyOn(liveness, 'answersLivenessProbe').mockResolvedValue({
-    reachable: false,
-    denial: { errno: 'EPERM', transport: 'socket', port: stale.port },
-  });
-
-  try {
-    await assert.rejects(ensureDaemon({ stateDir, daemonTransport: 'http' }), (error: unknown) => {
-      assert.ok(error instanceof AppError);
-      ass
+      switch resolveBlockingSystemModal(deadline: deadline) {
+      case .unresolved: return .unresolved
+      case .resolved(let alert): return .resolved(alert)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      let systemResolution = resolveBlockingSystemModal(deadline: deadline)
+      switch systemResolution {
+      case .resolved, .unresolved, .notActionable: return systemResolution
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d29b6d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b90ea553` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

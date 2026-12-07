@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source**: github ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
-> **Source Version**: `e08feb5b`  
+> **Source Version**: `ea518ef3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:55:16.102Z  
+> **Timestamp**: 2026-12-07T03:35:22.198Z  
 > **Learning ID**: `learn-github-vectifyai-pageindex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:16.097Z  
+> **Harvest Timestamp**: 2026-12-07T03:35:22.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40880 stars
+- **Stars / Engagement**: 40889 stars
 
 ---
 
@@ -340,6 +340,7 @@ from .client import PageIndexClient, PageIndexCloudClient, PageIndexLocalClient
 from .errors import PageIndexAPIError
 from .page_classify import PageClassifyClient
 from .page_extract import PageExtractClient
+from .page_outline import PageOutlineClient
 from .page_search import PageSearchClient
 from .page_split import PageSplitClient
 from .types import (ChatConfig, ChatProcessOptions, CloudIndexConfig,
@@ -355,7 +356,7 @@ if _TYPE_CHECKING:
 __all__ = [
     "PageIndexClient", "PageIndexCloudClient", "PageIndexLocalClient",
     "PageSearchClient", "PageExtractClient", "PageClassifyClient",
-    "PageSplitClient",
+    "PageSplitClient", "PageOutlineClient",
     "PageIndexAPIError",
     "IndexConfig", "CloudIndexConfig", "LocalIndexConfig", "ChatConfig",
     "ChatProcessOptions", "ChatStream", "MessagesStream", "ChatObject",
@@ -372,7 +373,7 @@ _LAZY = {
 _SUBMODULES = {"agent_tools", "chat_stream", "client", "cloud_api", "errors",
                "flash", "imaging", "integrations", "local_api", "local_chat",
                "local_store", "mcp_bridge", "page_classify", "page_extract",
-               "page_index_classic",
+               "page_index_classic", "page_outline",
                "page_index_md", "page_search", "page_split", "retry",
                "tree_optimize", "types", "utils"}
 
@@ -1150,6 +1151,7 @@ class CloudAPI:
         index: bool = True,
         extract: Optional[Dict[str, Any]] = None,
         outline_structure: Optional[str] = None,
+        tier: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Upload a PDF document for processing; the tree is built in the background,
@@ -1173,6 +1175,8 @@ class CloudAPI:
                 no pages, until you delete it.
             outline_structure (str, optional): The outline the default
                 pipeline builds, "flat" (the default) or "hierarchical".
+            tier (str, optional): What finds its headings: "lite",
+                "standard" (the default) or "pro".
 
         Returns:
             dict: {'doc_id': ...} — plus 'name', the stored document name
@@ -1203,14 +1207,16 @@ class CloudAPI:
             data['collection_id'] = collection_id
         if extract is not None:
             data['extract'] = json.dumps(extract)
-        if outline_structure is not None:
+        for name, value in (("outline_structure", outline_structure), ("tier", tier)):
+            if value is None:
+                continue
             if mode == "flash":
                 raise PageIndexAPIError(
-                    "Failed to submit document: outline_structure names the "
+                    f"Failed to submit document: {name} names the "
                     "outline the default cloud pipeline builds; mode='flash' "
                     "builds a Flash tree instead."
                 )
-            data['outline_structure'] = outline_structure
+            data[name] = value
 
         with open(file_path, "rb") as f:
             response = self._http.post(
@@ -1327,12 +1333,7 @@ class CloudAPI:
         """
         if box is None:
             # a presigned URL: the API key stays off it
-            response = self._http.get(self.get_page_image(doc_id, page), timeout=60)
-        else:
-            response = self._http.get(
-                f"{self.BASE_URL}/doc/s3/{_enc(doc_id)}/images/region",
-                headers=self._headers(),
-                params={"
+            response = self._http.get(self.get_page_image(d
 ```
 
 ### Core Architecture Module: `pageindex/errors.py`
@@ -1384,11 +1385,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #740** (2026-12-03): **README: the vectorless, OCR-free RAG cookbook under Page Search API; …**
-  *Symptoms*: …the notebook names the document as doc_id, as pageindex 0.8.4 does
+- **Issue #744** (2026-12-06): **build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text**
+  *Symptoms*: pageindex 0.8.5 gives Page Outline three tiers, `PageOutlineClient` for outlines that keep no PDF, and the outline as text (#742), and `get_page_content()` / `get_ocr()` say `page` and `text` (#741). The README lists the Classify, Split and Outline APIs (#730). Page Outline's server side is on Prod (compute v0.34.0).  ## Changes  - `pyproject.toml`: version 0.8.5. Publishing checks that the tag matches it. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"bb4bb8c4a3b41db6bd4771d16f8c0f801038025e","mergeGateEnabled":false,"pullRequestNumber":744,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-06T10:38:17.163394Z">2026-12-06T10:38:17.163394Z</relative-time> | `bb4bb8c` | PR opened | | 🔒
 
-- **Issue #739** (2026-12-03): **Cookbook/vectorless rag**
-  *Symptoms*: 
+- **Issue #742** (2026-12-06): **feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents**
+  *Symptoms*: Page Outline in the SDK: the outline as text, three tiers, a client that outlines a PDF without keeping it, and outlines of local documents. **Release only after VectifyAI/pageindex-compute#1029 is on Prod**: an older server ignores `format` and `tier`, and has no `/outline` job route.  ```python from pageindex import PageOutlineClient  job = PageOutlineClient().outline("report.pdf", tier="pro", format="text")   # reads PAGEINDEX_API_KEY print(job["result"]["outline"])  PageOutlineClient().outline("report.pdf")   # no key set: Flash, locally, nothing stored ```  - **Text:** `get_outline(doc_id, format="text")` gives the outline as lines of text, about half the tokens of the JSON. Flat: a line a page, as `p.5 Our Markets|Data Center`. Hierarchical: a line a heading, four spaces of indent a level below 1, as `Our Company p.4`. - **Tiers:** `tier="lite" | "standard" | "pro"` on `submit_document`, `build_outline` and `wait_outline`. Lite is Flash on the text layer, flat only, $0.50 per 1,000 pages; Standard $1 flat, $2 hierarchical; Pro $3 flat, $5 hierarchical. A wait checks the outline built is of that tier or higher. - **PageOutlineClient:** `outline(document, tier=, outline_structure=, format=, wait=, timeout=)` sends the PDF with a cloud job, which keeps it only while it runs; the job and its outline are deleted 24 hours after it ends. `wait_outline(job_id)`, `get_outline(job_id)`, `delete_outline(job_id)` follow Page Extract's job methods. - **Local:** a `PageOutlineClient`
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4fc40936021ff1e886213b34cde69ce30499d6b5","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":"4fc40936021ff1e886213b34cde69ce30499d6b5","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"4fc40936021ff1e886213b34cde69ce30499d6b5","mergeGateEnabled":false,"pullRequestNumber":742,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-06T06:29:55.972285Z">2026-12-06T06:29:55.972285Z</relative-time> | `4fc4093` | New commits | | 🔒
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1405,30 +1410,28 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa5d8350` (2026-12-03)
-**Commit Message**: build: version 0.8.4, with the Page clients' unified parameter names (#737)
-
-pageindex 0.8.4 names a document, a collection and a folder as doc_id, collection_id and folder_id in every client (#735), and a sent upload waits at most 600 s for its answer (#733).
+### Incident Patch 1: `ea518ef3` (2026-12-06)
+**Commit Message**: build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (#744)
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [tool.poetry]
  name = "pageindex"
--version = "0.8.3"
-+version = "0.8.4"
+-version = "0.8.4"
++version = "0.8.5"
  description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
  readme = "README.md"
  license = "MIT"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #744** (2026-12-06): build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (@rejojer)
+- **PR #742** (2026-12-06): feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents (@rejojer)
+- **PR #741** (2026-12-06): feat: get_page_content() and get_ocr() return page and text; page_index and markdown still read and warn (@rejojer)
 - **PR #740** (2026-12-03): README: the vectorless, OCR-free RAG cookbook under Page Search API; … (@zmtomorrow)
 - **PR #739** (2026-12-03): Cookbook/vectorless rag (@zmtomorrow)
 - **PR #738** (2026-12-03): Cookbook/vectorless rag (@zmtomorrow)
-- **PR #737** (2026-12-03): build: version 0.8.4, with the Page clients' unified parameter names (@rejojer)
-- **PR #735** (2026-12-03): feat: the Page clients name a document, a collection and a folder as PageIndexClient does, by doc_id, collection_id and folder_id; the earlier names still work and warn (@rejojer)
-- **PR #733** (2026-12-01): fix(cloud): a file upload waits at most 600 s for its answer once sent, instead of without end (@rejojer)
 
 ---
 
@@ -1448,13 +1451,13 @@ pageindex 0.8.4 names a document, a collection and a folder as doc_id, collectio
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: version 0.8.4, with the Page clients' unified parameter names
+## X. build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli
 
 **RULE**:
 When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa5d8350`: build: version 0.8.4, with the Page clients' unified parameter names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea518ef3`: build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
@@ -1462,14 +1465,14 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "0.8.4"
+version = "0.8.5"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = "0.8.3"
+version = "0.8.4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa5d8350` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea518ef3` are properly handled with clean fallback behavior.

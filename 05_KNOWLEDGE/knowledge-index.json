@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T03:25:18.428Z",
+  "last_updated": "2026-12-07T03:35:31.148Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31722,
+  "total_items": 31728,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c5cfa9c8a558ded5fa0c03ee5d907f26567fd577fe4d4ba8b3fbad268ec1e3b",
+      "content_hash": "04574c2d1a7b6ae66f79b3f5790ad761d798f9e0799e763e2bb510ce163b2417",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:25:18.187Z"
+      "persisted_at": "2026-12-07T03:35:30.965Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cadb4460162e338a065a5a7fa6c89f071803d8f7b1592d9ab51856844429824a",
+      "content_hash": "20d49b493cfda2e617809bb39816bdd815c1060e14d142c70266b142216f40b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:25:18.428Z"
+      "persisted_at": "2026-12-07T03:35:31.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -240594,8 +240594,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "2529018f",
-      "content_hash": "c922109c85d28553bc8036fb2552f46e93cf10031f9dd43fcc0bf33c88837fe5",
+      "source_version": "202d1350",
+      "content_hash": "51557f0ea750f5df62580f2d09645e740152284be7047949610ae342d803bbaa",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -240648,6 +240648,11 @@
           "number": 12192,
           "title": "guard the detached channel unref so Bun parents keep the daemon they",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12692,
+          "title": "reuse modal resolution for coordinate tap routing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240655,7 +240660,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:27:38.336Z",
+      "verified_at": "2026-12-07T03:35:15.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240709,10 +240714,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "2529018f",
-      "content_hash": "4236abf88cffc001eb28d3e5f64c178d69512eeeab1933bf5ac2d3ca42cef9ff",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:27:39.466Z"
+      "source_version": "202d1350",
+      "content_hash": "1d9ace94d26328cb8fd162d0f7e3cd8b8bb25c7716b9b135403901152108dc66",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T03:35:16.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -240721,10 +240726,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "34810b99",
-      "content_hash": "56170629878d829617eea278e698ced7ea7bd2047f5e139f95f67ea6b607a373",
+      "source_version": "202d1350",
+      "content_hash": "7807e377f5683b51b9096f400c4babc32faf48d144bf80b301e31b327f90f866",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:53:43.641Z"
+      "persisted_at": "2026-12-07T03:35:16.774Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -240962,9 +240967,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "0da96885196ec8ed29173ccf216c8c88a7b641f07cca9fc12b40ad5f89078ec9",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:27:47.453Z"
+      "content_hash": "52e68ccc92e3cb20cd74fca9d676aeef2f806e133c4996efc491f70fd73db935",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T03:35:27.947Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -240974,9 +240979,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a58bf1e0c7a06d4c23ec4f8f14df217e618f20e87546f9597921b7eb48147c5",
+      "content_hash": "855322123b40c099955a20506c2d232bce9214938ed37bcf5ba7cfa7efd71259",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:27:47.666Z"
+      "persisted_at": "2026-12-07T03:35:28.131Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -250853,8 +250858,8 @@
       "slug": "vectifyai-pageindex",
       "platform": "github",
       "source_url": "https://github.com/VectifyAI/PageIndex",
-      "source_version": "e08feb5b",
-      "content_hash": "5b1c59b7f6c745e4bd63ffa100f9dbef83abb1f4c4453e76915a2720d982e157",
+      "source_version": "ea518ef3",
+      "content_hash": "9858fafffce2a1b88565556a2b7cb415ea073a77fb51f3c7a2fb0918c7486ce1",
       "dossier_path": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "promoted_rules": [
@@ -250927,6 +250932,11 @@
           "number": 12142,
           "title": "version 0.8.4, with the Page clients' unified parameter names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12693,
+          "title": "version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250934,7 +250944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:55:17.236Z",
+      "verified_at": "2026-12-07T03:35:23.267Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250976,10 +250986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "e08feb5b",
-      "content_hash": "f7c830272a1340c1cdcd9ec3a2661f47a30a45e69c3eaf112491efe859e8e4e0",
+      "source_version": "ea518ef3",
+      "content_hash": "0663adc1bd6ecf2996912b7870c62fbf12e9935e62022afa0124cca7a924faad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:55:18.038Z"
+      "persisted_at": "2026-12-07T03:35:24.036Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex",
@@ -250988,10 +250998,10 @@
       "relative_path": "08_VERIFICATION/vectifyai-pageindex-verification-protocol-empirical-defect-shield-for-vectifyai-.md",
       "title": "Verification Protocol: Empirical Defect Shield for VectifyAI/PageIndex",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "e08feb5b",
-      "content_hash": "1e7ca7b1fded411b36a6123b2c3aff8161ba9edb563f2eef13b8b4ab4ade5cdc",
+      "source_version": "ea518ef3",
+      "content_hash": "b5999cea4f29a513861161a2bfb955e82bedf73be3efe6f69a4c0ee6b1adcf57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:55:18.262Z"
+      "persisted_at": "2026-12-07T03:35:24.253Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning",
@@ -264668,9 +264678,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e07fe3e03e18cffc16ec17e458513d9c6943c56104f691a3303207d29bda7c4",
+      "content_hash": "651d4d0705d0d9600075cf958d67b2ccf9f2930bc312e64332d2a47f7f0269b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:25:17.838Z"
+      "persisted_at": "2026-12-07T03:35:30.737Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -268477,9 +268487,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vectifyai-pageindex-learnings",
       "repository": "vectifyai-pageindex-learnings",
       "source_version": "HEAD",
-      "content_hash": "92463081b04b031a394d05eab6410692f4f503b1a23ad9e9414164c845473fcf",
+      "content_hash": "81b0f651e82432172e18e928b2741d001516cc65709baf86b3d743b4f32ab592",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:43:40.455Z"
+      "persisted_at": "2026-12-07T03:35:29.310Z"
     },
     "rule-8746": {
       "learning_id": "rule-8746",
@@ -309212,9 +309222,9 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "repository": "vectifyai-pageindex-learnings",
       "source_version": "HEAD",
-      "content_hash": "596c7e48821fa4f9e85d5302b76a588aae2074951d0c0c5f28a11e04adcc1ae0",
+      "content_hash": "16f1f19a5f944c24a7e126ece3214256fb255eb23d72d7e096dd996c515fbba1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:43:40.218Z"
+      "persisted_at": "2026-12-07T03:35:29.084Z"
     },
     "rule-9375": {
       "learning_id": "rule-9375",
@@ -370405,10 +370415,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-callstack-agent-device-quality-verification-intelligence-callstack-agent-device-.md",
       "title": "Quality & Verification Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "3e0814c5",
-      "content_hash": "ec877280177c95b58b1616f2a0fc711711e7fd3c06bbc77230bab813915bf309",
+      "source_version": "202d1350",
+      "content_hash": "efa75b1aec40b898a0bf23d56fab6257603973b760daab1250b34075cf0a9275",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:24.319Z"
+      "persisted_at": "2026-12-07T03:35:16.359Z"
     },
     "rule-10824": {
       "learning_id": "rule-10824",
@@ -370482,9 +370492,9 @@
       "title": "Quality & Verification Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "8014fac58c243c3cabe232b24a6f205823f5aea8b2402ebbcece25cdd6fdc03f",
+      "content_hash": "7107b4ca264fb1945fd4302d56617986c4791b958d3ee3a2caebb17ce1e2a0b9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:38.089Z"
+      "persisted_at": "2026-12-07T03:35:27.722Z"
     },
     "rule-10826": {
       "learning_id": "rule-10826",
@@ -423007,13 +423017,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JEWK-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WJWT-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01cfcac859d4d5e07f1ed45122b4db35ffb85a6b8c15f0b5a98322f2b3ca8b8d",
+      "content_hash": "d3e2c9eca405ec9462a7b384b5336ca1743184ff73e31ba56c506b3f795ccf86",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T03:25:17.498Z"
+      "persisted_at": "2026-12-07T03:35:30.513Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -440703,6 +440713,82 @@
       "content_hash": "e557fd6339a5badae820976ef8d650e5f65d037a83742c559b411a5b2bddf248",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T03:25:13.702Z"
+    },
+    "rule-12692": {
+      "learning_id": "rule-12692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12692,
+      "title": "reuse modal resolution for coordinate tap routing",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "202d1350",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T03:35:15.548Z"
+    },
+    "candidate_directive-reuse-modal-resolution-for-coordinate-tap-routing": {
+      "item_id": "candidate_directive-reuse-modal-resolution-for-coordinate-tap-routing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W8T5-reuse-modal-resolution-for-coordinate-tap-routing.md",
+      "title": "reuse modal resolution for coordinate tap routing",
+      "repository": "callstack/agent-device",
+      "source_version": "202d1350",
+      "content_hash": "b4b871be50581a1d9f15b079fad33fdcfb2985f1aa63831ac0b5b873293e16f3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T03:35:16.125Z"
+    },
+    "rule-12693": {
+      "learning_id": "rule-12693",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12693,
+      "title": "version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli",
+      "source_url": "https://github.com/VectifyAI/PageIndex",
+      "source_version": "ea518ef3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T03:35:23.267Z"
+    },
+    "candidate_directive-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli": {
+      "item_id": "candidate_directive-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WEQV-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli.md",
+      "title": "version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli",
+      "repository": "VectifyAI/PageIndex",
+      "source_version": "ea518ef3",
+      "content_hash": "b4a52d9ac7b681acd6409048f0c5bdbe0d6305728dc1de4dc75fac7e10d12e35",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T03:35:23.816Z"
+    },
+    "candidate_directive-ios-reuse-modal-resolution-for-coordinate-tap-routing": {
+      "item_id": "candidate_directive-ios-reuse-modal-resolution-for-coordinate-tap-routing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WHL5-ios-reuse-modal-resolution-for-coordinate-tap-routing.md",
+      "title": "ios): reuse modal resolution for coordinate tap routing",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c56a22c9a860964daefaa93c02f93655e7ad022097f2a17ed1673ec4f84828cb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T03:35:27.501Z"
+    },
+    "candidate_directive-build-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli": {
+      "item_id": "candidate_directive-build-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WIMY-build-version-0-8-5-with-page-outline-s-tiers-pageoutlineclient-and-the-outli.md",
+      "title": "build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outli",
+      "repository": "vectifyai-pageindex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a6b211c8384e28aef2e9cfd1a4f62ce526c786a3c229f0b73cd146e4daf6dc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T03:35:28.859Z"
     }
   },
   "ai-builder-brain": {

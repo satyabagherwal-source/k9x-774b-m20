@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-3SLD",
-    "timestamp": "2026-12-05T01:17:49.825Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-JEAZ",
-    "timestamp": "2026-12-05T01:29:57.803Z",
-    "repository": "thinkingmachines/TML-d24-varloop-research",
-    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-    "contentHash": "d11c130884d16cd091e8890c82d5311e3be7e2a71d04cbb58ea33fd14d608d9a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-JGBF",
     "timestamp": "2026-12-05T01:30:00.411Z",
     "repository": "max-sixty/worktrunk",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-W8L5",
+    "timestamp": "2026-12-07T03:35:15.833Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "51557f0ea750f5df62580f2d09645e740152284be7047949610ae342d803bbaa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-WEJ5",
+    "timestamp": "2026-12-07T03:35:23.537Z",
+    "repository": "VectifyAI/PageIndex",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "9858fafffce2a1b88565556a2b7cb415ea073a77fb51f3c7a2fb0918c7486ce1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
