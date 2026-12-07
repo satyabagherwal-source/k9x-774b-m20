@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "dea0de78",
+    "sourceVersion": "e6593f93",
     "license": "MIT",
-    "contentHash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
-    "lastHarvestedAt": "2026-12-06T07:28:31.836Z",
+    "contentHash": "72732998cdddf4a2afa3c06c8d608a6923beb9b26430479754f805092f83dd91",
+    "lastHarvestedAt": "2026-12-07T09:50:57.588Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "0ccda566",
+    "sourceVersion": "2782fe17",
     "license": "Apache-2.0",
-    "contentHash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
-    "lastHarvestedAt": "2026-12-06T00:00:36.230Z",
+    "contentHash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
+    "lastHarvestedAt": "2026-12-07T09:51:04.787Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

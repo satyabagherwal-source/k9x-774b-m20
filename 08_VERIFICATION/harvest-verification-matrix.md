@@ -16838,3 +16838,5 @@
 | `CYCLE-20261207-XI9V` | `2026-12-07T09:12:10.435Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12729` | Yes (`4c1144c6...`) |
 | `CYCLE-20261207-ID38` | `2026-12-07T09:28:23.492Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12730` | Yes (`d3239b04...`) |
 | `CYCLE-20261207-K52E` | `2026-12-07T09:29:46.406Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12731` | Yes (`0a08e2e1...`) |
+| `CYCLE-20261207-BDWU` | `2026-12-07T09:50:57.582Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12732` | Yes (`72732998...`) |
+| `CYCLE-20261207-BJGT` | `2026-12-07T09:51:04.781Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12733` | Yes (`de5c61cd...`) |

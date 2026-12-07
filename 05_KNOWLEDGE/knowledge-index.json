@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T09:29:54.563Z",
+  "last_updated": "2026-12-07T09:51:12.322Z",
   "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31847,
+  "total_items": 31852,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cd693902f905c3fc0862d1b066b757cd900e230e527a4e1ae5ba4d165054c3a",
+      "content_hash": "9198b5a9b978b791466ca123aa14a8abb4c00ef8515444457d04c4c7a822822a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:12:20.383Z"
+      "persisted_at": "2026-12-07T09:51:12.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c04b819dcc03f5de74677ad32e73919b5e58a31d91644f7a153b6c5578416624",
+      "content_hash": "e1cd6b7db0345c7cc871c3b51c790fbc2785b42b7268d4a536b2695b7a13e808",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:12:20.708Z"
+      "persisted_at": "2026-12-07T09:51:12.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -237796,8 +237796,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "0ccda566",
-      "content_hash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
+      "source_version": "2782fe17",
+      "content_hash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -237905,6 +237905,11 @@
           "number": 12495,
           "title": "keep a type alias union on one line when it fits after `=`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12733,
+          "title": "update useBaseline data",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237912,7 +237917,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:00:35.846Z",
+      "verified_at": "2026-12-07T09:51:04.487Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237954,10 +237959,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "0ccda566",
-      "content_hash": "6ba8bf6763e63cb34d9ebb1f9f6e4fe32a0b79a66a5407d76a3db504f70c52d6",
+      "source_version": "2782fe17",
+      "content_hash": "c1e1afac660aae435a0deb1063bed79cb5502f5d94e9685c5c89a9bc75ec450a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:00:36.955Z"
+      "persisted_at": "2026-12-07T09:51:05.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -237966,10 +237971,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "0ccda566",
-      "content_hash": "1bf90d778fb90d6a825e0c44b3803c1a5a9aa3dd341c8d5f72114ec471888985",
+      "source_version": "2782fe17",
+      "content_hash": "c499d0ae15b5cb42a66f8eab454fa27b4261cae9e0a7b4c2913644c70e59b4ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:00:37.285Z"
+      "persisted_at": "2026-12-07T09:51:05.580Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -238175,9 +238180,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "e520f1c1a39339cdc47cd17edd3626bc23117def594c526000ead396570ff7b2",
+      "content_hash": "8a9b5b567d84ad9252f24d8cf2c24be6237c3922588bc1e3d8d368ca59874096",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:00:45.043Z"
+      "persisted_at": "2026-12-07T09:51:09.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -238187,9 +238192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae11530fcc24a23345419943a31f7042dad9716b2d302239cf749fcf648157ef",
+      "content_hash": "7dc1b447eb8ca586f5e8c84a27f567edfb7789a2e4d975bf93a67be1f48cdec2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:00:45.366Z"
+      "persisted_at": "2026-12-07T09:51:09.732Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -247862,8 +247867,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "dea0de78",
-      "content_hash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
+      "source_version": "e6593f93",
+      "content_hash": "72732998cdddf4a2afa3c06c8d608a6923beb9b26430479754f805092f83dd91",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -247921,6 +247926,11 @@
           "number": 12559,
           "title": "add OpenSSF Best Practices badge guides",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12732,
+          "title": "fix typos in documentation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247928,7 +247938,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:28:31.526Z",
+      "verified_at": "2026-12-07T09:50:57.284Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247982,10 +247992,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "dea0de78",
-      "content_hash": "d75c52866b0605118d360401111ac6b080e04bcea47d05e985a5c656d67db2f4",
+      "source_version": "e6593f93",
+      "content_hash": "7063c14c3822147ca5e9afd9265d3266dc18d169b8945f003012ba754d2de682",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:28:32.673Z"
+      "persisted_at": "2026-12-07T09:50:58.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -248031,9 +248041,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "90f5bdc9032a305641f31664baff960788f0035f0ac0e6e92cee23d37c08d8c9",
+      "content_hash": "8d2212f2069ae42808975ba2f859d124addc398550e5067a792cb509e99445aa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:28:38.609Z"
+      "persisted_at": "2026-12-07T09:51:11.141Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -300474,10 +300484,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "dea0de78",
-      "content_hash": "4ad5eb2f779a26c5b4e7e9237b4ea86eb36f9770de94ec98f7e5bd17ea166d36",
+      "source_version": "e6593f93",
+      "content_hash": "d168d2d6316d8c43437a6168976741a39850f761e0257de6e0a5565b7939831b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:28:32.406Z"
+      "persisted_at": "2026-12-07T09:50:58.161Z"
     },
     "rule-9185": {
       "learning_id": "rule-9185",
@@ -300525,9 +300535,9 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ef2091283198391ec4796979987d26ba2ebf7766faa35b13ab930522e13b5d4",
+      "content_hash": "df9ce353ffb1b8cda28e9074e8dd6a7ec7c41aac05ee4513daf6b5ba16e4348f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:28:38.343Z"
+      "persisted_at": "2026-12-07T09:51:10.903Z"
     },
     "rule-9186": {
       "learning_id": "rule-9186",
@@ -369982,13 +369992,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XPO0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BOVW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d77766bc7775d9f81dfdced88e47ec74ccd8fca6095cc9ce79a5343868b28c01",
+      "content_hash": "107f513f2d739ab577e78caf6f30e79221f3804f051e39a6d5508be8d5f6e8a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:12:20.023Z"
+      "persisted_at": "2026-12-07T09:51:11.807Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -442560,6 +442570,70 @@
       "content_hash": "2cf8cf5b8ce633c5c48821c9dbd1a81465761fbadc74d5d6b89b0f7f200d445c",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T09:29:52.331Z"
+    },
+    "rule-12732": {
+      "learning_id": "rule-12732",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12732,
+      "title": "fix typos in documentation",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "e6593f93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:50:57.284Z"
+    },
+    "candidate_directive-fix-typos-in-documentation": {
+      "item_id": "candidate_directive-fix-typos-in-documentation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BE5A-fix-typos-in-documentation.md",
+      "title": "fix typos in documentation",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "e6593f93",
+      "content_hash": "f273599c461b38339b56c885bafb842e83de54c40b8b00dc77678e23ca07b970",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T09:50:57.887Z"
+    },
+    "rule-12733": {
+      "learning_id": "rule-12733",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12733,
+      "title": "update useBaseline data",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "2782fe17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T09:51:04.487Z"
+    },
+    "candidate_directive-update-usebaseline-data": {
+      "item_id": "candidate_directive-update-usebaseline-data",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BMW7-update-usebaseline-data.md",
+      "title": "update useBaseline data",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5396913b56c562d7ca8040fda8b3023cf6e46ac7c63de2752df385c9cb5d0bc3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T09:51:09.224Z"
+    },
+    "candidate_directive-docs-fix-typos-in-documentation": {
+      "item_id": "candidate_directive-docs-fix-typos-in-documentation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNZP-docs-fix-typos-in-documentation.md",
+      "title": "docs: fix typos in documentation",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74c1f0be1e5aafebefc6ff74dd729af6c7f968a4e9df9d0b3a11115595281432",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T09:51:10.645Z"
     }
   },
   "ai-builder-brain": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T09:29:50.208Z",
-    "lastVerified": "2026-12-07T09:29:50.208Z",
+    "lastChecked": "2026-12-07T09:51:08.299Z",
+    "lastVerified": "2026-12-07T09:51:08.299Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T08:17:24.362Z",
+    "lastChecked": "2026-12-07T09:50:47.171Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T08:17:24.362Z"
+    "lastVerified": "2026-12-07T09:50:47.171Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -569,8 +569,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T03:14:38.340Z",
-    "lastVerified": "2026-12-07T03:14:38.340Z",
+    "lastChecked": "2026-12-07T09:50:42.155Z",
+    "lastVerified": "2026-12-07T09:50:42.155Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2675,8 +2675,8 @@
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-06T05:47:28.018Z",
-    "lastVerified": "2026-12-06T05:47:28.018Z",
+    "lastChecked": "2026-12-07T09:50:44.677Z",
+    "lastVerified": "2026-12-07T09:50:44.677Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
@@ -5922,14 +5922,14 @@
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T07:28:30.344Z",
-    "lastVerified": "2026-12-06T07:28:30.344Z",
+    "lastChecked": "2026-12-07T09:50:43.458Z",
+    "lastVerified": "2026-12-07T09:50:43.458Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "2c6769da5da74b21fae0ec705de8448b60a100ee5ed4c52315010440c3a73afe",
+    "contentHash": "72732998cdddf4a2afa3c06c8d608a6923beb9b26430479754f805092f83dd91",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7642,9 +7642,9 @@
   "joreilly-peopleinspace": {
     "name": "PeopleInSpace",
     "officialUrl": "https://github.com/joreilly/PeopleInSpace",
-    "lastChecked": "2026-12-04T16:06:25.938Z",
+    "lastChecked": "2026-12-07T09:50:37.166Z",
     "revisionIdentifier": "2db46a03",
-    "lastVerified": "2026-12-04T16:06:25.938Z"
+    "lastVerified": "2026-12-07T09:50:37.166Z"
   },
   "volcengine-openviking": {
     "name": "OpenViking",
@@ -8399,14 +8399,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T00:00:34.471Z",
-    "lastVerified": "2026-12-06T00:00:34.471Z",
+    "lastChecked": "2026-12-07T09:50:37.274Z",
+    "lastVerified": "2026-12-07T09:50:37.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
+    "contentHash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11099,9 +11099,9 @@
   "syntax-tree-hast-util-to-html": {
     "name": "hast-util-to-html",
     "officialUrl": "https://github.com/syntax-tree/hast-util-to-html",
-    "lastChecked": "2026-12-03T03:54:59.561Z",
+    "lastChecked": "2026-12-07T09:50:34.660Z",
     "revisionIdentifier": "a28501a8",
-    "lastVerified": "2026-12-03T03:54:59.561Z"
+    "lastVerified": "2026-12-07T09:50:34.660Z"
   },
   "paololeonardi-waterfallgrid": {
     "name": "WaterfallGrid",

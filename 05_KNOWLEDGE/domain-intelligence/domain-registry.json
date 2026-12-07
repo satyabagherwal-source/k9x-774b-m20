@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T09:29:54.091Z",
+  "last_updated": "2026-12-07T09:51:12.058Z",
   "total_records": 3561,
   "domains": {
     "A": {
@@ -10294,8 +10294,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0cd693902f905c3fc0862d1b066b757cd900e230e527a4e1ae5ba4d165054c3a",
-      "created_at": "2026-12-07T09:12:20.383Z"
+      "content_hash": "9198b5a9b978b791466ca123aa14a8abb4c00ef8515444457d04c4c7a822822a",
+      "created_at": "2026-12-07T09:51:12.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17576,8 +17576,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "6ba8bf6763e63cb34d9ebb1f9f6e4fe32a0b79a66a5407d76a3db504f70c52d6",
-      "created_at": "2026-12-06T00:00:36.955Z"
+      "content_hash": "c1e1afac660aae435a0deb1063bed79cb5502f5d94e9685c5c89a9bc75ec450a",
+      "created_at": "2026-12-07T09:51:05.354Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -17636,8 +17636,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "e520f1c1a39339cdc47cd17edd3626bc23117def594c526000ead396570ff7b2",
-      "created_at": "2026-12-06T00:00:45.043Z"
+      "content_hash": "8a9b5b567d84ad9252f24d8cf2c24be6237c3922588bc1e3d8d368ca59874096",
+      "created_at": "2026-12-07T09:51:09.488Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",
@@ -32226,8 +32226,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "4ad5eb2f779a26c5b4e7e9237b4ea86eb36f9770de94ec98f7e5bd17ea166d36",
-      "created_at": "2026-12-06T07:28:32.406Z"
+      "content_hash": "d168d2d6316d8c43437a6168976741a39850f761e0257de6e0a5565b7939831b",
+      "created_at": "2026-12-07T09:50:58.161Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -32235,8 +32235,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "9ef2091283198391ec4796979987d26ba2ebf7766faa35b13ab930522e13b5d4",
-      "created_at": "2026-12-06T07:28:38.343Z"
+      "content_hash": "df9ce353ffb1b8cda28e9074e8dd6a7ec7c41aac05ee4513daf6b5ba16e4348f",
+      "created_at": "2026-12-07T09:51:10.903Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",

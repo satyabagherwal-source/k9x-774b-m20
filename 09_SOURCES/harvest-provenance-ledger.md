@@ -16871,3 +16871,5 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `e3c907b1` | Multi-dimensional audit evidence | 2026-12-07T09:12:10.440Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `f09e63f5` | Multi-dimensional audit evidence | 2026-12-07T09:28:23.497Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `28d25ca9` | Multi-dimensional audit evidence | 2026-12-07T09:29:46.411Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `e6593f93` | Multi-dimensional audit evidence | 2026-12-07T09:50:57.588Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2782fe17` | Multi-dimensional audit evidence | 2026-12-07T09:51:04.787Z |
