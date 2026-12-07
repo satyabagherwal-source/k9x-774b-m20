@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T04:01:39.522Z",
-    "lastVerified": "2026-12-07T04:01:39.522Z",
+    "lastChecked": "2026-12-07T04:11:45.323Z",
+    "lastVerified": "2026-12-07T04:11:45.323Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T03:25:06.038Z",
-    "lastVerified": "2026-12-07T03:25:06.038Z",
+    "lastChecked": "2026-12-07T04:11:45.314Z",
+    "lastVerified": "2026-12-07T04:11:45.314Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -775,8 +775,8 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-06T01:40:43.495Z",
-    "lastVerified": "2026-12-06T01:40:43.495Z",
+    "lastChecked": "2026-12-07T04:11:42.886Z",
+    "lastVerified": "2026-12-07T04:11:42.886Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
@@ -1003,12 +1003,12 @@
     "lastVerified": "2026-12-06T18:19:03.239Z"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T22:46:36.271Z",
-    "lastVerified": "2026-12-06T22:46:36.271Z",
+    "lastChecked": "2026-12-07T04:11:40.408Z",
+    "lastVerified": "2026-12-07T04:11:40.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1017,7 +1017,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "713a71d3"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -4425,9 +4426,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-06T03:15:30.238Z",
+    "lastChecked": "2026-12-07T04:11:37.863Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-06T03:15:30.238Z"
+    "lastVerified": "2026-12-07T04:11:37.863Z"
   },
   "helixdb-helix-db": {
     "name": "helix-db",
@@ -6104,9 +6105,9 @@
   "gkd-kit-gkd": {
     "name": "gkd",
     "officialUrl": "https://github.com/gkd-kit/gkd",
-    "lastChecked": "2026-12-04T07:59:50.278Z",
+    "lastChecked": "2026-12-07T04:11:35.294Z",
     "revisionIdentifier": "301e7e0a",
-    "lastVerified": "2026-12-04T07:59:50.278Z"
+    "lastVerified": "2026-12-07T04:11:35.294Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -7216,9 +7217,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-05T20:00:26.643Z",
+    "lastChecked": "2026-12-07T04:11:30.356Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-05T20:00:26.643Z"
+    "lastVerified": "2026-12-07T04:11:30.356Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -10520,9 +10521,9 @@
   "lucky-media-astro-seo": {
     "name": "astro-seo",
     "officialUrl": "https://github.com/lucky-media/astro-seo",
-    "lastChecked": "2026-12-02T23:48:16.560Z",
+    "lastChecked": "2026-12-07T04:11:32.829Z",
     "revisionIdentifier": "3d6ff7b4",
-    "lastVerified": "2026-12-02T23:48:16.560Z"
+    "lastVerified": "2026-12-07T04:11:32.829Z"
   },
   "aakira-napier": {
     "name": "Napier",
