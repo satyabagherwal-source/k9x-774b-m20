@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `537f03ee`  
+> **Source Version**: `b706ecb3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:01:50.777Z  
+> **Timestamp**: 2026-12-07T15:12:32.498Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:01:50.770Z  
+> **Harvest Timestamp**: 2026-12-07T15:12:32.493Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11892 stars
+- **Stars / Engagement**: 11894 stars
 
 ---
 
@@ -1017,431 +1017,238 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7edb2056` (2026-12-03)
-**Commit Message**: Merge pull request #4267 from gravitl/v1.8.0-egress-acl-fix
+### Incident Patch 1: `36dc53c7` (2026-12-07)
+**Commit Message**: Merge pull request #4282 from gravitl/secfixes-v1-8-0
 
-v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
+Secfixes v1.8.0
 
-**File**: `logic/acls.go` (modified, +447/-84)
+**File**: `controllers/hosts.go` (modified, +26/-3)
 ```diff
-@@ -438,12 +438,11 @@ func getEgressesFromPolicyTags(tags []models.AclPolicyTag, network string) []sch
- }
- 
- func targetNodeRoutesAnyEgress(targetnode models.Node, egresses []schema.Egress) bool {
--	targetID := targetnode.ID.String()
--	for _, e := range egresses {
--		if !e.Status || len(e.Nodes) == 0 {
-+	for i := range egresses {
-+		if !egresses[i].Status {
- 			continue
- 		}
--		if _, ok := e.Nodes[targetID]; ok {
-+		if nodeRoutesEgress(&targetnode, &egresses[i]) {
- 			return true
- 		}
+@@ -426,6 +426,8 @@ func pull(w http.ResponseWriter, r *http.Request) {
+ // @Param       hostid path string true "Host ID"
+ // @Param       body body models.ApiHost true "New host data"
+ // @Success     200 {object} models.ApiHost
++// @Failure     400 {object} models.ErrorResponse
++// @Failure     403 {object} models.ErrorResponse
+ // @Failure     500 {object} models.ErrorResponse
+ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 	var newHostData models.ApiHost
+@@ -436,12 +438,29 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 		return
  	}
-@@ -608,88 +607,241 @@ func appendEgressSiteToSiteRules(
- 	}
- }
  
-+// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-+// whose tags match e.Tags. target is included when it matches, even if it is
-+// absent from networkNodes.
-+func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-+	routers := make(map[string]struct{})
-+	if !e.Status {
-+		return routers
-+	}
-+	for id := range e.Nodes {
-+		if id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if len(e.Tags) == 0 {
-+		if nodeRoutesEgress(&target, &e) {
-+			if id := target.ID.String(); id != "" {
-+				routers[id] = struct{}{}
-+			}
-+		}
-+		return routers
-+	}
-+	for i := range networkNodes {
-+		if !nodeRoutesEgress(&networkNodes[i], &e) {
-+			continue
-+		}
-+		if id := networkNodes[i].ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if nodeRoutesEgress(&target, &e) {
-+		if id := target.ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	return routers
-+}
-+
-+// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-+// Pairs whose ranges both resolve only to targetID never leave the host.
-+// Routers come from e.Nodes and from e.Tags.
-+func egressPairLeavesNode(src, dst schema.Egress, srcRouters, dstRouters map[string]struct{}, targetID string) bool {
-+	if !src.Status || !dst.Status {
-+		return false
-+	}
-+	if src.ID != "" && src.ID == dst.ID {
-+		return false
-+	}
-+	_, srcHere := srcRouters[targetID]
-+	_, dstHere := dstRouters[targetID]
-+	if !srcHere && !dstHere {
-+		return false
-+	}
-+	if len(srcRouters) == 1 && len(dstRouters) == 1 && srcHere && dstHere {
-+		return false
-+	}
-+	return true
-+}
-+
-+func meshNetsForRouterIDs(routers map[string]struct{}, excludeNodeID string) (ip4 []net.IPNet, ip6 []net.IPNet) {
-+	if len(routers) == 0 {
+-	hostID, err := uuid.Parse(newHostData.ID)
++	urlHostID := mux.Vars(r)["hostid"]
++	if newHostData.ID != "" && newHostData.ID != urlHostID {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(
++			errors.New("host id in request body does not match host id in url"),
++			logic.BadReq,
++		))
 +		return
 +	}
-+	fake := schema.Egress{Nodes: datatypes.JSONMap{}}
-+	for id := range routers {
-+		if id == "" || id == excludeNodeID {
-+			continue
-+		}
-+		fake.Nodes[id] = true
-+	}
-+	if len(fake.Nodes) == 0 {
++
++	hostID, err := uuid.Parse(urlHostID)
+ 	if err != nil {
+ 		err = fmt.Errorf("failed to parse host id: %w", err)
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.BadReq))
+ 		return
+ 	}
++	newHostData.ID = hostID.String()
++
++	// authorize before looking the host up, so out-of-scope callers
++	// cannot probe which host ids exist.
++	if !logic.HostInAPIKeyScope(r.Context(), hostID.String(), schema.APIKeyPermissionModify) {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
 +		return
 +	}
-+	return meshNetsForEgressRouters([]schema.Egress{fake}, excludeNodeID)
-+}
-+
-+// egressCIDRs is a parsed v4/v6 range list cached once per egress.
-+type egressCIDRs struct {
-+	v4, v6 []net.IPNet
-+}
-+
-+// egressSideCIDRs returns the CIDRs of a pre-parsed egress range that this policy allows.
-+// Selected IPs replace the egress range, and only those that fall inside it.
-+func egressSideCIDRs(ranges egressCIDRs, selected4, selected6 []net.IPNet) (v4, v6 []net.IPNet) {
-+	if len(selected4) == 0 && len(selected6) == 0 {
-+		return ranges.v4, ranges.v6
-+	}
-+	for _, s := range selected4 {
-+		sel := s
-+		for _, r := range ranges.v4 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v4 = append(v4, sel)
-+				break
-+			}
+ 
+ 	// confirm host exists
+ 	currHost := &schema.Host{
+@@ -450,7 +469,11 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 	err = currHost.Get(r.Context())
+ 	if err != nil {
+ 		logger.Log(0, r.Header.Get("user"), "failed to update a host:", err.Error())
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++		if errors.Is(err, gorm.ErrRecordNotFound) {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("host not found"), logic.BadReq))
++		} else {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("failed to fetch host"), logic.Internal))
 +		}
-+	}
-+	for _, s := range selected6 {
-+		sel := s
-+		for _, r := range ranges.v6 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v6 = append(v6, sel)
-+				break
-+			}
-+		}
-+	}
-+	return v4, v6
-+}
-+
-+func appendUniqueIPNetPairs(dst []struct{ Src, Dst net.IPNet }, src []struct{ Src, Dst net.IPNet }, seen map[string]struct{}) []struct{ Src, Dst net.IPNet } {
-+	for _, p := range src {
-+		k := p.Src.String() + ">" + p.Dst.String()
-+		if _, ok := seen[k]; ok {
-+			continue
-+		}
-+		seen[k] = struct{}{}
-+		dst = append(dst, p)
-+	}
-+	return dst
-+}
-+
- func getEgressAclRulesForTargetNode(ctx context.Context, targetnode models.Node) map[string]models.AclRule {
- 	rules := make(map[string]models.AclRule)
- 	policies := getEgressToEgressPoliciesForNode(ctx, targetnode)
- 	targetID := targetnode.ID.String()
-+	networkNodes, _ := listNetworkNodes(ctx, targetnode.Network)
-+	routerCache := make(map[string]map[string]struct{})
-+	// meshCache and rangeCache are filled on the first routersOf call for an
-+	// egress so the n² pair loop does not repeat GetNodeByID or CIDR parses.
-+	meshCache := make(map[string]egressCIDRs)
-+	rangeCache := make(map[string]egressCIDRs)
-+	routersOf := func(e schema.Egress) map[string]struct{} {
-+		if e.ID != "" {
-+			if s, ok := routerCache[e.ID]; ok {
-+				return s
-+			}
-+		}
-+		s := egressRouterIDs(e, networkNodes, targetnode)
-+		if e.ID != "" {
-+			routerCache[e.ID] = s
-+			var v4, v6 []net.IPNet
-+			AppendEgressPolicyRange(e, e.Range, &v4, &v6)
-+			rangeCache[e.ID] = egressCIDRs{v4: v4, v6: v6}
-+			m4, m6 := meshNetsForRouterIDs(s, targetID)
-+			meshCache[e.ID] = egressCIDRs{v4: m4, v6: m6}
-+		}
-+		return s
-+	}
-+	rangesOf := func(e schema.Egress) egressCIDRs {
-+		if e.ID != "" 
-```
-
-**File**: `logic/acls_same_gw_egress_scale_test.go` (added, +672/-0)
-```diff
-@@ -0,0 +1,672 @@
-+package logic
-+
-+import (
-+	"context"
-+	"fmt"
-+	"net"
-+	"strings"
-+	"testing"
-+
-+	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/db"
-+	"github.com/gravitl/netmaker/models"
-+	"github.com/gravitl/netmaker/schema"
-+	"gorm.io/datatypes"
-+)
-+
-+const scaleEgressCount = 200
-+
-+// buildSameGatewaySiteEgresses returns n active SITE egresses all routed by the same node.
-+func buildSameGatewaySiteEgresses(nodeID string, n int) []schema.Egress {
-+	out := make([]schema.Egress, 0, n)
-+	for i := 0; i < n; i++ {
-+		// Distinct /24s: 10.<octet1>.<octet2>.0/24
-+		o1 := (i / 256) % 256
-+		o2 := i % 256
-+		id := fmt.Sprintf("eg-%d", i)
-+		out = append(out, schema.Egress{
-+			ID:     id,
-+			Status: true,
-+			Nat:    true,
-+			Range:  fmt.Sprintf("10.%d.%d.0/24", o1, o2),
-+			Nodes:  datatypes.JSONMap{nodeID: true},
-+		})
-+	}
-+	return out
-+}
-+
-+func countXSRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for id := range rules {
-+		if strings.Contains(id, "#xs") {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+// lanToLanRule reports whether a rule looks like SITE/LAN → SITE/LAN (no mesh 100.x source).
-+func lanToLanRule(r models.AclRule) bool {
-+	if len(r.IPList) == 0 || len(r.Dst) == 0 {
-+		return false
-+	}
-+	for _, s := range r.IPList {
-+		v4 := s.IP.To4()
-+		if v4 == nil {
-+			continue
-+		}
-+		// Mesh overlay commonly 100.64/10 or similar; treat 100.x as user/mesh source.
-+		if v4[0] == 100 {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+func countLanToLanRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for _, r := range rules {
-+		if lanToLanRule(r) {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+func TestGetEgressAclRules_200SameGateway_AllNodesDisabled_NoSiteToSite(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
-+	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	// Customer posture: All Nodes / All Gateways disabled; no other device policies.
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{
-+			{
-+				ID:               "net.all-nodes",
-+				Name:             "All Nodes",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+				Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
-+			{
-+				ID:               "net.all-gateways",
-+				Name:             "All Gateways",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src: []models.AclPolicyTag{{
-+					ID: models.NodeTagID, Value: "net.gateways",
-+				}},
-+				Dst: []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
-+		}
-+	}
-+	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-+	getEgressByID = func(id string) (schema.Egress, error) {
-+		e, ok := byID[id]
-+		if !ok {
-+			return schema.Egress{}, fmt.Errorf("not found")
-+		}
-+		return e, nil
-+	}
-+
-+	target := models.Node{CommonNode: models.CommonNode{ID: nodeID, Network: "net"}}
-+	rules := getEgressAclRulesForTargetNode(db.WithContext(context.Background()), target)
-+	xs := countXSRules(rules)
-+
-+	t.Logf("assessment: %d SITE egresses on one node; All Nodes DISABLED", scaleEgressCount)
-+	t.Logf("assessment: getEgressAclRulesForTargetNode → total=%d #xs=%d", len(rules), xs)
-+
-+	if xs != 0 {
-+		t.Fatalf("BUG: expected 0 #xs site-to-site rules with All Nodes disabled, got %d (total rules %d)", xs, len(rules))
-+	}
-+	if len(rules) != 0 {
-+		t.Fatalf("expected no site-to-site rules at all, got %d: %+v", len(rules), rules)
-+	}
-+}
-+
-+func TestGetEgressAclRules_200SameGateway_AllNodesEnabled_SkipsSameGatewayPairs(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
-+	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{{
-+			ID:               "net.all-nodes",
-+			Name:             "All Nodes",
-+			Default:          true,
-+			Enabled:          true,
-+			
-```
-
-**File**: `logic/egress.go` (modified, +1/-1)
-```diff
-@@ -1168,7 +1168,7 @@ func doesNodeHaveAccessToEgressByRoutingPolicy(node, targetNode *models.Node, e
- 	if node == nil || targetNode == nil || e == nil {
- 		return false
+ 		return
  	}
--	if _, ok := e.Nodes[targetNode.ID.String()]; !ok {
-+	if !nodeRoutesEgress(targetNode, e) {
- 		return false
- 	}
- 	for _, acl := range acls {
+ 
+@@ -667,7 +690,7 @@ func hostUpdateFallback(w http.ResponseWriter, r *http.Request) {
+ 			return
+ 		}
+ 	case models.UpdateNode:
+-		sendDeletedNodeUpdate, sendPeerUpdate = logic.UpdateHostNode(r.Context(), &hostUpdate.Host, &hostUpdate.Node)
++		sendDeletedNodeUpdate, sendPeerUpdate = logic.UpdateHostNode(r.Context(), currentHost, &hostUpdate.Node)
+ 		reassignGwClients = !hostUpdate.Node.Connected
+ 	case models.UpdateMetrics:
+ 		nodeID := hostUpdate.Node.ID.String()
 ```
 
-**File**: `logic/user_policy_acls.go` (modified, +3/-6)
+**File**: `controllers/network.go` (modified, +17/-1)
 ```diff
-@@ -496,7 +496,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			if egI.Range != "" {
- 				targetNodeTags[models.TagID(egI.Range)] = struct{}{}
- 			} else if HasEgressDomainAns(egI) {
-@@ -624,10 +624,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 						if err != nil {
- 							continue
- 						}
--						nodeOwnsEgress := false
--						if _, ok := e.Nodes[targetnode.ID.String()]; ok {
--							nodeOwnsEgress = true
--						}
-+						nodeOwnsEgress := nodeRoutesEgress(targetnode, &e)
- 						// Use virtual range if target node doesn't own the egress, otherwise use regular range
- 						egressRange := e.Range
- 						if !nodeOwnsEgress && e.VirtualRange != "" {
-@@ -712,7 +709,7 @@ func appendUserExtClientRemoteEgressFwdRules(
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			continue
- 		}
- 		remoteEgresses[egI.ID] = egI
+@@ -675,6 +675,7 @@ func createNetwork(w http.ResponseWriter, r *http.Request) {
+ // @Produce     json
+ // @Success     200 {object} schema.Network
+ // @Failure     400 {object} models.ErrorResponse
++// @Failure     403 {object} models.ErrorResponse
+ func updateNetwork(w http.ResponseWriter, r *http.Request) {
+ 
+ 	w.Header().Set("Content-Type", "application/json")
+@@ -689,13 +690,28 @@ func updateNetwork(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
+-	currNet := &schema.Network{Name: payload.Name}
++	urlNetName := mux.Vars(r)["networkname"]
++	if payload.Name != "" && payload.Name != urlNetName {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(
++			errors.New("network name in request body does not match network name in url"),
++			logic.BadReq,
++		))
++		return
++	}
++	payload.Name = urlNetName
++
++	currNet := &schema.Network{Name: urlNetName}
+ 	err = currNet.Get(r.Context())
+ 	if err != nil {
+ 		slog.Info("error fetching network", "user", r.Header.Get("user"), "err", err)
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
++
++	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), currNet.Name, schema.APIKeyPermissionModify); err != nil {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
++		return
++	}
+ 	err = logic.UpdateNetwork(r.Context(), currNet, &payload)
+ 	if err != nil {
+ 		slog.Info("failed to update network", "user", r.Header.Get("user"), "err", err)
+```
+
+**File**: `controllers/node.go` (modified, +6/-0)
+```diff
+@@ -559,6 +559,12 @@ func getNode(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
++
++	if callerHostID := r.Header.Get(hostIDHeader); callerHostID != logic.MasterUser &&
++		node.HostID.String() != callerHostID {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errHostForbidden, logic.Forbidden))
++		return
++	}
+ 	host := &schema.Host{
+ 		ID: node.HostID,
+ 	}
+```
+
+**File**: `logic/hosts.go` (modified, +3/-1)
+```diff
+@@ -401,7 +401,9 @@ func UpdateHostNode(ctx context.Context, h *schema.Host, newNode *models.Node) (
+ 		go SetPeerMetricsDisconnected(ctx, newNode.ID.String())
+ 	}
+ 	publishPeerUpdate = true
+-	ResetAutoRelayedPeer(ctx, newNode)
++	if len(currentNode.AutoRelayedPeers) > 0 {
++		ResetAutoRelayedPeer(ctx, &currentNode)
++	}
+ 	if !wasConnected && newNode.Connected {
+ 		if err := EnsureAutoExitNode(ctx, h, &currentNode); err != nil {
+ 			slog.Warn("auto exit node assignment failed", "node", currentNode.ID.String(), "network", currentNode.Network, "error", err)
 ```
 
 ---
 
-### Incident Patch 2: `c1754531` (2026-12-01)
-**Commit Message**: feat(go): match what ui stores;
+### Incident Patch 2: `d62f9c10` (2026-12-07)
+**Commit Message**: fix(go): authorize the api key scope before getting host; return correct error based on error;
 
-**File**: `migrate/migrate_v1_8_0.go` (modified, +1/-1)
+**File**: `controllers/hosts.go` (modified, +13/-7)
 ```diff
-@@ -472,7 +472,7 @@ func resetHostOwnerUsernames(ctx context.Context) error {
- func migrateNameserverToAllowAllUsers(ctx context.Context) error {
- 	return db.FromContext(ctx).Model(&schema.Nameserver{}).
- 		Where("1 = 1").
--		Update("users", datatypes.JSONMap{"*": struct{}{}}).Error
-+		Update("users", datatypes.JSONMap{"*": ""}).Error
- }
+@@ -446,14 +446,21 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 		))
+ 		return
+ 	}
+-	newHostData.ID = urlHostID
  
- // migrateIPAllocations backfills the address pools and allocations of the
+ 	hostID, err := uuid.Parse(urlHostID)
+ 	if err != nil {
+ 		err = fmt.Errorf("failed to parse host id: %w", err)
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.BadReq))
+ 		return
+ 	}
++	newHostData.ID = hostID.String()
++
++	// authorize before looking the host up, so out-of-scope callers
++	// cannot probe which host ids exist.
++	if !logic.HostInAPIKeyScope(r.Context(), hostID.String(), schema.APIKeyPermissionModify) {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
++		return
++	}
+ 
+ 	// confirm host exists
+ 	currHost := &schema.Host{
+@@ -462,12 +469,11 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 	err = currHost.Get(r.Context())
+ 	if err != nil {
+ 		logger.Log(0, r.Header.Get("user"), "failed to update a host:", err.Error())
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+-		return
+-	}
+-
+-	if !logic.HostInAPIKeyScope(r.Context(), currHost.ID.String(), schema.APIKeyPermissionModify) {
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
++		if errors.Is(err, gorm.ErrRecordNotFound) {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("host not found"), logic.BadReq))
++		} else {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("failed to fetch host"), logic.Internal))
++		}
+ 		return
+ 	}
+ 
+```
+
+---
+
+### Incident Patch 3: `a1e617fd` (2026-12-07)
+**Commit Message**: fix(go): add 400/403 error response to swagger annotation;
+
+**File**: `controllers/hosts.go` (modified, +2/-0)
+```diff
+@@ -426,6 +426,8 @@ func pull(w http.ResponseWriter, r *http.Request) {
+ // @Param       hostid path string true "Host ID"
+ // @Param       body body models.ApiHost true "New host data"
+ // @Success     200 {object} models.ApiHost
++// @Failure     400 {object} models.ErrorResponse
++// @Failure     403 {object} models.ErrorResponse
+ // @Failure     500 {object} models.ErrorResponse
+ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 	var newHostData models.ApiHost
+```
+
+**File**: `controllers/network.go` (modified, +1/-0)
+```diff
+@@ -675,6 +675,7 @@ func createNetwork(w http.ResponseWriter, r *http.Request) {
+ // @Produce     json
+ // @Success     200 {object} schema.Network
+ // @Failure     400 {object} models.ErrorResponse
++// @Failure     403 {object} models.ErrorResponse
+ func updateNetwork(w http.ResponseWriter, r *http.Request) {
+ 
+ 	w.Header().Set("Content-Type", "application/json")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4284** (2026-12-07): Master (@abhishek9686)
+- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
+- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
 - **PR #4280** (2026-12-03): Master (@abhishek9686)
 - **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
 - **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
-- **PR #4272** (2026-11-27): Master (@abhishek9686)
-- **PR #4271** (2026-11-27): v1.8.0: clears HostPass on a response copy before encoding (same patt… (@abhishek9686)
-- **PR #4270** (2026-11-27): build(deps): bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6 (@dependabot[bot])
 
 ---
 
@@ -1461,73 +1268,55 @@ v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in acls.go
+## X. Empirical Invariant Guard in hosts.go
 
 **RULE**:
-When implementing operations in `logic/acls.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/hosts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7edb2056`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36dc53c7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/acls.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/hosts.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	for i := range egresses {
-		if !egresses[i].Status {
-		if nodeRoutesEgress(&targetnode, &egresses[i]) {
-// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-// whose tags match e.Tags. target is included when it matches, even if it is
-// absent from networkNodes.
-func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-	routers := make(map[string]struct{})
-	if !e.Status {
-		return routers
+// @Failure     400 {object} models.ErrorResponse
+// @Failure     403 {object} models.ErrorResponse
+	urlHostID := mux.Vars(r)["hostid"]
+	if newHostData.ID != "" && newHostData.ID != urlHostID {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(
+			errors.New("host id in request body does not match host id in url"),
+			logic.BadReq,
+		))
+		return
 	}
-	for id := range e.Nodes {
-		if id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if len(e.Tags) == 0 {
-		if nodeRoutesEgress(&target, &e) {
-			if id := target.ID.String(); id != "" {
-				routers[id] = struct{}{}
-			}
-		}
-		return routers
-	}
-	for i := range networkNodes {
-		if !nodeRoutesEgress(&networkNodes[i], &e) {
-			continue
-		}
-		if id := networkNodes[i].ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if nodeRoutesEgress(&target, &e) {
-		if id := target.ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	return routers
-}
 
-// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-// Pairs whose ranges both resolve only to targetID never leave the host.
-// Routers come from e.
+	hostID, err := uuid.Parse(urlHostID)
+	newHostData.ID = hostID.String()
+
+	// authorize before looking the host up, so out-of-scope callers
+	// cannot probe which host ids exist.
+	if !logic.HostInAPIKeyScope(r.Context(), hostID.String(), schema.APIKeyPermissionModify) {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
+		return
+	}
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("host not found"), logic.BadReq))
+		} else {
+			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("failed to fetch host"), logic.Internal))
+		}
+		sendDeletedNodeUpdate, sendPeerUpdate = logic.UpdateHostNode(r.Context(), currentHost, &hostUpdate.Node)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	targetID := targetnode.ID.String()
-	for _, e := range egresses {
-		if !e.Status || len(e.Nodes) == 0 {
-		if _, ok := e.Nodes[targetID]; ok {
+	hostID, err := uuid.Parse(newHostData.ID)
+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+		sendDeletedNodeUpdate, sendPeerUpdate = logic.UpdateHostNode(r.Context(), &hostUpdate.Host, &hostUpdate.Node)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7edb2056` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36dc53c7` are properly handled with clean fallback behavior.

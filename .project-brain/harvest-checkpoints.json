@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T15:02:00.884Z",
+  "last_updated": "2026-12-07T15:12:37.976Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
-      "verified_at": "2026-12-07T12:55:36.186Z",
+      "content_hash": "a53dd2aaf3b35816457cab9a07670acc218804924ae02f1f7b86bb0553c42e28",
+      "verified_at": "2026-12-07T15:12:37.976Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:55:36.186Z"
+      "last_updated": "2026-12-07T15:12:37.976Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
-      "verified_at": "2026-12-03T21:01:52.677Z",
+      "content_hash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
+      "verified_at": "2026-12-07T15:12:33.971Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:01:52.677Z"
+      "last_updated": "2026-12-07T15:12:33.971Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
-      "verified_at": "2026-12-04T21:40:20.184Z",
+      "content_hash": "07bb43071ecd0766b71ed8a368f20486bea841e7843791afc6fb5f40a71c613c",
+      "verified_at": "2026-12-07T15:12:27.408Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:40:20.184Z"
+      "last_updated": "2026-12-07T15:12:27.408Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",
@@ -14991,14 +14991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sveltejs-svelte",
-      "content_hash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
-      "verified_at": "2026-12-03T07:45:30.719Z",
+      "content_hash": "95563db55e81aaf9b405654f8c070dc5716e4d933e1c470d9aee1af883b56e60",
+      "verified_at": "2026-12-07T15:12:25.314Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:45:30.719Z"
+      "last_updated": "2026-12-07T15:12:25.314Z"
     },
     "solidjs/solid": {
       "repository": "solidjs/solid",
@@ -18216,14 +18216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy-operator",
-      "content_hash": "d3c6f2e44bff092c8c0174c02a063c61f491d2194393cad2b744bbb851cb1764",
-      "verified_at": "2026-11-11T12:53:34.255Z",
+      "content_hash": "20dd5e9470cf3d05463df896222eee4c5501a489720bc5072c9a3b7610ed0cd3",
+      "verified_at": "2026-12-07T15:12:29.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-11T12:53:34.255Z"
+      "last_updated": "2026-12-07T15:12:29.359Z"
     },
     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic": {
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
-      "verified_at": "2026-12-06T03:47:06.561Z",
+      "content_hash": "59afb6c769d5f07c6a301ccb6a4f5fe3a6d8da3fc4c255f6d96b782c2fad1147",
+      "verified_at": "2026-12-07T15:12:24.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:47:06.561Z"
+      "last_updated": "2026-12-07T15:12:24.715Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

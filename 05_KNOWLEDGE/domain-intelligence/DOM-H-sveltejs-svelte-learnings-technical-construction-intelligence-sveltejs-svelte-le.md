@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T07:45:42.765Z",
+  "timestamp": "2026-12-07T15:13:42.251Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sveltejs-svelte-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sveltejs-svelte-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T07:45:42.765Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T15:13:42.251Z`  
 > **Learning ID**: `LEARN-EVO-sveltejs-svelte-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 93%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sveltejs-svelte-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source**: github ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
-> **Source Version**: `43ae2ffc`  
+> **Source Version**: `09b3f114`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T07:45:29.810Z  
+> **Timestamp**: 2026-12-07T15:12:23.729Z  
 > **Learning ID**: `learn-github-sveltejs-svelte`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:45:29.648Z  
+> **Harvest Timestamp**: 2026-12-07T15:12:23.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: web development for the rest of us
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 90174 stars
+- **Stars / Engagement**: 90310 stars
 
 ---
 
@@ -1575,11 +1575,12 @@ function match_quote(parser, start, quote) {
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/utils/entities.js`
 ```
 // https://html.spec.whatwg.org/entities.json from https://dev.w3.org/html5/html-author/charref
+// Values are either a code point or a sequence of code points.
 export default {
 	'CounterClockwiseContourIntegral;': 8755,
 	'ClockwiseContourIntegral;': 8754,
 	'DoubleLongLeftRightArrow;': 10234,
-	'NotNestedGreaterGreater;': 10914,
+	'NotNestedGreaterGreater;': [10914, 824],
 	'DiacriticalDoubleAcute;': 733,
 	'NotSquareSupersetEqual;': 8931,
 	'CloseCurlyDoubleQuote;': 8221,
@@ -1595,7 +1596,7 @@ export default {
 	'EmptyVerySmallSquare;': 9643,
 	'NestedGreaterGreater;': 8811,
 	'NotDoubleVerticalBar;': 8742,
-	'NotGreaterSlantEqual;': 10878,
+	'NotGreaterSlantEqual;': [10878, 824],
 	'NotLeftTriangleEqual;': 8940,
 	'NotSquareSubsetEqual;': 8930,
 	'OpenCurlyDoubleQuote;': 8220,
@@ -1604,8 +1605,8 @@ export default {
 	'DownLeftRightVector;': 10576,
 	'LeftArrowRightArrow;': 8646,
 	'NegativeMediumSpace;': 8203,
-	'NotGreaterFullEqual;': 8807,
-	'NotRightTriangleBar;': 10704,
+	'NotGreaterFullEqual;': [8807, 824],
+	'NotRightTriangleBar;': [10704, 824],
 	'RightArrowLeftArrow;': 8644,
 	'SquareSupersetEqual;': 8850,
 	'leftrightsquigarrow;': 8621,
@@ -1614,7 +1615,7 @@ export default {
 	'LongLeftRightArrow;': 10231,
 	'Longleftrightarrow;': 10234,
 	'NegativeThickSpace;': 8203,
-	'NotLeftTriangleBar;': 10703,
+	'NotLeftTriangleBar;': [10703, 824],
 	'PrecedesSlantEqual;': 8828,
 	'ReverseEquilibrium;': 8651,
 	'RightDoubleBracket;': 10215,
@@ -1636,11 +1637,11 @@ export default {
 	'LeftDownVectorBar;': 10585,
 	'LeftTriangleEqual;': 8884,
 	'NegativeThinSpace;': 8203,
-	'NotGreaterGreater;': 8811,
-	'NotLessSlantEqual;': 10877,
-	'NotNestedLessLess;': 10913,
+	'NotGreaterGreater;': [8811, 824],
+	'NotLessSlantEqual;': [10877, 824],
+	'NotNestedLessLess;': [10913, 824],
 	'NotReverseElement;': 8716,
-	'NotSquareSuperset;': 8848,
+	'NotSquareSuperset;': [8848, 824],
 	'NotTildeFullEqual;': 8775,
 	'RightAngleBracket;': 10217,
 	'RightUpDownVector;': 10575,
@@ -1663,10 +1664,10 @@ export default {
 	'LeftUpDownVector;': 10577,
 	'LessEqualGreater;': 8922,
 	'NonBreakingSpace;': 160,
-	'NotPrecedesEqual;': 10927,
+	'NotPrecedesEqual;': [10927, 824],
 	'NotRightTriangle;': 8939,
-	'NotSucceedsEqual;': 10928,
-	'NotSucceedsTilde;': 8831,
+	'NotSucceedsEqual;': [10928, 824],
+	'NotSucceedsTilde;': [8831, 824],
 	'NotSupersetEqual;': 8841,
 	'RightTriangleBar;': 10704,
 	'RightUpTeeVector;': 10588,
@@ -1692,9 +1693,9 @@ export default {
 	'LowerRightArrow;': 8600,
 	'NotGreaterEqual;': 8817,
 	'NotGreaterTilde;': 8821,
-	'NotHumpDownHump;': 8782,
+	'NotHumpDownHump;': [8782, 824],
 	'NotLeftTriangle;': 8938,
-	'NotSquareSubset;': 8847,
+	'NotSquareSubset;': [8847, 824],
 	'OverParenthesis;': 9180,
 	'RightDownVector;': 8642,
 	'ShortRightArrow;': 8594,
@@ -1767,7 +1768,7 @@ export default {
 	'LessFullEqual;': 8806,
 	'LongLeftArrow;': 10229,
 	'Longleftarrow;': 10232,
-	'NotEqualTilde;': 8770,
+	'NotEqualTilde;': [8770, 824],
 	'NotTildeEqual;': 8772,
 	'NotTildeTilde;': 8777,
 	'Poincareplane;': 8460,
@@ -1798,8 +1799,8 @@ export default {
 	'smallsetminus;': 8726,
 	'triangleright;': 9657,
 	'upharpoonleft;': 8639,
-	'varsubsetneqq;': 10955,
-	'varsupsetneqq;': 10956,
+	'varsubsetneqq;': [10955, 65024],
+	'varsupsetneqq;': [10956, 65024],
 	'DownArrowBar;': 10515,
 	'DownTeeArrow;': 8615,
 	'ExponentialE;': 8519,
@@ -1813,7 +1814,7 @@ export default {
 	'LeftTriangle;': 8882,
 	'LeftUpVector;': 8639,
 	'NotCongruent;': 8802,
-	'NotHumpEqual;': 8783,
+	'NotHumpEqual;': [8783, 824],
 	'NotLessEqual;': 8816,
 	'NotLessTilde;': 8820,
 	'Proportional;': 8733,
@@ -1828,8 +1829,8 @@ export default {
 	'risingdotseq;': 8787,
 	'triangledown;': 9663,
 	'triangleleft;': 9667,
-	'varsubsetneq;': 8842,
-	'varsupsetneq;': 8843,
+	'varsubsetneq;': [8842, 65024],
+	'varsupsetneq;': [8843, 65024],
 	'CircleMinus;': 8854,
 	'CircleTimes;': 8855,
 	'Equilibrium;': 8652,
@@ -1837,10 +1838,10 @@ export default {
 	'LeftCeiling;': 8968,
 	'LessGreater;': 8822,
 	'MediumSpace;': 8287,
-	'NotLessLess;': 8810,
+	'NotLessLess;': [8810, 824],
 	'NotPrecedes;': 8832,
 	'NotSucceeds;': 8833,
-	'NotSuperset;': 8835,
+	'NotSuperset;': [8835, 8402],
 	'OverBracket;': 9140,
 	'RightVector;': 8640,
 	'Rrightarrow;': 8667,
@@ -1884,7 +1885,7 @@ export default {
 	'RightArrow;': 8594,
 	'RightFloor;': 8971,
 	'Rightarrow;': 8658,
-	'ThickSpace;': 8287,
+	'ThickSpace;': [8287, 8202],
 	'TildeEqual;': 8771,
 	'TildeTilde;': 8776,
 	'UnderBrace;': 9183,
@@ -1903,8 +1904,8 @@ export default {
 	'mapstoleft;': 8612,
 	'nLeftarrow;': 8653,
 	'nleftarrow;': 8602,
-	'nsubseteqq;': 10949,
-	'nsupseteqq;': 10950,
+	'nsubseteqq;': [10949, 824],
+	'nsupseteqq;': [10950, 824],
 	'precapprox;': 10935,
 	'rightarrow;': 8594,
 	'rmoustache;': 9137,
@@ -1934,7 +1935,7 @@ export default {
 	'MinusPlus;': 8723,
 	'NotCupCap;': 8813,
 	'NotExists;': 8708,
-	'NotSubset;': 8834,
+	'NotSubset;': [8834, 8402],
 	'OverBrace;': 9182,
 	'PlusMinus;': 177,
 	'Therefore;': 8756,
@@ -1948,19 +1949,7 @@ export default {
 	'checkmark;': 10003,
 	'complexes;': 8450,
 	'dotsquare;': 8865,
-	'downarrow;': 8595,
-	'gtrapprox;': 10886,
-	'gtreqless;': 8923,
-	'gvertneqq;': 8809,
-	'heartsuit;': 9829,
-	'leftarrow;': 8592,
-	'lesseqgtr;': 8922,
-	'lvertneqq;': 8808,
-	'ngeqslant;': 10878,
-	'nleqslant;': 10877,
-	'nparallel;': 8742,
-	'nshortmid;': 8740,
-	'nsub
+	'do
 ```
 
 
@@ -1969,14 +1958,11 @@ export default {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7469** (2024-04-01): **fix: do not reuse claimed nodes if the html does not match**
-  *Symptoms*: Fixes https://github.com/sveltejs/kit/issues/2977  ### Before submitting the PR, please make sure you do the following - [x] Prefix your PR title with `[feat]`, `[fix]`, `[chore]`, or `[docs]`. - [x] This message body should clearly illustrate what problems it solves. - [x] Ideally, include a test that fails without this PR but passes with it.  ### Tests -  [x] Run the tests with `npm test` and lint the project with `npm run lint` 
-  **Post-Mortem & Fix Analysis**:
-  > According to the repl of https://github.com/sveltejs/kit/issues/2977, now it works OK. But if `{@html}` has multiple root nodes like `<div>foo</div><div>bar</div>`, always `if (ssr_html !== html)` returns false now. So I think we should handle this case also.  Should we do like this way?  ```ts let ssr_html = ''; for (const n of claimed_nodes) {   ssr_html += n.outerHTML || ''; }  let normalized_html = ''; const temp_div = document.createElement('div'); temp_div.innerHTML = html; for (const n of normalized_html.childNodes) {   normalized_html += n.outerHTML || ''; } if (ssr_html !== normalized_html) {   for (const n of claimed_nodes) {     detach(n);   }   return new HtmlTagHydration(undefined, is_svg); } ```
-  > i hvnt tried, but what was the reason that multiple root nodes causes the `ssr_html !== html`?  one thing i can think of that this approach has potential bug is that, the parent element cannot always be `div`. i remember that elements like `<td>` need to be added into `<tr>`
+- **Issue #19556** (2026-12-03): **fix: preserve await block context for synchronous thenables**
+  *Symptoms*: Fixes https://github.com/sveltejs/svelte/issues/19555  A synchronously settling thenable invokes the `{#await}` settlement handler while its parent branch is still being created. That handler assumes an asynchronous continuation: it replaces the current batch, clears the rendering context, and internally calls `flushSync()`. A following sibling async expression consequently starts without a batch and crashes in `merge_target`.  Independent await-state batching from [#18243](https://github.com/sveltejs/svelte/pull/18243) still serves deferred settlement, and the fork-owned values introduced by [#19030](https://github.com/sveltejs/svelte/pull/19030) must remain isolated. Rather than changing those contracts, synchronous settlement now writes and selects its branch directly in the running effect's context, using the owning batch's capture path where applicable. Deferred settlement retains its existing batching, flushing, stale-run guards, and error routing from [#19028](https://github.com/sveltejs/svelte/pull/19028).  Initial hydration needs one exception: synchronous settlement waits a native microtask so that the server's pending branch is hydrated before switching branches. Ordinary client settlement remains synchronous. Wrapping all thenables in `Promise.resolve` would break the synchronous rendering behavior already protected by existing coverage; guarding the null batch would merely hide the mid-render context loss.  The shared settlement path covers fulfillment and reject
 
-- **Issue #7110** (2022-01-06): **[fix] code generation with arrow functions and object destructuring assignments**
-  *Symptoms*: Fixes #7087 via https://github.com/Rich-Harris/code-red/pull/70.  No test, as code-red included one.  ### Before submitting the PR, please make sure you do the following - [x] It's really useful if your PR references an issue where it is discussed ahead of time. In many cases, features are absent for a reason. For large changes, please create an RFC: https://github.com/sveltejs/rfcs - [x] Prefix your PR title with `[feat]`, `[fix]`, `[chore]`, or `[docs]`. - [x] This message body should clearly illustrate what problems it solves. - [ ] Ideally, include a test that fails without this PR but passes with it.  ### Tests -  [x] Run the tests with `npm test` and lint the project with `npm run lint`
+- **Issue #19553** (2026-12-03): **fix: ensure $inspect array deferral is exception-safe and nesting-safe**
+  *Symptoms*: In `DEV`, `inspectable_array` defers eager effects (`$inspect` and `$state.eager`) around mutating array methods so intermediate states aren't observed:  ```js set_eager_effects_deferred(); var result = value.apply(this, args); flush_eager_effects(); return result; ```  Two issues with that: 1. If `value.apply(this, args)` throws (for example a `state_unsafe_mutation` error, a throwing `sort` comparator, or throwing index coercion) and the error is caught, `eager_effects_deferred` stays `true`, silently disabling `$inspect` and `$state.eager` updates until another proxied array mutation succeeds. 2. Because `eager_effects_deferred` is a boolean, nesting a proxied array mutation inside another (e.g. pushing to another `$state` array inside `arr.sort(...)`) resets `eager_effects_deferred = false` mid-sort, causing `$inspect(arr)` to fire on intermediate element writes.  This PR replaces the boolean with a nesting counter (`defer_eager_effects` / `flush_deferred_eager_effects`) and wraps `value.apply(this, args)` in a `try`/`finally` block.  ### Before submitting the PR, please make sure you do the following  - [ ] It's really useful if your PR references an issue where it is discussed ahead of time. In many cases, features are absent for a reason. For large changes, please create an RFC: https://github.com/sveltejs/rfcs - [x] Prefix your PR title with `feat:`, `fix:`, `chore:`, or `docs:`. - [x] This message body should clearly illustrate what problems it solves. - [x] Ideally,
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1993,437 +1979,534 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d9b8071` (2026-12-02)
-**Commit Message**: fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing (#18912)
+### Incident Patch 1: `9aac3110` (2026-12-03)
+**Commit Message**: fix: release pending async initialization on branch teardown (#19353)
 
-Closes #17282
+Fixes https://github.com/sveltejs/svelte/issues/19352
 
-`preprocess` finds `<style>` and `<script>` tags with a regex that skips
-HTML comments but not the other kind of block. So a `<style>` inside a
-script comment or string is taken as the start of a style tag:
+Removing an `{#if}` branch while an awaited `{@const}` is initializing
+leaves `$effect.pending()` at 2, even after the user promise settles.
+Teardown rejects the expression's individual runs as obsolete, but the
+initialization promise remains unresolved. Its script runner and
+dependent template blocker therefore never release their pending work.
 
-```svelte
-<script>
-	// a <style> tag in a comment
-	function f(x) {
-		return x;
-	}
-</script>
+[The batch-view refactor](https://github.com/sveltejs/svelte/pull/19030)
+separated async expressions from their initialization promises and
+introduced result buffering so scripts consume their first values in the
+correct batch view. Ignoring obsolete individual runs remains necessary:
+a live expression can still receive a replacement result. However,
+permanent destruction must terminate initialization, consistent with
+[the distinction between stale and obsolete
+work](https://github.com/sveltejs/svelte/pull/18180).
 
-<p>{f(1)}</p>
+Teardown now rejects the outstanding initialization callback and drains
+already-settled buffered results, which cannot be released by rejecting
+their promises. Draining happens outside teardown's batch vi
 
-<style>
-	p { color: red; }
-</style>
-```
-
-The style preprocessor gets everything from the commented `<style>` to
-the real `</style>`: the rest of the script, the markup and the CSS.
-Whatever it returns replaces that whole range. With PostCSS this fails
-with a confusing `Missed semicolon` error. A preprocessor that does
-succeed can quietly rewrite the script and markup. The same happens the
-other way round with a `<script>` inside a CSS comment.
-
-The fix adds the other kind of tag as a non-capturing alternative to
-each regex, next to the existing HTML comment one. `process_single_tag`
-already leaves capture-less matches unchanged, so those blocks are
-skipped over.
-
-### Before submitting the PR, please make sure you do the following
-
-- [x] It's really useful i
-
-**File**: `.changeset/tidy-tags-skip.md` (added, +5/-0)
+**File**: `.changeset/async-initialization-teardown.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing
++fix: release pending async initialization when its branch is destroyed
 ```
 
-**File**: `packages/svelte/src/compiler/preprocess/index.js` (modified, +4/-2)
+**File**: `packages/svelte/src/internal/client/reactivity/deriveds.js` (modified, +11/-2)
 ```diff
-@@ -250,10 +250,12 @@ function stringify_tag_attributes(attributes) {
- 	return value;
- }
+@@ -113,7 +113,7 @@ export const OBSOLETE = Symbol('obsolete');
+  * @param {() => V | Promise<V>} fn
+  * @param {string} [label]
+  * @param {string} [location] If provided, print a warning if the value is not read immediately after update
+- * @param {(error: unknown) => void} [onready] Called when the first result is captured; receives its error, if any
++ * @param {(error: unknown) => void} [onready] Called when the first result is captured or the expression is destroyed; receives its error, if any
+  * @returns {Source<V>}
+  */
+ /*#__NO_SIDE_EFFECTS__*/
+@@ -147,7 +147,8 @@ export function async_expression(fn, label, location, onready) {
+ 	 * @param {boolean} [continued]
+ 	 */
+ 	function flush_waiting(continued = false) {
+-		var fns = /** @type {Array<() => void>} */ (waiting);
++		var fns = waiting;
++		if (fns === null) return;
+ 		waiting = continued ? null : [];
+ 		if (continued) resolver = null;
+ 		for (const fn of fns) fn();
+@@ -306,9 +307,17 @@ export function async_expression(fn, label, location, onready) {
+ 	});
  
-+// comments and the other kind of tag are matched without capturing groups, so that they are skipped over
-+// and e.g. a `<style>` inside a `<script>` comment or string is not mistaken for the start of a style tag
- const regex_style_tags =
--	/<!--[^]*?-->|<style((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/style>)/g;
-+	/<!--[^]*?-->|<script(?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*(?:\/>|>[\S\s]*?<\/script>)|<style((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/style>)/g;
- const regex_script_tags =
--	/<!--[^]*?-->|<script((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/script>)/g;
-+	/<!--[^]*?-->|<style(?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*(?:\/>|>[\S\s]*?<\/style>)|<script((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/script>)/g;
+ 	teardown(() => {
++		// Unlike a superseded run, a destroyed expression cannot supply a first value.
++		onready?.(OBSOLETE);
++		onready = undefined;
++
+ 		for (const d of deferreds) {
+ 			d.reject(OBSOLETE);
+ 		}
++
++		// Settled results may still be waiting for the initialization script to continue.
++		// Release them outside the teardown's batch view, like the rejected runs above.
++		if (waiting !== null) queueMicrotask(() => flush_waiting(true));
+ 	});
  
- /**
-  * Calculate the updates required to process all instances of the specified tag.
+ 	return signal;
 ```
 
-**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/_config.js` (added, +10/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown-buffered/_config.js` (added, +35/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,35 @@
++import { tick } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	preprocess: [
-+		{
-+			script: ({ content }) => ({ code: content.replace(/one/g, 'two') }),
-+			style: ({ content }) => ({ code: content.replace(/one/g, 'three') })
-+		}
-+	]
++	mode: ['client', 'hydrate'],
++	async test({ assert, target }) {
++		await tick();
++		const [show, update, hide, first, second] = target.querySelectorAll('button');
++		const [output] = target.querySelectorAll('output');
++		assert.htmlEqual(output.innerHTML, 'pending: 0');
++
++		show.click();
++		await tick();
++		update.click();
++		await tick();
++
++		// The later batch's result must wait for the initialization script's first value.
++		second.click();
++		await tick();
++		assert.notEqual(output.textContent, 'pending: 0');
++
++		hide.click();
++		await tick();
++		await tick();
++		assert.htmlEqual(output.innerHTML, 'pending: 0');
++		assert.equal(target.querySelector('p'), null);
++
++		// Teardown must release pending work even while the first promise is unresolved.
++		// Its eventual settlement must not decrement again or resurrect the branch.
++		first.click();
++		await tick();
++		assert.htmlEqual(output.innerHTML, 'pending: 0');
++		assert.equal(target.querySelector('p'), null);
++	}
 +});
 ```
 
-**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/input.svelte` (added, +16/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown-buffered/main.svelte` (added, +25/-0)
 ```diff
-@@ -0,0 +1,16 @@
-+<script>
-+	// a <style> tag in a comment
-+	const tag = '<style>';
-+	one
-+</script>
+@@ -0,0 +1,25 @@
++<script lang="ts">
++	let a = $state(false);
++	let b = $state(false);
++	let version = $state(0);
++	const deferreds: Array<PromiseWithResolvers<number>> = [];
 +
-+<p>one</p>
-+
-+<style>
-+	/* a <script> tag in a comment */
-+	one
-+</style>
-+
-+<script context="module">
-+	one
-+</script>
-```
-
-**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/output.svelte` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+<script>
-+	// a <style> tag in a comment
-+	const tag = '<style>';
-+	two
-+</script>
-+
-+<p>one</p>
-+
-+<style>
-+	/* a <script> tag in a comment */
-+	three
-+</style>
-+
-+<script context="module">
-+	two
-+</script>
-```
-
----
-
-### Incident Patch 2: `592902f5` (2026-12-02)
-**Commit Message**: fix: skip client-only special elements and avoid block markers for dev-only tags during SSR (#19538)
-
-Fixes the `async-event-handler-blockers (hydrate)` regression introduced
-in #19524.
-
-### Problem
-
-1. #19524 registered an `ExpressionTag` visitor in the server transform
-(`transform-server.js`), assuming it would only run for hoisted
-`{$inspect(...)}` tags in dev mode. Because `SvelteBody`,
-`SvelteDocument`, and `SvelteWindow` are hoisted by `clean_nodes` and
-had no visitors in `transform-server.js`, `zimmerframe` walked their
-attributes into `ExpressionTag` — emitting stray statements on the
-server even in production, and emitting `$$renderer.async_block(...)`
-with extra `<!--[--><!--]-->` comments when an attribute had async
-blockers (breaking hydration for `<svelte:window {onresize} />` in
-`async-event-handler-blockers`).
-2. `ExpressionTag` (and `DebugTag`) on the server used
-`create_child_block(...)`, which wraps async/blocked calls in
-`$$renderer.async_block` / `$$renderer.child_block` and emits
-`<!--[--><!--]-->` hydration markers that have no matching block on the
-client.
-
-### Solution
-
-- Add no-op `SvelteBody`, `SvelteDocument`, and `SvelteWindow` visitors
-to
-`packages/svel
-
-**File**: `.changeset/skip-client-only-elements-ssr.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'svelte': patch
-+---
-+
-+fix: avoid walking client-only special elements or emitting block markers for dev-only tags during SSR
-```
-
-**File**: `packages/svelte/src/compiler/phases/3-transform/server/transform-server.js` (modified, +5/-2)
-```diff
-@@ -79,13 +79,16 @@ const template_visitors = {
- 	SlotElement,
- 	SnippetBlock,
- 	SpreadAttribute,
-+	SvelteBody: () => {},
-+	SvelteBoundary,
- 	SvelteComponent,
-+	SvelteDocument: () => {},
- 	SvelteElement,
- 	SvelteFragment,
- 	SvelteHead,
- 	SvelteSelf,
--	TitleElement,
--	SvelteBoundary
-+	SvelteWindow: () => {},
-+	TitleElement
- };
- 
- /**
-```
-
-**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/DebugTag.js` (modified, +2/-2)
-```diff
-@@ -2,7 +2,7 @@
- /** @import { AST } from '#compiler' */
- /** @import { ComponentContext } from '../types.js' */
- import * as b from '#compiler/builders';
--import { create_child_block } from './shared/utils.js';
-+import { create_child } from './shared/utils.js';
- 
- /**
-  * @param {AST.DebugTag} node
-@@ -14,7 +14,7 @@ export function DebugTag(node, context) {
- 		.filter((blocker) => blocker != null);
- 
- 	context.state.template.push(
--		...create_child_block(
-+		...create_child(
- 			[
- 				b.stmt(
- 					b.call(
-```
-
-**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/ExpressionTag.js` (modified, +2/-2)
-```diff
-@@ -2,7 +2,7 @@
- /** @import { AST } from '#compiler' */
- /** @import { ComponentContext } from '../types.js' */
- import * as b from '#compiler/builders';
--import { create_child_block } from './shared/utils.js';
-+import { create_child } from './shared/utils.js';
- 
- /**
-  * Only called for hoisted `{$inspect(...)}` tags in dev mode.
-@@ -13,7 +13,7 @@ export function ExpressionTag(node, context) {
- 	const expression = /** @type {Expression} */ (context.visit(node.expression));
- 
- 	context.state.template.push(
--		...create_child_block(
-+		...create_child(
- 			[b.stmt(expression)],
- 			node.metadata.expression.blockers(),
- 			node.metadata.expression.has_await
-```
-
-**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/shared/utils.js` (modified, +18/-11)
-```diff
-@@ -322,6 +322,23 @@ export function build_getter(node, state) {
- 	return node;
- }
- 
-+/**
-+ * @param {Statement[]} statements
-+ * @param {ArrayExpression} blockers
-+ * @param {boolean} has_await
-+ */
-+export function create_child(statements, blockers, has_await) {
-+	if (blockers.elements.length === 0 && !has_await) {
-+		return statements;
++	function push(value: number) {
++		const d = Promise.withResolvers<number>();
++		deferreds[value] = d;
++		return d.promise;
 +	}
++</script>
 +
-+	const fn = b.arrow([b.id('$$renderer')], b.block(statements), has_await);
++<button onclick={() => (a = true)}>show</button>
++<button onclick={() => { b = true; version++; }}>update</button>
++<button onclick={() => { a = b = false; }}>hide</button>
++<button onclick={() => deferreds[0].resolve(0)}>resolve first</button>
++<button onclick={() => deferreds[1].resolve(1)}>resolve second</button>
 +
-+	return blockers.elements.length > 0
-+		? [b.stmt(b.call('$$renderer.async', blockers, fn))]
-+		: [b.stmt(b.call('$$renderer.child', fn))];
-+}
++<output>pending: {$effect.pending()}</output>
 +
- /**
-  * @param {Statement[]} statements
-  * @param {ArrayExpression} blockers
-@@ -422,17 +439,7 @@ export class PromiseOptimiser {
- 			return statements;
- 		}
- 
--		const fn = b.arrow(
--			[b.id('$$renderer')],
--			b.block([this.#apply(), ...statements]),
--			this.has_await
--		);
--
--		const blockers = this.blockers();
--
--		return blockers.elements.length > 0
--			? [b.stmt(b.call('$$renderer.async', blockers, fn))]
--			: [b.stmt(b.call('$$renderer.child', fn))];
-+		return create_child([this.#apply(), ...statements], this.blockers(), this.has_await);
- 	}
- 
- 	/**
++{#if b || a}
++	{@const value = await push(version)}
++	<p>{value}</p>
++{/if}
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-inspect-template/_config.js` (added, +21/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown/_config.js` (added, +21/-0)
 ```diff
 @@ -0,0 +1,21 @@
 +import { tick } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	compileOptions: {
-+		dev: true
-+	},
-+	mode: ['client', 'hydrate', 'async-server'],
++	mode: ['client'],
++	compileOptions: { dev: false },
++	async test({ assert, target }) {
++		await tick();
++		const [run] = target.querySelectorAll('button');
++		const [output] = target.querySelectorAll('output');
++		assert.htmlEqual(output.innerHTML, 'pending: 0');
 +
-+	async test({ assert, target, logs }) {
++		run.click();
++		await tick();
++		await tick();
 +		await tick();
 +
-+		const [output] = target.querySelectorAll('output');
-+		assert.htmlEqual(output.innerHTML, '42');
-+		assert.deepEqual(logs, ['init', 42]);
-+	},
-+
-+	test_ssr({ assert, logs }) {
-+		assert.deepEqual(logs, ['init', 42]);
++		assert.htmlEqual(output.innerHTML, 'pending: 0');
++		assert.equal(target.querySelector('p'), null);
 +	}
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-inspect-template/main.svelte` (added, +7/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown/main.svelte` (added, +22/-0)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,22 @@
 +<script lang="ts">
-+	const value = await Promise.resolve(42);
++	import { tick } from 'svelte';
++
++	let show = $state(false);
++	const deferred = Promise.withResolvers<number>();
++
++	async function run() {
++		show = true;
++		await tick();
++		show = false;
++		await tick();
++		deferred.resolve(1);
++	}
 +</script>
 +
-+{$inspect(value).with((type, v) => console.log(type, v))}
++<button onclick={run}>Run</button>
++<output>pending: {$effect.pending()}</output>
 +
-+<output>{value}</output>
++{#if show}
++	{@const value = await deferred.promise}
++	<p>{value}</p>
++{/if}
 ```
 
 ---
 
-### Incident Patch 3: `f76bd65b` (2026-12-02)
-**Commit Message**: fix: remove the value of `accessors` too when migrating `<svelte:options>` (#19036)
+### Incident Patch 2: `ba40277f` (2026-12-03)
+**Commit Message**: fix: preserve await block context for synchronous thenables (#19556)
 
-`migrate()` removes `accessors` from `<svelte:options>` with a regex
-that only matches the attribute name. When the attribute has a value,
-the value is left behind and the output doesn't parse:
+Fixes https://github.com/sveltejs/svelte/issues/19555
 
-```svelte
-<svelte:options accessors={true} />
-```
+A synchronously settling thenable invokes the `{#await}` settlement
+handler while its parent branch is still being created. That handler
+assumes an asynchronous continuation: it replaces the current batch,
+clears the rendering context, and internally calls `flushSync()`. A
+following sibling async expression consequently starts without a batch
+and crashes in `merge_target`.
 
-becomes
+Independent await-state batching from
+[#18243](https://github.com/sveltejs/svelte/pull/18243) still serves
+deferred settlement, and the fork-owned values introduced by
+[#19030](https://github.com/sveltejs/svelte/pull/19030) must remain
+isolated. Rather than changing those contracts, synchronous settlement
+now writes and selects its branch directly in the running effect's
+context, using the owning batch's capture path where applicable.
+Deferred settlement retains its existing batching, flushing, stale-run
+guards, and error routing from
+[#19028](https://github.com/sveltejs/svelte/pull/19028).
 
-```svelte
-<svelte:options ={true} />
-```
+Initial hydration needs one exception: synchronous settlement waits a
+native microtask so that the 
 
-This change removes the attribute through its position in the parsed
-`<svelte:options>`, so the name and the value go together, along with
-the whitespace before it. The output for a bare `accessors` stays the
-same, as the existing `accessors` sample shows.
-
-I found this by migrating every `.svelte` file in the test suites and
-compiling the result. `hydration/samples/if-block-update` uses
-`accessors={true}` and its migrated output didn't compile.
-
-### Before submitting the PR, please make sure you do the following
-
-- [ ] It's really useful if your PR references an issue where it is
-discussed ahead of time. In many cases, features are absent for a
-reason. For large changes, please create an RFC:
-https://github.com/sveltejs/rfcs
-- [x] Prefix your PR title with `feat:`, `fix:`, `chore:`, or `docs:`.
-- [x] This 
-
-**File**: `.changeset/migrate-accessors-value.md` (added, +5/-0)
+**File**: `.changeset/quiet-thenables-render.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: remove the value of `accessors` too when migrating `<svelte:options>`
++fix: preserve rendering context when await blocks receive synchronous thenables
 ```
 
-**File**: `packages/svelte/src/compiler/migrate/index.js` (modified, +10/-1)
+**File**: `packages/svelte/src/internal/client/dom/blocks/await.js` (modified, +25/-0)
 ```diff
-@@ -158,7 +158,16 @@ export function migrate(source, { filename, use_ts } = {}) {
- 		const analysis = analyze_component(parsed, source, combined_options);
- 		const indent = guess_indent(source);
+@@ -145,17 +145,40 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
+ 		if (is_promise(input)) {
+ 			var restore = capture();
+ 			var resolved = false;
++			var sync = true;
  
--		str.replaceAll(/(<svelte:options\s.*?\s?)accessors\s?/g, (_, $1) => $1);
-+		const accessors = parsed.options?.attributes.find(
-+			(attribute) => attribute.type === 'Attribute' && attribute.name === 'accessors'
-+		);
+ 			/**
+ 			 * @param {(set: (source: Source, value: any) => void) => void} fn
+ 			 */
+ 			const resolve = (fn) => {
+ 				if ((effect.f & DESTROYED) !== 0 || !is_latest(run, batch)) return;
+ 
++				if (sync && hydrating) {
++					// Wait until hydration is complete before switching from the server's pending branch.
++					queueMicrotask(() => resolve(fn));
++					return;
++				}
 +
-+		if (accessors) {
-+			// remove the whole attribute, including a value like `accessors={true}`
-+			let start = accessors.start;
-+			while (start > 0 && /\s/.test(source[start - 1])) start--;
-+			str.remove(start, accessors.end);
+ 				resolved = true;
+ 
+ 				var target = owner(batch);
+ 
++				// A synchronous thenable settles inside the running block, not in a continuation.
++				// Keep its context and batch intact for the rest of the branch being created.
++				if (sync) {
++					try {
++						fn(
++							target === null
++								? internal_set
++								: (source, v) => /** @type {Batch} */ (target).capture(source, v, source.equals(v))
++						);
++					} catch (error) {
++						invoke_error_boundary(error, effect);
++					}
++
++					return;
++				}
++
+ 				if (target !== null) {
+ 					var previous = current_batch;
+ 					restore(target);
+@@ -220,6 +243,8 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
+ 				}
+ 			);
+ 
++			sync = false;
++
+ 			if (hydrating) {
+ 				branches.ensure(PENDING, pending_fn);
+ 			} else {
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/async-await-sync-thenable/_config.js` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++import { tick } from 'svelte';
++import { test } from '../../test';
++
++export default test({
++	async test({ assert, target }) {
++		await tick();
++		const [open, reject, close] = target.querySelectorAll('button');
++		const [div] = target.querySelectorAll('div');
++
++		assert.htmlEqual(div.innerHTML, '<p>cached</p><output>child</output>');
++		close.click();
++		await tick();
++		assert.htmlEqual(div.innerHTML, '');
++
++		for (const button of [open, reject]) {
++			button.click();
++			await tick();
++			assert.htmlEqual(
++				div.innerHTML,
++				`<p>${button === open ? 'cached' : 'rejected'}</p><output>child</output>`
++			);
++
++			// Rerunning the block must preserve the caller's context too.
++			(button === open ? reject : open).click();
++			await tick();
++			assert.htmlEqual(
++				div.innerHTML,
++				`<p>${button === open ? 'rejected' : 'cached'}</p><output>child</output>`
++			);
++
++			close.click();
++			await tick();
++			assert.htmlEqual(div.innerHTML, '');
 +		}
- 
- 		for (const content of style_contents) {
- 			str.overwrite(content[0], content[0] + style_placeholder.length, content[1]);
-```
-
-**File**: `packages/svelte/tests/migrate/samples/accessors-with-value/input.svelte` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+<svelte:options accessors={true} immutable />
-+
-+<script>
-+	export let count = 0;
-+</script>
-+
-+<p>{count}</p>
-```
-
-**File**: `packages/svelte/tests/migrate/samples/accessors-with-value/output.svelte` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+<svelte:options immutable />
-+
-+<script>
-+	/**
-+	 * @typedef {Object} Props
-+	 * @property {number} [count]
-+	 */
-+
-+	/** @type {Props} */
-+	let { count = 0 } = $props();
-+
-+	export {
-+		count,
 +	}
++});
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/async-await-sync-thenable/main.svelte` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++<script lang="ts">
++	let open = $state(true);
++	let fail = $state(false);
++	const cached = {
++		then(resolve: ((value: string) => void) | null, reject: (error: string) => void) {
++			if (fail) reject('rejected');
++			else resolve?.('cached');
++		}
++	};
 +</script>
 +
-+<p>{count}</p>
-\ No newline at end of file
++<button onclick={() => { fail = false; open = true; }}>Open</button>
++<button onclick={() => { fail = true; open = true; }}>Reject</button>
++<button onclick={() => (open = false)}>Close</button>
++
++<div>
++	{#if open}
++		{#await cached then value}
++			<p>{value}</p>
++		{:catch error}
++			<p>{error}</p>
++		{/await}
++		<output>{await Promise.resolve('child')}</output>
++	{/if}
++</div>
+```
+
+---
+
+### Incident Patch 3: `fde8db74` (2026-12-04)
+**Commit Message**: fix: prevent reentrant effect teardown during updates (#19577)
+
+When an effect's cleanup calls its own `$effect.root` disposer during an
+update, Svelte can invoke the same cleanup twice even though the effect
+body ran only once. After the cleanup returns, the update also tries to
+call the destroyed effect's reaction function, which has already been
+cleared.
+
+The same re-entry can prevent a `<svelte:boundary>` fallback from
+rendering. If a cleanup throws during an update, the boundary destroys
+the failing branch. That destruction invokes the same cleanup again, and
+the second exception can escape before the boundary reports the original
+error or renders its fallback.
+
+This change clears the stored teardown before invoking it and stops the
+update if cleanup destroyed the effect. Unhandled cleanup errors still
+propagate. If the effect survives and is scheduled again, the previous
+cleanup is no longer retried.
+
+### Regression coverage
+
+- **Root disposal:** A state update triggers a cleanup that destroys its
+own root. On the baseline, one effect run produces two cleanup calls.
+With the fix, the cleanup runs once and a second update produces no
+further output.
+- **Error boundary:** A cle
+
+**File**: `.changeset/effect-root-teardown.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'svelte': patch
++---
++
++fix: prevent an effect teardown from running twice when it destroys its own root
+```
+
+**File**: `packages/svelte/src/internal/client/reactivity/effects.js` (modified, +3/-0)
+```diff
+@@ -459,6 +459,9 @@ export function branch(fn) {
+ export function execute_effect_teardown(effect) {
+ 	var teardown = effect.teardown;
+ 	if (teardown !== null) {
++		// Destroying the effect from its own teardown must not call it again.
++		effect.teardown = null;
++
+ 		const previously_destroying_effect = is_destroying_effect;
+ 		const previous_teardown_version = teardown_version;
+ 		const previous_teardown_context = teardown_context;
+```
+
+**File**: `packages/svelte/src/internal/client/runtime.js` (modified, +4/-0)
+```diff
+@@ -1341,6 +1341,10 @@ export function update_effect(effect) {
+ 		}
+ 
+ 		execute_effect_teardown(effect);
++
++		// A teardown may have destroyed this effect or one of its ancestors.
++		if ((effect.f & DESTROYED) !== 0) return;
++
+ 		var teardown = update_reaction(effect);
+ 		effect.teardown = typeof teardown === 'function' ? teardown : null;
+ 
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/effect-root-teardown-destroys-root/_config.js` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++import { flushSync } from 'svelte';
++import { test } from '../../test';
++
++export default test({
++	test({ assert, target, logs }) {
++		const [button] = target.querySelectorAll('button');
++
++		flushSync(() => button.click());
++		flushSync(() => button.click());
++
++		assert.deepEqual(logs, ['run', 0, 'cleanup']);
++	}
++});
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/effect-root-teardown-destroys-root/main.svelte` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++<script lang="ts">
++	let count = $state(0);
++
++	const destroy = $effect.root(() => {
++		$effect(() => {
++			console.log('run', count);
++
++			return () => {
++				console.log('cleanup');
++				destroy();
++			};
++		});
++	});
++</script>
++
++<button onclick={() => count++}>update</button>
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/Child.svelte` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++<script lang="ts">
++	let count = $state(0);
++
++	$effect(() => {
++		console.log(count);
++		return () => {
++			console.log('cleanup');
++			throw new Error('boom');
++		};
++	});
++</script>
++
++<button onclick={() => count++}>update</button>
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/_config.js` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++import { flushSync, tick } from 'svelte';
++import { test } from '../../test';
++
++export default test({
++	async test({ assert, target, logs }) {
++		const [button] = target.querySelectorAll('button');
++		flushSync(() => button.click());
++		await tick();
++
++		assert.deepEqual(logs, [0, 'cleanup', 'Error: boom']);
++		assert.htmlEqual(target.innerHTML, '<p>caught</p>');
++	}
++});
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/main.svelte` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++<script lang="ts">
++	import Child from './Child.svelte';
++</script>
++
++<svelte:boundary onerror={(error) => console.log(String(error))}>
++	<Child />
++
++	{#snippet failed()}
++		<p>caught</p>
++	{/snippet}
++</svelte:boundary>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19545** (2026-12-02): docs: mention `$state.snapshot` for proxied state in the v5 migration… (@shengwen0928)
-- **PR #19544** (closed): docs: note that closures must use the proxified state object (@shengwen0928)
-- **PR #19541** (2026-12-02): chore: disable Changesets auto-formatting (@Rich-Harris)
-- **PR #19538** (2026-12-02): fix: skip client-only special elements and avoid block markers for dev-only tags during SSR (@Rich-Harris)
-- **PR #19534** (2026-12-02): docs: prefer attachments to actions (@Rich-Harris)
-- **PR #19525** (closed): docs: add agent skills plugin marketplace (@GamerDubz)
+- **PR #19593** (closed): fix: allow `role="separator"` on `<button>` without a11y warning (@ghost)
+- **PR #19589** (2026-12-06): chore: fix typos in comments (@JayPokale)
+- **PR #19586** (2026-12-05): chore: resolve formatting errors in #19584 (@sveltebot-app[bot])
+- **PR #19582** (2026-12-07): fix: scope keyframe names followed by `!important` with no space (@YouKnowChatta)
+- **PR #19577** (2026-12-04): fix: prevent reentrant effect teardown during updates (@MonchiLin)
+- **PR #19575** (closed): fix: don't throw when `customElements` is not declared (@KubesDavid)
 
 ---
 
@@ -2443,16 +2526,16 @@ https://github.com/sveltejs/rfcs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ignore `<style>` and `<script>` tags inside the other kind of block when preproc
+## X. release pending async initialization on branch teardown
 
 **RULE**:
-When implementing operations in `.changeset/tidy-tags-skip.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/async-initialization-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d9b8071`: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9aac3110`: release pending async initialization on branch teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/tidy-tags-skip.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/async-initialization-teardown.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
@@ -2461,7 +2544,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 'svelte': patch
 ---
 
-fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing
+fix: release pending async initialization when its branch is destroyed
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2471,7 +2554,7 @@ fix: ignore `<style>` and `<script>` tags inside the other kind of block when pr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d9b8071` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9aac3110` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T15:02:08.783Z",
-  "total_records": 3573,
+  "last_updated": "2026-12-07T15:13:44.088Z",
+  "total_records": 3576,
   "domains": {
     "A": {
       "total": 34,
@@ -1529,7 +1529,7 @@
       ]
     },
     "G": {
-      "total": 571,
+      "total": 572,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2101,11 +2101,12 @@
         "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants",
         "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
-        "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants"
       ]
     },
     "H": {
-      "total": 909,
+      "total": 911,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3015,7 +3016,9 @@
         "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-apache-eventmesh-core-invariants",
         "domain_intelligence-technical-construction-intelligence-apache-eventmesh-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-fabio-rovai-open-ontologies-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-fabio-rovai-open-ontologies-core-invariants",
+        "DOM-H-5047D6B0",
+        "DOM-H-8DACEB5D"
       ]
     },
     "I": {
@@ -19608,8 +19611,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "ec0a6b91515e832c24c5f7428ee9ab6728d17dd0ab607f5acfba8b069e3587d7",
-      "created_at": "2026-12-03T18:47:39.700Z"
+      "content_hash": "8bbb7aeb27ca2f6d5e709d9b352751692c51e4931f131dd49fb4c290f54314be",
+      "created_at": "2026-12-07T15:12:38.533Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -27144,8 +27147,8 @@
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "repository": "sveltejs/svelte",
-      "content_hash": "00f975e9cffa130d6dc81225987fa1b0cffcc195f59ec37e8e49a0645ff36654",
-      "created_at": "2026-12-03T07:45:31.258Z"
+      "content_hash": "eb3387f8333683aeb340e7e205752311b8c60b3fb8425ff4da8173d59f4a8d73",
+      "created_at": "2026-12-07T15:12:25.935Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants",
@@ -27171,8 +27174,8 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-learnings-technical-construction-intelligence-sveltejs-svelte-le.md",
       "repository": "sveltejs-svelte-learnings",
-      "content_hash": "95ca36b7782d50adf4443b9b0c8909d0e6cbcc07cb3ca48ffe48da935ad2ec97",
-      "created_at": "2026-12-03T07:45:43.156Z"
+      "content_hash": "3a0af958f08b3a88acceb3946c3c5fa6662bc5e919c3cba99f0adc58510ecda9",
+      "created_at": "2026-12-07T15:13:42.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari",
@@ -29028,8 +29031,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "e0c2eb57ce7146edf79dea006c1065be972e7ab68dd9cbcb4333381013607837",
-      "created_at": "2026-12-03T21:01:53.417Z"
+      "content_hash": "781e4dad5c56410c51af8433fb8e5c869d19ff9547a496e1e7c110d72f0f178e",
+      "created_at": "2026-12-07T15:12:34.508Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -34976,8 +34979,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "727591f8e0c518b1f39027a0cb18d869878d05c23d3d55af758cf49a0fad7c37",
-      "created_at": "2026-12-04T21:40:20.900Z"
+      "content_hash": "5805e447efe7b05f74c4c61575e7614f04a32b244494be25fbd966915e49a861",
+      "created_at": "2026-12-07T15:12:27.975Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -35078,8 +35081,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "9306941eaedeb0f9723933b717afa9ee8c76b39710f98a0a30c97bc73049a2d4",
-      "created_at": "2026-12-04T21:41:01.547Z"
+      "content_hash": "c53e0f11591a9a150b61bff3cc8c6b6b4e56a15bf3290e6fb68b17ca54d17c7c",
+      "created_at": "2026-12-07T15:13:44.088Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -40614,8 +40617,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "2a7d2ca56b976141cf3b4cd705683c62a9b7e50832ce7e3f8aee7ae3d80d4d95",
-      "created_at": "2026-12-04T23:34:40.281Z"
+      "content_hash": "af605d7b229a43fc74c7626e1419678f7c0a473fc57d2f8f42a5fcb10c1b4d8d",
+      "created_at": "2026-12-07T15:12:25.365Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40623,8 +40626,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "db6674501bb434b5e163ffd72450a7835ddd675ff72383122aed56c7fe3b5b0c",
-      "created_at": "2026-12-04T23:34:57.526Z"
+      "content_hash": "72590c90e935a3bcf5d96145e7b1e33fd79b282d201da1e4a5e588f7da0315bb",
+      "created_at": "2026-12-07T15:13:10.481Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -62229,6 +62232,99 @@
       "repository": "fabio-rovai/open-ontologies",
       "content_hash": "477e0c3769b04a932ef4ba3204d46f4434100da09f7165b587890a738a6c47e9",
       "created_at": "2026-12-07T15:02:01.474Z"
+    },
+    "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: aquasecurity/trivy-operator Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aquasecurity-trivy-operator-architecture-intelligence-aquasecurity-trivy-operato.md",
+      "repository": "aquasecurity/trivy-operator",
+      "content_hash": "8f06bc2ad2b043c27cc03799bd55176426ebc9ed96272a06d801dca04c0966e4",
+      "created_at": "2026-12-07T15:12:29.896Z"
+    },
+    "DOM-H-5047D6B0": {
+      "record_id": "DOM-H-5047D6B0",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "host-runtime,agent,client): recover async cleanup confirmation and unblock quit",
+      "content": "When implementing operations in `platform/host-runtime/src/application.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "269d3c546c9788a000c0891cdb83217ad3120684c1a0268430bf876bacf3c6ee",
+      "summary": "Prevents defects observed in production commit `e6d55fb5`: host-runtime,agent,client): recover async cleanup confirmation and unblock quit d -> When implementing operations in `platform/host-runtime/src/application.rs`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "11126592",
+        "observed_at": "2026-12-07T15:12:23.233Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-maka"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T15:13:09.749Z"
+    },
+    "DOM-H-8DACEB5D": {
+      "record_id": "DOM-H-8DACEB5D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "release pending async initialization on branch teardown",
+      "content": "When implementing operations in `.changeset/async-initialization-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "62496ad78ba3e62a14f23c3cc8608685d0f9d14ac47c856b0136fe72824ae96c",
+      "summary": "Prevents defects observed in production commit `9aac3110`: release pending async initialization on branch teardown. Unvalidated execution pa -> When implementing operations in `.changeset/async-initialization-teardown.md`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://sveltejs-svelte/sveltejs-svelte-learnings.md",
+        "source_version": "09b3f114",
+        "observed_at": "2026-12-07T15:12:23.729Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sveltejs-svelte)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of sveltejs-svelte"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T15:13:41.080Z"
     }
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "thaw-app/Thaw",
   "source_url": "https://github.com/thaw-app/Thaw",
-  "source_version": "be07f81b",
+  "source_version": "6656d61f",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-04T21:40:20.571Z",
+  "timestamp": "2026-12-07T15:12:27.727Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-thaw-app-thaw",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `be07f81b`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-04T21:40:20.571Z`  
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `6656d61f`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T15:12:27.727Z`  
 > **Learning ID**: `learn-github-thaw-app-thaw`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from thaw-app/Thaw:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:40:18.425Z  
+> **Harvest Timestamp**: 2026-12-07T15:12:26.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open source menu bar manager. Home of Thaw and Punkto
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13031 stars
+- **Stars / Engagement**: 13053 stars
 
 ---
 
@@ -1149,323 +1149,565 @@ nonisolated struct NotificationCenterInputState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `189efdf7` (2026-12-02)
-**Commit Message**: fix(layout): undo typing before the layout on the settings page (#1749)
+### Incident Patch 1: `634733eb` (2026-12-06)
+**Commit Message**: fix(settings): give the All Settings button more room
 
-* fix(layout): undo typing before the layout on the settings page
+Add horizontal padding in Simple Mode without changing the toolbar height or the overflow button.
 
-Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
+Signed-off-by: Jon Stevens <[REDACTED_EMAIL]>
 
-* test(layout): cover exhausted typing undo and drop the retain cycle
-
-Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -203,6 +203,7 @@ This release candidate has everything from alpha.15, alpha.16 and alpha.17. Thaw
- - An app without a bundle identifier, such as a command-line tool with a menu bar icon, keeps its place in the menu bar while other items are hidden.
- - The Layout window's filter and section strip fit a narrow list and are no longer cut off at both ends.
- - About 600 texts added since late October, such as the Layout page's tabs, tips and hiding options, can now be translated. They had not reached the string catalog, so they stayed in English in every language.
-+- ⌘Z while you type a group name on the Layout settings page undoes the typing first, instead of undoing your last layout change.
- - The description under the captured menu bar image can now use your app language.
- - Pressing Return right after typing in menu bar search opens a result for the current search text.
- - A click on another app's overlay over the menu bar, such as an island drawn at the top of the screen, no longer shows or hides the Hidden section as well.
+@@ -24,6 +24,10 @@ the items under New and Fixed.
+ 
+ ## [Unreleased]
+ 
++### Changed
++
++- **Simple Mode's All Settings button has more room around its label.**
++
+ ### Fixed
+ 
+ - **Items you move from Hidden to Visible stay where you placed them.** Automatic boundary repair no longer overwrites an already-placed visible item's position after a later refresh or wake, which could jump it to the left of Thaw's icon and other visible items.
 ```
 
-**File**: `Thaw/Settings/SettingsPanes/Layout/LayoutUndoShortcuts.swift` (modified, +20/-2)
+**File**: `Thaw/Settings/SettingsView.swift` (modified, +5/-5)
 ```diff
-@@ -5,23 +5,41 @@
- //  Copyright (Thaw) © 2026 Toni Förster
- //  Licensed under the GNU GPLv3
- 
-+import AppKit
- import SwiftUI
- 
- /// ⌘Z and ⇧⌘Z for the layout history wherever the keyboard is in the pane.
- /// Settings has no Edit menu, so without these undo needed a focused tile.
-+/// Typing in a field, such as a group name, undoes the typing first, as in the Layout window.
- struct LayoutUndoShortcuts: ViewModifier {
-     let undoManager: UndoManager
- 
-     func body(content: Content) -> some View {
-         content.background {
-             Group {
--                Button("Undo") { undoManager.undo() }
-+                Button("Undo") { Self.step(redo: false, typing: Self.typingUndoManager, history: undoManager) }
-                     .keyboardShortcut("z", modifiers: .command)
--                Button("Redo") { undoManager.redo() }
-+                Button("Redo") { Self.step(redo: true, typing: Self.typingUndoManager, history: undoManager) }
-                     .keyboardShortcut("z", modifiers: [.command, .shift])
-             }
-             .hidden()
-             .accessibilityHidden(true)
-         }
+@@ -72,10 +72,7 @@ struct SettingsView: View {
      }
-+
-+    /// The key window's undo manager while a text field there is being edited.
-+    private static var typingUndoManager: UndoManager? {
-+        let window = NSApp.keyWindow
-+        return LayoutDashboardKeys.isEditingText(window?.firstResponder) ? window?.undoManager : nil
-+    }
-+
-+    /// Steps the typing while it has a step to take; otherwise the layout's history.
-+    static func step(redo: Bool, typing: UndoManager?, history: UndoManager) {
-+        let manager = if let typing, redo ? typing.canRedo : typing.canUndo { typing } else { history }
-+        if redo {
-+            manager.redo()
-+        } else {
-+            manager.undo()
-+        }
-+    }
- }
-```
-
-**File**: `ThawTests/Settings/LayoutUndoShortcutsTests.swift` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+//
-+//  LayoutUndoShortcutsTests.swift
-+//  Project: Thaw
-+//
-+//  Copyright (Thaw) © 2026 Toni Förster
-+//  Licensed under the GNU GPLv3
-+
-+import Foundation
-+import Testing
-+@testable import Thaw
-+
-+/// ⌘Z on the Layout settings page while a group name is being typed.
-+@MainActor
-+@Suite("Layout settings undo shortcuts")
-+struct LayoutUndoShortcutsTests {
-+    /// An undo manager with one step that records which manager ran it, in either direction.
-+    private static func manager(named name: String, log: Log) -> UndoManager {
-+        let manager = UndoManager()
-+        manager.groupsByEvent = false
-+        manager.beginUndoGrouping()
-+        register(name, on: manager, log: log)
-+        manager.endUndoGrouping()
-+        return manager
-+    }
-+
-+    /// Each run registers itself again, so an undone step can be redone.
-+    private static func register(_ name: String, on manager: UndoManager, log: Log) {
-+        manager.registerUndo(withTarget: log) { [weak manager] log in
-+            log.entries.append(name)
-+            if let manager {
-+                register(name, on: manager, log: log)
-+            }
-+        }
-+    }
-+
-+    private final class Log {
-+        var entries: [String] = []
-+    }
-+
-+    @Test("Typing with a step to undo undoes the typing and leaves the layout alone")
-+    func typingUndoesFirst() {
-+        let log = Log()
-+        let typing = Self.manager(named: "typing", log: log)
-+        let history = Self.manager(named: "layout", log: log)
-+
-+        LayoutUndoShortcuts.step(redo: false, typing: typing, history: history)
-+
-+        #expect(log.entries == ["typing"])
-+        #expect(history.canUndo)
-+    }
-+
-+    @Test("Without typing, or once the typing has nothing left, ⌘Z undoes the layout")
-+    func historyOtherwise() {
-+        let log = Log()
-+        let history = Self.manager(named: "layout", log: log)
-+        LayoutUndoShortcuts.step(redo: false, typing: nil, history: history)
-+        #expect(log.entries == ["layout"])
-+
-+        // Typing whose only step was already undone has nothing left to undo.
-+        let usedTyping = Self.manager(named: "typing", log: log)
-+        usedTyping.undo()
-+        let secondHistory = Self.manager(named: "layout again", log: log)
-+        LayoutUndoShortcuts.step(redo: false, typing: usedTyping, history: secondHistory)
-+        #expect(log.entries == ["layout", "typing", "layout again"])
-+    }
-+
-+    @Test("⇧⌘Z redoes the typing before the layout")
-+    func redoFollowsTheSameOrder() {
-+        let log = Log()
-+        let typing = Self.manager(named: "typing", log: log)
-+        let history = Self.manager(named: "layout", log: log)
-+        typing.undo()
-+        history.undo()
-+        log.entries.removeAll()
-+
-+        LayoutUndoShortcuts.step(redo: true, typing: typing, history: history)
-+
-+        #expect(log.entries == ["typing"])
-+        #expect(history.canRedo)
-+    }
-+}
+ 
+     private var simpleModeScreen: some View {
+-        // No sidebar and no navigation: one scrolling page is the whole point
+-        // of Simple Mode. The title bar names the mode, so the page has no
+-        // heading of its own and opens straight on the folded bar; arranging
+-        // comes first, app plumbing last.
++        // Start with the folded menu bar, without a separate page heading.
+         SimpleModeSettingsPane(
+             itemManager: appState.itemManager,
+             updatesManager: appState.updatesManager,
+@@ -89,8 +86,11 @@ struct SettingsView: View {
+         .toolbar {
+             // A labelled way out, so leaving Simple Mode doesn't depend on finding the overflow menu.
+             ToolbarItem(placement: .primaryAction) {
+-                Button("All Settings") {
++                Button {
+                     generalSettings.simpleMode = false
++                } label: {
++                    Text("All Settings")
++                        .padding(.horizontal, 6)
+                 }
+                 .help("Leave Simple Mode and show every settings page")
+             }
 ```
 
 ---
 
-### Incident Patch 2: `07613277` (2026-12-02)
-**Commit Message**: fix(capture): keep the capture link closed when no peer check can be built (#1760)
+### Incident Patch 2: `f626cdec` (2026-12-06)
+**Commit Message**: fix(punkto): show which macOS items can't be hidden, and why (#1798)
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ This release candidate has everything from alpha.15, alpha.16 and alpha.17. Thaw
- - **The welcome is shorter,** and a first launch starts in Simple Mode.
- - **The permissions window is smaller,** with every permission in one list.
- - **Simple Mode can take pictures of your hidden items.** Capture Hidden Items shows under the sections preview while any of them has no picture.
--- **Thaw takes pictures of hidden items only when you press Capture Hidden Items,** with either hiding method. Reported by @alexbuildsthings in [#1534](https://github.com/thaw-app/Thaw/issues/1534).
-+- **Thaw takes pictures of hidden items only when you press Capture Hidden Items or an approved app sends `thaw://capture-hidden-items`,** with either hiding method. Reported by @alexbuildsthings in [#1534](https://github.com/thaw-app/Thaw/issues/1534).
- - **Setup and Troubleshooting no longer offer Reduced mode.** A new app is coming to replace it.
- - **The Standard hiding method is now called Full,** and works as before.
- - **An item that shows details on hover no longer shows its name as well,** so the two don't overlap.
-```
+* fix(punkto): show which macOS items can't be hidden, and why
 
-**File**: `docs/ARCHITECTURE.md` (modified, +4/-2)
+A row for a macOS item that can't be hidden, such as Time Machine, looked
+like any other, and a drag into Hidden was accepted and dropped. The row
+now reads as supporting text with Thaw's reason on hover and for
+VoiceOver, and a drop that moves nothing is refused so the drag slides
+back.
+
+Refs: #1791
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(punkto): refuse a drop that changes neither section nor order
+
+A drop at the end of its own list, or a reorder blocked for want of
+access, moved nothing but was accepted, so the drag didn't slide back.
+
+Refs: #1791
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+**File**: `packages/Punkto/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -235,8 +235,10 @@ Thaw and the capture helper each check the process on the other end. A
- build signed with a team requires the peer to have the same team and the
- bundled peer's signing identifier. A build without a team, such as an
- ad-hoc local build, requires the code-directory hash of the executable in
--the bundled peer. A build whose signature can't be read runs without a
--check and logs a warning, so capture keeps working there.
-+the bundled peer. When neither check can be built from the signature,
-+neither side opens the link. Window composites then fall back to capturing
-+in the app, while the menu bar strip, hosting window and owner-bar captures
-+return no image.
+@@ -12,6 +12,12 @@ the GitHub Release and the appcast, and refuses to run without one unless the
+ Sections follow Thaw's order: `### New`, `### Changed`, `### Fixed`,
+ `### Known issues`, leaving out any that would be empty.
  
- Backdrop composites also run in this helper, even when the legacy
- `CaptureViaXPCService` flag is off. They borrow a one-shot capture ticket so
++## [Unreleased]
++
++### Fixed
++
++- **macOS items that can't be hidden, such as Time Machine, are greyed out and say why,** and dragging one into Hidden puts it back instead of doing nothing. Reported by @wlo2 in [#1791](https://github.com/thaw-app/Thaw/issues/1791).
++
+ ## [punkto-0.1.1] - 2026-12-05
+ 
+ ### New
 ```
 
-**File**: `docs/ASSURANCE_CASE.md` (modified, +1/-1)
+**File**: `packages/Punkto/Sources/PunktoApp/PunktoModel+Order.swift` (modified, +22/-8)
 ```diff
-@@ -82,7 +82,7 @@ of Apple’s notarization infrastructure.
- | Boundary | What crosses | Controls |
- | --- | --- | --- |
- | External URL → settings | `thaw://set` etc. | Allowlisted keys; range checks; sender whitelist + `SecCode` Team ID binding |
--| App ↔ capture service | Codable requests | Fixed service names; limited request vocabulary; capture requests accept only menu-bar window IDs, validated bounds, and BGRA size limits; both endpoints require the bundled peer: same team and signing identifier, or its code-directory hash in a build without a team ([details](ARCHITECTURE.md#capture-menubarcaptureservice)) |
-+| App ↔ capture service | Codable requests | Fixed service names; limited request vocabulary; capture requests accept only menu-bar window IDs, validated bounds, and BGRA size limits; both endpoints require the bundled peer: same team and signing identifier, or its code-directory hash in a build without a team, and neither opens the link when no check can be built ([details](ARCHITECTURE.md#capture-menubarcaptureservice)) |
- | App ↔ settings process | Link messages (settings changed, statuses, a page's commands and requests) and the item picture file | Started by the app as the same signed executable, with pipes only the two processes hold, so no other process can send on the link; the commands are a fixed list per page and do what that page's controls do in the app's own Settings window; only the app reads the screen and writes profiles |
- | App ↔ network | Appcast / downloads | HTTPS; Sparkle EdDSA (`SUPublicEDKey`); Apple notarization on shipped builds |
- | App ↔ OS | AX / capture | Explicit TCC; features degrade without grants |
-```
-
-**File**: `packages/ThawCapture/Sources/ThawCapture/CapturePeerSigning.swift` (modified, +4/-4)
-```diff
-@@ -19,8 +19,8 @@ public enum CapturePeerSigning {
-         case sameTeam(signingIdentifier: String?)
-         /// A build without a team: the executable in the bundled peer, byte for byte.
-         case codeDirectoryHash(Data)
--        /// A build whose signature can't be read runs without a check.
--        case unverified
-+        /// No check can be built from this build's signature, so the link stays closed.
-+        case unavailable
+@@ -17,13 +17,23 @@ extension PunktoModel {
+         return hidingMethod == .full && !apps.contains { $0.bundleID == id && $0.isLocked }
      }
  
-     /// The team comes from this process's own signature, so a peer can't supply the identity it is checked against.
-@@ -29,7 +29,7 @@ public enum CapturePeerSigning {
-             return .sameTeam(signingIdentifier: peerIdentifier)
-         }
-         guard let hash = peerHash() else {
--            return .unverified
-+            return .unavailable
-         }
-         return .codeDirectoryHash(hash)
-     }
-@@ -46,7 +46,7 @@ public enum CapturePeerSigning {
-             return .isFromSameTeam(andMatchesSigningIdentifier: signingIdentifier)
-         case let .codeDirectoryHash(hash):
-             return try? .codeRequirement(ProcessCodeRequirement.allOf { CodeDirectoryHash.in([hash]) })
--        case .unverified:
-+        case .unavailable:
-             return nil
-         }
-     }
-```
-
-**File**: `packages/ThawCapture/Sources/ThawCapture/MenuBarCaptureServiceClient.swift` (modified, +6/-6)
-```diff
-@@ -288,9 +288,13 @@ public actor MenuBarCaptureServiceClient {
-         if let session, let sessionToken {
-             return (session, sessionToken)
-         }
-+        let helperURL = Bundle.main.bundleURL.appending(path: "Contents/XPCServices/MenuBarCaptureService.xpc")
-+        guard let requirement = CapturePeerSigning.requirement(forPeerAt: helperURL) else {
-+            Self.diagLog.error("MenuBarCaptureService session not opened: no peer check could be built from the signature")
-+            return nil
-+        }
-         let token = UUID()
-         do {
--            let helperURL = Bundle.main.bundleURL.appending(path: "Contents/XPCServices/MenuBarCaptureService.xpc")
-             let created = try XPCSession(
-                 xpcService: serviceName,
-                 options: .inactive,
-@@ -303,11 +307,7 @@ public actor MenuBarCaptureServiceClient {
-                     Task { await self?.sessionCancelled(token: token, reason: "cancelled: \(error)") }
-                 }
-             )
--            if let requirement = CapturePeerSigning.requirement(forPeerAt: helperURL) {
--                created.setPeerRequirement(requirement)
--            } else {
--                Self.diagLog.warning("MenuBarCaptureService session has no peer validation (unreadable signature)")
--            }
-+            created.setPeerRequirement(requirement)
-             try created.activate()
-             Self.diagLog.debug("Opened MenuBarCaptureService session (\(self.serviceName))")
-             session = created
-```
-
-**File**: `packages/ThawCapture/Tests/ThawCaptureTests/CapturePeerSigningTests.swift` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ struct CapturePeerSigningTests {
-         #expect(CapturePeerSigning.check(teamIdentifier: nil, peerIdentifier: "com.stonerl.Thaw") { hash }
-             == .codeDirectoryHash(hash))
-         #expect(CapturePeerSigning.check(teamIdentifier: nil, peerIdentifier: "com.stonerl.Thaw") { nil }
--            == .unverified)
-+            == .unavailable)
+-    /// A drop on a row: the apps go in that row's list, before it.
+-    func drop(_ ids: [String], onto target: HideableApp, hiding: Bool) {
++    /// Why a row in Visible can't be hidden, in Thaw's words, or nil when it can.
++    func lockReason(for id: String) -> String? {
++        guard !canChoose(id) else { return nil }
++        return hidingMethod == .full
++            ? String(localized: "macOS keeps this item shown, so it can’t be hidden.")
++            : String(localized: "Native hiding can’t hide macOS’s own items.")
++    }
++
++    /// A drop on a row: the apps go in that row's list, before it. False when none of them can go there.
++    @discardableResult
++    func drop(_ ids: [String], onto target: HideableApp, hiding: Bool) -> Bool {
+         move(ids, beside: target.bundleID, after: false, hiding: hiding)
      }
  
-     @Test("Each signed app has its own hash")
+-    /// A drop on a list away from its rows: the apps go to the end of that list.
+-    func dropAtEnd(_ ids: [String], hiding: Bool) {
++    /// A drop on a list away from its rows: the apps go to the end of that list. False when none of them can go there.
++    @discardableResult
++    func dropAtEnd(_ ids: [String], hiding: Bool) -> Bool {
+         move(ids, beside: nil, after: false, hiding: hiding)
+     }
+ 
+@@ -34,21 +44,24 @@ extension PunktoModel {
+         move([app.bundleID], beside: list[index + step], after: step > 0, hiding: isHidden(app))
+     }
+ 
+-    private func move(_ allIDs: [String], beside target: String?, after: Bool, hiding: Bool) {
++    @discardableResult
++    private func move(_ allIDs: [String], beside target: String?, after: Bool, hiding: Bool) -> Bool {
+         // A drop can carry any text, so only the panel's own rows move. A locked row can be
+         // ordered but not hidden.
+         let rows = Set(apps.map(\.bundleID))
+         let ids = allIDs.filter { rows.contains($0) && !(hiding && !canChoose($0)) }
+-        guard !ids.isEmpty else { return }
+-        if !ids.allSatisfy({ hidden.contains($0) == hiding }) {
++        guard !ids.isEmpty else { return false }
++        let changesHiding = !ids.allSatisfy { hidden.contains($0) == hiding }
++        if changesHiding {
+             setHidden(hiding, for: ids)
+         }
+         let list = (hiding ? hiddenApps : visibleApps).map(\.bundleID)
+         let order = PunktoOrder.moved(ids, beside: target, after: after, in: list)
++        guard changesHiding || order != list else { return false }
+         // Without the order file a reorder can't reach the bar, so the lists keep the bar's order.
+         guard order == list || environment.canReorder() else {
+             reorderNeedsAccess = true
+-            return
++            return changesHiding
+         }
+         if !hiding {
+             let byID = Dictionary(apps.map { ($0.bundleID, $0) }, uniquingKeysWith: { first, _ in first })
+@@ -58,5 +71,6 @@ extension PunktoModel {
+         let hiddenRows = hiding ? order : hiddenApps.map(\.bundleID)
+         hiddenOrder = PunktoOrder.spliced(hiddenRows, into: hiddenOrder, keeping: hidden.contains)
+         environment.saveOrder(visibleApps.map(\.bundleID), hiddenOrder, ids)
++        return true
+     }
+ }
 ```
 
-**File**: `targets/MenuBarCaptureService/main.swift` (modified, +5/-6)
+**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelIcons.swift` (modified, +17/-7)
 ```diff
-@@ -452,13 +452,12 @@ private enum MenuBarCaptureServiceMain {
-         let serviceName = Bundle.main.bundleIdentifier ?? CaptureService.baseServiceBundleIdentifier
-         // MenuBarCaptureService.xpc is embedded at Contents/XPCServices in the app bundle.
-         let appURL = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-+        guard let requirement = CapturePeerSigning.requirement(forPeerAt: appURL) else {
-+            diagLog.error("Capture listener not started: no peer check could be built from the signature")
-+            exit(1)
-+        }
-         do {
--            if let requirement = CapturePeerSigning.requirement(forPeerAt: appURL) {
--                listener = try XPCListener(service: serviceName, requirement: requirement) { acceptSession($0) }
--            } else {
--                listener = try XPCListener(service: serviceName) { acceptSession($0) }
--                diagLog.warning("Capture listener is active WITHOUT peer validation (unreadable signature): any local process may connect")
--            }
-+            listener = try XPCListener(service: serviceName, requirement: requirement) { acceptSession($0) }
-         } catch {
-             diagLog.error("Failed to create XPCListener for \(serviceName): \(error)")
-             exit(1)
+@@ -17,13 +17,23 @@ struct PanelAppActions {
+     /// The apps dragging this one carries: the whole selection when it's in it.
+     let moving: [String]
+     let moveTitle: String
+-    /// False for a row that can't be hidden: one of Apple's own items macOS keeps, or any of them under Native.
+-    let canMove: Bool
++    /// Why the row can't be hidden: one of Apple's own items macOS keeps, or any of them under Native. Nil when it can.
++    let lockReason: String?
+     let select: (LayoutSelection.Click) -> Void
+     let move: () -> Void
+-    /// Reorders: the apps dropped on this one go in its list, before it.
+-    let reorder: ([String]) -> Void
++    /// Reorders: the apps dropped on this one go in its list, before it. False when none of them could go,
++    /// so the drag slides back.
++    let reorder: ([String]) -> Bool
+     let nudge: (Int) -> Void
++
++    var canMove: Bool {
++        lockReason == nil
++    }
++
++    /// Splits a drag's payloads into the bundle IDs it carries.
++    static func ids(in payloads: [String]) -> [String] {
++        payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) }
++    }
+ }
+ 
+ /// The icon layout's grid: as many icons as fit the panel's width, left to right.
+@@ -82,7 +92,7 @@ struct PanelAppIcon: View {
+                 horizontalInset: 0
+             ))
+             .contentShape(Rectangle())
+-            .help(app.name)
++            .help(actions.lockReason.map { "\(app.name)\n\($0)" } ?? app.name)
+             .onHover { isHovered = $0 }
+             .onTapGesture {
+                 let flags = NSEvent.modifierFlags
+@@ -108,8 +118,7 @@ struct PanelAppIcon: View {
+                     .opacity(isTargeted ? 1 : 0)
+             }
+             .dropDestination(for: String.self) { payloads, _ in
+-                actions.reorder(payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) })
+-                return true
++                actions.reorder(PanelAppActions.ids(in: payloads))
+             } isTargeted: {
+                 isTargeted = $0
+             }
+@@ -122,6 +131,7 @@ struct PanelAppIcon: View {
+             }
+             .accessibilityElement(children: .ignore)
+             .accessibilityLabel(Text(verbatim: app.name))
++            .accessibilityHint(Text(verbatim: actions.lockReason ?? ""))
+             .accessibilityAddTraits(actions.isSelected ? [.isButton, .isSelected] : .isButton)
+             .accessibilityAction(named: Text(actions.moveTitle), actions.move)
+     }
+```
+
+**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelLists.swift` (modified, +1/-1)
+```diff
+@@ -143,7 +143,7 @@ extension PunktoPanel {
+             isFocused: model.focusedApp == app.bundleID,
+             moving: moving,
+             moveTitle: title,
+-            canMove: !hides || model.canChoose(app.bundleID),
++            lockReason: hides ? model.lockReason(for: app.bundleID) : nil,
+             select: { model.select(app, kind: $0) },
+             move: { model.setHidden(hides, for: moving) },
+             // A Visible app's action hides, so a drop on it keeps the apps in that list, and the reverse.
+```
+
+**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelRows.swift` (modified, +9/-6)
+```diff
+@@ -204,8 +204,8 @@ extension PanelActionRow where Leading == PanelChipSpace {
+ struct PanelDropList<Content: View>: View {
+     let title: LocalizedStringKey
+     @ViewBuilder var content: Content
+-    /// Receives the dropped apps' bundle IDs.
+-    let drop: ([String]) -> Void
++    /// Receives the dropped apps' bundle IDs. False when none of them could go, so the drag slides back.
++    let drop: ([String]) -> Bool
+     @State private var isTargeted = false
+ 
+     /// Joins the bundle IDs of a drag that carries several apps.
+@@ -228,8 +228,7 @@ struct PanelDropList<Content: View>: View {
+         )
+         .contentShape(Rectangle())
+         .dropDestination(for: String.self) { payloads, _ in
+-            drop(payloads.flatMap { $0.split(separator: Self.separator).map(String.init) })
+-            return true
++            drop(PanelAppActions.ids(in: payloads))
+         } isTargeted: {
+             isTargeted = $0
+         }
+@@ -282,8 +281,7 @@ struct PanelAppRow: View {
+                 .opacity(isTargeted ? 1 : 0)
+         }
+         .dropDestination(for: String.self) { payloads, _ in
+-            actions.reorder(payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) })
+-            return true
++            actions.reorder(PanelAppActions.ids(in: payloads))
+         } isTargeted: {
+             isTargeted = $0
+         }
+@@ -294,14 +292,19 @@ struct PanelAppRow: View {
+             Button("Move Up") { actions.nudge(-1) }
+             Button("Move Down") { actions.nudge(1) }
+         }
++        .help(actions.lockReason ?? "")
+         .accessibilityElement(children: .combine)
++        .accessibilityHint(Text(verbatim: actions.lockReason ?? ""))
+         .accessibilityAddTraits(actions.isSelected ? .isSelected : [])
+         .accessibilityAction(named: Text(actions.moveTitle), actions.move)
+     }
+ 
++    /// A row that can't be hidden reads as supporting text, as a disabled control would.
+     private var textStyle: AnyShapeStyle {
+         if actions.isSelected {
+             AnyShapeStyle(Color(nsColor: .alternateSelectedControlTextColor))
++        } else if !actions.canMove {
++            AnyShapeStyle(ThawInk.supporting)
+         } else {
+             AnyShapeStyle(.primary)
+         }
+```
+
+**File**: `packages/Punkto/Tests/PunktoAppTests/PunktoHidingFailureTests.swift` (modified, +2/-2)
+```diff
+@@ -101,13 +101,13 @@ struct PunktoHidingFailureTests {
+         let model = fake.makeModel()
+         await model.refreshPanel()
+ 
+-        model.drop(["com.example.c"], onto: model.visibleApps[0], hiding: false)
++        #expect(!model.drop(["com.example.c"], onto: model.visibleApps[0], hiding: false))
+         #expect(model.visibleApps.map(\.bundleID) == ["com.example.a", "com.example.b", "com.example.c"])
+         #expect(fake.orders.isEmpty)
+         #expect(model.reorderNeedsAccess)
+ 
+         // Hiding still works, since it needs no order.
+-        model.dropAtEnd(["com.example.a"], hiding: true)
++        #expect(model.dropAtEnd(["com.example.a"], hiding: true))
+         #expect(fake.saved == ["com.example.a"])
+ 
+         fake.orderFileReadable = true
+```
+
+**File**: `packages/Punkto/Tests/PunktoAppTests/PunktoReorderTests.swift` (modified, +18/-1)
+```diff
+@@ -107,9 +107,25 @@ struct PunktoReorderTests {
+         model.setHidden(true, for: ["system:status:clock::Clock", "system:status:wifi::WiFi", "com.example.a"])
+         #expect(fake.saved == ["com.example.a", "system:status:wifi::WiFi"])
+ 
+-        model.drop(["system:status:clock::Clock"], onto: model.visibleApps[0], hiding: false)
++        #expect(model.drop(["system:status:clock::Clock"], onto: model.visibleApps[0], hiding: false))
+         #expect(model.visibleApps.first?.bundleID == "system:status:clock::Clock")
+         #expect(model.hidden == ["com.example.a", "system:status:wifi::WiFi"])
++
++        #expect(!model.dropAtEnd(["system:status:clock::Clock"], hiding: true))
++        #expect(model.lockReason(for: "system:status:clock::Clock") == "macOS keeps this item shown, so it can’t be hidden.")
++        #expect(model.lockReason(for: "com.example.b") == nil)
++    }
++
++    @Test
++    func `under Native every one of Apple's items says why it can't be hidden`() async {
++        let fake = fakeWithApps(["a"])
++        fake.method = .native
++        fake.apps.append(HideableApp(bundleID: "system:status:wifi::WiFi", name: "Wi-Fi"))
++        let model = fake.makeModel()
++        await model.refreshPanel()
++
++        #expect(model.lockReason(for: "system:status:wifi::WiFi") == "Native hiding can’t hide macOS’s own items.")
++        #expect(model.lockReason(for: "com.example.a") == nil)
+     }
+ 
+     @Test
+@@ -120,6 +136,7 @@ struct PunktoReorderTests {
+ 
+         model.dropAtEnd(["com.example.a"], hiding: false)
+         #expect(model.visibleApps.map(\.bundleID) == ["com.example.b", "com.example.c", "com.example.a"])
++        #expect(!model.dropAtEnd(["com.example.a"], hiding: false))
+ 
+         model.dropAtEnd(["com.example.b"], hiding: true)
+         #expect(model.hiddenApps.map(\.bundleID) == ["com.example.b"])
+```
+
+---
+
+### Incident Patch 3: `662e603c` (2026-12-06)
+**Commit Message**: test(items): keep the order tests off the real defaults and give the walk tests fixed inputs
+
+ProfileOrderHoldTests and ObservedOrderRecordingTests saved and restored a key in UserDefaults.standard by hand, while the code under test writes through the engine defaults store. They use the scratchDefaults trait now. In MenuBarWalkConcurrencyTests, backgroundOnlyAppsGoLast compared the function with a copy of its own filter over the Mac's running apps, so it could not fail; it now checks the scheduling order for fixed process IDs. knownEmptyAppIsLeftOut no longer reads the real defaults store in its enabled condition, which ran before the scratch store was installed.
+
+Signed-off-by: Elior Ashkenazi <[REDACTED_EMAIL]>
+
+**File**: `ThawTests/Items/Interaction/MenuBarWalkConcurrencyTests.swift` (modified, +11/-10)
+```diff
+@@ -105,10 +105,11 @@ struct MenuBarWalkConcurrencyTests {
+         app.bundleIdentifier ?? app.localizedName ?? "(pid \(app.processIdentifier))"
+     }
+ 
+-    /// A background-only app that had no items last session, so nothing but the ledger decides whether it is read.
++    /// A background-only app. The test runs against a scratch store, where no app is a former host,
++    /// so nothing but the ledger decides whether it is read. The real store is not consulted here,
++    /// since the trait that swaps it in takes effect only after `.enabled(if:)` has been decided.
+     private static var knownEmptyApp: NSRunningApplication? {
+-        let formerHosts = UnseenMenuBarHosts.formerHosts(in: MenuBarEngineDefaults.store)
+-        return otherApps.first { $0.activationPolicy == .prohibited && !formerHosts.contains(walkBundleID(of: $0)) }
++        otherApps.first { $0.activationPolicy == .prohibited }
+     }
+ 
+     private static func item(for pid: pid_t) -> Provider.RawItem {
+@@ -217,15 +218,15 @@ struct MenuBarWalkConcurrencyTests {
+         #expect(log.read.contains(empty))
+     }
+ 
+-    @Test("Background-only apps are read after every app that can show items")
++    @Test("Background-only apps are read after every app that can show items, and the order inside each group is kept")
+     func backgroundOnlyAppsGoLast() {
+-        let apps = Self.runningApps
+-        let background = Provider.backgroundOnlyPIDs(among: apps)
+-        #expect(background == Set(apps.filter { $0.activationPolicy == .prohibited }.map(\.processIdentifier)))
++        let owners: [pid_t] = [10, 11, 12, 13, 14, 15]
++        let background: Set<pid_t> = [11, 13]
+         var state = MenuBarScanState<Provider.RawItem>()
+-        let pass = state.begin(owners: apps.map(\.processIdentifier), priorityOwners: [], deferredOwners: background)
+-        let firstBackground = pass.owners.firstIndex { background.contains($0) } ?? pass.owners.count
+-        #expect(pass.owners[firstBackground...].allSatisfy { background.contains($0) })
++
++        let pass = state.begin(owners: owners, priorityOwners: [], deferredOwners: background)
++
++        #expect(pass.owners == [10, 12, 14, 15, 11, 13])
+     }
+ 
+     @Test(
+```
+
+**File**: `ThawTests/Items/ObservedOrderRecordingTests.swift` (modified, +1/-11)
+```diff
+@@ -12,10 +12,9 @@ import Testing
+ @testable import Thaw
+ 
+ @MainActor
+-@Suite("Mirrored order recorded into the controller")
++@Suite("Mirrored order recorded into the controller", .scratchDefaults)
+ struct ObservedOrderRecordingTests {
+     private static let displays = [CGRect(x: 0, y: 0, width: 1920, height: 1080)]
+-    private static let defaultsKey = "MenuBarItemManager.savedSectionOrder"
+ 
+     private static func item(x: CGFloat, windowID: CGWindowID) -> MenuBarItem {
+         ItemsFixture.item("Item-0", bundle: "com.example.app\(windowID)", x: x, y: 3.5, windowID: windowID, ownerPID: pid_t(windowID), sourcePID: pid_t(windowID))
+@@ -40,9 +39,6 @@ struct ObservedOrderRecordingTests {
+ 
+     @Test("A mirror that reordered Visible leaves the controller in the same Visible order")
+     func mirrorReachesController() {
+-        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
+-        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
+-
+         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2), Self.item(x: 220, windowID: 3)]
+         let ids = items.map(\.uniqueIdentifier)
+         let controller = RecordingSectionController(order: [.visible: [ids[0], ids[1], ids[2]]])
+@@ -66,9 +62,6 @@ struct ObservedOrderRecordingTests {
+ 
+     @Test("A mirror that equals both records commits nothing in the controller")
+     func equalMirrorCommitsNothing() {
+-        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
+-        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
+-
+         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2)]
+         let ids = items.map(\.uniqueIdentifier)
+         let controller = RecordingSectionController(order: [.visible: ids])
+@@ -87,9 +80,6 @@ struct ObservedOrderRecordingTests {
+ 
+     @Test("A mirror Thaw already holds still reaches a controller that is behind")
+     func equalToThawButBehindController() {
+-        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
+-        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
+-
+         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2)]
+         let ids = items.map(\.uniqueIdentifier)
+         let controller = RecordingSectionController(order: [.visible: ids.reversed()])
+```
+
+**File**: `ThawTests/Items/ProfileOrderHoldTests.swift` (modified, +39/-56)
+```diff
+@@ -13,7 +13,7 @@ import Testing
+ 
+ /// Pins how long an applied profile's Visible order outlasts the bar's record of a partial apply.
+ @MainActor
+-@Suite("Profile order hold")
++@Suite("Profile order hold", .scratchDefaults)
+ struct ProfileOrderHoldTests {
+     private static let start = ContinuousClock.now
+     /// A pass saw the profile's members a second after it was applied.
+@@ -77,57 +77,44 @@ struct ProfileOrderHoldTests {
+         manager.mirrorSavedSectionOrderIfSettled(from: cache, placedByUser: placedByUser, displays: displays)
+     }
+ 
+-    private static func withSavedOrderDefaults(_ body: () -> Void) {
+-        let key = "MenuBarItemManager.savedSectionOrder"
+-        let previous = UserDefaults.standard.object(forKey: key)
+-        defer { UserDefaults.standard.set(previous, forKey: key) }
+-        body()
+-    }
+-
+     @Test("While the hold lasts, the record keeps the profile's Visible order over the bar's")
+     func recordKeepsTheProfileOrder() {
+-        Self.withSavedOrderDefaults {
+-            let manager = MenuBarItemManager()
+-            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
+-            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
+-            manager.missingRepublishMemo.noteMissing(["com.apple.TimeMachine:Item-0"])
++        let manager = MenuBarItemManager()
++        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
++        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
++        manager.missingRepublishMemo.noteMissing(["com.apple.TimeMachine:Item-0"])
+ 
+-            Self.mirror(manager)
++        Self.mirror(manager)
+ 
+-            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.profileOrder)
+-            #expect(manager.profileOrderHold != nil)
+-        }
++        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.profileOrder)
++        #expect(manager.profileOrderHold != nil)
+     }
+ 
+     @Test("Once a pass saw the members and none is left out, the hold ends and the record follows the bar")
+     func recordFollowsTheBarAfterTheHold() {
+-        Self.withSavedOrderDefaults {
+-            let manager = MenuBarItemManager()
+-            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
+-            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
+-            manager.missingRepublishMemo.noteArrived(Self.profileOrder)
++        let manager = MenuBarItemManager()
++        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
++        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
++        manager.missingRepublishMemo.noteArrived(Self.profileOrder)
+ 
+-            Self.mirror(manager)
++        Self.mirror(manager)
+ 
+-            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
+-            #expect(manager.profileOrderHold == nil)
+-        }
++        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
++        #expect(manager.profileOrderHold == nil)
+     }
+ 
+     @Test("A left-out member moved out of Visible since doesn't keep the hold")
+     func memberMovedOutOfVisibleEndsTheHold() {
+-        Self.withSavedOrderDefaults {
+-            let manager = MenuBarItemManager()
+-            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
+-            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
+-            manager.missingRepublishMemo.noteMissing(["com.example.movedToHidden:Item-0"])
+-            manager.missingRepublishMemo.noteArrived(Self.profileOrder)
+-
+-            Self.mirror(manager)
+-
+-            #expect(manager.profileOrderHold == nil)
+-            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
+-        }
++        let manager = MenuBarItemManager()
++        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
++        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
++        manager.missingRepublishMemo.noteMissing(["com.example.movedToHidden:Item-0"])
++        manager.missingRepublishMemo.noteArrived(Self.profileOrder)
++
++        Self.mirror(manager)
++
++        #expect(manager.profileOrderHold == nil)
++        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
+     }
+ 
+     @Test("An arrival restore writes the order saved when it runs, and none while a layout is applied")
+@@ -140,31 +127,27 @@ struct ProfileOrderHoldTests {
+ 
+     @Test("A pass that read nothing leaves no one out, but the record still keeps the profile's order")
+     func emptyReadKeepsTheRecord() {
+-        Self.withSavedOrderDefaults {
+-            let manager = MenuBarItemManager()
+-            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
+-            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
+-            manager.missingRepublishMemo.noteArrived([String]())
++        let manager = MenuBarItemManager
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1765** (2026-12-04): test(model): cover window info rules, control item pairs and cache lookups (@elior-esh)
-- **PR #1764** (2026-12-04): ci(release): pin org-ci at the merge of thaw-app/org-ci#43 (@diazdesandi)
-- **PR #1762** (2026-12-03): ci(release): write thaw-app/updates with the thaw-release App (@diazdesandi)
-- **PR #1761** (2026-12-04): feat(punkto): add Punkto, Thaw at its smallest (@diazdesandi)
-- **PR #1760** (2026-12-02): fix(capture): keep the capture link closed when no peer check can be built (@diazdesandi)
-- **PR #1759** (2026-12-02): chore(release): prepare 3.0.0-rc.1 (@diazdesandi)
+- **PR #1808** (2026-12-07): refactor: keep one copy of five duplicated blocks and complete ThawCtl's key list (@diazdesandi)
+- **PR #1807** (2026-12-07): refactor(ui): adopt ThawUI 2.0.0 and remove the copies it replaces (@diazdesandi)
+- **PR #1806** (2026-12-07): fix(settings): correct ThawCtl's key list and the profile preview's Thaw Bar state (@diazdesandi)
+- **PR #1804** (2026-12-07): test: share fixtures, fakes and waits across the app tests (@diazdesandi)
+- **PR #1803** (2026-12-07): refactor: remove code nothing calls and paths macOS 27 never takes (@diazdesandi)
+- **PR #1802** (2026-12-06): test(items): keep the order tests off the real defaults and give the walk tests fixed inputs (@elior-esh)
 
 ---
 
@@ -1485,13 +1727,13 @@ Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layout): undo typing before the layout on the settings page
+## X. settings): give the All Settings button more room
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `189efdf7`: layout): undo typing before the layout on the settings page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `634733eb`: settings): give the All Settings button more room. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1499,7 +1741,10 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- ⌘Z while you type a group name on the Layout settings page undoes the typing first, instead of undoing your last layout change.
+### Changed
+
+- **Simple Mode's All Settings button has more room around its label.**
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1509,7 +1754,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `189efdf7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `634733eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `e0fbce1b`  
+> **Source Version**: `11126592`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:47:04.664Z  
+> **Timestamp**: 2026-12-07T15:12:23.233Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:47:04.654Z  
+> **Harvest Timestamp**: 2026-12-07T15:12:23.029Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -115,7 +115,7 @@ struct Hello {
     audio_enabled: bool,
 }
 
-#[cfg(any(test, all(target_os = "windows", feature = "native-desktop")))]
+#[cfg(all(target_os = "windows", feature = "native-desktop"))]
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 #[serde(tag = "step", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum NativePresentStep {
@@ -354,7 +354,7 @@ fn callback_identity(request: &Request) -> Option<callbacks::ScopeIdentity> {
             execution,
             operation_id: Some(operation_id),
             ..
-        } if !operation_id.is_empty() => Some(callbacks::
+        } if !operation_id.is_empty() => Some(callbacks::ScopeIdenti
 ```
 
 ### Core Architecture Module: `platform/computer-use/src/desktop/worker/callbacks.rs`
@@ -2889,952 +2889,1110 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83587696` (2026-12-05)
-**Commit Message**: fix(agent,workbench): default external agent sessions to danger_full_access (#7623)
+### Incident Patch 1: `e6d55fb5` (2026-12-07)
+**Commit Message**: fix(host-runtime,agent,client): recover async cleanup confirmation and unblock quit during refresh (#7687)
 
-External agent CLIs (Claude Code, Codex, Antigravity) already run outside the Maka sandbox in native full-access mode and the composer hides SessionPermissionsSelect for them, but external agent sessions still inherited the native default sandbox (workspace_write) and blocked Maka MCP/CodeCell tools.
+* fix(host-runtime,agent,client): recover async cleanup confirmation and unblock quit during refresh
 
-- Default direct user-created external agent sessions (including Quick Question promotions and roles with inherit permissions) to WorkspaceAccess::DangerFullAccess while preserving explicit role narrowing and preventing CrossRoot relays or child agent sessions from escalating past their ceiling.
-- Store native_access_before_external on StoredSessionConfiguration when auto-promoting, restore it when switching back to a native model via selectBackend, preserve it across approval-only metadata updates and user forks, and apply it to one-off non-external-CLI Runs (native models and service executors) across send, capture, live access, and agent_caller.
-- Add forward migration 0078_external_agent_full_access.sql (sealed in migrations.lock.json) to upgrade eligible legacy workspace_write external agent sess
+* fix(host-runtime,agent,client): address review findings on close panic, model cleanup, stalled propagation, and session close
 
-**File**: `plugins/agent/api/src/session.rs` (modified, +8/-1)
+* fix(host-runtime,agent): explicit continuation state, CancelModel handoff, parent stall propagation, capture_ui isolation, and peer EOF ack
+
+* fix(host-runtime,plugin-core): handle clean outer-loop peer EOF and terminal call cleanup failures
+
+**File**: `platform/host-runtime/src/application.rs` (modified, +26/-5)
 ```diff
-@@ -17,7 +17,7 @@
-  * under the License.
-  */
- 
--use crate::contract::{Workspace, WorkspacePermissions};
-+use crate::contract::{Workspace, WorkspaceAccess, WorkspacePermissions};
- use maka_sandbox::workspace::{BindingRef, BindingStamp};
- use serde::{Deserialize, Serialize};
- 
-@@ -45,6 +45,10 @@ pub struct StoredSessionConfiguration {
-     pub labels: Vec<String>,
-     pub workspace: BindingRef,
-     pub permissions: WorkspacePermissions,
-+    /// Native sandbox access captured before auto-promoting an external-agent session
-+    /// to full access, restored if the user switches the session back to a native model.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub native_access_before_external: Option<WorkspaceAccess>,
-     /// Local permission base. Resolve with the binding epoch before checking authority.
-     #[serde(rename = "boundary_revision")]
-     pub boundary_revision: u64,
-@@ -77,6 +81,8 @@ pub struct ResolvedConfiguration {
-     pub workspace: Workspace,
-     pub binding: BindingStamp,
-     pub permissions: WorkspacePermissions,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub native_access_before_external: Option<WorkspaceAccess>,
-     #[serde(rename = "boundary_revision")]
-     pub boundary_revision: u64,
- }
-@@ -105,6 +111,7 @@ impl StoredSessionConfiguration {
-             workspace,
-             binding: stamp,
-             permissions: self.permissions,
-+            native_access_before_external: self.native_access_before_external,
-             boundary_revision,
-         })
+@@ -191,6 +191,13 @@ pub trait NativeOwner: Send + Sync + 'static {
+         None
      }
+     fn close(&self) -> BoxFuture<'static, Result<()>>;
++    /// Optional event-driven confirmation after a failed close whose only
++    /// remaining work is asynchronously settling retained scopes. Returning
++    /// Ok(()) attests that all physical cleanup for this activation has now
++    /// settled; cancellation never substitutes for confirmation.
++    fn cleanup_recovery(&self) -> Option<BoxFuture<'static, Result<()>>> {
++        None
++    }
+ }
+ /// An actual native admission fence. Commit permanently stops its producers;
+ /// physical cleanup still belongs to NativeOwner::close.
+@@ -1046,9 +1053,7 @@ impl Client {
+             if let Some(error) = snapshot.startup_error {
+                 return Err(error);
+             }
+-            if snapshot.starting
+-                && let Some(error) = snapshot.cleanup_error
+-            {
++            if let Some(error) = snapshot.cleanup_error {
+                 return Err(error);
+             }
+             if snapshot.closing {
+@@ -1073,6 +1078,14 @@ impl Client {
+                 return Err("Host deployment is closing".into());
+             }
+             if snapshot.initialization_failures.contains(id) {
++                if let Some(error) = snapshot
++                    .instances
++                    .iter()
++                    .find(|s| s.activation.instance() == id && s.phase == Phase::Retiring)
++                    .and_then(|s| s.failures.first().cloned())
++                {
++                    return Err(error);
++                }
+                 return Err("Host instance failed to initialize".into());
+             }
+             if let Some(status) = snapshot
+@@ -1083,7 +1096,9 @@ impl Client {
+                 return Ok(status.activation.clone());
+             }
+             if !snapshot.starting {
+-                return Err("Host instance is unavailable".into());
++                return Err(snapshot
++                    .cleanup_error
++                    .unwrap_or_else(|| "Host instance is unavailable".into()));
+             }
+             updates
+                 .changed()
+@@ -1123,8 +1138,14 @@ impl Client {
+                         break;
+                     }
+                     if !snapshot.starting {
+-                        return Err("UI consumer is unavailable".into());
++                        return Err(snapshot
++                            .cleanup_error
++                            .unwrap_or_else(|| "UI consumer is unavailable".into()));
+                     }
++                    updates.changed().await.map_err(|_| {
++                        "Host owner disappeared during UI binding capture".to_string()
++                    })?;
++                    continue;
+                 }
+             }
+             if snapshot.loading.is_none()
 ```
 
-**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +29/-12)
+**File**: `platform/host-runtime/src/application/host.rs` (modified, +77/-27)
 ```diff
-@@ -287,6 +287,14 @@ const accessOfSandboxMode = {
-   SettingsAssistantPreferences['defaultSandboxMode'],
-   AgentWorkspaceAccess
- >;
-+function isExternalBackend(backend: ModelBackend | null | undefined): boolean {
-+  return (
-+    backend?.kind === 'executor' &&
-+    backend.selection.executor === 'external' &&
-+    Boolean(backend.selection.settings.runtime)
-+  );
+@@ -888,13 +888,7 @@ impl Host {
+                 ephemeral_only,
+             } => {
+                 authority.local()?;
+-                let session = self.sessions.lock().unwrap().get(&id).cloned();
+-                if let Some(session) = session {
+-                    session.peer.replace(vec![])?;
+-                    session.transport.request_close();
+-                    self.close_ui_children(id).await?;
+-                    session.transport.close().await?;
+-                }
++                self.close_session_by_id(id).await?;
+                 let stop = {
+                     // Admission and the last-session decision share the same gate.
+                     let _gate = self.access_gate.lock().await;
+@@ -914,6 +908,15 @@ impl Host {
+                 }
+                 wire::write(&mut output, &Response::Closed).await
+             }
++            Request::CloseSession { session: id } => {
++                authority.local()?;
++                self.close_session_by_id(id).await?;
++                {
++                    let _gate = self.access_gate.lock().await;
++                    self.sessions.lock().unwrap().remove(&id);
++                }
++                wire::write(&mut output, &Response::Closed).await
++            }
+             request @ (Request::Connect
+             | Request::ConnectPeer { .. }
+             | Request::ConnectUi { .. }) => {
+@@ -1117,6 +1120,12 @@ impl Host {
+                     sessions.insert(id, session.clone());
+                 }
+                 drop(gate);
++                #[derive(PartialEq, Eq)]
++                enum AnchorExit {
++                    PeerClose,
++                    PeerEof,
++                    Interrupted,
++                }
+                 let result = async {
+                     let connected = Connected {
+                         version: VERSION,
+@@ -1131,40 +1140,57 @@ impl Host {
+                     tokio::select! {
+                         biased;
+                         () = self.stop.cancelled() => return Err("Host is closing".into()),
+-                        () = session.transport.wait_for_close() => return Ok(false),
++                        () = session.transport.wait_for_close() => return Ok(AnchorExit::Interrupted),
+                         result = wire::write(&mut output, &response) => result?,
+                     }
+                     let mut captured = None;
+                     loop {
+                         let command = tokio::select! {
+                             biased;
+-                            () = self.stop.cancelled() => break Ok(false),
+-                            () = session.transport.wait_for_close() => break Ok(false),
+-                            result = input.read::<SessionControl>() => result?,
++                            () = self.stop.cancelled() => break Ok(AnchorExit::Interrupted),
++                            () = session.transport.wait_for_close() => break Ok(AnchorExit::Interrupted),
++                            result = input.read_opt::<SessionControl>() => match result? {
++                                Some(command) => command,
++                                None => break Ok(AnchorExit::PeerEof),
++                            },
+                         };
+                         if matches!(command, SessionControl::Close) {
+-                            break Ok(true);
++                            break Ok(AnchorExit::PeerClose);
+                         }
+                         let response = if matches!(command, SessionControl::Refresh) {
+-                            let result = async {
+-                                let SessionMode::Owned { selections } = &session.mode else {
+-                                    return Err("Peer sessions require captured approval".into());
+-                                };
+-                                let application = self.application.client();
+-                                let endpoints = tokio::select! {
++                            let SessionMode::Owned { selections } = &session.mode else {
++                                let response = Response::Refreshed(Err(
++                                    "Peer sessions require captured approval".into(),
++                                ));
++                                tokio::select! {
+                                     biased;
+-                                    () = session.transport.wait_for_close() => return Err("Host session is closing".into()),
+-                                    endpoints = Endpoints::start(&application, selections) => endpoints?,
+-                                };
++                                    () = self.stop.cancelled() => break Ok(AnchorExit::Interrupted),
++                                    () = session.transport.wait_for_close() => break Ok(AnchorExit::Interrupted),
++                                    result = wire::write(&mut output, &response) => result?,
++                                }
++                                continue;
++   
+```
+
+**File**: `platform/host-runtime/src/application/host/client.rs` (modified, +18/-0)
+```diff
+@@ -537,6 +537,24 @@ impl Client {
+             }
+         }
+         if self.phase == Phase::Lost {
++            if !self.target.is_remote() {
++                match self
++                    .target
++                    .owner_control(
++                        self.connected.epoch,
++                        Request::CloseSession {
++                            session: self.connected.session,
++                        },
++                    )
++                    .await?
++                {
++                    Response::Closed => {
++                        self.phase = Phase::Closed;
++                        return Ok(());
++                    }
++                    _ => return Err("Host session cleanup remains unconfirmed".into()),
++                }
++            }
+             self.anchor
+                 .inner
+                 .shutdown()
+```
+
+**File**: `platform/host-runtime/src/application/host/protocol.rs` (modified, +3/-0)
+```diff
+@@ -151,6 +151,9 @@ pub enum Request {
+         #[serde(default)]
+         ephemeral_only: bool,
+     },
++    CloseSession {
++        session: Uuid,
++    },
+     /// Current-account owner only. Source/packages remain a separate CAS operation.
+     Configure {
+         source: DeploymentRef,
+```
+
+**File**: `platform/host-runtime/src/application/owner.rs` (modified, +246/-45)
+```diff
+@@ -93,6 +93,7 @@ enum ActivationLifecycle {
+     Initialized(InitializedCode),
+     Retiring(InitializedCode),
+     Closing(CodeOwner),
++    Recovering(CodeOwner),
+     // Initializer panics return no owner; failed closes retain their actual owner.
+     CleanupUnconfirmed(Option<CodeOwner>),
+ }
+@@ -109,7 +110,7 @@ impl ActivationLifecycle {
+         match self {
+             Self::Initializing { .. } => None,
+             Self::Initialized(code) | Self::Retiring(code) => Some(&code.owner),
+-            Self::Closing(owner) => Some(owner),
++            Self::Closing(owner) | Self::Recovering(owner) => Some(owner),
+             Self::CleanupUnconfirmed(owner) => owner.as_ref(),
+         }
+     }
+@@ -182,19 +183,44 @@ impl ActivationLifecycle {
+     fn has_pending_close(&self) -> bool {
+         matches!(self, Self::Initialized(_) | Self::Retiring(_))
+     }
++    fn is_closing_or_recovering(&self) -> bool {
++        matches!(self, Self::Closing(_) | Self::Recovering(_))
++    }
+     fn release_vm(&mut self) {
+         let Self::Closing(CodeOwner::JavaScript { vm }) = self else {
+             unreachable!("only a closing module releases its VM")
+         };
+         *vm = None;
+     }
+-    fn cleanup_unconfirmed(&mut self) {
++    fn begin_recovery(&mut self) -> Option<BoxFuture<'static, Result<()>>> {
++        let Self::Closing(CodeOwner::Native(native)) = self else {
++            return None;
++        };
++        let recovery = std::panic::catch_unwind(AssertUnwindSafe(|| native.cleanup_recovery()))
++            .unwrap_or_else(|_| {
++                Some(Box::pin(async {
++                    Err("native cleanup recovery panicked".into())
++                }))
++            })?;
+         let Self::Closing(owner) = std::mem::replace(self, Self::CleanupUnconfirmed(None)) else {
+-            unreachable!("only a closing activation reports cleanup failure")
++            unreachable!("closing native activation checked above")
++        };
++        *self = Self::Recovering(owner);
++        Some(recovery)
++    }
++    fn cleanup_unconfirmed(&mut self) {
++        let owner = match std::mem::replace(self, Self::CleanupUnconfirmed(None)) {
++            Self::Closing(owner) | Self::Recovering(owner) => owner,
++            _ => unreachable!("only a closing or recovering activation reports cleanup failure"),
+         };
+         *self = Self::CleanupUnconfirmed(Some(owner));
+     }
+ }
++enum CloseOutcome {
++    Confirmed,
++    Failed(String),
++    Panicked(String),
++}
+ enum Done {
+     Loaded {
+         loaded: Result<Box<maka_event_log::applications::LoadedDeployment>>,
+@@ -245,6 +271,10 @@ enum Done {
+         _bytes: OwnedSemaphorePermit,
+     },
+     Closed {
++        activation: Activation,
++        outcome: CloseOutcome,
++    },
++    CleanupRecovered {
+         activation: Activation,
+         result: Result<()>,
+     },
+@@ -284,7 +314,9 @@ pub(super) struct Owner {
+     starting: bool,
+     startup_error: Option<String>,
+     initialization_failures: BTreeSet<InstanceId>,
+-    cleanup_error: Option<String>,
++    cleanup_failures: BTreeMap<InstanceId, String>,
++    other_cleanup_error: Option<String>,
++    closing_token: CancellationToken,
+     closing: bool,
+     closing_vms: bool,
+     shutdown_complete: bool,
+@@ -342,7 +374,9 @@ impl Owner {
+             starting: true,
+             startup_error: None,
+             initialization_failures: BTreeSet::new(),
+-            cleanup_error: None,
++            cleanup_failures: BTreeMap::new(),
++            other_cleanup_error: None,
++            closing_token: CancellationToken::new(),
+             closing: false,
+             closing_vms: false,
+             shutdown_complete: false,
+@@ -568,6 +602,7 @@ impl Owner {
+     }
+     fn stop(&mut self) {
+         self.preparation_resources.close();
++        self.closing_token.cancel();
+         self.closing = true;
+         self.starting = false;
+         self.pending.clear();
+@@ -633,7 +668,7 @@ impl Owner {
+         self.stop();
+         for guard in guards {
+             if std::panic::catch_unwind(AssertUnwindSafe(|| guard.commit())).is_err() {
+-                self.cleanup_error
++                self.other_cleanup_error
+                     .get_or_insert("native idle retirement commit panicked".into());
+             }
+         }
+@@ -676,6 +711,7 @@ impl Owner {
+     }
+     fn drive(&mut self) {
+         if self.starting {
++            let stalled = self.retiring_stalled();
+             let mut progressed = true;
+             while progressed {
+                 progressed = false;
+@@ -686,6 +722,11 @@ impl Owner {
+                     if self.initialization_failures.contains(&instance.identity) {
+                         continue;
+                     }
++                    if let Some(reason) = stalled.get(&instance.identity) {
++                        self.fail_initialization(instance.identity, reason.clone());
++                        progressed = true;
++                        continue;
++                    }
+           
+```
+
+**File**: `platform/host-runtime/src/application/transport/wire.rs` (modified, +14/-0)
+```diff
+@@ -156,6 +156,20 @@ impl<R: AsyncRead + Unpin> Reader<R> {
+     pub async fn read<T: DeserializeOwned>(&mut self) -> Result<T> {
+         self.read_bounded(usize::MAX).await
+     }
++    pub async fn read_opt<T: DeserializeOwned>(&mut self) -> Result<Option<T>> {
++        if self.prefix_read == 0 {
++            let n = self
++                .inner
++                .read(&mut self.prefix[..1])
++                .await
++                .map_err(|e| e.to_string())?;
++            if n == 0 {
++                return Ok(None);
++            }
++            self.prefix_read = 1;
++        }
++        self.read().await.map(Some)
++    }
+     pub async fn read_bounded<T: DeserializeOwned>(&mut self, limit: usize) -> Result<T> {
+         while self.prefix_read < 4 {
+             let n = self
+```
+
+**File**: `platform/host-runtime/tests/integration/cleanup_recovery.rs` (added, +1214/-0)
+```diff
+@@ -0,0 +1,1214 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++use futures_util::future::BoxFuture;
++use maka_capabilities::call::Attachments;
++use maka_event_log::{
++    ROOT_MIGRATIONS,
++    root::{RootNamespaces, RootOwner, private_directory},
++    root_store::RootStore,
++};
++use maka_host_runtime::{
++    application::{
++        Context, Handler, HandlerResult, HandlerValue, NativeActivation, NativeContext,
++        NativeOwner, NativeRegistry,
++        host::{Client, Configuration, Host, LifecycleMode, Options},
++        transport::{GATEWAY, Reply},
++    },
++    ipc::LocalListener,
++};
++use maka_packages::Package;
++use maka_plugin_core::contract::{Contract, Interface, Method, MethodMode, Transport};
++use maka_plugin_core::runtime::Published;
++use serde_json::{Value, json};
++use std::{
++    collections::BTreeMap,
++    sync::{
++        Arc, Mutex,
++        atomic::{AtomicUsize, Ordering},
++    },
++    time::Duration,
++};
++use tokio::sync::{Notify, oneshot};
++use tokio_util::sync::CancellationToken;
++use uuid::Uuid;
++
++const TEST_SERVICE_IMPL: &str = "test.cleanup_recovery.service";
++
++fn test_contract() -> Contract {
++    Contract {
++        name: "test.CleanupRecovery".into(),
++        version: 1,
++        transport: Transport::Remote,
++        interface: Interface::Service {
++            methods: BTreeMap::from([(
++                "ping".into(),
++                Method {
++                    input: json!({"type": "object"}).into(),
++                    output: json!({
++                        "type": "object",
++                        "required": ["generation"],
++                        "properties": {"generation": {"type": "string"}}
++                    })
++                    .into(),
++                    progress: None,
++                    mode: MethodMode::Query,
++                    resources: Default::default(),
++                },
++            )]),
++        },
++    }
 +}
 +
- function clipAccessByRole(
-   access: AgentWorkspaceAccess | null,
-   role: RoleSummary | null,
-@@ -1533,7 +1541,8 @@ export function createConversationUi(
-               id = result.session.id as string;
-             }
-             requireUnchangedDraft();
--            if (reusingSession || access !== null || requests !== null) {
-+            const effectiveAccess = isExternalBackend(backend) ? null : access;
-+            if (reusingSession || effectiveAccess !== null || requests !== null) {
-               if (
-                 !controlsKnown() ||
-                 controls().some(
-@@ -1546,7 +1555,7 @@ export function createConversationUi(
-               });
-               const session = observed.session;
-               const settings = {
--                access: access ?? session.permissions.access,
-+                access: effectiveAccess ?? session.permissions.access,
-                 requestPermissions: requests ?? session.permissions.requestPermissions,
-               };
-               const permissionsChanged =
-@@ -2024,9 +2033,10 @@ export function createConversationUi(
-           id = result.session.id as string;
-         }
-         requireOwner();
-+        const effectiveAccess = isExternalBackend(backend) ? null : access;
-         const session = (await host.query('agent', 'observe', { sessionId: id })).session;
-         const settings = {
--          access: access ?? session.permissions.access,
-+          access: effectiveAccess ?? session.permissions.access,
-           requestPermissions: requests ?? session.permissions.requestPermissions,
-         };
-         if (
-@@ -3828,9 +3838,11 @@ export function createConversationUi(
-                             patch.modelChosen = true;
-                             patch.rememberedModel = false;
-                           }
--                          const clippedAccess = clipAccessByRole(draftAccess(), role);
--                          if (clippedAccess !== null && clippedAccess !== draftAccess()) {
--                            patch.access = clippedAccess;
-+                          if (!isExternalBackend(patch.backend ?? pendingBackend())) {
-+                            const clippedAccess = clipAccessByRole(draftAccess(), role);
-+                            if (clippedAccess !== null && clippedAccess !== draftAccess()) {
-+                              patch.access = clippedAccess;
-+                            }
-                           }
-                           updatePending(patch);
-                           if (role.backendDisplay?.backend) void pendingModel.refreshModel();
-@@ -3840,17 +3852,22 @@ export function createConversationUi(
-                           updatePending({ role: null });
-                         }}
-                         createFromCurrent={() => {
--                          const currentAccess = draftAccess();
-+                          const rolePerm = pendingRole()?.permissions;
-+                          const currentAccess = isExternalBackend(pendingBackend())
-+                            ? null
-+                            : draftAccess();
-                           stageRoleNavigation({
-                             kind: 'create',
-                             prefill: {
-                               backend: pendingBackend(),
-                               permissions:
--                                currentAccess === 'read_only'
--                                  ? 'read_only'
--                                  : currentAccess === 'workspace_write'
--                                    ? 'workspace_write'
--                                    : 'inherit',
-+                                rolePerm && rolePerm !== 'inherit'
-+                                  ? rolePerm
-+                                  : currentAccess === 'read_only'
-+                                    ? 'read_only'
-+                                    : currentAccess === 'workspace_write'
-+                                      ? 'workspace_write'
-+                                      : 'inherit',
-                             },
-                           });
-                           shell()?.openSettings(undefined, 'roles');
-```
-
-**File**: `plugins/agent/native/src/owner.rs` (modified, +73/-19)
-```diff
-@@ -976,14 +976,20 @@ impl Owner {
-         if self.settings.bot {
-             self.bot.load().await.map_err(|error| error.to_string())?;
-         }
-+        let mut permissions = caller.permissions;
-+        if !is_external_backend_spec(&view.spec.backend)
-+            && let Some(native_access) = caller.native_access_before_external
-+        {
-+            permissions.access = native_access;
-+        }
-         let fence = maka_agent_state::CallerFence {
-             execution: invocation.clone(),
-             expected_basis: Some(view.spec.permission_basis),
-         };
-         Ok(Some(AgentCaller {
-             session_id: invocation.session_id.clone(),
-             incognito: caller.incognito,
--            permissions: caller.permissions,
-+            permissions,
-             // The Bot delegates workers; its own conversational tool list is not their ceiling.
-             tools: if self.settings.bot && self.bot.is(&invocation.session_id) {
-                 None
-@@ -1289,24 +1295,8 @@ impl Owner {
-                 return Err("agent_checkpoint_permissions_exceed_grant".into());
-             }
-         }
--        if let Some(names) = &tools
--            && names.iter().any(|name| !self.tools.contains(name))
--        {
--            // A ceiling containing only baseline tools never starts project servers.
--            let floor = self
--                .requested_workspace_sandbox(&selected, permissions.access, scope.sandbox_floor())
--                .await?;
--            let catalog = self.mcp_projects.available(&selected, &floor).await?;
--            if names
--                .iter()
--                .any(|name| !self.tools.contains(name) && !catalog.tools.contains(name))
--            {
--                return Ok(creation::PreparedCreation::Rejected(
--                    Rejection::ToolsUnavailable,
--                ));
--            }
--        }
-         let mut role_backend = None;
-+        let mut role_permissions = None;
-         let applied_role = if let Some(slug) = &input.role {
-             let role_ws = isolated_role_source.as_ref().unwrap_or(&selected);
-             match self
-@@ -1319,7 +1309,7 @@ impl Owner {
-                 .await?
-             {
-                 Ok(resolved) => {
--                    permissions.access = resolved.permissions.clip(permissions.access);
-+                    role_permissions = Some(resolved.permissions);
-                     role_backend = resolved.backend;
-                     Some(resolved.applied)
-                 }
-@@ -1354,6 +1344,42 @@ impl Owner {
-                 Rejection::ToolsUnavailable
-             }));
-         }
-+        // External agents run outside the Maka sandbox, so direct user-created sessions
-+        // default to full access rather than the native chat sandbox mode. Cross-Root
-+        // relays and agent-created child sessions keep their original ceiling.
-+        let native_access = permissions.access;
-+        if parent_session_id.is_none()
-+            && managed.is_none()
-+            && !matches!(purpose, creation::Purpose::CrossRoot { .. })
-+            && backend.as_ref().is_some_and(is_external_backend)
-+            && permissions.access != WorkspaceAccess::DangerFullAccess
-+        {
-+            permissions.access = WorkspaceAccess::DangerFullAccess;
-+        }
-+        if let Some(role_permissions) = role_permissions {
-+            permissions.access = role_permissions.clip(permissions.access);
-+        }
-+        let native_effective =
-+            role_permissions.map_or(native_access, |role| role.clip(native_access));
-+        let native_access_before_external =
-+            (permissions.access != native_effective).then_some(native_effective);
-+        if let Some(names) = &tools
-+            && names.iter().any(|name| !self.tools.contains(name))
-+        {
-+            // A ceiling containing only baseline tools never starts project servers.
-+            let floor = self
-+                .requested_workspace_sandbox(&selected, permissions.access, scope.sandbox_floor())
-+                .await?;
-+            let catalog = self.mcp_projects.available(&selected, &floor).await?;
-+            if names
-+                .iter()
-+                .any(|name| !self.tools.contains(name) && !catalog.tools.contains(name))
-+            {
-+                return Ok(creation::PreparedCreation::Rejected(
-+                    Rejection::ToolsUnavailable,
-+                ));
++fn package(id: &str, host: Value) -> Package {
++    Package::new(BTreeMap::from([(
++        "maka.extension.json".into(),
++        serde_json::to_vec(&json!({"schemaVersion": 1, "id": id, "application": {"host": host}}))
++            .unwrap(),
++    )]))
++    .unwrap()
++}
++
++struct PingHandler {
++    generation: String,
++}
++
++impl Handler for PingHandler {
++    fn call(
++        &self,
++        method: String,
++        _input: Value,
++        _context: Context,
++    ) -> BoxFuture<'static, HandlerResult> {
++        let generation = self.generation.clone();
++        Box::pin(async move {
++            if method != "ping" {
++                return Err(format!("unexpected method {method}").into());
 +            }
++            Ok(HandlerValue::Json(json!({ "generation": generation })))
++        })
++    }
++}
++
++enum CloseBehavior {
++    Recoverable {
++        error: String,
++        closed: Arc<Notify>,
++        recovery: Mutex<Option<oneshot::Receiver<Result<(), String>>>>,
++    },
++    Unrecoverable {
++        error: String,
++        closed: Arc<Notify>,
++    },
++    PanickingWithFakeRecovery {
++        closed: Arc<Notify>,
++        recovery_called: Arc<std::sync::atomic::AtomicBool>,
++    },
++    ImmediateOk,
++}
++
++struct ControlledOwner {
++    behavior: CloseBehavior,
++}
++
++impl NativeOwner for ControlledOwner {
++    fn close(&self) -> BoxFuture<'static, Result<(), String>> {
++        match &self.behavior {
++            CloseBehavior::Recoverable { error, closed, .. }
++            | CloseBehavior::Unrecoverable { error, closed } => {
++                let error = error.clone();
++                let closed = closed.clone();
++                Box::pin(async move {
++                    closed.notify_waiters();
++                    Err(error)
++                })
++            }
++            CloseBehavior::PanickingWithFakeRecovery { closed, .. } => {
++                let closed = closed.clone();
++                Box::pin(async move {
++                    closed.notify_waiters();
++                    panic!("boom during close");
++                })
++            }
++            CloseBehavior::ImmediateOk => Box::pin(async { Ok(()) }),
 +        }
-         self.prepare_created_session(
-             &id,
-             operation,
-@@ -1377,6 +1403,7 @@ impl Owner {
-                 labels: input.labels.clone(),
-                 workspace: binding,
-                 permissions: permissions.clone(),
-+                native_access_before_external,
-                 boundary_revision: 0,
-             },
-         )
-@@ -1493,6 +1520,9 @@ impl Owner {
-                     })?;
-             }
-             if let Some(change) = input.permissions {
-+                if change.settings.access != confi
++    }
++
++    fn cleanup_recovery(&self) -> Option<BoxFuture<'static, Result<(), String>>> {
++        match &self.behavior
 ```
 
-**File**: `plugins/agent/native/src/owner/access.rs` (modified, +7/-0)
+**File**: `platform/host-runtime/tests/integration/main.rs` (modified, +1/-0)
 ```diff
-@@ -515,6 +515,13 @@ impl RunAccess {
-         {
-             return Err(ToolError::Failed("Run workspace binding changed".into()));
-         }
-+        // Any non-external-CLI Run (native model or service executor) on an auto-promoted
-+        // external session stays within the pre-external native access bound.
-+        if !is_external_backend_spec(&self.spec.backend)
-+            && let Some(native_access) = current.native_access_before_external
-+        {
-+            current.permissions.access = native_access;
-+        }
-         // Access mode is current configuration; actual effects enforce the Scope's sandbox floor.
-         current.tools = intersect_tools(current.tools, self.spec.allowed_tools.clone());
-         // These controls are granted by the registered Bot's identity.
-```
-
-**File**: `plugins/agent/native/src/owner/capture.rs` (modified, +7/-0)
-```diff
-@@ -253,6 +253,13 @@ impl Owner {
-         if recovery {
-             configuration.permissions.access = WorkspaceAccess::ReadOnly;
-             configuration.permissions.request_permissions = false;
-+        } else if !basis
-+            .executor
-+            .as_ref()
-+            .is_some_and(|executor| is_external_selection(&executor.selection))
-+            && let Some(native_access) = configuration.native_access_before_external
-+        {
-+            configuration.permissions.access = native_access;
-         }
-         let permission_ceiling = maka_sandbox::Permissions {
-             sandbox: self
-```
-
-**File**: `plugins/agent/native/src/owner/checkpoints/handoff.rs` (modified, +1/-0)
-```diff
-@@ -415,6 +415,7 @@ impl Owner {
-                     labels: vec![],
-                     workspace: candidate.reference(),
-                     permissions: input.permissions,
-+                    native_access_before_external: None,
-                     boundary_revision: 0,
-                 };
-                 let resolved = configuration
-```
-
-**File**: `plugins/agent/native/src/owner/checkpoints/restore.rs` (modified, +1/-0)
-```diff
-@@ -262,6 +262,7 @@ impl Owner {
-                 let mut candidate = stored.configuration;
-                 candidate.workspace = binding;
-                 candidate.permissions = input.permissions;
-+                candidate.native_access_before_external = None;
-                 candidate.backend = Some(input.backend);
-                 let current = owner.session(&session.id).await?;
-                 candidate.boundary_revision = current
-```
-
-**File**: `plugins/agent/native/src/owner/discovery.rs` (modified, +1/-0)
-```diff
-@@ -1010,6 +1010,7 @@ impl Owner {
-                         } else {
-                             permissions()
-                         },
-+                        native_access_before_external: None,
-                         boundary_revision: 0,
-                     },
-                     fire.scheduled_at as u64,
+@@ -19,4 +19,5 @@
+ 
+ mod windows_sandbox;
+ 
++mod cleanup_recovery;
+ mod remote_host;
 ```
 
 ---
 
-### Incident Patch 2: `b6d680c1` (2026-12-05)
-**Commit Message**: fix(computer-use): keep bundled macOS Host processes out of the Dock (#7622)
+### Incident Patch 2: `6975090d` (2026-12-07)
+**Commit Message**: fix(workbench): show room messages while the Host posts them (#7683)
 
-* fix(computer-use): keep bundled macOS Host processes out of the Dock
+* fix(workbench): show room messages while the Host posts them
 
-Packaged Maka.app places the maka binary in Contents/MacOS/maka, so LaunchServices resolves the Host and its CUA helpers to Maka.app's foreground Info.plist (no LSUIElement). When Computer Use runs AppKit APIs such as -[NSEvent CGEvent] or NSScreen::screens inside the Host, macOS registers the headless Host as Foreground, showing a duplicate unclickable Maka icon in the Dock whose Force Quit kills the active Host session.
+Show the outgoing human message in the room timeline as soon as the user
+sends it, using the real message row in a sending state. Once the Host
+reserves the send the composer clears and accepts the next draft, while
+the confirmation settles in the background; a second send waits for it.
+The posted message replaces the preview, matched by the loaded tail
+sequence and text rather than clocks, without a second entrance
+animation.
 
-Transform bundled non-GUI macOS CUA processes to kProcessTransformToBackgroundApplication (guarded by has_graphic_access and off the async executor) before native driver binding, desktop checks, finite macOS workers, and the cursor overlay helper touch AppKit.
+Generated-by: Claude Code
 
-* test(computer-use): avoid libtest single-thread handshake deadlock
+* fix(workbench): restore failed room sends into the composer
 
-**File**: `platform/computer-use/src/cursor/native/helper.rs` (modified, +5/-2)
+The composer clears once the Host reserves a room send, so a send that
+fails or is rejected afterwards needs a way back into the editor. The
+failure shelf gains an Edit action that restores the message, its
+attachments and reply target through restoreSend whenever the Host knows
+it did not post. The empty-room placeholder hides while the first message
+is sending, and sending from just above the end now follows the new row
+and respects reduced motion.
+
+Generated-by: Claude Code
+
+**File**: `products/maka/workbench/app/RoomComposer.tsx` (modified, +97/-9)
 ```diff
-@@ -74,8 +74,11 @@ fn status(id: &str, entries: &HashMap<String, Entry>) -> RenderState {
- }
- pub(super) fn run() -> Result<(), String> {
-     #[cfg(target_os = "macos")]
--    if !platform_macos::session::has_graphic_access() {
--        return Err("cursor_unavailable: no interactive graphic session".into());
-+    {
-+        if !platform_macos::session::has_graphic_access() {
-+            return Err("cursor_unavailable: no interactive graphic session".into());
-+        }
-+        crate::macos::ensure_background_process();
-     }
-     #[cfg(target_os = "linux")]
-     if std::env::var_os("DISPLAY").is_none() || std::env::var_os("WAYLAND_DISPLAY").is_some() {
-```
-
-**File**: `platform/computer-use/src/desktop/worker/macos.rs` (modified, +1/-0)
-```diff
-@@ -225,6 +225,7 @@ fn read_output(mut input: impl Read, limit: usize) -> io::Result<Vec<u8>> {
+@@ -53,6 +53,7 @@ import {
+   recoverSend,
+   retrySend,
+   dismissSend,
++  restoreSend,
+   pendingSends,
+   type SendOperation,
+ } from './host';
+@@ -138,6 +139,8 @@ export function RoomComposer(props: {
+   searchSessions(query: string): Promise<AgentSession[]>;
+   openAgent(id: string): void;
+   posted(): Promise<void>;
++  /** Shows the message being sent in the timeline until the Host has posted it. */
++  sending?(message: AgentRoomMessage | null): void;
+   preview(image: ImagePreview): void;
+   attach(handle: RoomComposerHandle | null): void;
+ }) {
+@@ -151,6 +154,8 @@ export function RoomComposer(props: {
+   const delivery = signal<AgentSendDelivery>('steer');
+   const ready = signal(false);
+   const busy = signal(false);
++  // The Host owns a reserved send while the room post settles; the composer stays editable.
++  const confirming = signal(false);
+   const error = signal('');
+   const pending = signal<SendOperation | null>(null);
+   const choosing = signal(false);
+@@ -378,12 +383,7 @@ export function RoomComposer(props: {
+     if (alive) pending.set(operations[0] ?? null);
+   };
  
- pub(super) fn bootstrap(arguments: &[OsString]) -> Option<ExitCode> {
-     let role = MacRole::parse(arguments)?;
-+    crate::macos::ensure_background_process();
-     let result = role.and_then(|role| match role {
-         MacRole::PermissionStatus(only) => crate::system_permission::process::finite_status(only),
-         MacRole::PermissionRequest(grant) => {
-```
-
-**File**: `platform/computer-use/src/driver.rs` (modified, +22/-18)
-```diff
-@@ -555,7 +555,7 @@ impl Driver {
-                 "Computer Use cancelled before page dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -582,7 +582,7 @@ impl Driver {
-                 "Computer Use cancelled before native move dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -848,7 +848,7 @@ impl Driver {
-                 "Computer Use observation cancelled".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         let result = tokio::select! {
-             biased;
-@@ -874,7 +874,7 @@ impl Driver {
-                 "Computer Use cancelled before native input dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -904,7 +904,7 @@ impl Driver {
-                 "Computer Use cancelled before native element dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -935,7 +935,7 @@ impl Driver {
-                 "Computer Use cancelled before native element dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -964,7 +964,7 @@ impl Driver {
-                 "Computer Use cancelled before capture dispatch".into(),
-             ));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Self::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed(
-@@ -1135,7 +1135,7 @@ impl Driver {
-         .await?;
-         #[cfg(not(target_os = "windows"))]
-         let result = {
--            let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+            let bound = Self::bind_epoch(driver, epoch, language).await?;
-             let session = bound.ready(language).await?;
-             if cancellation.is_cancelled() {
-                 return Err(ToolError::Failed(
-@@ -1222,7 +1222,7 @@ impl Driver {
-         if cancellation.is_cancelled() {
-             return Err(ToolError::Failed("Computer presentation cancelled".into()));
-         }
--        let bound = driver.lock().await.bind_epoch(epoch, Language::EN)?;
-+        let bound = Self::bind_epoch(driver, epoch, Language::EN).await?;
-         let session = bound.ready(Language::EN).await?;
-         let mut current = driver.lock().await;
-         current.admit_epoch(epoch)?;
-@@ -1258,27 +1258,31 @@ impl Driver {
-         Ok(())
-     }
-     #[cfg(not(target_os = "windows"))]
--    fn bind_epoch(
--        &mut self,
-+    async fn bind_epoch(
-+        driver: &Arc<Mutex<Self>>,
-         epoch: NativeEpochId,
-         language: Language,
-     ) -> Result<Arc<BoundSession>, ToolError> {
--        self.admit_epoch(epoch)?;
--        if matches!(self.state, State::Idle) {
--            self.state = State::Active(
--                CuaDriver::create_configured(native_configuration(self.audio_enabled))
-+        #[cfg(target_os = "macos")]
-+        crate::macos::ensure_background_process_async().await;
-+        let mut current = driver.lock().await;
-+        current.admit_epoch(epoch)?;
-+        if matches!(current.state, State::Idle) {
-+            current.state = State::Active(
-+                CuaDriver::create_configured(native_configuration(current.audio_enabled))
-                     // No operation has been dispatched during construction. In
-                     // particular, a non-interactive desktop is a known refusal.
-                     .map_err(|error| ToolError::Failed(error.to_string()))?,
-             );
-         }
--        let State::Active(driver) = &self.state e
-```
-
-**File**: `platform/computer-use/src/driver/native_computer.rs` (modified, +1/-1)
-```diff
-@@ -114,7 +114,7 @@ impl Driver {
-             invocation.turn().to_owned(),
-             invocation.execution_correlation().clone(),
-         );
--        let bound = driver.lock().await.bind_epoch(epoch, language)?;
-+        let bound = Driver::bind_epoch(driver, epoch, language).await?;
-         let session = bound.ready(language).await?;
-         let device = driver.lock().await.native_input.clone();
-         let mut device = device.lock().await;
-```
-
-**File**: `platform/computer-use/src/macos.rs` (modified, +185/-0)
-```diff
-@@ -57,13 +57,77 @@ unsafe extern "C" {
-     fn CGSessionCopyCurrentDictionary() -> core_foundation::dictionary::CFDictionaryRef;
- }
+-  const accept = async (reply: unknown) => {
+-    const result = roomResult<AgentSendResult>(reply);
+-    if (result.kind !== 'posted')
+-      throw new Error(result.kind === 'rejected' ? result.reason : result.kind);
+-    const draft = await loadDraft(client);
+-    if (!alive) return;
++  const applyDraft = (draft: Awaited<ReturnType<typeof loadDraft>>) => {
+     const inlineIds = new Set(extractInlineMentionIds(draft.text));
+     batch(() => {
+       revision = draft.revision;
+@@ -393,11 +393,28 @@ export function RoomComposer(props: {
+       if (!draft.replyTo) replyQuote.set(null);
+       delivery.set('steer');
+       attachments.restore(draft.attachments);
++    });
++  };
++
++  const reloadDraft = async () => {
++    // Typing kept during a failed confirm must be saved before the reload reads the draft back.
++    await flush();
++    const draft = await loadDraft(client);
++    if (alive) applyDraft(draft);
++  };
++
++  const accept = async (reply: unknown, reload = true) => {
++    const result = roomResult<AgentSendResult>(reply);
++    if (result.kind !== 'posted')
++      throw new Error(result.kind === 'rejected' ? result.reason : result.kind);
++    if (reload) await reloadDraft();
++    if (!alive) return;
++    batch(() => {
+       pending.set(null);
+       error.set('');
+     });
+     await props.posted();
+-    editor()?.focus();
++    if (reload) editor()?.focus();
+   };
  
-+#[repr(C)]
-+struct ProcessSerialNumber {
-+    high_long_of_psn: u32,
-+    low_long_of_psn: u32,
-+}
-+
-+const CURRENT_PROCESS: ProcessSerialNumber = ProcessSerialNumber {
-+    high_long_of_psn: 0,
-+    low_long_of_psn: 2, // kCurrentProcess
-+};
-+const PROCESS_TRANSFORM_TO_BACKGROUND_APPLICATION: u32 = 2;
-+
-+#[link(name = "ApplicationServices", kind = "framework")]
-+unsafe extern "C" {
-+    fn TransformProcessType(psn: *const ProcessSerialNumber, transform_state: u32) -> i32;
-+}
-+
-+static BACKGROUND_PROCESS_READY: std::sync::atomic::AtomicBool =
-+    std::sync::atomic::AtomicBool::new(false);
-+
-+/// Keep bundled non-GUI processes (`Maka.app/Contents/MacOS/maka`) out of the
-+/// macOS Dock before AppKit implicitly checks into LaunchServices.
-+///
-+/// Inside a packaged `Maka.app`, `maka` resolves its bundle to the foreground
-+/// `Maka.app` (`Info.plist` has no `LSUIElement`). Without transforming first,
-+/// AppKit calls such as `-[NSEvent CGEvent]` or `NSScreen::screens` promote
-+/// the headless Host to `Foreground`, showing a duplicate unclickable Dock icon.
-+pub(crate) fn ensure_background_process() {
-+    use std::sync::{Mutex, atomic::Ordering};
-+
-+    static GUARD: Mutex<()> = Mutex::new(());
-+    if BACKGROUND_PROCESS_READY.load(Ordering::Acquire) {
-+        return;
-+    }
-+    let _guard = GUARD
-+        .lock()
-+        .unwrap_or_else(|poisoned| poisoned.into_inner());
-+    if BACKGROUND_PROCESS_READY.load(Ordering::Acquire) {
-+        return;
-+    }
-+    if !platform_macos::session::has_graphic_access() {
-+        return;
-+    }
-+    // SAFETY: `CURRENT_PROCESS` is a static `ProcessSerialNumber` constant
-+    // valid for the duration of the synchronous `TransformProcessType` call.
-+    let status = unsafe {
-+        TransformProcessType(
-+            &CURRENT_PROCESS,
-+            PROCESS_TRANSFORM_TO_BACKGROUND_APPLICATION,
-+        )
+   const pendingRoleSessions = new Map<string, { id: string; title: string }>();
+@@ -488,20 +505,51 @@ export function RoomComposer(props: {
+     if (!canSend()) return;
+     busy.set(true);
+     error.set('');
++    const outgoing = (): AgentRoomMessage => ({
++      id: 'sending',
++      sequence: 0,
++      at: Date.now(),
++      author: { kind: 'human' },
++      content: { text: text(), attachments: [] },
++      replyTo: replyTo(),
++      mentions: [],
++      deliveries: [],
++    });
++    // Attachment-only messages stay in the composer until posted: their preview needs Host copies.
++    const show = () => {
++      if (text().trim()) props.sending?.(outgoing());
 +    };
-+    if status == 0 {
-+        BACKGROUND_PROCESS_READY.store(true, Ordering::Release);
-+    }
-+}
++    show();
+     try {
+       await materializeRoleMentions();
++      show();
+       await flush();
+       const stageContext = buildStageContextPayload(props.activeStageContext?.() ?? null);
+       const id = await reserveSend(client, revision, {
+         delivery: delivery(),
+         ...(stageContext ? { stageContext } : {}),
+       });
+-      await accept((await confirmSend(client, id)).reply);
++      // Reserving consumed the saved draft, so the composer can clear and take the next
++      // message while the Host prepares delivery.
++      await reloadDraft();
++      if (!alive) return;
++      batch(() => {
++        confirming.set(true);
++        busy.set(false);
++      });
++      editor()?.focus();
++      await accept((await confirmSend(client, id)).reply, false);
+     } catch (reason) {
+       if (alive) error.set(describe(reason));
+       await refreshPending();
+     } finally {
+-      if (alive) busy.set(false);
++      if (alive) {
++        batch(() => {
++          busy.set(false);
++          confirming.set(false);
++        });
++        props.sending?.(null);
++      }
+     }
+   };
+ 
+@@ -540,6 +588,28 @@ export function RoomComposer(props: {
+     }
+   };
+ 
++  // The composer cleared when the Host reserved the send, so a failed message goes back
++  // into the editor, merged with anything typed since.
++  const editPending = async () => {
++    const original = pending();
++    if (!original || busy()) return;
++    busy.set(true);
++    try {
++      await flush();
++      const draft = await restoreSend(client, original.id, revision);
++      if (!alive) return;
++      applyDraft(draft);
++      await refreshPending();
++      if (!alive) return;
++      error.set('');
++      editor()?.focus();
++    } catch (reason) {
++      if (alive) error.set(describe(reason));
++    } finally {
++      
+```
+
+**File**: `products/maka/workbench/app/RoomMessageRow.tsx` (modified, +13/-5)
+```diff
+@@ -23,6 +23,7 @@ import type { AgentRoomMessage } from '../../../../packages/plugin-sdk/src/index
+ import { HistoryAttachments } from './Attachments';
+ import { Icon } from './Icon';
+ import type { ImagePreview } from './ImageThumbnail';
++import { LoadingIndicator } from './Loading';
+ import { MarkdownBody } from './MarkdownBody';
+ import { reportClipboardError, writeClipboardText } from './MessageCopy';
+ import { createMessageSelection } from './messageSelection';
+@@ -107,6 +108,8 @@ export function RoomMessageRow(props: {
+   onOpenLink(target: string, restoreFocus: () => boolean): Promise<void>;
+   onPreviewImage(image: ImagePreview): void;
+   onUserScroll(): void;
++  /** A message the Host has not posted yet: no actions, and progress in place of the time. */
++  sending?: boolean;
+ }) {
+   const pickerOpen = signal(false);
+   const editComposing = signal(false);
+@@ -141,7 +144,7 @@ export function RoomMessageRow(props: {
+   const isInspected = () => Boolean(authorId() && props.inspecting() === authorId());
+ 
+   const handleDoubleClick = (event: { clickCount?: number }) => {
+-    if (event.clickCount !== 2 || isDeleted() || props.isEditing()) return;
++    if (event.clickCount !== 2 || isDeleted() || props.isEditing() || props.sending) return;
+     const emoji = defaultDoubleClickReaction();
+     recordRecentReaction(emoji);
+     props.onReact(props.message().id, emoji);
+@@ -213,6 +216,7 @@ export function RoomMessageRow(props: {
+           offset={4}
+           margin={8}
+           popupStyle={floatingStyle()}
++          disabled={props.sending}
+           onOpenChange={({ open }) => selection.holdForMenu(open)}
+           trigger={
+             <View
+@@ -405,6 +409,7 @@ export function RoomMessageRow(props: {
+         offset={4}
+         margin={8}
+         popupStyle={floatingStyle()}
++        disabled={props.sending}
+         onOpenChange={({ open }) => selection.holdForMenu(open)}
+         trigger={
+           <View
+@@ -437,7 +442,7 @@ export function RoomMessageRow(props: {
+               }}
+             />
+ 
+-            <If when={!isDeleted() && !props.isEditing()}>
++            <If when={!isDeleted() && !props.isEditing() && !props.sending}>
+               <RoomQuickReactBar
+                 pickerOpen={pickerOpen}
+                 setPickerOpen={(v) => pickerOpen.set(v)}
+@@ -606,7 +611,7 @@ export function RoomMessageRow(props: {
+                 >
+                   <View
+                     class={
+-                      platform.idiom === 'terminal' || isTouchIdiom()
++                      platform.idiom === 'terminal' || isTouchIdiom() || props.sending
+                         ? undefined
+                         : 'opacity-0 group-hover:opacity-100'
+                     }
+@@ -626,10 +631,13 @@ export function RoomMessageRow(props: {
+                         {tr('Edited')}
+                       </Text>
+                     </If>
++                    <If when={props.sending}>
++                      <LoadingIndicator size={12} color={C.muted} label={tr('Sending…')} />
++                    </If>
+                     <Text style={{ fontSize: fontSizes.caption, color: C.muted }}>
+-                      {props.timeLabel}
++                      {props.sending ? tr('Sending…') : props.timeLabel}
+                     </Text>
+-                    <If when={isTouchIdiom() && !isDeleted()}>
++                    <If when={isTouchIdiom() && !isDeleted() && !props.sending}>
+                       <Menu
+                         offset={4}
+                         margin={8}
+```
+
+**File**: `products/maka/workbench/app/RoomWorkspace.tsx` (modified, +86/-2)
+```diff
+@@ -116,6 +116,16 @@ import { motionEnabled, ROOM_SPRING } from './roomMotion';
+ type RoomManageOutput = Output<'agent', 'roomManage'>;
+ const reasonText = (reason: unknown) => (reason instanceof Error ? reason.message : String(reason));
+ 
++const SENDING_PLACEHOLDER: AgentRoomMessage = {
++  id: 'sending',
++  sequence: 0,
++  at: 0,
++  author: { kind: 'human' },
++  content: { text: '', attachments: [] },
++  mentions: [],
++  deliveries: [],
++};
 +
-+pub(crate) async fn ensure_background_process_async() {
-+    if BACKGROUND_PROCESS_READY.load(std::sync::atomic::Ordering::Acquire) {
-+        return;
-+    }
-+    let _ = tokio::task::spawn_blocking(ensure_background_process).await;
-+}
+ export function createRoomPeople(host: Pick<Host, 'query'>, directory?: RoomDirectory) {
+   const known = signal(new Map<string, AgentSession>());
+   const participants = signal(new Map<string, AgentRoomMember>());
+@@ -1136,6 +1146,24 @@ export function RoomTimeline(props: {
+   const topicDraft = signal('');
+   const editingMessageId = signal<string | null>(null);
+   const editDraft = signal('');
++  // The human message the composer is sending, shown until history holds the posted one.
++  // Matched by the loaded tail sequence at send time, not by clocks: a remote Host's clock
++  // can differ from this machine's.
++  const sending = signal<{ message: AgentRoomMessage; after: number } | null>(null);
++  const postedSending = (message: AgentRoomMessage) => {
++    const outgoing = sending();
++    return (
++      outgoing !== null &&
++      message.author.kind === 'human' &&
++      message.sequence > outgoing.after &&
++      message.content.text.trim() === outgoing.message.content.text.trim()
++    );
++  };
++  const visibleSending = () => {
++    const outgoing = sending();
++    if (outgoing === null || after() !== null) return null;
++    return messages().some(postedSending) ? null : outgoing.message;
++  };
+ 
+   const rise = createAnimatedValue(motionEnabled() ? 6 : 0);
+   const fade = createAnimatedValue(motionEnabled() ? 0.92 : 1);
+@@ -1209,7 +1237,7 @@ export function RoomTimeline(props: {
+     if (markLive) {
+       const existingIds = new Set(messages().map((m) => m.id));
+       for (const item of page.items) {
+-        if (!existingIds.has(item.id)) liveAddedIds.add(item.id);
++        if (!existingIds.has(item.id) && !postedSending(item)) liveAddedIds.add(item.id);
+       }
+     }
+     const merged = mode === 'replace' ? page.items : [...messages(), ...page.items];
+@@ -1733,7 +1761,7 @@ export function RoomTimeline(props: {
+               </View>
+             </If>
+ 
+-            <If when={ready() && messages().length === 0}>
++            <If when={ready() && messages().length === 0 && visibleSending() === null}>
+               <RoomEmptySeating
+                 members={members}
+                 onOpenAgent={openAgent}
+@@ -1794,6 +1822,54 @@ export function RoomTimeline(props: {
+               }}
+             </Each>
+ 
++            <If when={visibleSending() !== null}>
++              {(() => {
++                const outgoing = () =>
++                  visibleSending() ?? sending()?.message ?? SENDING_PLACEHOLDER;
++                const prev = () => messages().at(-1);
++                return (
++                  <RoomMessageRow
++                    sending
++                    sessionId={props.sessionId}
++                    through={throughSignal}
++                    message={outgoing}
++                    isFirst={() => messages().length === 0}
++                    isContinuation={() => isGroupContinuation(prev(), outgoing())}
++                    showDateDivider={() => {
++                      const p = prev();
++                      return !p || roomDayKey(p.at) !== roomDayKey(outgoing().at);
++                    }}
++                    dayLabel={dayLabel(outgoing().at)}
++                    timeLabel={time(outgoing().at)}
++                    isLive={() => true}
++                    isHighlighted={() => false}
++                    highlightTick={() => 0}
++                    isEditing={() => false}
++                    editDraft={() => ''}
++                    setEditDraft={() => {}}
++                    inspecting={() => null}
++                    repliedMessage={() =>
++                      outgoing().replyTo ? map().get(outgoing().replyTo!) : undefined
++                    }
++                    name={props.name}
++                    burstFor={() => 0}
++                    onReply={() => {}}
++                    onJump={(id) => void focusMessage(id)}
++                    onReact={() => {}}
++                    onTogglePin={() => {}}
++                    onStartEdit={() => {}}
++                    onSaveEdit={() => {}}
++                    onCancelEdit={() => {}}
++                    onDelete={() => {}}
++                    onOpenAgent={openAgent}
++                    onOpenLink={openLink}
++                    onPreviewImage={(image) => viewer.set(image)}
++                    onUserScroll={() => {}}
++                  />
++                );
++              })()}
++            </If>
 +
- pub(crate) async fn require_desktop() -> Result<(), ToolError> {
-     tokio::task::spawn_blocking(require_desktop_blocking)
-         .await
-         .map_err(failed)?
+             <If when={after()}>
+               <Button
+                 accessibilityLabel={tr('Newer messages')}
+@@ -1875,6 +1951,14 @@ export function RoomTimeline(props: {
+    
+```
+
+---
+
+### Incident Patch 3: `ea66227d` (2026-12-07)
+**Commit Message**: fix(windows): prevent host ensure debug stack overflow and nested Cargo build-dir deadlock (#7668)
+
+* fix(windows): prevent host ensure debug stack overflow and nested Cargo build-dir deadlock
+
+Generated-by: Google Antigravity
+
+* style(cli): extract observe_live_inner to keep rustfmt indentation clean
+
+---------
+
+Co-authored-by: “M4n5ter” <[REDACTED_EMAIL]>
+
+**File**: `products/maka/cli/build/main.rs` (modified, +5/-0)
+```diff
+@@ -20,6 +20,11 @@ mod product;
+ 
+ fn main() {
+     product::bundle();
++    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
++        // Windows MSVC defaults to a 1 MiB main-thread stack (vs 8 MiB on Linux/macOS),
++        // which unoptimized debug CLI async call chains can exhaust.
++        println!("cargo:rustc-link-arg-bin=maka=/STACK:8388608");
++    }
+     println!("cargo:rerun-if-env-changed=MAKA_NATIVE_PACKAGE_VERSION");
+     if let Ok(version) = std::env::var("MAKA_NATIVE_PACKAGE_VERSION") {
+         assert!(
+```
+
+**File**: `products/maka/cli/src/deployment/local.rs` (modified, +62/-5)
+```diff
+@@ -58,7 +58,7 @@ impl UpdateAttempt {
+ /// The UI calls this only after terminal validation, in a cancellable background job.
+ pub async fn connect(path: PathBuf) -> Result<Connection, HostError> {
+     let launcher = std::env::current_exe()?;
+-    crate::operation::without_progress(connect_inner(path, None, &launcher)).await
++    crate::operation::without_progress(Box::pin(connect_inner(path, None, &launcher))).await
  }
  
- pub(crate) fn require_desktop_blocking() -> Result<(), ToolError> {
-+    ensure_background_process();
-     tcc::require(tcc::Grant::Accessibility)?;
-     use core_foundation::{
-         boolean::{CFBooleanGetTypeID, kCFBooleanTrue},
-@@ -842,4 +906,125 @@ mod tests {
-         );
-         assert!(selection("abc", "", &SelectOptions::default()).is_err());
-     }
+ /// Acquires the per-path launch lock that serializes first-time Root
+@@ -83,11 +83,11 @@ pub async fn connect_application(
+ ) -> Result<Connection, HostError> {
+     request.validate()?;
+     let launcher = std::env::current_exe()?;
+-    crate::operation::without_progress(connect_inner(
++    crate::operation::without_progress(Box::pin(connect_inner(
+         request.root.clone(),
+         Some(request),
+         &launcher,
+-    ))
++    )))
+     .await
+ }
+ 
+@@ -166,13 +166,17 @@ async fn connect_inner(
+                         }
+                         recovered_pending = true;
+                         drop(lease);
+-                        super::update::recover_pending(&super::RootId(root_id.clone())).await?;
++                        Box::pin(super::update::recover_pending(&super::RootId(
++                            root_id.clone(),
++                        )))
++                        .await?;
+                         continue;
+                     }
+                     prepare_application(&path, &root_id, selection, &mut update_attempt).await?;
+                     loop {
+                         let (probe, _) =
+-                            activation::connect_or_launch(&deployment, lease.clone()).await?;
++                            Box::pin(activation::connect_or_launch(&deployment, lease.clone()))
++                                .await?;
+                         // Reuse this launcher's residency session for admission, so
+                         // it cannot block its own idle retirement as another client.
+                         let anchor = probe.anchor().await?;
+@@ -363,6 +367,23 @@ async fn observe_live(
+     selection: Option<&maka_host_runtime::application::host::startup::Request>,
+     update_attempt: &mut UpdateAttempt,
+     anchor: Option<Connection>,
++) -> Result<Live, HostError> {
++    Box::pin(observe_live_inner(
++        path,
++        expected_root,
++        selection,
++        update_attempt,
++        anchor,
++    ))
++    .await
++}
++
++async fn observe_live_inner(
++    path: &std::path::Path,
++    expected_root: &str,
++    selection: Option<&maka_host_runtime::application::host::startup::Request>,
++    update_attempt: &mut UpdateAttempt,
++    anchor: Option<Connection>,
+ ) -> Result<Live, HostError> {
+     // A candidate has not published discovery until database initialization is
+     // complete. Do not inspect its transient SQLite startup files as a live root.
+@@ -702,3 +723,39 @@ fn absent(error: &io::Error) -> bool {
+         io::ErrorKind::NotFound | io::ErrorKind::ConnectionRefused
+     )
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
 +
 +    #[test]
-+    fn bundled_process_stays_background_after_appkit_checkin() {
-+        use std::io::{BufRead, BufReader, Read, Write};
-+        use std::process::{Command, Stdio};
-+
-+        const CHILD_ENV: &str = "MAKA_MACOS_BACKGROUND_PROCESS_CHILD";
-+        const READY_SENTINEL: &str = "__MAKA_BACKGROUND_PROCESS_READY__";
-+        const TEST_NAME: &str =
-+            "macos::tests::bundled_process_stays_background_after_appkit_checkin";
-+
-+        if std::env::var_os(CHILD_ENV).is_some() {
-+            // Mirror Host usage: transform from a worker thread (as spawn_blocking does),
-+            // then trigger an AppKit LaunchServices check-in.
-+            std::thread::spawn(ensure_background_process)
-+                .join()
-+                .expect("background transform thread panicked");
-+            // SAFETY: NSScreen is linked through AppKit; +[NSScreen screens] is a
-+            // standard class method that checks into LaunchServices when uninitialized.
-+            unsafe {
-+                let class = objc2::runtime::AnyClass::get(c"NSScreen")
-+                    .expect("NSScreen class must be linked");
-+                let _: *mut objc2::runtime::AnyObject = objc2::msg_send![class, screens];
-+            }
-+            let mut stdout = std::io::stdout().lock();
-+            writeln!(stdout, "\n{READY_SENTINEL}").unwrap();
-+            stdout.flush().unwrap();
-+            let mut buf = [0u8; 1];
-+            let _ = std::io::stdin().read(&mut buf);
-+            return;
-+        }
-+
-+        if !platform_macos::session::has_graphic_access() {
-+            return;
-+        }
-+
-+        let dir = tempfile::tempdir().expect("create temp bundle dir");
-+        let app = dir.path().join("TestMaka.app/Contents");
-+        std::fs::create_dir_all(app.join("MacOS")).expect("create MacOS dir");
-+        std::fs::write(
-+            app.join("Info.plist"),
-+            r#"<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<plist version="1.0">
-+<dict>
-+  <key>CFBundl
-```
-
----
-
-### Incident Patch 3: `bdedae4e` (2026-12-05)
-**Commit Message**: fix(desktop,build): avoid macOS TCC cache poisoning and support stable local dev signing (#7605)
-
-* fix(desktop,build): isolate macOS TCC probes and support stable local dev signing
-
-Prevent maka-desktop-shell from poisoning its own process-lifetime macOS TCC
-cache when Screen Recording or Accessibility is not yet granted:
-
-- Run desktop permission preflight and authorization requests in a short-lived
-  child process (__maka-desktop-permission-probe) dispatched before AppKit
-  starts, verifying responsible-process identity and touching ScreenCaptureKit
-  on Screen Recording requests so macOS 15+ lists Maka reliably.
-- Only call CGPreflightScreenCaptureAccess / AXIsProcessTrusted in the resident
-  process once a fresh child observes the grant, exposing explicit three-state
-  status (missing / effective / pendingRestart) to screenshot capture and
-  System Permission settings.
-- Remove the speculative restartHint heuristic on Settings open so the Restart
-  Maka button appears only when a grant is genuinely observed as pendingRestart.
-- Auto-discover a local "Maka Local Dev" code-signing certificate in
-  scripts/rust/build-cli.mjs (when MAKA_CODESIGN_IDENTITY is unset) and add
-  `just 
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -10569,6 +10569,7 @@ dependencies = [
-  "clipboard-win",
-  "dirs 7.0.0",
-  "image",
-+ "libc",
-  "maka-agent-api",
-  "maka-agent-facts",
-  "maka-app-client",
-```
-
-**File**: `justfile` (modified, +5/-0)
-```diff
-@@ -36,6 +36,11 @@ run *args: setup
- build *args: setup
-     node scripts/rust/build-cli.mjs "$@"
- 
-+# Create a local macOS code-signing certificate so rebuilds keep privacy grants.
-+[group('Development')]
-+setup-dev-signing:
-+    node scripts/rust/setup-dev-signing.mjs
-+
- # Export the selected plugins using the lightweight NSH compiler.
- [group('Development')]
- product *args: setup
-```
-
-**File**: `plugins/application/screenshot/ui.tsx` (modified, +14/-5)
-```diff
-@@ -70,7 +70,12 @@ const terms = () =>
-     'launcher.keywords.screenshot',
-   );
- 
--type Failure = { message: string; permission: boolean };
-+type Failure = {
-+  message: string;
-+  permission: boolean;
-+  restart?: boolean;
-+  application?: string | null;
-+};
- type Rect = { x: number; y: number; width: number; height: number };
- type Size = { width: number; height: number };
- 
-@@ -563,11 +568,15 @@ function Overlay(props: {
-             }}
-           >
-             <Text style={{ fontSize: fontSizes.body, lineHeight: 20, color: C.text }}>
--              {failure()!.permission
--                ? tr('permissionSetup.enable', {
--                    permission: tr('Screen & System Audio Recording'),
-+              {failure()!.restart
-+                ? tr('permissionGuide.restartHint', {
-+                    application: failure()!.application || 'Maka',
-                   })
--                : tr('The screenshot failed: {reason}', { reason: failure()!.message })}
-+                : failure()!.permission
-+                  ? tr('permissionSetup.enable', {
-+                      permission: tr('Screen & System Audio Recording'),
-+                    })
-+                  : tr('The screenshot failed: {reason}', { reason: failure()!.message })}
-             </Text>
-             <If when={failure()!.permission}>
-               <View style={{ gap: 8 }}>
-```
-
-**File**: `products/maka/desktop-shell/src/cli.rs` (modified, +33/-0)
-```diff
-@@ -30,6 +30,13 @@ pub(super) fn dispatch() -> Option<ExitCode> {
-     let mut arguments = std::env::args_os().skip(1).peekable();
-     let mode = arguments.peek()?.to_str()?;
-     let result = match mode {
-+        maka_workbench::desktop_permissions::PROBE_ARG => {
-+            let rest: Vec<_> = arguments.skip(1).collect();
-+            maka_workbench::desktop_permissions::run_probe(&rest, register_screen_recording)
-+                .map_err(|error| {
-+                    eprintln!("{error}");
-+                })
-+        }
-         "__maka-build-ui" => {
-             build_ui(command_line::BuildUi::parse_from(arguments)).map_err(|error| {
-                 eprintln!("{}", command_line::sanitize_diagnostic(&error.to_string()));
-@@ -71,3 +78,29 @@ fn build_ui(args: command_line::BuildUi) -> Result<(), HostError> {
-     println!("{}", serde_json::to_string_pretty(&manifest)?);
-     Ok(())
- }
-+
-+/// Touches ScreenCaptureKit's shareable-content query inside the finite request
-+/// child so macOS 15+ reliably lists Maka under Screen & System Audio Recording
-+/// even when the OS suppresses the alert.
-+fn register_screen_recording() {
-+    use block2::RcBlock;
-+    use objc2_foundation::NSError;
-+    use objc2_screen_capture_kit::SCShareableContent;
-+    use std::{sync::mpsc, time::Duration};
-+
-+    let (tx, rx) = mpsc::channel::<()>();
-+    let done = RcBlock::new(
-+        move |_content: *mut SCShareableContent, _error: *mut NSError| {
-+            let _ = tx.send(());
-+        },
-+    );
-+    // SAFETY: ScreenCaptureKit invokes the completion block once with content or error.
-+    unsafe {
-+        SCShareableContent::getShareableContentExcludingDesktopWindows_onScreenWindowsOnly_completionHandler(
-+            false,
-+            true,
-+            &done,
++    fn connect_futures_stay_within_stack_budget() {
++        let path = PathBuf::new();
++        let request = maka_host_runtime::application::host::startup::Request {
++            root: PathBuf::new(),
++            state_domain: None,
++            deployment: uuid::Uuid::nil(),
++            endpoints: std::collections::BTreeMap::new(),
++        };
++        // Unoptimized debug builds multiply nested async future sizes ~3-4x per
++        // wrapper frame; before boxing, Ensure::run -> connect_inner exceeded
++        // Windows' 1 MiB default main-thread stack (~1,036 KiB). Bounding both
++        // connect_inner (catching unboxed heavy callees like observe_live and
++        // recover_pending) and the outer entry futures keeps callers small.
++        let inner_size = std::mem::size_of_val(&connect_inner(PathBuf::new(), None, &path));
++        let local_size = std::mem::size_of_val(&connect(PathBuf::new()));
++        let app_size = std::mem::size_of_val(&connect_application(&request));
++        assert!(
++            inner_size <= 8192,
++            "deployment::local::connect_inner future grew to {inner_size} bytes (limit 8192)"
++        );
++        assert!(
++            local_size <= 1024,
++            "deployment::local::connect future grew to {local_size} bytes (limit 1024)"
++        );
++        assert!(
++            app_size <= 1024,
++            "deployment::local::connect_application future grew to {app_size} bytes (limit 1024)"
 +        );
 +    }
-+    let _ = rx.recv_timeout(Duration::from_secs(5));
 +}
 ```
 
-**File**: `products/maka/desktop-shell/src/main.rs` (modified, +2/-0)
+**File**: `products/maka/web-nsh/scripts/build.mjs` (modified, +4/-2)
 ```diff
-@@ -200,6 +200,8 @@ fn main() -> ExitCode {
-     if let Some(exit) = cli::dispatch() {
-         return exit;
-     }
-+    #[cfg(target_os = "macos")]
-+    maka_workbench::desktop_permissions::enable_finite_probe();
-     if let Some(text) = answer(std::env::args_os().skip(1)) {
-         println!("{text}");
-         return ExitCode::SUCCESS;
-```
-
-**File**: `products/maka/desktop-shell/src/screenshot.rs` (modified, +68/-23)
-```diff
-@@ -35,6 +35,7 @@ use annotate::{Ink, Mark, Marks, Shape, Size, Tool};
- use area::{Area, Edges, Pixel, Window, edges_near, snap, targets};
- use block2::RcBlock;
- use dispatch2::{DispatchQueue, MainThreadBound};
-+use maka_workbench::desktop_permissions::{DesktopGrantState, DesktopGrantStates};
- use nsh_engine::{HostCall, JsonValue};
- use nsh_platform_macos::{
-     ComponentContext, Components, NativeComponent,
-@@ -51,19 +52,16 @@ use nsh_platform_macos::{
-         NSFontAttributeName, NSForegroundColorAttributeName, NSGraphicsContext, NSImage,
-         NSImageInterpolation, NSImageScaling, NSImageView, NSModalResponse, NSModalResponseOK,
-         NSOpenPanel, NSPasteboard, NSPasteboardTypeString, NSPopUpMenuWindowLevel, NSResponder,
--        NSScreen, NSStringDrawing, NSTextField, NSTrackingArea, NSTrackingAreaOptions, NSView,
--        NSWindingRule,
-+        NSRunningApplication, NSScreen, NSStringDrawing, NSTextField, NSTrackingArea,
-+        NSTrackingAreaOptions, NSView, NSWindingRule,
-     },
-     objc2_foundation::{
-         NSArray, NSDictionary, NSError, NSNumber, NSObject, NSObjectProtocol, NSPoint, NSRect,
-         NSSize, NSString, NSURL,
-     },
- };
- use objc2_core_foundation::{CFRetained, CGPoint, CGRect, CGSize};
--use objc2_core_graphics::{
--    CGDirectDisplayID, CGDisplayBounds, CGImage, CGPreflightScreenCaptureAccess,
--    CGWarpMouseCursorPosition,
--};
-+use objc2_core_graphics::{CGDirectDisplayID, CGDisplayBounds, CGImage, CGWarpMouseCursorPosition};
- use objc2_screen_capture_kit::{
-     SCCaptureResolutionType, SCContentFilter, SCScreenshotManager, SCShareableContent,
-     SCStreamConfiguration, SCWindow,
-@@ -363,11 +361,22 @@ impl Stage {
-         self.ivars().context.emit(name, JsonValue::Null);
-     }
+@@ -61,14 +61,16 @@ function rustupLlvmBinDir() {
+ }
  
--    fn fail(&self, message: String, permission: bool) {
-+    fn fail(&self, message: String, permission: bool, restart: bool) {
-         *self.ivars().phase.borrow_mut() = Phase::Failed;
-+        let application = restart.then(|| {
-+            NSRunningApplication::currentApplication()
-+                .localizedName()
-+                .map(|name| name.to_string())
-+                .unwrap_or_else(|| "Maka".into())
-+        });
-         self.ivars().context.emit(
-             "failed",
--            serde_json::json!({ "message": message, "permission": permission }),
-+            serde_json::json!({
-+                "message": message,
-+                "permission": permission,
-+                "restart": restart,
-+                "application": application,
-+            }),
-         );
-     }
- 
-@@ -384,18 +393,52 @@ impl Stage {
-         let Some(window) = self.window() else { return };
-         window.makeFirstResponder(Some(self));
-         let Some(screen) = window.screen() else {
--            return self.fail("the screenshot window is on no display".into(), false);
-+            return self.fail(
-+                "the screenshot window is on no display".into(),
-+                false,
-+                false,
-+            );
-         };
-         if AnyClass::get(c"SCScreenshotManager").is_none() {
--            return self.fail("screenshots need macOS 14 or later".into(), false);
--        }
--        if !CGPreflightScreenCaptureAccess() {
--            return self.fail("Screen Recording permission is missing".into(), true);
-+            return self.fail("screenshots need macOS 14 or later".into(), false, false);
-         }
-         let Some(display) = display_of(&screen) else {
--            return self.fail("the display has no display ID".into(), false);
-+            return self.fail("the display has no display ID".into(), false, false);
-         };
-         let scale = screen.backingScaleFactor();
-+        self.in_background(
-+            maka_workbench::desktop_permissions::observe_all,
-+            move |stage, grants| stage.capture_with_grants(grants, display, scale),
-+        );
-+    }
-+
-+    fn capture_with_grants(
-+        &self,
-+        grants: Result<DesktopGrantStates, String>,
-+        display: CGDirectDisplayID,
-+        scale: f64,
-+    ) {
-+        if !matches!(*self.ivars().phase.borrow(), Phase::Capturing) {
-+            return;
-+        }
-+        let grants = match grants {
-+            Ok(grants) => grants,
-+            Err(message) => return self.fail(message, false, false),
-+        };
-+        match grants.screen_recording {
-+            DesktopGrantState::Effective => {}
-+            DesktopGrantState::Missing => {
-+                return self.fail("Screen Recording permission is missing".into(), true, false);
-+            }
-+            DesktopGrantState::PendingRestart => {
-+                return self.fail(
-+                    "Screen Recording permission requires restarting Maka".into(),
-+                    true,
-+                    true,
-+                );
-+            }
-+        }
-+        let ax_effective = grants.accessibility == DesktopGrantState::Effective;
-         let origin = CGDisplayBounds(display).origin;
-         let sources = crate::window_l
-```
-
-**File**: `products/maka/desktop-shell/src/screenshot/elements.rs` (modified, +0/-6)
-```diff
-@@ -33,11 +33,6 @@ const MOST_PER_WINDOW: usize = 4000;
- const DEEPEST: usize = 40;
- const BUDGET: Duration = Duration::from_millis(1500);
- 
--pub(super) fn trusted() -> bool {
--    // SAFETY: no arguments.
--    unsafe { AXIsProcessTrusted() }
--}
--
- /// The controls of each of `windows`, in global points; none for a window Accessibility cannot
- /// read. Blocks on the apps' answers, so it runs off the main thread.
- pub(super) fn scan(windows: &[crate::window_list::Window]) -> Vec<Vec<CGRect>> {
-@@ -192,7 +187,6 @@ const AX_VALUE_CG_SIZE: u32 = 2;
- 
- #[link(name = "ApplicationServices", kind = "framework")]
- unsafe extern "C" {
--    fn AXIsProcessTrusted() -> bool;
-     fn AXUIElementCreateSystemWide() -> CfRef;
-     fn AXUIElementCreateApplication(pid: i32) -> CfRef;
-     fn AXUIElementSetMessagingTimeout(element: CfRef, seconds: f32) -> i32;
-```
-
-**File**: `products/maka/workbench/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -68,6 +68,7 @@ image = { version = "0.25", default-features = false, features = ["bmp", "gif",
- 
- [target.'cfg(target_os = "macos")'.dependencies]
- image = { version = "0.25", default-features = false, features = ["tiff"] }
-+libc.workspace = true
- objc2 = { version = "0.6.5", default-features = false, features = ["std"] }
- objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "objc2-core-foundation", "NSApplication", "NSBitmapImageRep", "NSGraphics", "NSGraphicsContext", "NSImage", "NSImageRep", "NSPasteboard", "NSPasteboardItem", "NSWorkspace", "NSRunningApplication", "NSResponder", "libc"] }
- objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "objc2-core-foundation", "NSArray", "NSData", "NSDictionary", "NSGeometry", "NSString", "NSURL"] }
+ const env = { ...process.env };
+-// Strip outer Cargo host-target flags when invoked from a Cargo build.rs so
+-// nsh's nested wasm32-unknown-unknown runtime build does not inherit macOS/Linux rustflags.
++// Strip outer Cargo host-target flags and build-dir overrides when invoked from
++// a Cargo build.rs so nsh's nested builds do not inherit macOS/Linux rustflags
++// or deadlock on the outer workspace's Cargo build lock.
+ for (const key of [
+   'CARGO_ENCODED_RUSTFLAGS',
+   'RUSTFLAGS',
+   'CARGO_MAKEFLAGS',
+   'CARGO_BUILD_TARGET',
+   'CARGO_TARGET_DIR',
++  'CARGO_BUILD_BUILD_DIR',
+ ]) {
+   delete env[key];
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7636** (2026-12-06): fix(event-log): migrate persisted UI panel contributions to stage in place (v79) (@M4n5ter)
-- **PR #7631** (2026-12-05): fix(desktop): fix non-macOS E0505 borrow error in status_items (@M4n5ter)
-- **PR #7628** (2026-12-06): feat(workbench,nsh): add global text weight setting (@ARE404)
-- **PR #7627** (2026-12-05): feat(workbench): prioritize subagent popover ordering by session activity (@M4n5ter)
-- **PR #7626** (2026-12-05): test(upgrade-compat): scope v78 assertion to pre-v78 cold-upgrade boundary (@M4n5ter)
-- **PR #7625** (2026-12-05): fix(computer-use): fix claimTab logical lease, listBrowsers discovery, browser CLI help, and getApp emit option (@M4n5ter)
+- **PR #7696** (2026-12-07): fix(workbench,conversations): surface hidden unread conversations and add mark-as-read controls (@M4n5ter)
+- **PR #7695** (2026-12-07): fix(nsh-platform-linux): rename local point variable to avoid shadowing geometry::point (@M4n5ter)
+- **PR #7694** (2026-12-07): feat(packages,skills): support plugin-bundled skills from active enabled packages (@M4n5ter)
+- **PR #7693** (2026-12-07): feat(agent,host-js,plugin-sdk): ToolProvider parallel, readOnly, and image output parity (@M4n5ter)
+- **PR #7692** (2026-12-07): feat(plugin-core,host-runtime,plugin-sdk): contract width subtyping and method-subset enforcement (@M4n5ter)
+- **PR #7691** (2026-12-07): fix(workbench,bot): unify worker pill drag-drop, avoid token truncation, and calm pill status updates (@M4n5ter)
 
 ---
 
@@ -3854,35 +4012,55 @@ cache when Screen Recording or Accessibility is not yet granted:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent,workbench): default external agent sessions to danger_full_access
+## X. host-runtime,agent,client): recover async cleanup confirmation and unblock quit 
 
 **RULE**:
-When implementing operations in `plugins/agent/api/src/session.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `platform/host-runtime/src/application.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83587696`: agent,workbench): default external agent sessions to danger_full_access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6d55fb5`: host-runtime,agent,client): recover async cleanup confirmation and unblock quit during refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/agent/api/src/session.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `platform/host-runtime/src/application.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::contract::{Workspace, WorkspaceAccess, WorkspacePermissions};
-    /// Native sandbox access captured before auto-promoting an external-agent session
-    /// to full access, restored if the user switches the session back to a native model.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub native_access_before_external: Option<WorkspaceAccess>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub native_access_before_external: Option<WorkspaceAccess>,
-            native_access_before_external: self.native_access_before_external,
+    /// Optional event-driven confirmation after a failed close whose only
+    /// remaining work is asynchronously settling retained scopes. Returning
+    /// Ok(()) attests that all physical cleanup for this activation has now
+    /// settled; cancellation never substitutes for confirmation.
+    fn cleanup_recovery(&self) -> Option<BoxFuture<'static, Result<()>>> {
+        None
+    }
+            if let Some(error) = snapshot.cleanup_error {
+                if let Some(error) = snapshot
+                    .instances
+                    .iter()
+                    .find(|s| s.activation.instance() == id && s.phase == Phase::Retiring)
+                    .and_then(|s| s.failures.first().cloned())
+                {
+                    return Err(error);
+                }
+                return Err(snapshot
+                    .cleanup_error
+                    .unwrap_or_else(|| "Host instance is unavailable".into()));
+                        return Err(snapshot
+                            .cleanup_error
+                            .unwrap_or_else(|| "UI consumer is unavailable".into()));
+                    updates.changed().await.map_err(|_| {
+                        "Host owner d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::contract::{Workspace, WorkspacePermissions};
+            if snapshot.starting
+                && let Some(error) = snapshot.cleanup_error
+            {
+                return Err("Host instance is unavailable".into());
+                        return Err("UI consumer is unavailable".into());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83587696` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6d55fb5` are properly handled with clean fallback behavior.

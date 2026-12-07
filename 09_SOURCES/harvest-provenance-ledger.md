@@ -16927,3 +16927,11 @@ Every entry in this ledger must capture:
 | `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `34afe221` | Multi-dimensional audit evidence | 2026-12-07T15:01:55.995Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `57b484bc` | Multi-dimensional audit evidence | 2026-12-07T15:01:59.180Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `fefed342` | Multi-dimensional audit evidence | 2026-12-07T15:02:00.874Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `11126592` | Multi-dimensional audit evidence | 2026-12-07T15:12:24.706Z |
+| `learn-github-sveltejs-svelte` | `https://github.com/sveltejs/svelte` | `09b3f114` | Multi-dimensional audit evidence | 2026-12-07T15:12:25.305Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `6656d61f` | Multi-dimensional audit evidence | 2026-12-07T15:12:27.331Z |
+| `learn-github-aquasecurity-trivy-operator` | `https://github.com/aquasecurity/trivy-operator` | `afd392c9` | Multi-dimensional audit evidence | 2026-12-07T15:12:29.350Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `b706ecb3` | Multi-dimensional audit evidence | 2026-12-07T15:12:33.963Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `72c4b1d7` | Multi-dimensional audit evidence | 2026-12-07T15:12:37.967Z |
+| `learn-dom-h-5047d6b0` | `project://apache-maka` | `11126592` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-07T15:13:09.793Z |
+| `learn-dom-h-8daceb5d` | `project://sveltejs-svelte` | `09b3f114` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sveltejs-svelte-learnings.md` | 2026-12-07T15:13:41.117Z |

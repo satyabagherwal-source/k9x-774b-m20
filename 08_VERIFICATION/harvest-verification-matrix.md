@@ -16894,3 +16894,11 @@
 | `CYCLE-20261207-FATX` | `2026-12-07T15:01:55.989Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12778` | Yes (`5d8b9c22...`) |
 | `CYCLE-20261207-FDAD` | `2026-12-07T15:01:59.173Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12779` | Yes (`87c2cf3c...`) |
 | `CYCLE-20261207-FELH` | `2026-12-07T15:02:00.869Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12780` | Yes (`558b935e...`) |
+| `CYCLE-20261207-SRY4` | `2026-12-07T15:12:24.700Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12781` | Yes (`59afb6c7...`) |
+| `CYCLE-20261207-SSER` | `2026-12-07T15:12:25.299Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12782` | Yes (`95563db5...`) |
+| `CYCLE-20261207-STZ2` | `2026-12-07T15:12:27.326Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | Yes (`07bb4307...`) |
+| `CYCLE-20261207-SVJ5` | `2026-12-07T15:12:29.345Z` | `aquasecurity/trivy-operator` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7302` | Yes (`20dd5e94...`) |
+| `CYCLE-20261207-SZ39` | `2026-12-07T15:12:33.957Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12783` | Yes (`aa2e6859...`) |
+| `CYCLE-20261207-T26I` | `2026-12-07T15:12:37.962Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12784` | Yes (`a53dd2aa...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T15:13:09.793Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5047D6B0` [Domain H] | Yes (`269d3c54...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T15:13:41.117Z` | `sveltejs-svelte` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8DACEB5D` [Domain H] | Yes (`62496ad7...`) |

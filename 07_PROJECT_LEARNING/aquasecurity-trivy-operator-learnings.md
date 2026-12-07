@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-operator-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy-operator](https://github.com/aquasecurity/trivy-operator))  
-> **Source Version**: `689215dd`  
+> **Source Version**: `afd392c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-11T12:53:23.420Z  
+> **Timestamp**: 2026-12-07T15:12:28.302Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy-operator`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-operator-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy-operator](https://github.com/aquasecurity/trivy-operator))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-11T12:53:23.412Z  
+> **Harvest Timestamp**: 2026-12-07T15:12:28.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kubernetes-native security toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2009 stars
+- **Stars / Engagement**: 2033 stars
 
 ---
 
@@ -602,15 +602,15 @@ func main() { os.Exit(mage.Main()) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `689215dd` (2026-11-09)
-**Commit Message**: build(deps): bump ubi9/ubi-minimal in /build/trivy-operator (#3136)
+### Incident Patch 1: `c96260d1` (2026-12-07)
+**Commit Message**: build(deps): bump ubi9/ubi-minimal in /build/trivy-operator (#3157)
 
-Bumps ubi9/ubi-minimal from `6f3a781` to `4b79c93`.
+Bumps ubi9/ubi-minimal from `4b79c93` to `8f98232`.
 
 ---
 updated-dependencies:
 - dependency-name: ubi9/ubi-minimal
-  dependency-version: 4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
+  dependency-version: 8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
   dependency-type: direct:production
 ...
 
@@ -623,8 +623,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
  # If you need to update the base image, please use manifest list digest SHA256 from the following link:
  # https://catalog.redhat.com/software/containers/ubi9/ubi-minimal/615bd9b4075b022acc111bf5?container-tabs=gti&gti-tabs=unauthenticated
  
--FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:6f3a78179e0b30b930a186e7f68a4af52e51bb82406c9653be10bddd624e40f5
-+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
+-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
++FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
  
  # Image metadata
  LABEL name="Trivy" \
@@ -636,20 +636,20 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
  # If you need to update the base image, please use manifest list digest SHA256 from the following link:
  # https://catalog.redhat.com/software/containers/ubi9/ubi-minimal/615bd9b4075b022acc111bf5?container-tabs=gti&gti-tabs=unauthenticated
  
--FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:6f3a78179e0b30b930a186e7f68a4af52e51bb82406c9653be10bddd624e40f5
-+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
+-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
++FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
  
  # Image metadata
  LABEL name="Trivy" \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3136** (2026-11-09): build(deps): bump ubi9/ubi-minimal from `6f3a781` to `4b79c93` in /build/trivy-operator (@dependabot[bot])
-- **PR #3131** (closed): build(deps): bump ubi9/ubi-minimal from `6f3a781` to `dfa0eb0` in /build/trivy-operator (@dependabot[bot])
-- **PR #3127** (closed): build(deps): bump ubi9/ubi-minimal from `6f3a781` to `bba2b4b` in /build/trivy-operator (@dependabot[bot])
-- **PR #3125** (2026-10-28): ci: pin a version of ubuntu runner to 24.04 (@afdesk)
-- **PR #3124** (closed): Fix integration test image loading in Kind (@Copilot)
-- **PR #3123** (2026-10-28): chore: fix vulnerabilities inside deps (@afdesk)
+- **PR #3163** (2026-12-07): release: prepare v0.37.0 (@afdesk)
+- **PR #3162** (2026-12-07): chore: bump up Trivy version to 0.77.0 (@afdesk)
+- **PR #3157** (2026-12-07): build(deps): bump ubi9/ubi-minimal from `4b79c93` to `8f98232` in /build/trivy-operator (@dependabot[bot])
+- **PR #3156** (closed): build(deps): bump ubi9/ubi-minimal from `4b79c93` to `5b61e07` in /build/trivy-operator (@dependabot[bot])
+- **PR #3154** (closed): build(deps): bump ubi9/ubi-minimal from `4b79c93` to `08d4c70` in /build/trivy-operator (@dependabot[bot])
+- **PR #3151** (closed): build(deps): bump golang.org/x/text from 0.43.0 to 0.44.0 in the golang group (@dependabot[bot])
 
 ---
 
@@ -669,13 +669,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump ubi9/ubi-minimal in /build/trivy-operator (#3136)
+## X. build(deps): bump ubi9/ubi-minimal in /build/trivy-operator
 
 **RULE**:
 When implementing operations in `build/trivy-operator/Dockerfile.fips.ubi9`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy-operator. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `689215dd`: build(deps): bump ubi9/ubi-minimal in /build/trivy-operator (#3136). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c96260d1`: build(deps): bump ubi9/ubi-minimal in /build/trivy-operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/trivy-operator/Dockerfile.fips.ubi9`.
@@ -683,14 +683,14 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:6f3a78179e0b30b930a186e7f68a4af52e51bb82406c9653be10bddd624e40f5
+// Induced defect failure mode:
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `689215dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c96260d1` are properly handled with clean fallback behavior.

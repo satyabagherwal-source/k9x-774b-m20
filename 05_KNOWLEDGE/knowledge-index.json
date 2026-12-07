@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T15:02:09.056Z",
-  "total_verified_learnings": 9251,
+  "last_updated": "2026-12-07T15:13:44.359Z",
+  "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31987,
+  "total_items": 32001,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "e391f140",
-      "content_hash": "b4603e1edf20ef2e0409d327098b24d6e5b3bee1a0b961ca7be99d9dac3df38a",
+      "source_version": "72c4b1d7",
+      "content_hash": "399eb288b85f4fe8927b5ecb1867c8a26575ef166fc3ba8f0e8c01f110b828d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:36.991Z"
+      "persisted_at": "2026-12-07T15:12:38.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -222265,8 +222265,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "e391f140",
-      "content_hash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
+      "source_version": "72c4b1d7",
+      "content_hash": "a53dd2aaf3b35816457cab9a07670acc218804924ae02f1f7b86bb0553c42e28",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222674,6 +222674,11 @@
           "number": 12757,
           "title": "build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12784,
+          "title": "bump calamine to 0.40; excel --error-format formula|both on ODS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222681,7 +222686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:55:35.888Z",
+      "verified_at": "2026-12-07T15:12:37.669Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246696,10 +246701,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "0bc1142b",
-      "content_hash": "ec0a6b91515e832c24c5f7428ee9ab6728d17dd0ab607f5acfba8b069e3587d7",
+      "source_version": "72c4b1d7",
+      "content_hash": "8bbb7aeb27ca2f6d5e709d9b352751692c51e4931f131dd49fb4c290f54314be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:47:39.700Z"
+      "persisted_at": "2026-12-07T15:12:38.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -254260,8 +254265,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "537f03ee",
-      "content_hash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
+      "source_version": "b706ecb3",
+      "content_hash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -254299,6 +254304,11 @@
           "number": 12102,
           "title": "Empirical Invariant Guard in acls.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12783,
+          "title": "Empirical Invariant Guard in hosts.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254306,7 +254316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:01:52.213Z",
+      "verified_at": "2026-12-07T15:12:33.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254360,10 +254370,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "537f03ee",
-      "content_hash": "1fb6088c165b177e44edf446a094a414c0ce2c4aaa06bd5cf47fdca83527555f",
+      "source_version": "b706ecb3",
+      "content_hash": "774c506e2093063499a2fc46e4fdbfc619e7bd163c19de159e7f1f4c2d68ea9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:01:53.761Z"
+      "persisted_at": "2026-12-07T15:12:34.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -255753,8 +255763,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "be07f81b",
-      "content_hash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
+      "source_version": "6656d61f",
+      "content_hash": "07bb43071ecd0766b71ed8a368f20486bea841e7843791afc6fb5f40a71c613c",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -255809,7 +255819,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:40:19.803Z",
+      "verified_at": "2026-12-07T15:12:27.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255863,10 +255873,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "be07f81b",
-      "content_hash": "2ccc21028157c4513021d1a897b152da3b5c45868e07e1cec8d3ef36d660943a",
+      "source_version": "6656d61f",
+      "content_hash": "4af2dc944e7e0d06bd0ea4b64660029fbf44992913d3a23a51dc198d0f9d9fca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:40:21.209Z"
+      "persisted_at": "2026-12-07T15:12:28.229Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -256079,9 +256089,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a8de5179aae497539340c73497b72ec1e0892b7c90a4b7bbec6f55ca7a08011",
+      "content_hash": "0e6481cc78bab00b64bc53027c8576f083c52a013804f9de8781c79c5ea69e28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:41:01.893Z"
+      "persisted_at": "2026-12-07T15:13:44.359Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -278621,10 +278631,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "repository": "sveltejs/svelte",
-      "source_version": "43ae2ffc",
-      "content_hash": "00f975e9cffa130d6dc81225987fa1b0cffcc195f59ec37e8e49a0645ff36654",
+      "source_version": "09b3f114",
+      "content_hash": "eb3387f8333683aeb340e7e205752311b8c60b3fb8425ff4da8173d59f4a8d73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:45:31.258Z"
+      "persisted_at": "2026-12-07T15:12:25.935Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte",
@@ -278633,10 +278643,10 @@
       "relative_path": "08_VERIFICATION/sveltejs-svelte-verification-protocol-empirical-defect-shield-for-sveltejs-svelt.md",
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs/svelte",
       "repository": "sveltejs/svelte",
-      "source_version": "43ae2ffc",
-      "content_hash": "77136ba7ba3398d4913ac8cee582d94d434e7b40bccb2217a8a79b7598a61ee5",
+      "source_version": "09b3f114",
+      "content_hash": "7edac3f8a1f9ffe5caccd6f80ced7941b29f8ac0b78699b79f99bade541906fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:45:31.465Z"
+      "persisted_at": "2026-12-07T15:12:26.176Z"
     },
     "rule-8860": {
       "learning_id": "rule-8860",
@@ -278720,9 +278730,9 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "95ca36b7782d50adf4443b9b0c8909d0e6cbcc07cb3ca48ffe48da935ad2ec97",
+      "content_hash": "3a0af958f08b3a88acceb3946c3c5fa6662bc5e919c3cba99f0adc58510ecda9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:45:43.156Z"
+      "persisted_at": "2026-12-07T15:13:42.675Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings",
@@ -278732,9 +278742,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs-svelte-learnings",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c3189009eaaf734c68fa3b648fedc99df98d6ce720ad58abd71df4af4925b1b",
+      "content_hash": "e6a617e640a3d526ebe33702769a537a74c782e1c721ee62f4d9f9f43148537e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:45:43.390Z"
+      "persisted_at": "2026-12-07T15:13:42.947Z"
     },
     "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs": {
       "item_id": "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs",
@@ -286877,10 +286887,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "537f03ee",
-      "content_hash": "e0c2eb57ce7146edf79dea006c1065be972e7ab68dd9cbcb4333381013607837",
+      "source_version": "b706ecb3",
+      "content_hash": "781e4dad5c56410c51af8433fb8e5c869d19ff9547a496e1e7c110d72f0f178e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T21:01:53.417Z"
+      "persisted_at": "2026-12-07T15:12:34.508Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -310739,10 +310749,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "be07f81b",
-      "content_hash": "727591f8e0c518b1f39027a0cb18d869878d05c23d3d55af758cf49a0fad7c37",
+      "source_version": "6656d61f",
+      "content_hash": "5805e447efe7b05f74c4c61575e7614f04a32b244494be25fbd966915e49a861",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T21:40:20.900Z"
+      "persisted_at": "2026-12-07T15:12:27.975Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -310828,9 +310838,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "9306941eaedeb0f9723933b717afa9ee8c76b39710f98a0a30c97bc73049a2d4",
+      "content_hash": "c53e0f11591a9a150b61bff3cc8c6b6b4e56a15bf3290e6fb68b17ca54d17c7c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T21:41:01.547Z"
+      "persisted_at": "2026-12-07T15:13:44.088Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -332943,8 +332953,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "e0fbce1b",
-      "content_hash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
+      "source_version": "11126592",
+      "content_hash": "59afb6c769d5f07c6a301ccb6a4f5fe3a6d8da3fc4c255f6d96b782c2fad1147",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -333012,6 +333022,11 @@
           "number": 12523,
           "title": "agent,workbench): default external agent sessions to danger_full_access",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12781,
+          "title": "host-runtime,agent,client): recover async cleanup confirmation and unblock quit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -333019,7 +333034,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:47:06.158Z",
+      "verified_at": "2026-12-07T15:12:24.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333061,10 +333076,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "ad3dc67f",
-      "content_hash": "2a7d2ca56b976141cf3b4cd705683c62a9b7e50832ce7e3f8aee7ae3d80d4d95",
+      "source_version": "11126592",
+      "content_hash": "af605d7b229a43fc74c7626e1419678f7c0a473fc57d2f8f42a5fcb10c1b4d8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:34:40.281Z"
+      "persisted_at": "2026-12-07T15:12:25.365Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -333086,9 +333101,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "db6674501bb434b5e163ffd72450a7835ddd675ff72383122aed56c7fe3b5b0c",
+      "content_hash": "72590c90e935a3bcf5d96145e7b1e33fd79b282d201da1e4a5e588f7da0315bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:34:57.526Z"
+      "persisted_at": "2026-12-07T15:13:10.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -333098,9 +333113,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "47ef1000eab32b914b091caf769362f710b196b9cbe7f0a7159287a84a5eda19",
+      "content_hash": "bdaf553a10d179f6c8eacadec744093da1cce6e0272f511804528fd55e2e7050",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:47:17.688Z"
+      "persisted_at": "2026-12-07T15:13:10.733Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -444644,6 +444659,203 @@
       "content_hash": "a0397236d09d2fd5d91607764a5335d4b6f08df910ed53c5e67f1ac1065cc165",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T15:02:08.516Z"
+    },
+    "rule-12781": {
+      "learning_id": "rule-12781",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12781,
+      "title": "host-runtime,agent,client): recover async cleanup confirmation and unblock quit",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "11126592",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:12:24.394Z"
+    },
+    "candidate_directive-host-runtime-agent-client-recover-async-cleanup-confirmation-and-unblock-quit": {
+      "item_id": "candidate_directive-host-runtime-agent-client-recover-async-cleanup-confirmation-and-unblock-quit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TR2D-host-runtime-agent-client-recover-async-cleanup-confirmation-and-unblock-quit.md",
+      "title": "host-runtime,agent,client): recover async cleanup confirmation and unblock quit",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b9aa7a5410549850e61531847b64bf5d2fc093702c8958dde6614f7c2c32144",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:13:10.222Z"
+    },
+    "candidate_directive-release-pending-async-initialization-on-branch-teardown": {
+      "item_id": "candidate_directive-release-pending-async-initialization-on-branch-teardown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UFWK-release-pending-async-initialization-on-branch-teardown.md",
+      "title": "release pending async initialization on branch teardown",
+      "repository": "sveltejs-svelte-learnings",
+      "source_version": "HEAD",
+      "content_hash": "985ebc22cbba03b3a7560c88997eafc336cf6dbdb39a9fa8992559e3e8b04886",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:13:42.415Z"
+    },
+    "candidate_directive-give-the-all-settings-button-more-room": {
+      "item_id": "candidate_directive-give-the-all-settings-button-more-room",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SUA7-give-the-all-settings-button-more-room.md",
+      "title": "give the All Settings button more room",
+      "repository": "thaw-app/Thaw",
+      "source_version": "6656d61f",
+      "content_hash": "ab16f944e97e955a2a5afdc3c48e3439e75a02892b7d6a1b30d755b0c353447e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:12:27.731Z"
+    },
+    "learn-github-aquasecurity-trivy-operator": {
+      "learning_id": "learn-github-aquasecurity-trivy-operator",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "aquasecurity/trivy-operator",
+      "repository": "aquasecurity/trivy-operator",
+      "slug": "aquasecurity-trivy-operator",
+      "platform": "github",
+      "source_url": "https://github.com/aquasecurity/trivy-operator",
+      "source_version": "afd392c9",
+      "content_hash": "20dd5e9470cf3d05463df896222eee4c5501a489720bc5072c9a3b7610ed0cd3",
+      "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-operator-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-operator-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7302,
+          "title": "build(deps): bump ubi9/ubi-minimal in /build/trivy-operator",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T15:12:29.042Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-7302": {
+      "learning_id": "rule-7302",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 7302,
+      "title": "build(deps): bump ubi9/ubi-minimal in /build/trivy-operator",
+      "source_url": "https://github.com/aquasecurity/trivy-operator",
+      "source_version": "afd392c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:12:29.042Z"
+    },
+    "candidate_directive-build-deps-bump-ubi9-ubi-minimal-in-build-trivy-operator": {
+      "item_id": "candidate_directive-build-deps-bump-ubi9-ubi-minimal-in-build-trivy-operator",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SVR8-build-deps-bump-ubi9-ubi-minimal-in-build-trivy-operator.md",
+      "title": "build(deps): bump ubi9/ubi-minimal in /build/trivy-operator",
+      "repository": "aquasecurity/trivy-operator",
+      "source_version": "afd392c9",
+      "content_hash": "5176fe1ca87c425cb84c9b32e03760b0ffb55bed4d623626cc8a7bd3140d2332",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:12:29.637Z"
+    },
+    "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-aquasecurity-trivy-operator-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aquasecurity-trivy-operator-architecture-intelligence-aquasecurity-trivy-operato.md",
+      "title": "Architecture Intelligence: aquasecurity/trivy-operator Core Invariants",
+      "repository": "aquasecurity/trivy-operator",
+      "source_version": "afd392c9",
+      "content_hash": "8f06bc2ad2b043c27cc03799bd55176426ebc9ed96272a06d801dca04c0966e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:12:29.896Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-operator": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-operator",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/aquasecurity-trivy-operator-verification-protocol-empirical-defect-shield-for-aq.md",
+      "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy-operator",
+      "repository": "aquasecurity/trivy-operator",
+      "source_version": "afd392c9",
+      "content_hash": "560122a50430ab52c0f94a2ee03a68ed4a7245195dbaee79dd1f4046ae6d02df",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T15:12:30.146Z"
+    },
+    "rule-12783": {
+      "learning_id": "rule-12783",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12783,
+      "title": "Empirical Invariant Guard in hosts.go",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "b706ecb3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:12:33.670Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-hosts-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-hosts-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZBO-empirical-invariant-guard-in-hosts-go.md",
+      "title": "Empirical Invariant Guard in hosts.go",
+      "repository": "gravitl/netmaker",
+      "source_version": "b706ecb3",
+      "content_hash": "464a4d2c02772061482efa284706ebd304e84980400fbd5665eed643a54ffaef",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T15:12:34.261Z"
+    },
+    "rule-12784": {
+      "learning_id": "rule-12784",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12784,
+      "title": "bump calamine to 0.40; excel --error-format formula|both on ODS",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "72c4b1d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:12:37.669Z"
+    },
+    "candidate_directive-bump-calamine-to-0-40-excel-error-format-formula-both-on-ods": {
+      "item_id": "candidate_directive-bump-calamine-to-0-40-excel-error-format-formula-both-on-ods",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T2EZ-bump-calamine-to-0-40-excel-error-format-formula-both-on-ods.md",
+      "title": "bump calamine to 0.40; excel --error-format formula|both on ODS",
+      "repository": "dathere/qsv",
+      "source_version": "72c4b1d7",
+      "content_hash": "bdb1871970e217842d370a039d757a38d9966654659b0a8cd3db0efbd07e1a79",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:12:38.271Z"
+    },
+    "candidate_directive-settings-give-the-all-settings-button-more-room": {
+      "item_id": "candidate_directive-settings-give-the-all-settings-button-more-room",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UGZT-settings-give-the-all-settings-button-more-room.md",
+      "title": "settings): give the All Settings button more room",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a188dfd13d0bfd76a3ee9ae242037df5c8d2b5d15f03df02e1e59aa5bbabb78",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T15:13:43.827Z"
     }
   },
   "ai-builder-brain": {

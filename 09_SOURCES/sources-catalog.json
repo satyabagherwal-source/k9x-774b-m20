@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e391f140",
+    "sourceVersion": "72c4b1d7",
     "license": "NOASSERTION",
-    "contentHash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
-    "lastHarvestedAt": "2026-12-07T12:55:36.177Z",
+    "contentHash": "a53dd2aaf3b35816457cab9a07670acc218804924ae02f1f7b86bb0553c42e28",
+    "lastHarvestedAt": "2026-12-07T15:12:37.967Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "537f03ee",
+    "sourceVersion": "b706ecb3",
     "license": "NOASSERTION",
-    "contentHash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
-    "lastHarvestedAt": "2026-12-03T21:01:52.665Z",
+    "contentHash": "aa2e685939130c7b8292ae920f367e9d029c9037f50776ffd91e356f8bb3bdce",
+    "lastHarvestedAt": "2026-12-07T15:12:33.963Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "be07f81b",
+    "sourceVersion": "6656d61f",
     "license": "GPL-3.0",
-    "contentHash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
-    "lastHarvestedAt": "2026-12-04T21:40:20.173Z",
+    "contentHash": "07bb43071ecd0766b71ed8a368f20486bea841e7843791afc6fb5f40a71c613c",
+    "lastHarvestedAt": "2026-12-07T15:12:27.331Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {
@@ -9963,10 +9963,10 @@
     "repository": "sveltejs/svelte",
     "platform": "github",
     "sourceUrl": "https://github.com/sveltejs/svelte",
-    "sourceVersion": "43ae2ffc",
+    "sourceVersion": "09b3f114",
     "license": "MIT",
-    "contentHash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
-    "lastHarvestedAt": "2026-12-03T07:45:30.671Z",
+    "contentHash": "95563db55e81aaf9b405654f8c070dc5716e4d933e1c470d9aee1af883b56e60",
+    "lastHarvestedAt": "2026-12-07T15:12:25.305Z",
     "learningId": "learn-github-sveltejs-svelte"
   },
   "solidjs-solid": {
@@ -12103,10 +12103,10 @@
     "repository": "aquasecurity/trivy-operator",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy-operator",
-    "sourceVersion": "689215dd",
+    "sourceVersion": "afd392c9",
     "license": "Apache-2.0",
-    "contentHash": "d3c6f2e44bff092c8c0174c02a063c61f491d2194393cad2b744bbb851cb1764",
-    "lastHarvestedAt": "2026-11-11T12:53:34.234Z",
+    "contentHash": "20dd5e9470cf3d05463df896222eee4c5501a489720bc5072c9a3b7610ed0cd3",
+    "lastHarvestedAt": "2026-12-07T15:12:29.350Z",
     "learningId": "learn-github-aquasecurity-trivy-operator"
   },
   "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "e0fbce1b",
+    "sourceVersion": "11126592",
     "license": "Apache-2.0",
-    "contentHash": "00dc4eafa58364127eb5505dd57fef9200602a45ab5579d4e2a94b54a823521f",
-    "lastHarvestedAt": "2026-12-06T03:47:06.550Z",
+    "contentHash": "59afb6c769d5f07c6a301ccb6a4f5fe3a6d8da3fc4c255f6d96b782c2fad1147",
+    "lastHarvestedAt": "2026-12-07T15:12:24.706Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
