@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:01:22.980Z",
+  "last_updated": "2026-12-07T01:11:39.280Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T01:01:21.355Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-07T01:01:19.746Z",
+      "processed_at": "2026-12-07T01:11:38.097Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-06T19:08:04.932Z",
+      "processed_at": "2026-12-07T01:11:35.766Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1658,7 +1658,7 @@
       "staged_for_review": 1
     },
     "skyhook-io-radar-learnings.md": {
-      "processed_at": "2026-12-06T00:25:09.934Z",
+      "processed_at": "2026-12-07T01:11:34.485Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4513,7 +4513,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8472,
+  "total_dossiers_evaluated": 8475,
   "total_canonical_promoted": 797,
-  "total_staged_for_review": 6334
+  "total_staged_for_review": 6337
 }

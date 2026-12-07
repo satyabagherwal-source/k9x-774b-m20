@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "996c426f",
+    "sourceVersion": "cbd1ad5a",
     "license": "Apache-2.0",
-    "contentHash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
-    "lastHarvestedAt": "2026-12-06T19:07:59.747Z",
+    "contentHash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
+    "lastHarvestedAt": "2026-12-07T01:11:30.723Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "952672f5",
+    "sourceVersion": "67f1489a",
     "license": "Apache-2.0",
-    "contentHash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
-    "lastHarvestedAt": "2026-12-06T00:25:04.483Z",
+    "contentHash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
+    "lastHarvestedAt": "2026-12-07T01:11:26.872Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {

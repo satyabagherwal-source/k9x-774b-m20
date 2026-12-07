@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-MCWK",
-    "timestamp": "2026-12-05T00:36:16.724Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-YRGW",
-    "timestamp": "2026-12-05T00:45:55.472Z",
-    "repository": "ai-coustics/quail-voice-focus",
-    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-    "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-YTDZ",
     "timestamp": "2026-12-05T00:45:57.959Z",
     "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "nezhahq/nezha",
     "learningId": "learn-github-nezhahq-nezha",
     "contentHash": "04a3fe10c5b5b563963567dd1d866b56534d2ac6c1005ac05eafcf60113290e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-RAFM",
+    "timestamp": "2026-12-07T01:11:26.866Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-RDEL",
+    "timestamp": "2026-12-07T01:11:30.717Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

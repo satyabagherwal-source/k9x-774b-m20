@@ -16779,3 +16779,5 @@
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T00:32:08.380Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B110D5F7` [Domain H] | Yes (`a8fa2eb9...`) |
 | `CYCLE-20261207-U9U4` | `2026-12-07T00:45:46.444Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12679` | Yes (`7afbaad6...`) |
 | `CYCLE-20261207-E3AD` | `2026-12-07T01:01:11.077Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12680` | Yes (`04a3fe10...`) |
+| `CYCLE-20261207-RAFM` | `2026-12-07T01:11:26.866Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12681` | Yes (`7031efd4...`) |
+| `CYCLE-20261207-RDEL` | `2026-12-07T01:11:30.717Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12682` | Yes (`0ce3d2df...`) |

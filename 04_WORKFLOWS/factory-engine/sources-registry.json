@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T01:01:17.612Z",
-    "lastVerified": "2026-12-07T01:01:17.612Z",
+    "lastChecked": "2026-12-07T01:11:34.274Z",
+    "lastVerified": "2026-12-07T01:11:34.274Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T00:18:29.877Z",
-    "lastVerified": "2026-12-07T00:18:29.877Z",
+    "lastChecked": "2026-12-07T01:11:30.124Z",
+    "lastVerified": "2026-12-07T01:11:30.124Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1960,12 +1960,12 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T19:07:58.292Z",
-    "lastVerified": "2026-12-06T19:07:58.292Z",
+    "lastChecked": "2026-12-07T01:11:29.218Z",
+    "lastVerified": "2026-12-07T01:11:29.218Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
+    "contentHash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3415,14 +3415,14 @@
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T00:25:03.230Z",
-    "lastVerified": "2026-12-06T00:25:03.230Z",
+    "lastChecked": "2026-12-07T01:11:25.257Z",
+    "lastVerified": "2026-12-07T01:11:25.257Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
+    "contentHash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5042,9 +5042,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-12-04T05:15:45.752Z",
+    "lastChecked": "2026-12-07T01:11:19.963Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-12-04T05:15:45.752Z"
+    "lastVerified": "2026-12-07T01:11:19.963Z"
   },
   "saltstack-salt": {
     "name": "saltstack/salt",
@@ -6258,8 +6258,8 @@
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T17:01:26.327Z",
-    "lastVerified": "2026-12-05T17:01:26.327Z",
+    "lastChecked": "2026-12-07T01:11:14.980Z",
+    "lastVerified": "2026-12-07T01:11:14.980Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -7571,9 +7571,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-05T22:42:29.931Z",
+    "lastChecked": "2026-12-07T01:11:27.628Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-05T22:42:29.931Z"
+    "lastVerified": "2026-12-07T01:11:27.628Z"
   },
   "jhspetersson-fselect": {
     "name": "fselect",
@@ -10189,12 +10189,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crawlcove-crawlcove-robots-txt-tester": {
-    "name": "CrawlCove/robots-txt-tester",
+    "name": "crawlcove-robots-txt-tester",
     "officialUrl": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-02T20:57:21.565Z",
-    "lastVerified": "2026-12-02T20:57:21.565Z",
+    "lastChecked": "2026-12-07T01:11:17.485Z",
+    "lastVerified": "2026-12-07T01:11:17.485Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crawlcove-robots-txt-tester",
@@ -10203,7 +10203,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "01567811"
   },
   "simonschubert-kai": {
     "name": "SimonSchubert/Kai",

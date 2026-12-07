@@ -4,22 +4,22 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "952672f5",
+  "source_version": "67f1489a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T00:25:04.762Z",
+  "timestamp": "2026-12-07T01:11:27.181Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `952672f5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T00:25:04.762Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `67f1489a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T01:11:27.181Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `skyhook-io/radar` (Commit: `952672f5`)
+- **Target Repository**: `skyhook-io/radar` (Commit: `67f1489a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:25:03.230Z  
+> **Harvest Timestamp**: 2026-12-07T01:11:25.257Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4359 stars
+- **Stars / Engagement**: 4367 stars
 
 ---
 
@@ -2346,601 +2346,706 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `952672f5` (2026-12-05)
-**Commit Message**: Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes (#3109)
+### Incident Patch 1: `b4b4e5b5` (2026-12-06)
+**Commit Message**: Fix restart event lane undercounting across time ranges (#3124)
 
 ## Summary
 
-Doc fixes that reach the public site through the weekly radar-docs sync:
+Fixes restart totals in the Metrics tab's restart event lane
+(`RestartEventLane`) dropping sharply — or disappearing entirely — when
+switching to wider time ranges.
 
-- custom relationship rules now have a Settings page in Radar Cloud;
-- the NetworkPolicy drawer shows one card per rule;
-- the in-cluster and sign-in guides were missing a few notes users trip
-over.
+Previously, a steady `CrashLoopBackOff` pod restarting every ~5 minutes
+(~12 restarts/hour) reported `12 total` at `1h` yet only `3 total` at
+`12h` (and could vanish at `7d`). Both backend chart queries and the
+frontend lane now compute monotonic, in-window restart counts from the
+underlying cumulative container restart counter across all time ranges
+and supported metrics backends.
 
-**Merge after the Radar Cloud deploy that ships the Settings section**
-(radar-hub#498, radar-hub-web#550). Until then, the Settings path in
-`configuration.md` doesn't exist for users.
+### Root cause
 
-## What changed
+1. **Rolling `[1h]` query + positive-delta extraction:** Per-pod and
+workload chart queries returned a rolling 1-hour window
+(`changes(kube_pod_container_status_restarts_total{...}[1h])` for KSM,
+`round(increase(kubernetes_io:container_restart_count{...}[1h]))` for
+GKE native), and `RestartEventLane` summed positive point-to-point
+deltas (`dp.value - prev > 0`). Between consecutive steps, the rolling
+count changes by `(restarts entering in (t-step, t]) - (restarts aging
+out 1h earlier)`. Whenever new restarts enter and old restarts age out
+during th
 
-- **`configuration.md`, Rules from Radar Cloud:**
-- Points to **Settings → Integrations → Your resource kinds** (**Add
-rules** / **Edit rules**). The API stays documented for scripts.
-  - Says clusters need Radar 1.22.2 or later to pick rules up.
-- **`integrations.md`, Policy Flow:**
-- Describes the current drawer: pod selector, restricted directions, one
-card per rule.
-- Says that another policy can still allow traffic this one doesn't.
-Kubernetes allows are additive, and the drawer says the same.
-- Replaces the old flow-diagram screenshot with a fixture capture of the
-rule cards.
-- **`in-cluster.md`:**
--
-
-**File**: `docs/authentication.md` (modified, +3/-1)
+**File**: `internal/mcp/tools_diagnose_metrics.go` (modified, +1/-1)
 ```diff
-@@ -266,7 +266,7 @@ radar --auth-mode=proxy \
- 
- Groups can arrive as one comma-separated header or as one header per group, as proxies that forward Kubernetes impersonation headers send them (`groupsHeader: Impersonate-Group`). Radar refuses Kubernetes-reserved `system:` users and groups, except the group `system:authenticated`, which every signed-in user has.
- 
--> **Security:** Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
-+> **Security:** Radar accepts these headers from any client that can reach it. Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
- 
- > **Proxies:** Preserve the browser-facing `Host` header when proxying Radar. Radar accepts changes and pod exec sessions only from its own page, and it recognizes that page by comparing the browser's `Origin` with `Host` (or by `Sec-Fetch-Site`, which browsers send over HTTPS). If your proxy must rewrite `Host`, list the address users open Radar at in `trustedOrigins` (Helm) or `RADAR_TRUSTED_ORIGINS`. See [Changes fail with "Radar refused this request"](in-cluster.md#changes-fail-with-radar-refused-this-request).
- 
-@@ -313,6 +313,8 @@ auth:
-     # scopes: ["openid", "profile", "email", "groups"]  # Default — uncomment to override (e.g., drop "groups" for Google)
- ```
- 
-+**Open Radar at the redirect URL's host.** Sign-in sets a cookie on the address you opened Radar at, and your identity provider sends you back to `redirectURL`, which must be registered with it exactly, including any base path. When the two hosts differ, for example Radar opened through a port-forward to `localhost` while `redirectURL` names `radar.example.com`, the callback has no cookie and sign-in fails with "missing state cookie".
-+
- **Scopes:** by default Radar requests `openid profile email groups` at the authorization endpoint. The `groups` scope is required by Dex, Keycloak, and most IdPs to actually include the groups claim in the ID token. If your IdP rejects unknown scopes (Google in particular doesn't define `groups`), override via `auth.oidc.scopes` / `--auth-oidc-scopes` to drop it or substitute the provider-specific equivalent.
- 
- **Username claim:** by default Radar uses the token's `email` claim as the Kubernetes username, falling back to `sub`. If your API server authenticates the same users with OIDC, set `auth.oidc.usernameClaim` / `--auth-oidc-username-claim` to the claim it maps (`--oidc-username-claim` or `claimMappings.username.claim`), and `usernamePrefix` to its prefix. Otherwise RBAC bindings that work in `kubectl` won't match in Radar. When the claim is set and missing from a token, Radar refuses the login rather than falling back to another claim.
+@@ -231,7 +231,7 @@ func diagnoseMetricsForScope(budgetCtx context.Context, client *prometheus.Clien
+ 		return out
+ 	}
+ 	view, err := prometheus.ResolveChartScope(budgetCtx, prometheus.BoundResolver(client, conn, diagnoseScopeResolverFor(client, client.ResourceCache())),
+-		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.ChartScopeSpan(since, prom.CategoryRestarts)))
++		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.DiagnoseVitalsScopeSpan(since)))
+ 	if client.Closed() {
+ 		out.Error = errMetricsConnectionClosed.Error()
+ 		return out
 ```
 
-**File**: `docs/configuration.md` (modified, +6/-2)
+**File**: `internal/prometheus/chart_scope.go` (modified, +13/-9)
 ```diff
-@@ -1568,8 +1568,12 @@ local files by rule name; a local rule wins. A document Radar can't use leaves
- the previous rules in effect. This is how Radar installed in a cluster gets
- rules, since the chart has no setting for rule files.
- 
--There is no settings page for it yet. Save the document with a personal access
--token:
-+Edit it in Radar Cloud under **Settings → Integrations → Your resource kinds**,
-+with **Add rules** or **Edit rules**. The editor starts from an example and
-+points out problems in the document. Connected clusters running Radar 1.22.2 or later
-+usually pick up a saved change within seconds; older ones ignore these rules.
-+
-+To manage the document from a script, use a personal access token:
- 
- ```bash
- jq -n --rawfile yaml rules.yaml '{yaml: $yaml}' |
-```
-
-**File**: `docs/in-cluster.md` (modified, +20/-1)
-```diff
-@@ -27,9 +27,10 @@ helm upgrade --install radar skyhook/radar -n radar --create-namespace
- Access via port-forward:
- ```bash
- kubectl port-forward svc/radar 9280:9280 -n radar
--open http://localhost:9280
- ```
- 
-+Then open http://localhost:9280 in your browser.
-+
- ## Install from OCI and verify the signature
- 
- Install from Radar's OCI registry when you want to confirm, before the chart
-@@ -306,6 +307,11 @@ ingress forwarding the original `Host`: a controller that rewrites it to the
- Service name or an IP bypasses this check. See
- [HTTP Listener](configuration.md#http-listener).
- 
-+An ingress host left empty routes requests for any hostname. Add the hostname
-+people open Radar at to `allowedHosts`; opening it by IP address needs no
-+entry. `kubectl get ingress radar -n radar` shows the ingress controller's
-+address. On EKS that is usually a load balancer hostname, which needs an entry.
-+
- ### Subpath Ingress (No Strip-Prefix)
- 
- If your ingress forwards `/radar/...` to the Radar service as `/radar/...`, set `basePath` to the same prefix:
-@@ -368,6 +374,13 @@ wire up.
- 
- ### With ingress basic authentication
- 
-+Radar's own authentication stays off (`auth.mode: none`), so everyone who
-+passes the ingress password gets the permissions of Radar's ServiceAccount.
-+Serve the ingress over HTTPS, as the `tls` block below does (see [With TLS](#with-tls-https) for the certificate), so the password isn't sent in clear text, and make
-+sure people can reach Radar only through it: the password doesn't protect the
-+Service or the Pod. For per-user permissions, set up
-+[authentication](authentication.md).
-+
- 1. **Create the auth secret:**
-    ```bash
-    # Install htpasswd if needed: brew install httpd (macOS) or apt install apache2-utils (Linux)
-@@ -398,6 +411,10 @@ wire up.
-          paths:
-            - path: /
-              pathType: Prefix
-+     tls:
-+       - secretName: radar-tls
-+         hosts:
-+           - radar.your-domain.com
-    ```
- 
- 3. **Deploy:**
-@@ -669,6 +686,8 @@ See [Helm Chart README](../deploy/helm/radar/README.md) for all available values
- | `basePath` | URL prefix Radar serves under, e.g. `/radar` for no-strip-prefix subpath ingress | `""` |
- | `mcp.enabled` | Enable MCP server for AI tools | `true` |
- | `mcp.oauth.enabled` | Enable MCP OAuth for single-replica standalone OIDC deployments | `false` |
-+| `usageReporting.enabled` | Send anonymous daily usage stats ([what is sent](usage-stats.md)). Radar never asks in a cluster. Ignored when connected to Radar Cloud | unset (off) |
-+| `hideCloudHints` | Hide Radar Cloud tips in the UI. The Radar Cloud button stays | `false` |
- | `debug.image` | Image for ephemeral debug containers and node debug pods. In built-in restricted PodSecurity namespaces, pod debug containers may retry as the target/pod non-root UID, or UID `65532` by default; point at a compatible mirror for air-gapped / private-registry clusters. | `""` (busybox:latest) |
- | `listPageSize` | Paginate the initial LIST of high-cardinality kinds (Pods, ReplicaSets) on very large clusters that fail to sync; `0` = off, try `2000`. Only used when the apiserver lacks WatchList streaming. | `0` |
- | `timeline.storage` | Event storage (memory/sqlite/postgres) | `memory` |
-```
-
-**File**: `docs/integrations.md` (modified, +3/-3)
-```diff
-@@ -2047,11 +2047,11 @@ The panel shows only what you could read yourself: listing policies and reading
-   <br><em>Dashboard coverage separates enforced protection from the projected result of applying staged policies</em>
- </p>
- 
--**Policy Flow Diagram:** Each NetworkPolicy detail drawer includes a visual flow diagram showing ingress and egress rules as a directional graph — sources on the left, targets on the right, with ports and protocols labeled. Quickly understand what a policy allows without reading YAML.
-+**Policy Flow:** A NetworkPolicy's drawer starts with its pod selector and which directions it restricts, then shows one card per rule: its ports, and the Pods, namespaces and IP ranges it allows, grouped by kind. Long lists fold behind "+N more" and can be filtered and copied. The drawer shows what this one policy allows: other traffic in a restricted direction is denied unless another policy allows it.
- 
- <p align="center">
--  <img src="screenshots/integrations/netpol-flow-diagram.png" alt="Policy Flow Diagram" width="600">
--  <br><em>Policy Flow Diagram — visual representation of ingress and egress rules</em>
-+  <img src="screenshots/integrations/netpol-policy-flow.png" alt="NetworkPolicy Policy Flow: applies to app=api, restricts ingress and egress, and one inbound rule allowing app=web Pods in team=frontend namespaces and 10.0.0.0/8 except 10.0.1.0/24 on TCP 8080 and 9000-9100" width="548">
-+  <br><em>Policy Flow: who the policy applies to, then one card per rule</em>
- </p>
- 
- **Standard NetworkPolicy Detail View:**
-```
-
-**File**: `docs/traffic-calico.md` (modified, +9/-4)
-```diff
-@@ -79,7 +79,8 @@ the second half of that command.
- 
- GKE Standard clusters with network policy enabled run Calico 3.30 or later
- (`calico-node` in `kube-system`), but GKE doesn't run Goldmane. Radar ships a
--manifest that adds it:
-+manifest that adds it. Read the security note below first: this Goldmane runs
-+without TLS.
- 
- ```sh
- kubectl apply -f https://raw.githubusercontent.com/skyhook-io/radar/main/deploy/calico-goldmane/gke.yaml
-@@ -144,12 +145,16 @@ kubectl apply -f https://raw.githubusercontent.com/skyhook-io/radar/main/deploy/
- 
- ### What the setup Job can do
- 
--To read GKE's Calico version from `calico-node` and to roll Goldmane back, the
--Job gets read access to the `calico-node` DaemonSet in `kube-system` and
--update access to the `goldmane` Deployment.
-+To read GKE's Calico version from `calico-node`, point Calico at Goldmane and
-+roll Goldmane back, the Job gets read access to the `calico-node` DaemonSet in
-+`kube-system`, update access to the `goldmane` Deployment, and read and patch
-+access to the cluster-wide `default` FelixConfiguration.
- 
- ### Remove it
- 
-+These commands remove both FelixConfiguration settings the setup wrote. If you
-+had set either one before installing, set it back instead.
-+
- ```sh
- kubectl patch felixconfigurations.crd.projectcalico.org default --type json \
-   -p '[{"op":"remove","path":"/spec/flowLogsGoldmaneServer"},{"op":"remove","path":"/spec/flowLogsFlushInterval"}]'
-```
-
----
-
-### Incident Patch 2: `d24b55f0` (2026-12-05)
-**Commit Message**: deps(go): bump Prometheus to v0.316.0 and align pkg/go.mod with Go 1.27 (#3120)
-
-## Summary
-
-- Bump `github.com/prometheus/prometheus` from `v0.307.3` to `v0.316.0`
-(latest stable, published 2026-11-05) in `pkg/go.mod` and sync `go.mod`
-/ `go.sum`.
-- Clears all 8 open Dependabot alerts (#111–#118: CVE-2026-42154,
-CVE-2026-42151, CVE-2026-44903, CVE-2026-40179 across `pkg/go.mod` and
-`go.mod`). None of the affected Prometheus server/UI/remote-write
-packages are imported by Radar (only `model/labels` and `promql/parser`
-are used), but bumping clears the alerts cleanly.
-- Move `pkg/go.mod` to `go 1.27.4` and `.github/workflows/ci.yml`'s `pkg
-(shared library)` job from Go `1.26` to `1.27` so the entire repo shares
-one Go toolchain.
-- Sync drifted direct deps in `pkg/go.mod` to match root `go.mod`:
-- `golang.org/x/net` `v0.60.0` → `v0.63.0` (also picks up Go vulndb
-`GO-2026-6860` / `GO-2026-6866` HTML parser fixes from `v0.62.0`)
-  - `golang.org/x/sync` `v0.23.0` → `v0.25.0`
-  - `github.com/prometheus/common` `v0.71.0` → `v0.74.0`
-  - `k8s.io/utils` `20260626-...` → `20261023-...`
-- (`github.com/netresearch/go-cron` stays at `v0.15.0` for Velero
-cron-parser parity.)
-- Update `pkg/prom/o
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-2)
-```diff
-@@ -125,8 +125,7 @@ jobs:
-       - name: Set up Go
-         uses: actions/setup-go@v7
-         with:
--          # Exercise pkg with the Go version Radar Hub uses.
--          go-version: '1.26'
-+          go-version: '1.27'
-           cache: false
- 
-       - name: Restore Go caches
-```
-
-**File**: `go.mod` (modified, +21/-21)
-```diff
-@@ -70,7 +70,7 @@ require (
- 
- require (
- 	cel.dev/expr v0.25.3 // indirect
--	cloud.google.com/go/compute/metadata v0.9.0 // indirect
-+	cloud.google.com/go/compute/metadata v0.10.0 // indirect
- 	dario.cat/mergo v1.0.2 // indirect
- 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect
- 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
-@@ -117,20 +117,20 @@ require (
- 	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-ole/go-ole v1.3.0 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
--	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.2 // indirect
-+	github.com/go-openapi/jsonreference v1.0.2 // indirect
-+	github.com/go-openapi/swag v0.29.2 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/conv v0.29.2 // indirect
-+	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/loading v0.29.2 // indirect
-+	github.com/go-openapi/swag/mangling v0.29.2 // indirect
-+	github.com/go-openapi/swag/netutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/pools v0.29.2 // indirect
-+	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
- 	github.com/gobwas/glob v0.2.3 // indirect
- 	github.com/google/btree v1.1.3 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
-@@ -157,7 +157,7 @@ require (
- 	github.com/leaanthony/u v1.1.1 // indirect
- 	github.com/lib/pq v1.12.3 // indirect
- 	github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de // indirect
--	github.com/mattn/go-colorable v0.1.15 // indirect
-+	github.com/mattn/go-colorable v0.1.16 // indirect
- 	github.com/mattn/go-isatty v0.0.24 // indirect
- 	github.com/mattn/go-runewidth v0.0.19 // indirect
- 	github.com/mitchellh/copystructure v1.2.0 // indirect
-@@ -178,7 +178,7 @@ require (
- 	github.com/pkg/errors v0.9.1 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/prometheus/procfs v0.22.0 // indirect
--	github.com/prometheus/prometheus v0.307.3 // indirect
-+	github.com/prometheus/prometheus v0.316.0 // indirect
- 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
- 	github.com/rivo/uniseg v0.4.7 // indirect
- 	github.com/robfig/cron v1.2.0 // indirect
-@@ -203,14 +203,14 @@ require (
- 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
- 	go.opentelemetry.io/otel v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
--	go.uber.org/atomic v1.11.0 // indirect
-+	go.uber.org/atomic v1.12.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/crypto v0.59.0 // indirect
--	golang.org/x/exp v0.0.0-20260718201538-764159d718ef // indirect
-+	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
- 	golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028 // indirect
--	google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20261019180522-ce908d29299b // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	gopkg.in/yaml.v3 v3.0.1 // indirect
-```
-
-**File**: `go.sum` (modified, +85/-84)
-```diff
-@@ -1,12 +1,12 @@
- cel.dev/expr v0.25.3 h1:A2jO8jwOugrrovveCWfj0KEZOfqiLgAcwjpHPhzIGw0=
- cel.dev/expr v0.25.3/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
- cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
--cloud.google.com/go/auth v0.19.0 h1:DGYwtbcsGsT1ywuxsIoWi1u/vlks0moIblQHgSDgQkQ=
--cloud.google.com/go/auth v0.19.0/go.mod h1:2Aph7BT2KnaSFOM0JDPyiYgNh6PL9vGMiP8CUIXZ+IY=
--cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
--cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
--cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
--cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
-+cloud.google.com/go/auth/oauth2adapt v0.3.0 h1:FY8oSZpCYoUNv6QxVODuMjQz4IlSOVeiQtZ08vLPz88=
-+cloud.google.com/go/auth/oauth2adapt v0.3.0/go.mod h1:7+2uCm7++XFO+/lN06c2HXpDXb/NMNn2/UwyBPbTnkk=
-+cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
-+cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
- dario.cat/mergo v1.0.2 h1:85+piFYR1tMbRrLcDwR18y4UKJ3aH1Tbzi24VRW1TK8=
- dario.cat/mergo v1.0.2/go.mod h1:E/hbnu0NxMFBjpMIE34DRGLWqDy0g5FuKDhCb31ngxA=
- filippo.io/edwards25519 v1.1.0 h1:FNf4tywRC1HmFuKW5xopWpigGjJKiJSV0Cqo0cJWDaA=
-@@ -15,16 +15,16 @@ git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 h1:N3IGoHHp9pb6mj1cbXbuaSXV/UMKwmbKLf
- git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3/go.mod h1:QtOLZGz8olr4qH2vWK0QH0w0O4T9fEIjMuWpKUsH7nc=
- github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6 h1:He8afgbRMd7mFxO99hRNu+6tazq8nFF9lIwo9JFroBk=
- github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6/go.mod h1:8o94RPi1/7XTJvwPpRSzSUedZrtlirdB3r9Z20bi2f8=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0 h1:aokoqcHvaGjiM3VpjKDfMMnF/8epJ+Q1HLJ7CudztqE=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0/go.mod h1:/WYEx9pcM9Y+Dd/APJaNlSvVSvzl54rrMdZT5+Oi2LM=
--github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.14.0 h1:CU4+EJeJi3TKYWEcYuSdWsjzw0nVsK/H0MSQOiPcymU=
--github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.14.0/go.mod h1:q0+UTSRvShwUCrR/s5HtyInYphN7Wvxb7snFM3u+SLA=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0 h1:fhqpLE3UEXi9lPaBRpQ6XuRW0nU7hgg4zlmZZa+a9q4=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0/go.mod h1:7dCRMLwisfRH3dBupKeNCioWYUZ4SS09Z14H+7i8ZoY=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
-+github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
-+github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
- github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c h1:udKWzYgxTojEKWjV8V+WSxDXJ4NFATAsZjh8iIbsQIg=
- github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c/go.mod h1:xomTg63KZ2rFqZQzSB4Vz2SUXa1BpHTVz9L5PTmPC4E=
--github.com/AzureAD/microsoft-authentication-library-for-go v1.7.2 h1:RHK7bS+HQMslb1sZpAokUt+zTVmue0hKSs2C791hhzU=
--github.com/AzureAD/microsoft-authentication-library-for-go v1.7.2/go.mod h1:HKpQxkWaGLJ+D/5H8QRpyQXA1eKjxkFlOMwck5+33Jk=
-+github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 h1:0O6j18nQDoIff6/mtosT5LNU2WehEwp+LqfX6699oqY=
-+github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1/go.mod h1:xdYAf5bjkOpsd3auA8riiJW4vneBubt9caavL7626jQ=
- github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
- github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
- github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
-@@ -175,40 +175,40 @@ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
- github.com/go-ole/go-ole v1.3.0 h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=
- github.com/go-ole/go-ole v1.3.0/go.mod h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
--github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
--gi
-```
-
-**File**: `pkg/go.mod` (modified, +34/-36)
-```diff
-@@ -1,16 +1,18 @@
- module github.com/skyhook-io/radar/pkg
- 
--go 1.26.0
-+go 1.27.4
- 
- require (
- 	github.com/google/uuid v1.6.0
- 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
- 	github.com/netresearch/go-cron v0.15.0
--	github.com/prometheus/prometheus v0.307.3
-+	github.com/prometheus/client_model v0.6.3
-+	github.com/prometheus/common v0.74.0
-+	github.com/prometheus/prometheus v0.316.0
- 	github.com/robfig/cron v1.2.0
- 	github.com/robfig/cron/v3 v3.0.1
--	golang.org/x/net v0.60.0
--	golang.org/x/sync v0.23.0
-+	golang.org/x/net v0.63.0
-+	golang.org/x/sync v0.25.0
- 	k8s.io/api v0.37.3
- 	k8s.io/apimachinery v0.37.3
- 	k8s.io/client-go v0.37.3
-@@ -19,60 +21,56 @@ require (
- 	k8s.io/klog/v2 v2.140.0
- 	k8s.io/kubectl v0.37.3
- 	k8s.io/streaming v0.37.3
-+	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
- 	sigs.k8s.io/yaml v1.6.0
+@@ -18,8 +18,8 @@ import (
+ const (
+ 	chartImplicitLookback = 5 * time.Minute
+ 	chartRateWindow       = 5 * time.Minute
+-	// Restart charts read changes()/increase() over an hour.
+-	chartRestartsWindow = time.Hour
++	// Diagnose vitals read trailing-hour restart increase() over an hour.
++	diagnoseRestartsWindow = time.Hour
  )
  
- require (
- 	github.com/beorn7/perks v1.0.1 // indirect
- 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
--	github.com/dennwc/varint v1.0.0 // indirect
--	github.com/grafana/regexp v0.0.0-20250905093917-f7b3be9d1853 // indirect
--	github.com/prometheus/client_golang v1.23.2 // indirect
--	github.com/prometheus/procfs v0.21.0 // indirect
--	go.uber.org/atomic v1.11.0 // indirect
--)
--
--require (
- 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
-+	github.com/dennwc/varint v1.0.0 // indirect
- 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
- 	github.com/fxamacker/cbor/v2 v2.9.1 // indirect
--	github.com/go-logr/logr v1.4.3 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
--	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.27.1 // indirect
--	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
--	github.com/go-openapi/swag/conv v0.27.1 // indirect
--	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
--	github.com/go-openapi/swag/jsonutils v0.27.1 // indirect
--	github.com/go-openapi/swag/loading v0.27.1 // indirect
--	github.com/go-openapi/swag/mangling v0.27.1 // indirect
--	github.com/go-openapi/swag/netutils v0.27.1 // indirect
--	github.com/go-openapi/swag/pools v0.27.1 // indirect
--	github.com/go-openapi/swag/stringutils v0.27.1 // indirect
--	github.com/go-openapi/swag/typeutils v0.27.1 // indirect
--	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
-+	github.com/go-logr/logr v1.4.4 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.2 // indirect
-+	github.com/go-openapi/jsonreference v1.0.2 // indirect
-+	github.com/go-openapi/swag v0.29.2 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/conv v0.29.2 // indirect
-+	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/loading v0.29.2 // indirect
-+	github.com/go-openapi/swag/mangling v0.29.2 // indirect
-+	github.com/go-openapi/swag/netutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/pools v0.29.2 // indirect
-+	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
- 	github.com/google/gnostic-models v0.7.0 // indirect
-+	github.com/grafana/regexp v0.0.0-20250905093917-f7b3be9d1853 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
- 	github.com/moby/spdystream v0.5.1 // indirect
- 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
- 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-+	github.com/pandatix/go-abnf v0.5.5 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
--	github.com/prometheus/client_model v0.6.3
--	github.com/prometheus/common v0.71.0
-+	github.com/prometheus/client_golang v1.25.0 // indirect
-+	github.com/prometheus/procfs v0.22.0 // indirect
- 	github.com/x448/float16 v0.8.4 // indirect
--	go.yaml.in/yaml/v2 v2.4.4 // indirect
-+	go.uber.org/atomic v1.12.0 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
--	golang.org/x/oauth2 v0.36.0 // indirect
--	golang.org/x/sys v0.48.0 // indirect
--	golang.org/x/term v0.46.0 // indirect
--	golang.org/x/text v0.42.0 // indirect
--	golang.org/x/time v0.15.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
-+	golang.org/x/sys v0.50.0 // indirect
-+	golang.org/x/term v0.48.0 // indirect
-+	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/time v0.16.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
--	k8s.io/utils v0.0.0-20260626114624-be93311217bd
- 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
- 	sigs.k8s.io/randfill v1.0.0 // indirect
- 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
-```
-
-**File**: `pkg/go.sum` (modified, +148/-139)
-```diff
-@@ -1,51 +1,55 @@
--cloud.google.com/go/auth v0.16.5 h1:mFWNQ2FEVWAliEQWpAdH80omXFokmrnbDhUS9cBywsI=
--cloud.google.com/go/auth v0.16.5/go.mod h1:utzRfHMP+Vv0mpOkTRQoWD2q3BatTOoWbA7gCc2dUhQ=
--cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
--cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
--cloud.google.com/go/compute/metadata v0.8.4 h1:oXMa1VMQBVCyewMIOm3WQsnVd9FbKBtm8reqWRaXnHQ=
--cloud.google.com/go/compute/metadata v0.8.4/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.19.1 h1:5YTBM8QDVIBN3sxBil89WfdAAqDZbyJTgh688DSxX5w=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.19.1/go.mod h1:YD5h/ldMsG0XiIw7PdyNhLxaM317eFh5yNLccNfGdyw=
--github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.12.0 h1:wL5IEG5zb7BVv1Kv0Xm92orq+5hB5Nipn3B5tn4Rqfk=
--github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.12.0/go.mod h1:J7MUC/wtRpfGVbQ5sIItY5/FuVWmvzlY21WAOfQnq/I=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.11.2 h1:9iefClla7iYpfYWdzPCRDozdmndjTm8DXdpCzPajMgA=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.11.2/go.mod h1:XtLgD3ZD34DAaVIIAyG3objl5DynM3CQ/vMcbBNJZGI=
--github.com/AzureAD/microsoft-authentication-library-for-go v1.5.0 h1:XkkQbfMyuH2jTSjQjSoihryI8GINRcs4xp8lNawg0FI=
--github.com/AzureAD/microsoft-authentication-library-for-go v1.5.0/go.mod h1:HKpQxkWaGLJ+D/5H8QRpyQXA1eKjxkFlOMwck5+33Jk=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
-+cloud.google.com/go/auth/oauth2adapt v0.3.0 h1:FY8oSZpCYoUNv6QxVODuMjQz4IlSOVeiQtZ08vLPz88=
-+cloud.google.com/go/auth/oauth2adapt v0.3.0/go.mod h1:7+2uCm7++XFO+/lN06c2HXpDXb/NMNn2/UwyBPbTnkk=
-+cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
-+cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
-+github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
-+github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
-+github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 h1:0O6j18nQDoIff6/mtosT5LNU2WehEwp+LqfX6699oqY=
-+github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1/go.mod h1:xdYAf5bjkOpsd3auA8riiJW4vneBubt9caavL7626jQ=
- github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=
- github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b/go.mod h1:fvzegU4vN3H1qMT+8wDmzjAcDONcgo2/SZ/TyfdUOFs=
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPdPJAN/hZIm0C4OItdklCFmMRWYpio=
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
--github.com/aws/aws-sdk-go-v2 v1.39.2 h1:EJLg8IdbzgeD7xgvZ+I8M1e0fL0ptn/M47lianzth0I=
--github.com/aws/aws-sdk-go-v2 v1.39.2/go.mod h1:sDioUELIUO9Znk23YVmIk86/9DOpkbyyVb1i/gUNFXY=
--github.com/aws/aws-sdk-go-v2/config v1.31.12 h1:pYM1Qgy0dKZLHX2cXslNacbcEFMkDMl+Bcj5ROuS6p8=
--github.com/aws/aws-sdk-go-v2/config v1.31.12/go.mod h1:/MM0dyD7KSDPR+39p9ZNVKaHDLb9qnfDurvVS2KAhN8=
--github.com/aws/aws-sdk-go-v2/credentials v1.18.16 h1:4JHirI4zp958zC026Sm+V4pSDwW4pwLefKrc0bF2lwI=
--github.com/aws/aws-sdk-go-v2/credentials v1.18.16/go.mod h1:qQMtGx9OSw7ty1yLclzLxXCRbrkjWAM7JnObZjmCB7I=
--github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.9 h1:Mv4Bc0mWmv6oDuSWTKnk+wgeqPL5DRFu5bQL9BGPQ8Y=
--github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.9/go.mod h1:IKlKfRppK2a1y0gy1yH6zD+yX5uplJ6UuPlgd48dJiQ=
--github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.9 h1:se2vOWGD3dWQUtfn4wEjRQJb1HK1XsNIt825gskZ970=
--github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.9/go.mod h1:hijCGH2VfbZQxqCDN7bwz/4dzxV+hkyhjawAtdPWKZA=
--github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.9 h1:6RBnKZLkJM4hQ+kN6E7yWFveOTg8NLPHAkqrs4ZPlTU=
--github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.9/go.mod h1:V9rQKRmK7AWuEsOMnHzKj8WyrIir1yUJbZxDuZLFvXI=
--github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3 h1:bIqFDwgGXXN1Kpp99pDOdKMTTb5d2KyU5X/BZxjOkRo=
--github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3/go.mod h1:H5O/EsxDWyU+LP/V8i5sm8cxoZgc2fdNR9bxlOFrQTo=
--github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.1 h1:oegbebPEMA/1Jny7kvwejowCaHz1FWZAQ94WXFNCyTM=
--github.com/aws/aws-sd
-```
-
-**File**: `pkg/prom/openobserve/collector_test.go` (modified, +1/-3)
-```diff
-@@ -4,8 +4,6 @@ import (
- 	"errors"
- 	"strings"
- 	"testing"
--
--	"github.com/prometheus/prometheus/promql/parser"
- )
+ // ChartScopeResolver decides a view scope; production wraps
+@@ -45,13 +45,17 @@ func BoundResolver(client *Client, conn ConnectionSnapshot, resolve ChartScopeRe
+ }
  
- const uidA = "80fe77fa-9593-40e9-ad9c-9c3689666f11"
-@@ -72,7 +70,7 @@ func TestCollectorTranslatesRadarQueries(t *testing.T) {
- 			if got != tc.want {
- 				t.Fatalf("Rewrite(%q)\n got  %s\n want %s", tc.in, got, tc.want)
- 			}
--			if _, err := parser.ParseExpr(got); err != nil {
-+			if _, err := promqlParser.ParseExpr(got); err != nil {
- 				t.Fatalf("output does not parse: %v", err)
- 			}
- 			assertEverySelectorScoped(t, got, "k8s_cluster", "cluster1")
+ // ChartScopeSpan is what a chart query reads: the range, the query's own
+-// window, and the store's implicit lookback for plain selectors.
+-func ChartScopeSpan(chartRange time.Duration, category prom.MetricCategory) time.Duration {
+-	window := chartRateWindow
+-	if category == prom.CategoryRestarts {
+-		window = chartRestartsWindow
+-	}
+-	return chartRange + window + chartImplicitLookback
++// 5m window (rate or last_over_time), and the store's implicit lookback for
++// plain selectors.
++func ChartScopeSpan(chartRange time.Duration, _ prom.MetricCategory) time.Duration {
++	return chartRange + chartRateWindow + chartImplicitLookback
++}
++
++// DiagnoseVitalsScopeSpan is what the diagnose vitals queries read: the
++// range, the trailing-1h restarts increase() window, and the store's implicit
++// lookback.
++func DiagnoseVitalsScopeSpan(since time.Duration) time.Duration {
++	return since + diagnoseRestartsWindow + chartImplicitLookback
+ }
+ 
+ func chartMetrics(kind string, category prom.MetricCategory, subject, anchorLabel, anchorNamespace string, anchors []string) []ViewMetric {
 ```
 
-**File**: `pkg/prom/openobserve/guard_test.go` (modified, +1/-1)
+**File**: `internal/prometheus/chart_scope_test.go` (modified, +18/-4)
 ```diff
-@@ -133,7 +133,7 @@ func TestRewriteEveryAggregationKeepsForcedLabels(t *testing.T) {
- 		if err != nil {
- 			t.Fatalf("Rewrite(%q): %v", q, err)
- 		}
--		expr, err := parser.ParseExpr(out)
-+		expr, err := promqlParser.ParseExpr(out)
- 		if err != nil {
- 			t.Fatal(err)
- 		}
+@@ -65,7 +65,7 @@ type twoClusterStore struct {
+ 	answer  func(query string) (*prom.QueryResult, error)
+ }
+ 
+-func (s *twoClusterStore) QueryRange(_ context.Context, query string, _, _ time.Time, _ time.Duration) (*prom.QueryResult, error) {
++func (s *twoClusterStore) QueryRange(_ context.Context, query string, start, end time.Time, _ time.Duration) (*prom.QueryResult, error) {
+ 	s.mu.Lock()
+ 	s.queries = append(s.queries, query)
+ 	s.mu.Unlock()
+@@ -76,6 +76,15 @@ func (s *twoClusterStore) QueryRange(_ context.Context, query string, _, _ time.
+ 	if allSelectorsCarry(query, checkedClusterAFilter) {
+ 		value = 1
+ 	}
++	if strings.Contains(query, prom.MetricContainerRestarts) {
++		return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{{
++			Labels: map[string]string{},
++			DataPoints: []prom.DataPoint{
++				{Timestamp: start.Unix(), Value: 0},
++				{Timestamp: end.Unix(), Value: value},
++			},
++		}}}, nil
++	}
+ 	return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{vec(map[string]string{}, value)}}, nil
+ }
+ 
+@@ -178,7 +187,7 @@ func TestChartsTwoClustersKeepToThisCluster(t *testing.T) {
+ 				}
+ 			}
+ 			for _, r := range results {
+-				if len(r.Series) != 1 || r.Series[0].DataPoints[0].Value != 1 {
++				if len(r.Series) != 1 || len(r.Series[0].DataPoints) == 0 || r.Series[0].DataPoints[len(r.Series[0].DataPoints)-1].Value != 1 {
+ 					t.Errorf("values mixed with the other cluster: %+v", r.Series)
+ 				}
+ 			}
+@@ -295,7 +304,12 @@ func TestChartsPartialAnswersAreMarked(t *testing.T) {
+ 	for _, tc := range chartCases() {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			store := &twoClusterStore{answer: func(string) (*prom.QueryResult, error) {
+-				return &prom.QueryResult{ResultType: "matrix", Series: []prom.Series{vec(map[string]string{}, 1)}, Annotations: prom.QueryAnnotations{Partial: true}}, nil
++				now := time.Now().Unix()
++				return &prom.QueryResult{
++					ResultType:  "matrix",
++					Series:      []prom.Series{{Labels: map[string]string{}, DataPoints: []prom.DataPoint{{Timestamp: now, Value: 1}}}},
++					Annotations: prom.QueryAnnotations{Partial: true},
++				}, nil
+ 			}}
+ 			results, _, partial, err := tc.run(context.Background(), chartDeps{q: store, resolve: resolve})
+ 			if err != nil {
+@@ -402,7 +416,7 @@ func TestChartScopeRequestsAnchorOnLiveObjects(t *testing.T) {
+ 			`container_memory_working_set_bytes{namespace="shop",pod=~"api-1"}[4200s]`,
+ 		}},
+ 		{"pod restarts", podChartScopeRequest("shop", "api-1", prom.CategoryRestarts, time.Hour, cache), []string{
+-			`kube_pod_container_status_restarts_total{namespace="shop",pod=~"api-1"}[7500s]`,
++			`kube_pod_container_status_restarts_total{namespace="shop",pod=~"api-1"}[4200s]`,
+ 		}},
+ 		{"node memory", nodeChartScopeRequest("ip-10-0-0-1.ec2.internal", prom.CategoryMemory, time.Hour, cache), []string{
+ 			`node_memory_MemTotal_bytes{instance=~"ip-10-0-0-1\\.ec2\\.internal(:[0-9]+)?",instance=~"(ip-10-0-0-1\\.ec2\\.internal)(:[0-9]+)?"}`,
 ```
 
-**File**: `pkg/prom/openobserve/legacy.go` (modified, +1/-1)
+**File**: `internal/prometheus/gke_charts.go` (modified, +6/-74)
 ```diff
-@@ -111,7 +111,7 @@ func (t *RewritingTransport) checkLegacyScopable(ctx context.Context, exprs []st
- 	var pairs []pair
- 	seen := map[pair]bool{}
- 	for _, q := range exprs {
--		expr, err := parser.ParseExpr(q)
-+		expr, err := promqlParser.ParseExpr(q)
- 		if err != nil {
- 			return fmt.Errorf("openobserve: rewritten query does not parse: %w", err)
+@@ -24,11 +24,9 @@ func (g *gkeMetrics) chart(ctx context.Context, kind, namespace, name string, ca
+ 		return ChartAnswer{}, errChartQuery{err}
+ 	}
+ 	if pods != nil {
+-		trimGKEPodHistory(r, pods.Created, category)
++		trimGKEPodHistory(r, pods.Created)
+ 		if category == prom.CategoryRestarts {
+-			if err := g.addYoungPodRestarts(ctx, r, *pods, start, end, step); err != nil {
+-				return ChartAnswer{}, errChartQuery{err}
+-			}
++			r = normalizeRestartCounterResult(r, pods, start, end, 5*time.Minute)
  		}
+ 	}
+ 	if g.owner != nil && g.owner.gkeChartStore() != g {
+@@ -37,73 +35,11 @@ func (g *gkeMetrics) chart(ctx context.Context, kind, namespace, name string, ca
+ 	return ChartAnswer{Result: r, Query: q, Partial: incompleteResult(r)}, nil
+ }
+ 
+-// Before a Pod has lived an hour, its current cumulative counter already
+-// covers the entire part of the rolling hour during which it existed. Reading
+-// the counter avoids mixing in a previous incarnation and losing early crashes.
+-func (g *gkeMetrics) addYoungPodRestarts(ctx context.Context, r *prom.QueryResult, scope PodScope, start, end time.Time, step time.Duration) error {
+-	young := scope
+-	young.CurrentPods = nil
+-	first, last := end, start
+-	for _, pod := range scope.CurrentPods {
+-		created := scope.Created[pod]
+-		if !created.IsZero() && created.Before(end) && !created.Add(time.Hour).Before(start) {
+-			young.CurrentPods = append(young.CurrentPods, pod)
+-			if created.Before(first) {
+-				first = created
+-			}
+-			if until := created.Add(time.Hour); until.After(last) {
+-				last = until
+-			}
+-		}
+-	}
+-	if len(young.CurrentPods) == 0 {
+-		return nil
+-	}
+-	q := g.chartQuery(scope.Kind, scope.Namespace, scope.Name, gkeRestartsSinceCreation, &young)
+-	if len(q) > prom.MaxWorkloadQueryBytes {
+-		return prom.ErrWorkloadQueryTooLarge
+-	}
+-	if first.After(start) {
+-		start = start.Add(first.Sub(start).Truncate(step))
+-	}
+-	if last.Before(end) {
+-		end = last
+-	}
+-	early, err := g.store.QueryRange(ctx, q, start, end, step)
+-	if err != nil {
+-		return err
+-	}
+-	r.Annotations.Partial = incompleteResult(r) || incompleteResult(early)
+-	byPod := map[string]int{}
+-	for i, s := range r.Series {
+-		byPod[s.Labels["pod"]] = i
+-	}
+-	for _, s := range early.Series {
+-		created := young.Created[s.Labels["pod"]]
+-		if created.IsZero() {
+-			continue
+-		}
+-		points := slices.DeleteFunc(s.DataPoints, func(p prom.DataPoint) bool {
+-			return p.Timestamp <= created.Add(time.Minute).Unix() || p.Timestamp > created.Add(time.Hour).Unix()
+-		})
+-		if len(points) == 0 {
+-			continue
+-		}
+-		if i, ok := byPod[s.Labels["pod"]]; ok {
+-			r.Series[i].DataPoints = append(points, r.Series[i].DataPoints...)
+-		} else {
+-			s.DataPoints = points
+-			r.Series = append(r.Series, s)
+-		}
+-	}
+-	return nil
+-}
+-
+ const gkeCurrentPodHistory = "GKE system metrics cover the workload’s current Pods. Samples from before each Pod’s creation and its first five minutes are excluded."
+ 
+ func (g *gkeMetrics) workloadPanel(ctx context.Context, scope PodScope, category prom.MetricCategory, start, end time.Time, step time.Duration) workloadMetricPanel {
+ 	query := g.chartQuery(scope.Kind, scope.Namespace, scope.Name, category, &scope)
+-	panel := queryWorkloadPanel(ctx, gkePodReader{g, scope.Created, category}, query, nil, prom.CategoryUnit(category), start, end, step, true)
++	panel := queryWorkloadPanel(ctx, gkePodReader{g, scope.Created}, query, nil, prom.CategoryUnit(category), start, end, step, true)
+ 	if panel.State == "available" && len(panel.Series) < scope.CurrentTotal {
+ 		panel.State = "partial"
+ 		panel.Reason = fmt.Sprintf("GKE reported %d of %d current Pod names in this time range.", len(panel.Series), scope.CurrentTotal)
+@@ -147,11 +83,8 @@ func (g *gkeMetrics) workload(ctx context.Context, scope PodScope, start, end ti
+ 
+ // A range evaluation can carry forward an old gauge or include earlier counter
+ // samples. Exclude its entire lookback after a Pod name is reused.
+-func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time, category prom.MetricCategory) {
++func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time) {
+ 	lookback := 5 * time.Minute
+-	if category == prom.CategoryRestarts {
+-		lookback = time.Hour
+-	}
+ 	for i, series := range r.Series {
+ 		at := created[series.Labels["pod"]]
+ 		if at.IsZero() {
+@@ -166,8 +99,7 @@ func trimGKEPodHistory(r *prom.QueryResult, created map[string]time.Time, catego
+ 
+ type gkePodReader struct {
+ 	*gkeMetrics
+-	created  map[string]time.Time
+-	category prom.MetricCategory
++	created map[string]time.Time
+ }
+ 
+ func (g gkePodReader) QueryRange(ctx context.Context, q string, start, end time.Time, step time.Duration) (*prom.QueryResult, error) {
+@@ -176,7 +108,7 @@ func (g gkePodReader) QueryRange(ctx context.Context, q string, start, end time.
+ 		return nil, prom.ErrPartialResponse
+ 	}
+ 	if err == nil {
+-		trimGKEPodHistory(r, g.created, g.category)
++		trimGKEPodHistory(r, g.created)
+ 	}
+ 	return r, err
+ }
+```
+
+**File**: `internal/prometheus/gke_queries.go` (modified, +7/-5)
+```diff
+@@ -28,8 +28,6 @@ func (g *gkeMetrics) series(resource, metric string, selectors ...string) string
+ 	return "kubernetes_io:" + metric + "{" + strings.Join(all, ",") + "}"
+ }
+ 
+-const gkeRestartsSinceCreation prom.MetricCategory = "restarts_since_creation"
+-
+ func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.MetricCategory, pods *PodScope) string {
+ 	kind = strings.ToLower(kind)
+ 	if kind == "node" {
+@@ -76,10 +74,11 @@ func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.Metr
+ 			// Keep the gauge lookback within the lifetime guard even at coarse evaluation steps.
+ 			expression = "last_over_time(" + expression + "[5m])"
+ 		}
+-	case gkeRestartsSinceCreation:
+-		expression = "last_over_time(" + g.series("k8s_container", "container_restart_count", selectors...) + "[1m])"
+ 	case prom.CategoryRestarts:
+-		expression = "round(increase(" + g.series("k8s_container", "container_restart_count", selectors...) + "[1h]))"
++		// Read the cumulative restart counter with a 5m lookback bound (matching
++		// memory's lifetime guard). gkeMetrics.chart normalizes per container
++		// into monotonic in-window deltas.
++		expression = "last_over_time(" + g.series("k8s_container", "container_restart_count", selectors...) + "[5m])"
+ 	case prom.CategoryNetworkRX, prom.CategoryNetworkTX:
+ 		metric := "pod_network_received_bytes_count"
+ 		if category == prom.CategoryNetworkTX {
+@@ -90,6 +89,9 @@ func (g *gkeMetrics) chartQuery(kind, namespace, name string, category prom.Metr
+ 		return ""
+ 	}
+ 	if pods != nil {
++		if category == prom.CategoryRestarts {
++			return `max by (pod,namespace,container) (label_replace(label_replace(label_replace(max by (pod_name,namespace_name,container_name) (` + expression + `),"pod","$1","pod_name","(.+)"),"namespace","$1","namespace_name","(.+)"),"container","$1","container_name","(.+)"))`
++		}
+ 		return `sum by (pod,namespace) (label_replace(label_replace(sum by (pod_name,namespace_name) (` + expression + `),"pod","$1","pod_name","(.+)"),"namespace","$1","namespace_name","(.+)"))`
+ 	}
+ 	return "sum(" + expression + ")"
+```
+
+**File**: `internal/prometheus/handlers.go` (modified, +34/-2)
+```diff
+@@ -200,6 +200,9 @@ type chartMeasurement struct {
+ 	Partial      bool              `json:"partial,omitempty"`
+ 	Query        string            `json:"query,omitempty"`
+ 	Hint         string            `json:"hint,omitempty"`
++	Start        int64             `json:"start,omitempty"`
++	End          int64             `json:"end,omitempty"`
++	StepSeconds  float64           `json:"stepSeconds,omitempty"`
+ }
+ 
+ // ResourceMetricsResponse is the response shape for resource metrics.
+@@ -499,11 +502,23 @@ func (d chartDeps) readChart(ctx context.Context, kind, namespace, name string,
+ 	if d.gke.fallback && (err != nil || !hasSample(a.Result.Series)) {
+ 		return conventional, nil
+ 	}
+-	return chartMeasurement{Source: "gke", ClusterScope: &d.gke.scope, Result: a.Result, Partial: a.Partial}, err
++	return chartMeasurement{
++		Source:       "gke",
++		ClusterScope: &d.gke.scope,
++		Result:       a.Result,
++		Partial:      a.Partial,
++		Start:        start.Unix(),
++		End:          end.Unix(),
++		StepSeconds:  step.Seconds(),
++	}, err
+ }
+ 
+ func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, name string, category prom.MetricCategory, pods *PodScope, start, end time.Time, step time.Duration) (chartMeasurement, error) {
+-	var resp chartMeasurement
++	resp := chartMeasurement{
++		Start:       start.Unix(),
++		End:         end.Unix(),
++		StepSeconds: step.Seconds(),
++	}
+ 	if err := d.unconnected(ctx); err != nil {
+ 		return resp, err
+ 	}
+@@ -538,6 +553,18 @@ func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, n
+ 		resp.Result = emptyChartResult()
+ 		return resp, nil
+ 	}
++	// Capture single-Pod identity before querying so a pod recreation mid-query
++	// cannot retroactively drop the original pod's samples.
++	var restartScope *PodScope
++	if category == prom.CategoryRestarts {
++		restartScope = pods
++		if restartScope == nil && strings.EqualFold(kind, "Pod") && d.cache != nil && d.cache.Pods() != nil {
++			if p, err := d.cache.Pods().Pods(namespace).Get(name); err == nil {
++				current := PodScopeFromPods(kind, namespace, name, []*corev1.Pod{p}, 1)
++				restartScope = &current
++			}
++		}
++	}
+ 	subject := fmt.Sprintf("%q/%q/%q (%q)", kind, namespace, name, category)
+ 	a, err := QueryScopedChart(ctx, d.q, view, category, build, start, end, step, "Primary query empty for "+subject)
+ 	if err != nil {
+@@ -547,6 +574,11 @@ func (d chartDeps) readConventionalChart(ctx context.Context, kind, namespace, n
+ 		}
+ 		return resp, errChartQuery{err}
+ 	}
++	if category == prom.CategoryRestarts {
++		// Conventional restart queries wrap the selector in last_over_time(...[5m]),
++		// bounding lookback to 5m across all backends (including VictoriaMetrics).
++		a.Result = normalizeRestartCounterResult(a.Result, restartScope, start, end, chartRateWindow)
++	}
+ 	resp.Result, resp.Partial = a.Result, a.Partial
+ 	if kind != "Cluster" && kind != "Namespace" && len(a.Result.Series) == 0 {
+ 		resp.Query = a.Query
+```
+
+**File**: `internal/prometheus/restarts.go` (added, +326/-0)
+```diff
+@@ -0,0 +1,326 @@
++package prometheus
++
++import (
++	"math"
++	"sort"
++	"time"
++
++	"github.com/skyhook-io/radar/pkg/prom"
++)
++
++type restartSeriesKey struct {
++	namespace string
++	pod       string
++	container string
++}
++
++type restartDeltaPoint struct {
++	timestamp int64
++	delta     float64
++}
++
++// normalizeRestartCounterResult turns cumulative per-container restart counter
++// series into monotonic cumulative-in-window series keyed by (pod, namespace,
++// container).
++//
++// Why cumulative-in-window instead of rolling [1h] or raw counters:
++//   - A rolling [1h] window loses restarts whenever new restarts enter the
++//     window in the same step that old ones age out (a steady CrashLoopBackOff
++//     at 12h/10m step appears nearly flat).
++//   - Raw cumulative counters lack pod creation/UID context on the client, so
++//     young pods born inside the window lose restarts that happened before the
++//     first evaluated step (making 7d report fewer restarts than 24h), and
++//     reused StatefulSet pod names bleed previous-incarnation counts.
++//   - Returning monotonic cumulative-in-window counts preserves wire
++//     compatibility with both new and older frontends that compute positive
++//     step deltas, while keeping flat-zero series non-empty so GKE fallback
++//     and empty-result diagnostics stay accurate.
++func normalizeRestartCounterResult(result *prom.QueryResult, pods *PodScope, start, end time.Time, uidlessLookback time.Duration) *prom.QueryResult {
++	if result == nil {
++		return nil
++	}
++	out := &prom.QueryResult{
++		ResultType:  result.ResultType,
++		Series:      make([]prom.Series, 0, len(result.Series)),
++		Annotations: result.Annotations,
++	}
++	if len(result.Series) == 0 {
++		return out
++	}
++
++	expectedUID := map[string]string{}
++	createdAt := map[string]time.Time{}
++	if pods != nil {
++		for _, id := range pods.Identities {
++			if id.Name != "" && id.UID != "" {
++				expectedUID[id.Name] = id.UID
++			}
++		}
++		for pod, ts := range pods.Created {
++			if pod != "" && !ts.IsZero() {
++				createdAt[pod] = ts
++			}
++		}
++	}
++
++	var keys []restartSeriesKey
++	grouped := make(map[restartSeriesKey][]prom.Series)
++	for _, s := range result.Series {
++		key := restartSeriesKey{
++			namespace: s.Labels["namespace"],
++			pod:       s.Labels["pod"],
++			container: s.Labels["container"],
++		}
++		if _, exists := grouped[key]; !exists {
++			keys = append(keys, key)
++		}
++		grouped[key] = append(grouped[key], s)
++	}
++
++	for _, key := range keys {
++		pts := normalizeContainerGroup(grouped[key], expectedUID[key.pod], createdAt[key.pod], start, end, uidlessLookback)
++		if len(pts) == 0 {
++			continue
++		}
++		labels := make(map[string]string, 3)
++		if key.pod != "" {
++			labels["pod"] = key.pod
++		}
++		if key.namespace != "" {
++			labels["namespace"] = key.namespace
++		}
++		if key.container != "" {
++			labels["container"] = key.container
++		}
++		out.Series = append(out.Series, prom.Series{
++			Labels:     labels,
++			DataPoints: pts,
++		})
++	}
++	return out
++}
++
++// normalizeContainerGroup selects the valid incarnation series for one
++// (namespace, pod, container) group, deduplicates any duplicate rows sharing
++// the same UID by max per timestamp, and returns cumulative-in-window points.
++func normalizeContainerGroup(group []prom.Series, wantUID string, created, start, end time.Time, uidlessLookback time.Duration) []prom.DataPoint {
++	var uidOrder []string
++	byUID := make(map[string][]prom.DataPoint)
++	var uidlessPoints []prom.DataPoint
++
++	for _, s := range group {
++		if uid := s.Labels["uid"]; uid != "" {
++			if _, exists := byUID[uid]; !exists {
++				uidOrder = append(uidOrder, uid)
++			}
++			byUID[uid] = append(byUID[uid], s.DataPoints...)
++		} else {
++			uidlessPoints = append(uidlessPoints, s.DataPoints...)
++		}
++	}
++
++	if wantUID != "" {
++		// Prefer the matching current UID when it yields valid samples.
++		if raw, ok := byUID[wantUID]; ok {
++			if pts := normalizeSingleIncarnation(raw, created, true, start, end, uidlessLookback); len(pts) > 0 {
++				return pts
++			}
++		}
++		// Never accept mismatched non-empty UIDs (those belong to other pod
++		// incarnations). If a UID-less series exists (e.g., relabeling dropped
++		// uid on the current pod), allow it only under strict created+lookback
++		// trimming so old incarnations cannot bleed across.
++		if len(uidlessPoints) > 0 {
++			return normalizeSingleIncarnation(uidlessPoints, created, false, start, end, uidlessLookback)
++		}
++		return nil
++	}
++
++	// Unknown current UID (e.g., pod absent from cache): prefer UID-tagged
++	// incarnations when they yield valid samples, normalizing each distinct UID
++	// independently before merging deltas so incarnations don't cross-contaminate
++	// baselines.
++	if len(uidOrder) > 0 {
++		if len(uidOrder) == 1 {
++			if pts := normalizeSingleIncarnation(byUID[uidOrder[0]], created, true, start, end, uidlessLookback); len(pts) > 0 {
++				return pts
++			}
++		} else {
++			incarnations := make([][]prom.DataPoint, len(uidOrder)
+```
+
+**File**: `internal/prometheus/restarts_test.go` (added, +476/-0)
+```diff
+@@ -0,0 +1,476 @@
++package prometheus
++
++import (
++	"context"
++	"math"
++	"testing"
++	"time"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/pkg/prom"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/kubernetes/fake"
++)
++
++func sumPositiveDeltas(res *prom.QueryResult) float64 {
++	var total float64
++	for _, s := range res.Series {
++		for i := 1; i < len(s.DataPoints); i++ {
++			if d := s.DataPoints[i].Value - s.DataPoints[i-1].Value; d > 0 {
++				total += d
++			}
++		}
++	}
++	return total
++}
++
++func TestNormalizeRestartCounter_MonotonicAcrossRanges(t *testing.T) {
++	// Simulate a pod created 19h30m ago that restarts once every 5 minutes
++	// (234 total restarts at `end`). Rebucketing the exact same history across
++	// 10m..14d must stay monotonic and never drop restarts on coarser steps or
++	// lose early restarts on young pods.
++	end := time.Unix(1796560000, 0)
++	created := end.Add(-(19*time.Hour + 30*time.Minute))
++	const totalSinceCreation = 234
++
++	counterAt := func(ts time.Time) (float64, bool) {
++		if ts.Before(created) {
++			return 0, false
++		}
++		elapsed := ts.Sub(created)
++		n := math.Floor(elapsed.Minutes() / 5.0)
++		if n > totalSinceCreation {
++			n = totalSinceCreation
++		}
++		return n, true
++	}
++
++	scope := &PodScope{
++		Kind:        "Pod",
++		Namespace:   "gl-crash-config",
++		Name:        "api-1",
++		CurrentPods: []string{"api-1"},
++		Created:     map[string]time.Time{"api-1": created},
++		Identities:  []prom.WorkloadPodIdentity{{Name: "api-1", UID: "uid-current"}},
++	}
++
++	type rangeCase struct {
++		name     string
++		duration time.Duration
++		step     time.Duration
++		want     float64
++	}
++	cases := []rangeCase{
++		{"10m", 10 * time.Minute, 15 * time.Second, 2},
++		{"30m", 30 * time.Minute, 30 * time.Second, 6},
++		{"1h", time.Hour, time.Minute, 12},
++		{"6h", 6 * time.Hour, 5 * time.Minute, 72},
++		{"12h", 12 * time.Hour, 10 * time.Minute, 144},
++		{"24h", 24 * time.Hour, 15 * time.Minute, 234},
++		{"7d", 7 * 24 * time.Hour, time.Hour, 234},
++		{"14d", 14 * 24 * time.Hour, 2 * time.Hour, 234},
++	}
++
++	var prevTotal float64
++	for _, tc := range cases {
++		start := end.Add(-tc.duration)
++		var pts []prom.DataPoint
++		for ts := start; !ts.After(end); ts = ts.Add(tc.step) {
++			if v, ok := counterAt(ts); ok {
++				pts = append(pts, prom.DataPoint{Timestamp: ts.Unix(), Value: v})
++			}
++		}
++		raw := &prom.QueryResult{
++			ResultType: "matrix",
++			Series: []prom.Series{{
++				Labels:     map[string]string{"namespace": "gl-crash-config", "pod": "api-1", "container": "api", "uid": "uid-current"},
++				DataPoints: pts,
++			}},
++		}
++		got := normalizeRestartCounterResult(raw, scope, start, end, chartRateWindow)
++		total := sumPositiveDeltas(got)
++		if total != tc.want {
++			t.Errorf("%s: total = %v, want %v (pts=%d)", tc.name, total, tc.want, len(got.Series[0].DataPoints))
++		}
++		if total < prevTotal {
++			t.Errorf("%s: non-monotonic total %v < previous %v", tc.name, total, prevTotal)
++		}
++		prevTotal = total
++		if len(got.Series) != 1 || got.Series[0].Labels["container"] != "api" || got.Series[0].Labels["uid"] != "" {
++			t.Errorf("%s: unexpected output labels: %+v", tc.name, got.Series[0].Labels)
++		}
++	}
++}
++
++func TestNormalizeRestartCounter_YoungUIDlessPodPreservedOn7d(t *testing.T) {
++	// A 20-minute-old UID-less pod must keep its restarts at 24h AND 7d
++	// (because last_over_time(...[5m]) bounds lookback to 5m, not step).
++	end := time.Unix(1796560000, 0)
++	created := end.Add(-20 * time.Minute)
++	scope := &PodScope{
++		Kind:        "Pod",
++		Namespace:   "app",
++		Name:        "young-1",
++		CurrentPods: []string{"young-1"},
++		Created:     map[string]time.Time{"young-1": created},
++		Identities:  []prom.WorkloadPodIdentity{{Name: "young-1", UID: "uid-young"}},
++	}
++
++	for _, tc := range []struct {
++		name     string
++		duration time.Duration
++	}{
++		{"24h", 24 * time.Hour},
++		{"7d", 7 * 24 * time.Hour},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			start := end.Add(-tc.duration)
++			raw := &prom.QueryResult{
++				ResultType: "matrix",
++				Series: []prom.Series{{
++					Labels: map[string]string{"namespace": "app", "pod": "young-1", "container": "app"},
++					DataPoints: []prom.DataPoint{
++						{Timestamp: end.Unix(), Value: 4},
++					},
++				}},
++			}
++			got := normalizeRestartCounterResult(raw, scope, start, end, chartRateWindow)
++			if total := sumPositiveDeltas(got); total != 4 {
++				t.Fatalf("%s: total = %v, want 4", tc.name, total)
++			}
++		})
++	}
++}
++
++func TestNormalizeRestartCounter_UIDDeduplicationAndReusedPodName(t *testing.T) {
++	end := time.Unix(1796560000, 0)
++	start := end.Add(-time.Hour)
++	created := end.Add(-2 * time.Minute) // Replaced StatefulSet pod only 2m old.
++
++	scope := &PodScope{
++		Kind:        "StatefulSet",
++		Namespace:   "db",
++		Name:        "pg",
++		CurrentPods: []string{"pg-0"},
++		Created:     map[string]time.Time{"pg-0": created},
++		Ide
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3120** (2026-12-05): deps(go): bump Prometheus to v0.316.0 and align pkg/go.mod with Go 1.27 (@nadaverell)
-- **PR #3114** (2026-12-05): Condense GitOps detail headers and Resources controls (@nadaverell)
-- **PR #3113** (2026-12-05): Give Velero detail views more room on laptops (@nadaverell)
-- **PR #3112** (2026-12-05): Keep Applications columns visible in narrow panes (@nadaverell)
-- **PR #3109** (2026-12-05): Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes (@nadaverell)
-- **PR #3108** (2026-12-04): Fix clipped controls and labels on laptop-sized Radar windows (@nadaverell)
+- **PR #3128** (2026-12-06): Refresh resource drawer and fullscreen layouts for Pod, Workload, and Node views (@nadaverell)
+- **PR #3126** (2026-12-06): Tighten empty and error metrics states and hide empty drawer rightsizing strip (@nadaverell)
+- **PR #3125** (2026-12-06): Adapt restart lane density strip and sparse Pod chart overlays (@nadaverell)
+- **PR #3124** (2026-12-06): Fix restart event lane undercounting across time ranges (@nadaverell)
+- **PR #3123** (2026-12-06): Keep the header's connection label from pushing into the namespace picker (@nadaverell)
+- **PR #3122** (2026-12-06): Review StatefulSet and DaemonSet rollbacks, inside the revision dialog (@nadaverell)
 
 ---
 
@@ -2960,33 +3065,31 @@ cron-parser parity.)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr
+## X. restart event lane undercounting across time ranges
 
 **RULE**:
-When implementing operations in `docs/authentication.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/mcp/tools_diagnose_metrics.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `952672f5`: Docs: relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingress notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4b4e5b5`: restart event lane undercounting across time ranges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/authentication.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/mcp/tools_diagnose_metrics.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-> **Security:** Radar accepts these headers from any client that can reach it. Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
-**Open Radar at the redirect URL's host.** Sign-in sets a cookie on the address you opened Radar at, and your identity provider sends you back to `redirectURL`, which must be registered with it exactly, including any base path. When the two hosts differ, for example Radar opened through a port-forward to `localhost` while `redirectURL` names `radar.example.com`, the callback has no cookie and sign-in fails with "missing state cookie".
-
+		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.DiagnoseVitalsScopeSpan(since)))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-> **Security:** Your ingress must strip the user and groups headers Radar reads (`X-Forwarded-User` and `X-Forwarded-Groups` unless you set `userHeader` / `groupsHeader`) from external requests, and the auth proxy must replace them with its own values, to prevent spoofing. The auth proxy should be the **only** path to Radar. Radar logs a warning at startup as a reminder.
+		prometheus.PodSetScopeRequest("diagnose_vitals", scope.Selection, diagnoseMetricsCategories, prometheus.ChartScopeSpan(since, prom.CategoryRestarts)))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `952672f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4b4e5b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

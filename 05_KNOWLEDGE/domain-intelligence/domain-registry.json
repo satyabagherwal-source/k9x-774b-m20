@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T01:01:22.366Z",
+  "last_updated": "2026-12-07T01:11:38.785Z",
   "total_records": 3547,
   "domains": {
     "A": {
@@ -9290,8 +9290,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "7e5420359e17966a12e05ecae84bcee403738b112b991e632d8e8801464d4a15",
-      "created_at": "2026-12-06T19:08:00.313Z"
+      "content_hash": "4a8d295e9f6072c5fb7f7afc783de72033976121c6373cabd982e5ef210fb7d5",
+      "created_at": "2026-12-07T01:11:31.282Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9308,8 +9308,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "a985bdbce575260b84b8fc3d979cb9cb2900424c3c402fbd5c1355b4cd3bbeac",
-      "created_at": "2026-12-06T19:08:06.632Z"
+      "content_hash": "f253f15dbbe494d95a1079360ac4daf68097daa85ffa49889d52902d421a2d7e",
+      "created_at": "2026-12-07T01:11:37.581Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10280,8 +10280,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "806670223e290b25df684fb425a6e385e7e8296068c7d591fe798743b4683ead",
-      "created_at": "2026-12-07T01:01:20.682Z"
+      "content_hash": "00ed6eda17273848d5763a59adc1bfc8e6c961b957a0283827c544ee77e980b9",
+      "created_at": "2026-12-07T01:11:38.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16470,8 +16470,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "8fbe7ec4c2447aba60221fa580d4665c08b671e02d4e9daa76997225d0cc312d",
-      "created_at": "2026-12-06T00:25:04.983Z"
+      "content_hash": "7c6fddb1b99e759fea6eefc44909875287056d335133658313d9d225ae2d26c2",
+      "created_at": "2026-12-07T01:11:27.472Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16581,8 +16581,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "55212a8ab76ecb1a5653881c597977b52951ab0849b949af839e75e57f0b7e59",
-      "created_at": "2026-12-06T00:25:11.207Z"
+      "content_hash": "de1e825a2519bb8d548e694221c4c97f621bc5617e98217a0598166066ff8748",
+      "created_at": "2026-12-07T01:11:35.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",

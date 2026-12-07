@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:01:11.090Z",
-  "total_cycles_completed": 15856,
-  "total_learnings_persisted": 15856,
-  "total_rules_promoted": 13728,
+  "last_updated": "2026-12-07T01:11:30.729Z",
+  "total_cycles_completed": 15858,
+  "total_learnings_persisted": 15858,
+  "total_rules_promoted": 13730,
   "history": [
-    {
-      "timestamp": "2026-12-06T01:18:44.982Z",
-      "repository": "google/gemma-4-31B-it",
-      "learningId": "learn-huggingface-google-gemma-4-31b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T01:18:54.760Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T01:30:27.688Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T01:01:11.090Z",
       "repository": "nezhahq/nezha",
       "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T01:11:26.878Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T01:11:30.729Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

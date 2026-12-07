@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T01:01:22.700Z",
+  "last_updated": "2026-12-07T01:11:39.058Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31694,
+  "total_items": 31699,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "996c426f",
-      "content_hash": "7e5420359e17966a12e05ecae84bcee403738b112b991e632d8e8801464d4a15",
+      "source_version": "cbd1ad5a",
+      "content_hash": "4a8d295e9f6072c5fb7f7afc783de72033976121c6373cabd982e5ef210fb7d5",
       "domain_letter": "B",
-      "persisted_at": "2026-12-06T19:08:00.313Z"
+      "persisted_at": "2026-12-07T01:11:31.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "996c426f",
-      "content_hash": "9e2e89a96d34af62d55f93d3be0fa74402c499b50a273c46ab24549cd90bb85c",
+      "source_version": "cbd1ad5a",
+      "content_hash": "edd08f2fb130501bb45c36601bdd0c883fea76a938c4620de98352d7860c4979",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:08:00.544Z"
+      "persisted_at": "2026-12-07T01:11:31.530Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "a985bdbce575260b84b8fc3d979cb9cb2900424c3c402fbd5c1355b4cd3bbeac",
+      "content_hash": "f253f15dbbe494d95a1079360ac4daf68097daa85ffa49889d52902d421a2d7e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-06T19:08:06.632Z"
+      "persisted_at": "2026-12-07T01:11:37.581Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad2565e8ee03d6a006bd6438acba3641cde3a2ce0bca8ec600181713d26c9fe7",
+      "content_hash": "ec1bf645c4f2e4e846c37ae1640aac3dba007548f6c877f0e5f1277c51915715",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:08:06.881Z"
+      "persisted_at": "2026-12-07T01:11:37.831Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "806670223e290b25df684fb425a6e385e7e8296068c7d591fe798743b4683ead",
+      "content_hash": "00ed6eda17273848d5763a59adc1bfc8e6c961b957a0283827c544ee77e980b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:01:20.682Z"
+      "persisted_at": "2026-12-07T01:11:38.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aedb10b8ffca085a91147195603be74141cf6c5eb86e6e854cc159fd7077e602",
+      "content_hash": "3e22fd1282783d795edff8f336da7896f4e6250a5c22a33228c042b7ddbbab23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:01:21.019Z"
+      "persisted_at": "2026-12-07T01:11:39.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214878,8 +214878,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "996c426f",
-      "content_hash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
+      "source_version": "cbd1ad5a",
+      "content_hash": "0ce3d2df212f8b06b148fa780b6ea464e10fb098a57603a5f4c4759d0007a86b",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215137,6 +215137,11 @@
           "number": 12651,
           "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12682,
+          "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215144,7 +215149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T19:07:59.442Z",
+      "verified_at": "2026-12-07T01:11:30.398Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233665,8 +233670,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "952672f5",
-      "content_hash": "a53abdca32ce0e44f9d141356f50078fb70bbfc1c6a5a101a2eae6684195aad9",
+      "source_version": "67f1489a",
+      "content_hash": "7031efd45a79c1fdf04c778cd3e20ad9a062407c1f00dcf43c1173a505f2a5b9",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -233779,6 +233784,11 @@
           "number": 12500,
           "title": "relationship rules in Settings, NetworkPolicy rule cards, sign-in and ingr",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12681,
+          "title": "restart event lane undercounting across time ranges",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233786,7 +233796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:25:04.214Z",
+      "verified_at": "2026-12-07T01:11:26.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233828,10 +233838,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "952672f5",
-      "content_hash": "8fbe7ec4c2447aba60221fa580d4665c08b671e02d4e9daa76997225d0cc312d",
+      "source_version": "67f1489a",
+      "content_hash": "7c6fddb1b99e759fea6eefc44909875287056d335133658313d9d225ae2d26c2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:25:04.983Z"
+      "persisted_at": "2026-12-07T01:11:27.472Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -233840,10 +233850,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "952672f5",
-      "content_hash": "26beb12c91312c9387427171c0774b3ccb6ee4e6a1d67e83bf89ed8c69b24c2f",
+      "source_version": "67f1489a",
+      "content_hash": "6f269408f601b87dfc922d90853f15a8e7b1694321b1ceb72b2587956aff3f16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:25:05.201Z"
+      "persisted_at": "2026-12-07T01:11:27.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -233877,9 +233887,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "55212a8ab76ecb1a5653881c597977b52951ab0849b949af839e75e57f0b7e59",
+      "content_hash": "de1e825a2519bb8d548e694221c4c97f621bc5617e98217a0598166066ff8748",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:25:11.207Z"
+      "persisted_at": "2026-12-07T01:11:35.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -233889,9 +233899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "e61fc3319daa1f51903758044c2a8bb0279e02a49403f94f72a3806c56b4cc0a",
+      "content_hash": "78f282a46ae270411b57c191dd382b1fcdcd2b16a97d602675819d5eb2f711d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:25:11.430Z"
+      "persisted_at": "2026-12-07T01:11:35.502Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -369747,13 +369757,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EAFV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJFB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3910f63c243ec4c6841c77e650ff8f39bb6da909c112454dafa3b345138aa117",
+      "content_hash": "7e8c3d4ffffbccbfba4b8b88169f44908c6fd547dd850d7493d4f4b57ae6c37c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:01:20.351Z"
+      "persisted_at": "2026-12-07T01:11:38.523Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -440285,6 +440295,70 @@
       "content_hash": "4d69825ba59b61f70ca858a9f213ab7f24038580ad06f7b9a71a2febbe496f3f",
       "domain_letter": "F",
       "persisted_at": "2026-12-07T01:01:18.738Z"
+    },
+    "rule-12681": {
+      "learning_id": "rule-12681",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12681,
+      "title": "restart event lane undercounting across time ranges",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "67f1489a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T01:11:26.557Z"
+    },
+    "candidate_directive-restart-event-lane-undercounting-across-time-ranges": {
+      "item_id": "candidate_directive-restart-event-lane-undercounting-across-time-ranges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGOT-restart-event-lane-undercounting-across-time-ranges.md",
+      "title": "restart event lane undercounting across time ranges",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52abf4650fde0fad14e9d0f239e0771c3e2972f3793f916568b3ef76f174f711",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T01:11:34.978Z"
+    },
+    "rule-12682": {
+      "learning_id": "rule-12682",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12682,
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.3",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "cbd1ad5a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T01:11:30.398Z"
+    },
+    "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3": {
+      "item_id": "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RDN9-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3.md",
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.3",
+      "repository": "cilium/cilium",
+      "source_version": "cbd1ad5a",
+      "content_hash": "07eb899d3765922a9d6c9ae82e85208516869b1b9f4321e9a7b73383f15e2608",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-07T01:11:31.030Z"
+    },
+    "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3": {
+      "item_id": "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RIHZ-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-3.md",
+      "title": "deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "094f6c5c0e371f1e79400964bc5a0541037ee41240f1c8b4a9e3e331d0bd48df",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-07T01:11:37.320Z"
     }
   },
   "ai-builder-brain": {
