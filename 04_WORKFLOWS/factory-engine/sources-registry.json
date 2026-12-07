@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T06:51:38.706Z",
+    "lastChecked": "2026-12-07T07:39:03.851Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T06:51:38.706Z"
+    "lastVerified": "2026-12-07T07:39:03.851Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T07:27:27.264Z",
-    "lastVerified": "2026-12-07T07:27:27.264Z",
+    "lastChecked": "2026-12-07T07:39:08.839Z",
+    "lastVerified": "2026-12-07T07:39:08.839Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2231,9 +2231,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-06T04:41:13.529Z",
+    "lastChecked": "2026-12-07T07:39:01.557Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-06T04:41:13.529Z"
+    "lastVerified": "2026-12-07T07:39:01.557Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -2358,22 +2358,21 @@
     "lastVerified": "2026-12-06T21:46:44.645Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T02:03:18.729Z",
-    "lastVerified": "2026-12-07T02:03:18.729Z",
+    "lastChecked": "2026-12-07T07:39:03.508Z",
+    "lastVerified": "2026-12-07T07:39:03.508Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f2bfc31c9f00dbc7018a79286e0e7fa15834f5f6dc14fd0812f9f2b349eaefb8",
+    "contentHash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1c437cb9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -5527,9 +5526,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-06T06:21:20.054Z",
+    "lastChecked": "2026-12-07T07:38:56.359Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-06T06:21:20.054Z"
+    "lastVerified": "2026-12-07T07:38:56.359Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -7205,9 +7204,9 @@
   "apollographql-apollo-kotlin": {
     "name": "apollo-kotlin",
     "officialUrl": "https://github.com/apollographql/apollo-kotlin",
-    "lastChecked": "2026-12-04T14:18:41.783Z",
+    "lastChecked": "2026-12-07T07:38:53.920Z",
     "revisionIdentifier": "ce7030fd",
-    "lastVerified": "2026-12-04T14:18:41.783Z"
+    "lastVerified": "2026-12-07T07:38:53.920Z"
   },
   "k3s-io-k3s": {
     "name": "k3s",
@@ -8213,9 +8212,9 @@
   "pamburus-hl": {
     "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
-    "lastChecked": "2026-12-05T23:07:26.534Z",
+    "lastChecked": "2026-12-07T07:38:48.930Z",
     "revisionIdentifier": "3aae7bc7",
-    "lastVerified": "2026-12-05T23:07:26.534Z"
+    "lastVerified": "2026-12-07T07:38:48.930Z"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
     "name": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -10948,14 +10947,14 @@
     "officialUrl": "https://github.com/inikulin/parse5",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T02:51:21.236Z",
-    "lastVerified": "2026-12-03T02:51:21.236Z",
+    "lastChecked": "2026-12-07T07:38:55.778Z",
+    "lastVerified": "2026-12-07T07:38:55.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-inikulin-parse5",
-    "contentHash": "b6519d05885b28c9d706312afd4b742918150828b1535425b3a20d9c5dd49e29",
+    "contentHash": "44d0e92e5a95ce58dfae0edf21194fe50b5def8304e6f914b656a0d332697dea",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

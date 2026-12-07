@@ -16823,3 +16823,5 @@
 | `CYCLE-20261207-6NI2` | `2026-12-07T07:27:18.650Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12717` | Yes (`26a56918...`) |
 | `CYCLE-20261207-6OUR` | `2026-12-07T07:27:20.403Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12718` | Yes (`b2593b1d...`) |
 | `CYCLE-20261207-6R2A` | `2026-12-07T07:27:23.266Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12719` | Yes (`7d4a57f2...`) |
+| `CYCLE-20261207-LMWF` | `2026-12-07T07:38:57.711Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12720` | Yes (`44d0e92e...`) |
+| `CYCLE-20261207-LSEB` | `2026-12-07T07:39:04.835Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`23b5b096...`) |

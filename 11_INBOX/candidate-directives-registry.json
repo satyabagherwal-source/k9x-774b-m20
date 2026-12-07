@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T07:27:33.601Z",
+  "last_updated": "2026-12-07T07:39:14.402Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-E4O7",
+      "id": "CD-LYJJ",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "sharkdp-fd-learnings",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E4O7-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LYJJ-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-07",
       "domain_letter": "D"
     },
     {
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-A23G",
+      "id": "CD-LZRV",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-A23G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LZRV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -117525,6 +117525,46 @@
       "source_repo": "mikepenz-aboutlibraries",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B41F09-suppress-compose-1-13-deprecations-that-.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-LN7X",
+      "directive_title": "count a newline after a character reference once",
+      "source_repo": "inikulin/parse5",
+      "source_commit": "d3446e58",
+      "staged_file": "11_INBOX/candidate-directives/CD-LN7X-count-a-newline-after-a-character-reference-once.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LWQ0",
+      "directive_title": "tokenizer): count a newline after a character reference once",
+      "source_repo": "inikulin-parse5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LWQ0-tokenizer-count-a-newline-after-a-character-reference-once.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5A4EE0",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A4EE0-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-A92262",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A92262-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-07"
     }
   ]

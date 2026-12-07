@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source**: github ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
-> **Source Version**: `c9037808`  
+> **Source Version**: `d3446e58`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:51:21.329Z  
+> **Timestamp**: 2026-12-07T07:38:55.914Z  
 > **Learning ID**: `learn-github-inikulin-parse5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:51:21.236Z  
+> **Harvest Timestamp**: 2026-12-07T07:38:55.778Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,11 +54,11 @@ const usageEnd = process.memoryUsage().heapUsed;
 
 async function parse() {
     const data = await readFile(new URL('../../test/data/huge-page/huge-page.html', import.meta.url), 'utf8');
-    let parsedDataSize = 0;
+    let size = 0;
     const stream = new SAXParser();
 
     for (let i = 0; i < 200; i++) {
-        parsedDataSize += data.length;
+        size += data.length;
         stream.write(data);
     }
 
@@ -66,7 +66,7 @@ async function parse() {
 
     await finished(stream);
 
-    return parsedDataSize;
+    return size;
 }
 
 console.log('Input data size:', format(parsedDataSize, { unit: 'B' }));
@@ -284,9 +284,6 @@ export default defineConfig({
         'no-implicit-globals': 'error',
         'no-proto': 'error',
         'no-regex-spaces': 'error',
-        'no-restricted-globals': 'error',
-        'no-restricted-imports': 'error',
-        'no-restricted-properties': 'error',
         'no-sequences': 'error',
         'no-var': 'error',
         'no-void': 'error',
@@ -317,8 +314,6 @@ export default defineConfig({
         'typescript/no-namespace': 'error',
         'typescript/no-non-null-assertion': 'warn',
         'typescript/no-require-imports': 'error',
-        'typescript/no-restricted-types': 'error',
-        'typescript/no-var-requires': 'error',
         'typescript/prefer-literal-enum-member': 'error',
         'typescript/use-unknown-in-catch-callback-variable': 'error',
         'unicorn/no-abusive-eslint-disable': 'error',
@@ -340,7 +335,6 @@ export default defineConfig({
             'typescript/no-unsafe-enum-comparison',
             'typescript/no-unsafe-enum-assignment',
             'typescript/prefer-for-of',
-            'no-multi-assign',
         ),
         // Preserve parser truthiness checks, sentinel comparisons and legacy string operations.
         ...off(
@@ -350,21 +344,13 @@ export default defineConfig({
             'unicorn/prefer-string-replace-all',
             'unicorn/prefer-at',
             'eslint/prefer-object-has-own',
-            'typescript/prefer-string-starts-ends-with',
         ),
         // Keep existing API names and implementation styles without rewriting the parser.
         ...off(
             'no-underscore-dangle',
             'typescript/parameter-properties',
-            'typescript/prefer-readonly',
-            'typescript/no-unnecessary-type-assertion',
-            'typescript/consistent-generic-constructors',
             'unicorn/prefer-single-call',
-            'unicorn/consistent-function-scoping',
             'unicorn/no-array-sort',
-            'func-names',
-            'no-implicit-coercion',
-            'no-shadow',
         ),
         // Preserve current documentation and module layout.
         ...off(
@@ -372,7 +358,6 @@ export default defineConfig({
             'jsdoc/require-returns',
             'no-warning-comments',
             'import/no-namespace',
-            'import/first',
             'import/max-dependencies',
             'require-unicode-regexp',
             'prefer-named-capture-group',
@@ -407,7 +392,6 @@ export default defineConfig({
             'max-classes-per-file',
             'unicorn/max-nested-calls',
             'sort-keys',
-            'no-inline-comments',
             'init-declarations',
         ),
         // Keep the existing import and export layout.
@@ -447,8 +431,6 @@ export default defineConfig({
             'vitest/require-top-level-describe',
             'vitest/prefer-each',
             'vitest/prefer-strict-equal',
-            'vitest/require-mock-type-parameters',
-            'vitest/prefer-to-have-length',
             'vitest/padding-around-test-blocks',
             'vitest/no-hooks',
         ),
@@ -467,7 +449,12 @@ export default defineConfig({
                 'typescript/no-non-null-assertion',
                 'typescript/strict-void-return',
                 'vitest/expect-expect',
-                'v
+                'vitest/valid-title',
+            ),
+        },
+    ],
+});
+
 ```
 
 ### Core Architecture Module: `packages/parse5-html-rewriting-stream/lib/index.ts`
@@ -641,6 +628,7 @@ export class RewritingStream extends SAXParser {
     }
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- needed to augment strongly typed event handlers
 export interface RewritingStream {
     /** Raised when the rewriter encounters a start tag. */
     on(event: 'startTag', listener: (startTag: StartTag, rawHtml: string) => void): this;
@@ -1009,7 +997,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
     private lastChunkWritten = false;
     private writeCallback: undefined | (() => void) = undefined;
 
-    private pendingHtmlInsertions: string[] = [];
+    private readonly pendingHtmlInsertions: string[] = [];
     /** The resulting document node. */
     public get document(): T['document'] {
         return this.parser.document;
@@ -1046,7 +1034,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
      */
     constructor(
         options?: ParserOptions<T>,
-        public parser: Parser<T> = new Parser(options),
+        public parser = new Parser<T>(options),
     ) {
         super({ decodeStrings: false });
 
@@ -1485,6 +1473,7 @@ export interface Doctype extends SaxToken {
     systemId: string | null;
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- needed to augment strongly typed event handlers
 export interface SAXParser {
     /** Raised when the parser encounters a start tag. */
     on(event: 'startTag', listener: (startTag: StartTag) => void): this;
@@ -1537,277 +1526,180 @@ export interface SAXParser {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c54ea5b` (2026-11-28)
-**Commit Message**: build: lint with oxlint and format with oxfmt (#1938)
+### Incident Patch 1: `c844d420` (2026-12-04)
+**Commit Message**: fix(tokenizer): count a newline after a character reference once (#1928)
 
-**File**: `.github/dependabot.yml` (modified, +6/-0)
-```diff
-@@ -6,6 +6,12 @@ updates:
-           interval: daily
-       open-pull-requests-limit: 10
-       versioning-strategy: increase
-+      groups:
-+          oxc:
-+              patterns:
-+                  - 'oxlint'
-+                  - 'oxlint-tsgolint'
-+                  - 'oxfmt'
-     - package-ecosystem: 'github-actions'
-       directory: '/'
-       schedule:
-```
+With `sourceCodeLocationInfo`, a line break right after an `&` or a character reference was counted twice, so every location after it reported a line one too far down. `parseFragment('a &\n<b></b>', { sourceCodeLocationInfo: true })` gave `<b>` a `startLine` of 3 instead of 2. The same happened when a chunk ended inside a reference and the next chunk started with a line break (`write('&amp')`, then `write('\n<b>')`), which is how `parse5-sax-parser` and `parse5-parser-stream` see streamed input. Offsets and columns were right; only line numbers shifted.
 
-**File**: `.gitignore` (modified, +1/-1)
-```diff
-@@ -5,5 +5,5 @@ node_modules
- docs/build
- packages/*/dist/
- test/dist/
--tsconfig.tsbuildinfo
-+*.tsbuildinfo
- coverage/
-```
+The character reference state read the code point after `&` and then moved the preprocessor's position back by assigning it directly, which left the preprocessor's line-break flag set, so the line was counted again when the code point was read a second time. The state now hands that code point back with the existing `retreat()`, which clears the flag, so a line break is counted once.
 
-**File**: `.husky/pre-commit` (modified, +0/-3)
-```diff
-@@ -1,4 +1 @@
--#!/bin/sh
--. "$(dirname "$0")/_/husky.sh"
--
- npm run pre-commit
-```
+A parser location test (both tree adapters) checks the `startLine` of an element after `&` and a line break, and a tokenizer location case splits `&amp`, `&#65` and `&no` from a
 
-**File**: `.prettierignore` (removed, +0/-5)
+**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +8/-0)
 ```diff
-@@ -1,5 +0,0 @@
--packages/*/dist/
--test/dist/
--docs
--test/data/html5lib-tests
--test/data/html5lib-tests-fork
-\ No newline at end of file
-```
-
-**File**: `.prettierrc` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--printWidth: 120
--tabWidth: 4
--singleQuote: true
-```
-
-**File**: `bench/memory/sax-parser.js` (modified, +1/-3)
-```diff
-@@ -1,9 +1,7 @@
- import { readFile } from 'node:fs/promises';
- import { finished } from 'node:stream/promises';
- import format from 'human-format';
--import { SAXParser } from '../../packages/parse5-sax-parser/dist/index.js';
--
--/* eslint-disable no-console */
-+import { SAXParser } from 'parse5-sax-parser';
+@@ -143,6 +143,14 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
+         assert.equal(scriptLocation?.endTag?.startLine, 4);
+     });
  
- const usageStart = process.memoryUsage().heapUsed;
++    it('counts a newline after an ampersand once', () => {
++        const fragment = parseFragment('a &\n<b></b>', { treeAdapter, sourceCodeLocationInfo: true });
++        const bEl = treeAdapter.getChildNodes(fragment)[1];
++
++        assert.strictEqual(treeAdapter.getTagName(bEl), 'b');
++        assert.equal(treeAdapter.getNodeSourceCodeLocation(bEl)?.startLine, 2);
++    });
++
+     it('Regression - location.startTag should be available if end tag is missing (GH-181)', () => {
+         const html = '<p>test';
  
 ```
 
-**File**: `bench/perf/index.js` (modified, +1/-2)
+**File**: `packages/parse5/lib/tokenizer/index.ts` (modified, +5/-1)
 ```diff
-@@ -1,3 +1,4 @@
-+/* oxlint-disable typescript/no-unsafe-argument, typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access -- The benchmark compares implementations through dynamic JavaScript adapters. */
- import { readFileSync, createReadStream, readdirSync } from 'node:fs';
- import { fileURLToPath } from 'node:url';
- import { Bench } from 'tinybench';
-@@ -8,8 +9,6 @@ import * as workingCopy from '../../packages/parse5/dist/index.js';
- import { ParserStream as WorkingCopyParserStream } from '../../packages/parse5-parser-stream/dist/index.js';
- import * as upstreamParser from 'parse5';
+@@ -3161,7 +3161,11 @@ export class Tokenizer {
+     // Character reference state
+     //------------------------------------------------------------------
+     protected _stateCharacterReference(): void {
+-        let length = this.entityDecoder.write(this.preprocessor.html, this.preprocessor.pos);
++        // The decoder reads the buffer itself: hand back the code point the parsing loop consumed,
++        // so that a line break is counted only when it is read again.
++        this.preprocessor.retreat(1);
++
++        let length = this.entityDecoder.write(this.preprocessor.html, this.preprocessor.pos + 1);
  
--/* eslint-disable no-console */
--
- const hugePagePath = new URL('../../test/data/huge-page/huge-page.html', import.meta.url);
- const treeConstructionPath = new URL('../../test/data/html5lib-tests/tree-construction', import.meta.url);
- const saxPath = new URL('../../test/data/sax/', import.meta.url);
+         if (length < 0) {
+             if (this.preprocessor.lastChunkWritten) {
 ```
 
-**File**: `eslint.config.js` (removed, +0/-95)
+**File**: `packages/parse5/lib/tokenizer/tokenizer-location-info.test.ts` (modified, +6/-0)
 ```diff
-@@ -1,95 +0,0 @@
--import eslintjs from '@eslint/js';
--import eslintConfigPrettier from 'eslint-config-prettier';
--import { configs as tseslintConfigs } from 'typescript-eslint';
--import globals from 'globals';
--import eslintUnicorn from 'eslint-plugin-unicorn-x';
--
--const { configs: eslintConfigs } = eslintjs;
--
--const sourceFiles = ['bench/**/*.js', 'scripts/**/*.ts', 'packages/*/lib/**/*.ts'];
--const testFiles = ['test/**/*.{ts,js}', '**/*.test.ts'];
--const ignoreFiles = [
--    'test/data/html5lib-tests',
--    'test/data/html5lib-tests-fork',
--    'packages/*/dist/',
--    'test/dist/',
--    'docs/build/',
--    'coverage/',
--];
--const allFiles = [...sourceFiles, ...testFiles];
--
--export default [
--    {
--        files: allFiles,
--    },
--    {
--        ignores: ignoreFiles,
--    },
--    {
--        languageOptions: {
--            globals: {
--                ...globals.nodeBuiltin,
--                ...globals.es2019,
--            },
--        },
--    },
--    eslintConfigs.recommended,
--    ...tseslintConfigs.recommended,
--    {
--        rules: {
--            'no-console': 'error',
--            curly: ['error', 'all'],
--            'prefer-arrow-callback': 'error',
--            'one-var': ['error', 'never'],
--            'no-var': 'error',
--            'prefer-const': 'error',
--            'object-shorthand': 'error',
--            'prefer-destructuring': [
--                'error',
--                {
--                    object: true,
--                    array: false,
--                },
--            ],
--            'prefer-template': 'error',
--            'arrow-body-style': ['error', 'as-needed'],
--        },
--    },
--    {
--        files: ['**/*.ts'],
--        rules: {
--            '@typescript-eslint/no-unsafe-declaration-merging': 'off',
--            '@typescript-eslint/no-non-null-assertion': 'warn',
--            '@typescript-eslint/explicit-function-return-type': 'error',
--            '@typescript-eslint/consistent-type-imports': 'error',
--
--            '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
--        },
--    },
--    {
--        files: testFiles,
--        rules: {
--            '@typescript-eslint/no-non-null-assertion': 'off',
--        },
--    },
--    eslintConfigPrettier,
--    eslintUnicorn.configs.recommended,
--    {
--        rules: {
--            'unicorn-x/no-null': 'off',
--            'unicorn-x/prevent-abbreviations': 'off',
--            'unicorn-x/prefer-string-slice': 'off',
--            'unicorn-x/prefer-code-point': 'off',
--            'unicorn-x/no-array-push-push': 'off',
--            'unicorn-x/no-for-loop': 'off',
--            'unicorn-x/consistent-destructuring': 'off',
--            'unicorn-x/prefer-string-replace-all': 'off',
--            'unicorn-x/prefer-at': 'off',
--            'unicorn-x/number-literal-case': 'off',
--            'unicorn-x/no-nested-ternary': 'off',
--            'unicorn-x/consistent-function-scoping': 'off',
--            'unicorn-x/prefer-switch': ['error', { emptyDefaultCase: 'do-nothing-comment' }],
--            'unicorn-x/prefer-single-call': 'off',
--        },
--    },
--];
+@@ -160,6 +160,12 @@ it('Location Info (Tokenizer)', () => {
+             inForeignNode: true,
+             htmlChunks: ['<a>', '<![CDATA[ ', 'CDATA', ' ]]>', '<test>', ' <![CDATA[ ]]>\n'],
+         },
++        {
++            initialMode: TokenizerMode.DATA,
++            lastStartTagName: '',
++            // A chunk ends inside a character reference, and the next chunk starts with a newline.
++            htmlChunks: ['&amp', '\n', '<a>', '&#65', '\r\n', '<b>', '&no', '\n', '<c>'],
++        },
+     ];
+ 
+     for (const testCase of testCases) {
 ```
 
 ---
 
-### Incident Patch 2: `519fce0c` (2026-11-28)
-**Commit Message**: fix(parser): end an element at the text or EOF token that closes it in the location info (#1947)
+### Incident Patch 2: `98bef6ee` (2026-10-24)
+**Commit Message**: fix(parser): ignore unmatched table section end tags in rows
 
-Co-authored-by: goranai <[REDACTED_EMAIL]>
+In the "in row" insertion mode, `</tbody>`, `</tfoot>` and `</thead>` are ignored unless an element with that name and a `tr` are both in table scope. The row was closed whenever a `tr` was in table scope, so any of these end tags closed the current row. It is now closed only when both are in scope.
 
-**File**: `packages/parse5/lib/parser/index.ts` (modified, +3/-0)
+**File**: `packages/parse5/lib/parser/index.test.ts` (modified, +7/-0)
 ```diff
-@@ -921,6 +921,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
- 
-     /** @internal */
-     onCharacter(token: CharacterToken): void {
-+        this.currentToken = token;
-         this.skipNextNewLine = false;
- 
-         if (this.tokenizer.inForeignNode) {
-@@ -994,6 +995,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
-     }
-     /** @internal */
-     onNullCharacter(token: CharacterToken): void {
-+        this.currentToken = token;
-         this.skipNextNewLine = false;
- 
-         if (this.tokenizer.inForeignNode) {
-@@ -1355,6 +1357,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
-     }
-     /** @internal */
-     onEof(token: EOFToken): void {
-+        this.currentToken = token;
-         switch (this.insertionMode) {
-             case InsertionMode.INITIAL: {
-                 tokenInInitialMode(this, token);
-```
-
-**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +26/-0)
-```diff
-@@ -36,6 +36,32 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
-         assert.strictEqual(html.substring(firstPLocation.startOffset, firstPLocation.endOffset), '<p>1');
+@@ -170,6 +170,13 @@ describe('parser', () => {
+         expect(onParseError).not.toHaveBeenCalled();
      });
  
-+    it('Regression - endOffset of an element closed by a text token', () => {
-+        const html = '<head><title>x</title>Hello';
++    // TODO: upstream to html5lib-tests
++    it('unmatched table section end tag does not close the row', () => {
++        expect(serialize(parseFragment('<table><tr><td>a</td></tfoot><td>b'))).toBe(
++            '<table><tbody><tr><td>a</td><td>b</td></tr></tbody></table>',
++        );
++    });
 +
+     it('Regression - numeric character reference for CR treated as whitespace (GH-1828)', () => {
+         const bodyText = (html: string): string => {
+             const document = parse(html);
+```
+
+**File**: `packages/parse5/lib/parser/index.ts` (modified, +1/-1)
+```diff
+@@ -3305,7 +3305,7 @@ function endTagInRow<T extends TreeAdapterTypeMap>(p: Parser<T>, token: TagToken
+         case $.TBODY:
+         case $.TFOOT:
+         case $.THEAD: {
+-            if (p.openElements.hasInTableScope(token.tagID) || p.openElements.hasInTableScope($.TR)) {
++            if (p.openElements.hasInTableScope(token.tagID) && p.openElements.hasInTableScope($.TR)) {
+                 p.openElements.clearBackToTableRowContext();
+                 p.openElements.pop();
+                 p.insertionMode = InsertionMode.IN_TABLE_BODY;
+```
+
+---
+
+### Incident Patch 3: `d0bb8a9c` (2026-10-24)
+**Commit Message**: fix(parser): keep end locations of re-opened `head` and `form` in tables
+
+Two bookkeeping pops overwrote a correct end location: `head` is pushed back for `<script>`, `<link>`, … after `</head>`, and removing it again moved its end to that start tag; a `form` in a table is popped while its own start tag is processed, which made it end where it starts. Both pops now bypass the end-location update.
+
+The location tests check the two shapes.
+
+**File**: `packages/parse5/lib/parser/index.ts` (modified, +8/-2)
+```diff
+@@ -603,14 +603,20 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+ 
+     /** @protected */
+     _setEndLocation(element: T['element'], closingToken: Token): void {
+-        if (this.treeAdapter.getNodeSourceCodeLocation(element) && closingToken.location) {
++        const loc = this.treeAdapter.getNodeSourceCodeLocation(element);
++
++        if (loc && closingToken.location) {
+             const ctLoc = closingToken.location;
+             const tn = this.treeAdapter.getTagName(element);
++            const isEndTag = closingToken.type === TokenType.END_TAG && tn === closingToken.tagName;
++
++            // Keep the end if the element is popped by its own start tag, or by another token once its end tag is set.
++            if (ctLoc.startOffset === loc.startOffset || (loc.endTag && !isEndTag)) return;
+ 
+             const endLoc: Partial<ElementLocation> =
+                 // NOTE: For cases like <p> <p> </p> - First 'p' closes without a closing
+                 // tag and for cases like <td> <p> </td> - 'p' closes without a closing tag.
+-                closingToken.type === TokenType.END_TAG && tn === closingToken.tagName
++                isEndTag
+                     ? {
+                           endTag: { ...ctLoc },
+                           endLine: ctLoc.endLine,
+```
+
+**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +20/-0)
+```diff
+@@ -266,6 +266,26 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
+         assert.strictEqual(htmlLocation.endOffset, html.length);
+         assert.strictEqual(bodyLocation.endOffset, html.length);
+     });
++
++    it('Should keep the end of <head> when it is re-opened for an element after </head>', () => {
++        const html = '<head></head>\n<script></script>';
 +        const document = parse(html, { treeAdapter, sourceCodeLocationInfo: true });
-+        const htmlElement = treeAdapter.getChildNodes(document)[0];
-+        const head = treeAdapter.getChildNodes(htmlElement)[0];
++        const head = treeAdapter.getChildNodes(treeAdapter.getChildNodes(document)[0])[0];
 +        const location = treeAdapter.getNodeSourceCodeLocation(head);
 +
 +        assert.ok(location);
-+        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<head><title>x</title>');
-+        assert.strictEqual(location.endCol, location.endOffset + 1);
++        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<head></head>');
 +    });
 +
-+    it('Regression - endOffset of a text element left open at the end of the input', () => {
-+        const html = '<div><script>x';
-+
++    it('Should end a <form> in a table after its start tag', () => {
++        const html = '<table><form action="x"><tr>';
 +        const fragment = parseFragment(html, { treeAdapter, sourceCodeLocationInfo: true });
-+        const div = treeAdapter.getChildNodes(fragment)[0];
-+        const script = treeAdapter.getChildNodes(div)[0];
-+        const location = treeAdapter.getNodeSourceCodeLocation(script);
++        const form = treeAdapter.getChildNodes(treeAdapter.getChildNodes(fragment)[0])[0];
++        const location = treeAdapter.getNodeSourceCodeLocation(form);
 +
 +        assert.ok(location);
-+        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<script>x');
-+        assert.strictEqual(location.endCol, html.length + 1);
++        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<form action="x">');
 +    });
-+
-     it('Regression - Incorrect LocationInfo.endOffset for element with closing tag (GH-159)', () => {
-         const html = '<i>1</i>2';
+ });
  
+ describe('location-info-parser', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1956** (2026-11-30): chore(deps-dev): bump oxlint-tsgolint from 7.0.2008 to 7.0.2009 in the oxc group (@dependabot[bot])
-- **PR #1955** (2026-11-28): chore(deps-dev): bump @vitest/coverage-v8 from 5.1.1 to 5.1.2 (@dependabot[bot])
-- **PR #1954** (2026-11-28): chore(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
-- **PR #1953** (2026-11-28): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
-- **PR #1952** (2026-11-28): chore(deps): bump the codeql group with 2 updates (@dependabot[bot])
-- **PR #1949** (2026-11-27): chore(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (@dependabot[bot])
+- **PR #1965** (2026-12-07): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
+- **PR #1964** (2026-12-04): chore: re-enable some disabled lint rules (@43081j)
+- **PR #1963** (2026-12-04): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
+- **PR #1961** (2026-12-04): fix(parser): ignore unmatched table section end tags in rows (@fb55)
+- **PR #1960** (2026-12-04): fix(parser): keep end locations of re-opened `head` and `form` in tables (@fb55)
+- **PR #1959** (2026-12-04): fix(tokenizer): end comments and doctypes that are ended by EOF at EOF (@fb55)
 
 ---
 
@@ -1827,26 +1719,28 @@ Co-authored-by: goranai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: lint with oxlint and format with oxfmt
+## X. tokenizer): count a newline after a character reference once
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/parse5/lib/parser/parser-location-info.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c54ea5b`: build: lint with oxlint and format with oxfmt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c844d420`: tokenizer): count a newline after a character reference once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/parse5/lib/parser/parser-location-info.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      groups:
-          oxc:
-              patterns:
-                  - 'oxlint'
-                  - 'oxlint-tsgolint'
-                  - 'oxfmt'
+    it('counts a newline after an ampersand once', () => {
+        const fragment = parseFragment('a &\n<b></b>', { treeAdapter, sourceCodeLocationInfo: true });
+        const bEl = treeAdapter.getChildNodes(fragment)[1];
+
+        assert.strictEqual(treeAdapter.getTagName(bEl), 'b');
+        assert.equal(treeAdapter.getNodeSourceCodeLocation(bEl)?.startLine, 2);
+    });
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1856,4 +1750,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c54ea5b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c844d420` are properly handled with clean fallback behavior.

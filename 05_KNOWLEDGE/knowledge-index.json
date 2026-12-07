@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T07:27:34.289Z",
+  "last_updated": "2026-12-07T07:39:15.086Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31809,
+  "total_items": 31812,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1c437cb9",
-      "content_hash": "e16f49f563f18257f5f1c18027e85c6481f39b8dc8123c2892cb5558d7295e91",
+      "source_version": "bfb1eeb3",
+      "content_hash": "9ed16d37d72111e7a1ee05745be4f175fb8be7617a356f89055a44c75cf69f17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T07:02:34.527Z"
+      "persisted_at": "2026-12-07T07:39:05.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1c437cb9",
-      "content_hash": "56e39754b6bf0cdcea98e1f408398480c211888611ac73dac327d67bfc7d42d4",
+      "source_version": "bfb1eeb3",
+      "content_hash": "00703bb1bf3a626173b4a8e868d0b6a26f40eaf827b7635fb8e353e8ab1f7ae4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:02:34.741Z"
+      "persisted_at": "2026-12-07T07:39:05.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "26ad5fde1e469a7c274e9f66ef9fe1f3396ef6694aefed60c8ddf1d2b1a1749b",
+      "content_hash": "424203caf5e293308afd6e73ceb801119cc04f13b0bebbd1a33c2ce0e6ccb609",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:01:58.157Z"
+      "persisted_at": "2026-12-07T07:39:14.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a697078c5849a37b482d76860a6a8e2bf0669fd936650e347260376178ba9ddf",
+      "content_hash": "a53e7353583b23c7e86410ce33f236de780886a6e24886e72fb01a89367b995e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:01:58.395Z"
+      "persisted_at": "2026-12-07T07:39:15.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217147,8 +217147,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "1c437cb9",
-      "content_hash": "f2bfc31c9f00dbc7018a79286e0e7fa15834f5f6dc14fd0812f9f2b349eaefb8",
+      "source_version": "bfb1eeb3",
+      "content_hash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -217353,7 +217353,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:02:33.768Z",
+      "verified_at": "2026-12-07T07:39:04.439Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217367,26 +217367,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/sharkdp/fd",
-      "source_version": "e9c81599",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "bfb1eeb3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-06T06:21:17.116Z"
+      "verified_at": "2026-12-07T07:39:04.439Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E4O7-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LYJJ-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "sharkdp-fd-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "233b3fcead75dd8b164a8fb3d4efa124b34880ec4f860dde6476aa0a4c596f08",
+      "content_hash": "057bd5d6db987ed34a1584cad9ff08d94ddd036571e1a22672f60642d744cb70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T06:21:28.232Z"
+      "persisted_at": "2026-12-07T07:39:12.806Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -266429,9 +266429,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c7ff92e9dd9c6b8423a279f489871a5e0e1c2249e7050e1e1a63b04653c71d6",
+      "content_hash": "8fcda74486b83c86f004909ed53e2a71ebcacf632a6ed4ccf1ed410bfc0a5e76",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:02:58.057Z"
+      "persisted_at": "2026-12-07T07:39:13.137Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -266441,9 +266441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a687bdfd5f3511fde31c3f4b8189e33f8fcb5f589dadb1a70d4826611ba244b",
+      "content_hash": "958d4c38f40f2c8b6571a5b8d2fe546eb5aaae863d6492b53a94707b92ad5b8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:02:58.388Z"
+      "persisted_at": "2026-12-07T07:39:13.478Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -271885,8 +271885,8 @@
       "slug": "inikulin-parse5",
       "platform": "github",
       "source_url": "https://github.com/inikulin/parse5",
-      "source_version": "c9037808",
-      "content_hash": "b6519d05885b28c9d706312afd4b742918150828b1535425b3a20d9c5dd49e29",
+      "source_version": "d3446e58",
+      "content_hash": "44d0e92e5a95ce58dfae0edf21194fe50b5def8304e6f914b656a0d332697dea",
       "dossier_path": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "promoted_rules": [
@@ -271914,6 +271914,11 @@
           "number": 11893,
           "title": "lint with oxlint and format with oxfmt",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12720,
+          "title": "count a newline after a character reference once",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271921,7 +271926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:51:22.411Z",
+      "verified_at": "2026-12-07T07:38:57.328Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271963,10 +271968,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "repository": "inikulin/parse5",
-      "source_version": "c9037808",
-      "content_hash": "2382f4f4ccef95a24cde55eb2f75e5592da8c6e5cf3bb761349df4aaf89e0ea8",
+      "source_version": "d3446e58",
+      "content_hash": "65b8c53e0716da9bb6d5844949051330b0a94bc46dac83945cee47c2da114db7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:51:23.210Z"
+      "persisted_at": "2026-12-07T07:38:58.474Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5",
@@ -271975,10 +271980,10 @@
       "relative_path": "08_VERIFICATION/inikulin-parse5-verification-protocol-empirical-defect-shield-for-inikulin-parse.md",
       "title": "Verification Protocol: Empirical Defect Shield for inikulin/parse5",
       "repository": "inikulin/parse5",
-      "source_version": "c9037808",
-      "content_hash": "78599ae1b167193700e74cc0b349dda1e80a3f07ad30ccaa97c18b9da6d98283",
+      "source_version": "d3446e58",
+      "content_hash": "85ccf0f40835b8de0436ca48a79e8dfe6f66ec89713f682241f3c1f127c430c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:51:23.440Z"
+      "persisted_at": "2026-12-07T07:38:58.835Z"
     },
     "learn-github-wquguru-cicada": {
       "learning_id": "learn-github-wquguru-cicada",
@@ -272198,9 +272203,9 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e3536d847728ba0289bad4d44c09bc905b0836014a95ac1dcb7f866db300b59",
+      "content_hash": "5977df77de31e13104abd4d5771a1822a303712617d62b402b536bfd51bd6f11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:51:39.038Z"
+      "persisted_at": "2026-12-07T07:39:10.808Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings",
@@ -272210,9 +272215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for inikulin-parse5-learnings",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "05869dc000082574f29d62d2b1dbddce8d366a73adb90b2de37db7c916f06624",
+      "content_hash": "bf675b19eefc0984f95f65c4d62bda756aeb9112bbe6525abd7c4270cab01689",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:51:39.254Z"
+      "persisted_at": "2026-12-07T07:39:11.130Z"
     },
     "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows": {
       "item_id": "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows",
@@ -369932,13 +369937,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A23G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LZRV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eac4479c22ed564487988c4a96ce1482498b11cc3c377b2fb03bf2c17a8dd2c6",
+      "content_hash": "2b53154becb11e955acb9e8bcd7fb3723cc37466eeb316d0af482f4b0f2bdd2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:01:57.919Z"
+      "persisted_at": "2026-12-07T07:39:14.402Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -441989,6 +441994,44 @@
       "content_hash": "45cc0a6be4b4f4af75b470a6331ab7c6eb1f4a286c89a6342c1b266f93e7a5c4",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T07:27:33.960Z"
+    },
+    "rule-12720": {
+      "learning_id": "rule-12720",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12720,
+      "title": "count a newline after a character reference once",
+      "source_url": "https://github.com/inikulin/parse5",
+      "source_version": "d3446e58",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T07:38:57.328Z"
+    },
+    "candidate_directive-count-a-newline-after-a-character-reference-once": {
+      "item_id": "candidate_directive-count-a-newline-after-a-character-reference-once",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LN7X-count-a-newline-after-a-character-reference-once.md",
+      "title": "count a newline after a character reference once",
+      "repository": "inikulin/parse5",
+      "source_version": "d3446e58",
+      "content_hash": "0bda2f6baf899970b8c008e2fc17195c16e327088a49f15b6f4e0c6522174a1f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T07:38:58.132Z"
+    },
+    "candidate_directive-tokenizer-count-a-newline-after-a-character-reference-once": {
+      "item_id": "candidate_directive-tokenizer-count-a-newline-after-a-character-reference-once",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LWQ0-tokenizer-count-a-newline-after-a-character-reference-once.md",
+      "title": "tokenizer): count a newline after a character reference once",
+      "repository": "inikulin-parse5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f53d69505f8e4037ef3cfff9f3ca5032308e8c3e863b55467b0f829ee70b285",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T07:39:10.447Z"
     }
   },
   "ai-builder-brain": {

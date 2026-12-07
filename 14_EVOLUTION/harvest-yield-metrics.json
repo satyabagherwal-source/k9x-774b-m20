@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T07:27:23.283Z",
-  "total_cycles_completed": 15899,
-  "total_learnings_persisted": 15899,
-  "total_rules_promoted": 13770,
+  "last_updated": "2026-12-07T07:39:04.849Z",
+  "total_cycles_completed": 15901,
+  "total_learnings_persisted": 15901,
+  "total_rules_promoted": 13772,
   "history": [
-    {
-      "timestamp": "2026-12-06T04:17:31.802Z",
-      "repository": "a2ui-project/a2ui",
-      "learningId": "learn-github-a2ui-project-a2ui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T04:17:37.523Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T04:17:39.422Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T07:27:23.283Z",
       "repository": "mikepenz/AboutLibraries",
       "learningId": "learn-github-mikepenz-aboutlibraries",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T07:38:57.724Z",
+      "repository": "inikulin/parse5",
+      "learningId": "learn-github-inikulin-parse5",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T07:39:04.849Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

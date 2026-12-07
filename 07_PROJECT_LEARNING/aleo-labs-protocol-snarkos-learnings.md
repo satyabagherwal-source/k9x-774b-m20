@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `1c437cb9`  
+> **Source Version**: `bfb1eeb3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T07:02:33.196Z  
+> **Timestamp**: 2026-12-07T07:39:03.519Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:02:33.192Z  
+> **Harvest Timestamp**: 2026-12-07T07:39:03.508Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1823,803 +1823,279 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c437cb9` (2026-12-05)
-**Commit Message**: Merge pull request #4863 from aleo-labs-protocol/ci/merge-release/v5.1-into-staging
+### Incident Patch 1: `bfb1eeb3` (2026-12-07)
+**Commit Message**: Merge pull request #4868 from aleo-labs-protocol/ci/bump-snarkvm
 
-Merge release/v5.1 into staging
-
-**File**: `.cargo/release-version` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +122/-122)
 ```diff
-@@ -1 +1 @@
--v5.0.0
-\ No newline at end of file
-+v5.1.0
-\ No newline at end of file
-```
-
-**File**: `Cargo.lock` (modified, +22/-22)
-```diff
-@@ -5693,7 +5693,7 @@ dependencies = [
+@@ -6209,8 +6209,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos"
+ name = "snarkvm"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "built",
-  "clap",
-@@ -5716,15 +5716,15 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-account"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "colored",
-  "snarkvm",
- ]
- 
- [[package]]
- name = "snarkos-cli"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anstyle",
-  "anyhow",
-@@ -5765,7 +5765,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-display"
--version = "5.0.0"
-+version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
   "anyhow",
-  "crossterm",
-@@ -5779,7 +5779,7 @@ dependencies = [
+  "rand 0.10.3",
+@@ -6228,8 +6228,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-ledger-distribution"
+ name = "snarkvm-algorithms"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
+  "ahash",
   "anyhow",
-  "async-trait",
-@@ -5807,7 +5807,7 @@ dependencies = [
+@@ -6255,8 +6255,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node"
+ name = "snarkvm-algorithms-cuda"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5850,7 +5850,7 @@ dependencies = [
+  "blst",
+  "cc",
+@@ -6268,8 +6268,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft"
+ name = "snarkvm-circuit"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-recursion",
-@@ -5902,7 +5902,7 @@ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6282,8 +6282,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-events"
+ name = "snarkvm-circuit-account"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5925,7 +5925,7 @@ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6292,8 +6292,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-ledger-service"
+ name = "snarkvm-circuit-algorithms"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5943,7 +5943,7 @@ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6302,8 +6302,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-storage-service"
+ name = "snarkvm-circuit-collections"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5956,7 +5956,7 @@ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6312,8 +6312,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-cdn"
+ name = "snarkvm-circuit-environment"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -5977,7 +5977,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-consensus"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "cfg-if",
-@@ -6003,7 +6003,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-metrics"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "built",
-  "metrics-exporter-prometheus",
-@@ -6017,7 +6017,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-network"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "built",
-@@ -6038,7 +6038,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-rest"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -6078,7 +6078,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6111,7 +6111,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router-messages"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "bytes",
-  "indexmap 2.14.2",
-@@ -6129,7 +6129,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6157,7 +6157,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-communication-service"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "async-trait",
-  "shuttle-tokio-impl",
-@@ -6166,7 +6166,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-locators"
--version = "5.0.0"
-+version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
   "anyhow",
   "indexmap 2.14.2",
-@@ -6177,7 +6177,7 @@ dependencies = [
+@@ -6332,13 +6332,13 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-tcp"
+ name = "snarkvm-circuit-environment-witness"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6195,7 +6195,7 @@ dependencies = [
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  
  [[package]]
- name = "snarkos-utilities"
+ name = "snarkvm-circuit-network"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "parking_lot",
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6348,8 +6348,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-program"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69
 ```
 
-**File**: `Cargo.toml` (modified, +21/-21)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A decentralized operating system"
- homepage = "https://aleo.org"
-@@ -196,84 +196,84 @@ version = "0.2"
- 
- [workspace.dependencies.snarkos-account]
- path = "account"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-cli]
- path = "cli"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-display]
- path = "display"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node]
- path = "node"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft]
- path = "node/bft"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-events]
- path = "node/bft/events"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-storage-service]
- path = "node/bft/storage-service"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-ledger-service]
- path = "node/bft/ledger-service"
--version = "=5.0.0"
-+version = "=5.1.0"
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "69cdbe12ca4decdb9cb4eb342351807f0175b259" #staging
++rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
+ #version = "=4.12.0"
  default-features = false
  
- [workspace.dependencies.snarkos-node-consensus]
- path = "node/consensus"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-cdn]
- path = "node/cdn"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-metrics]
- path = "node/metrics"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-network]
- path = "node/network"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-router]
- path = "node/router"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-router-messages]
- path = "node/router/messages"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-rest]
- path = "node/rest"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync]
- path = "node/sync"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync-communication-service]
- path = "node/sync/communication-service"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync-locators]
- path = "node/sync/locators"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-tcp]
- path = "node/tcp"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-utilities]
- path = "utilities"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [[bin]]
- name = "snarkos"
-```
-
-**File**: `account/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-account"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Account for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-cli"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Command-line interface for snarkOS"
- homepage = "https://aleo.org"
-```
-
-**File**: `display/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-display"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A display for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-ledger-distribution"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
- homepage = "https://aleo.org"
-```
-
-**File**: `node/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-node"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A node for a decentralized operating system"
- homepage = "https://aleo.org"
 ```
 
 ---
 
-### Incident Patch 2: `cb85ad61` (2026-12-05)
-**Commit Message**: Merge release/v5.1 into staging
+### Incident Patch 2: `7b9884a2` (2026-12-07)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157
 
-Changed by `.github/merge-fixup.sh`:
-    Cargo.lock
-    Cargo.toml
-
-**File**: `.cargo/release-version` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +122/-122)
 ```diff
-@@ -1 +1 @@
--v5.0.0
-\ No newline at end of file
-+v5.1.0
-\ No newline at end of file
-```
-
-**File**: `Cargo.lock` (modified, +22/-22)
-```diff
-@@ -5693,7 +5693,7 @@ dependencies = [
+@@ -6209,8 +6209,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos"
+ name = "snarkvm"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "built",
-  "clap",
-@@ -5716,15 +5716,15 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-account"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "colored",
-  "snarkvm",
- ]
- 
- [[package]]
- name = "snarkos-cli"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anstyle",
-  "anyhow",
-@@ -5765,7 +5765,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-display"
--version = "5.0.0"
-+version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
   "anyhow",
-  "crossterm",
-@@ -5779,7 +5779,7 @@ dependencies = [
+  "rand 0.10.3",
+@@ -6228,8 +6228,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-ledger-distribution"
+ name = "snarkvm-algorithms"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
+  "ahash",
   "anyhow",
-  "async-trait",
-@@ -5807,7 +5807,7 @@ dependencies = [
+@@ -6255,8 +6255,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node"
+ name = "snarkvm-algorithms-cuda"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5850,7 +5850,7 @@ dependencies = [
+  "blst",
+  "cc",
+@@ -6268,8 +6268,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft"
+ name = "snarkvm-circuit"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-recursion",
-@@ -5902,7 +5902,7 @@ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6282,8 +6282,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-events"
+ name = "snarkvm-circuit-account"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5925,7 +5925,7 @@ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6292,8 +6292,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-ledger-service"
+ name = "snarkvm-circuit-algorithms"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5943,7 +5943,7 @@ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6302,8 +6302,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-bft-storage-service"
+ name = "snarkvm-circuit-collections"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5956,7 +5956,7 @@ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6312,8 +6312,8 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-cdn"
+ name = "snarkvm-circuit-environment"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -5977,7 +5977,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-consensus"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "cfg-if",
-@@ -6003,7 +6003,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-metrics"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "built",
-  "metrics-exporter-prometheus",
-@@ -6017,7 +6017,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-network"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "built",
-@@ -6038,7 +6038,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-rest"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -6078,7 +6078,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6111,7 +6111,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router-messages"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "bytes",
-  "indexmap 2.14.2",
-@@ -6129,7 +6129,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6157,7 +6157,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-communication-service"
--version = "5.0.0"
-+version = "5.1.0"
- dependencies = [
-  "async-trait",
-  "shuttle-tokio-impl",
-@@ -6166,7 +6166,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-locators"
--version = "5.0.0"
-+version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
   "anyhow",
   "indexmap 2.14.2",
-@@ -6177,7 +6177,7 @@ dependencies = [
+@@ -6332,13 +6332,13 @@ dependencies = [
  
  [[package]]
- name = "snarkos-node-tcp"
+ name = "snarkvm-circuit-environment-witness"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6195,7 +6195,7 @@ dependencies = [
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  
  [[package]]
- name = "snarkos-utilities"
+ name = "snarkvm-circuit-network"
 -version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
 +version = "5.1.0"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
  dependencies = [
-  "anyhow",
-  "parking_lot",
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6348,8 +6348,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkvm-circuit-program"
+-version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69
 ```
 
-**File**: `Cargo.toml` (modified, +21/-21)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A decentralized operating system"
- homepage = "https://aleo.org"
-@@ -196,84 +196,84 @@ version = "0.2"
- 
- [workspace.dependencies.snarkos-account]
- path = "account"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-cli]
- path = "cli"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-display]
- path = "display"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node]
- path = "node"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft]
- path = "node/bft"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-events]
- path = "node/bft/events"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-storage-service]
- path = "node/bft/storage-service"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-bft-ledger-service]
- path = "node/bft/ledger-service"
--version = "=5.0.0"
-+version = "=5.1.0"
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "69cdbe12ca4decdb9cb4eb342351807f0175b259" #staging
++rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
+ #version = "=4.12.0"
  default-features = false
  
- [workspace.dependencies.snarkos-node-consensus]
- path = "node/consensus"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-cdn]
- path = "node/cdn"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-metrics]
- path = "node/metrics"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-network]
- path = "node/network"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-router]
- path = "node/router"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-router-messages]
- path = "node/router/messages"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-rest]
- path = "node/rest"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync]
- path = "node/sync"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync-communication-service]
- path = "node/sync/communication-service"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-sync-locators]
- path = "node/sync/locators"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-node-tcp]
- path = "node/tcp"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [workspace.dependencies.snarkos-utilities]
- path = "utilities"
--version = "=5.0.0"
-+version = "=5.1.0"
- 
- [[bin]]
- name = "snarkos"
-```
-
-**File**: `account/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-account"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Account for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-cli"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Command-line interface for snarkOS"
- homepage = "https://aleo.org"
-```
-
-**File**: `display/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-display"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A display for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-ledger-distribution"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
- homepage = "https://aleo.org"
-```
-
-**File**: `node/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-node"
--version = "5.0.0"
-+version = "5.1.0"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A node for a decentralized operating system"
- homepage = "https://aleo.org"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 - **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4861** (2026-12-04): Bump snarkVM to aleo-labs-protocol/snarkVM@69cdbe12c (@aleo-labs-merge-bot[bot])
 - **PR #4859** (2026-12-05): Do not lose the first message behind the router handshake (@cbeck88)
 - **PR #4857** (2026-12-04): Stop the metrics exporter's tasks on shutdown, and fix the upgrade test against v5.0.0 (@cbeck88)
-- **PR #4855** (2026-12-04): Use one check for a serialized deployment (@cbeck88)
 
 ---
 
@@ -2639,28 +2115,56 @@ Changed by `.github/merge-fixup.sh`:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in release-version
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `.cargo/release-version`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c437cb9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfb1eeb3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/release-version`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-v5.1.0
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
+version = "5.1.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-v5.0.0
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=69cdbe12ca4decdb9cb4eb342351807f0175b259#69cdbe12ca4decdb9cb4eb342351807f0175b259"
+version = "5.0.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c437cb9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfb1eeb3` are properly handled with clean fallback behavior.

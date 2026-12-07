@@ -16856,3 +16856,5 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `f27ae55b` | Multi-dimensional audit evidence | 2026-12-07T07:27:18.655Z |
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `54881563` | Multi-dimensional audit evidence | 2026-12-07T07:27:20.409Z |
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `8d99412b` | Multi-dimensional audit evidence | 2026-12-07T07:27:23.272Z |
+| `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `d3446e58` | Multi-dimensional audit evidence | 2026-12-07T07:38:57.716Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `bfb1eeb3` | Multi-dimensional audit evidence | 2026-12-07T07:39:04.840Z |
