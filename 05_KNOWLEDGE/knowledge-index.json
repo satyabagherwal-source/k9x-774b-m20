@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T16:11:09.956Z",
+  "last_updated": "2026-12-07T16:21:50.428Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e9685c9a5555e3a66470722cb73535fa9367f0ed575bae57c67905c1242f48d",
+      "content_hash": "87238b36b56999954b928e7a2861edb9853e29e91eaae05366200b7b780b7540",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:11:09.678Z"
+      "persisted_at": "2026-12-07T16:21:50.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "30b00d199d956be156f071c1e1bbc6702242c3555ee239f615d0cd952fe47116",
+      "content_hash": "eee3ba41c1bd0d1575caa0d2b3762e2281cf7936076b28a637e51d0772432a2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:11:09.956Z"
+      "persisted_at": "2026-12-07T16:21:50.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f7204fa2a52a31738a0574d7b219182c0668bb6a484240fdf240d843136d906",
+      "content_hash": "8eb2ccecc4e40c07e4dafe2897fc58c305bcff44ff1b8b9c6c7e88f95f50d973",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:19:00.063Z"
+      "persisted_at": "2026-12-07T16:21:48.666Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "005790c916afaf27b5cdfe47e92efdab771d1db7e0b79ac5757d795cdb8a61c1",
+      "content_hash": "d58bdc66aa70502af4c4ad719235c901cc917b3d695732826a147acc009f6223",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:19:00.335Z"
+      "persisted_at": "2026-12-07T16:21:48.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221103,9 +221103,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "352f1754985e3400e6d0208b83e39d87a4829d12bcdfc0c0654addc7669ef70b",
+      "content_hash": "ff323162bc131046ed9ec5695aaa8f2b2cdd0269faae35fd007a20ee48d7a4a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:20:31.919Z"
+      "persisted_at": "2026-12-07T16:21:47.196Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221115,9 +221115,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "934a2bc9c81fcc86b6548ec44b5fe6621ebf46122549ae88198582a22589dd3b",
+      "content_hash": "ef72a23edd942d0763a6109cc85332079ab2db25508640a75a158e2e0d824391",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:20:32.249Z"
+      "persisted_at": "2026-12-07T16:21:47.494Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -359289,13 +359289,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SW2D-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZGM-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecee908fba2ea337ffaa8b2d8411bd0b7e74aa2aa90a518daad9b3388865ad40",
+      "content_hash": "6d3d2df7e6f2a24f0259983cc6322be84831ef31601b59e4bac00c7237357796",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:20:31.573Z"
+      "persisted_at": "2026-12-07T16:21:46.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -370282,13 +370282,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W2YE-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A0MH-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1a199d6f41f22782ba60463b02aaf106bb029eab5f7c55556b4279d51a931e0",
+      "content_hash": "8c4c11a2a5292f0821cfb241b1048fc680343412ed0123bc8e9068fb031650ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:18:59.708Z"
+      "persisted_at": "2026-12-07T16:21:48.334Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437781,13 +437781,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WBJW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A1SH-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4e844b3ae9d0d867be9951b52ee8502b841e4e098a8fb74e9a2b2ed39336b4d",
+      "content_hash": "d01f353f3ea32ba6a81efec72ae46e42f1d90d6aa1eeea5b2f6c8becfe75e5cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:11:09.309Z"
+      "persisted_at": "2026-12-07T16:21:49.841Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
