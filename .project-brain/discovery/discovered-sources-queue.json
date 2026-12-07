@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T07:01:55.151Z",
+  "updated_at": "2026-12-07T07:15:34.967Z",
   "stats": {
-    "total_discovered": 15223,
-    "approved_pending_harvest": 14469,
+    "total_discovered": 15227,
+    "approved_pending_harvest": 14473,
     "harvested_count": 0,
     "rejected_count": 754,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14466,
+      "COMMUNITY_AND_EXPERT": 14470,
       "OFFICIAL_DOCUMENTATION": 434,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -329658,6 +329658,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
         "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-D9B9C232D4ED": {
+      "id": "SRC-D9B9C232D4ED",
+      "url": "https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25153?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25153?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:15:31.288Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-53002F4643F3": {
+      "id": "SRC-53002F4643F3",
+      "url": "https://oauth.example/token",
+      "title": "https://oauth.example/token",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:15:31.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-AD8C0A3E3C14": {
+      "id": "SRC-AD8C0A3E3C14",
+      "url": "https://sheets.googleapis.com/v4/spreadsheets/test-sheet",
+      "title": "https://sheets.googleapis.com/v4/spreadsheets/test-sheet",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:15:31.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-093AC9FF64BA": {
+      "id": "SRC-093AC9FF64BA",
+      "url": "https://linear.app/lancedb/issue/ENT-5033/lancedb-cli-prints-nothing-for-an-empty-result-eg-show-jobs-with-no",
+      "title": "https://linear.app/lancedb/issue/ENT-5033/lancedb-cli-prints-nothing-for-an-empty-result-eg-show-jobs-with-no",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T07:15:34.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
       }
     }
   }

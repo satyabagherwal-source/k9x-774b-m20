@@ -16850,3 +16850,6 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `077c6693` | Multi-dimensional audit evidence | 2026-12-07T06:51:39.709Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `eb0210e0` | Multi-dimensional audit evidence | 2026-12-07T07:01:46.352Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `d4b2dceb` | Multi-dimensional audit evidence | 2026-12-07T07:01:49.731Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `528195c2` | Multi-dimensional audit evidence | 2026-12-07T07:15:23.500Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `dcbe4b84` | Multi-dimensional audit evidence | 2026-12-07T07:15:25.021Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `2a153c97` | Multi-dimensional audit evidence | 2026-12-07T07:15:27.127Z |

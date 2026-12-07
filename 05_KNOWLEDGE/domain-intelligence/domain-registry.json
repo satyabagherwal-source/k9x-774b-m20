@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T07:01:58.157Z",
+  "last_updated": "2026-12-07T07:15:35.785Z",
   "total_records": 3554,
   "domains": {
     "A": {
@@ -12309,8 +12309,8 @@
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "b6f8fb45acb3d0c23fd34ad2fec314117a70fff312df988c3e65ae9ef8e03c1d",
-      "created_at": "2026-12-05T05:37:43.212Z"
+      "content_hash": "aa109f1c5b5aaf9605fc817d10498ddacf78c4d23f8857809cedc18043e94c81",
+      "created_at": "2026-12-07T07:15:27.820Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -28496,8 +28496,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "9f8315d8e2a586931fe33f22bd61eed3f41f54003b8ce13a56e1d653951a026b",
-      "created_at": "2026-12-06T05:59:10.701Z"
+      "content_hash": "9175ba8bcb72d84d0619520976a7b703a39f5696c4be9dedc415aae7fec58972",
+      "created_at": "2026-12-07T07:15:24.180Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28523,8 +28523,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "820b995744b44edb4cf05fb06007dab0c241d21e74ab5ac3530b6f3d153aa084",
-      "created_at": "2026-12-06T05:59:19.650Z"
+      "content_hash": "4ff63e9099f2f0c609504dfb1f1b1ba98fe184652d65dff7bcbe49a66071fc84",
+      "created_at": "2026-12-07T07:15:32.440Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -33196,8 +33196,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "692905fc82ba2c03b08ed1f4e9d86203f2609d6b569ca238879b29ee4c0b55fc",
-      "created_at": "2026-12-07T01:41:23.678Z"
+      "content_hash": "49b24383e82eeea2fb194776d2b348b5f0010c8d34bba5121a2a8e62b68384f3",
+      "created_at": "2026-12-07T07:15:25.680Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33247,8 +33247,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "de0a13867a10492dc3722f6c4b3f54d9a158b2cad94b3151eba50c1d67524b7e",
-      "created_at": "2026-12-07T01:41:28.158Z"
+      "content_hash": "526b23b781534018626f0ca4eb90bf95e850fd3091257e1b17f5024a84700a5c",
+      "created_at": "2026-12-07T07:15:34.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
@@ -55601,8 +55601,8 @@
       "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-learnings-content-information-intelligence-lancedb-lancedb-learn.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "fda06352c3b432414bb028d8e1c598788ad26b91ea1b321a23d5f5364d6659ce",
-      "created_at": "2026-12-05T05:37:51.733Z"
+      "content_hash": "ded561a2a23b9517b43e5422d50ae9768efe159327c57bc9abea20da473e0645",
+      "created_at": "2026-12-07T07:15:35.785Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",

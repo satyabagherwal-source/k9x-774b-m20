@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T05:37:51.225Z",
+  "timestamp": "2026-12-07T07:15:35.283Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T05:37:51.225Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T07:15:35.283Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `858d0140`  
+> **Source Version**: `2a153c97`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T05:37:40.738Z  
+> **Timestamp**: 2026-12-07T07:15:25.478Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:37:40.731Z  
+> **Harvest Timestamp**: 2026-12-07T07:15:25.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12041 stars
+- **Stars / Engagement**: 12049 stars
 
 ---
 
@@ -1322,11 +1322,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5437** (2026-12-05): **fix(rust): allow disabling fast search per query**
-  *Symptoms*: ## Summary  Enterprise deployments can default to indexed-only search. Rust callers can override that default for one query by importing `lancedb::query::fast_search::FastSearchExt` and calling `with_fast_search(false)` on `Query` or `VectorQuery`. `true` enables indexed-only search. The last setting wins, including when mixed with `QueryBase::fast_search()`.  The extension uses the existing request setter. An Enterprise REST query with no setting inherits the deployment default. Searching otherwise eligible unindexed data can increase scan work.  Refs #5431.  ## Validation  - `cargo fmt --all --check` - `cargo test --profile ci --features remote -p lancedb --lib fast_search` - `cargo test --profile ci --features remote -p lancedb --doc fast_search::FastSearchExt` - Compiled an external Rust fixture exercising the public Boolean field, method and UFCS forms of `fast_search()`, a custom `QueryBase` implementation, and an existing downstream `with_fast_search` method. A separate scope exercised the explicit trait import. 
+- **Issue #5458** (2026-12-06): **fix(python): retry each bedrock-text request on its own**
+  *Symptoms*: I appreciated how `bedrock-image` already retries each Bedrock request through `_BedrockEmbeddingFunction._invoke_model` (#5190). This moves `bedrock-text` onto the same path.  Fixes #5457  `bedrock-text` relied on the batch-level retry from `EmbeddingFunction`, and `_generate_embedding` wraps every boto3 error in a plain `ValueError`. The 4xx check from #4542 never saw the status, so a 400 or 403 was retried 7 times, and each attempt re-sent the texts that were already embedded.  In `python/python/lancedb/embeddings/bedrock.py`, `BedRockText` now overrides `compute_source_embeddings_with_retry` and `compute_query_embeddings_with_retry` and passes `max_retries` to `_invoke_model`, as `BedrockImage` does. The retry now sees the raw `ClientError`. `_invoke_model` reads and parses the response body inside that retry, so a body cut off mid-read is retried on its own; `bedrock-image` shares it and gets the same retry. The AWS guide's `max_retries` row no longer singles out image embeddings.  Live rows ran against Bedrock in us-east-1 with the default `max_retries=7` and `time.sleep` recorded (script in #5457); the error rows use the default Titan v1 model. Stubbed rows run offline.  | Case | Before | After | |---|---|---| | `table.add` of 2 short rows and a 72,000-character row (400 `ValidationException`) | 24 requests, 141 s of backoff | 3 requests, no backoff | | `table.add`, invalid API key (403 `AccessDeniedException`) | 8 requests, 141 s | 1 request | | `table.search`, invali
 
-- **Issue #5436** (2026-12-05): **fix(node): allow disabling fast search per query**
-  *Symptoms*: ## Summary  TypeScript callers can use `fastSearch(false)` to let one Enterprise query search eligible unindexed data, even when the deployment defaults to indexed-only search. An omitted call leaves the choice to the deployment. `fastSearch()` and `fastSearch(true)` both enable indexed-only search.  The two Node bindings reuse the existing request setter. Exact HTTP payload tests cover scans, vector and full-text searches, automatic routing, and both hybrid legs. An Embedded test verifies that disabling fast search restores a flat scan with `bypassVectorIndex()`.  Refs #5431.  ## Validation  - `pnpm build` and generated native declarations for `Query` and `VectorQuery` - `pnpm lint`, `pnpm typecheck:tests`, and `pnpm run docs` - `cargo fmt --all --check` - `pnpm test --runInBand __test__/remote.test.ts __test__/query.test.ts __test__/table.test.ts` (921 passed, 3 skipped) 
+- **Issue #5454** (2026-12-06): **fix(cli): render empty query results**
+  *Symptoms*: ## Summary  A successful Flight SQL stream can send a schema and no record batches. The CLI now retains that schema so empty results show headers and `(0 rows)` in table output, a header in CSV, and `[]` in JSON. Empty NDJSON emits zero bytes.  [ENT-5033](https://linear.app/lancedb/issue/ENT-5033/lancedb-cli-prints-nothing-for-an-empty-result-eg-show-jobs-with-no)  ## Validation  - Reproduced the silent exit on the baseline with the CLI binary against schema-only Flight data. - Passed all 120 CLI tests. Coverage includes schema-only responses, explicit zero-row batches, all four formats, nonempty rows, DML receipts, and RPC and formatter write errors. - Passed `cargo fmt --all -- --check` and strict CLI Clippy with the hosted workflow's `RUSTFLAGS=-D warnings`. The devbox-only package metadata lint reports existing missing `keywords` and `categories` in the CLI manifest. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1343,697 +1343,1424 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ed548fb` (2026-12-04)
-**Commit Message**: fix(remote): don't follow redirects to a different origin (#5417)
+### Incident Patch 1: `0b950d41` (2026-12-06)
+**Commit Message**: perf(node): build float vector columns from a flat typed array (#5453)
 
 ## Summary
 
-The Enterprise client used reqwest's default redirect policy, which
-strips only standard credential headers (`Authorization`, `Cookie`) when
-a redirect changes host. LanceDB authenticates with `x-api-key`, so a
-redirect from the configured endpoint to another host carried the API
-key (and any `extra_headers` or header-provider values) there too.
-Redirects are now followed only within the original origin (scheme,
-host, port); a redirect elsewhere returns an error.
+Converting JS record batches with top-level float vector columns
+(`number[]` or typed arrays) through `apache-arrow`'s generic
+`FixedSizeList` builder incurs per-element builder virtual dispatch and
+`#45862` workaround overhead, dominating `table.add`, `createTable`, and
+`mergeInsert` latency after #5452's schema-inference and buffer-view
+wins.
 
-reqwest's redirect policy can follow, stop, or fail, but can't remove
-arbitrary headers, so failing is the only way to keep cross-origin
-redirects from carrying credentials. Same-origin redirects still work.
+- Add a flat `Float32Array` / `Float64Array` fast path for top-level
+`FixedSizeList<Float32|Float64>` record columns on fixed-stride Arrow
+runtimes (Arrow 20–21), scoped strictly to layouts trusted for the
+current conversion.
+- **Stack / merge order**: Lands after #5452 (branch
+`perf/node-schema-inference`). Branch `perf/node-vector-ingestion` will
+rebase onto `main` once #5452 merges (verified locally with #5452 + this
+PR combined, zero merge conflicts, and 14/14 passing Jest suites).
 
-The Java `LanceDbRestClient` (RTE routes) had the same problem through
-Apache HttpClient, which copies custom headers onto 307/308 redirects.
-It only POSTs to fixed LanceDB routes, so redirect handling is now off
-there; a 3xx surfaces as `HttpException`.
+## Behavior, Reasoning & Trade-offs
 
-Python and TypeScript go through the Rust client and are covered by the
-Rust change. The presigned object-store client sends no credentials and
-is unchanged.
+- **Scope & execution model**:
+- Runs only for **top-level** record columns (`path.length === 0`),
+inside `vectorFromArray` on `main`'s own `[...data, dummy]` snapshot,
+replacing only the Arrow builder call while keeping `main`'s `.slice(0
 
-## Evidence
-
-Regression test
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +6/-3)
+**File**: `docs/src/js/classes/MergeInsertBuilder.md` (modified, +7/-2)
 ```diff
-@@ -27,8 +27,8 @@
- import java.io.UncheckedIOException;
+@@ -13,7 +13,10 @@ A builder used to create and run a merge insert operation
+ ### new MergeInsertBuilder()
  
- /**
-- * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
-- * specification does not cover.
-+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
-+ * cover.
-  *
-  * <p>Most table operations reach LanceDB through {@link org.lance.namespace.LanceNamespace}, which
-  * is generated from the namespace spec. A handful of routes — the RTE write path in particular —
-@@ -54,7 +54,10 @@ public class LanceDbRestClient implements Closeable {
-     // silently double its explicit retry budget and would also retry compact_rte in
-     // place, where the loop is designed to fall through to a fresh stats poll instead.
-     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
--    this.http = HttpClients.custom().disableAutomaticRetries().build();
-+    //
-+    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
-+    // redirected request, even when it goes to a different host.
-+    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
-   }
+ ```ts
+-new MergeInsertBuilder(native, schema): MergeInsertBuilder
++new MergeInsertBuilder(
++   native,
++   schema,
++   schemaBytes?): MergeInsertBuilder
+ ```
  
-   /**
+ Construct a MergeInsertBuilder. __Internal use only.__
+@@ -22,7 +25,9 @@ Construct a MergeInsertBuilder. __Internal use only.__
+ 
+ * **native**: `NativeMergeInsertBuilder`
+ 
+-* **schema**: `Schema`&lt;`any`&gt; \| `Promise`&lt;`Schema`&lt;`any`&gt;&gt;
++* **schema**: `undefined` \| `Schema`&lt;`any`&gt; \| `Promise`&lt;`Schema`&lt;`any`&gt;&gt;
++
++* **schemaBytes?**: `Promise`&lt;`Buffer`&gt;
+ 
+ #### Returns
+ 
 ```
 
-**File**: `java/lancedb-core/src/test/java/com/lancedb/LanceDbRestClientTest.java` (added, +82/-0)
+**File**: `nodejs/__test__/arrow.test.ts` (modified, +156/-0)
 ```diff
-@@ -0,0 +1,82 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
+@@ -2,6 +2,12 @@
+ // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ import * as fs from "node:fs";
+ import * as vm from "node:vm";
++import {
++  Field as PinnedField,
++  FixedSizeList as PinnedFixedSizeList,
++  Float32 as PinnedFloat32,
++  vectorFromArray as pinnedVectorFromArray,
++} from "apache-arrow";
+ 
+ import { type ApacheArrow, arrow15, arrowVersions } from "./arrow_versions";
+ 
+@@ -21,6 +27,7 @@ import {
+   fromRecordBatchToBuffer,
+   fromTableToBuffer,
+   makeArrowTable,
++  makeArrowTableInternal,
+   makeEmptyTable,
+   makeJsonField,
+ } from "../lancedb/arrow";
+@@ -1849,4 +1856,153 @@ describe.each(arrowVersions)("Arrow %#", (arrow: ApacheArrow) => {
+       expect(result[2].bool).toBe(null);
+     });
+   });
 +
-+import com.sun.net.httpserver.HttpServer;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.Test;
++  describe("float vector fast path precision and non-nullable validation", () => {
++    it("preserves Float32, Float64, typed-array, and Float16 vector values", async () => {
++      const specialRow = [Number.NaN, -0, 1e-45, 3.4e38];
++      const expectedF32 = Float32Array.from(specialRow);
 +
-+import java.io.IOException;
-+import java.net.InetSocketAddress;
-+import java.util.ArrayList;
-+import java.util.Collections;
-+import java.util.List;
++      // Inferred Float32 vector column (fast path on fixed-stride runtimes)
++      const inferredTable = makeArrowTable([{ vector: specialRow }]);
++      const inferredRow = inferredTable.getChild("vector")!.get(0)!;
++      for (let i = 0; i < expectedF32.length; i++) {
++        expect(Object.is(inferredRow.get(i), expectedF32[i])).toBe(true);
++      }
 +
-+import static org.junit.jupiter.api.Assertions.*;
++      // Schema-provided Float32 and Float64 children with typed-array rows
++      const f32Schema = new Schema([
++        new Field(
++          "vector",
++          new FixedSizeList(4, new Field("item", new Float32(), true)),
++          true,
++        ),
++      ]);
++      const f64Schema = new Schema([
++        new Field(
++          "vector",
++          new FixedSizeList(4, new Field("item", new Float64(), true)),
++          true,
++        ),
++      ]);
 +
-+public class LanceDbRestClientTest {
-+  private final List<HttpServer> servers = new ArrayList<HttpServer>();
++      type Float16ArrayCtor = new (
++        values: Iterable<number>,
++      ) => ArrayLike<number>;
++      const float16Ctor = (globalThis as unknown as Record<string, unknown>)
++        .Float16Array as Float16ArrayCtor | undefined;
 +
-+  @AfterEach
-+  public void tearDown() {
-+    for (HttpServer server : servers) {
-+      server.stop(0);
-+    }
-+  }
++      const typedRows: ArrayLike<number>[] = [
++        new Float64Array(specialRow),
++        new Int8Array([-128, -1, 0, 127]),
++      ];
++      if (float16Ctor !== undefined) {
++        typedRows.push(new float16Ctor([Number.NaN, -0, 0.5, 65504]));
++      }
 +
-+  @Test
-+  public void testRedirectIsNotFollowed() throws IOException {
-+    List<String> apiKeysSeenByTarget = Collections.synchronizedList(new ArrayList<String>());
-+    HttpServer target = startServer();
-+    target.createContext(
-+        "/",
-+        exchange -> {
-+          apiKeysSeenByTarget.add(
-+              String.valueOf(exchange.getRequestHeaders().getFirst("x-api-key")));
-+          exchange.sendResponseHeaders(200, -1);
-+          exchange.close();
-+        });
++      for (const row of typedRows) {
++        const expected32 = Float32Array.from(row);
++        const expected64 = Float64Array.from(row);
 +
-+    HttpServer configured = startServer();
-+    String targetBase = "http://127.0.0.1:" + target.getAddress().getPort();
-+    configured.createContext(
-+        "/",
-+        exchange -> {
-+          exchange.getResponseHeaders().add("Location", targetBase + exchange.getRequestURI());
-+          exchange.sendResponseHeaders(307, -1);
-+          exchange.close();
-+        });
++        for (const trusted of [false, true]) {
++          const t32 = trusted
++            ? makeArrowTableInternal(
++                [{ vector: row }],
++                { schema: f32Schema },
++                undefined,
++                { schemaTrusted: true },
++              )
++            : makeArrowTable([{ vector: row }], { schema: f32Schema });
++          const actual32 = t32.getChild("vector")!.get(0)!;
++          for (let i = 0; i < expected32.length; i++) {
++            expect(Object.is(actual32.get(i), expected32[i])).toBe(true);
++          }
 +
-+    try (LanceDbRestClient client =
-+        LanceDbNamespaceClientBuilder.newBuilder()
-+            .apiKey("redirect-sentinel")
-+            .database("test-db")
-+            .endpoint("http://127.0.0.1:" + configured.getAddress().getPort())
-+            .buildRestClient()) {
-+      LanceDbRestClient.HttpException error =
-+          assertThrows(
-+              LanceDbRestClient.HttpException.class,
-+              () -> client.post("/v1/table/my_table/enable_rte/", null));
-+      assertEquals(307, error.statusCode());
-+    }
-+    assertEquals(Collections.emptyList(), apiKeysSeenByTarget);
-+  }
++          const t64 = trusted
++            ? makeArrowTableInternal(
++                [{ vector: row }],
++                { schema: f64Schema },
++                undefined,
++                { schemaTrusted: true },
++              )
++            : makeArrowTable([{ vector: row }], { schema: f64Schema });
++          const actual64 = t64.getChild("vector")!.get(0)!;
++          for (let i = 0; i < expected64.length; i++) {
++            expect(Object.is(actual64.get(i), expected64[i])).toBe(true);
++          }
++        }
 +
-+  private HttpServer startServer() throws IOException {
-+    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-+    server.start();
-+    servers.add(server);
-+    return server;
-+  }
++        // Inferred Float64Array column reaches the fast path as FixedSizeList<Float64>
++        if (row instanceof Float64Array) {
++          const tInferred64 = makeArrowTable([{ emb: row }]);
++          const actualInferred64 = tInferred64.getChild("emb")!.get(0)!;
++          for (let i = 0; i < expected64.length; i++) {
++            expect(Object.is(actualInferred64.get(i), expected64[i])).toBe(
++              true,
++            );
++          }
++        }
++      }
++
++      // Float16 child still round-trips through Arrow's builder
++      const f16Schema = new Schema([
++        new Field(
++          "vector",
++          new FixedSizeList(4, new Field("item", new Float16(), true)),
++          true,
++        ),
++      ]);
++      const f16Input = [0.5, -1.25, 0, 65504];
++      const f16Table = makeArrowTable([{ vector: f16Input }], {
++        schema: f16Schema,
++      });
++      const roundTripped = tableFromIPC(await fromTableToBuffer(f16Table));
++      const actual16 = roundTripped.getChild("vector")!.get(0)!;
++      expect(Array.from(actual16)).toEqual(f16Input);
++    });
++
++    it("throws the pinned runtime TypeError for a non-nullable undefined vector after a valid record", () => {
++      const schema = new Schema([
++        new Field(
++          "vector",
++          new FixedSizeList(2, new Field("item", new Float32(), true)),
++          false,
++        ),
++      ]);
++      const pinne
+```
+
+**File**: `nodejs/__test__/arrow_runtime_parity.test.ts` (added, +1312/-0)
+```diff
+@@ -0,0 +1,1312 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++import * as fs from "node:fs";
++import * as path from "node:path";
++import * as vm from "node:vm";
++
++import type * as ArrowNs from "apache-arrow";
++
++const FIXED_STRIDE = ["20", "21"] as const;
++const LEGACY = ["15", "16", "17", "18", "19"] as const;
++
++type ResizableArrayBufferCtor = new (
++  byteLength: number,
++  options?: { maxByteLength?: number },
++) => ArrayBuffer;
++type GrowableSabCtor = new (
++  byteLength: number,
++  options?: { maxByteLength?: number },
++) => SharedArrayBuffer;
++
++const resizableArrayBuffer = ArrayBuffer as unknown as ResizableArrayBufferCtor;
++const growableSharedArrayBuffer =
++  SharedArrayBuffer as unknown as GrowableSabCtor;
++const transferBuffer = (buf: ArrayBufferLike): ArrayBuffer =>
++  (buf as ArrayBuffer & { transfer(): ArrayBuffer }).transfer();
++
++type LoadedSdk = {
++  arrow: typeof ArrowNs;
++  fallback: jest.Mock;
++  sdk: typeof import("../lancedb/arrow");
++  fslFallbackCalls: () => number;
++};
++
++function loadRuntime(major: string): LoadedSdk {
++  let fallback!: jest.Mock;
++  jest.resetModules();
++  jest.doMock(
++    "../lancedb/native",
++    // biome-ignore lint/style/useNamingConvention: native module export name
++    () => ({ BlobFile: class {} }),
++    {
++      virtual: true,
++    },
++  );
++  jest.doMock("apache-arrow", () => {
++    const actual = jest.requireActual(`apache-arrow-${major}`);
++    fallback = jest.fn(actual.vectorFromArray);
++    return { ...actual, vectorFromArray: fallback };
++  });
++  jest.doMock("apache-arrow/data", () =>
++    jest.requireActual(`apache-arrow-${major}/data`),
++  );
++  const arrow = require("apache-arrow") as typeof ArrowNs;
++  const sdk = require("../lancedb/arrow") as typeof import("../lancedb/arrow");
++  sdk.isFixedStrideRuntime();
++  fallback.mockClear();
++  const fslFallbackCalls = () =>
++    fallback.mock.calls.filter(([, type]) =>
++      arrow.DataType.isFixedSizeList(type),
++    ).length;
++  return { arrow, fallback, sdk, fslFallbackCalls };
 +}
++
++function makeVectorSchema(
++  arrow: typeof ArrowNs,
++  dim: number,
++  precision: "f32" | "f64" | "f16",
++  nullable = true,
++  name = "vector",
++): ArrowNs.Schema {
++  const child =
++    precision === "f64"
++      ? new arrow.Float64()
++      : precision === "f16"
++        ? new arrow.Float16()
++        : new arrow.Float32();
++  return new arrow.Schema([
++    new arrow.Field(
++      name,
++      new arrow.FixedSizeList(dim, new arrow.Field("item", child, true)),
++      nullable,
++    ),
++  ]);
++}
++
++function cellsEqual(a: unknown, b: unknown): boolean {
++  if (typeof a === "number" && typeof b === "number") {
++    return (Number.isNaN(a) && Number.isNaN(b)) || Object.is(a, b);
++  }
++  return Object.is(a, b);
++}
++
++function vectorHasNaN(arrow: typeof ArrowNs, vec: ArrowNs.Vector): boolean {
++  for (const data of vec.data) {
++    const child = data.children?.[0];
++    if (child?.values) {
++      const childVec = arrow.makeVector(child);
++      for (let i = 0; i < child.length; i++) {
++        if (childVec.isValid(i) && Number.isNaN(child.values[i])) {
++          return true;
++        }
++      }
++    }
++  }
++  return false;
++}
++
++function compareTables(
++  arrow: typeof ArrowNs,
++  actual: ArrowNs.Table,
++  expected: ArrowNs.Table,
++  columns: string[] = ["vector"],
++): void {
++  expect(actual.numRows).toBe(expected.numRows);
++  let anyNaN = false;
++  for (const name of columns) {
++    const actualCol = actual.getChild(name)!;
++    const expectedCol = expected.getChild(name)!;
++    expect(actualCol.length).toBe(expectedCol.length);
++    expect(actualCol.nullCount).toBe(expectedCol.nullCount);
++
++    for (let r = 0; r < expected.numRows; r++) {
++      expect(actualCol.isValid(r)).toBe(expectedCol.isValid(r));
++      const aRow = actualCol.get(r);
++      const eRow = expectedCol.get(r);
++      if (eRow === null || eRow === undefined) {
++        expect(aRow).toBe(eRow);
++      } else if (typeof eRow === "object" && "length" in eRow) {
++        expect(aRow.length).toBe(eRow.length);
++        for (let j = 0; j < eRow.length; j++) {
++          const av = typeof aRow.get === "function" ? aRow.get(j) : aRow[j];
++          const ev = typeof eRow.get === "function" ? eRow.get(j) : eRow[j];
++          expect(cellsEqual(av, ev)).toBe(true);
++        }
++      } else {
++        expect(cellsEqual(aRow, eRow)).toBe(true);
++      }
++    }
++
++    if (arrow.DataType.isFixedSizeList(expectedCol.type)) {
++      const aData = actualCol.data[0];
++      const eData = expectedCol.data[0];
++      expect(aData.nullCount).toBe(eData.nullCount);
++      const aChild = aData.children[0];
++      const eChild = eData.children[0];
++      expect(aChild.length).toBe(eChild.length);
++      expect(aChild.nullCount).toBe(eChild.nullCount);
++      const aChildVec = arrow.makeVector(aChild);
++      const eChildVec = arrow.makeVector(eChild);
++      for (let i = 0; i < eChild.length; i++) {
++        e
 ```
 
-**File**: `rust/lancedb/src/remote/client.rs` (modified, +146/-0)
+**File**: `nodejs/__test__/embedding.test.ts` (modified, +297/-0)
 ```diff
-@@ -51,6 +51,33 @@ pub fn redact_sensitive_headers(headers: &mut HeaderMap) {
+@@ -1,10 +1,12 @@
+ // SPDX-License-Identifier: Apache-2.0
+ // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
++import { vectorFromArray as pinnedVectorFromArray } from "apache-arrow";
+ import * as tmp from "tmp";
+ 
+ import { connect } from "../lancedb";
+ import {
++  Bool,
+   Field,
+   FixedSizeList,
+   Float,
+@@ -15,6 +17,7 @@ import {
+   Schema,
+   Table,
+   Utf8,
++  convertToTable,
+   fromDataToBuffer,
+   makeArrowTable,
+   tableFromIPC,
+@@ -697,4 +700,298 @@ describe("embedding functions", () => {
+       [...parsed.values()].map(({ vectorColumn }) => vectorColumn).sort(),
+     ).toEqual(["vector_a", "vector_b"]);
+   });
++
++  describe("provider vector boundary regressions", () => {
++    type Mode = "dense" | "missingRow" | "sparseRow" | "missingElement";
++    let mode: Mode = "dense";
++
++    const oracleTypeErrorMessage = (rows: unknown[]): string => {
++      const type = new FixedSizeList(2, new Field("item", new Float32(), true));
++      try {
++        pinnedVectorFromArray([...rows, [0, 0]], type);
++      } catch (err) {
++        expect(err).toBeInstanceOf(TypeError);
++        return (err as Error).message;
++      }
++      throw new Error("Expected pinned vectorFromArray oracle to throw");
++    };
++
++    const makeSwitchableProvider = () => {
++      class SwitchableEmbedding extends EmbeddingFunction<string> {
++        ndims() {
++          return 2;
++        }
++        embeddingDataType(): Float {
++          return new Float32();
++        }
++        async computeSourceEmbeddings(_values: string[]) {
++          if (mode === "dense") {
++            return [
++              [1, 2],
++              [3, 4],
++            ];
++          }
++          if (mode === "missingRow") {
++            return [[1, 2], undefined] as unknown as number[][];
++          }
++          if (mode === "sparseRow") {
++            const out = new Array(2);
++            out[0] = [1, 2];
++            return out as number[][];
++          }
++          return [
++            [1, 2],
++            [3, undefined],
++          ] as unknown as number[][];
++        }
++      }
++      return SwitchableEmbedding;
++    };
++
++    const makeExtraYieldProvider = () => {
++      class ExtraYieldEmbedding extends EmbeddingFunction<boolean> {
++        ndims() {
++          return 2;
++        }
++        embeddingDataType(): Float {
++          return new Float32();
++        }
++        async computeSourceEmbeddings(values: boolean[]) {
++          expect(values.length).toBe(2);
++          const out: number[][] = [
++            [1, 2],
++            [3, 4],
++          ];
++          out[Symbol.iterator] = function* () {
++            yield [1, 2];
++            yield [3, 4];
++            yield [5, 6];
++          };
++          return out;
++        }
++      }
++      return ExtraYieldEmbedding;
++    };
++
++    it("preserves applyEmbeddings behavior across dense, missing/sparse row, and missing element", async () => {
++      const SwitchableEmbedding = makeSwitchableProvider();
++      const fn = new SwitchableEmbedding();
++      const schema = new Schema([
++        new Field("id", new Int32(), false),
++        new Field("text", new Utf8(), true),
++        new Field(
++          "vector",
++          new FixedSizeList(2, new Field("item", new Float32(), true)),
++          true,
++        ),
++      ]);
++      const config = {
++        sourceColumn: "text",
++        vectorColumn: "vector",
++        function: fn,
++      };
++      const rows = [
++        { id: 1, text: "a" },
++        { id: 2, text: "b" },
++      ];
++
++      mode = "dense";
++      const dense = await convertToTable(rows, config, { schema });
++      expect(dense.getChild("vector")!.nullCount).toBe(0);
++
++      for (const badMode of ["missingRow", "sparseRow"] as const) {
++        mode = badMode;
++        const sample =
++          badMode === "missingRow"
++            ? [[1, 2], undefined]
++            : (() => {
++                const a = new Array(2);
++                a[0] = [1, 2];
++                return a;
++              })();
++        const expectedMsg = oracleTypeErrorMessage(sample);
++        let caught: unknown;
++        try {
++          await convertToTable(rows, config, { schema });
++        } catch (err) {
++          caught = err;
++        }
++        expect(caught).toBeInstanceOf(TypeError);
++        expect((caught as Error).message).toBe(expectedMsg);
++      }
++
++      mode = "missingElement";
++      const missingElem = await convertToTable(rows, config, { schema });
++      const vec = missingElem.getChild("vector")!;
++      expect(vec.nullCount).toBe(0);
++      expect(vec.data[0].children[0].nullCount).toBe(0);
++      expect(Number.isNaN(vec.get(1)!.get(1))).toBe(true);
++    });
++
++    it("preserves applyEmbeddingsFromMetadata behavior across dense, missing/sparse row, and missing element", async () => {
++      const SwitchableEmbedding = makeSwitchableProvider();
++      getRegistry().register("switchable_meta_embed")(SwitchableEmbedding);
++      const fn = new SwitchableEmbedding();
++      const
+```
+
+**File**: `nodejs/__test__/fixtures/staged_write_parts_child.js` (added, +253/-0)
+```diff
+@@ -0,0 +1,253 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++const crypto = require("node:crypto");
++const http = require("node:http");
++const path = require("node:path");
++const swc = require("@swc/core");
++const arrow = require("apache-arrow");
++// Arrow 19-20 throw "Record batch compression not implemented" inside
++// Message.header() for LZ4_FRAME-compressed RecordBatch metadata. Use the
++// Arrow 21 test alias only to inspect compressed upload headers, while
++// makeBaselineTable continues to use the `apache-arrow` runtime under test.
++const arrowIpc = require("apache-arrow-21");
++
++// Load LanceDB TypeScript sources directly so the child always exercises the
++// live working tree without depending on a prior `tsc` build.
++const swcOptions = {
++  jsc: {
++    target: "es2022",
++    parser: { syntax: "typescript", decorators: true },
++    transform: { legacyDecorator: true, decoratorMetadata: true },
++  },
++  module: { type: "commonjs" },
++};
++const nodejsRoot = path.resolve(__dirname, "../..");
++require.extensions[".ts"] = (mod, filename) => {
++  const { code } = swc.transformFileSync(filename, swcOptions);
++  mod._compile(code, filename);
++};
++
++const { connect } = require(path.join(nodejsRoot, "lancedb/index.ts"));
++
++const DIM = 64;
++const NUM_ROWS = 600;
++const UPLOAD_ID = "21889f67-0b51-47a4-973e-c051957ac650";
++
++function countRowsInIpcStream(body) {
++  const reader = new arrowIpc.MessageReader(body);
++  let rows = 0;
++  for (;;) {
++    const step = reader.next();
++    if (step.done) break;
++    const message = step.value;
++    if (message.headerType === arrowIpc.MessageHeader.RecordBatch) {
++      rows += Number(message.header().length);
++    }
++    // MessageReader.next() reads only metadata; advance past each body without
++    // decompressing so the next metadata length is read at the right offset.
++    reader.readMessageBody(message.bodyLength);
++  }
++  return rows;
++}
++
++function makeWorkloadRecords(workload) {
++  const records = new Array(NUM_ROWS);
++  let packedF64Buf;
++  if (workload === "packedFloat64") {
++    // Nonzero initial byte offset (16) inside one packed ArrayBuffer.
++    packedF64Buf = new ArrayBuffer(16 + NUM_ROWS * DIM * 8);
++  }
++  for (let r = 0; r < NUM_ROWS; r++) {
++    let vector;
++    if (workload === "mixedNulls" && r % 10 === 0) {
++      vector = null;
++    } else if (workload === "float32") {
++      const arr = new Float32Array(DIM);
++      for (let j = 0; j < DIM; j++) arr[j] = ((r * 31 + j * 7) % 1000) * 0.125;
++      vector = arr;
++    } else if (workload === "packedFloat64") {
++      const arr = new Float64Array(packedF64Buf, 16 + r * DIM * 8, DIM);
++      for (let j = 0; j < DIM; j++) arr[j] = ((r * 29 + j * 11) % 1000) * 0.25;
++      vector = arr;
++    } else {
++      const arr = new Array(DIM);
++      for (let j = 0; j < DIM; j++) arr[j] = ((r * 17 + j * 5) % 1000) * 0.125;
++      if (workload === "lateString" && r === NUM_ROWS - 1) {
++        arr[DIM - 1] = "0.5";
++      }
++      vector = arr;
++    }
++    records[r] = { id: r, text: `row-${r}`, vector };
++  }
++  return records;
++}
++
++function makeBaselineTable(records) {
++  const schema = new arrow.Schema([
++    new arrow.Field("id", new arrow.Int32(), false),
++    new arrow.Field("text", new arrow.Utf8(), true),
++    new arrow.Field(
++      "vector",
++      new arrow.FixedSizeList(
++        DIM,
++        new arrow.Field("item", new arrow.Float32(), true),
++      ),
++      true,
++    ),
++  ]);
++  const idCol = arrow.vectorFromArray(
++    records.map((r) => r.id),
++    schema.fields[0].type,
++  );
++  const textCol = arrow.vectorFromArray(
++    records.map((r) => r.text),
++    schema.fields[1].type,
++  );
++  const vecValues = records.map((r) => r.vector);
++  const vecCol = arrow
++    .vectorFromArray(
++      [...vecValues, new Array(DIM).fill(0.0)],
++      schema.fields[2].type,
++    )
++    .slice(0, records.length);
++  return new arrow.Table(schema, { id: idCol, text: textCol, vector: vecCol });
++}
++
++function sha256(buf) {
++  return crypto.createHash("sha256").update(buf).digest("hex");
++}
++
++async function main() {
++  let captured = [];
++  let unexpectedRequest = null;
++
++  const describeBody = JSON.stringify({
++    version: 1,
++    schema: {
++      fields: [
++        { name: "id", type: { type: "int32" }, nullable: false },
++        { name: "text", type: { type: "string" }, nullable: true },
++        {
++          name: "vector",
++          type: {
++            type: "fixed_size_list",
++            fields: [{ name: "item", type: { type: "float" }, nullable: true }],
++            length: DIM,
++          },
++          nullable: true,
++        },
++      ],
++    },
++  });
++
++  const server = http.createServer((req, res) => {
++    const url = new URL(req.url, "http://127.0.0.1");
++    const chunks = [];
++    req.on("data", (chunk) => chunks.push(chunk));
++    req.on("end", () => {
++      const body = Buffer.concat(chunks);
++      const headers = {
++       
+```
+
+**File**: `nodejs/__test__/staged_write_parts.test.ts` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++import { spawnSync } from "node:child_process";
++import * as path from "node:path";
++
++type WorkloadReport = {
++  baselinePartIds: (string | null)[];
++  sdkPartIds: (string | null)[];
++  baselinePartRows: number[];
++  sdkPartRows: number[];
++  baselineBodyHashes: string[];
++  sdkBodyHashes: string[];
++  bodiesEqual: boolean;
++};
++
++type ChildReport = {
++  numRows: number;
++  unexpectedRequest: string | null;
++  results: Record<string, WorkloadReport>;
++};
++
++describe("Enterprise staged-write part identity", () => {
++  it("produces identical ordered part IDs, row counts, and bodies across all workloads", () => {
++    const child = path.join(__dirname, "fixtures/staged_write_parts_child.js");
++    const result = spawnSync(process.execPath, [child], {
++      env: {
++        ...process.env,
++        // biome-ignore lint/style/useNamingConvention: Rust Enterprise client env var
++        LANCE_CLIENT_MAX_BYTES_PER_REQUEST: "4096",
++      },
++      timeout: 60_000,
++      encoding: "utf8",
++    });
++
++    if (result.status !== 0 || result.signal !== null) {
++      throw new Error(
++        `Child failed (status=${result.status}, signal=${result.signal}):\n${result.stderr}`,
++      );
++    }
++
++    expect(result.signal).toBeNull();
++    expect(result.status).toBe(0);
++
++    const report = JSON.parse(result.stdout) as ChildReport;
++    expect(report.unexpectedRequest).toBeNull();
++
++    const workloads = [
++      "dense",
++      "float32",
++      "packedFloat64",
++      "mixedNulls",
++      "lateString",
++    ];
++    for (const workload of workloads) {
++      const entry = report.results[workload];
++      expect(entry).toBeDefined();
++
++      // Must span multiple parts and cover every input row so trailing-part
++      // mismatch risks are genuinely exercised.
++      expect(entry.baselinePartIds.length).toBeGreaterThan(1);
++      const baselineTotalRows = entry.baselinePartRows.reduce(
++        (sum, n) => sum + n,
++        0,
++      );
++      expect(baselineTotalRows).toBe(report.numRows);
++
++      // Exact part count, order, IDs, row counts, and bodies.
++      expect(entry.sdkPartIds).toEqual(entry.baselinePartIds);
++      expect(entry.sdkPartRows).toEqual(entry.baselinePartRows);
++      expect(entry.sdkBodyHashes).toEqual(entry.baselineBodyHashes);
++      expect(entry.bodiesEqual).toBe(true);
++    }
++  }, 60_000);
++});
+```
+
+**File**: `nodejs/__test__/table.test.ts` (modified, +156/-0)
+```diff
+@@ -7268,3 +7268,159 @@ describe("Enterprise table overrides", () => {
      }
+   });
+ });
++
++describe("vector write-path checks", () => {
++  let tmpDir: tmp.DirResult;
++  beforeEach(() => {
++    tmpDir = tmp.dirSync({ unsafeCleanup: true });
++  });
++  afterEach(() => {
++    tmpDir.removeCallback();
++  });
++
++  const expectFloat32BitsEqual = (
++    actual: ArrayLike<number>,
++    expected: number[],
++  ) => {
++    const a = Float32Array.from(actual);
++    const e = Float32Array.from(expected);
++    expect(a.length).toBe(e.length);
++    expect(new Uint32Array(a.buffer)).toEqual(new Uint32Array(e.buffer));
++  };
++
++  it("adds rows with a null vector on a nullable vector field and reads valid rows bit-identical", async () => {
++    const db = await connect(tmpDir.name);
++    const schema = new Schema([
++      new Field("id", new Int32(), false),
++      new Field(
++        "vector",
++        new FixedSizeList(4, new Field("item", new Float32(), true)),
++        true,
++      ),
++    ]);
++    const table = await db.createEmptyTable("nullable_vectors", schema);
++    const v1 = [1.5, -0, 1e-45, 3.4e38];
++    const v3 = [-2.25, 0.125, 42.5, 0];
++    await table.add([
++      { id: 1, vector: v1 },
++      { id: 2, vector: null },
++      { id: 3, vector: v3 },
++    ]);
++
++    expect(await table.countRows("vector IS NULL")).toBe(1);
++    const rows = (await table.query().toArray()).sort((a, b) => a.id - b.id);
++    expect(rows).toHaveLength(3);
++    expectFloat32BitsEqual(rows[0].vector, v1);
++    expect(rows[1].vector).toBeNull();
++    expectFloat32BitsEqual(rows[2].vector, v3);
++
++    table.close();
++    db.close();
++  });
++
++  it("adds a null-free 1536-d batch and reads rows back bit-identical", async () => {
++    const db = await connect(tmpDir.name);
++    const dim = 1536;
++    const schema = new Schema([
++      new Field("id", new Int32(), false),
++      new Field(
++        "vector",
++        new FixedSizeList(dim, new Field("item", new Float32(), true)),
++        true,
++      ),
++    ]);
++    const table = await db.createEmptyTable("wide_vectors", schema);
++    const batch = Array.from({ length: 16 }, (_, r) => ({
++      id: r,
++      vector: Array.from(
++        { length: dim },
++        (_, j) => Math.sin(r * 17 + j * 0.1) * 10,
++      ),
++    }));
++    await table.add(batch);
++
++    const rows = (await table.query().toArray()).sort((a, b) => a.id - b.id);
++    expect(rows).toHaveLength(batch.length);
++    for (let i = 0; i < batch.length; i++) {
++      expectFloat32BitsEqual(rows[i].vector, batch[i].vector);
++    }
++
++    table.close();
++    db.close();
++  });
++
++  it("rejects a Float32Array with intrinsic length 1 and own length 2 via Rust NaN validation", async () => {
++    const db = await connect(tmpDir.name);
++    const schema = new Schema([
++      new Field("id", new Int32(), false),
++      new Field(
++        "vector",
++        new FixedSizeList(2, new Field("item", new Float32(), true)),
++        true,
++      ),
++    ]);
++    const table = await db.createEmptyTable("short_typed", schema);
++    const shortRow = new Float32Array([1.5]);
++    Object.defineProperty(shortRow, "length", { value: 2 });
++
++    await expect(table.add([{ id: 1, vector: shortRow }])).rejects.toThrow(
++      /NaN or null/i,
++    );
++
++    table.close();
++    db.close();
++  });
++
++  it("stores dense null elements through createTable and mergeInsert", async () => {
++    const db = await connect(tmpDir.name);
++    const dim = 8;
++    const denseVec = [0.125, -0.5, 1.25, -2.5, -0, 3.75, -0.0625, 42.5];
++    const makeRows = (idOffset: number) => [
++      ...Array.from({ length: 64 }, (_, i) => ({
++        id: idOffset + i,
++        vector: new Array(dim).fill(null) as (number | null)[],
++      })),
++      { id: idOffset + 64, vector: denseVec },
++    ];
++
++    const verifyStored = async (table: Table, idOffset: number) => {
++      const arrowTbl = await table.query().toArrow();
++      const idCol = arrowTbl.getChild("id")!;
++      const vecCol = arrowTbl.getChild("vector")!;
++      const byId = new Map<number, number>();
++      for (let i = 0; i < arrowTbl.numRows; i++) {
++        byId.set(Number(idCol.get(i)), i);
++      }
++      for (let i = 0; i < 64; i++) {
++        const rowIdx = byId.get(idOffset + i)!;
++        const vec = vecCol.get(rowIdx)!;
++        expect(vec.length).toBe(dim);
++        for (let j = 0; j < dim; j++) {
++          expect(vec.get(j)).toBeNull();
++        }
++      }
++      const denseIdx = byId.get(idOffset + 64)!;
++      expectFloat32BitsEqual(vecCol.get(denseIdx)!, denseVec);
++    };
++
++    // 1. Embedded createTable (inferred vector column)
++    const created = await db.createTable("dense_null_create", makeRows(0));
++    expect(await created.countRows()).toBe(65);
++    await verifyStored(created, 0);
++
++    // 2. Embedded mergeInsert into an existing table
++    const merged = await db.createTable("dense_null_merge", [
++      { id: 0, vector: denseVec },
++    ]);
++    await merged
++      .mergeInsert("id")
++  
+```
+
+**File**: `nodejs/__test__/vector_routing.test.ts` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++jest.mock("apache-arrow", () => {
++  const actual = jest.requireActual("apache-arrow");
++  return { ...actual, vectorFromArray: jest.fn(actual.vectorFromArray) };
++});
++
++import * as arrow from "apache-arrow";
++import * as tmp from "tmp";
++
++import { connect } from "../lancedb";
++import {
++  Field,
++  FixedSizeList,
++  Float32,
++  Int32,
++  Schema,
++  isFixedStrideRuntime,
++  makeArrowTable,
++} from "../lancedb/arrow";
++
++const vectorFromArraySpy = arrow.vectorFromArray as unknown as jest.Mock;
++const fslFallbackCalls = () =>
++  vectorFromArraySpy.mock.calls.filter(([, type]) =>
++    arrow.DataType.isFixedSizeList(type),
++  ).length;
++
++const makeRows = (
++  idStart: number,
++  colName: "vector" | "embedding" = "vector",
++): Record<string, unknown>[] =>
++  Array.from({ length: 4 }, (_, i) => ({
++    id: idStart + i,
++    [colName]: Array.from({ length: 8 }, (_, j) => (idStart + i) * 0.5 + j),
++  }));
++
++describe("vector write-path routing", () => {
++  let tmpDir: tmp.DirResult;
++  let expected: number;
++
++  beforeAll(() => {
++    isFixedStrideRuntime();
++    vectorFromArraySpy.mockClear();
++    expected = isFixedStrideRuntime() ? 0 : 1;
++  });
++
++  beforeEach(() => {
++    tmpDir = tmp.dirSync({ unsafeCleanup: true });
++    vectorFromArraySpy.mockClear();
++  });
++
++  afterEach(() => {
++    tmpDir.removeCallback();
++  });
++
++  it("routes createTable with default vector and name-heuristic embedding columns", async () => {
++    const db = await connect(tmpDir.name);
++    const vecTable = await db.createTable("vec_tbl", makeRows(0, "vector"));
++    expect(fslFallbackCalls()).toBe(expected);
++
++    vectorFromArraySpy.mockClear();
++    const embTable = await db.createTable("emb_tbl", makeRows(0, "embedding"));
++    expect(fslFallbackCalls()).toBe(expected);
++
++    vecTable.close();
++    embTable.close();
++    db.close();
++  });
++
++  it("routes table.add and stagedWrite.add", async () => {
++    const db = await connect(tmpDir.name);
++    const table = await db.createTable("add_tbl", makeRows(0));
++    vectorFromArraySpy.mockClear();
++
++    await table.add(makeRows(10));
++    expect(fslFallbackCalls()).toBe(expected);
++
++    vectorFromArraySpy.mockClear();
++    const staged = await table.beginWrite();
++    await staged.add(makeRows(20));
++    await staged.commit();
++    expect(fslFallbackCalls()).toBe(expected);
++
++    table.close();
++    db.close();
++  });
++
++  it("routes mergeInsert across repeated executes and reuse after table.close()", async () => {
++    const db = await connect(tmpDir.name);
++    const table = await db.createTable("merge_tbl", makeRows(0));
++    const publicSchemaSpy = jest.spyOn(table, "schema");
++
++    const builder = table.mergeInsert("id").whenNotMatchedInsertAll();
++
++    vectorFromArraySpy.mockClear();
++    await builder.execute(makeRows(10));
++    expect(fslFallbackCalls()).toBe(expected);
++
++    vectorFromArraySpy.mockClear();
++    await builder.execute(makeRows(20));
++    expect(fslFallbackCalls()).toBe(expected);
++
++    // Close the JS table handle: any further inner.schema() call would fail.
++    table.close();
++    await expect(table.schema()).rejects.toThrow(/closed/i);
++
++    vectorFromArraySpy.mockClear();
++    await builder.execute(makeRows(30));
++    expect(fslFallbackCalls()).toBe(expected);
++    // Only our explicit closed-table assertion above called public table.schema().
++    expect(publicSchemaSpy).toHaveBeenCalledTimes(1);
++
++    const reopened = await db.openTable("merge_tbl");
++    expect(await reopened.countRows()).toBe(16);
++
++    reopened.close();
++    db.close();
++  });
++
++  it("always falls back to Arrow for an untrusted caller schema", () => {
++    const callerSchema = new Schema([
++      new Field("id", new Int32(), false),
++      new Field(
++        "vector",
++        new FixedSizeList(8, new Field("item", new Float32(), true)),
++        true,
++      ),
++    ]);
++    makeArrowTable(makeRows(0), { schema: callerSchema });
++    expect(fslFallbackCalls()).toBe(1);
++  });
++});
+```
+
+---
+
+### Incident Patch 2: `60993cab` (2026-12-06)
+**Commit Message**: fix(rust): embed write batches concurrently (#5409)
+
+Closes #5386.
+
+`add()` wraps the input with `scannable_with_embeddings` before the
+stream is split into `write_parallelism` partitions, and
+`WithEmbeddingsScannable::scan_as_stream` mapped batches with `then`. So
+a write with embedding columns had exactly one embedding call in flight,
+and every writer waited on it.
+
+This switches to `map(...).buffered(n)`. `buffered` keeps batch order,
+so output is unchanged. `n` is `get_num_compute_intensive_cpus()`, the
+same cap used for the number of write partitions, so it follows
+`LANCE_CPU_THREADS`. No public API change.
+
+One behavior difference: if a batch fails, up to `n - 1` later batches
+may already have been sent to the embedding function.
+
+Per-column threads in `compute_embedding_arrays` and provider timeouts
+are unchanged.
+
+Testing:
+- `embeds_batches_concurrently`: a probe embedding function records peak
+concurrent calls; 1 before this change, 2 after.
+- `keeps_batch_order`: the first batch is slowest; output order is
+preserved (fails with `buffer_unordered`).
+- `cargo test -p lancedb --features remote --lib`,
+`embeddings_parallel_test`, `embedding_registry_test`, `cargo fmt
+--check`
+
+**File**: `rust/lancedb/src/data/scannable.rs` (modified, +126/-2)
+```diff
+@@ -419,6 +419,7 @@ pub struct WithEmbeddingsScannable {
+     inner: Box<dyn Scannable>,
+     embeddings: Vec<(EmbeddingDefinition, Arc<dyn EmbeddingFunction>)>,
+     output_schema: SchemaRef,
++    max_concurrent_batches: usize,
  }
  
-+const MAX_REDIRECTS: usize = 10;
-+
-+/// Follow redirects only within the origin (scheme, host and port) of the
-+/// original request.
-+///
-+/// reqwest's default policy strips only standard credential headers such as
-+/// `Authorization` on a cross-host redirect. Requests carry `x-api-key`, user
-+/// headers and header-provider tokens, which it would forward to the new host.
-+/// reqwest cannot strip arbitrary headers from a redirect, so a cross-origin
-+/// redirect is an error instead.
-+fn same_origin_redirect_policy() -> reqwest::redirect::Policy {
-+    reqwest::redirect::Policy::custom(|attempt| {
-+        if attempt.previous().len() > MAX_REDIRECTS {
-+            return attempt.error("too many redirects");
-+        }
-+        let original = attempt.previous().first().map(|url| url.origin());
-+        if original.as_ref() == Some(&attempt.url().origin()) {
-+            attempt.follow()
-+        } else {
-+            attempt.error(
-+                "refusing to follow a redirect to a different origin; \
-+                 configure the client with the final endpoint URL",
-+            )
-+        }
-+    })
-+}
-+
- /// Configuration for TLS/mTLS settings.
- #[derive(Clone, Debug)]
- pub struct TlsConfig {
-@@ -661,6 +688,7 @@ impl RestfulLanceDbClient<Sender> {
-             .and_then(|value| value.to_str().ok())
-             .map(str::to_owned);
-         let client = client_builder
-+            .redirect(same_origin_redirect_policy())
-             .default_headers(default_headers)
-             .user_agent(client_config.user_agent.clone())
-             .build()
-@@ -1566,6 +1594,124 @@ mod tests {
-         }
+ impl WithEmbeddingsScannable {
+@@ -462,6 +463,9 @@ impl WithEmbeddingsScannable {
+             inner,
+             embeddings,
+             output_schema,
++            // Embeddings are computed before the input is split across write
++            // partitions, so this is sized like the partition cap.
++            max_concurrent_batches: lance_core::utils::tokio::get_num_compute_intensive_cpus(),
+         })
      }
+ }
+@@ -476,8 +480,9 @@ impl Scannable for WithEmbeddingsScannable {
+         let embeddings = self.embeddings.clone();
+         let output_schema = self.output_schema.clone();
+         let stream_schema = output_schema.clone();
++        let max_concurrent_batches = self.max_concurrent_batches;
  
-+    fn client_for_redirect_test(base: &str) -> RestfulLanceDbClient<super::Sender> {
-+        use super::*;
-+        RestfulLanceDbClient::try_new(
-+            &parse_db_url("db://test").unwrap(),
-+            "us-east-2",
-+            Some(base.to_string()),
-+            HeaderMap::from_iter([(
-+                HeaderName::from_static("x-api-key"),
-+                HeaderValue::from_static("redirect-sentinel"),
-+            )]),
-+            ClientConfig {
-+                retry_config: RetryConfig {
-+                    retries: Some(0),
-+                    connect_retries: Some(0),
-+                    read_retries: Some(0),
-+                    ..Default::default()
-+                },
-+                ..Default::default()
-+            },
-+            None,
-+        )
-+        .unwrap()
-+    }
-+
-+    #[tokio::test]
-+    async fn cross_origin_redirect_does_not_reach_target() {
-+        use super::*;
-+        use tokio::{io::AsyncWriteExt, net::TcpListener};
-+
-+        let configured = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let other = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let other_base = format!("http://{}", other.local_addr().unwrap());
-+        let client =
-+            client_for_redirect_test(&format!("http://{}", configured.local_addr().unwrap()));
-+
-+        let redirector = tokio::spawn(async move {
-+            let (mut socket, _) = configured.accept().await.unwrap();
-+            read_object_store_request(&mut socket).await;
-+            let response = format!(
-+                "HTTP/1.1 307 Temporary Redirect\r\nLocation: {other_base}/v1/table/\r\nContent-Length: 0\r\n\r\n"
-+            );
-+            socket.write_all(response.as_bytes()).await.unwrap();
-+        });
-+        let target = tokio::spawn(async move {
-+            let (mut socket, _) = other.accept().await.unwrap();
-+            let request = read_object_store_request(&mut socket).await;
-+            socket
-+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}")
-+                .await
-+                .unwrap();
-+            request
-+        });
-+
-+        let result = tokio::time::timeout(
-+            Duration::from_secs(5),
-+            client.send(client.get("/v1/table/")),
-+        )
-+        .await
-+        .expect("request must not hang");
-+        redirector.await.unwrap();
-+
-+        // Give a followed redirect time to land before checking the target.
-+        let reached = tokio::time::timeout(Duration::from_millis(500), target).await;
-+        if let Ok(request) = reached {
-+            let request = request.unwrap();
-+            assert!(
-+                !request
-+                    .iter()
-+                    .any(|line| line.to_ascii_lowercase().starts_with("x-api-key:")),
-+                "API key was forwarded to a different origin: {request:?}"
-+            );
-+            panic!("client followed a redirect to a different origin");
-+        }
-+        assert!(
-+            result.is_err(),
-+            "a cross-origin redirect must surface as an error"
-+        );
-+    }
-+
-+    #[tokio::test]
-+    async fn same_origin_redirect_is_followed_with_credentials() {
-+        use super::*;
-+        use tokio::{io::AsyncWriteExt, net::TcpListener};
-+
-+        l
-```
-
----
-
-### Incident Patch 2: `858d0140` (2026-12-05)
-**Commit Message**: fix(python): handle Azure OpenAI endpoint, api_version and unset dimensions (#5072)
-
-Fixes https://github.com/lancedb/lancedb/issues/2589
-
-Use `azure_endpoint` with `use_azure=True` to configure an Azure
-resource root. The resource URL accepts an optional trailing slash, and
-the SDK builds the `/openai/deployments/<name>/embeddings` route.
-LanceDB passes `base_url` verbatim to the SDK, preserving routes for
-pathless gateways restored from table metadata. Restored custom
-endpoints use the existing endpoint approval mechanism.
-
-Azure callers can set `api_version` explicitly. When it is unset, the
-SDK reads `OPENAI_API_VERSION`. Embedding requests omit `dimensions`
-when `dim` is unset. For models that accept dimensions, explicit values
-use the SDK’s `extra_body` option and appear as a top-level `dimensions`
-field in the JSON payload, including with OpenAI 1.6.1.
-
-This PR retains cicada0007’s contribution and builds on dutchfarao’s
-earlier Azure client and API version work. [Contributor
-commit](https://github.com/lancedb/lancedb/commit/0319a3fb536321bf70afcfd59dbe2edaf3827e8d)
-· [Earlier PR](https://github.com/lancedb/lancedb/pull/2588)
-
-## Validation
-
-| OpenAI SDK | HTTP transport | T
-
-**File**: `docs/web/integrations/embedding/openai.mdx` (modified, +31/-2)
-```diff
-@@ -11,7 +11,10 @@ LanceDB registers the OpenAI embeddings function in the registry by default, as
- |---|---|---|---|
- | `name` | `str` | `"text-embedding-ada-002"` | The name of the model. |
- | `dim` | `int` |  Model default   | Requested output dimensions for models that support shortening embeddings. Required for model names other than the OpenAI ones listed by `model_names()` (for example a model served behind an OpenAI-compatible `base_url`), where it is the model's embedding dimension. Use `func.ndims()` when defining the vector field. |
--| `use_azure` | bool | `False` | Set true to use Azure OpenAI SDK |
-+| `base_url` | `str` | SDK default | Custom API base for OpenAI-compatible services, Azure gateways, and deployment-scoped Azure URLs. |
-+| `use_azure` | `bool` | `False` | Use the Azure OpenAI client. |
-+| `azure_endpoint` | `str` | `AZURE_OPENAI_ENDPOINT` | Azure resource root when `use_azure=True`. Set either `azure_endpoint` or `base_url`. |
-+| `api_version` | `str` | `OPENAI_API_VERSION` | Azure OpenAI API version when `use_azure=True`. |
- 
- Set your OpenAI API key before running the example:
- 
-@@ -25,4 +28,30 @@ export OPENAI_API_KEY="your-api-key"
-   <CodeBlock filename="Python" language="Python" icon="python">
-     {PyEmbeddingOpenaiBasic}
-   </CodeBlock>
--</CodeGroup>
-\ No newline at end of file
-+</CodeGroup>
-+
-+## Azure OpenAI
-+
-+Set `AZURE_OPENAI_API_KEY` in your environment. Pass the resource URL as
-+`azure_endpoint`, with or without a trailing slash, and set `name` to the Azure
-+deployment name. If the deployment name differs from the names in `model_names()`,
-+set `dim` to the embedding width for a model that supports the `dimensions`
-+parameter.
-+
-+<CodeGroup>
-+```python Python icon="python"
-+from lancedb.embeddings import get_registry
-+
-+embedding_function = get_registry().get("openai").create(
-+    use_azure=True,
-+    azure_endpoint="https://my-resource.openai.azure.com",
-+    name="text-embedding-3-small",
-+    api_version="2024-10-21",
-+)
-+```
-+</CodeGroup>
-+
-+Use `base_url` for an Azure gateway or a deployment-scoped API base. With a
-+deployment-scoped URL, its path selects the deployment. When reopening a
-+table in a new process, [approve the saved endpoint](/embedding#trusting-remote-code-and-custom-endpoints)
-+before computing embeddings.
-```
-
-**File**: `python/python/lancedb/embeddings/openai.py` (modified, +20/-4)
-```diff
-@@ -40,6 +40,11 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
-         )
-     ```
- 
-+    For Azure OpenAI, set `use_azure=True` and use the deployment name as
-+    `name`. Supply either `azure_endpoint` for a resource URL (with or without a
-+    trailing slash) or `base_url` for a gateway or deployment API base. The
-+    SDK reads `AZURE_OPENAI_ENDPOINT` when neither URL is set and
-+    `OPENAI_API_VERSION` when `api_version` is unset.
-     """
- 
-     name: str = "text-embedding-ada-002"
-@@ -49,8 +54,10 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
-     organization: Optional[str] = None
-     api_key: Optional[str] = None
- 
--    # Set true to use Azure OpenAI API
-+    # Azure OpenAI client options
-     use_azure: bool = False
-+    azure_endpoint: Optional[str] = None
-+    api_version: Optional[str] = None
- 
-     def ndims(self):
-         return self._ndims
-@@ -60,7 +67,10 @@ def sensitive_keys():
-         return ["api_key"]
- 
-     def endpoints(self) -> List[str]:
--        return [self.base_url] if self.base_url else []
-+        urls = [self.base_url] if self.base_url else []
-+        if self.use_azure and self.azure_endpoint:
-+            urls.append(self.azure_endpoint)
-+        return urls
- 
-     @staticmethod
-     def model_names():
-@@ -117,8 +127,9 @@ def embed_batch(texts_batch, indices_batch):
-                 "input": texts_batch,
-                 "model": self.name,
+-        let mapped_stream = inner_stream.then(move |batch_result| {
++        let mapped_stream = inner_stream.map(move |batch_result| {
+             let embeddings = embeddings.clone();
+             let output_schema = output_schema.clone();
+             async move {
+@@ -519,7 +524,8 @@ impl Scannable for WithEmbeddingsScannable {
+                 let result = RecordBatch::try_new(output_schema, columns)?;
+                 Ok(result)
              }
--            if self.name != "text-embedding-ada-002":
--                kwargs["dimensions"] = self.dim
-+            if self.name != "text-embedding-ada-002" and self.dim is not None:
-+                # Older OpenAI SDKs only accept dimensions through extra_body.
-+                kwargs["extra_body"] = {"dimensions": self.dim}
+-        });
++        })
++        .buffered(max_concurrent_batches);
  
-             rs = self._openai_client.embeddings.create(**kwargs)
-             embeddings = {}
-@@ -173,6 +184,11 @@ def _openai_client(self):
-             kwargs["api_key"] = self.api_key
+         Box::pin(SimpleRecordBatchStream {
+             schema: stream_schema,
+@@ -1346,6 +1352,124 @@ mod tests {
+             );
+         }
  
-         if self.use_azure:
-+            if self.azure_endpoint:
-+                # Older OpenAI SDKs append /openai directly to this URL.
-+                kwargs["azure_endpoint"] = self.azure_endpoint.rstrip("/")
-+            if self.api_version is not None:
-+                kwargs["api_version"] = self.api_version
-             return openai.AzureOpenAI(**kwargs)
-         else:
-             return openai.OpenAI(**kwargs)
++        /// Embeds a Utf8 column after waiting until `wait_for` calls are in
++        /// flight (or a deadline passes), recording the peak concurrency seen.
++        /// Calls for the row `"0"` also sleep, so a reordering stream would
++        /// emit that batch last.
++        #[derive(Debug)]
++        struct ConcurrencyProbe {
++            wait_for: usize,
++            in_flight: std::sync::atomic::AtomicUsize,
++            peak: std::sync::atomic::AtomicUsize,
++        }
++
++        impl ConcurrencyProbe {
++            fn new(wait_for: usize) -> Self {
++                Self {
++                    wait_for,
++                    in_flight: Default::default(),
++                    peak: Default::default(),
++                }
++            }
++
++            fn peak(&self) -> usize {
++                self.peak.load(std::sync::atomic::Ordering::SeqCst)
++            }
++        }
++
++        impl EmbeddingFunction for ConcurrencyProbe {
++            fn name(&self) -> &str {
++                "probe"
++            }
++
++            fn source_type(&self) -> Result<std::borrow::Cow<'_, DataType>> {
++                Ok(std::borrow::Cow::Owned(DataType::Utf8))
++            }
++
++            fn dest_type(&self) -> Result<std::borrow::Cow<'_, DataType>> {
++                Ok(std::borrow::Cow::Owned(
++                    MockEmbed::new("probe", 2).dest_type()?.into_owned(),
++                ))
++            }
++
++            fn compute_source_embeddings(&self, source: ArrayRef) -> Result<ArrayRef> {
++                use std::sync::atomic::Ordering::SeqCst;
++                use std::time::{Duration, Instant};
++
++                let now = self.in_flight.fetch_add(1, SeqCst) + 1;
++                self.peak.fetch_max(now, SeqCst);
++                let deadline = Instant::now() + Duration::from_secs(5);
++                while self.in_flight.load(SeqCst) < self.wait_for && Instant::now() < deadline {
++                    std::thread::sleep(Duration::from_millis(1));
++                }
++                let first = source.as_any().downcast_ref::<StringArray>().unwrap();
++                if first.value(0) == "0" {
++                    std::thread::sleep(Duration::from_millis(100));
++                }
++                self.in_flight.fetch_sub(1, SeqCst);
++                MockEmbed::new("probe", 2).compute_source_embeddings(source)
++            }
++
++            fn compute_query_embeddings(&self, _input: ArrayRef) -> Result<ArrayRef> {
++                unimplemented!()
++            }
++        }
++
++        fn probe_scannable(
++            probe: Arc<ConcurrencyProbe>,
++            num_batches: usize,
++            max_concurrent_batches: usize,
++        ) -> WithEmbeddingsScannable {
++            let schema = Arc::new(Schema::new(vec![Field::new("text", DataType::Utf8, false)]));
++            let batches: Vec<RecordBatch> = (0..num_batches)
++                .map(|i| {
++                    RecordBatch::try_new(
++                        schema.clone(),
++                        vec![Arc::new(StringArray::from(vec![i.to_string()])) as ArrayRef],
++                    )
++                    .unwrap()
++                })
++                .collect();
++            let embedding_def = EmbeddingDefinition::new("text", "probe", Some("text_vec"));
++            let mut scannable =
++                WithEmbeddingsScannable::try_new(Box::new(batches), vec![(embedding_d
 ```
 
-**File**: `python/python/tests/test_embeddings.py` (modified, +3/-1)
+**File**: `rust/lancedb/src/embeddings.rs` (modified, +24/-0)
 ```diff
-@@ -1195,7 +1195,9 @@ def test_openai_keeps_embedding_indices_aligned_with_input_rows(mock_openai_clie
-         None,
-     ]
-     mock_openai_client.embeddings.create.assert_called_once_with(
--        input=["alpha", "beta"], model="text-embedding-3-small", dimensions=2
-+        input=["alpha", "beta"],
-+        model="text-embedding-3-small",
-+        extra_body={"dimensions": 2},
-     )
- 
- 
-```
-
-**File**: `python/python/tests/test_embeddings_trust.py` (modified, +100/-0)
-```diff
-@@ -8,6 +8,7 @@
- """
- 
- import json
-+from functools import partial
- from unittest.mock import patch
- 
- import lancedb
-@@ -256,6 +257,105 @@ def test_restored_custom_endpoint_requires_allowlist(name, model, monkeypatch):
-     assert isinstance(restore(name, model), registry.get(name))
- 
- 
-+@pytest.mark.parametrize(
-+    ("url_option", "endpoint", "options", "path_prefix"),
-+    [
-+        ("base_url", "https://azure-gateway.example.test", {}, ""),
-+        ("azure_endpoint", "https://azure-resource.example.test/", {}, "/openai"),
-+        (
-+            "azure_endpoint",
-+            "https://azure-resource.example.test/",
-+            {"api_version": "2024-10-21", "dim": 2},
-+            "/openai",
-+        ),
-+    ],
-+    ids=["saved-gateway", "resource-default-dim", "resource-explicit-dim"],
-+)
-+def test_openai_azure_request_from_table_metadata(
-+    tmp_path, monkeypatch, url_option, endpoint, options, path_prefix
-+):
-+    openai = pytest.importorskip("openai")
-+    # OpenAI SDK 3 switched to HTTPX2 for its transport.
-+    httpx = pytest.importorskip(
-+        "httpx2" if int(openai.__version__.split(".", 1)[0]) >= 3 else "httpx"
-+    )
-+    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "test-azure-key")
-+    monkeypatch.delenv("AZURE_OPENAI_AD_TOKEN", raising=False)
-+    monkeypatch.delenv("AZURE_OPENAI_ENDPOINT", raising=False)
-+    monkeypatch.setenv("OPENAI_API_VERSION", "2024-02-01")
-+
-+    name = "text-embedding-3-small"
-+    width = options.get("dim", 1536)
-+    embedding = [1.0] + [0.0] * (width - 1)
-+    requests = []
-+
-+    def handle(request):
-+        requests.append(request)
-+        return httpx.Response(
-+            200,
-+            json={
-+                "object": "list",
-+                "data": [{"object": "embedding", "index": 0, "embedding": embedding}],
-+                "model": name,
-+                "usage": {"prompt_tokens": 1, "total_tokens": 1},
-+            },
-+        )
-+
-+    schema = pa.schema(
-+        [
-+            pa.field("text", pa.string()),
-+            pa.field("vector", pa.list_(pa.float32(), width)),
-+        ],
-+        metadata=metadata_for(
-+            "openai",
-+            {
-+                "name": name,
-+                "use_azure": True,
-+                "max_retries": 0,
-+                url_option: endpoint,
-+                **options,
-+            },
-+        ),
-+    )
-+    db = lancedb.connect(tmp_path)
-+    db.create_table("docs", schema=schema)
-+    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
-+        monkeypatch.setattr(
-+            openai, "AzureOpenAI", partial(openai.AzureOpenAI, http_client=transport)
-+        )
-+        # Keep requests in memory if client selection takes the ordinary OpenAI path.
-+        monkeypatch.setattr(
-+            openai,
-+            "OpenAI",
-+            partial(openai.OpenAI, api_key="test-openai-key", http_client=transport),
-+        )
-+        unapproved = db.open_table("docs")
-+        with pytest.raises(UntrustedEmbeddingConfigError, match="allow_endpoint"):
-+            unapproved.search("hello", vector_column_name="vector").limit(1).to_list()
-+        assert not requests
-+
-+        get_registry().allow_endpoint(endpoint)
-+        reopened = db.open_table("docs")
-+        reopened.add([{"text": "hello"}])
-+
-+    assert reopened.to_arrow().to_pylist() == [{"text": "hello", "vector": embedding}]
-+    (request,) = requests
-+    assert request.method == "POST"
-+    assert request.headers["api-key"] == "test-azure-key"
-+    expected_version = options.get("api_version", "2024-02-01")
-+    assert str(request.url) == (
-+        f"{endpoint.rstrip('/')}{path_prefix}/deployments/{name}/embeddings"
-+        f"?api-version={expected_version}"
-+    )
-+    body = json.loads(request.content)
-+    assert body["input"] == ["hello"]
-+    assert body["model"] == name
-+    if "dim" in options:
-+        assert body["dimensions"] == options["dim"]
-+    else:
-+        assert "dimensions" not in body
-+
-+
- def test_default_endpoints_need_no_allowlist():
-     assert isinstance(restore("openai", {}), OpenAIEmbeddings)
-     assert isinstance(
+@@ -50,6 +50,30 @@ pub trait EmbeddingFunction: std::fmt::Debug + Send + Sync {
+     /// This should **always** match the output of the `embed` function
+     fn dest_type(&self) -> Result<Cow<'_, DataType>>;
+     /// Compute the embeddings for the source column in the database
++    ///
++    /// # Concurrency
++    ///
++    /// When data is added to a table, this is called once per input batch,
++    /// and calls for several batches can be in flight at the same time. The
++    /// number of concurrent batches is capped by Lance's compute concurrency
++    /// (`lance_core::utils::tokio::get_num_compute_intensive_cpus`), which
++    /// can be lowered with the `LANCE_CPU_THREADS` environment variable.
++    /// `write_parallelism` does not limit this stage, because embeddings are
++    /// computed before the input is split across write partitions. Results are
++    /// written in input order. When a table has several embedding columns, the
++    /// columns of one batch are also computed concurrently.
++    ///
++    /// Implementations must therefore be safe to call concurrently. Up to that
++    /// many input batches can be held in memory while their embeddings are
++    /// computed; for wide batches or rate-limited providers, use smaller
++    /// batches or a lower `LANCE_CPU_THREADS`.
++    ///
++    /// # Timeouts and retries
++    ///
++    /// LanceDB applies no timeout or retry around this call. An implementation
++    /// that calls a remote provider owns its request timeouts, retries and
++    /// rate limiting. If a call fails, the write fails, and calls for up to
++    /// that many later batches may already have been made.
+     fn compute_source_embeddings(&self, source: Arc<dyn Array>) -> Result<Arc<dyn Array>>;
+     /// Compute the embeddings for a given user query
+     fn compute_query_embeddings(&self, input: Arc<dyn Array>) -> Result<Arc<dyn Array>>;
 ```
 
 ---
 
-### Incident Patch 3: `10074a3f` (2026-12-04)
-**Commit Message**: fix(python): support PastDate, FutureDate, PastDatetime and FutureDatetime in pydantic models (#5424)
+### Incident Patch 3: `c662c502` (2026-12-06)
+**Commit Message**: fix(python): retry each bedrock-text request on its own (#5458)
 
-#4817 added `AwareDatetime` and `NaiveDatetime`, but pydantic's other
-date/datetime types still fail when a `LanceModel` is turned into an
-Arrow schema:
+I appreciated how `bedrock-image` already retries each Bedrock request
+through `_BedrockEmbeddingFunction._invoke_model` (#5190). This moves
+`bedrock-text` onto the same path.
 
-```python
-import tempfile, lancedb, pydantic
-from lancedb.pydantic import LanceModel
+Fixes #5457
 
-class M(LanceModel):
-    born: pydantic.PastDate
-    expires_at: pydantic.FutureDatetime
+`bedrock-text` relied on the batch-level retry from `EmbeddingFunction`,
+and `_generate_embedding` wraps every boto3 error in a plain
+`ValueError`. The 4xx check from #4542 never saw the status, so a 400 or
+403 was retried 7 times, and each attempt re-sent the texts that were
+already embedded.
 
-lancedb.connect(tempfile.mkdtemp()).create_table("t", schema=M)
-```
+In `python/python/lancedb/embeddings/bedrock.py`, `BedRockText` now
+overrides `compute_source_embeddings_with_retry` and
+`compute_query_embeddings_with_retry` and passes `max_retries` to
+`_invoke_model`, as `BedrockImage` does. The retry now sees the raw
+`ClientError`. `_invoke_model` reads and parses the response body inside
+that retry, so a body cut off mid-read is retried on its own;
+`bedrock-image` shares it and gets the same retry. The AWS guide's
+`max_retries` row no longer singles out image embeddings.
 
-```
-TypeError: Converting Pydantic type to Arrow Type: unsupported type <class 'pydantic.types.PastDate'>.
-```
+Live rows ran against Bedrock in us-east-1 with the default
+`max_retries=7` and `time.sleep` recorded (script in #5457); the error
+ro
 
-Same for `FutureDate`, `PastDatetime` and `FutureDatetime`.
-
-These types only add a validation constraint on the value, so this maps
-them the same way as their plain counterparts:
-
-- `PastDate` / `FutureDate` -> `date32`, like `date`
-- `PastDatetime` / `FutureDatetime` -> `timestamp[us]`, like `datetime`,
-including the `tz` extra. Unlike `AwareDatetime`/`NaiveDatetime` they
-accept both naive and aware values, so there is no UTC default and no
-`tz` restriction.
-
-Optional and list forms work through the existing handling. Added the
-two types to the table in `docs/web/integrations/d
-
-**File**: `docs/web/integrations/data/pydantic.mdx` (modified, +2/-0)
+**File**: `docs/web/integrations/embedding/aws.mdx` (modified, +1/-1)
 ```diff
-@@ -81,6 +81,8 @@ Current supported type conversions:
- | `Literal["a", None]` | the same type, nullable, like `Optional[Literal["a"]]` |
- | `pydantic.NaiveDatetime` | `pyarrow.timestamp("us")` |
- | `pydantic.AwareDatetime` | `pyarrow.timestamp("us", tz="UTC")` |
-+| `pydantic.PastDatetime`, `pydantic.FutureDatetime` | `pyarrow.timestamp("us")`, like `datetime` |
-+| `pydantic.PastDate`, `pydantic.FutureDate` | `pyarrow.date32()`, like `date` |
- 
- `AwareDatetime` fields use UTC by default. To use another time zone for
- returned values, set it on the field with
+@@ -82,4 +82,4 @@ Pass these options to `create()` with either registry entry.
+ | --- | --- | --- |
+ | `name` | Varies by registry entry | Model ID to invoke. |
+ | `region` | `"us-east-1"` | AWS Region where the model is available. |
+-| `max_retries` | `7` | Maximum retries. Image embeddings retry individual Bedrock requests. Set to `0` to disable retries. |
++| `max_retries` | `7` | Maximum retries for each Bedrock request. Set to `0` to disable retries. |
 ```
 
-**File**: `python/python/lancedb/pydantic.py` (modified, +4/-2)
+**File**: `python/python/lancedb/embeddings/bedrock.py` (modified, +29/-5)
 ```diff
-@@ -246,9 +246,11 @@ def _py_type_to_arrow_type(py_type: Type[Any], field: FieldInfo) -> pa.DataType:
-         return pa.bool_()
-     elif py_type is bytes:
-         return pa.binary()
--    elif py_type is date:
-+    elif py_type in (date, pydantic.PastDate, pydantic.FutureDate):
-         return pa.date32()
--    elif py_type is datetime:
-+    elif py_type in (datetime, pydantic.PastDatetime, pydantic.FutureDatetime):
-+        # PastDatetime/FutureDatetime only constrain the value and accept naive and
-+        # aware values alike, so they are stored like a plain datetime.
-         tz = get_extras(field, "tz")
-         return pa.timestamp("us", tz=tz)
-     elif py_type is pydantic.NaiveDatetime:
-```
-
-**File**: `python/python/tests/test_pydantic.py` (modified, +50/-0)
-```diff
-@@ -1811,6 +1811,56 @@ class TestModel(LanceModel):
-     assert all(row.aware.utcoffset() == expected_offset for row in result)
+@@ -28,16 +28,21 @@ class _BedrockEmbeddingFunction(EmbeddingFunction):
+     model_config = ConfigDict(ignored_types=(cached_property,))
  
+     def _invoke_model(self, body: str, *, max_retries: int = 0) -> dict:
+-        invoke = self.client.invoke_model
++        invoke_model = self.client.invoke_model
++
++        # Read the body inside the retry too: a response cut off mid-body
++        # fails in read(), after invoke_model() has returned.
++        def invoke(**kwargs):
++            return json.loads(invoke_model(**kwargs)["body"].read())
++
+         if max_retries > 0:
+             invoke = retry_with_exponential_backoff(invoke, max_retries=max_retries)
+-        response = invoke(
++        return invoke(
+             body=body,
+             modelId=self.name,
+             accept="application/json",
+             contentType="application/json",
+         )
+-        return json.loads(response["body"].read())
  
-+def test_past_and_future_date_types():
-+    class TestModel(pydantic.BaseModel):
-+        past_date: pydantic.PastDate
-+        future_date: pydantic.FutureDate
-+        opt_past_date: Optional[pydantic.PastDate] = None
-+        future_date_list: List[pydantic.FutureDate]
-+        past_dt: pydantic.PastDatetime
-+        future_dt: pydantic.FutureDatetime
-+        past_dt_with_tz: pydantic.PastDatetime = Field(json_schema_extra={"tz": "UTC"})
-+        opt_future_dt: Optional[pydantic.FutureDatetime] = None
-+        past_dt_list: List[pydantic.PastDatetime]
-+
-+    schema = pydantic_to_schema(TestModel)
-+
-+    assert schema.field("past_date").type == pa.date32()
-+    assert schema.field("future_date").type == pa.date32()
-+    assert schema.field("opt_past_date").type == pa.date32()
-+    assert schema.field("opt_past_date").nullable
-+    assert schema.field("future_date_list").type == pa.list_(pa.date32())
-+    assert schema.field("past_dt").type == pa.timestamp("us")
-+    assert schema.field("future_dt").type == pa.timestamp("us")
-+    assert schema.field("past_dt_with_tz").type == pa.timestamp("us", tz="UTC")
-+    assert schema.field("opt_future_dt").type == pa.timestamp("us")
-+    assert schema.field("opt_future_dt").nullable
-+    assert schema.field("past_dt_list").type == pa.list_(pa.timestamp("us"))
-+
-+
-+def test_past_and_future_date_round_trip(mem_db):
-+    class TestModel(LanceModel):
-+        past_date: pydantic.PastDate
-+        future_date: pydantic.FutureDate
-+        past_dt: pydantic.PastDatetime
-+        future_dt: pydantic.FutureDatetime
-+        vector: Vector(2)
-+
-+    rows = [
-+        TestModel(
-+            past_date=date(2020, 1, 2),
-+            future_date=date(2999, 1, 2),
-+            past_dt=datetime(2020, 1, 2, 3, 4, 5),
-+            future_dt=datetime(2999, 1, 2, 3, 4, 5),
-+            vector=[1.0, 2.0],
+     @cached_property
+     def client(self):
+@@ -163,6 +168,23 @@ def compute_source_embeddings(
+ 
+         return self.generate_embeddings(texts, **kwargs)
+ 
++    # Retry each Bedrock request rather than the whole call, so a transient
++    # failure doesn't resend the texts before it. The retry sees the boto3 error
++    # before it is wrapped, so permanent errors (HTTP 4xx) are raised at once.
++    def compute_source_embeddings_with_retry(
++        self, texts: TEXT, *args, **kwargs
++    ) -> List[List[float]]:
++        return self.compute_source_embeddings(
++            texts, *args, max_retries=self.max_retries, **kwargs
 +        )
-+    ]
-+    tbl = mem_db.create_table("test", schema=TestModel)
-+    tbl.add(rows)
 +
-+    assert tbl.search().to_pydantic(TestModel) == rows
++    def compute_query_embeddings_with_retry(
++        self, query: str, *args, **kwargs
++    ) -> List[List[float]]:
++        return self.compute_source_embeddings(
++            query, input_type=self.query_input_type, max_retries=self.max_retries
++        )
++
+     def generate_embeddings(
+         self, texts: Union[List[str], np.ndarray], *args, **kwargs
+     ) -> List[List[float]]:
+@@ -189,7 +211,9 @@ def generate_embeddings(
+             results.append(response)
+         return results
+ 
+-    def _generate_embedding(self, text: str, *args, **kwargs) -> List[float]:
++    def _generate_embedding(
++        self, text: str, *args, max_retries: int = 0, **kwargs
++    ) -> List[float]:
+         """
+         Get the embeddings for the given texts
+ 
+@@ -215,7 +239,7 @@ def _generate_embedding(self, text: str, *args, **kwargs) -> List[float]:
+         body = json.dumps(input_body)
+ 
+         try:
+-            response_body = self._invoke_model(body)
++            response_body = self._invoke_model(body, max_retries=max_retries)
+             if provider == "cohere":
+                 return response_body.get("embeddings")[0]
+             else:
+```
+
+**File**: `python/python/tests/test_embeddings_bedrock.py` (modified, +33/-2)
+```diff
+@@ -32,12 +32,14 @@ def bedrock_runtime(monkeypatch):
+     return runtime
+ 
+ 
+-def stub_embedding(stub, model_id, response):
++def stub_embedding(stub, model_id, response, truncated=False):
+     data = json.dumps(response).encode("utf-8")
++    # A truncated body keeps the full length, so read() raises IncompleteReadError.
++    body = io.BytesIO(data[: len(data) // 2] if truncated else data)
+     stub.add_response(
+         "invoke_model",
+         {
+-            "body": StreamingBody(io.BytesIO(data), len(data)),
++            "body": StreamingBody(body, len(data)),
+             "contentType": "application/json",
+         },
+         {
+@@ -330,6 +332,35 @@ def test_bedrock_text_cohere_v3(bedrock_runtime, mocker):
+     ]
+ 
+ 
++def test_bedrock_text_retries_each_request(bedrock_runtime, mocker):
++    sleep = mocker.patch("lancedb.embeddings.utils.time.sleep")
++    model_id = "amazon.titan-embed-text-v2:0"
++    model = get_registry().get("bedrock-text").create(name=model_id, max_retries=1)
++    invoke = mocker.spy(bedrock_runtime, "invoke_model")
++    with Stubber(bedrock_runtime) as stub:
++        stub_embedding(stub, model_id, {"embedding": [1.0]}, truncated=True)
++        stub_embedding(stub, model_id, {"embedding": [1.0]})
++        stub.add_client_error(
++            "invoke_model",
++            service_error_code="ThrottlingException",
++            http_status_code=429,
++        )
++        stub_embedding(stub, model_id, {"embedding": [2.0]})
++        stub.add_client_error(
++            "invoke_model",
++            service_error_code="ValidationException",
++            http_status_code=400,
++        )
++        assert model.compute_source_embeddings_with_retry(["a", "b"]) == [[1.0], [2.0]]
++        with pytest.raises(ValueError, match="ValidationException"):
++            model.compute_query_embeddings_with_retry("c")
++        stub.assert_no_pending_responses()
++
++    assert sleep.call_count == 2
++    bodies = [json.loads(call.kwargs["body"]) for call in invoke.call_args_list]
++    assert [body["inputText"] for body in bodies] == ["a", "a", "b", "b", "c"]
 +
 +
- @pytest.mark.parametrize("container", ["field", "list", "nested", "enum"])
- def test_tz_aware_time_is_rejected_before_write(mem_db, container):
-     class Nested(LanceModel):
+ class _EmptyRejectingBedrockClient:
+     """Mimics bedrock-runtime, which rejects an empty ``inputText``."""
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5437** (2026-12-05): fix(rust): allow disabling fast search per query (@BubbleCal)
-- **PR #5436** (2026-12-05): fix(node): allow disabling fast search per query (@BubbleCal)
-- **PR #5435** (2026-12-04): perf(rust): remove vestigial open_table cache and seed schema on open/checkout (@aldarund)
-- **PR #5434** (2026-12-04): chore: update lance dependency to v16.0.0-beta.10 (@hamersaw)
-- **PR #5433** (2026-12-04): fix(python): preserve false for Enterprise fast search (@BubbleCal)
-- **PR #5432** (closed): fix!: preserve explicit fast search settings across SDKs (@lancedb-gatefixer[bot])
+- **PR #5461** (2026-12-07): docs: fix Mintlify Rust snippet imports (@BubbleCal)
+- **PR #5460** (2026-12-07): docs(training): clarify block shuffle and cache coverage (@BubbleCal)
+- **PR #5459** (2026-12-06): feat(python): batch, parallelize and retry embedding requests (@JayPokale)
+- **PR #5458** (2026-12-06): fix(python): retry each bedrock-text request on its own (@kimnamu)
+- **PR #5455** (2026-12-06): feat(python): expose per-worker and per-rank data-ready latency metrics (@LowmistLMT)
+- **PR #5454** (2026-12-06): fix(cli): render empty query results (@BubbleCal)
 
 ---
 
@@ -2053,38 +2780,38 @@ two types to the table in `docs/web/integrations/d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remote): don't follow redirects to a different origin
+## X. node): build float vector columns from a flat typed array
 
 **RULE**:
-When implementing operations in `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/src/js/classes/MergeInsertBuilder.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ed548fb`: remote): don't follow redirects to a different origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b950d41`: node): build float vector columns from a flat typed array. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/js/classes/MergeInsertBuilder.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
- * cover.
-    //
-    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
-    // redirected request, even when it goes to a different host.
-    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
+new MergeInsertBuilder(
+   native,
+   schema,
+   schemaBytes?): MergeInsertBuilder
+* **schema**: `undefined` \| `Schema`&lt;`any`&gt; \| `Promise`&lt;`Schema`&lt;`any`&gt;&gt;
+
+* **schemaBytes?**: `Promise`&lt;`Buffer`&gt;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
- * specification does not cover.
-    this.http = HttpClients.custom().disableAutomaticRetries().build();
+new MergeInsertBuilder(native, schema): MergeInsertBuilder
+* **schema**: `Schema`&lt;`any`&gt; \| `Promise`&lt;`Schema`&lt;`any`&gt;&gt;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ed548fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b950d41` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

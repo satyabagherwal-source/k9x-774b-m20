@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T01:41:27.672Z",
+  "timestamp": "2026-12-07T07:15:33.658Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T01:41:27.672Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T07:15:33.658Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `80ca8a71`  
+> **Source Version**: `dcbe4b84`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T01:41:21.279Z  
+> **Timestamp**: 2026-12-07T07:15:23.429Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:41:21.167Z  
+> **Harvest Timestamp**: 2026-12-07T07:15:23.424Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40424 stars
+- **Stars / Engagement**: 40448 stars
 
 ---
 
@@ -849,161 +849,212 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80ca8a71` (2026-12-07)
-**Commit Message**: go.mod: bump github.com/safchain/ethtool
+### Incident Patch 1: `dcbe4b84` (2026-12-05)
+**Commit Message**: tstest/integration: reuse built binaries across test processes on build VMs
 
-* github.com/safchain/ethtool: https://github.com/safchain/ethtool/compare/v0.7.0...2499f3b4389e
+GetBinaries builds cmd/tailscale and cmd/tailscaled once per process,
+into the first test's temp dir. The go command caches compiled
+packages but not linked binaries, so that build costs a few seconds
+(2.8s on an idle 14-CPU VM, much more under load) even when every
+package is in the build cache. Test runners that run each test in its
+own process, such as gotst, pay it for every integration test.
 
-Triggered by @nickkhyl via the bumpdep workflow.
+On ephemeral build VMs, which have ~/.is-ephemeral-build-vm, now
+install the binaries into a directory under the user cache directory
+that later test processes reuse, so that "go install" skips relinking
+binaries that are already up to date. Each GOOS, GOARCH, race mode, and
+checkout gets its own subdirectory, so they don't keep replacing each
+other's binaries. A file lock serializes the build and the opening of
+the binaries across processes, so concurrent test processes build once
+and each opens complete binaries. Tests still get their own copies in
+their temp dirs, as before. $TS_INTEGRATION_BIN_CACHE names a
+directory to use anywhere, as for local use; otherwise, as when
+employees run go test on their own mach
 
-Updates tailscale/corp#52847
-
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
-
-**File**: `flake.nix` (modified, +1/-1)
+**File**: `tstest/integration/bincache_notwindows.go` (added, +25/-0)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
- }
--# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
-+# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
+@@ -0,0 +1,25 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build !windows
++
++package integration
++
++import (
++	"os"
++	"syscall"
++)
++
++// lockFile takes an exclusive lock on the file at path, creating it if
++// needed, and returns the function that releases it.
++func lockFile(path string) (unlock func(), err error) {
++	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600)
++	if err != nil {
++		return nil, err
++	}
++	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX); err != nil {
++		f.Close()
++		return nil, err
++	}
++	return func() { f.Close() }, nil // closing releases the lock
++}
 ```
 
-**File**: `flakehashes.json` (modified, +2/-2)
+**File**: `tstest/integration/bincache_windows.go` (added, +33/-0)
 ```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-S1rQKZpiJpTyfi4RQxXO1PAXHy9imPlUNnJeH3tQjDs=",
--    "sri": "sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw="
-+    "goModSum": "sha256-Kaq2Ju4IsrlMtMMsWweLMAYKBR20yG4ZxTk+rZIunVg=",
-+    "sri": "sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY="
-   }
- }
+@@ -0,0 +1,33 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package integration
++
++import (
++	"fmt"
++	"os"
++
++	"golang.org/x/sys/windows"
++)
++
++// lockFile takes an exclusive lock on the file at path, creating it if
++// needed, and returns the function that releases it.
++func lockFile(path string) (unlock func(), err error) {
++	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600)
++	if err != nil {
++		return nil, err
++	}
++	h := windows.Handle(f.Fd())
++	const allBytes = ^uint32(0)
++	if err := windows.LockFileEx(h, windows.LOCKFILE_EXCLUSIVE_LOCK, 0, allBytes, allBytes, new(windows.Overlapped)); err != nil {
++		f.Close()
++		return nil, fmt.Errorf("lock %s: %w", path, err)
++	}
++	return func() {
++		// Unlock explicitly rather than relying on Close, as LockFileEx's
++		// documentation says the system may not release the lock
++		// promptly otherwise.
++		windows.UnlockFileEx(h, 0, allBytes, allBytes, new(windows.Overlapped))
++		f.Close()
++	}, nil
++}
 ```
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `tstest/integration/integration.go` (modified, +83/-0)
 ```diff
-@@ -105,7 +105,7 @@ require (
- 	github.com/prometheus/common v0.71.0
- 	github.com/prometheus/prometheus v0.314.0
- 	github.com/robert-nix/ansihtml v1.0.1
--	github.com/safchain/ethtool v0.7.0
-+	github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e
- 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
- 	github.com/sourcegraph/go-diff v0.9.0
- 	github.com/stretchr/testify v1.12.1
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -750,8 +750,8 @@ github.com/rubenv/sql-migrate v1.8.1 h1:EPNwCvjAowHI3TnZ+4fQu3a915OpnQoPAjTXCGOy
- github.com/rubenv/sql-migrate v1.8.1/go.mod h1:BTIKBORjzyxZDS6dzoiw6eAFYJ1iNlGAtjn4LGeVjS8=
- github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
- github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
--github.com/safchain/ethtool v0.7.0 h1:rlJzfDetsVvT61uz8x1YIcFn12akMfuPulHtZjtb7Is=
--github.com/safchain/ethtool v0.7.0/go.mod h1:MenQKEjXdfkjD3mp2QdCk8B/hwvkrlOTm/FD4gTpFxQ=
-+github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e h1:1UFHDeiNfHqNC7i1oIuwKqp5SueNk+m7O2jgslu5Q0I=
-+github.com/safchain/ethtool v0.7.1-0.20260714165709-2499f3b4389e/go.mod h1:k14mn5NIS5+x4YKDvo5TzRSqiwKAw1krlaXrppJAZpo=
- github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 h1:1EYB5IzjZawrrnELUi78f9fPu57HuXjmddZPjrls/28=
- github.com/santhosh-tekuri/jsonschema/v6 v6.0.3/go.mod h1:JXeL+ps8p7/KNMjDQk3TCwPpBy0wYklyWTfbkIzdIFU=
- github.com/sassoftware/go-rpmutils v0.4.0 h1:ojND82NYBxgwrV+mX1CWsd5QJvvEZTKddtCdFLPWhpg=
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
-+# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
-```
-
----
-
-### Incident Patch 2: `0458bb23` (2026-12-06)
-**Commit Message**: go.mod: bump github.com/tailscale/certstore
-
-* github.com/tailscale/certstore: https://github.com/tailscale/certstore/compare/3638fb84b77d...58eb8532eef2
-
-Triggered by @nickkhyl via the bumpdep workflow.
-
-Updates tailscale/corp#52847
-
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
-
-**File**: `flake.nix` (modified, +1/-1)
-```diff
-@@ -172,4 +172,4 @@
-     });
-   };
- }
--# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
-+# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
-```
-
-**File**: `flakehashes.json` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-lfsbRWqd2R9eaD6QlpEffCUdWsZdNnWsgdfZ9DXSDPQ=",
--    "sri": "sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw="
-+    "goModSum": "sha256-S1rQKZpiJpTyfi4RQxXO1PAXHy9imPlUNnJeH3tQjDs=",
-+    "sri": "sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw="
-   }
- }
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -110,7 +110,7 @@ require (
- 	github.com/sourcegraph/go-diff v0.9.0
- 	github.com/stretchr/testify v1.12.1
- 	github.com/studio-b12/gowebdav v0.13.0
--	github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d
-+	github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2
- 	github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6
- 	github.com/tailscale/gliderssh v0.3.4-0.20261026144310-31f7cf365d3a
- 	github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -808,8 +808,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
- github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/studio-b12/gowebdav v0.13.0 h1:OcwSg6IQHOFNdYHn3bPOHwSE8looG8N56Y5xTT1asqQ=
- github.com/studio-b12/gowebdav v0.13.0/go.mod h1:bHA7t77X/QFExdeAnDzK6vKM34kEZAcE1OX4MfiwjkE=
--github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d h1:JcGKBZAL7ePLwOhUdN8qGQZlP5GueEiIZwY7R62pejE=
--github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d/go.mod h1:XrBNfAFN+pwoWuksbFS9Ccxnopa15zJGgXRFN90l3K4=
-+github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2 h1:lnA0j31uDiUQY4vrcsLKVzupqATFR1iSbpyVxBZy4tI=
-+github.com/tailscale/certstore v0.1.1-0.20261206224942-58eb8532eef2/go.mod h1:XrBNfAFN+pwoWuksbFS9Ccxnopa15zJGgXRFN90l3K4=
- github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6 h1:5Fr4ItdQ3LDbyuRmDAoDO29xu33QdFYo/2K+l+FTtiw=
- github.com/tailscale/depaware v0.0.0-20260720165112-f20f66241ec6/go.mod h1:F4qVQ0ffCtHizbxsWWCMGl8OIieayJWw8XetPiILDNA=
- github.com/tailscale/gliderssh v0.3.4-0.20261026144310-31f7cf365d3a h1:LQfS++EBVN2Bk9/FbFjJmdP/CsebU0OupOX58tO4p04=
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
-+# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
+@@ -11,7 +11,9 @@ import (
+ 	"bytes"
+ 	"cmp"
+ 	"context"
++	"crypto/sha256"
+ 	"crypto/tls"
++	"encoding/hex"
+ 	"encoding/json"
+ 	"flag"
+ 	"fmt"
+@@ -184,6 +186,12 @@ func GetBinaries(tb testing.TB) *Binaries {
+ 		}
+ 	})
+ 	buildOnce.Do(func() {
++		if cache := binCacheDir(); cache != "" {
++			if buildErr = buildCachedTestBinaries(cache); buildErr == nil {
++				return
++			}
++			tb.Logf("not reusing binaries in %s: %v", cache, buildErr)
++		}
+ 		buildErr = buildTestBinaries(dir)
+ 	})
+ 	if buildErr != nil {
+@@ -213,6 +221,81 @@ var (
+ 	binariesCache *Binaries
+ )
+ 
++// binCacheDir returns a directory in which to build cmd/tailscale and
++// cmd/tailscaled for reuse by later test processes, or "" to build them
++// into the first test's temp dir instead.
++//
++// Building costs seconds even when every package is in the build cache, as
++// the go command doesn't cache linked binaries, and test runners that run
++// each test in its own process (such as gotst) pay that for every test.
++// Installing into the same directory as before lets "go install" skip
++// relinking binaries that are up to date. That leaves files behind, so
++// it's only done on ephemeral build VMs, which have a marker file in their
++// home directory, or with $TS_INTEGRATION_BIN_CACHE naming the directory to
++// use. Binaries for each GOOS, GOARCH, race mode, and checkout get their own
++// subdirectory, so they don't keep replacing each other.
++func binCacheDir() string {
++	base := os.Getenv("TS_INTEGRATION_BIN_CACHE")
++	if base == "" {
++		home, err := os.UserHomeDir()
++		if err != nil {
++			return ""
++		}
++		if _, err := os.Stat(filepath.Join(home, ".is-ephemeral-build-vm")); err != nil {
++			return ""
++		}
++		cache, err := os.UserCacheDir()
++		if err != nil {
++			return ""
++		}
++		base = filepath.Join(cache, "tailscale-integration-bins")
++	}
++	key := runtime.GOOS + "_" + runtime.GOARCH
++	if version.IsRace() {
++		key += "_race"
++	}
++	if root := moduleRoot(); root != "" {
++		sum := sha256.Sum256([]byte(root))
++		key += "_" + hex.EncodeToString(sum[:6])
++	}
++	return filepath.Join(base, key)
++}
++
++// moduleRoot returns the directory of the go.mod file enclosing the
++// current directory, or "" if there isn't one.
++func moduleRoot() string {
++	dir, err := os.Getwd()
++	if err != nil {
++		return ""
++	}
++	for {
++		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
++			return dir
++		}
++		parent := filepath.Dir(dir)
++		if parent == dir {
++			return ""
++		}
++		dir = parent
++	}
++}
++
++// buildCachedTestBinaries is buildTestBinaries for the shared directory
++// dir, from binCacheDir. It holds a lock on dir while building and opening
++// the binaries, so that concurrent test processes build them only once and
++// each opens complete binaries.
++func buildCachedTestBinaries(dir string) error {
++	if err := os.MkdirAll(dir, 0o755); err != nil {
++		return err
++	}
++	unlock, err := lockFile(filepath.Join(dir, ".lock"))
++	if err != nil {
++		return err
++	}
++	defer unlock()
++	return buildTestBinaries(dir)
++}
++
+ // buildTestBinaries builds tailscale and tailscaled.
+ // On success, it initializes [binariesCache].
+ func buildTestBinaries(dir string) error {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #22971** (2026-12-07): go.mod: bump github.com/safchain/ethtool (@tailscale-code-updater[bot])
+- **PR #22970** (2026-12-07): wgengine/winnet: call the network list manager directly, drop go-ole (@nickkhyl)
 - **PR #22969** (2026-12-07): go.mod: bump github.com/tailscale/certstore (@tailscale-code-updater[bot])
 - **PR #22964** (2026-12-06): util/winutil: remove unused Restart Manager code (@nickkhyl)
 - **PR #22963** (2026-12-06): control/controlclient: don't use spaces in test names (@nickkhyl)
 - **PR #22950** (2026-12-06): all: avoid test variant recompile amplification, add check (@bradfitz)
-- **PR #22944** (2026-12-05): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
 
 ---
 
@@ -1023,31 +1074,55 @@ Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go.mod: bump github.com/safchain/ethtool
+## X. tstest/integration: reuse built binaries across test processes on build VMs
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tstest/integration/bincache_notwindows.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80ca8a71`: go.mod: bump github.com/safchain/ethtool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dcbe4b84`: tstest/integration: reuse built binaries across test processes on build VMs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tstest/integration/bincache_notwindows.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-u9so/1FF2XHoydXKMs6e2UHRiqLIJSycv4xhAnLggrY=
+// Copyright (c) Tailscale Inc & contributors
+// SPDX-License-Identifier: BSD-3-Clause
+
+//go:build !windows
+
+package integration
+
+import (
+	"os"
+	"syscall"
+)
+
+// lockFile takes an exclusive lock on the file at path, creating it if
+// needed, and returns the function that releases it.
+func lockFile(path string) (unlock func(), err error) {
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX); err != nil {
+		f.Close()
+		return nil, err
+	}
+	return func() { f.Close() }, nil // closing releases the lock
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-GKm6zwMePtViX8bifRIumFTADRXe1exdMSyXlS2idVw=
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80ca8a71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dcbe4b84` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

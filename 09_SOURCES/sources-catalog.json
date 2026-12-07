@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "80ca8a71",
+    "sourceVersion": "dcbe4b84",
     "license": "BSD-3-Clause",
-    "contentHash": "173912faadbc3b4dae0ff3d49191e9c883cfcf37544528eac6f3248a47da5956",
-    "lastHarvestedAt": "2026-12-07T01:41:22.943Z",
+    "contentHash": "532f15a3ef3db33122cfdb9ab0ab18837f82d822c29350a462a90ac8caf0d8f2",
+    "lastHarvestedAt": "2026-12-07T07:15:25.021Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "afbd4e2b",
+    "sourceVersion": "528195c2",
     "license": "Apache-2.0",
-    "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
-    "lastHarvestedAt": "2026-12-06T05:59:09.949Z",
+    "contentHash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
+    "lastHarvestedAt": "2026-12-07T07:15:23.500Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "58f356d9",
+    "sourceVersion": "2a153c97",
     "license": "Apache-2.0",
-    "contentHash": "c7dd9baeee78af33f16d32bb46027eeb4b65dfe6bf54bc31bac75daaebb7215b",
-    "lastHarvestedAt": "2026-12-06T04:17:39.416Z",
+    "contentHash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
+    "lastHarvestedAt": "2026-12-07T07:15:27.127Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

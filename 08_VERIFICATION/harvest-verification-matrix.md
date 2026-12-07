@@ -16817,3 +16817,6 @@
 | `CYCLE-20261207-WT2N` | `2026-12-07T06:51:39.695Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12711` | Yes (`203fecec...`) |
 | `CYCLE-20261207-9T63` | `2026-12-07T07:01:46.347Z` | `lxml/lxml` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12712` | Yes (`ac9024a0...`) |
 | `CYCLE-20261207-9VRY` | `2026-12-07T07:01:49.726Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12713` | Yes (`a51a5502...`) |
+| `CYCLE-20261207-RBON` | `2026-12-07T07:15:23.495Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12714` | Yes (`3a3742af...`) |
+| `CYCLE-20261207-RCUW` | `2026-12-07T07:15:25.016Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12715` | Yes (`532f15a3...`) |
+| `CYCLE-20261207-REHE` | `2026-12-07T07:15:27.122Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12716` | Yes (`2ba112ce...`) |

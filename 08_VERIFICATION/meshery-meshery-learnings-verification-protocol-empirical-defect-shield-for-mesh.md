@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T05:59:19.135Z",
+  "timestamp": "2026-12-07T07:15:31.937Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T05:59:19.135Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T07:15:31.937Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `afbd4e2b`  
+> **Source Version**: `528195c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:59:08.192Z  
+> **Timestamp**: 2026-12-07T07:15:21.913Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:59:08.185Z  
+> **Harvest Timestamp**: 2026-12-07T07:15:21.750Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12426 stars
+- **Stars / Engagement**: 12435 stars
 
 ---
 
@@ -829,11 +829,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25099** (2026-12-05): **PR #25032: DCO remediation and no-mistakes recovery**
-  *Symptoms*: PR #25032 is behind master. Pontus Ringblom’s review identifies DCO as the remaining blocker: current PR head 53eef5426791eb11fe3e6919070ae882905e719d has no Signed-off-by line. The other CI checks were green at the last check.  A signed remediation commit exists locally on branch fix/24968-provider-args-trim, but it has not been pushed. No-mistakes run 01M93NH1VCJ8RBSA035Y1H3PV9 rebased to candidate 400df6404ed3b4061e538f0c4e0eb3c04c998989 and created a new documentation commit ff8ae33c6f6f5c4d6c5b7de66a8900514b67c1df. The remediation was then amended to target that new commit; review stopped because the amended branch was not a descendant of the reviewed head.  Both supported custody recovery attempts, no-mistakes axi sync --recover and no-mistakes axi sync --recover --keep-local, refused without changing files or refs. A subsequent run command reattached to the failed run and reported pipeline_owned; it did not start a new run. The live PR remains at 53eef5426791eb11fe3e6919070ae882905e719d and no update was pushed.  Please advise the supported way to recover custody, rebase PR #25032 onto current master, and attach a signed DCO remediation to the exact rebased documentation commit so no-mistakes can attest the final head. The repository run limit has been reached, so this is being handed to a maintainer as required. 
+- **Issue #25159** (2026-12-06): **[Docs] Clarify snippet shortcodes and add creation example**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25130  **What problem does this PR solve?**  In `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md`, the **Snippet shortcodes** section lacked a worked `.md` snippet creation/invocation example (`Syntax` and `Rendered output`), showed `{{</* ... */>}}` instead of `{{%/* ... */%}}` for Markdown snippet shortcodes, listed `compatibility/adapter-status` (actually an `.html` partial wrapper `docs/layouts/shortcodes/compatibility/adapter-status.html`) without distinguishing `.html` vs `.md` files, and omitted `mesheryctl/system-uninstall-failure.md`. Contributors following the guide had no step-by-step example or accurate delimiter guidance for adding reusable `.md` snippet shortcodes.  **Root cause:**  `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` documented `.md` snippet shortcodes only as a plain table with `{{</* ... */>}}` examples and a single sentence (`"To add one, drop a .md file into the relevant subdirectory — no template is required."`), without links to source files, sample `.md` file contents, or a rendered Hugo snippet example. In addition, the **Adding a New Shortcode** section gave `{{</* mesheryctl/installation-bash */>}}` as a subdirectory template example even though `installation-bash.md` is a Markdown snippet invoked with `{{% ... %}}`.  **Solution:**  Updated `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` to: 1. Clarify invoki
 
-- **Issue #25093** (2026-12-05): **[Docs] Clarify No Mistakes run limit in contributor documentation**
-  *Symptoms*: ### Current Behavior  The `AGENTS.md` file in this repository currently states:  > Land every change through no-mistakes, at most three runs per pull request.  It further instructs contributors to open an issue for anything that remains flagged after the third run.  However, the No Mistakes workflow documentation in the main [[Meshery repository](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md)](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md) does not specify a fixed maximum number of runs.  The [[Meshery contributor guide](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md)](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md) also explains running, monitoring, and retrying the pipeline without specifying a three-run restriction.  This creates confusion by presenting a repository-specific workflow recommendation as though it were a limitation of the No Mistakes tool.  ### Expected Behavior  Update the contributor documentation to clarify that:  - No Mistakes does not have a documented hard limit of three runs per pull request. - Contributors can initiate additional runs when necessary, following the pipeline's run-state and recovery instructions. - Any recommended run count should be explicitly identified as a repository-specific convention rather than a tool-enforced restriction.  ### Proposed Changes  1. Update the No M
+- **Issue #25153** (2026-12-06): **[Docs] Use make generate-ts in the schema contributor flows**
+  *Symptoms*: **Notes for Reviewers**  - This PR doesn't have an issue. The "Contributing to Schemas" page tells contributors to run `make generate-types` in `meshery/schemas` (Mesheryctl contributor flow, steps a and c), and the UI flow's note refers to the same command. The schemas Makefile has no `generate-types` target (nor its included `build/Makefile.core.mk` / `build/Makefile.show-help.mk`), so the command stops with `No rule to make target 'generate-types'`. - TypeScript types are generated by `make generate-ts`, which runs `npm run generate:types`. The Build Commands table earlier on the same page already lists it. This PR replaces the three `make generate-types` mentions with `make generate-ts` and changes nothing else. (`make golang-generate` is left as is: the Makefile keeps it as an alias of `generate-golang`.) - Docs-only. The larger rewrite of this page in #18971 (open since April) also replaces these lines. If that lands first, this PR can be closed.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated contributor instructions to use `make generate-ts` when generating TypeScript types and schema-related objects. The note that template files are not auto-generated remains.  <!-- end of auto-generated comment: release notes by coderab
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25153?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  The contributor guide now uses `make generate-ts` in three Mesheryctl and Meshery 
+  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,490 +853,547 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4783dca0` (2026-11-14)
-**Commit Message**: [Models] Fix relationship selectors that use kinds their model does not have
+### Incident Patch 1: `b6ab4f32` (2026-12-06)
+**Commit Message**: Merge pull request #24928 from aakanshajagga14/fix/registry-generate-missing-tabs
 
-41 relationship selector kinds did not match any component kind of their model: wrong case (Api, ApiMapping, TransitGatewayVpcAttachment, virtualMachineScaleSet, NamespacesEventHub), singular instead of plural (NamespaceTopic, StorageAccountBlobService) and a typo (Taskdefination). Rename them to the kinds the models register and add TestRelationshipSelectorKindsExistInTheirModel. Kinds that no model defines yet are pinned in knownUnmodelledSelectorKinds, so new ones fail the test and a pin must be removed once its kind is modelled.
+fix(mesheryctl): validate required registry spreadsheet tabs
 
-Fixes #23093
-
-Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
-
-**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/root/registry/generate.go` (modified, +31/-3)
 ```diff
-@@ -30,7 +30,7 @@
-         "from": [
-           {
-             "id": null,
--            "kind": "ApiMapping",
-+            "kind": "APIMapping",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
+@@ -210,9 +210,13 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
+ 			}
+ 			fmt.Println("✅ Connected to spreadsheet successfully")
+ 
+-			sheetGID = GetSheetIDFromTitle(resp, "Models")
+-			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
+-			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
++			tabs, err := requiredGenerationTabIDs(resp)
++			if err != nil {
++				return err
++			}
++			sheetGID = tabs.models
++			componentSpredsheetGID = tabs.components
++			relationshipSpredsheetGID = tabs.relationships
+ 			fmt.Println()
+ 		} else {
+ 			// Using directory with CSV files
+@@ -255,6 +259,30 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
+ 	},
+ }
+ 
++type generationTabIDs struct {
++	models, components, relationships int64
++}
++
++func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
++	tabs := generationTabIDs{
++		models:        GetSheetIDFromTitle(sheet, "Models"),
++		components:    GetSheetIDFromTitle(sheet, "Components"),
++		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
++	}
++	var missing string
++	switch {
++	case tabs.models < 0:
++		missing = "Models"
++	case tabs.components < 0:
++		missing = "Components"
++	case tabs.relationships < 0:
++		missing = "Relationships"
++	default:
++		return tabs, nil
++	}
++	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
++}
++
+ // handleSpreadsheetResponseError processes Google Spreadsheet request failures,
+ // ensuring non-nil errors, preserving request diagnostics, and wrapping them with ErrUpdateRegistry.
+ func handleSpreadsheetResponseError(resp *sheets.Spreadsheet, err error, location string) error {
 ```
 
-**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-uryus.json` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/root/registry/generate_test.go` (modified, +91/-0)
 ```diff
-@@ -60,7 +60,7 @@
-         "to": [
-           {
-             "id": null,
--            "kind": "Api",
-+            "kind": "API",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
+@@ -1,16 +1,26 @@
+ package registry
+ 
+ import (
++	"bytes"
++	"crypto/rand"
++	"crypto/rsa"
++	"crypto/x509"
++	"encoding/base64"
++	"encoding/json"
++	"encoding/pem"
+ 	"fmt"
++	"net/http"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/jarcoal/httpmock"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	meshkiterrors "github.com/meshery/meshkit/errors"
+ 	meshkitRegistryUtils "github.com/meshery/meshkit/registry"
+ 	"github.com/spf13/cobra"
+ 	"github.com/spf13/pflag"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"google.golang.org/api/sheets/v4"
+ )
+ 
+@@ -403,6 +413,87 @@ func TestGenerateCmd_InvalidCredentials(t *testing.T) {
+ 	assert.Contains(t, err.Error(), "Invalid JWT Token")
+ }
+ 
++func TestRequiredGenerationTabIDsAcceptZero(t *testing.T) {
++	for _, tc := range []generationTabIDs{{0, 7, 9}, {7, 0, 9}, {7, 9, 0}} {
++		t.Run(fmt.Sprintf("Models=%d Components=%d Relationships=%d", tc.models, tc.components, tc.relationships), func(t *testing.T) {
++			sheet := &sheets.Spreadsheet{Sheets: []*sheets.Sheet{
++				{Properties: &sheets.SheetProperties{Title: "Relationships", SheetId: tc.relationships}},
++				{Properties: &sheets.SheetProperties{Title: "Components", SheetId: tc.components}},
++				{Properties: &sheets.SheetProperties{Title: "Models", SheetId: tc.models}},
++			}}
++			tabs, err := requiredGenerationTabIDs(sheet)
++			require.NoError(t, err)
++			assert.Equal(t, tc, tabs)
++		})
++	}
++}
++
++func TestGenerateCmdMissingRequiredSpreadsheetTab(t *testing.T) {
++	const tokenURL = "https://oauth.example/token"
++	const metadataURL = "https://sheets.googleapis.com/v4/spreadsheets/test-sheet"
++	key, err := rsa.GenerateKey(rand.Reader, 2048)
++	require.NoError(t, err)
++	credential, err := json.Marshal(map[string]string{
++		"type":         "service_account",
++		"client_email": "registry@example.com",
++		"private_key":  string(pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})),
++		"token_uri":    tokenURL,
++	})
++	require.NoError(t, err)
++
++	// Run in spreadsheet mode regardless of which command tests ran first.
++	for _, input := range []*string{&csvDirectory, &pathToRegistrantConnDefinition, &modelCSVFlag, &componentCSVFlag} {
++		previous := *input
++		t.Cleanup(func() { *input = previous })
++		*input = ""
++	}
++
++	oldID, oldCred, oldService := spreadsheeetID, spreadsheeetCred, srv
++	oldCWD, oldOutput, oldRegistry := cwd, outputLocation, registryLocation
++	oldModels, oldComponents, oldRelationships := sheetGID, componentSpredsheetGID, relationshipSpredsheetGID
++	oldLog, oldRegistryLog := utils.Log, meshkitRegistryUtils.Log
++	t.Cleanup(func() {
++		spreadsheeetID, spreadsheeetCred, srv = oldID, oldCred, oldService
++		cwd, outputLocation, registryLocation = oldCWD, oldOutput, oldRegistry
++		sheetGID, componentSpredsheetGID, relationshipSpredsheetGID = oldModels, oldComponents, oldRelationships
++		utils.Log, meshkitRegistryUtils.Log = oldLog, oldRegistryLog
++	})
++	spreadsheeetID, spreadsheeetCred = "test-sheet", base64.StdEncoding.EncodeToString(credential)
++	var logOutput bytes.Buffer
++	utils.Log = utils.SetupMeshkitLogger("mesheryctl-test", false, &logOutput)
++	meshkitRegistryUtils.Log = utils.Log
++
++	for _, missing := range []string{"Models", "Components", "Relationships"} {
++		t.Run("missing "+missing, func(t *testing.T) {
++			httpmock.Activate()
++			t.Cleanup(httpmock.DeactivateAndReset)
++			httpmock.RegisterResponder(http.MethodPost, tokenURL, httpmock.NewJsonResponderOrPanic(200, map[string]string{
++				"access_token": "test-token", "token_type": "Bearer",
++			}))
++			// Malformed entries should not hide valid tabs that follow them.
++			metadata := sheets.Spreadsheet{Sheets: []*sheets.Sheet{nil, {}}}
++			for id, title := range []string{"Models", "Components", "Relationships"} {
++				if title != missing {
++					metadata.Sheets = append(metadata.Sheets, &sheets.Sheet{
++						Properties: &sheets.SheetProperties{Title: title, SheetId: int64(id)},
++					})
++				}
++			}
++			httpmock.RegisterResponder(http.MethodGet, metadataURL, httpmock.NewJsonResponderOrPanic(200, metadata))
++			httpmock.RegisterNoResponder(func(req *http.Request) (*http.Response, error) {
++				t.Errorf("unexpected request after spreadsheet lookup: %s", req.URL)
++				return nil, fmt.Errorf("unexpected request: %s", req.URL)
++			})
++
++			err := generateCmd.RunE(generateCmd, nil)
++			message := fmt.Sprintf("missing the required %q tab", missing)
++			require.ErrorContains(t, err, message)
++			assert.NotContains(t, logOutput.String(), message, "Cobra prints the returned error")
++			assert.Equal(t, 1, httpmock.GetCallCountInfo()["GET "+metadataURL])
++		})
++	}
++}
++
+ func TestHandleSpreadsheetResponseError(t *testing.T) {
+ 	const testLocation = "./models"
+ 
 ```
 
-**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-non-binding-reference-zvnap.json` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/root/registry/helpers.go` (modified, +3/-0)
 ```diff
-@@ -60,7 +60,7 @@
-         "to": [
-           {
-             "id": null,
--            "kind": "Api",
-+            "kind": "API",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-```
-
-**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-figxk.json` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@
-         "from": [
-           {
-             "id": null,
--            "kind": "Api",
-+            "kind": "API",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-```
-
-**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-khlfj.json` (modified, +2/-2)
-```diff
-@@ -30,7 +30,7 @@
-         "from": [
-           {
-             "id": null,
--            "kind": "Api",
-+            "kind": "API",
-             "match": {
-               "from": [
-                 {
-@@ -105,7 +105,7 @@
-               "to": [
-                 {
-                   "id": null,
--                  "kind": "Api",
-+                  "kind": "API",
-                   "mutatorRef": [
-                     [
-                       "displayName"
-```
-
-**File**: `models/aws-ec2-controller/v1.25.0/v1.0.0/relationships/hierarchical-parent-inventory-pfvee.json` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@
-         "from": [
-           {
-             "id": null,
--            "kind": "TransitGatewayVpcAttachment",
-+            "kind": "TransitGatewayVPCAttachment",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-```
-
-**File**: `models/aws-ecs-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-ftbrz.json` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@
-         "to": [
-           {
-             "id": null,
--            "kind": "Taskdefination",
-+            "kind": "TaskDefinition",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-```
-
-**File**: `models/azure-authorization/azureserviceoperator_customresourcedefinitions_v2.14.0.yaml/v1.0.0/relationships/hierarchical-parent-inventory-dnuyh.json` (modified, +7/-7)
-```diff
-@@ -3961,7 +3961,7 @@
-           },
-           {
-             "id": null,
--            "kind": "NamespaceTopic",
-+            "kind": "NamespacesTopic",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -3997,7 +3997,7 @@
-           },
-           {
-             "id": null,
--            "kind": "NamespaceTopicsSubscription",
-+            "kind": "NamespacesTopicsSubscription",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -4033,7 +4033,7 @@
-           },
-           {
-             "id": null,
--            "kind": "NamespaceTopic",
-+            "kind": "NamespacesTopic",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -5005,7 +5005,7 @@
-           },
-           {
-             "id": null,
--            "kind": "StorageAccountBlobService",
-+            "kind": "StorageAccountsBlobService",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -5077,7 +5077,7 @@
-           },
-           {
-             "id": null,
--            "kind": "StorageAccountFileService",
-+            "kind": "StorageAccountsFileService",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -5185,7 +5185,7 @@
-           },
-           {
-             "id": null,
--            "kind": "StorageAccountQueueService",
-+            "kind": "StorageAccountsQueueService",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
-@@ -5257,7 +5257,7 @@
-           },
-           {
-             "id": null,
--            "kind": "StorageAccountTableService",
-+            "kind": "StorageAccountsTableService",
-             "match": {},
-             "match_strategy_matrix": null,
-             "model": {
+@@ -6,6 +6,9 @@ import (
+ 
+ func GetSheetIDFromTitle(s *sheets.Spreadsheet, title string) int64 {
+ 	for _, sheet := range s.Sheets {
++		if sheet == nil || sheet.Properties == nil {
++			continue
++		}
+ 		if sheet.Properties.Title == title {
+ 			return sheet.Properties.SheetId
+ 		}
 ```
 
 ---
 
-### Incident Patch 2: `856d1dcc` (2026-12-05)
-**Commit Message**: fix(graphql): scope control-plane decode errors by cluster and document LoadMany
+### Incident Patch 2: `3153b68d` (2026-12-06)
+**Commit Message**: Merge pull request #24728 from Skavya-06/fix/registry-error-log-race
 
-Signed-off-by: Nishant <[REDACTED_EMAIL]>
+fix(server): synchronize registry error log map access
 
-**File**: `server/internal/graphql/dataloader/addons.go` (modified, +3/-1)
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -56,7 +56,9 @@ func (l *AddonBatchLoader) Load(clusterID string, selectors []model.MeshType) ([
- }
+@@ -15,6 +15,7 @@
  
- // LoadMany loads addons for multiple cluster IDs, leveraging batching, in-memory cache,
--// and atomic enqueueing under a single lock.
-+// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
-+// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
-+// which filters internally.
- func (l *AddonBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.AddonList, error) {
- 	if len(clusterIDs) == 0 {
- 		return make(map[string][]*model.AddonList), nil
+ .DS_Store
+ .dccache
++.go-cache/
+ .vscode/
+ .cusorignore
+ *.config
 ```
 
-**File**: `server/internal/graphql/dataloader/control_plane.go` (modified, +14/-6)
+**File**: `server/helpers/common_registry_logs.go` (modified, +150/-63)
 ```diff
-@@ -56,7 +56,9 @@ func (l *ControlPlaneBatchLoader) Load(clusterID string, selectors []model.MeshT
+@@ -42,7 +42,10 @@ type logRegistryHandler struct {
+ 	RegisterAttempts map[string]*EntityTypeCountWithErrors
  }
  
- // LoadMany loads control planes for multiple cluster IDs, leveraging batching, in-memory cache,
--// and atomic enqueueing under a single lock.
-+// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
-+// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
-+// which filters internally.
- func (l *ControlPlaneBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.ControlPlane, error) {
- 	if len(clusterIDs) == 0 {
- 		return make(map[string][]*model.ControlPlane), nil
-@@ -141,7 +143,7 @@ func (l *ControlPlaneBatchLoader) dispatch() {
- 	}
- 	l.mu.Unlock()
+-var LogHandler logRegistryHandler
++var (
++	LogHandler    logRegistryHandler
++	registryLogMu sync.Mutex
++)
  
--	var resultsByCluster map[string][]*model.ControlPlane
-+	var resultsByCluster map[string]*model.ControlPlaneClusterResult
- 	var err error
- 	if ctxErr := l.ctx.Err(); ctxErr != nil {
- 		err = ctxErr
-@@ -160,8 +162,14 @@ func (l *ControlPlaneBatchLoader) dispatch() {
- 		var res batchResult
- 		if err != nil {
- 			res = batchResult{err: err}
-+		} else if clusterRes := resultsByCluster[cid]; clusterRes != nil && clusterRes.Err != nil {
-+			// Keep Pod decode errors scoped to the affected cluster without caching the error.
-+			res = batchResult{err: clusterRes.Err}
- 		} else {
--			data := resultsByCluster[cid]
-+			var data []*model.ControlPlane
-+			if clusterRes != nil {
-+				data = clusterRes.Data
-+			}
- 			l.cache[cid] = data
- 			res = batchResult{data: data}
+ func init() {
+ 	LogHandler = logRegistryHandler{
+@@ -51,20 +54,89 @@ func init() {
+ 	}
+ }
+ 
+-func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
++// attemptsFor returns the per-registrant counters, creating them under registryLogMu.
++// Callers lock attempts.mu before touching the inner maps, and never hold attempts.mu
++// while taking registryLogMu.
++func attemptsFor(host string) *EntityTypeCountWithErrors {
++	registryLogMu.Lock()
++	defer registryLogMu.Unlock()
++
+ 	if LogHandler.RegisterAttempts == nil {
+ 		LogHandler.RegisterAttempts = make(map[string]*EntityTypeCountWithErrors)
+ 	}
+ 
+-	if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] == nil {
+-		LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] = &EntityTypeCountWithErrors{
++	attempts := LogHandler.RegisterAttempts[host]
++	if attempts == nil {
++		attempts = &EntityTypeCountWithErrors{
+ 			Model:        make(map[string]EntityErrorCount),
+ 			Component:    make(map[string]EntityErrorCount),
+ 			Relationship: make(map[core.Uuid]EntityErrorCount),
+ 			Policy:       make(map[core.Uuid]EntityErrorCount),
+ 			Registry:     make(map[string]EntityErrorCount),
  		}
-@@ -171,9 +179,9 @@ func (l *ControlPlaneBatchLoader) dispatch() {
- 	}
- }
- 
--// safeBatch wraps provider resolution and BatchGetControlPlaneState with panic recovery
-+// safeBatch wraps provider resolution and BatchGetControlPlaneStateDetailed with panic recovery
- // to protect the timer goroutine.
--func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string][]*model.ControlPlane, err error) {
-+func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string]*model.ControlPlaneClusterResult, err error) {
- 	defer func() {
- 		if r := recover(); r != nil {
- 			err = fmt.Errorf("control plane batch loader panic: %v", r)
-@@ -183,5 +191,5 @@ func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterI
- 	if l.providerGetter != nil {
- 		provider = l.providerGetter(l.ctx)
- 	}
--	return model.BatchGetControlPlaneState(l.ctx, selectors, provider, clusterIDs)
-+	return model.BatchGetControlPlaneStateDetailed(l.ctx, selectors, provider, clusterIDs)
- }
-```
-
-**File**: `server/internal/graphql/dataloader/control_plane_test.go` (modified, +51/-0)
-```diff
-@@ -299,3 +299,54 @@ func TestBatchGetControlPlaneState_MissingSpecSkippedSafely(t *testing.T) {
- 	require.Len(t, resultMap["cluster-cp-nil"], 1)
- 	assert.Empty(t, resultMap["cluster-cp-nil"][0].Members)
- }
-+
-+func TestControlPlaneDataLoader_ClusterScopedDecodeError(t *testing.T) {
-+	dbHandler, _ := setupTestDB(t)
-+
-+	// Seed cluster-bad with a corrupt PodSpec JSON and cluster-good with a healthy Istio pod.
-+	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResource{
-+		ID:        "pod-cp-bad",
-+		ClusterID: "cluster-cp-bad",
-+		Kind:      "Pod",
-+	}).Error)
-+	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceObjectMeta{
-+		ID:        "pod-cp-bad",
-+		ClusterID: "cluster-cp-bad",
-+		Name:      "istiod-bad",
-+		Namespace: "istio-system",
-+		UID:       "uid-pod-cp-bad",
-+	}).Error)
-+	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceSpec{
-+		ID:        "pod-cp-bad",
-+		Attribute: `{"containers":"invalid"}`,
-+	}).Error)
-+
-+	seedPod(t, dbHandler, "pod-cp-good", "cluster-cp-good", "istiod-good", "istio-system", "docker.io/istio/pilot:1.20.0")
-+
-+	prov := &mockProvider{dbHandler: dbHandler}
-+	middleware := dataloader.Middleware(func(ctx context.Context) models.GenericPersisterGetter {
-+		return prov
-+	})
-+	var loader *dataloader.Loaders
-+	middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		loader = dataloader.For(r.Context())
-+	})).ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("POST", "/graphql", nil))
-+
-+	// A batch containing both cluster-cp-bad and cluster-cp-good fails LoadMany for the caller requesting both,
-+	// while caching cluster-cp-good's healthy result so a cluster-cp-good-only caller succeeds without failing.
-+	_, err := loader.ControlPlaneLoader.LoadMany([]string{"cluster-cp-bad", "cluster-cp-good"}, []model.MeshType{model.MeshTypeIstio})
-+	require.Error(t, err)
-+
-+	goodRes, err := loader.ControlPlaneLoader.Load("cluster-cp-good", []model.MeshType{model.MeshTypeIstio})
-+	require.NoError(t, err)
-+	var istioCp *model.ControlPlane
-+	for _, cp := range goodRes {
-+		if cp.Name == "istio" {
-+			istioCp = cp
-+			break
-+		}
++		LogHandler.RegisterAttempts[host] = attempts
++		return attempts
 +	}
-+	require.NotNil(t, istioCp)
-+	require.Len(t, istioCp.Members, 1)
-+	assert.Equal(t, "istiod-good", istioCp.Members[0].Name)
-+}
-```
-
-**File**: `server/internal/graphql/model/control_plane_helper.go` (modified, +40/-11)
-```diff
-@@ -116,9 +116,32 @@ func GetControlPlaneState(ctx context.Context, selectors []MeshType, provider mo
- 	return controlplanelist, nil
- }
- 
-+// ControlPlaneClusterResult holds per-cluster control planes and any cluster-scoped Pod decode error.
-+type ControlPlaneClusterResult struct {
-+	Data []*ControlPlane
-+	Err  error
++
++	if attempts.Model == nil {
++		attempts.Model = make(map[string]EntityErrorCount)
++	}
++	if attempts.Component == nil {
++		attempts.Component = make(map[string]EntityErrorCount)
++	}
++	if attempts.Relationship == nil {
++		attempts.Relationship = make(map[core.Uuid]EntityErrorCount)
++	}
++	if attempts.Policy == nil {
++		attempts.Policy = make(map[core.Uuid]EntityErrorCount)
++	}
++	if attempts.Registry == nil {
++		attempts.Registry = make(map[string]EntityErrorCount)
++	}
++	return attempts
 +}
 +
- // BatchGetControlPlaneState fetches control plane data for multiple clusters and mesh selectors
- // in a single batched SQL query with cluster_id and namespace pushdown, grouping results by clusterID.
- func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string][]*ControlPlane, error) {
-+	detailed, err := BatchGetControlPlaneStateDetailed(ctx, selectors, provider, clusterIDs)
-+	if err != nil {
-+		return nil, err
-+	}
-+	resultMap := make(map[string][]*ControlPlane, len(detailed))
-+	for cid, clusterRes := range detailed {
-+		if clusterRes.Err != nil {
-+			return nil, clusterRes.Err
-+		}
-+		resultMap[cid] = clusterRes.Data
-+	}
-+	return resultMap, nil
++func withAttempts(host string, fn func(*EntityTypeCountWithErrors)) {
++	attempts := attemptsFor(host)
++	attempts.mu.Lock()
++	defer attempts.mu.Unlock()
++	fn(attempts)
 +}
 +
-+// BatchGetControlPlaneStateDetailed fetches control plane data for multiple clusters and mesh selectors
-+// in a single batched SQL query, scoping Pod spec decode errors to the cluster that produced them.
-+func BatchGetControlPlaneStateDetailed(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string]*ControlPlaneClusterResult, error) {
- 	if len(clusterIDs) > 0 {
- 		seen := make(map[string]struct{}, len(clusterIDs))
- 		uniq := make([]string, 0, len(clusterIDs))
-@@ -145,9 +168,11 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
- 		selectors = uniqSel
++func recordStringAttempt(m map[string]EntityErrorCount, key string, err error) int {
++	if entityCount, ok := m[key]; ok {
++		entityCount.Attempt++
++		m[key] = entityCount
++		return entityCount.Attempt
  	}
++	m[key] = EntityErrorCount{Attempt: 1, Error: err}
++	return 1
++}
++
++func recordUUIDAttempt(m map[core.Uuid]EntityErrorCount, key core.Uuid, err error) int {
++	if entityCount, ok := m[key]; ok {
++		entityCount.Attempt++
++		m[key] = entityCount
++		return entityCount.Attempt
++	}
++	m[key] = EntityErrorCount{Attempt: 1, Error: err}
++	return 1
++}
++
++func incrementSummary(host string, update func(*_models.EntitySummary)) {
++	registryLogMu.Lock()
++	defer registryLogMu.Unlock()
++
++	if LogHandler.NonImportModel == nil {
++		LogHandler.NonImportModel = make(map[string]_models.EntitySummary)
++	}
++	current := LogHandler.NonImportModel[host]
++	update(&current)
++	LogHandler.NonImportModel[host] = current
++}
++
++func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
++	host := meshmodel.HostnameToPascalCase(c.Kind)
  
--	resultMap := make(map[string][]*ControlPlane, len(clusterIDs))
-+	resultMap := make(map[string]*ControlPlaneClusterResult, len(clusterIDs))
- 	for _, cid := range clusterIDs {
--		resultMap[cid] = make([]*ControlPlane, 0, len(selectors))
-+		resultMap[cid] = &ControlPlaneClusterResult{
-+			Data: make([]*ControlPlane, 0, len(selectors)),
-+		}
- 	}
+ 	switch entity := en.(type) {
+ 	case *component.ComponentDefinition:
+@@ -76,86 +148,59 @@ func HandleError(c connection.Connection, en entity.Entity, err error, isModelEr
+ 		if err != nil {
+ 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
  
- 	if provider == nil || provider.GetGenericPersister() == nil || len(clusterIDs) == 0 || len(selectors) == 0 {
-@@ -197,7 +222,10 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
- 			}
- 			objspec := corev1.PodSpec{}
- 			if err := encoding.Unmarshal([]byte(obj.Spec.Attribute), &objspec); err != nil {
--				return nil, err
-+				if clusterRes := resultMap[obj.ClusterID]; clusterRes != nil && clusterRes.Err == nil {
-+					clusterRes.Err = err
-+				}
-+				continue
- 			}
- 			imageOrgs := make(map[string]bool)
- 			for _, c := range objspec.Containers {
-@@ -211,17 +239,18 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
- 					version = imgParts[1]
- 				}
- 			}
--			member := &ControlPlaneMember{
--				Name:      obj.KubernetesResourceMeta.Name,
--				Component: strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0],
--				Version:   strings.Split(version, "@")[0],
--				Namespace: obj.KubernetesResourceMeta.Namespace,
+-			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
+-			if entityCount, ok := LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName]; ok {
+-				entityCount.Attempt++
+-				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = entityCount
+-			} else {
+-				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = EntityErrorCount{Attempt: 1, Error: err}
 -			}
-+			component := strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0]
-+			trimmedVersion := strings.Split(version, "@")[0]
- 			for _, meshType := range nsToMeshTypes[obj.KubernetesResourceMeta.Namespace] {
- 				if len(controlPlaneImageOrgs[meshType]) != 0 && !haveCommonElements(controlPlaneImageOrgs[meshType], imageOrgs) {
- 					continue
- 				}
--				clusterBuckets[meshType] = append(clusterBuckets[meshType], member)
-+				clusterBuckets[meshType] = append(clusterBuckets[meshType], &ControlPlaneMember{
-+					Name:      obj.KubernetesResourceMeta.Name,
-+					Component: component,
-+					Version:   trimmedVersion,
-+					Namespace: obj.KubernetesResourceMeta.Namespace,
+-			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Unlock()
+-
+-			if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName].Attempt == 1 {
+-				currentValue := LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)]
+-				currentValue.Components++
+-				LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)] = currentValue
++			var attempt int
++			withAttempts(host, func(attempts *EntityTypeCountWithErrors) {
++				attempt = recordStringAttempt(attempts.Component, entityName, err)
++			})
++			if attempt == 1 {
++				incrementSummary(host, func(summary *_models.EntitySummary) {
++					summary.Components++
 +				})
  			}
  		}
- 	}
-@@ -232,7 +261,7 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
- 			if members == nil {
- 				members = make([]*ControlPlaneMember, 0)
- 			}
--			resultMap[cid] = append(resultMap[cid], &ControlPlane{
-+			resultMap[cid].Data = append(resultMap[cid].Data, &ControlPlane{
- 				Name:    strings.ToLower(selector.String()),
- 				Members: members,
- 			})
+ 
+ 	case *relationship.RelationshipDefinition:
+ 		if err != nil {
+ 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
+ 
+-			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
+```
+
+**File**: `server/helpers/common_registry_logs_test.go` (added, +208/-0)
+```diff
+@@ -0,0 +1,208 @@
++package helpers
++
++import (
++	"errors"
++	"os"
++	"path/filepath"
++	"strconv"
++	"strings"
++	"sync"
++	"testing"
++
++	"github.com/gofrs/uuid"
++	_models "github.com/meshery/meshkit/models/meshmodel/core/v1beta1"
++	"github.com/meshery/meshkit/models/meshmodel/registry"
++	"github.com/meshery/schemas/models/v1alpha3/relationship"
++	"github.com/meshery/schemas/models/v1beta1/connection"
++	"github.com/meshery/schemas/models/v1beta1/model"
++	"github.com/meshery/schemas/models/v1beta3/component"
++	"github.com/spf13/viper"
++)
++
++func resetLogHandler(t *testing.T) {
++	t.Helper()
++	registryLogMu.Lock()
++	previous := LogHandler
++	LogHandler = logRegistryHandler{
++		NonImportModel:   make(map[string]_models.EntitySummary),
++		RegisterAttempts: make(map[string]*EntityTypeCountWithErrors),
++	}
++	registryLogMu.Unlock()
++	t.Cleanup(func() {
++		registryLogMu.Lock()
++		LogHandler = previous
++		registryLogMu.Unlock()
++	})
++}
++
++func testComponent(name string) *component.ComponentDefinition {
++	return &component.ComponentDefinition{
++		DisplayName: name,
++		Model: &model.ModelDefinition{
++			Name:  "kubernetes",
++			Model: model.Model{Version: "v1.32.0"},
++		},
++		Component: component.Component{Schema: "{}"},
++	}
++}
++
++func testRelationship(name string) *relationship.RelationshipDefinition {
++	return &relationship.RelationshipDefinition{
++		ID:    uuid.Must(uuid.NewV4()),
++		Model: model.ModelReference{Name: name},
++	}
++}
++
++func TestHandleErrorCountsFirstFailureOnce(t *testing.T) {
++	resetLogHandler(t)
++
++	logFile := filepath.Join(t.TempDir(), "registry.log")
++	viper.Set("REGISTRY_LOG_FILE", logFile)
++	t.Cleanup(func() {
++		viper.Set("REGISTRY_LOG_FILE", "")
++	})
++
++	conn := connection.Connection{Kind: "kubernetes"}
++	regErr := errors.New("register failed")
++	comp := testComponent("Pod")
++	rel := testRelationship("kubernetes")
++	host := registry.HostnameToPascalCase(conn.Kind)
++
++	HandleError(conn, comp, regErr, true, false)
++	HandleError(conn, comp, regErr, true, false)
++	HandleError(conn, rel, regErr, false, false)
++	HandleError(conn, rel, regErr, false, false)
++	HandleError(conn, testComponent("Service"), regErr, false, true)
++
++	summary := LogHandler.NonImportModel[host]
++	if summary.Components != 2 {
++		t.Fatalf("component summary = %d, want 2", summary.Components)
++	}
++	if summary.Relationships != 1 {
++		t.Fatalf("relationship summary = %d, want 1", summary.Relationships)
++	}
++	if summary.Models != 1 {
++		t.Fatalf("model summary = %d, want 1", summary.Models)
++	}
++
++	attempts := LogHandler.RegisterAttempts[host]
++	componentName := "[ kubernetes v1.32.0 ]( Pod )"
++	if attempts.Component[componentName].Attempt != 2 {
++		t.Fatalf("component attempts = %d, want 2", attempts.Component[componentName].Attempt)
++	}
++	if attempts.Relationship[rel.GetID()].Attempt != 2 {
++		t.Fatalf("relationship attempts = %d, want 2", attempts.Relationship[rel.GetID()].Attempt)
++	}
++	if attempts.Model["kubernetes"].Attempt != 2 {
++		t.Fatalf("model attempts = %d, want 2", attempts.Model["kubernetes"].Attempt)
++	}
++	if attempts.Registry[host].Attempt != 1 {
++		t.Fatalf("registry attempts = %d, want 1", attempts.Registry[host].Attempt)
++	}
++
++	msg, err := FailedMsgCompute("", host)
++	if err != nil {
++		t.Fatalf("FailedMsgCompute: %v", err)
++	}
++	want := "Failed to import 1 models 2 components 1 relationships"
++	if msg != want {
++		t.Fatalf("FailedMsgCompute() = %q, want %q", msg, want)
++	}
++
++	if err := WriteLogsToFiles(); err != nil {
++		t.Fatalf("WriteLogsToFiles: %v", err)
++	}
++	logContent, err := os.ReadFile(logFile)
++	if err != nil {
++		t.Fatalf("read log file: %v", err)
++	}
++	log := string(logContent)
++	if !strings.Contains(log, host+" failed to register") {
++		t.Fatalf("log missing host header, got:\n%s", log)
++	}
++	if !strings.Contains(log, componentName+" (Attempt 2): register failed") {
++		t.Fatalf("log missing component attempt count, got:\n%s", log)
++	}
++}
++
++func TestHandleErrorConcurrentRegistration(t *testing.T) {
++	resetLogHandler(t)
++
++	logFile := filepath.Join(t.TempDir(), "registry.log")
++	viper.Set("REGISTRY_LOG_FILE", logFile)
++	t.Cleanup(func() {
++		viper.Set("REGISTRY_LOG_FILE", "")
++	})
++
++	const workers = 32
++	var wg sync.WaitGroup
++	regErr := errors.New("register failed")
++	hosts := []string{"kubernetes", "artifacthub.meshery.io"}
++
++	for _, kind := range hosts {
++		kind := kind
++		conn := connection.Connection{Kind: kind}
++		for i := 0; i < workers; i++ {
++			wg.Add(1)
++			go func() {
++				defer wg.Done()
++				HandleError(conn, testComponent("Pod"), regErr, true, false)
++				if err := WriteLogsToFiles(); err != nil {
++					t.Errorf("WriteLogsToFiles: %v", err)
++				}
++				if _, err := FailedMsgCompute("", registry.HostnameToPascalCase(kind)); err != nil {
++					t.Errorf("FailedMsgCompute: %v", err)
++				}
++			}()
++		}
++	}
++	wg.Wait()
++
++	if err := WriteLogsToFiles(); err != nil {
++		t.Fatalf("WriteLogsToFiles: %v", err)
++	}
++
++	componentName := "[ kubernetes v1.32.0 ]( Pod )"
++	for _, kind := range hosts {
+
 ```
 
 ---
 
-### Incident Patch 3: `31a06ede` (2026-12-05)
-**Commit Message**: Merge pull request #24988 from pablomanjarres/bugfix/24959-blank-connection-id
+### Incident Patch 3: `e622d5a9` (2026-12-06)
+**Commit Message**: Record author sign-off for the reviewed registry fix
 
-[mesheryctl] Reject blank connection IDs in connection delete
+I, Aakansha Jagga <[REDACTED_EMAIL]>, hereby add my Signed-off-by to this commit: 62418938a1f3fec2551ee8ce40fc77fd46d9e799
 
-**File**: `mesheryctl/internal/cli/root/connections/delete.go` (modified, +2/-1)
-```diff
-@@ -16,6 +16,7 @@ package connections
- 
- import (
- 	"fmt"
-+	"strings"
- 
- 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/api"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-@@ -35,7 +36,7 @@ mesheryctl connection delete [connection-id]
- `,
- 
- 	Args: func(_ *cobra.Command, args []string) error {
--		if len(args) == 0 {
-+		if len(args) == 0 || (len(args) == 1 && strings.TrimSpace(args[0]) == "") {
- 			return utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg))
- 		}
- 		if len(args) > 1 {
-```
+Signed-off-by: Aakansha Jagga <[REDACTED_EMAIL]>
 
-**File**: `mesheryctl/internal/cli/root/connections/delete_test.go` (modified, +18/-0)
-```diff
-@@ -44,12 +44,30 @@ func TestConnectionDeleteCmd(t *testing.T) {
- 			ExpectError:   true,
- 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
- 		},
-+		{
-+			Name:          "given an empty connectionID provided when running mesheryctl connection delete then an error message is displayed",
-+			Args:          []string{"delete", ""},
-+			ExpectError:   true,
-+			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
-+		},
-+		{
-+			Name:          "given a whitespace-only connectionID provided when running mesheryctl connection delete then an error message is displayed",
-+			Args:          []string{"delete", "   "},
-+			ExpectError:   true,
-+			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
-+		},
- 		{
- 			Name:          "given multiple arguments provided when running mesheryctl connection delete then an error message is displayed",
- 			Args:          []string{"delete", "id1", "id2"},
- 			ExpectError:   true,
- 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
- 		},
-+		{
-+			Name:          "given an empty connectionID followed by another argument when running mesheryctl connection delete then an error message is displayed",
-+			Args:          []string{"delete", "", "id2"},
-+			ExpectError:   true,
-+			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
-+		},
- 		{
- 			Name:          "given an invalid connectionID provided when running mesheryctl connection delete invalid-id then an error message is displayed",
- 			Args:          []string{"delete", "invalid-id"},
-```
+
 
 #### Recent Merged Pull Requests:
-- **PR #25088** (2026-12-05): Introduction - Tunahan Balcı (December 4th Newcomers Meeting) (@TunahanBalci)
-- **PR #25081** (2026-12-05): fix(server): reject invalid boolean query parameters (@Aadiverse07)
-- **PR #25079** (2026-12-05): [Server] Guard nil pointer dereferences in WorkspacePersister and EnvironmentPersister (@Amansingh0807)
-- **PR #25076** (2026-12-05): [Server] Clear stale ConfigMap contents on MeshSync updates (@Jenil1905)
-- **PR #25073** (2026-12-05): fix(mesheryctl): reject extra args to completion command (@x1-xh)
-- **PR #25072** (2026-12-05): fix(ui): correct pod restart counts during and after initialization (@Jenil1905)
+- **PR #25159** (2026-12-06): [Docs] Clarify snippet shortcodes and add creation example (@ekanshbannsal)
+- **PR #25153** (2026-12-06): [Docs] Use make generate-ts in the schema contributor flows (@adityamukesh)
+- **PR #25142** (2026-12-06): fix(mesheryctl): preserve additional properties in YAML output (@Aadiverse07)
+- **PR #25141** (2026-12-06): Add Komal Deep introduction to newcomers list (@KomalDeep355)
+- **PR #25136** (2026-12-06): fix(server): include Cilium in ALL_MESH control-plane results (@BHAUMIK0711)
+- **PR #25118** (closed): fix(models): restore relationship selector kinds reverted by model sync (@x1-xh)
 
 ---
 
@@ -1353,31 +1413,63 @@ Signed-off-by: Nishant <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Models] Fix relationship selectors that use kinds their model does not have
+## X. Empirical Invariant Guard in generate.go
 
 **RULE**:
-When implementing operations in `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/registry/generate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4783dca0`: [Models] Fix relationship selectors that use kinds their model does not have. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6ab4f32`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/registry/generate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            "kind": "APIMapping",
+			tabs, err := requiredGenerationTabIDs(resp)
+			if err != nil {
+				return err
+			}
+			sheetGID = tabs.models
+			componentSpredsheetGID = tabs.components
+			relationshipSpredsheetGID = tabs.relationships
+type generationTabIDs struct {
+	models, components, relationships int64
+}
+
+func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
+	tabs := generationTabIDs{
+		models:        GetSheetIDFromTitle(sheet, "Models"),
+		components:    GetSheetIDFromTitle(sheet, "Components"),
+		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
+	}
+	var missing string
+	switch {
+	case tabs.models < 0:
+		missing = "Models"
+	case tabs.components < 0:
+		missing = "Components"
+	case tabs.relationships < 0:
+		missing = "Relationships"
+	default:
+		return tabs, nil
+	}
+	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            "kind": "ApiMapping",
+			sheetGID = GetSheetIDFromTitle(resp, "Models")
+			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
+			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4783dca0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6ab4f32` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

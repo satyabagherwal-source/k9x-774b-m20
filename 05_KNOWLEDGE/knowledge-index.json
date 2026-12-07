@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T07:01:58.395Z",
+  "last_updated": "2026-12-07T07:15:36.069Z",
   "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31793,
+  "total_items": 31799,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "80ca8a71",
-      "content_hash": "379066ab613f302d29e394d343d0fcdbe8646c30316e307c7a25dd2236cbe6f3",
+      "source_version": "dcbe4b84",
+      "content_hash": "752fa10fbd066cfa811dea5a88cbeb3107c94d4a225e92ca5f1f393bdc1158a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:41:23.958Z"
+      "persisted_at": "2026-12-07T07:15:26.013Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "6aea12a941d5f3cde496e2a4f0383d11c3a8fd88b28524023e39d0f7b92aee9c",
+      "content_hash": "1d360a88cff10249290aa0282fe32354f15f18d2ee7321e1ba06d630d1af4631",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:59:19.972Z"
+      "persisted_at": "2026-12-07T07:15:32.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -218462,8 +218462,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "58f356d9",
-      "content_hash": "c7dd9baeee78af33f16d32bb46027eeb4b65dfe6bf54bc31bac75daaebb7215b",
+      "source_version": "2a153c97",
+      "content_hash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218586,6 +218586,11 @@
           "number": 12528,
           "title": "certify prepared fragments after the last live row is repaired",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12716,
+          "title": "build float vector columns from a flat typed array",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218593,7 +218598,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:17:39.076Z",
+      "verified_at": "2026-12-07T07:15:26.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218635,10 +218640,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "858d0140",
-      "content_hash": "b6f8fb45acb3d0c23fd34ad2fec314117a70fff312df988c3e65ae9ef8e03c1d",
+      "source_version": "2a153c97",
+      "content_hash": "aa109f1c5b5aaf9605fc817d10498ddacf78c4d23f8857809cedc18043e94c81",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T05:37:43.212Z"
+      "persisted_at": "2026-12-07T07:15:27.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb",
@@ -218647,10 +218652,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "58f356d9",
-      "content_hash": "4a2279f214bd262bd57f3e3ef7d810bcb2fa670817edf1b377375bc7b24103c3",
+      "source_version": "2a153c97",
+      "content_hash": "c822e68c1571f4265bd144c0bd68565360c22dbd4046d6dfbf1b0e3a85945dd3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:40.337Z"
+      "persisted_at": "2026-12-07T07:15:28.092Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -227225,9 +227230,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "02bb6e06c2b35dd154b6dd7b2b757a5e0aac6ccf154c440af2cd16d657ca701e",
+      "content_hash": "e39c03452c1bb7216ccf870f3bb93828c44e206fc32670181c385c7c397d9c6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:41:28.437Z"
+      "persisted_at": "2026-12-07T07:15:34.503Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -245058,8 +245063,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "afbd4e2b",
-      "content_hash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
+      "source_version": "528195c2",
+      "content_hash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -245182,6 +245187,11 @@
           "number": 12550,
           "title": "[Models] Fix relationship selectors that use kinds their model does not have",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12714,
+          "title": "Empirical Invariant Guard in generate.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245189,7 +245199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:59:09.562Z",
+      "verified_at": "2026-12-07T07:15:23.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245243,10 +245253,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "afbd4e2b",
-      "content_hash": "a21ecf99051a896b31d281e2b9ddcbbd54f6841bb06afe9d023c8a0809dfacdd",
+      "source_version": "528195c2",
+      "content_hash": "5b75e19505624417ec30f01cd2f77d887e37b04de85ad8a25d9b170935ad3600",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:59:11.031Z"
+      "persisted_at": "2026-12-07T07:15:24.786Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -255531,9 +255541,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d42db8a9a749946db0ba738421298fabd7eece68224a0757ca67c843526e136",
+      "content_hash": "eb0dfcd7cab99c090d7bfef24401bcc774cb2aeb60a559317e0233f0c9120976",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:37:52.068Z"
+      "persisted_at": "2026-12-07T07:15:36.069Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -285103,10 +285113,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "afbd4e2b",
-      "content_hash": "9f8315d8e2a586931fe33f22bd61eed3f41f54003b8ce13a56e1d653951a026b",
+      "source_version": "528195c2",
+      "content_hash": "9175ba8bcb72d84d0619520976a7b703a39f5696c4be9dedc415aae7fec58972",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:59:10.701Z"
+      "persisted_at": "2026-12-07T07:15:24.180Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -285178,9 +285188,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "820b995744b44edb4cf05fb06007dab0c241d21e74ab5ac3530b6f3d153aa084",
+      "content_hash": "4ff63e9099f2f0c609504dfb1f1b1ba98fe184652d65dff7bcbe49a66071fc84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:59:19.650Z"
+      "persisted_at": "2026-12-07T07:15:32.440Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -304412,10 +304422,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "80ca8a71",
-      "content_hash": "692905fc82ba2c03b08ed1f4e9d86203f2609d6b569ca238879b29ee4c0b55fc",
+      "source_version": "dcbe4b84",
+      "content_hash": "49b24383e82eeea2fb194776d2b348b5f0010c8d34bba5121a2a8e62b68384f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:41:23.678Z"
+      "persisted_at": "2026-12-07T07:15:25.680Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -304451,9 +304461,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "de0a13867a10492dc3722f6c4b3f54d9a158b2cad94b3151eba50c1d67524b7e",
+      "content_hash": "526b23b781534018626f0ca4eb90bf95e850fd3091257e1b17f5024a84700a5c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:41:28.158Z"
+      "persisted_at": "2026-12-07T07:15:34.189Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -379010,10 +379020,10 @@
       "relative_path": "03_SKILLS/meshery-meshery-skill-operational-integration-playbook-for-meshery-meshery.md",
       "title": "Skill: Operational & Integration Playbook for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "c7b96196",
-      "content_hash": "c5207db38082e383d547395c716e604968d2c44f3223b70651bdd0ec72aa4ddf",
+      "source_version": "528195c2",
+      "content_hash": "df12e44771463f243025c2a2e89d54c87756ee95e269ee9916884681a8033d8a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:22:09.556Z"
+      "persisted_at": "2026-12-07T07:15:24.470Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-meshery-meshery-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-meshery-meshery-learnings",
@@ -379023,9 +379033,9 @@
       "title": "Skill: Operational & Integration Playbook for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbeab545db29f760f804b12f422fb11ae05a6ab05314a970bfe33295b270f412",
+      "content_hash": "19e2d4f8d89dbc886abc2f95fb4af6d1838a1108b6be64ac943fe9e693ab6a32",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:22:13.889Z"
+      "persisted_at": "2026-12-07T07:15:32.732Z"
     },
     "rule-11053": {
       "learning_id": "rule-11053",
@@ -411994,9 +412004,9 @@
       "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fda06352c3b432414bb028d8e1c598788ad26b91ea1b321a23d5f5364d6659ce",
+      "content_hash": "ded561a2a23b9517b43e5422d50ae9768efe159327c57bc9abea20da473e0645",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T05:37:51.733Z"
+      "persisted_at": "2026-12-07T07:15:35.785Z"
     },
     "rule-11932": {
       "learning_id": "rule-11932",
@@ -441762,6 +441772,82 @@
       "content_hash": "dde1bbfb96af1fefccc3a513b8f8ced3d262dceaf699a2288b06aae1c882e1ff",
       "domain_letter": "I",
       "persisted_at": "2026-12-07T07:01:56.777Z"
+    },
+    "rule-12714": {
+      "learning_id": "rule-12714",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12714,
+      "title": "Empirical Invariant Guard in generate.go",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "528195c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T07:15:23.098Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-generate-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-generate-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RIBF-empirical-invariant-guard-in-generate-go.md",
+      "title": "Empirical Invariant Guard in generate.go",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb9ed7ba73c71ac028191888c263a0e55ec3ee2cf38052efcc73728dd452f8d2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T07:15:32.092Z"
+    },
+    "candidate_directive-tstest-integration-reuse-built-binaries-across-test-processes-on-build-vms": {
+      "item_id": "candidate_directive-tstest-integration-reuse-built-binaries-across-test-processes-on-build-vms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJO4-tstest-integration-reuse-built-binaries-across-test-processes-on-build-vms.md",
+      "title": "tstest/integration: reuse built binaries across test processes on build VMs",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2738658e6f7de40738d7f1c0d7686fd77a862510d7816fd14852b6b7e4705763",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T07:15:33.844Z"
+    },
+    "rule-12716": {
+      "learning_id": "rule-12716",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12716,
+      "title": "build float vector columns from a flat typed array",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "2a153c97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T07:15:26.702Z"
+    },
+    "candidate_directive-build-float-vector-columns-from-a-flat-typed-array": {
+      "item_id": "candidate_directive-build-float-vector-columns-from-a-flat-typed-array",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RERF-build-float-vector-columns-from-a-flat-typed-array.md",
+      "title": "build float vector columns from a flat typed array",
+      "repository": "lancedb/lancedb",
+      "source_version": "2a153c97",
+      "content_hash": "2cadd14d5611132545d91523c8b7f9887265254eb721d9c28af6110d8d90494c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T07:15:27.490Z"
+    },
+    "candidate_directive-node-build-float-vector-columns-from-a-flat-typed-array": {
+      "item_id": "candidate_directive-node-build-float-vector-columns-from-a-flat-typed-array",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKWC-node-build-float-vector-columns-from-a-flat-typed-array.md",
+      "title": "node): build float vector columns from a flat typed array",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0706667edeb591ed5076c5c6c31fff98e7288515ef82691bd9469036f0d57016",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T07:15:35.442Z"
     }
   },
   "ai-builder-brain": {

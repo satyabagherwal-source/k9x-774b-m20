@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T07:01:49.740Z",
+  "last_updated": "2026-12-07T07:15:27.138Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "173912faadbc3b4dae0ff3d49191e9c883cfcf37544528eac6f3248a47da5956",
-      "verified_at": "2026-12-07T01:41:22.955Z",
+      "content_hash": "532f15a3ef3db33122cfdb9ab0ab18837f82d822c29350a462a90ac8caf0d8f2",
+      "verified_at": "2026-12-07T07:15:25.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:41:22.955Z"
+      "last_updated": "2026-12-07T07:15:25.031Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
-      "verified_at": "2026-12-06T05:59:09.961Z",
+      "content_hash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
+      "verified_at": "2026-12-07T07:15:23.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:59:09.961Z"
+      "last_updated": "2026-12-07T07:15:23.510Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "c7dd9baeee78af33f16d32bb46027eeb4b65dfe6bf54bc31bac75daaebb7215b",
-      "verified_at": "2026-12-06T04:17:39.425Z",
+      "content_hash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
+      "verified_at": "2026-12-07T07:15:27.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:17:39.425Z"
+      "last_updated": "2026-12-07T07:15:27.137Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

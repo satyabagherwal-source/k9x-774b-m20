@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-AM67",
-    "timestamp": "2026-12-05T03:15:06.559Z",
-    "repository": "ai-sage/GigaChat4-37B-A4B",
-    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-    "contentHash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-AT2Y",
-    "timestamp": "2026-12-05T03:15:15.514Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "4e200683d0b1392732cd6006ca846a8e8201a0d76d126beebcf64972adf5a164",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-AX7Q",
-    "timestamp": "2026-12-05T03:15:20.870Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "c9bba57ac232032bf5536bab7f0d7fbf3b2714967c6e07d4f9d5542ffcbe7594",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-NDLY",
     "timestamp": "2026-12-05T03:25:01.990Z",
     "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "onejs/one",
     "learningId": "learn-github-onejs-one",
     "contentHash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-RBON",
+    "timestamp": "2026-12-07T07:15:23.495Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-RCUW",
+    "timestamp": "2026-12-07T07:15:25.016Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "532f15a3ef3db33122cfdb9ab0ab18837f82d822c29350a462a90ac8caf0d8f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-REHE",
+    "timestamp": "2026-12-07T07:15:27.122Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
