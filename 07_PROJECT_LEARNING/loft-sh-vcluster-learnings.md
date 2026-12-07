@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `1d9f5651`  
+> **Source Version**: `d4b88790`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:14:51.448Z  
+> **Timestamp**: 2026-12-07T19:14:49.113Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:14:51.443Z  
+> **Harvest Timestamp**: 2026-12-07T19:14:49.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11422 stars
+- **Stars / Engagement**: 11428 stars
 
 ---
 
@@ -1366,166 +1366,269 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e989dcd4` (2026-12-03)
-**Commit Message**: fix(cli): return [] instead of null in vcluster certs check json output
+### Incident Patch 1: `d4b88790` (2026-12-07)
+**Commit Message**: feat(private-nodes): add an opt-in DaemonSet kind for the konnectivity agent (#2760)
 
-**File**: `pkg/cli/certs/check_helm.go` (modified, +9/-1)
+* feat(private-nodes): add an opt-in DaemonSet kind for the konnectivity agent
+
+* fix(private-nodes): harden the konnectivity agent kind handover
+
+* test(private-nodes): reconnect in konnectivity e2e cleanups and close review test gaps
+
+* fix(private-nodes): only remove the previous konnectivity agent after the new one settles
+
+* test(private-nodes): outlast the handover settle, read the agent logs and trim e2e helpers
+
+* test(private-nodes): call an aggregated api through the agents and report all failed log reads
+
+Monorepo-Commit: 5e0af66494be540545e6ae2b20747c0965b359aa
+
+**File**: `chart/tests/konnectivity-agent_test.yaml` (added, +41/-0)
 ```diff
-@@ -92,10 +92,18 @@ func Check(ctx context.Context, vClusterName string, globalFlags *flags.GlobalFl
+@@ -0,0 +1,41 @@
++suite: Konnectivity agent kind
++templates:
++  - statefulset.yaml
++
++tests:
++  - it: rejects an unknown agent kind
++    set:
++      privateNodes:
++        enabled: true
++      controlPlane:
++        advanced:
++          konnectivity:
++            agent:
++              kind: daemonset
++    asserts:
++      - failedTemplate:
++          errorPattern: "controlPlane.advanced.konnectivity.agent.kind.*value must be one of 'Deployment', 'DaemonSet'"
++
++  - it: accepts the DaemonSet kind
++    set:
++      privateNodes:
++        enabled: true
++      controlPlane:
++        advanced:
++          konnectivity:
++            agent:
++              kind: DaemonSet
++    asserts:
++      - notFailedTemplate: {}
++
++  - it: accepts the Deployment kind
++    set:
++      privateNodes:
++        enabled: true
++      controlPlane:
++        advanced:
++          konnectivity:
++            agent:
++              kind: Deployment
++    asserts:
++      - notFailedTemplate: {}
+```
+
+**File**: `chart/values.schema.json` (modified, +10/-2)
+```diff
+@@ -3206,9 +3206,17 @@
+           "type": "boolean",
+           "description": "Enabled enables the konnectivity agent."
+         },
++        "kind": {
++          "type": "string",
++          "enum": [
++            "Deployment",
++            "DaemonSet"
++          ],
++          "description": "Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet."
++        },
+         "replicas": {
+           "type": "integer",
+-          "description": "Replicas sets the number of replicas for the konnectivity agent."
++          "description": "Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment."
+         },
+         "image": {
+           "type": "string",
+@@ -3232,7 +3240,7 @@
+         "tolerations": {
+           "items": true,
+           "type": "array",
+-          "description": "Tolerations sets the tolerations for the konnectivity agent."
++          "description": "Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint."
+         },
+         "extraEnv": {
+           "items": true,
+```
+
+**File**: `chart/values.yaml` (modified, +4/-2)
+```diff
+@@ -859,15 +859,17 @@ controlPlane:
+       agent:
+         # Enabled enables the konnectivity agent.
+         enabled: true
+-        # Replicas sets the number of replicas for the konnectivity agent.
++        # Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet.
++        kind: Deployment
++        # Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment.
+         replicas: 1
+         # Image sets the image for the konnectivity agent.
+         image: ""
+         # ImagePullPolicy sets the policy for how to pull the image.
+         imagePullPolicy: ""
+         # NodeSelector sets the node selector for the konnectivity agent.
+         nodeSelector: {}
+-        # Tolerations sets the tolerations for the konnectivity agent.
++        # Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint.
+         tolerations: []
+         # ExtraEnv sets the extra environment variables for the konnectivity agent.
+         extraEnv: []
+```
+
+**File**: `config/config.go` (modified, +15/-2)
+```diff
+@@ -805,11 +805,24 @@ type KonnectivityServer struct {
+ 	ExtraArgs []string `json:"extraArgs,omitempty"`
+ }
+ 
++// KonnectivityAgentKind is the workload kind the konnectivity agent runs as.
++type KonnectivityAgentKind string
++
++const (
++	// KonnectivityAgentKindDeployment runs a fixed number of konnectivity agents.
++	KonnectivityAgentKindDeployment KonnectivityAgentKind = "Deployment"
++	// KonnectivityAgentKindDaemonSet runs one konnectivity agent on every node.
++	KonnectivityAgentKindDaemonSet KonnectivityAgentKind = "DaemonSet"
++)
++
+ type KonnectivityAgent struct {
+ 	// Enabled enables the konnectivity agent.
+ 	Enabled bool `json:"enabled,omitempty"`
+ 
+-	// Replicas sets the number of replicas for the konnectivity agent.
++	// Kind sets the workload kind the konnectivity agent runs as. Deployment runs the number of agents set in replicas, DaemonSet runs one agent on every node. Defaults to Deployment. A konnectivity-agent DaemonSet in kube-system that vCluster did not create is left alone and keeps the agent a Deployment. Delete it and restart the control plane to run the agent as a DaemonSet.
++	Kind KonnectivityAgentKind `json:"kind,omitempty" jsonschema:"enum=Deployment,enum=DaemonSet"`
++
++	// Replicas sets the number of replicas for the konnectivity agent. Only used when kind is Deployment.
+ 	Replicas int `json:"replicas,omitempty"`
+ 
+ 	// Image sets the image for the konnectivity agent.
+@@ -824,7 +837,7 @@ type KonnectivityAgent struct {
+ 	// PriorityClassName sets the priority class name for the konnectivity agent.
+ 	PriorityClassName string `json:"priorityClassName,omitempty"`
+ 
+-	// Tolerations sets the tolerations for the konnectivity agent.
++	// Tolerations sets the tolerations for the konnectivity agent. If empty, a Deployment tolerates CriticalAddonsOnly and a DaemonSet tolerates every taint.
+ 	Tolerations []any `json:"tolerations,omitempty"`
+ 
+ 	// ExtraEnv sets the extra environment variables for the konnectivity agent.
+```
+
+**File**: `config/values.yaml` (modified, +1/-0)
+```diff
+@@ -453,6 +453,7 @@ controlPlane:
+         extraArgs: []
+       agent:
+         enabled: true
++        kind: Deployment
+         replicas: 1
+         image: ""
+         imagePullPolicy: ""
+```
+
+**File**: `pkg/config/validation.go` (modified, +14/-0)
+```diff
+@@ -921,6 +921,15 @@ func isIn(crdName string, s ...string) bool {
+ 	return slices.Contains(s, crdName)
+ }
+ 
++func validateKonnectivityAgent(agent config.KonnectivityAgent) error {
++	switch agent.Kind {
++	case "", config.KonnectivityAgentKindDeployment, config.KonnectivityAgentKindDaemonSet:
++		return nil
++	default:
++		return fmt.Errorf("controlPlane.advanced.konnectivity.agent.kind must be %s or %s, got %q", config.KonnectivityAgentKindDeployment, config.KonnectivityAgentKindDaemonSet, agent.Kind)
++	}
++}
++
+ func validatePrivatedNodesMode(vConfig *VirtualClusterConfig) error {
+ 	if !vConfig.PrivateNodes.Enabled {
+ 		if vConfig.ControlPlane.Endpoint != "" {
+@@ -944,6 +953,11 @@ func validatePrivatedNodesMode(vConfig *VirtualClusterConfig) error {
  		}
  	}
  
-+	return printCertificateInfos(certificateInfos, output, log)
-+}
++	// validate konnectivity agent
++	if err := validateKonnectivityAgent(vConfig.ControlPlane.Advanced.Konnectivity.Agent); err != nil {
++		return err
++	}
 +
-+func printCertificateInfos(certificateInfos []certs.Info, output string, log log.Logger) error {
- 	if output == "json" {
-+		if certificateInfos == nil {
-+			certificateInfos = []certs.Info{}
-+		}
-+
- 		bytes, err := json.MarshalIndent(certificateInfos, "", "    ")
- 		if err != nil {
--			return fmt.Errorf("json marshal vClusters: %w", err)
-+			return fmt.Errorf("json marshal certificates: %w", err)
- 		}
- 
- 		log.WriteString(logrus.InfoLevel, string(bytes)+"\n")
+ 	// validate kube-ovn integration: the VPC and the load balancer external subnet are needed for every
+ 	// mode, while pod routing additionally needs a pod cidr (it is the route controller's cluster cidr)
+ 	// and a backend subnet to place the direct-to-pod VIP on the VPC's load balancer.
 ```
 
-**File**: `pkg/cli/certs/check_helm_test.go` (added, +37/-0)
+**File**: `pkg/config/validation_test.go` (modified, +52/-0)
 ```diff
-@@ -0,0 +1,37 @@
-+package certs
-+
-+import (
-+	"bytes"
-+	"strings"
-+	"testing"
-+
-+	"github.com/loft-sh/log"
-+	"github.com/loft-sh/vcluster/pkg/certs"
-+	"github.com/sirupsen/logrus"
-+	"gotest.tools/v3/assert"
-+)
-+
-+func TestPrintCertificateInfosEmptyJSON(t *testing.T) {
-+	tests := []struct {
-+		name             string
-+		certificateInfos []certs.Info
+@@ -2528,6 +2528,58 @@ func TestValidateKubeOvnCloudControllerManager(t *testing.T) {
+ 	}
+ }
+ 
++func TestValidateKonnectivityAgentKind(t *testing.T) {
++	testCases := []struct {
++		name     string
++		kind     config.KonnectivityAgentKind
++		checkErr func(t *testing.T, err error)
 +	}{
 +		{
-+			name:             "nil certificates",
-+			certificateInfos: nil,
++			name:     "Valid: no kind keeps the Deployment",
++			kind:     "",
++			checkErr: noErrExpected,
 +		},
 +		{
-+			name:             "empty certificates",
-+			certificateInfos: []certs.Info{},
++			name:     "Valid: Deployment",
++			kind:     config.KonnectivityAgentKindDeployment,
++			checkErr: noErrExpected,
++		},
++		{
++			name:     "Valid: DaemonSet",
++			kind:     config.KonnectivityAgentKindDaemonSet,
++			checkErr: noErrExpected,
++		},
++		{
++			name:     "Invalid: kind is case sensitive",
++			kind:     "daemonset",
++			checkErr: expectErr(`controlPlane.advanced.konnectivity.agent.kind must be Deployment or DaemonSet, got "daemonset"`),
++		},
++		{
++			name:     "Invalid: unknown kind",
++			kind:     "StatefulSet",
++			checkErr: expectErr(`controlPlane.advanced.konnectivity.agent.kind must be Deployment or DaemonSet, got "StatefulSet"`),
 +		},
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			out := &bytes.Buffer{}
-+			logger := log.NewStreamLogger(out, out, logrus.InfoLevel)
 +
-+			assert.NilError(t, printCertificateInfos(tt.certificateInfos, "json", logger))
-+			assert.Equal(t, strings.TrimSpace(out.String()), "[]")
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			err := validatePrivatedNodesMode(&VirtualClusterConfig{
++				Config: config.Config{
++					PrivateNodes: config.PrivateNodes{Enabled: true},
++					ControlPlane: config.ControlPlane{
++						Advanced: config.ControlPlaneAdvanced{
++							Konnectivity: config.Konnectivity{
++								Agent: config.KonnectivityAgent{Enabled: true, Kind: tc.kind},
++							},
++						},
++					},
++				},
++			})
++			tc.checkErr(t, err)
 +		})
 +	}
 +}
-```
-
----
-
-### Incident Patch 2: `cc630f0f` (2026-12-04)
-**Commit Message**: fix(coredns): keep kube-system/coredns when coredns is disabled
-
-ApplyCoreDNS runs each time a replica becomes leader. It deleted
-kube-system/coredns whenever the selector was not k8s-app: vcluster-kube-dns,
-to migrate vCluster's own CoreDNS to the new label, before it checked
-controlPlane.coredns.enabled. With CoreDNS disabled, that deleted a CoreDNS
-the user runs under that name, for example from the CoreDNS Helm chart.
-
-ApplyCoreDNS now returns right away when vCluster does not deploy CoreDNS.
-
-Closes ENGCP-2165
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Monorepo-Commit: d436c2885d9ef79c0387ca62a81f043e9838f105
-
-**File**: `pkg/setup/controllers.go` (modified, +6/-0)
-```diff
-@@ -162,6 +162,12 @@ func StartControllers(controllerContext *synccontext.ControllerContext, syncers
- }
++
+ func TestValidateCoreDNSAutoscaling(t *testing.T) {
+ 	const path = "controlPlane.coredns.deployment.autoscaling"
  
- func ApplyCoreDNS(controllerContext *synccontext.ControllerContext) {
-+	// vCluster owns kube-system/coredns only while it deploys CoreDNS itself. Otherwise a
-+	// Deployment of that name is the user's own CoreDNS and must not be replaced below.
-+	if !controllerContext.Config.ControlPlane.CoreDNS.Enabled {
-+		return
-+	}
-+
- 	_ = wait.ExponentialBackoffWithContext(controllerContext.Context, wait.Backoff{Duration: time.Second, Factor: 1.5, Cap: time.Minute, Steps: math.MaxInt32}, func(ctx context.Context) (bool, error) {
- 		// liveDeployment stays nil if there is no coredns deployment yet
- 		var liveDeployment *appsv1.Deployment
-```
-
-**File**: `pkg/setup/controllers_test.go` (modified, +38/-0)
-```diff
-@@ -5,15 +5,53 @@ import (
- 	"fmt"
- 	"reflect"
- 	"testing"
-+	"time"
- 
- 	"github.com/google/go-cmp/cmp"
-+	"gotest.tools/v3/assert"
-+	appsv1 "k8s.io/api/apps/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/client-go/rest"
- 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
- 
- 	"github.com/loft-sh/vcluster/config"
-+	"github.com/loft-sh/vcluster/pkg/scheme"
-+	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
- )
- 
-+// TestApplyCoreDNSKeepsCoreDNSWhenDisabled checks that vCluster leaves a CoreDNS
-+// Deployment named kube-system/coredns alone when it does not deploy CoreDNS
-+// itself, even when the selector is not the one vCluster's own CoreDNS uses.
-+func TestApplyCoreDNSKeepsCoreDNSWhenDisabled(t *testing.T) {
-+	// a CoreDNS the user runs in place of vCluster's, as the CoreDNS Helm chart deploys it
-+	userCoreDNS := &appsv1.Deployment{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      "coredns",
-+			Namespace: "kube-system",
-+		},
-+		Spec: appsv1.DeploymentSpec{
-+			Selector: &metav1.LabelSelector{
-+				MatchLabels: map[string]string{"k8s-app": "coredns"},
-+			},
-+		},
-+	}
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-+	defer cancel()
-+
-+	vConfig := testingutil.NewFakeConfig()
-+	vConfig.ControlPlane.CoreDNS.Enabled = false
-+	vClient := testingutil.NewFakeClient(scheme.Scheme, userCoreDNS)
-+	controllerContext := NewFakeControllerContext(ctx, vConfig, testingutil.NewFakeClient(scheme.Scheme), vClient)
-+
-+	ApplyCoreDNS(controllerContext)
-+
-+	err := vClient.Get(ctx, client.ObjectKeyFromObject(userCoreDNS), &appsv1.Deployment{})
-+	assert.NilError(t, err, "vCluster deleted the coredns deployment although controlPlane.coredns.enabled is false")
-+}
-+
- func TestExportKubeConfig(t *testing.T) {
- 	const (
- 		testCluster          = "test-cluster"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1554,36 +1657,68 @@ Monorepo-Commit: d436c2885d9ef79c0387ca62a81f043e9838f105
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): return [] instead of null in vcluster certs check json output
+## X. private-nodes): add an opt-in DaemonSet kind for the konnectivity agent
 
 **RULE**:
-When implementing operations in `pkg/cli/certs/check_helm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chart/tests/konnectivity-agent_test.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e989dcd4`: cli): return [] instead of null in vcluster certs check json output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4b88790`: private-nodes): add an opt-in DaemonSet kind for the konnectivity agent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/certs/check_helm.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chart/tests/konnectivity-agent_test.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return printCertificateInfos(certificateInfos, output, log)
-}
+suite: Konnectivity agent kind
+templates:
+  - statefulset.yaml
 
-func printCertificateInfos(certificateInfos []certs.Info, output string, log log.Logger) error {
-		if certificateInfos == nil {
-			certificateInfos = []certs.Info{}
-		}
+tests:
+  - it: rejects an unknown agent kind
+    set:
+      privateNodes:
+        enabled: true
+      controlPlane:
+        advanced:
+          konnectivity:
+            agent:
+              kind: daemonset
+    asserts:
+      - failedTemplate:
+          errorPattern: "controlPlane.advanced.konnectivity.agent.kind.*value must be one of 'Deployment', 'DaemonSet'"
 
-			return fmt.Errorf("json marshal certificates: %w", err)
+  - it: accepts the DaemonSet kind
+    set:
+      privateNodes:
+        enabled: true
+      controlPlane:
+        advanced:
+          konnectivity:
+            agent:
+              kind: DaemonSet
+    asserts:
+      - notFailedTemplate: {}
+
+  - it: accepts the Deployment kind
+    set:
+      privateNodes:
+        enabled: true
+      controlPlane:
+        advanced:
+          konnectivity:
+            agent:
+              kind: Deployment
+    asserts:
+      - notFailedTemplate: {}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			return fmt.Errorf("json marshal vClusters: %w", err)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e989dcd4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4b88790` are properly handled with clean fallback behavior.

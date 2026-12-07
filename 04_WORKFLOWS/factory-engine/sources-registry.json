@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T19:03:43.278Z",
-    "lastVerified": "2026-12-07T19:03:43.278Z",
+    "lastChecked": "2026-12-07T19:14:58.494Z",
+    "lastVerified": "2026-12-07T19:14:58.494Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T18:23:59.065Z",
+    "lastChecked": "2026-12-07T19:14:53.003Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T18:23:59.065Z"
+    "lastVerified": "2026-12-07T19:14:53.003Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1738,22 +1738,21 @@
     "lastVerified": "2026-12-06T13:26:13.751Z"
   },
   "loft-sh-vcluster": {
-    "name": "vcluster",
+    "name": "loft-sh/vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T20:15:40.314Z",
-    "lastVerified": "2026-12-06T20:15:40.314Z",
+    "lastChecked": "2026-12-07T19:14:49.107Z",
+    "lastVerified": "2026-12-07T19:14:49.107Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "e11e2df5dfc85213e35b2dd8247fe5ec210724bb4ccd416bcfd0dfbd8d153c2c",
+    "contentHash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1d9f5651"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
     "name": "zama-ai/tfhe-rs",
@@ -1790,22 +1789,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
-    "name": "FalkorDB",
+    "name": "FalkorDB/FalkorDB",
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:28:17.946Z",
-    "lastVerified": "2026-12-06T07:28:17.946Z",
+    "lastChecked": "2026-12-07T19:14:41.738Z",
+    "lastVerified": "2026-12-07T19:14:41.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
+    "contentHash": "b33717f664ac8f84c209c67b4f0a181abc617136bbf6f4d1eed11eec0c102ddb",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "add693e1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-supersoniclabs-julia-1": {
     "name": "SupersonicLabs/Julia-1",
@@ -1864,8 +1862,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T13:57:23.861Z",
-    "lastVerified": "2026-12-07T13:57:23.861Z",
+    "lastChecked": "2026-12-07T19:14:48.056Z",
+    "lastVerified": "2026-12-07T19:14:48.056Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -5473,22 +5471,21 @@
     "revisionIdentifier": "375ed1dc"
   },
   "etcd-io-etcd": {
-    "name": "etcd",
+    "name": "etcd-io/etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T18:19:08.332Z",
-    "lastVerified": "2026-12-06T18:19:08.332Z",
+    "lastChecked": "2026-12-07T19:14:54.132Z",
+    "lastVerified": "2026-12-07T19:14:54.132Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ba12fade"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -9488,9 +9485,9 @@
   "amosgyamfi-open-swiftui-animations": {
     "name": "open-swiftui-animations",
     "officialUrl": "https://github.com/amosgyamfi/open-swiftui-animations",
-    "lastChecked": "2026-12-05T01:17:35.620Z",
+    "lastChecked": "2026-12-07T19:14:42.860Z",
     "revisionIdentifier": "abc1d4ce",
-    "lastVerified": "2026-12-05T01:17:35.620Z"
+    "lastVerified": "2026-12-07T19:14:42.860Z"
   },
   "davo20019-seo-analysis": {
     "name": "seo-analysis",
@@ -12213,14 +12210,14 @@
     "officialUrl": "https://github.com/dubzzz/fast-check",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T12:19:25.562Z",
-    "lastVerified": "2026-12-03T12:19:25.562Z",
+    "lastChecked": "2026-12-07T19:14:44.749Z",
+    "lastVerified": "2026-12-07T19:14:44.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dubzzz-fast-check",
-    "contentHash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
+    "contentHash": "80ec2921b1498d8a1e4c11ec23f25b2718f8ff0e2c441df686a140244084a02f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

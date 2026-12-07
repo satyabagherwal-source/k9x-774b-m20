@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T19:04:17.216Z",
+  "last_updated": "2026-12-07T19:15:03.362Z",
   "total_records": 3592,
   "domains": {
     "A": {
@@ -14201,8 +14201,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "322f95e474135c99c3f6544a9892d622ceab635a8aeb80db02b9438b3f71954f",
-      "created_at": "2026-12-04T23:14:53.423Z"
+      "content_hash": "249f362113a9a5ff29fe0e5bbdb37828c572372a2b1f89ae60276aef6677dc25",
+      "created_at": "2026-12-07T19:14:51.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14270,8 +14270,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "0bf8e6335c37dd65d6823f75d14159b5f61001d099468426639ec40de0acc01f",
-      "created_at": "2026-12-04T23:15:05.710Z"
+      "content_hash": "30bcbb17d8e3245a6e8a4e12b6eb70f4224fdf8ee3d539f4e1d5d61c76ba352f",
+      "created_at": "2026-12-07T19:15:03.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -20416,8 +20416,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "24e5bd86b4f5c9a7c27010baf41cf082f260ae6f94ffe98aa54c3f9d83253ea0",
-      "created_at": "2026-12-02T16:45:08.791Z"
+      "content_hash": "1041c91ca6679114f40641cc26cdf4365caf6d984bae0ba34a791fbc9e6c04dc",
+      "created_at": "2026-12-07T19:14:43.949Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -20434,8 +20434,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "04a95667589ad7bf1ee7e6411e84cd095157a71231a79e2fc51c62020d0419e2",
-      "created_at": "2026-12-02T16:45:15.887Z"
+      "content_hash": "db2426d7602f88671518c23795191aa0afd43e8e12ef2f7c58cb9b87b2b961be",
+      "created_at": "2026-12-07T19:14:59.770Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -24226,8 +24226,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "b7e28134f0c74830c8f523cc0ef4923a1fb2c9838f827200421f14a28836fbd0",
-      "created_at": "2026-12-04T17:11:44.141Z"
+      "content_hash": "2e706d322fecffccff2597656e1288ffb724dd6b7d09f4d3aac9cf0ed2fffbf3",
+      "created_at": "2026-12-07T19:14:55.515Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -49984,8 +49984,8 @@
       "title": "Architecture Intelligence: dubzzz/fast-check Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dubzzz-fast-check-architecture-intelligence-dubzzz-fast-check-core-invariants.md",
       "repository": "dubzzz/fast-check",
-      "content_hash": "9ccab3bdda5a227be725fa4357df27e76430704b3b9d2c188c1adf358d1b6bc2",
-      "created_at": "2026-11-28T14:29:25.264Z"
+      "content_hash": "01d418f055a6af8d4eaf9a66a335857e950b049527577d4465fa6090474d6796",
+      "created_at": "2026-12-07T19:14:46.774Z"
     },
     "domain_intelligence-architecture-intelligence-dubzzz-fast-check-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dubzzz-fast-check-learnings-core-invariants",
@@ -49993,8 +49993,8 @@
       "title": "Architecture Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dubzzz-fast-check-learnings-architecture-intelligence-dubzzz-fast-check-learning.md",
       "repository": "dubzzz-fast-check-learnings",
-      "content_hash": "993900a89f35a1f78a5e1e29140154f834fce8e8e00a4b34d44e11173bb45a84",
-      "created_at": "2026-11-28T14:29:42.938Z"
+      "content_hash": "901827b268114de7f9c6fde36293e7d15e21b4335fbbf6a38d41673cbc729b4d",
+      "created_at": "2026-12-07T19:15:02.021Z"
     },
     "DOM-K-F963465A": {
       "record_id": "DOM-K-F963465A",

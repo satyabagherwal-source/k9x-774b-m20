@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T19:03:39.716Z",
+  "last_updated": "2026-12-07T19:14:54.962Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
-      "verified_at": "2026-12-03T19:16:42.779Z",
+      "content_hash": "b33717f664ac8f84c209c67b4f0a181abc617136bbf6f4d1eed11eec0c102ddb",
+      "verified_at": "2026-12-07T19:14:43.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:16:42.779Z"
+      "last_updated": "2026-12-07T19:14:43.378Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
-      "verified_at": "2026-12-04T17:11:43.648Z",
+      "content_hash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
+      "verified_at": "2026-12-07T19:14:54.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:11:43.648Z"
+      "last_updated": "2026-12-07T19:14:54.962Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "e11e2df5dfc85213e35b2dd8247fe5ec210724bb4ccd416bcfd0dfbd8d153c2c",
-      "verified_at": "2026-12-04T23:14:52.865Z",
+      "content_hash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
+      "verified_at": "2026-12-07T19:14:50.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:14:52.865Z"
+      "last_updated": "2026-12-07T19:14:50.608Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -15411,14 +15411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dubzzz-fast-check",
-      "content_hash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
-      "verified_at": "2026-12-03T12:19:27.068Z",
+      "content_hash": "80ec2921b1498d8a1e4c11ec23f25b2718f8ff0e2c441df686a140244084a02f",
+      "verified_at": "2026-12-07T19:14:46.226Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:19:27.068Z"
+      "last_updated": "2026-12-07T19:14:46.226Z"
     },
     "react/react-native": {
       "repository": "react/react-native",

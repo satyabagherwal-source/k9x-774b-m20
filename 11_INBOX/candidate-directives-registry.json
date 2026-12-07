@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T19:04:16.939Z",
+  "last_updated": "2026-12-07T19:15:03.099Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120073,6 +120073,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-050E5C-fix-bad-merge-for-dep-in-tfhe-experiment.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-GEAL",
+      "directive_title": "an emptied string page merges into its neighbour; 17 string-tree row",
+      "source_repo": "FalkorDB/FalkorDB",
+      "source_commit": "2ad2e047",
+      "staged_file": "11_INBOX/candidate-directives/CD-GEAL-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GS8Q",
+      "directive_title": "⚡️ Share a single error across unmappers",
+      "source_repo": "dubzzz-fast-check-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GS8Q-share-a-single-error-across-unmappers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GJVA",
+      "directive_title": "add an opt-in DaemonSet kind for the konnectivity agent",
+      "source_repo": "loft-sh/vcluster",
+      "source_commit": "d4b88790",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJVA-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-GN8E",
+      "directive_title": "add the zero-length range_end fix to 3.5, 3.6 and 3.7",
+      "source_repo": "etcd-io/etcd",
+      "source_commit": "37e76316",
+      "staged_file": "11_INBOX/candidate-directives/CD-GN8E-add-the-zero-length-range_end-fix-to-3-5-3-6-and-3-7.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GQIK",
+      "directive_title": "cow_btree): an emptied string page merges into its neighbour; 17 string-tree row",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GQIK-cow_btree-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-796F97",
+      "directive_title": "⚡️ Share a single error across unmappers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dubzzz-fast-check",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-796F97--share-a-single-error-across-unmappers.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-GTA2",
+      "directive_title": "private-nodes): add an opt-in DaemonSet kind for the konnectivity agent",
+      "source_repo": "loft-sh-vcluster-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTA2-private-nodes-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "L"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T19:04:17.483Z",
+  "last_updated": "2026-12-07T19:15:03.807Z",
   "total_verified_learnings": 9253,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32111,
+  "total_items": 32120,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225563,8 +225563,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "1d9f5651",
-      "content_hash": "e11e2df5dfc85213e35b2dd8247fe5ec210724bb4ccd416bcfd0dfbd8d153c2c",
+      "source_version": "d4b88790",
+      "content_hash": "1e2efa25596c46f3c69e6f275bed901f79239d7aeb1b44eaeb125b79200e9cec",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -225632,6 +225632,11 @@
           "number": 12315,
           "title": "return [] instead of null in vcluster certs check json output",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12827,
+          "title": "add an opt-in DaemonSet kind for the konnectivity agent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225639,7 +225644,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:14:52.552Z",
+      "verified_at": "2026-12-07T19:14:50.261Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225681,10 +225686,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "1d9f5651",
-      "content_hash": "322f95e474135c99c3f6544a9892d622ceab635a8aeb80db02b9438b3f71954f",
+      "source_version": "d4b88790",
+      "content_hash": "249f362113a9a5ff29fe0e5bbdb37828c572372a2b1f89ae60276aef6677dc25",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T23:14:53.423Z"
+      "persisted_at": "2026-12-07T19:14:51.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -225693,10 +225698,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "1d9f5651",
-      "content_hash": "babaafa9fe0442467b68dfa282bf37d1f5f38255a752bb5b5170cbd5fe8d15f0",
+      "source_version": "d4b88790",
+      "content_hash": "ff5ce3784c2a8250f2a7938764e9aa62fc7b096472a37344fc37157a0252e557",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:14:53.884Z"
+      "persisted_at": "2026-12-07T19:14:51.612Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -225848,9 +225853,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bf8e6335c37dd65d6823f75d14159b5f61001d099468426639ec40de0acc01f",
+      "content_hash": "30bcbb17d8e3245a6e8a4e12b6eb70f4224fdf8ee3d539f4e1d5d61c76ba352f",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T23:15:05.710Z"
+      "persisted_at": "2026-12-07T19:15:03.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -225860,9 +225865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "b569367f0538b86959b5812eaca650f4fa9c5eb180e2eeb1ff53b144a325d887",
+      "content_hash": "7eb9843bf8b172c0d6c93a6f6e5d1dc710a6a8c5b9b5a97deadbea25473e0926",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:15:06.164Z"
+      "persisted_at": "2026-12-07T19:15:03.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -249548,8 +249553,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "add693e1",
-      "content_hash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
+      "source_version": "2ad2e047",
+      "content_hash": "b33717f664ac8f84c209c67b4f0a181abc617136bbf6f4d1eed11eec0c102ddb",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -249622,6 +249627,11 @@
           "number": 12081,
           "title": "ci(perf): fix the remaining bot review findings on the merged perf PRs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12825,
+          "title": "an emptied string page merges into its neighbour; 17 string-tree row",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249629,7 +249639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:16:42.481Z",
+      "verified_at": "2026-12-07T19:14:43.043Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249671,10 +249681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "e0c55ecb",
-      "content_hash": "24e5bd86b4f5c9a7c27010baf41cf082f260ae6f94ffe98aa54c3f9d83253ea0",
+      "source_version": "2ad2e047",
+      "content_hash": "1041c91ca6679114f40641cc26cdf4365caf6d984bae0ba34a791fbc9e6c04dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:45:08.791Z"
+      "persisted_at": "2026-12-07T19:14:43.949Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -249683,10 +249693,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "add693e1",
-      "content_hash": "ae23789669f2b63f5c78f8d6e6bce796b848ec4a8a34246c6a5d9c1ea763b7f4",
+      "source_version": "2ad2e047",
+      "content_hash": "23977dfb21ba3f3a7dcb735c7073cb03e44b5dbddfb55a5884612a295e759c61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:16:43.479Z"
+      "persisted_at": "2026-12-07T19:14:44.199Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -249812,9 +249822,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "04a95667589ad7bf1ee7e6411e84cd095157a71231a79e2fc51c62020d0419e2",
+      "content_hash": "db2426d7602f88671518c23795191aa0afd43e8e12ef2f7c58cb9b87b2b961be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:45:15.887Z"
+      "persisted_at": "2026-12-07T19:14:59.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -249824,9 +249834,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0095f8bf9029ec998a58b5c76f1e707576a7f0898fce529e15983c0bf7db2cb",
+      "content_hash": "e86d5200c91dac4f8291b5332eefc5f2ac1cef3c03847ac72bfedfa38fe226f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:16:54.972Z"
+      "persisted_at": "2026-12-07T19:15:00.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -262510,8 +262520,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "ba12fade",
-      "content_hash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
+      "source_version": "37e76316",
+      "content_hash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -262586,7 +262596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:11:43.373Z",
+      "verified_at": "2026-12-07T19:14:54.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262614,10 +262624,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "ba12fade",
-      "content_hash": "b7e28134f0c74830c8f523cc0ef4923a1fb2c9838f827200421f14a28836fbd0",
+      "source_version": "37e76316",
+      "content_hash": "2e706d322fecffccff2597656e1288ffb724dd6b7d09f4d3aac9cf0ed2fffbf3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T17:11:44.141Z"
+      "persisted_at": "2026-12-07T19:14:55.515Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -262626,10 +262636,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "ba12fade",
-      "content_hash": "0438befa1e57c1319129d807e9bccb0ae3d0724ca376ebc649630fd4e26df4bf",
+      "source_version": "37e76316",
+      "content_hash": "391135d21ecda31b8f1233790f1de5fa5699545c7b6c7c630b11daa0e26371d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:11:44.343Z"
+      "persisted_at": "2026-12-07T19:14:55.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -284458,8 +284468,8 @@
       "slug": "dubzzz-fast-check",
       "platform": "github",
       "source_url": "https://github.com/dubzzz/fast-check",
-      "source_version": "034b1ca5",
-      "content_hash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
+      "source_version": "85c3564e",
+      "content_hash": "80ec2921b1498d8a1e4c11ec23f25b2718f8ff0e2c441df686a140244084a02f",
       "dossier_path": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "promoted_rules": [
@@ -284497,6 +284507,11 @@
           "number": 11990,
           "title": "📝(jest) Quick README rework",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12826,
+          "title": "⚡️ Share a single error across unmappers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284504,7 +284519,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:19:26.726Z",
+      "verified_at": "2026-12-07T19:14:45.901Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284610,10 +284625,10 @@
       "relative_path": "08_VERIFICATION/dubzzz-fast-check-verification-protocol-empirical-defect-shield-for-dubzzz-fast-.md",
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz/fast-check",
       "repository": "dubzzz/fast-check",
-      "source_version": "2240fb54",
-      "content_hash": "8eac8f54797bfdaa7f5c4b0ef3734b8ac07962ab77da5e9203b0bf389cb41803",
+      "source_version": "85c3564e",
+      "content_hash": "1e42fd4f1ad0e24ec77582c39c4b7bc739e040ff744d8517875dfe37ca913a70",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:29:25.447Z"
+      "persisted_at": "2026-12-07T19:14:47.033Z"
     },
     "rule-8937": {
       "learning_id": "rule-8937",
@@ -284725,9 +284740,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz-fast-check-learnings",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "4eeaa5f55c48f439c6ac2df626c99883dfac9021f883b11644b2c7b1be7e35d4",
+      "content_hash": "59e42df249682a8d1476d1fda398ef57cef94074c84f1371f942e95ea2ffb95a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:37.305Z"
+      "persisted_at": "2026-12-07T19:15:02.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants",
@@ -376650,10 +376665,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "1d9f5651",
-      "content_hash": "7b6356b115ad081bce1033b6dcc778cc49e1317a637e1ea0ce551b3a6df0b2fb",
+      "source_version": "d4b88790",
+      "content_hash": "300f8d755863251b0cc076c4e64c70434356eee4c2d9dc7d0a977bb3bdfb7a67",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T23:14:53.672Z"
+      "persisted_at": "2026-12-07T19:14:51.398Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -376701,9 +376716,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "979f4ccf6ca44c686a2dfb946db8e1d7b8ac083a1cfaab15e9fb751daf8e7daa",
+      "content_hash": "506b9f057de5076d0e15f4129e63fa49d62d3cc24682b55d929db49f507d535d",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T23:15:05.951Z"
+      "persisted_at": "2026-12-07T19:15:03.598Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -381534,10 +381549,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dubzzz-fast-check-architecture-intelligence-dubzzz-fast-check-core-invariants.md",
       "title": "Architecture Intelligence: dubzzz/fast-check Core Invariants",
       "repository": "dubzzz/fast-check",
-      "source_version": "2240fb54",
-      "content_hash": "9ccab3bdda5a227be725fa4357df27e76430704b3b9d2c188c1adf358d1b6bc2",
+      "source_version": "85c3564e",
+      "content_hash": "01d418f055a6af8d4eaf9a66a335857e950b049527577d4465fa6090474d6796",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T14:29:25.264Z"
+      "persisted_at": "2026-12-07T19:14:46.774Z"
     },
     "rule-11108": {
       "learning_id": "rule-11108",
@@ -381599,9 +381614,9 @@
       "title": "Architecture Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "993900a89f35a1f78a5e1e29140154f834fce8e8e00a4b34d44e11173bb45a84",
+      "content_hash": "901827b268114de7f9c6fde36293e7d15e21b4335fbbf6a38d41673cbc729b4d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T14:29:42.938Z"
+      "persisted_at": "2026-12-07T19:15:02.021Z"
     },
     "candidate_directive-timebucketp-read-an-index-mixing-dates-and-datetimes-dates-as-midnight": {
       "item_id": "candidate_directive-timebucketp-read-an-index-mixing-dates-and-datetimes-dates-as-midnight",
@@ -446462,6 +446477,120 @@
       "content_hash": "3c675b7fcf328ec4fb23801a29d7437c735dfc4820e1323921b7e9d5e5dd5baf",
       "domain_letter": "D",
       "persisted_at": "2026-12-07T19:04:13.320Z"
+    },
+    "rule-12825": {
+      "learning_id": "rule-12825",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12825,
+      "title": "an emptied string page merges into its neighbour; 17 string-tree row",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "2ad2e047",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T19:14:43.043Z"
+    },
+    "candidate_directive-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row": {
+      "item_id": "candidate_directive-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GEAL-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row.md",
+      "title": "an emptied string page merges into its neighbour; 17 string-tree row",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "2ad2e047",
+      "content_hash": "905eedc29370f5149e8361d6de1b0210086d7dd426e0b953a304edde4a135fa8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T19:14:43.682Z"
+    },
+    "rule-12826": {
+      "learning_id": "rule-12826",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12826,
+      "title": "⚡️ Share a single error across unmappers",
+      "source_url": "https://github.com/dubzzz/fast-check",
+      "source_version": "85c3564e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T19:14:45.901Z"
+    },
+    "candidate_directive-share-a-single-error-across-unmappers": {
+      "item_id": "candidate_directive-share-a-single-error-across-unmappers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GS8Q-share-a-single-error-across-unmappers.md",
+      "title": "⚡️ Share a single error across unmappers",
+      "repository": "dubzzz-fast-check-learnings",
+      "source_version": "HEAD",
+      "content_hash": "29a6079c5d60c05faf98deb71aec39571d8b32dd7b0e1a42a8d5b3dabdd9a00e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T19:15:01.754Z"
+    },
+    "rule-12827": {
+      "learning_id": "rule-12827",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12827,
+      "title": "add an opt-in DaemonSet kind for the konnectivity agent",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "d4b88790",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T19:14:50.261Z"
+    },
+    "candidate_directive-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent": {
+      "item_id": "candidate_directive-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJVA-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent.md",
+      "title": "add an opt-in DaemonSet kind for the konnectivity agent",
+      "repository": "loft-sh/vcluster",
+      "source_version": "d4b88790",
+      "content_hash": "7ab01884c0698e8a1193a02b6741f0c6620e721a4ce0f32263e60ce3b7598c77",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-07T19:14:50.903Z"
+    },
+    "candidate_directive-add-the-zero-length-range_end-fix-to-3-5-3-6-and-3-7": {
+      "item_id": "candidate_directive-add-the-zero-length-range_end-fix-to-3-5-3-6-and-3-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GN8E-add-the-zero-length-range_end-fix-to-3-5-3-6-and-3-7.md",
+      "title": "add the zero-length range_end fix to 3.5, 3.6 and 3.7",
+      "repository": "etcd-io/etcd",
+      "source_version": "37e76316",
+      "content_hash": "0a3216c0a64918cc0c803e8134ce20f88daf3e3af58a252b5b957948c39c9d08",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T19:14:55.263Z"
+    },
+    "candidate_directive-cow_btree-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row": {
+      "item_id": "candidate_directive-cow_btree-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GQIK-cow_btree-an-emptied-string-page-merges-into-its-neighbour-17-string-tree-row.md",
+      "title": "cow_btree): an emptied string page merges into its neighbour; 17 string-tree row",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cc45845dbfa37bc49de3a8884276fccea22b1901d1dbbfc5c5a54c74928bbea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T19:14:59.521Z"
+    },
+    "candidate_directive-private-nodes-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent": {
+      "item_id": "candidate_directive-private-nodes-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTA2-private-nodes-add-an-opt-in-daemonset-kind-for-the-konnectivity-agent.md",
+      "title": "private-nodes): add an opt-in DaemonSet kind for the konnectivity agent",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffcf2cad671de7d5ef285e03563b23002a2d5abb4da289e3ffe2def716a712a1",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-07T19:15:03.099Z"
     }
   },
   "ai-builder-brain": {

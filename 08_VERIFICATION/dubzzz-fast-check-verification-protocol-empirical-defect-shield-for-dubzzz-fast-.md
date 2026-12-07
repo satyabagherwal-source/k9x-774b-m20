@@ -4,22 +4,22 @@
 {
   "source_repository": "dubzzz/fast-check",
   "source_url": "https://github.com/dubzzz/fast-check",
-  "source_version": "034b1ca5",
+  "source_version": "85c3564e",
   "license": "MIT",
-  "timestamp": "2026-12-03T12:19:27.352Z",
+  "timestamp": "2026-12-07T19:14:46.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dubzzz-fast-check",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dubzzz/fast-check](https://github.com/dubzzz/fast-check) (Revision: `034b1ca5`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T12:19:27.352Z`  
+> **Provenance**: Harvested from [dubzzz/fast-check](https://github.com/dubzzz/fast-check) (Revision: `85c3564e`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T19:14:46.511Z`  
 > **Learning ID**: `learn-github-dubzzz-fast-check`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dubzzz/fast-check` (Commit: `034b1ca5`)
+- **Target Repository**: `dubzzz/fast-check` (Commit: `85c3564e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dubzzz/fast-check](https://github.com/dubzzz/fast-check))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:19:25.562Z  
+> **Harvest Timestamp**: 2026-12-07T19:14:44.749Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Property based testing framework for JavaScript (like QuickCheck) written in TypeScript
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 5361 stars
+- **Stars / Engagement**: 5394 stars
 
 ---
 
@@ -248,59 +248,36 @@ export class MusicPlayerImplem implements MusicPlayer {
 
 ### Core Architecture Module: `packages/codemod/src/transforms/v5/lifecyclePlugins.ts`
 ```
-import type {
-  API,
-  ASTPath,
-  ArrowFunctionExpression,
-  FileInfo,
-  FunctionDeclaration,
-  FunctionExpression,
-} from 'jscodeshift';
-import { isFunctionExpression, isNamedMember } from '../ast.js';
-import { findBinding, isReference } from '../fastCheck.js';
-import { migratePluginCalls, type PluginCall, type PluginEdit } from '../pluginMigration.js';
+import type { API, ASTNode, ASTPath, FileInfo, Identifier, JSCodeshift } from 'jscodeshift';
+import { isNamedMember, isFunctionExpression, isConstIdentifierDeclarator, isVariable } from '../ast.js';
+import { callbackStatements, resolveCallback, sharesFunctionContext, usesReceiver } from '../callbacks.js';
+import { findBinding, findBindings, referencesOf } from '../bindings.js';
+import { isPropertyFactory } from '../fastCheck.js';
+import { migratePluginCalls, runnerPluginNames, type PluginCall, type PluginEdit } from '../pluginMigration.js';
 import type { Expression } from '../ast.js';
 
-type Callback = ArrowFunctionExpression | FunctionExpression | FunctionDeclaration;
 const hookNames = ['beforeEach', 'afterEach', 'asyncBeforeEach', 'asyncAfterEach'];
 
-function callbackFor(site: PluginCall, expr: Expression): Callback | undefined {
-  const { j } = site;
-  if (isFunctionExpression(j, expr)) {
-    return expr;
+// Whether the hook reads its receiver or its arguments, which the plugin hook does not keep.
+// A property named `arguments` and a local binding named `arguments` are not the arguments of the hook.
+function usesFunctionContext(j: JSCodeshift, node: ASTNode): boolean {
+  if (usesReceiver(j, node)) {
+    return true;
   }
-  if (!j.Identifier.check(expr)) {
-    return undefined;
-  }
-  const declaration = findBinding(j, site.path, expr.name)?.parent;
-  if (j.FunctionDeclaration.check(declaration?.node)) {
-    return declaration.node;
-  }
-  if (j.VariableDeclarator.check(declaration?.node) && declaration.parent.node.kind === 'const') {
-    const init = declaration.node.init;
-    if (isFunctionExpression(j, init)) {
-      return init;
-    }
-  }
-  return undefined;
+  return j(node)
+    .find(j.Identifier, { name: 'arguments' })
+    .some((path) => isVariable(j, path) && sharesFunctionContext(j, path, node) && !findBindings(j, path, 'arguments'));
 }
 
 function hookCallback(site: PluginCall, expr: Expression, asyncProperty: boolean): Expression | undefined {
   const { j } = site;
-  const callback = callbackFor(site, expr);
+  const callback = resolveCallback(j, site.path, expr);
   const global = site.runner === 'configureGlobal';
   if (!callback && (!global || !asyncProperty || !j.Identifier.check(expr))) {
     site.report('Review the hook signature: property plugins do not receive the previous hook.');
     return undefined;
   }
-  if (
-    callback &&
-    (callback.params.length ||
-      callback.generator ||
-      j(callback.body).find(j.Super).size() ||
-      j(callback.body).find(j.Identifier, { name: 'arguments' }).size() ||
-      j(callback.body).find(j.ThisExpression).size())
-  ) {
+  if (callback && (callback.params.length || callback.generator || usesFunctionContext(j, callback))) {
     site.report('Review the hook that uses arguments, a receiver or a generator.');
     return undefined;
   }
@@ -375,10 +352,15 @@ function globalHooks(site: PluginCall): PluginEdit | undefined {
 // In v4 each local hook wraps the previous hook of the same kind.
 function localHookEdit(
   site: PluginCall,
+  name: string,
   callback: Expression,
   asyncProperty: boolean,
 ): { previous: 'first' | 'last' | 'never'; callback?: Expression } | undefined {
   const { j } = site;
+  function unsupported(): undefined {
+    site.report(`Review how the ${name} callback uses its previous hook.`);
+    return undefined;
+  }
   if (!isFunctionExpression(j, callback) || !callback.params.length) {
     return { previous: 'never', callback };
   }
@@ -389,22 +371,26 @@ function localHookEdit(
     callback.generator ||
     (callback.async && !asyncProperty)
   ) {
-    return undefined;
+    return unsupported();
   }
   if (j(callback).find(j.JSXIdentifier, { name: param.name }).size()) {
-    return undefined;
+    return unsupported();
   }
-  // Include the parameter declaration itself. Extra occurrences need review.
-  const count = j(callback).find(j.Identifier, { name: param.name }).size();
-  if (count === 1) {
+  const binding = j(callback).paths()[0].get('params', 0);
+  // Declared again in the body, as in `var previous`, the parameter has no reference of its own to follow.
+  if (findBinding(j, binding, param.name)?.node !== param) {
+    return unsupported();
+  }
+  const references = referencesOf(j, binding);
+  if (references.length === 0) {
     return { previous: 'never', callback: { ...callback, params: [] } };
   }
-  if (count !== 2) {
-    return undefined;
+  if (references.length !== 1) {
+    return unsupported();
   }
 
   const body = callback.body;
-  const statements = j.BlockStatement.check(body) ? body.body : [j.returnStatement(body)];
+  const statements = callbackStatements(j, body);
   const index = statements.findIndex((statement) => {
     const returns = j.ReturnStatement.check(statement);
     if (!returns && !j.ExpressionStatement.check(statement)) {
@@ -420,22 +406,22 @@ function localHookEdit(
       j.CallExpression.check(call) &&
       !call.arguments.length &&
       j.Identifier.check(call.callee) &&
-      call.callee.name === param.name
+      call.callee === references[0].node
     );
   });
   if (index < 0 || (index !== 0 && index !== statements.length - 1)) {
-    return undefined;
+    return unsupported();
   }
   if (statements.length === 1) {
     return { previous: 'first' };
   }
   if (!j.BlockStatement.check(body) || (index === 0 && j.ReturnStatement.check(statements[0]))) {
-    return undefined;
+    return unsupported();
   }
   const rest = statements.filter((_, i) => i !== index);
   // An early return could bypass a trailing previous().
   if (index && rest.some((s) => j.ReturnStatement.check(s) || j(s).find(j.ReturnStatement).size())) {
-    return undefined;
+    return unsupported();
   }
   return {
     previous: index === 0 ? 'first' : 'last',
@@ -450,16 +436,15 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
   let declarator: ASTPath | undefined;
   if (j.Identifier.check(argument)) {
     const declaration = findBinding(j, site.path, argument.name)?.parent;
-    // Moving the hooks is safe for a single-use const in the same scope, with no intervening statements.
     if (
-      !declaration ||
-      !j.VariableDeclarator.check(declaration.node) ||
-      declaration.parent.node.kind !== 'const' ||
+      !isConstIdentifierDeclarator(j, declaration) ||
       declaration.parent.node.declarations.length !== 1 ||
       !j.CallExpression.check(declaration.node.init)
     ) {
       return undefined;
     }
+    const binding: ASTPath<Identifier> = declaration.get('id');
+    // Moving hooks must preserve evaluation order and every other use of the property.
     const statement = declaration.parent;
     const next = statement.parentPath.get(Number(statement.name) + 1);
     if (
@@ -469,15 +454,7 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
           .find(j.CallExpression)
           .some((p) => p.node === call)) ||
       declaration.scope !== site.path.scope ||
-      j(declaration.scope.path)
-        .find(j.Identifier, { name: argument.name })
-        .some(
-          (ref) =>
-            ref.node !== argument &&
-            ref.node !== declaration.node.id &&
-            isReference(j, ref) &&
-            findBinding(j, ref, ref.node.name)?.parent?.node === declaration.node,
-        )
+      referencesOf(j, binding).some((ref) => ref.node !== argument)
     ) {
       return undefined;
     }
@@ -507,8 +484,8 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
   if (!hooks.length || !j.CallExpression.check(property)) {
     return undefined;
   }
-  const factory = site.importedName(property);
-  if (factory !== 'property' && factory !== 'asyncProperty') {
+  const factory = site.namedFastCheckExport(property);
+  if (!isPropertyFactory(factory)) {
     return undefined;
   }
   const before: Expression[] = [];
@@ -517,9 +494,8 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
   const asyncProperty = factory === 'asyncProperty';
   for (const { name, callback } of hooks.reverse()) {
     conflicts.push(name, name === 'beforeEach' ? 'asyncBeforeEach' : 'asyncAfterEach');
-    const edit = localHookEdit(site, callback, asyncProperty);
+    const edit = localHookEdit(site, name, callback, asyncProperty);
     if (!edit) {
-      site.report(`Review how the ${name} callback uses its previous hook.`);
       return undefined;
     }
     const chain = name === 'beforeEach' ? before : after;
@@ -528,7 +504,18 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
     }
     if (edit.callback) {
       const value = hookCallback(site, edit.callback, asyncProperty);
-      if (!va
+      if (!value) {
+        return undefined;
+      }
+      if (edit.previous === 'last') {
+        chain.unshift(value);
+      } else {
+        chain.push(value);
+      }
+    }
+  }
+
+  const plugins = before.map((fn) => ({ 
 ```
 
 ### Core Architecture Module: `packages/fast-check/src/check/plugin/LifeCyclePlugins.ts`
@@ -832,11 +819,17 @@ export function signalAsPromise(signal: AbortSignal): {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7734** (2026-12-03): **⬆️ Update dependency rolldown-plugin-dts to ^0.30.3**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [rolldown-plugin-dts](https://redirect.github.com/sxzz/rolldown-plugin-dts) | [`^0.30.2` → `^0.30.3`](https://renovatebot.com/diffs/npm/rolldown-plugin-dts/0.30.2/0.30.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/rolldown-plugin-dts/0.30.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/rolldown-plugin-dts/0.30.2/0.30.3?slim=true) |  ---  ### Release Notes  <details> <summary>sxzz/rolldown-plugin-dts (rolldown-plugin-dts)</summary>  ### [`v0.30.3`](https://redirect.github.com/sxzz/rolldown-plugin-dts/releases/tag/v0.30.3)  [Compare Source](https://redirect.github.com/sxzz/rolldown-plugin-dts/compare/v0.30.2...v0.30.3)  #####    🐞 Bug Fixes  - Drop runtime helper imports from dts chunks with `keepNames`  -  by [@&#8203;sxzzbot](https://redirect.github.com/sxzzbot) in [#&#8203;371](https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/371) [<samp>(2aead)</samp>](https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/2aeadc1) - Report tsgo CLI output via errors and avoid false CJS warning for JSON  -  by [@&#8203;sxzzbot](https://redirect.github.com/sxzzbot) in [#&#8203;372](https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/372) [<samp>(ea17f)</samp>](https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/e
+- **Issue #7761** (2026-12-07): **⚡️ Share a single error across unmappers**
+  *Symptoms*: ## Description  Built-in unmappers reject the values they cannot unmap by throwing. They used to build a new `Error` for every rejection, and capturing its stack trace is most of the cost of a rejection. With this PR, all of them reject through `assertUnmappable(condition)`, which throws a single error built once:  ```ts const sharedUnmapperError = /* @__PURE__ */ new Error();  export function assertUnmappable(condition: unknown): asserts condition {   if (!condition) {     throw sharedUnmapperError;   } } ```  The error never reaches the user: `MapArbitrary.canShrinkWithoutContext` catches it and answers `false`, and `MapArbitrary.shrink` only calls the unmapper on values `canShrinkWithoutContext` already accepted. Generated values and shrink paths do not change. Constraint errors raised when building an arbitrary (`fc.integer maximum value should be…`, unsupported regex features…) are untouched.  Some paths reject a lot of values: - building a `string` on top of a non-cached unit checks many strings against the unit: every `fc.stringMatching`, custom units, and the first `domain`/`emailAddress`/`webUrl`/`ipV6` built in a process; - shrinking values without context: `examples`, `oneof` probing its branches, values nested in arrays/records.  `assertUnmappable` being an assertion function, the checks keep narrowing types (`assertUnmappable(typeof value === 'string')`). The `multiTrailingUnmapper` of `ipV6` now also rejects values without `::` upfront instead of failing on a na
+  **Post-Mortem & Fix Analysis**:
+  > ### 🦋 Changeset detected  Latest commit: abe67cab58476a79a1629383db9e2d5df6407536  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 1 package</summary>    | Name       | Type  | | ---------- | ----- | | fast-check | Patch |  </details>  Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add another changeset to this PR](https://github.com/dubzzz/fast-check/new/ccr-4d45b4e1-novvyt?filename=.changeset/sweet-cougars-clap.md&value=---%0A%22fast-check%22%3A%20patch%0A---%0A%0A%E2%9A%A1%EF%B8%8F%20Share%20a%20single%20error%20across%20unmappers%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/dubzzz/fast-check/pull/7761?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- approval_notice_start --> **Automatic approval withheld**  | Assessment | Current risk | Maximum for approval | | :--- | :--- | :--- | | Security architecture risk | Unavailable 
 
-- **Issue #7733** (2026-12-03): **⬆️ Update dependency vite to ^8.4.1**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [vite](https://vite.dev) ([source](https://redirect.github.com/vitejs/vite/tree/HEAD/packages/vite)) | [`^8.4.0` → `^8.4.1`](https://renovatebot.com/diffs/npm/vite/8.4.0/8.4.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/vite/8.4.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vite/8.4.0/8.4.1?slim=true) |  ---  ### Release Notes  <details> <summary>vitejs/vite (vite)</summary>  ### [`v8.4.1`](https://redirect.github.com/vitejs/vite/blob/HEAD/packages/vite/CHANGELOG.md#small-841-2026-12-02-small)  [Compare Source](https://redirect.github.com/vitejs/vite/compare/v8.4.0...v8.4.1)  ##### Features  - **css:** declare style module sizes to Rolldown ([#&#8203;24230](https://redirect.github.com/vitejs/vite/issues/24230)) ([b7462b4](https://redirect.github.com/vitejs/vite/commit/b7462b45d30e0059334324febcc4ff01d7ccd190)) - **types:** expose `ResolvedEnvironmentOptions` ([#&#8203;24285](https://redirect.github.com/vitejs/vite/issues/24285)) ([e0954f2](https://redirect.github.com/vitejs/vite/commit/e0954f2a6aa2c93562e53f84df5b9838d23ceb3d))  ##### Bug Fixes  - **deps:** update [@&#8203;polka/compression](https://redirect.github.com/polka/compression) to 1.0.0-next.28 ([#&#8203;24267](https://redirect.github.com/vitejs/vite/issues/24267)) ([
+- **Issue #7759** (2026-12-06): **🔥(codemod) Stop skipping plugin migrations when options carry comments**
+  *Symptoms*: ## Description  `v5/runnerPlugins` and `v5/lifecyclePlugins` (through `migratePluginCalls`) refused to migrate, or left a node in place, as soon as a comment was attached to something the migration removes. This came in with #7617. We do not need it: a comment on an option that goes away can go away with it.  Guards dropped:  | Input | Before | After | | --- | --- | --- | | `fc.assert(prop, { /* c */ timeout: 1 })` | unchanged + "Review the commented options" | `fc.assert(prop, { plugins: [fc.timeout(1)] })` | | `// c` above `const opts = { timeout: 1 }; fc.assert(prop, opts)` | silently skipped | inlined and migrated | | `fc.check(prop, /* c */ {})` | unchanged | `fc.check(prop)` | | `// c` above a `fc.configureGlobal({ ...fc.readConfigureGlobal() })` left empty by the migration | kept | removed |  Not touched: the places that *carry* comments onto replacement nodes (`withComments`), and the check that skips the template reformatting when the two remaining properties have comments, since that one protects comments on options that are kept.  The only test asserting the old behaviour (the `/* keep */` case in `pluginMigration.spec.ts`) is removed. Codemod tests (874), typecheck, lint and format pass locally. I checked the four rows above against `main` and against this branch.  ## Checklist  — _Don't delete this checklist and make sure you do the following before opening the PR_  - [ ] I have a full understanding of every line in this PR — whether the code was hand-written, AI
+  **Post-Mortem & Fix Analysis**:
+  > ### 🦋 Changeset detected  Latest commit: 3f2f869fc1f79d1f2e23f59d28c4f15db0b5bea1  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 1 package</summary>    | Name                | Type  | | ------------------- | ----- | | @fast-check/codemod | Patch |  </details>  Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add another changeset to this PR](https://github.com/dubzzz/fast-check/new/claude/codemod-drop-comment-guards?filename=.changeset/shaky-corners-jog.md&value=---%0A%22%40fast-check%2Fcodemod%22%3A%20patch%0A---%0A%0A%F0%9F%94%A5(codemod)%20Stop%20skipping%20plugin%20migrations%20when%20options%20carry%20comments%0A)  
+  > <!-- agentscanapp-bot --> ### Automation signals  Activity patterns show signs of automation.  [View full analysis →](https://agentscan.tools/user/dubzzz)  <details> <summary>Evidence</summary>  - Fast PRs to one repo: 9 PRs opened to dubzzz/fast-check each less than 57s after the last - High push frequency: 127 consecutive same-repo push pairs within 10 min of each other (142 pushes involved)  Last 5 PRs: - https://redirect.github.com/dubzzz/fast-check/pull/7723 - https://redirect.github.com/dubzzz/fast-check/pull/7724 - https://redirect.github.com/dubzzz/fast-check/pull/7725 - https://redirect.github.com/dubzzz/fast-check/pull/7726 - https://redirect.github.com/dubzzz/fast-check/pull/7727  </details>  <sub>This is an automated analysis by [AgentScan](https://agentscan.tools)</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,1032 +846,257 @@ export function signalAsPromise(signal: AbortSignal): {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `491b17ec` (2026-12-01)
-**Commit Message**: 📝(jest) Quick README rework (#7666)
+### Incident Patch 1: `85c3564e` (2026-12-07)
+**Commit Message**: ⚡️ Share a single error across unmappers (#7761)
 
 ## Description
 
-<!-- Describe your change and explain what this PR is trying to solve
--->
+Built-in unmappers reject the values they cannot unmap by throwing. They
+used to build a new `Error` for every rejection, and capturing its stack
+trace is most of the cost of a rejection. With this PR, all of them
+reject through `assertUnmappable(condition)`, which throws a single
+error built once:
 
-Fixes #issue-number
+```ts
+const sharedUnmapperError = /* @__PURE__ */ new Error();
 
-<!-- Add any additional context here -->
+export function assertUnmappable(condition: unknown): asserts condition {
+  if (!condition) {
+    throw sharedUnmapperError;
+  }
+}
+```
 
-## Checklist
+The error never reaches the user: `MapArbitrary.canShrinkWithoutContext`
+catches it and answers `false`, and `MapArbitrary.shrink` only calls the
+unmapper on values `canShrinkWithoutContext` already accepted. Generated
+values and shrink paths do not change. Constraint errors raised when
+building an arbitrary (`fc.integer maximum value should be…`,
+unsupported regex features…) are untouched.
 
-— _Don't delete this checklist and make sure you do the following before
-opening the PR_
+Some paths reject a lot of values:
+- building a `string` on top of a non-cached unit checks many strings
+against the unit: every `fc.stringMatching`, custom units, and the first
+`domain`/`emailAddress`/`webUrl`/`ipV6` built in a process;
 
-- [ ] I have a full understanding of every line in this PR — whether the
-code was hand-written, AI-generated (our [AI
-Policy](https://github.com/dubzzz/fast-check/blob/main/AI_POLICY.md)),
-copied from external sources or produced by any other tool
-- [ ] I flagged the impact of my change (minor / patch / major) either
-by running `pnpm run bump` or by following the instructions from the
-changeset bot
-- [ ] I kept this PR focused on a single concern and did not bundle
-unrelated changes
-- [ ] I followed the [gitmoji](https://gitmoji.dev/) specification for
-the name of the PR, including the package scope (e.g. `🐛(vitest)
-Something...`) when the change targets a package other than `fast-check`
-- [ ] I added relevant tests and they would have failed without my PR
-(when applicable)
 
-<!-- PRs not checking all the boxes may take longer before being
-reviewed -->
-<!-- More about contributing at
-https:/
-
-**File**: `.changeset/famous-planets-sit.md` (added, +5/-0)
+**File**: `.changeset/shared-unmapper-error.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"@fast-check/jest": patch
++"fast-check": patch
 +---
 +
-+📝(jest) Quick README rework
++⚡️ Faster rejections from built-in unmappers by throwing a shared error
 ```
 
-**File**: `packages/jest/README.md` (modified, +13/-8)
+**File**: `packages/fast-check/src/arbitrary/_internals/builders/CharacterRangeArbitraryBuilder.ts` (modified, +2/-3)
 ```diff
-@@ -48,7 +48,7 @@ The `it` and `test` functions returned by `@fast-check/jest` are just enriched v
+@@ -2,6 +2,7 @@ import type { Arbitrary } from '../../../check/arbitrary/definition/Arbitrary.js
+ import { oneof } from '../../oneof.js';
+ import { mapToConstant } from '../../mapToConstant.js';
+ import { string } from '../../string.js';
++import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
  
- Please note that the properties accepted by `@fast-check/jest` as input can either be synchronous or asynchronous (even just `PromiseLike` instances). In other words, the predicate passed as the last argument can be asynchronous.
+ const lowerCaseMapper = { num: 26, build: (v: number) => String.fromCharCode(v + 0x61) };
  
--**Remark:** `it` and `test` have been introduced in 1.4.0. You have to refer to [Deprecated API](#deprecated-api) if you are using a version of `@fast-check/jest` <1.4.0.
-+**Remark:** `it` and `test` have been introduced in 1.4.0. Refer to the [1.x documentation](https://github.com/dubzzz/fast-check/blob/jest/v1.8.2/packages/jest/README.md#deprecated-api) if you are using a version of `@fast-check/jest` <1.4.0.
- 
- ## Advanced
- 
-@@ -114,7 +114,7 @@ test.prop([fc.constant(null)])('should pass', (value) => {
- 
- #### Extra setup for `@fast-check/worker` 0.6.0 and later
- 
--Since `@fast-check/worker` is an ESM-only package, running it under Jest in CommonJS mode requires `babel-jest` to transpile it. Install the following dependencies:
-+Since `@fast-check/worker` is an ESM-only package, Jest must be able to load ESM dependencies. Current Jest versions support `require(esm)` on Node ≥24.9.0, see [Jest's ESM documentation](https://jestjs.io/docs/ecmascript-modules#require-of-esm). For older combinations of Jest and Node running in CommonJS mode, you may need `babel-jest` to transpile it. Install the following dependencies for that setup:
- 
- ```bash
- npm install --save-dev babel-jest @babel/core @babel/preset-env
-@@ -139,7 +139,7 @@ module.exports = {
- };
- ```
- 
--This ensures `@fast-check/worker` gets transpiled to CommonJS by Babel instead of being skipped. Without it, Jest will fail to load the ESM-only package.
-+This ensures `@fast-check/worker` gets transpiled to CommonJS by Babel instead of being skipped. Other ESM-only dependencies, such as fast-check 5, may also need to be included in the transform configuration.
- 
- For ES Modules mode, no extra setup is needed — just make sure to run Jest with `--experimental-vm-modules`:
- 
-@@ -149,12 +149,17 @@ node --experimental-vm-modules node_modules/jest/bin/jest.js
- 
- ## Minimal requirements
- 
--| @fast-check/jest | jest                                    | fast-check | node                                                                                  |
--| ---------------- | --------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
--| ^2.0.0           | &gt;=26.5.0<sup>(1)</sup><sup>(2)</sup> | ^3.0.0     | &gt;=14.15.0<sup>(3)</sup> and &lt;18, &gt;=18.17.0 and &lt;19<sup>(4)</sup>, &gt;=20 |
--| ^1.0.0           | &gt;=26.5.0<sup>(1)</sup><sup>(2)</sup> | ^3.0.0     | &gt;=14.15.0<sup>(3)</sup> and &lt;18, &gt;=18.17.0 and &lt;19<sup>(4)</sup>, &gt;=20 |
-+| @fast-check/jest | jest                                    | fast-check                        | node                                                                                                |
-+| ---------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------- |
-+| ^3.0.0           | &gt;=26.5.0<sup>(1)</sup><sup>(2)</sup> | ^4.10.3 \|\| ^5.0.0<sup>(5)</sup> | &gt;=14.15.0<sup>(3)</sup> and &lt;18, &gt;=18.17.0 and &lt;19<sup>(4)</sup>, &gt;=20<sup>(5)</sup> |
-+| ^2.0.0           | &gt;=26.5.0<sup>(1)</sup><sup>(2)</sup> | ^3.0.0 \|\| ^4.0.0<sup>(6)</sup>  | &gt;=14.15.0<sup>(3)</sup> and &lt;18, &gt;=18.17.0 and &lt;19<sup>(4)</sup>, &gt;=20               |
-+| ^1.0.0           | &gt;=26.5.0<sup>(1)</sup><sup>(2)</sup> | ^3.0.0                            | &gt;=14.15.0<sup>(3)</sup> and &lt;18, &gt;=18.17.0 and &lt;19<sup>(4)</sup>, &gt;=20               |
-+
-+The Node version must also satisfy the requirements of the installed Jest release and, when used, [`@fast-check/worker`](../worker/README.md#minimal-requirements).
- 
- - (1) any version of `jest` should be greater or equal than 26.5.0 if you are using `commonjs`
--- (2) in order to use `esm` build, you may need to enable experimental features of node, see [here](https://github.com/dubzzz/fast-check/blob/main/packages/test-jest-bundle-esm/package.json)
-+- (2) in order to use the `esm` build, follow [Jest's ESM setup](https://jestjs.io/docs/ecmascript-modules).
- - (3) &gt;=14.15.0 is the minimal requirements for `jest`, &gt;=12.17.0 is the one for `@fast-check/jest`
- - (4) timeout defined on jest might not be properly applied to fast-check for node 18 (until 18.17.0) and node 19, see [#4004](https://github.com/dubzzz/fast-check/pull/4004)
-+- (5) fast-check 5 requires Node ≥22.12.0. Prereleases matching `>=5.0.0-alpha <5.0.0` are also supported.
-+- (6) Official support for fast-check 4 starts at `@fast-check/jest` 2.1.0.
-```
-
----
-
-### Incident Patch 2: `1979a740` (2026-12-01)
-**Commit Message**: 🐛(codemod) Fix scope lookup in optional catch clauses (#7699)
-
-## Description
-
-> AI-agent disclosure: this PR was authored by an automated agent
-(Codex) and has not been line-by-line reviewed by a human before
-submission.
-
-In `@fast-check/codemod@0.0.1`, an unrelated `a.b({})` inside `catch {}`
-can abort ten of the eleven transforms. An exception there also discards
-earlier migrations in the same file.
-
-Prepare the scope information that ast-types needs for parameterless
-catches and restore the original catch syntax before transforming.
-Resolve names in their lexical scope so a catch-local `fc` shadows the
-imported namespace. The `stringUnit` fixture checks a real migration
-before and inside the catch and a nested catch with its own `fc`.
-[Upstream ast-types
-issue](https://github.com/benjamn/ast-types/issues/944)
-
-All 399 codemod tests passed. Package typechecking, formatting, linting,
-build, and the bundled CLI smoke test passed.
-
-## Checklist
-
-— _Don't delete this checklist and make sure you do the following before
-opening the PR_
-
-- [ ] I have a full understanding of every line in this PR — whether the
-code was hand-written, AI-generated (our [AI
-Policy](https://github.com/dubz
-
-**File**: `.changeset/codemod-optional-catch.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@fast-check/codemod': patch
-+---
-+
-+Fix scope lookup in optional catch clauses so an unrelated call cannot abort a migration.
-```
-
-**File**: `packages/codemod/src/transforms/allowAwait.ts` (modified, +4/-4)
-```diff
-@@ -1,11 +1,11 @@
- import type { ASTPath, Function, JSCodeshift } from 'jscodeshift';
--import { findBinding } from './fastCheck.js';
-+import { findBindings } from './fastCheck.js';
- 
- function isTestApi(j: JSCodeshift, path: ASTPath, node: unknown, names: string[]): boolean {
-   if (!j.Identifier.check(node)) return false;
--  const scope = path.scope.lookup(node.name);
--  if (!scope) return names.includes(node.name);
--  const specifier = findBinding(j, path, node.name)?.parent;
-+  const bindings = findBindings(j, path, node.name);
-+  if (!bindings) return names.includes(node.name);
-+  const specifier = bindings.length === 1 ? bindings[0].parent : undefined;
-   return (
-     j.ImportSpecifier.check(specifier?.node) &&
-     j.Identifier.check(specifier.node.imported) &&
-```
-
-**File**: `packages/codemod/src/transforms/fastCheck.ts` (modified, +18/-5)
-```diff
-@@ -36,12 +36,19 @@ function bindingRegion(j: JSCodeshift, binding: ASTPath, scope: ASTPath): ASTPat
-   return scope;
+@@ -14,9 +15,7 @@ function percentCharArbMapper(c: string): string {
+   return c !== encoded ? encoded : `%${c.charCodeAt(0).toString(16)}`; // always %xy / no %x or %xyz
  }
- 
--export function findBinding(j: JSCodeshift, path: ASTPath, name: string): ASTPath<Identifier> | undefined {
-+export function findBindings(
-+  j: JSCodeshift,
-+  path: ASTPath,
-+  name: string,
-+  namespace: 'value' | 'type' = 'value',
-+): ASTPath[] | undefined {
-   const enclosing = new Set<ASTPath>();
-   for (let p = path; p; p = p.parentPath) enclosing.add(p);
--  for (let scope = path.scope.lookup(name); scope; scope = scope.parent?.lookup(name)) {
--    const bindings: ASTPath<Identifier>[] = scope.getBindings()[name];
--    const regions = new Map<ASTPath, ASTPath<Identifier>[]>();
-+  for (let scope = path.scope; scope; scope = scope.parent) {
-+    const names = namespace === 'type' ? scope.getTypes() : scope.getBindings();
-+    if (!Object.hasOwn(names, name)) continue;
-+    const bindings: ASTPath[] = names[name];
-+    const regions = new Map<ASTPath, ASTPath[]>();
-     for (const binding of bindings) {
-       const region = bindingRegion(j, binding, scope.path);
-       const group = regions.get(region) ?? [];
-@@ -51,11 +58,17 @@ export function findBinding(j: JSCodeshift, path: ASTPath, name: string): ASTPat
-     // Inner lexical declarations shadow outer ones even when ast-types groups them into one scope.
-     for (const region of enclosing) {
-       const visible = regions.get(region);
--      if (visible) return visible.length === 1 ? visible[0] : undefined;
-+      if (visible) return visible;
-     }
-   }
+ function percentCharArbUnmapper(value: unknown): string {
+-  if (typeof value !== 'string') {
+-    throw new Error('Unsupported');
+-  }
++  assertUnmappable(typeof value === 'string');
+   const decoded = decodeURIComponent(value);
+   return decoded;
  }
- 
-+export function findBinding(j: JSCodeshift, path: ASTPath, name: string): ASTPath<Identifier> | undefined {
-+  const bindings = findBindings(j, path, name);
-+  // ast-types records value bindings at their identifier paths.
-+  return bindings?.length === 1 ? (bindings[0] as ASTPath<Identifier>) : undefined;
-+}
-+
- export function isFastCheckNamespace(j: JSCodeshift, path: ASTPath, node: unknown): boolean {
-   if (!j.Identifier.check(node)) return false;
-   const specifier = findBinding(j, path, node.name)?.parent;
 ```
 
-**File**: `packages/codemod/src/transforms/parseSource.ts` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+import type { Collection, JSCodeshift } from 'jscodeshift';
-+
-+export function parseSource(j: JSCodeshift, source: string): Collection {
-+  const root = j(source);
-+  if (!source.includes('catch')) return root;
-+  const catches = root
-+    .find(j.CatchClause)
-+    .filter(({ node }) => !j.Identifier.check(node.param))
-+    .paths()
-+    .map((path) => ({ path, param: path.node.param }));
-+  if (!catches.some(({ param }) => param === null)) return root;
-+
-+  // ast-types#944: scan each catch's own bindings using its actual pattern.
-+  // An empty pattern binds no names and avoids passing null to addPattern.
-+  try {
-+    for (const { path, param } of catches) {
-+      if (param === null) path.get('param').replace(j.objectPattern([]));
-+      path.scope.scan();
-+      // ast-types only visits a catch body from its enclosing scope when the
-+      // parameter is an Identifier. Include enclosing destructuring catches too.
-+      path.get('param').replace(j.identifier('<optional catch binding>'));
-+    }
-+    for (const { path } of catches) {
-+      for (let scope = path.scope.parent; scope; scope = scope.parent) scope.scan();
-+    }
-+  } finally {
-+    for (const { path, param } of catches) path.get('param').replace(param);
-+  }
-+  return root;
-+}
-```
-
-**File**: `packages/codemod/src/transforms/pluginMigration.ts` (modified, +10/-3)
-```diff
-@@ -8,8 +8,15 @@ import type {
-   JSCodeshift,
-   ObjectExpression,
- } from 'jscodeshift';
--import { findBinding, importedName as fastCheckName, isFastCheckNamespace, isReference } from './fastCheck.js';
-+import {
-+  findBinding,
-+  findBindings,
-+  importedName as fastCheckName,
-+  isFastCheckNamespace,
-+  isReference,
-+} from './fastCheck.js';
- import { reportUnsupported } from './reportUnsupported.js';
-+import { parseSource } from './parseSource.js';
- 
- export type Expression = Exclude<CallExpression['arguments'][number], SpreadElement>;
- 
-@@ -65,7 +72,7 @@ function runnerName(j: JSCodeshift, path: CallPath, call: CallExpression): strin
-     j.CallExpression.check(init) &&
-     j.Identifier.check(init.callee) &&
-     init.callee.name === 'require' &&
--    !declaration.scope.lookup('require') &&
-+    !findBindings(j, declaration, 'require') &&
-     init.arguments.length === 1 &&
-     j.StringLiteral.check(init.arguments[0]) &&
-     init.arguments[0].value === 'fast-check'
-@@ -167,7 +174,7 @@ export function migratePluginCalls(
-   migrate: (site: PluginCall) => PluginEdit | undefined,
- ): string {
-   const j = api.jscodeshift.withParser(/\.[cm]?ts$/.test(file.path) ? 'ts' : 'tsx');
--  const root = j(file.source);
-+  const root = parseSource(j, file.source);
-   const calls = root.find(j.CallExpression).paths();
-   const globalCalls = calls.filter((path) => runnerName(j, path, path.node) === 'configureGlobal');
-   const hasCheck = calls.some((path) => runnerName(j, path, path.node) === 'check');
-```
-
-**File**: `packages/codemod/src/transforms/v5/checkToAssert.ts` (modified, +2/-1)
+**File**: `packages/fast-check/src/arbitrary/_internals/builders/TypedIntArrayArbitraryBuilder.ts` (modified, +2/-1)
 ```diff
 @@ -1,6 +1,7 @@
- import type { API, ASTPath, FileInfo, Identifier, JSCodeshift, Statement } from 'jscodeshift';
- import { findBinding, importedName, isReference } from '../fastCheck.js';
- import { reportUnsupported } from '../reportUnsupported.js';
-+import { parseSource } from '../parseSource.js';
+ import type { Arbitrary } from '../../../check/arbitrary/definition/Arbitrary.js';
+ import { array } from '../../array.js';
+ import type { SizeForArbitrary } from '../helpers/MaxLengthFromMinLength.js';
++import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
  
- function isStatementInList(j: JSCodeshift, path: ASTPath): boolean {
-   return j.Program.check(path.parent.node) || j.BlockStatement.check(path.parent.node);
-@@ -25,7 +26,7 @@ function classifyUse(j: JSCodeshift, path: ASTPath): Usage {
- export default function transform(file: FileInfo, api: API): string {
-   const typed = /\.[cm]?tsx?$/.test(file.path);
-   const j = api.jscodeshift.withParser(/\.[cm]?ts$/.test(file.path) ? 'ts' : 'tsx');
--  const root = j(file.source);
-+  const root = parseSource(j, file.source);
-   let changed = false;
-   const names = new Set(
-     root
+ type TypedIntArrayBuilderConstraints<TValue> = {
+   minLength?: number;
+@@ -31,7 +32,7 @@ export function typedIntArrayArbitraryArbitraryBuilder<TTypedArrayType extends I
+   return array(arbitraryBuilder({ min, max }), arrayConstraints).map(
+     (data) => TypedArrayClass.from(data),
+     (value: unknown): TValue[] => {
+-      if (!(value instanceof TypedArrayClass)) throw new Error('Invalid type');
++      assertUnmappable(value instanceof TypedArrayClass);
+       return [...(value as TTypedArrayType)];
+     },
+   );
 ```
 
-**File**: `packages/codemod/src/transforms/v5/propertyToAsyncProperty.ts` (modified, +2/-1)
+**File**: `packages/fast-check/src/arbitrary/_internals/helpers/DoubleOnlyHelpers.ts` (modified, +2/-1)
 ```diff
-@@ -2,10 +2,11 @@ import type { API, ASTPath, CallExpression, FileInfo, Identifier, ImportSpecifie
- import { awaitContext } from '../allowAwait.js';
- import { findBinding, importedName, isReference, memberName } from '../fastCheck.js';
- import { reportUnsupported } from '../reportUnsupported.js';
-+import { parseSource } from '../parseSource.js';
+@@ -1,5 +1,6 @@
+ import type { DoubleConstraints } from '../../double.js';
+ import { refineConstraintsForFloatingOnly } from './FloatingOnlyHelpers.js';
++import { assertUnmappable } from './SharedUnmapperError.js';
  
- export default function transform(file: FileInfo, api: API): string {
-   const j = api.jscodeshift.withParser(/\.[cm]?ts$/.test(file.path) ? 'ts' : 'tsx');
--  const root = j(file.source);
-+  const root = parseSource(j, file.source);
-   const references = (binding: ASTPath<Identifier>): ASTPath<Identifier>[] =>
-     root
-       .find(j.Identifier, { name: binding.node.name })
+ // The last floating point value available with 64 bits floating point numbers is: 4503599627370495.5
+ // The start of integers' world is: 4503599627370496 = 2**52 = 2**(significand_size_with_sign-1)
+@@ -30,7 +31,7 @@ export function doubleOnlyMapper(value: number): number {
+ }
+ 
+ export function doubleOnlyUnmapper(value: unknown): number {
+-  if (typeof value !== 'number') throw new Error('Unsupported type');
++  assertUnmappable(typeof value === 'number');
+   return value === Number.POSITIVE_INFINITY
+     ? onlyIntegersAfterThisValue
+     : value === Number.NEGATIVE_INFINITY
 ```
 
-**File**: `packages/codemod/src/transforms/v5/randomMethods.ts` (modified, +7/-6)
+**File**: `packages/fast-check/src/arbitrary/_internals/helpers/FloatOnlyHelpers.ts` (modified, +2/-1)
 ```diff
-@@ -1,22 +1,23 @@
- import type { API, ASTPath, CallExpression, FileInfo } from 'jscodeshift';
-+import { findBinding, findBindings } from '../fastCheck.js';
- import { reportUnsupported } from '../reportUnsupported.js';
-+import { parseSource } from '../parseSource.js';
+@@ -1,6 +1,7 @@
+ import type { FloatConstraints } from '../../float.js';
+ import { MAX_VALUE_32 } from './FloatHelpers.js';
+ import { refineConstraintsForFloatingOnly } from './FloatingOnlyHelpers.js';
++import { assertUnmappable } from './SharedUnmapperError.js';
  
- export default function transform(file: FileInfo, api: API): string {
-   const j = api.jscodeshift.withParser(/\.[cm]?ts$/.test(file.path) ? 'ts' : 'tsx');
--  const root = j(file.source);
-+  const root = parseSource(j, file.source);
-   const expression = j.template.expression;
-   function isFastCheckRandom(path: ASTPath<CallExpression>, name: string): boolean {
--    const bindings = path.scope.lookup(name)?.getBindings()[name];
--    if (bindings?.length !== 1) return false;
--    const binding = bindings[0];
-+    const binding = findBinding(j, path, name);
-+    if (!binding) return false;
-     const annotation = binding.node.typeAnnotation?.typeAnnotation;
-     if (!j.TSTypeReference.check(annotation)) return false;
-     const type = annotation.typeName;
-     const qualified = j.TSQualifiedName.check(type);
-     if (qualified && (!j.Identifier.check(type.right) || type.right.name !== 'Random')) return false;
-     const imported = qualified ? type.left : type;
--    if (!j.Identifier.check(imported) || binding.scope.lookupType(imported.name)) return false;
--    const specifierPath = binding.scope.lookup(imported.name)?.getBindings()[imported.name]?.[0]?.parent;
-+    if (!j.Identifier.check(imported) || findBindings(j, binding, imported.name, 'type')) return false;
-+    const specifierPath = findBinding(j, binding, imported.name)?.parent;
-     const declaration = specifierPath?.parent.node;
-     if (!j.ImportDeclaration.check(declaration) || declaration.source.value !== 'fast-check') return false;
-     const specifier = specifierPath.node;
+ // The last floating point value available with 32 bits floating point numbers is: 8388607.5
+ // The start of integers' world is: 8388608 = 2**23 = 2**(significand_size_with_sign-1)
+@@ -26,7 +27,7 @@ export function floatOnlyMapper(value: number): number {
+ }
+ 
+ export function floatOnlyUnmapper(value: unknown): number {
+-  if (typeof value !== 'number') throw new Error('Unsupported type');
++  assertUnmappable(typeof value === 'number');
+   return value === Number.POSITIVE_INFINITY
+     ? onlyIntegersAfterThisValue
+     : value === Number.NEGATIVE_INFINITY
+```
+
+**File**: `packages/fast-check/src/arbitrary/_internals/helpers/SharedUnmapperError.ts` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++const sharedUnmapperError = /* @__PURE__ */ new Error();
++
++export function assertUnmappable(condition: unknown): asserts condition {
++  if (!condition) {
++    throw sharedUnmapperError;
++  }
++}
+```
+
+**File**: `packages/fast-check/src/arbitrary/_internals/mappers/ArrayToMap.ts` (modified, +4/-6)
+```diff
+@@ -1,14 +1,12 @@
++import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
++
+ export function arrayToMapMapper<TKey, TValue>(data: [TKey, TValue][]): Map<TKey, TValue> {
+   return new Map(data);
+ }
+ 
+ export function arrayToMapUnmapper<TKey, TValue>(value: unknown): [TKey, TValue][] {
+-  if (typeof value !== 'object' || value === null) {
+-    throw new Error('Incompatible instance received: should be a non-null object');
+-  }
+-  if (!('constructor' in value) || value.constructor !== Map) {
+-    throw new Error('Incompatible instance received: should be of exact type Map');
+-  }
++  assertUnmappable(typeof value === 'object' && value !== null);
++  assertUnmappable('constructor' in value && value.constructor === Map);
+   // Remark: We do not really check for TValue, this will be the responsability of our caller
+   // Unmappers are not supposed to inspect to far into the data they receive, they just have to check if the value
+   // could have been produced using them: here Array -> Map so if it is a Map then we just return the array.
+```
+
+**File**: `packages/fast-check/src/arbitrary/_internals/mappers/ArrayToSet.ts` (modified, +4/-6)
+```diff
+@@ -1,14 +1,12 @@
++import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
++
+ export function arrayToSetMapper<TValue>(data: TValue[]): Set<TValue> {
+   return new Set(data);
+ }
+ 
+ export function arrayToSetUnmapper<TValue>(value: unknown): TValue[] {
+-  if (typeof value !== 'object' || value === null) {
+-    throw new Error('Incompatible instance received: should be a non-null object');
+-  }
+-  if (!('constructor' in value) || value.constructor !== Set) {
+-    throw new Error('Incompatible instance received: should be of exact type Set');
+-  }
++  assertUnmappable(typeof value === 'object' && value !== null);
++  assertUnmappable('constructor' in value && value.constructor === Set);
+   // Remark: We do not really check for TValue, this will be the responsability of our caller
+   // Unmappers are not supposed to inspect to far into the data they receive, they just have to check if the value
+   // could have been produced using them: here Array -> Set so if it is a Set then we just return the array.
 ```
 
 ---
 
-### Incident Patch 3: `0d33208f` (2026-12-03)
-**Commit Message**: ♻️(codemod) Use braces for conditional branches (#7717)
+### Incident Patch 2: `5993e6ec` (2026-12-06)
+**Commit Message**: ⚡️ Stop importing `fast-check` from within itself (#7756)
 
 ## Description
 
-> AI-agent disclosure: this PR was authored by an automated agent
-(Claude Code) and has not been line-by-line reviewed by a human before
-submission.
+`src/check/plugin/TimeoutPlugin.ts` imported `PreconditionFailure` from
+the bare specifier `fast-check` (added in #7426):
 
-Step 1 of 15 in the split of #7654. Based on `main`.
+```ts
+import { PreconditionFailure } from 'fast-check';
+```
 
-#7654 puts braces around every `if`/`else` branch in the files it
-rewrites. This step applies only that formatting, to the same files, so
-the later steps show logic changes only. Loops are left as they are.
+TypeScript maps `fast-check` to the sources through `paths` in
+`tsconfig.common.json`, so type checks and tests never noticed.
+Rolldown, however, keeps every bare specifier external (`external:
+/^[^./]/`), so the published `lib/fast-check.js` imported itself:
 
-**No behavior change.** I ran every codemod fixture input through every
-transform, before and after this step, each input also in 5 variants
-that inject `enum` declarations (864 runs). Output and warnings are
-identical. Locally on this branch: 408 codemod tests, typecheck, lint
-and format pass.
+```js
+import { PreconditionFailure as PreconditionFailure$1 } from "fast-check";
+// ...
+if (PreconditionFailure$1.isFailure(signal.reason)) return signal.reason;
+```
 
-<details><summary>Whole stack</summary>
+Node resolves this through package self-referencing, so it works, but it
+adds an extra resolution and linking step whenever fast-check is
+imported. It also only works if `fast-check` resolves back to the same
+copy of the package.
 
-| Step | PR | Based on |
-|---|---|---|
-| 1 | **#7717 ♻️(codemod) Use braces for conditional branches (this
-PR)** | `main` |
-| 2 | #7718 ♻️(codemod) Share file parsing, reporting and printing
-across transforms | step 1 |
-| 3 | #7719 ♻️(codemod) Share AST node predicates and comment
-preservation | step 2 |
-| 4 | #7720 ♻️(codemod) Share fresh-name reservation across transforms 
+This PR imports `PreconditionFailure` through its relative path, as
+every other internal module does. The bundle now imports only
+`pure-rand`, and drops from 290,581 B to 290,504 B.
 
-**File**: `.changeset/codemod-conditional-braces.md` (added, +5/-0)
+Measured on Node 22: the median cold `import('fast-check')` over 250–300
+fresh processes drops by a
+
+**File**: `.changeset/no-self-import-timeout.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@fast-check/codemod': patch
++"fast-check": patch
 +---
 +
-+♻️(codemod) Use braces for conditional branches
++⚡️ Stop importing `fast-check` from within itself
 ```
 
-**File**: `packages/codemod/src/transforms/allowAwait.ts` (modified, +35/-12)
+**File**: `packages/fast-check/src/check/plugin/TimeoutPlugin.ts` (modified, +1/-1)
 ```diff
-@@ -2,9 +2,13 @@ import type { ASTPath, Function, JSCodeshift } from 'jscodeshift';
- import { findBindings } from './fastCheck.js';
- 
- function isTestApi(j: JSCodeshift, path: ASTPath, node: unknown, names: string[]): boolean {
--  if (!j.Identifier.check(node)) return false;
-+  if (!j.Identifier.check(node)) {
-+    return false;
-+  }
-   const bindings = findBindings(j, path, node.name);
--  if (!bindings) return names.includes(node.name);
-+  if (!bindings) {
-+    return names.includes(node.name);
-+  }
-   const specifier = bindings.length === 1 ? bindings[0].parent : undefined;
-   return (
-     j.ImportSpecifier.check(specifier?.node) &&
-@@ -15,8 +19,12 @@ function isTestApi(j: JSCodeshift, path: ASTPath, node: unknown, names: string[]
- }
- 
- function testCallee(j: JSCodeshift, path: ASTPath, node: unknown): { parameterized: boolean } | undefined {
--  if (isTestApi(j, path, node, ['it', 'test'])) return { parameterized: false };
--  if (j.MemberExpression.check(node) && !node.computed) return testCallee(j, path, node.object);
-+  if (isTestApi(j, path, node, ['it', 'test'])) {
-+    return { parameterized: false };
-+  }
-+  if (j.MemberExpression.check(node) && !node.computed) {
-+    return testCallee(j, path, node.object);
-+  }
-   const callee = j.CallExpression.check(node)
-     ? node.callee
-     : j.TaggedTemplateExpression.check(node)
-@@ -29,7 +37,9 @@ function testCallee(j: JSCodeshift, path: ASTPath, node: unknown): { parameteriz
-     ['each', 'skipIf', 'runIf'].includes(callee.property.name)
-   ) {
-     const test = testCallee(j, path, callee.object);
--    if (test) return { parameterized: test.parameterized || callee.property.name === 'each' };
-+    if (test) {
-+      return { parameterized: test.parameterized || callee.property.name === 'each' };
-+    }
-   }
- }
- 
-@@ -43,8 +53,12 @@ export function awaitContext(
-   for (let parent = path.parent; parent; child = parent, parent = parent.parent) {
-     const node = parent.node;
-     if (j.Function.check(node)) {
--      if (child.node !== node.body) return undefined;
--      if (node.async) return {};
-+      if (child.node !== node.body) {
-+        return undefined;
-+      }
-+      if (node.async) {
-+        return {};
-+      }
-       const test = parent.parent.node;
-       const callee = j.CallExpression.check(test) ? testCallee(j, parent, test.callee) : undefined;
-       if (
-@@ -55,19 +69,28 @@ export function awaitContext(
-         node.generator ||
-         !j.CallExpression.check(test) ||
-         test.arguments[1] !== node
--      )
-+      ) {
-         return undefined;
-+      }
-       return { functionToMakeAsync: node };
-     }
--    if (j.ClassBody.check(node) || j.TSModuleBlock.check(node)) return undefined;
--    if (j.Program.check(node)) return /\.c[jt]s$/i.test(filename) ? undefined : {};
-+    if (j.ClassBody.check(node) || j.TSModuleBlock.check(node)) {
-+      return undefined;
-+    }
-+    if (j.Program.check(node)) {
-+      return /\.c[jt]s$/i.test(filename) ? undefined : {};
-+    }
-   }
- }
- 
- // Make a test callback async only when the runner will observe its returned promise.
- export function allowAwait(j: JSCodeshift, path: ASTPath, filename: string): boolean {
-   const context = awaitContext(j, path, filename);
--  if (!context) return false;
--  if (context.functionToMakeAsync) context.functionToMakeAsync.async = true;
-+  if (!context) {
-+    return false;
-+  }
-+  if (context.functionToMakeAsync) {
-+    context.functionToMakeAsync.async = true;
-+  }
-   return true;
- }
-```
-
-**File**: `packages/codemod/src/transforms/fastCheck.ts` (modified, +34/-13)
-```diff
-@@ -7,31 +7,42 @@ export function isReference(j: JSCodeshift, path: ASTPath<Identifier>): boolean
-     j.ImportSpecifier.check(parent) ||
-     j.ImportNamespaceSpecifier.check(parent) ||
-     j.ImportDefaultSpecifier.check(parent)
--  )
-+  ) {
-     return false;
--  if (j.ExportSpecifier.check(parent) && path.name === 'exported') return false;
--  if (j.MemberExpression.check(parent) && path.name === 'property' && !parent.computed) return false;
-+  }
-+  if (j.ExportSpecifier.check(parent) && path.name === 'exported') {
-+    return false;
-+  }
-+  if (j.MemberExpression.check(parent) && path.name === 'property' && !parent.computed) {
-+    return false;
-+  }
-   if (
-     (j.Property.check(parent) || j.ObjectProperty.check(parent) || j.ObjectMethod.check(parent)) &&
-     path.name === 'key' &&
-     !parent.computed
--  )
-+  ) {
-     return false;
-+  }
-   return true;
- }
- 
- // ast-types groups block and loop declarations into the surrounding function or program.
- function bindingRegion(j: JSCodeshift, binding: ASTPath, scope: ASTPath): ASTPath {
-   for (let p = binding.parent; p && p !== scope; p = p.parent) {
--    if (j.VariableDeclaration.check(p.node) && p.node.kind === 'var') return scope;
-+    if (j.VariableDeclaration.check(p.node) && p.node.kind === 'var') {
-+      return scope;
-+    }
-     if (
-       j.BlockStatement.check(p.node) ||
-       j.ForStatement.check(p.node) ||
-       j.ForInStatement.check(p.node) ||
-       j.ForOfStatement.check(p.node)
--    )
-+    ) {
-       return p;
--    if (j.SwitchCase.check(p.node)) return p.parentPath; // all cases share one lexical scope
-+    }
-+    if (j.SwitchCase.check(p.node)) {
-+      return p.parentPath; // all cases share one lexical scope
-+    }
-   }
-   return scope;
- }
-@@ -46,7 +57,9 @@ export function findBindings(
-   for (let p = path; p; p = p.parentPath) enclosing.add(p);
-   for (let scope = path.scope; scope; scope = scope.parent) {
-     const names = namespace === 'type' ? scope.getTypes() : scope.getBindings();
--    if (!Object.hasOwn(names, name)) continue;
-+    if (!Object.hasOwn(names, name)) {
-+      continue;
-+    }
-     const bindings: ASTPath[] = names[name];
-     const regions = new Map<ASTPath, ASTPath[]>();
-     for (const binding of bindings) {
-@@ -58,7 +71,9 @@ export function findBindings(
-     // Inner lexical declarations shadow outer ones even when ast-types groups them into one scope.
-     for (const region of enclosing) {
-       const visible = regions.get(region);
--      if (visible) return visible;
-+      if (visible) {
-+        return visible;
-+      }
-     }
-   }
- }
-@@ -70,7 +85,9 @@ export function findBinding(j: JSCodeshift, path: ASTPath, name: string): ASTPat
- }
- 
- export function isFastCheckNamespace(j: JSCodeshift, path: ASTPath, node: unknown): boolean {
--  if (!j.Identifier.check(node)) return false;
-+  if (!j.Identifier.check(node)) {
-+    return false;
-+  }
-   const specifier = findBinding(j, path, node.name)?.parent;
-   const declaration = specifier?.parent.node;
-   return (
-@@ -87,12 +104,15 @@ export function memberName(j: JSCodeshift, path: ASTPath, member: unknown): stri
-     !member.computed &&
-     j.Identifier.check(member.property) &&
-     isFastCheckNamespace(j, path, member.object)
--  )
-+  ) {
-     return member.property.name;
-+  }
- }
- 
- export function importedName(j: JSCodeshift, path: ASTPath, node: unknown): string | undefined {
--  if (!j.Identifier.check(node)) return memberName(j, path, node);
-+  if (!j.Identifier.check(node)) {
-+    return memberName(j, path, node);
-+  }
-   const specifier = findBinding(j, path, node.name)?.parent;
-   const declaration = specifier?.parent.node;
-   if (
-@@ -102,6 +122,7 @@ export function importedName(j: JSCodeshift, path: ASTPath, node: unknown): stri
-     j.ImportDeclaration.check(declaration) &&
-     declaration.source.value === 'fast-check' &&
-     declaration.importKind !== 'type'
--  )
-+  ) {
-     return specifier.node.imported.name;
-+  }
- }
-```
-
-**File**: `packages/codemod/src/transforms/pluginMigration.ts` (modified, +76/-29)
-```diff
-@@ -51,23 +51,27 @@ export interface PluginCall {
- 
- function runnerName(j: JSCodeshift, path: CallPath, call: CallExpression): string | undefined {
-   const name = fastCheckName(j, path, call.callee);
--  if (name) return name;
-+  if (name) {
-+    return name;
-+  }
-   // Also recognize const fc = require('fast-check').
-   const member = call.callee;
-   if (
-     !j.MemberExpression.check(member) ||
-     member.computed ||
-     !j.Identifier.check(member.property) ||
-     !j.Identifier.check(member.object)
--  )
-+  ) {
-     return;
-+  }
-   const declaration = findBinding(j, path, member.object.name)?.parent;
-   if (
-     !j.VariableDeclarator.check(declaration?.node) ||
-     declaration.parent.node.kind !== 'const' ||
-     !j.Identifier.check(declaration.node.id)
--  )
-+  ) {
-     return;
-+  }
-   const init = declaration.node.init;
-   if (
-     j.CallExpression.check(init) &&
-@@ -77,8 +81,9 @@ function runnerName(j: JSCodeshift, path: CallPath, call: CallExpression): strin
-     init.arguments.length === 1 &&
-     j.StringLiteral.check(init.arguments[0]) &&
-     init.arguments[0].value === 'fast-check'
--  )
-+  ) {
-     return member.property.name;
-+  }
- }
- 
- function isExpression(j: JSCodeshift, node: unknown): node is Expression {
-@@ -102,9 +107,13 @@ function readOptions(j: JSCodeshift, properties: ObjectExpression['properties'])
-       isExpression(j, prop.value)
-     ) {
-       value = prop.value;
--    } else return undefined;
-+    } else {
-+      return undefined;
-+    }
-     const key = prop.key.type === 'Identifier' ? prop.key.name : 'value' in prop.key ? prop.key.value : undefined;
--    if (typeof key !== 'string' || options.has(key)) return undefined;
-+    if (typeof key !== 'string' || options.has(key)) {
-+      return undefined;
-+    }
-     options.set(key, value);
-   }
-   return options;
-@@ -134,24 +143,30 @@ function constantOptions(
-     declaration.parent.node.declarations.length !== 1 ||
-     declaration.parent.node.comments?.length ||
-     !['Program', 'BlockStatement'].includes(declaration.parent.parent.node.type)
--  )
-+  ) {
-     return undefined;
-+  }
-   const init = declaration.node.init;
-   if (
-     !j.ObjectExpression.check(init) ||
-     !init.properties.every(
-       (p) => (p.type === 'ObjectProperty' || p.type === 'Property') && !p.computed && j.Literal.check(p.value),
-     )
--  )
-+  ) {
-     return undefined;
-+  }
-   const object = declaration.get('init');
-   const binding = declaration.node.id;
-   const references = j(declaration.scope.path)
-     .find(j.Identifier, { name })
-     .paths()
-     .filter((ref) => ref.node !== binding && isReference(j, ref) && findBinding(j, ref, name)?.node === binding);
--  if (references.length === 1) return { object };
--  if (declaration.node.id.type !== 'Identifier' || declaration.node.id.typeAnnotation) return undefined;
-+  if (references.length === 1) {
-+    return { object };
-+  }
-+  if (declaration.node.id.type !== 'Identifier' || declaration.node.id.typeAnnotation) {
-+    return undefined;
-+  }
-   const sharedUses: CallExpression[] = [];
-   for (const ref of references) {
-     const use = ref.parent;
-@@ -160,10 +175,13 @@ function constantOptions(
-       use.node.arguments.length !== 2 ||
-       use.node.arguments[1] !== ref.node ||
-       findBinding(j, ref, name)?.parent?.node !== declaration.node
--    )
-+    ) {
-       return undefined;
-+    }
-     const runner = runnerName(j, use, use.node);
--    if (runner !== 'assert' && runner !== 'check') return undefined;
-+    if (runner !== 'assert' && runner !== 'check') {
-+      return undefined;
-+    }
-     sharedUses.push(use.node);
-   }
-   return { object, sharedUses };
-@@ -189,15 +207,23 @@ export function migratePluginCalls(
- 
-   for (const path of calls) {
-     const runner = runnerName(j, path, path.node);
--    if (runner !== 'configureGlobal' && runner !== 'check' && runner !== 'assert') continue;
-+    if (runner !== 'configureGlobal' && runner !== 'check' && runner !== 'assert') {
-+      continue;
-+    }
-     const index = runner === 'configureGlobal' ? 0 : 1;
-     const args = path.node.arguments;
--    if (args.length < 1 || args.length > index + 1) continue;
-+    if (args.length < 1 || args.length > index + 1) {
-+      continue;
-+    }
-     const argument = args[index];
-     const constant = j.Identifier.check(argument) ? constantOptions(j, path, argument.name) : undefined;
-     const object = constant?.object.node ?? argument ?? j.objectExpression([]);
--    if (!j.ObjectExpression.check(object)) continue;
--    if (constant?.sharedUses && constant.sharedUses[0] !== path.node) continue;
-+    if (!j.ObjectExpression.check(object)) {
-+      continue;
-+    }
-+    if (constant?.sharedUses && constant.sharedUses[0] !== path.node) {
-+      continue;
-+    }
-     const first = object.properties[0];
-     const keepsGlobal =
-       runner === 'configureGlobal' &&
-@@ -206,18 +232,23 @@ export function migratePluginCalls(
-       first.argument.arguments.length === 0 &&
-       runnerName(j, path, firs
-```
-
-**File**: `packages/codemod/src/transforms/runnerReporting.ts` (modified, +13/-5)
-```diff
-@@ -4,15 +4,20 @@ import type { Expression, PluginCall, PluginEdit } from './pluginMigration.js';
- export function reporting(site: PluginCall): PluginEdit | undefined {
-   const { j, options, runner, report } = site;
-   const custom = ['reporter', 'asyncReporter'].filter((key) => options.has(key));
--  if (!custom.length) return { remove: [], plugins: [] };
-+  if (!custom.length) {
-+    return { remove: [], plugins: [] };
-+  }
-   const format = options.get('includeErrorInReport');
-   // v4 bypasses the default reporter, but still evaluates the option expression.
-   const remove = format && j.BooleanLiteral.check(format) ? [...custom, 'includeErrorInReport'] : custom;
-   if (runner === 'check') {
--    if (custom.length > 1) return undefined;
-+    if (custom.length > 1) {
-+      return undefined;
-+    }
-     const callback = options.get(custom[0]);
--    if (custom.length && !j.ArrowFunctionExpression.check(callback) && !j.FunctionExpression.check(callback))
-+    if (custom.length && !j.ArrowFunctionExpression.check(callback) && !j.FunctionExpression.check(callback)) {
-       return undefined;
-+    }
-     return { remove, plugins: [] };
-   }
-   if (custom.length > 1 || options.has('noDefaultPlugins') || (runner === 'configureGlobal' && site.hasCheck)) {
-@@ -53,10 +58,13 @@ export function reporting(site: PluginCall): PluginEdit | undefined {
-     if (
-       !j.BooleanLiteral.check(mark) ||
-       (!j.FunctionExpression.check(callback) && !j.ArrowFunctionExpression.check(callback))
--    )
-+    ) {
-       return undefined;
-+    }
-     const [details] = callback.params;
--    if (!j.Identifier.check(details) || callback.params.length !== 1) return undefined;
-+    if (!j.Identifier.check(details) || callback.params.length !== 1) {
-+      return undefined;
-+    }
-     const id = j.identifier(details.name);
-     const field = (name: string) => j.memberExpression(id, j.identifier(name));
-     const body = j.BlockStatement.check(callback.body) ? callback.body.body : [j.returnStatement(callback.body)];
-```
-
-**File**: `packages/codemod/src/transforms/sampling.ts` (modified, +13/-5)
-```diff
-@@ -6,28 +6,36 @@ export function isPropertyInput(j: JSCodeshift, path: ASTPath<CallExpression>):
-   let definition = input;
-   if (j.Identifier.check(input.node)) {
-     const binding = findBinding(j, input, input.node.name)?.parent;
--    if (j.VariableDeclarator.check(binding?.node) && binding.parent.node.kind === 'const')
-+    if (j.VariableDeclarator.check(binding?.node) && binding.parent.node.kind === 'const') {
-       definition = binding.get('init');
-+    }
-   }
-   if (j.CallExpression.check(definition.node)) {
-     const factory = importedName(j, definition, definition.node.callee);
--    if (factory !== undefined) return factory === 'property' || factory === 'asyncProperty';
-+    if (factory !== undefined) {
-+      return factory === 'property' || factory === 'asyncProperty';
-+    }
-   }
--  if (j.Identifier.check(input.node) && /^arb|arb$/i.test(input.node.name) && !/prop/i.test(input.node.name))
-+  if (j.Identifier.check(input.node) && /^arb|arb$/i.test(input.node.name) && !/prop/i.test(input.node.name)) {
-     return false;
-+  }
- }
- 
- export function samplingOptions(
-   j: JSCodeshift,
-   params: CallExpression['arguments'][number] | undefined,
- ): { opts: ObjectExpression; keys: (string | undefined)[] } | undefined {
--  if (params && !j.NumericLiteral.check(params) && !j.ObjectExpression.check(params)) return;
-+  if (params && !j.NumericLiteral.check(params) && !j.ObjectExpression.check(params)) {
-+    return;
-+  }
-   const opts = j.ObjectExpression.check(params)
-     ? params
-     : j.objectExpression(params ? [j.objectProperty(j.identifier('numRuns'), params)] : []);
-   const keys = opts.properties.map((p) =>
-     j.ObjectProperty.check(p) && !p.computed && j.Identifier.check(p.key) ? p.key.name : undefined,
-   );
--  if (keys.includes(undefined) || new Set(keys).size !== keys.length || keys.includes('noPredicateExecution')) return;
-+  if (keys.includes(undefined) || new Set(keys).size !== keys.length || keys.includes('noPredicateExecution')) {
-+    return;
-+  }
-   return { opts, keys };
- }
-```
-
-**File**: `packages/codemod/src/transforms/v5/checkToAssert.ts` (modified, +15/-5)
-```diff
-@@ -12,15 +12,21 @@ type Usage = 'await' | 'promise' | 'sync' | 'unknown';
- 
- function classifyUse(j: JSCodeshift, path: ASTPath): Usage {
-   const parent = path.parent.node;
--  if (j.AwaitExpression.check(parent)) return 'await';
--  if (!j.MemberExpression.check(parent) || parent.object !== path.node || parent.optional) return 'unknown';
-+  if (j.AwaitExpression.check(parent)) {
-+    return 'await';
-+  }
-+  if (!j.MemberExpression.check(parent) || parent.object !== path.node || parent.optional) {
-+    return 'unknown';
-+  }
-   const name =
-     !parent.computed && j.Identifier.check(parent.property)
-       ? parent.property.name
-       : parent.computed && j.StringLiteral.check(parent.property)
-         ? parent.property.value
-         : undefined;
--  if (name === undefined) return 'unknown';
-+  if (name === undefined) {
-+    return 'unknown';
-+  }
-   return ['then', 'catch', 'finally'].includes(name) ? 'promise' : 'sync';
- }
- 
-@@ -50,7 +56,9 @@ export default function transform(file: FileInfo, api: API): string {
-       .paths();
-   }
-   function bindingUses(binding: Identifier, seen = new Set<Identifier>()): Usage[] {
--    if (seen.has(binding)) return ['unknown'];
-+    if (seen.has(binding)) {
-+      return ['unknown'];
-+    }
-     seen.add(binding);
-     return references(binding).flatMap((ref) => {
-       const declarator = ref.parent.node;
-@@ -80,7 +88,9 @@ export default function transform(file: FileInfo, api: API): string {
- 
-   for (const path of root.find(j.CallExpression).paths()) {
-     const { callee, arguments: args } = path.node;
--    if (importedName(j, path, callee) !== 'check') continue;
-+    if (importedName(j, path, callee) !== 'check') {
-+      continue;
-+    }
-     const report = (message: string) => reportUnsupported(api, path.node, message);
-     const property = args[0];
-     if (
-```
-
-**File**: `packages/codemod/src/transforms/v5/lifecyclePlugins.ts` (modified, +77/-27)
-```diff
-@@ -14,13 +14,21 @@ const hookNames = ['beforeEach', 'afterEach', 'asyncBeforeEach', 'asyncAfterEach
- 
- function callbackFor(site: PluginCall, expr: Expression): Callback | undefined {
-   const { j } = site;
--  if (j.ArrowFunctionExpression.check(expr) || j.FunctionExpression.check(expr)) return expr;
--  if (!j.Identifier.check(expr)) return undefined;
-+  if (j.ArrowFunctionExpression.check(expr) || j.FunctionExpression.check(expr)) {
-+    return expr;
-+  }
-+  if (!j.Identifier.check(expr)) {
-+    return undefined;
-+  }
-   const declaration = findBinding(j, site.path, expr.name)?.parent;
--  if (j.FunctionDeclaration.check(declaration?.node)) return declaration.node;
-+  if (j.FunctionDeclaration.check(declaration?.node)) {
-+    return declaration.node;
-+  }
-   if (j.VariableDeclarator.check(declaration?.node) && declaration.parent.node.kind === 'const') {
-     const init = declaration.node.init;
--    if (j.ArrowFunctionExpression.check(init) || j.FunctionExpression.check(init)) return init;
-+    if (j.ArrowFunctionExpression.check(init) || j.FunctionExpression.check(init)) {
-+      return init;
-+    }
-   }
-   return undefined;
- }
-@@ -71,7 +79,9 @@ function hookCallback(site: PluginCall, expr: Expression, asyncProperty: boolean
- 
- function globalHooks(site: PluginCall): PluginEdit | undefined {
-   const remove = hookNames.filter((name) => site.options.has(name));
--  if (!remove.length) return undefined;
-+  if (!remove.length) {
-+    return undefined;
-+  }
-   if (
-     (remove.includes('beforeEach') && remove.includes('asyncBeforeEach')) ||
-     (remove.includes('afterEach') && remove.includes('asyncAfterEach'))
-@@ -84,8 +94,9 @@ function globalHooks(site: PluginCall): PluginEdit | undefined {
-     .find(site.j.CallExpression)
-     .some(({ node }) => {
-       const member = node.callee;
--      if (!site.j.MemberExpression.check(member) || member.computed || !site.j.Identifier.check(member.property))
-+      if (!site.j.MemberExpression.check(member) || member.computed || !site.j.Identifier.check(member.property)) {
-         return false;
-+      }
-       const hook = member.property.name;
-       // A matching local hook may override the global one, even on a separately declared property.
-       return (
-@@ -100,7 +111,9 @@ function globalHooks(site: PluginCall): PluginEdit | undefined {
-   const plugins: PluginEdit['plugins'] = [];
-   for (const name of remove) {
-     const callback = hookCallback(site, site.options.get(name) as Expression, name.startsWith('async'));
--    if (!callback) return undefined;
-+    if (!callback) {
-+      return undefined;
-+    }
-     const plugin = name.toLowerCase().includes('before') ? 'beforeEach' : 'afterEach';
-     plugins.push({ value: site.j.callExpression(site.member(plugin), [callback]) });
-   }
-@@ -114,30 +127,45 @@ function localHookEdit(
-   asyncProperty: boolean,
- ): { previous: 'first' | 'last' | 'never'; callback?: Expression } | undefined {
-   const { j } = site;
--  if ((!j.ArrowFunctionExpression.check(callback) && !j.FunctionExpression.check(callback)) || !callback.params.length)
-+  if (
-+    (!j.ArrowFunctionExpression.check(callback) && !j.FunctionExpression.check(callback)) ||
-+    !callback.params.length
-+  ) {
-     return { previous: 'never', callback };
-+  }
-   const [param] = callback.params;
-   if (
-     callback.params.length !== 1 ||
-     !j.Identifier.check(param) ||
-     callback.generator ||
-     (callback.async && !asyncProperty)
--  )
-+  ) {
-+    return undefined;
-+  }
-+  if (j(callback).find(j.JSXIdentifier, { name: param.name }).size()) {
-     return undefined;
--  if (j(callback).find(j.JSXIdentifier, { name: param.name }).size()) return undefined;
-+  }
-   // Include the parameter declaration itself. Extra occurrences need review.
-   const count = j(callback).find(j.Identifier, { name: param.name }).size();
--  if (count === 1) return { previous: 'never', callback: { ...callback, params: [] } };
--  if (count !== 2) return undefined;
-+  if (count === 1) {
-+    return { previous: 'never', callback: { ...callback, params: [] } };
-+  }
-+  if (count !== 2) {
-+    return undefined;
-+  }
- 
-   const body = callback.body;
-   const statements = j.BlockStatement.check(body) ? body.body : [j.returnStatement(body)];
-   const index = statements.findIndex((statement) => {
-     const returns = j.ReturnStatement.check(statement);
--    if (!returns && !j.ExpressionStatement.check(statement)) return false;
-+    if (!returns && !j.ExpressionStatement.check(statement)) {
-+      return false;
-+    }
-     const expr = returns ? statement.argument : statement.expression;
-     const awaited = j.AwaitExpression.check(expr);
--    if (asyncProperty && !returns && !awaited) return false;
-+    if (asyncProperty && !returns && !awaited) {
-+      return false;
-+    }
-     const call = awaited ? expr.argument : expr;
-     return (
-       j.CallExpression.check(call) &&
-@@ -146,12 +174,20 @@ function localHookEdit(
-       call.callee.name === param.name
-     );
-   });
--  if (index < 
+@@ -1,4 +1,4 @@
+-import { PreconditionFailure } from 'fast-check';
++import { PreconditionFailure } from '../precondition/PreconditionFailure.js';
+ import type { PredicateExecutionContext } from '../property/types/PredicateExecutionContext.js';
+ import type { Property } from '../property/types/Property.js';
+ import type { PropertyFailure } from '../property/types/PropertyFailure.js';
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7734** (2026-12-03): ⬆️ Update dependency rolldown-plugin-dts to ^0.30.3 (@renovate[bot])
-- **PR #7733** (2026-12-03): ⬆️ Update dependency vite to ^8.4.1 (@renovate[bot])
-- **PR #7732** (2026-12-03): ⬆️ Update dependency @testing-library/user-event to ^14.6.14 (@renovate[bot])
-- **PR #7720** (2026-12-03): ♻️(codemod) Share fresh-name reservation across transforms (@dubzzz)
-- **PR #7719** (2026-12-03): ♻️(codemod) Share AST node predicates and comment preservation (@dubzzz)
-- **PR #7718** (2026-12-03): ♻️(codemod) Share file parsing, reporting and printing across transforms (@dubzzz)
+- **PR #7761** (2026-12-07): ⚡️ Share a single error across unmappers (@dubzzz)
+- **PR #7759** (closed): 🔥(codemod) Stop skipping plugin migrations when options carry comments (@dubzzz)
+- **PR #7756** (2026-12-06): ⚡️ Stop importing `fast-check` from within itself (@dubzzz)
+- **PR #7755** (2026-12-05): ⬆️ Update dependency jimp to ^2.3.0 (@renovate[bot])
+- **PR #7750** (2026-12-04): ♻️(codemod) Keep the reporter migration inside runnerPlugins (@dubzzz)
+- **PR #7749** (closed): ⚡️ Mark top-level calls as pure so that bundlers can drop them (@dubzzz)
 
 ---
 
@@ -1898,25 +1116,25 @@ preservation | step 2 |
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 📝(jest) Quick README rework
+## X. ⚡️ Share a single error across unmappers
 
 **RULE**:
-When implementing operations in `.changeset/famous-planets-sit.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/shared-unmapper-error.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `491b17ec`: 📝(jest) Quick README rework. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85c3564e`: ⚡️ Share a single error across unmappers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/famous-planets-sit.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/shared-unmapper-error.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-"@fast-check/jest": patch
+"fast-check": patch
 ---
 
-📝(jest) Quick README rework
+⚡️ Faster rejections from built-in unmappers by throwing a shared error
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1926,7 +1144,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `491b17ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85c3564e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

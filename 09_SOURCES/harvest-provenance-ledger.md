@@ -16988,3 +16988,7 @@ Every entry in this ledger must capture:
 | `learn-github-mochajs-mocha` | `https://github.com/mochajs/mocha` | `2bf2b2c2` | Multi-dimensional audit evidence | 2026-12-07T19:03:32.531Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `aa6cb272` | Multi-dimensional audit evidence | 2026-12-07T19:03:39.706Z |
 | `learn-dom-d-ae625806` | `project://hf-blackfrost-ai-cyber-frost-35b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | 2026-12-07T19:04:12.866Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `2ad2e047` | Multi-dimensional audit evidence | 2026-12-07T19:14:43.369Z |
+| `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `85c3564e` | Multi-dimensional audit evidence | 2026-12-07T19:14:46.217Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d4b88790` | Multi-dimensional audit evidence | 2026-12-07T19:14:50.600Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `37e76316` | Multi-dimensional audit evidence | 2026-12-07T19:14:54.886Z |

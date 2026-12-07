@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T19:04:17.723Z",
+  "last_updated": "2026-12-07T19:15:04.035Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-07T16:21:49.258Z",
@@ -403,7 +403,7 @@
       "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
-      "processed_at": "2026-12-03T19:16:53.904Z",
+      "processed_at": "2026-12-07T19:14:58.699Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -473,7 +473,7 @@
       "staged_for_review": 1
     },
     "loft-sh-vcluster-learnings.md": {
-      "processed_at": "2026-12-04T23:15:04.887Z",
+      "processed_at": "2026-12-07T19:15:02.517Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1278,7 +1278,7 @@
       "staged_for_review": 0
     },
     "dubzzz-fast-check-learnings.md": {
-      "processed_at": "2026-12-03T12:19:33.704Z",
+      "processed_at": "2026-12-07T19:15:00.285Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4563,7 +4563,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8721,
+  "total_dossiers_evaluated": 8724,
   "total_canonical_promoted": 810,
-  "total_staged_for_review": 6570
+  "total_staged_for_review": 6573
 }
