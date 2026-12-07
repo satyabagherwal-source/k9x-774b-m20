@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-56QC",
-    "timestamp": "2026-12-05T02:14:54.036Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-5A4E",
     "timestamp": "2026-12-05T02:14:58.430Z",
     "repository": "milvus-io/milvus",
@@ -7490,6 +7475,21 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "818ed67bb03a6ac18841d244e3760504e842828295b4c2b8d7c96a10271b02dd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-FM00",
+    "timestamp": "2026-12-07T06:10:17.760Z",
+    "repository": "valeriansaliou/sonic",
+    "learningId": "learn-github-valeriansaliou-sonic",
+    "contentHash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

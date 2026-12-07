@@ -7203,10 +7203,10 @@
     "repository": "valeriansaliou/sonic",
     "platform": "github",
     "sourceUrl": "https://github.com/valeriansaliou/sonic",
-    "sourceVersion": "f16560b6",
+    "sourceVersion": "45c3cffb",
     "license": "MPL-2.0",
-    "contentHash": "2df03a4b810ecf07a7d30d7ab1465057ee10b52fbce7b2a0ea4ac69d5154dfc4",
-    "lastHarvestedAt": "2026-10-31T08:28:11.687Z",
+    "contentHash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
+    "lastHarvestedAt": "2026-12-07T06:10:17.766Z",
     "learningId": "learn-github-valeriansaliou-sonic"
   },
   "bgreenwell-doxx": {

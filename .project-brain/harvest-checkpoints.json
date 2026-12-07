@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T05:54:44.473Z",
+  "last_updated": "2026-12-07T06:10:17.779Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10851,14 +10851,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-valeriansaliou-sonic",
-      "content_hash": "2df03a4b810ecf07a7d30d7ab1465057ee10b52fbce7b2a0ea4ac69d5154dfc4",
-      "verified_at": "2026-10-31T08:28:11.695Z",
+      "content_hash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
+      "verified_at": "2026-12-07T06:10:17.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-31T08:28:11.695Z"
+      "last_updated": "2026-12-07T06:10:17.778Z"
     },
     "bgreenwell/doxx": {
       "repository": "bgreenwell/doxx",

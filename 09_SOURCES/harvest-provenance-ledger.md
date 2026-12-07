@@ -16839,3 +16839,4 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `84e77999` | Multi-dimensional audit evidence | 2026-12-07T05:32:45.240Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `202101f2` | Multi-dimensional audit evidence | 2026-12-07T05:54:31.066Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b8239997` | Multi-dimensional audit evidence | 2026-12-07T05:54:44.460Z |
+| `learn-github-valeriansaliou-sonic` | `https://github.com/valeriansaliou/sonic` | `45c3cffb` | Multi-dimensional audit evidence | 2026-12-07T06:10:17.766Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T05:54:53.974Z",
-  "total_records": 3552,
+  "last_updated": "2026-12-07T06:10:28.026Z",
+  "total_records": 3554,
   "domains": {
     "A": {
       "total": 34,
@@ -2099,7 +2099,7 @@
       ]
     },
     "H": {
-      "total": 898,
+      "total": 900,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2998,7 +2998,9 @@
         "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-core-invariants",
         "domain_intelligence-technical-construction-intelligence-bytepioneer-ai-codex-host-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-core-invari",
-        "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c"
+        "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c",
+        "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian"
       ]
     },
     "I": {
@@ -16343,8 +16345,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "80517e768640932d43e31bf391d407f2a314f380296c5ce2d06ac851d67370c0",
-      "created_at": "2026-12-07T05:54:53.974Z"
+      "content_hash": "112e72b5a259bf0d487fd71ebecc8b18d60a252d575827e372fdec88f2a498a5",
+      "created_at": "2026-12-07T06:10:28.026Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -34682,8 +34684,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0b73f8c1986dfddf2fbc8eb3c00828252d171bb642a9eb33c5e4e3c6cac497b8",
-      "created_at": "2026-12-07T05:54:50.136Z"
+      "content_hash": "f3ed56db2e01d3eb3e6226b9dd458a41d17603f0aa18e0bc2851fea7bbdab61a",
+      "created_at": "2026-12-07T06:10:25.826Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -61887,6 +61889,24 @@
       "repository": "scrapy-plugins-scrapy-playwright-learnings",
       "content_hash": "108e8fecd60a0a6cfca17cc8810325b78e1e2ace465a4acf4359f5fce2b5d8c5",
       "created_at": "2026-12-07T05:04:23.057Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: valeriansaliou/sonic Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-valeriansaliou-sonic-technical-construction-intelligence-valeriansaliou-sonic-co.md",
+      "repository": "valeriansaliou/sonic",
+      "content_hash": "883bc725bf78a11c16f30e5ce1732e2141cf79292f694226b871f8c4458197fe",
+      "created_at": "2026-12-07T06:10:18.560Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: valeriansaliou-sonic-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-valeriansaliou-sonic-learnings-technical-construction-intelligence-valeriansalio.md",
+      "repository": "valeriansaliou-sonic-learnings",
+      "content_hash": "d7e4817d940741b1b279ac2d83bb1febc551a55af2105f237c4bcd934a82403f",
+      "created_at": "2026-12-07T06:10:23.695Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T05:54:51.343Z",
+  "updated_at": "2026-12-07T06:10:22.825Z",
   "stats": {
-    "total_discovered": 15190,
-    "approved_pending_harvest": 14439,
+    "total_discovered": 15195,
+    "approved_pending_harvest": 14444,
     "harvested_count": 0,
     "rejected_count": 751,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14434,
+      "COMMUNITY_AND_EXPERT": 14439,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -328953,6 +328953,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-A629B10E8A3F": {
+      "id": "SRC-A629B10E8A3F",
+      "url": "https://github.com/valeriansaliou/sonic",
+      "title": "https://github.com/valeriansaliou/sonic",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:10:22.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+        "fileName": "valeriansaliou-sonic-learnings.md"
+      }
+    },
+    "SRC-06CDEAB51721": {
+      "id": "SRC-06CDEAB51721",
+      "url": "https://github.com/valeriansaliou/sonic/issues/405",
+      "title": "https://github.com/valeriansaliou/sonic/issues/405",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:10:22.310Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+        "fileName": "valeriansaliou-sonic-learnings.md"
+      }
+    },
+    "SRC-5A27529AA3FE": {
+      "id": "SRC-5A27529AA3FE",
+      "url": "https://github.com/FrontMage/sonic_client",
+      "title": "https://github.com/FrontMage/sonic_client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:10:22.481Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+        "fileName": "valeriansaliou-sonic-learnings.md"
+      }
+    },
+    "SRC-D32332695F61": {
+      "id": "SRC-D32332695F61",
+      "url": "https://github.com/FrontMage",
+      "title": "https://github.com/FrontMage",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:10:22.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+        "fileName": "valeriansaliou-sonic-learnings.md"
+      }
+    },
+    "SRC-24EB39BCFB1E": {
+      "id": "SRC-24EB39BCFB1E",
+      "url": "https://crates.io/crates/sonic_client",
+      "title": "https://crates.io/crates/sonic_client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T06:10:22.825Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+        "fileName": "valeriansaliou-sonic-learnings.md"
       }
     }
   }

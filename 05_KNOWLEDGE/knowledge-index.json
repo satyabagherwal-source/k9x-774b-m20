@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T05:54:54.296Z",
-  "total_verified_learnings": 9244,
+  "last_updated": "2026-12-07T06:10:28.361Z",
+  "total_verified_learnings": 9245,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31764,
+  "total_items": 31769,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4235ba0c6787ecf4e9e1541e45a3aa60213f62eaa08aff93f2ed4623edfd7e6",
+      "content_hash": "db867524c75cccf5c1ee59fd2143b4cf45f0abec21028677e69fee5570a5203e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:54:50.490Z"
+      "persisted_at": "2026-12-07T06:10:26.177Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b05380d7b105b3b7b519cc6f82d18d58e475cbc8cf76dd27a3f08610726c478",
+      "content_hash": "92f8148cb2fae49a22fd60a1d229b424b73ab4221f72f3181e6707be724e2e11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:54:50.780Z"
+      "persisted_at": "2026-12-07T06:10:26.473Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -233223,9 +233223,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "80517e768640932d43e31bf391d407f2a314f380296c5ce2d06ac851d67370c0",
+      "content_hash": "112e72b5a259bf0d487fd71ebecc8b18d60a252d575827e372fdec88f2a498a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:54:53.974Z"
+      "persisted_at": "2026-12-07T06:10:28.026Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233235,9 +233235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d2712fe2a852ed46752882c4f320116d3966022ce60573a154d5d130f965cfa",
+      "content_hash": "ed21cd7285b7cb5a97db9f6af5d1c39376bcb1807b1a4f8696c6cd8f4fe0f7a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:54:54.296Z"
+      "persisted_at": "2026-12-07T06:10:28.361Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -253095,26 +253095,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "911faff3",
+      "source_url": "https://github.com/valeriansaliou/sonic",
+      "source_version": "45c3cffb",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T16:20:05.387Z"
+      "verified_at": "2026-12-07T06:10:17.367Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KTGJ-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQB5-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "ontos-ai-knowhere-learnings",
+      "repository": "valeriansaliou-sonic-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb0e41510e26a98d029fb5167896a3e0eeadad1350c7af4622f351e72760e94a",
+      "content_hash": "5130bd2522a25b273241ca75ef5e8eb42bd549b581fe86e9f5a2284a719c8424",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T16:20:10.915Z"
+      "persisted_at": "2026-12-07T06:10:23.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -309038,9 +309038,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b73f8c1986dfddf2fbc8eb3c00828252d171bb642a9eb33c5e4e3c6cac497b8",
+      "content_hash": "f3ed56db2e01d3eb3e6226b9dd458a41d17603f0aa18e0bc2851fea7bbdab61a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:54:50.136Z"
+      "persisted_at": "2026-12-07T06:10:25.826Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -358864,13 +358864,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VSXZ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FTNK-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "22496619cd596b3d682acca37bb70fb3826119207a4cbfe2b0cc8aaa79ef1d7a",
+      "content_hash": "9d545a5f15ec3e97b997d671233a0e411c8bb5db4b9c84e8e38236f74ef1a713",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:54:53.639Z"
+      "persisted_at": "2026-12-07T06:10:27.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -441304,13 +441304,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VPYW-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRYE-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d9e74912c588ef4050d05a8fe2cd37866828c1f4ee0f114ea26a96c7630e423",
+      "content_hash": "e1ecc4546d9b980cd7e3f04b1c5bc944585cb6c1f1bdaba4b4ac37ef33fb6426",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T05:54:49.786Z"
+      "persisted_at": "2026-12-07T06:10:25.478Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -441323,6 +441323,87 @@
       "content_hash": "11e7ebb9edcff2c541ee84319757bfd81d8ae1d8deeb622cd2e880af3737155b",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T05:54:51.821Z"
+    },
+    "learn-github-valeriansaliou-sonic": {
+      "learning_id": "learn-github-valeriansaliou-sonic",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "valeriansaliou/sonic",
+      "repository": "valeriansaliou/sonic",
+      "slug": "valeriansaliou-sonic",
+      "platform": "github",
+      "source_url": "https://github.com/valeriansaliou/sonic",
+      "source_version": "45c3cffb",
+      "content_hash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
+      "dossier_path": "07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T06:10:17.367Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-valeriansaliou-sonic-technical-construction-intelligence-valeriansaliou-sonic-co.md",
+      "title": "Technical Construction Intelligence: valeriansaliou/sonic Core Invariants",
+      "repository": "valeriansaliou/sonic",
+      "source_version": "45c3cffb",
+      "content_hash": "883bc725bf78a11c16f30e5ce1732e2141cf79292f694226b871f8c4458197fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T06:10:18.560Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-valeriansaliou-sonic": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-valeriansaliou-sonic",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/valeriansaliou-sonic-verification-protocol-empirical-defect-shield-for-valerians.md",
+      "title": "Verification Protocol: Empirical Defect Shield for valeriansaliou/sonic",
+      "repository": "valeriansaliou/sonic",
+      "source_version": "45c3cffb",
+      "content_hash": "f643bb40c2e51e9f54d29c37be89fc6ee46bc74e4e1a88e8974239743fc6319d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T06:10:18.897Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-valeriansaliou-sonic-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-valeriansaliou-sonic-learnings-technical-construction-intelligence-valeriansalio.md",
+      "title": "Technical Construction Intelligence: valeriansaliou-sonic-learnings Core Invariants",
+      "repository": "valeriansaliou-sonic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7e4817d940741b1b279ac2d83bb1febc551a55af2105f237c4bcd934a82403f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T06:10:23.695Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-valeriansaliou-sonic-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-valeriansaliou-sonic-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/valeriansaliou-sonic-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for valeriansaliou-sonic-learnings",
+      "repository": "valeriansaliou-sonic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e497dcbbef33bb1937b43569a459aa5f53010e5f29e012d99912b25470716fb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T06:10:24.046Z"
     }
   },
   "ai-builder-brain": {
