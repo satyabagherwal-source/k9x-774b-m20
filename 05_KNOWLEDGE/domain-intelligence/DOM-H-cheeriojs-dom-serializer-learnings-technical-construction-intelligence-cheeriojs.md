@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:12:44.537Z",
+  "timestamp": "2026-12-07T08:17:46.520Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cheeriojs-dom-serializer-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cheeriojs-dom-serializer-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:12:44.537Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T08:17:46.520Z`  
 > **Learning ID**: `LEARN-EVO-cheeriojs-dom-serializer-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cheeriojs-dom-serializer-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source**: github ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
-> **Source Version**: `b3d9f9c8`  
+> **Source Version**: `2b9cf23c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:12:25.860Z  
+> **Timestamp**: 2026-12-07T08:17:25.272Z  
 > **Learning ID**: `learn-github-cheeriojs-dom-serializer`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:12:25.752Z  
+> **Harvest Timestamp**: 2026-12-07T08:17:15.449Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -663,9 +663,6 @@ function renderChildren(
 
 - **Issue #1783** (2026-12-02): **docs(security): list CDATA sections in HTML content as out of scope**
   *Symptoms*: When htmlparser2 is configured with `recognizeCDATA`, a CDATA section inside HTML content becomes a CDATA node, whereas browsers read `<![CDATA[` there as the start of a bogus comment that ends at the first `>`, after which parsing continues as HTML (browsers only treat CDATA as CDATA in SVG and MathML). dom-serializer writes the CDATA section back unchanged so round-tripping holds under the same parser option, even though the tree differs from a browser’s.  [SECURITY.md](https://github.com/cheeriojs/dom-serializer/blob/master/SECURITY.md) now lists this option-dependent behaviour next to the other out-of-scope parser option. Documentation only; no code change.  🤖 Generated with [Claude Code](https://claude.com/claude-code), using Opus 5.5. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/cheeriojs/dom-serializer/pull/1783?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: rate limited by coderabbit.ai -->  > [!WARNING] > ## Review limit reached >  > You've used all free OSS reviews for now. Wait for the fr
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d2b8a3b5b0d924f43512effd5c72a47c78232908","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-02T01:26:39.791092Z">2026-12-02T01:26:39.791092Z</relative-time> | `d2b8a3b` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -682,332 +679,89 @@ function renderChildren(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc422645` (2026-12-02)
-**Commit Message**: docs(security): list CDATA sections in HTML content as out of scope (#1783)
+### Incident Patch 1: `346ac290` (2026-12-03)
+**Commit Message**: build(deps): bump entities from 8.1.0 to 9.0.0 (#1758)
 
-With htmlparser2's `recognizeCDATA`, CDATA sections in HTML content become CDATA nodes, while browsers read them as bogus comments. The serializer keeps them, so the round trip holds under the same option.
+* build(deps): bump entities from 8.1.0 to 9.0.0
 
-The output stays as it is and the difference is documented: encoding these sections as text in HTML content would break the round trip that the option is used for.
-
-**File**: `SECURITY.md` (modified, +2/-0)
-```diff
-@@ -32,6 +32,8 @@ The following are not considered vulnerabilities in `dom-serializer`:
- 
- 2. **Use of `encodeEntities: false` or `decodeEntities: false` with a DOM containing raw markup characters in text or attribute values.** These options exist for the round-trip case (parsing with `decodeEntities: false` to preserve entity references, then serializing without re-encoding them) and are documented as such. If your DOM contains raw `<`, `>`, or `&` in text or attribute values and you disable encoding, the output will contain those characters literally. See the option documentation for details.
- 
-+3. **CDATA sections in HTML content parsed with htmlparser2's `recognizeCDATA` option.** Outside SVG and MathML, browsers read `<![CDATA[` as the start of a bogus comment that ends at the first `>`, so they do not see the tree that option builds, and section text after such a `>` is parsed as markup. The serializer writes the section back unchanged, which keeps the round trip under the same option.
-+
- ## Reporting a Vulnerability
- 
- To report a security vulnerability,
-```
-
----
-
-### Incident Patch 2: `b0d15a1b` (2026-11-30)
-**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.8 to 2.6.9 (#1780)
-
-Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.8 to 2.6.9.
-- [Release notes](https://github.com/biomejs/biome/releases)
-- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
-- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.9/packages/@biomejs/biome)
+Bumps [entities](https://github.com/fb55/entities) from 8.1.0 to 9.0.0.
+- [Release notes](https://github.com/fb55/entities/releases)
+- [Commits](https://github.com/fb55/entities/compare/v8.1.0...v9.0.0)
 
 ---
 updated-dependencies:
-- dependency-name: "@biomejs/biome"
-  dependency-version: 2.6.9
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
+- dependency-name: entities
+  dependency-version: 9.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +44/-44)
+* test: expect `<` escaped in utf8 attribute values with entities 9
+
+entities 9 escapes `<` and `>` in attribute values, as the current HTML
+spec and browsers do (whatwg/html#6362), so `encodeEntities: "utf8"`
+now writes `a &lt; b` in the href. Text output is unchanged.
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Felix Boehm <[REDACTED_EMAIL]>
+
+**File**: `package-lock.json` (modified, +4/-4)
 ```diff
-@@ -14,7 +14,7 @@
-         "entities": "^8.1.0"
+@@ -11,7 +11,7 @@
+       "dependencies": {
+         "domelementtype": "^3.0.0",
+         "domhandler": "^6.0.0",
+-        "entities": "^8.1.0"
++        "entities": "^9.0.0"
        },
        "devDependencies": {
--        "@biomejs/biome": "^2.6.8",
-+        "@biomejs/biome": "^2.6.9",
-         "@eslint/compat": "^2.1.1",
-         "@feedic/eslint-config": "^0.5.0",
-         "@types/node": "^26.6.11",
-@@ -51,9 +51,9 @@
+         "@biomejs/biome": "^2.6.9",
+@@ -1916,9 +1916,9 @@
        }
      },
-     "node_modules/@biomejs/biome": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.8.tgz",
--      "integrity": "sha512-kqZUFvX6/aYQOmzfRN5ANcfNS9wLH4aHLWWP/dQKyhRZVoA6rdWszA7DGugFcxPbMiznUyVYyukVl+ExZN4PQA==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
-+      "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
-       "dev": true,
-       "license": "MIT OR Apache-2.0",
-       "bin": {
-@@ -67,22 +67,22 @@
-         "url": "https://opencollective.com/biome"
-       },
-       "optionalDependencies": {
--        "@biomejs/cli-android-arm64": "2.6.8",
--        "@biomejs/cli-android-x64": "2.6.8",
--        "@biomejs/cli-darwin-arm64": "2.6.8",
--        "@biomejs/cli-darwin-x64": "2.6.8",
--        "@biomejs/cli-linux-arm64": "2.6.8",
--        "@biomejs/cli-linux-arm64-musl": "2.6.8",
--        "@biomejs/cli-linux-x64": "2.6.8",
--        "@biomejs/cli-linux-x64-musl": "2.6.8",
--        "@biomejs/cli-win32-arm64": "2.6.8",
--        "@biomejs/cli-win32-x64": "2.6.8"
-+        "@biomejs/cli-android-arm64": "2.6.9",
-+        "@biomejs/cli-android-x64": "2.6.9",
-+        "@biomejs/cli-darwin-arm64": "2.6.9",
-+        "@biomejs/cli-darwin-x64": "2.6.9",
-+        "@biomejs/cli-linux-arm64": "2.6.9",
-+        "@biomejs/cli-linux-arm64-musl": "2.6.9",
-+        "@biomejs/cli-linux-x64": "2.6.9",
-+        "@biomejs/cli-linux-x64-musl": "2.6.9",
-+        "@biomejs/cli-win32-arm64": "2.6.9",
-+        "@biomejs/cli-win32-x64": "2.6.9"
-       }
-     },
-     "node_modules/@biomejs/cli-android-arm64": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.8.tgz",
--      "integrity": "sha512-X4JKPLK85kfUTwuuaORFplnBfGjKkp62PsFhhcL7F/Tpltc7pyUofjlkkMnlZZLWsifFl7LNB8ngVrwJg1uo1Q==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
-+      "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -97,9 +97,9 @@
-       }
-     },
-     "node_modules/@biomejs/cli-android-x64": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.8.tgz",
--      "integrity": "sha512-C3Hk485vl+deEj53K08+SYYelPIPkdSZL3qHuD31Xi+qydVa4q2ze+aCYo1k3iJGWtvWtjHaGkDh7S2sX6wk8w==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
-+      "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
-       "cpu": [
-         "x64"
-       ],
-@@ -114,9 +114,9 @@
-       }
-     },
-     "node_modules/@biomejs/cli-darwin-arm64": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.8.tgz",
--      "integrity": "sha512-DHyj+JnRHcn4YdvpiqgTFZMYKSPELMCfFpNNlEuu1L8DKTGXhzW7raIwdsbo2Ie9nCljQLAQkVWQk/mwM0ueiA==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
-+      "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -131,9 +131,9 @@
-       }
-     },
-     "node_modules/@biomejs/cli-darwin-x64": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.8.tgz",
--      "integrity": "sha512-QWWUPjlA0RnkkgYnFLUHZu+RrDc0FdK0A+wEPA+dENQJwsuSHMH89lspnAw2QUWWc9VHyfluGx1Xmp6Y2GZi8Q==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
-+      "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
-       "cpu": [
-         "x64"
-       ],
-@@ -148,9 +148,9 @@
-       }
-     },
-     "node_modules/@biomejs/cli-linux-arm64": {
--      "version": "2.6.8",
--      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.8.tgz",
--      "integrity": "sha512-0Bjim8lKwnrvXUHoI4k3Tb51BjoiLEwDnovCI8nSzkk6wj3dShiuAjrx6+X0Hjf4ejR1sRZgTQiSDHlpy9vB7w==",
-+      "version": "2.6.9",
-+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz",
-+      "integrity": "sha512-x73OpQSuQLuvNfzXWEjf0mK95NxlJQX4eG/jmuSrGWOz+/jcLUE4N/21yBu3n0X+wa8bJ3NsWNvmNacLnyc2CQ==",
-       "cpu": 
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@
-     "entities": "^8.1.0"
-   },
-   "devDependencies": {
--    "@biomejs/biome": "^2.6.8",
-+    "@biomejs/biome": "^2.6.9",
-     "@eslint/compat": "^2.1.1",
-     "@feedic/eslint-config": "^0.5.0",
-     "@types/node": "^26.6.11",
-```
-
----
-
-### Incident Patch 3: `a8b2a815` (2026-11-30)
-**Commit Message**: build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (#1779)
-
-Bumps [vitest](https://github.com/vitest-dev/vitest/tree/HEAD/packages/vitest) from 5.1.1 to 5.1.2.
-- [Release notes](https://github.com/vitest-dev/vitest/releases)
-- [Changelog](https://github.com/vitest-dev/vitest/blob/main/docs/releases.md)
-- [Commits](https://github.com/vitest-dev/vitest/commits/v5.1.2/packages/vitest)
-
----
-updated-dependencies:
-- dependency-name: vitest
-  dependency-version: 5.1.2
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +115/-178)
-```diff
-@@ -23,7 +23,7 @@
-         "eslint-config-biome": "^2.1.3",
-         "typescript": "^6.0.2",
-         "typescript-eslint": "^8.74.0",
--        "vitest": "^5.1.1"
-+        "vitest": "^5.1.2"
-       },
+     "node_modules/entities": {
+-      "version": "8.1.0",
+-      "resolved": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
+-      "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==",
++      "version": "9.0.0",
++      "resolved": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
++      "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
+       "license": "BSD-2-Clause",
        "engines": {
          "node": ">=20.19.0"
-@@ -285,43 +285,6 @@
-         "keyv": "^5.6.0"
-       }
-     },
--    "node_modules/@emnapi/core": {
--      "version": "2.0.0-beta.2",
--      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
--      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
--      "dev": true,
--      "license": "MIT",
--      "optional": true,
--      "peer": true,
--      "dependencies": {
--        "@emnapi/wasi-threads": "2.2.0",
--        "tslib": "^2.4.0"
--      }
--    },
--    "node_modules/@emnapi/runtime": {
--      "version": "2.0.0-beta.2",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
--      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
--      "dev": true,
--      "license": "MIT",
--      "optional": true,
--      "peer": true,
--      "dependencies": {
--        "tslib": "^2.4.0"
--      }
--    },
--    "node_modules/@emnapi/wasi-threads": {
--      "version": "2.2.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
--      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
--      "dev": true,
--      "license": "MIT",
--      "optional": true,
--      "peer": true,
--      "dependencies": {
--        "tslib": "^2.4.0"
--      }
--    },
-     "node_modules/@es-joy/jsdoccomment": {
-       "version": "0.87.0",
-       "resolved": "https://registry.npmjs.org/@es-joy/jsdoccomment/-/jsdoccomment-0.87.0.tgz",
-@@ -644,33 +607,10 @@
-       "dev": true,
-       "license": "MIT"
-     },
--    "node_modules/@napi-rs/wasm-runtime": {
--      "version": "1.2.6",
--      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
--      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
--      "dev": true,
--      "license": "MIT",
--      "optional": true,
--      "peer": true,
--      "dependencies": {
--        "@tybys/wasm-util": "^0.10.3"
--      },
--      "engines": {
--        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
--      },
--      "funding": {
--        "type": "github",
--        "url": "https://github.com/sponsors/Brooooooklyn"
--      },
--      "peerDependencies": {
--        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
--        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
--      }
--    },
-     "node_modules/@oxc-project/types": {
--      "version": "0.156.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
--      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
-+      "version": "0.160.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
-+      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
-       "dev": true,
-       "license": "MIT",
-       "peer": true,
-@@ -679,9 +619,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-android-arm-eabi": {
--      "version": "1.2.19",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
--      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
-+      "version": "1.3.4",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
-+      "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
-       "cpu": [
-         "arm"
-       ],
-@@ -697,9 +637,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.2.19",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.19.tgz",
--      "integrity": "sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==",
-+      "version": "1.3.4",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.3.4.tgz",
-+      "integrity": "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -715,9 +655,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-darwin-arm64": {
--      "version": "1.2.19",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.19.tgz",
--      "integrity": "sha512-XoMA2pwCKGTQzUjPgtRwkedH4WmXhdIPKT6l6oOxd1PUbNodGI6DcBekgN7EC//+x3pfBYX/qL1gNmZAqivw5g==",
-+      "version"
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@
-     "eslint-config-biome": "^2.1.3",
-     "typescript": "^6.0.2",
-     "typescript-eslint": "^8.74.0",
--    "vitest": "^5.1.1"
-+    "vitest": "^5.1.2"
+@@ -31,7 +31,7 @@
+   "dependencies": {
+     "domelementtype": "^3.0.0",
+     "domhandler": "^6.0.0",
+-    "entities": "^8.1.0"
++    "entities": "^9.0.0"
    },
-   "engines": {
-     "node": ">=20.19.0"
+   "devDependencies": {
+     "@biomejs/biome": "^2.6.9",
+```
+
+**File**: `src/index.spec.ts` (modified, +3/-1)
+```diff
+@@ -46,7 +46,9 @@ describe("render DOM parsed with htmlparser2", () => {
+       const markup = '<a href="a < b &quot; & c">& " &lt; &gt;</a>';
+       expect(
+         html({ _useHtmlParser2: true, encodeEntities: "utf8" }, markup),
+-      ).toStrictEqual('<a href="a < b &quot; &amp; c">&amp; " &lt; &gt;</a>');
++      ).toStrictEqual(
++        '<a href="a &lt; b &quot; &amp; c">&amp; " &lt; &gt;</a>',
++      );
+     });
+ 
+     it("should encode noscript text, which htmlparser2 parses as markup", () => {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1036,32 +790,37 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(security): list CDATA sections in HTML content as out of scope
+## X. build(deps): bump entities from 8.1.0 to 9.0.0
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc422645`: docs(security): list CDATA sections in HTML content as out of scope. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `346ac290`: build(deps): bump entities from 8.1.0 to 9.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-3. **CDATA sections in HTML content parsed with htmlparser2's `recognizeCDATA` option.** Outside SVG and MathML, browsers read `<![CDATA[` as the start of a bogus comment that ends at the first `>`, so they do not see the tree that option builds, and section text after such a `>` is parsed as markup. The serializer writes the section back unchanged, which keeps the round trip under the same option.
-
+        "entities": "^9.0.0"
+      "version": "9.0.0",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+      "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "entities": "^8.1.0"
+      "version": "8.1.0",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
+      "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc422645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `346ac290` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

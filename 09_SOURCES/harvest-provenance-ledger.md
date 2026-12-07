@@ -16863,3 +16863,5 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `96c8744a` | Multi-dimensional audit evidence | 2026-12-07T07:50:44.889Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `7f0b086d` | Multi-dimensional audit evidence | 2026-12-07T07:50:50.700Z |
 | `learn-dom-d-3998706f` | `project://hf-sc117-qwen4-35b-a3b-abliterated-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | 2026-12-07T07:51:31.460Z |
+| `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `2b9cf23c` | Multi-dimensional audit evidence | 2026-12-07T08:17:26.894Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `49160838` | Multi-dimensional audit evidence | 2026-12-07T08:17:41.112Z |

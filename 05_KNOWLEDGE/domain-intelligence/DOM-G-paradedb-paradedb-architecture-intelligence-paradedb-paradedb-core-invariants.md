@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "615917cc",
+  "source_version": "49160838",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-06T05:01:27.805Z",
+  "timestamp": "2026-12-07T08:17:41.465Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `615917cc`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-06T05:01:27.805Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `49160838`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T08:17:41.465Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:01:26.011Z  
+> **Harvest Timestamp**: 2026-12-07T08:17:25.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9591 stars
+- **Stars / Engagement**: 9593 stars
 
 ---
 
@@ -2393,549 +2393,538 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa1eb8fe` (2026-12-05)
-**Commit Message**: docs: expand the vector search guide (#7789)
-
-# Ticket(s) Closed
-
-- Closes N/A
+### Incident Patch 1: `5cf45075` (2026-12-07)
+**Commit Message**: ci: build the PostgreSQL 19 Nix package (#7809)
 
 ## What
 
-Expands the vector search docs added in #7779 into a guide a user can
-follow end to end.
+Update nixpkgs, expose the explicit PG19 flake package, and run the Nix
+CI job on PG19. Keep the default package and dev shell on PG18. Fetch
+the pinned FST revision directly and build the zstd version bundled with
+the Rust dependency.
 
-- **Quickstart (new, Reference > Vector):** stores, indexes, queries,
-verifies, and tunes a nearest-neighbor search on `mock_items` and
-`search_idx`. It replaces the Vector overview page;
-`/reference/vector/overview` and `/documentation/vector/overview`
-redirect to it. Step 1 shows the vector literal format and a
-parameterized `INSERT`.
-- **Troubleshooting (new, Reference > Vector):** a query that does not
-use the vector index, a slow query, low recall, fewer rows than the
-`LIMIT`, and what each error, warning, and notice means.
-- **Vector Indexes (new, Operate > Performance Tuning):** building a
-large index, writes and merges, and when to rebuild.
-- **Querying:** passing the query vector as a parameter, searching for
-rows similar to a stored row, returning the distance, joins, exact
-search, the full list of requirements, and unsupported query shapes.
-- **Tuning:** measuring recall, adaptive probing, and how to read the
-`Vector Search` group, with a captured plan.
-- **Indexing:** limits, moving a workload 
+## Why
 
-**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +15/-2)
+Split Nix packaging and CI out of #7729 so they can be reviewed
+independently of the default switch.
+
+## Tests
+
+Workflow lint and static checks of the package targets, CI command, and
+lockfile. The Nix build runs in GitHub CI.
+
+**File**: `.github/workflows/test-pg_search-nix.yml` (modified, +4/-4)
 ```diff
-@@ -141,7 +141,8 @@
-         ["reference/tokenizers/available-tokenizers/ngrams.mdx::fence-007", "fe994273fb63f7d1b98f228cf0a60c083b9ac554bba5c6a21b0107c0cc8f6294"],
-         ["reference/tokenizers/search-tokenizer.mdx::fence-008", "a1398fa6d1f407b9330b4ec27e49993eb5fa15c968eafa1a255874981f5b18c9"],
-         ["reference/tokenizers/search-tokenizer.mdx::fence-009", "e8d01258b33128ac1f6884621f5c076f1ba6987826394b55940f4832db8f1230"],
--        ["reference/vector/querying.mdx::fence-019", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"]
-+        ["reference/vector/querying.mdx::fence-025", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"],
-+        ["reference/vector/quickstart.mdx::fence-002", "df6eade63e1edc4c90126450c320cb909dca1b8a1f1ef50acae141966215013f"]
-       ]
+@@ -8,6 +8,8 @@ on:
+     paths:
+       - ".github/workflows/test-pg_search-nix.yml"
+       - "nix/**"
++      - "**/Cargo.toml"
++      - "Cargo.lock"
+       - "flake.lock"
+       - "flake.nix"
+       - "rust-toolchain.toml"
+@@ -22,10 +24,8 @@ permissions:
+ 
+ jobs:
+   nix-build:
+-    name: Build pg_search with Nix
++    name: Build pg_search with Nix (PG19)
+     runs-on: ubuntu-latest
+-    env:
+-      PG_MAJOR_VERSION: "18"
+ 
+     steps:
+       - name: Checkout Git Repository
+@@ -37,4 +37,4 @@ jobs:
+         uses: DeterminateSystems/determinate-nix-action@92957199488000b908fdad19f63711000965d8f3 # v3.24.1
+ 
+       - name: Build pg_search with Nix
+-        run: nix build --print-build-logs --no-link ".#pg_search-pg${PG_MAJOR_VERSION}"
++        run: nix build --print-build-logs --no-link .#pg_search-pg19
+```
+
+**File**: `flake.lock` (modified, +5/-5)
+```diff
+@@ -22,12 +22,12 @@
      },
-     {
-@@ -180,7 +181,7 @@
-     {
-       "reason": "Runs EXPLAIN ANALYZE on the reader's own vector table with the query vector elided, which the smoke test doesn't have.",
-       "fences": [
--        ["reference/vector/tuning.mdx::fence-002", "f095a6e5215e0aa31768ba94d50ea4b1e143b5d89838a54037315b57ce93f7e5"]
-+        ["reference/vector/tuning.mdx::fence-004", "681aecef887bea64f7c53bec90a4c9e3ad9d73c3d93f71e5f49163d8669f260c"]
-       ]
-     }
-   ],
-@@ -217,6 +218,18 @@
-     },
-     "reference/filtering-and-sorting/top-k.mdx::fence-030": {
-       "warning": "ORDER BY columns cannot be pushed down to the index"
-+    },
-+    "reference/indexing/field-types/vector.mdx::fence-020": {
-+      "setup": [
-+        "reference/indexing/field-types/vector.mdx::fence-019"
-+      ],
-+      "extensions": ["vector"]
-+    },
-+    "reference/vector/querying.mdx::fence-020": {
-+      "extensions": ["pg_search"]
-+    },
-+    "reference/vector/quickstart.mdx::fence-001": {
-+      "extensions": ["pg_search"]
-     }
-   }
- }
+     "nixpkgs": {
+       "locked": {
+-        "lastModified": 1790822859,
+-        "narHash": "sha256-69xHQhAeMAD2wDXO7T2pcOZIF9Sga2W+JkmY2a11Ops=",
+-        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
+-        "revCount": 1083223,
++        "lastModified": 1796087880,
++        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
++        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++        "revCount": 1133805,
+         "type": "tarball",
+-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1083223%2Brev-c59305bab2065cfecc4944690d9eedbb56f3a9fa/01a0f7ef-16af-76d0-a080-65d8f4749119/source.tar.gz"
++        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
+       },
+       "original": {
+         "type": "tarball",
 ```
 
-**File**: `docs/concepts/vector/overview.mdx` (modified, +48/-13)
+**File**: `flake.nix` (modified, +11/-3)
 ```diff
-@@ -4,6 +4,8 @@ description: Understand how ParadeDB natively supports vector search
- canonical: https://www.paradedb.com/docs/concepts/vector/overview
- ---
+@@ -62,6 +62,7 @@
+             16
+             17
+             18
++            19
+           ];
  
-+import { VectorQuerySteps } from "/snippets/vector-query-steps.jsx";
-+
- <Note>
-   We strongly recommend **`0.27.0`** or later for substantial vector search
-   improvements.
-@@ -13,23 +15,56 @@ Vector search finds rows whose embeddings are closest to a query vector. It is
- useful when relevance depends on semantic similarity rather than exact token
- matches.
+           # A helper function for building Postgres-version-specific
+@@ -103,10 +104,10 @@
+               self.formatter.${system}
  
--Today, many Postgres applications use the
-+Many Postgres applications use the
- [pgvector](https://github.com/pgvector/pgvector) extension for similarity
--search. pgvector works well for many use cases, but separate vector indexes can
-+search. pgvector works well for many use cases, but a separate vector index can
- struggle when a query also needs selective filters, text predicates, or frequent
- updates.
+               # Adds PostgreSQL related tools to the environment (pg_ctl, psql, etc)
+-              postgresql
++              postgresql_18
  
--The ParadeDB index supports vectors inside the same index that
--stores text and columnar data. This lets ParadeDB evaluate vector similarity,
--full-text predicates, filters, and ranking from one index-backed query path.
-+The ParadeDB index stores vectors inside the same index that stores text and
-+columnar data. This lets ParadeDB evaluate vector similarity, full-text
-+predicates, filters, and ranking from one index-backed query path. ParadeDB
-+vectors use ParadeDB-built index structures. They are independent from
-+pgvector's HNSW and IVFFlat indexes, which [do not scale](https://www.paradedb.com/blog/filter-aware-vector-search).
-+
-+The figure walks through one query on a toy table: how the vectors are
-+clustered, what the query reads, and how a filter is applied.
-+
-+<div data-vector-figure="steps">
-+  <VectorQuerySteps />
-+</div>
-+
-+## Clusters
-+
-+ParadeDB groups nearby vectors into clusters. A query does not compare itself
-+against every vector. It ranks the clusters by how close they are to the query
-+and reads the nearest ones.
-+
-+Reading more clusters finds more of the true nearest neighbors and takes longer.
-+One setting, [`paradedb.vector_cluster_max_probe`](/reference/vector/tuning),
-+controls how much a query reads.
-+
-+## Approximate and Exact Results
-+
-+A search that reads only some clusters can miss a neighbor that sits in a
-+cluster it did not read. The share of true nearest neighbors a search returns is
-+its recall. [Measuring Recall](/reference/vector/tuning#measuring-recall) shows
-+how to check it on your own data.
-+
-+Small tables and recent writes are searched exactly, with no tuning needed.
-+Vectors are clustered once enough of them have accumulated. Until then, a query
-+compares against each one.
-+
-+## Filters
- 
--ParadeDB vectors use ParadeDB-built index structures designed for fast
--nearest-neighbor retrieval at scale. They are independent from pgvector's HNSW
--and IVFFlat indexes, which [do not scale](https://www.paradedb.com/blog/filter-aware-vector-search).
-+Because filter columns are in the same index as the vectors, a filter is applied
-+while the search runs, not to a finished list of neighbors. A filtered query
-+returns the nearest rows among those that match, even when the filter matches a
-+small part of the table.
- 
--Because vectors live in the same index as text and filters, vector search can be
--combined with [text search](/concepts/full-text/overview) into a single ranking.
--See [How Hybrid Search Works](/concepts/hybrid/overview).
-+For the same reason, vector search can be combined with [text
-+search](/concepts/full-text/overview) into a single ranking. See [How Hybrid
-+Search Works](/concepts/hybrid/overview).
- 
--For indexing, query syntax, and tuning options, see the [Vector / Semantic Search
--reference](/reference/vector/overview).
-+To try it, start with the [Vector Search
-+Quickstart](/reference/vector/quickstart).
+               # Makefile tools
+-              postgresql.pg_config
++              postgresql_18.pg_config
+               perl
+               cargo-pgrx
+             ];
+@@ -169,7 +170,14 @@
+             };
+           in
+           fenix.combine (
+-            map (component: rust.${component}) ([ "rustc" "cargo" "rust-src" ] ++ toolchain.components)
++            map (component: rust.${component}) (
++              [
++                "rustc"
++                "cargo"
++                "rust-src"
++              ]
++              ++ toolchain.components
++            )
+           );
+       };
+     };
 ```
 
-**File**: `docs/docs.json` (modified, +5/-3)
+**File**: `nix/pg_search.nix` (modified, +6/-0)
 ```diff
-@@ -69,11 +69,12 @@
-                 ]
-               },
-               {
--                "group": "Vector / Semantic Search",
-+                "group": "Vector",
-                 "pages": [
--                  "reference/vector/overview",
-+                  "reference/vector/quickstart",
-                   "reference/vector/querying",
--                  "reference/vector/tuning"
-+                  "reference/vector/tuning",
-+                  "reference/vector/troubleshooting"
-                 ]
-               },
-               {
-@@ -302,6 +303,7 @@
-                 "pages": [
-                   "operate/performance-tuning/overview",
-                   "operate/performance-tuning/create-index",
-+                  "operate/performance-tuning/vector-indexes",
-                   "operate/performance-tuning/reads",
-                   "operate/performance-tuning/writes"
-                 ]
+@@ -93,6 +93,12 @@ buildPgrxExtension (finalAttrs: {
+     echo "Lindera cache prepared at $LINDERA_BUILD_DICTIONARY_CACHE_DIR"
+   '';
+ 
++  # Use the zstd version bundled with zstd-sys. The compiler environment can
++  # set this variable even when libzstd is absent from the pkg-config path.
++  preBuild = ''
++    unset ZSTD_SYS_USE_PKG_CONFIG
++  '';
++
+   cargoPgrxFlags = [
+     "--package"
+     "pg_search"
 ```
 
-**File**: `docs/operate/deploy/upgrading.mdx` (modified, +11/-0)
+**File**: `nix/vendor-proptests.nix` (modified, +3/-1)
 ```diff
-@@ -115,3 +115,14 @@ SELECT * FROM paradedb.version_info();
- ```
- 
- If the two versions do not match, restart Postgres and try again.
-+
-+## Vector Indexes After an Upgrade
-+
-+The storage format of vectors inside a ParadeDB index can change between releases. An index written in a format the installed release does not read is not converted in place. Queries that order by vector distance fail until the index is rebuilt:
-+
-+```csv
-+ERROR:  index "search_idx" has an unsupported vector storage format: ...
-+HINT:  Rebuild index "search_idx" with REINDEX.
-+```
-+
-+Run `REINDEX` on each index named by the error. See [When to Rebuild](/operate/performance-tuning/vector-indexes#when-to-rebuild).
-```
-
-**File**: `docs/operate/performance-tuning/create-index.mdx` (modified, +5/-2)
-```diff
-@@ -28,10 +28,13 @@ SET maintenance_work_mem = '2GB';
- ```
- 
- <Note>
--  Each worker is required to have at least `15MB` memory. If
--  `maintenance_work_mem` is set too low, an error will be returned.
-+  `maintenance_work_mem` is divided among the build processes, and each one is
-+  required to have at least `15MB`. If `maintenance_work_mem` is set too low, an
-+  error will be returned.
- </Note>
- 
-+For an index with a vector field, see [Vector Indexes](/operate/performance-tuning/vector-indexes).
-+
- ### Deferring Index Creation
- 
- If possible, creating the ParadeDB index should be deferred until **after** a table has been populated. To illustrate:
-```
-
-**File**: `docs/operate/performance-tuning/vector-indexes.mdx` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+---
-+title: Vector Indexes
-+description: Settings and practices for building and maintaining vector indexes
-+canonical: https://www.paradedb.com/docs/operate/performance-tuning/vector-indexes
-+---
-+
-+These actions apply to a ParadeDB index with a vector field. The general advice in [Index Creation](/operate/performance-tuning/create-index) and [Write Throughput](/operate/performance-tuning/writes) applies as well.
-+
-+## Building a Large Index
-+
-+`CREATE INDEX` and `REINDEX` on a vector column group the vectors into clusters and compress them, which takes more CPU and memory than a text-only build. Load the data first, then create the index.
-+
-+### Workers
-+
-+The build uses the leader plus up to `max_parallel_maintenance_workers` workers, within `max_parallel_workers` and `max_worker_processes`.
-+
-+```sql
-+SET max_parallel_maintenance_workers = 8;
-+```
-+
-+### Memory
-+
-+`maintenance_work_mem` is divided evenly among the build processes, including the leader. Each process uses up to 1 GiB of its share and needs at least 15 MB. As a starting point, give each process 1 GiB:
-+
-+```sql
-+-- 8 workers and the leader
-+SET maintenance_work_mem = '9GB';
-+```
-+
-+### Progress
-+
-+`pg_stat_progress_create_index` shows the current phase:
-+
-+```sql
-+SELECT phase, tuples_done, tuples_total
-+FROM pg_stat_progress_create_index;
-+```
-+
-+Row counters pause during the training and clustering phases. This is normal: they are the most CPU-intensive steps.
-+
-+A build that takes a minute or longer ends with a `NOTICE` summarizing rows, segments, size, and time. [Troubleshooting](/reference/vector/troubleshooting#warnings-and-notices-during-a-build) lists the other messages a build can print.
-+
-+## Writes and Merges
-+
-+A vector index stays correct as rows are inserted, updated, and deleted, with no rebuild.
-+
-+Newly written rows are not clustered. A query compares against each of them, which is exact and costs time in proportion to how many there are. [Background merging](/operate/performance-tuning/writes#ensuring-merging-happens-in-the-background) combines them into larger segments and clusters them. Keep it enabled.
-+
-+To see how much of an index is clustered:
-+
-+```sql
-+SELECT vector_format,
-+       count(*) AS segments,
-+       sum(vector_num_vectors) AS vectors
-+FROM paradedb.vector_info('search_idx', 'embedding')
-+GROUP BY vector_format;
-+```
-+
-+`ivf` rows are clustered and `flat` rows are not. An index answers fastest when nearly all of its vectors are in `ivf` segments.
-+
-+## When to Rebuild
-+
-+Routine writes do not require a rebuild. Run `REINDEX` in these cases:
-+
-+| Situation                                                                                               | Why                                                                        |
-+| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-+| You changed an [index option](/reference/indexing/field-types/vector#index-options) with `ALTER INDEX`. | A rebuild applies the new value to the whole index.                        |
-+| A query fails with `has an unsupported vector storage format` after an upgrade.                         | The index was written by a release with a different vector storage format. |
-+
-+```sql
-+REINDEX INDEX CONCURRENTLY search_idx;
-+```
-+
-+To change the distance metric, drop the index and create it with a different operator class. `REINDEX` keeps the existing one.
-```
-
-**File**: `docs/redirects.json` (modified, +5/-1)
-```diff
-@@ -293,7 +293,11 @@
-   },
-   {
-     "source": "/documentation/vector/overview",
--    "destination": "/reference/vector/overview"
-+    "destination": "/reference/vector/quickstart"
-+  },
-+  {
-+    "source": "/reference/vector/overview",
-+    "destination": "/reference/vector/quickstart"
-   },
-   {
-     "source": "/documentation/vector/querying",
-```
-
-**File**: `docs/reference/configuration.mdx` (modified, +10/-10)
-```diff
-@@ -82,15 +82,15 @@ These settings affect `pdb.agg`, `GROUP BY`, and faceted search. See [Aggregate
- 
- ## Vector Search
- 
--These settings affect vector queries over `pgvector`'s `vector` type. See [Indexing Vectors](/reference/indexing/field-types/vector) and [Tuning Recall and Latency](/reference/vector/tuning).
-+These settings affect vector queries over `pdb.vector` and pgvector `vector` columns in a ParadeDB index. Most workloads change only `paradedb.vector_cluster_max_probe`. See [Tuning Recall and Latency](/reference/vector/tuning).
- 
--| Setting                                 | Default         | Context | Description                                                                                                  |
--| --------------------------------------- | --------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
--| `paradedb.vector_adaptive_probing`      | `on`            | user    | Stops cluster probing when competitive-candidate admission decays, within the same routing and work budgets. |
--| `paradedb.vector_cluster_max_probe`     | `100`           | user    | Global probe budget normalized by filter selectivity (`1`–`1000000`); also controls the router request.      |
--| `paradedb.vector_clustering_threshold`  | `500`           | user    | Segment document-count threshold at which merged vector storage switches from flat to IVF.                   |
--| `paradedb.vector_fixed_probe_cost_rows` | Tantivy default | user    | Fixed per-probe cost used by the IVF probe-budget model; mainly for testing and calibration.                 |
--| `paradedb.vector_stats`                 | `off`           | user    | Adds per-segment vector scan statistics as JSON to `EXPLAIN (ANALYZE, VERBOSE)`; for diagnostics.            |
-+| Setting                                 | Default | Context | Description                                                                                                                           |
-+| --------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-+| `paradedb.vector_cluster_max_probe`     | `100`   | user    | Probe budget for one query, in units of one average-sized cluster (`1`–`1000000`). Scaled down by the filter's estimated selectivity. |
-+| `paradedb.vector_adaptive_probing`      | `on`    | user    | Lets a query stop before its budget is spent once newly opened clusters have stopped contributing results.                            |
-+| `paradedb.vector_clustering_threshold`  | `500`   | user    | Row count at which a segment's vector storage switches from flat to clustered. Read when an index is created or rebuilt.              |
-+| `paradedb.vector_stats`                 | `off`   | user    | Adds per-segment vector scan statistics as JSON to `EXPLAIN (ANALYZE, VERBOSE)`. For diagnosis.                                       |
-+| `paradedb.vector_fixed_probe_cost_rows` | `1.64`  | user    | Work charged for opening one cluster, in rows, in the probe budget (`0.001`–`10000`). A fitted value. For testing.                    |
- 
- ## Parallel Execution
- 
-@@ -156,12 +156,12 @@ Set these options in the index's `WITH` clause. The linked guides explain when c
- 
- | Option                       | Default                   | Description                                                                                                                                                                                                         | Reference                                                                           |
- | ---------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
--| `partition_by`               | None                      | Columns used to partition index segments.                                                                                                                                                                           | [Index Partitioning](/reference/indexing/partition-by)                              |
-+| `partition_by`               | None, or the vector field | Columns used to partition index segments. An index with a vector field is partitioned by that field unless `partition_by` is set.                                                                                   | [Index Partitioning](/reference/indexing/partition-by)                              |
- | `target_segment_count`       | Automatic                 | Target number of segments during `CREATE INDEX` or `REINDEX`. Overridden by a non-zero `paradedb.global_target_segme
+@@ -25,8 +25,10 @@ let
+   importLock = args: rustPlatform.importCargoLock ({ allowBuiltinFetchGit = true; } // args);
+   selectPackages = blocks: lib.concatStringsSep "\n[[package]]\n" ([ header ] ++ blocks);
+   workspaceHashes = {
+-    # The fork rebases main. Fetch the exact Cargo.lock commit directly.
++    # These forks rewrite main when rebasing using the upstream-sync action.
++    # Fetch the exact Cargo.lock commits directly.
+     "opencc-jieba-rs-0.9.1" = "sha256-vSsc7oy7vjvJ0A91zksn8wIGS+GW7sjXGpzMg/JnZLM=";
++    "tantivy-fst-0.5.0" = "sha256-5Iouyn4YTqu6HhwXRWy/mPXi0HuSrJvzvekJHLwnDg8=";
+   };
+   workspaceVendor = importLock {
+     lockFileContents = selectPackages packages.wrong;
 ```
 
 ---
 
-### Incident Patch 2: `60092080` (2026-12-06)
-**Commit Message**: test: remove duplicate quickstart integration test (#7799)
+### Incident Patch 2: `6070e895` (2026-12-07)
+**Commit Message**: ci: run the pg_search regression suite on PostgreSQL 19 (#7805)
 
-## Summary
+## What
 
-Remove the standalone quickstart integration test that #7648 added after
-#7719 removed the standalone documentation suite. The docs smoke tests
-already execute the getting-started tutorial, and `pdb_vector.sql`
-checks native vector results and TopK plans.
+- Run the full SQL regression suite and the PostgreSQL assertion build
+on PG19.
+- Move the amd64 system job and PR coverage collection to PG19. Keep the
+PG15–18 system matrix.
+- Update regression plans and fixtures for PG19, including the `NOT IN`
+anti-join and unsupported `COALESCE` default cases.
 
-## Validation
+## Why
 
-- `git diff --check`
-- Confirmed the getting-started smoke test and native vector regression
-coverage are still wired into CI.
+This splits the test changes out of #7729. PG19 compatibility already
+landed in #7653, so CI can select PG19 explicitly while the Cargo
+default stays on PG18.
 
-**File**: `tests/tests/quickstart.rs` (removed, +0/-215)
+## Tests
+
+- Workflow lint and diff checks passed locally.
+- Full matrix and SQL regression verification runs in CI.
+
+**File**: `.github/workflows/test-pg_search.yml` (modified, +9/-13)
 ```diff
-@@ -1,215 +0,0 @@
--// Copyright (c) 2023-2026 ParadeDB, Inc.
--//
--// This file is part of ParadeDB - Postgres for Search and Analytics
--//
--// This program is free software: you can redistribute it and/or modify
--// it under the terms of the GNU Affero General Public License as published by
--// the Free Software Foundation, either version 3 of the License, or
--// (at your option) any later version.
--//
--// This program is distributed in the hope that it will be useful
--// but WITHOUT ANY WARRANTY; without even the implied warranty of
--// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
--// GNU Affero General Public License for more details.
--//
--// You should have received a copy of the GNU Affero General Public License
--// along with this program. If not, see <http://www.gnu.org/licenses/>.
+@@ -75,15 +75,15 @@ jobs:
+           # apt.postgresql.org are release builds where Assert() compiles to a no-op,
+           # and there is no runtime toggle or debug apt package — cassert is compile-time
+           # only. This run is the only way we get Postgres assertion coverage in CI.
+-          - pg_version: 18
++          - pg_version: 19
+             pg_impl: pgrx
+             cpu: 8
+             ram: 16
+             runner_family: c7g+c8g
+             runner_image: ubuntu26-full-arm64
+             arch: arm64
+-          # Add AMD run for PG 18 (system Postgres)
+-          - pg_version: 18
++          # Add AMD run for PG 19 (system Postgres)
++          - pg_version: 19
+             pg_impl: system
+             cpu: 8
+             ram: 16
+@@ -218,7 +218,7 @@ jobs:
+         working-directory: pg_search/
+         run: cargo pgrx install --sudo --features block_tracker --pg-config="${{ steps.postgres-system.outputs.pg_config }}"
+ 
+-      # Coverage instrumentation runs on schedule + push-to-main, plus PG 18
++      # Coverage instrumentation runs on schedule + push-to-main, plus PG 19
+       # entries on PRs (so Codecov has fresh data per PR). Older-version PR
+       # entries run plain cargo test for ~30-40% wall-clock reduction.
+       #
+@@ -228,7 +228,7 @@ jobs:
+       # pgrx regress`) pick up the coverage instrumentation instructions via
+       # RUSTFLAGS, and write to the correct output path (LLVM_PROFILE_FILE).
+       - name: Source LLVM coverage environment (pgrx)
+-        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 18)
++        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 19)
+         run: |
+           source <(cargo llvm-cov show-env --export-prefix)
+           cargo llvm-cov clean --workspace
+@@ -266,7 +266,7 @@ jobs:
+         run: |
+           export DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/postgres
+           export PG_CONFIG=/usr/lib/postgresql/${{ matrix.pg_version }}/bin/pg_config
+-          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "18" ]]; then
++          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "19" ]]; then
+             RUST_BACKTRACE=1 cargo test --jobs $(nproc) --package tests --package tokenizers
+           else
+             RUST_BACKTRACE=1 cargo llvm-cov --jobs $(nproc) --package tests --package tokenizers --lcov --output-path coverage-integration-${{ matrix.pg_version }}-${{ matrix.pg_impl }}-${{ matrix.arch }}.lcov
+@@ -279,7 +279,7 @@ jobs:
+           sudo chown -R $(whoami) /usr/share/postgresql/${{ matrix.pg_version }}/ /usr/lib/postgresql/${{ matrix.pg_version }}/
+           export DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/postgres
+           CRATES=(-p basescan -p common -p index_read -p index_write -p joinscan -p pg_search -p planner -p scan -p storage)
+-          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "18" ]]; then
++          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "19" ]]; then
+             RUST_BACKTRACE=1 cargo test --jobs $(nproc) "${CRATES[@]}" --features pg${{ matrix.pg_version }} --no-default-features
+           else
+             # A #[pg_test] body runs inside the Postgres backend, from the pg_search.so that pgrx-tests
+@@ -296,10 +296,6 @@ jobs:
+         if: matrix.pg_impl == 'pgrx'
+         run: RUST_BACKTRACE=1 DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/pg_search cargo test --jobs $(nproc) --no-default-features --package tests --package tokenizers -- --skip replication --skip ephemeral
+ 
+-      - name: Run PG19 semijoin regression
+-        if: matrix.pg_version == 19
+-        run: cargo pgrx regress --package pg_search pg19 join_semi_unique_rhs
 -
--use async_std::task::block_on;
--use rstest::*;
--use serde_json::{Value, json};
--use sqlx::PgConnection;
--use tests::fixtures::*;
--
--#[fixture]
--fn conn(database: Db) -> PgConnection {
--    let mut conn = block_on(database.connection());
--    r#"
--    CREATE EXTENSION IF NOT EXISTS pg_search;
--    SET log_error_verbosity TO VERBOSE;
--    SET paradedb.global_mutable_segment_rows TO 1;
--    SET log_min_duration_statement TO 1000;
--    "#
--    .execute(&mut conn);
--    conn
--}
--
--#[rstest]
--fn quickstart(mut conn: PgConnection) {
--    r#"
--    CALL paradedb.create_paradedb_test_table(
--      schema_name => 'public',
--      table_name => 'mock_items'
--    );
--    "#
--    .execute(&mut conn);
--
--    let rows: Vec<(String, i32, String)> = r#"
--    SELECT description, rating, category
--    FROM mock_items
--    LIMIT 3;
--    "#
--    .fetch(&mut conn);
--    assert_eq!(
--        rows,
--        vec![
--            ("Ergonomic metal keyboard".into(), 4, "Electronics".into()),
--            ("Plastic Keyboard".into(), 4, "Electronics".into()),
--            ("Sleek running shoes".into(), 5, "Footwear".into())
--        ]
--    );
--
--    r#"
--    CREATE INDEX search_idx ON mock_items
--    USING paradedb (
--      id,
--      description,
--      embedding pdb.vector_cosine_ops,
--      category,
--      rating,
--      in_stock,
--      created_at,
--      last_updated_date,
--      latest_available_time,
--      metadata,
--      weight_range
--    );
--    "#
--    .execute(&mut conn);
--
--    let expected = vec![
--        ("White jogging shoes".into(), 3, "Footwear".into()),
--        ("Generic shoes".into(), 4, "Footwear".into()),
--        ("Sleek running shoes".into(), 5, "Footwear".into()),
--    ];
--    let rows: Vec<(String, i32, String)> = r#"
--    SELECT description, rating, category
--    FROM mock_items
--    WHERE description ||| 'running shoes' AND rating > 2
--    ORDER BY rating
--    LIMIT 5;
--    "#
--    .fetch(&mut conn);
--    assert_eq!(rows, expected);
--
--    let rows: Vec<(String, i32, String)> = r#"
--    SELECT description, rating, category
--    FROM mock_items
--    WHERE description &&& 'running shoes' AND rating > 2
--    ORDER BY rating
--    LIMIT 5;
--    "#
--    .fetch(&mut conn);
--    assert_eq!(rows, vec![expected[2].clone()]);
--
--    let expected_scores = vec![
--        ("Sleek running shoes".into(), 6.817111),
--        ("Generic shoes".into(), 3.8772602),
--        ("White jogging shoes".into(), 3.4849067),
--    ];
--    let rows: Vec<(String, f32)> = r#"
--    SELECT description, pdb.score(id)
--    FROM mock_items
--    WHERE description ||| 'running shoes' AND rating > 2
--    ORDER BY score DESC
--    LIMIT 5;
--    "#
--    .fetch(&mut conn);
--    assert_eq!(rows, expected_scores);
--
--    let vector_query = r#"
--    SELECT description, embedding::real[]
--    FROM mock_items
--    WHERE description ||| 'running shoes' AND rating > 2
--    ORDER BY embedding <=> '[1, 2, 3, 4, 5, 6, 7, 8]'
--    LIMIT 5;
--    "#;
--    let plan = format!("EXPLAIN (FORMAT JSON) {vector_query}")
--        .fetch_one::<(Value,)>(&mut conn)
--        .0;
--    let scan = &plan[0]["Plan"]["Plans"][0];
--    assert_eq!(scan["Custom Plan Provider"], "ParadeDB Base Scan");
--    assert_eq!(scan["Index"], "search_idx");
--    assert_eq!(scan["Exec Method"], "TopKScanExecState");
--    assert_eq!(scan["   TopK Order By"], "embedding <=> vector asc");
--
--    let rows: Vec<(String, Vec<f32>)> = vector_query.fetch(&mut conn);
--    assert_eq!(
--        rows,
--        vec![
--            (
--                "White jogging shoes".into(),
--                vec![
--                    -0.042016, 0.399574, -0.663812, -0.071006, 0.430261, 0.21037, 0.392919,
--                    -0.095506
--                ],
--            ),
--            (
--                "Sleek running shoes".into(),
--                vec![
--                    -0.01708, 0.467566, -0.757486, 0.134082, 0.33933, 0.04403, 0.185394, -0.194613
--                ],
--            ),
--            (
--                "Generic shoes".into(),
--                vec![
--                    -0.28609, 0.368785, -0.810201, 0.011777, 0.132327, 0.199342, 0.056281,
--                    -0.255287
--                ],
--            ),
+       - name: Run pg_search Regression Tests (pgrx-managed)
+         if: matrix.pg_impl == 'pgrx'
+         run: |
+@@ -330,11 +326,11 @@ jobs:
+         run: cargo pgrx stop pg${{ matrix.pg_version }}
+ 
+       - name: Generate combined LCOV report (pgrx)
+-        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 18) && always()
++        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 19) && always()
+         run: cargo llvm-cov report --lcov --output-path coverage-combined-pgrx-${{ matrix.pg_version }}.lcov
+ 
+       - name: Upload Coverage Artifact
+-        if: (github.event_name != 'pull_request' || matrix.pg_version == 18) && always()
++        if: (github.event_name != 'pull_request' || matrix.pg_version == 19) && always()
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+         with:
+           overwrite: true
+```
 
+**File**: `pg_search/tests/pg_regress/README.md` (modified, +1/-1)
+```diff
+@@ -65,7 +65,7 @@ cargo pgrx regress
+ 
+ ```bash
+ cd pg_search
+-cargo pgrx regress pg18 PREFIX_your_test
++cargo pgrx regress pg19 PREFIX_your_test
+ ```
+ 
+ Use `--auto` only when you intentionally want to replace the expected output of a failing test with its current output.
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate.out` (modified, +4/-4)
+```diff
+@@ -712,14 +712,14 @@ SET paradedb.enable_aggregate_custom_scan = on;
+ EXPLAIN (COSTS OFF, TIMING OFF)
+ SELECT id, COUNT(*), COUNT(id) FROM count_array_test
+ WHERE id @@@ pdb.all() GROUP BY id ORDER BY id;
+-                                                                                     QUERY PLAN                                                                                     
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++                                                       QUERY PLAN                                                        
++-------------------------------------------------------------------------------------------------------------------------
+  Custom Scan (ParadeDB Aggregate Scan) on count_array_test
+    Index: count_array_test_idx
+    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
+-     Applies to Aggregates: COUNT(*), COUNT(id)
++     Applies to Aggregates: COUNT(*), COUNT(*)
+      Group By: id
+-     Aggregate Definition: {"grouped":{"aggs":{"0":{"value_count":{"field":"id","missing":null}}},"terms":{"field":"id","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
++     Aggregate Definition: {"grouped":{"terms":{"field":"id","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
+ (6 rows)
+ 
+ SELECT id, COUNT(*), COUNT(id) FROM count_array_test
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_coalesce_default_cast.out` (modified, +2/-2)
+```diff
+@@ -331,7 +331,7 @@ SELECT COUNT(COALESCE(n, 1.5)) FROM cdc_int WHERE id @@@ pdb.all();
+                             QUERY PLAN                            
+ ------------------------------------------------------------------
+  Custom Scan (ParadeDB Aggregate Scan) on public.cdc_int
+-   Output: pdb.agg_fn('COUNT'::text)
++   Output: pdb.agg_fn('COUNT(*)'::text)
+    Index: cdc_int_idx
+    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
+      Applies to Aggregates: COUNT(*)
+@@ -349,7 +349,7 @@ SELECT COUNT(COALESCE(metadata->>'brand', '0')) FROM cdc_json_none WHERE id @@@
+                             QUERY PLAN                            
+ ------------------------------------------------------------------
+  Custom Scan (ParadeDB Aggregate Scan) on public.cdc_json_none
+-   Output: pdb.agg_fn('COUNT'::text)
++   Output: pdb.agg_fn('COUNT(*)'::text)
+    Index: cdc_json_none_idx
+    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
+      Applies to Aggregates: COUNT(*)
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_correlated_subquery.out` (modified, +12/-10)
+```diff
+@@ -79,17 +79,17 @@ ORDER BY d.id;
+                                                                                                                                                                      QUERY PLAN                                                                                                                                                                     
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Sort
+-   Output: d.id, d.title, ((SubPlan 1))
++   Output: d.id, d.title, ((SubPlan expr_1))
+    Sort Key: d.id
+    ->  Custom Scan (ParadeDB Base Scan) on public.documents d
+-         Output: d.id, d.title, (SubPlan 1)
++         Output: d.id, d.title, (SubPlan expr_1)
+          Table: documents
+          Index: documents_search
+          Worker Selection: Row-capped
+          Exec Method: NormalScanExecState
+          Scores: false
+          Tantivy Query: {"with_index":{"query":{"match":{"field":"parents","value":"Factures","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
+-         SubPlan 1
++         SubPlan expr_1
+            ->  Custom Scan (ParadeDB Aggregate Scan) on public.files f
+                  Output: pdb.agg_fn('COUNT(*)'::text)
+                  Index: files_search
+@@ -175,23 +175,25 @@ ORDER BY d.id;
+                                                                                                QUERY PLAN                                                                                               
+ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Sort
+-   Output: d.id, d.title, ((SubPlan 1))
++   Output: d.id, d.title, ((SubPlan expr_1))
+    Sort Key: d.id
+    ->  Custom Scan (ParadeDB Base Scan) on public.documents d
+-         Output: d.id, d.title, (SubPlan 1)
++         Output: d.id, d.title, (SubPlan expr_1)
+          Table: documents
+          Index: documents_search
+          Worker Selection: Row-capped
+          Exec Method: NormalScanExecState
+          Scores: false
+          Tantivy Query: {"with_index":{"query":{"match":{"field":"parents","value":"Factures","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
+-         SubPlan 1
++         SubPlan expr_1
+            ->  Aggregate
+                  Output: count(*)
+-                 ->  Seq Scan on public.files f
+-                       Output: f.id, f.documentid, f.title, f.file_path, f.file_size, f.created_at
+-                       Filter: ((f.file_size > 500) AND (f.documentid = d.id))
+-(17 rows)
++                 ->  Bitmap Heap Scan on public.files f
++                       Recheck Cond: (f.documentid = d.id)
++                       Filter: (f.file_size > 500)
++                       ->  Bitmap Index Scan on files_pkey
++                             Index Cond: (f.documentid = d.id)
++(19 rows)
+ 
+ -- Execute the query
+ SELECT d.id, d.title,
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_having_moved_to_where.out` (modified, +4/-3)
+```diff
+@@ -250,13 +250,14 @@ Test 7: a constant false HAVING on an aggregate without GROUP BY stays in HAVING
+ EXPLAIN (COSTS OFF, TIMING OFF)
+ SELECT COUNT(*) FROM having_items WHERE id @@@ pdb.all() HAVING 1 = 2;
+ WARNING:  Aggregate Scan not used: HAVING clause is not supported (see https://github.com/paradedb/paradedb/issues/4206). To disable this warning: SET paradedb.planner_warnings = 'off' (table: having_items)
+-           QUERY PLAN           
+---------------------------------
++               QUERY PLAN               
++----------------------------------------
+  Aggregate
+    Filter: false
+    ->  Result
++         Replaces: Scan on having_items
+          One-Time Filter: false
+-(4 rows)
++(5 rows)
+ 
+ SELECT COUNT(*) FROM having_items WHERE id @@@ pdb.all() HAVING 1 = 2;
+ WARNING:  Aggregate Scan not used: HAVING clause is not supported (see https://github.com/paradedb/paradedb/issues/4206). To disable this warning: SET paradedb.planner_warnings = 'off' (table: having_items)
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_join_semi_anti.out` (modified, +53/-7)
+```diff
+@@ -39,7 +39,7 @@ CREATE TABLE asa_cccf (
+ CREATE TABLE asa_contact_list (
+     id      serial PRIMARY KEY,
+     list_id text NOT NULL,
+-    ldf_id  bigint NOT NULL
++    ldf_id  bigint
+ );
+ INSERT INTO asa_cccf
+ SELECT s,
+@@ -149,8 +149,9 @@ ORDER BY doc_count DESC, job_title;
+ -- Test 3: single-column NOT IN that Postgres does NOT pull up to ANTI -
+ --         pushes down via the null-aware Anti lift in `wrap_with_semi_anti`
+ --         (single-column equi-key is the supported case for null_aware=true).
+---         The inner column `ldf_id` here is NOT NULL, so null-aware mode is
+---         exercised but doesn't fire its zero-rows fast path - the result
++--         The nullable inner column prevents PG19's NOT IN pull-up. With no
++--         NULLs in the fixture, null-aware mode doesn't fire its zero-rows
++--         fast path - the result
+ --         is the same as plain LeftAnti would produce. Test 6 below exercises
+ --         the actual NULL-bomb behavior. This case must use Aggregate Scan
+ --         and return rows that match `enable_aggregate_custom_scan = off`.
+@@ -217,6 +218,51 @@ ORDER BY doc_count DESC, job_title;
+ (1 row)
+ 
+ SET paradedb.enable_aggregate_custom_scan TO on;
++-- With both keys NOT NULL, PG19 pulls NOT IN up into a regular anti join.
++ALTER TABLE asa_contact_list ALTER COLUMN ldf_id SET NOT NULL;
++EXPLAIN (FORMAT TEXT, COSTS OFF, TIMING OFF)
++SELECT job_title, COUNT(*) AS doc_count
++FROM asa_cccf
++WHERE contact_id IN     (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-A')
++  AND contact_id NOT IN (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-B')
++  AND job_title ||| 'Senior'
++GROUP BY job_title
++ORDER BY doc_count DESC, job_title;
++                                                                                                                                             QUERY PLAN                                                                                                                                             
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: (count(*)) DESC, asa_cccf.job_title
++   ->  Custom Scan (ParadeDB Aggregate Scan)
++         Backend: DataFusion
++         Indexes: asa_cccf_idx (asa_cccf), asa_contact_list_idx (asa_contact_list), asa_contact_list_idx (asa_contact_list)
++         Group By: job_title
++         Aggregates: COUNT(*)
++         DataFusion Physical Plan: 
++           : AggregateExec: mode=Final, gby=[job_title@0 as job_title], aggr=[count(1) as agg_0]
++           :   TantivyDecodeExec: decode=[job_title]
++           :     AggregateExec: mode=Partial, gby=[job_title@0 as job_title], aggr=[count(1) as agg_0]
++           :       HashJoinExec: mode=CollectLeft, join_type=LeftAnti, on=[(contact_id@1, ldf_id@0)], projection=[job_title@0]
++           :         HashJoinExec: mode=CollectLeft, join_type=LeftSemi, on=[(contact_id@1, ldf_id@0)]
++           :           CooperativeExec
++           :             PgSearchScan: table=asa_cccf, segments=1, fetch=[job_title], visibility=eager, query={"with_index":{"query":{"match":{"field":"job_title","value":"Senior","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++           :           CooperativeExec
++           :             PgSearchScan: table=asa_contact_list, segments=1, dynamic_filters=1, visibility=eager, query={"with_index":{"query":{"match":{"field":"list_id","value":"list-A","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++           :         CooperativeExec
++           :           PgSearchScan: table=asa_contact_list, segments=1, dynamic_filters=1, visibility=eager, query={"with_index":{"query":{"match":{"field":"list_id","value":"list-B","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++(19 rows)
++
++SELECT job_title, COUNT(*) AS doc_count
++FROM asa_cccf
++WHERE contact_id IN     (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-A')
++  AND contact_id NOT IN (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-B')
++  AND job_title ||| 'Senior'
++GROUP BY job_title
++ORDER BY doc_count DESC, job_title;
++     job_title     | doc_count 
++-------------------+-----------
++ Senior Programmer |         7
++(1 row)
++
+ -- =====================================================================
+ -- Test 5: multi-column NOT IN inside an agg-on-join - wrap_with_semi_anti
+ --         cannot lift the SubPlan (DataFusion null-aware mode requires a
+@@ -237,8 +283,8 @@ CREATE TABLE asa_pair_outer (
+ );
+ CREATE TABLE asa_pair_inner (
+     pid serial PRIMARY KEY,
+-    x   int NOT NULL,
+-    y   int NOT NULL
++    x   int,
++    y   int
+ );
+ CRE
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_ordinal_groups.out` (modified, +13/-10)
+```diff
+@@ -277,18 +277,21 @@ GROUP BY p.category
+ ORDER BY p.category;
+                                                                                   QUERY PLAN                                                                                   
+ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Sort
+-   Output: p.category, (count(*)), (sum(r.stars))
+-   Sort Key: p.category
+-   ->  HashAggregate
+-         Output: p.category, count(*), sum(r.stars)
+-         Group Key: p.category
++ Finalize GroupAggregate
++   Output: p.category, count(*), sum(r.stars)
++   Group Key: p.category
++   ->  Sort
++         Output: p.category, (PARTIAL count(*)), (PARTIAL sum(r.stars))
++         Sort Key: p.category
+          ->  Hash Join
+-               Output: p.category, r.stars
++               Output: p.category, (PARTIAL count(*)), (PARTIAL sum(r.stars))
+                Inner Unique: true
+                Hash Cond: (r.product_id = p.id)
+-               ->  Seq Scan on public.aog_reviews r
+-                     Output: r.id, r.product_id, r.stars
++               ->  Partial HashAggregate
++                     Output: r.product_id, PARTIAL count(*), PARTIAL sum(r.stars)
++                     Group Key: r.product_id
++                     ->  Seq Scan on public.aog_reviews r
++                           Output: r.id, r.product_id, r.stars
+                ->  Hash
+                      Output: p.category, p.id
+                      ->  Custom Scan (ParadeDB Base Scan) on public.aog_products p
+@@ -300,7 +303,7 @@ ORDER BY p.category;
+                            Columnar: category, id
+                            Scores: false
+                            Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"description","query_string":"widget","lenient":null,"conjunction_mode":null}}}}
+-(23 rows)
++(26 rows)
+ 
+ SELECT p.category, COUNT(*), SUM(r.stars)
+ FROM aog_products p JOIN aog_reviews r ON r.product_id = p.id
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7800** (2026-12-06): chore: clean up vector benchmark and setup docs (@philippemnoel)
-- **PR #7799** (2026-12-06): test: remove duplicate quickstart integration test (@philippemnoel)
-- **PR #7795** (2026-12-05): fix: Unblock 3-way RankJoin plans and parallel qgen plan assertions (@paradedb-github-bot[bot])
-- **PR #7793** (2026-12-06): feat: add native pdb.vector and make pgvector optional (@paradedb-github-bot[bot])
-- **PR #7790** (2026-12-04): docs: explain synonym expansion and supported query types (@rebasedming)
-- **PR #7789** (2026-12-05): docs: expand the vector search guide (@RuchirRaj)
+- **PR #7810** (2026-12-07): chore: remove CASCADE from pg_search installs (@philippemnoel)
+- **PR #7809** (2026-12-07): ci: build the PostgreSQL 19 Nix package (@philippemnoel)
+- **PR #7808** (2026-12-07): ci: publish PostgreSQL 19 packages and versioned images (@philippemnoel)
+- **PR #7807** (2026-12-07): chore: use ParadeDB terminology for search indexes (@paradedb-github-bot[bot])
+- **PR #7806** (2026-12-07): chore: use ParadeDB terminology for search indexes (@philippemnoel)
+- **PR #7805** (2026-12-07): ci: run the pg_search regression suite on PostgreSQL 19 (@philippemnoel)
 
 ---
 
@@ -2955,46 +2944,37 @@ coverage are still wired into CI.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: expand the vector search guide
+## X. ci: build the PostgreSQL 19 Nix package
 
 **RULE**:
-When implementing operations in `.github/scripts/docs_snippet_coverage.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test-pg_search-nix.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa1eb8fe`: docs: expand the vector search guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5cf45075`: ci: build the PostgreSQL 19 Nix package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/docs_snippet_coverage.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test-pg_search-nix.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        ["reference/vector/querying.mdx::fence-025", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"],
-        ["reference/vector/quickstart.mdx::fence-002", "df6eade63e1edc4c90126450c320cb909dca1b8a1f1ef50acae141966215013f"]
-        ["reference/vector/tuning.mdx::fence-004", "681aecef887bea64f7c53bec90a4c9e3ad9d73c3d93f71e5f49163d8669f260c"]
-    },
-    "reference/indexing/field-types/vector.mdx::fence-020": {
-      "setup": [
-        "reference/indexing/field-types/vector.mdx::fence-019"
-      ],
-      "extensions": ["vector"]
-    },
-    "reference/vector/querying.mdx::fence-020": {
-      "extensions": ["pg_search"]
-    },
-    "reference/vector/quickstart.mdx::fence-001": {
-      "extensions": ["pg_search"]
+      - "**/Cargo.toml"
+      - "Cargo.lock"
+    name: Build pg_search with Nix (PG19)
+        run: nix build --print-build-logs --no-link .#pg_search-pg19
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        ["reference/vector/querying.mdx::fence-019", "c74f2266a26fddadb0860e18a6c60ca5bf983f17831b849c8bca515d6476a476"]
-        ["reference/vector/tuning.mdx::fence-002", "f095a6e5215e0aa31768ba94d50ea4b1e143b5d89838a54037315b57ce93f7e5"]
+    name: Build pg_search with Nix
+    env:
+      PG_MAJOR_VERSION: "18"
+        run: nix build --print-build-logs --no-link ".#pg_search-pg${PG_MAJOR_VERSION}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa1eb8fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5cf45075` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

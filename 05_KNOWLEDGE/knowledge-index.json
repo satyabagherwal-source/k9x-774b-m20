@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T07:51:36.335Z",
+  "last_updated": "2026-12-07T08:17:51.059Z",
   "total_verified_learnings": 9246,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31823,
+  "total_items": 31828,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219771,8 +219771,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "615917cc",
-      "content_hash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
+      "source_version": "49160838",
+      "content_hash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219870,6 +219870,11 @@
           "number": 12537,
           "title": "expand the vector search guide",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12725,
+          "title": "build the PostgreSQL 19 Nix package",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219877,7 +219882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:01:27.192Z",
+      "verified_at": "2026-12-07T08:17:40.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219931,10 +219936,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "615917cc",
-      "content_hash": "b00d5f691de11db1c7643fdada0718aca0d382a3fe3431f3d298b40433388615",
+      "source_version": "49160838",
+      "content_hash": "c34ee6a5f34b7559484fca02bc5fbd78f0049978acba6a29c41d1c1b2bdc639c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:01:28.310Z"
+      "persisted_at": "2026-12-07T08:17:42.131Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -221048,9 +221053,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "664e1f6e636555d642e19d7022bae39f392a092a9b3bf5398542cde62184fe9b",
+      "content_hash": "fb136e44367adc057033e51301b1bd7a792724d7222e066ad4edb21f64be16dd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:22:07.622Z"
+      "persisted_at": "2026-12-07T08:17:50.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221060,9 +221065,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcf983931d19028b72b1d9eac6fa546f86989b12c75a4059890091e7f35014fe",
+      "content_hash": "194e1d8a3495e3a26766cb2abddf0d761df5f1734995b3507e67ad8fd4b41a7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:22:07.962Z"
+      "persisted_at": "2026-12-07T08:17:51.059Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -256319,10 +256324,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "615917cc",
-      "content_hash": "bfdc56b26be5f9e7d1ff0a9fa79201f7a4d3038c9fae2f4b877a64fa5aa82306",
+      "source_version": "49160838",
+      "content_hash": "6ae41942433000e12090291482753bde6b0191d50db6c0335e0963e8faf22ae5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:01:28.065Z"
+      "persisted_at": "2026-12-07T08:17:41.864Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -272405,8 +272410,8 @@
       "slug": "cheeriojs-dom-serializer",
       "platform": "github",
       "source_url": "https://github.com/cheeriojs/dom-serializer",
-      "source_version": "b3d9f9c8",
-      "content_hash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
+      "source_version": "2b9cf23c",
+      "content_hash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
       "dossier_path": "07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
       "promoted_rules": [
@@ -272429,6 +272434,11 @@
           "number": 11898,
           "title": "docs(security): list CDATA sections in HTML content as out of scope",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12724,
+          "title": "build(deps): bump entities from 8.1.0 to 9.0.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272436,7 +272446,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:12:27.186Z",
+      "verified_at": "2026-12-07T08:17:26.487Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272452,10 +272462,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-technical-construction-intelligence-cheeriojs-dom-seria.md",
       "title": "Technical Construction Intelligence: cheeriojs/dom-serializer Core Invariants",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "b3d9f9c8",
-      "content_hash": "a615844cb62ab2b7d0be54444ac430ef39ad6c17a189846293822ec4e8711d32",
+      "source_version": "2b9cf23c",
+      "content_hash": "8c071036a1d0a4ca295deaf0f3448242059c4ab1fe004200ddef59d174a52427",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:12:28.217Z"
+      "persisted_at": "2026-12-07T08:17:27.598Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer",
@@ -272464,10 +272474,10 @@
       "relative_path": "08_VERIFICATION/cheeriojs-dom-serializer-verification-protocol-empirical-defect-shield-for-cheer.md",
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs/dom-serializer",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "b3d9f9c8",
-      "content_hash": "df125ba726c48d4cd97c62c8413ac3ab762911ac357fcaf490a03c8d802dfd99",
+      "source_version": "2b9cf23c",
+      "content_hash": "9a0ce5ed25826ff0b0dac7dac2f05c4d1de17fc7a9379d038d73ef090961e085",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:12:28.521Z"
+      "persisted_at": "2026-12-07T08:17:27.929Z"
     },
     "learn-github-superhighfives-pika": {
       "learning_id": "learn-github-superhighfives-pika",
@@ -272591,9 +272601,9 @@
       "title": "Technical Construction Intelligence: cheeriojs-dom-serializer-learnings Core Invariants",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "2952e8f6f6fd213eacd2d696ed105552407dd24cd0dc53807803fb8012f82424",
+      "content_hash": "e62f869e41322c6d7874a3e8ceb55ea65c73cef8832f6534103a49ee89ac2304",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:12:45.024Z"
+      "persisted_at": "2026-12-07T08:17:47.027Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn",
@@ -272603,9 +272613,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs-dom-serializer-learnings",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "d801db51e5304684f5ab3d97a57b4c10f8411ff8cd1c1248864508fbdcba62b2",
+      "content_hash": "d03b6a653ad50d6d6d4f1a8004d6f59227fa7223f5402871c4e0611a7a78c3f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:12:45.322Z"
+      "persisted_at": "2026-12-07T08:17:47.299Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants",
@@ -273139,9 +273149,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2eab2cf2373edf6f5108985ffe305dac3d97be659b0636d83493477ca4ac8399",
+      "content_hash": "4a9c2d0802856c3c76488314d54271c159cf3b34b91cbc9f969afff9932d2c77",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T06:20:56.184Z"
+      "persisted_at": "2026-12-07T08:17:49.229Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -273151,9 +273161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0cab648e8094508189fc8433f7749612ff440762b7b3db3481b4e87c5257e9c",
+      "content_hash": "39726869e4f92295f8bbcd91cbed3bc848dd0643b3e6b1c477e1e6e1b7c029a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:20:56.554Z"
+      "persisted_at": "2026-12-07T08:17:49.578Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -358959,13 +358969,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WZ7H-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZMU6-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "424aa877c3e4784584216279d46f7443f977ee19d89132200154ed26c365b0ac",
+      "content_hash": "659b9ac7bd1b3cafe7f2e6cc1b3c753e33e00ee08fd734dd5889708a5905496c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:51:47.645Z"
+      "persisted_at": "2026-12-07T08:17:50.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -442200,6 +442210,70 @@
       "content_hash": "3c484e83f5aa22b5626edfd01dda7f1cd186f66d43929679a51428242a5767d5",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T07:51:33.612Z"
+    },
+    "rule-12724": {
+      "learning_id": "rule-12724",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12724,
+      "title": "build(deps): bump entities from 8.1.0 to 9.0.0",
+      "source_url": "https://github.com/cheeriojs/dom-serializer",
+      "source_version": "2b9cf23c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T08:17:26.487Z"
+    },
+    "candidate_directive-build-deps-bump-entities-from-8-1-0-to-9-0-0": {
+      "item_id": "candidate_directive-build-deps-bump-entities-from-8-1-0-to-9-0-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJXQ-build-deps-bump-entities-from-8-1-0-to-9-0-0.md",
+      "title": "build(deps): bump entities from 8.1.0 to 9.0.0",
+      "repository": "cheeriojs-dom-serializer-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1a6b7bf3b7b28bea7686265f791ff4d9d772c9fc77492e6cb8fb6cf90af4925",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T08:17:46.671Z"
+    },
+    "rule-12725": {
+      "learning_id": "rule-12725",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12725,
+      "title": "build the PostgreSQL 19 Nix package",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "49160838",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T08:17:40.705Z"
+    },
+    "candidate_directive-build-the-postgresql-19-nix-package": {
+      "item_id": "candidate_directive-build-the-postgresql-19-nix-package",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFX5-build-the-postgresql-19-nix-package.md",
+      "title": "build the PostgreSQL 19 Nix package",
+      "repository": "paradedb/paradedb",
+      "source_version": "49160838",
+      "content_hash": "502b3dfadd1fa6d0a06ca5b40d7051e7a1c263e56082cb58914cb3fcfe370039",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T08:17:41.471Z"
+    },
+    "candidate_directive-ci-build-the-postgresql-19-nix-package": {
+      "item_id": "candidate_directive-ci-build-the-postgresql-19-nix-package",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZLOS-ci-build-the-postgresql-19-nix-package.md",
+      "title": "ci: build the PostgreSQL 19 Nix package",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ea1ac47a64ce57140d6827466a25e81f6cfc1599a1fac7ea0de71bb77a7a700",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T08:17:48.947Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-RDTR",
-    "timestamp": "2026-12-05T03:56:08.511Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-5VIF",
-    "timestamp": "2026-12-05T04:07:24.615Z",
-    "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-    "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-62SJ",
     "timestamp": "2026-12-05T04:07:34.051Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7460,36 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "eae6c1d9dec653cbd2601fac8798f6cf7a6959ad30779ddea17250dd16faa7db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-Z4O9",
+    "timestamp": "2026-12-07T08:17:26.889Z",
+    "repository": "cheeriojs/dom-serializer",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-ZFN8",
+    "timestamp": "2026-12-07T08:17:41.108Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

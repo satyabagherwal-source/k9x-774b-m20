@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T07:51:35.624Z",
+  "last_updated": "2026-12-07T08:17:50.431Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-WZ7H",
+      "id": "CD-ZMU6",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WZ7H-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZMU6-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -117618,6 +117618,57 @@
       "source_repo": "gocd-gocd",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-85B876-build-deps-dev-bump-aquasec-trivy-from-0.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-ZJXQ",
+      "directive_title": "build(deps): bump entities from 8.1.0 to 9.0.0",
+      "source_repo": "cheeriojs-dom-serializer-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZJXQ-build-deps-bump-entities-from-8-1-0-to-9-0-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZFX5",
+      "directive_title": "build the PostgreSQL 19 Nix package",
+      "source_repo": "paradedb/paradedb",
+      "source_commit": "49160838",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZFX5-build-the-postgresql-19-nix-package.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4E5468",
+      "directive_title": "build(deps): bump entities from 8.1.0 to 9.0.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cheeriojs-dom-serializer",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4E5468-build-deps-bump-entities-from-8-1-0-to-9.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-ZLOS",
+      "directive_title": "ci: build the PostgreSQL 19 Nix package",
+      "source_repo": "paradedb-paradedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZLOS-ci-build-the-postgresql-19-nix-package.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C4A0B8",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C4A0B8-bump-version-number.md",
       "staged_date": "2026-12-07"
     }
   ]

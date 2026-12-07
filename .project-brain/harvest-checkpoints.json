@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T07:50:50.712Z",
+  "last_updated": "2026-12-07T08:17:41.122Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
-      "verified_at": "2026-12-06T05:01:27.509Z",
+      "content_hash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
+      "verified_at": "2026-12-07T08:17:41.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:01:27.509Z"
+      "last_updated": "2026-12-07T08:17:41.122Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -14166,14 +14166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cheeriojs-dom-serializer",
-      "content_hash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
-      "verified_at": "2026-12-03T03:12:27.553Z",
+      "content_hash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
+      "verified_at": "2026-12-07T08:17:26.903Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:12:27.553Z"
+      "last_updated": "2026-12-07T08:17:26.903Z"
     },
     "paololeonardi/WaterfallGrid": {
       "repository": "paololeonardi/WaterfallGrid",

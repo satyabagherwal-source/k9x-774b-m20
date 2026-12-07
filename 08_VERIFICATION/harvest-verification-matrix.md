@@ -16830,3 +16830,5 @@
 | `CYCLE-20261207-0SK2` | `2026-12-07T07:50:44.882Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12722` | Yes (`9ee0f631...`) |
 | `CYCLE-20261207-0X1J` | `2026-12-07T07:50:50.695Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12723` | Yes (`eae6c1d9...`) |
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T07:51:31.460Z` | `hf-sc117-qwen4-35b-a3b-abliterated-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3998706F` [Domain D] | Yes (`8401d9ab...`) |
+| `CYCLE-20261207-Z4O9` | `2026-12-07T08:17:26.889Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12724` | Yes (`598d8104...`) |
+| `CYCLE-20261207-ZFN8` | `2026-12-07T08:17:41.108Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12725` | Yes (`1863c17a...`) |

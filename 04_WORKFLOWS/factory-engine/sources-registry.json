@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T07:50:54.935Z",
-    "lastVerified": "2026-12-07T07:50:54.935Z",
+    "lastChecked": "2026-12-07T08:17:44.906Z",
+    "lastVerified": "2026-12-07T08:17:44.906Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-07T02:29:15.196Z",
+    "lastChecked": "2026-12-07T08:17:19.353Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-07T02:29:15.196Z"
+    "lastVerified": "2026-12-07T08:17:19.353Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T07:15:21.962Z",
+    "lastChecked": "2026-12-07T08:17:24.362Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T07:15:21.962Z"
+    "lastVerified": "2026-12-07T08:17:24.362Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2378,12 +2378,12 @@
     "officialUrl": "https://github.com/paradedb/paradedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T05:01:26.011Z",
-    "lastVerified": "2026-12-06T05:01:26.011Z",
+    "lastChecked": "2026-12-07T08:17:25.971Z",
+    "lastVerified": "2026-12-07T08:17:25.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
+    "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -5646,9 +5646,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-06T06:42:46.881Z",
+    "lastChecked": "2026-12-07T08:17:16.880Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-06T06:42:46.881Z"
+    "lastVerified": "2026-12-07T08:17:16.880Z"
   },
   "apple-foundationdb": {
     "name": "foundationdb",
@@ -7344,9 +7344,9 @@
   "hasaneyldrm-exercises-dataset": {
     "name": "exercises-dataset",
     "officialUrl": "https://github.com/hasaneyldrm/exercises-dataset",
-    "lastChecked": "2026-12-04T14:50:44.448Z",
+    "lastChecked": "2026-12-07T08:17:14.367Z",
     "revisionIdentifier": "7455efae",
-    "lastVerified": "2026-12-04T14:50:44.448Z"
+    "lastVerified": "2026-12-07T08:17:14.367Z"
   },
   "fabio-rovai-open-ontologies": {
     "name": "open-ontologies",
@@ -8252,9 +8252,9 @@
   "atanunq-viu": {
     "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-12-05T23:17:35.576Z",
+    "lastChecked": "2026-12-07T08:17:09.396Z",
     "revisionIdentifier": "5733be5f",
-    "lastVerified": "2026-12-05T23:17:35.576Z"
+    "lastVerified": "2026-12-07T08:17:09.396Z"
   },
   "hf-facebook-sam3": {
     "name": "facebook/sam3",
@@ -11004,14 +11004,14 @@
     "officialUrl": "https://github.com/cheeriojs/dom-serializer",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T03:12:25.752Z",
-    "lastVerified": "2026-12-03T03:12:25.752Z",
+    "lastChecked": "2026-12-07T08:17:15.449Z",
+    "lastVerified": "2026-12-07T08:17:15.449Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cheeriojs-dom-serializer",
-    "contentHash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
+    "contentHash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

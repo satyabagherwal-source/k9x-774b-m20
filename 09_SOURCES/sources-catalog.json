@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "615917cc",
+    "sourceVersion": "49160838",
     "license": "AGPL-3.0",
-    "contentHash": "b5f1496af9b03f1d74ff7c7038b3ad054bf2a25c448df835564179c0e39cbc7f",
-    "lastHarvestedAt": "2026-12-06T05:01:27.501Z",
+    "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
+    "lastHarvestedAt": "2026-12-07T08:17:41.112Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -9413,10 +9413,10 @@
     "repository": "cheeriojs/dom-serializer",
     "platform": "github",
     "sourceUrl": "https://github.com/cheeriojs/dom-serializer",
-    "sourceVersion": "b3d9f9c8",
+    "sourceVersion": "2b9cf23c",
     "license": "MIT",
-    "contentHash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
-    "lastHarvestedAt": "2026-12-03T03:12:27.543Z",
+    "contentHash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
+    "lastHarvestedAt": "2026-12-07T08:17:26.894Z",
     "learningId": "learn-github-cheeriojs-dom-serializer"
   },
   "paololeonardi-waterfallgrid": {

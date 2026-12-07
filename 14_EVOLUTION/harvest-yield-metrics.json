@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T07:50:50.707Z",
-  "total_cycles_completed": 15905,
-  "total_learnings_persisted": 15905,
-  "total_rules_promoted": 13775,
+  "last_updated": "2026-12-07T08:17:41.119Z",
+  "total_cycles_completed": 15907,
+  "total_learnings_persisted": 15907,
+  "total_rules_promoted": 13777,
   "history": [
-    {
-      "timestamp": "2026-12-06T04:41:04.529Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T04:41:06.662Z",
-      "repository": "herdrdev/herdr",
-      "learningId": "learn-github-herdrdev-herdr",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T04:41:12.657Z",
       "repository": "wquguru/cicada",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T07:50:50.707Z",
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T08:17:26.900Z",
+      "repository": "cheeriojs/dom-serializer",
+      "learningId": "learn-github-cheeriojs-dom-serializer",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T08:17:41.119Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
