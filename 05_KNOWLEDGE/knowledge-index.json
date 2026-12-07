@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T16:00:22.092Z",
+  "last_updated": "2026-12-07T16:11:09.956Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32038,
+  "total_items": 32044,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c53ff84b9e775c8e44d7ef987fe89c631ca97495152bbe8dd8584c141577ed7b",
+      "content_hash": "0e9685c9a5555e3a66470722cb73535fa9367f0ed575bae57c67905c1242f48d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:57:40.577Z"
+      "persisted_at": "2026-12-07T16:11:09.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4115e036cd5d4d8e6c065ef8231a3f08904de2171a70a3b0a9ee9cc7ae7aac8",
+      "content_hash": "30b00d199d956be156f071c1e1bbc6702242c3555ee239f615d0cd952fe47116",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:57:40.834Z"
+      "persisted_at": "2026-12-07T16:11:09.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -220264,8 +220264,8 @@
       "slug": "nginx-kubernetes-ingress",
       "platform": "github",
       "source_url": "https://github.com/nginx/kubernetes-ingress",
-      "source_version": "1a0ae63b",
-      "content_hash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
+      "source_version": "8f5b2c4b",
+      "content_hash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
       "dossier_path": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "promoted_rules": [
@@ -220343,6 +220343,11 @@
           "number": 11709,
           "title": "Hash TLS Passthrough unix socket file names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12797,
+          "title": "Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220350,7 +220355,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:24:25.803Z",
+      "verified_at": "2026-12-07T16:10:55.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220404,10 +220409,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "fbae6103",
-      "content_hash": "701129f34449d7c9505f0231139917f051d91ab8c62ab2102a6b4c10cfaf8ea5",
+      "source_version": "8f5b2c4b",
+      "content_hash": "879dfc5ce9efcaf24ed4399d2e60f5eb8b648c8f0575c6050629d8789f4654ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:26:04.174Z"
+      "persisted_at": "2026-12-07T16:10:57.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -220465,9 +220470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nginx-kubernetes-ingress-learnings",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3cec5ed7213431465fb77623b48c04448a1e031e10954437043e0fc35651489",
+      "content_hash": "215572d6be5794f42cbd9a528c5881dd5ce2738444995411b337a1bbce70c42a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:24:32.480Z"
+      "persisted_at": "2026-12-07T16:11:06.831Z"
     },
     "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k": {
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
@@ -231714,8 +231719,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "603f2576",
-      "content_hash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
+      "source_version": "715ad5cc",
+      "content_hash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -231793,6 +231798,11 @@
           "number": 12442,
           "title": "Test deadlines inside the native count program; document its memory contract",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12798,
+          "title": "Stop write-transaction index memberships from depending on the whole label row",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231800,7 +231810,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:02:17.479Z",
+      "verified_at": "2026-12-07T16:11:00.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231854,10 +231864,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "603f2576",
-      "content_hash": "9d638aabdec44895bca92dbf75d09a8b0c2c27430d87e592c131245d3c26e921",
+      "source_version": "715ad5cc",
+      "content_hash": "5b2fe595f6973faabbc0e19cbf38b4f660f988aca396349d4a3b3ad7557f5455",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:02:18.512Z"
+      "persisted_at": "2026-12-07T16:11:02.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -231903,9 +231913,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e7682fca51f1378fcf796fb56fdb45385fdf093722795b9c5326cb15f229990",
+      "content_hash": "76d80f1ef51a244fd08282d3fb4cc4cf7a69703da6869fa1a65a163bf1a596eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:02:24.649Z"
+      "persisted_at": "2026-12-07T16:11:08.443Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -271020,10 +271030,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "fbae6103",
-      "content_hash": "01827c0991dc512b8740a46765473a67709f112d384b9198f39c4a638c7fee42",
+      "source_version": "8f5b2c4b",
+      "content_hash": "24c5b221b00ed87db029e96a164b54ebb1e4b4704edb27d4543bdcc8418bcc62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:26:03.921Z"
+      "persisted_at": "2026-12-07T16:10:56.962Z"
     },
     "learn-github-rustls-rustls": {
       "learning_id": "learn-github-rustls-rustls",
@@ -271259,9 +271269,9 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "586b36c01a8ca4899cc9f4393ca0f27018d777b1545bcd46cdb51883540eb954",
+      "content_hash": "44bcb3f44b503343e75a19c0486ce969ac537f6c098dbd1fc41bb5e65e2f9e85",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:24:32.227Z"
+      "persisted_at": "2026-12-07T16:11:06.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -407817,10 +407827,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "cf83ed2d",
-      "content_hash": "f7c91fefc9fb92d371877eb8d38825140b8c75ec6e8e2a5871bb5b7e0b06398e",
+      "source_version": "715ad5cc",
+      "content_hash": "ed4b6c127de475958a92dd67fd4edde9f2f2c378bfc55b0ad17703970cb6d219",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T13:06:42.379Z"
+      "persisted_at": "2026-12-07T16:11:01.862Z"
     },
     "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations": {
       "item_id": "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations",
@@ -407842,9 +407852,9 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "85772f80d076c1fbb6e93645f096ae619911e7c20fc9c34dea8fac6dd80c0d61",
+      "content_hash": "1c1301b93e3401927dda0c2b83aa2b1ee0368f56b7604b5220fd3a7ef10fe3f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T13:06:48.413Z"
+      "persisted_at": "2026-12-07T16:11:07.881Z"
     },
     "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback": {
       "item_id": "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback",
@@ -437771,13 +437781,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4NS5-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WBJW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d74affd318e1c91576e21d92eb0fba7b86384976d3db4298a87c0f1a58735947",
+      "content_hash": "d4e844b3ae9d0d867be9951b52ee8502b841e4e098a8fb74e9a2b2ed39336b4d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T13:57:40.326Z"
+      "persisted_at": "2026-12-07T16:11:09.309Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -445377,6 +445387,82 @@
       "content_hash": "6ea067aeff94b02e9ca504d46a5a4c69b4f384292028b4da506a328bf1fe31d7",
       "domain_letter": "L",
       "persisted_at": "2026-12-07T16:00:21.363Z"
+    },
+    "rule-12797": {
+      "learning_id": "rule-12797",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12797,
+      "title": "Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "8f5b2c4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T16:10:55.902Z"
+    },
+    "candidate_directive-update-module-github-com-nginx-nginx-prometheus-exporter-to-v1-5-4-main": {
+      "item_id": "candidate_directive-update-module-github-com-nginx-nginx-prometheus-exporter-to-v1-5-4-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W94X-update-module-github-com-nginx-nginx-prometheus-exporter-to-v1-5-4-main.md",
+      "title": "Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)",
+      "repository": "nginx-kubernetes-ingress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afdbda995a17996ed9e9129a6830e798be5e84fc9945aeb5b3fca47b1e0d1f79",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T16:11:06.183Z"
+    },
+    "rule-12798": {
+      "learning_id": "rule-12798",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12798,
+      "title": "Stop write-transaction index memberships from depending on the whole label row",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "715ad5cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T16:11:00.725Z"
+    },
+    "candidate_directive-stop-write-transaction-index-memberships-from-depending-on-the-whole-label-row": {
+      "item_id": "candidate_directive-stop-write-transaction-index-memberships-from-depending-on-the-whole-label-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WA65-stop-write-transaction-index-memberships-from-depending-on-the-whole-label-row.md",
+      "title": "Stop write-transaction index memberships from depending on the whole label row",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a262d3b596230ecd6821bfcd4b68163507327a4af15adfaf05d90098758497f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T16:11:07.524Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-helixdb-helix-db": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-helixdb-helix-db",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-helixdb-helix-db-adr-subsystem-boundary-modular-decoupling-in-helixdb-helix-db.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in HelixDB/helix-db",
+      "repository": "HelixDB/helix-db",
+      "source_version": "715ad5cc",
+      "content_hash": "c734e01ae7524cc85ff2023cc9971ff9ffc4233c6543331347c1f9faf1d4a7a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T16:11:02.196Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-helixdb-helix-db-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-helixdb-helix-db-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-helixdb-helix-db-learnings-adr-subsystem-boundary-modular-decoupling-in-helixdb-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in helixdb-helix-db-learnings",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41b3502dab591fa4ba4ab46631d6fe420e4567e4544e1a710545a21940e2ff38",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T16:11:08.198Z"
     }
   },
   "ai-builder-brain": {

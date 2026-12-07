@@ -16950,3 +16950,5 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `6851a829` | Multi-dimensional audit evidence | 2026-12-07T15:59:58.157Z |
 | `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `a6d09466` | Multi-dimensional audit evidence | 2026-12-07T16:00:02.162Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `56b6ef4d` | Multi-dimensional audit evidence | 2026-12-07T16:00:13.965Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `8f5b2c4b` | Multi-dimensional audit evidence | 2026-12-07T16:10:56.236Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `715ad5cc` | Multi-dimensional audit evidence | 2026-12-07T16:11:01.064Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-HEU9",
-    "timestamp": "2026-12-05T10:20:17.889Z",
-    "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-    "contentHash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-Z9B1",
-    "timestamp": "2026-12-05T10:34:10.525Z",
-    "repository": "orcarouter/OrcaSAQ-2-27B",
-    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
-    "contentHash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-ZEYP",
     "timestamp": "2026-12-05T10:34:17.857Z",
     "repository": "diggerhq/digger",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-W1GM",
+    "timestamp": "2026-12-07T16:10:56.230Z",
+    "repository": "nginx/kubernetes-ingress",
+    "learningId": "learn-github-nginx-kubernetes-ingress",
+    "contentHash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-W56R",
+    "timestamp": "2026-12-07T16:11:01.059Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T16:00:13.974Z",
+  "last_updated": "2026-12-07T16:11:01.074Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
-      "verified_at": "2026-12-05T13:02:17.771Z",
+      "content_hash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
+      "verified_at": "2026-12-07T16:11:01.073Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T13:02:17.771Z"
+      "last_updated": "2026-12-07T16:11:01.073Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "ab2b095afc11f90e5d9e9f9d6a3e81518856c2f46b4eed9ce36598a55a8b017e",
-      "verified_at": "2026-12-03T20:26:03.276Z",
+      "content_hash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
+      "verified_at": "2026-12-07T16:10:56.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:26:03.276Z"
+      "last_updated": "2026-12-07T16:10:56.247Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",

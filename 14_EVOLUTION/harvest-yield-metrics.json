@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:00:13.971Z",
-  "total_cycles_completed": 15985,
-  "total_learnings_persisted": 15985,
-  "total_rules_promoted": 13852,
+  "last_updated": "2026-12-07T16:11:01.070Z",
+  "total_cycles_completed": 15987,
+  "total_learnings_persisted": 15987,
+  "total_rules_promoted": 13854,
   "history": [
-    {
-      "timestamp": "2026-12-06T12:08:11.344Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T12:08:24.170Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T12:13:02.568Z",
       "repository": "tencent/Hy-Memory-30B-A3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T16:00:13.971Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:10:56.244Z",
+      "repository": "nginx/kubernetes-ingress",
+      "learningId": "learn-github-nginx-kubernetes-ingress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T16:11:01.070Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T16:00:21.363Z",
+  "last_updated": "2026-12-07T16:11:09.309Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114105,11 +114105,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-4NS5",
+      "id": "CD-WBJW",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4NS5-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WBJW-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -119338,6 +119338,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-W94X",
+      "directive_title": "Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)",
+      "source_repo": "nginx-kubernetes-ingress-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W94X-update-module-github-com-nginx-nginx-prometheus-exporter-to-v1-5-4-main.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WA65",
+      "directive_title": "Stop write-transaction index memberships from depending on the whole label row",
+      "source_repo": "helixdb-helix-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WA65-stop-write-transaction-index-memberships-from-depending-on-the-whole-label-row.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-37A199",
+      "directive_title": "Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nginx-kubernetes-ingress",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-37A199-update-module-github-com-nginx-nginx-pro.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-8F62DD",
+      "directive_title": "Stop write-transaction index memberships from depending on the whole label row",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "helixdb-helix-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8F62DD-stop-write-transaction-index-memberships.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-F4F4C3",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F4F4C3-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-07"
     }
   ]
 }

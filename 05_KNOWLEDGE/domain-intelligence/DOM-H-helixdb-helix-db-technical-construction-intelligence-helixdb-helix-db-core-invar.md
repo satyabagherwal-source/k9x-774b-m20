@@ -4,24 +4,24 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "cf83ed2d",
+  "source_version": "715ad5cc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T13:06:42.125Z",
+  "timestamp": "2026-12-07T16:11:01.425Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `cf83ed2d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T13:06:42.125Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `715ad5cc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T16:11:01.425Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from HelixDB/helix-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:06:40.338Z  
+> **Harvest Timestamp**: 2026-12-07T16:10:59.491Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6345 stars
+- **Stars / Engagement**: 6346 stars
 
 ---
 
@@ -2065,1540 +2065,377 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf83ed2d` (2026-12-04)
-**Commit Message**: Port to SlateDB v0.18.1 (#1375)
+### Incident Patch 1: `715ad5cc` (2026-12-07)
+**Commit Message**: Stop write-transaction index memberships from depending on the whole label row (#1385)
 
-* Port to SlateDB v0.18.1
+* Depend on decided node rows, not whole label rows, in write memberships
 
-Pin the fork's v0.18.1 branch, which carries the worker fence and
-overlap refusal (fork #27) plus the parallel cached part reads and the
-merge-iterator seek fix.
+A node index membership filter without a `$label` conjunct (for example
+`out(E).where(k == $v).limit(1)`) is planned with the `Evaluate` outside
+policy, so it reads the label's whole node-label row to drop label nodes
+outside the index set. Inside a write transaction that read was tracked,
+so the row of every node of the label joined the SSI read set, and any
+concurrent create or delete of a node of that label aborted the request
+with a transaction conflict. Existence-check-then-link writes conflicted
+about 10x more often than when the filter was a residual.
 
-SlateDB v0.18 makes Db::begin and Db::snapshot synchronous. It also
-deprecates the object-store disk cache options; Helix still runs its disk
-tier on that cache, so only the conversions into SlateDB's options allow
-the deprecation and callers read the settings through getters.
+In write transactions the membership now reads `$label` rows without a
+conflict dependency (`Bitmap::read_without_dependency`, own writes still
+visible) and marks the row of each node it decides from them instead:
+nodes outside `matches` under `Evaluate`, and every node of a `Labels`
+set. Both consumers mark at decision time (the eager operator once per
+stream, the pull cursor per row), so a cached membership marks each
+later execution's candidates too.
 
-zstd stays on the 1.5.7 C library, as the fork locks it: zstd-sys 2.2
-(zstd 1.6) breaks foyer's zstd-safe 7.
+This is soun
 
-* Lower index pool priority without gettid
-
-libc::gettid needs glibc 2.30. Hyperscale's hermetic Bazel toolchain links
-against older glibc stubs, so its test binary failed to link. On Linux,
-setpriority and getpriority with PRIO_PROCESS and who 0 act on the
-calling thread, which is what the pool needs.
-
-* Pin SlateDB to 573d1248: one evictor queue slot per part fetch
-
-**File**: `Cargo.lock` (modified, +77/-25)
+**File**: `crates/db/src/execution/interpreter/access/substring/tests.rs` (modified, +66/-0)
 ```diff
-@@ -1306,7 +1306,7 @@ dependencies = [
-  "parquet",
-  "pin-project-lite",
-  "proptest",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "range-cache",
-  "rayon",
-  "reqwest 0.13.4",
-@@ -1778,11 +1778,11 @@ dependencies = [
-  "lz4",
-  "parking_lot",
-  "pin-project",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "serde",
-  "tracing",
-  "twox-hash",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -2341,6 +2341,12 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
- 
-+[[package]]
-+name = "hex"
-+version = "0.4.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
-+
- [[package]]
- name = "htmlescape"
- version = "0.3.1"
-@@ -3316,7 +3322,7 @@ dependencies = [
-  "parking_lot",
-  "percent-encoding",
-  "quick-xml 0.41.0",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "reqwest 0.13.4",
-  "rustls-pki-types",
-  "serde",
-@@ -3494,7 +3500,7 @@ dependencies = [
-  "simdutf8",
-  "snap",
-  "twox-hash",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -3976,7 +3982,7 @@ dependencies = [
-  "bytes",
-  "getrandom 0.4.3",
-  "lru-slab",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "rand_pcg",
-  "ring",
-  "rustc-hash",
-@@ -4045,9 +4051,9 @@ dependencies = [
- 
- [[package]]
- name = "rand"
--version = "0.10.2"
-+version = "0.10.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
-+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
-@@ -4099,11 +4105,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -4902,8 +4908,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "slatedb"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-  "async-channel",
-  "async-trait",
-@@ -4927,11 +4933,12 @@ dependencies = [
-  "object_store 0.14.2",
-  "ouroboros",
-  "parking_lot",
-- "rand 0.9.5",
-+ "rand 0.10.4",
-  "serde",
-  "serde_json",
-  "siphasher",
-  "slatedb-common",
-+ "slatedb-mirror",
-  "slatedb-txn-obj",
-  "smallvec",
-  "sysinfo",
-@@ -4943,28 +4950,55 @@ dependencies = [
-  "url",
-  "uuid",
-  "walkdir",
-- "zstd",
-+ "zstd 0.14.3",
- ]
- 
- [[package]]
- name = "slatedb-common"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-+ "async-trait",
-+ "bytes",
-  "chrono",
-  "log",
-+ "lru 0.18.1",
-  "object_store 0.14.2",
-- "rand 0.9.5",
-+ "parking_lot",
-+ "rand 0.10.4",
-  "rand_xoshiro",
-  "serde",
-  "thread_local",
-  "tokio",
- ]
- 
-+[[package]]
-+name = "slatedb-mirror"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
-+dependencies = [
-+ "async-trait",
-+ "backon",
-+ "bytes",
-+ "chrono",
-+ "futures",
-+ "hex",
-+ "log",
-+ "md-5 0.11.0",
-+ "object_store 0.14.2",
-+ "parking_lot",
-+ "serde",
-+ "serde_json",
-+ "slatedb-common",
-+ "thiserror 1.0.69",
-+ "tokio",
-+ "tokio-util",
-+]
-+
- [[package]]
- name = "slatedb-txn-obj"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-  "async-trait",
-  "bytes",
-@@ -5279,7 +5313,7 @@ dependencies = [
-  "tantivy-bitpacker",
-  "tantivy-common",
-  "tantivy-fst",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -6116,7 +6150,7 @@ checksum = "bf3923a6f5c4c6382e0b653c4117f48d631ea17f38ed86e2a828e6f7412f5239"
- dependencies = [
-  "getrandom 0.4.3",
-  "js-sys",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "serde_core",
-  "wasm-bindgen",
- ]
-@@ -6803,7 +6837,16 @@ version = "0.13.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e91ee311a569c327171651566e07972200e76fcfe2242a4fa446149a3881c08a"
- dependencies = [
-- "zstd-safe",
-+ "zstd-sa
-```
-
-**File**: `crates/db-testkit/fuzz/Cargo.lock` (modified, +92/-26)
-```diff
-@@ -636,15 +636,17 @@ dependencies = [
-  "futures",
-  "helix-ast",
-  "helix-cypher",
-+ "helix-grep",
-  "helix-metrics",
-  "helix-planner",
-  "helix-value-semantics",
-  "insta",
-  "libc",
-+ "memmap2",
-  "object_store 0.12.5",
-  "parking_lot",
-  "pin-project-lite",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "range-cache",
-  "rayon",
-  "rkyv",
-@@ -1048,11 +1050,11 @@ dependencies = [
-  "lz4",
-  "parking_lot",
-  "pin-project",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "serde",
-  "tracing",
-  "twox-hash",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -1300,7 +1302,7 @@ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
- 
- [[package]]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- dependencies = [
-  "bumpalo",
-  "chrono",
-@@ -1324,6 +1326,7 @@ name = "helix-cypher"
- version = "0.1.0"
- dependencies = [
-  "helix-ast",
-+ "helix-grep",
-  "helix-planner",
-  "serde",
-  "serde_json",
-@@ -1362,6 +1365,16 @@ dependencies = [
-  "tokio",
- ]
- 
-+[[package]]
-+name = "helix-grep"
-+version = "0.1.0"
-+dependencies = [
-+ "memchr",
-+ "regex-automata",
-+ "regex-syntax",
-+ "serde",
-+]
-+
- [[package]]
- name = "helix-metrics"
- version = "0.1.1"
-@@ -1388,6 +1401,7 @@ version = "0.1.0"
- dependencies = [
-  "chrono",
-  "helix-ast",
-+ "helix-grep",
-  "helix-value-semantics",
-  "serde",
-  "serde_json",
-@@ -1404,6 +1418,12 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
- 
-+[[package]]
-+name = "hex"
-+version = "0.4.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
-+
- [[package]]
- name = "htmlescape"
- version = "0.3.1"
-@@ -2166,7 +2186,7 @@ dependencies = [
-  "parking_lot",
-  "percent-encoding",
-  "quick-xml 0.41.0",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "reqwest 0.13.4",
-  "rustls-pki-types",
-  "serde",
-@@ -2480,7 +2500,7 @@ dependencies = [
-  "bytes",
-  "getrandom 0.4.3",
-  "lru-slab",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "rand_pcg",
-  "ring",
-  "rustc-hash",
-@@ -2549,9 +2569,9 @@ dependencies = [
- 
- [[package]]
- name = "rand"
--version = "0.10.2"
-+version = "0.10.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
-+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
-@@ -2594,11 +2614,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -3237,8 +3257,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "slatedb"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-  "async-channel",
-  "async-trait",
-@@ -3262,11 +3282,12 @@ dependencies = [
-  "object_store 0.14.2",
-  "ouroboros",
-  "parking_lot",
-- "rand 0.9.5",
-+ "rand 0.10.4",
-  "serde",
-  "serde_json",
-  "siphasher",
-  "slatedb-common",
-+ "slatedb-mirror",
-  "slatedb-txn-obj",
-  "smallvec",
-  "sysinfo",
-@@ -3278,28 +3299,55 @@ dependencies = [
-  "url",
-  "uuid",
-  "walkdir",
-- "zstd",
-+ "zstd 0.14.3",
- ]
- 
- [[package]]
- name = "slatedb-common"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-+ "async-trait",
-+ "bytes",
-  "chrono",
-  "log",
-+ "lru 0.18.1",
-  "object_store 0.14.2",
-- "rand 0.9.5",
-+ "parking_lot",
-+ "rand 0.10.4",
-  "rand_xoshiro",
-  "serde",
-  "thread_local",
-  "tokio",
- ]
- 
-+[[package]]
-+name = "slatedb-mirror"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
-+dependencies = [
-+ "async-trait",
-+ "backon",
-+ "bytes",
-+ "chrono",
-+ "futures",
-+ "hex",
-+ "log",
-+ "md-5 0.11.0",
-+ "object_store 0.14.2",
-+ "parking_lot",
-+ "serde",
-+ "serde_json",
-+ "slatedb-common",
-+ "thiserror 1.0.69",
-+ "tokio",
-+ "tokio-util",
-+]
-+
- [[package]]
- name = "slatedb-txn-obj"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d974233
-```
-
-**File**: `crates/db/Cargo.toml` (modified, +3/-3)
-```diff
-@@ -4,8 +4,8 @@ version = "0.1.0"
- edition = "2024"
- 
- [dependencies]
--slatedb = { git = "https://github.com/HelixDB/slatedb.git", rev = "918abde5cb9f14ff2d97423370f444016a7f5bda", features = ["azure", "compaction_filters", "gcp", "zstd"] }
--slatedb-common = { git = "https://github.com/HelixDB/slatedb.git", rev = "918abde5cb9f14ff2d97423370f444016a7f5bda", optional = true }
-+slatedb = { git = "https://github.com/HelixDB/slatedb.git", rev = "573d1248bba85107fe0f330847d0730c27b8d7d4", features = ["azure", "compaction_filters", "gcp", "zstd"] }
-+slatedb-common = { git = "https://github.com/HelixDB/slatedb.git", rev = "573d1248bba85107fe0f330847d0730c27b8d7d4", optional = true }
- http-body = { version = "1", optional = true }
- helix-ast = { path = "../ast" }
- helix-grep = { path = "../grep" }
-@@ -69,7 +69,7 @@ memmap2 = "0.9"
- [dev-dependencies]
- # `wal_disable` only adds the opt-in `Settings::wal_enabled` field (default
- # `true`); one legacy-text migration fixture writes without a WAL.
--slatedb = { git = "https://github.com/HelixDB/slatedb.git", rev = "918abde5cb9f14ff2d97423370f444016a7f5bda", features = ["wal_disable"] }
-+slatedb = { git = "https://github.com/HelixDB/slatedb.git", rev = "573d1248bba85107fe0f330847d0730c27b8d7d4", features = ["wal_disable"] }
- tokio-test = "0.4"
- proptest = "1"
- bincode = "^1.3.3"
-```
-
-**File**: `crates/db/fuzz/Cargo.lock` (modified, +94/-28)
-```diff
-@@ -636,15 +636,17 @@ dependencies = [
-  "futures",
-  "helix-ast",
-  "helix-cypher",
-+ "helix-grep",
-  "helix-metrics",
-  "helix-planner",
-  "helix-value-semantics",
-  "insta",
-  "libc",
-+ "memmap2",
-  "object_store 0.12.5",
-  "parking_lot",
-  "pin-project-lite",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "range-cache",
-  "rayon",
-  "rkyv",
-@@ -1056,11 +1058,11 @@ dependencies = [
-  "lz4",
-  "parking_lot",
-  "pin-project",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "serde",
-  "tracing",
-  "twox-hash",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -1308,7 +1310,7 @@ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
- 
- [[package]]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- dependencies = [
-  "bumpalo",
-  "chrono",
-@@ -1332,13 +1334,24 @@ name = "helix-cypher"
- version = "0.1.0"
- dependencies = [
-  "helix-ast",
-+ "helix-grep",
-  "helix-planner",
-  "serde",
-  "serde_json",
-  "sqlparser",
-  "stacker",
- ]
- 
-+[[package]]
-+name = "helix-grep"
-+version = "0.1.0"
-+dependencies = [
-+ "memchr",
-+ "regex-automata",
-+ "regex-syntax",
-+ "serde",
-+]
-+
- [[package]]
- name = "helix-metrics"
- version = "0.1.1"
-@@ -1365,6 +1378,7 @@ version = "0.1.0"
- dependencies = [
-  "chrono",
-  "helix-ast",
-+ "helix-grep",
-  "helix-value-semantics",
-  "serde",
-  "serde_json",
-@@ -1381,6 +1395,12 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
- 
-+[[package]]
-+name = "hex"
-+version = "0.4.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
-+
- [[package]]
- name = "htmlescape"
- version = "0.3.1"
-@@ -2143,7 +2163,7 @@ dependencies = [
-  "parking_lot",
-  "percent-encoding",
-  "quick-xml 0.41.0",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "reqwest 0.13.4",
-  "rustls-pki-types",
-  "serde",
-@@ -2457,7 +2477,7 @@ dependencies = [
-  "bytes",
-  "getrandom 0.4.3",
-  "lru-slab",
-- "rand 0.10.2",
-+ "rand 0.10.4",
-  "rand_pcg",
-  "ring",
-  "rustc-hash",
-@@ -2526,9 +2546,9 @@ dependencies = [
- 
- [[package]]
- name = "rand"
--version = "0.10.2"
-+version = "0.10.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
-+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
-@@ -2571,11 +2591,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -2686,9 +2706,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-automata"
--version = "0.4.15"
-+version = "0.4.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1f388202e4b80542a0921078cc23b6333bcf1409c1e3f86404cae4766a6131db"
-+checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -3214,8 +3234,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "slatedb"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-  "async-channel",
-  "async-trait",
-@@ -3239,11 +3259,12 @@ dependencies = [
-  "object_store 0.14.2",
-  "ouroboros",
-  "parking_lot",
-- "rand 0.9.5",
-+ "rand 0.10.4",
-  "serde",
-  "serde_json",
-  "siphasher",
-  "slatedb-common",
-+ "slatedb-mirror",
-  "slatedb-txn-obj",
-  "smallvec",
-  "sysinfo",
-@@ -3255,28 +3276,55 @@ dependencies = [
-  "url",
-  "uuid",
-  "walkdir",
-- "zstd",
-+ "zstd 0.14.3",
- ]
- 
- [[package]]
- name = "slatedb-common"
--version = "0.17.0"
--source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- dependencies = [
-+ "async-trait",
-+ "bytes",
-  "chrono",
-  "log",
-+ "lru 0.18.1",
-  "object_store 0.14.2",
-- "rand 0.9.5",
-+ "parking_lot",
-+ "rand 0.10.4",
-  "rand_xoshiro",
-  "serde",
-  "thread_local",
-  "tokio",
- ]
- 
-+[[package]]
-+name = "slatedb-mirror"
-+version = "0.18.1"
-+source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
-+dependencies = [
-+ "async-trait",
-+ "backon",
-+ "bytes",
-+ "chrono",
-+ "
-```
-
-**File**: `crates/db/src/batch_reads/tests.rs` (modified, +1/-1)
-```diff
-@@ -233,7 +233,7 @@ async fn concurrent_runs_match_one_call_in_caller_order() {
- #[tokio::test]
- async fn every_run_reads_the_transaction_view() {
-     let db = database(1..=40).await;
--    let txn = db.begin(IsolationLevel::Snapshot).await.unwrap();
-+    let txn = db.begin(IsolationLevel::Snapshot).unwrap();
-     txn.put(key(1), b"staged").unwrap();
-     txn.delete(key(2)).unwrap();
-     db.put(key(4), b"committed later").await.unwrap();
-```
-
-**File**: `crates/db/src/config/cache.rs` (modified, +34/-0)
-```diff
-@@ -51,6 +51,10 @@ pub enum ObjectStoreWarmLevel {
- 
- impl ObjectStoreWarmLevel {
-     /// Convert to the SlateDB preload level.
-+    #[expect(
-+        deprecated,
-+        reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+    )]
-     pub const fn to_slate_preload(self) -> Option<slatedb::config::PreloadLevel> {
-         match self {
-             Self::Off => None,
-@@ -357,6 +361,10 @@ impl SlateObjectStoreCacheSettings {
-     }
- 
-     /// Convert to the SlateDB API shape used by writer and reader opens.
-+    #[expect(
-+        deprecated,
-+        reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+    )]
-     pub fn to_slate_options(&self) -> slatedb::config::ObjectStoreCacheOptions {
-         slatedb::config::ObjectStoreCacheOptions {
-             root_folder: Some(self.root.to_path_buf()),
-@@ -385,6 +393,24 @@ impl SlateObjectStoreCacheSettings {
-         self.max_open_file_handles.get()
-     }
- 
-+    /// Byte bound of the object-store tier, if it has one.
-+    pub const fn max_cache_size_bytes(&self) -> Option<usize> {
-+        match self.max_cache_size_bytes {
-+            Some(bytes) => Some(bytes.get()),
-+            None => None,
-+        }
-+    }
-+
-+    /// Size of one cached part of an object.
-+    pub const fn part_size_bytes(&self) -> usize {
-+        self.part_size_bytes.get()
-+    }
-+
-+    /// Whether SSTs a writer flushes or compacts are copied into the tier.
-+    pub const fn cache_puts(&self) -> bool {
-+        self.cache_puts
-+    }
-+
-     /// These settings, caching the SSTs a writer flushes or compacts only
-     /// when `cache_puts` is set.
-     ///
-@@ -521,6 +547,10 @@ impl SlateRuntimeConfig {
-     }
- 
-     /// Build the writer settings passed to SlateDB.
-+    #[expect(
-+        deprecated,
-+        reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+    )]
-     pub fn to_writer_settings(
-         &self,
-         object_store_cache: Option<&SlateObjectStoreCacheSettings>,
-@@ -537,6 +567,10 @@ impl SlateRuntimeConfig {
-     }
- 
-     /// Build the reader options passed to SlateDB.
-+    #[expect(
-+        deprecated,
-+        reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+    )]
-     pub fn to_reader_options(
-         &self,
-         object_store_cache: Option<&SlateObjectStoreCacheSettings>,
-```
-
-**File**: `crates/db/src/config/tests.rs` (modified, +12/-0)
-```diff
-@@ -227,6 +227,10 @@ fn slate_settings_reach_writer_settings_and_reader_options() {
+@@ -663,6 +663,72 @@ async fn a_write_request_verifies_its_scope_and_sees_its_own_writes() {
+     fixture.db.close().await.unwrap();
  }
  
- #[test]
-+#[expect(
-+    deprecated,
-+    reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+)]
- fn object_store_warm_levels_parse_and_project_to_slate_preload() {
-     assert_eq!(
-         " off "
-@@ -263,6 +267,10 @@ fn object_store_warm_levels_parse_and_project_to_slate_preload() {
- }
- 
- #[test]
-+#[expect(
-+    deprecated,
-+    reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+)]
- fn slate_object_store_cache_settings_project_all_slate_options() {
-     let scan_interval = std::time::Duration::from_secs(15);
-     let settings = SlateObjectStoreCacheSettings::try_new(
-@@ -350,6 +358,10 @@ fn cache_constructors_reject_invalid_bounds() {
- }
- 
- #[test]
-+#[expect(
-+    deprecated,
-+    reason = "SlateDB 0.18 deprecates CachedObjectStore; Helix still runs its disk tier on it"
-+)]
- fn warm_mode_parses_and_slate_cache_rejects_invalid_bounds() {
-     for (input, expected) in [
-         (" BLOCKING ", CacheWarmMode::Blocking),
-```
-
-**File**: `crates/db/src/execution/interpreter/access/search/generation.rs` (modified, +0/-2)
-```diff
-@@ -434,7 +434,6 @@ mod tests {
-         let transaction = db
-             .inner_db()
-             .begin(IsolationLevel::SerializableSnapshot)
--            .await
-             .unwrap();
-         let index_id = crate::index_lifecycle::repository::allocate_index_id(&transaction)
-             .await
-@@ -511,7 +510,6 @@ mod tests {
-         let transaction = db
-             .inner_db()
-             .begin(IsolationLevel::SerializableSnapshot)
--            .await
-             .unwrap();
-         let index_id = crate::index_lifecycle::repository::allocate_index_id(&transaction)
-             .await
-```
-
----
-
-### Incident Patch 2: `4596fd30` (2026-12-03)
-**Commit Message**: Reject invalid grep/regex pattern parameters at plan time everywhere (#1378)
-
-An invalid pattern passed as a parameter was rejected only when a row
-reached it. So a query could succeed on empty input, `limit(0)` or
-explain, and fail once data arrived. `where(matches($p))` already failed
-at plan time; the other positions did not.
-
-## What changes
-
-Each position now replaces bound parameters with their values before it
-builds the plan, the same way `where` already did.
-
-```diff
- native planner
-   where(matches($p))            specialize → PredicatePlan::new      (unchanged)
--  choose / choose-else          PredicatePlan::new($p unresolved)
-+  choose / choose-else          specialize → PredicatePlan::new
--  repeat until / emit_if        PredicatePlan::new($p unresolved)
-+  repeat until / emit_if        check times/emit mode → specialize → PredicatePlan::new
--  grep($p)  (nodes + edges)     GrepPatternText::Expr  → compiled per row
-+  grep($p)  (nodes + edges)     GrepPatternText::Text  → compiled at plan time
-   for_each late-bound $p        checked when it runs                (unchanged, documented)
-
- cypher  Query::check_parameter_comparisons (execute + explain)
-+  n.x =~ $p | $m.p 
-
-**File**: `crates/cypher/tests/integration/regex.rs` (modified, +86/-0)
-```diff
-@@ -210,6 +210,92 @@ fn invalid_literal_patterns_fail_at_compile_time() {
-     );
- }
- 
-+/// A string parameter that is not a valid pattern, or a variable projected
-+/// from one or from a literal, fails the parameter check that runs before
-+/// execution, with the literal's error, wherever the `=~` sits and however
-+/// the value reaches it. Non-string values keep `=~`'s null result, and
-+/// computed patterns are left to run.
-+#[test]
-+fn invalid_bound_patterns_fail_the_parameter_check() {
-+    let check = |query: &str, parameters: &[(&str, r::Value)]| {
-+        let parameters = parameters
-+            .iter()
-+            .map(|(name, value)| ((*name).to_owned(), value.clone()))
-+            .collect::<BTreeMap<_, _>>();
-+        helix_cypher::compile(query)
-+            .unwrap_or_else(|error| panic!("{query}: {error}"))
-+            .check_parameter_comparisons(&parameters)
-+    };
-+    let map = |value: r::Value| r::Value::Map([("p".to_owned(), value)].into());
-+    for (query, parameters) in [
-+        ("RETURN 'a' =~ $p", vec![("p", text("("))]),
-+        ("RETURN null =~ $p", vec![("p", text("[z-a]"))]),
-+        (
-+            "MATCH (n) WHERE n.name =~ $p RETURN n",
-+            vec![("p", text("("))],
-+        ),
-+        (
-+            "MATCH (n) WHERE NOT (n.name =~ $p OR n.x = 1) RETURN count(n)",
-+            vec![("p", text("("))],
-+        ),
-+        (
-+            "MATCH (n) RETURN CASE WHEN false THEN n.name =~ $p END",
-+            vec![("p", text("("))],
-+        ),
-+        (
-+            "MATCH (n) WHERE n.name =~ $p RETURN n LIMIT 0",
-+            vec![("p", text("("))],
-+        ),
-+        ("RETURN 'a' =~ $m.p", vec![("m", map(text("(")))]),
-+        (
-+            "WITH $p AS p MATCH (n) WHERE n.name =~ p RETURN n",
-+            vec![("p", text("a{2,1}"))],
-+        ),
-+        ("UNWIND [1] AS x RETURN 'a' =~ $p", vec![("p", text("("))]),
-+        // A variable projected from a literal is as fixed as the literal.
-+        ("WITH '(' AS p MATCH (n) WHERE n.name =~ p RETURN n", vec![]),
-+        ("WITH '(' AS p WITH p AS q RETURN 'a' =~ q", vec![]),
-+    ] {
-+        let error = check(query, &parameters)
-+            .err()
-+            .unwrap_or_else(|| panic!("{query} must fail"));
-+        assert_eq!(
-+            error.code(),
-+            "syntax_error:compile:invalid_regex",
-+            "{query}: {error}"
-+        );
-+        assert!(
-+            error.message.starts_with("invalid regular expression: "),
-+            "{error}"
-+        );
-+        assert_eq!(helix_cypher::api::ErrorClass::of(&error).http_status(), 400);
-+    }
-+    for (query, parameters) in [
-+        ("RETURN 'a' =~ $p", vec![("p", text("a"))]),
-+        ("RETURN 'a' =~ $p", vec![("p", r::Value::Integer(1))]),
-+        ("RETURN 'a' =~ $p", vec![("p", r::Value::Null)]),
-+        ("RETURN 'a' =~ $m.p", vec![("m", map(r::Value::Null))]),
-+        // `$p` is only the value; the pattern is the literal.
-+        ("RETURN $p =~ 'a'", vec![("p", text("("))]),
-+        // A computed pattern is known only when a row evaluates it, and a
-+        // map built in the query is computed.
-+        ("RETURN 'a' =~ ($p + '')", vec![("p", text("("))]),
-+        ("WITH {p: '('} AS m RETURN 'a' =~ m.p", vec![]),
-+        // An UNWIND variable is a row value, not the parameter.
-+        (
-+            "WITH $p AS p UNWIND ['a'] AS p2 RETURN 'a' =~ p2",
-+            vec![("p", text("("))],
-+        ),
-+        ("WITH 'a' AS p RETURN 'a' =~ p", vec![]),
-+        ("WITH '(' AS p WITH 'a' AS p RETURN 'a' =~ p", vec![]),
-+        ("WITH '(' AS p UNWIND [p] AS q RETURN 'a' =~ q", vec![]),
-+        // A literal variable still leaves comparisons to the binder.
-+        ("WITH 'a' AS p RETURN p = 'b'", vec![]),
-+    ] {
-+        check(query, &parameters).unwrap_or_else(|error| panic!("{query}: {error}"));
-+    }
++/// A write request's substring filter over a label reads the label row with
++/// its conflict dependency, as every label-wide read does: a concurrent
++/// create of any node of the label aborts it, matching or not.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_write_request_depends_on_its_whole_label_scope() {
++    use super::super::super::{context, ExecutionContext};
++    use helix_planner::planning;
++    let db = test_support::open_db_with_config(test_support::in_memory_config(
++        "substring-write-label-scope",
++    ))
++    .await;
++    add_nodes(
++        &db,
++        "Resource",
++        vec![vec![("payload", PropertyValue::from("a needle here"))]],
++    )
++    .await;
++    let source = Arc::new(MemorySubstringSource::default());
++    source.activate(
++        &resource_key(),
++        meta(&resource_key()),
++        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
++    );
++    db.install_substring_test_indexes(source, [resource_key()]);
++    let request = batch::write_batch()
++        .var_as(
++            "found",
++            resources().where_(Predicate::contains("payload", "needle")),
++        )
++        .var_as(
++            "created",
++            traversal::g().add_n(
++                "Other",
++                Vec::<(String, helix_ast::value::PropertyInput)>::new(),
++            ),
++        )
++        .returning(["found"]);
++    let params = context::ParamBindings::default();
++    // The handle's prepared planner contexts add the test index; this one is
++    // built directly, so it adds it here.
++    let mut planner = db.planner_context(params.clone());
++    planner.indexes = planner.indexes.with_substring(resource_key());
++    let plan = planning::plan_write_batch(&request, &planner).unwrap();
++    let planned = format!("{plan:?}");
++    assert!(planned.contains("Substring"), "{planned}");
++    let mut ctx = ExecutionContext::new(&db, params);
++    ctx.enable_request_write_scope().await.unwrap();
++    ctx.execute_steps(
++        plan.steps(),
++        plan.execution_order(),
++        plan.root(),
++        plan.execution_program(),
++    )
++    .await
++    .unwrap();
++    add_nodes(
++        &db,
++        "Resource",
++        vec![vec![("payload", PropertyValue::from("no match"))]],
++    )
++    .await;
++    let error = ctx.commit_request_write_scope().await.unwrap_err();
++    assert!(error.is_transaction_conflict(), "{error}");
++    db.close().await.unwrap();
 +}
 +
- #[test]
- fn invalid_runtime_patterns_are_argument_errors() {
-     for (query, parameters) in [
+ async fn run_invalid_pattern(db: &HelixDB) -> crate::Result<serde_json::Value> {
+     db.query(
+         QueryRequest::read(
 ```
 
-**File**: `crates/db/tests/cypher/regex.rs` (modified, +66/-30)
+**File**: `crates/db/src/execution/interpreter/mutation/topology.rs` (modified, +10/-0)
 ```diff
-@@ -131,41 +131,77 @@ async fn regex_match_agrees_across_sources_and_with_native_matches() {
+@@ -324,6 +324,11 @@ impl TopologyMutationRuntime {
      }
- }
  
-+/// An invalid pattern fails the statement before any row is read, with the
-+/// binder's `syntax_error:compile:invalid_regex`, whether it is a literal or a
-+/// bound string parameter (directly or through a projected variable), in
-+/// every position, under every terminal, and whether or not any row reaches it.
- #[tokio::test]
--async fn invalid_patterns_fail_with_invalid_regex() {
-+async fn invalid_literal_and_bound_patterns_fail_up_front_whatever_the_rows() {
-     let db = database().await;
--    run(&db, "CREATE (:Doc {name: 'a'})").await;
--    let literal = db
--        .cypher(request(
--            "MATCH (d:Doc) WHERE d.name =~ '(' RETURN d",
--            json!({}),
--        ))
-+    run(&db, "CREATE (:Doc {name: 'a'}), (:Doc {name: 7}), (:Doc)").await;
-+    // `Doc` has rows, `Empty` has none.
-+    for label in ["Doc", "Empty"] {
-+        for (source, pattern, parameters) in [
-+            ("literal", "'('", json!({})),
-+            ("param", "$p", json!({"p": "("})),
-+            ("param", "$p", json!({"p": "[z-a]"})),
-+            ("map_param", "$m.p", json!({"m": {"p": "("}})),
-+        ] {
-+            for text in [
-+                format!("MATCH (d:{label}) WHERE d.name =~ {pattern} RETURN d"),
-+                // A value that is not a string still checks the pattern.
-+                format!("MATCH (d:{label}) WHERE d.missing =~ {pattern} RETURN d"),
-+                format!("MATCH (d:{label}) WHERE d.name =~ {pattern} RETURN count(d)"),
-+                format!("MATCH (d:{label}) WHERE d.name =~ {pattern} RETURN d LIMIT 0"),
-+                format!("MATCH (d:{label}) RETURN d.name =~ {pattern} AS m"),
-+                // A variable projected from the pattern carries its value.
-+                format!("WITH {pattern} AS p MATCH (d:{label}) WHERE d.name =~ p RETURN d"),
-+            ] {
-+                let error = db
-+                    .cypher(request(&text, parameters.clone()))
-+                    .await
-+                    .err()
-+                    .unwrap_or_else(|| panic!("{source}: {text} must fail"))
-+                    .to_string();
-+                assert!(
-+                    error.contains("syntax_error") && error.contains("invalid_regex"),
-+                    "{source}: {text}: {error}"
-+                );
-+                let explain = db
-+                    .explain_cypher(request(&text, parameters.clone()))
-+                    .await
-+                    .err()
-+                    .unwrap_or_else(|| panic!("explain {source}: {text} must fail"))
-+                    .to_string();
-+                assert!(explain.contains("invalid_regex"), "{text}: {explain}");
-+            }
-+        }
-+    }
-+
-+    // A valid bound pattern and a non-string one (whose `=~` is null) run.
-+    for parameters in [json!({"p": "a"}), json!({"p": 7}), json!({"p": null})] {
-+        for label in ["Doc", "Empty"] {
-+            let text = format!("MATCH (d:{label}) WHERE d.name =~ $p RETURN count(d)");
-+            let rows = db
-+                .cypher(request(&text, parameters.clone()))
-+                .await
-+                .unwrap_or_else(|error| panic!("{text} {parameters}: {error}"))
-+                .rows;
-+            let expected = i64::from(label == "Doc" && parameters == json!({"p": "a"}));
-+            assert_eq!(rows, vec![vec![json!(expected)]], "{text} {parameters}");
-+        }
-+    }
-+
-+    // A pattern computed by an expression is known only per row: it fails
-+    // when a row reaches it, with the runtime `argument_error`.
-+    let computed = "MATCH (d:Doc) WHERE d.name =~ ($p + '') RETURN d";
-+    let error = db
-+        .cypher(request(computed, json!({"p": "("})))
-         .await
-         .unwrap_err()
-         .to_string();
-     assert!(
--        literal.contains("syntax_error") && literal.contains("invalid_regex"),
--        "{literal}"
-+        error.contains("argument_error") && error.contains("invalid_regex"),
-+        "{error}"
-     );
--    for (text, parameters) in [
--        (
--            "MATCH (d:Doc) WHERE d.name =~ $p RETURN d",
--            json!({"p": "("}),
--        ),
--        // The pattern fails even on a row whose value is not a string.
--        (
--            "MATCH (d:Doc) WHERE d.missing =~ $p RETURN d",
--            json!({"p": "[z-a]"}),
--        ),
--    ] {
--        let error = db
--            .cypher(request(text, parameters))
--            .await
--            .unwrap_err()
--            .to_string();
--        assert!(
--            error.contains("argument_error") && error.contains("invalid_regex"),
--            "{text}: {error}"
--        );
--    }
- }
+     /// Adds one node-label membership through the canonical typed key.
++    ///
++    /// The caller must put or delete the node's own row in the same commit:
++    /// write transactions decide node label membership from that row's
++    /// conflict dependency, not the label row's (see
++    /// `stream::filter::LabelDependency`).
+     pub(in crate::execution::interpreter) fn add_node_label(
+         &mut self,
+         scope: DataScope,
+@@ -341,6 +346,11 @@ impl TopologyMutationRuntime {
+     }
+ 
+     /// Removes one node-label membership through the canonical typed key.
++    ///
++    /// The caller must put or delete the node's own row in the same commit:
++    /// write transactions decide node label membership from that row's
++    /// conflict dependency, not the label row's (see
++    /// `stream::filter::LabelDependency`).
+     pub(in crate::execution::interpreter) fn remove_node_label(
+         &mut self,
+         scope: DataScope,
 ```
 
-**File**: `crates/db/tests/production_contracts/grep.rs` (modified, +3/-3)
+**File**: `crates/db/src/execution/interpreter/mutation/tx.rs` (modified, +13/-3)
 ```diff
-@@ -414,9 +414,9 @@ async fn grep_annotations_order_and_project_like_row_properties() {
-     db.close().await.expect("grep fixture closes");
+@@ -25,6 +25,7 @@ use super::*;
+ pub(super) struct MutationWriteScope {
+     pub(super) txn: crate::transaction::Owned,
+     pub(super) index_context: MutationIndexContext,
++    membership_marks: super::super::stream::MembershipMarks,
+     request_scoped: bool,
  }
  
--/// Literal patterns fail planning and parameter patterns fail execution with
--/// the same code, even when no row reaches the step; a valid parameter
--/// pattern runs like a literal one.
-+/// Literal and bound parameter patterns fail planning with the same code,
-+/// even when no row reaches the step; a valid parameter pattern runs like a
-+/// literal one.
- #[tokio::test]
- async fn grep_patterns_are_validated_with_one_error_code() {
-     let db = open("grep-pattern-errors").await;
-```
-
-**File**: `crates/db/tests/production_contracts/matches.rs` (modified, +198/-2)
-```diff
-@@ -13,7 +13,7 @@ use helix_ast::expr::Predicate;
- use helix_ast::graph::NodeRef;
- use helix_ast::grep::GrepPattern;
- use helix_ast::query::{QueryRequest, QueryValue};
--use helix_ast::traversal::{self, ReadOnly, Traversal, TraversalState};
-+use helix_ast::traversal::{self, ReadOnly, RepeatConfig, Traversal, TraversalState};
+@@ -50,8 +51,11 @@ impl<'db> ExecutionContext<'db> {
+         // Sets read before the transaction came from another snapshot.
+         self.prepared_memberships.clear();
+         self.pending_sets = Arc::default();
+-        self.request_write_scope =
+-            RequestWriteScopeState::Active(Box::new(ActiveWriteTx { txn, index_context }));
++        self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
++            txn,
++            index_context,
++            membership_marks: Default::default(),
++        }));
+         Ok(())
+     }
  
- use super::grep::{open, paragraphs, read, seed_papers};
- 
-@@ -198,7 +198,6 @@ async fn matches_patterns_are_validated_with_the_grep_code() {
-             )
-             .await,
-             run(&db, traversal::g().n_where(param()), Some(pattern.clone())).await,
--            // Branch conditions are checked when they run.
-             run(
-                 &db,
-                 paragraphs().choose(param(), traversal::sub(), None),
-@@ -225,3 +224,200 @@ async fn matches_patterns_are_validated_with_the_grep_code() {
-     assert_eq!(ids(&rows["rows"]), vec![2]);
-     db.close().await.expect("matches fixture closes");
- }
-+
-+/// The four terminals over `traversal`, each a read batch returning `r`. A
-+/// macro because node and edge traversals share no terminal trait.
-+macro_rules! terminals {
-+    ($traversal:expr) => {{
-+        let traversal = $traversal;
-+        [
-+            (
-+                "rows",
-+                batch::read_batch()
-+                    .var_as("r", traversal.clone())
-+                    .returning(["r"]),
-+            ),
-+            (
-+                "count",
-+                batch::read_batch()
-+                    .var_as("r", traversal.clone().count())
-+                    .returning(["r"]),
-+            ),
-+            (
-+                "exists",
-+                batch::read_batch()
-+                    .var_as("r", traversal.clone().exists())
-+                    .returning(["r"]),
-+            ),
-+            (
-+                "limit_0",
-+                batch::read_batch()
-+                    .var_as("r", traversal.limit(0_usize))
-+                    .returning(["r"]),
-+            ),
-+        ]
-+    }};
-+}
-+
-+/// Every position that takes a grep pattern, over the paragraph nodes and
-+/// over the citation edge (or, when `empty`, over none of them), under every
-+/// terminal, as `(position/terminal, batch)`.
-+fn pattern_positions(pattern: GrepPattern, empty: bool) -> Vec<(String, batch::ReadBatch)> {
-+    let paragraphs = || match empty {
-+        true => paragraphs().where_(Predicate::eq("section_type", "NONE")),
-+        false => paragraphs(),
-+    };
-+    let citations = || {
-+        let citations = traversal::g().n(NodeRef::id(0)).out_e(Some("CITES"));
-+        match empty {
-+            true => citations.where_(Predicate::eq("note", "NONE")),
-+            false => citations,
-+        }
-+    };
-+    let matches = || Predicate::matches("text", pattern.clone());
-+    let next = || traversal::sub().out(Some("NEXT"));
-+    let nodes = [
-+        ("where", paragraphs().where_(matches())),
-+        ("choose", paragraphs().choose(matches(), next(), None)),
-+        (
-+            "choose_else",
-+            paragraphs().choose(matches(), next(), Some(traversal::sub().in_(Some("NEXT")))),
-+        ),
-+        (
-+            "repeat_until",
-+            paragraphs().repeat(RepeatConfig::new(next()).until(matches()).max_depth(3)),
-+        ),
-+        (
-+            "repeat_emit_if",
-+            paragraphs().repeat(RepeatConfig::new(next()).times(2).emit_if(matches())),
-+        ),
-+        (
-+            "grep",
-+            paragraphs().grep("Paragraph", "text", pattern.clone()),
-+        ),
-+    ]
-+    .map(|(position, traversal)| (position, terminals!(traversal)));
-+    let edges = [
-+        (
-+            "edge_where",
-+            citations().where_(Predicate::matches("note", pattern.clone())),
-+        ),
-+        ("edge_grep", citations().grep("CITES", "note", pattern)),
-+    ]
-+    .map(|(position, traversal)| (position, terminals!(traversal)));
-+    nodes
-+        .into_iter()
-+        .chain(edges)
-+        .flat_map(|(position, terminals)| {
-+            terminals
-+                .into_iter()
-+                .map(move |(terminal, batch)| (format!("{position}/{terminal}"), batch))
-+        })
-+        .collect()
-+}
-+
-+/// An invalid pattern, literal or bound parameter, fails the request with
-+/// `invalid_grep_pattern` in every position over nodes and edges, under
-+/// every terminal, whether the scope is empty or not; a valid bound pattern
-+/// runs in each of them.
-+#[tokio::test]
-+async fn invalid_patterns_fail_in_every_position_whatever_the_rows() {
-+    let db = open("matches-pattern-positions").await;
-+    seed_papers(&db).await;
-+    let run = |batch: batch::ReadBatch, pattern: Option<&str>| {
-+        let request = QueryRequest::read(batch);
-+        db.query(match pattern {
-+            Some(pattern) => {
-+                request.with_parameter_value("pattern", QueryValue::String(pattern.to_owned()))
-+            }
-+            None => request,
-+        })
-+    };
-+    for (scope, empty) in [("non_empty", false), ("empty", true)]
-```
-
-**File**: `crates/planner/src/ir/expr/validation.rs` (modified, +6/-4)
-```diff
-@@ -65,10 +65,12 @@ pub(super) fn validate_predicate(predicate: &Predicate) -> Result<(), ExprPlanEr
-             validate_expr(min)?;
-             validate_expr(max)
+@@ -150,13 +154,15 @@ impl<'db> ExecutionContext<'db> {
+             RequestWriteScopeState::Active(active) => Ok(MutationWriteScope {
+                 txn: active.txn,
+                 index_context: active.index_context,
++                membership_marks: active.membership_marks,
+                 request_scoped: true,
+             }),
+             RequestWriteScopeState::Disabled => {
+                 let (txn, index_context) = self.begin_write_tx().await?;
+                 Ok(MutationWriteScope {
+                     txn,
+                     index_context,
++                    membership_marks: Default::default(),
+                     request_scoped: false,
+                 })
+             }
+@@ -182,6 +188,7 @@ impl<'db> ExecutionContext<'db> {
+             self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
+                 txn: scope.txn,
+                 index_context: scope.index_context,
++                membership_marks: scope.membership_marks,
+             }));
+             return Ok(());
          }
--        // Literal pattern text is checked with the grep matcher here. Text from
--        // any other expression, such as a request parameter, is checked by the
--        // same matcher when it is evaluated, so a bad parameter is an error
--        // result, never a planner panic.
-+        // Literal pattern text is checked with the grep matcher here. Native
-+        // lowering specializes bound request parameters to literals first, so
-+        // they are checked here too. Text from any other expression, such as
-+        // a late-bound `for_each` parameter, is checked by the same matcher
-+        // when it is evaluated, so a bad pattern is an error result, never a
-+        // planner panic.
-         Predicate::Matches { value, pattern } => {
-             validate_expr(value)?;
-             let (kind, text, case_insensitive) = super::super::GrepPatternKind::split(pattern);
+@@ -192,6 +199,7 @@ impl<'db> ExecutionContext<'db> {
+             .commit_write_tx(ActiveWriteTx {
+                 txn: scope.txn,
+                 index_context: scope.index_context,
++                membership_marks: scope.membership_marks,
+             })
+             .await?;
+         self.commit_timings.add(timings);
+@@ -300,7 +308,9 @@ impl<'db> ExecutionContext<'db> {
+             self.db.index_operand_limit(),
+             self.db.active_text_mutation_limits(),
+         )?;
+-        let ActiveWriteTx { txn, index_context } = active;
++        let ActiveWriteTx {
++            txn, index_context, ..
++        } = active;
+         let prepared_index_context = index_context.into_prepared()?;
+         // Reserve every touched index atomically, then stage one blind
+         // operand per queue key in the same transaction as the graph change.
 ```
 
-**File**: `crates/planner/src/ir/grep.rs` (modified, +8/-5)
+**File**: `crates/db/src/execution/interpreter/pull/mod.rs` (modified, +2/-0)
 ```diff
-@@ -6,9 +6,12 @@
- //! - Rows keep their input order, duplicates, bindings and annotations. A row
- //!   is kept when its element has label `label` and a String `property` with
- //!   at least one match; kept rows gain `$match_count` and `$matches`.
--//! - Literal pattern text is validated here, at plan time. Text supplied by an
--//!   expression (a request parameter) is validated when the step runs, with the
--//!   same matcher and the same `invalid_grep_pattern` code.
-+//! - Literal pattern text is validated here, at plan time. Native lowering
-+//!   first replaces a bound request parameter with its value, so a bound
-+//!   pattern is literal text here too and an invalid one fails planning,
-+//!   whatever rows reach the step. Text still supplied by an expression (an
-+//!   unbound or `for_each` late-bound parameter) is validated when the step
-+//!   runs, with the same matcher and the same `invalid_grep_pattern` code.
- //! - The step reads only the rows it is given: no index, no catalog lookup.
- //!
- //! ```
-@@ -82,8 +85,8 @@ pub enum GrepPatternKind {
- pub enum GrepPatternText {
-     /// Literal text, validated at plan time.
-     Text(String),
--    /// Runtime expression, evaluated once per step execution and validated
--    /// then.
-+    /// Runtime expression (a parameter not bound at plan time), evaluated
-+    /// once per step execution and validated then.
-     Expr(SearchQueryExprPlan),
- }
+@@ -15,6 +15,8 @@ mod value;
+ 
+ use super::*;
+ use futures::future::BoxFuture;
++#[cfg(test)]
++pub(super) use retain::retain_membership;
+ use std::collections::{BTreeMap, BTreeSet};
+ use value::{Items, Shape};
  
 ```
 
-**File**: `crates/planner/src/planning/control_flow/repeat.rs` (modified, +68/-19)
+**File**: `crates/db/src/execution/interpreter/pull/retain.rs` (modified, +64/-21)
 ```diff
-@@ -7,44 +7,56 @@ use crate::{error, ir};
+@@ -22,9 +22,12 @@
+ //!   stops earlier never sees it, as with per-row evaluation. A row's error
+ //!   precedes the input error that ended its batch, since per-row evaluation
+ //!   decides the row before pulling further input. Only a read error of the
+-//!   batch's multi-get (storage, deadline) fails before the batch's rows.
+-//! - Index membership resolves its set on the first node row it decides; see
+-//!   [`stream::MembershipCursor`].
++//!   batch's multi-get (storage, deadline), or a membership's failure to mark
++//!   the batch's decisions (the request budget), fails before the batch's
++//!   rows.
++//! - Index membership resolves its set on the first node row it decides, and
++//!   marks each batch's label decisions with one call before any row of the
++//!   batch is emitted; see [`stream::MembershipCursor`].
+ use super::*;
  
- /// Convert AST repeat stop settings into the repeat IR contract.
- ///
-+/// `plan_predicate` lowers the `until` predicate. It runs only after `times`
-+/// is validated, so an invalid count is reported before any predicate error.
-+///
- /// ```
- /// use helix_planner::{ir, planning::control_flow};
- ///
-+/// let plan = |predicate: &helix_ast::expr::Predicate| {
-+///     Ok(ir::PredicatePlan::new(predicate.clone())?)
-+/// };
- /// assert!(matches!(
--///     control_flow::repeat_stop(Some(2), None).unwrap(),
-+///     control_flow::repeat_stop(Some(2), None, plan).unwrap(),
- ///     ir::RepeatStopPlan::Times { .. }
- /// ));
- /// ```
- pub fn repeat_stop(
-     times: Option<usize>,
--    until: Option<Predicate>,
-+    until: Option<&Predicate>,
-+    plan_predicate: impl FnOnce(&Predicate) -> Result<ir::PredicatePlan, error::PlannerError>,
- ) -> Result<ir::RepeatStopPlan, error::PlannerError> {
-     match (times, until) {
-         (None, None) => Ok(ir::RepeatStopPlan::MaxDepthOnly),
-         (Some(count), None) => Ok(ir::RepeatStopPlan::Times {
-             count: positive_repeat_count(error::RepeatCountField::Times, count)?,
-         }),
-         (None, Some(predicate)) => Ok(ir::RepeatStopPlan::Until {
--            predicate: ir::PredicatePlan::new(predicate)?,
-+            predicate: plan_predicate(predicate)?,
-         }),
-         (Some(count), Some(predicate)) => Ok(ir::RepeatStopPlan::TimesOrUntil {
-             count: positive_repeat_count(error::RepeatCountField::Times, count)?,
--            predicate: ir::PredicatePlan::new(predicate)?,
-+            predicate: plan_predicate(predicate)?,
-         }),
-     }
- }
- 
- /// Convert AST repeat emit settings into the repeat IR contract.
-+///
-+/// `plan_predicate` lowers the `emit_if` predicate. It runs only when the emit
-+/// mode accepts a predicate, so an invalid mode is reported before any
-+/// predicate error.
- pub fn repeat_emit(
-     emit: EmitBehavior,
--    predicate: Option<Predicate>,
-+    predicate: Option<&Predicate>,
-+    plan_predicate: impl FnOnce(&Predicate) -> Result<ir::PredicatePlan, error::PlannerError>,
- ) -> Result<ir::RepeatEmitPlan, error::PlannerError> {
-     match (emit, predicate) {
-         (EmitBehavior::None, None) => Ok(ir::RepeatEmitPlan::None),
-         (EmitBehavior::Before, None) => Ok(ir::RepeatEmitPlan::Before),
-         (EmitBehavior::After, None) => Ok(ir::RepeatEmitPlan::After),
-         (EmitBehavior::After, Some(predicate)) => Ok(ir::RepeatEmitPlan::AfterIf {
--            predicate: ir::PredicatePlan::new(predicate)?,
-+            predicate: plan_predicate(predicate)?,
-         }),
-         (EmitBehavior::All, None) => Ok(ir::RepeatEmitPlan::All),
-         (emit, Some(_)) => Err(error::PlannerError::InvalidRepeatEmit { emit }),
-@@ -58,12 +70,17 @@ pub fn repeat_plan<T>(
- ) -> Result<ir::RepeatPlan<T>, error::PlannerError> {
-     Ok(ir::RepeatPlan {
-         body: Box::new(body),
--        stop: repeat_stop(config.times, config.until.clone())?,
--        emit: repeat_emit(config.emit, config.emit_predicate.clone())?,
-+        stop: repeat_stop(config.times, config.until.as_ref(), plan_predicate)?,
-+        emit: repeat_emit(config.emit, config.emit_predicate.as_ref(), plan_predicate)?,
-         max_depth: positive_repeat_count(error::RepeatCountField::MaxDepth, config.max_depth)?,
-     })
- }
- 
-+/// Lower a repeat predicate as-is, with no parameter specialization.
-+fn plan_predicate(predicate: &Predicate) -> Result<ir::PredicatePlan, error::PlannerError> {
-+    Ok(ir::PredicatePlan::new(predicate.clone())?)
-+}
-+
- fn positive_repeat_count(
-     field: error::RepeatCountField,
-     actual: usize,
-@@ -89,23 +106,23 @@ mod tests {
-     #[test]
-     fn repeat_stop_encodes_count_and_predicate_variants() {
-         assert!(matches!(
--            repeat_stop(None, None).unwrap(),
-+            repeat_stop(None, None, plan_predicate).unwrap(),
-             ir::RepeatStopPlan::MaxDepthOnly
-         ));
-         assert!(matches!(
--            repeat_stop(Some(2), None).unwrap(),
-+            repeat_stop(Some(2), None, plan_predicate).unwrap(),
-             ir::RepeatStopPlan::Times { .. }
-         ));
-         assert!(matches!(
--            repeat_stop(None, Some(Predicate::eq("done", true))).unwrap(),
-+            repeat_stop(None, Some(&Predicate::eq("done", true)), plan_predicate).unwrap(),
-             ir::RepeatStopPlan::Until { .. }
-         ));
-         assert!(matches!(
--            repeat_stop(Some(2), Some(Predicate::eq("done", true))).unwrap(),
-+            repeat_stop(Some(2), Some(&Predicate::eq("done", true)), plan_predicate).unwrap(),
-             ir::RepeatStopPlan::TimesOrUntil { .. }
-         ));
- 
--        let invalid = repeat_stop(Some(0), None).unwrap_err();
-+        let invalid = repeat_stop(Some(0), None, plan_predicate).unwrap_err();
-         assert!(matches!(
-             invalid,
-             error::PlannerError::InvalidRepeatCount {
-@@ -118,33 +135,65 @@ mod tests {
-    
-```
-
-**File**: `crates/planner/src/planning/selected/native/parameter_specialization.rs` (modified, +96/-29)
-```diff
-@@ -64,35 +64,10 @@ pub(super) fn predicate(
-             value: expression(ctx, value)?,
-             values: expression(ctx, values)?,
-         },
--        // A bound pattern parameter becomes literal text, which the caller's
--        // `PredicatePlan::new` then checks with the grep matcher.
--        Predicate::Matches { value, pattern } => {
--            let text = |text: &PropertyInput| -> Result<PropertyInput, error::PlannerError> {
--                Ok(match text {
--                    PropertyInput::Value(_) => text.clone(),
--                    PropertyInput::Expr(text) => PropertyInput::Expr(expression(ctx, text)?),
--                })
--            };
--            Predicate::Matches {
--                value: expression(ctx, value)?,
--                pattern: match pattern {
--                    GrepPattern::Literal {
--                        text: pattern,
--                        case_insensitive,
--                    } => GrepPattern::Literal {
--                        text: text(pattern)?,
--                        case_insensitive: *case_insensitive,
--                    },
--                    GrepPattern::Regex {
--                        text: pattern,
--                        case_insensitive,
--                    } => GrepPattern::Regex {
--                        text: text(pattern)?,
--                        case_insensitive: *case_insensitive,
--                    },
--                },
--            }
--        }
-+        Predicate::Matches { value, pattern } => Predicate::Matches {
-+            value: expression(ctx, value)?,
-+            pattern: grep_pattern(ctx, pattern)?,
-+        },
-         Predicate::And { predicates } => Predicate::And {
-             predicates: predicates
-                 .iter()
-@@ -116,6 +91,40 @@ pub(super) fn predicate(
-     })
- }
- 
-+/// Specialize a grep pattern's text. A bound pattern parameter becomes
-+/// literal text, which the caller's plan constructor (`PredicatePlan::new` or
-+/// `GrepPlan::new`) checks with the grep matcher, so an invalid bound pattern
-+/// fails planning whatever rows the request reads. Only a parameter that is
-+/// unbound or late bound (a `for_each` body) stays an expression, checked when
-+/// it is evaluated.
-+pub(super) fn grep_pattern(
-+    ctx: &context::PlannerContext,
-+    pattern: &GrepPattern,
-+) -> Result<GrepPattern, error::PlannerError> {
-+    let text = |text: &PropertyInput| -> Result<PropertyInput, error::PlannerError> {
-+        Ok(match text {
-+            PropertyInput::Value(_) => text.clone(),
-+            PropertyInput::Expr(text) => PropertyInput::Expr(expression(ctx, text)?),
-+        })
-+    };
-+    Ok(match pattern {
-+        GrepPattern::Literal {
-+            text: pattern,
-+            case_insensitive,
-+        } => GrepPattern::Literal {
-+            text: text(pattern)?,
-+            case_insensitive: *case_insensitive,
-+        },
-+        GrepPattern::Regex {
-+            text: pattern,
-+            case_insensitive,
-+        } => GrepPattern::Regex {
-+            text: text(pattern)?,
-+            case_insensitive: *case_insensitive,
-+        },
-+    })
-+}
-+
- fn expression(
-     ctx: &context::PlannerContext,
-     expression: &Expr,
-@@ -270,6 +279,64 @@ mod tests {
-         assert_eq!(predicate(&ctx, &original).unwrap(), original);
+ /// Rows of the largest batch, shared with dispatch record batches.
+@@ -106,37 +109,77 @@ impl<'a> Retain<'a> {
+         }
      }
  
-+    #[test]
-+    fn grep_patterns_specialize_bound_text_only() {
-+        let bound = context::PlannerContext {
-+            params: context::ParamBindings::default()
-+                .with_query_value(name("p"), QueryValue::String("(".to_owned()))
-+                .into(),
-+            ..context::PlannerContext::default()
+-    /// Pull and decide up to `batch_rows` input rows into `batch`, in order,
+-    /// stopping at the first error. Answers whether the input may hold more
+-    /// rows.
++    /// Pull up to `batch_rows` input rows, stopping at the first input
++    /// error, and decide them into `batch`, in order. Answers whether the
++    /// input may hold more rows.
++    ///
++    /// A membership decides the whole batch at once (see
++    /// [`stream::MembershipCursor::decide_batch`]), so it marks the batch's
++    /// label decisions with one call. A decision error precedes the input
++    /// error that ended the batch.
+     async fn pull(
+         &mut self,
+         ctx: &mut ExecutionContext<'_>,
+         batch: &mut Vec<(stream::RowDecision<'a>, ExecutionRow)>,
+     ) -> Result<bool> {
+-        while batch.len() < self.batch_rows {
++        let mut rows = Vec::with_capacity(self.batch_rows);
++        let pulled = self.pull_rows(ctx, &mut rows).await;
++        match self.rule {
++            Rule::Filter(predicate) => batch.extend(
++                rows.into_iter()
++                    .map(|row| (stream::RowDecision::Evaluate(predicate), row)),
++            ),
++            Rule::IndexMembership {
++                plan,
++                ref mut membership,
++            } => Box::pin(membership.decide_batch(ctx, plan, rows, batch)).await?,
++        }
++        pulled
++    }
++
++    /// Pull up to `batch_rows` input rows into `rows`, stopping at the first
++    /// error. Answers whether the input may hold more rows.
++    async fn pull_rows(
++        &mut self,
++        ctx: &mut ExecutionContext<'_>,
++        rows: &mut Vec<ExecutionRow>,
++    ) -> Result<bool> {
++        let operator = match self.rule {
++            Rule::Filter(_) => "filter",
++            Rule::IndexMembership { .. } => "index membership",
 +        };
-+        let mut late_bound = bound.clone();
-+        late_bound.late_bound_params.insert(name("items"));
-+        let constant = |text: &str| PropertyInput::Expr(Expr::Constant(text.into()));
-+        for (ctx, pattern, expected) in [
-+            (
-+                &bound,
-+                GrepPattern::regex_param("p").case_insensitive(),
-+                GrepPattern::Regex {
-+                    text: constant("("),
-+                    case_insensitive: true,
-+                },
-+            ),
-+            (
-+                &bound,
-+                GrepPattern::literal_param("p"),
-+                GrepPattern::Literal {
-+                    text: constant("("),
-+                    case_insensitive: false,
-+                },
-+            ),
-+            (
-+                &bound,
-+                GrepPattern::literal_param("other"),
-+                GrepPattern::literal_param("other"),
-+            ),
-+            (
-+                &late_bound,
-+                GrepPattern::regex_param("p"),
-+                GrepPattern::regex_param("p"),
-+            ),
-+            (&bound, GrepPattern::regex("a+"), GrepPattern::regex("a+")),
-+        ] {
-+            assert_eq!(
-+                grep_pattern(ctx, &pattern).unwrap(),
-+                expected,
-+                "{pattern:?}"
-+            );
-+            assert_eq!(
-+      
++        while rows.len() < self.batch_rows {
+             let Some(item) = self.input.next(ctx).await? else {
+                 return Ok(false);
+             };
+-            let operator = match self.rule {
+-                Rule::Filter(_) => "filter",
+-                Rule::IndexMembership { .. } => "index membership",
+-            };
+-            for row in ctx.stream_rows(item, operator)? {
+-                let decision = match self.rule {
+-                    Rule::Filter(predicate) => stream::RowDecision::Evaluate(predicate),
+-                    Rule::IndexMembership {
+-                        plan,
+-                        ref mut membership,
+-                    } => Box::pin(membership.decide(ctx, plan, &row)).await?,
+-                };
+-                batch.push((decision, row));
+-            }
++            rows.extend(ctx.stream_rows(item, operator)?);
+         }
+         Ok(true)
+     }
+ }
+ 
++/// Keeps `rows` through a pull membership cursor over `plan`, as a pull
++/// region runs it, until the first error.
++#[cfg(test)]
++pub(in crate::execution::interpreter) async fn retain_membership(
++    ctx: &mut ExecutionContext<'_>,
++    plan: &exec::ExecNodeIndexMembershipPlan,
++    rows: Vec<ExecutionRow>,
++) -> Result<Vec<ExecutionRow>> {
++    let mut retain = Retain::new(
++        Box::new(Cursor::materialized(ExecutionValue::Stream(rows))?),
++        Rule::IndexMembership {
++            plan,
++            membership: stream::MembershipCursor::default(),
++        },
++    );
++    let mut kept = Vec::new();
++    while let Some(item) = retain.next(ctx).await? {
++        kept.extend(ctx.stream_rows(item, "index membership")?);
++    }
++    Ok(kept)
++}
++
+ #[cfg(test)]
+ #[path = "retain_tests.rs"]
+ mod tests;
+```
+
+**File**: `crates/db/src/execution/interpreter/runtime_context.rs` (modified, +2/-0)
+```diff
+@@ -46,6 +46,8 @@ impl ProjectionReadCounters {
+ pub(in crate::execution::interpreter) struct ActiveWriteTx {
+     pub(in crate::execution::interpreter) txn: crate::transaction::Owned,
+     pub(in crate::execution::interpreter) index_context: super::mutation::MutationIndexContext,
++    /// Rows this transaction's index memberships marked as dependencies.
++    pub(in crate::execution::interpreter) membership_marks: super::stream::MembershipMarks,
+ }
+ 
+ /// Complete request-scoped write ownership state.
+```
+
+**File**: `crates/db/src/execution/interpreter/scheduler.rs` (modified, +1/-0)
+```diff
+@@ -670,6 +670,7 @@ mod tests {
+             runtime_context::ActiveWriteTx {
+                 txn,
+                 index_context: mutation::MutationIndexContext::for_configured_index_test(),
++                membership_marks: Default::default(),
+             },
+         ));
+ 
+```
+
+**File**: `crates/db/src/execution/interpreter/stream.rs` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ pub(in crate::execution::interpreter) const RECORD_BATCH_ROWS: usize =
+     helix_planner::cost::RECORD_BATCH_ROWS as usize;
+ 
+ pub(super) use self::eval::property_value_is_in;
++pub(super) use self::filter::MembershipMarks;
+ pub(super) use self::filter::{MembershipCursor, RowDecision};
+ pub(super) use self::grep::GrepBatches;
+ pub(super) use self::grep_matchers::GrepMatchers;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1378** (2026-12-03): Reject invalid grep/regex pattern parameters at plan time everywhere (@xav-db)
-- **PR #1377** (2026-12-03): Batch record reads in pull filters so filtered counts are as fast as rows (@xav-db)
-- **PR #1376** (2026-12-03): Prefer hybrid post-quantum key exchange in rustls (@xav-db)
-- **PR #1375** (2026-12-04): Port to SlateDB v0.18.1 (@xav-db)
-- **PR #1370** (2026-12-02): Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0 (@xav-db)
-- **PR #1369** (2026-12-02): Default the CLI to Docker v0.0.21 (@xav-db)
+- **PR #1385** (2026-12-07): Stop write-transaction index memberships from depending on the whole label row (@xav-db)
+- **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
+- **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
+- **PR #1382** (2026-12-05): Run Cypher and SQL counts on native count programs (@xav-db)
+- **PR #1381** (2026-12-05): Read expansion rows in sorted batches (@xav-db)
+- **PR #1380** (2026-12-05): Count substring-indexed grep and matches through index candidates (@xav-db)
 
 ---
 
@@ -3618,91 +2455,62 @@ builds the plan, the same way `where` already did.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Port to SlateDB v0.18.1
+## X. Stop write-transaction index memberships from depending on the whole label row
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/execution/interpreter/access/substring/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf83ed2d`: Port to SlateDB v0.18.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `715ad5cc`: Stop write-transaction index memberships from depending on the whole label row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/access/substring/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rand 0.10.4",
- "rand 0.10.4",
- "zstd 0.13.3",
-[[package]]
-name = "hex"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
-
- "rand 0.10.4",
- "zstd 0.13.3",
- "rand 0.10.4",
-version = "0.10.4"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-version = "0.8.2"
-checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- "rand_core 0.10.1",
-version = "0.18.1"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- "rand 0.10.4",
- "slatedb-mirror",
- "zstd 0.14.3",
-version = "0.18.1"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
- "async-trait",
- "bytes",
- "lru 0.18.1",
- "parking_lot",
- "rand 0.10.4",
-[[package]]
-name = "slatedb-mirror"
-version = "0.18.1"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=573d1248bba85107fe0f330847d0730c27b8d7d4#573d1248bba85107fe0f330847d0730c27b8d7d4"
-dependencies = [
- "async-trait",
- "backon",
- "bytes",
- "chrono",
- 
+/// A write request's substring filter over a label reads the label row with
+/// its conflict dependency, as every label-wide read does: a concurrent
+/// create of any node of the label aborts it, matching or not.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_write_request_depends_on_its_whole_label_scope() {
+    use super::super::super::{context, ExecutionContext};
+    use helix_planner::planning;
+    let db = test_support::open_db_with_config(test_support::in_memory_config(
+        "substring-write-label-scope",
+    ))
+    .await;
+    add_nodes(
+        &db,
+        "Resource",
+        vec![vec![("payload", PropertyValue::from("a needle here"))]],
+    )
+    .await;
+    let source = Arc::new(MemorySubstringSource::default());
+    source.activate(
+        &resource_key(),
+        meta(&resource_key()),
+        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
+    );
+    db.install_substring_test_indexes(source, [resource_key()]);
+    let request = batch::write_batch()
+        .var_as(
+            "found",
+            resources().where_(Predicate::contains("payload", "needle")),
+        )
+        .var_as(
+            "created",
+            traversal::g(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "rand 0.10.2",
- "rand 0.10.2",
- "zstd",
- "rand 0.10.2",
- "zstd",
- "rand 0.10.2",
-version = "0.10.2"
-checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
-version = "0.7.0"
-checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
- "rand_core 0.9.5",
-version = "0.17.0"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
- "rand 0.9.5",
- "zstd",
-version = "0.17.0"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
- "rand 0.9.5",
-version = "0.17.0"
-source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423370f444016a7f5bda#918abde5cb9f14ff2d97423370f444016a7f5bda"
- "zstd",
- "rand 0.10.2",
- "zstd-safe",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf83ed2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `715ad5cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

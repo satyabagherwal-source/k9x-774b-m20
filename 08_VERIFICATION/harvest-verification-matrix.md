@@ -16917,3 +16917,5 @@
 | `CYCLE-20261207-HXOK` | `2026-12-07T15:59:58.148Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12794` | Yes (`9a94a023...`) |
 | `CYCLE-20261207-I0RW` | `2026-12-07T16:00:02.156Z` | `rollup/rollup` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12795` | Yes (`722bd862...`) |
 | `CYCLE-20261207-I9VR` | `2026-12-07T16:00:13.959Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12796` | Yes (`0d6c4d8e...`) |
+| `CYCLE-20261207-W1GM` | `2026-12-07T16:10:56.230Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12797` | Yes (`6aa0d2f1...`) |
+| `CYCLE-20261207-W56R` | `2026-12-07T16:11:01.059Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12798` | Yes (`57760d95...`) |

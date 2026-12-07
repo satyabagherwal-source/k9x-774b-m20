@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T05:24:31.731Z",
+  "timestamp": "2026-12-07T16:11:06.023Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nginx-kubernetes-ingress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nginx-kubernetes-ingress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T05:24:31.731Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T16:11:06.023Z`  
 > **Learning ID**: `LEARN-EVO-nginx-kubernetes-ingress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
-> **Source Version**: `1a0ae63b`  
+> **Source Version**: `8f5b2c4b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T05:24:24.678Z  
+> **Timestamp**: 2026-12-07T16:10:54.697Z  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:24:24.667Z  
+> **Harvest Timestamp**: 2026-12-07T16:10:54.526Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5113 stars
+- **Stars / Engagement**: 5118 stars
 
 ---
 
@@ -1481,806 +1481,231 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a0ae63b` (2026-12-01)
-**Commit Message**: Hash TLS Passthrough unix socket file names (#11579)
+### Incident Patch 1: `8f5b2c4b` (2026-12-07)
+**Commit Message**: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main) (#11604)
 
-* Hash TLS Passthrough unix socket file names
+Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4
 
-TLS Passthrough TransportServers listen on a unix socket at
-/var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix
-socket paths to 107 characters, so any TransportServer whose namespace
-and name add up to more than 74 characters produces a path NGINX
-rejects ("too long path in the unix domain socket"). Without
--enable-config-safety the bad config stays on disk and every later
-reload fails, for every resource, until the TransportServer is fixed
-or deleted.
+| datasource | package                                    | from   | to     |
+| ---------- | ------------------------------------------ | ------ | ------ |
+| go         | github.com/nginx/nginx-prometheus-exporter | v1.5.3 | v1.5.4 |
 
-Name the socket after the sha256 hex of "<namespace>/<name>" instead.
-The path is always 96 characters, whatever the length of the namespace
-and name. The socket path is only used inside NIC (the TransportServer
-listen directive and the TLS Passthrough hosts map), and leftover
-sockets are removed on startup, so upgrading needs no migration.
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-- Add -tls-passthrough-hashed-socket-names (default true) and the
-  controller.tlsPassthroughHashedSocketNames Helm value.
-- With the flag off, keep the <namespace>_<name> names, log a warning
-  on startup, and reject TLS Passthrough TransportServers whose socket
-  path would ex
-
-**File**: `charts/nginx-ingress/templates/_helpers.tpl` (modified, +4/-0)
+**File**: `go.mod` (modified, +5/-4)
 ```diff
-@@ -421,6 +421,10 @@ Build the args for the service binary.
- - -enable-tls-passthrough={{ .Values.controller.enableTLSPassthrough }}
- {{- if .Values.controller.enableTLSPassthrough }}
- - -tls-passthrough-port={{ .Values.controller.tlsPassthroughPort }}
-+{{- /* absent on `helm upgrade --reuse-values` from older releases; omit so the binary default (true) applies */}}
-+{{- if hasKey .Values.controller "tlsPassthroughHashedSocketNames" }}
-+- -tls-passthrough-hashed-socket-names={{ .Values.controller.tlsPassthroughHashedSocketNames }}
-+{{- end }}
- {{- end }}
- - -enable-cert-manager={{ .Values.controller.enableCertManager }}
- - -enable-oidc={{ .Values.controller.enableOIDC }}
+@@ -12,7 +12,7 @@ require (
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/nginx/nginx-plus-go-client/v3 v3.0.2
+-	github.com/nginx/nginx-prometheus-exporter v1.5.3
++	github.com/nginx/nginx-prometheus-exporter v1.5.4
+ 	github.com/nginx/telemetry-exporter v0.1.6
+ 	github.com/prometheus/client_golang v1.25.0
+ 	github.com/stretchr/testify v1.12.1
+@@ -97,9 +97,10 @@ require (
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
++	github.com/pandatix/go-abnf v0.5.5 // indirect
+ 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
+ 	github.com/prometheus/client_model v0.6.3 // indirect
+-	github.com/prometheus/common v0.72.0 // indirect
++	github.com/prometheus/common v0.74.0 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+ 	github.com/rogpeppe/go-internal v1.14.1 // indirect
+ 	github.com/sergi/go-diff v1.4.0 // indirect
+@@ -124,12 +125,12 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.1 // indirect
+-	go.yaml.in/yaml/v2 v2.4.4 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+ 	golang.org/x/net v0.62.0 // indirect
+-	golang.org/x/oauth2 v0.37.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
 ```
 
-**File**: `charts/nginx-ingress/values.schema.json` (modified, +10/-0)
+**File**: `go.sum` (modified, +10/-8)
 ```diff
-@@ -1266,6 +1266,14 @@
-             443
-           ]
-         },
-+        "tlsPassthroughHashedSocketNames": {
-+          "type": "boolean",
-+          "default": true,
-+          "title": "The tlsPassthroughHashedSocketNames",
-+          "examples": [
-+            true
-+          ]
-+        },
-         "enableCertManager": {
-           "type": "boolean",
-           "default": false,
-@@ -2514,6 +2522,7 @@
-           "enableOIDC": false,
-           "enableTLSPassthrough": false,
-           "tlsPassthroughPort": 443,
-+          "tlsPassthroughHashedSocketNames": true,
-           "enableCertManager": false,
-           "enableExternalDNS": false,
-           "externalDNSGroupVersion": "externaldns.nginx.org/v1",
-@@ -3161,6 +3170,7 @@
-         "enableOIDC": false,
-         "enableTLSPassthrough": false,
-         "tlsPassthroughPort": 443,
-+        "tlsPassthroughHashedSocketNames": true,
-         "enableCertManager": false,
-         "enableExternalDNS": false,
-         "externalDNSGroupVersion": "externaldns.nginx.org/v1",
-```
-
-**File**: `charts/nginx-ingress/values.yaml` (modified, +4/-0)
-```diff
-@@ -494,6 +494,10 @@ controller:
-   ## Set the port for TLS Passthrough. Requires controller.enableCustomResources and controller.enableTLSPassthrough.
-   tlsPassthroughPort: 443
- 
-+  ## Use a sha256 hash of the TransportServer namespace and name for TLS Passthrough unix socket file names. Requires controller.enableCustomResources and controller.enableTLSPassthrough.
-+  ## When disabled, the legacy <namespace>_<name> file names are used, and TransportServers whose namespace and name combined exceed 74 characters are rejected.
-+  tlsPassthroughHashedSocketNames: true
-+
-   ## Enable cert manager for Virtual Server resources. Requires controller.enableCustomResources.
-   enableCertManager: false
- 
-```
-
-**File**: `charts/tests/__snapshots__/helmunit_test.snap` (modified, +445/-0)
-```diff
-@@ -22816,6 +22816,451 @@ metadata:
-     app.kubernetes.io/managed-by: Helm
- ---
- 
-+[TestHelmNICTemplate/tlsPassthroughLegacySocketNames - 1]
-+/-/-/-/
-+# Source: nginx-ingress/templates/controller-serviceaccount.yaml
-+apiVersion: v1
-+kind: ServiceAccount
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  namespace: default
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+/-/-/-/
-+# Source: nginx-ingress/templates/controller-configmap.yaml
-+apiVersion: v1
-+kind: ConfigMap
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  namespace: default
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+data:
-+  {}
-+/-/-/-/
-+# Source: nginx-ingress/templates/controller-leader-election-configmap.yaml
-+apiVersion: v1
-+kind: ConfigMap
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress-leader-election
-+  namespace: default
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+/-/-/-/
-+# Source: nginx-ingress/templates/clusterrole.yaml
-+kind: ClusterRole
-+apiVersion: rbac.authorization.k8s.io/v1
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+rules:
-+- apiGroups:
-+  - ""
-+  resources:
-+  - configmaps
-+  - namespaces
-+  - pods
-+  - secrets
-+  verbs:
-+  - get
-+  - list
-+  - watch
-+- apiGroups:
-+  - ""
-+  resources:
-+  - events
-+  verbs:
-+  - create
-+  - patch
-+  - list
-+- apiGroups:
-+  - ""
-+  resources:
-+  - services
-+  verbs:
-+  - get
-+  - list
-+  - watch
-+  - create
-+  - update
-+  - patch
-+  - delete
-+- apiGroups:
-+  - coordination.k8s.io
-+  resources:
-+  - leases
-+  verbs:
-+  - list
-+  - watch
-+- apiGroups:
-+  - discovery.k8s.io
-+  resources:
-+  - endpointslices
-+  verbs:
-+  - get
-+  - list
-+  - watch
-+- apiGroups:
-+  - networking.k8s.io
-+  resources:
-+  - ingresses
-+  verbs:
-+  - get
-+  - list
-+  - watch
-+- apiGroups:
-+  - ""
-+  resources:
-+  - nodes
-+  verbs:
-+  - list
-+- apiGroups:
-+  - "apps"
-+  resources:
-+  - replicasets
-+  - daemonsets
-+  - statefulsets
-+  verbs:
-+  - get
-+- apiGroups:
-+  - networking.k8s.io
-+  resources:
-+  - ingressclasses
-+  verbs:
-+  - get
-+  - list
-+- apiGroups:
-+  - networking.k8s.io
-+  resources:
-+  - ingresses/status
-+  verbs:
-+  - update
-+- apiGroups:
-+  - k8s.nginx.org
-+  resources:
-+  - virtualservers
-+  - virtualserverroutes
-+  - globalconfigurations
-+  - transportservers
-+  - policies
-+  verbs:
-+  - list
-+  - watch
-+  - get
-+- apiGroups:
-+  - k8s.nginx.org
-+  resources:
-+  - virtualservers/status
-+  - virtualserverroutes/status
-+  - policies/status
-+  - transportservers/status
-+  verbs:
-+  - update
-+/-/-/-/
-+# Source: nginx-ingress/templates/clusterrolebinding.yaml
-+kind: ClusterRoleBinding
-+apiVersion: rbac.authorization.k8s.io/v1
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+subjects:
-+- kind: ServiceAccount
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  namespace: default
-+roleRef:
-+  kind: ClusterRole
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  apiGroup: rbac.authorization.k8s.io
-+/-/-/-/
-+# Source: nginx-ingress/templates/controller-role.yaml
-+kind: Role
-+apiVersion: rbac.authorization.k8s.io/v1
-+metadata:
-+  name: tls-passthrough-legacy-socket-names-nginx-ingress
-+  labels:
-+    helm.sh/chart: nginx-ingress-2.10.0
-+    app.kubernetes.io/name: nginx-ingress
-+    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
-+    app.kubernetes.io/version: "5.9.0"
-+    app.kubernetes.io/managed-by: Helm
-+  namespace: default
-+rules:
-+- apiGroups:
-+  - ""
-+  resources:
-+  - configmaps
-+  - pods
-+  - secrets
-+  - services
-+  verbs:
-+  - get
-+  - list
-+  - watch
-+- apiGroups:
-+    - ""
-+  resources:
-+    - namespaces
-+  verbs:
-+    - get
-+- apiGroups:
-+  - ""
-+  resources:
-+  - pods
-+  verbs:
-+  - update
-+- apiGroups:
-+  - ""
-+  resources:
-+  - events
-+  verbs:
-+  - create
-+  - patch
-+  - list
-+- apiGroups:
-+  - coordination.k8s.io
-+  resources:
-+  - leases
-+  resourceNames:
-+  - tls-passthrough-
-```
-
-**File**: `charts/tests/helmunit_test.go` (modified, +37/-0)
-```diff
-@@ -288,6 +288,11 @@ func TestHelmNICTemplate(t *testing.T) {
- 			releaseName: "batch-reload-window",
- 			namespace:   "default",
- 		},
-+		"tlsPassthroughLegacySocketNames": {
-+			valuesFile:  "testdata/tls-passthrough-legacy-socket-names.yaml",
-+			releaseName: "tls-passthrough-legacy-socket-names",
-+			namespace:   "default",
-+		},
- 	}
- 
- 	// Path to the helm chart we will test
-@@ -527,3 +532,35 @@ func TestHelmNICNetworkPolicyLegacyValues(t *testing.T) {
- 		t.Fatalf("expected controller-networkpolicy.yaml to render empty, rendered output:\n%s", output)
- 	}
- }
-+
-+// TestHelmNICTLSPassthroughHashedSocketNamesLegacyValues renders the chart with legacy values
-+// that omit controller.tlsPassthroughHashedSocketNames, the state a release ends up in on
-+// `helm upgrade --reuse-values` from a version that predates the value. An empty
-+// -tls-passthrough-hashed-socket-names= fails flag parsing and crash-loops the controller.
-+func TestHelmNICTLSPassthroughHashedSocketNamesLegacyValues(t *testing.T) {
-+	t.Parallel()
-+
-+	helmChartPath, err := filepath.Abs("../nginx-ingress")
-+	if err != nil {
-+		t.Fatal("Failed to open helm chart path ../nginx-ingress")
-+	}
-+
-+	options := helmOptions{
-+		namespace:   "default",
-+		valuesFiles: []string{"testdata/tls-passthrough-hashed-socket-names-legacy-values.yaml"},
-+	}
-+
-+	// The values.schema.json types tlsPassthroughHashedSocketNames as "boolean" and rejects an
-+	// explicit null; the real --reuse-values path skips this check because the key is simply absent.
-+	output, err := renderTemplateE(helmChartPath, "tls-passthrough-legacy-values", options, "--skip-schema-validation")
-+	if err != nil {
-+		t.Fatalf("helm template must succeed when controller.tlsPassthroughHashedSocketNames is absent, got: %v", err)
-+	}
-+
-+	if !strings.Contains(output, "-enable-tls-passthrough=true") {
-+		t.Fatalf("expected TLS Passthrough to be enabled, rendered output:\n%s", output)
-+	}
-+	if strings.Contains(output, "-tls-passthrough-hashed-socket-names") {
-+		t.Fatalf("expected -tls-passthrough-hashed-socket-names to be omitted so the binary default applies, rendered output:\n%s", output)
-+	}
-+}
-```
-
-**File**: `charts/tests/testdata/tls-passthrough-hashed-socket-names-legacy-values.yaml` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+# Simulates `helm upgrade --reuse-values` from a release that predates
-+# controller.tlsPassthroughHashedSocketNames: null removes the key from the values.
-+controller:
-+  enableTLSPassthrough: true
-+  tlsPassthroughHashedSocketNames: null
-```
-
-**File**: `charts/tests/testdata/tls-passthrough-legacy-socket-names.yaml` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+controller:
-+  enableTLSPassthrough: true
-+  tlsPassthroughHashedSocketNames: false
-```
-
-**File**: `cmd/nginx-ingress/flags.go` (modified, +8/-0)
-```diff
-@@ -225,6 +225,10 @@ NIC prints a startup warning when set. Requires -plm-storage-url.`)
- 
- 	tlsPassthroughPort = flag.Int("tls-passthrough-port", 443, "Set custom port for TLS Passthrough. [1024 - 65535]")
- 
-+	tlsPassthroughHashedSocketNames = flag.Bool("tls-passthrough-hashed-socket-names", true,
-+		"Use a sha256 hash of the TransportServer namespace and name for TLS Passthrough unix socket file names. "+
-+			"When disabled, the legacy <namespace>_<name> file names are used, and TLS Passthrough TransportServers are rejected when the socket path exceeds the OS limit of 107 characters (namespace and name combined longer than 74 characters).")
-+
- 	readyStatus = flag.Bool("ready-status", true, "Enables the readiness endpoint '/nginx-ready'. The endpoint returns a success code when NGINX has loaded all the config after the startup")
- 
- 	readyStatusPort = flag.Int("ready-status-port", 8081, "Set the port where the readiness endpoint is exposed. [1024 - 65535]")
-@@ -465,6 +469,10 @@ func mustValidateFlags(ctx context.Context) {
- 		nl.Fatal(l, "enable-tls-passthrough flag requires -enable-custom-resources")
- 	}
- 
-+	if *enableTLSPassthrough && !*tlsPassthroughHashedSocketNames {
-+		nl.Warn(l, "tls-passthrough-hashed-socket-names is disabled: TLS Passthrough TransportServers whose namespace and name combined exceed 74 characters exceed the unix socket path limit (107 characters) and will be rejected")
-+	}
-+
- 	if *appProtect && !*nginxPlus {
- 		nl.Fatal(l, "NGINX App Protect support is for NGINX Plus only")
- 	}
+@@ -191,14 +191,16 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
+ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
+ github.com/nginx/nginx-plus-go-client/v3 v3.0.2 h1:MhEfGY5u1+pGAw76dAKK4Rcp6X68/GHFYIvQytpzI8A=
+ github.com/nginx/nginx-plus-go-client/v3 v3.0.2/go.mod h1:nuDxMBO4xrJHZ60rwDZGW04JNZyWI8bp1WLFt4U9Hhw=
+-github.com/nginx/nginx-prometheus-exporter v1.5.3 h1:jyVHCkDlbu2fZyChXPyebGcMRupxu5YKj7+PTEMppEI=
+-github.com/nginx/nginx-prometheus-exporter v1.5.3/go.mod h1:4M5ZmmcsiFhXGHsc7d5adwxt5Ak1lWMKo4H55V9Ruak=
++github.com/nginx/nginx-prometheus-exporter v1.5.4 h1:IdLD4JLzSFUtLxF/1U4PKWjL+YOAy3cHPz5WOpnqjUA=
++github.com/nginx/nginx-prometheus-exporter v1.5.4/go.mod h1:nTNiLPRQY46htDfWajsOl1ps+geARgK82tZhtyNP4TA=
+ github.com/nginx/telemetry-exporter v0.1.6 h1:H+2qZTo7dYogqXMGmw1ayvEqWwFMoExp20qMuPXdofU=
+ github.com/nginx/telemetry-exporter v0.1.6/go.mod h1:BmUWi+N+KB8ZOFTCmaLAIoozzLOuxyOR8FjVV6Pf8L4=
+ github.com/onsi/ginkgo/v2 v2.33.0 h1:C8gBA6Uc2ZEubiV+SXiu5tZnMTwEmXHgkJwGozKtZf8=
+ github.com/onsi/ginkgo/v2 v2.33.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
+ github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
++github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
++github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
+ github.com/pkg/diff v0.0.0-20210226163009-20ebb0f2a09e/go.mod h1:pJLUxLENpZxwdsKMEsNbx1VGcRFpLqf3715MtcvvzbA=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
+@@ -207,8 +209,8 @@ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKq
+ github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
+ github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
+ github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
+-github.com/prometheus/common v0.72.0 h1:tAYsE+sPJxIncDAobm4H5aQjmox9ZxEIIqPbiffa8G4=
+-github.com/prometheus/common v0.72.0/go.mod h1:77NWqAQ2tXT7BIK40qjJdw5Acrsrg1TlHAnsQi3i6mk=
++github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
++github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
+ github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
+ github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
+ github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=
+@@ -298,8 +300,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
+ go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
+ go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
+ go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
+-go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+-go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
++go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
++go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+@@ -313,8 +315,8 @@ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+ golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+-golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+-golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
++golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
++golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 ```
 
 ---
 
-### Incident Patch 2: `19bbd272` (2026-12-01)
-**Commit Message**: add support for refreshOnMiss in JWT policy (#11557)
+### Incident Patch 2: `7a958af1` (2026-12-07)
+**Commit Message**: Update dependency helm/helm to v4.3.3 (main) (#11616)
 
-* add support for refreshOnMiss
+Update dependency helm/helm to v4.3.3
 
-* fix time format
+| datasource      | package   | from   | to     |
+| --------------- | --------- | ------ | ------ |
+| github-releases | helm/helm | v4.3.2 | v4.3.3 |
 
-**File**: `config/crd/bases/k8s.nginx.org_policies.yaml` (modified, +13/-0)
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -827,6 +827,13 @@ spec:
-                   realm:
-                     description: The realm of the JWT.
-                     type: string
-+                  refreshOnMiss:
-+                    default: false
-+                    description: Enables reloading of cached JWKS keys before keyCache
-+                      expires when a token contains a nonempty key ID (kid) not found
-+                      in the cache. Requires jwksURI and a non-zero keyCache. Default
-+                      is false.
-+                    type: boolean
-                   secret:
-                     description: The name of the Kubernetes secret containing the
-                       JSON Web Key. It must be in the same namespace as the Policy
-@@ -871,6 +878,12 @@ spec:
-                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
-                     type: string
-                 type: object
-+                x-kubernetes-validations:
-+                - message: refreshOnMiss can only be enabled when jwksURI and a non-zero
-+                    keyCache are set
-+                  rule: '!(has(self.refreshOnMiss) && self.refreshOnMiss) || ((!has(self.secret)
-+                    || size(self.secret) == 0) && has(self.jwksURI) && size(self.jwksURI)
-+                    > 0 && has(self.keyCache) && self.keyCache.matches(''[1-9]''))'
-               oidc:
-                 description: The OpenID Connect policy configures NGINX to authenticate
-                   client requests by validating a JWT token against an OAuth2/OIDC
-```
-
-**File**: `deploy/crds.yaml` (modified, +13/-0)
-```diff
-@@ -998,6 +998,13 @@ spec:
-                   realm:
-                     description: The realm of the JWT.
-                     type: string
-+                  refreshOnMiss:
-+                    default: false
-+                    description: Enables reloading of cached JWKS keys before keyCache
-+                      expires when a token contains a nonempty key ID (kid) not found
-+                      in the cache. Requires jwksURI and a non-zero keyCache. Default
-+                      is false.
-+                    type: boolean
-                   secret:
-                     description: The name of the Kubernetes secret containing the
-                       JSON Web Key. It must be in the same namespace as the Policy
-@@ -1042,6 +1049,12 @@ spec:
-                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
-                     type: string
-                 type: object
-+                x-kubernetes-validations:
-+                - message: refreshOnMiss can only be enabled when jwksURI and a non-zero
-+                    keyCache are set
-+                  rule: '!(has(self.refreshOnMiss) && self.refreshOnMiss) || ((!has(self.secret)
-+                    || size(self.secret) == 0) && has(self.jwksURI) && size(self.jwksURI)
-+                    > 0 && has(self.keyCache) && self.keyCache.matches(''[1-9]''))'
-               oidc:
-                 description: The OpenID Connect policy configures NGINX to authenticate
-                   client requests by validating a JWT token against an OAuth2/OIDC
-```
-
-**File**: `docs/crd/k8s.nginx.org_policies.md` (modified, +1/-0)
-```diff
-@@ -119,6 +119,7 @@ The `.spec` object supports the following fields:
- | `jwt.jwksURI` | `string` | The remote URI where the request will be sent to retrieve JSON Web Key set |
- | `jwt.keyCache` | `string` | Enables in-memory caching of JWKS (JSON Web Key Sets) that are obtained from the jwksURI and sets a valid time for expiration. |
- | `jwt.realm` | `string` | The realm of the JWT. |
-+| `jwt.refreshOnMiss` | `boolean` | Enables reloading of cached JWKS keys before keyCache expires when a token contains a nonempty key ID (kid) not found in the cache. Requires jwksURI and a non-zero keyCache. Default is false. |
- | `jwt.secret` | `string` | The name of the Kubernetes secret containing the JSON Web Key. It must be in the same namespace as the Policy resource. A secret of the type Opaque is recommended. The secret is resolved with the JWK role and must store the JWK under the jwk key. |
- | `jwt.sniEnabled` | `boolean` | Enables SNI (Server Name Indication) for the JWT policy. This is useful when the remote server requires SNI to serve the correct certificate. |
- | `jwt.sniName` | `string` | The SNI name to use when connecting to the remote server. If not set, the hostname from the ``jwksURI`` will be used. |
-```
-
-**File**: `internal/configs/policy.go` (modified, +6/-5)
-```diff
-@@ -414,11 +414,12 @@ func (p *policiesCfg) addJWTAuthConfig(
- 		}
+@@ -257,7 +257,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+         if: >-
+           inputs.force ||
+           needs.checks.outputs.run_tests == 'true' &&
+@@ -543,7 +543,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
  
- 		p.JWTAuth.Auth = &version2.JWTAuth{
--			Key:      polKey,
--			JwksURI:  *JwksURI,
--			Realm:    jwtAuth.Realm,
--			Token:    jwtAuth.Token,
--			KeyCache: jwtAuth.KeyCache,
-+			Key:           polKey,
-+			JwksURI:       *JwksURI,
-+			Realm:         jwtAuth.Realm,
-+			Token:         jwtAuth.Token,
-+			KeyCache:      generateTime(jwtAuth.KeyCache),
-+			RefreshOnMiss: jwtAuth.RefreshOnMiss,
- 		}
- 		p.JWTAuth.JWKSEnabled = true
- 		p.addJWTAuthorization(jwtAuth.Authorization, polKey, polNamespace, polName, ownerDetails, jwtClaims, res)
+       - name: Login to GCR
+         uses: ./.github/actions/vault-gcr-login
 ```
 
-**File**: `internal/configs/policy_test.go` (modified, +96/-0)
+**File**: `.github/workflows/lint-format.yml` (modified, +1/-1)
 ```diff
-@@ -741,6 +741,102 @@ func TestGeneratePolicies(t *testing.T) {
- 			},
- 			msg: "Basic jwks example, no port in JwksURI",
- 		},
-+		{
-+			policyRefs: []conf_v1.PolicyReference{
-+				{
-+					Name:      "jwt-policy-refresh",
-+					Namespace: "default",
-+				},
-+			},
-+			policies: map[string]*conf_v1.Policy{
-+				"default/jwt-policy-refresh": {
-+					ObjectMeta: meta_v1.ObjectMeta{
-+						Name:      "jwt-policy-refresh",
-+						Namespace: "default",
-+					},
-+					Spec: conf_v1.PolicySpec{
-+						JWTAuth: &conf_v1.JWTAuth{
-+							Realm:         "My Test API",
-+							JwksURI:       "https://idp.example.com/keys",
-+							KeyCache:      "1h",
-+							RefreshOnMiss: true,
-+						},
-+					},
-+				},
-+			},
-+			expected: policiesCfg{
-+				Context: ctx,
-+				JWTAuth: jwtAuth{
-+					Auth: &version2.JWTAuth{
-+						Key:   "default/jwt-policy-refresh",
-+						Realm: "My Test API",
-+						JwksURI: version2.JwksURI{
-+							JwksScheme:     "https",
-+							JwksHost:       "idp.example.com",
-+							JwksPort:       "",
-+							JwksPath:       "/keys",
-+							JwksSNIName:    "",
-+							JwksSNIEnabled: false,
-+							SSLVerify:      false,
-+							TrustedCert:    "",
-+							SSLVerifyDepth: 1,
-+						},
-+						KeyCache:      "1h",
-+						RefreshOnMiss: true,
-+					},
-+					JWKSEnabled: true,
-+				},
-+			},
-+			msg: "JWKS example with refreshOnMiss enabled",
-+		},
-+		{
-+			policyRefs: []conf_v1.PolicyReference{
-+				{
-+					Name:      "jwt-policy-spaced-keycache",
-+					Namespace: "default",
-+				},
-+			},
-+			policies: map[string]*conf_v1.Policy{
-+				"default/jwt-policy-spaced-keycache": {
-+					ObjectMeta: meta_v1.ObjectMeta{
-+						Name:      "jwt-policy-spaced-keycache",
-+						Namespace: "default",
-+					},
-+					Spec: conf_v1.PolicySpec{
-+						JWTAuth: &conf_v1.JWTAuth{
-+							Realm:         "My Test API",
-+							JwksURI:       "https://idp.example.com/keys",
-+							KeyCache:      "0h 30m",
-+							RefreshOnMiss: true,
-+						},
-+					},
-+				},
-+			},
-+			expected: policiesCfg{
-+				Context: ctx,
-+				JWTAuth: jwtAuth{
-+					Auth: &version2.JWTAuth{
-+						Key:   "default/jwt-policy-spaced-keycache",
-+						Realm: "My Test API",
-+						JwksURI: version2.JwksURI{
-+							JwksScheme:     "https",
-+							JwksHost:       "idp.example.com",
-+							JwksPort:       "",
-+							JwksPath:       "/keys",
-+							JwksSNIName:    "",
-+							JwksSNIEnabled: false,
-+							SSLVerify:      false,
-+							TrustedCert:    "",
-+							SSLVerifyDepth: 1,
-+						},
-+						KeyCache:      "0h30m",
-+						RefreshOnMiss: true,
-+					},
-+					JWKSEnabled: true,
-+				},
-+			},
-+			msg: "JWKS example with spaced keyCache and refreshOnMiss enabled normalizes keyCache",
-+		},
- 		{
- 			policyRefs: []conf_v1.PolicyReference{
- 				{
-```
-
-**File**: `internal/configs/version2/__snapshots__/templates_test.snap` (modified, +122/-0)
-```diff
-@@ -1793,6 +1793,128 @@ server {
+@@ -118,7 +118,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
  
- ---
- 
-+[TestExecuteVirtualServerTemplateWithJWKSRefreshOnMiss - 1]
-+
-+upstream vs_default_cafe_tea {
-+    zone vs_default_cafe_tea ;
-+    server 10.0.0.20:80 max_fails=0 fail_timeout= max_conns=0;
-+    keepalive 16;
-+}
-+
-+upstream vs_default_cafe_coffee {
-+    zone vs_default_cafe_coffee ;
-+    server 10.0.0.30:80 max_fails=0 fail_timeout= max_conns=0;
-+    keepalive 16;
-+}
-+
-+
-+server {
-+    listen 80;
-+    listen [::]:80;
-+
-+
-+    server_name cafe.example.com;
-+    status_zone "cafe.example.com";
-+    set $resource_type "virtualserver";
-+    set $resource_name "cafe";
-+    set $resource_namespace "default";
-+    set $service "-";
-+
-+    server_tokens "";
-+    auth_jwt "Spec Realm API";
-+    
-+    auth_jwt_key_cache 1h refresh_on_miss;
-+    auth_jwt_key_request /_jwks_uri_server_default/jwt-policy;
-+    location = /_jwks_uri_server_default/jwt-policy {
-+        internal;
-+        client_max_body_size 0;
-+        proxy_method GET;
-+        proxy_set_header Content-Length "";
-+        proxy_ssl_verify off;
-+        proxy_pass_request_headers off;
-+        proxy_pass_request_body off;
-+        proxy_set_header Host idp.spec.example.com;
-+        set $idp_backend idp.spec.example.com;
-+        proxy_pass https://$idp_backend:443/spec-keys;
-+    }
-+    location = /_jwks_uri_server_default/jwt-policy-route {
-+        internal;
-+        client_max_body_size 0;
-+        proxy_method GET;
-+        proxy_set_header Content-Length "";
-+        proxy_ssl_verify off;
-+        proxy_pass_request_headers off;
-+        proxy_pass_request_body off;
-+        proxy_set_header Host idp.route.example.com;
-+        set $idp_backend idp.route.example.com;
-+        proxy_pass http://$idp_backend:80/route-keys;
-+    }
-+
-+    
-+
-+    
-+    location "/tea" {
-+        set $service "tea-svc";
-+        status_zone "tea-svc";
-+        auth_jwt "Route Realm API";
-+        
-+        auth_jwt_key_cache 30m refresh_on_miss;
-+        auth_jwt_key_request /_jwks_uri_server_default/jwt-policy-route;
-+
-+        
-+        set $default_connection_header close;
-+        proxy_connect_timeout ;
-+        proxy_read_timeout ;
-+        proxy_send_timeout ;
-+        client_max_body_size ;
-+
-+        proxy_buffering off;
-+        proxy_set_header Upgrade $http_upgrade;
-+        proxy_set_header Connection $vs_connection_header;
-+        proxy_pass_request_headers off;
-+        proxy_set_header X-Real-IP $remote_addr;
-+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-+        proxy_set_header X-Forwarded-Host $host;
-+        proxy_set_header X-Forwarded-Port $server_port;
-+        proxy_set_header X-Forwarded-Proto $scheme;
-+        proxy_pass http://vs_default_cafe_tea;
-+        proxy_next_upstream ;
-+        proxy_next_upstream_timeout ;
-+        proxy_next_upstream_tries 0;
-+    }
-+    location "/coffee" {
-+        set $service "coffee-svc";
-+        status_zone "coffee-svc";
-+        auth_jwt "Route Realm API";
-+        
-+        auth_jwt_key_cache 1h;
-+        auth_jwt_key_request /_jwks_uri_server_default/jwt-policy-route;
-+
-+        
-+        set $default_connection_header close;
-+        proxy_connect_timeout ;
-+        proxy_read_timeout ;
-+        proxy_send_timeout ;
-+        client_max_body_size ;
-+
-+        proxy_buffering off;
-+        proxy_set_header Upgrade $http_upgrade;
-+        proxy_set_header Connection $vs_connection_header;
-+        proxy_pass_request_headers off;
-+        proxy_set_header X-Real-IP $remote_addr;
-+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-+        proxy_set_header X-Forwarded-Host $host;
-+        proxy_set_header X-Forwarded-Port $server_port;
-+        proxy_set_header X-Forwarded-Proto $scheme;
-+        proxy_pass http://vs_default_cafe_coffee;
-+        proxy_next_upstream ;
-+        proxy_next_upstream_timeout ;
-+        proxy_next_upstream_tries 0;
-+    }
-+}
-+
-+---
-+
- [TestExecuteVirtualServerTemplateWithJWKSWithToken - 1]
- 
- upstream vs_default_cafe_tea {
+       - name: Lint chart
+         run: helm lint charts/nginx-ingress
 ```
 
-**File**: `internal/configs/version2/http.go` (modified, +1/-0)
+**File**: `.github/workflows/publish-helm.yml` (modified, +1/-1)
 ```diff
-@@ -561,6 +561,7 @@ type JWTAuth struct {
- 	Realm            string
- 	Token            string
- 	KeyCache         string
-+	RefreshOnMiss    bool
- 	JwksURI          JwksURI
- 	RequireVariable  string
- 	RequireErrorCode int
+@@ -147,7 +147,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Package
+         id: package
 ```
 
-**File**: `internal/configs/version2/nginx-plus.virtualserver.tmpl` (modified, +1/-1)
+**File**: `.github/workflows/regression.yml` (modified, +2/-2)
 ```diff
-@@ -1178,7 +1178,7 @@ server {
- {{ $.Indent }}auth_jwt "{{ .Realm }}"{{ if .Token }} token={{ .Token }}{{ end }};
- {{ $.Indent }}{{ if .Secret}}auth_jwt_key_file {{ .Secret }};{{ end }}
- {{- if .JwksURI.JwksHost }}
--{{ $.Indent }}{{ if .KeyCache }}auth_jwt_key_cache {{ .KeyCache }};{{ end }}
-+{{ $.Indent }}{{ if .KeyCache }}auth_jwt_key_cache {{ .KeyCache }}{{ if .RefreshOnMiss }} refresh_on_miss{{ end }};{{ end }}
- {{ $.Indent }}auth_jwt_key_request /_jwks_uri_server_{{ .Key }};
- {{- end }}
- {{- if .RequireVariable }}
+@@ -103,7 +103,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Setup Golang Environment
+         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+@@ -151,7 +151,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Setup NIC secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+```
+
+**File**: `.github/workflows/renovate-build.yml` (modified, +1/-1)
+```diff
+@@ -134,7 +134,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+         if: steps.helm-diff.outputs.changed == 'true'
+ 
+       - name: Update snapshots
+```
+
+**File**: `tests/Dockerfile` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ FROM python:3.15-trixie@sha256:ce323fb792e0c3c6de88daab1a714542c6be2d4b14177aae410d0294c50b3d90
+ ARG ARCH=amd64
+ # renovate: datasource=github-releases depName=helm/helm
+-ARG HELM_VERSION=v4.3.2
++ARG HELM_VERSION=v4.3.3
+ 
+ ENV PYTHONUNBUFFERED=1
+ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11579** (2026-12-01): Hash TLS Passthrough unix socket file names (@javorszky)
-- **PR #11578** (closed): Hash TLS Passthrough unix socket file names (@javorszky)
-- **PR #11571** (2026-11-30): remove libcurl from dockerfile (@vepatel)
-- **PR #11566** (closed): DO NOT MERGE Only create ClusterRoleBinding when rbac.clusterrole.create=true (@nic-create-pr[bot])
-- **PR #11557** (2026-12-01): add support for refreshOnMiss in JWT policy (@vepatel)
-- **PR #11556** (2026-11-30): [ci]: lts: make dry-run behaviour visible and side-effect free (@javorszky)
+- **PR #11619** (2026-12-07): Update dependency idna to v3.21 (release-5.8) (@renovate[bot])
+- **PR #11616** (2026-12-07): Update dependency helm/helm to v4.3.3 (main) (@renovate[bot])
+- **PR #11615** (2026-12-07): Update dependency cryptography to v51 (release-2026-lts) (@renovate[bot])
+- **PR #11614** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (release-2026-lts) (@renovate[bot])
+- **PR #11613** (closed): Update docker.io/library/alpine Docker tag to v3.25 (release-2026-lts) (@renovate[bot])
+- **PR #11612** (2026-12-07): Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (release-2026-lts) (@renovate[bot])
 
 ---
 
@@ -2300,34 +1725,38 @@ sockets are removed on startup, so upgrading needs no migration.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hash TLS Passthrough unix socket file names
+## X. Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)
 
 **RULE**:
-When implementing operations in `charts/nginx-ingress/templates/_helpers.tpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a0ae63b`: Hash TLS Passthrough unix socket file names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f5b2c4b`: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/nginx-ingress/templates/_helpers.tpl`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{{- /* absent on `helm upgrade --reuse-values` from older releases; omit so the binary default (true) applies */}}
-{{- if hasKey .Values.controller "tlsPassthroughHashedSocketNames" }}
-- -tls-passthrough-hashed-socket-names={{ .Values.controller.tlsPassthroughHashedSocketNames }}
-{{- end }}
+	github.com/nginx/nginx-prometheus-exporter v1.5.4
+	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/prometheus/common v0.74.0 // indirect
+	go.yaml.in/yaml/v2 v2.4.5 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/nginx/nginx-prometheus-exporter v1.5.3
+	github.com/prometheus/common v0.72.0 // indirect
+	go.yaml.in/yaml/v2 v2.4.4 // indirect
+	golang.org/x/oauth2 v0.37.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a0ae63b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f5b2c4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

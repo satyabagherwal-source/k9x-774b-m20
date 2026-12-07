@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T16:00:21.616Z",
+  "last_updated": "2026-12-07T16:11:09.678Z",
   "total_records": 3584,
   "domains": {
     "A": {
@@ -9399,8 +9399,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c53ff84b9e775c8e44d7ef987fe89c631ca97495152bbe8dd8584c141577ed7b",
-      "created_at": "2026-12-07T13:57:40.577Z"
+      "content_hash": "0e9685c9a5555e3a66470722cb73535fa9367f0ed575bae57c67905c1242f48d",
+      "created_at": "2026-12-07T16:11:09.678Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -25833,8 +25833,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "01827c0991dc512b8740a46765473a67709f112d384b9198f39c4a638c7fee42",
-      "created_at": "2026-12-03T20:26:03.921Z"
+      "content_hash": "24c5b221b00ed87db029e96a164b54ebb1e4b4704edb27d4543bdcc8418bcc62",
+      "created_at": "2026-12-07T16:10:56.962Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -25851,8 +25851,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "586b36c01a8ca4899cc9f4393ca0f27018d777b1545bcd46cdb51883540eb954",
-      "created_at": "2026-12-02T05:24:32.227Z"
+      "content_hash": "44bcb3f44b503343e75a19c0486ce969ac537f6c098dbd1fc41bb5e65e2f9e85",
+      "created_at": "2026-12-07T16:11:06.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -54860,8 +54860,8 @@
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "f7c91fefc9fb92d371877eb8d38825140b8c75ec6e8e2a5871bb5b7e0b06398e",
-      "created_at": "2026-12-04T13:06:42.379Z"
+      "content_hash": "ed4b6c127de475958a92dd67fd4edde9f2f2c378bfc55b0ad17703970cb6d219",
+      "created_at": "2026-12-07T16:11:01.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -54869,8 +54869,8 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-learnings-technical-construction-intelligence-helixdb-helix-db-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "85772f80d076c1fbb6e93645f096ae619911e7c20fc9c34dea8fac6dd80c0d61",
-      "created_at": "2026-12-04T13:06:48.413Z"
+      "content_hash": "1c1301b93e3401927dda0c2b83aa2b1ee0368f56b7604b5220fd3a7ef10fe3f9",
+      "created_at": "2026-12-07T16:11:07.881Z"
     },
     "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",

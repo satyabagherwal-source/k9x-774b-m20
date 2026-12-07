@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "603f2576",
+    "sourceVersion": "715ad5cc",
     "license": "Apache-2.0",
-    "contentHash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
-    "lastHarvestedAt": "2026-12-05T13:02:17.763Z",
+    "contentHash": "57760d9587faa4acce81cc0dbaba5a830682333609dc8af2c15fb9c6121f8962",
+    "lastHarvestedAt": "2026-12-07T16:11:01.064Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "fbae6103",
+    "sourceVersion": "8f5b2c4b",
     "license": "Apache-2.0",
-    "contentHash": "ab2b095afc11f90e5d9e9f9d6a3e81518856c2f46b4eed9ce36598a55a8b017e",
-    "lastHarvestedAt": "2026-12-03T20:26:03.267Z",
+    "contentHash": "6aa0d2f14f48e1d04c2d213a9f192d765270a1cb53f71b6fc63519a7c8bbeea3",
+    "lastHarvestedAt": "2026-12-07T16:10:56.236Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {

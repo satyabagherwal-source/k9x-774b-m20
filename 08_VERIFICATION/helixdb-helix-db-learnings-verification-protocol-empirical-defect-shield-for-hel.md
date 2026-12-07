@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T13:02:24.002Z",
+  "timestamp": "2026-12-07T16:11:07.359Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T13:02:24.002Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T16:11:07.359Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `603f2576`  
+> **Source Version**: `715ad5cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T13:02:16.369Z  
+> **Timestamp**: 2026-12-07T16:10:59.497Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T13:02:16.364Z  
+> **Harvest Timestamp**: 2026-12-07T16:10:59.491Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2076,177 +2076,377 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af01e3b7` (2026-12-04)
-**Commit Message**: Test deadlines inside the native count program; document its memory contract
+### Incident Patch 1: `715ad5cc` (2026-12-07)
+**Commit Message**: Stop write-transaction index memberships from depending on the whole label row (#1385)
 
-**File**: `crates/db/src/execution/interpreter/rows/native_counts.rs` (modified, +11/-2)
-```diff
-@@ -13,8 +13,17 @@ impl ExecutionContext<'_> {
-         width: usize,
-     ) -> Result<Rows> {
-         let plan = counts.plan();
--        // The program runs under the native frontend's memory contract, whose
--        // legacy bitmap paths hold no row-budget reservation.
-+        // The program runs outside the request's row budget, exactly as the
-+        // same count runs on the native frontend. Its native count paths hold
-+        // their id bitmaps unbudgeted and assert that none carries a
-+        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
-+        // budget until they hold budgeted bitmaps. Until then:
-+        // - `Limits::memory_bytes` does not bound the program;
-+        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
-+        //   count row.
-+        // The program holds the label, edge-type or index bitmaps it decodes,
-+        // and a one-hop count streams adjacency from its anchor's bitmap. It
-+        // holds no row or record per counted element, unlike row mode.
-         let budget = self.row_memory.take();
-         let executed = self
-             .execute_steps(
-```
+* Depend on decided node rows, not whole label rows, in write memberships
 
-**File**: `crates/db/src/execution/interpreter/rows/tests.rs` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ mod hash_join;
- mod mixed_pipeline;
- mod mutation_hydration;
- mod mutations;
-+mod native_counts;
- mod optional_windows;
- mod pipeline;
- mod projection_admission;
-```
+A node index membership filter without a `$label` conjunct (for example
+`out(E).where(k == $v).limit(1)`) is planned with the `Evaluate` outside
+policy, so it reads the label's whole node-label row to drop label nodes
+outside the index set. Inside a write transaction that read was tracked,
+so the row of every node of the label joined the SSI read set, and any
+concurrent create or delete of a node of that label aborted the request
+with a transaction conflict. Existence-check-then-link writes conflicted
+about 10x more often than when the filter was a residual.
 
-**File**: `crates/db/src/execution/interpreter/rows/tests/native_counts.rs` (added, +130/-0)
+In write transactions the membership now reads `$label` rows without a
+conflict dependency (`Bitmap::read_without_dependency`, own writes still
+visible) and marks the row of each node it decides from them instead:
+nodes outside `matches` under `Evaluate`, and every node of a `Labels`
+set. Both consumers mark at decision time (the eager operator once per
+stream, the pull cursor per row), so a cached membership marks each
+later execution's candidates too.
+
+This is soun
+
+**File**: `crates/db/src/execution/interpreter/access/substring/tests.rs` (modified, +66/-0)
 ```diff
-@@ -0,0 +1,130 @@
-+//! A lowered count's native program runs under the request's deadline and row
-+//! budget, like the row-mode MATCH it replaces.
-+use super::super::*;
-+use crate::execution::interpreter::test_support;
-+use helix_planner::context;
-+use serde_json::json;
-+
-+/// Every deadline check the native program makes stops the count with
-+/// `QueryDeadlineExceeded`, and so does every check of the whole request.
-+#[tokio::test]
-+async fn every_deadline_check_of_a_lowered_count_stops_it() {
-+    let db = test_support::open_db("native-count-deadline").await;
-+    db.cypher(crate::cypher::Request::new(
-+        "UNWIND range(1, 5) AS i CREATE (:User)-[:FOLLOWS]->(:Other)",
+@@ -663,6 +663,72 @@ async fn a_write_request_verifies_its_scope_and_sees_its_own_writes() {
+     fixture.db.close().await.unwrap();
+ }
+ 
++/// A write request's substring filter over a label reads the label row with
++/// its conflict dependency, as every label-wide read does: a concurrent
++/// create of any node of the label aborts it, matching or not.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_write_request_depends_on_its_whole_label_scope() {
++    use super::super::super::{context, ExecutionContext};
++    use helix_planner::planning;
++    let db = test_support::open_db_with_config(test_support::in_memory_config(
++        "substring-write-label-scope",
 +    ))
++    .await;
++    add_nodes(
++        &db,
++        "Resource",
++        vec![vec![("payload", PropertyValue::from("a needle here"))]],
++    )
++    .await;
++    let source = Arc::new(MemorySubstringSource::default());
++    source.activate(
++        &resource_key(),
++        meta(&resource_key()),
++        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
++    );
++    db.install_substring_test_indexes(source, [resource_key()]);
++    let request = batch::write_batch()
++        .var_as(
++            "found",
++            resources().where_(Predicate::contains("payload", "needle")),
++        )
++        .var_as(
++            "created",
++            traversal::g().add_n(
++                "Other",
++                Vec::<(String, helix_ast::value::PropertyInput)>::new(),
++            ),
++        )
++        .returning(["found"]);
++    let params = context::ParamBindings::default();
++    // The handle's prepared planner contexts add the test index; this one is
++    // built directly, so it adds it here.
++    let mut planner = db.planner_context(params.clone());
++    planner.indexes = planner.indexes.with_substring(resource_key());
++    let plan = planning::plan_write_batch(&request, &planner).unwrap();
++    let planned = format!("{plan:?}");
++    assert!(planned.contains("Substring"), "{planned}");
++    let mut ctx = ExecutionContext::new(&db, params);
++    ctx.enable_request_write_scope().await.unwrap();
++    ctx.execute_steps(
++        plan.steps(),
++        plan.execution_order(),
++        plan.root(),
++        plan.execution_program(),
++    )
 +    .await
 +    .unwrap();
-+    for text in [
-+        "MATCH (n:User) RETURN count(*)",
-+        "MATCH ()-[r:FOLLOWS]->() RETURN count(r)",
-+        "MATCH (a:User)-[:FOLLOWS]->(b:Other) RETURN count(*)",
-+    ] {
-+        let plan = r::plan(
-+            helix_cypher::compile(text).unwrap(),
-+            &db.planner_context(context::ParamBindings::default()),
-+        )
-+        .unwrap();
-+        let counts = plan.native_counts().expect(text);
-+        let width = plan.program().query().width();
-+        // The native program alone, set up as the request boundary does.
-+        let mut native_checks = 0;
-+        let rows = loop {
-+            let mut ctx = ExecutionContext::new(&db, context::ParamBindings::default());
-+            ctx.row_memory = Some(memory::Budget::new(Limits::default().memory_bytes));
-+            ctx.enable_request_read_view().await.unwrap();
-+            ctx.fail_deadline_after(native_checks);
-+            match ctx.native_count_row(counts, plan.program(), width).await {
-+                Ok(rows) => break rows,
-+                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
-+                    native_checks += 1;
-+                }
-+                Err(error) => panic!("{text}; {native_checks} checks: {error:?}"),
-+            }
-+        };
-+        assert!(
-+            native_checks > 0,
-+            "{text}: the native program checks its deadline"
-+        );
-+        assert!(
-+            matches!(rows.as_slice(), [row] if row.contains(&r::Value::Integer(5))),
-+            "{text}: {:?}",
-+            rows.as_slice()
-+        );
-+        let mut request_checks = 0;
-+        let response = loop {
-+            let interpreter = Interpreter::new(&db, context::ParamBindings::default());
-+            interpreter.ctx.fail_deadline_after(request_checks);
-+            match interpreter
-+                .execute_rows(&plan, &BTreeMap::new(), Limits::default())
-+                .await
-+            {
-+                Ok(response) => break response,
-+                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
-+                    request_checks += 1;
-+                }
-+                Err(error) => panic!("{text}; {request_checks} checks: {error:?}"),
-+            }
-+        };
-+        assert!(request_checks > native_checks, "{text}");
-+        assert_eq!(response.rows, vec![vec![json!(5)]], "{text}");
-+    }
++    add_nodes(
++        &db,
++        "Resource",
++        vec![vec![("payload", PropertyValue::from("no match"))]],
++    )
++    .await;
++    let error = ctx.commit_request_write_scope().await.unwrap_err();
++    assert!(error.is_transaction_conflict(), "{error}");
 +    db.close().await.unwrap();
 +}
 +
-+/// The native program runs outside the request's row budget, as the same
-+/// count does on the native frontend: `memory_bytes` does not bound it, and
-+/// `peak_memory_bytes` and `reads` report only the count row. A label of 2000
-+/// nodes and a missing label report the same usage.
-+#[tokio::test]
-+async fn lowered_counts_run_outside_the_row_budget() {
-+    let db = test_support::open_db("native-count-memory").await;
-+    db.cypher(crate::cypher::Request::new(
-+        "UNWIND range(0, 1999) AS i CREATE (:User {i: i * 7})",
-+    ))
-+    .await
-+    .unwrap();
-+    let run = |text: &'static str, memory_bytes| {
-+        let plan = r::plan(
-+            helix_cypher::compile(text).unwrap(),
-+            &db.planner_context(context::ParamBindings::default()),
-+        )
-+        .unwrap();
-+        assert!(plan.native_counts().is_some(), "{text}");
-+        let db = &db;
-+        async move {
-+            Interpreter::new(db, context::ParamBindings::default())
-+                .execute_rows(
-+                    &plan,
-+                    &BTreeMap::new(),
-+                    Limits {
-+                        memory_bytes,
-+                        ..Limits::default()
-+                    },
-+                )
-+                .await
-+                .unwrap_or_else(|error| panic!("{text}; {memory_bytes} bytes: {error:?}"))
+ async fn run_invalid_pattern(db: &HelixDB) -> crate::Result<serde_json::Value> {
+     db.query(
+         QueryRequest::read(
+```
+
+**File**: `crates/db/src/execution/interpreter/mutation/topology.rs` (modified, +10/-0)
+```diff
+@@ -324,6 +324,11 @@ impl TopologyMutationRuntime {
+     }
+ 
+     /// Adds one node-label membership through the canonical typed key.
++    ///
++    /// The caller must put or delete the node's own row in the same commit:
++    /// write transactions decide node label membership from that row's
++    /// conflict dependency, not the label row's (see
++    /// `stream::filter::LabelDependency`).
+     pub(in crate::execution::interpreter) fn add_node_label(
+         &mut self,
+         scope: DataScope,
+@@ -341,6 +346,11 @@ impl TopologyMutationRuntime {
+     }
+ 
+     /// Removes one node-label membership through the canonical typed key.
++    ///
++    /// The caller must put or delete the node's own row in the same commit:
++    /// write transactions decide node label membership from that row's
++    /// conflict dependency, not the label row's (see
++    /// `stream::filter::LabelDependency`).
+     pub(in crate::execution::interpreter) fn remove_node_label(
+         &mut self,
+         scope: DataScope,
+```
+
+**File**: `crates/db/src/execution/interpreter/mutation/tx.rs` (modified, +13/-3)
+```diff
+@@ -25,6 +25,7 @@ use super::*;
+ pub(super) struct MutationWriteScope {
+     pub(super) txn: crate::transaction::Owned,
+     pub(super) index_context: MutationIndexContext,
++    membership_marks: super::super::stream::MembershipMarks,
+     request_scoped: bool,
+ }
+ 
+@@ -50,8 +51,11 @@ impl<'db> ExecutionContext<'db> {
+         // Sets read before the transaction came from another snapshot.
+         self.prepared_memberships.clear();
+         self.pending_sets = Arc::default();
+-        self.request_write_scope =
+-            RequestWriteScopeState::Active(Box::new(ActiveWriteTx { txn, index_context }));
++        self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
++            txn,
++            index_context,
++            membership_marks: Default::default(),
++        }));
+         Ok(())
+     }
+ 
+@@ -150,13 +154,15 @@ impl<'db> ExecutionContext<'db> {
+             RequestWriteScopeState::Active(active) => Ok(MutationWriteScope {
+                 txn: active.txn,
+                 index_context: active.index_context,
++                membership_marks: active.membership_marks,
+                 request_scoped: true,
+             }),
+             RequestWriteScopeState::Disabled => {
+                 let (txn, index_context) = self.begin_write_tx().await?;
+                 Ok(MutationWriteScope {
+                     txn,
+                     index_context,
++                    membership_marks: Default::default(),
+                     request_scoped: false,
+                 })
+             }
+@@ -182,6 +188,7 @@ impl<'db> ExecutionContext<'db> {
+             self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
+                 txn: scope.txn,
+                 index_context: scope.index_context,
++                membership_marks: scope.membership_marks,
+             }));
+             return Ok(());
+         }
+@@ -192,6 +199,7 @@ impl<'db> ExecutionContext<'db> {
+             .commit_write_tx(ActiveWriteTx {
+                 txn: scope.txn,
+                 index_context: scope.index_context,
++                membership_marks: scope.membership_marks,
+             })
+             .await?;
+         self.commit_timings.add(timings);
+@@ -300,7 +308,9 @@ impl<'db> ExecutionContext<'db> {
+             self.db.index_operand_limit(),
+             self.db.active_text_mutation_limits(),
+         )?;
+-        let ActiveWriteTx { txn, index_context } = active;
++        let ActiveWriteTx {
++            txn, index_context, ..
++        } = active;
+         let prepared_index_context = index_context.into_prepared()?;
+         // Reserve every touched index atomically, then stage one blind
+         // operand per queue key in the same transaction as the graph change.
+```
+
+**File**: `crates/db/src/execution/interpreter/pull/mod.rs` (modified, +2/-0)
+```diff
+@@ -15,6 +15,8 @@ mod value;
+ 
+ use super::*;
+ use futures::future::BoxFuture;
++#[cfg(test)]
++pub(super) use retain::retain_membership;
+ use std::collections::{BTreeMap, BTreeSet};
+ use value::{Items, Shape};
+ 
+```
+
+**File**: `crates/db/src/execution/interpreter/pull/retain.rs` (modified, +64/-21)
+```diff
+@@ -22,9 +22,12 @@
+ //!   stops earlier never sees it, as with per-row evaluation. A row's error
+ //!   precedes the input error that ended its batch, since per-row evaluation
+ //!   decides the row before pulling further input. Only a read error of the
+-//!   batch's multi-get (storage, deadline) fails before the batch's rows.
+-//! - Index membership resolves its set on the first node row it decides; see
+-//!   [`stream::MembershipCursor`].
++//!   batch's multi-get (storage, deadline), or a membership's failure to mark
++//!   the batch's decisions (the request budget), fails before the batch's
++//!   rows.
++//! - Index membership resolves its set on the first node row it decides, and
++//!   marks each batch's label decisions with one call before any row of the
++//!   batch is emitted; see [`stream::MembershipCursor`].
+ use super::*;
+ 
+ /// Rows of the largest batch, shared with dispatch record batches.
+@@ -106,37 +109,77 @@ impl<'a> Retain<'a> {
+         }
+     }
+ 
+-    /// Pull and decide up to `batch_rows` input rows into `batch`, in order,
+-    /// stopping at the first error. Answers whether the input may hold more
+-    /// rows.
++    /// Pull up to `batch_rows` input rows, stopping at the first input
++    /// error, and decide them into `batch`, in order. Answers whether the
++    /// input may hold more rows.
++    ///
++    /// A membership decides the whole batch at once (see
++    /// [`stream::MembershipCursor::decide_batch`]), so it marks the batch's
++    /// label decisions with one call. A decision error precedes the input
++    /// error that ended the batch.
+     async fn pull(
+         &mut self,
+         ctx: &mut ExecutionContext<'_>,
+         batch: &mut Vec<(stream::RowDecision<'a>, ExecutionRow)>,
+     ) -> Result<bool> {
+-        while batch.len() < self.batch_rows {
++        let mut rows = Vec::with_capacity(self.batch_rows);
++        let pulled = self.pull_rows(ctx, &mut rows).await;
++        match self.rule {
++            Rule::Filter(predicate) => batch.extend(
++                rows.into_iter()
++                    .map(|row| (stream::RowDecision::Evaluate(predicate), row)),
++            ),
++            Rule::IndexMembership {
++                plan,
++                ref mut membership,
++            } => Box::pin(membership.decide_batch(ctx, plan, rows, batch)).await?,
 +        }
-+    };
-+    let default = Limits::default().memory_bytes;
-+    let empty = run("MATCH (n:Missing) RETURN count(*)", default).await;
-+    let full = run("MATCH (n:User) RETURN count(*)", default).await;
-+    assert_eq!(empty.rows, vec![vec![json!(0)]]);
-+    assert_eq!(full.rows, vec![vec![json!(2000)]]);
-+    assert_eq!(
-+        full.resources.peak_memory_bytes,
-+        empty.resources.peak_memory_bytes
++        pulled
++    }
++
++    /// Pull up to `batch_rows` input rows into `rows`, stopping at the first
++    /// error. Answers whether the input may hold more rows.
++    async fn pull_rows(
++        &mut self,
++        ctx: &mut ExecutionContext<'_>,
++        rows: &mut Vec<ExecutionRow>,
++    ) -> Result<bool> {
++        let operator = match self.rule {
++            Rule::Filter(_) => "filter",
++            Rule::IndexMembership { .. } => "index membership",
++        };
++        while rows.len() < self.batch_rows {
+             let Some(item) = self.input.next(ctx).await? else {
+                 return Ok(false);
+             };
+-            let operator = match self.rule {
+-                Rule::Filter(_) => "filter",
+-                Rule::IndexMembership { .. } => "index membership",
+-            };
+-            for row in ctx.stream_rows(item, operator)? {
+-                let decision = match self.rule {
+-                    Rule::Filter(predicate) => stream::RowDecision::Evaluate(predicate),
+-                    Rule::IndexMembership {
+-                        plan,
+-                        ref mut membership,
+-                    } => Box::pin(membership.decide(ctx, plan, &row)).await?,
+-                };
+-                batch.push((decision, row));
+-            }
++            rows.extend(ctx.stream_rows(item, operator)?);
+         }
+         Ok(true)
+     }
+ }
+ 
++/// Keeps `rows` through a pull membership cursor over `plan`, as a pull
++/// region runs it, until the first error.
++#[cfg(test)]
++pub(in crate::execution::interpreter) async fn retain_membership(
++    ctx: &mut ExecutionContext<'_>,
++    plan: &exec::ExecNodeIndexMembershipPlan,
++    rows: Vec<ExecutionRow>,
++) -> Result<Vec<ExecutionRow>> {
++    let mut retain = Retain::new(
++        Box::new(Cursor::materialized(ExecutionValue::Stream(rows))?),
++        Rule::IndexMembership {
++            plan,
++            membership: stream::MembershipCursor::default(),
++        },
 +    );
-+    assert_eq!(
-+        full.resources.reads,
-+        crate::cypher
++    let mut kept = Vec::new();
++    while let Some(item) = retain.next(ctx).await? {
++        kept.extend(ctx.stream_rows(item, "index membership")?);
++    }
++    Ok(kept)
++}
++
+ #[cfg(test)]
+ #[path = "retain_tests.rs"]
+ mod tests;
+```
+
+**File**: `crates/db/src/execution/interpreter/runtime_context.rs` (modified, +2/-0)
+```diff
+@@ -46,6 +46,8 @@ impl ProjectionReadCounters {
+ pub(in crate::execution::interpreter) struct ActiveWriteTx {
+     pub(in crate::execution::interpreter) txn: crate::transaction::Owned,
+     pub(in crate::execution::interpreter) index_context: super::mutation::MutationIndexContext,
++    /// Rows this transaction's index memberships marked as dependencies.
++    pub(in crate::execution::interpreter) membership_marks: super::stream::MembershipMarks,
+ }
+ 
+ /// Complete request-scoped write ownership state.
+```
+
+**File**: `crates/db/src/execution/interpreter/scheduler.rs` (modified, +1/-0)
+```diff
+@@ -670,6 +670,7 @@ mod tests {
+             runtime_context::ActiveWriteTx {
+                 txn,
+                 index_context: mutation::MutationIndexContext::for_configured_index_test(),
++                membership_marks: Default::default(),
+             },
+         ));
+ 
+```
+
+**File**: `crates/db/src/execution/interpreter/stream.rs` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ pub(in crate::execution::interpreter) const RECORD_BATCH_ROWS: usize =
+     helix_planner::cost::RECORD_BATCH_ROWS as usize;
+ 
+ pub(super) use self::eval::property_value_is_in;
++pub(super) use self::filter::MembershipMarks;
+ pub(super) use self::filter::{MembershipCursor, RowDecision};
+ pub(super) use self::grep::GrepBatches;
+ pub(super) use self::grep_matchers::GrepMatchers;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1385** (2026-12-07): Stop write-transaction index memberships from depending on the whole label row (@xav-db)
 - **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
 - **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
 - **PR #1382** (2026-12-05): Run Cypher and SQL counts on native count programs (@xav-db)
 - **PR #1381** (2026-12-05): Read expansion rows in sorted batches (@xav-db)
 - **PR #1380** (2026-12-05): Count substring-indexed grep and matches through index candidates (@xav-db)
-- **PR #1378** (2026-12-03): Reject invalid grep/regex pattern parameters at plan time everywhere (@xav-db)
 
 ---
 
@@ -2266,42 +2466,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Test deadlines inside the native count program; document its memory contract
+## X. Stop write-transaction index memberships from depending on the whole label row
 
 **RULE**:
-When implementing operations in `crates/db/src/execution/interpreter/rows/native_counts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/execution/interpreter/access/substring/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af01e3b7`: Test deadlines inside the native count program; document its memory contract. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `715ad5cc`: Stop write-transaction index memberships from depending on the whole label row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/rows/native_counts.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/access/substring/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The program runs outside the request's row budget, exactly as the
-        // same count runs on the native frontend. Its native count paths hold
-        // their id bitmaps unbudgeted and assert that none carries a
-        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
-        // budget until they hold budgeted bitmaps. Until then:
-        // - `Limits::memory_bytes` does not bound the program;
-        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
-        //   count row.
-        // The program holds the label, edge-type or index bitmaps it decodes,
-        // and a one-hop count streams adjacency from its anchor's bitmap. It
-        // holds no row or record per counted element, unlike row mode.
+/// A write request's substring filter over a label reads the label row with
+/// its conflict dependency, as every label-wide read does: a concurrent
+/// create of any node of the label aborts it, matching or not.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_write_request_depends_on_its_whole_label_scope() {
+    use super::super::super::{context, ExecutionContext};
+    use helix_planner::planning;
+    let db = test_support::open_db_with_config(test_support::in_memory_config(
+        "substring-write-label-scope",
+    ))
+    .await;
+    add_nodes(
+        &db,
+        "Resource",
+        vec![vec![("payload", PropertyValue::from("a needle here"))]],
+    )
+    .await;
+    let source = Arc::new(MemorySubstringSource::default());
+    source.activate(
+        &resource_key(),
+        meta(&resource_key()),
+        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
+    );
+    db.install_substring_test_indexes(source, [resource_key()]);
+    let request = batch::write_batch()
+        .var_as(
+            "found",
+            resources().where_(Predicate::contains("payload", "needle")),
+        )
+        .var_as(
+            "created",
+            traversal::g(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // The program runs under the native frontend's memory contract, whose
-        // legacy bitmap paths hold no row-budget reservation.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af01e3b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `715ad5cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

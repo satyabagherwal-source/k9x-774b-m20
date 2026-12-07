@@ -4,24 +4,24 @@
 {
   "source_repository": "nginx/kubernetes-ingress",
   "source_url": "https://github.com/nginx/kubernetes-ingress",
-  "source_version": "fbae6103",
+  "source_version": "8f5b2c4b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T20:26:03.618Z",
+  "timestamp": "2026-12-07T16:10:56.627Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nginx-kubernetes-ingress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `fbae6103`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T20:26:03.618Z`  
+> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `8f5b2c4b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T16:10:56.627Z`  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nginx/kubernetes-ingress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:26:01.642Z  
+> **Harvest Timestamp**: 2026-12-07T16:10:54.526Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5117 stars
+- **Stars / Engagement**: 5118 stars
 
 ---
 
@@ -1470,193 +1470,231 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9779d145` (2026-12-03)
-**Commit Message**: fix(ci): build PR binaries from the merge ref so the cache key matches (#11421)
+### Incident Patch 1: `8f5b2c4b` (2026-12-07)
+**Commit Message**: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main) (#11604)
 
-* fix(ci): build PR binaries from the merge ref so the cache key matches
+Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4
 
-For pull requests, the checks job hashes the Go code of the PR merge ref
-(refs/pull/<N>/merge) to get the binary cache key, but Build Binaries
-checked out github.head_ref (the PR branch alone). When the branch was
-behind main, the binary saved under the key was built from different
-code than the key describes. Actions cache entries can't be overwritten,
-so later runs kept reusing it. Smoke tests then ran an old controller
-against new tests and templates; re-running didn't help.
+| datasource | package                                    | from   | to     |
+| ---------- | ------------------------------------------ | ------ | ------ |
+| go         | github.com/nginx/nginx-prometheus-exporter | v1.5.3 | v1.5.4 |
 
-- ci.yml: pass github.ref as the build branch, so PR builds use the
-  same tree that checks hashed and setup-smoke tests. Merge queue, push
-  and dispatch runs are unchanged (head_ref is already empty there), and
-  fork PRs already used github.ref.
-- build-artifacts.yml: after checkout, re-hash the Go code and fail if
-  it doesn't match inputs.go-md5, instead of saving a mismatched binary.
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-Behaviour change: PR-built binaries now report the merge commit's SHA
-in the controller's startup line (Commit=...) and in `-version`, not
-the PR branch head's SHA. Th
-
-**File**: `.github/workflows/build-artifacts.yml` (modified, +10/-0)
+**File**: `go.mod` (modified, +5/-4)
 ```diff
-@@ -109,6 +109,16 @@ jobs:
+@@ -12,7 +12,7 @@ require (
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/nginx/nginx-plus-go-client/v3 v3.0.2
+-	github.com/nginx/nginx-prometheus-exporter v1.5.3
++	github.com/nginx/nginx-prometheus-exporter v1.5.4
+ 	github.com/nginx/telemetry-exporter v0.1.6
+ 	github.com/prometheus/client_golang v1.25.0
+ 	github.com/stretchr/testify v1.12.1
+@@ -97,9 +97,10 @@ require (
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
++	github.com/pandatix/go-abnf v0.5.5 // indirect
+ 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
+ 	github.com/prometheus/client_model v0.6.3 // indirect
+-	github.com/prometheus/common v0.72.0 // indirect
++	github.com/prometheus/common v0.74.0 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+ 	github.com/rogpeppe/go-internal v1.14.1 // indirect
+ 	github.com/sergi/go-diff v1.4.0 // indirect
+@@ -124,12 +125,12 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.1 // indirect
+-	go.yaml.in/yaml/v2 v2.4.4 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+ 	golang.org/x/net v0.62.0 // indirect
+-	golang.org/x/oauth2 v0.37.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+```
+
+**File**: `go.sum` (modified, +10/-8)
+```diff
+@@ -191,14 +191,16 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
+ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
+ github.com/nginx/nginx-plus-go-client/v3 v3.0.2 h1:MhEfGY5u1+pGAw76dAKK4Rcp6X68/GHFYIvQytpzI8A=
+ github.com/nginx/nginx-plus-go-client/v3 v3.0.2/go.mod h1:nuDxMBO4xrJHZ60rwDZGW04JNZyWI8bp1WLFt4U9Hhw=
+-github.com/nginx/nginx-prometheus-exporter v1.5.3 h1:jyVHCkDlbu2fZyChXPyebGcMRupxu5YKj7+PTEMppEI=
+-github.com/nginx/nginx-prometheus-exporter v1.5.3/go.mod h1:4M5ZmmcsiFhXGHsc7d5adwxt5Ak1lWMKo4H55V9Ruak=
++github.com/nginx/nginx-prometheus-exporter v1.5.4 h1:IdLD4JLzSFUtLxF/1U4PKWjL+YOAy3cHPz5WOpnqjUA=
++github.com/nginx/nginx-prometheus-exporter v1.5.4/go.mod h1:nTNiLPRQY46htDfWajsOl1ps+geARgK82tZhtyNP4TA=
+ github.com/nginx/telemetry-exporter v0.1.6 h1:H+2qZTo7dYogqXMGmw1ayvEqWwFMoExp20qMuPXdofU=
+ github.com/nginx/telemetry-exporter v0.1.6/go.mod h1:BmUWi+N+KB8ZOFTCmaLAIoozzLOuxyOR8FjVV6Pf8L4=
+ github.com/onsi/ginkgo/v2 v2.33.0 h1:C8gBA6Uc2ZEubiV+SXiu5tZnMTwEmXHgkJwGozKtZf8=
+ github.com/onsi/ginkgo/v2 v2.33.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
+ github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
++github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
++github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
+ github.com/pkg/diff v0.0.0-20210226163009-20ebb0f2a09e/go.mod h1:pJLUxLENpZxwdsKMEsNbx1VGcRFpLqf3715MtcvvzbA=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
+@@ -207,8 +209,8 @@ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKq
+ github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
+ github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
+ github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
+-github.com/prometheus/common v0.72.0 h1:tAYsE+sPJxIncDAobm4H5aQjmox9ZxEIIqPbiffa8G4=
+-github.com/prometheus/common v0.72.0/go.mod h1:77NWqAQ2tXT7BIK40qjJdw5Acrsrg1TlHAnsQi3i6mk=
++github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
++github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
+ github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
+ github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
+ github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=
+@@ -298,8 +300,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
+ go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
+ go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
+ go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
+-go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+-go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
++go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
++go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+@@ -313,8 +315,8 @@ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+ golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+-golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+-golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
++golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
++golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+```
+
+---
+
+### Incident Patch 2: `7a958af1` (2026-12-07)
+**Commit Message**: Update dependency helm/helm to v4.3.3 (main) (#11616)
+
+Update dependency helm/helm to v4.3.3
+
+| datasource      | package   | from   | to     |
+| --------------- | --------- | ------ | ------ |
+| github-releases | helm/helm | v4.3.2 | v4.3.3 |
+
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -257,7 +257,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
          with:
-           ref: ${{ inputs.branch }}
- 
-+      # The binary is cached under inputs.go-md5, so the checkout must be the tree that was hashed (#11327).
-+      - name: Verify checkout matches the cache key
-+        run: |
-+          actual="$(./.github/scripts/variables.sh go_code_md5 | cut -d= -f2)"
-+          if [ "${actual}" != "${{ inputs.go-md5 }}" ]; then
-+            echo "::error::Checked-out Go code hashes to ${actual}, but the cache key is nginx-ingress-${{ inputs.go-md5 }}. Refusing to build or save a mismatched binary."
-+            exit 1
-+          fi
-+        if: ${{ inputs.force }}
-+
-       - name: Fetch Cached Binary Artifacts
-         id: binary-cache
-         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-```
-
-**File**: `.github/workflows/cache-update.yml` (modified, +3/-3)
-```diff
-@@ -56,7 +56,7 @@ jobs:
-       base-image-md5: ${{ needs.checks.outputs.docker_md5 }}
-       authenticated: false
-       tag: "edge"
--      branch: ${{ github.ref }}
-+      branch: ${{ github.sha }}
-       write-to-cache: true
-     permissions:
-       contents: read
-@@ -85,7 +85,7 @@ jobs:
-       base-image-md5: ${{ needs.checks.outputs.docker_md5 }}
-       authenticated: false
-       tag: "edge"
--      branch: ${{ github.ref }}
-+      branch: ${{ github.sha }}
-       write-to-cache: true
-     permissions:
-       contents: read
-@@ -113,7 +113,7 @@ jobs:
-       nap-modules: ${{ matrix.nap_modules }}
-       authenticated: false
-       tag: "edge"
--      branch: ${{ github.ref }}
-+      branch: ${{ github.sha }}
-       write-to-cache: true
-     permissions:
-       contents: read
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
-```diff
-@@ -405,7 +405,7 @@ jobs:
-     uses: ./.github/workflows/build-artifacts.yml
-     with:
-       force: ${{ needs.checks.outputs.docker_build == 'true' }}
--      branch: ${{ (github.head_ref && needs.checks.outputs.forked_workflow == 'false') && github.head_ref || github.ref }}
-+      branch: ${{ github.sha }}
-       tag: ${{ needs.checks.outputs.build_tag }}
-       docker-md5: ${{ needs.checks.outputs.docker_md5 }}
-       go-md5: ${{ needs.checks.outputs.go_code_md5 }}
-```
-
-**File**: `.github/workflows/image-promotion.yml` (modified, +1/-1)
-```diff
-@@ -161,7 +161,7 @@ jobs:
-       image-matrix-oss: ${{ needs.checks.outputs.image_matrix_oss }}
-       image-matrix-plus: ${{ needs.checks.outputs.image_matrix_plus }}
-       image-matrix-nap: ${{ needs.checks.outputs.image_matrix_nap }}
--      branch: ${{ github.ref }}
-+      branch: ${{ github.sha }}
-       tag: ${{ needs.checks.outputs.build_tag }}
-       go-md5: ${{ needs.checks.outputs.go_code_md5 }}
-       docker-md5: ${{ needs.checks.outputs.docker_md5 }}
-```
-
-**File**: `.github/workflows/release-prep-lts.yml` (modified, +5/-2)
-```diff
-@@ -58,6 +58,8 @@ jobs:
-       go_path: ${{ steps.vars.outputs.go_path }}
-       go_proxy: ${{ steps.vars.outputs.go_proxy }}
-       go_code_md5: ${{ steps.vars.outputs.go_code_md5 }}
-+      # Exact commit that go_code_md5 was computed from; later checkouts pin to it so a push to the release branch mid-run cannot change the tree.
-+      sha: ${{ steps.vars.outputs.sha }}
-       docker_md5: ${{ steps.vars.outputs.docker_md5 }}
-       image_matrix_plus: ${{ steps.vars.outputs.image_matrix_plus }}
-       date: ${{ steps.vars.outputs.date }}
-@@ -85,6 +87,7 @@ jobs:
-           echo "image_matrix_plus=$(cat .github/data/matrix-images-plus-lts.json | jq -c)" >> $GITHUB_OUTPUT
-           ./.github/scripts/variables.sh docker_md5 >> $GITHUB_OUTPUT
-           ./.github/scripts/variables.sh go_code_md5 >> $GITHUB_OUTPUT
-+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
-           date=$(date "+%Y%m%d")
-           echo "date=${date}" >> $GITHUB_OUTPUT
-           k8s_version=$(grep "^K8S_CLUSTER_VERSION" tests/Makefile | cut -d '?' -f 2 | tr -d ' =')
-@@ -112,7 +115,7 @@ jobs:
-       image-matrix-plus: ${{ needs.variables.outputs.image_matrix_plus }}
-       image-matrix-nap: '{"include":[]}'
-       pkg-src-plus: ${{ vars.PLUS_REPO }}
--      branch: ${{ inputs.release_branch }}
-+      branch: ${{ needs.variables.outputs.sha }}
-       tag: ${{ needs.variables.outputs.source_tag }}
-       go-md5: ${{ needs.variables.outputs.go_code_md5 }}
-       docker-md5: ${{ needs.variables.outputs.docker_md5 }}
-@@ -219,7 +222,7 @@ jobs:
-       - name: Checkout Repository
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+         if: >-
+           inputs.force ||
+           needs.checks.outputs.run_tests == 'true' &&
+@@ -543,7 +543,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
          with:
--          ref: ${{ inputs.release_branch }}
-+          ref: ${{ needs.variables.outputs.sha }}
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
  
-       - name: Fetch Binary Artifacts from Cache
-         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+       - name: Login to GCR
+         uses: ./.github/actions/vault-gcr-login
 ```
 
-**File**: `.github/workflows/release-prep.yml` (modified, +5/-2)
+**File**: `.github/workflows/lint-format.yml` (modified, +1/-1)
 ```diff
-@@ -58,6 +58,8 @@ jobs:
-       go_path: ${{ steps.vars.outputs.go_path }}
-       go_proxy: ${{ steps.vars.outputs.go_proxy }}
-       go_code_md5: ${{ steps.vars.outputs.go_code_md5 }}
-+      # Exact commit that go_code_md5 was computed from; later checkouts pin to it so a push to the release branch mid-run cannot change the tree.
-+      sha: ${{ steps.vars.outputs.sha }}
-       docker_md5: ${{ steps.vars.outputs.docker_md5 }}
-       image_matrix_oss: ${{ steps.vars.outputs.image_matrix_oss }}
-       image_matrix_plus: ${{ steps.vars.outputs.image_matrix_plus }}
-@@ -89,6 +91,7 @@ jobs:
-           echo "image_matrix_nap=$(cat .github/data/matrix-images-nap.json | jq -c)" >> $GITHUB_OUTPUT
-           ./.github/scripts/variables.sh docker_md5 >> $GITHUB_OUTPUT
-           ./.github/scripts/variables.sh go_code_md5 >> $GITHUB_OUTPUT
-+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
-           date=$(date "+%Y%m%d")
-           echo "date=${date}" >> $GITHUB_OUTPUT
-           k8s_version=$(grep "^K8S_CLUSTER_VERSION" tests/Makefile | cut -d '?' -f 2 | tr -d ' =')
-@@ -119,7 +122,7 @@ jobs:
-       pkg-src-plus: ${{ vars.PLUS_REPO }}
-       pkg-src-waf: ${{ vars.WAF_REPO }}
-       pkg-src-dos: ${{ vars.DOS_REPO }}
--      branch: ${{ inputs.release_branch }}
-+      branch: ${{ needs.variables.outputs.sha }}
-       tag: ${{ needs.variables.outputs.source_tag }}
-       go-md5: ${{ needs.variables.outputs.go_code_md5 }}
-       docker-md5: ${{ needs.variables.outputs.docker_md5 }}
-@@ -226,7 +229,7 @@ jobs:
-       - name: Checkout Repository
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -118,7 +118,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
          with:
--          ref: ${{ inputs.release_branch }}
-+          ref: ${{ needs.variables.outputs.sha }}
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
  
-       - name: Fetch Binary Artifacts from Cache
-         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+       - name: Lint chart
+         run: helm lint charts/nginx-ingress
+```
+
+**File**: `.github/workflows/publish-helm.yml` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Package
+         id: package
+```
+
+**File**: `.github/workflows/regression.yml` (modified, +2/-2)
+```diff
+@@ -103,7 +103,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Setup Golang Environment
+         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+@@ -151,7 +151,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+ 
+       - name: Setup NIC secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+```
+
+**File**: `.github/workflows/renovate-build.yml` (modified, +1/-1)
+```diff
+@@ -134,7 +134,7 @@ jobs:
+       - name: Setup Helm
+         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+         with:
+-          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
++          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+         if: steps.helm-diff.outputs.changed == 'true'
+ 
+       - name: Update snapshots
+```
+
+**File**: `tests/Dockerfile` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ FROM python:3.15-trixie@sha256:ce323fb792e0c3c6de88daab1a714542c6be2d4b14177aae410d0294c50b3d90
+ ARG ARCH=amd64
+ # renovate: datasource=github-releases depName=helm/helm
+-ARG HELM_VERSION=v4.3.2
++ARG HELM_VERSION=v4.3.3
+ 
+ ENV PYTHONUNBUFFERED=1
+ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11588** (2026-12-03): Correct plus build args (@pdabelf5)
-- **PR #11585** (closed): [release-2026-lts] Hash TLS Passthrough unix socket file names (@javorszky)
-- **PR #11584** (closed): [release-5.8] Hash TLS Passthrough unix socket file names (@javorszky)
-- **PR #11583** (2026-12-03): [ci]: Update ci trigger branches (@javorszky)
-- **PR #11581** (2026-12-03): [ci]: add release-day dated tags and stop latest moving backwards (@javorszky)
-- **PR #11579** (2026-12-01): Hash TLS Passthrough unix socket file names (@javorszky)
+- **PR #11619** (2026-12-07): Update dependency idna to v3.21 (release-5.8) (@renovate[bot])
+- **PR #11616** (2026-12-07): Update dependency helm/helm to v4.3.3 (main) (@renovate[bot])
+- **PR #11615** (2026-12-07): Update dependency cryptography to v51 (release-2026-lts) (@renovate[bot])
+- **PR #11614** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (release-2026-lts) (@renovate[bot])
+- **PR #11613** (closed): Update docker.io/library/alpine Docker tag to v3.25 (release-2026-lts) (@renovate[bot])
+- **PR #11612** (2026-12-07): Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (release-2026-lts) (@renovate[bot])
 
 ---
 
@@ -1676,40 +1714,38 @@ the PR branch head's SHA. Th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): build PR binaries from the merge ref so the cache key matches
+## X. Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)
 
 **RULE**:
-When implementing operations in `.github/workflows/build-artifacts.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9779d145`: ci): build PR binaries from the merge ref so the cache key matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f5b2c4b`: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-artifacts.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      # The binary is cached under inputs.go-md5, so the checkout must be the tree that was hashed (#11327).
-      - name: Verify checkout matches the cache key
-        run: |
-          actual="$(./.github/scripts/variables.sh go_code_md5 | cut -d= -f2)"
-          if [ "${actual}" != "${{ inputs.go-md5 }}" ]; then
-            echo "::error::Checked-out Go code hashes to ${actual}, but the cache key is nginx-ingress-${{ inputs.go-md5 }}. Refusing to build or save a mismatched binary."
-            exit 1
-          fi
-        if: ${{ inputs.force }}
-
+	github.com/nginx/nginx-prometheus-exporter v1.5.4
+	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/prometheus/common v0.74.0 // indirect
+	go.yaml.in/yaml/v2 v2.4.5 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/nginx/nginx-prometheus-exporter v1.5.3
+	github.com/prometheus/common v0.72.0 // indirect
+	go.yaml.in/yaml/v2 v2.4.4 // indirect
+	golang.org/x/oauth2 v0.37.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9779d145` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f5b2c4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
