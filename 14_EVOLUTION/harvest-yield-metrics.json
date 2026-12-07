@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T19:14:54.959Z",
-  "total_cycles_completed": 16023,
-  "total_learnings_persisted": 16023,
-  "total_rules_promoted": 13886,
+  "last_updated": "2026-12-07T23:33:44.547Z",
+  "total_cycles_completed": 16028,
+  "total_learnings_persisted": 16028,
+  "total_rules_promoted": 13891,
   "history": [
-    {
-      "timestamp": "2026-12-06T19:46:07.763Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T19:58:13.583Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T20:15:43.357Z",
-      "repository": "berty/berty",
-      "learningId": "learn-github-berty-berty",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T20:15:50.619Z",
-      "repository": "Chainlift/liftkit",
-      "learningId": "learn-github-chainlift-liftkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T20:25:55.055Z",
-      "repository": "mtkennerly/ludusavi",
-      "learningId": "learn-github-mtkennerly-ludusavi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T20:25:59.708Z",
       "repository": "keybase/client",
@@ -1403,6 +1368,41 @@
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:33:29.971Z",
+      "repository": "mhss1/MyBrain",
+      "learningId": "learn-github-mhss1-mybrain",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:33:32.884Z",
+      "repository": "faker-js/faker",
+      "learningId": "learn-github-faker-js-faker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:33:37.736Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:33:41.203Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T23:33:44.547Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

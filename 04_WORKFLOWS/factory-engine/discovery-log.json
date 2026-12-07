@@ -23515,5 +23515,20 @@
     "downloads": 1105,
     "qualityScore": 2785,
     "discoveredAt": "2026-12-07T19:01:09.256Z"
+  },
+  {
+    "name": "MyBrain",
+    "fullName": "mhss1/MyBrain",
+    "url": "https://github.com/mhss1/MyBrain",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "All-in-one productivity app and AI assistant with Tasks, Notes, Calendar, Diary and Bookmarks.",
+    "stars": 2251,
+    "forks": 198,
+    "openIssues": 85,
+    "language": "Kotlin",
+    "qualityScore": 1605,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-07T23:31:19.038Z"
   }
 ]

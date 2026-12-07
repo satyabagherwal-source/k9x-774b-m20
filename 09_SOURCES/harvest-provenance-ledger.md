@@ -16992,3 +16992,8 @@ Every entry in this ledger must capture:
 | `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `85c3564e` | Multi-dimensional audit evidence | 2026-12-07T19:14:46.217Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d4b88790` | Multi-dimensional audit evidence | 2026-12-07T19:14:50.600Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `37e76316` | Multi-dimensional audit evidence | 2026-12-07T19:14:54.886Z |
+| `learn-github-mhss1-mybrain` | `https://github.com/mhss1/MyBrain` | `36b27267` | Multi-dimensional audit evidence | 2026-12-07T23:33:29.964Z |
+| `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `a2f74196` | Multi-dimensional audit evidence | 2026-12-07T23:33:32.879Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `68713c49` | Multi-dimensional audit evidence | 2026-12-07T23:33:37.730Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f4ab5c84` | Multi-dimensional audit evidence | 2026-12-07T23:33:41.197Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f848e127` | Multi-dimensional audit evidence | 2026-12-07T23:33:44.542Z |

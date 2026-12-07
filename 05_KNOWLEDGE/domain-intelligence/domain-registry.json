@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T19:15:03.362Z",
-  "total_records": 3592,
+  "last_updated": "2026-12-07T23:33:52.723Z",
+  "total_records": 3594,
   "domains": {
     "A": {
       "total": 34,
@@ -2113,7 +2113,7 @@
       ]
     },
     "H": {
-      "total": 913,
+      "total": 915,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3027,7 +3027,9 @@
         "DOM-H-5047D6B0",
         "DOM-H-8DACEB5D",
         "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants"
       ]
     },
     "I": {
@@ -9335,8 +9337,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "8bd017908c8346ccf4100bfda2e764aad94ad3c6cd34f34980c17385b836a085",
-      "created_at": "2026-12-07T14:08:10.481Z"
+      "content_hash": "ff8a126194ee79b96db0c05a427cce606154dc1e429980fe3eb85334a4bb0941",
+      "created_at": "2026-12-07T23:33:41.756Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -14297,8 +14299,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "551230b00f521bcd5e7eb31854ccc04a3e6e01970bf16b873e3bc1c15ed4565e",
-      "created_at": "2026-12-05T20:22:26.751Z"
+      "content_hash": "57990c0ff0ae3b9dfdb2e10c7c50d7e0b005a7a4114213bf19fc9e0f9444b03b",
+      "created_at": "2026-12-07T23:33:38.311Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14419,8 +14421,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "ae858f2a373e69569693416881ea51c3c9298dda80e83874579c4a0a88259a7c",
-      "created_at": "2026-12-05T20:22:33.669Z"
+      "content_hash": "1c02f8c8a9c889963f093edddb8b6cce62ff6eb8a1c4ddc893dc0c1b55ae1d91",
+      "created_at": "2026-12-07T23:33:52.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -16671,8 +16673,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "48a367c209596002930a45acd5b6be66f865b8f0dbdb302d63a68cfe90d2872f",
-      "created_at": "2026-12-07T06:42:17.706Z"
+      "content_hash": "87dd939b2c79560fac1e7e869821432ed82bd6744dd47ccc26d3a39613bdad8e",
+      "created_at": "2026-12-07T23:33:45.101Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -28386,8 +28388,8 @@
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "repository": "faker-js/faker",
-      "content_hash": "140eb74a41202dbb79d0dc77123a95b86eb11930459ee4f9d34b2129273a2fe8",
-      "created_at": "2026-12-03T12:29:34.503Z"
+      "content_hash": "9b62cdb2a23859b8154e0455343a885dad94390ec1750a7b68a64a9cfb0ea477",
+      "created_at": "2026-12-07T23:33:33.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants",
@@ -28455,8 +28457,8 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-learnings-architecture-intelligence-faker-js-faker-learnings-core.md",
       "repository": "faker-js-faker-learnings",
-      "content_hash": "d2843aac8744fa134e0549c91b7563ac98619c582b81f295e32e357756833ed5",
-      "created_at": "2026-12-03T12:29:44.373Z"
+      "content_hash": "cb74418409cd01bd89c3a3bf8bdbe891b03fce57be782a92f35a040668d8aa23",
+      "created_at": "2026-12-07T23:33:51.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -62675,6 +62677,24 @@
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "content_hash": "3c675b7fcf328ec4fb23801a29d7437c735dfc4820e1323921b7e9d5e5dd5baf",
       "created_at": "2026-12-07T19:04:13.320Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mhss1/MyBrain Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mhss1-mybrain-technical-construction-intelligence-mhss1-mybrain-core-invariants.md",
+      "repository": "mhss1/MyBrain",
+      "content_hash": "4b0f52542c06415ce66e517185c8f96be2cde421dfb45a6e7104efeb19b2bee3",
+      "created_at": "2026-12-07T23:33:30.572Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mhss1-mybrain-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mhss1-mybrain-learnings-technical-construction-intelligence-mhss1-mybrain-learni.md",
+      "repository": "mhss1-mybrain-learnings",
+      "content_hash": "6c125cc942c67cbd98be2cfc738dd2505af33d56f0c2fa12d93846e21b9b00da",
+      "created_at": "2026-12-07T23:33:49.391Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `a9a472f9`  
+> **Source Version**: `68713c49`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T20:22:24.112Z  
+> **Timestamp**: 2026-12-07T23:33:36.241Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T20:22:24.106Z  
+> **Harvest Timestamp**: 2026-12-07T23:33:36.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11640 stars
+- **Stars / Engagement**: 11653 stars
 
 ---
 
@@ -2130,11 +2130,13 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15188** (2026-12-04): **feat: use WireGuard pre-shared key for SideroLink**
-  *Symptoms*: Announce PSK support in the SideroLink provision request and set the server-issued key on the SideroLink WireGuard peer. Servers without PSK support keep working unchanged.  Bump siderolink to main for the PSK provision API.  Closes #13088  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
+- **Issue #15202** (2026-12-07): **feat: provide the documented way to generate k8s-less config**
+  *Symptoms*: Instead of hidden flag, use the component flags to disable Kubernetes and etcd default configs and secrets.  There is no explicit enable for the hypervisor and/or containers, as they carry no default configs. 
 
-- **Issue #15186** (2026-12-04): **fix(security): assert pods cannot transition to other domains**
-  *Symptoms*: Add in a negative assertion that pods cannot transition to other types.
+- **Issue #15201** (2026-12-07): **test: restart CoreDNS after Kubernetes CA rotation**
+  *Symptoms*: CoreDNS uses the in-cluster kubeconfig, just like kube-proxy, and client-go re-reads the CA bundle only every 5 minutes. A CoreDNS replica which picked up the intermediate CA during the rotation keeps failing to watch Services long after the rotation is done, so it answers NXDOMAIN for Services created afterwards. This broke ServiceAccountSuite, which creates the `talos.default` Service right after RotateCASuite.  Roll the CoreDNS deployment together with kube-proxy once the rotation is over. 
+  **Post-Mortem & Fix Analysis**:
+  > I added one more fix for UnmountPodMounts... trying to make tests stable
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2151,477 +2153,551 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9a472f9` (2026-11-04)
-**Commit Message**: feat: finalize CPU partitioning
+### Incident Patch 1: `5b277181` (2026-12-07)
+**Commit Message**: fix: match LVM PVs by device identity, not path
 
-Finalize CPU management and partitioning, keep it simple, applied once
-per boot and changes only take effect after a reboot.
+The VG spec names an opened LUKS volume /dev/dm-N, but pvs reports it
+as /dev/mapper/<name>. Because the reconciler compared path strings,
+the lookup never matched:
 
-Fixes: #14534
+- pvcreate and vgextend ran on every VG change, taking LVM's global
+  lock each time
+- vgextend got existing members along with new PVs, LVM rejected the
+  whole call, and the error was read as ErrExists, so new encrypted
+  PVs never joined the VG
 
-Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
+Key observed PVs and lookups by major:minor (symlink-resolved path as
+a fallback).
 
-**File**: `api/resource/definitions/runtime/runtime.proto` (modified, +22/-3)
+Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go` (modified, +23/-3)
 ```diff
-@@ -44,21 +44,40 @@ message BootedEntrySpec {
-   string booted_entry = 1;
- }
+@@ -9,11 +9,13 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"os/exec"
++	"path/filepath"
  
-+// CPUPartitionPoolSpec is one pool of the virtual machine root.
-+message CPUPartitionPoolSpec {
-+  // Name is the slice name, or "shared" for the CPUs outside every named slice.
-+  string name = 1;
-+  string cp_us = 2;
-+  // Partition is the libvirt resource partition of the pool.
-+  string partition = 3;
-+}
+ 	"github.com/cosi-project/runtime/pkg/controller"
+ 	"github.com/cosi-project/runtime/pkg/safe"
+ 	"github.com/hashicorp/go-multierror"
+ 	"go.uber.org/zap"
++	"golang.org/x/sys/unix"
+ 
+ 	machineruntime "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+ 	"github.com/siderolabs/talos/internal/pkg/lvm"
+@@ -109,7 +111,7 @@ func (ctrl *LVMVolumeGroupReconcileController) Run(ctx context.Context, r contro
+ 		observedPVByDevice := map[string]*storage.LVMPhysicalVolumeStatus{}
+ 
+ 		for pv := range pvStatuses.All() {
+-			observedPVByDevice[pv.TypedSpec().Device] = pv
++			observedPVByDevice[devKey(pv.TypedSpec().Device)] = pv
+ 		}
+ 
+ 		observedVGByName := map[string]*storage.LVMVolumeGroupStatus{}
+@@ -149,7 +151,7 @@ func (ctrl *LVMVolumeGroupReconcileController) reconcileVG(
+ 	}
+ 
+ 	for _, device := range spec.PhysicalVolumes {
+-		if _, ok := observedPVByDevice[device]; ok {
++		if _, ok := observedPVByDevice[devKey(device)]; ok {
+ 			continue
+ 		}
+ 
+@@ -214,7 +216,7 @@ func devicesMissingFromVG(
+ 	var missing []string
+ 
+ 	for _, device := range desired {
+-		pv, ok := observedPVByDevice[device]
++		pv, ok := observedPVByDevice[devKey(device)]
+ 		if !ok {
+ 			missing = append(missing, device)
+ 
+@@ -228,3 +230,21 @@ func devicesMissingFromVG(
+ 
+ 	return missing
+ }
 +
- // CPUPartitionSliceSpec is one named subset of the virtual machine root.
- message CPUPartitionSliceSpec {
-   string name = 1;
-   string cp_us = 2;
-   bool exclusive = 3;
- }
- 
--// CPUPartitionSpecSpec describes the desired CPU partition policy.
-+// CPUPartitionSpecSpec describes the CPU partition policy of the current boot.
- message CPUPartitionSpecSpec {
--  bool enabled = 1;
--  // Omitted roots are unrestricted.
-+  // Omitted roots are unrestricted; no roots is no policy.
-   map<string, string> roots = 2;
-   repeated CPUPartitionSliceSpec slices = 3;
- }
- 
-+// CPUPartitionStatusSpec describes the applied CPU partition policy.
-+message CPUPartitionStatusSpec {
-+  bool ready = 1;
-+  // KubeletReservedCPUs is set when kubepods is bounded: the online CPUs outside kubepods.
-+  string kubelet_reserved_cp_us = 2;
-+  // VirtualMachinePools is set when the virtual machine root is bounded.
-+  repeated CPUPartitionPoolSpec virtual_machine_pools = 3;
-+  // Error is why the policy failed to apply.
-+  string error = 4;
-+}
++// devKey returns a stable identity for a block device path.
++//
++// The desired PV may be named /dev/dm-N while LVM reports it as
++// /dev/mapper/<name>, so paths alone do not match.
++func devKey(path string) string {
++	var st unix.Stat_t
 +
- // DevicesStatusSpec is the spec for devices status.
- message DevicesStatusSpec {
-   // Devices are settled down and ready to be used.
++	if unix.Stat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFBLK {
++		return fmt.Sprintf("%d:%d", unix.Major(st.Rdev), unix.Minor(st.Rdev))
++	}
++
++	if resolved, err := filepath.EvalSymlinks(path); err == nil {
++		return resolved
++	}
++
++	return path
++}
 ```
 
-**File**: `hack/release.toml` (modified, +27/-0)
+**File**: `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile_test.go` (modified, +62/-10)
 ```diff
-@@ -321,6 +321,33 @@ Talos reports host NUMA nodes, CPU membership and total node memory through the
- Explicit VM CPU pins and memory-node selections are checked against the host before starting or replacing a guest.
- Invalid placement leaves an existing guest running; CPUs and guest memory may intentionally use different nodes.
- This validates placement, not available memory capacity or reservations. Host inventory is not exposed in container mode.
-+"""
-+
-+    [notes.cpu_partition]
-+        title = "CPU Partitioning"
-+        description = """\
-+The `CPUPartitionConfig` document assigns host CPUs to Talos system services, Kubernetes pods,
-+Talos containers and virtual machines:
-+
-+```yaml
-+apiVersion: v1alpha1
-+kind: CPUPartitionConfig
-+init:
-+  cpus: "0"
-+system:
-+  cpus: "0"
-+podruntime:
-+  cpus: "0"
-+kubepods:
-+  cpus: "1-3"
-+```
-+
-+The virtual machine CPUs can be divided into named slices, optionally exclusive; a virtual machine picks one with `cpu.slice`.
-+
-+The policy is applied once at boot, before the workloads it governs start, and is not watched or repaired afterwards.
-+Adding, changing or removing it takes effect only after a reboot: applying the change returns a warning, and running processes,
-+pods and virtual machines keep their CPUs. Bounding `kubepods` switches the kubelet to the static CPU manager policy,
-+which requires at least one CPU outside `kubepods`.
- """
+@@ -6,6 +6,9 @@ package storage_test
  
-     [notes.hypervisor_blank_disk]
-```
-
-**File**: `internal/app/machined/pkg/controllers/containers/cpu_partition_test.go` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ import (
+ 	"context"
++	"fmt"
++	"os"
++	"path/filepath"
+ 	"sort"
+ 	"sync"
+ 	"testing"
+@@ -107,11 +110,11 @@ func (f *fakeProvisioner) vgCreated() ([]string, bool) {
+ 	return append([]string(nil), pvs...), ok
+ }
+ 
+-func (f *fakeProvisioner) vgExtended(vg string) []string {
++func (f *fakeProvisioner) vgExtended() []string {
+ 	f.mu.Lock()
+ 	defer f.mu.Unlock()
+ 
+-	set := f.vgExtends[vg]
++	set := f.vgExtends[testVGName]
+ 	out := make([]string, 0, len(set))
+ 
+ 	for d := range set {
+@@ -177,9 +180,9 @@ func (suite *LVMVolumeGroupReconcileSuite) createPVStatus(id, device, vgName str
+ 	suite.Create(pv)
+ }
+ 
+-func (suite *LVMVolumeGroupReconcileSuite) createVGStatus(name string) {
+-	vg := storageres.NewLVMVolumeGroupStatus(storageres.NamespaceName, name)
+-	vg.TypedSpec().Name = name
++func (suite *LVMVolumeGroupReconcileSuite) createVGStatus() {
++	vg := storageres.NewLVMVolumeGroupStatus(storageres.NamespaceName, testVGName)
++	vg.TypedSpec().Name = testVGName
+ 
+ 	suite.Create(vg)
+ }
+@@ -224,14 +227,14 @@ func (suite *LVMVolumeGroupReconcileSuite) TestSkipsPVCreateWhenAlreadyPV() {
+ 
+ func (suite *LVMVolumeGroupReconcileSuite) TestExtendsExistingVG() {
+ 	suite.createPVStatus("nvme0n1", "/dev/nvme0n1", testVGName)
+-	suite.createVGStatus(testVGName)
++	suite.createVGStatus()
+ 	suite.createVGSpec("/dev/nvme0n1", "/dev/nvme1n1")
+ 
+ 	suite.eventually(func() bool {
+-		return len(suite.provisioner.vgExtended(testVGName)) > 0
++		return len(suite.provisioner.vgExtended()) > 0
+ 	})
+ 
+-	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.vgExtended(testVGName))
++	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.vgExtended())
+ 	suite.Assert().Equal([]string{"/dev/nvme1n1"}, suite.provisioner.pvCreated())
+ 
+ 	_, vgCreated := suite.provisioner.vgCreated()
+@@ -241,19 +244,68 @@ func (suite *LVMVolumeGroupReconcileSuite) TestExtendsExistingVG() {
+ func (suite *LVMVolumeGroupReconcileSuite) TestNoOpWhenObservedMatchesDesired() {
+ 	suite.createPVStatus("nvme0n1", "/dev/nvme0n1", testVGName)
+ 	suite.createPVStatus("nvme1n1", "/dev/nvme1n1", testVGName)
+-	suite.createVGStatus(testVGName)
++	suite.createVGStatus()
+ 	suite.createVGSpec("/dev/nvme0n1", "/dev/nvme1n1")
+ 
+ 	// Give the controller a chance to react; expect zero mutations.
+ 	time.Sleep(250 * time.Millisecond)
+ 
+ 	suite.Assert().Empty(suite.provisioner.pvCreated())
+-	suite.Assert().Empty(suite.provisioner.vgExtended(testVGName))
++	suite.Assert().Empty(suite.provisioner.vgExtended())
+ 
+ 	_, vgCreated := suite.provisioner.vgCreated()
+ 	suite.Assert().False(vgCreated)
+ }
+ 
++// aliasedDevices returns n device paths and a symlink alias for each, mimicking
++// /dev/dm-N (spec) vs /dev/mapper/<name> (LVM-reported status).
++func (suite *LVMVolumeGroupReconcileSuite) aliasedDevices(n int) (devices, aliases []string) {
++	dir := suite.T().TempDir()
 +
-+package containers_test
++	for i := range n {
++		device := filepath.Join(dir, fmt.Sprintf("dm-%d", i))
++		alias := filepath.Join(dir, fmt.Sprintf("luks2-%d", i))
 +
-+import (
-+	"time"
++		suite.Require().NoError(os.WriteFile(device, nil, 0o600))
++		suite.Require().NoError(os.Symlink(device, alias))
 +
-+	"github.com/stretchr/testify/assert"
++		devices = append(devices, device)
++		aliases = append(aliases, alias)
++	}
 +
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-+)
-+
-+func (suite *RuntimeSuite) assertWaiting(id string) {
-+	ctest.AssertNoResource[*containers.ContainerInstanceStatus](suite, id)
-+
-+	runner := suite.runner
-+
-+	suite.Require().Never(func() bool { return runner.wasStarted(id) }, 200*time.Millisecond, 10*time.Millisecond)
++	return devices, aliases
 +}
 +
-+func (suite *RuntimeSuite) assertStarted(id string) {
-+	ctest.AssertResource(suite, id, func(status *containers.ContainerInstanceStatus, asrt *assert.Assertions) {
-+		asrt.Equal(containers.ContainerInstancePhaseRunning, status.TypedSpec().Phase)
-+		asrt.Empty(status.TypedSpec().Error)
++func (suite *LVMVolumeGroupReconcileSuite) TestNoOpWhenObservedUsesAliasPath() {
++	devices, aliases := suite.aliasedDevices(1)
++
++	suite.createPVStatus("luks2-0", aliases[0], testVGName)
++	suite.createVGStatus()
++	suite.createVGSpec(devices...)
++
++	time.Sleep(250 * time.Millisecond)
++
++	suite.Assert().Empty(suite.provisioner.pvCreated())
++	suite.Assert().Empty(suite.provisioner.vgExtended())
++}
++
++func (suite *LVMVolumeGroupReconcileSuite) TestExtendsOnlyOrphansWhenObservedUsesAliasPath() {
++	devices, aliases := suite.aliasedDevices(3)
++
++	suite.createPVStatus("luks2-0", aliases[0], testVGName)
++	suite.createPVStatus("luks2-1", aliases[1], "")
++	suite.createPVStatus("luks2-2", aliases[2], "")
++	suite.createVGStatus()
++	suite.createVGSpec(devices...)
++
++	suite.eventually(func() bool {
++		return len(suite.provisioner.vgExtended()) > 0
 +	})
++
++	suite.Assert().Equal(devices[1:], suite.provisioner.vgExtended())
++	suite.Assert().Empty(suite.provisioner.pvCreated())
 +}
 +
-+func (suite *RuntimeSuite) TestCPUPartitionGatesFirstStart() {
-+	markCRIUp(suite)
-+	suite.createLifecycle()
-+	ctest.SetCPUPartition(suite, runtime.CPUPartitionStatusSpec{Ready: false})
+ func (suite *LVMVolumeGroupReconcileSuite) TestRetriesTransientFailureWithoutNewEvent() {
+ 	suite.provisioner.setPVCreateError(context.DeadlineExceeded)
+ 	suite.createVGSpec("/dev/nvme0n1")
+```
+
+**File**: `internal/integration/api/storage.go` (modified, +68/-0)
+```diff
+@@ -1974,3 +1974,71 @@ func (suite *StorageSuite) testLVMOnEncryptedRawVolumes(vgEnc, selector string)
+ 
+ 	suite.assertVGStatus(nodeCtx, vgEnc, opened)
+ }
 +
-+	const id = "pinned-0"
++// TestLVMExtendOnEncryptedRawVolumes grows a VG on encrypted raw volumes.
++//
++// LVM reports an opened LUKS device as /dev/mapper/<name> while the VG spec
++// names it /dev/dm-N: unless the reconciler matches them by device identity,
++// the existing member lands in the vgextend call, LVM rejects the whole call,
++// and the new PVs never join.
++func (suite *StorageSuite) TestLVMExtendOnEncryptedRawVolumes() {
++	if testing.Short() {
++		suite.T().Skip("skipping test in short mode.")
++	}
 +
-+	suite.createInstanceSpec(id)
-+	suite.assertWaiting(id)
++	if suite.Cluster == nil || suite.Cluster.Provisioner() != base.ProvisionerQEMU {
++		suite.T().Skip("skipping test for non-qemu provisioner")
++	}
 +
-+	ctest.SetCPUPartition(suite, runtime.CPUPartitionStatusSpec{Ready: true})
-+	suite.assertStarted(id)
-+}
++	node := suite.RandomDiscoveredNodeInternalIP(machine.TypeWorker)
 +
-+func (suite *RuntimeSuite) TestNoCPUPartitionStatusGatesStart() {
-+	markCRIUp(suite)
-+	suite.createLifecycle()
-+	suite.Destroy(runtime.NewCPUPartitionStatus())
++	k8sNode, err := suite.GetK8sNodeByInternalIP(suite.ctx, node)
++	suite.Require().NoError(err)
 +
-+	const id = "pinned-1"
++	nodeName := k8sNode.Name
 +
-+	suite.createInstanceSpec(id)
-+	suite.assertWaiting(id)
++	userDisks := suite.UserDisks(suite.ctx, node)
++
++	if len(userDisks) < 1 {
++		suite.T().Skipf("not enough user disks on %s/%s: %q", node, nodeName, userDisks)
++	}
++
++	defer suite.assertUserDisksReleased(suite.ctx, node, nodeName, userDisks)
++
++	nodeCtx := client.WithNode(suite.ctx, node)
++
++	disk, err := safe.StateGetByID[*block.Disk](nodeCtx, suite.Client.State(), filepath.Base(userDisks[0]))
++	suite.Require().NoError(err)
++	suite.Require().NotEmpty(disk.TypedSpec().Symlinks)
++
++	diskMatch := fmt.Sprintf("'%s' in disk.symlinks", disk.TypedSpec().Symlinks[0])
++
++	const (
++		vgEnc      = "vgencext"
++		passphrase = "encryptedrawvolume"
++	)
++
++	var rawNames, ciphertext, opened []string
++
++	defer func() { suite.cleanupRawVG(nodeCtx, vgEnc, rawNames, ciphertext, userDisks[0]) }()
++
++	provision := func(names ...string) {
++		rawNames = append(rawNames, names...)
++
++		c, o := suite.provisionEncryptedRawVolumes(nodeCtx, diskMatch, passphrase, names...)
++
++		ciphertext = append(ciphertext, c...)
++		opened = append(opened, o...)
++	}
++
++	provision("lvmencext0")
++
++	suite.PatchMachineConfig(nodeCtx, vgDocSelector(vgEnc, `volume.partition_label.startsWith("r-lvmencext")`))
++	suite.assertVGStatus(nodeCtx, vgEnc, opened)
++
++	provision("lvmencext1", "lvmencext2")
++
++	suite.T().Logf("encrypted raw volumes: ciphertext %v, opened %v", ciphertext, opened)
++
++	suite.assertVGStatus(nodeCtx, vgEnc, opened)
 +}
 ```
 
-**File**: `internal/app/machined/pkg/controllers/containers/runtime.go` (modified, +26/-0)
+---
+
+### Incident Patch 2: `68713c49` (2026-12-07)
+**Commit Message**: fix: don't unmount controller-managed volumes in UnmountPodMounts
+
+UnmountPodMounts unmounted everything under /var, which dates back to
+when only pod mounts lived there. User disks and user volumes under
+/var/mnt are mounted by the block MountController as children of
+EPHEMERAL, and it unmounts them (retrying on failure) when EPHEMERAL is
+torn down. Unmounting them in UnmountPodMounts instead failed the whole
+reboot sequence on a transient EBUSY, seen right after sandboxd exits;
+TestRebootKillsLeftoverWorkloads caught it in the qemu-md-boot runs.
+
+Skip every mountpoint that has a MountStatus, which also covers the
+promotable system-volume partitions that used to be listed explicitly.
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/v1alpha1_sequencer_tasks.go` (modified, +34/-18)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/runner"
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
-+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/v1alpha1"
- )
+@@ -648,34 +648,50 @@ func existsAndIsFile(p string) (err error) {
+ // criContainerdTaskPath is the directory of the CRI containerd shims (runtime v2 tasks), which holds the container rootfs mounts.
+ var criContainerdTaskPath = filepath.Join(filepath.Dir(constants.CRIContainerdAddress), "io.containerd.runtime.v2.task")
  
-@@ -83,6 +84,8 @@ type RuntimeController struct {
- 	instanceCtx context.Context //nolint:containedctx
- 	taskRunner  TaskRunner
- 	swept       bool
-+	// cpuPartitionFailure is the last CPU partition failure logged: it holds until reboot.
-+	cpuPartitionFailure string
- }
- 
- // Name implements controller.Controller interface.
-@@ -120,6 +123,12 @@ func (ctrl *RuntimeController) Inputs() []controller.Input {
- 			Type:      containers.ContainerMountStatusType,
- 			Kind:      controller.InputWeak,
- 		},
-+		{
-+			Namespace: runtimeres.NamespaceName,
-+			Type:      runtimeres.CPUPartitionStatusType,
-+			ID:        optional.Some(runtimeres.CPUPartitionStatusID),
-+			Kind:      controller.InputWeak,
-+		},
- 	}
- }
- 
-@@ -418,6 +427,23 @@ func (ctrl *RuntimeController) reconcile(
- 		return lifecycle.Reconcile(ctx, runtime, logger, containerLifecycle, ctrl.Name(), len(ctrl.instances) == 0)
+-// promotableMountpoints are the mountpoints of the promotable system-volume partitions (ETCD/CRI/KUBELET/LOG).
+-//
+-// They are COSI-managed and are unmounted by UnmountPromotableSystemPartitions after their consumers stop;
+-// UnmountPodMounts skips the partition mountpoints themselves (their pod/overlay submounts are still unmounted)
+-// so a still-busy mount, e.g. /var/log held by syslogd, doesn't abort the sequence.
+-var promotableMountpoints = map[string]struct{}{
+-	constants.EtcdDataPath:          {},
+-	constants.CRIContainerdDataPath: {},
+-	constants.KubeletDataPath:       {},
+-	constants.LogMountPoint:         {},
+-}
+-
+ // isPodMount reports whether the mountpoint should be unmounted by UnmountPodMounts.
+-func isPodMount(mountpoint string) bool {
+-	if _, isPromotable := promotableMountpoints[mountpoint]; isPromotable {
++//
++// The volumes mounted by the block controllers (managedMountpoints: the promotable system-volume partitions,
++// user volumes, etc.) are skipped: they are unmounted by their controller when their mount request (or the
++// EPHEMERAL one, which they are nested in) is torn down, and the controller retries a failed unmount, so a
++// volume which is still busy for a moment (e.g. /var/log held by syslogd) doesn't abort the sequence.
++// Pod mounts nested in them are still unmounted.
++func isPodMount(mountpoint string, managedMountpoints map[string]struct{}) bool {
++	if _, managed := managedMountpoints[mountpoint]; managed {
+ 		return false
  	}
  
-+	cpuPartition, failure, err := runtimeres.ReadyCPUPartitionStatus(ctx, runtime)
+ 	return strings.HasPrefix(mountpoint, constants.EphemeralMountPoint+"/") || strings.HasPrefix(mountpoint, criContainerdTaskPath+"/")
+ }
+ 
++// managedMountpoints returns the targets of the volumes mounted by the block controllers.
++func managedMountpoints(ctx context.Context, r runtime.Runtime) (map[string]struct{}, error) {
++	mountStatuses, err := safe.StateListAll[*blockres.MountStatus](ctx, r.State().V1Alpha2().Resources())
 +	if err != nil {
-+		return err
++		return nil, fmt.Errorf("error listing mount statuses: %w", err)
 +	}
 +
-+	if cpuPartition == nil {
-+		if failure != "" && failure != ctrl.cpuPartitionFailure {
-+			ctrl.cpuPartitionFailure = failure
++	mountpoints := make(map[string]struct{}, mountStatuses.Len())
 +
-+			logger.Warn("waiting for the CPU partition policy of the boot", zap.String("error", failure))
-+		} else {
-+			logger.Debug("waiting for the CPU partition policy of the boot")
-+		}
-+
-+		return lifecycle.Reconcile(ctx, runtime, logger, containerLifecycle, ctrl.Name(), len(ctrl.instances) == 0)
++	for mountStatus := range mountStatuses.All() {
++		mountpoints[mountStatus.TypedSpec().Target] = struct{}{}
 +	}
 +
- 	containerInstanceSpecs, err := safe.ReaderListAll[*containers.ContainerInstanceSpec](ctx, runtime)
- 	if err != nil {
- 		return fmt.Errorf("failed to list instance specs: %w", err)
-```
-
-**File**: `internal/app/machined/pkg/controllers/containers/runtime_test.go` (modified, +1/-0)
-```diff
-@@ -383,6 +383,7 @@ func (suite *RuntimeSuite) SetupTest() {
- 	suite.pidRecorder = newFakePIDRecorder()
- 
- 	suite.AfterSetup = func(s *ctest.DefaultSuite) {
-+		ctest.CPUPartitionReady(s)
- 		s.Require().NoError(s.Runtime().RegisterController(&containersctrl.RuntimeController{
- 			RunnerProvider: func() (containersctrl.TaskRunner, error) { return suite.runner, nil },
- 			PIDRecorder:    suite.pidRecorder.record,
-```
-
-**File**: `internal/app/machined/pkg/controllers/ctest/cpu_partition.go` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package ctest
-+
-+import (
-+	"github.com/cosi-project/runtime/pkg/safe"
-+
-+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-+)
-+
-+// SetCPUPartition publishes the CPU partition status of the boot, which containers, the kubelet and
-+// virtual machines wait for.
-+func SetCPUPartition(s Suite, spec runtimeres.CPUPartitionStatusSpec) {
-+	s.Require().NoError(safe.StateModify(s.Ctx(), s.State(), runtimeres.NewCPUPartitionStatus(), func(res *runtimeres.CPUPartitionStatus) error {
-+		*res.TypedSpec() = spec
-+
-+		return nil
-+	}))
++	return mountpoints, nil
 +}
 +
-+// CPUPartitionReady publishes the status of a boot without a CPU partition policy.
-+func CPUPartitionReady(s Suite) {
-+	SetCPUPartition(s, runtimeres.CPUPartitionStatusSpec{Ready: true})
-+}
-```
-
-**File**: `internal/app/machined/pkg/controllers/hypervisor/internal/cpupool/cpupool.go` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+// Package cpupool selects the CPU pool a virtual machine runs in under the CPU partition policy of the boot.
-+package cpupool
-+
-+import (
-+	"errors"
-+	"fmt"
-+
-+	"k8s.io/utils/cpuset"
-+
-+	runtimecfg "github.com/siderolabs/talos/pkg/machinery/config/types/runtime"
-+	"github.com/siderolabs/talos/pkg/machinery/constants"
-+	"github.com/siderolabs/talos/pkg/machinery/hypervisorhelpers"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/hypervisor"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-+)
-+
-+// ErrPending marks a virtual machine waiting for the CPU partition policy of the boot.
-+var ErrPending = errors.New("CPU partition policy of the boot is not applied yet")
-+
-+// ErrUnavailable marks a CPU selection the CPU partition policy of the boot cannot satisfy;
-+// a changed policy only takes effect after a reboot.
-+var ErrUnavailable = errors.New("CPU placement unavailable")
-+
-+// IsHeld reports a definition held back by the CPU partition policy of the boot.
-+func IsHeld(err error) bool {
-+	return errors.Is(err, ErrPending) || errors.Is(err, ErrUnavailable)
-+}
-+
-+// Select returns the partition of the selected slice, or of the shared pool, and checks the host
-+// CPU pins against that pool. Without pools the virtual machine root is not partitioned: a machine
-+// without a slice runs in it unchecked, one which selects a slice is held until a reboot applies one.
-+func Select(name string, pools []runtime.CPUPartitionPoolSpec, cpu hypervisor.VirtualMachineCPUSpec) (string, error) {
-+	unavailable := func(err error) error {
-+		return fmt.Errorf("virtual machine %q: %w: %w", name, ErrUnavailable, err)
-+	}
-+
-+	if len(pools) == 0 {
-+		if cpu.Slice != "" {
-+			return "", unavailable(fmt.Errorf("CPU slice %q is not declared by the CPU partition policy of the boot", cpu.Slice))
-+		}
-+
-+		return "/" + constants.CgroupVirtualMachines, nil
-+	}
-+
-+	selection := cpu.Slice
-+	if selection == "" {
-+		selection = runtimecfg.CPUPartitionSharedSliceName
-+	}
-+
-+	for _, pool := range pools {
-+		if pool.Name != selection {
-+			continue
-+		}
-+
-+		cpus, err := cpuset.Parse(pool.CPUs)
+ // UnmountPodMounts represents the UnmountPodMounts task.
+ //
+-// It unmounts everything mounted under /var, and the container rootfs mounts left in the CRI containerd
+-// shims directory: these are normally unmounted by the container shims, but a shim killed by KillWorkloads
+-// leaves them behind, and a rootfs overlay backed by /var/lib/containerd keeps the EPHEMERAL volume busy.
++// It unmounts everything mounted under /var (except for the volumes managed by the block controllers),
++// and the container rootfs mounts left in the CRI containerd shims directory: these are normally unmounted
++// by the container shims, but a shim killed by KillWorkloads leaves them behind, and a rootfs overlay backed
++// by /var/lib/containerd keeps the EPHEMERAL volume busy.
+ func UnmountPodMounts(runtime.Sequence, any) (runtime.TaskExecutionFunc, string) {
+ 	return func(ctx context.Context, logger *log.Logger, r runtime.Runtime) (err error) {
++		managed, err := managedMountpoints(ctx, r)
 +		if err != nil {
-+			return "", unavailable(fmt.Errorf("invalid CPUs %q of pool %q: %w", pool.CPUs, pool.Name, err))
++			return err
 +		}
 +
-+		if err = checkPins(cpu, cpus); err != nil {
-+			return "", unavailable(err)
-+		}
-+
-+		return pool.Partition, nil
-+	}
-+
-+	if cpu.Slice == "" {
-+		return "", unavailable(errors.New("the named slices take every CPU of the virtual machine root, select one of them"))
-+	}
-+
-+	return "", unavailable(fmt.Errorf("CPU slice %q is not declared by the CPU partition policy of the boot", cpu.Slice))
-+}
-+
-+func checkPins(cpu hypervisor.VirtualMachineCPUSpec, pool cpuset.CPUSet) error {
-+	var errs error
-+
-+	for _, pin := range cpu.Pins {
-+		errs = errors.Join(errs, hypervisorhelpers.CheckHostIDListWithin(fmt.Sprintf("vCPU %d pin", pin.VCPU), pin.CPUs, pool))
-+	}
-+
-+	if cpu.EmulatorPin != "" {
-+		errs = errors.Join(errs, hypervisorhelpers.CheckHostIDListWithin("emulator pin", cpu.EmulatorPin, pool))
-+	}
-+
-+	return errs
-+}
+ 		var b []byte
+ 
+ 		if b, err = os.ReadFile("/proc/self/mounts"); err != nil {
+@@ -694,7 +710,7 @@ func UnmountPodMounts(runtime.Sequence, any) (runtime.TaskExecutionFunc, string)
+ 				continue
+ 			}
+ 
+-			if mountpoint := fields[1]; isPodMount(mountpoint) {
++			if mountpoint := fields[1]; isPodMount(mountpoint, managed) {
+ 				mountpoints = append(mountpoints, mountpoint)
+ 			}
+ 		}
 ```
 
-**File**: `internal/app/machined/pkg/controllers/hypervisor/internal/cpupool/cpupool_test.go` (added, +107/-0)
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/v1alpha1_sequencer_test.go` (modified, +13/-2)
 ```diff
-@@ -0,0 +1,107 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package cpupool_test
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/hypervisor/internal/cpupool"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/hypervisor"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-+)
-+
-+var (
-+	sharedPool   = runtime.CPUPartitionPoolSpec{Name: "shared", CPUs: "4", Partition: "/virtualmachines.partition/shared.partition"}
-+	batchPool    = runtime.CPUPartitionPoolSpec{Name: "batch", CPUs: "5", Partition: "/virtualmachines.partition/batch.partition"}
-+	databasePool = runtime.CPUPartitionPoolSpec{Name: "database", CPUs: "6-7", Partition: "/virtualmachines.partition/database.partition"}
-+)
-+
-+func TestSelect(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name  string
-+		pools []runtime.CPUPartitionPoolSpec
-+		cpu   hypervisor.VirtualMachineCPUSpec
-+
-+		partition string
-+		err       string
-+	}{
-+		{
-+			name:      "no pools",
-+			cpu:       hypervisor.VirtualMachineCPUSpec{Count: 2, EmulatorPin: "0"},
-+			partition: "/virtualmachines.partition",
-+		},
-+		{
-+			name: "slice without pools",
-+			cpu:  hypervisor.VirtualMachineCPUSpec{Slice: "database"},
-+			err:  `CPU slice "database" is not declared`,
-+		},
-+		{
-+			name:      "shared pool",
-+			pools:     []runtime.CPUPartitionPoolSpec{sharedPool, batchPool, databasePool},
-+			partition: sharedPool.Partition,
-+		},
-+		{
-+			name:      "named slice",
-+			pools:     []runtime.CPUPartitionPoolSpec{sharedPool, batchPool, databasePool},
-+			cpu:       hypervisor.VirtualMachineCPUSpec{Slice: "database", Pins: []hypervisor.VirtualMachineVCPUPinSpec{{VCPU: 0, CPUs: "6"}}, EmulatorPin: "7"},
-+			partition: databasePool.Partition,
-+		},
-+		{
-+			name:  "undeclared slice",
-+			pools: []runtime.CPUPartitionPoolSpec{sharedPool, databasePool},
-+			cpu:   hypervisor.VirtualMachineCPUSpec{Slice: "web"},
-+			err:   `CPU slice "web" is not declared`,
-+		},
-+		{
-+			name:  "fully carved root has no shared pool",
-+			pools: []runtime.CPUPartitionPoolSpec{databasePool},
-+			err:   "the named slices take every CPU of the virtual machine root",
-+		},
-+		{
-+			name:  "vCPU pin outside the slice",
-+			pools: []runtime.CPUPartitionPoolSpec{sharedPool, batchPool, databasePool},
-+			cpu:   hypervisor.VirtualMachineCPUSpec{Slice: "batch", Pins: []hypervisor.VirtualMachineVCPUPinSpec{{VCPU: 0, CPUs: "5-6"}}},
-+			err:   `vCPU 0 pin names host CPUs "6" outside the CPUs "5" of its pool`,
-+		},
-+		{
-+			name:  "emulator pin outside the shared pool",
-+			pools: []runtime.CPUPartitionPoolSpec{sharedPool, batchPool, databasePool},
-+			cpu:   hypervisor.VirtualMachineCPUSpec{EmulatorPin: "0"},
-+			err:   `emulator pin names host CPUs "0" outside the CPUs "4" of its pool`,
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			partition, err := cpupool.Select("vm", test.pools, test.cpu)
-+
-+			if test.err != "" {
-+				require.ErrorIs(t, err, cpupool.ErrUnavailable)
-+				assert.ErrorContains(t, err, `virtual machine "vm": CPU placement unavailable: `+test.err)
-+
-+				return
-+			}
-+
-+			require.NoError(t, err)
-+			assert.Equal(t, test.partition, partition)
-+		})
+@@ -301,17 +301,28 @@ func TestKillWorkloadsPhaseOrdering(t *testing.T) {
+ func TestIsPodMount(t *testing.T) {
+ 	t.Parallel()
+ 
++	// the volumes mounted by the block controllers
++	managed := map[string]struct{}{
++		"/var":                {},
++		"/var/lib/containerd": {},
++		"/var/log":            {},
++		"/var/mnt/data":       {},
 +	}
-+}
 +
-+func TestIsHeld(t *testing.T) {
-+	t.Parallel()
-+
-+	_, err := cpupool.Select("vm", []runtime.CPUPartitionPoolSpec{sharedPool}, hypervisor.VirtualMachineCPUSpec{Slice: "web"})
-+	assert.True(t, cpupool.IsHeld(err))
-+	assert.True(t, cpupool.IsHeld(fmt.Errorf("vm: %w", cpupool.ErrPending)))
-+	assert.False(t, cpupool.IsHeld(errors.New("other")))
-+}
+ 	for mountpoint, expected := range map[string]bool{
+ 		"/var":                     false,
+ 		"/var/lib/kubelet/pods/x":  true,
+-		"/var/lib/containerd":      false, // promotable partition, unmounted later
++		"/var/lib/containerd":      false, // promotable partition, unmounted by its controller
+ 		"/var/lib/containerd/io.x": true,
+ 		"/var/log":                 false,
++		"/var/mnt/data":            false, // user volume, unmounted by its controller
++		"/var/mnt/data/pod-mount":  true,  // e.g. a mount propagated from a pod
++		"/var/mnt/unmanaged":       true,
+ 		"/run/containerd/io.containerd.runtime.v2.task/k8s.io/d8e14569/rootfs": true,
+ 		"/run/containerd/io.containerd.grpc.v1.cri/sandboxes/d8e14569/shm":     false,
+ 		"/run/containerd": false,
+ 		"/system/run/containerd/io.containerd.runtime.v2.task/system/apid/rootfs": false,
+ 	} {
+-		assert.Equal(t, expected, isPodMount(mountpoint), mountpoint)
++		assert.Equal(t, expected, isPodMount(mountpoint, managed), mountpoint)
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 3: `31d5e86b` (2026-12-07)
+**Commit Message**: fix: mount NRI socket and netns into kube-network-policies
+
+The kube-network-policies sidecar of the Talos-generated kube-flannel
+DaemonSet did not mount the NRI socket directory, so it failed to
+connect to /var/run/nri/nri.sock and fell back to learning pod IPs
+from the API server only.
+
+Mount host /var/run/nri, and also /var/run/netns (HostToContainer
+propagation) as the upstream manifest does: without it, the NRI
+resolver ignores all existing pods on (re)synchronization, as it
+can't see their network namespaces.
+
+Fixes #15189
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/flannel.go` (modified, +18/-0)
+```diff
+@@ -253,6 +253,15 @@ func FlannelDaemonSetTemplate(spec *k8s.BootstrapManifestsConfigSpec) (runtime.O
+ 		volumes = append(volumes, corev1.Volume{
+ 			Name:     "lib-modules",
+ 			HostPath: &corev1.HostPathVolumeSource{Path: "/usr/lib/modules"},
++		}, corev1.Volume{
++			// NRI lets kube-network-policies learn pod IPs from the runtime
++			// as soon as the pod sandbox is started, without waiting for the API server.
++			Name:     "nri-plugin",
++			HostPath: &corev1.HostPathVolumeSource{Path: "/var/run/nri"},
++		}, corev1.Volume{
++			// kube-network-policies ignores pods whose network namespace it can't see.
++			Name:     "netns",
++			HostPath: &corev1.HostPathVolumeSource{Path: "/var/run/netns"},
+ 		})
+ 	}
+ 
+@@ -339,6 +348,15 @@ func FlannelDaemonSetTemplate(spec *k8s.BootstrapManifestsConfigSpec) (runtime.O
+ 					MountPath: "/lib/modules",
+ 					ReadOnly:  true,
+ 				},
++				{
++					Name:      "nri-plugin",
++					MountPath: "/var/run/nri",
++				},
++				{
++					Name:             "netns",
++					MountPath:        "/var/run/netns",
++					MountPropagation: new(corev1.MountPropagationHostToContainer),
++				},
+ 			},
+ 		})
+ 	}
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/testdata/flannel-daemonset-with-network-policies-args.yaml` (modified, +11/-0)
+```diff
+@@ -88,6 +88,11 @@ spec:
+         - mountPath: /lib/modules
+           name: lib-modules
+           readOnly: true
++        - mountPath: /var/run/nri
++          name: nri-plugin
++        - mountPath: /var/run/netns
++          mountPropagation: HostToContainer
++          name: netns
+       hostNetwork: true
+       initContainers:
+       - args:
+@@ -124,6 +129,12 @@ spec:
+       - hostPath:
+           path: /usr/lib/modules
+         name: lib-modules
++      - hostPath:
++          path: /var/run/nri
++        name: nri-plugin
++      - hostPath:
++          path: /var/run/netns
++        name: netns
+   updateStrategy: {}
+ status:
+   currentNumberScheduled: 0
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/k8stemplates/testdata/flannel-daemonset-with-network-policies.yaml` (modified, +11/-0)
+```diff
+@@ -92,6 +92,11 @@ spec:
+         - mountPath: /lib/modules
+           name: lib-modules
+           readOnly: true
++        - mountPath: /var/run/nri
++          name: nri-plugin
++        - mountPath: /var/run/netns
++          mountPropagation: HostToContainer
++          name: netns
+       hostNetwork: true
+       initContainers:
+       - args:
+@@ -128,6 +133,12 @@ spec:
+       - hostPath:
+           path: /usr/lib/modules
+         name: lib-modules
++      - hostPath:
++          path: /var/run/nri
++        name: nri-plugin
++      - hostPath:
++          path: /var/run/netns
++        name: netns
+   updateStrategy: {}
+ status:
+   currentNumberScheduled: 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15188** (2026-12-04): feat: use WireGuard pre-shared key for SideroLink (@shanduur)
-- **PR #15186** (2026-12-04): fix(security): assert pods cannot transition to other domains (@fire833)
-- **PR #15185** (2026-12-04): feat: refactor selinux labels to a common directory (@fire833)
-- **PR #15183** (2026-12-03): test: don't query capabilities in AssertClusterHealthy (@smira)
-- **PR #15182** (2026-12-03): feat: support post-quantum Talos API PKI (@smira)
-- **PR #15181** (2026-12-03): chore: bump dependencies (@smira)
+- **PR #15202** (2026-12-07): feat: provide the documented way to generate k8s-less config (@smira)
+- **PR #15201** (2026-12-07): test: restart CoreDNS after Kubernetes CA rotation (@smira)
+- **PR #15200** (2026-12-07): feat: sync the SBC list (@smira)
+- **PR #15198** (2026-12-07): fix: match LVM PVs by device identity, not path (@shanduur)
+- **PR #15197** (2026-12-07): fix: mount NRI socket and netns into kube-network-policies (@smira)
+- **PR #15196** (2026-12-07): feat: include amd-pmf kernel modules on amd64 (@coffee-the-dev)
 
 ---
 
@@ -2641,51 +2717,52 @@ Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. finalize CPU partitioning
+## X. match LVM PVs by device identity, not path
 
 **RULE**:
-When implementing operations in `api/resource/definitions/runtime/runtime.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9a472f9`: finalize CPU partitioning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b277181`: match LVM PVs by device identity, not path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/resource/definitions/runtime/runtime.proto`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/storage/lvm_volume_group_reconcile.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// CPUPartitionPoolSpec is one pool of the virtual machine root.
-message CPUPartitionPoolSpec {
-  // Name is the slice name, or "shared" for the CPUs outside every named slice.
-  string name = 1;
-  string cp_us = 2;
-  // Partition is the libvirt resource partition of the pool.
-  string partition = 3;
-}
+	"path/filepath"
+	"golang.org/x/sys/unix"
+			observedPVByDevice[devKey(pv.TypedSpec().Device)] = pv
+		if _, ok := observedPVByDevice[devKey(device)]; ok {
+		pv, ok := observedPVByDevice[devKey(device)]
 
-// CPUPartitionSpecSpec describes the CPU partition policy of the current boot.
-  // Omitted roots are unrestricted; no roots is no policy.
-// CPUPartitionStatusSpec describes the applied CPU partition policy.
-message CPUPartitionStatusSpec {
-  bool ready = 1;
-  // KubeletReservedCPUs is set when kubepods is bounded: the online CPUs outside kubepods.
-  string kubelet_reserved_cp_us = 2;
-  // VirtualMachinePools is set when the virtual machine root is bounded.
-  repeated CPUPartitionPoolSpec virtual_machine_pools = 3;
-  // Error is why the policy failed to apply.
-  string error = 4;
-}
+// devKey returns a stable identity for a block device path.
+//
+// The desired PV may be named /dev/dm-N while LVM reports it as
+// /dev/mapper/<name>, so paths alone do not match.
+func devKey(path string) string {
+	var st unix.Stat_t
 
+	if unix.Stat(path, &st) == nil && st.Mode&unix.S_IFMT == unix.S_IFBLK {
+		return fmt.Sprintf("%d:%d", unix.Major(st.Rdev), unix.Minor(st.Rdev))
+	}
+
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		return resolved
+	}
+
+	return path
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// CPUPartitionSpecSpec describes the desired CPU partition policy.
-  bool enabled = 1;
-  // Omitted roots are unrestricted.
+			observedPVByDevice[pv.TypedSpec().Device] = pv
+		if _, ok := observedPVByDevice[device]; ok {
+		pv, ok := observedPVByDevice[device]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9a472f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b277181` are properly handled with clean fallback behavior.

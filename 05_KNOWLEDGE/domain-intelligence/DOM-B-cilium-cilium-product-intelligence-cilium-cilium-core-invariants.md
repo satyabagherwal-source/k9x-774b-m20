@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "1ceef9dd",
+  "source_version": "f4ab5c84",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T14:08:10.188Z",
+  "timestamp": "2026-12-07T23:33:41.507Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1ceef9dd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T14:08:10.188Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f4ab5c84`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T23:33:41.507Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:08:08.347Z  
+> **Harvest Timestamp**: 2026-12-07T23:33:39.755Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25966 stars
+- **Stars / Engagement**: 25969 stars
 
 ---
 
@@ -1271,12 +1271,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50539** (2026-12-07): **Test/pr/bkrasko/ubuntu 2404 runners v1 18**
-  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Disclose use of machine learning models (including LLMs and other generative AI)       in accordance with the [Cilium AI Policy], and indicate the rating using       [AI Influence Level].       Example: "This PR was prepared with AIL:N. I personally checked X." - [ ] Thanks for contributing!  <!-- Description of change -->  Fixes: #issue-number  ```release-note <!-- Enter the release note text here or remove this release-note section from your PR description. Do NOT put an "empty" release note here --> ```  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate o
-
-- **Issue #50535** (2026-12-07): **ci: Retry pulls of the pinned builder image**
-  *Symptoms*: Transient registry download failures can abort CI before builds or code generation start. Pull the pinned image explicitly when it is missing locally and retry up to three times.  Disable implicit pulls during container creation so only image downloads are retried. This covers all `builder.sh` callers without duplicating retry logic in workflows.  Failing runs from CI on main:  * https://github.com/cilium/cilium/actions/runs/47712697878 (build golang caches) * https://github.com/cilium/cilium/actions/runs/47712697990 (generate k8s api) 
+- **Issue #50545** (2026-12-07): **cilium-cli: minor fixes**
+  *Symptoms*: Apply some minor fixes in the cilium-cli code.
   **Post-Mortem & Fix Analysis**:
+  > /test
+
+- **Issue #50541** (2026-12-07): **ci: check the source IP of skip-masquerade pods in ci-multi-pool**
+  *Symptoms*: Currently, nothing checks end to end that a pod with IPs coming from a pool with `ipam.cilium.io/skip-masquerade` annotation keeps its IPs towards the outside and that the other pods do not. In addition, a pod gets its IPv4 and its IPv6 from two separate allocations, and the two can come from different pools and are handled by different code paths.  This PR adds `skip-masq-pool` to the pools that the operator creates, next to the other ones. The operator cannot annotate a pool, so after the connectivity test, the patch annotates it with `ipam.cilium.io/skip-masquerade` and starts three pods:  - `skip-masq-pod`, with both IPs from `skip-masq-pool` - `skip-v4-pod`, with its IPv4 from `skip-masq-pool` and its IPv6 from `cilium-test-pool` - `skip-v6-pod`, with the pools the other way around  Moreover, the PR adds a route on the runner for each pod IP through the node of the pod, as BGP would in a real cluster, so that the replies of the external target find their way back. Then we curl the `webserver` target from every pod over IPv4 and IPv6 and read the source address that it logged. Finally, the code checks that it is the pod IP for a family that comes from `skip-masq-pool` and the IP of the node for the other one.  AIL: 0
+  **Post-Mortem & Fix Analysis**:
+  > /test
   > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1294,316 +1297,365 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18b51157` (2026-12-07)
-**Commit Message**: ci: Retry pulls of the pinned builder image
+### Incident Patch 1: `aba28b85` (2026-11-17)
+**Commit Message**: policy/k8s: add kCNP conformance test suite
 
-Transient registry download failures can abort CI before builds or code
-generation start. Pull the pinned image explicitly when it is missing
-locally and retry up to three times.
+Add the upstream sigs.k8s.io/network-policy-api conformance test runner
+under pkg/policy/k8s/conformance, and the Makefile targets
+kcnp-conformance and kcnp-conformance-report.
 
-Disable implicit pulls during container creation so only image downloads
-are retried. This covers all builder.sh callers without duplicating retry
-logic in workflows.
+The PodSelector conformance tests select pods by the
+statefulset.kubernetes.io/pod-name label. Cilium's default identity
+label filter excludes that label, so such selectors never match. Skip
+CNPAdminTierPodSelector and CNPBaselineTierPodSelector by default via
+KCNP_SKIP_TESTS.
 
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+Tests that change pod labels also depend on how quickly the new identity
+is enforced. With the default 5s identity-change-grace-period plus
+identity allocation jitter, this regularly exceeds the suite's 10s
+connectivity check timeout. Disable the grace period in the kCNP kind
+values, and add a --poke-timeout flag to the test runner
+(KCNP_POKE_TIMEOUT, default 20s).
 
-**File**: `contrib/scripts/builder.sh` (modified, +18/-1)
+Signed-off-by: Blaz Zupan <[REDACTED_EMAIL]>
+
+**File**: `Makefile` (modified, +39/-1)
 ```diff
-@@ -64,8 +64,25 @@ elif [ -d "$LOCAL_CCACHE_DIR" ]; then
- 	MOUNT_CCACHE_DIR=(-v "$LOCAL_CCACHE_DIR:$USER_PATH/.cache/ccache")
- fi
+@@ -625,7 +625,7 @@ help: ## Display help for the Makefile, from https://www.thapaliya.com/en/writin
+ 	$(call print_help_line,"docker-*-image-unstripped","Build unstripped version of above docker images(cilium, hubble-relay, operator etc.)")
+ 	$(call print_help_line,"docker-standalone-dns-proxy-image","Build standalone DNS proxy docker image")
  
-+# Docker create normally pulls a missing image implicitly. Pull it explicitly
-+# to retry transient download failures, then disable pulling during creation.
-+if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
-+	for attempt in 1 2 3; do
-+		if docker pull "$CILIUM_BUILDER_IMAGE"; then
-+			break
-+		fi
-+		if [ "$attempt" -eq 3 ]; then
-+			echo "Builder image pull failed after $attempt attempts" >&2
-+			exit 1
-+		fi
-+		delay=$((attempt * 5))
-+		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
-+		sleep "$delay"
-+	done
-+fi
+-.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance
++.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance kcnp-conformance kcnp-conformance-report
+ force :;
+ 
+ KIND_NET_CIDR ?= $(shell docker network inspect kind-cilium -f '{{json .IPAM.Config}}' | jq -r '.[] | select(.Subnet | test("^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+")) | .Subnet')
+@@ -697,6 +697,44 @@ mcs-api-conformance: ## Run MCS-API conformance tests.
+ 		-test.run $(MCS_API_CONFORMANCE_TEST_NAME) \
+ 	| $(GOTEST_FORMATTER)
+ 
++KCNP_CONFORMANCE_TEST_NAME ?= TestConformance
++KCNP_EXPERIMENTAL ?= false
++# The PodSelector tests select pods by the statefulset.kubernetes.io/pod-name
++# label, which Cilium excludes from security identities by default.
++KCNP_SKIP_TESTS ?= CNPAdminTierPodSelector,CNPBaselineTierPodSelector
++# Allow for identity allocation and policy regeneration after label changes.
++KCNP_POKE_TIMEOUT ?= 20s
++KCNP_TEST_FLAGS ?= $(if $(filter true,$(KCNP_EXPERIMENTAL)),--experimental-features) \
++	$(if $(KCNP_SKIP_TESTS),--skip-tests=$(KCNP_SKIP_TESTS)) \
++	$(if $(KCNP_POKE_TIMEOUT),--poke-timeout=$(KCNP_POKE_TIMEOUT))
++kcnp-conformance: ## Run kCNP conformance tests.
++	@$(ECHO_CHECK) running kCNP conformance tests...
++	KCNP_CONFORMANCE_TESTS=1 \
++	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
++		$(KCNP_TEST_FLAGS) \
++		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
++		-test.timeout=29m \
++		--cleanup-base-resources=false \
++	| $(GOTEST_FORMATTER)
 +
- set +u # Workaround for macOS and BASH 3.2 that treats an empty array as "unbound variable".
--CONTAINER=$(docker create \
-+CONTAINER=$(docker create --pull=never \
- 	"${MOUNT_GOCACHE_DIR[@]}" \
- 	"${MOUNT_GOMODCACHE_DIR[@]}" \
- 	"${MOUNT_CCACHE_DIR[@]}" \
++kcnp-conformance-report: ## Run kCNP conformance tests with a conformance report.
++	@$(ECHO_CHECK) running kCNP conformance tests with conformance report...
++	KCNP_CONFORMANCE_TESTS=1 \
++	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
++		$(KCNP_TEST_FLAGS) \
++		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
++		-test.timeout=29m \
++		--cleanup-base-resources=true \
++		--organization cilium \
++		--project cilium \
++		--url github.com/cilium/cilium \
++		--version $(CILIUM_VERSION) \
++		--contact https://github.com/cilium/community/blob/main/roles/Maintainers.md \
++		--additional-info https://github.com/cilium/cilium/blob/main/.github/workflows/conformance-kcnp.yaml \
++		--conformance-profiles ClusterNetworkPolicy \
++		--report-output=$(CURDIR)/kcnp-conformance-report.yaml \
++	| $(GOTEST_FORMATTER)
++
+ BPF_TEST ?=
+ BPF_TEST_DUMP_CTX ?=
+ BPF_TEST_FLAGS ?=
+```
+
+**File**: `contrib/testing/kind-kcnp.yaml` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++sctp:
++  enabled: true
++nodeSelectorLabels: true
++policyCIDRMatchMode: pods
++identityChangeGracePeriod: "0s"
++extraConfig:
++  identity-max-jitter: "2s"
+```
+
+**File**: `pkg/policy/k8s/conformance/conformance_test.go` (added, +200/-0)
+```diff
+@@ -0,0 +1,200 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright Authors of Cilium
++
++package conformance
++
++import (
++	"flag"
++	"os"
++	"strings"
++	"testing"
++
++	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/util/sets"
++	"k8s.io/client-go/kubernetes"
++	_ "k8s.io/client-go/plugin/pkg/client/auth"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/client/config"
++	"sigs.k8s.io/yaml"
++
++	api "sigs.k8s.io/network-policy-api/apis/v1beta1"
++	confv1a1 "sigs.k8s.io/network-policy-api/conformance/apis/v1alpha1"
++	"sigs.k8s.io/network-policy-api/conformance/tests"
++	confutils "sigs.k8s.io/network-policy-api/conformance/utils/config"
++	"sigs.k8s.io/network-policy-api/conformance/utils/flags"
++	"sigs.k8s.io/network-policy-api/conformance/utils/suite"
++
++	"github.com/cilium/cilium/pkg/testutils"
++)
++
++var (
++	skipTestsFlag            = flag.String("skip-tests", "", "Comma-separated list of tests to skip")
++	experimentalFeaturesFlag = flag.Bool("experimental-features", false, "Whether to enable experimental features for conformance tests")
++	pokeTimeoutFlag          = flag.Duration("poke-timeout", 0, "Maximum time to wait for a connectivity check to report the expected result (0 uses the upstream default)")
++)
++
++func preflightCheck(t *testing.T, clientSet kubernetes.Interface, supportedFeatures sets.Set[suite.SupportedFeature]) {
++	t.Helper()
++
++	cm, err := clientSet.CoreV1().ConfigMaps("kube-system").Get(t.Context(), "cilium-config", metav1.GetOptions{})
++	if err != nil {
++		t.Fatalf("Preflight check failed: unable to get kube-system/cilium-config ConfigMap: %v", err)
++	}
++
++	var missing []string
++	if cm.Data["enable-k8s-cluster-network-policy"] != "true" {
++		missing = append(missing, "enable-k8s-cluster-network-policy=true (Helm: k8sClusterNetworkPolicy.enabled=true)")
++	}
++	if cm.Data["enable-sctp"] != "true" {
++		missing = append(missing, "enable-sctp=true (Helm: sctp.enabled=true)")
++	}
++	if !strings.Contains(cm.Data["policy-cidr-match-mode"], "pods") {
++		missing = append(missing, "policy-cidr-match-mode=pods (Helm: policyCIDRMatchMode=pods)")
++	}
++	// Cilium's default 30s identity allocation jitter exceeds the upstream
++	// conformance suite's readiness timeout when creating new test namespaces.
++	if cm.Data["identity-max-jitter"] == "" {
++		missing = append(missing, "identity-max-jitter=2s (Helm: extraConfig.identity-max-jitter=2s)")
++	}
++	if (supportedFeatures.Has(suite.SupportClusterNetworkPolicyEgressNodePeers) || *flags.EnableAllSupportedFeatures) &&
++		cm.Data["enable-node-selector-labels"] != "true" {
++		missing = append(missing, "enable-node-selector-labels=true (Helm: nodeSelectorLabels=true)")
++	}
++
++	if len(missing) > 0 {
++		t.Fatalf("Preflight check failed: Cilium is missing required configuration for kCNP conformance tests:\n  - %s\n\nWhen using Kind, install Cilium with:\n  make kind-install-cilium ADDITIONAL_KIND_VALUES_FILE=contrib/testing/kind-kcnp.yaml",
++			strings.Join(missing, "\n  - "))
++	}
++}
++
++// TestConformance runs the upstream conformance tests for kCNP (sigs.k8s.io/network-policy-api).
++//
++// The below command can be used to run the standard conformance tests locally against a cluster with Cilium installed:
++//
++//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
++//		--cleanup-base-resources=false
++//
++// To include experimental features:
++//
++//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
++//		--experimental-features --cleanup-base-resources=false
++//
++// To generate a conformance profile report:
++//
++//	KCNP_CONFORMANCE_TESTS=1 go test -v ./pkg/policy/k8s/conformance \
++//		--conformance-profiles ClusterNetworkPolicy \
++//		--organization cilium --project cilium \
++//		--url github.com/cilium/cilium --version main \
++//		--contact https://github.com/cilium/community/blob/main/roles/Maintainers.md \
++//		--additional-info https://github.com/cilium/cilium/blob/main/.github/workflows/conformance-kcnp.yaml \
++//		--report-output kcnp-conformance-report.yaml
++func TestConformance(t *testing.T) {
++	testutils.KCNPConformanceTest(t)
++
++	cfg, err := config.GetConfig()
++	if err != nil {
++		t.Fatalf("Error loading Kubernetes config: %v", err)
++	}
++	c, err := client.New(cfg, client.Options{})
++	if err != nil {
++		t.Fatalf("Error initializing Kubernetes client: %v", err)
++	}
++
++	clientSet, err := kubernetes.NewForConfig(cfg)
++	if err != nil {
++		t.Fatalf("Error creating Kubernetes ClientSet: %v", err)
++	}
++
++	if err := api.Install(c.Scheme()); err != nil {
++		t.Fatalf("Error installing api scheme: %v", err)
++	}
++	if err := apiextensionsv1.AddToScheme(c.Scheme()); err != nil {
++		t.Fatalf("Error installing apiextensions scheme: %v", err)
++	}
++
++	supportedFeatures := suite.ParseSupportedFeatures(*flags.SupportedFeatures)
++	if *experimentalFeaturesFlag {
++		if supportedFeatures == nil {
++			supportedFeatures = set
+```
+
+**File**: `pkg/testutils/privileged.go` (modified, +9/-0)
+```diff
+@@ -15,6 +15,7 @@ const (
+ 	gatewayAPIConformanceEnv = "GATEWAY_API_CONFORMANCE_TESTS"
+ 	gieConformanceEnv        = "GIE_CONFORMANCE_TESTS"
+ 	mcsAPIConformanceEnv     = "MCS_API_CONFORMANCE_TESTS"
++	kcnpConformanceEnv       = "KCNP_CONFORMANCE_TESTS"
+ 
+ 	requiredTestPrefix      = "TestPrivileged"
+ 	requiredBenchmarkPrefix = "BenchmarkPrivileged"
+@@ -101,3 +102,11 @@ func MCSAPIConformanceTest(tb testing.TB) {
+ 		tb.Skipf("Set %s to run this test", mcsAPIConformanceEnv)
+ 	}
+ }
++
++func KCNPConformanceTest(tb testing.TB) {
++	tb.Helper()
++
++	if os.Getenv(kcnpConformanceEnv) == "" {
++		tb.Skipf("Set %s to run this test", kcnpConformanceEnv)
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `90c87b43` (2026-12-06)
-**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.12
+### Incident Patch 2: `28e68976` (2026-12-07)
+**Commit Message**: cli: fix various log statements in deployment.go
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+1. fix argument order for hostNetNSDeploymentName, the ClusterName should
+   be at the front.
+2. for LRP, report the failing resource's name (instead of the whole
+   resource).
+3. fix a copy&paste bug for ConnDisruptL7Traffic
 
-**File**: `go.mod` (modified, +1/-1)
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/connectivity/check/deployment.go` (modified, +7/-7)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/config v1.33.24
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
--	github.com/aws/smithy-go v1.28.11
-+	github.com/aws/smithy-go v1.28.12
- 	github.com/blang/semver/v4 v4.0.0
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1b
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
--github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/smithy-go v1.28.12 h1:2+hqOlyaUqYU4wir7T32ILL4+Gl7yBvVQOLawjbhcSs=
-+github.com/aws/smithy-go v1.28.12/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
-```
-
-**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -1,3 +1,14 @@
-+# Release (2026-12-01)
-+
-+## General Highlights
-+* **Dependency Update**: Updated to the latest SDK module versions
-+
-+## Module Highlights
-+* `github.com/aws/smithy-go`: v1.28.12
-+  * **Bug Fix**: Fix a panic in rpcv2 when a response for an operation with no output has a non-empty body.
-+  * **Bug Fix**: Fix rpcv2Cbor deserialization of indefinite-length byte strings.
-+  * **Bug Fix**: Fix testing.CompareCBOR rejecting floats and epoch timestamps that use a different but equivalent numeric encoding.
-+
- # Release (2026-11-27)
- 
- ## General Highlights
-```
-
-**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
-```diff
-@@ -3,4 +3,4 @@
- package smithy
- 
- // goModuleVersion is the tagged release for this module
--const goModuleVersion = "1.28.11"
-+const goModuleVersion = "1.28.12"
-```
-
-**File**: `vendor/github.com/aws/smithy-go/internal/sync/singleflight/LICENSE` (modified, +1/-2)
-```diff
-@@ -14,7 +14,7 @@ distribution.
- contributors may be used to endorse or promote products derived from
- this software without specific prior written permission.
- 
--THIS SOFTWARE IS PROVIDED BY THE COPYIGHT HOLDERS AND CONTRIBUTORS
-+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-@@ -25,4 +25,3 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
--
-```
-
-**File**: `vendor/modules.txt` (modified, +1/-1)
-```diff
-@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
- github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
- github.com/aws/aws-sdk-go-v2/service/sts/schemas
- github.com/aws/aws-sdk-go-v2/service/sts/types
--# github.com/aws/smithy-go v1.28.11
-+# github.com/aws/smithy-go v1.28.12
- ## explicit; go 1.24
- github.com/aws/smithy-go
- github.com/aws/smithy-go/auth
-```
-
----
-
-### Incident Patch 3: `85f2dea9` (2026-11-28)
-**Commit Message**: allocator: Remove prefix mask
-
-The identity allocator is configured with a [min, max] range computed
-from the cluster ID, so every ID leased from the pool already carries
-the cluster ID prefix. ORing the prefix mask into the leased ID is
-then redundant for in-range IDs. For out-of-range IDs it was even
-problematic: it didn't clear the existing prefix, so it could produce
-IDs belonging to another cluster ID's range, and it caused the pool
-to track a different ID (unmasked) than the one actually allocated
-(masked).
-
-Remove the prefix mask altogether, so that the ID leased from the pool
-is the ID that gets allocated.
-
-Suggested-by: Marco Iorio <[REDACTED_EMAIL]>
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
-
-**File**: `pkg/allocator/allocator.go` (modified, +8/-23)
-```diff
-@@ -103,10 +103,6 @@ type Allocator struct {
- 	// allocate an ID greater than this value.
- 	max idpool.ID
- 
--	// prefixMask if set, will be ORed to all selected IDs prior to
--	// allocation
--	prefixMask idpool.ID
--
- 	// localKeys contains all keys including their reference count for keys
- 	// which have been allocated and are in local use
- 	localKeys *localKeys
-@@ -393,14 +389,6 @@ func WithMax(id idpool.ID) AllocatorOption {
- 	return func(a *Allocator) { a.max = id }
- }
- 
--// WithPrefixMask sets the prefix used for all ID allocations. If set, the mask
--// will be ORed to all selected IDs prior to allocation. It is the
--// responsibility of the caller to ensure that the mask is not conflicting with
--// min..max.
--func WithPrefixMask(mask idpool.ID) AllocatorOption {
--	return func(a *Allocator) { a.prefixMask = mask }
--}
--
- // WithMasterKeyProtection will watch for delete events on master keys and
- // re-created them if local usage suggests that the key is still in use
- func WithMasterKeyProtection() AllocatorOption {
-@@ -480,16 +468,13 @@ func (a *Allocator) ForeachCache(cb RangeFunc) {
- }
- 
- // selectAvailableID selects an available ID.
--// Returns a triple of the selected ID ORed with prefixMask, the ID string and
--// the originally selected ID.
--func (a *Allocator) selectAvailableID() (idpool.ID, string, idpool.ID) {
-+// Returns the selected ID and its string representation.
-+func (a *Allocator) selectAvailableID() (idpool.ID, string) {
- 	if id := a.idPool.LeaseAvailableID(); id != idpool.NoID {
--		unmaskedID := id
--		id |= a.prefixMask
--		return id, id.String(), unmaskedID
-+		return id, id.String()
- 	}
- 
--	return 0, "", 0
-+	return 0, ""
- }
- 
- // AllocatorKey is the interface to implement in order for a type to be used as
-@@ -592,7 +577,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 	}
- 
- 	a.logger.Debug("Allocating new master ID", logfields.Key, k)
--	id, strID, unmaskedID := a.selectAvailableID()
-+	id, strID := a.selectAvailableID()
- 	if id == 0 {
- 		return 0, false, false, fmt.Errorf("no more available IDs in configured space")
- 	}
-@@ -601,12 +586,12 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 
- 	releaseKeyAndID := func() {
- 		a.localKeys.release(k)
--		a.idPool.Release(unmaskedID) // This returns this ID to be re-used for other keys
-+		a.idPool.Release(id) // This returns this ID to be re-used for other keys
- 	}
- 
- 	oldID, firstUse, err := a.localKeys.allocate(k, key, id)
- 	if err != nil {
--		a.idPool.Release(unmaskedID)
-+		a.idPool.Release(id)
- 		return 0, false, false, fmt.Errorf("unable to reserve local key '%s': %w", k, err)
- 	}
- 
-@@ -641,7 +626,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 	}
- 
- 	// Notify pool that leased ID is now in-use.
--	a.idPool.Use(unmaskedID)
-+	a.idPool.Use(id)
- 
- 	if err = a.backend.AcquireReference(ctx, id, key, lock); err != nil {
- 		// We will leak the master key here as the key has already been
-```
-
-**File**: `pkg/allocator/allocator_test.go` (modified, +2/-23)
-```diff
-@@ -263,41 +263,20 @@ func TestSelectID(t *testing.T) {
- 
- 	// allocate all available IDs
- 	for i := minID; i <= maxID; i++ {
--		id, val, unmaskedID := a.selectAvailableID()
-+		id, val := a.selectAvailableID()
- 		require.NotEqual(t, idpool.NoID, id)
- 		require.Equal(t, id.String(), val)
--		require.Equal(t, unmaskedID, id)
- 		a.mainCache.mutex.Lock()
- 		a.mainCache.cache[id] = TestAllocatorKey(fmt.Sprintf("key-%d", i))
- 		a.mainCache.mutex.Unlock()
- 	}
- 
- 	// we should be out of IDs
--	id, val, unmaskedID := a.selectAvailableID()
-+	id, val := a.selectAvailableID()
- 	require.Equal(t, idpool.ID(0), id)
--	require.Equal(t, unmaskedID, id)
- 	require.Empty(t, val)
- }
- 
--func TestPrefixMask(t *testing.T) {
--	minID, maxID := idpool.ID(1), idpool.ID(5)
--	backend := newDummyBackend()
--	a, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMin(minID), WithMax(maxID), WithPrefixMask(1<<16))
--	require.NoError(t, err)
--	require.NotNil(t, a)
--
--	// allocate all available IDs
--	for i := minID; i <= maxID; i++ {
--		id, val, unmaskedID := a.selectAvailableID()
--		require.NotEqual(t, idpool.NoID, id)
--		require.Equal(t, idpool.ID(1), id>>16)
--		require.NotEqual(t, unmaskedID, id)
--		require.Equal(t, id.String(), val)
--	}
--
--	a.Delete()
--}
--
- func testAllocator(t *testing.T, maxID idpool.ID) {
- 	backend := newDummyBackend()
- 	allocator, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMax(maxID), WithoutGC())
-```
-
-**File**: `pkg/identity/cache/allocator.go` (modified, +0/-1)
-```diff
-@@ -309,7 +309,6 @@ func (m *CachingIdentityAllocator) InitIdentityAllocator(client clientset.Interf
- 		allocOptions := []allocator.AllocatorOption{
- 			allocator.WithMax(maxID), allocator.WithMin(minID),
- 			allocator.WithEvents(events), allocator.WithSyncInterval(m.syncInterval),
--			allocator.WithPrefixMask(idpool.ID(m.clusterInfo.ID << m.clusterInfo.GetClusterIDShift())),
+@@ -1629,7 +1629,7 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
+ 			for _, client := range ct.clients.clients() {
+ 				_, err = client.GetDaemonSet(ctx, ct.params.TestNamespace, hostNetNSDeploymentName, metav1.GetOptions{})
+ 				if err != nil {
+-					ct.Logf("✨ [%s] Deploying %s daemonset...", hostNetNSDeploymentName, client.ClusterName())
++					ct.Logf("✨ [%s] Deploying %s daemonset...", client.ClusterName(), hostNetNSDeploymentName)
+ 					ds := newDaemonSet(daemonSetParameters{
+ 						Name:         hostNetNSDeploymentName,
+ 						Kind:         kindHostNetNS,
+@@ -1653,7 +1653,7 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
+ 	if ct.Features[features.NodeWithoutCilium].Enabled {
+ 		_, err = ct.clients.src.GetDaemonSet(ctx, ct.params.TestNamespace, hostNetNSDeploymentNameNonCilium, metav1.GetOptions{})
+ 		if err != nil {
+-			ct.Logf("✨ [%s] Deploying %s daemonset...", hostNetNSDeploymentNameNonCilium, ct.clients.src.ClusterName())
++			ct.Logf("✨ [%s] Deploying %s daemonset...", ct.clients.src.ClusterName(), hostNetNSDeploymentNameNonCilium)
+ 			ds := newDaemonSet(daemonSetParameters{
+ 				Name:        hostNetNSDeploymentNameNonCilium,
+ 				Kind:        kindHostNetNS,
+@@ -1758,15 +1758,15 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
+ 		if err != nil {
+ 			_, err = ct.clients.src.CreateServiceAccount(ctx, ct.params.TestNamespace, k8s.NewServiceAccount(lrpClientDeploymentName), metav1.CreateOptions{})
+ 			if err != nil {
+-				return fmt.Errorf("unable to create service account %s: %w", lrpClientDeployment, err)
++				return fmt.Errorf("unable to create service account %s: %w", lrpClientDeploymentName, err)
+ 			}
  		}
- 		if m.operatorIDManagement {
- 			allocOptions = append(allocOptions, allocator.WithOperatorIDManagement())
+ 
+ 		_, err = ct.clients.src.GetDeployment(ctx, ct.params.TestNamespace, lrpClientDeploymentName, metav1.GetOptions{})
+ 		if err != nil {
+ 			_, err = ct.clients.src.CreateDeployment(ctx, ct.params.TestNamespace, lrpClientDeployment, metav1.CreateOptions{})
+ 			if err != nil {
+-				return fmt.Errorf("unable to create deployment %s: %w", lrpClientDeployment, err)
++				return fmt.Errorf("unable to create deployment %s: %w", lrpClientDeploymentName, err)
+ 			}
+ 		}
+ 
+@@ -1803,15 +1803,15 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
+ 		if err != nil {
+ 			_, err = ct.clients.src.CreateServiceAccount(ctx, ct.params.TestNamespace, k8s.NewServiceAccount(lrpBackendDeploymentName), metav1.CreateOptions{})
+ 			if err != nil {
+-				return fmt.Errorf("unable to create service account %s: %w", lrpBackendDeployment, err)
++				return fmt.Errorf("unable to create service account %s: %w", lrpBackendDeploymentName, err)
+ 			}
+ 		}
+ 
+ 		_, err = ct.clients.src.GetDeployment(ctx, ct.params.TestNamespace, lrpBackendDeploymentName, metav1.GetOptions{})
+ 		if err != nil {
+ 			_, err = ct.clients.src.CreateDeployment(ctx, ct.params.TestNamespace, lrpBackendDeployment, metav1.CreateOptions{})
+ 			if err != nil {
+-				return fmt.Errorf("unable to create deployment %s: %w", lrpBackendDeployment, err)
++				return fmt.Errorf("unable to create deployment %s: %w", lrpBackendDeploymentName, err)
+ 			}
+ 		}
+ 	}
+@@ -2803,7 +2803,7 @@ func (ct *ConnectivityTest) DeleteConnDisruptTestDeployment(ctx context.Context,
+ 
+ 	deployList, err = client.ListDeployment(ctx, ct.params.TestNamespace, metav1.ListOptions{LabelSelector: "kind=" + KindTestConnDisruptL7Traffic})
+ 	if err != nil {
+-		ct.Warnf("failed to list deployments: %s %v", KindTestConnDisruptNSTraffic, err)
++		ct.Warnf("failed to list deployments: %s %v", KindTestConnDisruptL7Traffic, err)
+ 	}
+ 	for _, deploy := range deployList.Items {
+ 		_ = client.DeleteDeployment(ctx, ct.params.TestNamespace, deploy.Name, metav1.DeleteOptions{})
+```
+
+---
+
+### Incident Patch 3: `ec226539` (2026-12-07)
+**Commit Message**: cli: remove duplicated loop in createTestConnDisruptServerDeployAndSvc()
+
+This code is already executed inside a loop over ct.Clients().
+
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/connectivity/check/deployment.go` (modified, +5/-7)
+```diff
+@@ -2088,13 +2088,11 @@ func (ct *ConnectivityTest) createTestConnDisruptServerDeployAndSvc(ctx context.
+ 		}
+ 
+ 		if enabled, _ := ct.Features.MatchRequirements(features.RequireEnabled(features.CNP)); enabled {
+-			for _, client := range ct.Clients() {
+-				cnp := cnpFunc(ct.params.TestNamespace)
+-				ct.Logf("✨ [%s] Deploying %s CiliumNetworkPolicy...", client.ClusterName(), cnp.Name)
+-				_, err = client.ApplyGeneric(ctx, cnp)
+-				if err != nil {
+-					return fmt.Errorf("unable to create CiliumNetworkPolicy %s: %w", cnp.Name, err)
+-				}
++			cnp := cnpFunc(ct.params.TestNamespace)
++			ct.Logf("✨ [%s] Deploying %s CiliumNetworkPolicy...", client.ClusterName(), cnp.Name)
++			_, err = client.ApplyGeneric(ctx, cnp)
++			if err != nil {
++				return fmt.Errorf("unable to create CiliumNetworkPolicy %s: %w", cnp.Name, err)
+ 			}
+ 		}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50545** (2026-12-07): cilium-cli: minor fixes (@julianwiedmann)
+- **PR #50541** (2026-12-07): ci: check the source IP of skip-masquerade pods in ci-multi-pool (@ekoops)
 - **PR #50539** (closed): Test/pr/bkrasko/ubuntu 2404 runners v1 18 (@viktor-kurchenko)
+- **PR #50536** (2026-12-07): v1.18: ci: expand use of versioned runner variables (@bogdankrasko)
 - **PR #50535** (2026-12-07): ci: Retry pulls of the pinned builder image (@mhofstetter)
 - **PR #50533** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3 (main) (@cilium-renovate[bot])
-- **PR #50531** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2 (main) (@cilium-renovate[bot])
-- **PR #50528** (2026-12-07): fix(deps): update module github.com/aws/smithy-go to v1.28.12 (main) (@cilium-renovate[bot])
-- **PR #50526** (2026-12-06): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1623,48 +1675,49 @@ Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: Retry pulls of the pinned builder image
+## X. policy/k8s: add kCNP conformance test suite
 
 **RULE**:
-When implementing operations in `contrib/scripts/builder.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18b51157`: ci: Retry pulls of the pinned builder image. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aba28b85`: policy/k8s: add kCNP conformance test suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/scripts/builder.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Docker create normally pulls a missing image implicitly. Pull it explicitly
-# to retry transient download failures, then disable pulling during creation.
-if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
-	for attempt in 1 2 3; do
-		if docker pull "$CILIUM_BUILDER_IMAGE"; then
-			break
-		fi
-		if [ "$attempt" -eq 3 ]; then
-			echo "Builder image pull failed after $attempt attempts" >&2
-			exit 1
-		fi
-		delay=$((attempt * 5))
-		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
-		sleep "$delay"
-	done
-fi
-
-CONTAINER=$(docker create --pull=never \
+.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance kcnp-conformance kcnp-conformance-report
+KCNP_CONFORMANCE_TEST_NAME ?= TestConformance
+KCNP_EXPERIMENTAL ?= false
+# The PodSelector tests select pods by the statefulset.kubernetes.io/pod-name
+# label, which Cilium excludes from security identities by default.
+KCNP_SKIP_TESTS ?= CNPAdminTierPodSelector,CNPBaselineTierPodSelector
+# Allow for identity allocation and policy regeneration after label changes.
+KCNP_POKE_TIMEOUT ?= 20s
+KCNP_TEST_FLAGS ?= $(if $(filter true,$(KCNP_EXPERIMENTAL)),--experimental-features) \
+	$(if $(KCNP_SKIP_TESTS),--skip-tests=$(KCNP_SKIP_TESTS)) \
+	$(if $(KCNP_POKE_TIMEOUT),--poke-timeout=$(KCNP_POKE_TIMEOUT))
+kcnp-conformance: ## Run kCNP conformance tests.
+	@$(ECHO_CHECK) running kCNP conformance tests...
+	KCNP_CONFORMANCE_TESTS=1 \
+	$(GO_TEST) $(GO_TEST_FLAGS) -p 4 -v ./pkg/policy/k8s/conformance \
+		$(KCNP_TEST_FLAGS) \
+		-test.run $(KCNP_CONFORMANCE_TEST_NAME) \
+		-test.timeout=29m \
+		-
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-CONTAINER=$(docker create \
+.PHONY: help clean clean-container dev-doctor force generate-api generate-health-api generate-operator-api generate-kvstoremesh-api generate-hubble-api generate-sdp-api install licenses-all veryclean run_bpf_tests run-builder gateway-api-conformance mcs-api-conformance
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18b51157` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aba28b85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T19:15:03.807Z",
-  "total_verified_learnings": 9253,
+  "last_updated": "2026-12-07T23:33:52.970Z",
+  "total_verified_learnings": 9254,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32120,
+  "total_items": 32135,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1ceef9dd",
-      "content_hash": "8bd017908c8346ccf4100bfda2e764aad94ad3c6cd34f34980c17385b836a085",
+      "source_version": "f4ab5c84",
+      "content_hash": "ff8a126194ee79b96db0c05a427cce606154dc1e429980fe3eb85334a4bb0941",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T14:08:10.481Z"
+      "persisted_at": "2026-12-07T23:33:41.756Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "1ceef9dd",
-      "content_hash": "81834916c5a79bdee63b5bd44cb0fcb9a8bfecdc502dfa971c92e6d272ca37f0",
+      "source_version": "f4ab5c84",
+      "content_hash": "18a0d768e75c4aa7cff409d8f0a7fa6400f3393ec4810ff5e0970e6e81a151f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:08:10.736Z"
+      "persisted_at": "2026-12-07T23:33:41.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -214908,8 +214908,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1ceef9dd",
-      "content_hash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
+      "source_version": "f4ab5c84",
+      "content_hash": "8b273334e8b832ea1583546e62533c11a672f9cdbfaacca5eaeb2c07e9570fdc",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215177,6 +215177,11 @@
           "number": 12766,
           "title": "Retry pulls of the pinned builder image",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12831,
+          "title": "policy/k8s: add kCNP conformance test suite",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215184,7 +215189,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:08:09.548Z",
+      "verified_at": "2026-12-07T23:33:40.891Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226004,8 +226009,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "a9a472f9",
-      "content_hash": "4f529d9d0a859aba31b2fda3e80bfea18b1f3c7c2aa56c6b9394447aec9a57ec",
+      "source_version": "68713c49",
+      "content_hash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -226103,6 +226108,11 @@
           "number": 12476,
           "title": "finalize CPU partitioning",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12830,
+          "title": "match LVM PVs by device identity, not path",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226110,7 +226120,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:22:25.574Z",
+      "verified_at": "2026-12-07T23:33:37.425Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226152,10 +226162,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "a9a472f9",
-      "content_hash": "551230b00f521bcd5e7eb31854ccc04a3e6e01970bf16b873e3bc1c15ed4565e",
+      "source_version": "68713c49",
+      "content_hash": "57990c0ff0ae3b9dfdb2e10c7c50d7e0b005a7a4114213bf19fc9e0f9444b03b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:22:26.751Z"
+      "persisted_at": "2026-12-07T23:33:38.311Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -226164,10 +226174,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "a9a472f9",
-      "content_hash": "bd21685d16d00f5f1cea7c3cce9e7c15bc4d7ae1cccf37ac2895f317f8504f6d",
+      "source_version": "68713c49",
+      "content_hash": "54022abee039eef9cf8aac1d4abfa31d84173900cb45ca211e591804c4c30c7d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:22:27.070Z"
+      "persisted_at": "2026-12-07T23:33:38.548Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -226750,9 +226760,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae858f2a373e69569693416881ea51c3c9298dda80e83874579c4a0a88259a7c",
+      "content_hash": "1c02f8c8a9c889963f093edddb8b6cce62ff6eb8a1c4ddc893dc0c1b55ae1d91",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:22:33.669Z"
+      "persisted_at": "2026-12-07T23:33:52.723Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -226762,9 +226772,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6b48c1c254b7c45b90904700ee77258760eafd8f56e6cd1bb9f3785106a2bd2",
+      "content_hash": "429a6c0637ff0341ae3b1907c5f15c073fee1119ce7b9faa2e4be05a4ee16c1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:22:33.991Z"
+      "persisted_at": "2026-12-07T23:33:52.970Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -234604,8 +234614,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "98dbc9e0",
-      "content_hash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
+      "source_version": "f848e127",
+      "content_hash": "fff835b894c70be2e76c953d7c5cc5591c764d00bf6f8373349be78061a64a2b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -235128,6 +235138,11 @@
           "number": 12709,
           "title": "NUC 196 Double-Star Spread Entries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12832,
+          "title": "Draft NUC 197 List and Population Repetition",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235135,7 +235150,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T06:42:16.667Z",
+      "verified_at": "2026-12-07T23:33:44.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235177,10 +235192,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "98dbc9e0",
-      "content_hash": "48a367c209596002930a45acd5b6be66f865b8f0dbdb302d63a68cfe90d2872f",
+      "source_version": "f848e127",
+      "content_hash": "87dd939b2c79560fac1e7e869821432ed82bd6744dd47ccc26d3a39613bdad8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:42:17.706Z"
+      "persisted_at": "2026-12-07T23:33:45.101Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -235189,10 +235204,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "98dbc9e0",
-      "content_hash": "0df7b1f77521816d17429f2ca28cb82b39562c514f07f53667ff5c5ed67849e8",
+      "source_version": "f848e127",
+      "content_hash": "153dca9faa5433a6916159e374514846f3dc78e4752a9a76e07fbc60c2dab419",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:42:17.949Z"
+      "persisted_at": "2026-12-07T23:33:45.347Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -284824,8 +284839,8 @@
       "slug": "faker-js-faker",
       "platform": "github",
       "source_url": "https://github.com/faker-js/faker",
-      "source_version": "de7708b2",
-      "content_hash": "95f52b7e21c31f1d283c1b0aa97a054372d5b1f54d671e73f4813db0f2c67b63",
+      "source_version": "a2f74196",
+      "content_hash": "e033076d0b415109a3bafa6f4ae596bb8c571cef177f6354831eab745d358a7e",
       "dossier_path": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "promoted_rules": [
@@ -284848,6 +284863,11 @@
           "number": 11993,
           "title": "remove free_email domains without mail servers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12829,
+          "title": "infra(ci): fix semantic-pull-request-action",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284855,7 +284875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:29:33.499Z",
+      "verified_at": "2026-12-07T23:33:32.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284871,10 +284891,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "repository": "faker-js/faker",
-      "source_version": "de7708b2",
-      "content_hash": "140eb74a41202dbb79d0dc77123a95b86eb11930459ee4f9d34b2129273a2fe8",
+      "source_version": "a2f74196",
+      "content_hash": "9b62cdb2a23859b8154e0455343a885dad94390ec1750a7b68a64a9cfb0ea477",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T12:29:34.503Z"
+      "persisted_at": "2026-12-07T23:33:33.419Z"
     },
     "rule-8940": {
       "learning_id": "rule-8940",
@@ -285025,9 +285045,9 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2843aac8744fa134e0549c91b7563ac98619c582b81f295e32e357756833ed5",
+      "content_hash": "cb74418409cd01bd89c3a3bf8bdbe891b03fce57be782a92f35a040668d8aa23",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T12:29:44.373Z"
+      "persisted_at": "2026-12-07T23:33:51.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -325153,10 +325173,10 @@
       "relative_path": "08_VERIFICATION/faker-js-faker-verification-protocol-empirical-defect-shield-for-faker-js-faker.md",
       "title": "Verification Protocol: Empirical Defect Shield for faker-js/faker",
       "repository": "faker-js/faker",
-      "source_version": "de7708b2",
-      "content_hash": "aa80ebaebe6f6bbb59f09aa247a51b7b016106a09cc10bc2d39c80865ba4cfbd",
+      "source_version": "a2f74196",
+      "content_hash": "eaec649a0d6aef4e47ae854839ba49702975cd6ebbe9a5df83baa08e877f5482",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:34.772Z"
+      "persisted_at": "2026-12-07T23:33:33.667Z"
     },
     "rule-9711": {
       "learning_id": "rule-9711",
@@ -325242,9 +325262,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for faker-js-faker-learnings",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9966acad6b6a6d9173e7838b043aac46f5a80cf59bdb85ece42585720f09178",
+      "content_hash": "a441f4537d19ca87bd482708339c14a85d00c6713b068564e1c1b859726407ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:44.692Z"
+      "persisted_at": "2026-12-07T23:33:51.817Z"
     },
     "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ": {
       "item_id": "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ",
@@ -446591,6 +446611,217 @@
       "content_hash": "ffcf2cad671de7d5ef285e03563b23002a2d5abb4da289e3ffe2def716a712a1",
       "domain_letter": "L",
       "persisted_at": "2026-12-07T19:15:03.099Z"
+    },
+    "learn-github-mhss1-mybrain": {
+      "learning_id": "learn-github-mhss1-mybrain",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mhss1/MyBrain",
+      "repository": "mhss1/MyBrain",
+      "slug": "mhss1-mybrain",
+      "platform": "github",
+      "source_url": "https://github.com/mhss1/MyBrain",
+      "source_version": "36b27267",
+      "content_hash": "f900b056eaf21e32fb58b2eadd4d8d9a9b43c9259a190a4bd52703b71f26ff85",
+      "dossier_path": "07_PROJECT_LEARNING/mhss1-mybrain-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mhss1-mybrain-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12828,
+          "title": "Robolectric failing tests",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-07T23:33:29.637Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12828": {
+      "learning_id": "rule-12828",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12828,
+      "title": "Robolectric failing tests",
+      "source_url": "https://github.com/mhss1/MyBrain",
+      "source_version": "36b27267",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:33:29.637Z"
+    },
+    "candidate_directive-robolectric-failing-tests": {
+      "item_id": "candidate_directive-robolectric-failing-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PL8J-robolectric-failing-tests.md",
+      "title": "Robolectric failing tests",
+      "repository": "mhss1-mybrain-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cbd95811523eeeb735fda4c8e60f6ff1d709b9056cfbe040698f53def67ca1d0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T23:33:49.124Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mhss1-mybrain-technical-construction-intelligence-mhss1-mybrain-core-invariants.md",
+      "title": "Technical Construction Intelligence: mhss1/MyBrain Core Invariants",
+      "repository": "mhss1/MyBrain",
+      "source_version": "36b27267",
+      "content_hash": "4b0f52542c06415ce66e517185c8f96be2cde421dfb45a6e7104efeb19b2bee3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T23:33:30.572Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mhss1-mybrain": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mhss1-mybrain",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mhss1-mybrain-verification-protocol-empirical-defect-shield-for-mhss1-mybrain.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mhss1/MyBrain",
+      "repository": "mhss1/MyBrain",
+      "source_version": "36b27267",
+      "content_hash": "29c718d58c411f253ad84f3a3f2858b6dde2553659f15e053267f5372513e2d4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T23:33:30.817Z"
+    },
+    "rule-12829": {
+      "learning_id": "rule-12829",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12829,
+      "title": "infra(ci): fix semantic-pull-request-action",
+      "source_url": "https://github.com/faker-js/faker",
+      "source_version": "a2f74196",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:33:32.575Z"
+    },
+    "candidate_directive-infra-ci-fix-semantic-pull-request-action": {
+      "item_id": "candidate_directive-infra-ci-fix-semantic-pull-request-action",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PMX9-infra-ci-fix-semantic-pull-request-action.md",
+      "title": "infra(ci): fix semantic-pull-request-action",
+      "repository": "faker-js-faker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f9e9378aa9f2db343fe1e7bd0545bd81a89132b8d9a46cff5d7f082d1c98558",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T23:33:51.309Z"
+    },
+    "rule-12830": {
+      "learning_id": "rule-12830",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12830,
+      "title": "match LVM PVs by device identity, not path",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "68713c49",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:33:37.425Z"
+    },
+    "candidate_directive-match-lvm-pvs-by-device-identity-not-path": {
+      "item_id": "candidate_directive-match-lvm-pvs-by-device-identity-not-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNSU-match-lvm-pvs-by-device-identity-not-path.md",
+      "title": "match LVM PVs by device identity, not path",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78b77271265555148c5e15bd1d2e545cb9f05cbcb265fe84adffe6cf04bef811",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T23:33:52.450Z"
+    },
+    "rule-12831": {
+      "learning_id": "rule-12831",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12831,
+      "title": "policy/k8s: add kCNP conformance test suite",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f4ab5c84",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:33:40.891Z"
+    },
+    "candidate_directive-policy-k8s-add-kcnp-conformance-test-suite": {
+      "item_id": "candidate_directive-policy-k8s-add-kcnp-conformance-test-suite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PFCZ-policy-k8s-add-kcnp-conformance-test-suite.md",
+      "title": "policy/k8s: add kCNP conformance test suite",
+      "repository": "cilium/cilium",
+      "source_version": "f4ab5c84",
+      "content_hash": "c7467b6d95f4fb6bc4aa594cae4d2f1aa0d9392cbe22e14b833dc48cdf331990",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T23:33:41.508Z"
+    },
+    "rule-12832": {
+      "learning_id": "rule-12832",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12832,
+      "title": "Draft NUC 197 List and Population Repetition",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f848e127",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T23:33:44.223Z"
+    },
+    "candidate_directive-draft-nuc-197-list-and-population-repetition": {
+      "item_id": "candidate_directive-draft-nuc-197-list-and-population-repetition",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHXR-draft-nuc-197-list-and-population-repetition.md",
+      "title": "Draft NUC 197 List and Population Repetition",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "f848e127",
+      "content_hash": "08b4c5cb9608d07fb4d415296add36799e0d94e41eabcf1597c663e3d5b4e185",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T23:33:44.848Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mhss1-mybrain-learnings-technical-construction-intelligence-mhss1-mybrain-learni.md",
+      "title": "Technical Construction Intelligence: mhss1-mybrain-learnings Core Invariants",
+      "repository": "mhss1-mybrain-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c125cc942c67cbd98be2cfc738dd2505af33d56f0c2fa12d93846e21b9b00da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T23:33:49.391Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mhss1-mybrain-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mhss1-mybrain-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mhss1-mybrain-learnings-verification-protocol-empirical-defect-shield-for-mhss1-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mhss1-mybrain-learnings",
+      "repository": "mhss1-mybrain-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f4cc1d2554e3a2a9472dfba3c8d52f7fc0e236b1cc0bf5510606da7b6eaa453",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T23:33:49.628Z"
     }
   },
   "ai-builder-brain": {

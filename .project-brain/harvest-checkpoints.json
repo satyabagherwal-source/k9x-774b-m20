@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T19:14:54.962Z",
+  "last_updated": "2026-12-07T23:33:44.551Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
-      "verified_at": "2026-12-07T06:42:17.057Z",
+      "content_hash": "fff835b894c70be2e76c953d7c5cc5591c764d00bf6f8373349be78061a64a2b",
+      "verified_at": "2026-12-07T23:33:44.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:42:17.057Z"
+      "last_updated": "2026-12-07T23:33:44.550Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
-      "verified_at": "2026-12-07T14:08:09.884Z",
+      "content_hash": "8b273334e8b832ea1583546e62533c11a672f9cdbfaacca5eaeb2c07e9570fdc",
+      "verified_at": "2026-12-07T23:33:41.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:08:09.884Z"
+      "last_updated": "2026-12-07T23:33:41.205Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "4f529d9d0a859aba31b2fda3e80bfea18b1f3c7c2aa56c6b9394447aec9a57ec",
-      "verified_at": "2026-12-05T20:22:25.975Z",
+      "content_hash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
+      "verified_at": "2026-12-07T23:33:37.739Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T20:22:25.975Z"
+      "last_updated": "2026-12-07T23:33:37.739Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -15441,14 +15441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-faker-js-faker",
-      "content_hash": "95f52b7e21c31f1d283c1b0aa97a054372d5b1f54d671e73f4813db0f2c67b63",
-      "verified_at": "2026-12-03T12:29:33.899Z",
+      "content_hash": "e033076d0b415109a3bafa6f4ae596bb8c571cef177f6354831eab745d358a7e",
+      "verified_at": "2026-12-07T23:33:32.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:29:33.899Z"
+      "last_updated": "2026-12-07T23:33:32.887Z"
     },
     "storybookjs/storybook": {
       "repository": "storybookjs/storybook",
@@ -21764,6 +21764,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-07T19:03:24.721Z"
+    },
+    "mhss1/MyBrain": {
+      "repository": "mhss1/MyBrain",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mhss1-mybrain",
+      "content_hash": "f900b056eaf21e32fb58b2eadd4d8d9a9b43c9259a190a4bd52703b71f26ff85",
+      "verified_at": "2026-12-07T23:33:29.974Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-07T23:33:29.974Z"
     }
   },
   "repos": {
