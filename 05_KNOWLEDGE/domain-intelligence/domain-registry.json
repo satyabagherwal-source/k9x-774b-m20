@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T12:03:37.714Z",
+  "last_updated": "2026-12-07T12:15:36.227Z",
   "total_records": 3563,
   "domains": {
     "A": {
@@ -10929,8 +10929,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "bef06f8b635a8ad3743a6f49d144d882c6c0c494f0c708bd985685096c20f749",
-      "created_at": "2026-12-07T04:53:55.139Z"
+      "content_hash": "e56b77839b2e6d4a383044ecb6d5887336192657ba0917e1ddc2f43a3d7bb19e",
+      "created_at": "2026-12-07T12:15:28.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11007,8 +11007,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "b7aee4a3d65a5a986d13c91894d4d07ca607941f8e16323c8f21577775852c79",
-      "created_at": "2026-12-07T04:54:05.024Z"
+      "content_hash": "4c3b71e3bdf848d18d0bcf9885cd3c39c1cce1560c398c90fbb3f5d8448b138c",
+      "created_at": "2026-12-07T12:15:34.548Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12954,8 +12954,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "fb136e44367adc057033e51301b1bd7a792724d7222e066ad4edb21f64be16dd",
-      "created_at": "2026-12-07T08:17:50.771Z"
+      "content_hash": "b704d82a685244d551feeba993c5caf6d974dc414a4b4f066372305967c9d308",
+      "created_at": "2026-12-07T12:15:36.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18541,8 +18541,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "87cb8df9416ed5693e4ff3ff4354e7a8bf87736d542abf14b16d74672c310c42",
-      "created_at": "2026-12-06T01:30:31.470Z"
+      "content_hash": "c5e051b3fd9f254a6ff82c93162d111dff4248c3848099a07601e0531dd79a83",
+      "created_at": "2026-12-07T12:15:18.701Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -18559,8 +18559,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "e14ac915fc1f6156e9cbba695636cabc4cd948247c78fa7a196eaf90cd0e4330",
-      "created_at": "2026-12-06T01:30:39.902Z"
+      "content_hash": "3562f8b6dcf73aa75fe861cb1d91ee68f96ba0898c053876cd0fc653071abf46",
+      "created_at": "2026-12-07T12:15:32.906Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",

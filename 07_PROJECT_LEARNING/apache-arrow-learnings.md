@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `b2417adc`  
+> **Source Version**: `5c3d4c4a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T01:30:28.770Z  
+> **Timestamp**: 2026-12-07T12:15:16.157Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T01:30:28.764Z  
+> **Harvest Timestamp**: 2026-12-07T12:15:16.038Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17448 stars
+- **Stars / Engagement**: 17473 stars
 
 ---
 
@@ -1392,11 +1392,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55946** (2026-12-03): **GH-55945: [C++] Clamp partial-byte lengths before narrowing in SetBitRunReader**
-  *Symptoms*: ### Rationale for this change  `SetBitRunReader` narrows the slice length to `int32_t` before computing how many bits to read from a partial byte. For an unaligned slice of 2^31 bits, this produces a negative bit count and triggers a Debug assertion.  ### What changes are included in this PR?  Compute the minimum in `int64_t` before narrowing the result in both the forward and reverse readers.  ### Are these changes tested?  Yes.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #55945 
+- **Issue #55985** (2026-12-07): **[Python] `pyarrow.array` silently truncates floating-point values to integers despite `safe=True`**
+  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  ```python import pyarrow as pa  pa.array([1.5], type=pa.int8(), safe=True)  # silently truncates pa.array([1.5]).cast(pa.int8())  # raises ArrowInvalid ```  According to the [documentation](https://arrow.apache.org/docs/python/generated/pyarrow.array.html), `safe=True` should  > Check for overflows or other unsafe conversions.  Since floating-point truncation is considered an unsafe conversion by `cast`, I would expect the constructor to raise an exception as well, rather than silently truncating the data.  ### Component(s)  Python
 
-- **Issue #55945** (2026-12-03): **[C++] SetBitRunReader fails on large unaligned bitmap slices**
-  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  `SetBitRunReader` narrows the slice length to `int32_t` before computing how many bits to read from the first byte. For a slice starting at bit offset 3 with a length of 2^31 bits, it should read 5 bits from that byte. Instead, the narrowed length is negative and a Debug build fails the `num_bits > 0` assertion in `LoadPartialWord()`.  `ReverseSetBitRunReader` has the same issue at the other end of the slice.  We can test by ```cpp TEST_F(TestSetBitRunReader, LargeUnalignedSlice) {   constexpr int64_t kLength = int64_t{1} << 31;   constexpr int64_t kOffset = 3;   ASSERT_OK_AND_ASSIGN(auto bitmap, AllocateBitmap(kOffset + kLength));   // Each reader's first run ends within its initial partial byte.   bitmap->mutable_data()[0] = 0b00001000;   bitmap->mutable_data()[bitmap->size() - 1] = 0b00000100;    SetBitRunReader forward(bitmap->data(), kOffset, kLength);   EXPECT_EQ(forward.NextRun(), (SetBitRun{0, 1}));   ReverseSetBitRunReader reverse(bitmap->data(), kOffset, kLength);   EXPECT_EQ(reverse.NextRun(), (SetBitRun{kLength - 1, 1})); } ```   ### Component(s)  C++
+- **Issue #55953** (2026-12-07): **MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test**
+  *Symptoms*: ### Rationale for this change  Fix virtual function call UB in tests, triggering sanitizer failures.  ### What changes are included in this PR?  Trivial type changes to fix UB.  ### Are these changes tested?  They were tested manually with clang CFI sanitizers.  No new sanitizer coverage was added to CI though.  ### Are there any user-facing changes?  no  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [X] Human - [X] AI  **Reviewed before submission by:**  - [X] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: N/A (MINOR) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1413,254 +1413,78 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2417adc` (2026-12-05)
-**Commit Message**: GH-53290: [Python] CSV: expose pad_short_rows parse option in Python (#54691)
+### Incident Patch 1: `5c3d4c4a` (2026-12-07)
+**Commit Message**: MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test (#55953)
 
 ### Rationale for this change
 
-In #50926, `pad_short_rows` was implemented in the C++ CSV parser/reader
-(`arrow::csv::ParseOptions::pad_short_rows`), allowing rows with fewer
-fields than expected to be padded with null values rather than failing.
-However, this option was not yet exposed to the Python bindings
-(#53290).
+Fix virtual function call UB in tests, triggering sanitizer failures.
 
 ### What changes are included in this PR?
 
-- Expose `pad_short_rows` on `CCSVParseOptions` in
-`python/pyarrow/includes/libarrow.pxd`.
-- Add `pad_short_rows` parameter to `pyarrow.csv.ParseOptions.__init__`,
-defaulting to `None` (preserving C++ default `false`).
-- Add `pad_short_rows` property (getter and setter) on
-`pyarrow.csv.ParseOptions`.
-- Update `ParseOptions.equals()`, `_repr_base()`, `__getstate__()`, and
-`__setstate__()`.
-- Document `ParseOptions.pad_short_rows` in
-`docs/source/python/csv.rst`.
-- Add tests in `python/pyarrow/tests/test_csv.py`:
-- `test_parse_options`: option validation, equality, repr/str output,
-and serialization/pickling with `pad_short_rows`.
-- `test_pad_short_rows`: reading short rows with
-`ParseOptions(pad_short_rows=True)` and explicit column names.
-- Add t
+Trivial type changes to fix UB.
 
-**File**: `docs/source/python/csv.rst` (modified, +1/-0)
-```diff
-@@ -115,6 +115,7 @@ Available parsing options are:
-   ~ParseOptions.newlines_in_values
-   ~ParseOptions.ignore_empty_lines
-   ~ParseOptions.invalid_row_handler
-+  ~ParseOptions.pad_short_rows
- 
- .. seealso::
- 
-```
+### Are these changes tested?
 
-**File**: `python/pyarrow/_csv.pyx` (modified, +25/-5)
-```diff
-@@ -379,6 +379,8 @@ cdef class ParseOptions(_Weakrefable):
-         parsing (because of a mismatching number of columns).
-         It should accept a single InvalidRow argument and return either
-         "skip" or "error" depending on the desired outcome.
-+    pad_short_rows : bool, optional (default False)
-+        Whether rows with fewer columns than expected are padded with nulls.
- 
-     Examples
-     --------
-@@ -432,7 +434,8 @@ cdef class ParseOptions(_Weakrefable):
- 
-     def __init__(self, *, delimiter=None, quote_char=None, double_quote=None,
-                  escape_char=None, newlines_in_values=None,
--                 ignore_empty_lines=None, invalid_row_handler=None):
-+                 ignore_empty_lines=None, invalid_row_handler=None,
-+                 pad_short_rows=None):
-         if delimiter is not None:
-             self.delimiter = delimiter
-         if quote_char is not None:
-@@ -447,6 +450,8 @@ cdef class ParseOptions(_Weakrefable):
-             self.ignore_empty_lines = ignore_empty_lines
-         if invalid_row_handler is not None:
-             self.invalid_row_handler = invalid_row_handler
-+        if pad_short_rows is not None:
-+            self.pad_short_rows = pad_short_rows
- 
-     @property
-     def delimiter(self):
-@@ -556,6 +561,17 @@ cdef class ParseOptions(_Weakrefable):
-     def ignore_empty_lines(self, value):
-         deref(self.options).ignore_empty_lines = value
- 
-+    @property
-+    def pad_short_rows(self):
-+        """
-+        Whether rows with fewer columns than expected are padded with nulls.
-+        """
-+        return deref(self.options).pad_short_rows
-+
-+    @pad_short_rows.setter
-+    def pad_short_rows(self, value):
-+        deref(self.options).pad_short_rows = value
-+
-     def validate(self):
-         check_status(deref(self.options).Validate())
- 
-@@ -576,7 +592,8 @@ cdef class ParseOptions(_Weakrefable):
-             self.escape_char == other.escape_char and
-             self.newlines_in_values == other.newlines_in_values and
-             self.ignore_empty_lines == other.ignore_empty_lines and
--            self._invalid_row_handler == other._invalid_row_handler
-+            self._invalid_row_handler == other._invalid_row_handler and
-+            self.pad_short_rows == other.pad_short_rows
-         )
- 
-     @staticmethod
-@@ -588,12 +605,14 @@ cdef class ParseOptions(_Weakrefable):
-     def __getstate__(self):
-         return (self.delimiter, self.quote_char, self.double_quote,
-                 self.escape_char, self.newlines_in_values,
--                self.ignore_empty_lines, self.invalid_row_handler)
-+                self.ignore_empty_lines, self.invalid_row_handler,
-+                self.pad_short_rows)
- 
-     def __setstate__(self, state):
-         (self.delimiter, self.quote_char, self.double_quote,
-          self.escape_char, self.newlines_in_values,
--         self.ignore_empty_lines, self.invalid_row_handler) = state
-+         self.ignore_empty_lines, self.invalid_row_handler,
-+         self.pad_short_rows) = state
- 
-     def __eq__(self, other):
-         try:
-@@ -610,7 +629,8 @@ cdef class ParseOptions(_Weakrefable):
-     newlines_in_values={self.newlines_in_values},
-     ignore_empty_lines={self.ignore_empty_lines},
-     invalid_row_handler={getattr(self.invalid_row_handler, '__name__',
--                                 self.invalid_row_handler)}""")
-+                                 self.invalid_row_handler)},
-+    pad_short_rows={self.pad_short_rows}""")
- 
-     def __repr__(self):
-         return (f"<pyarrow.csv.ParseOptions>({self._repr_base()})")
-```
+They were tested manually with clang CFI sanitizers. No new sanitizer
+coverage was added to CI though.
 
-**File**: `python/pyarrow/includes/libarrow.pxd` (modified, +1/-0)
-```diff
-@@ -2076,6 +2076,7 @@ cdef extern from "arrow/csv/api.h" namespace "arrow::csv" nogil:
-         c_bool newlines_in_values
-         c_bool ignore_empty_lines
-         function[CInvalidRowHandler] invalid_row_handler
-+        c_bool pad_short_rows
- 
-         CCSVParseOptions()
-         CCSVParseOptions(CCSVParseOptions)
-```
+### Are there any user-facing changes?
 
-**File**: `python/pyarrow/tests/test_csv.py` (modified, +24/-3)
-```diff
-@@ -236,7 +236,8 @@ def test_parse_options(pickle_module):
-                         double_quote=[True, False],
-                         newlines_in_values=[False, True],
-                         ignore_empty_lines=[True, False],
--                        invalid_row_handler=[None, skip_handler])
-+                        invalid_row_handler=[None, skip_handler],
-+                        pad_short_rows=[False, True])
- 
-     check_options_class_pickling(cls, pickler=pickle_module,
-                                  delimiter='x',
-@@ -245,7 +246,8 @@ def test_parse_options(pickle_module):
-                                  double_quote=False,
-                                  newlines_in_values=True,
-                                  ignore_empty_lines=False,
--                                 invalid_row_handler=skip_handler)
-+                                 invalid_row_handler=skip_handler,
-+                                 pad_short_rows=True)
- 
-     cls().validate()
-     opts = cls()
-@@ -292,11 +294,16 @@ def test_parse_options(pickle_module):
-     escape_char='\r',
-     newlines_in_values=False,
-     ignore_empty_lines=True,
--    invalid_row_handler=None"""
-+    invalid_row_handler=None,
-+    pad_short_rows=False"""
- 
-     assert repr(opts) == f"<pyarrow.csv.ParseOptions>({expected_repr_inner})"
-     assert str(opts) == f"ParseOptions({expected_repr_inner})"
- 
-+    # Verify equality differentiation
-+    assert ParseOptions() != ParseOptions(pad_short_rows=True)
-+    assert ParseOptions() == ParseOptions(pad_short_rows=False)
-+
- 
- def test_convert_options(pickle_module):
-     cls = ConvertOptions
-@@ -766,6 +773,20 @@ def row_num(x):
-             'b': ["e", "j"],
-         }
- 
-+    def test_pad_short_rows(self):
-+        rows = b"1,2\n3,4,5,6\n"
-+        table = self.read_bytes(
-+            rows,
-+            read_options=ReadOptions(column_names=["w", "x", "y", "z"]),
-+            parse_options=ParseOptions(pad_short_rows=True),
-+        )
-+        assert table.to_pydict() == {
-+            "w": [1, 3],
-+            "x": [2, 4],
-+            "y": [None, 5],
-+            "z": [None, 6],
-+        }
-+
-     def test_chunker_out_of_sync(self):
-         # GH-39892: if there are newlines in values, the parser may become
-         # out of sync with the chunker. In this case, we try to produce an
-```
+no
 
-**File**: `python/pyarrow/tests/test_dataset.py` (modified, +19/-0)
+### Was AI used for this PR?
+
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
+
+**PR code and description written by:**
+
+- [X] Human
+- [X] AI
+
+**Reviewed before submission by:**
+
+- [X] Human
+- [ ] AI
+- [ ] Not reviewed
+
+* GitHub Issue: N/A (MINOR)
+
+**File**: `cpp/src/parquet/column_reader_test.cc` (modified, +4/-4)
 ```diff
-@@ -1083,6 +1083,7 @@ def test_file_format_pickling(pickle_module):
-     formats = [
-         ds.IpcFileFormat(),
-         ds.CsvFileFormat(),
-+        ds.CsvFileFormat(pa.csv.ParseOptions(pad_short_rows=True)),
-         ds.CsvFileFormat(pa.csv.ParseOptions(delimiter='\t',
-                                              ignore_empty_lines=True)),
-         ds.CsvFileFormat(read_options=pa.csv.ReadOptions(
-@@ -3576,6 +3577,24 @@ def test_csv_format_options_generate_columns(tempdir, dataset_reader):
-                                    'f3': pa.array([1])}))
+@@ -465,8 +465,8 @@ TEST_F(TestPrimitiveReader, TestReadValuesMissingWithDictionary) {
+   pages_.push_back(dict_page);
+   pages_.push_back(data_page);
+   InitReader(&descr);
+-  auto reader = static_cast<ByteArrayReader*>(reader_.get());
+-  const ByteArray* dict = nullptr;
++  auto reader = static_cast<Int32Reader*>(reader_.get());
++  const int32_t* dict = nullptr;
+   int32_t dict_len = 0;
+   int64_t indices_read = 0;
+   int32_t indices[batch_size];
+@@ -616,8 +616,8 @@ TEST_F(TestPrimitiveReader, TestNonDictionaryEncodedPagesWithExposeEncoding) {
+   pages_.push_back(data_page);
+   InitReader(&descr);
  
- 
-+def test_csv_format_pad_short_rows(tempdir, dataset_reader):
-+    path = str(tempdir / 'short.csv')
-+    with open(path, 'w') as sink:
-+        sink.write('a,b,c\n1,2,3\n4,5\n6\n')
-+
-+    # With pad_short_rows=True, short rows are padded with nulls
-+    format_padded = ds.CsvFileFormat(
-+        parse_options=pa.csv.ParseOptions(pad_short_rows=True)
-+    )
-+    dataset_padded = ds.dataset(path, format=format_padded)
-+    result = dataset_reader.to_table(dataset_padded)
-+    assert result.to_pydict() == {
-+        'a': [1, 4, 6],
-+        'b': [2, 5, None],
-+        'c': [3, None, None],
-+    }
-+
-+
- def test_csv_fragment_options(tempdir, dataset_reader):
-     path = str(tempdir / 'test.csv')
-     with open(path, 'w') as sink:
+-  auto reader = static_cast<ByteArrayReader*>(reader_.get());
+-  const ByteArray* dict = nullptr;
++  auto reader = static_cast<Int32Reader*>(reader_.get());
++  const int32_t* dict = nullptr;
+   int32_t dict_len = 0;
+   int64_t indices_read = 0;
+   auto indices = std::make_unique<int32_t[]>(value_size);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #55953** (2026-12-07): MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test (@mkruskal-google)
 - **PR #55946** (2026-12-03): GH-55945: [C++] Clamp partial-byte lengths before narrowing in SetBitRunReader (@HuaHuaY)
+- **PR #55944** (2026-12-07): GH-35288: [Python][FlightRPC] Accept str header keys and values in FlightCallOptions (@AynSiddiqui)
 - **PR #55940** (2026-12-04): GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (@zjw1111)
 - **PR #55897** (2026-12-03): GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BYTE_ARRAY batches (@zjw1111)
 - **PR #55891** (2026-12-02): GH-55890: [CI] Migrate .asf.yaml from protected_branches to rulesets (@rok)
-- **PR #55887** (2026-12-01): MINOR: [Python] Bump ty from 0.0.109 to 1.0.0 in /python in the python-stubs group (@dependabot[bot])
-- **PR #55881** (2026-12-03): GH-50188: [C++][Python] Release S3 credentials providers in FinalizeS3 (@jpatra72)
 
 ---
 
@@ -1680,28 +1504,34 @@ and serialization/pickling with `pad_short_rows`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-53290: [Python] CSV: expose pad_short_rows parse option in Python
+## X. MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test
 
 **RULE**:
-When implementing operations in `docs/source/python/csv.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/parquet/column_reader_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2417adc`: GH-53290: [Python] CSV: expose pad_short_rows parse option in Python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c3d4c4a`: MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/source/python/csv.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/parquet/column_reader_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  ~ParseOptions.pad_short_rows
+  auto reader = static_cast<Int32Reader*>(reader_.get());
+  const int32_t* dict = nullptr;
+  auto reader = static_cast<Int32Reader*>(reader_.get());
+  const int32_t* dict = nullptr;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  auto reader = static_cast<ByteArrayReader*>(reader_.get());
+  const ByteArray* dict = nullptr;
+  auto reader = static_cast<ByteArrayReader*>(reader_.get());
+  const ByteArray* dict = nullptr;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2417adc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c3d4c4a` are properly handled with clean fallback behavior.

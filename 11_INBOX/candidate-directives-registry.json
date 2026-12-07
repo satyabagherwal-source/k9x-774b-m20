@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T12:03:37.296Z",
+  "last_updated": "2026-12-07T12:15:35.884Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-CIX7",
+      "id": "CD-HE4S",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-CIX7-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HE4S-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -118215,6 +118215,59 @@
       "source_repo": "provablehq-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0E6277-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-H0LX",
+      "directive_title": "[C++][Parquet] Fix mismatched reader casts in column_reader_test",
+      "source_repo": "apache/arrow",
+      "source_commit": "5c3d4c4a",
+      "staged_file": "11_INBOX/candidate-directives/CD-H0LX-c-parquet-fix-mismatched-reader-casts-in-column_reader_test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-H80W",
+      "directive_title": "send large summary-first reconciles through the full-state driver",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "7dd21b83",
+      "staged_file": "11_INBOX/candidate-directives/CD-H80W-send-large-summary-first-reconciles-through-the-full-state-driver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HBJW",
+      "directive_title": "MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HBJW-minor-c-parquet-fix-mismatched-reader-casts-in-column_reader_test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-HCU3",
+      "directive_title": "put): send large summary-first reconciles through the full-state driver",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HCU3-put-send-large-summary-first-reconciles-through-the-full-state-driver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BF45AA",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF45AA-bump-version-number.md",
       "staged_date": "2026-12-07"
     }
   ]

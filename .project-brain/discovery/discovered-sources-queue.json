@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T11:43:45.493Z",
+  "updated_at": "2026-12-07T12:15:33.730Z",
   "stats": {
-    "total_discovered": 15288,
-    "approved_pending_harvest": 14533,
+    "total_discovered": 15290,
+    "approved_pending_harvest": 14534,
     "harvested_count": 0,
-    "rejected_count": 755,
+    "rejected_count": 756,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14530,
+      "COMMUNITY_AND_EXPERT": 14532,
       "OFFICIAL_DOCUMENTATION": 435,
       "STANDARDS_AND_SPECIFICATIONS": 202,
       "ENGINEERING_BLOGS": 8,
@@ -331081,6 +331081,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/psf-requests-learnings.md",
         "fileName": "psf-requests-learnings.md"
+      }
+    },
+    "SRC-33D640049725": {
+      "id": "SRC-33D640049725",
+      "url": "https://arrow.apache.org/docs/python/generated/pyarrow.array.html",
+      "title": "https://arrow.apache.org/docs/python/generated/pyarrow.array.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T12:15:31.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-A1DA7D85D8E3": {
+      "id": "SRC-A1DA7D85D8E3",
+      "url": "http://fre/",
+      "title": "http://fre/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-07T12:15:33.730Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

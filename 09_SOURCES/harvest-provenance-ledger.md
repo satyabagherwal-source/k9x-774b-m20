@@ -16887,3 +16887,5 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `0606143a` | Multi-dimensional audit evidence | 2026-12-07T12:03:17.955Z |
 | `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `a244b74b` | Multi-dimensional audit evidence | 2026-12-07T12:03:22.393Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `bfb1eeb3` | Multi-dimensional audit evidence | 2026-12-07T12:03:28.697Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `5c3d4c4a` | Multi-dimensional audit evidence | 2026-12-07T12:15:17.959Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `7dd21b83` | Multi-dimensional audit evidence | 2026-12-07T12:15:27.565Z |

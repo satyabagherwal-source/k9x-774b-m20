@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T12:03:38.064Z",
+  "last_updated": "2026-12-07T12:15:36.570Z",
   "total_verified_learnings": 9248,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31889,
+  "total_items": 31895,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "1383d5ae",
-      "content_hash": "bef06f8b635a8ad3743a6f49d144d882c6c0c494f0c708bd985685096c20f749",
+      "source_version": "7dd21b83",
+      "content_hash": "e56b77839b2e6d4a383044ecb6d5887336192657ba0917e1ddc2f43a3d7bb19e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:53:55.139Z"
+      "persisted_at": "2026-12-07T12:15:28.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "1383d5ae",
-      "content_hash": "9c053a6e5365a866bf5e76b311cdee4826c538b62a507e875ab07c63c3e5b524",
+      "source_version": "7dd21b83",
+      "content_hash": "5282304c37d022974e2cd90baf74a50fde6248a224dba9e08f4719b0e5f0c73a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:53:55.749Z"
+      "persisted_at": "2026-12-07T12:15:28.691Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7aee4a3d65a5a986d13c91894d4d07ca607941f8e16323c8f21577775852c79",
+      "content_hash": "4c3b71e3bdf848d18d0bcf9885cd3c39c1cce1560c398c90fbb3f5d8448b138c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:54:05.024Z"
+      "persisted_at": "2026-12-07T12:15:34.548Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "364906df6f9b64661700cf3be409fa1fa8d3d559d28cdad5f65fd4746eb7e082",
+      "content_hash": "8ca0359582a1851314f0db3a496a50e54b458ff63de27635bc7ec43bc8f0439d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:54:05.660Z"
+      "persisted_at": "2026-12-07T12:15:34.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -221058,9 +221058,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb136e44367adc057033e51301b1bd7a792724d7222e066ad4edb21f64be16dd",
+      "content_hash": "b704d82a685244d551feeba993c5caf6d974dc414a4b4f066372305967c9d308",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T08:17:50.771Z"
+      "persisted_at": "2026-12-07T12:15:36.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221070,9 +221070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "194e1d8a3495e3a26766cb2abddf0d761df5f1734995b3507e67ad8fd4b41a7e",
+      "content_hash": "57128ba98e2d81af9c364173bb5f9ea9aee2419ac59d1b637bdf2775c56aae0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T08:17:51.059Z"
+      "persisted_at": "2026-12-07T12:15:36.570Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -223012,8 +223012,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "1383d5ae",
-      "content_hash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
+      "source_version": "7dd21b83",
+      "content_hash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223416,6 +223416,11 @@
           "number": 12699,
           "title": "keep a live peer's ring entry when an outbound dial to it fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12748,
+          "title": "send large summary-first reconciles through the full-state driver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223423,7 +223428,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T04:53:54.006Z",
+      "verified_at": "2026-12-07T12:15:27.178Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241599,8 +241604,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "b2417adc",
-      "content_hash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
+      "source_version": "5c3d4c4a",
+      "content_hash": "1c313759dbf801938ea9cfbf3f55ede7b21f8f33859fcba9beaa2c8ab5248c65",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -241688,6 +241693,11 @@
           "number": 12505,
           "title": "[Python] CSV: expose pad_short_rows parse option in Python",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12747,
+          "title": "[C++][Parquet] Fix mismatched reader casts in column_reader_test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241695,7 +241705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:30:30.195Z",
+      "verified_at": "2026-12-07T12:15:17.573Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241737,10 +241747,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "b2417adc",
-      "content_hash": "87cb8df9416ed5693e4ff3ff4354e7a8bf87736d542abf14b16d74672c310c42",
+      "source_version": "5c3d4c4a",
+      "content_hash": "c5e051b3fd9f254a6ff82c93162d111dff4248c3848099a07601e0531dd79a83",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T01:30:31.470Z"
+      "persisted_at": "2026-12-07T12:15:18.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -241749,10 +241759,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "b2417adc",
-      "content_hash": "d79a59644fb801090ec25cc7a1a4d6e59ebcd5d0603c4b569e9206217d772a9c",
+      "source_version": "5c3d4c4a",
+      "content_hash": "ca5f446531dc4bdcbe2fb28f53c077e7604538fe40d5d01473b009a96d6b1cfa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:30:31.865Z"
+      "persisted_at": "2026-12-07T12:15:19.027Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -241947,9 +241957,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e14ac915fc1f6156e9cbba695636cabc4cd948247c78fa7a196eaf90cd0e4330",
+      "content_hash": "3562f8b6dcf73aa75fe861cb1d91ee68f96ba0898c053876cd0fc653071abf46",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T01:30:39.902Z"
+      "persisted_at": "2026-12-07T12:15:32.906Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -241959,9 +241969,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "44c0bd96de1ad7f1f30cf5cd42d5fcda11a64a61c8641853cb1d71e752da7850",
+      "content_hash": "3cb8272e446ca9a287bf4f24481310bdafef05e04fbe736eccb1f0fcb17d59d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:30:40.248Z"
+      "persisted_at": "2026-12-07T12:15:33.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -359054,13 +359064,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CIX7-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HE4S-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "151e1cc1ed4ef2121dfb3e364ea07369cd921765797b32014b50a29744fb9cd6",
+      "content_hash": "66b21bfa516fc73d98a764a8bc789767278b387e7deb7336ce200a942258b132",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:43:49.196Z"
+      "persisted_at": "2026-12-07T12:15:35.884Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -443185,6 +443195,82 @@
       "content_hash": "aed3c39e3b4a846843ee14b0decaef13e3b598fe6cada1bc055a8ef58b6b5f2a",
       "domain_letter": "A",
       "persisted_at": "2026-12-07T12:03:35.075Z"
+    },
+    "rule-12747": {
+      "learning_id": "rule-12747",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12747,
+      "title": "[C++][Parquet] Fix mismatched reader casts in column_reader_test",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "5c3d4c4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:15:17.573Z"
+    },
+    "candidate_directive-c-parquet-fix-mismatched-reader-casts-in-column_reader_test": {
+      "item_id": "candidate_directive-c-parquet-fix-mismatched-reader-casts-in-column_reader_test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H0LX-c-parquet-fix-mismatched-reader-casts-in-column_reader_test.md",
+      "title": "[C++][Parquet] Fix mismatched reader casts in column_reader_test",
+      "repository": "apache/arrow",
+      "source_version": "5c3d4c4a",
+      "content_hash": "431928dedd2b03bacc69d7e40c45e11ecc4896137d528d3841a775f7e64c33f2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T12:15:18.359Z"
+    },
+    "rule-12748": {
+      "learning_id": "rule-12748",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12748,
+      "title": "send large summary-first reconciles through the full-state driver",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "7dd21b83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T12:15:27.178Z"
+    },
+    "candidate_directive-send-large-summary-first-reconciles-through-the-full-state-driver": {
+      "item_id": "candidate_directive-send-large-summary-first-reconciles-through-the-full-state-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H80W-send-large-summary-first-reconciles-through-the-full-state-driver.md",
+      "title": "send large summary-first reconciles through the full-state driver",
+      "repository": "freenet/freenet-core",
+      "source_version": "7dd21b83",
+      "content_hash": "27ea8e71c4f25f6867d08fc2ac9823b56e3f697bd98cefbd17ffad5439c496b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T12:15:27.975Z"
+    },
+    "candidate_directive-minor-c-parquet-fix-mismatched-reader-casts-in-column_reader_test": {
+      "item_id": "candidate_directive-minor-c-parquet-fix-mismatched-reader-casts-in-column_reader_test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HBJW-minor-c-parquet-fix-mismatched-reader-casts-in-column_reader_test.md",
+      "title": "MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fbb51d59afb66c1be1f27063519fb7b82a56fdd457e0d925af994c6188f3fcda",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T12:15:32.541Z"
+    },
+    "candidate_directive-put-send-large-summary-first-reconciles-through-the-full-state-driver": {
+      "item_id": "candidate_directive-put-send-large-summary-first-reconciles-through-the-full-state-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HCU3-put-send-large-summary-first-reconciles-through-the-full-state-driver.md",
+      "title": "put): send large summary-first reconciles through the full-state driver",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8999392fa6d60c3e987cd26863bdc0035d47b6265bbaeefc4b7f44aeaf608aa4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T12:15:34.210Z"
     }
   },
   "ai-builder-brain": {

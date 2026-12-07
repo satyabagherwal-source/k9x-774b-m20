@@ -16854,3 +16854,5 @@
 | `CYCLE-20261207-1KQL` | `2026-12-07T12:03:17.949Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12745` | Yes (`b192a45e...`) |
 | `CYCLE-20261207-1O5V` | `2026-12-07T12:03:22.387Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12746` | Yes (`d71d3245...`) |
 | `CYCLE-20261207-1T0Y` | `2026-12-07T12:03:28.690Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`0678fa93...`) |
+| `CYCLE-20261207-H0AQ` | `2026-12-07T12:15:17.954Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12747` | Yes (`1c313759...`) |
+| `CYCLE-20261207-H7PK` | `2026-12-07T12:15:27.560Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12748` | Yes (`65b48831...`) |

@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "1383d5ae",
+    "sourceVersion": "7dd21b83",
     "license": "NOASSERTION",
-    "contentHash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
-    "lastHarvestedAt": "2026-12-07T04:53:54.390Z",
+    "contentHash": "65b488310db344cbaa7deab6368a913a2fff96cdae7c07c51f6b98fcf3f4e3bf",
+    "lastHarvestedAt": "2026-12-07T12:15:27.565Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "b2417adc",
+    "sourceVersion": "5c3d4c4a",
     "license": "Apache-2.0",
-    "contentHash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
-    "lastHarvestedAt": "2026-12-06T01:30:30.599Z",
+    "contentHash": "1c313759dbf801938ea9cfbf3f55ede7b21f8f33859fcba9beaa2c8ab5248c65",
+    "lastHarvestedAt": "2026-12-07T12:15:17.959Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
