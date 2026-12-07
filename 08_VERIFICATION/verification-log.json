@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-YEXH",
-    "timestamp": "2026-12-05T01:41:38.453Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "adbdae25b7e9ab27f77547d4e9f40054cfa009199cd72f1d3db0ac10a6a1017e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-YGQO",
-    "timestamp": "2026-12-05T01:41:40.800Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-B766",
-    "timestamp": "2026-12-05T01:51:34.926Z",
-    "repository": "KRAFTON/Raon-1-mini",
-    "learningId": "learn-huggingface-krafton-raon-1-mini",
-    "contentHash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-PE2B",
     "timestamp": "2026-12-05T02:02:37.043Z",
     "repository": "sand-ai/MAGI-2-preview",
@@ -7490,6 +7445,51 @@
     "repository": "topgrade-rs/topgrade",
     "learningId": "learn-github-topgrade-rs-topgrade",
     "contentHash": "09584ec43befe11e8d6d8370e59c234c205ccdd2b28e33cc772bcea6aa693e5a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-P73A",
+    "timestamp": "2026-12-07T04:53:46.150Z",
+    "repository": "scrapy/scrapy",
+    "learningId": "learn-github-scrapy-scrapy",
+    "contentHash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-PAQA",
+    "timestamp": "2026-12-07T04:53:50.866Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-PDG0",
+    "timestamp": "2026-12-07T04:53:54.384Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

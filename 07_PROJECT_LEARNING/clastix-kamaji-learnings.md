@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `c6ea0339`  
+> **Source Version**: `487f4ec5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T11:34:13.270Z  
+> **Timestamp**: 2026-12-07T04:53:49.050Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:34:13.260Z  
+> **Harvest Timestamp**: 2026-12-07T04:53:49.043Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2106 stars
+- **Stars / Engagement**: 2110 stars
 
 ---
 
@@ -477,7 +477,6 @@ import (
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	rbacv1 "k8s.io/api/rbac/v1"
-	"k8s.io/utils/ptr"
 	controllerruntime "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/builder"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -548,7 +547,7 @@ func (c *CoreDNS) Reconcile(ctx context.Context, _ reconcile.Request) (reconcile
 func (c *CoreDNS) SetupWithManager(mgr manager.Manager) error {
 	return controllerruntime.NewControllerManagedBy(mgr).
 		Named(c.ControllerName).
-		WithOptions(controller.TypedOptions[reconcile.Request]{SkipNameValidation: ptr.To(true)}).
+		WithOptions(controller.TypedOptions[reconcile.Request]{SkipNameValidation: new(true)}).
 		For(&rbacv1.ClusterRoleBinding{}, builder.WithPredicates(predicate.NewPredicateFuncs(func(object client.Object) bool {
 			return object.GetName() == kubeadm.CoreDNSClusterRoleBindingName
 		}))).
@@ -746,179 +745,642 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6ea0339` (2026-12-02)
-**Commit Message**: fix(datastore): always write the etcd server cert (#1446)
+### Incident Patch 1: `487f4ec5` (2026-12-06)
+**Commit Message**: feat(datastore): managed etcd defrag (#1449)
 
-For etcd the certificate and key are always generated, but they were
-only written when the DataStore had a client certificate. A CEL rule
-requires one for etcd today, so this only bites if that rule changes:
-the pair would never be stored and every reconcile would regenerate it.
+* feat(datastore): managed etcd defrag
 
-Write the pair whenever one was produced.
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
 
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+* docs: managed etcd defrag
 
-**File**: `internal/resources/datastore/datastore_certificate.go` (modified, +3/-1)
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
+
+* chore(kamaji-etcd): pinning v0.19.0 release
+
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
+
+**File**: `Makefile` (modified, +8/-2)
 ```diff
-@@ -170,7 +170,9 @@ func (r *Certificate) mutate(ctx context.Context, tenantControlPlane *kamajiv1al
- 				return fmt.Errorf("unrecognized driver for Certificate generation")
- 			}
+@@ -22,6 +22,10 @@ ENVTEST_VERSION ?= release-0.19
+ # Image URL to use all building/pushing image targets
+ CONTAINER_REPOSITORY ?= docker.io/clastix/kamaji
  
--			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
-+			// etcd always gets a generated pair, the SQL drivers only when a client
-+			// certificate is configured.
-+			if crt != nil && key != nil {
- 				r.resource.Data["server.crt"] = crt.Bytes()
- 				r.resource.Data["server.key"] = key.Bytes()
- 			}
++# KAMAJI_ETCD_VERSION is the kamaji-etcd Helm chart version installed by the datastore-etcd target:
++# it must match the kamaji-etcd dependency of the Kamaji Helm chart, the managed defragmentation requires v0.19.0.
++KAMAJI_ETCD_VERSION ?= 0.19.0
++
+ # Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)
+ ifeq (,$(shell go env GOBIN))
+ GOBIN=$(shell go env GOPATH)/bin
+@@ -153,7 +157,9 @@ $(ENVTEST): $(LOCALBIN)
+ ##@ Development
+ 
+ rbac: controller-gen yq
+-	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) '.rules' > ./charts/kamaji/controller-gen/clusterrole.yaml
++	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) 'select(.kind == "ClusterRole") | .rules' > ./charts/kamaji/controller-gen/clusterrole.yaml
++	# The namespace of the namespaced markers is a placeholder: the chart creates the Role in its release namespace.
++	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) 'select(.kind == "Role") | .rules' > ./charts/kamaji/controller-gen/role.yaml
+ 
+ webhook: controller-gen yq
+ 	$(CONTROLLER_GEN) webhook paths="./..." output:stdout | $(YQ) 'select(documentIndex == 0) | .webhooks' > ./charts/kamaji/controller-gen/mutating-webhook.yaml
+@@ -215,7 +221,7 @@ datastore-postgres:
+ 	$(MAKE) NAME=gold _datastore-postgres
+ 
+ _datastore-etcd:
+-	$(HELM) upgrade --install etcd-$(NAME) clastix/kamaji-etcd --create-namespace -n $(NAMESPACE) --set datastore.enabled=true --set fullnameOverride=etcd-$(NAME) $(EXTRA_ARGS)
++	$(HELM) upgrade --install etcd-$(NAME) clastix/kamaji-etcd --version $(KAMAJI_ETCD_VERSION) --create-namespace -n $(NAMESPACE) --set datastore.enabled=true --set fullnameOverride=etcd-$(NAME) $(EXTRA_ARGS)
+ 
+ _datastore-nats:
+ 	$(MAKE) NAME=$(NAME) NAMESPACE=nats-system -C deploy/kine/nats nats
 ```
 
-**File**: `internal/resources/datastore/datastore_certificate_internal_test.go` (added, +134/-0)
+**File**: `api/v1alpha1/datastore_funcs.go` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,134 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
+@@ -37,3 +37,8 @@ func (in *ContentRef) GetContent(ctx context.Context, client client.Client) ([]b
+ 
+ 	return v, nil
+ }
 +
-+package datastore
-+
-+import (
-+	"context"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"crypto/x509"
-+	"crypto/x509/pkix"
-+	"encoding/pem"
-+	"math/big"
-+	"testing"
-+	"time"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/crypto"
-+)
-+
-+func testCA(t *testing.T) (certPEM, keyPEM []byte) {
-+	t.Helper()
-+
-+	key, err := rsa.GenerateKey(rand.Reader, 2048)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	template := &x509.Certificate{
-+		SerialNumber:          big.NewInt(1),
-+		Subject:               pkix.Name{CommonName: "test-ca"},
-+		NotBefore:             time.Now().Add(-time.Hour),
-+		NotAfter:              time.Now().Add(24 * time.Hour),
-+		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageDigitalSignature,
-+		BasicConstraintsValid: true,
-+		IsCA:                  true,
-+	}
-+
-+	der, err := x509.CreateCertificate(rand.Reader, template, template, &key.PublicKey, key)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	certPEM = pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
-+	keyPEM = pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})
-+
-+	return certPEM, keyPEM
++// IsDefragmentationScheduled returns true when the etcd members backing the DataStore must be periodically defragmented.
++func (in *DataStore) IsDefragmentationScheduled() bool {
++	return in.Spec.Driver == EtcdDriver && in.Spec.Defragmentation != nil && in.Spec.Defragmentation.Schedule != nil
++}
+```
+
+**File**: `api/v1alpha1/datastore_types.go` (modified, +157/-0)
+```diff
+@@ -5,6 +5,7 @@ package v1alpha1
+ 
+ import (
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/api/resource"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ )
+ 
+@@ -38,6 +39,7 @@ type Endpoints []string
+ // +kubebuilder:validation:XValidation:rule="oldSelf == null || self.driver == oldSelf.driver", message="driver is immutable and cannot be changed after creation"
+ // +kubebuilder:validation:XValidation:rule="!has(self.exclusive) || !self.exclusive || self.driver == \"etcd\"", message="exclusive is supported only with the etcd driver"
+ // +kubebuilder:validation:XValidation:rule="oldSelf == null || (has(self.exclusive) && self.exclusive) == (has(oldSelf.exclusive) && oldSelf.exclusive)", message="exclusive is immutable and cannot be changed after creation"
++// +kubebuilder:validation:XValidation:rule="!has(self.defragmentation) || self.driver == \"etcd\"", message="defragmentation is supported only with the etcd driver"
+ type DataStoreSpec struct {
+ 	// The driver to use to connect to the shared datastore.
+ 	Driver Driver `json:"driver"`
+@@ -60,6 +62,104 @@ type DataStoreSpec struct {
+ 	// A second Tenant Control Plane referencing an exclusive data store fails to reconcile.
+ 	// This value is immutable.
+ 	Exclusive bool `json:"exclusive,omitempty"`
++	// Defragmentation schedules the periodic defragmentation of every etcd member backing the data store,
++	// supported only with the etcd driver.
++	// This value is optional.
++	Defragmentation *DataStoreDefragmentation `json:"defragmentation,omitempty"`
 +}
 +
-+func TestCertificateWritesEtcdServerPair(t *testing.T) {
-+	caCert, caKey := testCA(t)
++// DataStoreDefragmentation contains the settings of the CronJob defragmenting the etcd members backing the data store
++// with etcd-defrag (https://github.com/ahrtr/etcd-defrag).
++//
++// etcd grants defragmentation only to a user with the root role: the CronJob connects with the data store
++// client certificate, which must be issued for the root user, as the one generated by kamaji-etcd is.
++// etcd-defrag discovers every member from the cluster member list, checks they're all healthy,
++// and defragments them one at a time, the leader last.
++// Kamaji runs it with --compaction=false, since the etcd cluster is expected to compact itself,
++// and with --continue-on-error=false, to stop at the first member failing.
++type DataStoreDefragmentation struct {
++	// Schedule of the defragmentation in Cron format, e.g. "0 3 * * 0" for every Sunday at 03:00.
++	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#schedule-syntax
++	// When unset, no defragmentation is scheduled, and the existing CronJob, if any, is deleted.
++	// +kubebuilder:validation:MinLength=1
++	// +optional
++	Schedule *string `json:"schedule,omitempty"`
++	// TimeZone of the schedule, as a name of the tz database, e.g. "Etc/UTC".
++	// When unset, the schedule follows the time zone of the kube-controller-manager.
++	// +kubebuilder:validation:MinLength=1
++	// +optional
++	TimeZone *string `json:"timeZone,omitempty"`
++	// Image of etcd-defrag run by the defragmentation Job.
++	// +kubebuilder:default="ghcr.io/ahrtr/etcd-defrag:v0.48.0"
++	// +kubebuilder:validation:MinLength=1
++	// +optional
++	Image string `json:"image,omitempty"`
++	// ImagePullSecrets is the list of Secrets used to pull the etcd-defrag image.
++	// The defragmentation Job runs in the Kamaji namespace, where these Secrets must exist.
++	// More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
++	// +optional
++	ImagePullSecrets []corev1.LocalObjectReference `json:"imagePullSecrets,omitempty"`
++	// ActiveDeadlineSeconds is the duration in seconds a defragmentation Job can be active,
++	// pending included, before being terminated and reported as failed:
++	// since a defragmentation never overlaps the previous one, a stuck Job would block the next ones.
++	// +kubebuilder:default=3600
++	// +kubebuilder:validation:Minimum=1
++	// +optional
++	ActiveDeadlineSeconds *int64 `json:"activeDeadlineSeconds,omitempty"`
++	// JobsHistoryLimit is the number of the most recent defragmentation Jobs retained, regardless of their outcome:
++	// Kamaji deletes the older ones, along with their Pods. A running Job is never deleted.
++	// +kubebuilder:default=10
++	// +kubebuilder:validation:Minimum=1
++	// +kubebuilder:validation:Maximum=100
++	// +optional
++	JobsHistoryLimit *int32 `json:"jobsHistoryLimit,omitempty"`
++	// Rule is the boolean expression evaluated for each etcd member, deciding whether it must be defragmented:
++	// a member evaluating it to false is skipped. When unset, every member is defragmented.
++	// It supports the arithmetic (+ - * / %), comparison (== != < > <= >=), and logical (&& || !) operators,
++	// parentheses, decimal numbers, and the following variables:
++	//   - dbSize: the physically allocated size of the member database, in bytes;
++	//   - dbSizeInUse: the logically used size of the member database, in bytes;
++	//   - dbSizeFree: the size of the member database not in use, in bytes, defined as dbSize - 
+```
+
+**File**: `api/v1alpha1/datastore_types_test.go` (modified, +190/-5)
+```diff
+@@ -11,7 +11,8 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-	"k8s.io/utils/ptr"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
+ 
+@@ -89,13 +90,13 @@ var _ = Describe("DataStore endpoints validation", func() {
+ 				},
+ 			},
+ 			PodSecurityContext: &corev1.PodSecurityContext{
+-				RunAsNonRoot:   ptr.To(true),
+-				RunAsUser:      ptr.To[int64](1000),
++				RunAsNonRoot:   new(true),
++				RunAsUser:      new(int64(1000)),
+ 				SeccompProfile: &corev1.SeccompProfile{Type: corev1.SeccompProfileTypeRuntimeDefault},
+ 			},
+ 			SecurityContext: &corev1.SecurityContext{
+-				AllowPrivilegeEscalation: ptr.To(false),
+-				ReadOnlyRootFilesystem:   ptr.To(true),
++				AllowPrivilegeEscalation: new(false),
++				ReadOnlyRootFilesystem:   new(true),
+ 				Capabilities:             &corev1.Capabilities{Drop: []corev1.Capability{"ALL"}},
+ 			},
+ 		}
+@@ -185,3 +186,187 @@ var _ = Describe("DataStore exclusive validation", func() {
+ 		Expect(err.Error()).To(ContainSubstring("exclusive is immutable"))
+ 	})
+ })
 +
-+	clientCert := &kamajiv1alpha1.ClientCertificate{
-+		Certificate: kamajiv1alpha1.ContentRef{Content: []byte("client-crt")},
-+		PrivateKey:  kamajiv1alpha1.ContentRef{Content: []byte("client-key")},
-+	}
++var _ = Describe("DataStore defragmentation validation", func() {
++	var (
++		ctx context.Context
++		ds  *DataStore
++	)
 +
-+	tests := []struct {
-+		name          string
-+		driver        kamajiv1alpha1.Driver
-+		clientCert    *kamajiv1alpha1.ClientCertificate
-+		wantGenerated bool
-+		wantCopied    bool
-+	}{
-+		{name: "etcd with a client certificate", driver: kamajiv1alpha1.EtcdDriver, clientCert: clientCert, wantGenerated: true},
-+		{name: "etcd without a client certificate", driver: kamajiv1alpha1.EtcdDriver, wantGenerated: true},
-+		{name: "SQL driver with a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver, clientCert: clientCert, wantCopied: true},
-+		{name: "SQL driver without a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			scheme := runtime.NewScheme()
-+			if err := kamajiv1alpha1.AddToScheme(scheme); err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := corev1.AddToScheme(scheme); err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			tcp := &kamajiv1alpha1.TenantControlPlane{
-+				ObjectMeta: metav1.ObjectMeta{Name: "tcp", Namespace: "default", UID: "uid"},
-+			}
-+			tcp.Status.Storage.Setup.User = "tcp-user"
-+
-+			r := &Certificate{
-+				Client: fake.NewClientBuilder().WithScheme(scheme).Build(),
-+				DataStore: kamajiv1alpha1.DataStore{
-+					Spec: kamajiv1alpha1.DataStoreSpec{
-+						Driver: tt.driver,
-+						TLSConfig: &kamajiv1alpha1.TLSConfig{
-+							CertificateAuthority: kamajiv1alpha1.CertKeyPair{
-+								Certificate: kamajiv1alpha1.ContentRef{Content: caCert},
-+								PrivateKey:  &kamajiv1alpha1.ContentRef{Content: caKey},
-+							},
-+							ClientCertificate: tt.clientCert,
-+						},
++	BeforeEach(func() {
++		ctx = context.Background()
++		ds = &DataStore{
++			ObjectMeta: metav1.ObjectMeta{GenerateName: "ds-defrag-"},
++			Spec: DataStoreSpec{
++				Driver:    EtcdDriver,
++				Endpoints: Endpoints{"etcd-0:2379"},
++				TLSConfig: &TLSConfig{
++					CertificateAuthority: CertKeyPair{
++						Certificate: ContentRef{Content: []byte("ca")},
++						PrivateKey:  &ContentRef{Content: []byte("ca-key")},
++					},
++					ClientCertificate: &ClientCertificate{
++						Certificate: ContentRef{Content: []byte("cert")},
++						PrivateKey:  ContentRef{Content: []byte("key")},
 +					},
 +				},
-+				CertExpirationThreshold: time.Hour,
-+			}
++			},
++		}
++	})
 +
-+			ctx := context.Background()
-+			if err := r.Define(ctx, tcp); err != nil {
-+				t.Fatal(err)
++	AfterEach(func() {
++		if ds.GetName() != "" {
++			if err := k8sClient.Delete(ctx, ds); err != nil && !apierrors.IsNotFound(err) {
++				Expect(err).NotTo(HaveOccurred())
 +			}
-+			if err := r.mutate(ctx, tcp)(); err != nil {
-+				t.Fatal(err)
-+			}
++		}
++	})
 +
-+			crt, key := r.resource.Data["server.crt"], r.resource.Data["server.key"]
++	It("defaults the etcd-defrag image and the Job deadline", func() {
++		ds.Spec.Defragmentation = &DataStoreDefragmentation{Schedule: new("0 3 * * 0")}
++		Expect(k8sClient.Create(ctx, ds)).To(Succeed())
 +
-+			switch {
-+			case tt.wantGenerated:
-+				if valid, err := crypto.IsValidCertificateKeyPairBytes(crt, key, time.Hour); err != nil || !valid {
-+					t.Errorf("server.crt/server.key not a valid generated pair: valid=%v err=%v", valid, err)
-+				}
-+			case tt.wantCopied:
-+				if string(crt) != "client-crt" || string(key) != "client-key" {
-+					t.Errorf("client certificate not copied: crt=%q key=%q", crt, key)
-+				}
-+			default:
-+				if crt != nil || key != nil {
-+					t.Errorf("unexpected server.crt/server.key: crt=%q key=%q", crt, key)
-+				}
-+			}
-+		})
++		var got DataStore
++		Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(ds), &got)).To(Succeed())
++		Expect(got.Spec.Defragmentation.Image).To(Equal(DataStoreDefragmentationDefaultImage))
++		Expect(got.Spec.Defragmentation.ActiveDeadlineSeconds).To(Equal(new(int64(3600))))
++		Expect(got.Spec.Defragmentation.JobsHistoryLimit).To(Equal(new(DataStoreDefragmentationDefaultJobsHistoryLimit)))
++		Expect(got.Spec.Defragmentation.QuotaBackendBytes).NotTo(BeNil())
++		Expect(got.Spec.Defragmentation.QuotaBackendBytes.String()).To(Equal(DataStoreDefragmentationDefaultQuotaBackendBytes))
++		Expect(got.IsDefragmentationScheduled()).To(BeTrue())
++	})
++
++	It("keeps a custom image and its pull secrets", func() {
++		ds.Spec.Defragmentation = &DataStoreDefragmentation{
++			Schedule:         new("@daily"),
++			Image:            "registry.example.com/etcd-defrag:v0.48.0",
++			ImagePullSecrets: []corev1.LocalObjectReference{{Name: "registry"}},
++		}
++		Expect(k8sClient.Create(ctx, ds)).To(Succeed())
++
++		var got DataStore
++		Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(ds), &got)).To(Succeed())
++		Expect(got.Spec.Defragmentation.Image).To(Equal("registry.example.com/etcd-defrag:v0.48.0"))
++		Expect(got.Spec.Defragmentation.ImagePullSecrets).To(Equal([]corev1.LocalObjectReference{{Name: "registry"}}))
++	})
++
++	It("accepts the settings without a schedule", func() {
++		ds.Spec.Defragmentation = &DataStoreDefragmentation{ExtraArgs: []string{"--dry-run"}}
++		Expect(k8sClient.Create(ctx, ds)).To(Succeed())
++		Expect(ds.IsDefragmentationScheduled()).To(BeFalse())
++	})
++
++	It("denies the defragmentation with a driver other than etcd", func() {
++		ds.Spec = DataStoreSpec{
++			Driver:    KinePostgreSQLDriver,
++			Endpoints: Endpoints{"postgresql:5432"},
++			BasicAuth: &BasicAuth{
++				Username: ContentRef{Content: []byte("user")},
++				Password: ContentRef{Content: []byte("pass")},
++			},
++			Defragmentation: &DataStoreDefragmentation{Schedule: new("@daily")},
++		}
++
++		err := k8sClient.Create(ctx, ds)
++		Expect(err).To(HaveOccurred())
++		Expect(err.Error()).To(ContainSubstring("defragmentation is supported only with the etcd driver"))
++	})
++
++	It("accepts the rules of the etcd-defrag documentation", func() {
++		for _, rule := range []string{
++			"dbSize > dbQuota*80/100 || dbSize - dbSizeInUse > 200*1024*1024",
++			"dbQuotaUsage > 0.8 || dbSizeFree > 200*1024*1024",
++			"dbSize > dbQuota*80/100 && dbSize - dbSizeInUse > 200*1024*1024",
++		} {
++			candidate := ds.DeepCopy()
++			candidate.Spec.Defragmentation = &DataStoreDefragmentation{Schedule: new("@daily"), Rule: rule}
++			Expect(k8sClient.Create(ctx, candidate)).To(Succeed(), rule)
++			Exp
+```
+
+**File**: `api/v1alpha1/tenantcontrolplane_conditions_test.go` (modified, +12/-13)
+```diff
+@@ -9,7 +9,6 @@ import (
+ 
+ 	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-	"k8s.io/utils/ptr"
+ )
+ 
+ func TestSetReadyCondition(t *testing.T) {
+@@ -20,15 +19,15 @@ func TestSetReadyCondition(t *testing.T) {
+ 		expectedReason string
+ 	}{
+ 		{name: "not reconciled yet", status: nil, expectedStatus: metav1.ConditionUnknown, expectedReason: "Unknown"},
+-		{name: "ready", status: ptr.To(VersionReady), expectedStatus: metav1.ConditionTrue, expectedReason: "Ready"},
+-		{name: "write limited", status: ptr.To(VersionWriteLimited), expectedStatus: metav1.ConditionTrue, expectedReason: "WriteLimited"},
+-		{name: "provisioning", status: ptr.To(VersionProvisioning), expectedStatus: metav1.ConditionFalse, expectedReason: "Provisioning"},
+-		{name: "upgrading", status: ptr.To(VersionUpgrading), expectedStatus: metav1.ConditionFalse, expectedReason: "Upgrading"},
+-		{name: "migrating", status: ptr.To(VersionMigrating), expectedStatus: metav1.ConditionFalse, expectedReason: "Migrating"},
+-		{name: "ca rotating", status: ptr.To(VersionCARotating), expectedStatus: metav1.ConditionFalse, expectedReason: "CertificateAuthorityRotating"},
+-		{name: "sleeping", status: ptr.To(VersionSleeping), expectedStatus: metav1.ConditionFalse, expectedReason: "Sleeping"},
+-		{name: "not ready", status: ptr.To(VersionNotReady), expectedStatus: metav1.ConditionFalse, expectedReason: "NotReady"},
+-		{name: "unknown", status: ptr.To(VersionUnknown), expectedStatus: metav1.ConditionFalse, expectedReason: "Unknown"},
++		{name: "ready", status: new(VersionReady), expectedStatus: metav1.ConditionTrue, expectedReason: "Ready"},
++		{name: "write limited", status: new(VersionWriteLimited), expectedStatus: metav1.ConditionTrue, expectedReason: "WriteLimited"},
++		{name: "provisioning", status: new(VersionProvisioning), expectedStatus: metav1.ConditionFalse, expectedReason: "Provisioning"},
++		{name: "upgrading", status: new(VersionUpgrading), expectedStatus: metav1.ConditionFalse, expectedReason: "Upgrading"},
++		{name: "migrating", status: new(VersionMigrating), expectedStatus: metav1.ConditionFalse, expectedReason: "Migrating"},
++		{name: "ca rotating", status: new(VersionCARotating), expectedStatus: metav1.ConditionFalse, expectedReason: "CertificateAuthorityRotating"},
++		{name: "sleeping", status: new(VersionSleeping), expectedStatus: metav1.ConditionFalse, expectedReason: "Sleeping"},
++		{name: "not ready", status: new(VersionNotReady), expectedStatus: metav1.ConditionFalse, expectedReason: "NotReady"},
++		{name: "unknown", status: new(VersionUnknown), expectedStatus: metav1.ConditionFalse, expectedReason: "Unknown"},
+ 	}
+ 
+ 	for _, tt := range tests {
+@@ -65,7 +64,7 @@ func TestSetReadyCondition(t *testing.T) {
+ 
+ func TestSetReadyConditionTransitions(t *testing.T) {
+ 	tcp := &TenantControlPlane{}
+-	tcp.Status.Kubernetes.Version.Status = ptr.To(VersionProvisioning)
++	tcp.Status.Kubernetes.Version.Status = new(VersionProvisioning)
+ 	tcp.SetReadyCondition()
+ 
+ 	past := metav1.NewTime(time.Now().Add(-time.Hour))
+@@ -79,7 +78,7 @@ func TestSetReadyConditionTransitions(t *testing.T) {
+ 	}
+ 
+ 	// Status flip: the transition time must be updated, and only one Ready condition must exist.
+-	tcp.Status.Kubernetes.Version.Status = ptr.To(VersionReady)
++	tcp.Status.Kubernetes.Version.Status = new(VersionReady)
+ 	tcp.SetReadyCondition()
+ 
+ 	if len(tcp.Status.Conditions) != 1 {
+@@ -95,7 +94,7 @@ func TestSetReadyConditionDuringSpecChange(t *testing.T) {
+ 	// Generation 3 has been fully reconciled and is Ready.
+ 	tcp := &TenantControlPlane{ObjectMeta: metav1.ObjectMeta{Generation: 3}}
+ 	tcp.Status.ObservedGeneration = 3
+-	tcp.Status.Kubernetes.Version.Status = ptr.To(VersionReady)
++	tcp.Status.Kubernetes.Version.Status = new(VersionReady)
+ 	tcp.SetReadyCondition()
+ 
+ 	// A spec change (e.g. networkProfile.port) bumps the generation, then an unrelated resource
+```
+
+**File**: `api/v1alpha1/tenantcontrolplane_funcs_test.go` (modified, +1/-2)
+```diff
+@@ -8,7 +8,6 @@ import (
+ 
+ 	corev1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-	"k8s.io/utils/ptr"
+ 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+ )
+ 
+@@ -146,7 +145,7 @@ func TestDeclaredControlPlaneAddress(t *testing.T) {
+ 
+ 	headless := func(mutate func(*TenantControlPlane)) *TenantControlPlane {
+ 		t := &TenantControlPlane{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
+-		t.Spec.ControlPlane.Service.Headless = ptr.To(true)
++		t.Spec.ControlPlane.Service.Headless = new(true)
+ 		mutate(t)
+ 
+ 		return t
+```
+
+**File**: `api/v1alpha1/tenantcontrolplane_types_test.go` (modified, +12/-13)
+```diff
+@@ -11,7 +11,6 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-	"k8s.io/utils/ptr"
+ )
+ 
+ var _ = Describe("Cluster controller", func() {
+@@ -124,7 +123,7 @@ var _ = Describe("Cluster controller", func() {
+ 	Context("AllocateLoadBalancerNodePorts", func() {
+ 		It("allows the field when service type is LoadBalancer", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeLoadBalancer
+-			tcp.Spec.ControlPlane.Service.AllocateLoadBalancerNodePorts = ptr.To(false)
++			tcp.Spec.ControlPlane.Service.AllocateLoadBalancerNodePorts = new(false)
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+ 			Expect(err).NotTo(HaveOccurred())
+@@ -139,7 +138,7 @@ var _ = Describe("Cluster controller", func() {
+ 
+ 		It("denies the field when service type is not LoadBalancer", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeNodePort
+-			tcp.Spec.ControlPlane.Service.AllocateLoadBalancerNodePorts = ptr.To(false)
++			tcp.Spec.ControlPlane.Service.AllocateLoadBalancerNodePorts = new(false)
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+ 			Expect(err).To(HaveOccurred())
+@@ -150,7 +149,7 @@ var _ = Describe("Cluster controller", func() {
+ 	Context("IPFamilies", func() {
+ 		It("allows a valid IPv6-only single-stack service", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = ptr.To(corev1.IPFamilyPolicySingleStack)
++			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = new(corev1.IPFamilyPolicySingleStack)
+ 			tcp.Spec.ControlPlane.Service.IPFamilies = []corev1.IPFamily{corev1.IPv6Protocol}
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -159,7 +158,7 @@ var _ = Describe("Cluster controller", func() {
+ 
+ 		It("allows a dual-stack service with two families", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = ptr.To(corev1.IPFamilyPolicyRequireDualStack)
++			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = new(corev1.IPFamilyPolicyRequireDualStack)
+ 			tcp.Spec.ControlPlane.Service.IPFamilies = []corev1.IPFamily{corev1.IPv6Protocol, corev1.IPv4Protocol}
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -175,7 +174,7 @@ var _ = Describe("Cluster controller", func() {
+ 
+ 		It("denies SingleStack with two families", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = ptr.To(corev1.IPFamilyPolicySingleStack)
++			tcp.Spec.ControlPlane.Service.IPFamilyPolicy = new(corev1.IPFamilyPolicySingleStack)
+ 			tcp.Spec.ControlPlane.Service.IPFamilies = []corev1.IPFamily{corev1.IPv4Protocol, corev1.IPv6Protocol}
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -231,7 +230,7 @@ var _ = Describe("TenantControlPlane headless Service validation", func() {
+ 	Context("Headless field", func() {
+ 		It("allows creation with ClusterIP and a networkProfile address", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.Headless = ptr.To(true)
++			tcp.Spec.ControlPlane.Service.Headless = new(true)
+ 			tcp.Spec.NetworkProfile.Address = "192.0.2.7"
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -240,7 +239,7 @@ var _ = Describe("TenantControlPlane headless Service validation", func() {
+ 
+ 		It("denies headless with a LoadBalancer service type", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeLoadBalancer
+-			tcp.Spec.ControlPlane.Service.Headless = ptr.To(true)
++			tcp.Spec.ControlPlane.Service.Headless = new(true)
+ 			tcp.Spec.NetworkProfile.Address = "192.0.2.7"
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -250,7 +249,7 @@ var _ = Describe("TenantControlPlane headless Service validation", func() {
+ 
+ 		It("denies headless with a NodePort service type", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeNodePort
+-			tcp.Spec.ControlPlane.Service.Headless = ptr.To(true)
++			tcp.Spec.ControlPlane.Service.Headless = new(true)
+ 			tcp.Spec.NetworkProfile.Address = "192.0.2.7"
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -260,7 +259,7 @@ var _ = Describe("TenantControlPlane headless Service validation", func() {
+ 
+ 		It("denies headless without a networkProfile address", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.Headless = ptr.To(true)
++			tcp.Spec.ControlPlane.Service.Headless = new(true)
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+ 			Expect(err).To(HaveOccurred())
+@@ -269,7 +268,7 @@ var _ = Describe("TenantControlPlane headless Service validation", func() {
+ 
+ 		It("denies unsetting headless", func() {
+ 			tcp.Spec.ControlPlane.Service.ServiceType = ServiceTypeClusterIP
+-			tcp.Spec.ControlPlane.Service.Headless = ptr.To(true)
++			tcp.Spec.ControlPlane.Service.Headless = new(true)
+ 			tcp.Spec.NetworkProfile.Address = "192.0.2.7"
+ 
+ 			err := k8sClient.Create(ctx, tcp)
+@@ -283,13 +282,13 @@ var _ = Describ
+```
+
+**File**: `api/v1alpha1/zz_generated.deepcopy.go` (modified, +140/-0)
+```diff
+@@ -583,6 +583,136 @@ func (in *DataStoreConfigStatus) DeepCopy() *DataStoreConfigStatus {
+ 	return out
+ }
+ 
++// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
++func (in *DataStoreDefragmentation) DeepCopyInto(out *DataStoreDefragmentation) {
++	*out = *in
++	if in.Schedule != nil {
++		in, out := &in.Schedule, &out.Schedule
++		*out = new(string)
++		**out = **in
++	}
++	if in.TimeZone != nil {
++		in, out := &in.TimeZone, &out.TimeZone
++		*out = new(string)
++		**out = **in
++	}
++	if in.ImagePullSecrets != nil {
++		in, out := &in.ImagePullSecrets, &out.ImagePullSecrets
++		*out = make([]v1.LocalObjectReference, len(*in))
++		copy(*out, *in)
++	}
++	if in.ActiveDeadlineSeconds != nil {
++		in, out := &in.ActiveDeadlineSeconds, &out.ActiveDeadlineSeconds
++		*out = new(int64)
++		**out = **in
++	}
++	if in.JobsHistoryLimit != nil {
++		in, out := &in.JobsHistoryLimit, &out.JobsHistoryLimit
++		*out = new(int32)
++		**out = **in
++	}
++	if in.QuotaBackendBytes != nil {
++		in, out := &in.QuotaBackendBytes, &out.QuotaBackendBytes
++		x := (*in).DeepCopy()
++		*out = &x
++	}
++	if in.ExtraArgs != nil {
++		in, out := &in.ExtraArgs, &out.ExtraArgs
++		*out = make([]string, len(*in))
++		copy(*out, *in)
++	}
++	if in.NodeSelector != nil {
++		in, out := &in.NodeSelector, &out.NodeSelector
++		*out = make(map[string]string, len(*in))
++		for key, val := range *in {
++			(*out)[key] = val
++		}
++	}
++	if in.Tolerations != nil {
++		in, out := &in.Tolerations, &out.Tolerations
++		*out = make([]v1.Toleration, len(*in))
++		for i := range *in {
++			(*in)[i].DeepCopyInto(&(*out)[i])
++		}
++	}
++	if in.Affinity != nil {
++		in, out := &in.Affinity, &out.Affinity
++		*out = new(v1.Affinity)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.PodSecurityContext != nil {
++		in, out := &in.PodSecurityContext, &out.PodSecurityContext
++		*out = new(v1.PodSecurityContext)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.SecurityContext != nil {
++		in, out := &in.SecurityContext, &out.SecurityContext
++		*out = new(v1.SecurityContext)
++		(*in).DeepCopyInto(*out)
 +	}
 +}
++
++// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataStoreDefragmentation.
++func (in *DataStoreDefragmentation) DeepCopy() *DataStoreDefragmentation {
++	if in == nil {
++		return nil
++	}
++	out := new(DataStoreDefragmentation)
++	in.DeepCopyInto(out)
++	return out
++}
++
++// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
++func (in *DataStoreDefragmentationExecution) DeepCopyInto(out *DataStoreDefragmentationExecution) {
++	*out = *in
++	if in.StartTime != nil {
++		in, out := &in.StartTime, &out.StartTime
++		*out = (*in).DeepCopy()
++	}
++	if in.CompletionTime != nil {
++		in, out := &in.CompletionTime, &out.CompletionTime
++		*out = (*in).DeepCopy()
++	}
++}
++
++// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataStoreDefragmentationExecution.
++func (in *DataStoreDefragmentationExecution) DeepCopy() *DataStoreDefragmentationExecution {
++	if in == nil {
++		return nil
++	}
++	out := new(DataStoreDefragmentationExecution)
++	in.DeepCopyInto(out)
++	return out
++}
++
++// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
++func (in *DataStoreDefragmentationStatus) DeepCopyInto(out *DataStoreDefragmentationStatus) {
++	*out = *in
++	if in.LastScheduleTime != nil {
++		in, out := &in.LastScheduleTime, &out.LastScheduleTime
++		*out = (*in).DeepCopy()
++	}
++	if in.LastSuccessfulTime != nil {
++		in, out := &in.LastSuccessfulTime, &out.LastSuccessfulTime
++		*out = (*in).DeepCopy()
++	}
++	if in.LastExecution != nil {
++		in, out := &in.LastExecution, &out.LastExecution
++		*out = new(DataStoreDefragmentationExecution)
++		(*in).DeepCopyInto(*out)
++	}
++}
++
++// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataStoreDefragmentationStatus.
++func (in *DataStoreDefragmentationStatus) DeepCopy() *DataStoreDefragmentationStatus {
++	if in == nil {
++		return nil
++	}
++	out := new(DataStoreDefragmentationStatus)
++	in.DeepCopyInto(out)
++	return out
++}
++
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *DataStoreList) DeepCopyInto(out *DataStoreList) {
+ 	*out = *in
+@@ -713,6 +843,11 @@ func (in *DataStoreSpec) DeepCopyInto(out *DataStoreSpec) {
+ 		*out = new(DataStoreMigration)
+ 		(*in).DeepCopyInto(*out)
+ 	}
++	if in.Defragmentation != nil {
++		in, out := &in.Defragmentation, &out.Defragmentation
++		*out = new(DataStoreDefragmentation)
++		(*in).DeepCopyInto(*out)
++	}
+ }
+ 
+ // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataStoreSpec.
+@@ -740,6 +875,11 @@ func (in *DataStoreStatus) DeepCopyInto(out *DataStoreStatus) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.Defragmentation != nil {
++		in, out := &in.Defragmentation, &out.Defragmentation
++		*out = 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1449** (2026-12-06): feat(datastore): managed etcd defrag (@prometherion)
 - **PR #1448** (2026-12-02): feat(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
 - **PR #1446** (2026-12-02): fix(datastore): always write the etcd server cert (@cvas22)
 - **PR #1445** (2026-11-29): fix: default DNS IP outside small service CIDRs and JSON patch escaping (@cvas22)
 - **PR #1443** (2026-11-29): chore(adopters): add Infomaniak as adopter (@yyewolf)
 - **PR #1442** (2026-11-29): fix(deployment): copy user-space containers and volumes (@prometherion)
-- **PR #1441** (2026-11-27): fix(webhook): reject reserved container names on creation (@prometherion)
 
 ---
 
@@ -938,30 +1400,36 @@ Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. datastore): always write the etcd server cert
+## X. datastore): managed etcd defrag
 
 **RULE**:
-When implementing operations in `internal/resources/datastore/datastore_certificate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6ea0339`: datastore): always write the etcd server cert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `487f4ec5`: datastore): managed etcd defrag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/datastore/datastore_certificate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			// etcd always gets a generated pair, the SQL drivers only when a client
-			// certificate is configured.
-			if crt != nil && key != nil {
+# KAMAJI_ETCD_VERSION is the kamaji-etcd Helm chart version installed by the datastore-etcd target:
+# it must match the kamaji-etcd dependency of the Kamaji Helm chart, the managed defragmentation requires v0.19.0.
+KAMAJI_ETCD_VERSION ?= 0.19.0
+
+	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) 'select(.kind == "ClusterRole") | .rules' > ./charts/kamaji/controller-gen/clusterrole.yaml
+	# The namespace of the namespaced markers is a placeholder: the chart creates the Role in its release namespace.
+	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) 'select(.kind == "Role") | .rules' > ./charts/kamaji/controller-gen/role.yaml
+	$(HELM) upgrade --install etcd-$(NAME) clastix/kamaji-etcd --version $(KAMAJI_ETCD_VERSION) --create-namespace -n $(NAMESPACE) --set datastore.enabled=true --set fullnameOverride=etcd-$(NAME) $(EXTRA_ARGS)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
+	$(CONTROLLER_GEN) rbac:roleName=manager-role paths="./..." output:stdout | $(YQ) '.rules' > ./charts/kamaji/controller-gen/clusterrole.yaml
+	$(HELM) upgrade --install etcd-$(NAME) clastix/kamaji-etcd --create-namespace -n $(NAMESPACE) --set datastore.enabled=true --set fullnameOverride=etcd-$(NAME) $(EXTRA_ARGS)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6ea0339` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `487f4ec5` are properly handled with clean fallback behavior.

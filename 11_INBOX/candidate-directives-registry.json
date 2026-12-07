@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T04:32:26.289Z",
+  "last_updated": "2026-12-07T04:54:04.695Z",
   "directives": [
     {
       "id": "CD-001",
@@ -116882,6 +116882,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-013618-bump-version-number.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-PIRY",
+      "directive_title": "Bump the github-actions group across 1 directory with 3 updates",
+      "source_repo": "scrapy-scrapy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PIRY-bump-the-github-actions-group-across-1-directory-with-3-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PB23",
+      "directive_title": "managed etcd defrag",
+      "source_repo": "clastix/kamaji",
+      "source_commit": "487f4ec5",
+      "staged_file": "11_INBOX/candidate-directives/CD-PB23-managed-etcd-defrag.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PDRI",
+      "directive_title": "keep a live peer's ring entry when an outbound dial to it fails",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "1383d5ae",
+      "staged_file": "11_INBOX/candidate-directives/CD-PDRI-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DF959E",
+      "directive_title": "Bump the github-actions group across 1 directory with 3 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "scrapy-scrapy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DF959E-bump-the-github-actions-group-across-1-d.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-PK9I",
+      "directive_title": "datastore): managed etcd defrag",
+      "source_repo": "clastix-kamaji-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PK9I-datastore-managed-etcd-defrag.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PLE8",
+      "directive_title": "ring): keep a live peer's ring entry when an outbound dial to it fails",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PLE8-ring-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
     }
   ]
 }

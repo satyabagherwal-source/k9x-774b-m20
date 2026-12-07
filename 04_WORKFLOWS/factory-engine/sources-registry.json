@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T04:32:20.907Z",
-    "lastVerified": "2026-12-07T04:32:20.907Z",
+    "lastChecked": "2026-12-07T04:53:58.627Z",
+    "lastVerified": "2026-12-07T04:53:58.627Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T04:01:39.512Z",
+    "lastChecked": "2026-12-07T04:53:51.763Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T04:01:39.512Z"
+    "lastVerified": "2026-12-07T04:53:51.763Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1023,9 +1023,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-06T02:11:27.036Z",
+    "lastChecked": "2026-12-07T04:53:49.493Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-06T02:11:27.036Z"
+    "lastVerified": "2026-12-07T04:53:49.493Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1258,14 +1258,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T23:23:42.002Z",
-    "lastVerified": "2026-12-06T23:23:42.002Z",
+    "lastChecked": "2026-12-07T04:53:52.596Z",
+    "lastVerified": "2026-12-07T04:53:52.596Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
+    "contentHash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4613,22 +4613,21 @@
     "revisionIdentifier": "56b85271"
   },
   "clastix-kamaji": {
-    "name": "kamaji",
+    "name": "clastix/kamaji",
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T03:47:07.560Z",
-    "lastVerified": "2026-12-06T03:47:07.560Z",
+    "lastChecked": "2026-12-07T04:53:49.043Z",
+    "lastVerified": "2026-12-07T04:53:49.043Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+    "contentHash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c6ea0339"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "typedb-typedb": {
     "name": "typedb",
@@ -6291,9 +6290,9 @@
   "brianegan-flutter_architecture_samples": {
     "name": "flutter_architecture_samples",
     "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
-    "lastChecked": "2026-12-04T09:10:05.173Z",
+    "lastChecked": "2026-12-07T04:53:41.562Z",
     "revisionIdentifier": "d898d132",
-    "lastVerified": "2026-12-04T09:10:05.173Z"
+    "lastVerified": "2026-12-07T04:53:41.562Z"
   },
   "kcl-lang-kcl": {
     "name": "kcl",
@@ -7435,8 +7434,8 @@
     "officialUrl": "https://github.com/medialab/xan",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T20:32:22.877Z",
-    "lastVerified": "2026-12-05T20:32:22.877Z",
+    "lastChecked": "2026-12-07T04:53:36.617Z",
+    "lastVerified": "2026-12-07T04:53:36.617Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-medialab-xan",
@@ -10565,13 +10564,13 @@
     "officialUrl": "https://github.com/scrapy/scrapy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T00:17:45.042Z",
-    "lastVerified": "2026-12-03T00:17:45.042Z",
+    "lastChecked": "2026-12-07T04:53:44.122Z",
+    "lastVerified": "2026-12-07T04:53:44.122Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-scrapy-scrapy",
-    "contentHash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
-    "promotedRulesCount": 0,
+    "contentHash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",

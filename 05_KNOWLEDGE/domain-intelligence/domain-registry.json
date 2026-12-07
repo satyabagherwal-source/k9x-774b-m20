@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T04:32:26.566Z",
+  "last_updated": "2026-12-07T04:54:05.024Z",
   "total_records": 3550,
   "domains": {
     "A": {
@@ -10916,8 +10916,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "c9ed00ba59fb79cc33650f66fa904b1d2eb1494fad2f68266aad75d41e98a7df",
-      "created_at": "2026-12-06T23:23:44.156Z"
+      "content_hash": "bef06f8b635a8ad3743a6f49d144d882c6c0c494f0c708bd985685096c20f749",
+      "created_at": "2026-12-07T04:53:55.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10994,8 +10994,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "ffdc3eebf36743a57f76c4e8a87a65e77ad2606a2ff644a114b1d931fe4849b6",
-      "created_at": "2026-12-06T23:23:48.007Z"
+      "content_hash": "b7aee4a3d65a5a986d13c91894d4d07ca607941f8e16323c8f21577775852c79",
+      "created_at": "2026-12-07T04:54:05.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -24472,8 +24472,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "17cf212d2b3196e4e0caebe2288b365c3f16798be74380dd32ccf737b83879cf",
-      "created_at": "2026-12-03T11:34:15.435Z"
+      "content_hash": "ddbf5cd5981f97eaf453157a6551739ea3d56a17dd2eaa4bebc5f6bd400346db",
+      "created_at": "2026-12-07T04:53:51.637Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -24481,8 +24481,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "81b16c61ef57acf1b8147dcb2b66cd209f0f05e9b7bdd9ab2c55493e96145020",
-      "created_at": "2026-12-03T11:34:23.211Z"
+      "content_hash": "5f7bbdd10e08800bb75912b0458a0dc5c836ce101bb6f95440e5419f55fbdcc7",
+      "created_at": "2026-12-07T04:54:03.565Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -25312,8 +25312,8 @@
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "repository": "scrapy/scrapy",
-      "content_hash": "62e9ffe0337448aaf6613ffcce628c04fccc1f52d8f629729d47fad00d886461",
-      "created_at": "2026-12-03T00:17:46.034Z"
+      "content_hash": "c53e78dfa31fa1c8c88917d3c63be9479a53d9d1ab38e35d77f49ba36aece673",
+      "created_at": "2026-12-07T04:53:46.955Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants",
@@ -25321,8 +25321,8 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-learnings-technical-construction-intelligence-scrapy-scrapy-learni.md",
       "repository": "scrapy-scrapy-learnings",
-      "content_hash": "0ec4110d8e938cac600ec24630d6e0a177f81d2c818ad2941319e077693ee61a",
-      "created_at": "2026-12-03T00:18:25.361Z"
+      "content_hash": "1caa05e620c11979f9b2c196b04413951ea14e71b9a23681e2a8748e066c1a22",
+      "created_at": "2026-12-07T04:54:01.630Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants",

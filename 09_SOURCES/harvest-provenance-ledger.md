@@ -16831,3 +16831,6 @@ Every entry in this ledger must capture:
 | `learn-github-bytepioneer-ai-codex-host` | `https://github.com/BytePioneer-AI/codex-host` | `84bc0489` | Multi-dimensional audit evidence | 2026-12-07T04:01:26.052Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `bd21f6e2` | Multi-dimensional audit evidence | 2026-12-07T04:21:48.642Z |
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `94310bd7` | Multi-dimensional audit evidence | 2026-12-07T04:32:11.380Z |
+| `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `d890731b` | Multi-dimensional audit evidence | 2026-12-07T04:53:46.157Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `487f4ec5` | Multi-dimensional audit evidence | 2026-12-07T04:53:50.872Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1383d5ae` | Multi-dimensional audit evidence | 2026-12-07T04:53:54.390Z |

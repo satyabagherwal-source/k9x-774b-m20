@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "a8a74779",
+    "sourceVersion": "1383d5ae",
     "license": "NOASSERTION",
-    "contentHash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
-    "lastHarvestedAt": "2026-12-06T23:23:43.588Z",
+    "contentHash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
+    "lastHarvestedAt": "2026-12-07T04:53:54.390Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "c6ea0339",
+    "sourceVersion": "487f4ec5",
     "license": "Apache-2.0",
-    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
-    "lastHarvestedAt": "2026-12-03T11:34:14.884Z",
+    "contentHash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
+    "lastHarvestedAt": "2026-12-07T04:53:50.872Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -9083,10 +9083,10 @@
     "repository": "scrapy/scrapy",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy/scrapy",
-    "sourceVersion": "7cfd3359",
+    "sourceVersion": "d890731b",
     "license": "BSD-3-Clause",
-    "contentHash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
-    "lastHarvestedAt": "2026-12-03T00:17:45.770Z",
+    "contentHash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
+    "lastHarvestedAt": "2026-12-07T04:53:46.157Z",
     "learningId": "learn-github-scrapy-scrapy"
   },
   "krzysztofzablocki-inject": {

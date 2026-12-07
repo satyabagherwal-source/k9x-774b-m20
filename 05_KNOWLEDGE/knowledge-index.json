@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T04:32:26.836Z",
+  "last_updated": "2026-12-07T04:54:05.660Z",
   "total_verified_learnings": 9243,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31742,
+  "total_items": 31750,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "a8a74779",
-      "content_hash": "c9ed00ba59fb79cc33650f66fa904b1d2eb1494fad2f68266aad75d41e98a7df",
+      "source_version": "1383d5ae",
+      "content_hash": "bef06f8b635a8ad3743a6f49d144d882c6c0c494f0c708bd985685096c20f749",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:23:44.156Z"
+      "persisted_at": "2026-12-07T04:53:55.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a8a74779",
-      "content_hash": "94277ed9b7f714c686dc648a0de467483c5a45c8ca1603da1ef3566dde0ac8ae",
+      "source_version": "1383d5ae",
+      "content_hash": "9c053a6e5365a866bf5e76b311cdee4826c538b62a507e875ab07c63c3e5b524",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:23:44.409Z"
+      "persisted_at": "2026-12-07T04:53:55.749Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffdc3eebf36743a57f76c4e8a87a65e77ad2606a2ff644a114b1d931fe4849b6",
+      "content_hash": "b7aee4a3d65a5a986d13c91894d4d07ca607941f8e16323c8f21577775852c79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T23:23:48.007Z"
+      "persisted_at": "2026-12-07T04:54:05.024Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cc018c5f22fd1ee279d27b632bc9bd085bad91070c26218a48b57d63c7d8adf",
+      "content_hash": "364906df6f9b64661700cf3be409fa1fa8d3d559d28cdad5f65fd4746eb7e082",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:23:48.253Z"
+      "persisted_at": "2026-12-07T04:54:05.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222972,8 +222972,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "a8a74779",
-      "content_hash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
+      "source_version": "1383d5ae",
+      "content_hash": "a358e07b3ad40065207efaefd3227585b8899abc55c96f9e9c146ca1bb90f5e3",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223371,6 +223371,11 @@
           "number": 12670,
           "title": "replace unwritable auto-update lockout files instead of failing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12699,
+          "title": "keep a live peer's ring entry when an outbound dial to it fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223378,7 +223383,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T23:23:43.268Z",
+      "verified_at": "2026-12-07T04:53:54.006Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263268,8 +263273,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "c6ea0339",
-      "content_hash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+      "source_version": "487f4ec5",
+      "content_hash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -263312,6 +263317,11 @@
           "number": 11982,
           "title": "always write the etcd server cert",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12698,
+          "title": "managed etcd defrag",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263319,7 +263329,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:34:14.555Z",
+      "verified_at": "2026-12-07T04:53:50.488Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263361,10 +263371,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "c6ea0339",
-      "content_hash": "17cf212d2b3196e4e0caebe2288b365c3f16798be74380dd32ccf737b83879cf",
+      "source_version": "487f4ec5",
+      "content_hash": "ddbf5cd5981f97eaf453157a6551739ea3d56a17dd2eaa4bebc5f6bd400346db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T11:34:15.435Z"
+      "persisted_at": "2026-12-07T04:53:51.637Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -263373,10 +263383,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "c6ea0339",
-      "content_hash": "53363320e9084dee637f1296c3b0a31b530b2fa1d0c596ed552e5ea5bfbadacd",
+      "source_version": "487f4ec5",
+      "content_hash": "892cea9cb07370f8b5d903d0770c59a3936017335a46d1c6e282e2521a2ecf65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:34:15.679Z"
+      "persisted_at": "2026-12-07T04:53:51.963Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -263398,9 +263408,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "81b16c61ef57acf1b8147dcb2b66cd209f0f05e9b7bdd9ab2c55493e96145020",
+      "content_hash": "5f7bbdd10e08800bb75912b0458a0dc5c836ce101bb6f95440e5419f55fbdcc7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T11:34:23.211Z"
+      "persisted_at": "2026-12-07T04:54:03.565Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -263410,9 +263420,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7f013abf86ae1ab1acb40482193db8f027ec27ce8a2ace3415c57523b04fe11",
+      "content_hash": "a27912723b3dfc200f1fd9ec0b206b590ee1bdef8c74ccfa73bdb7d21ce597ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:34:23.471Z"
+      "persisted_at": "2026-12-07T04:54:03.902Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -267945,8 +267955,8 @@
       "slug": "scrapy-scrapy",
       "platform": "github",
       "source_url": "https://github.com/scrapy/scrapy",
-      "source_version": "7cfd3359",
-      "content_hash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
+      "source_version": "d890731b",
+      "content_hash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
       "dossier_path": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "promoted_rules": [
@@ -267969,6 +267979,11 @@
           "number": 10980,
           "title": "Ignore sitemaps without a root element instead of raising StopIteration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12697,
+          "title": "Bump the github-actions group across 1 directory with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267976,7 +267991,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:17:45.515Z",
+      "verified_at": "2026-12-07T04:53:45.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268018,10 +268033,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "repository": "scrapy/scrapy",
-      "source_version": "7cfd3359",
-      "content_hash": "62e9ffe0337448aaf6613ffcce628c04fccc1f52d8f629729d47fad00d886461",
+      "source_version": "d890731b",
+      "content_hash": "c53e78dfa31fa1c8c88917d3c63be9479a53d9d1ab38e35d77f49ba36aece673",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:17:46.034Z"
+      "persisted_at": "2026-12-07T04:53:46.955Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy",
@@ -268030,10 +268045,10 @@
       "relative_path": "08_VERIFICATION/scrapy-scrapy-verification-protocol-empirical-defect-shield-for-scrapy-scrapy.md",
       "title": "Verification Protocol: Empirical Defect Shield for scrapy/scrapy",
       "repository": "scrapy/scrapy",
-      "source_version": "d2052b86",
-      "content_hash": "4cdedc8e4f9077a3a8ac7b0fe6ccba027657121a3fe297e73ab878115ddec30d",
+      "source_version": "d890731b",
+      "content_hash": "f61cd9a6497a2cdde958dbfd798d740707ca680906b500cf20ab76bff89d89d9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:54:39.949Z"
+      "persisted_at": "2026-12-07T04:53:47.316Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings",
@@ -268055,9 +268070,9 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ec4110d8e938cac600ec24630d6e0a177f81d2c818ad2941319e077693ee61a",
+      "content_hash": "1caa05e620c11979f9b2c196b04413951ea14e71b9a23681e2a8748e066c1a22",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:18:25.361Z"
+      "persisted_at": "2026-12-07T04:54:01.630Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings",
@@ -268067,9 +268082,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapy-scrapy-learnings",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d08ebf71ed9b27df1e89e1e07ba166c696a85550641ba0baf825ea3d435805bf",
+      "content_hash": "bbcc0c32879fe45215b76f2bcc855d6e6ad7b4bc8f3b7dcfcb3d0dcf2228a804",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:55:26.358Z"
+      "persisted_at": "2026-12-07T04:54:01.980Z"
     },
     "rule-8738": {
       "learning_id": "rule-8738",
@@ -342392,10 +342407,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "42912e7a",
-      "content_hash": "0afa2f19c28f672196beb358fe1cb3cb7100ddc452b6859b2d9326b488b72a08",
+      "source_version": "1383d5ae",
+      "content_hash": "469cad33c7664ebe88c254e59aed35535a7a06104fffac7ddb185775a69da2f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T02:45:01.850Z"
+      "persisted_at": "2026-12-07T04:53:55.461Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -342429,9 +342444,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b61f48f4eaf9d9afb686194c72f2fad35bbeed1e9886f3632c7bcea88e4b2494",
+      "content_hash": "0c77390a5cb8ba97023032190052f53eefd876f28f0ab975a63a0fec5627c06c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:40:17.579Z"
+      "persisted_at": "2026-12-07T04:54:05.374Z"
     },
     "rule-10131": {
       "learning_id": "rule-10131",
@@ -440994,6 +441009,108 @@
       "content_hash": "6806343d38bd99bea8fb1f967a9a0dfa04a0c13d0cb07c411d73948215a72db7",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T04:32:22.547Z"
+    },
+    "rule-12697": {
+      "learning_id": "rule-12697",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12697,
+      "title": "Bump the github-actions group across 1 directory with 3 updates",
+      "source_url": "https://github.com/scrapy/scrapy",
+      "source_version": "d890731b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T04:53:45.764Z"
+    },
+    "candidate_directive-bump-the-github-actions-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-github-actions-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PIRY-bump-the-github-actions-group-across-1-directory-with-3-updates.md",
+      "title": "Bump the github-actions group across 1 directory with 3 updates",
+      "repository": "scrapy-scrapy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17e8ea33831bc58ba2a871c129d3dbfc7650875d8e605c9d8c619d1225d36c19",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:54:01.301Z"
+    },
+    "rule-12698": {
+      "learning_id": "rule-12698",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12698,
+      "title": "managed etcd defrag",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "487f4ec5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T04:53:50.488Z"
+    },
+    "candidate_directive-managed-etcd-defrag": {
+      "item_id": "candidate_directive-managed-etcd-defrag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PB23-managed-etcd-defrag.md",
+      "title": "managed etcd defrag",
+      "repository": "clastix/kamaji",
+      "source_version": "487f4ec5",
+      "content_hash": "85b1d6861d04fa67326a26266538b7a9611479346b506c540e6fb6c5e2eff136",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T04:53:51.292Z"
+    },
+    "rule-12699": {
+      "learning_id": "rule-12699",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12699,
+      "title": "keep a live peer's ring entry when an outbound dial to it fails",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "1383d5ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T04:53:54.006Z"
+    },
+    "candidate_directive-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails": {
+      "item_id": "candidate_directive-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PDRI-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails.md",
+      "title": "keep a live peer's ring entry when an outbound dial to it fails",
+      "repository": "freenet/freenet-core",
+      "source_version": "1383d5ae",
+      "content_hash": "c0d2088a99c0885efe92b3f6b666cf10a7b36e9683dc97d0656d52e85bf824c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:53:54.806Z"
+    },
+    "candidate_directive-datastore-managed-etcd-defrag": {
+      "item_id": "candidate_directive-datastore-managed-etcd-defrag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PK9I-datastore-managed-etcd-defrag.md",
+      "title": "datastore): managed etcd defrag",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b715dc762f104ee2318d460962b85fef6434aac60bb3b00508037bcf8f3888e9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-07T04:54:03.223Z"
+    },
+    "candidate_directive-ring-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails": {
+      "item_id": "candidate_directive-ring-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLE8-ring-keep-a-live-peer-s-ring-entry-when-an-outbound-dial-to-it-fails.md",
+      "title": "ring): keep a live peer's ring entry when an outbound dial to it fails",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "003c1f79b272dd5f670c9bcabec4190a0b8b22c5842eab6ff57221ad85bcaefb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T04:54:04.695Z"
     }
   },
   "ai-builder-brain": {

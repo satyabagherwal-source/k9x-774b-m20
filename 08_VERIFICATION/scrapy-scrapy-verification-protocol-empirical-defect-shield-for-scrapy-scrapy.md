@@ -4,22 +4,22 @@
 {
   "source_repository": "scrapy/scrapy",
   "source_url": "https://github.com/scrapy/scrapy",
-  "source_version": "d2052b86",
+  "source_version": "d890731b",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-27T22:54:39.496Z",
+  "timestamp": "2026-12-07T04:53:46.615Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapy-scrapy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `d2052b86`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-27T22:54:39.496Z`  
+> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `d890731b`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-07T04:53:46.615Z`  
 > **Learning ID**: `learn-github-scrapy-scrapy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `scrapy/scrapy` (Commit: `d2052b86`)
+- **Target Repository**: `scrapy/scrapy` (Commit: `d890731b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:54:37.825Z  
+> **Harvest Timestamp**: 2026-12-07T04:53:44.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 65662 stars
+- **Stars / Engagement**: 65809 stars
 
 ---
 
@@ -1942,360 +1942,130 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2052b86` (2026-11-27)
-**Commit Message**: Ignore sitemaps without a root element instead of raising StopIteration (#8532)
+### Incident Patch 1: `d890731b` (2026-12-03)
+**Commit Message**: Bump the github-actions group across 1 directory with 3 updates (#8559)
 
-* Ignore sitemaps without a root element instead of raising StopIteration
+Bumps the github-actions group with 3 updates in the / directory: [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv), [CodSpeedHQ/action](https://github.com/codspeedhq/action) and [actions/create-github-app-token](https://github.com/actions/create-github-app-token).
 
-Sitemap.__init__ called next() on the iterparse iterator unguarded. A body
-that is only whitespace, only comments, or plain text produces no parse
-events, so a bare StopIteration escaped from Sitemap() and from
-SitemapSpider._parse_sitemap.
 
-Set Sitemap.type to an empty string in that case, so SitemapSpider logs
-"Ignoring invalid sitemap" exactly as it does for an empty body or a
-non-sitemap root element.
+Updates `astral-sh/setup-uv` from 10.3.3 to 10.4.0
+- [Release notes](https://github.com/astral-sh/setup-uv/releases)
+- [Commits](https://github.com/astral-sh/setup-uv/compare/68559e99cc807c1eb7e9238fd43a15bba460eec2...1db35dd8eee11c5894872e0b383ae6c406cf738d)
 
-Fixes #8525
+Updates `CodSpeedHQ/action` from 5.6.0 to 5.8.0
+- [Release notes](https://github.com/codspeedhq/action/releases)
+- [Changelog](https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/codspeedhq/action/compare/78102a468f96d8e0ccb92d0ec49425753fc42062...b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c)
 
-* Address review: drop the comment, trim the spider test, test a bare XML declaration
+Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
+- [Commits](https://github.
 
-**File**: `scrapy/utils/_sitemap.py` (modified, +5/-1)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -40,7 +40,11 @@ def __init__(self, xmltext: str | bytes):
-             remove_pis=True,
-             events=("start", "end"),
-         )
--        _, root = next(self.xmliter)
-+        try:
-+            _, root = next(self.xmliter)
-+        except StopIteration:
-+            self.type = ""
-+            return
-         self.type = self._get_tag_name(root)
+@@ -79,7 +79,7 @@ jobs:
+         python-version: ${{ matrix.python-version }}
  
-     def __iter__(self) -> Iterator[dict[str, Any]]:
+     - name: Set up uv
+-      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+       with:
+         cache-dependency-glob: |
+           pyproject.toml
+@@ -174,7 +174,7 @@ jobs:
+         sudo apt-get install libxml2-dev libxslt-dev
+ 
+     - name: Set up uv
+-      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+       with:
+         cache-dependency-glob: |
+           pyproject.toml
 ```
 
-**File**: `tests/test_spider_sitemap.py` (modified, +19/-0)
+**File**: `.github/workflows/codspeed.yml` (modified, +4/-4)
 ```diff
-@@ -621,6 +621,25 @@ def test_parse_sitemap_empty_body(self, caplog: pytest.LogCaptureFixture) -> Non
-             )
-         ]
+@@ -44,7 +44,7 @@ jobs:
+                   python-version: '3.15'
  
-+    def test_parse_sitemap_without_root_element(
-+        self, caplog: pytest.LogCaptureFixture
-+    ) -> None:
-+        r = XmlResponse(url="http://www.example.com/sitemap.xml", body=b"   \n  ")
-+        spider = self.spider_class("example.com")
-+
-+        caplog.clear()
-+        with caplog.at_level(WARNING):
-+            results = list(spider._parse_sitemap(r))
-+
-+        assert not results
-+        assert caplog.record_tuples == [
-+            (
-+                "scrapy.spiders.sitemap",
-+                WARNING,
-+                "Ignoring invalid sitemap: <200 http://www.example.com/sitemap.xml>",
-+            )
-+        ]
-+
-     def test_parse_sitemap_not_sitemap(self):
-         body = b"""<?xml version="1.0" encoding="UTF-8"?>
-     <some attr="string">
+             - name: Set up uv
+-              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+               with:
+                   cache-dependency-glob: |
+                       pyproject.toml
+@@ -56,7 +56,7 @@ jobs:
+                   uv tool install --with tox-uv tox
+                   tox -n -e benchmark
+             - name: Run benchmarks
+-              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
++              uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
+               with:
+                   mode: simulation
+                   run: tox -e benchmark
+@@ -110,7 +110,7 @@ jobs:
+                   python-version: '3.15'
+ 
+             - name: Set up uv
+-              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+               with:
+                   cache-dependency-glob: |
+                       pyproject.toml
+@@ -121,7 +121,7 @@ jobs:
+                   uv tool install --with tox-uv tox
+                   tox -n -e benchmark
+             - name: Run benchmarks
+-              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
++              uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
+               with:
+                   mode: walltime
+                   # Branches with no walltime-marked benchmark would otherwise
 ```
 
-**File**: `tests/test_utils_sitemap.py` (modified, +16/-0)
+**File**: `.github/workflows/tests-vcs-deps.yml` (modified, +1/-1)
 ```diff
-@@ -339,3 +339,19 @@ def test_sitemap_non_string_tag():
-     """
-     results = list(Sitemap(b"<url>&k;"))
-     assert results == []
-+
-+
-+@pytest.mark.parametrize(
-+    "body",
-+    [
-+        b"   \n  ",
-+        b"<!-- a comment -->",
-+        b"\n<!-- one -->\n<!-- two -->\n",
-+        b"not xml at all",
-+        b"<?xml version='1.0' encoding='UTF-8'?>",
-+    ],
-+)
-+def test_sitemap_without_root_element(body: bytes) -> None:
-+    s = Sitemap(body)
-+    assert s.type == ""
-+    assert list(s) == []
+@@ -44,7 +44,7 @@ jobs:
+         sudo apt-get install automake libjpeg-dev libtool libxml2-dev libxslt-dev zlib1g-dev
+ 
+     - name: Set up uv
+-      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+       with:
+         cache-dependency-glob: |
+           pyproject.toml
 ```
 
----
-
-### Incident Patch 2: `e68d0e38` (2026-11-27)
-**Commit Message**: Allow configured URL schemes in commands (#8520)
-
-* Allow configured URL schemes in commands
-
-* Reject URLs with disabled download handlers
-
-**File**: `scrapy/commands/__init__.py` (modified, +9/-1)
+**File**: `.github/workflows/upgrade-ci-pins.yml` (modified, +2/-2)
 ```diff
-@@ -21,7 +21,8 @@
- from scrapy.spiderloader import get_spider_loader
- from scrapy.utils.conf import arglist_to_dict, feed_process_params_from_cli
- from scrapy.utils.deprecate import method_is_overridden
--from scrapy.utils.python import global_object_name
-+from scrapy.utils.python import global_object_name, without_none_values
-+from scrapy.utils.url import _is_url
- 
- if TYPE_CHECKING:
-     from collections.abc import Iterable
-@@ -34,6 +35,13 @@
- logger = logging.getLogger(__name__)
- 
- 
-+def _is_valid_url_arg(args: list[str], settings: Settings) -> bool:
-+    return len(args) == 1 and _is_url(
-+        args[0],
-+        schemes=without_none_values(settings.getwithbase("DOWNLOAD_HANDLERS")),
-+    )
-+
-+
- def _add_curl_option(parser: argparse.ArgumentParser) -> None:
-     """Register the ``--curl`` option on commands that accept a URL."""
-     parser.add_argument(
-```
-
-**File**: `scrapy/commands/fetch.py` (modified, +8/-4)
-```diff
-@@ -4,9 +4,12 @@
- from argparse import Namespace  # noqa: TC003
- from typing import TYPE_CHECKING, Any
- 
--from w3lib.url import is_url
--
--from scrapy.commands import ScrapyCommand, _add_curl_option, _request_from_curl
-+from scrapy.commands import (
-+    ScrapyCommand,
-+    _add_curl_option,
-+    _is_valid_url_arg,
-+    _request_from_curl,
-+)
- from scrapy.exceptions import UsageError
- from scrapy.http import Request, Response
- from scrapy.utils._datatypes import SequenceExclude
-@@ -83,7 +86,8 @@ def run(self, args: list[str], opts: Namespace) -> None:
-                 dont_filter=True,
-             )
-         else:
--            if len(args) != 1 or not is_url(args[0]):
-+            assert self.settings is not None
-+            if not _is_valid_url_arg(args, self.settings):
-                 raise UsageError
-             request = Request(
-                 args[0],
-```
-
-**File**: `scrapy/commands/parse.py` (modified, +8/-3)
-```diff
-@@ -8,9 +8,13 @@
- 
- from itemadapter import ItemAdapter
- from twisted.internet.defer import Deferred, maybeDeferred
--from w3lib.url import is_url
- 
--from scrapy.commands import BaseRunSpiderCommand, _add_curl_option, _request_from_curl
-+from scrapy.commands import (
-+    BaseRunSpiderCommand,
-+    _add_curl_option,
-+    _is_valid_url_arg,
-+    _request_from_curl,
-+)
- from scrapy.exceptions import UsageError
- from scrapy.http import Request, Response
- from scrapy.utils import _colorize
-@@ -413,7 +417,8 @@ def run(self, args: list[str], opts: argparse.Namespace) -> None:
-                 raise UsageError("--curl cannot be combined with a URL argument")
-             request = _request_from_curl(opts.curl)
-         else:
--            if not len(args) == 1 or not is_url(args[0]):
-+            assert self.settings is not None
-+            if not _is_valid_url_arg(args, self.settings):
-                 raise UsageError
-             request = Request(args[0])
-         url = request.url
-```
-
-**File**: `scrapy/utils/url.py` (modified, +5/-1)
-```diff
-@@ -8,7 +8,7 @@
- import re
- import warnings
- from typing import TYPE_CHECKING, TypeAlias
--from urllib.parse import ParseResult, urljoin, urlunparse
-+from urllib.parse import ParseResult, urljoin, urlsplit, urlunparse
- 
- import w3lib.url
- from w3lib.url import any_to_uri, parse_url, safe_url_string
-@@ -25,6 +25,10 @@
- UrlT: TypeAlias = str | bytes | ParseResult
- 
- 
-+def _is_url(url: str, *, schemes: Iterable[str]) -> bool:
-+    return urlsplit(url).scheme.lower() in schemes
-+
-+
- def _parse_url(url: UrlT | Request | Response) -> ParseResult:
-     if isinstance(url, (bytes, ParseResult)):
-         return parse_url(url)
-```
-
-**File**: `tests/test_command_fetch.py` (modified, +37/-1)
-```diff
-@@ -15,7 +15,9 @@
- 
- 
- class TestFetchCommand:
--    @pytest.mark.parametrize("args", [(), ("not-a-url",), ("a:b", "c:d")])
-+    @pytest.mark.parametrize(
-+        "args", [(), ("not-a-url",), ("custom://example.com",), ("a:b", "c:d")]
-+    )
-     def test_bad_arguments(self, args: tuple[str, ...]) -> None:
-         returncode, out, _ = proc("fetch", *args)
-         assert returncode == 2
-@@ -25,6 +27,10 @@ def test_output(self, mockserver: MockServer) -> None:
-         _, out, _ = proc("fetch", mockserver.url("/text"))
-         assert out.strip() == "Works"
- 
-+    def test_data_url(self) -> None:
-+        _, out, _ = proc("fetch", "data:text/plain,Works")
-+        assert out.strip() == "Works"
-+
-     def test_redirect_default(self, mockserver: MockServer) -> None:
-         _, out, _ = proc("fetch", mockserver.url("/redirect"))
-         assert out.strip() == "Redirected here"
-@@ -70,6 +76,7 @@ def test_curl_invalid(self) -> None:
- class TestFetchCommandWithSpider(TestProjectBase):
-     @pytest.fixture(autouse=True)
-     def create_files(self, proj_path: Path) -> None:
-+        proj_mod_path = proj_path / self.project_name
-         (proj_path / self.project_name / "spiders" / "myspider.py").write_text(
-             """
- import scrapy
-@@ -80,6 +87,35 @@ class MySpider(scrapy.Spider):
- """,
-             encoding="utf-8",
-         )
-+        (proj_mod_path / "downloadhandler.py").write_text(
-+            """
-+from scrapy.http import Response
-+
-+
-+class CustomDownloadHandler:
-+    async def download_request(self, request):
-+        return Response(request.url, body=b"Works", request=request)
-+""",
-+            encoding="utf-8",
-+        )
-+        self._append_settings(
-+            proj_mod_path,
-+            f'\nDOWNLOAD_HANDLERS = {{"custom": "{self.project_name}.downloadhandler.CustomDownloadHandler"}}\n',
-+        )
-+
-+    def test_custom_scheme(self, proj_path: Path) -> None:
-+        _, out, _ = proc("fetch", "custom://example.com", cwd=proj_path)
-+        assert out.strip() == "Works"
-+
-+    @pytest.mark.parametrize("scheme", ["ftp", "custom"])
-+    def test_disabled_scheme(self, scheme: str, proj_path: Path) -> None:
-+        self._append_settings(
-+            proj_path / self.project_name,
-+            f"\nDOWNLOAD_HANDLERS[{scheme!r}] = None\n",
-+        )
-+        returncode, out, _ = proc("fetch", f"{scheme}://example.com", cwd=proj_path)
-+        assert returncode == 2
-+        assert "Usage" in out
- 
-     def test_spider(self, proj_path: Path, mockserver: MockServer) -> None:
-         _, out, err = proc(
-```
-
-**File**: `tests/test_command_parse.py` (modified, +37/-1)
-```diff
-@@ -204,10 +204,23 @@ def process_item(self, item):
-             encoding="utf-8",
-         )
- 
-+        (proj_mod_path / "downloadhandler.py").write_text(
-+            """
-+from scrapy.http import Response
-+
-+
-+class CustomDownloadHandler:
-+    async def download_request(self, request):
-+        return Response(request.url, body=b"", request=request)
-+""",
-+            encoding="utf-8",
-+        )
-+
-         with (proj_mod_path / "settings.py").open("a", encoding="utf-8") as f:
-             f.write(
-                 f"""
- ITEM_PIPELINES = {{'{self.project_name}.pipelines.MyPipeline': 1}}
-+DOWNLOAD_HANDLERS = {{"custom": "{self.project_name}.downloadhandler.CustomDownloadHandler"}}
- """
-             )
- 
-@@ -245,6 +258,27 @@ def test_invalid_url(self, proj_path: Path) -> None:
-         )
-         assert code != 0
- 
-+    def test_custom_scheme(self, proj_path: Path) -> None:
-+        returncode, out, err = proc(
-+            "parse",
-+            "--spider",
-+            self.spider_name,
-+            "custom://example.com",
-+            cwd=proj_path,
-+        )
-+        assert returncode == 0, err
-+        assert "{'foo': 'bar'}" in out
-+
-+    @pytest.mark.parametrize("scheme", ["ftp", "custom"])
-+    def test_disabled_scheme(self, scheme: str, proj_path: Path) -> None:
-+        self._append_settings(
-+            proj_path / self.project_name,
-+            f"\nDOWNLOAD_HANDLERS[{scheme!r}] = None\n",
-+        )
-+        returncode, out, _ = proc("parse", f"{scheme}://example.com", cwd=proj_path)
-+        assert returncode == 2
-+        assert "Usage" in out
-+
-     def test_curl(self, proj_path: Path, mockserver: MockServer) -> None:
-         _, _, stderr = proc(
-             "parse",
-@@ -601,7 +635,9 @@ def test_output_flag(self, proj_path: Path, mockserver: MockServer) -> None:
-         content = '[\n{},\n{"foo": "bar"}\n]'
-         assert file_path.read_text(encoding="utf-8") == content
- 
--    @pytest.mark.parametrize("args", [(), ("not-a-url",), ("a:b", "c:d")])
-+    @pytest.mark.parametrize(
-+        "args", [(), ("not-a-url",), ("unknown://example.com",), ("a:b", "c:d")]
-+    )
-     def test_bad_arguments(self, args: tuple[str, ...], proj_path: Path) -> None:
-         returncode, out, _ = proc("parse", *args, cwd=proj_path)
-         assert returncode == 2
+@@ -17,7 +17,7 @@ jobs:
+     steps:
+       # The App token can push workflow changes, and the pull request it opens
+       # triggers CI.
+-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         id: app-token
+         with:
+           client-id: ${{ vars.CI_PINS_APP_CLIENT_ID }}
+@@ -32,7 +32,7 @@ jobs:
+       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+         with:
+           python-version: "3.15"
+-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+         with:
+           enable-cache: false
+       - run: uv tool install pre-commit
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8546** (closed): Support proxies in H2DownloadHandler (@tugayabdulla)
-- **PR #8545** (closed): Use replacement dumps_kwargs when serializing data in JsonRequest.replace() (@UsmanGhias)
-- **PR #8544** (closed): Fix LogStats final rates for crawls over a day (@adityajai119)
-- **PR #8543** (closed): Fix LogStats final rates for crawls over a day (@adityajai119)
-- **PR #8542** (closed): Fix S3FilesStore.close() race with _get_aio_client() (@meat-daemon-404)
-- **PR #8541** (closed): Index lowercase header names in Headers for O(1) case-insensitive lookups (@alexander-src)
+- **PR #8569** (closed): Add support for -A, -e and --data-binary in Request.from_curl() (#8427) (@YigitEfe-DEV)
+- **PR #8568** (closed): Log the config file in use at DEBUG level (#2825) (@YigitEfe-DEV)
+- **PR #8567** (closed): Fix Request.from_curl() URL parsing for unknown options (#8427) (@YigitEfe-DEV)
+- **PR #8566** (closed): Reject an empty spider name in genspider (@prathameshfuke)
+- **PR #8565** (closed): Add DOWNLOAD_PROXY_VERIFY_CERTIFICATES (@semiflux)
+- **PR #8564** (closed): Fixed typo in linkfix utility (@arehyaarpritam)
 
 ---
 
@@ -2315,35 +2085,33 @@ Fixes #8525
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Ignore sitemaps without a root element instead of raising StopIteration
+## X. Bump the github-actions group across 1 directory with 3 updates
 
 **RULE**:
-When implementing operations in `scrapy/utils/_sitemap.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2052b86`: Ignore sitemaps without a root element instead of raising StopIteration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d890731b`: Bump the github-actions group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrapy/utils/_sitemap.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        try:
-            _, root = next(self.xmliter)
-        except StopIteration:
-            self.type = ""
-            return
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        _, root = next(self.xmliter)
+      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2052b86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d890731b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

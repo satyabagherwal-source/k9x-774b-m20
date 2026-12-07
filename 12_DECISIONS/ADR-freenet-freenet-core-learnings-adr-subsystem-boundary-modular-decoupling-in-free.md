@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T21:40:16.892Z",
+  "timestamp": "2026-12-07T04:54:04.509Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T21:40:16.892Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T04:54:04.509Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `a57bdca7`  
+> **Source Version**: `1383d5ae`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T21:40:08.326Z  
+> **Timestamp**: 2026-12-07T04:53:52.605Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T21:40:08.320Z  
+> **Harvest Timestamp**: 2026-12-07T04:53:52.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1765,11 +1765,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6635** (2026-12-05): **fix(hosting): rate-limit resident-overhead evictions**
-  *Symptoms*: ## Problem  A drop in a peer's resident-overhead hosting budget was applied in a single eviction pass. v0.2.172 (#6527) dropped desktop budgets to their 64 MiB floor, and the largest holders deleted 4k-30k hosted copies each within minutes of upgrading, before anyone could notice. #6631 restored the budget. This PR makes sure any future budget drop, deliberate or accidental, is shed gradually instead.  ## Approach  Evictions driven by resident-overhead pressure **alone** are capped at 64 per 60-second window, **net of the contracts admitted in the same window**.  - **Net of admissions:** `evict_over_budget` also runs on every arrival. A cap on evictions alone would let a busy peer grow without bound while over budget. With the offset, each arrival is still matched by one eviction, so steady-state churn is unthrottled and only the backlog is paced. - **Not capped:** evictions where the state-byte (disk) budget is also exceeded, so disk use stays bounded; and the `Overflow` valve. - **Log volume:** while pacing, each arrival re-enters the pass. Once a window's pause has been logged, those passes log nothing. That covers the sweep-entry line, the per-victim line, and the op-scoped backstop warning, which would otherwise report every paced arrival as the pathological case. - **Telemetry:** passes stopped by the cap while still over budget are counted as `hosting_resident_overhead_eviction_deferrals_total` in the router snapshot. This is a count of passes, not contracts.  The vict
+- **Issue #6673** (2026-12-07): **ci: enforce a dependency license allowlist and crates.io-only sources**
+  *Symptoms*: ## Problem Nothing checked dependency licenses, so an AGPL-incompatible or proprietary crate could enter the tree unnoticed, and nothing stopped a git or alternate-registry dependency from bypassing crates.io (1.0 audit finding 31c; maintainer chose "adopt the allowlist").  ## Approach - `deny.toml` gets a `[licenses]` allowlist: exactly the set the current tree uses, every entry AGPL-3.0 compatible. Package counts (824 packages; counted per SPDX id across OR/AND expressions): MIT 704, Apache-2.0 572, Apache-2.0 WITH LLVM-exception 52, Zlib 28, Unlicense 19, Unicode-3.0 19, BSD-3-Clause 10, ISC 7, LGPL-3.0-only 6, MPL-2.0 5, CC0-1.0 4, MIT-0 3, BSD-2-Clause 3, BSD-1-Clause 2, LGPL-2.1-or-later 2, CDLA-Permissive-2.0 2, 0BSD 1, LGPL-3.0-or-later 1, BSL-1.0 1. Most crates are dual-licensed, so the counts overlap. No `[[licenses.clarify]]` entries were needed (ring included). - `[sources]`: `unknown-registry = "deny"`, `unknown-git = "deny"`, only the crates.io index allowed. - The check becomes BLOCKING only once the ruleset lists the context "Check bans, licenses and sources" as required: a manual step after merge. To make that safe, the `pull_request` path filter is removed, a `merge_group` trigger is added, and the context is in `REQUIRED_CONTEXTS` of `check_required_check_path_filters.py` (linter and its tests pass). - The Cargo Deny job now runs `cargo deny --locked check bans licenses sources` (same job, same `--locked`). `scripts/static-checks.sh` already runs a full `ca
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md **Files reviewed:** 14  No rule violations detected.  - **Title and commits:** The PR title and both commit subjects use the `ci:` prefix and are under 72 characters. - **Stale docs:** No `.claude/rules` file or `AGENTS.md` mentions `cargo deny check bans` or the old job name "Check banned crates". `scripts/static-checks.sh` already runs the full `cargo deny check`, so the new `licenses` and `sources` checks don't make it stale. - **Description sections:** The PR body isn't in the provided inputs, so I couldn't check it for the Problem, Solution, Testing and Fixes sections.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
 
-- **Issue #6634** (2026-12-05): **fix(client): fix Flatbuffers errors, delegate backoff, refusals, web cache**
-  *Symptoms*: Addresses four general client, delegate, and web-archive root causes and log-cleanliness issues found in production gateway and hosted peer logs (no per-delegate or per-contract special cases):  1. **Flatbuffers `ClientError` framing and `Blocked NodeQueries` dedup** (`client_events/websocket.rs`):    - Route all remaining 7 `ClientError` Flatbuffers send sites through `encode_client_error_fbs` so every Flatbuffers error frame tags `HostResponseType::Error` (`5`) instead of `freenet-stdlib` 0.12.x's `HostResponseType::Ok` (`4`), preventing browser clients from silently dropping `onErr` and retrying indefinitely.    - Deduplicate `Blocked NodeQueries from contract web app` logs per connection (`WARN` once, `DEBUG` on repeats).  2. **`DelegateRateLimiter` correlation, 30 s cap, decay, and log dedup** (`util/backoff.rs`, `client_events.rs`, `client_events/{proxy,combinator,websocket}.rs`, `server.rs`, `server/client_api.rs`):    - Thread `delegate_origin: Option<([u8; 32], bool)>` through `ClientEventsProxy::send_with_delegate_origin` so flattened `OperationError` (`deser_failed`, `MissingSecret`, queue-full) and keyless `DelegateError::ExecutionError` responses arm backoff on the originating delegate key and lane.    - Wire `listeners.next()` `Ok(HostResponse::DelegateResponse { key, .. })` successes into `record_success` (with half-decay via `record_success_with_decay`), raise the ceiling from 5 s to 30 s without sliding active windows, use `cleanup_after_retry_grace()` so 30 
+- **Issue #6672** (2026-12-07): **feat: size the systemd unit MemoryMax per host, up to 4G**
+  *Symptoms*: ## Problem  The systemd units `freenet service install` writes on Linux cap the node at `MemoryMax=2G`. `compile-isolation` compiles contract code in a bounded worker process beside the node. That worker needs headroom under the service limit, and its startup check needs about 2.34 GiB. Under 2G it cannot start, so on almost every Linux service install the node compiles without the bound. This is step one of making compile isolation the default for 1.0 (decided by Ian).  ## Approach  - **Per-host limit.** `MemoryMax` becomes 3/4 of physical RAM, clamped to 2-4 GiB and rounded down to 128 MiB (`service::linux::unit_memory_max`).   - A flat 4G was rejected in review. On hosts with 4 GiB or less it would never trigger, so a runaway node would meet the kernel's global OOM killer instead of being stopped in its own cgroup.   - The 2 GiB floor keeps small hosts where they were. The 128 MiB step keeps the unit's bytes stable across small `MemTotal` drift. - **Ships one release early.** The updater renders the new unit from the template of the binary running the update, which is the old one. Installs get the new limit when they update *from* the release carrying this to the next one. `daemon-reload` runs before the restart. - **Install and update agree.** Both render through the same host value, so an unchanged host renders identical bytes and the hand-edit sidecar keeps working. - **Worker sizing.** The compile worker now sizes itself against `min(cgroup limit, MemTotal)` (shared `c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1786,1607 +1788,1103 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `37912044` (2026-12-05)
-**Commit Message**: fix(core): curb update resync loops, fail-fast orphan waits, fix tracing (#6633)
+### Incident Patch 1: `a631b48c` (2026-12-07)
+**Commit Message**: fix(ring): keep a live peer's ring entry when an outbound dial to it fails (#6661)
 
-**File**: `.claude/rules/operations.md` (modified, +3/-2)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +28/-11)
 ```diff
-@@ -77,8 +77,9 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
-   → A failed GET stream is labelled per `stream_failure_is_peer_caused`,
-     used by the client (claim and assembly), the relay's claim arm and the
-     test hook: every assembly failure (a cancellation does not record which
--    side ended it) and a claim timeout blame the hop; a claim waiter dropped
--    on this node does not. Exception on GET relays (#5829): GET relays bound
-+    side ended it) and peer-caused claim failures (`Timeout`, `Refused`,
-+    `Disconnected`) blame the hop; a claim waiter dropped on this node
-+    (`WaiterCancelled`) or already claimed (`AlreadyClaimed`) does not. Exception on GET relays (#5829): GET relays bound
-     their forward and post-header resolution by an HTL-scaled `relay_deadline`
-     (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
-     `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
+@@ -1833,12 +1833,10 @@ impl P2pConnManager {
+                 // A native setup can end after the pair connected another way:
+                 // the server waits longer than the client, and the client's UDP
+                 // fallback can connect the pair meanwhile. Its failure then
+-                // must not touch that connection: the in-transit prune below
+-                // removes an address's ring entry whether or not it is in
+-                // transit, and nothing waits on this dial any more (the
+-                // connection answered its callback). A path failure here is a
+-                // rescue when that connection is UDP, struck above; nothing
+-                // else to do.
++                // must not touch that connection, and nothing waits on this
++                // dial any more (the connection answered its callback). A path
++                // failure here is a rescue when that connection is UDP, struck
++                // above; nothing else to do.
+                 if native && self.connections.contains_key(&peer_addr) {
+                     tracing::debug!(
+                         remote = %peer_addr,
+@@ -1861,9 +1859,25 @@ impl P2pConnManager {
+                     "Outbound connection failed"
+                 );
+ 
+-                // A UDP dial beside this native one still holds the in-transit
+-                // slot; it releases it when it ends.
+-                if !(native && state.udp_beside_native.contains_key(&peer_addr)) {
++                // A UDP dial to an address with a live transport ended after
++                // the pair connected another way (#6227; a native one returned
++                // above). The ring entry, the address-keyed failed-address mark
++                // and the backoff belong to that connection: release only the
++                // pending reservation, and take no failure mark,
++                // gateway-failure record or backoff, or CONNECT would avoid a
++                // working neighbour.
++                let transport_live = self.connections.contains_key(&peer_addr);
++                debug_assert!(!(native && transport_live));
++
++                if transport_live {
++                    self.bridge
++                        .op_manager
++                        .ring
++                        .connection_manager
++                        .release_pending_reservation(peer_addr);
++                } else if !(native && state.udp_beside_native.contains_key(&peer_addr)) {
++                    // A UDP dial beside this native one still holds the
++                    // in-transit slot; it releases it when it ends.
+                     self.bridge
+                         .op_manager
+                         .ring
+@@ -1903,6 +1917,7 @@ impl P2pConnManager {
+                     );
+                 }
+                 if !native
++                    && !transport_live
+                     && matches!(
+                         error,
+                         ConnectionError::TransportError(_)
+@@ -1936,10 +1951,12 @@ impl P2pConnManager {
+                         crate::node::network_status::FailureReason::Other(other.to_string())
+                     }
+                 };
+-                crate::node::network_status::record_gateway_failure(peer_addr, failure_reason);
++                if !transport_live {
++                    crate::node::network_status::record_gateway_failure(peer_addr, failure_reason);
++                }
+ 
+                 // Record failure for exponential backoff to prevent rapid retries
+-                if !native && !peer_addr.ip().is_unspecified() {
++                if !native && !transport_live && !peer_addr.ip().is_unspecified() {
+                     state.peer_backoff.record_failure(peer_addr);
+                 }
+ 
 ```
 
-**File**: `crates/core/src/node.rs` (modified, +278/-11)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +184/-0)
 ```diff
-@@ -2499,11 +2499,14 @@ where
-                             // >= 2 distinct peers reach `INCOMPAT_TRIP_THRESHOLD`
-                             // and force a perfectly delta-capable contract into
-                             // full-state-only fan-out for `DELTA_INCOMPAT_TTL`
--                            // (10 min).
-+                            // (10 min). Wire-ambiguous resync arms stay capped
-+                            // at `DELTA_INCOMPAT_TTL` and never escalate along
-+                            // `DELTA_INCOMPAT_TTL_LADDER` (which is restricted
-+                            // to locally-verified delta-apply rejections).
-                             //
-                             // The pre-existing queue-full repair (#4857) has
-                             // the identical attribution, so this is not a new
--                            // defect, and it self-heals on the TTL. Fixing it
-+                            // defect, and it self-heals on the 10 min TTL. Fixing it
-                             // needs a reason on the wire, which means a
-                             // version-gated APPEND of a new variant (never a
-                             // field added to an existing one — see the repo's
-@@ -6629,25 +6632,53 @@ async fn handle_interest_sync_message(
-                             source,
-                             crate::operations::update::AutoFetchReason::InboundRelay,
-                         );
--                    } else if !op_manager.ring.may_merge_relayed_update(&key) {
--                        return None;
-                     }
-+                    // Do not upsert the sender's summary when apply failed.
-+                    return None;
-+                }
-+                Ok(ContractHandlerEvent::UpdateResponse {
-+                    new_value: Err(err),
-+                    ..
-+                }) => {
-+                    if err.is_contract_exec_rejection()
-+                        && !err.is_contract_queue_full()
-+                        && !err.is_scheduler_timeout()
-+                    {
-+                        let class = if err.is_wasm_timeout() {
-+                            crate::ring::merge_backoff::MergeFailureClass::Timeout
-+                        } else {
-+                            crate::ring::merge_backoff::MergeFailureClass::Invalid
-+                        };
-+                        let payload_hash =
-+                            crate::ring::merge_backoff::merge_payload_hash(false, &state_bytes);
-+                        op_manager.ring.merge_backoff.record_failure(
-+                            key.id(),
-+                            source,
-+                            class,
-+                            payload_hash,
-+                        );
-+                    }
-+                    tracing::debug!(
-+                        from = %source,
-+                        contract = %key,
-+                        event = "resync_failed",
-+                        error = %err,
-+                        "ResyncResponse update failed"
-+                    );
-+                    // Do not upsert the sender's summary when apply failed.
-+                    return None;
-                 }
-                 Ok(other) => {
--                    // Display, not Debug, for `other` — `?other` Debug-prints
--                    // the full UpdateResponse, expands the inner
--                    // anyhow::Error, and emits a ~15-line backtrace per call
--                    // under queue saturation (issue #4251).
--                    // ContractHandlerEvent's hand-written Display
--                    // (`contract/handler.rs:706`) gives a single-line variant
--                    // summary without expanding nested anyhow chains.
-+                    // Display, not Debug, for `other` so nested anyhow chains
-+                    // stay single-line under saturation (issue #4251).
-                     tracing::debug!(
-                         from = %source,
-                         contract = %key,
-                         event = "resync_failed",
-                         response = %other,
-                         "Unexpected response to resync update"
-                     );
-+                    return None;
-                 }
-                 Err(e) => {
-                     tracing::error!(
-@@ -6657,6 +6688,7 @@ async fn handle_interest_sync_message(
-                         error = %e,
-                         "Failed to apply resync state"
-                     );
-+                    return None;
-                 }
-             }
+@@ -4726,6 +4726,190 @@ async fn a_late_native_failure_keeps_the_connection_made_meanwhile() {
+     assert_eq!(h_count(&h), 1);
+ }
  
-@@ -10891,6 +10923,241 @@ mod tests {
++/// #6227: a UDP dial for an address that is connected already ends with a
++/// transport failure (the pair connected another way meanwhile). The live
++/// connection stays in the connection map, the ring and the count, and the
++/// address is neither marked failed nor backed off, or CONNECT would avoid a
++/// working neighbour.
++#[tokio::test]
++async fn a_late_udp_dial_failure_keeps_the_connection_and_does_not_mark_it_failed() {
++    use crate::operations::connect::native::DialTransport;
++    let _scope = crate::node::network_status::ScopedStatus::new();
++    crate::node::network_status::init(31337, Default::default(), "test".to_string());
++    let mut h = Harness::new("udp-late-failure").await;
++    let addr: SocketAddr = "203.0.113.232:6231".parse().unwrap();
++    let peer = key();
++    h.dial(addr, &peer).await;
++    assert_eq!(h.ring_key_at(addr).as_ref(), Some(&peer), "premise");
++
++    h.handshake_event(HandshakeEvent::OutboundFailed {
++        transaction: Transaction::new::<ConnectMsg>(),
++        peer: PeerKeyLocation::new(peer.clone(), addr),
++        error: ConnectionError::TransportError("hole punch failed".into()),
++        transient: false,
++        transport: DialTransport::Udp,
++        native_outcome: None,
++        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
++    })
++    .await;
++    assert!(h.mgr.connections.contains_key(&addr), "transport kept");
++    assert_eq!(h.ring_key_at(addr).as_ref(), Some(&peer), "ring entry kept");
++    assert_eq!(h_count(&h), 1);
++    assert!(!failed_addrs(&h).contains(&addr), "not marked failed");
++    assert!(
++        !h.state.peer_backoff.is_in_backoff(addr),
++        "no backoff for a live neighbour"
++    );
++    assert!(
++        gateway_failure_addrs().is_empty(),
++        "no gateway-failure record for a live neighbour"
++    );
++}
++
++/// Addresses in the status tracker's gateway-failure list (the test's own
++/// tracker when it opened a `ScopedStatus`).
++fn gateway_failure_addrs() -> Vec<SocketAddr> {
++    crate::node::network_status::get_snapshot()
++        .expect("status initialised")
++        .failures
++        .iter()
++        .map(|f| f.address)
++        .collect()
++}
++
++/// #6227: with no transport at the address, a failed dial behaves as on main:
++/// the in-transit prune removes a ring entry for it. Pins that the cleanup of
++/// an entry without a transport was kept.
++#[tokio::test]
++async fn a_failed_dial_removes_a_ring_entry_that_has_no_transport() {
++    use crate::operations::connect::native::DialTransport;
++    let _scope = crate::node::network_status::ScopedStatus::new();
++    crate::node::network_status::init(31337, Default::default(), "test".to_string());
++    let mut h = Harness::new("udp-ring-entry-no-transport").await;
++    let addr: SocketAddr = "203.0.113.232:6232".parse().unwrap();
++    let peer = key();
++    let cm = &h.mgr.bridge.op_manager.ring.connection_manager;
++    cm.add_connection(Location::new(0.3), addr, peer.clone(), false);
++    assert!(
++        cm.is_in_ring(addr),
++        "premise: ring entry without a transport"
++    );
++    assert!(
++        !h.mgr.connections.contains_key(&addr),
++        "premise: no transport"
++    );
++
++    h.handshake_event(HandshakeEvent::OutboundFailed {
++        transaction: Transaction::new::<ConnectMsg>(),
++        peer: PeerKeyLocation::new(peer, addr),
++        error: ConnectionError::TransportError("hole punch failed".into()),
++        transient: false,
++        transport: DialTransport::Udp,
++        native_outcome: None,
++        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
++    })
++    .await;
++    assert!(
++        !h.mgr
++            .bridge
++            .op_manager
++            .ring
++            .connection_manager
++            .is_in_ring(addr),
++        "ring entry removed"
++    );
++    // No live connection at the address, so the failure is recorded as usual.
++    assert!(failed_addrs(&h).contains(&addr), "marked failed");
++    assert!(h.state.peer_backoff.is_in_backoff(addr), "backed off");
++    assert_eq!(gateway_failure_addrs(), vec![addr], "failure recorded");
++}
++
++/// Guard (passes on main too): a failed dial to one host of a /24 must not
++/// touch a live neighbour in the same /24 that shares its location. It pins
++/// that the dial-failure handler acts on its own address only, which an
++/// earlier draft of #6227's fix broke.
++/// `Location::from_address` masks the last IPv4 byte, and `get_peer_by_addr`
++/// falls back to the location bucket, so the fuzzy lookup resolves the failing
++/// address to the neighbour; the failed dial must act on its own address only.
++/// The neighbour's ring entry, transport and tracked transactions stay (the
++/// failing address's own transaction is the discriminator against a prune that
++/// resolves through the location).
++#[tokio::test]
++async fn a_failed_dial_does_not_r
+```
+
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +37/-0)
+```diff
+@@ -8923,6 +8923,43 @@ mod tests {
          );
      }
  
-+    /// Regression test: when a solicited `ResyncResponse` fails `UpdateQuery`,
-+    /// it must NEVER upsert the sender's summary into `interest_manager`:
-+    /// - `InvalidUpdate` exec rejection records `MergeFailureClass::Invalid` in `merge_backoff`
-+    /// - `ContractQueueFull` and `SchedulerOverloaded` do NOT record `merge_backoff`
-+    /// - WASM compute timeout records
++    /// #6227: releasing the pending reservation leaves the ring entry, its
++    /// location mapping and its connection time alone.
++    #[test]
++    fn test_release_pending_reservation_keeps_established_entry() {
++        let cm = make_connection_manager(Some(make_addr(8000)), 5, 20, false);
++        let keypair = TransportKeypair::new();
++        let addr = make_addr(8001);
++        let loc = Location::new(0.1);
++        cm.add_connection(loc, addr, keypair.public().clone(), false);
++        cm.pending_reservations
++            .write()
++            .insert(addr, (loc, Instant::now(), 0));
++
++        cm.release_pending_reservation(addr);
++
++        assert!(!cm.pending_reservations.read().contains_key(&addr));
++        assert!(cm.is_in_ring(addr), "ring entry kept");
++        assert!(cm.get_connection_duration_ms(addr).is_some());
++        assert_eq!(cm.location_for_peer.read().get(&addr), Some(&loc));
++        assert_eq!(cm.connection_count(), 1);
++    }
++
++    /// #6227: it releases nothing but the reservation, so another address's
++    /// state is untouched.
++    #[test]
++    fn test_release_pending_reservation_touches_only_that_address() {
++        let cm = make_connection_manager(Some(make_addr(8000)), 5, 20, false);
++        let (a, b) = (make_addr(8001), make_addr(8002));
++        assert!(cm.should_accept(Location::new(0.5), a));
++        assert!(cm.should_accept(Location::new(0.6), b));
++
++        cm.release_pending_reservation(a);
++
++        assert!(!cm.pending_reservations.read().contains_key(&a));
++        assert!(cm.pending_reservations.read().contains_key(&b));
++    }
++
+     // ============ Readiness gating tests ============
+ 
+     fn make_connection_manager_with_readiness(
 ```
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +21/-7)
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +9/-2)
 ```diff
-@@ -1612,7 +1612,14 @@ impl AssemblyFailure {
-         let (message, cause) = match failure {
-             StreamFailure::Claim(e) => (
-                 format!("claim_or_wait: {e}"),
--                StreamAbortCause::ClaimTimeout,
-+                match e {
-+                    OrphanStreamError::Disconnected | OrphanStreamError::Refused => {
-+                        StreamAbortCause::Cancelled
-+                    }
-+                    OrphanStreamError::Timeout
-+                    | OrphanStreamError::WaiterCancelled
-+                    | OrphanStreamError::AlreadyClaimed => StreamAbortCause::ClaimTimeout,
-+                },
+@@ -2396,8 +2396,15 @@ Fallback: a failed native setup is followed by today's UDP dial to the same
+   each failure is followed by a UDP dial from that node to that peer).
+   The server waits longer than its client, so the client's fallback can
+   connect the pair before the server's setup ends; a native failure for an
+-  address that is already connected is only reported (the
+-  in-transit prune would remove the live peer's ring entry).
++  address that is already connected is only reported (it has no
++  waiting requester, and its failure must not be recorded against the
++  live peer). A UDP dial that fails for an address with a live transport
++  (any key; the ring entry and the failed-address marks are address-keyed)
++  leaves the ring entry in place and releases only the pending reservation,
++  with no failed-address mark, gateway-failure record or backoff (#6227).
++  With no transport at the address the handler behaves as before: the
++  in-transit prune runs (skipped while a UDP dial beside a native one is
++  pending).
+ Success: the connection's key is bound as IdentitySource::Proven; a
+   gateway records a JoinTransport::Native join.
+ Rescues, and no demotion: a RESCUE is a native setup that failed on the path
+```
+
+---
+
+### Incident Patch 2: `3e9e27a5` (2026-12-07)
+**Commit Message**: fix(hosting): reclaim compile cache before state under tight disk and debounce downward drops (#6670)
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +10/-0)
+```diff
+@@ -3649,6 +3649,16 @@ mod tests {
+                 "DelegateContextCache constructor wrapping delegate_context_budget_for, \
+                  which is already summed",
              ),
-             StreamFailure::Assembly(e) => (
-                 format!("stream assembly: {e}"),
-@@ -1654,7 +1661,11 @@ pub(crate) enum StreamFailure {
- /// claim another task already owns, are not.
- pub(crate) fn stream_failure_is_peer_caused(failure: &StreamFailure) -> bool {
-     match failure {
--        StreamFailure::Claim(OrphanStreamError::Timeout) => true,
-+        StreamFailure::Claim(
-+            OrphanStreamError::Timeout
-+            | OrphanStreamError::Refused
-+            | OrphanStreamError::Disconnected,
-+        ) => true,
-         StreamFailure::Claim(
-             OrphanStreamError::WaiterCancelled | OrphanStreamError::AlreadyClaimed,
-         ) => false,
-@@ -2871,11 +2882,12 @@ async fn assemble_and_cache_stream(
-             return Ok(StreamProgress::default());
-         }
-         Err(e) => {
--            // No inbound stream was ever claimed — zero fragments observed.
--            // Recorded here (not at the transport `StreamHandle::assemble`
--            // site) because this failure is owned by the claim layer, which
--            // never reaches `assemble`.
--            crate::node::network_status::record_stream_recv_abort_claim_timeout();
-+            // Only record claim-timeout when the claim actually timed out
-+            // (matching the relay/code-fetch claim sites); fast-fail Refused
-+            // and Disconnected aborts are not claim timeouts.
-+            if matches!(e, OrphanStreamError::Timeout) {
-+                crate::node::network_status::record_stream_recv_abort_claim_timeout();
-+            }
-             return Err(AssemblyFailure::from_failure(
-                 &StreamFailure::Claim(e),
-                 None,
-@@ -12952,6 +12964,8 @@ mod route_attempt_driver_tests {
-         use crate::operations::orphan_streams::OrphanStreamError as Claim;
-         for (failure, peer_caused) in [
-             (StreamFailure::Claim(Claim::Timeout), true),
-+            (StreamFailure::Claim(Claim::Refused), true),
-+            (StreamFailure::Claim(Claim::Disconnected), true),
-             (StreamFailure::Claim(Claim::WaiterCancelled), false),
-             (StreamFailure::Claim(Claim::AlreadyClaimed), false),
-             (StreamFailure::Assembly(StreamError::Cancelled), true),
++            (
++                "MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES",
++                "on-disk wasmtime compile-cache retention floor during tight-disk reclamation \
++                 (ring::hosting::disk_usage), disk cache threshold, not resident memory",
++            ),
++            (
++                "COMPILE_CACHE_PRUNE_HEADROOM_BYTES",
++                "on-disk hysteresis headroom trimmed when reclaiming the wasmtime compile cache \
++                 under sustained tight disk (ring::hosting::disk_usage), not resident memory",
++            ),
+         ];
+ 
+         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
 ```
 
-**File**: `crates/core/src/operations/orphan_streams.rs` (modified, +660/-46)
+**File**: `crates/core/src/ring.rs` (modified, +47/-21)
 ```diff
-@@ -30,6 +30,7 @@
- //! - Periodic GC task cleans up expired orphans via `gc_expired()`
+@@ -3835,32 +3835,41 @@ impl Ring {
+             // finishes in wall-clock time, so the step at which this loop
+             // resumed depended on OS scheduling and one seed gave different
+             // results from run to run (#6123).
++            let available =
++                Self::sweep_free_space_bytes(|| ring.hosting_manager.disk_available_bytes());
+             let ring_for_disk = ring.clone();
+-            if let Err(err) = crate::util::blocking::offload_blocking(move || {
++            let reclaim_outcome = match crate::util::blocking::offload_blocking(move || {
+                 #[cfg(feature = "redb")]
+                 ring_for_disk.hosting_manager.seed_disk_tracker_if_absent();
+                 ring_for_disk.hosting_manager.refresh_disk_usage();
++                ring_for_disk
++                    .hosting_manager
++                    .reclaim_compile_cache_before_budget_shrink(available)
+             })
+             .await
+             {
+-                // The walk is observational only; a panic here must not wedge the
+-                // sweep loop, but it must not be swallowed silently either.
+-                tracing::warn!(%err, "disk-usage accounting maintenance task failed");
+-            }
++                Ok(outcome) => outcome,
++                Err(err) => {
++                    // A panic in blocking disk maintenance or compile-cache
++                    // reclamation must not wedge the periodic sweep loop.
++                    tracing::warn!(%err, "disk-usage accounting maintenance task failed");
++                    crate::ring::hosting::CompileCachePruneOutcome::default()
++                }
++            };
  
- use std::net::SocketAddr;
-+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
- use std::time::Duration;
- use tokio::time::Instant;
+-            // Eviction floor (#4683, PR 2): recompute
+-            // `effective = min(ram_budget, disk_budget)` and install it as the
+-            // hosting-cache budget so the next `evict_over_budget` sheds state
+-            // down to the tighter of the two resource floors. The free-space read
+-            // is the determinism seam — production reads the data-dir mount; a
+-            // failed read falls back to `u64::MAX`, which makes the disk budget
+-            // clamp to its cap (degrade to "cap only", never to zero). The
+-            // du-walks above already ran OUTSIDE any cache lock (in the blocking
+-            // task); only the O(1) `set_budget_bytes` inside
+-            // `recompute_effective_budget` takes the cache write lock.
+-            let available =
+-                Self::sweep_free_space_bytes(|| ring.hosting_manager.disk_available_bytes());
+-            ring.hosting_manager.recompute_effective_budget(available);
++            // Eviction floor (#4683, PR 2): recompute the disk-derived state
++            // ceiling and install it (with downward shrink debounce) as the
++            // hosting-cache budget. Only re-read free space when compile-cache
++            // reclamation actually freed bytes so the normal tick does one
++            // `statvfs` call and the post-prune tick observes real mount free
++            // space after reclamation.
++            let post_available = if reclaim_outcome.bytes_freed > 0 {
++                Self::sweep_free_space_bytes(|| ring.hosting_manager.disk_available_bytes())
++            } else {
++                available
++            };
++            ring.hosting_manager
++                .recompute_effective_budget(post_available);
+         }
+     }
  
-@@ -73,8 +74,19 @@ enum Slot {
-     /// The stream arrived before its metadata (RequestStreaming /
-     /// ResponseStreaming): the handle and when it was registered.
-     Orphan(IncomingStream, Instant),
--    /// The metadata arrived first: the claimant waiting for the stream.
--    Waiter(oneshot::Sender<IncomingStream>),
-+    /// The metadata arrived first: the claimant waiting for the stream, paired
-+    /// with the peer's connection generation at registration time so a dropped
-+    /// older connection never cancels a waiter registered after reconnect.
-+    Waiter(
-+        oneshot::Sender<Result<IncomingStream, OrphanStreamError>>,
-+        u64,
-+    ),
+@@ -8345,7 +8354,8 @@ mod k_closest_source_tests {
+             .filter(|line| !line.trim_start().starts_with("//"))
+             .flat_map(|line| line.chars())
+             .filter(|c| !c.is_whitespace())
+-            .collect();
++            .collect::<String>()
++            .replace(",)", ")");
+         assert!(
+             !code.contains("spawn_blocking("),
+             "the sweep awaits a bare spawn_blocking; use offload_blocking (#6123)"
+@@ -8356,16 +8366,32 @@ mod k_closest_source_tests {
+             .and_then(|after| after.split_once("}).await"))
+             .map(|(walk, _)| walk)
+             .expect("the sweep runs a closure through offload_blocking");
++        let refresh_at = walk
++            .find("ring_for_disk.hosting_manager.refresh_disk_usage();")
++            .expect("offload_blocking must wrap the disk-usage walk");
++        let reclaim_at = walk
++            .find("ring_for_disk.hosting_manager.reclaim_compile_cache_before_budget_shrink(available)")
++            .expect("offload_blocking must run compile-cache reclamation inside blocking task");
+         assert!(
+-            walk.contains("ring_for_disk.hosting_manager.refresh_disk_usage();"),
+-            "offload_blocking must wrap the disk-usage walk"
++            refresh_at < reclaim_at,
++            "refresh_disk_usage must run before reclaim_compile_cache_before_budget_shrink"
+         );
+         assert!(
+             code.contains(
+                 "letavailable=Self::sweep_free_space_bytes(||ring.hosting_manager.disk_available_bytes());"
+             ),
+             "the sweep's free 
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +623/-12)
+```diff
+@@ -79,8 +79,13 @@ pub(crate) use observation::{
+ // math.
+ pub(crate) use cache::disk_budget_for_clamped;
+ use dashmap::DashMap;
+-use disk_usage::DiskUsageTracker;
+-pub(crate) use disk_usage::{DiskBudgetExceeded, DiskUsageStats, HostingDiskPaths};
++use disk_usage::{
++    COMPILE_CACHE_PRUNE_HEADROOM_BYTES, COMPILE_CACHE_PRUNE_MIN_AGE, DiskUsageTracker,
++    MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES,
++};
++pub(crate) use disk_usage::{
++    CompileCachePruneOutcome, DiskBudgetExceeded, DiskUsageStats, HostingDiskPaths,
++};
+ // #5014: the wasmtime on-disk compile-cache startup sizing needs the same
+ // mount-availability probe and directory walk this module already uses for
+ // the aggregate disk budget, re-exported one level further in `ring.rs`.
+@@ -96,6 +101,73 @@ use tokio::time::Instant;
+ 
+ use crate::tracing::event_kind::{STATE_SIZE_BUCKET_COUNT, state_size_bucket};
+ 
++/// Number of consecutive periodic disk-budget readings required before a
++/// downward state-budget drop takes effect (~3 minutes at the 60 s sweep
++/// cadence). Upward recoveries apply immediately so freeing disk space
++/// restores hosting headroom without delay.
++pub(crate) const DISK_BUDGET_SHRINK_WINDOW: usize = 3;
++
++/// Sliding-window `max` filter that debounces downward disk-driven state-budget
++/// drops while passing initial startup sizing and upward recoveries through
++/// immediately.
++///
++/// Using `max(last N readings)` rather than a simple "consecutive drops"
++/// counter prevents a slow background free-disk drift from priming the counter
++/// so that a single transient dip triggers immediate bulk eviction.
++#[derive(Debug, Default)]
++struct DiskBudgetDebounce {
++    window: Option<[u64; DISK_BUDGET_SHRINK_WINDOW]>,
++    cursor: usize,
++    installed: u64,
 +}
 +
-+/// Active connection tracking for one peer address.
-+struct PeerConnState {
-+    active_conns: usize,
-+    latest_gen: u64,
- }
- 
- pub struct OrphanStreamRegistry {
-@@ -83,14 +95,14 @@ pub struct OrphanStreamRegistry {
-     /// Both sides live in ONE map on purpose (#5731). `register_orphan`
-     /// (transport task) and `claim_or_wait` (operations task) each
-     /// check-then-insert under the key's entry lock, so they cannot both miss
--    /// each other. With two maps — orphans and waiters — the claim could see no
-+    /// each other. With two maps (orphans and waiters) the claim could see no
-     /// orphan and park a waiter while the transport saw no waiter and parked an
-     /// orphan, stranding the stream until `STREAM_CLAIM_TIMEOUT`.
-     slots: crate::util::DecisionDashMap<StreamKey, Slot>,
- 
-     /// Streams that have already been claimed. Used for deduplication when
-     /// both the embedded metadata (in fragment #1) and the separate metadata
--    /// message arrive — only the first one should be processed.
-+    /// message arrive (only the first one should be processed).
-     claimed_streams: DashMap<StreamKey, ()>,
- 
-     /// Keys whose claimant gave up before the stream arrived
-@@ -100,19 +112,202 @@ pub struct OrphanStreamRegistry {
-     /// only hold its buffer until GC. A new claim of the key clears its mark.
-     /// Bounded by [`MAX_ABANDONED_CLAIMS`] and expired by `gc_expired`.
-     abandoned: DashMap<StreamKey, Instant>,
-+
-+    /// Short-lived tombstones for streams refused or failed by the transport
-+    /// before registration ([`Self::fail_stream`]). A late companion
-+    /// `ShortMessage` calling `claim_or_wait` observes the tombstone and fails
-+    /// fast instead of parking for `STREAM_CLAIM_TIMEOUT`. Bounded by
-+    /// [`MAX_FAILED_STREAMS`] (tracked via `failed_streams_size` to avoid
-+    /// scanning all shards under a `slots` lock) and expired by `gc_expired`.
-+    failed_streams: DashMap<StreamKey, (OrphanStreamError, Instant)>,
-+    failed_streams_size: AtomicUsize,
-+
-+    /// Active connection generations per peer address, used by
-+    /// [`Self::cancel_peer_waiters`] to wake waiters of a dropped connection
-+    /// without cancelling waiters registered after a fast reconnect.
-+    peer_conns: DashMap<SocketAddr, PeerConnState>,
-+
-+    /// Monotonic generator for connection generation tokens (starts at 1; 0
-+    /// denotes no registered connection).
-+    next_conn_gen: AtomicU64,
- }
- 
- /// Most abandoned claims remembered at once. Past this an abandoned stream
- /// is parked and aged out by `gc_expired`, as before abandonment existed.
- const MAX_ABANDONED_CLAIMS: usize = 4096;
- 
-+/// Most failed-stream tombstones remembered at once. Entries age out via
-+/// `gc_expired` and are never refreshed by ordinary use, so rejecting new
-+/// tombstones at the cap bounds memory while degrading gracefully to the
-+/// existing claim timeout.
-+const MAX_FAILED_STREAMS: usize = 4096;
-+
- impl OrphanStreamRegistry {
-     /// Creates a new empty registry.
-     pub fn new() -> Self {
-         Self {
-             slots: crate::util::compact_decision_dashmap(),
-             claimed_streams: crate::util::compact_dashmap(),
-             abandoned: crate::util::compact_dashmap(),
-+            failed_streams: crate::util::compact_dashmap(),
-+            failed_streams_size: AtomicUsize::new(0),
-+            peer_conns: crate::util::compact_dashmap(),
-+            next_conn_gen: AtomicU64::new(0),
++impl DiskBudgetDebounce {
++    fn observe(&mut self, proposed: u64) -> u64 {
++        match &mut self.window {
++            None => {
++                self.window = Some([proposed; DISK_BUDGET_SHRINK_WINDOW]);
++                self.cursor = 0;
++                self.installed = proposed;
++                proposed
++            }
++            Some(w) => {
++                if proposed >= self.installed {
++                    *w = [proposed; DISK_BUDGET_SHRINK_WINDOW];
++                    self.cursor = 0;
++                    self.installed = proposed;
++                    proposed
++                } else {
++                    w[self.cursor] = proposed;
++                    self.cursor = (self.cursor + 1) % DISK_BUDGET_SHRINK_WINDOW;
++                    let debounced = w
++                        .iter()
++                        .copied()
++                        .max()
++                        .unwrap_or(proposed)
++                        .min(self.installed);
++                    self.installed = debounced;
++                    debounced
++                }
++            }
 +        }
 +    }
 +
-+    /// Record a bounded fail-fast tombstone ONLY if `key` is currently vacant.
-+    ///
-+    /// Never overwrites an existing tombstone so repeated refused fragments
-+    /// cannot refresh its timestamp past `ORPHAN_STREAM_TIMEOUT`. Uses
-+    /// `failed_streams_size` instead of `DashMap::len()` so callers holding a
-+    /// `slots` shard lock never lock all `failed_streams` shards.
-+    fn record_failed_tombstone(&self, key: StreamKey, reason: OrphanStreamError) {
-+        use dashmap::mapref::entry::Entry;
-+        match self.failed_streams.entry(key) {
-+            Entry::Occupied(_) 
-```
-
-**File**: `crates/core/src/operations/update.rs` (modified, +144/-8)
-```diff
-@@ -683,14 +683,23 @@ fn log_update_contract_failure(key: &ContractKey, err: &ExecutorError) {
-         );
-     } else if err.is_contract_queue_full() {
-         // Issue #4251: transient backpressure, not operator-actionable. A
--        // hot contract fires this hundreds of times/sec — DEBUG keeps real
-+        // hot contract fires this hundreds of times/sec; DEBUG keeps real
-         // failures visible at ERROR.
-         tracing::debug!(
-             contract = %key,
-             error = %err,
-             event = "queue_full",
-             "Update skipped: per-contract queue saturated"
-         );
-+    } else if err.is_scheduler_timeout() {
-+        // Execution pool saturated before guest ran (transient load);
-+        // matches `log_broadcast_to_streaming_failure`.
-+        tracing::debug!(
-+            contract = %key,
-+            error = %err,
-+            event = "scheduler_overloaded",
-+            "Update skipped: execution pool saturated, guest never ran (transient)"
-+        );
-     } else {
-         tracing::error!(
-             contract = %key,
-@@ -707,17 +716,18 @@ fn log_update_contract_failure(key: &ContractKey, err: &ExecutorError) {
- /// The two decisions (log severity, auto-fetch) use DIFFERENT predicates
- /// because they answer different questions:
- ///
--/// - Log severity uses `is_invalid_update_rejection` (narrow): only the
--///   contract WASM's typed "invalid contract update" rejection counts as
--///   benign. Out-of-gas, traps, timeouts stay at WARN even though the
--///   contract code is present. Issue #4251 adds a third level: queue-full
--///   logs at DEBUG (transient backpressure, not an operator-actionable
--///   fault).
-+/// - Log severity separates benign rejections, transient overload, and real
-+///   failures: `is_invalid_update_rejection` logs at INFO (stale rebroadcast),
-+///   `is_contract_queue_full` and `is_scheduler_timeout` log at DEBUG
-+///   (transient backpressure/pool saturation, not operator-actionable faults),
-+///   other `is_contract_exec_rejection` failures (out-of-gas, traps, WASM
-+///   timeouts) log at WARN as execution failures (without claiming the contract
-+///   is missing), and non-exec failures log at WARN as not ready locally.
- ///
- /// - Auto-fetch uses `is_contract_exec_rejection` (broad) AND
- ///   `!is_contract_queue_full` (issue #4251): any time the contract code
- ///   DID execute (whether successfully rejecting a stale state or running
--///   out of gas), OR the contract's queue is just saturated, the code is
-+///   out of gas), OR the contract's queue/scheduler is saturated, the code is
- ///   present locally and a self-heal GET would be wasted. Auto-fetch only
- ///   fires for failures where the contract is actually missing (e.g.,
- ///   missing parameters after restart, storage error).
-@@ -769,6 +779,17 @@ pub(crate) fn log_broadcast_to_streaming_failure(
-             event = "scheduler_overloaded",
-             "BroadcastToStreaming update skipped: execution pool saturated, guest never ran (transient)"
-         );
-+    } else if err.is_contract_exec_rejection() {
-+        // The contract IS ready locally and WASM ran, but execution failed
-+        // (e.g. OOG, trap, timeout). Keep WARN without falsely claiming
-+        // the contract is not ready locally.
-+        tracing::warn!(
-+            tx = %tx,
-+            %key,
-+            error = %err,
-+            event = "contract_exec_failed",
-+            "BroadcastToStreaming update failed during contract execution"
-+        );
-     } else {
-         tracing::warn!(
-             tx = %tx,
-@@ -1646,6 +1667,82 @@ pub(crate) async fn send_summary_back_on_rejection(
++    fn peek_if_observed(&self, proposed: u64) -> u64 {
++        let Some(mut w) = self.window else {
++            return proposed;
++        };
++        if proposed >= self.installed {
++            return proposed;
++        }
++        w[self.cursor] = proposed;
++        w.iter()
++            .copied()
++            .max()
++            .unwrap_or(proposed)
++            .min(self.installed)
++    }
++}
++
+ /// Current cost-eviction eligibility by state-size bucket. Class order is
+ /// `[eligible_zero_demand, subscribed, recent_unsubscribed]`.
+ pub(crate) struct CostEligibilityStats {
+@@ -885,6 +957,11 @@ pub(crate) struct HostingManager {
+     /// (#4683, admission gate live since #4702).
+     disk_budget_bytes: AtomicU64,
+ 
++    /// Sliding-window downward debounce for the disk-derived state eviction
++    /// budget so transient host free-disk dips do not immediately bulk-evict
++    /// hosted contracts.
++    disk_budget_debounce: parking_lot::Mutex<DiskBudgetDebounce>,
++
+     /// Bounded in-memory collector for per-contract eviction observations and
+     /// forwarded-GET outcome observations (#6636).
+     observations: parking_lot::Mutex<HostingObservations>,
+@@ -956,6 +1033,7 @@ impl HostingManager {
+             disk_pct_bits: AtomicU64::new(DEFAULT_HOSTING_DISK_PCT.to_bits()),
+             max_hosting_disk_bytes: AtomicU64::new(DEFAULT_MAX_HOSTING_DISK_BYTES),
+             disk_budget_bytes: AtomicU64::new(u64::MAX),
++            disk_budget_debounce: parking_lot::Mutex::new(DiskBudgetDebounce::default()),
+             observations: parking_lot::Mutex::new(HostingObservations::new()),
+             alt_retrievability: RwLock::new(estimators::AltRetrievabilityEstimator::new()),
+         }
+@@ -1175,16 +1253,165 @@ impl HostingManager {
+             .store(max_hosting_disk, Ordering::Relaxed);
      }
- }
  
-+/// Variant of [`send_summary_back_on_rejection`] that performs a single
-+/// throttled summary lookup, sends `InterestMessage::Summaries` when our local
-+/// summary matches `sender_summary_bytes`, and returns whether the summaries
-+/// matched.
-+///
-+/// Returns `false` when `sender_summary_bytes` is empty, when
-+/// `should_send_summary_notification` throttles the lookup (preventing
-+/// unthrottled rejection-triggered `summarize_state` floods), when no local
-+/// summary is available, or when summaries differ. Callers that get `false`
-+/// fall through conservatively to normal failure handling so needed resyncs
-+/// are never dropped.
-+pub(crate) async fn send_summary_back_on_rejection_and_check_match(
-+    op_manager: &OpManager,
-+    key: &ContractKey,
-+    target_addr: SocketAddr,
-+    sender_summary_bytes: &[u8],
-+) -> bool {
-+    use crate::message::{SummariesEmitter, SummaryEntry};
-+    use crate::ring::interest::contract_hash;
-+
-+    if sender_summary_bytes.is_empty() {
-+        return false;
-+    }
-+
-+    if !op_manager
-+        .interest_manager
-+        .should_send_summary_notification(key)
-+    {
-+        return false;
-+    }
-+
-+    let Some(our_summary) = op_manager
-+        .interest_manager
-+        .get_contract_summary(op_manager, key)
-+        .await
-+    else {
-+        tracing::debug!
+-    /// Recompute the effective hosting state-byte budget and install it via
+-    /// [`HostingCache::set_budget_bytes`] (#4683, #5652, #6636).
++    /// Reclaim oldest-used wasmtime compile-cache artifacts BEFORE a sustained
++    /// disk-budget drop squeezes hosted contract state or wed
 ```
 
-**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +802/-254)
+**File**: `crates/core/src/ring/hosting/disk_usage.rs` (modified, +588/-4)
 ```diff
-@@ -528,30 +528,10 @@ async fn drive_client_update(
-                         .into())));
-                     }
+@@ -33,9 +33,10 @@
+ //!   (`du`) on seed and on each telemetry refresh; blobs dedupe by `code_hash`
+ //!   so a re-PUT of already-stored code adds nothing.
+ //! - **Wasmtime compile cache** — wasmtime writes it opaquely, so it is not
+-//!   delta-tracked; it is re-walked on each telemetry refresh. Cheap: bounded by
+-//!   the number of distinct compiled modules and self-pruned by wasmtime at its
+-//!   soft-size limit.
++//!   delta-tracked; it is re-walked on each telemetry refresh. Bounded by
++//!   wasmtime's startup soft limit and reclaimed oldest-first at runtime by
++//!   [`DiskUsageTracker::prune_compile_cache_to`] before sustained tight-disk
++//!   pressure squeezes hosted contract state.
+ //!
+ //! # Measured and reported, NOT budgeted: the database file and webapp cache (#5007)
+ //!
+@@ -75,16 +76,59 @@
+ //! would admit writes that actually overflow disk), so a seed that cannot read
+ //! the truth must surface the error rather than start from an under-count.
  
--                    // Issue #4251: per-contract queue saturation is
--                    // transient backpressure, not an operator-actionable
--                    // failure. On a hot contract this fires hundreds of
--                    // times per second; ERROR-level here drowns real
--                    // failures on the originator path. Real WASM faults
--                    // (OOG, traps, missing parameters) keep the ERROR
--                    // level.
--                    if err.is_contract_queue_full() {
--                        tracing::debug!(
--                            tx = %client_tx,
--                            contract = %key,
--                            error = %err,
--                            event = "queue_full",
--                            "update: per-contract queue saturated before forwarding"
--                        );
--                    } else {
--                        tracing::error!(
--                            tx = %client_tx,
--                            contract = %key,
--                            error = %err,
--                            phase = "error",
--                            "update: failed to apply update locally before forwarding"
--                        );
--                    }
-+                    // Transient load (queue full, scheduler timeout) logs at
-+                    // DEBUG; benign contract invalid-update rejections log at
-+                    // INFO; real WASM/storage faults keep ERROR.
-+                    log_client_update_local_apply_error(&client_tx, &key, &err);
-                     return Err(err);
-                 }
-             };
-@@ -633,6 +613,118 @@ fn classify_update_outcome_for_op_stats(outcome: &DriverOutcome) -> bool {
-     matches!(outcome, DriverOutcome::Publish(Ok(_)))
- }
+-use std::collections::{BTreeMap, HashMap};
++use std::collections::{BTreeMap, HashMap, HashSet};
+ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::time::{Duration, SystemTime};
  
-+fn log_client_update_local_apply_error(tx: &Transaction, key: &ContractKey, err: &OpError) {
-+    if err.is_contract_queue_full() {
-+        tracing::debug!(
-+            tx = %tx,
-+            contract = %key,
-+            error = %err,
-+            event = "queue_full",
-+            "update: per-contract queue saturated before forwarding"
-+        );
-+    } else if err.is_scheduler_timeout() {
-+        tracing::debug!(
-+            tx = %tx,
-+            contract = %key,
-+            error = %err,
-+            event = "scheduler_overloaded",
-+            "update: execution pool saturated before forwarding (transient)"
-+        );
-+    } else if err.is_invalid_update_rejection() {
-+        tracing::info!(
-+            tx = %tx,
-+            contract = %key,
-+            error = %err,
-+            event = "merge_rejected_invalid_update",
-+            "update: contract rejected incoming update before forwarding"
-+        );
-+    } else {
-+        tracing::error!(
-+            tx = %tx,
-+            contract = %key,
-+            error = %err,
-+            phase = "error",
-+            "update: failed to apply update locally before forwarding"
-+        );
-+    }
+ use freenet_stdlib::prelude::ContractKey;
+ use parking_lot::Mutex;
+ 
+ use crate::tracing::event_kind::{STATE_SIZE_BUCKET_COUNT, state_size_bucket};
+ use crate::wasm_runtime::MAX_STATE_SIZE;
+ 
++/// Minimum on-disk wasmtime compile-cache footprint retained during runtime
++/// tight-disk reclamation (32 MiB, sharing `MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK`
++/// from #5014). Keeps the hottest compiled modules warm on disk so a tight-disk
++/// peer avoids a Cranelift recompile CPU storm.
++pub(crate) const MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES: u64 =
++    crate::wasm_runtime::MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK;
++
++/// Minimum age since last cache hit/write before a compile-cache artifact is
++/// eligible for runtime tight-disk pruning (5 minutes). Protects actively-used
++/// modules from recompile/delete thrashing.
++pub(crate) const COMPILE_CACHE_PRUNE_MIN_AGE: Duration = Duration::from_secs(5 * 60);
++
++/// Maximum age of a wasmtime `.wip-*` lock/temp file before it is treated as
++/// an abandoned crash remnant rather than an active in-flight write or
++/// recompression (30 minutes, matching `wasmtime-internal-cache`'s
++/// `default_optimizing_compression_task_timeout`). Bounds the `.wip-*`
++/// exemption so an orphaned `.wip-*` file cannot permanently pin an artifact.
++pub(crate) const COMPILE_CACHE_WIP_LOCK_TIMEOUT: Duration = Duration::from_secs(30 * 60);
++
++/// Maximum clock skew in the future tolerated before treating a compile-cache
++/// artifact as stale/corrupt and eligible for pruning (24 hours, matching
++/// `wasmtime-internal-cache`'s `allowed_clock_drift_for_files_from_future`).
++/// Bounds the future-timestamp exemption so a bad RTC cannot pin the cache.
++pub(crate) const COMPILE_CACHE_FUTURE_DRIFT_TOLERANCE: Duration = Duration::from_secs(24 * 60 * 60);
++
++/// Extra headroom trimmed when reclaiming the compile cache under sustained
++/// disk pressure (16 MiB) so successive 60 s ticks do not micro-prune one file
++/// at a time.
++pub(crate) const COMPILE_CACHE_PRUNE_HEADROOM_BYTES: u64 = 16 * 1024 * 1024;
++
++/// Summary of one runtime compile-cache reclamation pass.
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
++pub(crate) struct CompileCachePruneOutcome {
++    /// Number of compiled module artifact files removed.
++    pub files_removed: u64,
++    /// Total bytes removed (module artifacts plus companion `.stats` files).
++    pub bytes_freed: u64,
++    /// Number of artifacts skipped because they were touched within `min_age`
++    /// (or carried a future-skewed timestamp).
++    pub skipped_recent: u64,
 +}
 +
-+fn log_client_update_infrastructure_error(tx: &Transaction, err: &OpError) {
-+    if err.is_contract_queue_full() {
-+        tracing::debug!(
-+            tx = %tx,
-+            error = %err,
-+            event = "queue_full",
-+            "update: contract queue saturated; publishing client error"
-+        );
-+    } else if err.is_scheduler_timeout() {
-+        tracing::debug!(
-+            tx = %tx,
-+            error = %err,
-+            event = "scheduler_overloaded",
-+            "update: execution pool saturated; publishing client error"
-+        );
-+    } else if err.is_invalid_update_rejection() {
-+        tracing::info!(
-+            tx = %tx,
-+            error = %err,
-+            event = "merge_rejected_invalid_update",
-+            "update: contract rejected incoming update; publishing client error"
-+        );
-+    } else {
-+        tracing::warn!(
-+            tx = %tx,
-+            error = %err,
-+            "update: infrastructure error; publishing synthesized client error"
-+        );
-+    }
-+}
-+
-+fn log_relay_update_driver_error(
-+    tx: &Transaction,
-+    key: &ContractKey,
-+    err: &OpError,
-+    phase: &'static str,
-+    msg: &'static str,
-+) {
-+    if err.is_contract_queue_full() {
-+        tracing::debug!(
-+            tx = %tx,
-+            %key,
-+            error = %err,
-+            phase,
-+            event = "queue_full",
-+            "{msg}"
-+        );
-+    } else if err.is_scheduler_timeout() {
-+        tracing::debug!(
-+            tx = %tx,
-+            %key,
-+            error = %err,
-+            phase,
-+            event = "scheduler_overloaded",
-+            "{msg}"
-+        );
-+    } else if err.is_invalid_update_rejection() {
-+        tracing::info!(
-+            tx = %tx,
-+            %key,
-+            error = %err,
-+            phase,
-+            event = "merge_rejected_invalid_update",
-+            "{msg}"
-+        );
-+    } els
-```
-
-**File**: `crates/core/src/ring/delta_incompat.rs` (modified, +349/-28)
-```diff
-@@ -55,26 +55,32 @@
- //!    executor), so it counts contract-wide with no corroboration
- //!    requirement.
- //!
--//! The memo arms for [`DELTA_INCOMPAT_TTL`] when the EFFECTIVE strike count
--//! — local strikes plus (resync strikes if corroborated by ≥2 distinct
--//! peers, else 0) — reaches [`INCOMPAT_TRIP_THRESHOLD`], with no intervening
--//! successful delta apply. Trip-at-1 would flip a healthy contract to
--//! full-state fan-out on a single benign stale-version rejection (the same
--//! rationale as `merge_backoff::INVALID_TRIP_THRESHOLD`); a delta-incapable
--//! contract fails every delta from every peer, so it trips within one or two
--//! broadcast rounds anyway.
-+//! The memo arms when the EFFECTIVE strike count (local strikes plus resync
-+//! strikes if corroborated by >=2 distinct peers, else 0) reaches
-+//! [`INCOMPAT_TRIP_THRESHOLD`], with no intervening successful delta apply.
-+//! Trip-at-1 would flip a healthy contract to full-state fan-out on a single
-+//! benign stale-version rejection (the same rationale as
-+//! `merge_backoff::INVALID_TRIP_THRESHOLD`); a delta-incapable contract fails
-+//! every delta from every peer, so it trips within one or two broadcast rounds
-+//! anyway. When armed, per-cycle strike and corroboration counters reset so
-+//! each re-arm after expiry must re-prove [`INCOMPAT_TRIP_THRESHOLD`].
-+//! Wire-ambiguous resync arms stay capped at [`DELTA_INCOMPAT_TTL`], while
-+//! repeated locally-verified delta rejections escalate along
-+//! [`DELTA_INCOMPAT_TTL_LADDER`] (`10m -> 30m -> 2h -> 12h`).
- //!
- //! While armed, [`DeltaIncompat::suppress_deltas`] tells the broadcast path
- //! (`broadcast_queue::broadcast_to_single_peer`) to skip delta computation
- //! and send full state directly.
- //!
- //! ## Self-healing
- //!
--//! - A successful delta apply for the contract clears the memo AND the
--//!   failure counter ([`DeltaIncompat::record_delta_success`]) — proof the
--//!   contract does take deltas.
--//! - Otherwise the memo expires after [`DELTA_INCOMPAT_TTL`]; the next delta
--//!   either works (memo stays clear) or re-arms it.
-+//! - A successful delta apply for the contract clears the memo, failure
-+//!   counters, and escalation streak ([`DeltaIncompat::record_delta_success`]),
-+//!   proving the contract takes deltas.
-+//! - Otherwise the memo expires after its active TTL ([`DELTA_INCOMPAT_TTL`]
-+//!   for wire-ambiguous resync arms, or the current step of
-+//!   [`DELTA_INCOMPAT_TTL_LADDER`] for locally-verified arms); the next delta
-+//!   either succeeds (clearing the entry) or re-proves the threshold to re-arm.
- //!
- //! ## Bounded growth
- //!
-@@ -96,14 +102,37 @@ use tokio::time::Instant;
+ /// A pre-write admission check rejected a state/code write because it would
+ /// push aggregate on-disk usage past the disk budget (#4683, admission gate live
+ /// since #4702).
+@@ -724,6 +768,227 @@ impl DiskUsageTracker {
+             .store(du_walk(&self.paths.wasmtime_cache_dir), Ordering::Relaxed);
+     }
  
- use crate::util::time_source::TimeSource;
- 
--/// How long a contract stays in full-state-only mode once the memo arms.
-+/// Base duration a contract stays in full-state-only mode once the memo arms.
- ///
- /// Long enough to kill the resync loop's steady state (~1 cycle/min per peer
- /// in the HQk7 incident); short enough that a spuriously-armed healthy
- /// contract pays at most 10 min of full-state fan-out before deltas are
--/// retried. Matches `merge_backoff::FAILED_PAYLOAD_TTL`.
-+/// retried. Wire-ambiguous resync arms are always capped at this duration;
-+/// only locally-verified delta rejections escalate along
-+/// [`DELTA_INCOMPAT_TTL_LADDER`]. Matches `merge_backoff::FAILED_PAYLOAD_TTL`.
- pub(crate) const DELTA_INCOMPAT_TTL: Duration = Duration::from_secs(10 * 60);
- 
-+/// Escalating TTL ladder applied when a contract re-arms via locally-verified
-+/// delta rejections (`note_delta_apply_failed`) without an intervening
-+/// successful delta apply (`10m -> 30m -> 2h -> 12h` cap).
-+///
-+/// Contract WASM is immutable under its `ContractKey`, so a delta-incapable
-+/// contract will keep rejecting deltas after the initial 10-minute window
-+/// expires. Escalating the suppression window eliminates recurring resync loops
-+/// while still resetting immediately on any successful delta apply. Wire-ambiguous
-+/// `note_resync_request` arms never escalate past [`DELTA_INCOMPAT_TTL`].
-+pub(crate) const DELTA_INCOMPAT_TTL_LADDER: [Duration; 4] = [
-+    DELTA_INCOMPAT_TTL,             // 10 min (1st arm)
-+    Duration::from_secs(30 * 60),   // 30 min (2nd arm)
-+    Duration::from_secs(2 * 3600),  // 2 hours (3rd arm)
-+    Duration::from_secs(12 * 3600), // 12 hours (4th+ arm cap)
-+];
-+
-+/// Maximum TTL in [`DELTA_INCOMPAT_TTL_LADDER`].
-+#[cfg(test)]
-+pub(crate) const DELTA_INCOMPAT_MAX_TTL: Duration =
-+    DELTA_INCOMPAT_TTL_LADDER[DELTA_INCOMPAT_TTL_LADDER.len() - 1];
-+
- /// How long after sending a delta an incoming `ResyncRequest` from that peer
- /// is attributed to the delta failing to apply. Receivers ResyncRequest the
- /// sender immediately on a failed delta apply, so the true gap is round-trip
-@@ -124,8 +153,10 @@ pub(crate) const MAX_TRACKED_CONTRACTS: usize = 8_192;
- /// Hard cap on tracked `(contract, peer)` delta-send attributions.
- pub(crate) const MAX_TRACKED_DELTA_S
-```
-
-**File**: `crates/core/src/tracing/tracer.rs` (modified, +729/-51)
-```diff
-@@ -670,6 +670,305 @@ where
-         .and(LevelFilter::WARN)
- }
- 
-+thread_local! {
-+    /// Per-event rate-limit decision shared across all sinks (`main`, `error`,
-+    /// `console`) during one synchronous `Subscriber::event(&event)` dispatch.
++    /// Reclaim oldest-used wasmtime compile-cache artifacts under
++    /// `<wasmtime_cache_dir>/modules/<compiler_dir>/` until the live scanned
++    /// module cache fits within `target_bytes`, never dropping the live module
++    /// cache below `floor_bytes`.
 +    ///
-+    /// `None` means no accepting sink has evaluated the rate limiters for the
-+    /// current event yet; `Some(bool)` caches the decision so sibling sinks
-+    /// that also accept the same event share it without spending a second
-+    /// token. Reset on exit from `EventScopeResetSubscriber::event` via a
-+    /// panic-safe drop guard.
-+    static EVENT_RATE_DECISION: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
-+}
-+
-+/// Drop guard that restores the previous `EVENT_RATE_DECISION` when a
-+/// `Subscriber::event` call returns (or unwinds), supporting reentrant logging.
-+struct EventRateDecisionGuard {
-+    prev: Option<bool>,
-+}
-+
-+impl EventRateDecisionGuard {
-+    fn enter() -> Self {
-+        let prev = EVENT_RATE_DECISION.with(|cell| cell.replace(None));
-+        Self { prev }
-+    }
-+}
-+
-+impl Drop for EventRateDecisionGuard {
-+    fn drop(&mut self) {
-+        EVENT_RATE_DECISION.with(|cell| cell.set(self.prev));
-+    }
-+}
-+
-+/// Thin wrapper `Subscriber` that brackets every `Subscriber::event` dispatch
-+/// with [`EventRateDecisionGuard`] so sibling [`RateLimitedSink`] layers share
-+/// one rate-limit token per emitted event.
-+struct EventScopeResetSubscriber<S> {
-+    inner: S,
-+}
-+
-+impl<S> EventScopeResetSubscriber<S> {
-+    fn new(inner: S) -> Self {
-+        Self { inner }
-+    }
-+}
-+
-+impl<S: tracing::Subscriber> tracing::Subscriber for EventScopeResetSubscriber<S> {
-+    fn on_register_dispatch(&self, subscriber: &tracing::Dispatch) {
-+        self.inner.on_register_dispatch(subscriber);
-+    }
-+
-+    fn register_callsite(
-+        &self,
-+        metadata: &'static tracing::Metadata<'static>,
-+    ) -> tracing::subscriber::Interest {
-+        self.inner.register_callsite(metadata)
-+    }
-+
-+    fn max_level_hint(&self) -> Option<LevelFilter> {
-+        self.inner.max_level_hint()
-+    }
-+
-+    fn enabled(&self, metadata: &tracing::Metadata<'_>) -> bool {
-+        self.inner.enabled(metadata)
-+    }
-+
-+    fn new_span(&self, span: &tracing::span::Attributes<'_>) -> tracing::span::Id {
-+        self.inner.new_span(span)
-+    }
-+
-+    fn record(&self, span: &tracing::span::Id, values: &tracing::span::Record<'_>) {
-+        self.inner.record(span, values);
-+    }
-+
-+    fn record_follows_from(&self, span: &tracing::span::Id, follows: &tracing::span::Id) {
-+        self.inner.record_follows_from(span, follows);
-+    }
-+
-+    fn event_enabled(&self, event: &tracing::Event<'_>) -> bool {
-+        self.inner.event_enabled(event)
-+    }
-+
-+    fn event(&self, event: &tracing::Event<'_>) {
-+        let _guard = EventRateDecisionGuard::enter();
-+        self.inner.event(event);
-+    }
-+
-+    fn enter(&self, span: &tracing::span::Id) {
-+        self.inner.enter(span);
-+    }
-+
-+    fn exit(&self, span: &tracing::span::Id) {
-+        self.inner.exit(span);
-+    }
-+
-+    fn clone_span(&self, id: &tracing::span::Id) -> tracing::span::Id {
-+        self.inner.clone_span(id)
-+    }
-+
-+    fn drop_span(&self, id: tracing::span::Id) {
-+        #[allow(deprecated)]
-+        self.inner.drop_span(id);
-+    }
-+
-+    fn try_close(&self, id: tracing::span::Id) -> bool {
-+        self.inner.try_close(id)
-+    }
-+
-+    fn current_span(&self) -> tracing_core::span::Current {
-+        self.inner.current_span()
-+    }
-+
-+    unsafe fn downcast_raw(&self, id: std::any::TypeId) -> Option<*const ()> {
-+        // SAFETY: delegates directly to `self.inner.downcast_raw` with the same TypeId contract.
-+        unsafe { self.inner.downcast_raw(id) }
-+    }
-+}
-+
-+/// Sink-layer wrapper that enforces shared per-callsite and global event rate
-+/// limiting inside `on_event`, AFTER the layer's own per-layer `EnvFilter` has
-+/// accepted the event.
-+///
-+/// Why rate-limit inside `on_event` behind each layer's per-layer `EnvFilter`:
-+/// 1. Every `EnvFilter` stays directly attached to `Registry` (no detached
-+///    filters, no nested `.with_filter(...)`, no global `Layer` ahead of PLFs),
-+///    so span-scoped `RUST_LOG` directives (e.g. `off,[probe]=info`) work.
-+/// 2. Statically disabled spans (`debug_span!`/`trace_span!`) and suppressed
-+///    events (`moka=off` INFO) cache `Interest::never()` and never reach
-+///    `on_new_span` or `on_event`.
-+/// 3. Enabled spans (`on_new_span`) never touch either rate limiter, so
-+///    high-frequency `info_span!` creation spends zero tokens and preserves
-+///    span fields on child events.
-+/// 4. Events that pass any sink's `EnvFilter` evaluate `per_callsite` and
-+///    `rate_limiter` once per event via `EVENT_RATE_DECISION`, so a shared
-+///    `WARN`/`ERROR` written to `main`, `error`, and `console` spends exactly
-+///    one token and cannot be bypassed by `Interest::always()` callsite caching
-+///    (#4
++    /// Safety invariants matching `wasmtime-internal-cache`:
++    /// - Checks `symlink_metadata` at every level (`modules/`, `<compiler_dir>/`,
++    ///   and every regular file) and never follows symlinks.
++    /// - Never touches `.cleanup.wip-*`, dotfiles, directories, `*.wip-*`
++    ///   in-flight atomic writes/locks, OR any `<hash>` artifact that currently
++    ///   has an active `<hash>.wip-*` or `<hash>.stats.wip-*` companion in the
++    ///   same compiler directory.
++    /// - Ranks LRU using `max(mod_mtime, stats_mtime)` because wasmtime bumps
++    ///   `<hash>.stats` on every cache hit while leaving `
+```
+
+**File**: `crates/core/src/wasm_runtime.rs` (modified, +2/-1)
+```diff
+@@ -147,10 +147,11 @@ pub(crate) use native_api::DelegateContextEntry;
+ // Read only by the test-only `declared_cache_ceiling_terms` aggregate.
+ #[cfg(test)]
+ pub(crate) use native_api::delegate_context_budget_for;
+-pub use runtime::{ContractExecError, Runtime};
+ pub(crate) use runtime::{
++    CONFIGURED_DISK_BUDGET_ALLOWANCE_DIVISOR, MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK,
+     RuntimeConfig, SharedModuleCache, default_wasmtime_cache_size_bytes_for_dir,
+ };
++pub use runtime::{ContractExecError, Runtime};
+ pub use secrets_store::{
+     BlobCensus, DEFAULT_LAST_SEEN_DEBOUNCE_SECS, DEFAULT_PER_USER_INACTIVE_TTL_SECS,
+     DEFAULT_PER_USER_SECRET_QUOTA_BYTES, ExportSecretEntry, KekCheckInspection, KekCheckState,
+```
+
+**File**: `crates/core/src/wasm_runtime/runtime.rs` (modified, +2/-2)
+```diff
+@@ -777,7 +777,7 @@ const WASMTIME_CACHE_DISK_DIVISOR: u64 = 8;
+ /// floor's ~161, but a host this disk-constrained also hosts far fewer
+ /// distinct contracts, so a smaller working set is the right trade rather
+ /// than zero state headroom.
+-const MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK: u64 = MIN_WASMTIME_CACHE_SIZE_BYTES / 4;
++pub(crate) const MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK: u64 = MIN_WASMTIME_CACHE_SIZE_BYTES / 4;
+ 
+ /// Pure clamp math for the compile cache's DISK-side term (#5014), the disk
+ /// analogue of [`wasmtime_cache_size_for_ram`]. Same ceiling
+@@ -950,7 +950,7 @@ pub(crate) fn default_wasmtime_cache_size_bytes_for_dir(
+ /// 32 MiB — [`MIN_WASMTIME_CACHE_SIZE_BYTES_FOR_DISK`]'s own value — so this
+ /// term never re-opens the floor-collision headroom gap that constant was
+ /// added to close.
+-const CONFIGURED_DISK_BUDGET_ALLOWANCE_DIVISOR: u64 = 4;
++pub(crate) const CONFIGURED_DISK_BUDGET_ALLOWANCE_DIVISOR: u64 = 4;
+ 
+ /// Further bound `physical_term` (already sized from RAM + raw physical disk)
+ /// by a fraction of what the AGGREGATE hosting-disk budget will project to,
+```
+
+**File**: `docs/design/hosting-eviction.md` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ Hosting retention and transit offer admission are governed by one unified multi-
+ - **Zero slack eviction.** When all five ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
+ - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
+ - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
+-- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis.
++- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis. Downward shrinks of the disk-derived eviction ceiling are debounced across 3 sweep ticks (~3 min) so brief third-party disk dips do not trigger mass eviction (while pre-write admission remains immediate), and under sustained tight-disk pressure oldest-used on-disk Wasmtime compile-cache artifacts are reclaimed down to a 32 MiB floor before hosted contract state is squeezed.
+ 
+ ## Telemetry
+ - Per-node aggregate gauges on `RouterSnapshotInfo` (mirroring unified total, resident-memory, and ongoing-cost evictions onto existing fields; retired legacy counters remain `Option<u64>` `None` for 1-release positional bincode wire compatibility).
 ```
 
 ---
 
-### Incident Patch 2: `1f0cf96b` (2026-12-05)
-**Commit Message**: fix(hosting): rate-limit resident-overhead evictions (#6635)
+### Incident Patch 3: `2f963da0` (2026-12-07)
+**Commit Message**: feat: size the systemd unit MemoryMax per host, up to 4G (#6672)
 
-**File**: `crates/core/src/ring.rs` (modified, +8/-2)
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +6/-4)
 ```diff
-@@ -2347,6 +2347,10 @@ impl Ring {
-             snapshot.hosting_resident_overhead_bytes = Some(hosting.resident_overhead_bytes);
-             snapshot.hosting_resident_overhead_evictions_total =
-                 Some(hosting.resident_overhead_evictions_total);
-+            // Rate-capped passes (#6632): climbing means the resident budget
-+            // fell well below what this peer hosts and eviction is being paced.
-+            snapshot.hosting_resident_overhead_eviction_deferrals_total =
-+                Some(hosting.resident_overhead_eviction_deferrals_total);
-             snapshot.hosting_resident_overhead_evicted_charged_bytes_total =
-                 Some(hosting.resident_overhead_evicted_charged_bytes_total);
-             // All neighbour-record bytes, hosted or not (#5647): compared with
-@@ -13930,8 +13934,10 @@ mod hosting_stats_mirror_source_tests {
-     /// scrape below can only under-count (a declaration shape it cannot parse),
-     /// and a floor set below the true count lets exactly that go unnoticed.
-     /// Adding a field means bumping this deliberately AND mirroring the field.
--    // 20 since idle-TTL eviction added `idle_ttl_evictions_total`.
--    const EXPECTED_HOSTING_CACHE_STATS_FIELDS: usize = 20;
-+    // 20 since idle-TTL eviction added `idle_ttl_evictions_total`; 21 since
-+    // the resident eviction rate cap (#6632) added
-+    // `resident_overhead_eviction_deferrals_total`.
-+    const EXPECTED_HOSTING_CACHE_STATS_FIELDS: usize = 21;
+@@ -25,10 +25,12 @@
+ //! DEPLOY WATCH (accepted tradeoff): an OOM-kill (SIGKILL/137) of the
+ //! probationary version during the probation window counts toward rollback.
+ //! This is intentional — a real memory-regression OOM is exactly the kind of
+-//! bad release we want to roll back. But the production peer cap is 2 GB
+-//! (`MemoryMax=2G`), so a legitimately memory-heavy-but-fine release could be
+-//! OOM-killed on a capped peer and rolled back. After deploying a release that
+-//! changes the memory profile, watch the 2 GB-capped peers for rollback churn
++//! bad release we want to roll back. But production peers are capped by the
++//! unit's `MemoryMax` (3/4 of RAM between 2 and 4 GiB, see
++//! `service::linux::unit_memory_max`; 2 GiB on units written before that), so
++//! a legitimately memory-heavy-but-fine release could be OOM-killed on a
++//! capped peer and rolled back. After deploying a release that changes the memory
++//! profile, watch the capped peers for rollback churn
+ //! and bump the cap (or fix the regression) rather than letting good releases
+ //! bounce. The probation window is short (until first 60s-healthy boot), so a
+ //! release that survives its first minute on a capped peer is not affected.
+```
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +78/-1)
+```diff
+@@ -590,6 +590,12 @@ pub(crate) use linux::{
+     SYSTEM_UNIT_FILE_MODE, copy_regular_file_nofollow, ensure_regular_file_readable_for_euid,
+     write_regular_file_nofollow,
+ };
++#[cfg(all(test, target_os = "linux"))]
++pub(crate) use linux::{
++    generate_system_service_file_with_memory_max, generate_user_service_file_with_memory_max,
++};
++#[cfg(all(test, target_os = "linux"))]
++use linux::{host_unit_memory_max, unit_memory_max};
  
-     fn production_source() -> &'static str {
-         const FULL: &str = include_str!("ring.rs");
-```
-
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +529/-28)
-```diff
-@@ -493,6 +493,13 @@ pub(crate) struct HostingCacheStats {
-     /// [`HostingCache::resident_overhead_evictions_total`] for the exact
-     /// semantics (may overlap with [`Self::budget_evictions_total`]).
-     pub resident_overhead_evictions_total: u64,
-+    /// Monotonic count of eviction passes that stopped while still over the
-+    /// resident-overhead budget because the per-window rate cap was spent
-+    /// (#6632). A pass, not a contract: a node paced through a large budget drop
-+    /// counts one per arrival or sweep until it is back under budget. Nonzero
-+    /// and climbing means the resident budget fell well below what the peer
-+    /// hosts; see [`MAX_RESIDENT_NET_EVICTIONS_PER_WINDOW`].
-+    pub resident_overhead_eviction_deferrals_total: u64,
-     /// Monotonic sum of the resident bytes CHARGED to contracts at the moment
-     /// resident-overhead pressure evicted them (#5647): what the accounting
-     /// stopped counting, not a measurement of memory released. The
-@@ -1227,6 +1234,11 @@ pub struct HostingCache<T: TimeSource> {
-     /// hosted contracts hold, not just state bytes, is shaping retention. See
-     /// [`HostingCacheStats::resident_overhead_evictions_total`].
-     resident_overhead_evictions_total: u64,
-+    /// See [`HostingCacheStats::resident_overhead_eviction_deferrals_total`].
-+    resident_overhead_eviction_deferrals_total: u64,
-+    /// Current window of the resident-only eviction rate cap (#6632); `None`
-+    /// until the first resident-only eviction decision.
-+    resident_eviction_window: Option<ResidentEvictionWindow>,
-     /// Monotonic sum of the resident bytes charged to contracts evicted while
-     /// resident-overhead pressure was active (#5647): [`HOSTED_ENTRY_BYTES`]
-     /// plus the entry's charged interest bytes, per victim. See
-@@ -1542,6 +1554,62 @@ pub(crate) const MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION: Duration =
- /// `ChangeInterests`.
- pub(crate) const MAX_IDLE_EVICTIONS_PER_SWEEP: usize = 64;
+ #[cfg(target_os = "macos")]
+ pub use macos::generate_wrapper_script;
+@@ -1620,6 +1626,77 @@ mod tests {
+         assert_ne!(legacy_migration, cli_symlinks);
+     }
  
-+/// Most contracts that resident-overhead pressure ALONE may shed per
-+/// [`RESIDENT_EVICTION_WINDOW`], NET of the contracts this peer began hosting
-+/// in the same window (#6632).
-+///
-+/// Without a cap, a drop in the resident-overhead budget is applied in one
-+/// pass: v0.2.172 (#6527) dropped desktop budgets to their 64 MiB floor and
-+/// the largest holders deleted 4k-30k hosted copies each within minutes of
-+/// upgrading. Paced at 64 a minute, a 30k-contract drop takes about eight
-+/// hours, long enough for the post-release hosting-capacity check to see it.
-+///
-+/// Net of admissions, because `evict_over_budget` also runs on every arrival
-+/// (`host_contract`): an eviction-only cap would let a peer admitting more than
-+/// 64 contracts a minute grow without bound while over budget. Offsetting
-+/// admissions keeps steady-state churn unthrottled and paces only the backlog.
-+///
-+/// Evictions where the state-byte (disk) axis is also over budget are not
-+/// capped, so disk use stays bounded, and neither is the
-+/// [`MemoryPressure::Overflow`] valve.
-+///
-+/// Consequences to keep in view:
-+/// - The hosted set shrinks by up to the cap NET per window whatever the
-+///   arrival rate: each arrival is offset by one eviction on top of the base
-+///   allowance. So a backlog of B excess contracts takes about
-+///   `B / MAX_RESIDENT_NET_EVICTIONS_PER_WINDOW` windows (30k: about eight
-+///   hours), and the peer stays over its resident budget for that long.
-+/// - Windows are fixed, not sliding, so up to twice the cap can go in quick
-+///   succession across a window boundary.
-+/// - Resident growth from neighbour summaries (`interest_bytes`) has no
-+///   matching admission, so shedding for it is paced too. That memory is
-+///   bounded by the summary trim, not by this cap.
-+///
-+/// Interim safeguard, not retention policy: it paces a shed without judging
-+/// whether the shed is warranted. Remove it when the resident-overhead proxy
-+/// stops driving eviction (the hosting-retention redesign, #6636).
-+pub(crate) const MAX_RESIDENT_NET_EVICTIONS_PER_WINDOW: u64 = 64;
-+
-+/// Window over which [`MAX_RESIDENT_NET_EVICTIONS_PER_WINDOW`] applies. Measured
-+/// in elapsed time, never in passes: `evict_over_budget` runs on every arrival
-+/// as well as on the periodic sweep, so a per-pass cap would not bound the rate.
-+pub(crate) const RESIDENT_EVICTION_WINDOW: Duration = Duration::from_secs(60);
-+
-+/// Accounting for the current [`RESIDENT_EVICTION_WINDOW`] (#6632).
-+#[derive(Clone, Copy, Debug)]
-+struct ResidentEvictionWindow {
-+    start: Instant,
-+    /// Total hosting begins (all causes) when the window opened; admissions in
-+    /// the window are the difference from the current total.
-+    begins_at_start: u64,
-+    /// Resident-only evictions taken in this window.
-+    evicted: u64,
-+    /// Whether this window has already logged that the cap paused eviction.
-+    /// Arrivals keep re-entering the eviction pass while the peer is over
-+    //
-```
-
-**File**: `crates/core/src/router.rs` (modified, +7/-0)
-```diff
-@@ -683,6 +683,11 @@ pub(crate) struct RouterSnapshotInfo {
-     /// collector differences to get this axis's eviction rate; it may overlap
-     /// with `hosting_budget_evictions_total`. `None` until the ring is built.
-     ///
-+    /// `hosting_resident_overhead_eviction_deferrals_total` is a monotonic count
-+    /// of eviction passes the per-window rate cap stopped while the peer was
-+    /// still over its resident-overhead budget (#6632). Zero in steady state;
-+    /// climbing means a budget drop is being shed at the capped rate.
-+    ///
-     /// `hosting_resident_overhead_evicted_charged_bytes_total` is a monotonic
-     /// sum of the bytes CHARGED to each contract this axis evicted, as of the
-     /// sweep before its eviction (#5647). It is what the accounting stopped
-@@ -713,6 +718,7 @@ pub(crate) struct RouterSnapshotInfo {
-     pub hosting_resident_overhead_budget_bytes: Option<u64>,
-     pub hosting_resident_overhead_bytes: Option<u64>,
-     pub hosting_resident_overhead_evictions_total: Option<u64>,
-+    pub hosting_resident_overhead_eviction_deferrals_total: Option<u64>,
-     pub hosting_resident_overhead_evicted_charged_bytes_total: Option<u64>,
-     pub interest_resident_bytes_total: Option<u64>,
-     pub interest_summary_bound_trims_total: Option<u64>,
-@@ -3662,6 +3668,7 @@ impl Router {
-             hosting_resident_overhead_budget_bytes: None,
-             hosting_resident_overhead_bytes: None,
-             hosting_resident_overhead_evictions_total: None,
-+            hosting_resident_overhead_eviction_deferrals_total: None,
-             hosting_resident_overhead_evicted_charged_bytes_total: None,
-             interest_resident_bytes_total: None,
-             interest_summary_bound_trims_total: None,
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +6/-0)
-```diff
-@@ -4284,6 +4284,10 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
-                     "hosting_resident_overhead_evictions_total".to_string(),
-                     serde_json::json!(snapshot.hosting_resident_overhead_evictions_total),
-                 );
-+                obj.insert(
-+                    "hosting_resident_overhead_eviction_deferrals_total".to_string(),
-+                    serde_json::json!(snapshot.hosting_resident_overhead_eviction_deferrals_total),
-+                );
-                 obj.insert(
-                     "hosting_resident_overhead_evicted_charged_bytes_total".to_string(),
-                     serde_json::json!(
-@@ -5379,6 +5383,7 @@ mod tests {
-         info.hosting_resident_overhead_budget_bytes = Some(277);
-         info.hosting_resident_overhead_bytes = Some(281);
-         info.hosting_resident_overhead_evictions_total = Some(293);
-+        info.hosting_resident_overhead_eviction_deferrals_total = Some(337);
-         info.hosting_resident_overhead_evicted_charged_bytes_total = Some(307);
-         info.interest_resident_bytes_total = Some(311);
-         info.interest_summary_bound_trims_total = Some(313);
-@@ -5389,6 +5394,7 @@ mod tests {
-             ("hosting_resident_overhead_budget_bytes", 277),
-             ("hosting_resident_overhead_bytes", 281),
-             ("hosting_resident_overhead_evictions_total", 293),
-+            ("hosting_resident_overhead_eviction_deferrals_total", 337),
-             ("hosting_resident_overhead_evicted_charged_bytes_total", 307),
-             ("interest_resident_bytes_total", 311),
-             ("interest_summary_bound_trims_total", 313),
-```
-
-**File**: `docs/design/hosting-eviction.md` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ Over-budget eviction is a single demand-ordered decision: when a peer is over by
- - **Demand signal is subscriptions AND real GET/PUT reads.** Reads and PUTs are a permanent demand signal, not merely a recency tiebreak: a contract that is only ever GET-read or PUT and never subscribed (the River UI container and web/UI container contracts are the canonical case) is kept renewed in the update mesh and retained by its GET/PUT recency, and does not fall out of the network for lack of a subscription. Subscriptions outrank reads: while a contract has an active subscription its recency clock does not tick (it is held by the subscription tier), and the clock starts only at subscription TERMINATION, after which (and for never-subscribed read-only contracts) retention is by real GET/PUT recency. Only genuine client access (a real GET or PUT) resets recency; automatic subscription-renewal traffic does not.
- - **Subscriptions are not a pin.** A subscribed contract IS evicted when the peer is over budget and holds nothing that ranks lower; lower-ranked contracts are always evicted first. A locally-subscribed contract is evicted LAST (only in the extreme where every contract the peer holds carries a local subscription and it is still over budget does the least-recently-read local one go), but it is not absolutely pinned, so there is no OOM-stuck corner.
- - **No `min_ttl` cold-start floor.** A real GET or PUT resets recency, so a freshly-accessed contract is protected simply by being the most-recently-accessed, and a fresh PUT resets recency at PUT time without waiting for a first read. Op-scoped protection is recency-reset-at-op-start plus a backstop hard guard against a recency-reset contract being evicted before its op completes; it is not a hard op-scoped pin.
-+- **Resident-only shedding is paced, not reordered (#6632; interim safeguard, to be removed when the resident-overhead proxy stops driving eviction, #6636).** When only the resident-overhead budget is exceeded (the state-byte budget is not), at most 64 contracts per 60-second window are shed, net of the contracts admitted in the same window, so a budget drop is applied over hours rather than in one pass and each arrival is still offset by one eviction. The victim order above is unchanged. State-byte (disk) evictions and the `Overflow` valve are not paced. `hosting_resident_overhead_eviction_deferrals_total` counts the passes the cap stopped while still over budget.
- - **Distance is not an eviction input.** Distance's causal pull on demand already flows through subscriber count via keyward routing gravity (counting both double-counts), and locality is delivered by routing, not by eviction. The proximity-prior read-demand estimator in `demand.rs` is retained for telemetry only, not as a ranking input.
- 
- ## Budget (capability-relative)
-```
-
----
-
-### Incident Patch 3: `fcdc9788` (2026-12-05)
-**Commit Message**: fix(client): fix Flatbuffers errors, delegate backoff, refusals, web cache (#6634)
-
-**File**: `.claude/rules/code-style.md` (modified, +1/-1)
-```diff
-@@ -264,7 +264,7 @@ DO NOT hand-roll exponential backoff logic.
-   → See also: ConnectionBackoff (ring/), PeerConnectionBackoff (ring/)
- 
- TrackedBackoff<K> provides:
--  - Per-key failure counting with record_failure(key) / record_success(key)
-+  - Per-key failure counting with record_failure(key) / record_success(key) / record_success_with_decay(key)
-   - Automatic exponential delay: base * 2^failures, capped at max
-   - LRU eviction when max_entries exceeded
-   - remaining_backoff(key) → Option<Duration>
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +99/-17)
-```diff
-@@ -494,43 +494,44 @@ where
-                     }
-                 };
-                 let cli_id = req.client_id;
-+                let delegate_origin = delegate_origin_for_request(&req.request);
-                 let res = process_open_request(req, op_manager.clone(), request_router.clone()).await;
-                 results.push(async move {
--                    match res.await {
--                        Ok(Some(Either::Left(res))) => (cli_id, Ok(Some(res))),
-+                    let outcome = match res.await {
-+                        Ok(Some(Either::Left(res))) => Ok(Some(res)),
-                         Ok(Some(Either::Right(mut cb))) => {
-                             match cb.recv().await {
--                                Some(res) => (cli_id, Ok(Some(res))),
-+                                Some(res) => Ok(Some(res)),
-                                 None => {
-                                     tracing::error!(
-                                         client_id = %cli_id,
-                                         "Node query callback channel closed before response"
-                                     );
--                                    (cli_id, Err(ClientError::from(ErrorKind::ChannelClosed)))
-+                                    Err(ClientError::from(ErrorKind::ChannelClosed))
-                                 }
-                             }
-                         }
--                        Ok(None) => (cli_id, Ok(None)),
-+                        Ok(None) => Ok(None),
-                         Err(Error::Disconnected) => {
-                             tracing::debug!(client_id = %cli_id, "Client disconnected");
--                            (cli_id, Err(ClientError::from(ErrorKind::Disconnect)))
-+                            Err(ClientError::from(ErrorKind::Disconnect))
-                         }
-                         Err(Error::PeerNotJoined) => {
-                             tracing::warn!(
-                                 client_id = %cli_id,
-                                 "Operation rejected: peer has not joined network yet - client should retry after join"
-                             );
--                            (cli_id, Err(ErrorKind::PeerNotJoined.into()))
-+                            Err(ErrorKind::PeerNotJoined.into())
-                         }
-                         Err(Error::EmptyRing) => {
-                             tracing::warn!(
-                                 client_id = %cli_id,
-                                 "Operation rejected: no ring connections found - client should retry after connections are established"
-                             );
--                            (cli_id, Err(ErrorKind::EmptyRing.into()))
-+                            Err(ErrorKind::EmptyRing.into())
-                         }
-                         Err(err) => match typed_delegate_client_error(err) {
--                            Ok(typed) => (cli_id, Err(typed)),
-+                            Ok(typed) => Err(typed),
-                             Err(
-                                 err @ (Error::Executor(_)
-                                 | Error::Registration(_)
-@@ -543,18 +544,19 @@ where
-                                     error = %err,
-                                     "Operation error (already logged at origin)"
-                                 );
--                                (cli_id, Err(ErrorKind::OperationError { cause: format!("{err}").into() }.into()))
-+                                Err(ErrorKind::OperationError { cause: format!("{err}").into() }.into())
-                             }
-                             Err(err) => {
-                                 tracing::error!(
-                                     client_id = %cli_id,
-                                     error = %err,
-                                     "Operation error"
-                                 );
--                                (cli_id, Err(ErrorKind::OperationError { cause: format!("{err}").into() }.into()))
-+                                Err(ErrorKind::OperationError { cause: format!("{err}").into() }.into())
-                             }
-                         },
--                    }
-+                    };
-+                    (cli_id, outcome, delegate_origin)
-                 });
-             },
-             res = client_responses.recv(), if responses_open => {
-@@ -584,7 +586,7 @@ where
-                     unreachable!("results.next() should only return None if results is empty, which is guarded against");
-                 };
-                 match f_res {
--                    (cli_id, Ok(Some(res))) => {
-+                    (cli_id, Ok(Some(res)), delegate_origin) => {
-                         let res = match res {
-                             QueryResult::Connections(conns) => {
-                                 // Connected peers must have known addresses - use type-safe conversion
-@@ -640,16 +642,19 @@ where
-                                 "Sending client operation res
-```
-
-**File**: `crates/core/src/client_events/combinator.rs` (modified, +107/-9)
-```diff
-@@ -30,11 +30,13 @@ type HostIncomingMsg = Result<OpenRequest<'static>, ClientError>;
- type ClientEventsFut =
-     BoxFuture<'static, (usize, Receiver<HostIncomingMsg>, Option<HostIncomingMsg>)>;
- 
-+type DelegateResponseOrigin = Option<([u8; 32], bool)>;
-+
- /// This type allows combining different sources of events into one and interoperation between them.
- pub struct ClientEventsCombinator<const N: usize> {
-     pending_futs: FuturesUnordered<ClientEventsFut>,
-     /// receiving end of the different client applications from the node
--    clients: [Sender<(ClientId, HostResult)>; N],
-+    clients: [Sender<(ClientId, HostResult, DelegateResponseOrigin)>; N],
-     /// a map of the individual protocols, external, sending client events ids to an internal list of ids
-     external_clients: [HashMap<ClientId, ClientId>; N],
-     /// a map of the external id to which protocol it belongs (represented by the index in the array)
-@@ -212,10 +214,19 @@ impl<const N: usize> super::ClientEventsProxy for ClientEventsCombinator<N> {
-         &mut self,
-         internal: ClientId,
-         response: Result<HostResponse, ClientError>,
-+    ) -> BoxFuture<'_, Result<(), ClientError>> {
-+        self.send_with_delegate_origin(internal, response, None)
++    /// `unit_memory_max` at its boundaries: 2 GiB floor (also for unknown
++    /// RAM), 3/4 of RAM in between rounded down to 128 MiB, 4 GiB ceiling.
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn unit_memory_max_is_three_quarters_of_ram_between_2g_and_4g() {
++        const GIB: u64 = 1 << 30;
++        const MIB: u64 = 1 << 20;
++        // Unreadable meminfo: the value units had before.
++        assert_eq!(unit_memory_max(None), "2048M");
++        assert_eq!(unit_memory_max(Some(0)), "2048M");
++        assert_eq!(unit_memory_max(Some(GIB)), "2048M");
++        assert_eq!(unit_memory_max(Some(2 * GIB)), "2048M");
++        // 2.67 GiB: where 3/4 of RAM reaches the floor.
++        assert_eq!(unit_memory_max(Some(8 * GIB / 3)), "2048M");
++        assert_eq!(unit_memory_max(Some(3 * GIB)), "2304M");
++        assert_eq!(unit_memory_max(Some(4 * GIB)), "3072M");
++        // A few MiB of MemTotal drift does not move the value.
++        assert_eq!(unit_memory_max(Some(4 * GIB + 7 * MIB / 3)), "3072M");
++        assert_eq!(unit_memory_max(Some(4 * GIB - 5 * MIB)), "2944M");
++        assert_eq!(unit_memory_max(Some(4 * GIB + 200 * MIB)), "3200M");
++        // 5.33 GiB: where 3/4 of RAM reaches the ceiling.
++        assert_eq!(unit_memory_max(Some(16 * GIB / 3)), "3968M");
++        assert_eq!(unit_memory_max(Some(16 * GIB / 3 + 4)), "4096M");
++        assert_eq!(unit_memory_max(Some(16 * GIB)), "4096M");
++        assert_eq!(unit_memory_max(Some(u64::MAX)), "4096M");
 +    }
 +
-+    fn send_with_delegate_origin(
-+        &mut self,
-+        internal: ClientId,
-+        response: Result<HostResponse, ClientError>,
-+        delegate_origin: Option<([u8; 32], bool)>,
-     ) -> BoxFuture<'_, Result<(), ClientError>> {
-         async move {
-             let Some((idx, external)) = self.internal_clients.get(&internal) else {
--                // Client disconnected between request and response — this is normal,
-+                // Client disconnected between request and response - this is normal,
-                 // not fatal. Log and silently drop the response.
-                 tracing::debug!(
-                     client_id = internal.0,
-@@ -227,7 +238,7 @@ impl<const N: usize> super::ClientEventsProxy for ClientEventsCombinator<N> {
-             let external = *external;
- 
-             if self.dead_clients[idx] {
--                // Client slot is already marked dead — drop the response silently.
-+                // Client slot is already marked dead - drop the response silently.
-                 tracing::debug!(
-                     client_id = internal.0,
-                     proxy_idx = idx,
-@@ -238,20 +249,20 @@ impl<const N: usize> super::ClientEventsProxy for ClientEventsCombinator<N> {
- 
-             // Use try_send so the host event loop never blocks on sending to a slow client.
-             // This prevents the channel(1) deadlock from #2915 while keeping memory bounded.
--            if let Err(e) = self.clients[idx].try_send((external, response)) {
-+            if let Err(e) = self.clients[idx].try_send((external, response, delegate_origin)) {
-                 if matches!(e, tokio::sync::mpsc::error::TrySendError::Full(_)) {
-                     tracing::warn!(
-                         client_id = internal.0,
-                         capacity = CHANNEL_CAPACITY,
--                        "Response channel full — client not consuming fast enough, dropping response"
-+                        "Response channel full - client not consuming fast enough, dropping response"
-                     );
-                 } else {
-                     tracing::debug!(
-                         client_id = internal.0,
-                         "Client channel closed, dropping response"
-                     );
-                 }
--                // Don't propagate as error — a slow/dead client should not crash the node.
-+                // Don't propagate as error - a slow/dead client should not crash the node.
-             }
-             Ok(())
-         }
-@@ -271,7 +282,7 @@ impl<const N: usize> super::ClientEventsProxy for ClientEventsCombinator<N> {
- /// so it always makes progress draining this channel. No circular wait = no deadlock.
- async fn client_fn(
-     mut client: BoxedClient,
--    mut rx: Receiver<(ClientId, HostResult)>,
-+    mut rx: Receiver<(ClientId, HostResult, DelegateResponseOrigin)>,
-     tx_host: Sender<Result<OpenRequest<'static>, ClientError>>,
- ) {
-     let mut consecutive_errors: usize = 0;
-@@ -283,8 +294,12 @@ async fn client_fn(
-             // Ensures responses are sent to client before handling disconnect
-             msg = rx.recv() => {
-                 match msg {
--                    Some((client_id, response)) => {
--                        if client.send(client_id, response).await.is_err() {
-+                    Some((client_id, response, delegate_origin)) => {
-+                        if client
-+                            .send_with_delegate_origin(client_id, response, delegate_origin)
-+                            .await
-+                            .is_err()
-+                        {
-                             break;
-                         }
-                     }
-@@ -925,4 +940,87 @@ mod test {
-         .expect("rec
-```
-
-**File**: `crates/core/src/client_events/proxy.rs` (modified, +14/-0)
-```diff
-@@ -17,6 +17,20 @@ pub trait ClientEventsProxy {
-         response: Result<HostResponse, ClientError>,
-     ) -> BoxFuture<'_, Result<(), ClientError>>;
- 
-+    /// Sends a response from the host to the client application, along with
-+    /// optional originating delegate metadata `(delegate_key_bytes, is_register)`
-+    /// when the response answers a `ClientRequest::DelegateOp`.
-+    ///
-+    /// Defaults to ignoring the metadata and forwarding to [`Self::send`].
-+    fn send_with_delegate_origin(
-+        &mut self,
-+        id: ClientId,
-+        response: Result<HostResponse, ClientError>,
-+        _delegate_origin: Option<([u8; 32], bool)>,
-+    ) -> BoxFuture<'_, Result<(), ClientError>> {
-+        self.send(id, response)
-+    }
-+
-     /// Wire this proxy's HTTP layer to the live node, so HTTP-only operations
-     /// that must reach the executor (the hosted-mode export endpoint, P3-live of
-     /// #4381) can route through the node's `OpManager`. Called ONCE at node
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +1080/-113)
-```diff
-@@ -180,27 +180,38 @@ use super::WEBSOCKET_MAX_MESSAGE_SIZE;
- /// Tracking approach:
- /// - On outgoing requests: checks for existing backoff and rejects immediately
- ///   if in backoff (returns the remaining duration so the caller can send an
--///   error response without forwarding to the node or blocking the event loop)
--/// - On incoming responses: extracts the delegate key directly from the error
--///   or success response to record backoff state (no correlation needed)
-+///   error response without forwarding to the node or blocking the event loop),
-+///   deduplicating the rejection WARN to once per active backoff window.
-+/// - On incoming responses: extracts the delegate key from typed DelegateError
-+///   variants or from the originating `delegate_origin` metadata carried on
-+///   `HostCallbackResult::Result` for flattened errors, and records successes
-+///   from both `listeners.next()` (`ApplicationMessages`) and
-+///   `process_host_response`.
- ///
--/// Two lanes (#5727). Registration failures (`RegisterError`) back off
--/// registrations; every other delegate error backs off the other delegate
--/// operations. Since #5727 a network-mode node answers a request to an
--/// unregistered delegate with `DelegateError::Missing`, which arms the
--/// operations lane for that key. The registration that fixes it must not be
--/// refused by that, while a registration that itself keeps failing must still
--/// be throttled.
-+/// Two lanes (#5727). Registration failures (`RegisterError` or any failure on
-+/// a `RegisterDelegate` request) back off registrations; every other delegate
-+/// error backs off the other delegate operations. Since #5727 a network-mode
-+/// node answers a request to an unregistered delegate with
-+/// `DelegateError::Missing`, which arms the operations lane for that key. The
-+/// registration that fixes it must not be refused by that, while a registration
-+/// that itself keeps failing must still be throttled.
- struct DelegateRateLimiter {
--    /// Operations lane: armed by `Missing`, `MissingSecret`, and so on.
-+    /// Operations lane: armed by `Missing`, `MissingSecret`, and any
-+    /// non-registration delegate failure.
-     backoff: TrackedBackoff<[u8; 32]>,
--    /// Registration lane: armed only by `RegisterError`.
-+    /// Registration lane: armed by `RegisterError` and any failed
-+    /// `RegisterDelegate` request.
-     register_backoff: TrackedBackoff<[u8; 32]>,
-+    /// Tracks `(lane, key)` pairs that have already emitted a `WARN` log during
-+    /// the current active backoff window so repeated in-window rejections log
-+    /// at `DEBUG`. Cleared on each new failure window, on success, and on
-+    /// expiry cleanup.
-+    warned_in_window: std::collections::HashSet<(BackoffLane, [u8; 32])>,
- }
- 
- /// Which [`DelegateRateLimiter`] lane a request is checked against, or an error
- /// is recorded into.
--#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
- enum BackoffLane {
-     Registration,
-     Operations,
-@@ -233,14 +244,28 @@ impl DelegateRateLimiter {
-     fn new() -> Self {
-         let config = ExponentialBackoff::new(
-             Duration::from_millis(100), // base: 100ms after first failure
--            Duration::from_secs(5),     // max: 5s cap
-+            Duration::from_secs(30),    // max: 30s cap
-         );
-         Self {
-             backoff: TrackedBackoff::new(config.clone(), 64),
-             register_backoff: TrackedBackoff::new(config, 64),
-+            warned_in_window: std::collections::HashSet::new(),
-         }
-     }
- 
-+    /// Opportunistically evict idle entries whose backoff and grace period have
-+    /// elapsed, and drop stale in-window warning markers.
-+    fn cleanup_expired(&mut self) {
-+        self.backoff.cleanup_after_retry_grace();
-+        self.register_backoff.cleanup_after_retry_grace();
-+        let backoff = &self.backoff;
-+        let register_backoff = &self.register_backoff;
-+        self.warned_in_window.retain(|(lane, key)| match lane {
-+            BackoffLane::Operations => backoff.is_in_backoff(key),
-+            BackoffLane::Registration => register_backoff.is_in_backoff(key),
-+        });
-+    }
-+
-     /// Check if a delegate key is currently in backoff on `lane`.
-     /// Returns the remaining backoff duration, or `None` if the request can proceed.
-     fn check_backoff_in(&self, delegate_key: &[u8], lane: BackoffLane) -> Option<Duration> {
-@@ -251,13 +276,55 @@ impl DelegateRateLimiter {
-         }
-     }
- 
-+    /// Returns `true` on the first rejection in the current active backoff
-+    /// window for `(delegate_key, lane)` so callers emit `WARN` once per
-+    /// window and `DEBUG` on subsequent in-window rejections.
-+    fn should_warn_backoff_rejection(&mut self, delegate_key: &[u8], lane: BackoffLane) -> bool {
-+        let Some(key) = to_key_array(delegate_key) else {
-+            return true;
-+        };
-+        if self.warned_in_window.len() >= 128 {
-+          
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +42/-30)
-```diff
-@@ -6612,17 +6612,12 @@ async fn dispatch_delegate_request<CH, P>(
-                 );
-             }
-             delegate_park::QueueOutcome::Rejected(pending) => {
--                // A REFUSAL, and it must not render as a successful empty run.
--                //
--                // `DelegateResponse(Vec::new())` is what a delegate that ran and
--                // said nothing returns, so answering with it would report
--                // success for work `process()` never performed, and log as
--                // executed. Drop the responder instead — the client's oneshot
--                // closes and it surfaces an error, the same shape the fair
--                // queue's own rejection path produces. (code-style.md: "a
--                // refusal that is not counted renders as a clean zero".)
-+                // A refusal must not render as a successful empty run, nor as a
-+                // generic dropped-responder `NoEvHandlerResponse`. Return a
-+                // typed `DelegateResponse(Err(...))` so the client receives an
-+                // actionable error without triggering `ContractError` ERROR logs.
-                 let delegate_park::PendingRun::Client { id, .. } = *pending else {
--                    // A notification never reaches this arm — `queue_pending`
-+                    // A notification never reaches this arm: `queue_pending`
-                     // only returns `Rejected` for what it was handed, and the
-                     // notification path handles its own rejection.
-                     tracing::error!(
-@@ -6634,10 +6629,17 @@ async fn dispatch_delegate_request<CH, P>(
-                 tracing::warn!(
-                     delegate_key = %delegate_key,
-                     "Refused a delegate request: the delegate is parked and its \
--                     pending queue is full. Dropping the responder so the client \
--                     sees an error rather than a successful empty response (#5544)"
-+                     pending queue is full; returning typed refusal error (#5544)"
-                 );
--                contract_handler.channel().drop_waiting_response(id);
-+                send_delegate_response(
-+                    contract_handler,
-+                    id,
-+                    &delegate_key,
-+                    Err(ExecutorError::other(anyhow::anyhow!(
-+                        "delegate parked pending queue full"
-+                    ))),
-+                )
-+                .await;
-             }
-         }
-         return;
-@@ -8160,6 +8162,8 @@ pub(crate) enum ContractError {
-     IOError(#[from] std::io::Error),
-     #[error("no response received from handler")]
-     NoEvHandlerResponse,
-+    #[error("timed out waiting for handler response after {0:?}")]
-+    HandlerTimeout(std::time::Duration),
-     #[error("fatal executor error for contract {key}: {error}")]
-     FatalExecutorError {
-         key: ContractKey,
-@@ -16385,18 +16389,20 @@ mod hol_4391_tests {
-         handle.abort();
-     }
- 
--    /// B5: the request refused because the pending queue is full must surface an
--    /// ERROR, not a successful empty response.
-+    /// B5: the request refused because the pending queue is full must surface a
-+    /// typed `DelegateResponse(Err(...))`, not a successful empty response or
-+    /// `NoEvHandlerResponse`.
-     ///
--    /// `DelegateResponse(Vec::new())` is exactly what a delegate that ran and
--    /// said nothing returns, so answering a refusal with it reports success for
--    /// work `process()` never performed — the repo's "a refusal that is not
--    /// counted renders as a clean zero" pattern. Dropping the responder makes
--    /// the client's channel close, which surfaces as an error.
-+    /// `DelegateResponse(Ok(Vec::new()))` is what a delegate that ran and said
-+    /// nothing returns, so answering a refusal with it reports success for work
-+    /// `process()` never performed. Answering with `DelegateResponse(Err(...))`
-+    /// surfaces an error to the client without dropping the responder into
-+    /// `ContractError::NoEvHandlerResponse`.
-     ///
--    /// FALSIFY by restoring `send_delegate_response(.., Vec::new())` in
--    /// `dispatch_delegate_request`'s `Rejected` arm: the ninth request then
--    /// returns Ok and this fails.
-+    /// FALSIFY by restoring `send_delegate_response(.., Ok(Vec::new()))` or
-+    /// `drop_waiting_response(id)` in `dispatch_delegate_request`'s `Rejected`
-+    /// arm: the over-cap request returns `Ok(DelegateResponse(Ok(_)))` or
-+    /// `Err(NoEvHandlerResponse)` and this fails.
-     #[tokio::test]
-     async fn a_request_refused_behind_a_full_pending_queue_errors_not_succeeds() {
-         let _guard = TEST_GUARD.lock().await;
-@@ -16436,19 +16442,25 @@ mod hol_4391_tests {
-             tokio::time::sleep(Duration::from_millis(20)).await;
-         }
- 
--        // One more than the cap: must be REFUSED with an error.
-+        // One more than the cap: must be REFUSED with a typed DelegateResponse(
-```
-
-**File**: `crates/core/src/contract/handler.rs` (modified, +121/-41)
-```diff
-@@ -735,6 +735,12 @@ impl Stream for ContractHandlerChannel<WaitingResolution> {
-     }
- }
- 
-+enum DelegateLaneOffer {
-+    Enqueued,
-+    FallbackToLoop(Box<InternalCHEvent>),
-+    Refused(Box<ContractHandlerEvent>),
-+}
-+
- impl ContractHandlerChannel<SenderHalve> {
-     // TODO: the timeout should be derived from whatever is the worst
-     // case we are willing to accept for waiting out for an event;
-@@ -786,40 +792,53 @@ impl ContractHandlerChannel<SenderHalve> {
-         };
-         // Client delegate requests go to the delegate lane when one is
-         // running, so they do not wait behind contract WASM on the loop.
--        if let Some(internal) = self.offer_to_delegate_lane(internal) {
--            match self.end.event_sender.try_send(internal).map_err(|err| *err) {
--                Ok(()) => {}
--                // A full lane refuses at once, with the response the fair
--                // queue gives a refused event (ANT-2026-K0YQ8CG4), so every
--                // caller handles it on the path it already has.
--                Err(mpsc::error::TrySendError::Full(refused)) => {
--                    record_lane_refusal(Lane::of(&refused.ev, refused.priority), &refused.ev);
--                    return super::queue_full_response_for(&refused.ev)
--                        .ok_or(ContractError::NoEvHandlerResponse);
--                }
--                Err(mpsc::error::TrySendError::Closed(refused)) => {
--                    return Err(ContractError::ChannelDropped(Box::new(refused.ev)));
-+        match self.offer_to_delegate_lane(internal) {
-+            DelegateLaneOffer::Enqueued => {}
-+            DelegateLaneOffer::Refused(response) => return Ok(*response),
-+            DelegateLaneOffer::FallbackToLoop(internal) => {
-+                match self
-+                    .end
-+                    .event_sender
-+                    .try_send(*internal)
-+                    .map_err(|err| *err)
-+                {
-+                    Ok(()) => {}
-+                    // A full lane refuses at once, with the response the fair
-+                    // queue gives a refused event (ANT-2026-K0YQ8CG4), so every
-+                    // caller handles it on the path it already has.
-+                    Err(mpsc::error::TrySendError::Full(refused)) => {
-+                        record_lane_refusal(Lane::of(&refused.ev, refused.priority), &refused.ev);
-+                        return super::queue_full_response_for(&refused.ev)
-+                            .ok_or(ContractError::NoEvHandlerResponse);
-+                    }
-+                    Err(mpsc::error::TrySendError::Closed(refused)) => {
-+                        return Err(ContractError::ChannelDropped(Box::new(refused.ev)));
-+                    }
-                 }
-             }
-         }
-         match tokio::time::timeout(timeout, result_receiver).await {
-             Ok(Ok((_, res))) => Ok(res),
--            Ok(Err(_)) | Err(_) => Err(ContractError::NoEvHandlerResponse),
-+            Ok(Err(_)) => Err(ContractError::NoEvHandlerResponse),
-+            Err(_) => Err(ContractError::HandlerTimeout(timeout)),
-         }
-     }
- 
--    /// Hand a `DelegateRequest` to the delegate lane. Returns the event back
--    /// when it is not a delegate request, when no lane is installed, or when
--    /// the lane has exited, so the caller sends it to the loop as before.
-+    /// Hand a `DelegateRequest` to the delegate lane.
-     ///
--    /// A FULL lane refuses the request: the responder is dropped, so the
--    /// client sees an error at once, the same shape the fair queue's own
--    /// refusal produces. Falling back to the loop instead would let a later
--    /// request for the same delegate overtake it on the lane.
--    fn offer_to_delegate_lane(&self, internal: InternalCHEvent) -> Option<InternalCHEvent> {
-+    /// Returns [`DelegateLaneOffer::FallbackToLoop`] when the event is not a
-+    /// delegate request, when no lane is installed, or when the lane has
-+    /// exited, so the caller sends it to the loop as before.
-+    ///
-+    /// A FULL lane (or one at `LOCAL_INTAKE_RESERVE` for non-local clients)
-+    /// returns [`DelegateLaneOffer::Refused`] carrying a typed
-+    /// `DelegateResponse(Err(...))` rather than dropping the responder into
-+    /// `ContractError::NoEvHandlerResponse`. Falling back to the loop instead
-+    /// would let a later request for the same delegate overtake it on the lane.
-+    fn offer_to_delegate_lane(&self, internal: InternalCHEvent) -> DelegateLaneOffer {
-         use super::delegate_lane::LaneRequest;
-         let Some(lane) = self.end.delegate_lane.get() else {
--            return Some(internal);
-+            return DelegateLaneOffer::FallbackToLoop(Box::new(internal));
-         };
-         let InternalCHEvent {
-             ev,
-@@ -835,12 +854,12 @@ impl ContractHandlerChannel<SenderHalve> {
-             lane_ticket: _,
-         } = ev
-         else {
--            return Some(InternalCHEvent {
-+            return DelegateLaneOf
-```
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +69/-1)
-```diff
-@@ -2208,7 +2208,10 @@ impl OpManager {
-                 );
-                 LocalCodeLookup::Miss
-             }
--            Err(crate::contract::ContractError::NoEvHandlerResponse) => LocalCodeLookup::Overloaded,
-+            Err(
-+                crate::contract::ContractError::NoEvHandlerResponse
-+                | crate::contract::ContractError::HandlerTimeout(_),
-+            ) => LocalCodeLookup::Overloaded,
-             Err(error) => {
-                 tracing::debug!(
-                     code_hash = %code_hash,
-@@ -7276,6 +7279,71 @@ mod tests {
-         ));
-     }
- 
-+    /// When `FetchCodeByHash` hits `ContractError::HandlerTimeout`,
-+    /// `lookup_local_code` returns `LocalCodeLookup::Overloaded` rather than
-+    /// misclassifying the timeout as `Miss`.
-+    #[tokio::test(flavor = "current_thread", start_paused = true)]
-+    async fn lookup_local_code_maps_handler_timeout_to_overloaded() {
-+        let config_args = crate::config::ConfigArgs {
-+            id: Some("lookup-local-code-handler-timeout".to_string()),
-+            mode: Some(crate::contract::OperationMode::Local),
-+            ..Default::default()
-+        };
-+        let node_config = crate::node::NodeConfig::new(config_args.build().await.expect("Config"))
-+            .await
-+            .expect("NodeConfig");
-+        let (_notification_rx, notification_tx) = crate::node::event_loop_notification_channel();
-+        let (ops_ch_channel, mut ch_channel, _wait_for_event) =
-+            crate::contract::contract_handler_channel();
-+        tokio::spawn(async move {
-+            while ch_channel.recv_from_sender().await.is_ok() {
-+                // Intentionally keep waiting_responses open until timeout.
++    /// Both units `freenet service install` writes set this host's
++    /// `unit_memory_max`, once, in `[Service]`.
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn test_systemd_units_set_the_host_memory_max() {
++        let binary_path = PathBuf::from("/usr/local/bin/freenet");
++        let log_dir = PathBuf::from("/home/test/.local/state/freenet");
++        let expected = format!("MemoryMax={}", host_unit_memory_max());
++        let units = [
++            ("user", generate_user_service_file(&binary_path, &log_dir)),
++            (
++                "system",
++                generate_system_service_file(
++                    &binary_path,
++                    &log_dir,
++                    "freenet",
++                    &PathBuf::from("/home/freenet"),
++                ),
++            ),
++        ];
++        for (kind, unit) in units {
++            let lines: Vec<&str> = unit
++                .lines()
++                .filter(|l| l.starts_with("MemoryMax="))
++                .collect();
++            assert_eq!(lines, vec![expected.as_str()], "{kind} unit MemoryMax");
++            // Section headers are whole lines; comments also mention them.
++            let mut section = "";
++            let mut found_in = None;
++            for line in unit.lines() {
++                if line.starts_with('[') && line.ends_with(']') {
++                    section = line;
++                } else if line == expected {
++                    found_in = Some(section);
++                }
 +            }
-+        });
-+        let connection_manager = crate::ring::ConnectionManager::new(&node_config);
-+        let (result_router_tx, _result_router_rx) = mpsc::channel(16);
-+        let task_monitor = crate::node::background_task_monitor::BackgroundTaskMonitor::new();
-+        let op_manager = OpManager::new(
-+            notification_tx,
-+            ops_ch_channel,
-+            &node_config,
-+            crate::tracing::DynamicRegister::new(vec![]),
-+            connection_manager,
-+            result_router_tx,
-+            &task_monitor,
-+        )
-+        .expect("OpManager::new");
-+
-+        let code_hash = CodeHash::new([0xEF; 32]);
-+        let start = tokio::time::Instant::now();
-+        let res = op_manager
-+            .lookup_local_code(code_hash, crate::contract::Priority::NetworkRelay)
-+            .await;
-+        let elapsed = start.elapsed();
-+        assert!(
-+            elapsed >= RELAY_HANDLER_TIMEOUT,
-+            "relay FetchCodeByHash must hit HandlerTimeout, elapsed {elapsed:?}"
-+        );
-+        assert!(
-+            matches!(res, LocalCodeLookup::Overloaded),
-+            "HandlerTimeout on FetchCodeByHash must return Overloaded, got {res:?}"
-+        );
-+
-+        let client_start = tokio::time::Instant::now();
-+        let client_res = op_manager
-+            .lookup_local_code(code_hash, crate::contract::Priority::ClientLocal)
-+            .await;
-+        let client_elapsed = client_start.elapsed();
-+        assert!(
-+            client_elapsed >= RELAY_HANDLER_TIMEOUT,
-+            "client FetchCodeByHash must hit HandlerTimeout, elapsed {client_elapsed:?}"
-+        );
-+        assert!(
-+            matches!(client_res, LocalCodeLookup::Overloaded),
-+            "ClientLocal HandlerTimeout on FetchCodeByHash must return Overloaded, got {client_res:?}"
-+        );
++            assert_eq!(
++                found_in,
++                Some("[Service]"),
++                "{kind} unit: MemoryMax must be in [Service]"
++            );
++        }
 +    }
 +
-     #[tokio::test]
-     async fn outbound_target_peer_register_peek_unregister_and_completed() {
-         let config_args = crate::config::ConfigArgs {
+     #[test]
+     #[cfg(target_os = "linux")]
+     fn test_systemd_user_service_file_generation() {
+@@ -1648,7 +1725,7 @@ mod tests {
+ 
+         // Verify resource limits are set
+         assert!(service_content.contains("LimitNOFILE=65536"));
+-        assert!(service_content.contains("MemoryMax=2G"));
++        assert!(service_content.contains(&format!("MemoryMax={}", host_unit_memory_max())));
+         assert!(service_content.contains("CPUQuota=200%"));
+         assert_oom_policy_in_service_section(&service_content);
+ 
+```
+
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +166/-8)
+```diff
+@@ -1347,8 +1347,90 @@ fn install_system_service() -> Result<()> {
+     Ok(())
+ }
+ 
++/// The `MemoryMax=` value the service units set for a host with `mem_total`
++/// bytes of physical RAM: 3/4 of it, at least 2 GiB and at most 4 GiB,
++/// rounded down to a multiple of 128 MiB. Unknown RAM gets 2 GiB. The rounding
++/// keeps the value, and so the unit's bytes, stable when `MemTotal` moves by a
++/// few MiB across kernel updates.
++///
++/// 4 GiB leaves room for `compile-isolation`'s bounded worker beside the
++/// node. The 3/4 share keeps the limit below physical RAM on hosts under
++/// 5.33 GiB, so a runaway node is stopped inside its own cgroup instead of
++/// by the kernel's global OOM killer, which may pick another process. The
++/// 2 GiB floor is the value units had before, so small hosts are unchanged.
++///
++/// Pure, so the updater renders the same value as the installer on the same
++/// host and the unit's sidecar hash stays stable.
++#[cfg(target_os = "linux")]
++pub(crate) fn unit_memory_max(mem_total: Option<u64>) -> String {
++    const MIB: u64 = 1 << 20;
++    const STEP: u64 = 128 * MIB;
++    const FLOOR: u64 = 2 << 30;
++    const CEILING: u64 = 4 << 30;
++    let bytes = mem_total.map_or(FLOOR, |total| (total / 4 * 3).clamp(FLOOR, CEILING));
++    format!("{}M", bytes / STEP * STEP / MIB)
++}
++
++/// Physical RAM from `/proc/meminfo` `MemTotal`, in bytes. Deliberately not
++/// the cgroup limit: the updater runs inside the service's own cgroup, so
++/// reading the limit would make each unit reproduce the previous one's value.
++#[cfg(target_os = "linux")]
++fn host_mem_total_bytes() -> Option<u64> {
++    let meminfo = std::fs::read_to_string("/proc/meminfo").ok()?;
++    parse_mem_total_bytes(&meminfo)
++}
++
++/// `MemTotal` (KiB) from `/proc/meminfo` text, in bytes.
++#[cfg(target_os = "linux")]
++fn parse_mem_total_bytes(meminfo: &str) -> Option<u64> {
++    meminfo
++        .lines()
++        .find_map(|l| l.strip_prefix("MemTotal:"))?
++        .split_whitespace()
++        .next()?
++        .parse::<u64>()
++        .ok()?
++        .checked_mul(1024)
++}
++
++/// [`unit_memory_max`] for this host.
++#[cfg(target_os = "linux")]
++pub(crate) fn host_unit_memory_max() -> String {
++    unit_memory_max(host_mem_total_bytes())
++}
++
++/// The user unit for this host: what `freenet service install` writes and
++/// what the updater compares the installed unit against. Both go through
++/// here, so they render the same `MemoryMax` on the same host.
+ #[cfg(target_os = "linux")]
+ pub fn generate_user_service_file(binary_path: &Path, log_dir: &Path) -> String {
++    generate_user_service_file_with_memory_max(binary_path, log_dir, &host_unit_memory_max())
++}
++
++/// The system unit for this host; see [`generate_user_service_file`].
++#[cfg(target_os = "linux")]
++pub fn generate_system_service_file(
++    binary_path: &Path,
++    log_dir: &Path,
++    username: &str,
++    home_dir: &Path,
++) -> String {
++    generate_system_service_file_with_memory_max(
++        binary_path,
++        log_dir,
++        username,
++        home_dir,
++        &host_unit_memory_max(),
++    )
++}
++
++/// The user unit with `MemoryMax={memory_max}`.
++#[cfg(target_os = "linux")]
++pub(crate) fn generate_user_service_file_with_memory_max(
++    binary_path: &Path,
++    log_dir: &Path,
++    memory_max: &str,
++) -> String {
+     format!(
+         r#"[Unit]
+ Description=Freenet Node
+@@ -1614,8 +1696,12 @@ SyslogIdentifier=freenet
+ # Resource limits to prevent runaway resource consumption
+ # File descriptors needed for network connections
+ LimitNOFILE=65536
+-# Memory limit (2GB soft limit for user service)
+-MemoryMax=2G
++# Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
++# (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
++# and needs headroom under it: below about 2.34 GiB its startup check fails and
++# compiles are not bounded; above that, while headroom is short, `enforce`
++# refuses new contract code for the moment.
++MemoryMax={memory_max}
+ # CPU quota (200% = 2 cores max)
+ CPUQuota=200%
+ # Do not stop the unit when a process other than the main process is
+@@ -1635,12 +1721,14 @@ WantedBy=default.target
+     )
+ }
+ 
++/// The system unit with `MemoryMax={memory_max}`.
+ #[cfg(target_os = "linux")]
+-pub fn generate_system_service_file(
++pub(crate) fn generate_system_service_file_with_memory_max(
+     binary_path: &Path,
+     log_dir: &Path,
+     username: &str,
+     home_dir: &Path,
++    memory_max: &str,
+ ) -> String {
+     format!(
+         r#"[Unit]
+@@ -1831,8 +1919,12 @@ SyslogIdentifier=freenet
+ # Resource limits to prevent runaway resource consumption
+ # File descriptors needed for network connections
+ LimitNOFILE=65536
+-# Memory limit (2GB soft limit)
+-MemoryMax=2G
++# Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
++# (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
++# and needs headroom under it: below about 2.34 GiB its startup check fails and
++# compiles 
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +49/-1)
+```diff
+@@ -4432,7 +4432,12 @@ mod tests {
+                 }
+             );
+             // Hand-edited unit: sidecar still records the previous template.
+-            let edited = previous.replace("MemoryMax=2G", "MemoryMax=4G");
++            // MemoryMax is per host; 1G is a value the template never renders.
++            let memory_max = previous
++                .lines()
++                .find(|l| l.starts_with("MemoryMax="))
++                .expect("the unit sets MemoryMax");
++            let edited = previous.replace(memory_max, "MemoryMax=1G");
+             assert_ne!(edited, previous);
+             assert_eq!(
+                 decide_wrapper_action(&new_unit, Some(&edited), Some(&previous_hash)),
+@@ -4443,6 +4448,49 @@ mod tests {
+         }
+     }
+ 
++    /// A unit installed when this host rendered `MemoryMax=2048M`, with a
++    /// matching sidecar, is ours and stale once the template renders a larger
++    /// value: it is rewritten (WriteOurs), never treated as hand-edited, for
++    /// both the user and the system unit.
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn a_unit_with_the_old_memory_max_is_rewritten_with_the_new_one() {
++        use super::super::service::{
++            generate_system_service_file_with_memory_max,
++            generate_user_service_file_with_memory_max,
++        };
++        use std::path::PathBuf;
++        let binary = PathBuf::from("/usr/local/bin/freenet");
++        let log_dir = PathBuf::from("/home/u/.local/state/freenet");
++        let home = PathBuf::from("/home/svc");
++        let render = |memory_max: &str| {
++            [
++                generate_user_service_file_with_memory_max(&binary, &log_dir, memory_max),
++                generate_system_service_file_with_memory_max(
++                    &binary, &log_dir, "svc", &home, memory_max,
++                ),
++            ]
++        };
++        for (old, new) in render("2048M").into_iter().zip(render("3072M")) {
++            assert!(old.contains("\nMemoryMax=2048M\n"));
++            assert!(new.contains("\nMemoryMax=3072M\n"));
++            let old_hash = wrapper_content_hash(&old);
++            assert_eq!(
++                decide_wrapper_action(&new, Some(&old), Some(&old_hash)),
++                WrapperAction::WriteOurs {
++                    new_hash: wrapper_content_hash(&new)
++                }
++            );
++            // Same host, same value: nothing to do.
++            assert_eq!(
++                decide_wrapper_action(&new, Some(&new), Some(&wrapper_content_hash(&new))),
++                WrapperAction::UpToDate {
++                    backfill_sidecar: None
++                }
++            );
++        }
++    }
++
+     /// Linux-only: `render_current_systemd_unit` must reproduce the
+     /// exact bytes of an installed system unit when fed that unit back
+     /// as `existing` (it re-extracts `User=` / `Environment=HOME=`). If
+```
+
+**File**: `crates/core/src/config.rs` (modified, +4/-4)
+```diff
+@@ -259,10 +259,10 @@ pub struct ConfigArgs {
+     /// (a module is skipped when another dry-run check is running or memory is
+     /// short); no outcome changes. `enforce` refuses what the check refuses.
+     /// Delegate code is covered in `enforce` only on a node run with
+-    /// `--hosted-mode`. `enforce` needs a systemd `MemoryMax` of at least 4 GiB
+-    /// (or none): on a smaller limit the node cannot spare a worker beside its
+-    /// own memory, the startup check marks isolation degraded, and compiles are
+-    /// not checked. Linux only; other platforms ignore it.
++    /// `--hosted-mode`. `enforce` needs a service memory limit of about 2.34 GiB
++    /// or more (or none): on a smaller limit the node cannot spare a worker
++    /// beside its own memory, the startup check marks isolation degraded, and
++    /// compiles are not checked. Linux only; other platforms ignore it.
+     #[arg(long, env = "FREENET_COMPILE_ISOLATION", value_enum)]
+     pub compile_isolation: Option<CompileIsolationMode>,
+ 
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +8/-6)
+```diff
+@@ -1585,9 +1585,10 @@ type SharedClientCounts = Arc<dashmap::DashMap<ClientId, usize>>;
+ //
+ // Both per-executor budgets are derived from a pool size that comes from CPU
+ // count — which `MemoryMax` does not constrain. So the RAM-scaled clamps alone were not
+-// a bound on what the node commits: a 20-core laptop inside the shipped 2 GiB
+-// cgroup got 16 workers × (32 MiB summary + 64 MiB delta) = 1.5 GiB of declared
+-// ceiling out of a 2 GiB limit, and no code anywhere composed the two (#5268
++// a bound on what the node commits: a 20-core laptop inside the 2 GiB cgroup
++// that service units then shipped got 16 workers × (32 MiB summary + 64 MiB
++// delta) = 1.5 GiB of declared ceiling out of a 2 GiB limit, and no code
++// anywhere composed the two (#5268
+ // defect 3). Each budget is therefore additionally capped by its share of
+ // `per_executor_cache_envelope_bytes`, the node-wide envelope divided by the pool
+ // size. That cap binds only on memory-constrained many-core hosts; a single-worker
+@@ -2423,8 +2424,8 @@ mod tests {
+ 
+     /// The per-executor byte budgets stay within their documented clamps, and the
+     /// aggregate of EVERY declared cache ceiling stays a safe fraction of the
+-    /// node's memory — on a production gateway AND on a peer running under the
+-    /// shipped 2 GiB `MemoryMax`.
++    /// node's memory — on a production gateway AND on a peer running under a
++    /// 2 GiB `MemoryMax` (older service units, and small hosts).
+     ///
+     /// REGRESSION (issue #5268 defect 3): this test previously modelled only a
+     /// 7600 MiB gateway and multiplied the per-executor budgets by a hardcoded
+@@ -2452,7 +2453,8 @@ mod tests {
+         // Worst case is the MAXIMUM pool size, because every per-executor budget
+         // is multiplied by it.
+         const MAX_POOL_SIZE: usize = 16;
+-        // The shipped systemd `MemoryMax=2G`, which 87.5% of peers report.
++        // A 2 GiB systemd `MemoryMax`: the value older service units set (87.5%
++        // of peers reported it) and the floor small hosts still get.
+         let peer_limit: usize = 2 * 1024 * 1024 * 1024;
+         // Reference gateway RAM (7600 MiB ≈ 7.42 GiB; 7_600 * 1024 * 1024 is
+         // 7600 MiB, not 7.6 GiB).
+```
+
+**File**: `crates/core/src/ring/interest.rs` (modified, +7/-3)
+```diff
+@@ -395,8 +395,8 @@ pub(crate) fn interest_delta_cache_budget_bytes() -> usize {
+ /// instead of depending on the test machine's own RAM.
+ ///
+ /// Resolved budgets: 512 MiB host → 4 MiB (floor); 1 GiB → 8 MiB; 2 GiB (the
+-/// shipped `MemoryMax=2G`, which most peers report) → 16 MiB; anything larger →
+-/// 16 MiB (ceiling).
++/// `MemoryMax=2G` of older service units and of small hosts) → 16 MiB;
++/// anything larger → 16 MiB (ceiling).
+ pub(crate) fn interest_delta_budget_for(total_ram: usize) -> usize {
+     (total_ram / INTEREST_DELTA_CACHE_RAM_DIVISOR).clamp(
+         INTEREST_DELTA_CACHE_MIN_BYTES,
+@@ -9277,7 +9277,11 @@ mod tests {
+                 ),
+                 ("512 MiB host", 512 * MIB, 4 * MIB),
+                 ("1 GiB host (the OS-query fallback)", 1024 * MIB, 8 * MIB),
+-                ("2 GiB peer (shipped MemoryMax=2G)", 2048 * MIB, 16 * MIB),
++                (
++                    "2 GiB peer (older units' MemoryMax=2G)",
++                    2048 * MIB,
++                    16 * MIB,
++                ),
+                 (
+                     "7600 MiB gateway",
+                     7600 * MIB,
+```
+
+**File**: `crates/core/src/transport/quic/memory_tests.rs` (modified, +2/-1)
+```diff
+@@ -50,7 +50,8 @@ const SETTLE: Duration = Duration::from_secs(30);
+ /// still running, and the baseline would not be one.
+ const SETTLE_DRIFT_BYTES: isize = 1024;
+ 
+-/// The settings of a node with 2 GiB of memory (the shipped `MemoryMax`), at
++/// The settings of a node with 2 GiB of memory (the `MemoryMax` of older
++/// service units, and of small hosts), at
+ /// a window of 268,435 bytes: the window such a node had at 200 connections
+ /// before windows were set per path from the buffer budget, which the
+ /// measurements' figures were taken at. A data path's window now moves from
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6635** (2026-12-05): fix(hosting): rate-limit resident-overhead evictions (@sanity)
-- **PR #6634** (2026-12-05): fix(client): fix Flatbuffers errors, delegate backoff, refusals, web cache (@sanity)
-- **PR #6633** (2026-12-05): fix(core): curb update resync loops, fail-fast orphan waits, fix tracing (@sanity)
-- **PR #6631** (2026-12-05): fix(hosting): size the desktop hosting budget from host RAM, not the desktop cap (@sanity)
-- **PR #6630** (2026-12-05): ci: remove the unused @claude workflow (@sanity)
-- **PR #6627** (2026-12-05): fix: retry a PUT whose payload stream the transport gave up, instead of a false local success (@sanity)
+- **PR #6673** (2026-12-07): ci: enforce a dependency license allowlist and crates.io-only sources (@sanity)
+- **PR #6672** (2026-12-07): feat: size the systemd unit MemoryMax per host, up to 4G (@sanity)
+- **PR #6670** (2026-12-07): fix(hosting): reclaim compile cache before state under tight disk and debounce downward drops (@sanity)
+- **PR #6665** (2026-12-06): fix: deliver replies to a waiting operation only from peers it was sent to (@sanity)
+- **PR #6662** (2026-12-06): build: sync main to 0.2.173 after release (@sanity)
+- **PR #6661** (2026-12-07): fix(ring): keep a live peer's ring entry when an outbound dial to it fails (@sanity)
 
 ---
 
@@ -3406,34 +2904,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): curb update resync loops, fail-fast orphan waits, fix tracing
+## X. ring): keep a live peer's ring entry when an outbound dial to it fails
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `37912044`: core): curb update resync loops, fail-fast orphan waits, fix tracing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a631b48c`: ring): keep a live peer's ring entry when an outbound dial to it fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    side ended it) and peer-caused claim failures (`Timeout`, `Refused`,
-    `Disconnected`) blame the hop; a claim waiter dropped on this node
-    (`WaiterCancelled`) or already claimed (`AlreadyClaimed`) does not. Exception on GET relays (#5829): GET relays bound
+                // must not touch that connection, and nothing waits on this
+                // dial any more (the connection answered its callback). A path
+                // failure here is a rescue when that connection is UDP, struck
+                // above; nothing else to do.
+                // A UDP dial to an address with a live transport ended after
+                // the pair connected another way (#6227; a native one returned
+                // above). The ring entry, the address-keyed failed-address mark
+                // and the backoff belong to that connection: release only the
+                // pending reservation, and take no failure mark,
+                // gateway-failure record or backoff, or CONNECT would avoid a
+                // working neighbour.
+                let transport_live = self.connections.contains_key(&peer_addr);
+                debug_assert!(!(native && transport_live));
+
+                if transport_live {
+                    self.bridge
+                        .op_manager
+                        .ring
+                        .connection_manager
+                        .release_pending_reservation(peer_addr);
+                } else if !(nati
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    side ended it) and a claim timeout blame the hop; a claim waiter dropped
-    on this node does not. Exception on GET relays (#5829): GET relays bound
+                // must not touch that connection: the in-transit prune below
+                // removes an address's ring entry whether or not it is in
+                // transit, and nothing waits on this dial any more (the
+                // connection answered its callback). A path failure here is a
+                // rescue when that connection is UDP, struck above; nothing
+                // else to do.
+                // A UDP dial beside this native one still holds the in-transit
+                // slot; it releases it when it ends.
+                if !(native && state.udp_beside_native.contains_key(&peer_addr)) {
+                crate::node::network_status::record_gateway_failure(peer_addr, failure_reason);
+                if !native && !peer_addr.ip().is_unspecified() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `37912044` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a631b48c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T04:32:22.086Z",
+  "updated_at": "2026-12-07T04:54:02.768Z",
   "stats": {
-    "total_discovered": 15169,
-    "approved_pending_harvest": 14419,
+    "total_discovered": 15178,
+    "approved_pending_harvest": 14428,
     "harvested_count": 0,
     "rejected_count": 750,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14414,
+      "COMMUNITY_AND_EXPERT": 14423,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
@@ -328498,6 +328498,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
         "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-32133DCADDD6": {
+      "id": "SRC-32133DCADDD6",
+      "url": "https://github.com/codspeedhq/action",
+      "title": "https://github.com/codspeedhq/action",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:53:59.645Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-48FFCE42848B": {
+      "id": "SRC-48FFCE42848B",
+      "url": "https://github.com/astral-sh/setup-uv/compare/68559e99cc807c1eb7e9238fd43a15bba460eec2...1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "title": "https://github.com/astral-sh/setup-uv/compare/68559e99cc807c1eb7e9238fd43a15bba460eec2...1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:53:59.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-65163D47AB7E": {
+      "id": "SRC-65163D47AB7E",
+      "url": "https://github.com/codspeedhq/action/releases",
+      "title": "https://github.com/codspeedhq/action/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:00.081Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-4B58A91F48A7": {
+      "id": "SRC-4B58A91F48A7",
+      "url": "https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md",
+      "title": "https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:00.260Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-D65398D634FB": {
+      "id": "SRC-D65398D634FB",
+      "url": "https://github.com/codspeedhq/action/compare/78102a468f96d8e0ccb92d0ec49425753fc42062...b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c",
+      "title": "https://github.com/codspeedhq/action/compare/78102a468f96d8e0ccb92d0ec49425753fc42062...b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:00.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-CD78B1F94AB5": {
+      "id": "SRC-CD78B1F94AB5",
+      "url": "https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md",
+      "title": "https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:00.625Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-F2B1CDC8BCD5": {
+      "id": "SRC-F2B1CDC8BCD5",
+      "url": "https://github.com/ahrtr/etcd-defrag",
+      "title": "https://github.com/ahrtr/etcd-defrag",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:02.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-3AB1DD076D44": {
+      "id": "SRC-3AB1DD076D44",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs",
+      "title": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:02.597Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-6A7A1F3DC132": {
+      "id": "SRC-6A7A1F3DC132",
+      "url": "https://kubernetes.io/docs/concepts/containers/images",
+      "title": "https://kubernetes.io/docs/concepts/containers/images",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T04:54:02.768Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
       }
     }
   }
