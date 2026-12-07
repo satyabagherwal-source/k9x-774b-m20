@@ -1923,10 +1923,10 @@
     "repository": "cypress-io/cypress",
     "platform": "github",
     "sourceUrl": "https://github.com/cypress-io/cypress",
-    "sourceVersion": "8a2b43e3",
+    "sourceVersion": "ece46a3d",
     "license": "MIT",
-    "contentHash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
-    "lastHarvestedAt": "2026-12-03T10:30:01.855Z",
+    "contentHash": "0a7bebff0cdc639a25602b141eb1a293c2669edbc4a18858871a83572f9aefa1",
+    "lastHarvestedAt": "2026-12-07T17:29:07.026Z",
     "learningId": "learn-github-cypress-io-cypress"
   },
   "syntax-tree-unist": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "72c4b1d7",
+    "sourceVersion": "ed7278ee",
     "license": "NOASSERTION",
-    "contentHash": "a53dd2aaf3b35816457cab9a07670acc218804924ae02f1f7b86bb0553c42e28",
-    "lastHarvestedAt": "2026-12-07T15:12:37.967Z",
+    "contentHash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
+    "lastHarvestedAt": "2026-12-07T17:29:17.661Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "bfb1eeb3",
+    "sourceVersion": "621155b9",
     "license": "Apache-2.0",
-    "contentHash": "0678fa93705c245da3bf6314a82cc976579e18127586f8d4a3e0e9dea5f3e434",
-    "lastHarvestedAt": "2026-12-07T12:03:28.697Z",
+    "contentHash": "ce247327a4f972c7f9354c3647c48710076d02f8e6ee0950ba631abdfb886e07",
+    "lastHarvestedAt": "2026-12-07T17:29:14.324Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {

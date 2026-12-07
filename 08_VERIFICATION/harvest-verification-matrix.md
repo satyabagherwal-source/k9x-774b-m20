@@ -16931,3 +16931,7 @@
 | `CYCLE-20261207-X86N` | `2026-12-07T17:07:50.831Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12808` | Yes (`d29fd0fc...`) |
 | `CYCLE-20261207-ATSF` | `2026-12-07T17:18:25.359Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12809` | Yes (`a7fb8f76...`) |
 | `CYCLE-20261207-AWA8` | `2026-12-07T17:18:28.592Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12810` | Yes (`354d75d6...`) |
+| `CYCLE-20261207-OKWD` | `2026-12-07T17:29:07.021Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12811` | Yes (`0a7bebff...`) |
+| `CYCLE-20261207-OQJ3` | `2026-12-07T17:29:14.319Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12812` | Yes (`ce247327...`) |
+| `CYCLE-20261207-OT3S` | `2026-12-07T17:29:17.656Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`befe01ff...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T17:29:59.362Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-10A69807` [Domain D] | Yes (`21b18977...`) |

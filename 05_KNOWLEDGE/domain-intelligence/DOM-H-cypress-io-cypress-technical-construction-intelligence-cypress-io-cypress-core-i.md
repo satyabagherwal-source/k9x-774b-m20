@@ -4,24 +4,24 @@
 {
   "source_repository": "cypress-io/cypress",
   "source_url": "https://github.com/cypress-io/cypress",
-  "source_version": "8a2b43e3",
+  "source_version": "ece46a3d",
   "license": "MIT",
-  "timestamp": "2026-12-03T10:30:02.133Z",
+  "timestamp": "2026-12-07T17:29:07.376Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cypress-io-cypress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cypress-io/cypress](https://github.com/cypress-io/cypress) (Revision: `8a2b43e3`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T10:30:02.133Z`  
+> **Provenance**: Harvested from [cypress-io/cypress](https://github.com/cypress-io/cypress) (Revision: `ece46a3d`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T17:29:07.376Z`  
 > **Learning ID**: `learn-github-cypress-io-cypress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cypress-io/cypress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:29:59.505Z  
+> **Harvest Timestamp**: 2026-12-07T17:29:05.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51064 stars
+- **Stars / Engagement**: 51086 stars
 
 ---
 
@@ -995,11 +995,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35637** (2026-12-03): **dependency: update engine.io to 6.6.12**
-  *Symptoms*: - Closes N/A  ### Additional details  Upgrades `engine.io` from `6.6.9` to `6.6.12`. This copy ships: `engine.io` is a runtime dependency of `@packages/socket`, and the same `6.6.12` entry now also serves the `socket.io` dependency of `@packages/socket` and `@packages/server`.  `@packages/socket` pins `engine.io` exactly, so I bumped the direct dependency to the first release that clears both advisories. `6.6.10`–`6.6.12` are patch releases with bug fixes only, and keep the same `ws@~8.21.0` and `engine.io-parser@~5.2.1` ranges, so the patched `engine.io-parser@5.2.3` is unchanged.  Snyk issues cleared:  - [SNYK-JS-ENGINEIO-20335255](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-20335255): Uncaught Exception (CVE-2026-102599), high - [SNYK-JS-ENGINEIO-23188826](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-23188826): Uncaught Exception (CVE-2026-137200), high  Checks run:  - `yarn check-lockfile`: passed - `yarn check-lockfile-drift`: passed - `yarn build`: passed - `yarn check-ts`: passed - `yarn lint --scope @packages/socket`: passed - `yarn health-check`: passed - `yarn workspace @packages/socket test`: passed - `yarn workspace @packages/server test-unit test/unit/socket.spec.ts`: passed - `yarn workspace @packages/server test-integration test/integration/websockets.spec.ts`: passed - `yarn workspace @packages/extension test`: passed  ### Steps to test  N/A  ### How has the user experience changed?  No change  ### PR Tasks  - [na] Is there an associated issue with mainta
+- **Issue #35700** (2026-12-07): **docs: fix Vite function-syntax config example**
+  *Symptoms*: ### Additional details  The function-syntax example resolves `vite.config.mjs` as a package specifier and passes the resulting path string as `viteConfig`. The adapter accepts an object or a function for `viteConfig`, and supplying a string skips its config discovery. Omitting the override follows the existing React function-syntax fixture and lets the adapter discover the project config.  This is a mechanical correction to the package README.  ### Steps to test  Compare the example with `system-tests/project-fixtures/react/cypress-vite-dev-server-function.config.ts`. Omitting `viteConfig` takes the discovery branch of `npm/vite-dev-server/src/resolveConfig.ts`.  ### How has the user experience changed?  The README's function-syntax example now shows how to use the project's Vite configuration. No runtime change.  ### PR Tasks  - [na] Is there an associated issue with maintainer approval for PR submission? - [na] Have tests been added/updated? - [na] Has a PR for user-facing changes been opened in `cypress-documentation`? - [na] Have API changes been updated in the type definitions? 
 
-- **Issue #35635** (2026-12-03): **test: reject getCodecData on fluent-ffmpeg errors**
-  *Symptoms*: <!-- Thanks for contributing! PLEASE... - Before writing any code, confirm an open issue exists for this work and that you have commented on it to indicate your intent. See: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#pull-requests - Read our contributing guidelines: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md  - Read our Code Review Checklist on coding standards and what needs to be done before a PR can be merged: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#Code-Review-Checklist - Mark this PR as "Draft" if it is not ready for review. - Make sure you set the correct base branch based on what packages you're changing: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#branches -->  - Closes N/A  ### Additional details  `getCodecData` in `system-tests/lib/video.ts` ran a fluent-ffmpeg command with no `'error'` listener. fluent-ffmpeg schedules `emitEnd(new Error('Output stream closed'))` 20ms after the output stream closes if the ffmpeg process hasn't exited yet (`fluent-ffmpeg/lib/processor.js`). With no listener, that `'error'` event throws an uncaught exception in the system-tests mocha process, and mocha pins it on whichever test happens to be running.  This was seen on `system-tests-electron` in #35476: `issue_8280_spec.js` failed with `Error: Output stream closed at Timeout._onTimeout (fluent-ffmpeg/lib/processor.js:491)` right after `video_compression_spec` (a `getCodecData` caller) ran
+- **Issue #35696** (2026-12-07): **fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy**
+  *Symptoms*: - Closes N/A. I searched for an existing issue or earlier PR for this bug and didn't find one.  ### Additional details  `buildConnectReqHead` in `@packages/network` wrote the host into the CONNECT request line and `Host` header as-is. `HttpsAgent.createUpstreamProxyConnection` gets that host from `url.parse`, which strips the brackets from an IPv6 literal, so a request to `https://[::1]:8443/` through `HTTPS_PROXY` sent:  ``` CONNECT ::1:8443 HTTP/1.1 Host: ::1:8443 ```  RFC 9110 requires an IPv6 literal in an authority to be bracketed (`[::1]:8443`), and proxies reject the bare form, so the tunnel failed.  **Fix:** `buildConnectReqHead` now brackets the host when `net.isIP(hostname) === 6`. Brackets are added only where the authority is written. `createUpstreamProxyConnection` still passes the bare address to `net.isIP` and keeps it out of the TLS `servername`, and both need it unbracketed.  **The other caller:** `packages/server/lib/mtls/upstream-connection.ts` takes its host from the URL host, which keeps the brackets, so it already passed `[::1]` and its CONNECT request was correct. `net.isIP('[::1]')` returns `0`, so the new check leaves that form untouched instead of producing `[[::1]]`. A unit test covers this case.  ### Steps to test  Unit tests: `yarn workspace @packages/network test -- test/unit/agent.spec.ts -t buildConnectReqHead`. The IPv6 case fails on `develop` and passes here.  End to end, through the built agent and a stand-in proxy that logs what it receives
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1016,588 +1016,901 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `277544cc` (2026-12-02)
-**Commit Message**: fix: compile Angular component specs that the app build tsconfig excludes (#35542)
+### Incident Patch 1: `4b646e5d` (2026-12-07)
+**Commit Message**: refactor: add ReactIsland to render React components inside Vue (#35694)
 
-* fix: keep Angular component specs in the generated tsconfig when the app build excludes them
+* refactor: add ReactIsland to render React components inside Vue
 
-The tsconfig that @cypress/webpack-dev-server generates for Angular
-component testing extends the build's tsConfig (usually tsconfig.app.json)
-and sets its own `include`, but inherited the parent's `exclude`. Projects
-that keep specs next to their components add `src/**/*.cy.ts` to
-tsconfig.app.json's `exclude` so `ng build` and `ng extract-i18n` stop
-type-checking them, and that same exclude then filtered the specs out of
-the component test compilation. @ngtools/webpack failed with
-"<spec> is missing from the TypeScript compilation".
+ReactIsland generalizes what StudioPanel.vue does by hand. It renders a
+React component into its own root, which lives outside Vue's reactivity,
+and unwraps every Vue proxy in its props with toRawDeep before React sees
+them. A post-flush watchEffect re-renders React whenever the props change,
+including a nested reactive property that was copied into them, and the
+root unmounts in onBeforeUnmount.
 
-The generated tsconfig now sets `exclude` to its own outDir, which is the
-default TypeScript applies when `exclude` is unset that `**` doesn't
-already skip (node_modules stays out either way).
+defineReactIsland(Component) wraps a React component as a typed Vue
+component, so a template reads <SettingsPageIsland :gql="data" />.
+Attributes become React props (kebab-case camelized, data-* and aria-*
+kept), Vue listeners arrive as on* function props, and class and style go
+to the island's container. Islands are leaves: Vue slots can't render
+inside them.
 
-The angular-21 system-test project now excludes `src/**/*.cy.ts` from
-tsconfig.app.json, mirroring that setup.
+React comes from the same hoisted react and react-dom 18.3.1 that app and
+launchpad already bundle, so nothing new is installed and yarn.lock is
+unchanged. StudioPanel.vue is left as it is; task 5.5 moves it.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r5L4XRmvHhPj1CVeZQ
+Bundle size: nothing in app or launchpad imports the island yet, so every
+dist is by
 
-* chore: tighten the generated Angular tsconfig 
-
-**File**: `cli/CHANGELOG.md` (modified, +1/-0)
+**File**: `packages/frontend-shared/AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -12,6 +12,7 @@
- - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) to an `http://` URL could hang in Chrome until the run was killed, well past `pageLoadTimeout`, because Chrome's HTTPS-First mode silently upgraded the navigation to `https://`. Fixes [#35520](https://github.com/cypress-io/cypress/issues/35520).
- - Fixed a regression in [16.0.0](#16-0-0) where [`cy.screenshot()`](https://on.cypress.io/screenshot) timed out in the Electron browser on Linux when Cypress ran in a Wayland desktop session, such as the default session on Ubuntu 26.04. This affected `cypress run` without `--headed`, and `cypress open --headless`. Fixes [#35508](https://github.com/cypress-io/cypress/issues/35508).
- - Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
-+- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
- - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) and [`cy.request()`](https://on.cypress.io/request) followed a redirect to a full URL containing `.` or `..` path segments, such as `Location: http://localhost:3000/./hello`, by requesting that path as written instead of `/hello` as browsers do. Servers that route by exact path answered with a 404. Fixes [#31890](https://github.com/cypress-io/cypress/issues/31890).
- - Fixed a regression in [16.0.0](#16-0-0) where, in Chrome, Edge, and other Chromium-based browsers except Electron, Cypress removed response headers that the browser accepted but that contained characters such as an emoji. A download whose `Content-Disposition` filename contained one was saved under the last segment of its URL instead. Fixes [#35618](https://github.com/cypress-io/cypress/issues/35618).
- 
+@@ -45,6 +45,8 @@ src/
+ - The file name picks the JSX compiler in `app`, `launchpad` and `frontend-shared`: `*.vue.tsx`, `*.vue.cy.tsx`, `*.vue.spec.tsx` and `<script lang="tsx">` in a `.vue` file are Vue JSX, and every other `.tsx` is React. `.jsx` files aren't compiled at all, so write JSX in TypeScript. A Vue JSX file without the `.vue` infix compiles as React and fails at runtime with `Objects are not valid as a React child (found: object with keys {__v_isVNode, ...})`. `makeConfig` in `vite.config.mjs` sets this up.
+ - Type-checking follows the same split, in two programs per package that `check-ts` runs one after the other. `tsconfig.json` is the Vue program: `vue-tsc` with `jsxImportSource: vue`, over `.vue`, `.ts` and the Vue JSX files. `tsconfig.react.json` is the React program: plain `tsc` with `jsx: react-jsx`, over every other `.tsx`. It types a `.vue` import through [`vue-sfc.react.d.ts`](./vue-sfc.react.d.ts) as a plain `DefineComponent`, because `vue-tsc` would check the SFC's template as React JSX. Leave that file out of the Vue programs, where it would hide a mistyped `.vue` import.
+ - Start every React `.tsx` file with `/** @jsxImportSource react */`. A Vue file that imports a React component pulls the React file into the Vue program, which would otherwise check its JSX as Vue JSX and fail with errors such as `'MyComponent' cannot be used as a JSX component`.
++- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
++- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends up in launchpad's CSS. `if (!container.value)` once added an `!important` `.container` rule. Check launchpad's built CSS when a change adds words that are also Tailwind classes.
+ - There are **no E2E tests** in this package — only component tests. E2E coverage comes from `app` and `launchpad` which consume these components.
+ - The `build` target depends on `generate-shiki-theme` (declared in `nx.targets`) — run that first if the generated theme file is missing.
+ - `patch-package` is applied via `postinstall` to patch a local dependency; it is nohoisted to prevent conflicts.
 ```
 
-**File**: `npm/webpack-dev-server/src/helpers/angularHandler.ts` (modified, +8/-1)
+**File**: `packages/frontend-shared/package.json` (modified, +2/-0)
 ```diff
-@@ -150,16 +150,23 @@ export async function generateTsConfig (devServerConfig: AngularWebpackDevServer
- 
-   const types = ['cypress']
- 
-+  const outDir = getProjectFilePath(projectRoot, 'out-tsc/cy')
-+
-   const tsConfigContent = JSON.stringify({
-     extends: getProjectFilePath(projectRoot, buildOptions.tsConfig ?? 'tsconfig.json'),
-     compilerOptions: {
--      outDir: getProjectFilePath(projectRoot, 'out-tsc/cy'),
-+      outDir,
-       allowSyntheticDefaultImports: true,
-       skipLibCheck: true,
-       types,
-       typeRoots,
-     },
-     include: includePaths,
-+    // Without its own `exclude`, this config inherits the app build's, which often lists
-+    // `src/**/*.cy.ts` to keep specs out of `ng build` and would drop them here too.
-+    // Setting `exclude` turns off TypeScript's default of excluding `outDir`, so it is listed;
-+    // `node_modules` stays out because `**` never matches it.
-+    exclude: [outDir],
-   }, null, 2)
- 
-   const tsConfigPath = path.join(await getTempDir(path.basename(projectRoot), projectRoot), 'tsconfig.json')
+@@ -101,6 +101,8 @@
+     "nock": "13.2.9",
+     "patch-package": "8.0.1",
+     "postcss": "^8.4.22",
++    "react": "18.3.1",
++    "react-dom": "18.3.1",
+     "shiki": "^0.9.12",
+     "sinon": "13.0.2",
+     "tailwindcss": "^3.3.1",
 ```
 
-**File**: `npm/webpack-dev-server/test/handlers/angularHandler.spec.ts` (modified, +23/-0)
+**File**: `packages/frontend-shared/src/react-island/ReactIsland.ts` (added, +60/-0)
 ```diff
-@@ -172,6 +172,23 @@ describe('generateTsConfig', () => {
-       toPosix(path.join(projectRoot, 'projects/**/*.cy.ts')),
-     ])
-   })
+@@ -0,0 +1,60 @@
++import { defineComponent, h, onBeforeUnmount, shallowRef, toRaw, watchEffect } from 'vue'
++import type { PropType } from 'vue'
++import { createElement } from 'react'
++import type { ComponentType } from 'react'
++import { createRoot } from 'react-dom/client'
++import type { Root } from 'react-dom/client'
++import { toRawDeep } from './toRawDeep'
 +
-+  it('sets its own exclude so specs excluded from the app build stay in the component test compilation', async () => {
-+    const devServerConfig = {
-+      framework: 'angular',
-+      cypressConfig: {
-+        projectRoot,
-+        specPattern: 'src/**/*.cy.ts',
-+        supportFile: path.join(projectRoot, 'cypress', 'support', 'component.ts'),
-+      } as Cypress.PluginConfigOptions,
-+    } as AngularWebpackDevServerConfig
++/**
++ * Renders a React component inside a Vue tree. The island is a leaf: Vue slots
++ * can't render inside it, so pass callbacks as function props instead.
++ *
++ * React re-renders whenever `props` changes, including a change inside a
++ * reactive object reached through its plain objects and arrays. A reactive
++ * object changed in place reaches React as the same object, so a `React.memo`
++ * child or a hook that depends on it won't see the change: replace the object,
++ * or pass the values React needs as props.
++ *
++ * Attributes other than `component` and `props`, such as `class` or `data-cy`,
++ * go to the island's container element, not to React.
++ */
++export const ReactIsland = defineComponent({
++  name: 'ReactIsland',
++  props: {
++    component: {
++      type: [Function, Object] as PropType<ComponentType<any>>,
++      required: true,
++    },
++    props: {
++      type: Object as PropType<Record<string, unknown>>,
++      default: () => ({}),
++    },
++  },
++  setup (props) {
++    const hostElement = shallowRef<HTMLElement | null>(null)
++    // Kept out of Vue's reactivity: a ref would wrap the root in a proxy, and
++    // React breaks in production builds when it's handed Vue proxies.
++    let root: Root | null = null
 +
-+    const tsConfigPath = await generateTsConfig(devServerConfig, { tsConfig: 'tsconfig.app.json' })
-+    const tsConfig = JSON.parse(await fs.readFile(tsConfigPath, 'utf8'))
++    // `post` runs the first render once the host element is in the DOM
++    const stop = watchEffect(() => {
++      const element = createElement(toRaw(props.component), toRawDeep(props.props))
 +
-+    expect(tsConfig.extends).toEqual(toPosix(path.join(projectRoot, 'tsconfig.app.json')))
-+    expect(tsConfig.exclude).toEqual([toPosix(path.join(projectRoot, 'out-tsc/cy'))])
-+  })
- })
- 
- describe('getTempDir', () => {
-@@ -260,6 +277,9 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
-       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
-       ...(hasPolyfillsConfigured ? [toPosix(path.join(projectRoot, 'src/polyfills.ts'))] : []),
-     ],
-+    exclude: [
-+      toPosix(path.join(projectRoot, 'out-tsc/cy')),
-+    ],
-   })
- 
-   const modifiedBuildOptions = structuredClone(buildOptions)
-@@ -293,5 +313,8 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
-       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
-       toPosix(supportFile),
-     ],
-+    exclude: [
-+      toPosix(path.join(projectRoot, 'out-tsc/cy')),
-+    ],
-   })
- }
-```
-
-**File**: `system-tests/projects/angular-21/tsconfig.app.json` (modified, +3/-0)
-```diff
-@@ -8,5 +8,8 @@
-   },
-   "include": [
-     "**/*.ts"
-+  ],
-+  "exclude": [
-+    "src/**/*.cy.ts"
-   ]
- }
-```
-
----
-
-### Incident Patch 2: `5aa93dc4` (2026-12-01)
-**Commit Message**: chore: regenerate system-tests fixture lockfiles (#35540)
-
-* chore: regenerate system-tests fixture lockfiles
-
-Delete and regenerate the lockfile in each system-tests fixture that has
-open Dependabot alerts: 71 yarn.lock files (Yarn 1), 1 yarn.lock (Yarn 3,
-yarn-v3.2.0-pnp) and 1 package-lock.json (ct-public-api-solid-js). No
-package.json changed, so every new version is inside a range a fixture or
-one of its dependencies already declares.
-
-Of the 3,192 open alerts against these lockfiles, 3,111 no longer match a
-locked version. The other 81 need a package.json range change, mostly in
-fixtures that pin older versions on purpose.
-
-The @cypress/webpack-dev-server file: entry in 7 fixtures now matches the
-current npm/webpack-dev-server/package.json (tsx ^4.23.12, micromatch
-^4.0.8).
-
-* test: update system-test snapshots for regenerated fixture lockfiles
-
-webpack-dev-server 6.1.0 changes the incompatibility message, and the
-protocol component-event stacks pick up an extra webpack runtime frame.
-
-Co-authored-by: Emily Wisniewski (Rohrbough) <[REDACTED_EMAIL]>
-
-* chore: update protocol component snapshot for webpack 5.113.0
-
-The protocol fixture's regenerated lockfile moves webpack from 
-
-**File**: `system-tests/AGENTS.md` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ This workspace (`@tooling/system-tests`) contains Cypress's suite of system (int
- - Tests under `test/` need the monorepo built first (compiled packages, the dev Electron app, and `cli/dist`). Local installs build it in postinstall; cloud containers that set `CI` skip that step. See [Running system tests](../AGENTS.md#running-system-tests).
- - `test-binary/` specs require a built Cypress `.zip` and a running Docker daemon; they should not be run locally without the full build artifact.
- - Snapshot mismatches on Retina displays can occur when updating screenshots; set `SNAPSHOT_BROWSER=chrome` when running `SNAPSHOT_UPDATE=1` on a Retina machine.
--- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir.
-+- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir. Regenerate fixture lockfiles with `UPDATE_LOCK_FILE=1 yarn workspace @tooling/system-tests projects:yarn:install`, after `yarn build`: some fixtures depend on `cypress@file:../../../cli/build`, and their lockfile copies the dependency list from `cli/build/package.json`. Without a fresh build that directory is missing or stale, and the lockfile records the old CLI dependencies.
- - The `pretest` / `pretest:ci` hooks run `yarn gulp ensureCloudValidations` — this must pass before tests execute.
- - **Fixture projects are linted for correctness only.** `projects/**` and `project-fixtures/**` are sample user apps, and snapshots assert on line and column numbers inside them, so `eslint.config.ts` turns off every rule whose `meta.type` is `layout` or whose `meta.fixable` is `whitespace` (computed from `baseConfig` and the fixtures' `reactConfig` block, so a layout rule added to either later is off here too; the second check catches whitespace-only rules a plugin types `suggestion`, such as `mocha/consistent-spacing-between-blocks`), stops reporting unused `eslint-disable` directives (deleting one moves every line below it), and turns off rules that flag ordinary user-app code. `@typescript-eslint/consistent-type-imports` is off as well: Angular resolves a constructor parameter's type to a DI token at runtime, so a type-only import breaks the app. So is `cypress/no-unnecessary-waiting`: fixture specs wait on purpose to produce the timings, videos, command logs and mid-wait errors that system tests assert on. So are `mocha/consistent-structure` (which reports duplicate sibling hooks) and `mocha/no-return-and-done`: fixture specs exercise how the runner orders sibling hooks and reports a test that both returns a promise and takes `done`. Files that fail to parse on purpose are in `ignores`, and fixture `package.json` files are left out of `jsonConfig` because they mirror the projects they stand in for. Don't run a bulk `eslint --fix` over the fixtures to clear a new rule; fix each violation by hand and rerun the affected system tests.
- - **A local run prunes snapshot keys for tests that did not run.** `snap-shot-it` removes stored snapshots it did not see during a local (non-CI) run, so `yarn test web_security --browser chrome` deletes the Firefox- and Electron-gated keys from `__snapshots__/web_security_spec.js`, and CI then fails those tests with `Cannot store new snapshot value`. After any local system-test run, restore the snapshots before committing (`git checkout -- system-tests/__snapshots__`), and never stage with `git add -A` right after one.
-```
-
-**File**: `system-tests/__snapshots__/protocol_spec.js` (modified, +4/-4)
-```diff
-@@ -6823,7 +6823,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
-             "line": 4,
-             "column": 0,
-             "whitespace": "    ",
--            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
-+            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
-           },
-           "retries": -1,
-           "_slow": 250,
-@@ -6926,7 +6926,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
-             "line": 4,
-             "column": 0,
-             "whitespace": "    ",
--            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
-+            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
-           },
-           "retries": -1,
-           "_slow": 250,
-@@ -8682,7 +8682,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
-             "line": 4,
-             "column": 0,
-             "whitespace": "    ",
--            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
-+            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
-           },
-           "retries": -1,
-           "_slow": 250,
-@@ -8785,7 +8785,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
-             "line": 4,
-             "column": 0,
-             "whitespace": "    ",
--            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
-+            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
-           },
-           "retries": -1,
-           "_slow": 250,
-```
-
-**File**: `system-tests/__snapshots__/webpack_dev_server_fresh_spec.ts.js` (modified, +1/-1)
-```diff
-@@ -956,7 +956,7 @@ Read about configuring the dev server: https://on.cypress.io/dev-server
- The component.devServer set in cypress-webpack.config.ts threw this error:
- 
- CypressWebpackDevServerError: Incompatible versions of webpack and webpack-dev-server!
--webpack-dev-server 6.0.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
-+webpack-dev-server 6.1.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
- Upgrade webpack to 5.101.0 or newer, or install webpack-dev-server 5 to use with @cypress/webpack-dev-server.
-       [stack trace lines]
- `
-```
-
-**File**: `system-tests/projects/component-testing-outdated-dependencies/yarn.lock` (modified, +220/-219)
-```diff
-@@ -5,267 +5,272 @@
- "@esbuild/aix-ppc64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/aix-ppc64/-/aix-ppc64-0.27.7.tgz#82b74f92aa78d720b714162939fb248c90addf53"
--  integrity sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==
-+  integrity "sha1-grdPkqp41yC3FBYpOfskjJCt31M= sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg=="
- 
- "@esbuild/android-arm64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/android-arm64/-/android-arm64-0.27.7.tgz#f78cb8a3121fc205a53285adb24972db385d185d"
--  integrity sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ==
-+  integrity "sha1-94y4oxIfwgWlMoWtskly2zhdGF0= sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ=="
- 
- "@esbuild/android-arm@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/android-arm/-/android-arm-0.27.7.tgz#593e10a1450bbfcac6cb321f61f468453bac209d"
--  integrity sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ==
-+  integrity "sha1-WT4QoUULv8rGyzIfYfRoRTusIJ0= sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ=="
- 
- "@esbuild/android-x64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/android-x64/-/android-x64-0.27.7.tgz#453143d073326033d2d22caf9e48de4bae274b07"
--  integrity sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg==
-+  integrity "sha1-RTFD0HMyYDPS0iyvnkjeS64nSwc= sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg=="
- 
- "@esbuild/darwin-arm64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/darwin-arm64/-/darwin-arm64-0.27.7.tgz#6f23000fb9b40b7e04b7d0606c0693bd0632f322"
--  integrity sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw==
-+  integrity "sha1-byMAD7m0C34Et9BgbAaTvQYy8yI= sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw=="
- 
- "@esbuild/darwin-x64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/darwin-x64/-/darwin-x64-0.27.7.tgz#27393dd18bb1263c663979c5f1576e00c2d024be"
--  integrity sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ==
-+  integrity "sha1-Jzk90YuxJjxmOXnF8VduAMLQJL4= sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ=="
- 
- "@esbuild/freebsd-arm64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-arm64/-/freebsd-arm64-0.27.7.tgz#22e4638fa502d1c0027077324c97640e3adf3a62"
--  integrity sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w==
-+  integrity "sha1-IuRjj6UC0cACcHcyTJdkDjrfOmI= sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w=="
- 
- "@esbuild/freebsd-x64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-x64/-/freebsd-x64-0.27.7.tgz#9224b8e4fea924ce2194e3efc3e9aebf822192d6"
--  integrity sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ==
-+  integrity "sha1-kiS45P6pJM4hlOPvw+muv4IhktY= sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ=="
- 
- "@esbuild/linux-arm64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm64/-/linux-arm64-0.27.7.tgz#4f5d1c27527d817b35684ae21419e57c2bda0966"
--  integrity sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A==
-+  integrity "sha1-T10cJ1J9gXs1aEriFBnlfCvaCWY= sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A=="
- 
- "@esbuild/linux-arm@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm/-/linux-arm-0.27.7.tgz#b9e9d070c8c1c0449cf12b20eac37d70a4595921"
--  integrity sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA==
-+  integrity "sha1-uenQcMjBwESc8Ssg6sN9cKRZWSE= sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA=="
- 
- "@esbuild/linux-ia32@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/linux-ia32/-/linux-ia32-0.27.7.tgz#3f80fb696aa96051a94047f35c85b08b21c36f9e"
--  integrity sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg==
-+  integrity "sha1-P4D7aWqpYFGpQEfzXIWwiyHDb54= sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg=="
- 
- "@esbuild/linux-loong64@0.27.7":
-   version "0.27.7"
-   resolved "https://registry.yarnpkg.com/@esbuild/linux-loong64/-/linux-loong64-0.27.7.tgz#9be1f2c28210b13ebb4
-```
-
-**File**: `system-tests/projects/config-cjs-and-esm/config-node-next/yarn.lock` (modified, +1/-1)
-```diff
-@@ -5,4 +5,4 @@
- typescript@5.6.3:
-   version "5.6.3"
-   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
--  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
-+  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
-```
-
-**File**: `system-tests/projects/config-cjs-and-esm/config-with-cjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
-```diff
-@@ -5,4 +5,4 @@
- typescript@5.6.3:
-   version "5.6.3"
-   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
--  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
-+  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
-```
-
-**File**: `system-tests/projects/config-cjs-and-esm/config-with-js-tsconfig-es2015/yarn.lock` (modified, +1/-1)
-```diff
-@@ -5,4 +5,4 @@
- typescript@5.6.3:
-   version "5.6.3"
-   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
--  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
-+  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
-```
-
-**File**: `system-tests/projects/config-cjs-and-esm/config-with-mjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
-```diff
-@@ -5,4 +5,4 @@
- typescript@5.6.3:
-   version "5.6.3"
-   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
--  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
-+  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
-```
-
----
-
-### Incident Patch 3: `d001bcc6` (2026-12-01)
-**Commit Message**: fix: compile `export *` in Next.js component tests for projects with no pages directory (#35546)
-
-* fix: stop treating every file as a page in Next.js App Router component tests
-
-When a Next.js project had no `pages` or `src/pages` directory, as in App
-Router projects, findPagesDir returned the project root as `pagesDir`.
-Next.js treats every file under `pagesDir` as a page and rejects
-`export *` in pages, so dependencies such as @mui/material failed to
-compile with "Using `export * from '...'` in a page is disallowed".
-
-Return undefined instead, which Next.js accepts as "no pages directory".
-
-Reported in #31385. Reproduced on Cypress 16.3.0 with Next.js 16.4.6 and
-@mui/material 9.6.0, and verified the fix against the 16.3.0 binary with
-a 10-spec @mui/material suite.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3bAp1DrqdawqwM1iT
-
-* fix: keep Next.js App Router component tests working with a Babel config
-
-Returning undefined from findPagesDir crashed projects that have a Babel
-config: Next.js passes `appDir || pagesDir` to its Babel loader, which
-calls path.dirname() on it, and Cypress does not pass appDir. Startup
-failed 
-
-**File**: `cli/CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -1,4 +1,10 @@
- <!-- See ../guides/writing-the-cypress-changelog.md for details on writing the changelog. -->
-+## 16.5.1
-+
-+**Bugfixes:**
-+
-+- Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
-+
- ## 16.5.0
- 
- **Features:**
-```
-
-**File**: `npm/webpack-dev-server/src/helpers/nextHandler.ts` (modified, +12/-6)
-```diff
-@@ -187,22 +187,28 @@ const exists = async (file: string) => {
- /**
-  * Next allows the `pages` directory to be located at either
-  * `${projectRoot}/pages` or `${projectRoot}/src/pages`.
-- * If neither is found, return projectRoot
-+ * App Router-only projects have neither, so return `${projectRoot}/pages/` even
-+ * though it doesn't exist. Next treats every file under `pagesDir` as a page and
-+ * rejects `export *` in pages, so the project root would break dependencies such
-+ * as `@mui/material`. Next's Babel loader also needs a path here when the project
-+ * has a Babel config, so `undefined` won't do. The trailing separator keeps Next's
-+ * `filename.startsWith(pagesDir)` check from matching siblings like `pages-legacy/`.
-  */
- async function findPagesDir (projectRoot: string) {
-   // prioritize ./pages over ./src/pages
--  let pagesDir = path.join(projectRoot, 'pages')
-+  const pagesDir = path.join(projectRoot, 'pages')
- 
-   if (await exists(pagesDir)) {
-     return pagesDir
-   }
- 
--  pagesDir = path.join(projectRoot, 'src', 'pages')
--  if (await exists(pagesDir)) {
--    return pagesDir
-+  const srcPagesDir = path.join(projectRoot, 'src', 'pages')
-+
-+  if (await exists(srcPagesDir)) {
-+    return srcPagesDir
-   }
- 
--  return projectRoot
-+  return `${pagesDir}${path.sep}`
- }
- 
- // 'next/dist/trace/trace' has been the trace location since Next.js 12.0
-```
-
-**File**: `npm/webpack-dev-server/test/handlers/nextHandler.spec.ts` (modified, +77/-0)
-```diff
-@@ -3,7 +3,9 @@ import { scaffoldMigrationProject } from '../test-helpers/scaffoldProject'
- import { nextHandler, allCssTests } from '../../src/helpers/nextHandler'
- import type { Configuration, RuleSetRule } from 'webpack'
- import * as path from 'path'
-+import fs from 'fs/promises'
- import type { WebpackDevServerConfig } from '../../src/devServer'
-+import type { ProjectFixtureDir } from '@tooling/system-tests'
- 
- const expectWatchOverrides = (webpackConfig: Configuration) => {
-   expect((webpackConfig.watchOptions?.ignored as RegExp)?.test('**/node_modules/!(@cypress/webpack-dev-server/dist/browser.js)**')).toBe(true)
-@@ -43,6 +45,47 @@ const expectCacheOverrides = (webpackConfig: Configuration, projectRoot: string)
-   expect(cache.cacheDirectory).eq(path.join(projectRoot, '.next', 'cache', 'cypress-webpack'))
- }
- 
-+// Collects the `pagesDir` that Next's SWC or Babel loader uses to decide which files are pages
-+const getLoaderPagesDirs = (webpackConfig: Configuration) => {
-+  const pagesDirs = new Set<string | undefined>()
-+
-+  JSON.stringify(webpackConfig.module, (_key, value) => {
-+    if (typeof value?.loader === 'string' && /next-swc-loader|babel[\\/]loader/.test(value.loader)) {
-+      pagesDirs.add(value.options?.pagesDir)
-+    }
-+
-+    return value
-+  })
-+
-+  return [...pagesDirs]
-+}
-+
-+const loadNextProject = async (project: ProjectFixtureDir, prepare?: (projectRoot: string) => Promise<void>) => {
-+  const projectRoot = await scaffoldMigrationProject(project)
-+
-+  await prepare?.(projectRoot)
-+  process.chdir(projectRoot)
-+
-+  const { frameworkConfig: webpackConfig } = await nextHandler({
-+    framework: 'next',
-+    cypressConfig: { projectRoot } as Cypress.PluginConfigOptions,
-+  } as WebpackDevServerConfig)
-+
-+  return { projectRoot, webpackConfig }
-+}
-+
-+const moveToSrcPages = async (projectRoot: string) => {
-+  await fs.mkdir(path.join(projectRoot, 'src'))
-+  await fs.rename(path.join(projectRoot, 'pages'), path.join(projectRoot, 'src', 'pages'))
-+}
-+
-+const addBabelConfig = async (projectRoot: string) => {
-+  await fs.writeFile(path.join(projectRoot, '.babelrc'), JSON.stringify({ presets: ['next/babel'] }))
-+}
-+
-+// App Router-only projects: an `app` directory and no `pages` directory
-+const APP_ROUTER_PROJECTS: ProjectFixtureDir[] = ['next-15-tsconfig-tailwind', 'next-16-tsconfig-tailwind']
-+
- // can take a while since we install node_modules
- describe('nextHandler', { timeout: 60000 }, function () {
-   it('sources from a next-16 project', async () => {
-@@ -64,6 +107,40 @@ describe('nextHandler', { timeout: 60000 }, function () {
-     expect(sourceWebpackModulesResult.webpack.majorVersion).toEqual(5)
-   })
- 
-+  it('passes the pages directory to Next.js when the project has one', async () => {
-+    const { projectRoot, webpackConfig } = await loadNextProject('next-16')
-+
-+    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'pages')])
-+  })
-+
-+  it('passes src/pages to Next.js when the project uses it', async () => {
-+    const { projectRoot, webpackConfig } = await loadNextProject('next-16', moveToSrcPages)
-+
-+    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'src', 'pages')])
-+  })
-+
-+  for (const project of APP_ROUTER_PROJECTS) {
-+    // Next treats every file whose path starts with pagesDir as a page and rejects
-+    // `export *` in pages, so pagesDir must not match any project or node_modules file.
-+    it(`passes a pages directory that matches no files to Next.js for ${project}`, async () => {
-+      const { projectRoot, webpackConfig } = await loadNextProject(project)
-+      const [pagesDir] = getLoaderPagesDirs(webpackConfig)
-+
-+      expect(pagesDir).toEqual(`${path.join(projectRoot, 'pages')}${path.sep}`)
-+      await expect(fs.access(pagesDir!)).rejects.toThrow('ENOENT')
-+
-+      for (const file of ['app/page.tsx', 'pages-legacy/index.ts', 'pages.ts', 'node_modules/@mui/material/Chip/index.mjs']) {
-+        expect(path.join(projectRoot, file).startsWith(pagesDir!), file).toBe(false)
++      if (!hostElement.value) {
++        return
 +      }
++
++      root ??= createRoot(hostElement.value)
++      root.render(element)
++    }, { flush: 'post' })
++
++    onBeforeUnmount(() => {
++      stop()
++      root?.unmount()
++      root = null
 +    })
 +
-+    it(`loads ${project} with a Babel config`, async () => {
-+      const { projectRoot, webpackConfig } = await loadNextProject(project, addBabelConfig)
-+
-+      expect(getLoaderPagesDirs(webpackConfig)).toEqual([`${path.join(projectRoot, 'pages')}${path.sep}`])
-+    })
-+  }
-+
-   it('throws if nodeVersion is set to bundled', async () => {
-     const projectRoot = await scaffoldMigrationProject('next-16')
- 
-```
-
-**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/UnreadBadge.tsx` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+export function UnreadBadge ({ count }: { count: number }) {
-+  return <span>{count} unread</span>
-+}
-```
-
-**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/export-star.cy.tsx` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+import React from 'react'
-+import { UnreadBadge } from '.'
-+import { greeting } from '../pages-legacy'
-+
-+// Next.js rejects `export *` in files it treats as pages. This project has no
-+// pages directory, so neither barrel, including the one in `pages-legacy/`, is a page.
-+describe('barrel files that use export *', () => {
-+  it('mounts components imported through them', () => {
-+    cy.mount(
-+      <div>
-+        <UnreadBadge count={3} />
-+        <p>{greeting('Ada Lovelace')}</p>
-+      </div>,
-+    )
-+
-+    cy.contains('span', '3 unread')
-+    cy.contains('p', 'Welcome back, Ada Lovelace')
-+  })
++    return () => h('div', { ref: hostElement })
++  },
 +})
 ```
 
-**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/index.ts` (added, +1/-0)
+**File**: `packages/frontend-shared/src/react-island/ReactIsland.vue.cy.tsx` (added, +189/-0)
 ```diff
-@@ -0,0 +1 @@
-+export * from './UnreadBadge'
+@@ -0,0 +1,189 @@
++import { h, isProxy, reactive, ref, shallowRef } from 'vue'
++import { ReactIsland } from './ReactIsland'
++import { defineReactIsland } from './defineReactIsland'
++import { Counter, Summary } from './__fixtures__/components'
++import type { CounterProps } from './__fixtures__/components'
++
++const CounterIsland = defineReactIsland(Counter)
++
++describe('ReactIsland', () => {
++  it('renders a React component inside a Vue parent', () => {
++    cy.mount(() => (
++      <main data-cy="vue-parent">
++        <h1>Project settings</h1>
++        <CounterIsland label="Specs run" count={3} />
++      </main>
++    ))
++
++    cy.get('[data-cy="vue-parent"] [data-cy="react-label"]').should('have.text', 'Specs run: 3')
++  })
++
++  it('re-renders React when Vue props change and keeps React state', () => {
++    const count = ref(0)
++
++    cy.mount(() => <CounterIsland label="Specs run" count={count.value} />)
++
++    cy.contains('button', 'Click in React').click()
++    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
++
++    cy.then(() => {
++      count.value = 5
++    })
++
++    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 5')
++    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
++  })
++
++  it('calls Vue callbacks passed as function props', () => {
++    const count = ref(0)
++
++    cy.mount(() => <CounterIsland label="Specs run" count={count.value} onIncrement={() => count.value++} />)
++
++    cy.contains('button', 'Increment from React').click().click()
++    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 2')
++  })
++
++  it('camelizes kebab-case attributes the way a Vue template writes them', () => {
++    const onIncrement = cy.stub().as('onIncrement')
++
++    cy.mount(() => h(CounterIsland, { label: 'Specs run', count: 1, 'on-increment': onIncrement }))
++
++    cy.contains('button', 'Increment from React').click()
++    cy.get('@onIncrement').should('have.been.calledOnce')
++  })
++
++  it('re-renders on nested reactive changes and passes no Vue proxies to React', () => {
++    const owner = reactive({ name: 'Priya Raman' })
++    const onPropsReceived = cy.stub().as('onPropsReceived')
++
++    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
++
++    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Priya Raman')
++
++    cy.then(() => {
++      owner.name = 'Marcus Chen'
++    })
++
++    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
++
++    cy.get('@onPropsReceived').should(() => {
++      const calls = onPropsReceived.getCalls()
++
++      expect(calls).to.have.length.greaterThan(1)
++
++      for (const call of calls) {
++        const props: CounterProps = call.args[0]
++
++        expect(isProxy(props), 'props').to.equal(false)
++        expect(isProxy(props.owner), 'props.owner').to.equal(false)
++      }
++    })
++  })
++
++  it('passes no Vue proxies to React through a cycle in the props', () => {
++    const team = reactive({ name: 'Test Platform' })
++    const owner: { name: string, team: typeof team, manager?: unknown } = { name: 'Priya Raman', team }
++    const onPropsReceived = cy.stub().as('onPropsReceived')
++
++    owner.manager = owner
++
++    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
++
++    cy.get('@onPropsReceived').should(() => {
++      const props = onPropsReceived.lastCall.args[0]
++
++      expect(isProxy(props.owner.team), 'props.owner.team').to.equal(false)
++      expect(props.owner.manager, 'props.owner.manager').to.equal(props.owner)
++      expect(isProxy(props.owner.manager.team), 'props.owner.manager.team').to.equal(false)
++    })
++  })
++
++  it('passes an object changed in place as the same object, so memoized children need replaced data', () => {
++    const owner = ref({ name: 'Priya Raman' })
++
++    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner.value} />)
++
++    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
++
++    cy.then(() => {
++      owner.value.name = 'Marcus Chen'
++    })
++
++    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
++    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
++
++    cy.then(() => {
++      owner.value = { name: 'Dana Okafor' }
++    })
++
++    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Dana Okafor')
++  })
++
++  it('swaps the React tree when the component changes', () => {
++    const component = shallowRef<typeof Counter | typeof Summary>(Counter)
++
++    cy.mount(() => <ReactIsland component={component.value} props={{ label: 'Specs run', count: 4 }} />)
++
++    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 4')
++
++    cy.then(() => {
++      component.value = Summary
++    })
++
++    cy.get('[data-cy="react-summary"]').should('have.text', 'Summary of Specs run')
++ 
 ```
 
-**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/greeting.ts` (added, +1/-0)
+**File**: `packages/frontend-shared/src/react-island/__fixtures__/components.tsx` (added, +45/-0)
 ```diff
-@@ -0,0 +1 @@
-+export const greeting = (name: string) => `Welcome back, ${name}`
+@@ -0,0 +1,45 @@
++/** @jsxImportSource react */
++import { memo, useEffect, useState } from 'react'
++
++interface Owner {
++  name: string
++}
++
++export interface CounterProps {
++  label: string
++  count: number
++  owner?: Owner
++  onIncrement?: () => void
++  onPropsReceived?: (props: CounterProps) => void
++  onUnmount?: () => void
++}
++
++const MemoizedOwner = memo(function MemoizedOwner ({ owner }: { owner: Owner }) {
++  return <p data-cy="react-memo-owner">Memoized owner: {owner.name}</p>
++})
++
++export function Counter (props: CounterProps) {
++  const { label, count, owner, onIncrement, onPropsReceived, onUnmount } = props
++  const [clicks, setClicks] = useState(0)
++
++  useEffect(() => {
++    onPropsReceived?.(props)
++  })
++
++  useEffect(() => onUnmount, [onUnmount])
++
++  return (
++    <section data-cy="react-counter">
++      <p data-cy="react-label">{label}: {count}</p>
++      {owner && <p data-cy="react-owner">Owner: {owner.name}</p>}
++      {owner && <MemoizedOwner owner={owner} />}
++      <p data-cy="react-clicks">React clicks: {clicks}</p>
++      <button type="button" onClick={() => setClicks((value) => value + 1)}>Click in React</button>
++      <button type="button" onClick={onIncrement}>Increment from React</button>
++    </section>
++  )
++}
++
++export function Summary ({ label }: { label: string }) {
++  return <p data-cy="react-summary">Summary of {label}</p>
++}
 ```
 
-**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/index.ts` (added, +1/-0)
+**File**: `packages/frontend-shared/src/react-island/defineReactIsland.ts` (added, +49/-0)
 ```diff
-@@ -0,0 +1 @@
-+export * from './greeting'
+@@ -0,0 +1,49 @@
++import { camelize, defineComponent, h } from 'vue'
++import type { ComponentType } from 'react'
++import { ReactIsland } from './ReactIsland'
++
++// `on-select` becomes `onSelect`, as Vue does for declared props. `data-*` and
++// `aria-*` keep their names, which is how React expects them.
++function toReactProps (attrs: Record<string, unknown>) {
++  const reactProps: Record<string, unknown> = {}
++
++  for (const [key, value] of Object.entries(attrs)) {
++    const keepsName = key.startsWith('data-') || key.startsWith('aria-')
++
++    reactProps[keepsName ? key : camelize(key)] = value
++  }
++
++  return reactProps
++}
++
++/**
++ * Wraps a React component as a typed Vue component, so a Vue template can render
++ * it like any other: `<SettingsPageIsland :gql="data" @select="onSelect" />`.
++ *
++ * Every attribute, `data-cy` included, becomes a React prop, except `class` and
++ * `style`, which go to the island's container element. A Vue listener such as
++ * `@select` arrives as the `onSelect` function prop. `v-model` isn't supported:
++ * it arrives as an `onUpdate:modelValue` prop, so pass the value and an
++ * `onChange`-style callback instead.
++ *
++ * Bind boolean props explicitly, as `:compact="true"`. A bare `compact`
++ * compiles to an empty string, and only a declared Boolean prop turns that into
++ * `true`, so React would receive `''`, which is falsy.
++ */
++export function defineReactIsland<P extends object> (component: ComponentType<P>) {
++  return defineComponent((_props: P, { attrs }) => {
++    return () => {
++      const { class: className, style, ...rest } = attrs
++
++      return h(ReactIsland, {
++        class: className,
++        style,
++        component,
++        props: toReactProps(rest),
++      })
++    }
++  }, {
++    name: `${component.displayName || component.name || 'Anonymous'}Island`,
++    inheritAttrs: false,
++  })
++}
+```
+
+**File**: `packages/frontend-shared/src/react-island/toRawDeep.ts` (added, +102/-0)
+```diff
+@@ -0,0 +1,102 @@
++import { toRaw } from 'vue'
++
++// Arrays count too: Object.keys lists their indexes, so one loop walks both
++function isPlainContainer (value: object): value is Record<PropertyKey, unknown> {
++  if (Array.isArray(value)) {
++    return true
++  }
++
++  const prototype = Object.getPrototypeOf(value)
++
++  return prototype === Object.prototype || prototype === null
++}
++
++// Keeps a null prototype, which `{ ...raw }` would replace with Object.prototype
++function cloneContainer (raw: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
++  return Array.isArray(raw) ? raw.slice() : Object.assign(Object.create(Object.getPrototypeOf(raw)), raw)
++}
++
++const IN_PROGRESS = Symbol('in progress')
++
++interface Walk {
++  // Copy each container before walking its children
++  eager: boolean
++  seen: Map<object, unknown>
++  foundCycle: boolean
++}
++
++function unwrap<T> (value: T, walk: Walk): T {
++  if (typeof value !== 'object' || value === null) {
++    return value
++  }
++
++  const raw = toRaw(value)
++
++  if (!isPlainContainer(raw)) {
++    return raw
++  }
++
++  if (walk.seen.has(raw)) {
++    const known = walk.seen.get(raw)
++
++    if (known === IN_PROGRESS) {
++      walk.foundCycle = true
++
++      return raw
++    }
++
++    // Safe because `seen` maps each raw container to its own unwrapped result
++    return known as T
++  }
++
++  // Safe because `value` is either `raw` or a Vue proxy of it, so it has the same shape
++  const source = value as unknown as Record<PropertyKey, unknown>
++  let copy = walk.eager ? cloneContainer(raw) : undefined
++
++  walk.seen.set(raw, copy ?? IN_PROGRESS)
++
++  for (const key of Object.keys(source)) {
++    const child = unwrap(source[key], walk)
++
++    if (copy) {
++      copy[key] = child
++    } else if (child !== raw[key]) {
++      copy = cloneContainer(raw)
++      copy[key] = child
++    }
++  }
++
++  const result = copy ?? raw
++
++  walk.seen.set(raw, result)
++
++  // Safe because the result has the same shape as `value`, with proxies replaced by their targets
++  return result as T
++}
++
++/**
++ * Swaps every Vue proxy in `value` for its raw object: `{ user: reactive({ name }) }`
++ * becomes `{ user: { name } }`. A container is copied only when one of its
++ * children changed, so unchanged objects keep their identity for React's
++ * comparisons. When `value` holds a cycle, every container is copied instead,
++ * because a back-reference to an original could still lead to a proxy.
++ *
++ * Only arrays and plain objects are walked. Anything else, such as a store, the
++ * event manager, a Map or a Set, passes through as its raw self, so changing one
++ * in place doesn't re-render React. That includes a Vue ref stored in a reactive
++ * array, where Vue doesn't unwrap it: React receives the ref, not its value.
++ *
++ * Children are read through `value`, not through its raw object, so when this
++ * runs inside a Vue effect, every reactive property it reads becomes a
++ * dependency of that effect.
++ */
++export function toRawDeep<T> (value: T): T {
++  const lazy: Walk = { eager: false, seen: new Map(), foundCycle: false }
++  const result = unwrap(value, lazy)
++
++  if (!lazy.foundCycle) {
++    return result
++  }
++
++  return unwrap(value, { eager: true, seen: new Map(), foundCycle: false })
++}
+```
+
+---
+
+### Incident Patch 2: `54ee54c4` (2026-12-05)
+**Commit Message**: fix(webpack-dev-server): only watch public/ in open mode when it exists (#35658)
+
+webpack-dev-server watches <cwd>/public by default, even in run mode where
+nothing listens to the watcher. With no public/ it watches the project root
+instead, and it attaches no 'error' listener, so a failed fs.watch (EMFILE at
+the inotify instance limit) became an unhandled error that crashed the config
+process with CONFIG_FILE_UNEXPECTED_ERROR.
+
+Serving from public/ is unchanged; the watcher only drives the live-reload
+page refresh, which is kept in open mode when public/ exists.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `npm/webpack-dev-server/src/createWebpackDevServer.ts` (modified, +5/-0)
+```diff
+@@ -1,4 +1,6 @@
+ import debugLib from 'debug'
++import fs from 'fs'
++import path from 'path'
+ import type { Configuration as WebpackDevServer5Configuration } from 'webpack-dev-server'
+ import type { WebpackDevServerConfig } from './devServer'
+ import type { SourceRelativeWebpackResult } from './helpers/sourceRelativeWebpackModules'
+@@ -65,6 +67,9 @@ function webpackDevServer5 (
+   const webpackDevServerConfig: WebpackDevServer5Configuration = {
+     host: '127.0.0.1',
+     port: 'auto',
++    // The watcher only drives live reload, and with no `public/` it watches the project
++    // root with no error listener, so a failed fs.watch (e.g. EMFILE) crashes the config process
++    static: { watch: isOpenMode && fs.existsSync(path.join(process.cwd(), 'public')) },
+     ...finalWebpackConfig.devServer,
+     devMiddleware: {
+       publicPath: devServerPublicPathRoute,
+```
+
+**File**: `npm/webpack-dev-server/test/devServer-unit.spec.ts` (modified, +62/-0)
+```diff
+@@ -1,4 +1,6 @@
+ import { expect, it, describe, beforeEach, afterEach, vi } from 'vitest'
++import fs from 'fs'
++import os from 'os'
+ import path from 'path'
+ import { createModuleMatrixResult } from './test-helpers/createModuleMatrixResult'
+ import EventEmitter from 'events'
+@@ -66,6 +68,66 @@ describe('devServer', { timeout: 10000 }, function () {
+     expect(result.version).toEqual(6)
+   })
+ 
++  describe('static files', () => {
++    const WEBPACK_DEV_SERVER_VERSIONS: (5 | 6)[] = [5, 6]
++    let projectDir: string
++
++    beforeEach(async () => {
++      projectDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'cy-wds-static-'))
++      vi.spyOn(process, 'cwd').mockReturnValue(projectDir)
++    })
++
++    afterEach(async () => {
++      vi.mocked(process.cwd).mockRestore()
++      await fs.promises.rm(projectDir, { recursive: true, force: true })
++    })
++
++    const createServer = async (version: 5 | 6, options: { isTextTerminal?: boolean, webpackConfig?: Record<string, any> } = {}) => {
++      const sourceRelativeWebpackModules = await import('../src/helpers/sourceRelativeWebpackModules')
++
++      vi.mocked(sourceRelativeWebpackModules.sourceDefaultWebpackDependencies).mockReturnValue(createModuleMatrixResult({
++        webpack: 5,
++        webpackDevServer: version,
++      }))
++
++      const { devServer } = await import('../src/devServer')
++
++      const result = await devServer.create({
++        specs: [],
++        cypressConfig: { ...cypressConfig, isTextTerminal: options.isTextTerminal ?? false },
++        webpackConfig: options.webpackConfig ?? {},
++        devServerEvents: new EventEmitter(),
++      })
++
++      // @ts-expect-error - options isn't typed
++      return result.server.options.static
++    }
++
++    WEBPACK_DEV_SERVER_VERSIONS.forEach((version) => {
++      it(`watches public/ in open mode when it exists for webpack-dev-server v${version}`, async () => {
++        await fs.promises.mkdir(path.join(projectDir, 'public'))
++
++        expect(await createServer(version)).toEqual({ watch: true })
++      })
++
++      it(`does not watch in open mode without public/ for webpack-dev-server v${version}`, async () => {
++        expect(await createServer(version)).toEqual({ watch: false })
++      })
++
++      it(`does not watch public/ in run mode for webpack-dev-server v${version}`, async () => {
++        await fs.promises.mkdir(path.join(projectDir, 'public'))
++
++        expect(await createServer(version, { isTextTerminal: true })).toEqual({ watch: false })
++      })
++
++      it(`keeps the user's static option for webpack-dev-server v${version}`, async () => {
++        const userStatic = { directory: path.join(__dirname, 'fixtures', 'assets'), watch: true }
++
++        expect(await createServer(version, { webpackConfig: { devServer: { static: userStatic } } })).toEqual(userStatic)
++      })
++    })
++  })
++
+   // Writing to disk includes the correct source map size, where the difference will be made up from stat size vs parsed size
+   // This is critical if a user is trying to debug to determine if they have large source maps or other large files in their dev-server under test
+   describe('writes to disk if DEBUG=cypress-verbose:webpack-dev-server:bundle-analyzer is set', async () => {
+```
+
+---
+
+### Incident Patch 3: `ece46a3d` (2026-12-07)
+**Commit Message**: fix: fail the test with the error a fail handler rethrows for errors raised outside the command queue (#35656)
+
+* fix: fail the test with the error a fail handler rethrows from a cy.intercept route handler
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* update changelog
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/driver/src/cypress/cy.ts` (modified, +37/-29)
+```diff
+@@ -396,19 +396,49 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
+       return this.state('onFail')(err)
+     }
+ 
++    options = _.defaults(options, {
++      async: false,
++    })
++
++    const finish = (err) => {
++      // if the test has a (done) callback, we fail the test with that
++      const d = this.state('done')
++
++      if (d) {
++        return d(err)
++      }
++
++      // if this failure was asynchronously called (outside the promise chain)
++      // but the promise chain is still active, reject it. if we're inside
++      // the promise chain, this isn't necessary and will actually mess it up
++      const r = this.state('reject')
++
++      if (options.async && r) {
++        return r(err)
++      }
++
++      // we're in the promise chain, so throw the error and it will
++      // get caught by mocha and fail the test
++      throw err
++    }
++
+     // this means the error has already been through this handler and caught
+-    // again. but we don't need to run it through again, so we can re-throw
+-    // it and it will fail the test as-is
++    // again, so we don't need to run it through again
+     if (err && err.hasFailed) {
++      // A 'fail' handler rethrew an error raised outside the promise chain.
++      // Throwing would reach that caller, which has no way to fail the test.
++      // Keep hasFailed so the queue's own cy.fail call rethrows the error
++      // without running the 'fail' handlers again.
++      if (options.async) {
++        return finish(err)
++      }
++
++      // re-throw it and it will fail the test as-is
+       delete err.hasFailed
+ 
+       throw err
+     }
+ 
+-    options = _.defaults(options, {
+-      async: false,
+-    })
+-
+     let rets
+ 
+     this.queue.stop()
+@@ -438,28 +468,6 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
+     // store the error on state now
+     this.state('error', err)
+ 
+-    const finish = (err) => {
+-      // if the test has a (done) callback, we fail the test with that
+-      const d = this.state('done')
+-
+-      if (d) {
+-        return d(err)
+-      }
+-
+-      // if this failure was asynchronously called (outside the promise chain)
+-      // but the promise chain is still active, reject it. if we're inside
+-      // the promise chain, this isn't necessary and will actually mess it up
+-      const r = this.state('reject')
+-
+-      if (options.async && r) {
+-        return r(err)
+-      }
+-
+-      // we're in the promise chain, so throw the error and it will
+-      // get caught by mocha and fail the test
+-      throw err
+-    }
+-
+     // this means the error came from a 'fail' handler, so don't send
+     // 'cy:fail' action again, just finish up
+     if (err.isCyFailErr) {
+@@ -487,7 +495,7 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
+       // and if any of these throw synchronously immediately error
+       cyFailErr.isCyFailErr = true
+ 
+-      return this.fail(cyFailErr)
++      return this.fail(cyFailErr, options)
+     }
+ 
+     // bail if we had callbacks attached
+```
+
+**File**: `system-tests/__snapshots__/fail_handler_spec.ts.js` (modified, +70/-5)
+```diff
+@@ -22,12 +22,18 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
+     ✓ skips the commands after a failure a handler swallowed
+     1) fails when a cy.on handler rethrows the error
+     2) fails when a test with a done callback never calls it
++    with an error raised outside the command queue
++      3) fails with the error a cy.on handler throws in its place
++      4) fails with the error a cy.on handler rethrows from a route handler assertion
++      with a Cypress.on handler
++        5) fails with the error the handler rethrows
++        6) fails with the error the handler rethrows in a test with a done callback
+     with a Cypress.on handler
+       ✓ passes when the handler returns without throwing
+ 
+ 
+   3 passing
+-  2 failing
++  6 failing
+ 
+   1) fail handlers
+        fails when a cy.on handler rethrows the error:
+@@ -39,15 +45,74 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
+      CypressError: Timed out after \`100ms\`. The \`done()\` callback was never invoked!
+       [stack trace lines]
+ 
++  3) fail handlers
++       with an error raised outside the command queue
++         fails with the error a cy.on handler throws in its place:
++     Error: Reported by the fail handler: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
++
++    > cypress/fixtures/does-not-exist.json
++    > cypress/fixtures/does-not-exist.json.[ext]
++
++Cypress looked for these file extensions at the provided path:
++
++    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
++
++Provide a path to an existing fixture file.
++      [stack trace lines]
++
++  4) fail handlers
++       with an error raised outside the command queue
++         fails with the error a cy.on handler rethrows from a route handler assertion:
++
++      AssertionError: expected 'GET' to equal 'POST'
++      + expected - actual
++
++      -'GET'
++      +'POST'
++      
++      [stack trace lines]
++
++  5) fail handlers
++       with an error raised outside the command queue
++         with a Cypress.on handler
++           fails with the error the handler rethrows:
++     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
++
++    > cypress/fixtures/does-not-exist.json
++    > cypress/fixtures/does-not-exist.json.[ext]
++
++Cypress looked for these file extensions at the provided path:
++
++    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
++
++Provide a path to an existing fixture file.
++      [stack trace lines]
++
++  6) fail handlers
++       with an error raised outside the command queue
++         with a Cypress.on handler
++           fails with the error the handler rethrows in a test with a done callback:
++     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
++
++    > cypress/fixtures/does-not-exist.json
++    > cypress/fixtures/does-not-exist.json.[ext]
++
++Cypress looked for these file extensions at the provided path:
++
++    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
++
++Provide a path to an existing fixture file.
++      [stack trace lines]
++
+ 
+ 
+ 
+   (Results)
+ 
+   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+-  │ Tests:        5                                                                                │
++  │ Tests:        9                                                                                │
+   │ Passing:      3                                                                                │
+-  │ Failing:      2                                                                                │
++  │ Failing:      6                                                                                │
+   │ Pending:      0                                                                                │
+   │ Skipped:      0                                                                                │
+   │ Screenshots:  0                                                                                │
+@@ -64,9 +129,9 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
+ 
+        Spec                                              Tests  Passing  Failing  Pending  Skipped  
+   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+-  │ ✖  fail_handler.cy.ts                       XX:XX        5        3        2        -        - │
++  │ ✖  fail_handler.cy.ts                       XX:XX        9        3        6        -        - │
+   └────────────────────────────────────────────────────────────────────────────────────────────────┘
+-    ✖  1 of 1 failed (100%)                     XX:XX        5        3        2        -        -  
++    ✖  1 of 1 failed (100%)                     XX:
+```
+
+**File**: `system-tests/projects/e2e/cypress/e2e/fail_handler.cy.ts` (modified, +59/-0)
+```diff
+@@ -35,6 +35,65 @@ describe('fail handlers', () => {
+     cy.get('#does-not-exist')
+   })
+ 
++  describe('with an error raised outside the command queue', () => {
++    // The route handler runs, and any error it causes is reported, from a
++    // socket message while cy.wait runs, so cy.fail is called from that
++    // message, not from a command.
++    const fetchUsers = (routeHandler) => {
++      cy.intercept('/users', routeHandler)
++
++      cy.visit('/index.html')
++      cy.window().then((win) => {
++        win.fetch('/users').catch(() => {})
++      })
++
++      cy.wait(1000)
++    }
++
++    // The server reports the missing fixture after the route handler returns
++    const replyWithMissingFixture = (req) => {
++      req.reply({ fixture: 'does-not-exist.json' })
++    }
++
++    const rethrow = (err) => {
++      throw err
++    }
++
++    describe('with a Cypress.on handler', () => {
++      before(() => {
++        Cypress.on('fail', rethrow)
++      })
++
++      after(() => {
++        Cypress.off('fail', rethrow)
++      })
++
++      it('fails with the error the handler rethrows', () => {
++        fetchUsers(replyWithMissingFixture)
++      })
++
++      it('fails with the error the handler rethrows in a test with a done callback', (done) => {
++        fetchUsers(replyWithMissingFixture)
++      })
++    })
++
++    it('fails with the error a cy.on handler throws in its place', () => {
++      cy.on('fail', (err) => {
++        throw new Error(`Reported by the fail handler: ${err.message}`)
++      })
++
++      fetchUsers(replyWithMissingFixture)
++    })
++
++    it('fails with the error a cy.on handler rethrows from a route handler assertion', () => {
++      cy.on('fail', rethrow)
++
++      fetchUsers((req) => {
++        expect(req.method).to.eq('POST')
++      })
++    })
++  })
++
+   describe('with a Cypress.on handler', () => {
+     const swallow = () => {}
+ 
+```
+
+**File**: `system-tests/test/fail_handler_spec.ts` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ describe('e2e fail handlers', () => {
+   systemTests.it('passes or fails each test according to its fail handler', {
+     spec: 'fail_handler.cy.ts',
+     snapshot: true,
+-    expectedExitCode: 2,
++    expectedExitCode: 6,
+     config: { screenshotOnRunFailure: false },
+   })
+ })
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35637** (2026-12-03): dependency: update engine.io to 6.6.12 (@mschile)
-- **PR #35635** (2026-12-03): test: reject getCodecData on fluent-ffmpeg errors (@mschile)
-- **PR #35634** (2026-12-03): test: run the schematic tests against this repo's Cypress instead of the released one (@mschile)
-- **PR #35633** (2026-12-03): perf: use the browser's URL for source-map in the runner bundles (@jennifer-shehane)
-- **PR #35632** (2026-12-02): dependency: update http-proxy-middleware to 2.0.12 (@mschile)
-- **PR #35631** (closed): docs: add openSUSE build requirements to CONTRIBUTING.md (@Avinesh)
+- **PR #35700** (2026-12-07): docs: fix Vite function-syntax config example (@PohpeDJH)
+- **PR #35696** (2026-12-07): fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy (@jennifer-shehane)
+- **PR #35695** (2026-12-07): perf: serve the runner bundles precompressed and preload cypress_runner.js (@jennifer-shehane)
+- **PR #35694** (2026-12-07): refactor: add ReactIsland to render React components inside Vue (@jennifer-shehane)
+- **PR #35690** (2026-12-06): chore: remove the 16.5.1 (unreleased) section from cli/CHANGELOG.md (@mschile)
+- **PR #35689** (2026-12-06): perf: bundle nise from source so the runner drops a duplicate lolex and an unused polyfill (@jennifer-shehane)
 
 ---
 
@@ -1617,21 +1930,22 @@ failed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile Angular component specs that the app build tsconfig excludes
+## X. add ReactIsland to render React components inside Vue
 
 **RULE**:
-When implementing operations in `cli/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/frontend-shared/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `277544cc`: compile Angular component specs that the app build tsconfig excludes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b646e5d`: add ReactIsland to render React components inside Vue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/frontend-shared/AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
+- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
+- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends u
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1641,7 +1955,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `277544cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b646e5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

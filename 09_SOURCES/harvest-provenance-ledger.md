@@ -16964,3 +16964,7 @@ Every entry in this ledger must capture:
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f3572eba` | Multi-dimensional audit evidence | 2026-12-07T17:07:50.837Z |
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `086015df` | Multi-dimensional audit evidence | 2026-12-07T17:18:25.363Z |
 | `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `a176097d` | Multi-dimensional audit evidence | 2026-12-07T17:18:28.597Z |
+| `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `ece46a3d` | Multi-dimensional audit evidence | 2026-12-07T17:29:07.026Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `621155b9` | Multi-dimensional audit evidence | 2026-12-07T17:29:14.324Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ed7278ee` | Multi-dimensional audit evidence | 2026-12-07T17:29:17.661Z |
+| `learn-dom-d-10a69807` | `project://dathere-qsv` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-07T17:29:59.362Z |

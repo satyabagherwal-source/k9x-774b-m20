@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T15:49:18.418Z",
+  "timestamp": "2026-12-07T17:30:01.450Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T15:49:18.418Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T17:30:01.450Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `41f79535`  
+> **Source Version**: `ed7278ee`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T15:49:09.652Z  
+> **Timestamp**: 2026-12-07T17:29:16.837Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T15:49:09.644Z  
+> **Harvest Timestamp**: 2026-12-07T17:29:16.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3955 stars
+- **Stars / Engagement**: 3978 stars
 
 ---
 
@@ -2307,434 +2307,258 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41f79535` (2026-12-06)
-**Commit Message**: chore(clippy): apply and enforce map_unwrap_or (#5172)
+### Incident Patch 1: `ed7278ee` (2026-12-07)
+**Commit Message**: deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (#5175)
 
-* refactor: apply clippy::map_unwrap_or fixes
+* deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0)
 
-Replace `.map(f).unwrap_or_default()` with `.map_or_default(f)`,
-`.map(f).unwrap_or_else(g)` with `.map_or_else(g, f)` and
-`.map(f).unwrap_or(a)` with `.map_or(a, f)` (96 sites, 30 files).
-No behavior change.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore(clippy): enforce map_unwrap_or
-
-Flip `map_unwrap_or` from "allow" to "warn" in [lints.clippy] and fix
-the remaining sites in tests and cfg(test)/feature-gated code that the
-previous bin-only pass did not reach (54 sites, 15 files).
+Bundled jemalloc moves 5.3.1 -> 5.4.0 (adaptive per-bin tcache fill/retention,
+monotonic-clock background threads). Debug builds now compile jemalloc at -O3.
+Drops the `paste` dependency. qsv's ctl usage (background_thread, raw
+read/write by name) is unchanged in 0.8; qsv sets none of the retired
+tcache malloc_conf options.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* chore(clippy): drop unrelated autofix rewrites
-
-`cargo clippy --fix --all-targets` in the previous commit applied every
-machine-applicable lint in test targets, not just map_unwrap_or. That
-garbled several doc comments (backticks inside quoted literals) and
-rewrote the 2^50 + 0.75 float literal as `.8`. Restore those files and
-re-apply only map_unwrap_or (17 sites in tests).
+* docs: CHANGELOG entry for tikv-jemallocator 0.8 (#5175) [skip ci]
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
----------
+* ci: run CI on the jemalloc 0.8 bump
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Cargo.toml` (modified, +1/-1)
+* ci: repurpose alloc bench as a jemalloc 0.7 vs 0.8 A/B
+
+Builds "base" from the Cargo.toml/Cargo.lock at the merge base with
+master and "new" from the dispatched ref, runs the existing 2x2
+{base,new} x {alloc tuning on,off} hyperfine matrix on frequency and
+stats -E, and adds a median-of-5 peak-RSS / user / sys table.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore(audit): drop RUSTSEC-2024-0436 ignore; paste left the tree
+
+tikv-jema
+
+**File**: `.cargo/audit.toml` (modified, +0/-5)
 ```diff
-@@ -109,7 +109,6 @@ too_many_lines         = "allow"
- struct_excessive_bools = "allow"
- # preference
- unnecessary_wraps  = "allow"
--map_unwrap_or      = "allow"
- # no hot-path call sites; push_str(&format!()) reads better than write!().unwrap()
- format_push_string = "allow"
- # false positive
-@@ -124,6 +123,7 @@ implicit_clone       = "allow"
- redundant_pub_crate = "allow"
- # warned
- missing_asserts_for_indexing = "warn"
-+map_unwrap_or                = "warn"
- # code identifiers in doc comments should be backticked.
- # prose-y proper nouns are exempted via doc-valid-idents in clippy.toml
- doc_markdown = "warn"
+@@ -19,11 +19,6 @@ ignore = [
+     # Pulled in transitively by polars; clears when polars updates.
+     "RUSTSEC-2025-0141",
+ 
+-    # RUSTSEC-2024-0436: paste is unmaintained.
+-    #   qsv -> tikv-jemalloc-ctl -> paste
+-    # Clears when tikv-jemalloc-ctl updates.
+-    "RUSTSEC-2024-0436",
+-
+     # RUSTSEC-2026-0374: basic-toml is unmaintained.
+     #   qsv -> plotly -> askama (default `config` feature) -> askama_macros
+     #       -> askama_derive -> basic-toml
 ```
 
-**File**: `src/cmd/describegpt.rs` (modified, +2/-4)
+**File**: `.github/workflows/bench-qsv-stats-alloc.yml` (modified, +97/-54)
 ```diff
-@@ -6144,8 +6144,7 @@ fn finalize_structured_output(
-                 .get(PromptType::Description.to_string())
-                 .and_then(|v| v.get("response"))
-                 .and_then(|v| v.as_str())
--                .map(strip_attribution_block)
--                .unwrap_or_default();
-+                .map_or_default(strip_attribution_block);
-             doc = doc.replace("{DATASET_DESCRIPTION}", &description);
+@@ -1,18 +1,21 @@
+-name: Bench qsv-stats 0.50 vs 0.51 (alloc tuning)
++name: Bench jemalloc A/B (allocator tuning)
  
-             // Substitute the frontmatter tags block from the Tags phase (if it ran).
-@@ -6185,8 +6184,7 @@ fn finalize_structured_output(
-                 .get(PromptType::Description.to_string())
-                 .and_then(|v| v.get("response"))
-                 .and_then(|v| v.as_str())
--                .map(strip_attribution_block)
--                .unwrap_or_default();
-+                .map_or_default(strip_attribution_block);
-             // OKF's spec wants `description` to be a single-sentence summary, so the
-             // frontmatter key gets just the first sentence of the prose (the body keeps
-             // the full description). yaml_scalar quotes/escapes it for the YAML frontmatter.
+-# Manual A/B benchmark to validate the qsv-stats 0.51 (hashbrown) swap on Linux,
+-# where jemalloc Lever A (background_thread) is ACTIVE — the mechanism that could
+-# not be exercised on macOS (where only Lever B / decay_ms=-1 is live).
++# Manual A/B benchmark of an allocator change on Linux, where jemalloc Lever A
++# (background_thread) is ACTIVE — the mechanism that can't run on macOS (where
++# only Lever B / decay_ms=-1 is live).
+ #
+-# Builds two release binaries differing only by the qsv-stats pin (0.50 vs 0.51),
+-# then runs the 2x2 matrix {0.50,0.51} x {alloc tuning ON, OFF} on `frequency`
+-# and `stats -E` over the canonical NYC311 1M-row sample.
++# Current A/B: tikv-jemallocator 0.7 (jemalloc 5.3.1) vs 0.8 (jemalloc 5.4.0, adaptive
++# per-bin tcache), PR #5175. Builds two release binaries: "base" from the
++# Cargo.toml/Cargo.lock at the `base_ref` input (default: the merge base with
++# master), "new" from the dispatched ref. On master, pass base_ref explicitly.
++# Runs the 2x2 matrix {base,new} x {alloc tuning ON, OFF} on `frequency` and
++# `stats -E` over the canonical NYC311 1M-row sample, and records peak RSS.
+ #
+-# Context: dathere/qsv-stats#28  |  qsv alloc tuning: PR #3948  |  0.51 bump: PR #3946
++# History: first used for the qsv-stats 0.50 -> 0.51 (hashbrown) swap
++# (dathere/qsv-stats#28, PR #3946/#3948).
+ #
+ # NOTE: GitHub-hosted runners are shared/noisy (no thermal pinning, noisy
+-# neighbours). The signal under test (~3-5%) can be near the runner noise floor —
+-# read the +/- sigma and the C-vs-A summary, not single means.
++# neighbours). Read the +/- sigma and compare user/sys CPU, not single means.
+ 
+ on:
+   workflow_dispatch:
+@@ -25,6 +28,10 @@ on:
+         description: "hyperfine warmup runs"
+         required: false
+         default: "3"
++      base_ref:
++        description: "baseline commit/ref for Cargo.toml + Cargo.lock (default: merge base with master; set this when dispatching on master)"
++        required: false
++        default: ""
+ 
+ permissions:
+   contents: read
+@@ -40,9 +47,13 @@ jobs:
+       # Inputs go through env (not ${{ }} in run:) to avoid shell injection.
+       BENCH_RUNS: ${{ github.event.inputs.runs }}
+       BENCH_WARMUP: ${{ github.event.inputs.warmup }}
++      BASE_REF: ${{ github.event.inputs.base_ref }}
+ 
+     steps:
+       - uses: actions/checkout@v7
++        with:
++          # full history so the merge base with master is available
++          fetch-depth: 0
+ 
+       - name: Install build & bench deps
+         run: |
+@@ -63,7 +74,7 @@ jobs:
+       - name: Setup Rust cache
+         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+         with:
+-          key: qsv-stats-alloc-bench
++          key: qsv-jemalloc-alloc-bench
+ 
+       - name: Download & extract NYC311 1M sample
+         run: |
+@@ -72,53 +83,66 @@ jobs:
+           ls -lh "$DATA"
+           echo "rows: $(wc -l < "$DATA")  cols: $(head -1 "$DATA" | tr ',' '\n' | wc -l)"
+ 
+-      - name: Build 0.50 baseline binary
++      - name: Build new binary (dispatched ref)
+         run: |
+-          sed -i -E 's/^qsv-stats = "0\.5[01]"/qsv-stats = "0.50"/' Cargo.toml
+-          grep -n '^qsv-stats' Cargo.toml
+-          cargo build --release --bin qsv -F feature_capable
+-          cp target/release/qsv /tmp/qsv-050
++          grep -n '^tikv-jemalloc' Cargo.toml
++          cargo build --release --locked --bin qsv -F feature_capable
++          cp target/release/qsv /tmp/qsv-new
+ 
+-      - name: Build 0.51 binary
++      - name: Build base binary (manifest + lockfile at base_ref, or merge base with master)
+         run: |
+-          sed -i -E 's/^qsv-stats = "0\.5[01]"/qsv-stats = "0.51"/' Cargo.toml
+-          grep -n '^qsv-stats' Cargo.toml
+-          cargo build --release --bin qsv -F feature_capable
+-          cp target/release/qsv /tmp/qsv-051
+-          # restore pin so the tree is pristine
+-          git checkout -- Cargo.toml Cargo.lock
++          if [ -n "$BASE_REF" ]; then
++            BASE=$(git rev-parse --verify --end-of-options "${BASE_REF}^{commit}")
++          else
++            BASE=$(git merge-base HEAD origin/master)
++          fi
++          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then
++            echo "::error::baseline $BASE is the dispatched commit itself — pass a pre-change base_ref (e.g. the commit before the allocator bump)"
++            exit 1
++          fi
++          echo "baseline: $BASE"
++          git checkout "$BASE" -- Cargo.toml Cargo.lock
++          grep -n '^tikv-jemalloc' Cargo.toml
++          cargo build --release --locked --bin qsv -F feature_capable
++          cp target/release/qsv /tmp/qsv-base
++          # restore so the tree is pristine
++          git checkout HEAD -- Cargo.toml Cargo.lock
+ 
+       - name: Sanity — versions, allocator, binaries differ
+         run: |
+           echo "### Binary sanity" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-**File**: `src/cmd/describegpt/dictionary.rs` (modified, +19/-26)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1138,20 +1138,17 @@ pub(crate) fn parse_stats_csv(stats_csv: &str) -> CliResult<(Vec<StatsRecord>, V
+@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
-         let min = min_idx
-             .and_then(|idx| record.get(idx))
--            .map(std::string::ToString::to_string)
--            .unwrap_or_default();
-+            .map_or_default(std::string::ToString::to_string);
+   Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
  
-         let max = max_idx
-             .and_then(|idx| record.get(idx))
--            .map(std::string::ToString::to_string)
--            .unwrap_or_default();
-+            .map_or_default(std::string::ToString::to_string);
- 
-         let mut addl_cols = IndexMap::new();
-         for (idx, col_name) in &addl_col_indices {
-             let value = record
-                 .get(*idx)
--                .map(std::string::ToString::to_string)
--                .unwrap_or_default();
-+                .map_or_default(std::string::ToString::to_string);
-             addl_cols.insert(col_name.clone(), value);
-         }
- 
-@@ -1446,8 +1443,7 @@ pub(super) fn generate_code_based_dictionary(
-         // `combine_dictionary_entries`.
-         let (concept, role) = if infer_content_type {
-             let concept = concept_from_content_type(content_type_base(&content_type))
--                .map(ToString::to_string)
--                .unwrap_or_default();
-+                .map_or_default(ToString::to_string);
-             let role = if is_all_unique {
-                 "identifier".to_string()
-             } else {
-@@ -2744,15 +2740,14 @@ pub(super) fn parse_llm_dictionary_response_quiet(
-                 let null_values = field_map
-                     .get("null_values")
-                     .and_then(|v| v.as_array())
--                    .map(|arr| {
-+                    .map_or_default(|arr| {
-                         arr.iter()
-                             .filter_map(|v| v.as_str())
-                             .map(str::trim)
-                             .filter(|s| !s.is_empty())
-                             .map(ToString::to_string)
-                             .collect()
--                    })
--                    .unwrap_or_default();
-+                    });
- 
-                 // `gauge_range` rides the same `infer_content_type` gate as role/concept
-                 // (a gauge only makes sense once the field is classed as a measure). We
-@@ -2981,18 +2976,17 @@ pub(super) fn parse_llm_relationships(
-             if !in_fields(&stage_column) {
-                 continue;
-             }
--            let stages: Vec<String> = obj
--                .get("stages")
--                .and_then(|v| v.as_array())
--                .map(|arr| {
--                    arr.iter()
--                        .filter_map(|s| s.as_str())
--                        .map(str::trim)
--                        .filter(|s| !s.is_empty())
--                        .map(ToString::to_string)
--                        .collect()
--                })
--                .unwrap_or_default();
-+            let stages: Vec<String> =
-+                obj.get("stages")
-+                    .and_then(|v| v.as_array())
-+                    .map_or_default(|arr| {
-+                        arr.iter()
-+                            .filter_map(|s| s.as_str())
-+                            .map(str::trim)
-+                            .filter(|s| !s.is_empty())
-+                            .map(ToString::to_string)
-+                            .collect()
-+                    });
-             let mut seen_stages = std::collections::HashSet::new();
-             if stages.len() < 2
-                 || stages.len() > MAX_DECLARED_STAGES
-@@ -3034,13 +3028,12 @@ pub(super) fn parse_llm_relationships(
-         let members: Vec<String> = obj
-             .get("members")
-             .and_then(|v| v.as_array())
--            .map(|arr| {
-+            .map_or_default(|arr| {
-                 arr.iter()
-                     .filter_map(|m| m.as_str())
-                     .map(ToString::to_string)
-                     .collect()
--            })
--            .unwrap_or_default();
-+            });
-         if members.len() < 2 || !members.iter().all(|m| in_fields(m)) {
-             continue;
-         }
++- `tikv-jemallocator` 0.8 ([release notes](https://github.com/tikv/jemallocator/releases/tag/0.8.0)) updates the bundled jemalloc from 5.3.1 to [5.4.0](https://github.com/jemalloc/jemalloc/releases/tag/5.4.0). Each thread's allocation cache now adapts to recent demand instead of using a fixed refill and flush policy. The seven `tcache` `malloc_conf` options that 5.4.0 removed are now silently ignored if set through `_RJEM_MALLOC_CONF` ([#5175](https://github.com/dathere/qsv/pull/5175)).
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
 ```
 
-**File**: `src/cmd/describegpt/duckdb_sql.rs` (modified, +1/-2)
+**File**: `Cargo.lock` (modified, +6/-13)
 ```diff
-@@ -200,8 +200,7 @@ pub(super) fn build_score_refinement_prompt(
-     let rating = report["rating"].as_str().unwrap_or("Unknown");
-     let suggestions: Vec<&str> = report["suggestions"]
-         .as_array()
--        .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect())
--        .unwrap_or_default();
-+        .map_or_default(|arr| arr.iter().filter_map(|v| v.as_str()).collect());
-     let suggestions_text = suggestions
-         .iter()
-         .enumerate()
+@@ -5643,12 +5643,6 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
+-[[package]]
+-name = "paste"
+-version = "1.0.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+-
+ [[package]]
+ name = "pathdiff"
+ version = "0.2.3"
+@@ -9282,30 +9276,29 @@ dependencies = [
+ 
+ [[package]]
+ name = "tikv-jemalloc-ctl"
+-version = "0.7.0"
++version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a184c43b8ab2f41df2733b55556e3f5f632f4aeaa205b1bb018f574b7f5f142"
++checksum = "f5b50d3cfa5fa92c25ad5eb648d3a05163042e2289c7119b866e729aa3926bc4"
+ dependencies = [
+  "libc",
+- "paste",
+  "tikv-jemalloc-sys",
+ ]
+ 
+ [[package]]
+ name = "tikv-jemalloc-sys"
+-version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
++version = "0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a2825c78386b4ae0314074867860ba9577875de945f05992c38815cbec327f0"
++checksum = "0252802f9e9ec5523cf1d5c0c961757c30782f53f96f5828c874690ec93f1a05"
+ dependencies = [
+  "cc",
+  "libc",
+ ]
+ 
+ [[package]]
+ name = "tikv-jemallocator"
+-version = "0.7.0"
++version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "249f09e49ab1609436f34c776e84231bead18d6a955f119f939bdc1d847561bd"
++checksum = "380809168633d1a59f03cb1f0a11bffc0223cfb5ae827cb8f0e8379a62238bb0"
+ dependencies = [
+  "libc",
+  "tikv-jemalloc-sys",
 ```
 
-**File**: `src/cmd/describegpt/formatters.rs` (modified, +8/-13)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -19,8 +19,7 @@ use super::dictionary::{DictionaryEntry, FreqDetail, is_linkable_concept};
- pub(super) fn extract_ordered_addl_cols(entries: &[DictionaryEntry]) -> Vec<String> {
-     entries
-         .first()
--        .map(|e| e.addl_cols.keys().cloned().collect())
--        .unwrap_or_default()
-+        .map_or_default(|e| e.addl_cols.keys().cloned().collect())
- }
- 
- /// Format dictionary entries as JSON.
-@@ -1256,17 +1255,13 @@ pub(super) fn format_dictionary_tsv(
-         );
- 
-         for col_name in &addl_col_names {
--            let value = entry
--                .addl_cols
--                .get(col_name)
--                .map(|v| {
--                    if col_name == "percentiles" {
--                        v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
--                    } else {
--                        v.replace(['\t', '\n', '\r'], " ")
--                    }
--                })
--                .unwrap_or_default();
-+            let value = entry.addl_cols.get(col_name).map_or_default(|v| {
-+                if col_name == "percentiles" {
-+                    v.replace(['|', '\n'], "; ").replace(['\t', '\r'], " ")
-+                } else {
-+                    v.replace(['\t', '\n', '\r'], " ")
-+                }
-+            });
-             let _ = write!(output, "\t{value}");
-         }
- 
-```
-
-**File**: `src/cmd/fetchpost.rs` (modified, +1/-2)
-```diff
-@@ -1509,8 +1509,7 @@ fn get_response(
-             ContentType::Manual => form_body_jsonmap
-                 .values()
-                 .next()
--                .map(std::string::ToString::to_string)
--                .unwrap_or_default()
-+                .map_or_default(std::string::ToString::to_string)
-                 .as_bytes()
-                 .to_owned(),
-         };
-```
-
-**File**: `src/cmd/frequency.rs` (modified, +14/-19)
-```diff
-@@ -2245,8 +2245,7 @@ impl Args {
-                 .arg_input
-                 .as_ref()
-                 .and_then(|p| fs::canonicalize(p).ok())
--                .map(|p| p.to_string_lossy().into_owned())
--                .unwrap_or_default(),
-+                .map_or_default(|p| p.to_string_lossy().into_owned()),
-         };
-         let num_cache_columns = entries.len();
- 
-@@ -4108,23 +4107,19 @@ impl Args {
-         // Parse exception columns from flag value
-         // If value is "*", exclude ALL Float columns (empty exception list)
-         // Otherwise, parse as comma-separated list of Float columns to INCLUDE
--        let exception_cols: HashSet<String> = self
--            .flag_no_float
--            .as_ref()
--            .map(|cols| {
--                let trimmed = cols.trim();
--                // "*" means exclude all floats (no exceptions)
--                if trimmed == "*" {
--                    HashSet::new()
--                } else {
--                    trimmed
--                        .split(',')
--                        .map(|s| s.trim().to_lowercase())
--                        .filter(|s| !s.is_empty() && s != "*")
--                        .collect()
--                }
--            })
--            .unwrap_or_default();
-+        let exception_cols: HashSet<String> = self.flag_no_float.as_ref().map_or_default(|cols| {
-+            let trimmed = cols.trim();
-+            // "*" means exclude all floats (no exceptions)
-+            if trimmed == "*" {
-+                HashSet::new()
-+            } else {
-+                trimmed
-+                    .split(',')
-+                    .map(|s| s.trim().to_lowercase())
-+                    .filter(|s| !s.is_empty() && s != "*")
-+                    .collect()
-+            }
-+        });
- 
-         let mut float_columns_to_skip = Vec::new();
- 
-```
-
-**File**: `src/cmd/geocode.rs` (modified, +12/-23)
-```diff
-@@ -3350,8 +3350,7 @@ async fn load_engine_data_resolved(
-     // the file stem is used to detect the numeric shortcut (e.g. `index-load 15000`)
-     let geocode_index_file_stem = geocode_index_file
-         .file_stem()
--        .map(|s| s.to_string_lossy().to_string())
--        .unwrap_or_default();
-+        .map_or_default(|s| s.to_string_lossy().to_string());
- 
-     let download_url = format!(
-         "https://github.com/dathere/qsv/releases/download/{QSV_VERSION}/{DEFAULT_GEOCODE_INDEX_FILENAME}.cities"
-@@ -3609,7 +3608,7 @@ fn prune_old_geocode_indexes(cache_dir: &Path, active: &str) {
-         GEOCODE_INDEX_KEEP_RELEASES,
-     ) {
-         let path = cache_dir.join(name);
--        let size = fs::metadata(&path).map(|m| m.len()).unwrap_or_default();
-+        let size = fs::metadata(&path).map_or_default(|m| m.len());
-         match fs::remove_file(&path) {
-             Ok(()) => {
-                 removed += 1;
-@@ -3773,8 +3772,7 @@ fn search_index_uncached(
- 
-         let capital = engine
-             .capital(country)
--            .map(|cr| cr.name.as_str())
--            .unwrap_or_default();
-+            .map_or_default(|cr| cr.name.as_str());
- 
-         if formatstr.starts_with("%dyncols:") {
-             let countryrecord = engine.country_info(country)?;
-@@ -3817,8 +3815,7 @@ fn search_index_uncached(
-         let country = engine.city_country(cityrecord)?.code.as_str();
-         let capital = engine
-             .capital(country)
--            .map(|cr| cr.name.as_str())
--            .unwrap_or_default();
-+            .map_or_default(|cr| cr.name.as_str());
-         #[allow(clippy::literal_string_with_formatting_args)]
-         let formatstr = if formatstr == "%+" {
-             if mode == GeocodeSubCmd::IplookupNow {
-@@ -3884,8 +3881,7 @@ fn search_index_uncached(
- 
-             let capital = engine
-                 .capital(country)
--                .map(|cr| cr.name.as_ref())
--                .unwrap_or_default();
-+                .map_or_default(|cr| cr.name.as_ref());
- 
-             if formatstr.starts_with("%dyncols:") {
-                 let countryrecord = engine.country_info(country)?;
-@@ -4382,8 +4378,7 @@ fn opencage_field_value(r: &OpencageResult, key: &str) -> Option<String> {
-                 Some(
-                     r.components
-                         .get(name)
--                        .map(opencage_value_to_string)
--                        .unwrap_or_default(),
-+                        .map_or_default(opencage_value_to_string),
-                 )
-             } else {
-                 key.strip_prefix("annotations.")
-@@ -4973,8 +4968,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&a.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
-     let admin2name = engine
-         .city_admin2(cityrecord)
-         .and_then(|a| {
-@@ -4983,8 +4977,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&a.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
-     let countryname = engine
-         .city_country(cityrecord)
-         .and_then(|c| {
-@@ -4993,8 +4986,7 @@ fn get_cityrecord_name_in_lang(
-                 .and_then(|n| n.get(lang_lookup))
-                 .or(Some(&c.name))
-         })
--        .map(ToString::to_string)
--        .unwrap_or_default();
-+        .map_or_default(ToString::to_string);
- 
-     NamesLang {
-         cityname,
-@@ -5096,8 +5088,7 @@ pub fn reverse_geocode_points(
-             let country = if nameslang.countryname.is_empty() {
-                 engine
-                     .city_country(cityrecord)
--                    .map(|c| c.code.as_str().to_string())
--                    .unwrap_or_default()
-+                    .map_or_default(|c| c.code.as_str().to_string())
-             } else {
-                 nameslang.countryname.clone()
-             };
-@@ -5109,8 +5100,7 @@ pub fn reverse_geocode_points(
-                 admin2: nameslang.admin2name,
-                 country_iso2: engine
-                     .city_country(cityrecord)
--                    .map(|c| c.code.as_str().to_string())
--                    .unwrap_or_default(),
-+                    .map_or_default(|c| c.code.as_str().to_string()),
-                 us_state_fips,
-                 us_county_fips,
-             })
-@@ -5320,8 +5310,7 @@ fn cityrecord_to_region(
-     };
-     let iso3 = engine
-         .country_info(&iso2)
--        .map(|cr| cr.info.iso3.to_string())
--        .unwrap_or_default();
-+        .map_or_default(|cr| cr.info.iso3.to_string());
-     let admin1_code = engine.city_admin1(cityrecord).map(|a| a.code.to_string());
-     let us_state_code = if iso2 == "US" {
-         admin1_code
+@@ -506,8 +506,8 @@ terminal-colorsaurus = { version = "1.0", optional = true }
+ textwrap = { version = "0.16", features = ["terminal_size"] }
+ thousands = { version = "0.2", optional = true }
+ threadpool = "1.8"
+-tikv-jemalloc-ctl = { version = "0.7", optional = true }
+-tikv-jemallocator = { version = "0.7", optional = true }
++tikv-jemalloc-ctl = { version = "0.8", optional = true }
++tikv-jemallocator = { version = "0.8", optional = true }
+ time = { version = "0.3.55", optional = true }
+ titlecase = { version = "3", optional = true }
+ tokio = { version = "1", features = ["parking_lot", "rt-multi-thread", "time"] }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
+- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
+- **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
 - **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
 - **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
 - **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
-- **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
-- **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
-- **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
 
 ---
 
@@ -2748,37 +2572,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. clippy): apply and enforce map_unwrap_or
-
-**RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `41f79535`: clippy): apply and enforce map_unwrap_or. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-map_unwrap_or                = "warn"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-map_unwrap_or      = "allow"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41f79535` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

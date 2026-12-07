@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T17:18:40.804Z",
-  "total_records": 3586,
+  "last_updated": "2026-12-07T17:30:01.620Z",
+  "total_records": 3587,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1253,
+      "total": 1254,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1354,7 +1354,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-strata-learni",
         "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv",
         "DOM-D-762A77CD",
-        "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn"
+        "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn",
+        "DOM-D-10A69807"
       ]
     },
     "E": {
@@ -9692,8 +9693,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "b0861178e0d88b78b76b47d6b960ad580493f364e45c91c197bca204fccb7973",
-      "created_at": "2026-12-07T12:03:29.497Z"
+      "content_hash": "15d69193cea1da4044d92d07ae358a36b96c73e740dba2ffd680bf321ecc7ea5",
+      "created_at": "2026-12-07T17:29:14.969Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10925,8 +10926,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "2c44177778d5b4ee1a235ccede76001c787ff9b35cd157c870b4ad7094aa252b",
-      "created_at": "2026-12-07T12:03:37.714Z"
+      "content_hash": "0b2822e39d404bad895bb00ece9a1a49e00905096cba32e850071f6b45b8d861",
+      "created_at": "2026-12-07T17:29:24.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -13643,8 +13644,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "c780786a19763daed764ba823917ddb5ca09f8824f8369e114f38f6fba2a64c0",
-      "created_at": "2026-12-07T12:55:36.754Z"
+      "content_hash": "546c23edac1b15bc7d22da6150010af75c84bb55cb8e7666bb5bb1dbc1ced3f6",
+      "created_at": "2026-12-07T17:29:18.020Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13712,8 +13713,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "3bbd3bdea6563585687b5f48cfd95fa537d616e01cc776cfca5d831d07d3fff0",
-      "created_at": "2026-12-06T15:49:18.937Z"
+      "content_hash": "8c7eab73f50bedc294b5eedf8b58d0bbb5d537f8da557a6d5f772c127661d569",
+      "created_at": "2026-12-07T17:30:01.620Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -44740,8 +44741,8 @@
       "title": "Technical Construction Intelligence: cypress-io/cypress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-technical-construction-intelligence-cypress-io-cypress-core-i.md",
       "repository": "cypress-io/cypress",
-      "content_hash": "b83115aed867885b54a26db367048449a7ffa14a9b5bdf153930d08c115ef6d9",
-      "created_at": "2026-12-03T10:30:02.394Z"
+      "content_hash": "fbad26bec07223cb7237949c89888725dedbf31334d0d83f51f24a060e51c452",
+      "created_at": "2026-12-07T17:29:07.780Z"
     },
     "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants",
@@ -44749,8 +44750,8 @@
       "title": "Technical Construction Intelligence: cypress-io-cypress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-learnings-technical-construction-intelligence-cypress-io-cypr.md",
       "repository": "cypress-io-cypress-learnings",
-      "content_hash": "8757a835acb55aef248936c59bc67ec337ed005ee1b8ea28cdf02db2a65368f5",
-      "created_at": "2026-12-03T10:30:09.519Z"
+      "content_hash": "b6163998355e801ef232567e513728c8953550bc00c2b00a09437ffb6479556d",
+      "created_at": "2026-12-07T17:29:22.068Z"
     },
     "DOM-K-23B0EC10": {
       "record_id": "DOM-K-23B0EC10",
@@ -62483,6 +62484,48 @@
       "repository": "vitest-dev-vitest-learnings",
       "content_hash": "8a4e2a3a6feb0744936a8b7f2da380411110b735d0c4c65f06f0dcf074cfff04",
       "created_at": "2026-12-07T17:18:39.331Z"
+    },
+    "DOM-D-10A69807": {
+      "record_id": "DOM-D-10A69807",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): dathere/qsv",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  \n> **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  \n> **Source Version**: `ed7278ee`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **",
+      "content_hash": "21b18977c928cdd98a85e8739dc3f58f6968b41261dcf16a38b30ba3ca0bafca",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  \n> **Source**: github ([https://github.com/dathere/qsv](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  \n> **Source**: github ([https://github.com/dathere/qsv](h",
+      "provenance": {
+        "source_uri": "project://dathere-qsv/dathere-qsv-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T17:29:24.921Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dathere-qsv)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dathere-qsv"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T17:29:59.302Z"
     }
   }
 }

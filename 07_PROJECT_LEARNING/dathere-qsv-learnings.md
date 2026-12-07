@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `72c4b1d7`  
+> **Source Version**: `ed7278ee`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:12:36.554Z  
+> **Timestamp**: 2026-12-07T17:29:16.837Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:12:36.548Z  
+> **Harvest Timestamp**: 2026-12-07T17:29:16.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3977 stars
+- **Stars / Engagement**: 3978 stars
 
 ---
 
@@ -2279,252 +2279,258 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c4b1d7` (2026-12-07)
-**Commit Message**: deps: bump calamine to 0.40; excel --error-format formula|both on ODS (#5174)
+### Incident Patch 1: `ed7278ee` (2026-12-07)
+**Commit Message**: deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (#5175)
 
-* deps: bump calamine to 0.40; excel --error-format formula|both on ODS
+* deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0)
 
-calamine 0.40 reads ODS error cells as Data::Error instead of strings, so
-excel --error-format formula|both now apply to ODS files. Strip the "of:="
-OpenFormula prefix from ODS formulas, as qsv adds its own "=".
-
-Test fixtures are calamine's ods_error_values_en.ods (LibreOffice) and
-ods_error_values_excel.ods (Excel).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5174 for calamine 0.40 [skip ci]
+Bundled jemalloc moves 5.3.1 -> 5.4.0 (adaptive per-bin tcache fill/retention,
+monotonic-clock background threads). Debug builds now compile jemalloc at -O3.
+Drops the `paste` dependency. qsv's ctl usage (background_thread, raw
+read/write by name) is unchanged in 0.8; qsv sets none of the retired
+tcache malloc_conf options.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
----------
+* docs: CHANGELOG entry for tikv-jemallocator 0.8 (#5175) [skip ci]
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-excel.json` (modified, +1/-1)
+* ci: run CI on the jemalloc 0.8 bump
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ci: repurpose alloc bench as a jemalloc 0.7 vs 0.8 A/B
+
+Builds "base" from the Cargo.toml/Cargo.lock at the merge base with
+master and "new" from the dispatched ref, runs the existing 2x2
+{base,new} x {alloc tuning on,off} hyperfine matrix on frequency and
+stats -E, and adds a median-of-5 peak-RSS / user / sys table.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore(audit): drop RUSTSEC-2024-0436 ignore; paste left the tree
+
+tikv-jema
+
+**File**: `.cargo/audit.toml` (modified, +0/-5)
 ```diff
-@@ -32,7 +32,7 @@
-       {
-         "flag": "--error-format",
-         "type": "string",
--        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-+        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502). * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-         "default": "code"
-       },
-       {
+@@ -19,11 +19,6 @@ ignore = [
+     # Pulled in transitively by polars; clears when polars updates.
+     "RUSTSEC-2025-0141",
+ 
+-    # RUSTSEC-2024-0436: paste is unmaintained.
+-    #   qsv -> tikv-jemalloc-ctl -> paste
+-    # Clears when tikv-jemalloc-ctl updates.
+-    "RUSTSEC-2024-0436",
+-
+     # RUSTSEC-2026-0374: basic-toml is unmaintained.
+     #   qsv -> plotly -> askama (default `config` feature) -> askama_macros
+     #       -> askama_derive -> basic-toml
 ```
 
-**File**: `CHANGELOG.md` (modified, +11/-0)
+**File**: `.github/workflows/bench-qsv-stats-alloc.yml` (modified, +97/-54)
 ```diff
-@@ -17,9 +17,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - The curated UCUM unit table gains the mass concentrations `mg/L` and `ug/L` (shown as `µg/L`), so `describegpt --dictionary` can propose them and `viz smart --dictionary` labels water- and air-quality readings with them instead of dropping the unit ([#5160](https://github.com/dathere/qsv/pull/5160)).
- - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
-+- `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
+@@ -1,18 +1,21 @@
+-name: Bench qsv-stats 0.50 vs 0.51 (alloc tuning)
++name: Bench jemalloc A/B (allocator tuning)
  
- ### Changed
+-# Manual A/B benchmark to validate the qsv-stats 0.51 (hashbrown) swap on Linux,
+-# where jemalloc Lever A (background_thread) is ACTIVE — the mechanism that could
+-# not be exercised on macOS (where only Lever B / decay_ms=-1 is live).
++# Manual A/B benchmark of an allocator change on Linux, where jemalloc Lever A
++# (background_thread) is ACTIVE — the mechanism that can't run on macOS (where
++# only Lever B / decay_ms=-1 is live).
+ #
+-# Builds two release binaries differing only by the qsv-stats pin (0.50 vs 0.51),
+-# then runs the 2x2 matrix {0.50,0.51} x {alloc tuning ON, OFF} on `frequency`
+-# and `stats -E` over the canonical NYC311 1M-row sample.
++# Current A/B: tikv-jemallocator 0.7 (jemalloc 5.3.1) vs 0.8 (jemalloc 5.4.0, adaptive
++# per-bin tcache), PR #5175. Builds two release binaries: "base" from the
++# Cargo.toml/Cargo.lock at the `base_ref` input (default: the merge base with
++# master), "new" from the dispatched ref. On master, pass base_ref explicitly.
++# Runs the 2x2 matrix {base,new} x {alloc tuning ON, OFF} on `frequency` and
++# `stats -E` over the canonical NYC311 1M-row sample, and records peak RSS.
+ #
+-# Context: dathere/qsv-stats#28  |  qsv alloc tuning: PR #3948  |  0.51 bump: PR #3946
++# History: first used for the qsv-stats 0.50 -> 0.51 (hashbrown) swap
++# (dathere/qsv-stats#28, PR #3946/#3948).
+ #
+ # NOTE: GitHub-hosted runners are shared/noisy (no thermal pinning, noisy
+-# neighbours). The signal under test (~3-5%) can be near the runner noise floor —
+-# read the +/- sigma and the C-vs-A summary, not single means.
++# neighbours). Read the +/- sigma and compare user/sys CPU, not single means.
  
-+- `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-+  - XLSB cells stored as short cell records were read as empty.
-+  - XLS text had a NUL after every character when the file declares a single-byte code page such as 1252.
-+  - Some XLS files failed to open with a "malformed FAT/MiniFAT" error.
-+  - XLS and XLSB strings lost a leading byte-order mark.
-+  - XLSX numbers and shared-string indexes padded with spaces failed to parse.
-+  - Custom number formats whose only date token is the weekday, Buddhist-era year or era were read as numbers instead of dates.
-+
-+  Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
-+
+ on:
+   workflow_dispatch:
+@@ -25,6 +28,10 @@ on:
+         description: "hyperfine warmup runs"
+         required: false
+         default: "3"
++      base_ref:
++        description: "baseline commit/ref for Cargo.toml + Cargo.lock (default: merge base with master; set this when dispatching on master)"
++        required: false
++        default: ""
+ 
+ permissions:
+   contents: read
+@@ -40,9 +47,13 @@ jobs:
+       # Inputs go through env (not ${{ }} in run:) to avoid shell injection.
+       BENCH_RUNS: ${{ github.event.inputs.runs }}
+       BENCH_WARMUP: ${{ github.event.inputs.warmup }}
++      BASE_REF: ${{ github.event.inputs.base_ref }}
+ 
+     steps:
+       - uses: actions/checkout@v7
++        with:
++          # full history so the merge base with master is available
++          fetch-depth: 0
+ 
+       - name: Install build & bench deps
+         run: |
+@@ -63,7 +74,7 @@ jobs:
+       - name: Setup Rust cache
+         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+         with:
+-          key: qsv-stats-alloc-bench
++          key: qsv-jemalloc-alloc-bench
+ 
+       - name: Download & extract NYC311 1M sample
+         run: |
+@@ -72,53 +83,66 @@ jobs:
+           ls -lh "$DATA"
+           echo "rows: $(wc -l < "$DATA")  cols: $(head -1 "$DATA" | tr ',' '\n' | wc -l)"
+ 
+-      - name: Build 0.50 baseline binary
++      - name: Build new binary (dispatched ref)
+         run: |
+-          sed -i -E 's/^qsv-stats = "0\.5[01]"/qsv-stats = "0.50"/' Cargo.toml
+-          grep -n '^qsv-stats' Cargo.toml
+-          cargo build --release --bin qsv -F feature_capable
+-          cp target/release/qsv /tmp/qsv-050
++          grep -n '^tikv-jemalloc' Cargo.toml
++          cargo build --release --locked --bin qsv -F feature_capable
++          cp target/release/qsv /tmp/qsv-new
+ 
+-      - name: Build 0.51 binary
++      - name: Build base binary (manifest + lockfile at base_ref, or merge base with master)
+         run: |
+-          sed -i -E 's/^qsv-stats = "0\.5[01]"/qsv-stats = "0.51"/' Cargo.toml
+-          grep -n '^qsv-stats' Cargo.toml
+-          cargo build --release --bin qsv -F feature_capable
+-          cp target/release/qsv /tmp/qsv-051
+-          # restore pin so the tree is pristine
+-          git checkout -- Cargo.toml Cargo.lock
++          if [ -n "$BASE_REF" ]; then
++            BASE=$(git rev-parse --verify --end-of-options "${BASE_REF}^{commit}")
++          else
++            BASE=$(git merge-base HEAD origin/master)
++          fi
++          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then
++            echo "::error::baseline $BASE is the dispatched commit itself — pass a pre-change base_ref (e.g. the commit before the allocator bump)"
++            exit 1
++          fi
++          echo "baseline: $BASE"
++          git checkout "$BASE" -- Cargo.toml Cargo.lock
++          grep -n '^tikv-jemalloc' Cargo.toml
++          cargo build --release --locked --bin qsv -F feature_capable
++          cp target/release/qsv /tmp/qsv-base
++          # restore so the tree is pristine
++          git checkout HEAD -- Cargo.toml Cargo.lock
+ 
+       - name: Sanity — versions, allocator, binaries differ
+         run: |
+           echo "### Binary sanity" >> "$GITHUB_STEP_SUMMARY"
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+   Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
+ 
++- `tikv-jemallocator` 0.8 ([release notes](https://github.com/tikv/jemallocator/releases/tag/0.8.0)) updates the bundled jemalloc from 5.3.1 to [5.4.0](https://github.com/jemalloc/jemalloc/releases/tag/5.4.0). Each thread's allocation cache now adapts to recent demand instead of using a fixed refill and flush policy. The seven `tcache` `malloc_conf` options that 5.4.0 removed are now silently ignored if set through `_RJEM_MALLOC_CONF` ([#5175](https://github.com/dathere/qsv/pull/5175)).
  - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
  - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
  - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
 ```
 
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `Cargo.lock` (modified, +6/-13)
 ```diff
-@@ -1273,9 +1273,9 @@ checksum = "57cfe7199ce8ae32d990141e29f68d2507ee8dfcfab58c442a0112b398e46f66"
+@@ -5643,12 +5643,6 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
+-[[package]]
+-name = "paste"
+-version = "1.0.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+-
+ [[package]]
+ name = "pathdiff"
+ version = "0.2.3"
+@@ -9282,30 +9276,29 @@ dependencies = [
  
  [[package]]
- name = "calamine"
--version = "0.39.0"
-+version = "0.40.0"
+ name = "tikv-jemalloc-ctl"
+-version = "0.7.0"
++version = "0.8.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9398389a38765d5f346e2c6fff6515d2b222b3d1578c1177bc2222e9e5f17710"
-+checksum = "553a225397137420dc7aac65d854e91063d61a311e642b5ab1ab65e4219418cb"
+-checksum = "3a184c43b8ab2f41df2733b55556e3f5f632f4aeaa205b1bb018f574b7f5f142"
++checksum = "f5b50d3cfa5fa92c25ad5eb648d3a05163042e2289c7119b866e729aa3926bc4"
  dependencies = [
-  "atoi_simd",
-  "byteorder",
-@@ -1322,9 +1322,9 @@ dependencies = [
- 
- [[package]]
- name = "cfb"
--version = "0.16.0"
-+version = "0.17.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fef29b910ef2b9dbecc60168d1568d643c633b0518af970c17e83bd5f6e2c94f"
-+checksum = "e248fafff4fe4ec504973c4f6789f29f1b5d5131f2999949abba8e661275d197"
- dependencies = [
-  "fnv",
-  "uuid",
-@@ -1545,14 +1545,14 @@ dependencies = [
- 
- [[package]]
- name = "console"
--version = "0.16.7"
-+version = "0.16.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c6d7d7104419e9f286686dbf55e39bcd6671b36c3e3d65eab354be7941b0d03e"
-+checksum = "dd750a4de70c5061be919fd94fc5a79d6edb134ca5c1b18e0826c8de9e4f72f3"
- dependencies = [
-  "encode_unicode",
   "libc",
-  "unicode-width",
-- "windows-link 0.2.1",
-+ "windows-link 0.101.0",
+- "paste",
+  "tikv-jemalloc-sys",
  ]
  
  [[package]]
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -180,7 +180,7 @@ bytecount = "0.6"
- byteorder = "1.5"
- bytes = "1"
- cached = { version = "4.2", features = ["ahash", "redb_store", "redis_store"] }
--calamine = { version = "0.39", features = ["chrono"] }
-+calamine = { version = "0.40", features = ["chrono"] }
- censor = { version = "0.3", optional = true }
- chrono = { version = "0.4", default-features = false }
- chrono-tz = "0.10"
-```
-
-**File**: `docs/help/excel.md` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ qsv excel --help
- | &nbsp;`‑‑table`&nbsp; | string | An Excel table (case-insensitive) to extract to a CSV. Only valid for XLSX files. The --sheet option is ignored as a table could be in any sheet. Overrides --range option. |  |
- | &nbsp;`‑‑range`&nbsp; | string | An Excel format range - like RangeName, C:T, C3:T25 or 'Sheet1!C3:T25' to extract to the CSV. If the specified range contains the required sheet, the --sheet option is ignored. If the range is not found, qsv will exit with an error. |  |
- | &nbsp;`‑‑cell`&nbsp; | string | A single cell reference - like C3 or 'Sheet1!C3' to extract. This is a convenience option equivalent to --range C3:C3. If both --cell and --range are specified, --cell takes precedence. |  |
--| &nbsp;`‑‑error‑format`&nbsp; | string | The format to use when formatting error cells. There are 3 formats:<ul><li>"code": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!)</li><li>"formula": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0)</li><li>"both": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)</li></ul> | `code` |
-+| &nbsp;`‑‑error‑format`&nbsp; | string | The format to use when formatting error cells. There are 3 formats:<ul><li>"code": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502).</li><li>"formula": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0)</li><li>"both": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)</li></ul> | `code` |
- | &nbsp;`‑‑flexible`&nbsp; | flag | Continue even if the number of columns is different from row to row. |  |
- | &nbsp;`‑‑trim`&nbsp; | flag | Trim all fields so that leading & trailing whitespaces are removed. Also removes embedded linebreaks. |  |
- | &nbsp;`‑‑fill‑merged`&nbsp; | flag | Copy the value of each merged region's top-left cell into the region's other cells, which are otherwise exported empty. Only the part of a region inside the exported sheet, range or table is filled, and a region whose top-left cell is outside it stays empty. Supported for xls, xlsx, xlsm and xlsb files. A header cell merged across columns repeats its name in each of them; pipe the output to "qsv safenames" for unique names. |  |
-```
-
-**File**: `src/cmd/excel.rs` (modified, +6/-1)
-```diff
-@@ -138,6 +138,7 @@ Excel options:
-                                There are 3 formats:
-                                  * "code": return the error code.
-                                     (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!)
-+                                    ODS files may also have their own error text (e.g. Err:502).
-                                  * "formula": return the formula, prefixed with '#'.
-                                     (e.g. #=A1/B1 where B1 is 0; #=100/0)
-                                  * "both": return both error code and the formula.
-@@ -1305,9 +1306,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                             if error_format == ErrorFormat::Code {
-                                 write!(error_buffer, "{e}").unwrap();
-                             } else {
-+                                // ODS formulas carry the OpenFormula namespace ("of:=1/0");
-+                                // drop it, as qsv adds its own "=" below
-                                 cell_formula = sheet_formulas
-                                     .get_value((*row_idx, range_start.1 + col_idx as u32))
--                                    .unwrap_or(&formula_get_value_error);
-+                                    .map_or(formula_get_value_error.as_str(), |f| {
-+                                        f.strip_prefix("of:=").unwrap_or(f)
-+                                    });
-                                 if error_format == ErrorFormat::Formula {
-                                     write!(error_buffer, "#={cell_formula}").unwrap();
-                                 } else {
-```
-
-**File**: `tests/test_excel.rs` (modified, +69/-0)
-```diff
-@@ -1923,6 +1923,75 @@ fn excel_table_error_format_both() {
-     );
- }
+ name = "tikv-jemalloc-sys"
+-version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
++version = "0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a2825c78386b4ae0314074867860ba9577875de945f05992c38815cbec327f0"
++checksum = "0252802f9e9ec5523cf1d5c0c961757c30782f53f96f5828c874690ec93f1a05"
+ dependencies = [
+  "cc",
+  "libc",
+ ]
  
-+#[test]
-+fn excel_ods_error_format() {
-+    // calamine 0.40 reads ODS error cells as errors rather than strings, so --error-format
-+    // formula|both now apply to ODS. The fixtures are calamine's ods_error_values_en.ods
-+    // (saved by LibreOffice, which writes its own "Err:5xx" codes) and
-+    // ods_error_values_excel.ods (saved by Excel, which marks error cells differently).
-+    let wrk = Workdir::new("excel_ods_error_format");
-+    let libreoffice = wrk.load_test_file("excel-ods-errors-libreoffice.ods");
-+    let excel = wrk.load_test_file("excel-ods-errors-excel.ods");
-+
-+    // the LibreOffice file has no header, so its first error cell (=1/0) is the header
-+    for (format, rows) in [
-+        (
-+            "code",
-+            vec![
-+                svec!["#N/A"],
-+                svec!["#NAME?"],
-+                svec!["Err:509"],
-+                svec!["#NUM!"],
-+                svec!["Err:502"],
-+                svec!["#VALUE!"],
-+            ],
-+        ),
-+        (
-+            "formula",
-+            vec![
-+                svec!["#=NA()"],
-+                svec!["#=xyz/3"],
-+                svec!["#=SUM([.B1] [.C1])"],
-+                svec!["#=ASIN(123)"],
-+                svec!["#=OFFSET([.A1];0;20000)"],
-+                svec!["#=1+\"ABC\""],
-+            ],
-+        ),
-+        (
-+            "both",
-+            vec![
-+                svec!["#N/A: =NA()"],
-+                svec!["#NAME?: =xyz/3"],
-+                svec!["Err:509: =SUM([.B1] [.C1])"],
-+                svec!["#NUM!: =ASIN(123)"],
-+                svec!["Err:502: =OFFSET([.A1];0;20000)"],
-+                svec!["#VALUE!: =1+\"ABC\""],
-+            ],
-+        ),
-+    ] {
-+        let mut cmd = wrk.command("excel");
-+        cmd.args(["--error-format", format]).arg(&libreoffice);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got[1..], rows, "LibreOffice --error-format {format}");
-+    }
-+
-+    let mut cmd = wrk.command("excel");
-+    cmd.args(["--error-format", "both", "--range", "A1:B5"])
-+        .arg(&excel);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
-+        vec![
-+            svec!["case", "formula"],
-+            svec!["div0", "#DIV/0!: =1/0"],
-+            svec!["na", "#N/A: =NA()"],
-+            svec!["num", "#NUM!: =SQRT(-1)"],
-+            svec!["value", "#VALUE!: =\"a\"+1"],
-+        ],
-+        "Excel --error-format both"
-+    );
-+}
-+
- #[test]
- fn excel_range_error_formula_uses_the_sheet_column() {
-     // with --range starting at column B, an error cell's formula must come from its own cell,
+ [[package]]
+ name = "tikv-jemallocator"
+-version = "0.7.0"
++version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "249f09e49ab1609436f34c776e84231bead18d6a955f119f939bdc1d847561bd"
++checksum = "380809168633d1a59f03cb1f0a11bffc0223cfb5ae827cb8f0e8379a62238bb0"
+ dependencies = [
+  "libc",
+  "tikv-jemalloc-sys",
+```
+
+**File**: `Cargo.toml` (modified, +2/-2)
+```diff
+@@ -506,8 +506,8 @@ terminal-colorsaurus = { version = "1.0", optional = true }
+ textwrap = { version = "0.16", features = ["terminal_size"] }
+ thousands = { version = "0.2", optional = true }
+ threadpool = "1.8"
+-tikv-jemalloc-ctl = { version = "0.7", optional = true }
+-tikv-jemallocator = { version = "0.7", optional = true }
++tikv-jemalloc-ctl = { version = "0.8", optional = true }
++tikv-jemallocator = { version = "0.8", optional = true }
+ time = { version = "0.3.55", optional = true }
+ titlecase = { version = "3", optional = true }
+ tokio = { version = "1", features = ["parking_lot", "rt-multi-thread", "time"] }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
 - **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
 - **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
 - **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
 - **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
 - **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
-- **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
 
 ---
 
@@ -2538,34 +2544,3 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps: bump calamine to 0.40; excel --error-format formula|both on ODS
-
-**RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-excel.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `72c4b1d7`: deps: bump calamine to 0.40; excel --error-format formula|both on ODS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-excel.json`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) ODS files may also have their own error text (e.g. Err:502). * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-        "description": "The format to use when formatting error cells. There are 3 formats: * \"code\": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) * \"formula\": return the formula, prefixed with '#'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * \"both\": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)",
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c4b1d7` are properly handled with clean fallback behavior.
