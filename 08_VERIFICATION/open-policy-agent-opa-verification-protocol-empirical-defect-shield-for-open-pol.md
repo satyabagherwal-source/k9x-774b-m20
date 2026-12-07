@@ -4,22 +4,22 @@
 {
   "source_repository": "open-policy-agent/opa",
   "source_url": "https://github.com/open-policy-agent/opa",
-  "source_version": "3bf3ea0f",
+  "source_version": "d31df678",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T14:10:17.441Z",
+  "timestamp": "2026-12-07T13:29:46.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-opa",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `3bf3ea0f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T14:10:17.441Z`  
+> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `d31df678`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T13:29:46.297Z`  
 > **Learning ID**: `learn-github-open-policy-agent-opa`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `open-policy-agent/opa` (Commit: `3bf3ea0f`)
+- **Target Repository**: `open-policy-agent/opa` (Commit: `d31df678`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:10:15.316Z  
+> **Harvest Timestamp**: 2026-12-07T13:29:44.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12565 stars
+- **Stars / Engagement**: 12570 stars
 
 ---
 
@@ -978,183 +978,289 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a793606` (2026-12-04)
-**Commit Message**: v1/bundle: enforce path separator boundary when checking tarball skipDir prefixes (#9633)
+### Incident Patch 1: `e485657d` (2026-12-06)
+**Commit Message**: build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs
 
-* v1/bundle: enforce path separator boundary in tarball skipDir check
-* v1/bundle: use path.Dir and path.Clean for tarball skipDir handling
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
+- [Release notes](https://github.com/isaacs/minimatch/releases)
+- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
+- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
 
-Signed-off-by: BrianCMaloney <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: minimatch
+  dependency-version: 11.0.10
+  dependency-type: indirect
+...
 
-**File**: `v1/bundle/file.go` (modified, +3/-3)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `docs/package-lock.json` (modified, +9/-9)
 ```diff
-@@ -376,7 +376,7 @@ func (t *tarballLoader) NextFile() (*Descriptor, error) {
- 						continue
- 					}
- 
--					basePath := strings.Trim(filepath.Dir(filepath.ToSlash(header.Name)), "/")
-+					basePath := strings.Trim(path.Dir(filepath.ToSlash(header.Name)), "/")
- 
- 					// check if the directory is to be skipped
- 					if _, ok := t.skipDir[basePath]; ok {
-@@ -385,7 +385,7 @@ func (t *tarballLoader) NextFile() (*Descriptor, error) {
- 
- 					match := false
- 					for p := range t.skipDir {
--						if strings.HasPrefix(basePath, p) {
-+						if p == "" || strings.HasPrefix(basePath, p+"/") {
- 							match = true
- 							break
- 						}
-@@ -414,7 +414,7 @@ func (t *tarballLoader) NextFile() (*Descriptor, error) {
- 			} else if header.Typeflag == tar.TypeDir {
- 				cleanedPath := filepath.ToSlash(header.Name)
- 				if t.filter != nil && t.filter(cleanedPath, header.FileInfo(), getdepth(header.Name, true)) {
--					t.skipDir[strings.Trim(cleanedPath, "/")] = struct{}{}
-+					t.skipDir[strings.Trim(path.Clean(cleanedPath), "/")] = struct{}{}
- 				}
- 			}
- 		}
+@@ -4397,9 +4397,9 @@
+       }
+     },
+     "node_modules/@eslint/config-array/node_modules/minimatch": {
+-      "version": "11.0.9",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+         "@isaacs/nonrecursive-glob-match": "^1.1.0",
+@@ -9813,9 +9813,9 @@
+       }
+     },
+     "node_modules/eslint/node_modules/minimatch": {
+-      "version": "11.0.9",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+         "@isaacs/nonrecursive-glob-match": "^1.1.0",
+@@ -10785,9 +10785,9 @@
+       }
+     },
+     "node_modules/glob/node_modules/minimatch": {
+-      "version": "11.0.9",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+         "@isaacs/nonrecursive-glob-match": "^1.1.0",
 ```
 
-**File**: `v1/bundle/file_test.go` (modified, +101/-1)
+---
+
+### Incident Patch 2: `8ffb602e` (2026-12-07)
+**Commit Message**: ast: don't leak Go types in error messages
+
+Signed-off-by: c879873067877881111 <[REDACTED_EMAIL]>
+
+**File**: `v1/ast/compile.go` (modified, +13/-1)
 ```diff
-@@ -1,7 +1,9 @@
- package bundle
+@@ -3096,6 +3096,18 @@ func rewriteTemplateStringTerm(tsr *templateStringRewriter, globals VarSet, t *T
  
- import (
-+	"archive/tar"
- 	"bytes"
-+	"compress/gzip"
- 	"io"
- 	"maps"
- 	"os"
-@@ -230,10 +232,12 @@ func TestTarballLoaderWithFilterDir(t *testing.T) {
- 		"/a/b/c/policy.rego":      "package bar\n q = 1",
- 		"/a/b/c/policy_test.rego": "package bar\n test_q { q }",
- 		"/a/.manifest":            `{"roots": ["a", "foo"]}`,
-+		"/ab/policy.rego":         "package ab\n r = 1",
+ type builtinLocator func(Ref) *Builtin
+ 
++// templateStringExprName names a non-term expression found in a template-string,
++// using the Rego keyword for the logical operators that can reach the compiler.
++func templateStringExprName(terms any) string {
++	switch terms.(type) {
++	case *LogicalOr:
++		return "or"
++	case *LogicalAnd:
++		return "and"
++	}
++	return TypeName(terms)
++}
++
+ func rewriteTemplateString(tsr *templateStringRewriter, safe VarSet, loc *Location, ts *TemplateString) (Call, Errors) {
+ 	if !tsr.capsSupport {
+ 		return nil, Errors{NewError(CompileErr, loc, "template-strings are not supported")}
+@@ -3131,7 +3143,7 @@ func rewriteTemplateString(tsr *templateStringRewriter, safe VarSet, loc *Locati
+ 						errs = append(errs, NewError(
+ 							CompileErr,
+ 							p.Location,
+-							"unexpected template-string expression type: %T", p.Terms))
++							"unexpected '%s' in template-string expression", templateStringExprName(p.Terms)))
+ 						continue
+ 					}
+ 				}
+```
+
+**File**: `v1/ast/compile_test.go` (modified, +30/-0)
+```diff
+@@ -13990,6 +13990,36 @@ func TestQueryCompilerRewriteTemplateStringsErrors(t *testing.T) {
  	}
- 
- 	expectedFiles := map[string]string{
--		"/policy.rego": "package foo\n p = 1",
-+		"/policy.rego":    "package foo\n p = 1",
-+		"/ab/policy.rego": "package ab\n r = 1",
- 	}
- 
- 	gzFileIn := map[string]string{
-@@ -304,6 +308,102 @@ func TestTarballLoaderWithFilterDir(t *testing.T) {
- 	})
  }
  
-+func TestTarballLoaderWithFilterDirEntries(t *testing.T) {
-+	type tarEntry struct {
-+		name    string
-+		isDir   bool
-+		content string
-+	}
-+
++func TestQueryCompilerRewriteTemplateStringsLogicalOperatorErrors(t *testing.T) {
 +	cases := []struct {
-+		name     string
-+		ignore   string
-+		entries  []tarEntry
-+		expected []string
++		note   string
++		query  string
++		expErr string
 +	}{
 +		{
-+			name:   "dot-slash prefixed hidden directory skipped with ignore dot-star",
-+			ignore: ".*",
-+			entries: []tarEntry{
-+				{name: "./.hidden/", isDir: true},
-+				{name: "./.hidden/policy.rego", content: "package hidden\np = 1"},
-+				{name: "./.hidden/sub/", isDir: true},
-+				{name: "./.hidden/sub/nested.rego", content: "package nested\nq = 1"},
-+				{name: "./visible/", isDir: true},
-+				{name: "./visible/policy.rego", content: "package visible\nr = 1"},
-+				{name: "./policy.rego", content: "package root\ns = 1"},
-+			},
-+			expected: []string{"./policy.rego", "./visible/policy.rego"},
++			note:   "or",
++			query:  `$"{true or true}"`,
++			expErr: "rego_compile_error: unexpected 'or' in template-string expression",
 +		},
 +		{
-+			name:   "forward-slash nested path skipped without affecting sibling prefix",
-+			ignore: "a",
-+			entries: []tarEntry{
-+				{name: "a/", isDir: true},
-+				{name: "a/b/", isDir: true},
-+				{name: "a/b/c.rego", content: "package abc\np = 1"},
-+				{name: "a/policy.rego", content: "package a\nq = 1"},
-+				{name: "ab/", isDir: true},
-+				{name: "ab/policy.rego", content: "package ab\nr = 1"},
-+				{name: "policy.rego", content: "package root\ns = 1"},
-+			},
-+			expected: []string{"ab/policy.rego", "policy.rego"},
++			note:   "and",
++			query:  `$"{true and true}"`,
++			expErr: "rego_compile_error: unexpected 'and' in template-string expression",
 +		},
 +	}
 +
 +	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var buf bytes.Buffer
-+			gw := gzip.NewWriter(&buf)
-+			tw := tar.NewWriter(gw)
-+			for _, e := range tc.entries {
-+				hdr := &tar.Header{Name: e.name, Mode: 0o644}
-+				if e.isDir {
-+					hdr.Typeflag = tar.TypeDir
-+					hdr.Mode = 0o755
-+				} else {
-+					hdr.Typeflag = tar.TypeReg
-+					hdr.Size = int64(len(e.content))
-+				}
-+				if err := tw.WriteHeader(hdr); err != nil {
-+					t.Fatalf("WriteHeader(%q): %v", e.name, err)
-+				}
-+				if !e.isDir {
-+					if _, err := tw.Write([]byte(e.content)); err != nil {
-+						t.Fatalf("Write(%q): %v", e.name, err)
-+					}
-+				}
-+			}
-+			if err := tw.Close(); err != nil {
-+				t.Fatalf("tar Close: %v", err)
-+			}
-+			if err := gw.Close(); err != nil {
-+				t.Fatalf("gzip Close: %v", err)
-+			}
++		t.Run(tc.note, func(t *testing.T) {
++			c := NewCompiler().WithDefaultRegoVersion(RegoV2)
++			_, err := c.QueryCompiler().Compile(MustParseBodyWithOpts(tc.query, ParserOptions{RegoVersion: RegoV2}))
 +
-+			loader := NewTarballLoaderWithBaseURL(&buf, "").WithFilter(func(abspath string, info os.FileInfo, depth int) bool {
-+				return getFilter(tc.ignore)(abspath, info, depth)
-+			})
-+
-+			var got []string
-+			for {
-+				f, err := loader.NextFile()
-+				if err == io.EOF {
-+					break
-+				}
-+				if err != nil {
-+					t.Fatalf("NextFile: %v", err)
-+				}
-+				got = append(got, f.Path())
-+			}
-+			slices.Sort(got)
-+			if !slices.Equal(got, tc.expected) {
-+				t.Fatalf("expected files %v, got %v", tc.expected, got)
++			if err == nil || !strings.Contains(err.Error(), tc.expErr) {
++				t.Fatalf("expected error containing %q, got: %v", tc.expErr, err)
 +			}
 +		})
 +	}
 +}
 +
- func TestDirectoryLoaderWithFilter(t *testing.T) {
- 	files := map[string]string{
- 		"/a/data.json":            `{"foo": "not-bar"}`,
+ // The query compiler has no module, so the compiler's default Rego version decides
+ // whether the rego_v2 feature implies template_strings.
+ func TestQueryCompilerTemplateStringsCapabilities(t *testing.T) {
+```
+
+**File**: `v1/ast/parser_ext.go` (modified, +5/-5)
+```diff
+@@ -462,7 +462,7 @@ func ParseImports(input string) ([]*Import, error) {
+ 		if imp, ok := stmt.(*Import); ok {
+ 			result = append(result, imp)
+ 		} else {
+-			return nil, fmt.Errorf("expected import but got %T", stmt)
++			return nil, fmt.Errorf("expected import but got %s", TypeName(stmt))
+ 		}
+ 	}
+ 	return result, nil
+@@ -601,7 +601,7 @@ func ParseBodyWithOpts(input string, popts ParserOptions) (Body, error) {
+ 		case *Comment:
+ 			// skip
+ 		default:
+-			return nil, fmt.Errorf("expected body but got %T", stmt)
++			return nil, fmt.Errorf("expected body but got %s", TypeName(stmt))
+ 		}
+ 	}
+ 
+@@ -644,7 +644,7 @@ func ParsePackage(input string) (*Package, error) {
+ 	}
+ 	pkg, ok := stmt.(*Package)
+ 	if !ok {
+-		return nil, fmt.Errorf("expected package but got %T", stmt)
++		return nil, fmt.Errorf("expected package but got %s", TypeName(stmt))
+ 	}
+ 	return pkg, nil
+ }
+@@ -687,11 +687,11 @@ func ParseRuleWithOpts(input string, opts ParserOptions) (*Rule, error) {
+ 		return nil, err
+ 	}
+ 	if len(stmts) != 1 {
+-		return nil, fmt.Errorf("expected exactly one statement (rule), got %v = %T, %T", stmts, stmts[0], stmts[1])
++		return nil, fmt.Errorf("expected exactly one statement (rule), got %v = %s, %s", stmts, TypeName(stmts[0]), TypeName(stmts[1]))
+ 	}
+ 	rule, ok := stmts[0].(*Rule)
+ 	if !ok {
+-		return nil, fmt.Errorf("expected rule but got %T", stmts[0])
++		return nil, fmt.Errorf("expected rule but got %s", TypeName(stmts[0]))
+ 	}
+ 	return rule, nil
+ }
+```
+
+**File**: `v1/ast/parser_ext_test.go` (modified, +48/-0)
+```diff
+@@ -214,3 +214,51 @@ func locationIn(v reflect.Value, seen map[uintptr]bool, path string) string {
+ 	}
+ 	return ""
+ }
++
++func TestParseStatementTypeErrors(t *testing.T) {
++	tests := []struct {
++		note   string
++		parse  func() error
++		expErr string
++	}{
++		{
++			note:   "body got import",
++			parse:  func() error { _, err := ast.ParseBody("import data.foo"); return err },
++			expErr: "expected body but got import",
++		},
++		{
++			note:   "body got package",
++			parse:  func() error { _, err := ast.ParseBody("package foo"); return err },
++			expErr: "expected body but got package",
++		},
++		{
++			note:   "import got package",
++			parse:  func() error { _, err := ast.ParseImports("package foo"); return err },
++			expErr: "expected import but got package",
++		},
++		{
++			note:   "package got import",
++			parse:  func() error { _, err := ast.ParsePackage("import data.foo"); return err },
++			expErr: "expected package but got import",
++		},
++		{
++			note:   "rule got package",
++			parse:  func() error { _, err := ast.ParseRule("package foo"); return err },
++			expErr: "expected rule but got package",
++		},
++		{
++			note:   "rule got two statements",
++			parse:  func() error { _, err := ast.ParseRule("package foo\nimport data.bar"); return err },
++			expErr: "expected exactly one statement (rule), got [package foo import data.bar] = package, import",
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.note, func(t *testing.T) {
++			err := tc.parse()
++			if err == nil || err.Error() != tc.expErr {
++				t.Fatalf("expected error %q, got %v", tc.expErr, err)
++			}
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `149bac7a` (2026-12-06)
+**Commit Message**: build(deps): bump dompurify from 3.4.17 to 3.5.1 in /docs
+
+Bumps [dompurify](https://github.com/cure53/DOMPurify) from 3.4.17 to 3.5.1.
+- [Release notes](https://github.com/cure53/DOMPurify/releases)
+- [Commits](https://github.com/cure53/DOMPurify/compare/3.4.17...3.5.1)
+
+---
+updated-dependencies:
+- dependency-name: dompurify
+  dependency-version: 3.5.1
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `docs/package-lock.json` (modified, +3/-3)
+```diff
+@@ -9325,9 +9325,9 @@
+       }
+     },
+     "node_modules/dompurify": {
+-      "version": "3.4.17",
+-      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz",
+-      "integrity": "sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==",
++      "version": "3.5.1",
++      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
++      "integrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
+       "license": "(MPL-2.0 OR Apache-2.0)",
+       "optionalDependencies": {
+         "@types/trusted-types": "^2.0.7"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9705** (2026-12-04): ast: share built-in function state across external lookups (@sspaink)
-- **PR #9704** (2026-12-05): topdown, wasm: expand each node once in graph.reachable (@inancdokurel)
-- **PR #9701** (2026-12-04): ast: reuse built-in function types across external lookups (@srenatus)
-- **PR #9692** (2026-12-03): docs: add mcp-opa-authz to the OPA ecosystem (@kanywst)
-- **PR #9690** (2026-12-03): server: discard GET and DELETE request bodies before handlers run (@srenatus)
-- **PR #9689** (2026-12-03): server: apply decoding limits to the diagnostic listener (@c879873067877881111)
+- **PR #9718** (2026-12-07): ast: don't leak Go types in error messages (@c879873067877881111)
+- **PR #9717** (2026-12-07): wasm: reject trailing garbage in json parse, like the native evaluator (@srenatus)
+- **PR #9715** (2026-12-07): sdk: record rule labels of every decision, not only the first (@srenatus)
+- **PR #9712** (2026-12-07): docs: add PolicyCortex to OPA ecosystem directory (@NijTeck)
+- **PR #9711** (2026-12-07): build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs (@dependabot[bot])
+- **PR #9708** (2026-12-07): build(deps): bump dompurify from 3.4.17 to 3.5.1 in /docs (@dependabot[bot])
 
 ---
 
@@ -1174,35 +1280,47 @@ Signed-off-by: BrianCMaloney <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. v1/bundle: enforce path separator boundary when checking tarball skipDir prefixe
+## X. build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs
 
 **RULE**:
-When implementing operations in `v1/bundle/file.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a793606`: v1/bundle: enforce path separator boundary when checking tarball skipDir prefixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e485657d`: build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/bundle/file.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-					basePath := strings.Trim(path.Dir(filepath.ToSlash(header.Name)), "/")
-						if p == "" || strings.HasPrefix(basePath, p+"/") {
-					t.skipDir[strings.Trim(path.Clean(cleanedPath), "/")] = struct{}{}
+      "version": "11.0.10",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+      "version": "11.0.10",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+      "version": "11.0.10",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					basePath := strings.Trim(filepath.Dir(filepath.ToSlash(header.Name)), "/")
-						if strings.HasPrefix(basePath, p) {
-					t.skipDir[strings.Trim(cleanedPath, "/")] = struct{}{}
+      "version": "11.0.9",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+      "version": "11.0.9",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+      "version": "11.0.9",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a793606` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e485657d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

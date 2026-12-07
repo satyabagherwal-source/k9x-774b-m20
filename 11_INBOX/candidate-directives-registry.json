@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T13:20:31.573Z",
+  "last_updated": "2026-12-07T13:30:01.584Z",
   "directives": [
     {
       "id": "CD-001",
@@ -118500,6 +118500,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D503DA-bump-version-number.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-51JB",
+      "directive_title": "Render HTML videos and video iframes as reader cards",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-51JB-render-html-videos-and-video-iframes-as-reader-cards.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-52Z5",
+      "directive_title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-52Z5-build-deps-bump-minimatch-from-11-0-9-to-11-0-10-in-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4X2Y",
+      "directive_title": "preserve newer snapshot exports during interrupted cleanup",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "cc985a5b",
+      "staged_file": "11_INBOX/candidate-directives/CD-4X2Y-preserve-newer-snapshot-exports-during-interrupted-cleanup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-9E7122",
+      "directive_title": "Render HTML videos and video iframes as reader cards",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "msasikanth-twine",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E7122-render-html-videos-and-video-iframes-as-.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-1BC9A4",
+      "directive_title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-policy-agent-opa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1BC9A4-build-deps-bump-minimatch-from-11-0-9-to.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-53VT",
+      "directive_title": "logservice): preserve newer snapshot exports during interrupted cleanup",
+      "source_repo": "matrixorigin-matrixone-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-53VT-logservice-preserve-newer-snapshot-exports-during-interrupted-cleanup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
     }
   ]
 }

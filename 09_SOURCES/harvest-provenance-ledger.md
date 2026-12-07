@@ -16904,3 +16904,6 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `5f2645db` | Multi-dimensional audit evidence | 2026-12-07T12:55:30.483Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e391f140` | Multi-dimensional audit evidence | 2026-12-07T12:55:36.177Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `3819cd03` | Multi-dimensional audit evidence | 2026-12-07T13:20:17.643Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `60aafb3b` | Multi-dimensional audit evidence | 2026-12-07T13:29:43.732Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `d31df678` | Multi-dimensional audit evidence | 2026-12-07T13:29:46.001Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `cc985a5b` | Multi-dimensional audit evidence | 2026-12-07T13:29:52.471Z |

@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "38db73c9",
+    "sourceVersion": "cc985a5b",
     "license": "Apache-2.0",
-    "contentHash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
-    "lastHarvestedAt": "2026-12-06T08:25:37.373Z",
+    "contentHash": "1919e0b5cc6837f3e739d2ad302603a76373d9c6284a76c0c0c3ee1a2d804069",
+    "lastHarvestedAt": "2026-12-07T13:29:52.471Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "3bf3ea0f",
+    "sourceVersion": "d31df678",
     "license": "Apache-2.0",
-    "contentHash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
-    "lastHarvestedAt": "2026-12-05T14:10:17.049Z",
+    "contentHash": "6ba788ceaf404bc504bb212044ace43a69b3dc1770d8cec1b33af4b65601110c",
+    "lastHarvestedAt": "2026-12-07T13:29:46.001Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "27ebc07e",
+    "sourceVersion": "60aafb3b",
     "license": "GPL-3.0",
-    "contentHash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
-    "lastHarvestedAt": "2026-12-04T19:08:23.493Z",
+    "contentHash": "77d3cb7b72bcb6d2c7c951b4d549401a609b42e9d7239ce9c1ed4ba2aa47dfad",
+    "lastHarvestedAt": "2026-12-07T13:29:43.732Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {

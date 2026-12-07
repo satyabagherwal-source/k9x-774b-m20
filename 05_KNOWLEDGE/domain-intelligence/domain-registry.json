@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T13:20:31.919Z",
+  "last_updated": "2026-12-07T13:30:01.814Z",
   "total_records": 3567,
   "domains": {
     "A": {
@@ -11599,8 +11599,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "867dd7bced42cb5a086d67d453d721aa4a375df7e3f84c8868d99de8ecc24bc1",
-      "created_at": "2026-12-05T14:10:17.810Z"
+      "content_hash": "68c2b9a4e9238c170e194fbe8cc88ac6c64dedea87e815f4602d903b4e0d5060",
+      "created_at": "2026-12-07T13:29:46.578Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11668,8 +11668,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "c9a0ad64e6325014cfb471c98bf8744b240be3640722608a0877bfce0f66a985",
-      "created_at": "2026-12-05T14:12:01.087Z"
+      "content_hash": "c736a97c110d69d1728fcedfa6cdcaab0062f64d06a952f5035501ba6b9419cd",
+      "created_at": "2026-12-07T13:30:00.725Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -23137,8 +23137,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "bc863d06901f838a4889939aedd09b5e7214a0e43259fabc3cb9ec35a6850a14",
-      "created_at": "2026-12-04T07:50:12.406Z"
+      "content_hash": "8014e7827947f158e6302136be6ff74a3165aad0d8cd35c43e36abc6306d9390",
+      "created_at": "2026-12-07T13:29:53.000Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -23146,8 +23146,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "e711b8245039338cd779479977854dd69c6a1b908696da53840d2d19d22a4fb4",
-      "created_at": "2026-12-04T07:50:17.227Z"
+      "content_hash": "36315399c68e3966e6312477fb73805f0099404a2e3a2abc29d91fface030db3",
+      "created_at": "2026-12-07T13:30:01.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -54453,8 +54453,8 @@
       "title": "Content & Information Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-content-information-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "70628103093f021517a2734d40adea5c1444638f3149b70ff2209dfa2e493818",
-      "created_at": "2026-12-02T07:13:00.311Z"
+      "content_hash": "0a54a25f8929ead6513194bf7a2782492518dcbb0abe8b8ea683039af6698b5a",
+      "created_at": "2026-12-07T13:29:44.256Z"
     },
     "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -54462,8 +54462,8 @@
       "title": "Content & Information Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-learnings-content-information-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "3051810d4c9c1de5e236f9b8a42538cbe12f725b2ea977462641cf0d66183d30",
-      "created_at": "2026-12-02T07:13:11.371Z"
+      "content_hash": "973b040f178aaa4fba2bbe75a3b90b35e9471c53efab95b875e9a5a0b1df3129",
+      "created_at": "2026-12-07T13:29:58.774Z"
     },
     "DOM-F-1C890DC6": {
       "record_id": "DOM-F-1C890DC6",

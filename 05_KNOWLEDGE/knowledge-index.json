@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T13:20:32.249Z",
+  "last_updated": "2026-12-07T13:30:02.055Z",
   "total_verified_learnings": 9249,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31919,
+  "total_items": 31926,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214750,8 +214750,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "3bf3ea0f",
-      "content_hash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
+      "source_version": "d31df678",
+      "content_hash": "6ba788ceaf404bc504bb212044ace43a69b3dc1770d8cec1b33af4b65601110c",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -214819,6 +214819,11 @@
           "number": 12445,
           "title": "v1/bundle: enforce path separator boundary when checking tarball skipDir prefixe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12760,
+          "title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214826,7 +214831,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T14:10:16.652Z",
+      "verified_at": "2026-12-07T13:29:45.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214868,10 +214873,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "3bf3ea0f",
-      "content_hash": "867dd7bced42cb5a086d67d453d721aa4a375df7e3f84c8868d99de8ecc24bc1",
+      "source_version": "d31df678",
+      "content_hash": "68c2b9a4e9238c170e194fbe8cc88ac6c64dedea87e815f4602d903b4e0d5060",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:10:17.810Z"
+      "persisted_at": "2026-12-07T13:29:46.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -214880,10 +214885,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "3bf3ea0f",
-      "content_hash": "fa0be8a621a12e163a7a96ed04c237802396a196f0645758e9dee464e10fbf9d",
+      "source_version": "d31df678",
+      "content_hash": "4163268e2a2fc9dc1a93ab2ed1c2b323dbbc037a6d5d5689f5f0c073733db0ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:10:18.119Z"
+      "persisted_at": "2026-12-07T13:29:46.872Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215439,9 +215444,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9a0ad64e6325014cfb471c98bf8744b240be3640722608a0877bfce0f66a985",
+      "content_hash": "c736a97c110d69d1728fcedfa6cdcaab0062f64d06a952f5035501ba6b9419cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T14:12:01.087Z"
+      "persisted_at": "2026-12-07T13:30:00.725Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215451,9 +215456,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6f6865a7b69f40d05ea0b2cdad6925be751a47b6b779359639874ad81eab185",
+      "content_hash": "fba035ce3b38f8a79d23f548f20c643c7c4ab6a0b6c04f8f57a098448c2bdcea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:12:01.400Z"
+      "persisted_at": "2026-12-07T13:30:00.952Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -226265,8 +226270,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "38db73c9",
-      "content_hash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
+      "source_version": "cc985a5b",
+      "content_hash": "1919e0b5cc6837f3e739d2ad302603a76373d9c6284a76c0c0c3ee1a2d804069",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -226374,6 +226379,11 @@
           "number": 12575,
           "title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12761,
+          "title": "preserve newer snapshot exports during interrupted cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226381,7 +226391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T08:25:37.044Z",
+      "verified_at": "2026-12-07T13:29:52.191Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226435,10 +226445,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "38db73c9",
-      "content_hash": "6b686c1a3724ce45d76ed1539879ee69f3e02a20ca15a385e74f64e84a4223f4",
+      "source_version": "cc985a5b",
+      "content_hash": "ce2725d2bc2b734a532ac8432dc5ac7b0cc10a391d32b26487ac12fb9660ee61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:25:38.867Z"
+      "persisted_at": "2026-12-07T13:29:53.225Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -258748,10 +258758,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "74fc1a7d",
-      "content_hash": "bc863d06901f838a4889939aedd09b5e7214a0e43259fabc3cb9ec35a6850a14",
+      "source_version": "cc985a5b",
+      "content_hash": "8014e7827947f158e6302136be6ff74a3165aad0d8cd35c43e36abc6306d9390",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:50:12.406Z"
+      "persisted_at": "2026-12-07T13:29:53.000Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -258797,9 +258807,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "e711b8245039338cd779479977854dd69c6a1b908696da53840d2d19d22a4fb4",
+      "content_hash": "36315399c68e3966e6312477fb73805f0099404a2e3a2abc29d91fface030db3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:50:17.227Z"
+      "persisted_at": "2026-12-07T13:30:01.814Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -258821,9 +258831,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e1a814b0e7173a61fbd69b200fe4c8804a6b6f38ab3061a2d1ab465d089d5d0",
+      "content_hash": "02e274e1dcaad06536b59742b187f2ea6c152210338973a0b5d8800127eccdd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:26:59.700Z"
+      "persisted_at": "2026-12-07T13:30:02.055Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -300265,8 +300275,8 @@
       "slug": "msasikanth-twine",
       "platform": "github",
       "source_url": "https://github.com/msasikanth/twine",
-      "source_version": "27ebc07e",
-      "content_hash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
+      "source_version": "60aafb3b",
+      "content_hash": "77d3cb7b72bcb6d2c7c951b4d549401a609b42e9d7239ce9c1ed4ba2aa47dfad",
       "dossier_path": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "promoted_rules": [
@@ -300304,6 +300314,11 @@
           "number": 12274,
           "title": "Add padding around post and featured item highlights",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12759,
+          "title": "Render HTML videos and video iframes as reader cards",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -300311,7 +300326,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:08:23.230Z",
+      "verified_at": "2026-12-07T13:29:43.441Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300429,10 +300444,10 @@
       "relative_path": "08_VERIFICATION/msasikanth-twine-verification-protocol-empirical-defect-shield-for-msasikanth-tw.md",
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth/twine",
       "repository": "msasikanth/twine",
-      "source_version": "27ebc07e",
-      "content_hash": "bbdeabb6cf00ad8fbce8264f531a2e72c5f44c826641defd6a9d7ab534d20b02",
+      "source_version": "60aafb3b",
+      "content_hash": "e488d748c8603a8cac6903090d35ad5688c39aff6cc6629025681ebb79ea7d6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:08:24.223Z"
+      "persisted_at": "2026-12-07T13:29:44.498Z"
     },
     "candidate_directive-dual-identity-token-index-disambiguation": {
       "item_id": "candidate_directive-dual-identity-token-index-disambiguation",
@@ -300514,9 +300529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth-twine-learnings",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "df3e66851fa2df42ac0077e947b4ff32e1d80518fd1d40d2f334760ef739f543",
+      "content_hash": "122d17ab85b2cdc3cd9d5732556af565e040da2d82c80a6d86cfd62b340edfdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:08:38.661Z"
+      "persisted_at": "2026-12-07T13:29:59.040Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -404507,10 +404522,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-content-information-intelligence-msasikanth-twine-core-invarian.md",
       "title": "Content & Information Intelligence: msasikanth/twine Core Invariants",
       "repository": "msasikanth/twine",
-      "source_version": "fc71ff81",
-      "content_hash": "70628103093f021517a2734d40adea5c1444638f3149b70ff2209dfa2e493818",
+      "source_version": "60aafb3b",
+      "content_hash": "0a54a25f8929ead6513194bf7a2782492518dcbb0abe8b8ea683039af6698b5a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:13:00.311Z"
+      "persisted_at": "2026-12-07T13:29:44.256Z"
     },
     "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -404520,9 +404535,9 @@
       "title": "Content & Information Intelligence: msasikanth-twine-learnings Core Invariants",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "3051810d4c9c1de5e236f9b8a42538cbe12f725b2ea977462641cf0d66183d30",
+      "content_hash": "973b040f178aaa4fba2bbe75a3b90b35e9471c53efab95b875e9a5a0b1df3129",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:13:11.371Z"
+      "persisted_at": "2026-12-07T13:29:58.774Z"
     },
     "rule-11730": {
       "learning_id": "rule-11730",
@@ -443642,6 +443657,96 @@
       "content_hash": "eb40cf43df38b69cf4db56075f5b68353a47405c9dcace7a042c10654fdc51b6",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T13:20:27.458Z"
+    },
+    "rule-12759": {
+      "learning_id": "rule-12759",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12759,
+      "title": "Render HTML videos and video iframes as reader cards",
+      "source_url": "https://github.com/msasikanth/twine",
+      "source_version": "60aafb3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:29:43.441Z"
+    },
+    "candidate_directive-render-html-videos-and-video-iframes-as-reader-cards": {
+      "item_id": "candidate_directive-render-html-videos-and-video-iframes-as-reader-cards",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-51JB-render-html-videos-and-video-iframes-as-reader-cards.md",
+      "title": "Render HTML videos and video iframes as reader cards",
+      "repository": "msasikanth-twine-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e4ac68d20afa73cdc1177f761a9f3278adf520297466fb3407d1340c2525b99",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-07T13:29:58.536Z"
+    },
+    "rule-12760": {
+      "learning_id": "rule-12760",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12760,
+      "title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "d31df678",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:29:45.724Z"
+    },
+    "candidate_directive-build-deps-bump-minimatch-from-11-0-9-to-11-0-10-in-docs": {
+      "item_id": "candidate_directive-build-deps-bump-minimatch-from-11-0-9-to-11-0-10-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-52Z5-build-deps-bump-minimatch-from-11-0-9-to-11-0-10-in-docs.md",
+      "title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e798da4ab1b62030eb8e72278054eb9ed5cb2663fb0237164006ee6f3df8eb39",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T13:30:00.401Z"
+    },
+    "rule-12761": {
+      "learning_id": "rule-12761",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12761,
+      "title": "preserve newer snapshot exports during interrupted cleanup",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "cc985a5b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T13:29:52.191Z"
+    },
+    "candidate_directive-preserve-newer-snapshot-exports-during-interrupted-cleanup": {
+      "item_id": "candidate_directive-preserve-newer-snapshot-exports-during-interrupted-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4X2Y-preserve-newer-snapshot-exports-during-interrupted-cleanup.md",
+      "title": "preserve newer snapshot exports during interrupted cleanup",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "cc985a5b",
+      "content_hash": "ae7e0a6a19dbed4363cb0cbc92ddd5d96ae93a01967427dd96c776d138f04d64",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T13:29:52.770Z"
+    },
+    "candidate_directive-logservice-preserve-newer-snapshot-exports-during-interrupted-cleanup": {
+      "item_id": "candidate_directive-logservice-preserve-newer-snapshot-exports-during-interrupted-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-53VT-logservice-preserve-newer-snapshot-exports-during-interrupted-cleanup.md",
+      "title": "logservice): preserve newer snapshot exports during interrupted cleanup",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1b4f3f25072fc3f969a79808e782db9a2263d8e8ed56d408051f5c1287e1780",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T13:30:01.584Z"
     }
   },
   "ai-builder-brain": {

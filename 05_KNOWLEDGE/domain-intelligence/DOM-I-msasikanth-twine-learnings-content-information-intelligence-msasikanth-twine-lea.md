@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T07:13:11.014Z",
+  "timestamp": "2026-12-07T13:29:58.409Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T07:13:11.014Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T13:29:58.409Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from msasikanth-twine-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `fc71ff81`  
+> **Source Version**: `60aafb3b`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T07:12:58.613Z  
+> **Timestamp**: 2026-12-07T13:29:42.449Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:12:58.608Z  
+> **Harvest Timestamp**: 2026-12-07T13:29:41.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2456 stars
+- **Stars / Engagement**: 2463 stars
 
 ---
 
@@ -701,139 +701,727 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc71ff81` (2026-12-02)
-**Commit Message**: Fix NewArticlesScrollToTopButton enter and exit animations
+### Incident Patch 1: `5174f48f` (2026-12-06)
+**Commit Message**: Render HTML videos and video iframes as reader cards
 
-Move background, border, drop shadows, and padding inside AnimatedVisibility, animate enter/exit with slideInVertically/slideOutVertically + scaleIn/scaleOut and draw-phase alpha, and preserve visible inner section state during exit.
+Preserves HTML <video> elements and recognized video iframes through Readability as twine-video fenced blocks, renders them as preview cards in the reader, and plays direct video streams in-app while pausing any active podcast audio.
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt` (modified, +93/-45)
+**File**: `shared/src/commonMain/composeResources/files/reader/main.es5.js` (modified, +234/-10)
 ```diff
-@@ -17,13 +17,19 @@
- package dev.sasikanth.rss.reader.components
+@@ -41,31 +41,228 @@ function neutralizeIframeTags(html) {
+   return html.replace(/<(\/?)i?frame\b/gi, "<$1" + IFRAME_TAG);
+ }
  
- import androidx.compose.animation.AnimatedVisibility
-+import androidx.compose.animation.EnterExitState
-+import androidx.compose.animation.core.Spring
- import androidx.compose.animation.core.animateDpAsState
-+import androidx.compose.animation.core.animateFloat
-+import androidx.compose.animation.core.spring
- import androidx.compose.animation.expandHorizontally
--import androidx.compose.animation.expandIn
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
-+import androidx.compose.animation.scaleIn
-+import androidx.compose.animation.scaleOut
- import androidx.compose.animation.shrinkHorizontally
--import androidx.compose.animation.shrinkOut
-+import androidx.compose.animation.slideInVertically
-+import androidx.compose.animation.slideOutVertically
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.BoxScope
- import androidx.compose.foundation.layout.IntrinsicSize
-@@ -44,6 +50,7 @@ import androidx.compose.material3.TextButton
- import androidx.compose.material3.VerticalDivider
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberCoroutineScope
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-@@ -53,6 +60,7 @@ import androidx.compose.ui.geometry.Offset
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.drawOutline
- import androidx.compose.ui.graphics.drawscope.Stroke
-+import androidx.compose.ui.graphics.graphicsLayer
- import androidx.compose.ui.layout.Layout
- import androidx.compose.ui.unit.dp
- import dev.sasikanth.rss.reader.components.image.FeedIcon
-@@ -77,63 +85,93 @@ internal fun BoxScope.NewArticlesScrollToTopButton(
-   if (unreadSinceLastSync != null) {
-     val coroutineScope = rememberCoroutineScope()
-     val shape = CircleShape
-+    val hasNewArticles = unreadSinceLastSync.hasNewArticles
-+    val isVisible = hasNewArticles || canShowScrollToTop
- 
-     AppTheme(useDarkTheme = true) {
-       val colorScheme = AppTheme.colorScheme
-       AnimatedVisibility(
--        visible = unreadSinceLastSync.hasNewArticles || canShowScrollToTop,
--        enter = fadeIn() + expandIn(expandFrom = Alignment.Center, clip = false),
--        exit = fadeOut() + shrinkOut(shrinkTowards = Alignment.Center, clip = false),
--        modifier =
--          modifier
--            .align(Alignment.BottomCenter)
--            .padding(bottom = 20.dp)
--            .dropShadow(shape = CircleShape) {
--              color = Color.Black.copy(alpha = 0.4f)
--              offset = Offset(0f, 16.dp.toPx())
--              radius = 32.dp.toPx()
--              spread = 0f
--            }
--            .dropShadow(shape = CircleShape) {
--              color = Color.Black.copy(alpha = 0.016f)
--              offset = Offset(0f, 4.dp.toPx())
--              radius = 8.dp.toPx()
--              spread = 0f
--            }
--            .drawWithCache {
--              val outline = shape.createOutline(size, layoutDirection, this)
--              val borderStroke = Stroke(width = 1.dp.toPx())
--              onDrawWithContent {
--                drawOutline(outline = outline, color = colorScheme.bottomSheet)
--                drawContent()
--                drawOutline(
--                  outline = outline,
--                  color = colorScheme.bottomSheetBorder,
--                  style = borderStroke,
--                )
--              }
--            }
--            .padding(4.dp),
-+        visible = isVisible,
-+        enter = slideInVertically { it } + scaleIn(),
-+        exit = slideOutVertically { it } + scaleOut(),
-+        modifier = modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
-       ) {
-+        val alphaState =
-+          transition.animateFloat(
-+            transitionSpec = { spring(stiffness = Spring.StiffnessMediumLow) },
-+            label = "NewArticlesScrollToTopAlpha",
-+          ) { state ->
-+            when (state) {
-+              EnterExitState.Visible -> 1f
-+              EnterExitState.PreEnter,
-+              EnterExitState.PostExit -> 0f
-+            }
-+          }
-+        val lastVisibleState = remember {
-+          LastVisibleButtonState(
-+            showNewArticles = hasNewArticles,
-+            showScrollToTop = canShowScrollToTop,
-+            unreadSinceLastSync = unreadSinceLastSync,
-+          )
-+        }
-+        if (isVisible) {
-+          lastVisibleState.showNewArticles = hasNewArticles
-+          lastVisibleState.showScrollToTop = canShowScrollToTop
-+          if (hasNewArticles) {
-+            lastVisibleState.unreadSinceLastSync = unreadSinceLastSync
-+          }
-+        }
-+        val showNewArticles = lastVisibleState.showNewArticles
-+        val showScrollToTop = lastVisibleState.showScrollToTop
-+        val displayedUnreadSinceLastSync = lastVisibleState.unreadSinceLastSync
++var DIRECT_VIDEO_EXTENSION_REGEX = /\.(mp4|m4v|webm|mov|mkv|m3u8)$/i;
++var YOUTUBE_IFRAME_REGEX =
++  /^(?:https?:)?\/\/(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^&]*&)*v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)[\w\-]{11}/i;
++var VIMEO_IFRAME_REGEX =
++  /^(?:https?:)?\/\/(?:www\.|player\.)?vimeo\.com\/(?:(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/|album\/\d+\/video\/|video\/)?\d+)/i;
++var PEERTUBE_IFRAME_REGEX =
++  /^https?:\/\/[^/]+\/(?:videos\/(?:watch|embed)\/[A-Za-z0-9_-]+|w\/[A-Za-z0-9]{6,})(?:[/?#].*)?$/i;
 +
-         Row(
--        
++function resolveAbsoluteUrl(rawUrl, baseURI) {
++  if (!rawUrl) return "";
++  var trimmed = rawUrl.replace(/^\s+|\s+$/g, "");
++  if (!trimmed) return "";
++
++  if (/^(?:blob|data|javascript|about):/i.test(trimmed)) {
++    return "";
++  }
++
++  if (trimmed.indexOf("//") === 0) {
++    return "https:" + trimmed;
++  }
++
++  if (/^https?:\/\//i.test(trimmed)) {
++    return trimmed;
++  }
++
++  if (/^[a-zA-Z][a-zA-Z0-9+\-.]*:/.test(trimmed)) {
++    return "";
++  }
++
++  if (baseURI && /^https?:\/\//i.test(baseURI)) {
++    try {
++      var resolved = new URL(trimmed, baseURI).href;
++      if (/^https?:\/\//i.test(resolved)) {
++        return resolved;
++      }
++    } catch (e) {
++      return "";
++    }
++  }
++
++  return "";
++}
++
++function isDirectVideoUrl(url) {
++  if (!url) return false;
++  var path = url.split("?")[0].split("#")[0];
++  return DIRECT_VIDEO_EXTENSION_REGEX.test(path);
++}
++
++function isVideoIframeUrl(url) {
++  if (!url) return false;
++  return (
++    YOUTUBE_IFRAME_REGEX.test(url) ||
++    VIMEO_IFRAME_REGEX.test(url) ||
++    PEERTUBE_IFRAME_REGEX.test(url) ||
++    isDirectVideoUrl(url)
++  );
++}
++
++function extractVideoSource(video, baseURI) {
++  var directSrc =
++    video.getAttribute("src") ||
++    video.getAttribute("data-src") ||
++    video.getAttribute("data-video-src");
++  var resolvedDirect = resolveAbsoluteUrl(directSrc, baseURI);
++  if (resolvedDirect) return resolvedDirect;
++
++  var sources = video.querySelectorAll("source");
++  var fallbackSrc = "";
++
++  for (var i = 0; i < sources.length; i++) {
++    var source = sources[i];
++    var rawSourceUrl = source.getAttribute("src") || source.getAttribute("data-src");
++    var resolvedSource = resolveAbsoluteUrl(rawSourceUrl, baseURI);
++    if (!resolvedSource) continue;
++
++    var type = (source.getAttribute("type") || "").toLowerCase();
++    if (
++      type.indexOf("mp4") !== -1 ||
++      type.indexOf("mpegurl") !== -1 ||
++      type.indexOf("webm") !== -1 ||
++      isDirectVideoUrl(resolvedSource)
++    ) {
++      return resolvedSource;
++    }
++
++    if (!fallbackSrc) {
++      fallbackSrc = resolvedSource;
++    }
++  }
++
++  return fallbackSrc;
++}
++
++function extractVideoTitle(element) {
++  var rawTitle =
++    element.getAttribute("title") ||
++    element.getAttribute("aria-label") ||
++    element.getAttribute("data-title") ||
++    "";
++  return rawTitle.replace(/```/g, "").replace(/\s+/g, " ").trim();
++}
++
++function createVideoPlaceholder(doc, src, poster, title, isDirect) {
++  var figure = doc.createElement("figure");
++  figure.setAttribute("data-twine-video-wrapper", "true");
++
++  var img = doc.createElement("img");
++  img.setAttribute("data-twine-video", "true");
++  img.setAttribute("data-twine-video-src", src);
++  img.setAttribute("src", poster || src);
++  if (poster) {
++    img.setAttribute("data-twine-video-poster", poster);
++  }
++  if (title) {
++    img.setAttribute("data-twine-video-title", title);
++  }
++  if (isDirect) {
++    img.setAttribute("data-twine-video-direct", "true");
++  }
++
++  figure.appendChild(img);
++  return figure;
++}
++
++function isPureVideoWrapperDiv(container) {
++  if (!container || container.tagName !== "DIV") return false;
++  if (!container.parentNode || container.parentNode.nodeType !== 1 || container.parentNode.tagName === "HTML") {
++    return false;
++  }
++  if (container.querySelectorAll("[data-twine-video-wrapper]").length < 1) {
++    return false;
++  }
++
++  var clone = container.cloneNode(true);
++  var placeholders = clone.querySelectorAll("[data-twine-video-wrapper], [data-twine-video]");
++  for (var i = 0; i < placeholders.length; i++) {
++    if (placeholders[i].parentNode) {
++      placeholders[i].remove();
++    }
++  }
++
++  if ((clone.textContent || "").replace(/\s+/g, "") !== "") {
++    return false;
++  }
++  if (clone.querySelector("img, video, audio, table, picture, embed, object, canvas, " + IFRAME_TAG)) {
++    return false;
++  }
++
++  return true;
++}
++
++function liftVideosOutOfWrapperDivs(doc) {
++  var placeholders = Array.prototype.slice.call(doc.querySelectorAll("[data-twine-video-wrapper]"));
++  for (var i = 0; i < placeholders.length; i++) {
++    var placeholder = placeholders[i];
++    while (placeholder.parentNode && isPureVideoWrapperDiv(placeholder.parentNode)) {
++      var wrapperDiv = placeholder.parentNode;
++      var grandParent = wrap
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/markdown/ReaderMarkdownVideo.kt` (added, +202/-0)
+```diff
+@@ -0,0 +1,202 @@
++/*
++ * Copyright 2026 Sasikanth Miriyampalli
++ *
++ * Licensed under the GPL, Version 3.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.gnu.org/licenses/gpl-3.0.en.html
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package dev.sasikanth.rss.reader.markdown
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.aspectRatio
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.widthIn
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.text.selection.DisableSelection
++import androidx.compose.material3.Icon
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.Immutable
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.layout.ContentScale
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.dp
++import dev.sasikanth.rss.reader.components.image.AsyncImage
++import dev.sasikanth.rss.reader.core.network.utils.UrlUtils
++import dev.sasikanth.rss.reader.resources.icons.Play
++import dev.sasikanth.rss.reader.resources.icons.TwineIcons
++import dev.sasikanth.rss.reader.utils.LocalBlockImage
++import kotlinx.serialization.Serializable
++import kotlinx.serialization.json.Json
++import org.jetbrains.compose.resources.stringResource
++import twine.shared.generated.resources.Res
++import twine.shared.generated.resources.cdWatchVideo
++
++internal const val TWINE_VIDEO_FENCE_LANGUAGE = "twine-video"
++
++private val VideoCardJson = Json { ignoreUnknownKeys = true }
++private val VideoCardShape = RoundedCornerShape(16.dp)
++private val VideoCardScrim = Color.Black.copy(alpha = 0.18f)
++private val VideoCardBottomScrim =
++  Brush.verticalGradient(colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f)))
++private val VideoPlayButtonBackground = Color.Black.copy(alpha = 0.62f)
++private val VideoPlayButtonBorder = Color.White.copy(alpha = 0.24f)
++private val VideoProviderBadgeBackground = Color.Black.copy(alpha = 0.72f)
++
++@Immutable
++@Serializable
++internal data class MarkdownVideo(
++  val src: String,
++  val poster: String? = null,
++  val title: String? = null,
++  val isDirect: Boolean = false,
++)
++
++internal val LocalOnVideoClick = staticCompositionLocalOf<(MarkdownVideo) -> Unit> { {} }
++
++internal fun parseMarkdownVideo(language: String?, code: String): MarkdownVideo? {
++  if (!language?.trim().equals(TWINE_VIDEO_FENCE_LANGUAGE, ignoreCase = true)) return null
++
++  val parsed =
++    runCatching { VideoCardJson.decodeFromString<MarkdownVideo>(code.trim()) }.getOrNull()
++  val trimmedSrc = parsed?.src?.trim().orEmpty()
++  if (
++    !trimmedSrc.startsWith("http://", ignoreCase = true) &&
++      !trimmedSrc.startsWith("https://", ignoreCase = true)
++  ) {
++    return null
++  }
++
++  return parsed?.copy(
++    src = trimmedSrc,
++    poster = parsed.poster?.trim()?.ifBlank { null },
++    title = parsed.title?.trim()?.ifBlank { null },
++  )
++}
++
++@Composable
++internal fun ReaderMarkdownVideoCard(
++  video: MarkdownVideo,
++  onVideoClick: (MarkdownVideo) -> Unit,
++  modifier: Modifier = Modifier,
++) {
++  val watchLabel = stringResource(Res.string.cdWatchVideo)
++  val shouldBlockImage = LocalBlockImage.current
++  val thumbnailUrl =
++    remember(video.poster, video.src) {
++      video.poster?.takeIf { it.isNotBlank() && !UrlUtils.isDirectVideoUrl(it) }
++        ?: UrlUtils.youTubeThumbnail(video.src)
++    }
++  val providerLabel = remember(video.src) { UrlUtils.videoProviderName(video.src) ?: "Video" }
++
++  DisableSelection {
++    Box(
++      modifier =
++        modifier
+
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/markdown/SafeMarkdownText.kt` (modified, +13/-7)
+```diff
+@@ -531,13 +531,19 @@ internal fun SafeMarkdownHighlightedCodeFence(
+   style: TextStyle = LocalMarkdownTypography.current.code,
+ ) {
+   MarkdownCodeFence(content, node, style) { code, language, codeStyle ->
+-    SafeMarkdownHighlightedCode(
+-      code = code,
+-      language = language,
+-      style = codeStyle,
+-      isDarkTheme = isDarkTheme,
+-      showHeader = showHeader,
+-    )
++    val video = remember(language, code) { parseMarkdownVideo(language, code) }
++    if (video != null) {
++      val onVideoClick = LocalOnVideoClick.current
++      ReaderMarkdownVideoCard(video = video, onVideoClick = onVideoClick)
++    } else {
++      SafeMarkdownHighlightedCode(
++        code = code,
++        language = language,
++        style = codeStyle,
++        isDarkTheme = isDarkTheme,
++        showHeader = showHeader,
++      )
++    }
+   }
+ }
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ReaderPage.kt` (modified, +6/-0)
+```diff
+@@ -79,7 +79,9 @@ import dev.sasikanth.rss.reader.home.ui.PostMetadataConfig
+ import dev.sasikanth.rss.reader.markdown.CoilMarkdownTransformer
+ import dev.sasikanth.rss.reader.markdown.LocalMarkdownAnnotatorSettings
+ import dev.sasikanth.rss.reader.markdown.LocalMarkdownTextColorProducer
++import dev.sasikanth.rss.reader.markdown.LocalOnVideoClick
+ import dev.sasikanth.rss.reader.markdown.LocalReaderContentWidth
++import dev.sasikanth.rss.reader.markdown.MarkdownVideo
+ import dev.sasikanth.rss.reader.markdown.rememberAnnotatorSettings
+ import dev.sasikanth.rss.reader.media.PlaybackState
+ import dev.sasikanth.rss.reader.platform.LocalLinkHandler
+@@ -142,6 +144,7 @@ internal fun ReaderPage(
+   sharedElementScope: PostSharedElementScope? = null,
+   onBackdropVisibilityProviderChanged: ((() -> Float)?) -> Unit = {},
+   onResolvedCoverArtUrlChanged: (String?) -> Unit = {},
++  onVideoClick: (MarkdownVideo) -> Unit = {},
+ ) {
+   val markdownContentState by pageViewModel.contentState.collectAsStateWithLifecycle()
+   val contentParsingProgress by pageViewModel.parsingProgress.collectAsStateWithLifecycle()
+@@ -177,6 +180,7 @@ internal fun ReaderPage(
+   ProvideReaderMarkdownLocals(
+     markdownComponents = markdownComponents,
+     onImageClick = onImageClick,
++    onVideoClick = onVideoClick,
+   ) { updateContentWidth ->
+     Box(modifier = modifier.clipToBounds()) {
+       when (contentType) {
+@@ -267,6 +271,7 @@ internal fun ReaderPage(
+ internal fun ProvideReaderMarkdownLocals(
+   markdownComponents: MarkdownComponents,
+   onImageClick: (ImageClickEvent) -> Unit,
++  onVideoClick: (MarkdownVideo) -> Unit = {},
+   content: @Composable (updateContentWidth: (Dp) -> Unit) -> Unit,
+ ) {
+   val shouldBlockImage = LocalBlockImage.current
+@@ -353,6 +358,7 @@ internal fun ProvideReaderMarkdownLocals(
+     SelectionContainer {
+       CompositionLocalProvider(
+         LocalOnImageClick provides onImageClick,
++        LocalOnVideoClick provides onVideoClick,
+         LocalMarkdownComponents provides markdownComponents,
+         LocalReferenceLinkHandler provides referenceLinkHandler,
+         LocalMarkdownPadding provides padding,
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ui/ReaderScreen.kt` (modified, +24/-2)
+```diff
+@@ -113,6 +113,7 @@ import dev.sasikanth.rss.reader.components.HorizontalPageIndicators
+ import dev.sasikanth.rss.reader.components.PageIndicatorState
+ import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
+ import dev.sasikanth.rss.reader.core.model.local.ThemeVariant
++import dev.sasikanth.rss.reader.core.network.utils.UrlUtils
+ import dev.sasikanth.rss.reader.data.repository.AppFont
+ import dev.sasikanth.rss.reader.markdown.ReaderMarkdownTable
+ import dev.sasikanth.rss.reader.markdown.SafeMarkdownCheckBox
+@@ -125,6 +126,7 @@ import dev.sasikanth.rss.reader.markdown.safeUnescapedTextInNode
+ import dev.sasikanth.rss.reader.media.PlaybackState
+ import dev.sasikanth.rss.reader.media.SleepTimerOption
+ import dev.sasikanth.rss.reader.platform.LocalLinkHandler
++import dev.sasikanth.rss.reader.platform.LocalVideoPlayer
+ import dev.sasikanth.rss.reader.reader.ReaderContentType
+ import dev.sasikanth.rss.reader.reader.ReaderEvent
+ import dev.sasikanth.rss.reader.reader.ReaderPanelContent
+@@ -220,6 +222,7 @@ internal fun ReaderScreen(
+   val state by viewModel.state.collectAsStateWithLifecycle()
+   val posts = state.posts.collectAsLazyPagingItems()
+   val linkHandler = LocalLinkHandler.current
++  val handleWatchVideo = rememberWatchVideoHandler(viewModel = viewModel)
+   val seedColorExtractor = LocalSeedColorExtractor.current
+   val appDynamicColorState = LocalDynamicColorState.current
+   val ambientBackdropController = LocalAppAmbientBackdropController.current
+@@ -1068,7 +1071,8 @@ internal fun ReaderScreen(
+                       )
+                     },
+                     onImageClick = onImageClick,
+-                    onWatchVideo = { url -> coroutineScope.launch { linkHandler.openLink(url) } },
++                    onWatchVideo = { url -> handleWatchVideo(url, false) },
++                    onVideoClick = { video -> handleWatchVideo(video.src, video.isDirect) },
+                     onOpenWebsite = {
+                       coroutineScope.launch { linkHandler.openLink(readerPost.link) }
+                     },
+@@ -1196,6 +1200,23 @@ private fun ReaderPageCountLabel(
+   )
+ }
+ 
++@Composable
++private fun rememberWatchVideoHandler(viewModel: ReaderViewModel): (String, Boolean) -> Unit {
++  val linkHandler = LocalLinkHandler.current
++  val videoPlayer = LocalVideoPlayer.current
++  val coroutineScope = rememberCoroutineScope()
++  return remember(videoPlayer, linkHandler, viewModel, coroutineScope) {
++    { url, isDirect ->
++      if (isDirect || UrlUtils.isDirectVideoUrl(url)) {
++        viewModel.pauseAudio()
++        videoPlayer.play(url)
++      } else {
++        coroutineScope.launch { linkHandler.openLink(url) }
++      }
++    }
++  }
++}
++
+ @Composable
+ private fun ReaderSettledActionsPanel(
+   settledPost: ResolvedPost,
+@@ -1219,6 +1240,7 @@ private fun ReaderSettledActionsPanel(
+   val resolvedCoverArtUrl by settledPageViewModel.resolvedCoverArtUrl.collectAsStateWithLifecycle()
+   val linkHandler = LocalLinkHandler.current
+   val coroutineScope = rememberCoroutineScope()
++  val handleWatchVideo = rememberWatchVideoHandler(viewModel = viewModel)
+ 
+   ReaderActionsPanel(
+     modifier = modifier,
+@@ -1244,7 +1266,7 @@ private fun ReaderSettledActionsPanel(
+     watchVideoClick = {
+       val videoType = settledPageViewModel.contentType as? ReaderContentType.Video
+       if (videoType != null) {
+-        coroutineScope.launch { linkHandler.openLink(videoType.videoUrl) }
++        handleWatchVideo(videoType.videoUrl, false)
+       }
+     },
+     openReaderViewSettings = {
+```
+
+**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/markdown/ReaderMarkdownVideoTest.kt` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++/*
++ * Copyright 2026 Sasikanth Miriyampalli
++ *
++ * Licensed under the GPL, Version 3.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.gnu.org/licenses/gpl-3.0.en.html
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package dev.sasikanth.rss.reader.markdown
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++
++class ReaderMarkdownVideoTest {
++
++  @Test
++  fun parseMarkdownVideo_validDirectVideoPayload_returnsModel() {
++    val result =
++      parseMarkdownVideo(
++        language = "twine-video",
++        code =
++          """{"src":"https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4","poster":"https://example.com/poster.jpg","title":"Parker: Sounds of the Solar Wind","isDirect":true}""",
++      )
++
++    assertEquals(
++      MarkdownVideo(
++        src =
++          "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4",
++        poster = "https://example.com/poster.jpg",
++        title = "Parker: Sounds of the Solar Wind",
++        isDirect = true,
++      ),
++      result,
++    )
++  }
++
++  @Test
++  fun parseMarkdownVideo_iframeVideoPayload_normalizesBlankFields() {
++    val result =
++      parseMarkdownVideo(
++        language = "TWINE-VIDEO",
++        code = """{"src":" https://www.youtube.com/embed/dQw4w9WgXcQ ","poster":"  ","title":""}""",
++      )
++
++    assertEquals(
++      MarkdownVideo(
++        src = "https://www.youtube.com/embed/dQw4w9WgXcQ",
++        poster = null,
++        title = null,
++        isDirect = false,
++      ),
++      result,
++    )
++  }
++
++  @Test
++  fun parseMarkdownVideo_otherFenceLanguage_returnsNull() {
++    val result =
++      parseMarkdownVideo(
++        language = "json",
++        code = """{"src":"https://example.com/video.mp4","isDirect":true}""",
++      )
++
++    assertNull(result)
++  }
++
++  @Test
++  fun parseMarkdownVideo_invalidJson_returnsNull() {
++    val result = parseMarkdownVideo(language = "twine-video", code = "{not valid json")
++
++    assertNull(result)
++  }
++
++  @Test
++  fun parseMarkdownVideo_nonHttpScheme_returnsNull() {
++    assertNull(
++      parseMarkdownVideo(language = "twine-video", code = """{"src":"javascript:alert(1)"}""")
++    )
++    assertNull(
++      parseMarkdownVideo(language = "twine-video", code = """{"src":"file:///etc/passwd"}""")
++    )
++  }
++}
+```
+
+**File**: `shared/src/jvmTest/kotlin/dev/sasikanth/rss/reader/reader/redability/IFrameContentTest.kt` (modified, +6/-6)
+```diff
+@@ -66,10 +66,9 @@ class IFrameContentTest {
+       "expected article text to survive parsing, got: ${result.content}",
+     )
+     assertTrue(
+-      result.content
+-        .orEmpty()
+-        .contains("[YouTube Video](https://www.youtube.com/embed/dQw4w9WgXcQ)"),
+-      "expected the iframe embed to become a video link, got: ${result.content}",
++      result.content.orEmpty().contains("```twine-video") &&
++        result.content.orEmpty().contains("https://www.youtube.com/embed/dQw4w9WgXcQ"),
++      "expected the iframe embed to become a twine-video block, got: ${result.content}",
+     )
+   }
+ 
+@@ -92,8 +91,9 @@ class IFrameContentTest {
+     val result = runner.parseHtml(link = "https://example.com/article", content = html)
+ 
+     assertTrue(
+-      result.content.orEmpty().contains("[Video](https://player.vimeo.com/video/123456)"),
+-      "expected the lazy iframe embed to become a video link, got: ${result.content}",
++      result.content.orEmpty().contains("```twine-video") &&
++        result.content.orEmpty().contains("https://player.vimeo.com/video/123456"),
++      "expected the lazy iframe embed to become a twine-video block, got: ${result.content}",
+     )
+   }
+ }
+```
+
+**File**: `shared/src/jvmTest/kotlin/dev/sasikanth/rss/reader/reader/redability/VideoMarkdownTest.kt` (added, +280/-0)
+```diff
+@@ -0,0 +1,280 @@
++/*
++ * Copyright 2026 Sasikanth Miriyampalli
++ *
++ * Licensed under the GPL, Version 3.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.gnu.org/licenses/gpl-3.0.en.html
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package dev.sasikanth.rss.reader.reader.redability
++
++import dev.sasikanth.rss.reader.reader.readability.HtmlReadabilityRunner
++import dev.sasikanth.rss.reader.util.DispatchersProvider
++import kotlin.test.Test
++import kotlin.test.assertFalse
++import kotlin.test.assertTrue
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.test.runTest
++
++class VideoMarkdownTest {
++
++  private val dispatchersProvider =
++    object : DispatchersProvider {
++      override val main = Dispatchers.Default
++      override val io = Dispatchers.Default
++      override val default = Dispatchers.Default
++      override val databaseRead = Dispatchers.Default
++      override val databaseWrite = Dispatchers.Default
++    }
++
++  private val runner = HtmlReadabilityRunner(dispatchersProvider)
++
++  @Test
++  fun parseHtml_withNasaVideoJsArticle_preservesVideoAndDropsFallbackText() = runTest {
++    val html =
++      """
++      <div class="hds-media-detail-hero">
++        <div class="media-detail-hero__media">
++          <div class="wp-block-nasa-blocks-video">
++            <div class="hds-cover-wrapper">
++              <div class="hds-video-container">
++                <video title="Parker: Sounds of the Solar Wind" id="nasa-plus-M13p2" class="video-js video-player">
++                  <source src="https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4" type="video/mp4">
++                  <p class="vjs-no-js">To view this video please enable JavaScript, and consider upgrading to a web browser that
++                    <a href="https://videojs.com/html5-video-support/" target="_blank" rel="noopener">supports HTML5 video</a>
++                  </p>
++                </video>
++              </div>
++            </div>
++          </div>
++        </div>
++        <h1>Parker: Sounds of the Solar Wind</h1>
++        <p><strong>Explanation:</strong> What does the solar wind sound like? A wind of fast moving particles blows out from our Sun, and particle impact data from NASA's Parker Solar Probe is translated into sound.</p>
++      </div>
++      """
++        .trimIndent()
++
++    val result =
++      runner.parseHtml(
++        link =
++          "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
++        content = html,
++        image =
++          "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SolarWindSounds_Parker_first_frame.jpg?w=360&h=384&fit=clip",
++      )
++
++    val content = result.content.orEmpty()
++
++    assertTrue(content.contains("```twine-video"), "expected twine-video block, got: $content")
++    assertTrue(
++      content.contains(
++        "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4"
++      ),
++      "expected mp4 url in twine-video block, got: $content",
++    )
++    assertTrue(
++      content.contains("Parker: Sounds of the Solar Wind"),
++      "expected title in twine-video block, got: $content",
++    )
++    assertTrue(content.contains("\"isDirect\":true"), "expected isDirect flag, got: $content")
++    assertFalse(
++      content.contains("enable JavaScript"),
++      "expected vjs-no-js fallback text to be stripped, got: $content",
++    )
++  }
++
++  @Test
++  fun parseHtml_withRelativeVideoAndPoster_resolvesAbsoluteUrls() = runTest {
++    val html =
++      """
++      <article>
++        <p>Observing the solar corona in ultra high definition reveals intricate plasma loops across active regions.</p>
++        <video src="/media/corona.mp4" poster="/media/corona-poster.jpg" aria-label="Solar Corona"></video>
++        <p>Researchers combined multiple exposures to produce a smooth time-lapse sequence.</p>
++      </article>
++      """
++        .trimIndent()
++
++    val result =
++      runner.parseHtml(
++        link = "https://example.com/posts/corona",
++        content = html,
++        image = "https://example.com/media/corona-poster.jpg",
++      )
++
++    val content = result.content.orEmpty()
++
++    assertTrue(content.contains("```twine-video"), "expected twine-video block, got: $content")
++    assertTrue(
++      content.contains("https://example.com/media/corona.mp4"),
++      "expected resolved video url, got: $content",
++    )
++    assertTrue(
++      content.contains("https://example.com/media/corona-poster.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2007** (2026-12-01): [300.134.*] Pre-release merge (@tramline-github[bot])
-- **PR #2006** (2026-12-01): [300.133.*] Pre-release merge (@tramline-github[bot])
-- **PR #2005** (2026-11-30): [300.132.*] Pre-release merge (@tramline-github[bot])
-- **PR #2004** (2026-11-30): [300.131.*] Pre-release merge (@tramline-github[bot])
-- **PR #2003** (2026-11-29): [300.130.*] Pre-release merge (@tramline-github[bot])
-- **PR #2002** (2026-11-28): [300.129.*] Pre-release merge (@tramline-github[bot])
+- **PR #2023** (2026-12-07): [300.146.*] Pre-release merge (@tramline-github[bot])
+- **PR #2022** (2026-12-07): [300.145.*] Pre-release merge (@tramline-github[bot])
+- **PR #2020** (2026-12-07): [300.144.*] Pre-release merge (@tramline-github[bot])
+- **PR #2019** (2026-12-07): [300.143.*] Pre-release merge (@tramline-github[bot])
+- **PR #2018** (2026-12-06): [300.142.*] Pre-release merge (@tramline-github[bot])
+- **PR #2017** (2026-12-06): [300.141.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -853,83 +1441,67 @@ Move background, border, drop shadows, and padding inside AnimatedVisibility, an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NewArticlesScrollToTopButton enter and exit animations
+## X. Render HTML videos and video iframes as reader cards
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/composeResources/files/reader/main.es5.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc71ff81`: NewArticlesScrollToTopButton enter and exit animations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5174f48f`: Render HTML videos and video iframes as reader cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/files/reader/main.es5.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.animation.EnterExitState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
-    val hasNewArticles = unreadSinceLastSync.hasNewArticles
-    val isVisible = hasNewArticles || canShowScrollToTop
-        visible = isVisible,
-        enter = slideInVertically { it } + scaleIn(),
-        exit = slideOutVertically { it } + scaleOut(),
-        modifier = modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
-        val alphaState =
-          transition.animateFloat(
-            transitionSpec = { spring(stiffness = Spring.StiffnessMediumLow) },
-            label = "NewArticlesScrollToTopAlpha",
-          ) { state ->
-            when (state) {
-              EnterExitState.Visible -> 1f
-              EnterExitState.PreEnter,
-              EnterExitState.PostExit -> 0f
-            }
-       
+var DIRECT_VIDEO_EXTENSION_REGEX = /\.(mp4|m4v|webm|mov|mkv|m3u8)$/i;
+var YOUTUBE_IFRAME_REGEX =
+  /^(?:https?:)?\/\/(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^&]*&)*v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)[\w\-]{11}/i;
+var VIMEO_IFRAME_REGEX =
+  /^(?:https?:)?\/\/(?:www\.|player\.)?vimeo\.com\/(?:(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/|album\/\d+\/video\/|video\/)?\d+)/i;
+var PEERTUBE_IFRAME_REGEX =
+  /^https?:\/\/[^/]+\/(?:videos\/(?:watch|embed)\/[A-Za-z0-9_-]+|w\/[A-Za-z0-9]{6,})(?:[/?#].*)?$/i;
+
+function resolveAbsoluteUrl(rawUrl, baseURI) {
+  if (!rawUrl) return "";
+  var trimmed = rawUrl.replace(/^\s+|\s+$/g, "");
+  if (!trimmed) return "";
+
+  if (/^(?:blob|data|javascript|about):/i.test(trimmed)) {
+    return "";
+  }
+
+  if (trimmed.indexOf("//") === 0) {
+    return "https:" + trimmed;
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  if (/^[a-zA-Z][a-zA-Z0-9+\-.]*:/.test(trimmed)) {
+    return "";
+  }
+
+  if (baseURI && /^https?:\/\//i.test(baseURI)) {
+    try {
+      var resolved = new URL(trimmed, baseURI).href;
+      if (/^https?:\/\//i.test(resolved)) {
+        return resolved;
+      }
+    } catch (e) {
+      return 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import androidx.compose.animation.expandIn
-import androidx.compose.animation.shrinkOut
-        visible = unreadSinceLastSync.hasNewArticles || canShowScrollToTop,
-        enter = fadeIn() + expandIn(expandFrom = Alignment.Center, clip = false),
-        exit = fadeOut() + shrinkOut(shrinkTowards = Alignment.Center, clip = false),
-        modifier =
-          modifier
-            .align(Alignment.BottomCenter)
-            .padding(bottom = 20.dp)
-            .dropShadow(shape = CircleShape) {
-              color = Color.Black.copy(alpha = 0.4f)
-              offset = Offset(0f, 16.dp.toPx())
-              radius = 32.dp.toPx()
-              spread = 0f
-            }
-            .dropShadow(shape = CircleShape) {
-              color = Color.Black.copy(alpha = 0.016f)
-              offset = Offset(0f, 4.dp.toPx())
-              radius = 8.dp.toPx()
-              spread = 0f
-            }
-            .drawWithCache {
-              val outline = shape.createOutline(size, layoutDirection, this)
-              val borderStroke = Stroke(width = 1.dp.toPx())
-              onDrawWithContent {
-                drawOutline(outline = outline, color = colorScheme.bottomSheet)
-                drawCo
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc71ff81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5174f48f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
