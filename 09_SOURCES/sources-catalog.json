@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "e9c81599",
+    "sourceVersion": "10f33263",
     "license": "Apache-2.0",
-    "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
-    "lastHarvestedAt": "2026-12-06T06:21:17.424Z",
+    "contentHash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
+    "lastHarvestedAt": "2026-12-07T17:50:46.826Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {
@@ -10133,10 +10133,10 @@
     "repository": "DevExpress/testcafe",
     "platform": "github",
     "sourceUrl": "https://github.com/DevExpress/testcafe",
-    "sourceVersion": "60672f45",
+    "sourceVersion": "7a10d5c1",
     "license": "MIT",
-    "contentHash": "d95034d6b43e7ba10a95bc1967046ab0f5f67ad6e46fd9ffc24047e0ecc6b28a",
-    "lastHarvestedAt": "2026-12-03T11:00:01.178Z",
+    "contentHash": "a7f580e3e2a45a7baa949a8b974008b07c5228943fb856e004b550fb18f4bd8a",
+    "lastHarvestedAt": "2026-12-07T17:50:48.636Z",
     "learningId": "learn-github-devexpress-testcafe"
   },
   "planetable-planet": {

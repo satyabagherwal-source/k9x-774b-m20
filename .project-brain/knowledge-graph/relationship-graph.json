@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T17:29:59.358Z",
+  "updated_at": "2026-12-07T17:51:29.299Z",
   "statistics": {
-    "total_nodes": 811,
+    "total_nodes": 812,
     "total_edges": 304,
     "domain_distribution": {
-      "D": 445,
+      "D": 446,
       "M": 1,
       "H": 180,
       "J": 27,
@@ -18092,6 +18092,28 @@
       ],
       "created_at": "2026-12-07T17:29:59.358Z",
       "updated_at": "2026-12-07T17:29:59.358Z"
+    },
+    "DOM-D-F005DFDE": {
+      "id": "DOM-D-F005DFDE",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): DevExpress/testcafe",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  \n> **Source**: github ([https://github.com/DevExp -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  \n> **Source**: github ([https://github.com/DevExp",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://devexpress-testcafe/devexpress-testcafe-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T17:50:57.687Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (devexpress-testcafe)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-07T17:51:29.299Z",
+      "updated_at": "2026-12-07T17:51:29.299Z"
     }
   },
   "edges": [

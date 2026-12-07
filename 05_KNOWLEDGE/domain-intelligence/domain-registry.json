@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T17:40:42.499Z",
-  "total_records": 3587,
+  "last_updated": "2026-12-07T17:51:31.745Z",
+  "total_records": 3588,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1254,
+      "total": 1255,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1355,7 +1355,8 @@
         "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv",
         "DOM-D-762A77CD",
         "domain_intelligence-research-knowledge-intelligence-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learn",
-        "DOM-D-10A69807"
+        "DOM-D-10A69807",
+        "DOM-D-F005DFDE"
       ]
     },
     "E": {
@@ -16378,8 +16379,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d25ca0648a2732eb264aa7b475e5fc67e33946e142de3e6123c84c22251151d1",
-      "created_at": "2026-12-07T13:08:54.128Z"
+      "content_hash": "e6945d0c8480d22447375321226d25cdfae2a49a44e594204c5b4c4fb58c87d6",
+      "created_at": "2026-12-07T17:51:31.745Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -32638,8 +32639,8 @@
       "title": "Quality & Verification Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-fd-quality-verification-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "7ce708e43aade2c445f321f3ffbe592af5419db187da13293eff616e2cc1e2ea",
-      "created_at": "2026-12-03T18:14:07.573Z"
+      "content_hash": "e1f6c8fc1740b8e13ae2f984dfa9c71335650f6a50aa847fd57b9d927d57944f",
+      "created_at": "2026-12-07T17:50:47.417Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -32647,8 +32648,8 @@
       "title": "Quality & Verification Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-fd-learnings-quality-verification-intelligence-sharkdp-fd-learnings-core.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "16961dcd39c436659afcb1273ae2f6d23b96cc6daea791a20f7b5d4d70398daf",
-      "created_at": "2026-12-03T18:14:23.266Z"
+      "content_hash": "184c2654f271580d6d4737a52eb105190d8a94181657a97659c54df6bba42db3",
+      "created_at": "2026-12-07T17:50:57.213Z"
     },
     "domain_intelligence-content-information-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -49943,8 +49944,8 @@
       "title": "Technical Construction Intelligence: DevExpress/testcafe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-technical-construction-intelligence-devexpress-testcafe-core.md",
       "repository": "DevExpress/testcafe",
-      "content_hash": "ceb4f5d33ae1b07d7392be97c41843053c8b0d28e256f36c37d54625ac459915",
-      "created_at": "2026-12-03T11:00:01.703Z"
+      "content_hash": "7a5f5ecf1d167bd4c3c75932b60b3173ba960b574e085a6d7a39c9d597ab04f7",
+      "created_at": "2026-12-07T17:50:48.940Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant",
@@ -49952,8 +49953,8 @@
       "title": "Technical Construction Intelligence: devexpress-testcafe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-learnings-technical-construction-intelligence-devexpress-tes.md",
       "repository": "devexpress-testcafe-learnings",
-      "content_hash": "cfb7fe7d8f3655c0514752e37ed92d72b31a755cefdb4786f5bd620334e3b596",
-      "created_at": "2026-12-03T11:00:11.466Z"
+      "content_hash": "4c5c7feb38a22927aec175a9357581bca7bfe1ef268d799fa1f34f6cd24481fe",
+      "created_at": "2026-12-07T17:51:30.413Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants",
@@ -62526,6 +62527,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-07T17:29:59.302Z"
+    },
+    "DOM-D-F005DFDE": {
+      "record_id": "DOM-D-F005DFDE",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): DevExpress/testcafe",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  \n> **Source**: github ([https://github.com/DevExpress/testcafe](https://github.com/DevExpress/testcafe))  \n> **Source Version**: `7a10d5c1`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-sy",
+      "content_hash": "c9cb1f4f435d3c58a95e7540b9e63caa77f0ae849a4c9969f0c1e4fe7a9683a7",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  \n> **Source**: github ([https://github.com/DevExp -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  \n> **Source**: github ([https://github.com/DevExp",
+      "provenance": {
+        "source_uri": "project://devexpress-testcafe/devexpress-testcafe-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-07T17:50:57.687Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (devexpress-testcafe)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of devexpress-testcafe"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T17:51:29.259Z"
     }
   }
 }

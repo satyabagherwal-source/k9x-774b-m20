@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T17:40:38.694Z",
-    "lastVerified": "2026-12-07T17:40:38.694Z",
+    "lastChecked": "2026-12-07T17:50:55.945Z",
+    "lastVerified": "2026-12-07T17:50:55.945Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,8 +322,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:07:49.280Z",
-    "lastVerified": "2026-12-07T17:07:49.280Z",
+    "lastChecked": "2026-12-07T17:50:55.936Z",
+    "lastVerified": "2026-12-07T17:50:55.936Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1130,8 +1130,8 @@
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
     "sourceType": "github",
     "technology": "C#",
-    "lastChecked": "2026-12-06T18:43:27.939Z",
-    "lastVerified": "2026-12-06T18:43:27.939Z",
+    "lastChecked": "2026-12-07T17:50:48.623Z",
+    "lastVerified": "2026-12-07T17:50:48.623Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-emberstack-kubernetes-reflector",
@@ -1285,14 +1285,14 @@
     "officialUrl": "https://github.com/sharkdp/fd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T06:21:16.340Z",
-    "lastVerified": "2026-12-06T06:21:16.340Z",
+    "lastChecked": "2026-12-07T17:50:45.241Z",
+    "lastVerified": "2026-12-07T17:50:45.241Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
+    "contentHash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1351,9 +1351,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-07T12:27:41.050Z",
+    "lastChecked": "2026-12-07T17:50:51.105Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-07T12:27:41.050Z"
+    "lastVerified": "2026-12-07T17:50:51.105Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4989,12 +4989,12 @@
     "revisionIdentifier": "80b2ea98"
   },
   "slatedb-slatedb": {
-    "name": "slatedb/slatedb",
+    "name": "slatedb",
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T16:39:53.118Z",
-    "lastVerified": "2026-12-06T16:39:53.118Z",
+    "lastChecked": "2026-12-07T17:50:53.452Z",
+    "lastVerified": "2026-12-07T17:50:53.452Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
@@ -5003,7 +5003,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5918e6f1"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -9198,9 +9199,9 @@
   "nalexn-clean-architecture-swiftui": {
     "name": "clean-architecture-swiftui",
     "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
-    "lastChecked": "2026-12-05T00:05:35.502Z",
+    "lastChecked": "2026-12-07T17:50:45.949Z",
     "revisionIdentifier": "9eca97b8",
-    "lastVerified": "2026-12-05T00:05:35.502Z"
+    "lastVerified": "2026-12-07T17:50:45.949Z"
   },
   "erkamyaman-rust-anything": {
     "name": "erkamyaman/rust-anything",
@@ -11993,14 +11994,14 @@
     "officialUrl": "https://github.com/DevExpress/testcafe",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T10:59:59.721Z",
-    "lastVerified": "2026-12-03T10:59:59.721Z",
+    "lastChecked": "2026-12-07T17:50:47.887Z",
+    "lastVerified": "2026-12-07T17:50:47.887Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-devexpress-testcafe",
-    "contentHash": "d95034d6b43e7ba10a95bc1967046ab0f5f67ad6e46fd9ffc24047e0ecc6b28a",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "a7f580e3e2a45a7baa949a8b974008b07c5228943fb856e004b550fb18f4bd8a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

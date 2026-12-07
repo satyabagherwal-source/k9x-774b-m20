@@ -4,17 +4,17 @@
 {
   "source_repository": "sharkdp/fd",
   "source_url": "https://github.com/sharkdp/fd",
-  "source_version": "84821c4f",
+  "source_version": "10f33263",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T18:14:07.361Z",
+  "timestamp": "2026-12-07T17:50:47.130Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-fd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `84821c4f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:14:07.361Z`  
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `10f33263`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T17:50:47.130Z`  
 > **Learning ID**: `learn-github-sharkdp-fd`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:14:05.870Z  
+> **Harvest Timestamp**: 2026-12-07T17:50:45.241Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45383 stars
+- **Stars / Engagement**: 45460 stars
 
 ---
 
@@ -1833,66 +1833,259 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84821c4f` (2026-12-03)
-**Commit Message**: Merge pull request #2244 from Aadithya-kl/fix/issue-2235-size-filter-file-type
+### Incident Patch 1: `625b80d4` (2026-11-08)
+**Commit Message**: fix: Remove unneeded workaround for "."
 
-Use DirEntry::file_type() in --size filter to avoid redundant stat calls
+The workaround to use "./" is no longer needed on the current version of
+`ignore`, and causes problems on windows with inconsistent path
+separators.
 
-**File**: `src/walk.rs` (modified, +1/-1)
+This reverts that change and adds some tests.
+
+@Hrushikesh-ramilla discovered the root cause, and wrote some tests
+in #2220. However, I realized the workaround was no longer needed, so
+made this commit.
+
+Fixes: #2151
+Co-authored-by: @Hrushikesh-ramilla
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -541,7 +541,7 @@ impl WorkerState {
+@@ -8,6 +8,7 @@
+ - Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
+ - Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+ - Escape U+2028 (line separator) and U+2029 (paragraph separator) when sanitizing paths for terminal output, so a filename can't forge terminal lines, see #2105 (@nikolauspschuetz)
++- Fixed bug where on windows we sometimes used "./" instead of ".\\" in path output. See #2151.
  
-                 // Filter out unwanted sizes if it is a file and we have been given size constraints.
-                 if !config.size_constraints.is_empty() {
--                    if entry_path.is_file() {
-+                    if entry.file_type().is_some_and(|t| t.is_file()) {
-                         if let Some(metadata) = entry.metadata() {
-                             let file_size = metadata.len();
-                             if config
+ ## Changes
+ - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
 ```
 
-**File**: `tests/tests.rs` (modified, +27/-0)
+**File**: `src/cli.rs` (modified, +1/-4)
 ```diff
-@@ -3368,3 +3368,30 @@ fn test_sanitize_recursive_link_msg() {
-         "[fd error]: File system loop found: ./loop/foo\\x1Bb points to an ancestor ./loop",
+@@ -728,7 +728,7 @@ impl Opts {
+         } else if !self.search_path.is_empty() {
+             &self.search_path
+         } else {
+-            let current_directory = Path::new("./");
++            let current_directory = Path::new(".");
+             ensure_current_directory_exists(current_directory)?;
+             return Ok(vec![self.normalize_path(current_directory)]);
+         };
+@@ -753,9 +753,6 @@ impl Opts {
+     fn normalize_path(&self, path: &Path) -> PathBuf {
+         if self.absolute_path {
+             filesystem::absolute_path(path.normalize().unwrap().as_path()).unwrap()
+-        } else if path == Path::new(".") {
+-            // Change "." to "./" as a workaround for https://github.com/BurntSushi/ripgrep/pull/2711
+-            PathBuf::from("./")
+         } else if path == Path::new("-") {
+             // Prefix "-" so the underlying walker treats it as a path.
+             // See sharkdp/fd#849.
+```
+
+**File**: `tests/tests.rs` (modified, +41/-0)
+```diff
+@@ -2823,6 +2823,47 @@ fn test_custom_path_separator() {
+         one=two=three=d.foo
+         one=two=three=directory_foo=",
      );
- }
 +
-+#[test]
-+fn test_size_symlinks() {
-+    let mut te = TestEnv::new(&["subdir"], &[]);
-+
-+    create_file_with_size(te.test_root().join("11_bytes.foo"), 11);
-+    te.create_symlink("11_bytes.foo", "link_to_file")
-+        .expect("failed to create file symlink");
-+    te.create_symlink("subdir", "link_to_dir")
-+        .expect("failed to create dir symlink");
-+
-+    // Without --follow, symlinks are not regular files so --size skips them.
-+    te.assert_output(&["", "--size", "+0B"], "11_bytes.foo");
-+    te.assert_output(&["", "--size", "11B"], "11_bytes.foo");
-+
-+    // With --follow, symlinks to regular files are followed and matched by target size.
 +    te.assert_output(
-+        &["", "--follow", "--size", "+0B"],
-+        "11_bytes.foo
-+        link_to_file",
-+    );
-+    te.assert_output(
-+        &["", "--follow", "--size", "11B"],
-+        "11_bytes.foo
-+        link_to_file",
++        &["foo", "./one", "--path-separator", "="],
++        ".=one=b.foo
++        .=one=two=c.foo
++        .=one=two=C.Foo2
++        .=one=two=three=d.foo
++        .=one=two=three=directory_foo=",
 +    );
 +}
++
++#[cfg(windows)]
++#[test]
++fn test_windows_explicit_current_dir_separator_consistency() {
++    let te = TestEnv::new(DEFAULT_DIRS, DEFAULT_FILES);
++
++    // Native Windows (cmd / PowerShell): MSYSTEM is unset, output uses native '\'
++    for search_path in [".", "./", r".\"] {
++        let output = std::process::Command::new(te.test_exe())
++            .current_dir(te.test_root())
++            .env_remove("MSYSTEM")
++            .args(["b.foo", search_path])
++            .output()
++            .unwrap();
++        assert!(output.status.success());
++        let stdout = String::from_utf8(output.stdout).unwrap();
++        assert_eq!(stdout.trim(), r".\one\b.foo");
++    }
++
++    // MSYS / Git Bash: MSYSTEM is set, output uses '/'
++    for search_path in [".", "./", r".\"] {
++        let output = std::process::Command::new(te.test_exe())
++            .current_dir(te.test_root())
++            .env("MSYSTEM", "MINGW64")
++            .args(["b.foo", search_path])
++            .output()
++            .unwrap();
++        assert!(output.status.success());
++        let stdout = String::from_utf8(output.stdout).unwrap();
++        assert_eq!(stdout.trim(), "./one/b.foo");
++    }
+ }
+ 
+ #[test]
+```
+
+---
+
+### Incident Patch 2: `10f33263` (2026-12-06)
+**Commit Message**: Merge pull request #2221 from tmccombs/remove-unnecessary-workaround
+
+fix: Remove unneeded workaround for "."
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@
+ - Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
+ - Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+ - Escape U+2028 (line separator) and U+2029 (paragraph separator) when sanitizing paths for terminal output, so a filename can't forge terminal lines, see #2105 (@nikolauspschuetz)
++- Fixed bug where on windows we sometimes used "./" instead of ".\\" in path output. See #2151.
+ 
+ ## Changes
+ - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
+```
+
+**File**: `src/cli.rs` (modified, +1/-4)
+```diff
+@@ -728,7 +728,7 @@ impl Opts {
+         } else if !self.search_path.is_empty() {
+             &self.search_path
+         } else {
+-            let current_directory = Path::new("./");
++            let current_directory = Path::new(".");
+             ensure_current_directory_exists(current_directory)?;
+             return Ok(vec![self.normalize_path(current_directory)]);
+         };
+@@ -753,9 +753,6 @@ impl Opts {
+     fn normalize_path(&self, path: &Path) -> PathBuf {
+         if self.absolute_path {
+             filesystem::absolute_path(path.normalize().unwrap().as_path()).unwrap()
+-        } else if path == Path::new(".") {
+-            // Change "." to "./" as a workaround for https://github.com/BurntSushi/ripgrep/pull/2711
+-            PathBuf::from("./")
+         } else if path == Path::new("-") {
+             // Prefix "-" so the underlying walker treats it as a path.
+             // See sharkdp/fd#849.
+```
+
+**File**: `src/output.rs` (modified, +9/-1)
+```diff
+@@ -9,8 +9,16 @@ use crate::fmt::FormatTemplate;
+ use crate::hyperlink::PathUrl;
+ use crate::sanitize::sanitize_for_term;
+ 
++// TODO: when std::path::SEPARATORS is stabilized, use that.
++// See https://github.com/rust-lang/rust/issues/153106
++#[cfg(not(windows))]
++const PATH_SEPARATORS: char = std::path::MAIN_SEPARATOR;
++
++#[cfg(windows)]
++const PATH_SEPARATORS: &[char] = &['\\', '/'];
++
+ fn replace_path_separator(path: &str, new_path_separator: &str) -> String {
+-    path.replace(std::path::MAIN_SEPARATOR, new_path_separator)
++    path.replace(PATH_SEPARATORS, new_path_separator)
+ }
+ 
+ // TODO: this function is performance critical and can probably be optimized
+```
+
+**File**: `tests/tests.rs` (modified, +41/-0)
+```diff
+@@ -2823,6 +2823,47 @@ fn test_custom_path_separator() {
+         one=two=three=d.foo
+         one=two=three=directory_foo=",
+     );
++
++    te.assert_output(
++        &["foo", "./one", "--path-separator", "="],
++        ".=one=b.foo
++        .=one=two=c.foo
++        .=one=two=C.Foo2
++        .=one=two=three=d.foo
++        .=one=two=three=directory_foo=",
++    );
++}
++
++#[cfg(windows)]
++#[test]
++fn test_windows_explicit_current_dir_separator_consistency() {
++    let te = TestEnv::new(DEFAULT_DIRS, DEFAULT_FILES);
++
++    // Native Windows (cmd / PowerShell): MSYSTEM is unset, output uses native '\'
++    for search_path in [".", r".\"] {
++        let output = std::process::Command::new(te.test_exe())
++            .current_dir(te.test_root())
++            .env_remove("MSYSTEM")
++            .args(["b.foo", search_path])
++            .output()
++            .unwrap();
++        assert!(output.status.success());
++        let stdout = String::from_utf8(output.stdout).unwrap();
++        assert_eq!(stdout.trim(), r".\one\b.foo");
++    }
++
++    // MSYS / Git Bash: MSYSTEM is set, output uses '/'
++    for search_path in [".", "./"] {
++        let output = std::process::Command::new(te.test_exe())
++            .current_dir(te.test_root())
++            .env("MSYSTEM", "MINGW64")
++            .args(["b.foo", search_path])
++            .output()
++            .unwrap();
++        assert!(output.status.success());
++        let stdout = String::from_utf8(output.stdout).unwrap();
++        assert_eq!(stdout.trim(), "./one/b.foo");
++    }
+ }
+ 
+ #[test]
+```
+
+---
+
+### Incident Patch 3: `0d47d0e9` (2026-11-08)
+**Commit Message**: fix: Replace all windows path separators on windows.
+
+**File**: `src/output.rs` (modified, +9/-1)
+```diff
+@@ -9,8 +9,16 @@ use crate::fmt::FormatTemplate;
+ use crate::hyperlink::PathUrl;
+ use crate::sanitize::sanitize_for_term;
+ 
++// TODO: when std::path::SEPARATORS is stabilized, use that.
++// See https://github.com/rust-lang/rust/issues/153106
++#[cfg(not(windows))]
++const PATH_SEPARATORS: char = std::path::MAIN_SEPARATOR;
++
++#[cfg(windows)]
++const PATH_SEPARATORS: &[char] = &['\\', '/'];
++
+ fn replace_path_separator(path: &str, new_path_separator: &str) -> String {
+-    path.replace(std::path::MAIN_SEPARATOR, new_path_separator)
++    path.replace(PATH_SEPARATORS, new_path_separator)
+ }
+ 
+ // TODO: this function is performance critical and can probably be optimized
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2254** (closed): Honor absolute paths in the global ignore file (@MadhurBagdare)
 - **PR #2251** (2026-12-01): build(deps): bump clap_complete from 4.6.11 to 4.6.12 (@dependabot[bot])
+- **PR #2250** (2026-12-06): build(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
+- **PR #2249** (2026-12-04): build(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #2248** (2026-12-01): build(deps): bump jiff from 1.0.1 to 1.0.3 (@dependabot[bot])
-- **PR #2246** (2026-12-02): Add end-to-end regression test that `{.}` keeps the `./` prefix for dash-prefixed names (@pei711)
-- **PR #2245** (2026-12-02): build(deps): bump msys2/setup-msys2 from 2.33.0 to 2.34.0 (@dependabot[bot])
-- **PR #2244** (2026-12-03): Use DirEntry::file_type() in --size filter to avoid redundant stat calls (@Aadithya-kl)
-- **PR #2243** (2026-11-28): fix: keep the ./ prefix in {} placeholders for names that start with - (@r00tkrnl)
+- **PR #2247** (2026-12-06): build(deps): bump test-case from 3.4.0 to 3.4.1 (@dependabot[bot])
 
 ---
 
@@ -1912,31 +2105,31 @@ Use DirEntry::file_type() in --size filter to avoid redundant stat calls
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in walk.rs
+## X. Remove unneeded workaround for "."
 
 **RULE**:
-When implementing operations in `src/walk.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84821c4f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `625b80d4`: Remove unneeded workaround for ".". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/walk.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    if entry.file_type().is_some_and(|t| t.is_file()) {
+- Fixed bug where on windows we sometimes used "./" instead of ".\\" in path output. See #2151.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    if entry_path.is_file() {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84821c4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `625b80d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

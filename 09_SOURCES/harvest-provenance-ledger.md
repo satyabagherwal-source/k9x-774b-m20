@@ -16971,3 +16971,6 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `dc4bae36` | Multi-dimensional audit evidence | 2026-12-07T17:40:24.224Z |
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `25fa0004` | Multi-dimensional audit evidence | 2026-12-07T17:40:28.382Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `4a48bc5e` | Multi-dimensional audit evidence | 2026-12-07T17:40:34.908Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `10f33263` | Multi-dimensional audit evidence | 2026-12-07T17:50:46.826Z |
+| `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `7a10d5c1` | Multi-dimensional audit evidence | 2026-12-07T17:50:48.636Z |
+| `learn-dom-d-f005dfde` | `project://devexpress-testcafe` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md` | 2026-12-07T17:51:29.304Z |

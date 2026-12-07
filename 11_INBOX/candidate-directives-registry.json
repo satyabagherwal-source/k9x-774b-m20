@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T17:40:42.228Z",
+  "last_updated": "2026-12-07T17:51:31.469Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-NNCH",
+      "id": "CD-HEA4",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NNCH-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HEA4-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -119772,6 +119772,35 @@
       "source_repo": "freenet-freenet-core",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-08C67C-honour-the-auto-update-opt-out-in-the-po.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-GNN0",
+      "directive_title": "Remove unneeded workaround for \".\"",
+      "source_repo": "sharkdp-fd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GNN0-remove-unneeded-workaround-for.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-2A56BE",
+      "directive_title": "Remove unneeded workaround for \".\"",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-fd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A56BE-remove-unneeded-workaround-for-.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-CE00E7",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CE00E7-bump-version-number.md",
       "staged_date": "2026-12-07"
     }
   ]

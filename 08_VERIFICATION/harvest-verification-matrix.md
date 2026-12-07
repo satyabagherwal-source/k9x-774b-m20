@@ -16938,3 +16938,6 @@
 | `CYCLE-20261207-33FD` | `2026-12-07T17:40:24.217Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`67af025a...`) |
 | `CYCLE-20261207-36MX` | `2026-12-07T17:40:28.377Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`424686c3...`) |
 | `CYCLE-20261207-3BO7` | `2026-12-07T17:40:34.903Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12813` | Yes (`91ef4120...`) |
+| `CYCLE-20261207-GFTW` | `2026-12-07T17:50:46.820Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12814` | Yes (`a5f73b23...`) |
+| `CYCLE-20261207-GH86` | `2026-12-07T17:50:48.630Z` | `DevExpress/testcafe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md` | Yes (`a7f580e3...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T17:51:29.304Z` | `devexpress-testcafe` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F005DFDE` [Domain D] | Yes (`c9cb1f4f...`) |

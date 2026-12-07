@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T11:00:11.071Z",
+  "timestamp": "2026-12-07T17:51:30.245Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-devexpress-testcafe-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [devexpress-testcafe-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T11:00:11.071Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-07T17:51:30.245Z`  
 > **Learning ID**: `LEARN-EVO-devexpress-testcafe-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from devexpress-testcafe-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  
 > **Source**: github ([https://github.com/DevExpress/testcafe](https://github.com/DevExpress/testcafe))  
-> **Source Version**: `60672f45`  
+> **Source Version**: `7a10d5c1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T10:59:59.726Z  
+> **Timestamp**: 2026-12-07T17:50:47.892Z  
 > **Learning ID**: `learn-github-devexpress-testcafe`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/devexpress-testcafe-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DevExpress/testcafe](https://github.com/DevExpress/testcafe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:59:59.721Z  
+> **Harvest Timestamp**: 2026-12-07T17:50:47.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Node.js tool to automate end-to-end web testing.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9892 stars
+- **Stars / Engagement**: 9893 stars
 
 ---
 
@@ -629,11 +629,11 @@ export function parseConfig (str) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8583** (2026-12-03): **build: added permissions for workflows**
-  *Symptoms*: <!-- Thank you for your contribution.  Before making a PR, please read our contributing guidelines at https://github.com/DevExpress/testcafe/blob/master/CONTRIBUTING.md#code-contribution  We recommend creating a *draft* PR, so that you can mark it as 'ready for review' when you are done. -->  ## Purpose _Describe the problem you want to address or the feature you want to implement._  ## Approach _Describe how your changes address the issue or implement the desired functionality in as much detail as possible._  ## References _Provide a link to the existing issue(s), if any._  ## Pre-Merge TODO - [ ] Write tests for your proposed changes - [ ] Make sure that existing tests do not fail 
+- **Issue #8589** (2026-12-07): **fix: account for Firefox overlay scrollbars on Linux in 'Should crop scrollbar' test**
+  *Symptoms*: 
 
-- **Issue #8581** (2026-12-02): **TestCafe fails to initiate tests and remains stuck in the startup loop with the new Chrome version 158.0.8127.38.**
-  *Symptoms*: ### What is your Scenario?  When triggering TestCafe tests, the execution gets stuck at the initialization stage and never proceeds to run the test cases in Chrome.  ### What is the Current behavior?  TestCafe remains stuck in the initialization loop, and test execution never starts.  **Observed Since:** Chrome update to Version **158.0.8127.38.**  ### What is the Expected behavior?  TestCafe should successfully initialize Chrome and start executing the tests.  ### What is the public URL of the test page? (attach your complete example)  **Screenshot:** Attached for reference.  <img width="1134" height="738" alt="Screenshot 2026-12-01 at 12 09 23 PM" src="https://github.com/user-attachments/assets/c81f1b32-8616-4df0-bee6-d6173bbeeb4e" />  ### What is your TestCafe test code?  **Sharing my package json file content:**  `{   "name": "idea_hub_automation_tests",   "version": "1.0.0",   "private": true,   "engines": {     "node": "v24.2.0",     "npm": "11.3.0"   },   "author": "Shivaprasad Reddy Annareddy",   "dependencies": {     "env-cmd": "^10.1.0",     "express": "^4.19.2",     "fast-xml-parser": "^5.5.10",     "nodemailer": "^6.9.14",     "puppeteer": "^22.13.0",     "testcafe-reporter-allure": "^1.0.5",     "uuid": "^11.0.2"   },   "scripts": {     "set-env-dev": "env-cmd -e dev",     "set-env-local": "env-cmd -e local",     "all-tests": "npm run set-env-dev -- testcafe  src/tests -s takeOnFails=true",     "all-tests-local": "npm run set-env-local -- testcafe  src/tests -s t
+- **Issue #8587** (2026-12-07): **Fix: vulnerabilities and release 3.7.9**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -650,8 +650,8 @@ export function parseConfig (str) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60672f45` (2026-12-03)
-**Commit Message**: build: added permissions for workflows (#8583)
+### Incident Patch 1: `2524e261` (2026-12-03)
+**Commit Message**: reverted Add wf permissions (#8585)
 
 <!--
 Thank you for your contribution.
@@ -679,86 +679,87 @@ _Provide a link to the existing issue(s), if any._
 - [ ] Write tests for your proposed changes
 - [ ] Make sure that existing tests do not fail
 
-**File**: `.github/workflows/deploy-to-artifacts.yml` (modified, +3/-0)
+**File**: `.github/workflows/deploy-to-artifacts.yml` (modified, +0/-4)
 ```diff
-@@ -96,6 +96,9 @@ jobs:
+@@ -96,10 +96,6 @@ jobs:
      needs: [build, changes]
      runs-on: ubuntu-latest
      environment: CI
-+    permissions:
-+      contents: read
-+      actions: write
+-    permissions:
+-      contents: read
+-      actions: write
+-      statuses: write
      steps:
        - uses: actions/download-artifact@v4
          with:
 ```
 
-**File**: `.github/workflows/handle-stale.yml` (modified, +4/-0)
+**File**: `.github/workflows/handle-stale.yml` (modified, +0/-4)
 ```diff
-@@ -6,6 +6,10 @@ on:
+@@ -6,10 +6,6 @@ on:
  jobs:
    stale:
      runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
-+      pull-requests: write
+-    permissions:
+-      contents: read
+-      issues: write
+-      pull-requests: write
      steps:
      - uses: actions/stale@v3
        with:
 ```
 
-**File**: `.github/workflows/helper-rebase.yml` (modified, +2/-0)
+**File**: `.github/workflows/helper-rebase.yml` (modified, +0/-2)
 ```diff
-@@ -12,6 +12,8 @@ jobs:
+@@ -12,8 +12,6 @@ jobs:
      name: Rebase
      if: github.event.issue.pull_request && (contains(github.event.comment.body, '/rebase') || contains(github.event.comment.body, '\rebase'))
      runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
+-    permissions:
+-      contents: write
      steps:
        - name: Checkout the latest code
          uses: actions/checkout@v3
 ```
 
-**File**: `.github/workflows/no-response.yml` (modified, +3/-0)
+**File**: `.github/workflows/no-response.yml` (modified, +0/-3)
 ```diff
-@@ -12,6 +12,9 @@ on:
+@@ -12,9 +12,6 @@ on:
  jobs:
    noResponse:
      runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
+-    permissions:
+-      contents: read
+-      issues: write
      steps:
        - uses: lee-dohm/no-response@v0.5.0
          with:
 ```
 
-**File**: `.github/workflows/release-commenter.yml` (modified, +3/-0)
+**File**: `.github/workflows/release-commenter.yml` (modified, +0/-3)
 ```diff
-@@ -5,6 +5,9 @@ on:
+@@ -5,9 +5,6 @@ on:
  jobs:
    release:
      runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      issues: write
+-    permissions:
+-      contents: read
+-      issues: write
  
      steps:
        - uses: apexskier/github-release-commenter@v1
 ```
 
-**File**: `.github/workflows/request-deploy.yml` (modified, +4/-0)
+**File**: `.github/workflows/request-deploy.yml` (modified, +0/-4)
 ```diff
-@@ -30,6 +30,10 @@ jobs:
+@@ -30,10 +30,6 @@ jobs:
      environment: CI
      needs: authenticate
      if: ${{ !cancelled() && (needs.authenticate.result == 'success' || needs.authenticate.result == 'skipped') }}
-+    permissions:
-+      contents: read
-+      actions: write
-+      pull-requests: read
+-    permissions:
+-      contents: read
+-      actions: write
+-      pull-requests: read
      
      steps:
        - name: Request Deployment
@@ -766,161 +767,159 @@ _Provide a link to the existing issue(s), if any._
 
 ---
 
-### Incident Patch 2: `eded2433` (2026-12-02)
-**Commit Message**: fix: do not share a new temp directory locked by another browser (#8580)
+### Incident Patch 2: `e54c3dcc` (2026-12-03)
+**Commit Message**: fix: attempt to fix Deploy To Artifacts (#8584)
+
+<!--
+Thank you for your contribution.
+
+Before making a PR, please read our contributing guidelines at
+
+https://github.com/DevExpress/testcafe/blob/master/CONTRIBUTING.md#code-contribution
+
+We recommend creating a *draft* PR, so that you can mark it as 'ready
+for review' when you are done.
+-->
+
+## Purpose
+_Describe the problem you want to address or the feature you want to
+implement._
+
+## Approach
+_Describe how your changes address the issue or implement the desired
+functionality in as much detail as possible._
+
+## References
+_Provide a link to the existing issue(s), if any._
+
+## Pre-Merge TODO
+- [ ] Write tests for your proposed changes
+- [ ] Make sure that existing tests do not fail
+
+**File**: `.github/workflows/deploy-to-artifacts.yml` (modified, +1/-0)
+```diff
+@@ -99,6 +99,7 @@ jobs:
+     permissions:
+       contents: read
+       actions: write
++      statuses: write
+     steps:
+       - uses: actions/download-artifact@v4
+         with:
+```
+
+---
+
+### Incident Patch 3: `7a10d5c1` (2026-12-07)
+**Commit Message**: Fix: vulnerabilities and release 3.7.9 (#8587)
 
 Co-authored-by: adil.rakhaliyev <[REDACTED_EMAIL]>
 
-**File**: `src/browser/provider/built-in/dedicated/chrome/build-chrome-args.js` (modified, +1/-1)
+**File**: `package-lock.json` (modified, +13/-13)
 ```diff
-@@ -3,7 +3,7 @@ export const CONTAINERIZED_CHROME_FLAGS = ['--no-sandbox', '--disable-dev-shm-us
- export function buildChromeArgs ({ config, cdpPort, platformArgs, tempProfileDir, isContainerized, isNativeAutomation, browserName }) {
-     const headlessMode = ['chrome', 'chromium'].includes(browserName) ? '--headless=new' : '--headless';
-     const defaultArgs  = [
--        '--disable-features=LocalNetworkAccessChecks',
-+        '--disable-features=LocalNetworkAccessChecks,DeprecateUnload,DeprecateUnloadByBucket',
-         '--disable-search-engine-choice-screen',
-         '--disable-component-extensions-with-background-pages',
-         '--allow-pre-commit-input',
+@@ -1,12 +1,12 @@
+ {
+   "name": "testcafe",
+-  "version": "3.7.8",
++  "version": "3.7.9",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "testcafe",
+-      "version": "3.7.8",
++      "version": "3.7.9",
+       "license": "MIT",
+       "dependencies": {
+         "@babel/core": "^7.23.2",
+@@ -5721,9 +5721,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
+@@ -10018,17 +10018,17 @@
+       "license": "ISC"
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.1",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.1.tgz",
+-      "integrity": "sha512-t+Vn6DX4wPCxS23y03C0uhF7S1jpi1GfqPrnlEipCJaA2ykiNbMkVlDutZtmvLfRcUN6R8AYVlzTsQrT4RZoLQ==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.1",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -14127,9 +14127,9 @@
+       "license": "ISC"
+     },
+     "node_modules/ws": {
+-      "version": "7.5.13",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
 ```
 
-**File**: `src/utils/temp-directory/index.js` (modified, +18/-4)
+**File**: `package.json` (modified, +3/-3)
 ```diff
-@@ -6,6 +6,7 @@ import tmp from 'tmp';
- import makeDir from 'make-dir';
- import LockFile from './lockfile';
- import cleanupProcess from './cleanup-process';
-+import delay from '../delay';
- import { readDir } from '../../utils/promisified-functions';
- 
- 
-@@ -15,6 +16,9 @@ const DEFAULT_NAME_PREFIX    = 'tmp';
- const USED_TEMP_DIRS         = {};
- const DEBUG_LOGGER           = debug('testcafe:utils:temp-directory');
- 
-+const MAX_NEW_TMP_DIR_ATTEMPTS = 10;
-+const NEW_TMP_DIR_RETRY_DELAY  = 100;
-+
- export default class TempDirectory {
-     constructor (namePrefix) {
-         this.namePrefix = namePrefix || DEFAULT_NAME_PREFIX;
-@@ -49,13 +53,23 @@ export default class TempDirectory {
+@@ -2,7 +2,7 @@
+   "name": "testcafe",
+   "description": "Automated browser testing for the modern web development stack.",
+   "license": "MIT",
+-  "version": "3.7.8",
++  "version": "3.7.9",
+   "author": {
+     "name": "Developer Express Inc.",
+     "url": "https://www.devexpress.com/"
+@@ -228,14 +228,14 @@
+   },
+   "overrides": {
+     "@typescript-eslint/typescript-estree": {
+-      "minimatch": "11.0.1"
++      "minimatch": "^11.0.10"
+     },
+     "glob": "8.1.0",
+     "tmp": "$tmp",
+     "mocha": {
+       "serialize-javascript": "^7.0.5",
+       "diff": "^8.0.0",
+-      "minimatch": "11.0.1"
++      "minimatch": "^11.0.10"
      }
- 
-     async _createNewTmpDir () {
--        this.path = tmp.tmpNameSync({ tmpdir: TempDirectory.TEMP_DIRECTORIES_ROOT, prefix: this.namePrefix + '-' });
-+        for (let attempt = 1; attempt <= MAX_NEW_TMP_DIR_ATTEMPTS; attempt++) {
-+            if (attempt > 1)
-+                await delay(NEW_TMP_DIR_RETRY_DELAY);
-+
-+            this.path = tmp.tmpNameSync({ tmpdir: TempDirectory.TEMP_DIRECTORIES_ROOT, prefix: this.namePrefix + '-' });
-+
-+            await makeDir(this.path);
- 
--        await makeDir(this.path);
-+            this.lockFile = new LockFile(this.path);
- 
--        this.lockFile = new LockFile(this.path);
-+            if (this.lockFile.init())
-+                return;
-+
-+            DEBUG_LOGGER('Failed to lock new temp directory: ', this.path);
-+        }
- 
--        this.lockFile.init();
-+        throw new Error(`Failed to create a locked temp directory in ${TempDirectory.TEMP_DIRECTORIES_ROOT} after ${MAX_NEW_TMP_DIR_ATTEMPTS} attempts.`);
-     }
- 
-     _disposeSync () {
-```
-
-**File**: `test/server/util-test.js` (modified, +62/-0)
-```diff
-@@ -4,6 +4,7 @@ const EventEmitter                     = require('events');
- const Module                           = require('module');
- const fs                               = require('fs');
- const del                              = require('del');
-+const makeDir                          = require('make-dir');
- const osFamily                         = require('os-family');
- const { expect }                       = require('chai');
- const { noop }                         = require('lodash');
-@@ -276,6 +277,67 @@ describe('Utils', () => {
-                 });
-         });
- 
-+        it('Should not use a new temp directory locked by another TempDirectory', async () => {
-+            let lockedDir = null;
-+
-+            const RacingTempDirectory = proxyquire('../../lib/utils/temp-directory', {
-+                'make-dir': async dirPath => {
-+                    await makeDir(dirPath);
-+
-+                    if (dirPath !== TMP_ROOT && !lockedDir) {
-+                        lockedDir = dirPath;
-+
-+                        fs.writeFileSync(path.join(dirPath, '.testcafe-lockfile'), '');
-+                    }
-+                },
-+            });
-+
-+            RacingTempDirectory.TEMP_DIRECTORIES_ROOT = TMP_ROOT;
-+
-+            const tempDir = await RacingTempDirectory.createDirectory();
-+
-+            expect(lockedDir).not.eql(null);
-+            expect(tempDir.path).not.eql(lockedDir);
-+
-+            await tempDir.dispose();
-+        });
-+
-+        it('Should stop creating new temp directories after the attempt limit', async () => {
-+            const createdDirs = [];
-+            let delayCalls    = 0;
-+            let error         = null;
-+
-+            const LockedTempDirectory = proxyquire('../../lib/utils/temp-directory', {
-+                'make-dir': async dirPath => {
-+                    await makeDir(dirPath);
-+
-+                    if (dirPath !== TMP_ROOT) {
-+                        createdDirs.push(dirPath);
-+
-+                        fs.writeFileSync(path.join(dirPath, '.testcafe-lockfile'), '');
-+                    }
-+                },
-+
-+                '../delay': async () => {
-+                    delayCalls++;
-+                },
-+            });
-+
-+            LockedTempDirectory.TEMP_DIRECTORIES_ROOT = TMP_ROOT;
-+
-+            try {
-+                await LockedTempDirectory.createDirectory();
-+            }
-+            catch (e) {
-+                error = e;
-+            }
-+
-+            expect(error).not.eql(null);
-+            expect(error.message).contains('after 10 attempts');
-+            expect(createdDirs.length).eql(10);
-+            expect(delayCalls).eql(9);
-+        });
-+
-         it('Should remove temp directories after asynchronous disposal', function () {
-             const tempDir = new TempDirectory();
- 
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8589** (2026-12-07): fix: account for Firefox overlay scrollbars on Linux in 'Should crop scrollbar' test (@Bayheck)
+- **PR #8587** (2026-12-07): Fix: vulnerabilities and release 3.7.9 (@Bayheck)
+- **PR #8586** (2026-12-03): Add wf permissions (@Aleksey28)
+- **PR #8585** (2026-12-03): reverted Add wf permissions (@Aleksey28)
+- **PR #8584** (2026-12-03): fix: attempt to fix Deploy To Artifacts (@Aleksey28)
 - **PR #8583** (2026-12-03): build: added permissions for workflows (@Aleksey28)
-- **PR #8580** (2026-12-02): fix: do not share a new temp directory locked by another browser (@Bayheck)
-- **PR #8577** (2026-11-26): fixed publishing workflow (@Aleksey28)
-- **PR #8576** (2026-11-26): build: updated testcafe version (@Aleksey28)
-- **PR #8575** (2026-11-25): fix: fixed clearing storage by origin in CDP (@Aleksey28)
-- **PR #8572** (2026-11-11): Remove gulp-ll-next depemdency (@aleks-pro)
 
 ---
 
@@ -934,39 +933,6 @@ Co-authored-by: adil.rakhaliyev <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. build: added permissions for workflows
-
-**RULE**:
-When implementing operations in `.github/workflows/deploy-to-artifacts.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DevExpress/testcafe. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `60672f45`: build: added permissions for workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-to-artifacts.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```javascript
-// Verified production-grade fix pattern:
-    permissions:
-      contents: read
-      actions: write
-```
-
-**NEGATIVE CONSTRAINT**:
-```javascript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60672f45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

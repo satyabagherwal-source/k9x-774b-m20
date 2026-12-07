@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-07T17:30:00.812Z",
+  "updated_at": "2026-12-07T17:51:29.691Z",
   "stats": {
-    "total_discovered": 15431,
-    "approved_pending_harvest": 14669,
+    "total_discovered": 15434,
+    "approved_pending_harvest": 14672,
     "harvested_count": 0,
     "rejected_count": 762,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14668,
+      "COMMUNITY_AND_EXPERT": 14671,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -334178,6 +334178,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-6063E216D28D": {
+      "id": "SRC-6063E216D28D",
+      "url": "https://github.com/BurntSushi/ripgrep/pull/2711",
+      "title": "https://github.com/BurntSushi/ripgrep/pull/2711",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:50:56.443Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-65188C804F23": {
+      "id": "SRC-65188C804F23",
+      "url": "https://github.com/rust-lang/rust/issues/153106",
+      "title": "https://github.com/rust-lang/rust/issues/153106",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:50:56.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-DE9B299B380A": {
+      "id": "SRC-DE9B299B380A",
+      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.1.tgz",
+      "title": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-07T17:51:29.691Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
       }
     }
   }
