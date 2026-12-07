@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T02:03:26.483Z",
+  "last_updated": "2026-12-07T02:29:23.408Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
-      "verified_at": "2026-12-05T01:17:49.835Z",
+      "content_hash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
+      "verified_at": "2026-12-07T02:29:23.408Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:17:49.835Z"
+      "last_updated": "2026-12-07T02:29:23.408Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",

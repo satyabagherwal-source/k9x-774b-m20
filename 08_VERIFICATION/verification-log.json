@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-RJJF",
-    "timestamp": "2026-12-05T01:08:18.219Z",
-    "repository": "oracle-devrel/oracle-ai-developer-hub",
-    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "31c9d32eb0d11d6c72efe5c6843226abfbc8b202e14e37d3a76b23e7e4b2cab8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-RJJO",
     "timestamp": "2026-12-05T01:08:18.228Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7475,21 @@
     "repository": "kividbio/kividb",
     "learningId": "learn-github-kividbio-kividb",
     "contentHash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-JIV6",
+    "timestamp": "2026-12-07T02:29:23.394Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

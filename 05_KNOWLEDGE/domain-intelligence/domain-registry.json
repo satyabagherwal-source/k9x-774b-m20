@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T02:14:20.029Z",
+  "last_updated": "2026-12-07T02:29:30.483Z",
   "total_records": 3548,
   "domains": {
     "A": {
@@ -9363,8 +9363,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "0484458308a2bd2608f06aecf4803cd03277ae77e55a3635222034114ff8c25a",
-      "created_at": "2026-12-07T01:01:22.366Z"
+      "content_hash": "77d8da4776671ff516e2de72ccc5e37ba03af2774fcfc654716ccf3222869aaa",
+      "created_at": "2026-12-07T02:29:30.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10281,8 +10281,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d26ae49045d9e7b4fb0085a1fd8cc24c79a68d931e4618e8b73cbfc3372374fe",
-      "created_at": "2026-12-07T01:53:14.279Z"
+      "content_hash": "775968c4ea7b6c37fa243c02fb797df1619ae105f55aa5b94a6f99912a9063d4",
+      "created_at": "2026-12-07T02:29:29.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -24311,8 +24311,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "066e6797d247210bbd0a579cb119fddb74022bd8f6b0f852c7d7bf3cd4e9e4d8",
-      "created_at": "2026-12-05T01:17:50.340Z"
+      "content_hash": "fc9147ea2ef5dfb25a10aadc969430665b065b0e81bec7c7b62eed4be04628dc",
+      "created_at": "2026-12-07T02:29:23.978Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -24338,8 +24338,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "c43b3e183b9521550e215658bcd8bea71a06f74830615b794e559d06a754b80f",
-      "created_at": "2026-12-05T01:17:56.430Z"
+      "content_hash": "d2987fe270f8e62b56f830c0b8ac9df097008927e86f0f86da8f2bbf80f757f3",
+      "created_at": "2026-12-07T02:29:28.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",

@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "ac52459b",
+    "sourceVersion": "d4c6b79c",
     "license": "Apache-2.0",
-    "contentHash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
-    "lastHarvestedAt": "2026-12-05T01:17:49.829Z",
+    "contentHash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
+    "lastHarvestedAt": "2026-12-07T02:29:23.399Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {

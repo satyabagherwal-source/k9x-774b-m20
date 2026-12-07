@@ -1,21 +1,20 @@
 {
   "apache-shardingsphere": {
-    "name": "shardingsphere",
+    "name": "apache/shardingsphere",
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-06T00:00:40.642Z",
-    "lastVerified": "2026-12-06T00:00:40.642Z",
+    "lastChecked": "2026-12-07T02:29:21.790Z",
+    "lastVerified": "2026-12-07T02:29:21.790Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
+    "contentHash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ac52459b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
@@ -29,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T02:14:16.104Z",
-    "lastVerified": "2026-12-07T02:14:16.104Z",
+    "lastChecked": "2026-12-07T02:29:26.999Z",
+    "lastVerified": "2026-12-07T02:29:26.999Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -209,9 +208,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-06T20:40:14.008Z",
+    "lastChecked": "2026-12-07T02:29:15.196Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-06T20:40:14.008Z"
+    "lastVerified": "2026-12-07T02:29:15.196Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -234,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-07T01:41:22.772Z",
+    "lastChecked": "2026-12-07T02:29:20.210Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-07T01:41:22.772Z"
+    "lastVerified": "2026-12-07T02:29:20.211Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -3894,9 +3893,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-06T01:40:38.169Z",
+    "lastChecked": "2026-12-07T02:29:12.738Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-06T01:40:38.169Z"
+    "lastVerified": "2026-12-07T02:29:12.738Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -5512,9 +5511,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-04T06:26:44.105Z",
+    "lastChecked": "2026-12-07T02:29:10.225Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-04T06:26:44.105Z"
+    "lastVerified": "2026-12-07T02:29:10.225Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -6699,9 +6698,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-05T18:19:26.855Z",
+    "lastChecked": "2026-12-07T02:29:05.229Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-05T18:19:26.855Z"
+    "lastVerified": "2026-12-07T02:29:05.229Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -10353,9 +10352,9 @@
   "ugolbck-seofordev": {
     "name": "seofordev",
     "officialUrl": "https://github.com/ugolbck/seofordev",
-    "lastChecked": "2026-12-02T22:16:28.051Z",
+    "lastChecked": "2026-12-07T02:29:07.734Z",
     "revisionIdentifier": "d791e6dd",
-    "lastVerified": "2026-12-02T22:16:28.051Z"
+    "lastVerified": "2026-12-07T02:29:07.734Z"
   },
   "touchlab-droidconkotlin": {
     "name": "DroidconKotlin",
