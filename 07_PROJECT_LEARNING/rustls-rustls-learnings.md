@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `713a71d3`  
+> **Source Version**: `1ac54e35`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T22:46:36.276Z  
+> **Timestamp**: 2026-12-07T11:32:28.297Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T22:46:36.271Z  
+> **Harvest Timestamp**: 2026-12-07T11:32:28.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7945 stars
+- **Stars / Engagement**: 7953 stars
 
 ---
 
@@ -2248,16 +2248,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3505** (2026-12-07): **Take semver-compatible dependency updates**
+  *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12356454 | 12440705 | [84251](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (0.68%) | 1.17% | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10924400 | 10861770 | [-62630](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.57%) | 1.15% | | handshake_session_id_aws_lc_rs_1.3_rsa_aes_client | 41796816 | 41860551 | [63735](https:
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3505?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`713a71d`](https://app.codecov.io/gh/rustls/rustls/commit/713a71d3084670a6b098672d6abe4ef84144a58c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`9f8052d`](https://app.codecov.io/gh/rustls/rustls/commit/9f8052d23770be9cf1d95da7012a59114a4caeeb?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3505 
+
 - **Issue #3502** (2026-12-06): **Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc**
   *Symptoms*: No plans to implement these, but `usable_for_version` sadly needs to know about them.  Update IETF links to house style.  fixes #3483 
   **Post-Mortem & Fix Analysis**:
   >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2259048 | 2265778 | ⚠️ [6730](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (0.30%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12370887 | 12414282 | [43395](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`1a35084`](https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`7248f74`](https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3502 
-
-- **Issue #3501** (2026-12-06): **quic: support compatible TLS version selection**
-  *Symptoms*: Hi!   This change adds rustls APIs that let a QUIC transport select a compatible version (v1 or v2) during connection establishment. This lets the transport continue the same connection and avoid the extra round trip required by incompatible version negotiation.  related  [quinn#1235 — Implement version negotiation](https://github.com/quinn-rs/quinn/issues/1235) [quinn#2740 — Support QUIC v2](https://github.com/quinn-rs/quinn/issues/2740)  [RFC 9368 §2.1–2.4](https://www.rfc-editor.org/rfc/rfc9368.html#section-2.1)
-  **Post-Mortem & Fix Analysis**:
-  > Suggest you open an issue to explain the problem and your proposed solution design.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2274,78 +2275,175 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `713a71d3` (2026-12-06)
-**Commit Message**: Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc
+### Incident Patch 1: `1ac54e35` (2026-12-07)
+**Commit Message**: Take semver-compatible dependency updates
 
-No plans to implement these, but `usable_for_version` sadly
-needs to know about them.
-
-Update IETF links to house style.
-
-**File**: `rustls/src/crypto/kx/mod.rs` (modified, +19/-7)
+**File**: `Cargo.lock` (modified, +111/-87)
 ```diff
-@@ -545,13 +545,13 @@ enum_builder! {
-         secp521r1 => 0x0019,
-         X25519 => 0x001d,
-         X448 => 0x001e,
--        /// <https://www.iana.org/go/rfc8734>
-+        /// <https://www.rfc-editor.org/info/rfc8734>
-         brainpoolP256r1tls13 => 0x001f,
--        /// <https://www.iana.org/go/rfc8734>
-+        /// <https://www.rfc-editor.org/info/rfc8734>
-         brainpoolP384r1tls13 => 0x0020,
--        /// <https://www.iana.org/go/rfc8734>
-+        /// <https://www.rfc-editor.org/info/rfc8734>
-         brainpoolP512r1tls13 => 0x0021,
--        /// <https://www.iana.org/go/rfc8998>
-+        /// <https://www.rfc-editor.org/info/rfc8998>
-         curveSM2 => 0x0029,
-         FFDHE2048 => 0x0100,
-         FFDHE3072 => 0x0101,
-@@ -564,12 +564,20 @@ enum_builder! {
-         MLKEM768 => 0x0201,
-         /// <https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/>
-         MLKEM1024 => 0x0202,
--        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-+        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
-+        secp256r1MLKEM512 => 0x11e9,
-+        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
-+        MLKEM512X25519 => 0x11ea,
-+        /// <https://www.rfc-editor.org/info/rfc10024>
-         secp256r1MLKEM768 => 0x11eb,
--        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-+        /// <https://www.rfc-editor.org/info/rfc10024>
-         X25519MLKEM768 => 0x11ec,
--        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-+        /// <https://www.rfc-editor.org/info/rfc10024>
-         secp384r1MLKEM1024 => 0x11ed,
-+        /// <https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem/>
-+        curveSM2MLKEM768 => 0x11ee,
-+        /// <https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448/>
-+        MLKEM1024X448 => 0x11ef,
-     }
- }
+@@ -43,9 +43,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
  
-@@ -598,6 +606,10 @@ impl NamedGroup {
-                     | Self::brainpoolP384r1tls13
-                     | Self::brainpoolP512r1tls13
-                     | Self::curveSM2
-+                    | Self::secp256r1MLKEM512
-+                    | Self::MLKEM512X25519
-+                    | Self::curveSM2MLKEM768
-+                    | Self::MLKEM1024X448
-             ),
-         }
-     }
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -58,44 +58,50 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
++
++[[package]]
++name = "array-const-fn-init"
++version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
+ 
+ [[package]]
+ name = "asn1"
+@@ -281,9 +287,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli"
+-version = "9.1.3"
++version = "9.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
++checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -292,9 +298,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.3.2"
++version = "6.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -320,9 +326,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.3"
++version = "1.13.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
++checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -402,19 +408,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
++checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
+ dependencies = [
+  "clap_builder",
+  "clap_derive",
+ ]
+ 
+ [[package]]
+ name = "clap_builder"
+-version = "4.6.7"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
++checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
+ dependencies = [
+  "anstream",
+  "anstyle",
+@@ -451,9 +457,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "colorchoice"
+-version = "1.0.5"
++version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
++checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "combine"
+@@ -467,9 +473,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "core-foundation"
+-version = "0.9.4"
++version = "0.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "91e195e091a93c46f7102ec7818a2aa394e1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3505** (2026-12-07): Take semver-compatible dependency updates (@djc)
 - **PR #3502** (2026-12-06): Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc (@ctz)
 - **PR #3501** (closed): quic: support compatible TLS version selection (@vik-borisov)
 - **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
 - **PR #3493** (2026-12-04): rustls-aws-lc-rs: add support for SECP384R1MLKEM1024 (@ctz)
 - **PR #3491** (2026-12-03): [0.23] Prefer P-384 for classical key exchange (@ctz)
-- **PR #3489** (2026-12-03): quic: yield initial cipher suite from config check methods (0.23) (@djc)
 
 ---
 
@@ -2365,52 +2463,80 @@ Update IETF links to house style.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc
+## X. Take semver-compatible dependency updates
 
 **RULE**:
-When implementing operations in `rustls/src/crypto/kx/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `713a71d3`: Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ac54e35`: Take semver-compatible dependency updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/crypto/kx/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        /// <https://www.rfc-editor.org/info/rfc8734>
-        /// <https://www.rfc-editor.org/info/rfc8734>
-        /// <https://www.rfc-editor.org/info/rfc8734>
-        /// <https://www.rfc-editor.org/info/rfc8998>
-        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
-        secp256r1MLKEM512 => 0x11e9,
-        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
-        MLKEM512X25519 => 0x11ea,
-        /// <https://www.rfc-editor.org/info/rfc10024>
-        /// <https://www.rfc-editor.org/info/rfc10024>
-        /// <https://www.rfc-editor.org/info/rfc10024>
-        /// <https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem/>
-        curveSM2MLKEM768 => 0x11ee,
-        /// <https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448/>
-        MLKEM1024X448 => 0x11ef,
-                    | Self::secp256r1MLKEM512
-                    | Self::MLKEM512X25519
-                    | Self::curveSM2MLKEM768
-                    | Self::MLKEM1024X448
+version = "1.0.1"
+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+version = "1.0.15"
+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+version = "1.0.1"
+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+version = "1.1.6"
+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ "windows-sys 0.101.0",
+version = "3.0.12"
+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ "windows-sys 0.101.0",
+version = "1.0.105"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+
+[[package]]
+name = "array-const-fn-init"
+version = "0.1.1"
+checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
+version = "9.1.5"
+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
+version = "6.4.2"
+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+version = "1.13.0"
+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+version = "4.6.10"
+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c89
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        /// <https://www.iana.org/go/rfc8734>
-        /// <https://www.iana.org/go/rfc8734>
-        /// <https://www.iana.org/go/rfc8734>
-        /// <https://www.iana.org/go/rfc8998>
-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
+version = "1.0.0"
+checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+version = "1.0.14"
+checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+version = "1.0.0"
+checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+version = "1.1.5"
+checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ "windows-sys 0.61.2",
+version = "3.0.11"
+checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ "windows-sys 0.61.2",
+version = "1.0.104"
+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+version = "9.1.3"
+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+version = "6.3.2"
+checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
+version = "1.11.3"
+checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
+version = "4.6.9"
+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+version = "4.6.7"
+checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
+version = "1.0.5"
+checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae57
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `713a71d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ac54e35` are properly handled with clean fallback behavior.

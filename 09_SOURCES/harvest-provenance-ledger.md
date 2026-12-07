@@ -16880,3 +16880,6 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `d98e9b53` | Multi-dimensional audit evidence | 2026-12-07T11:01:46.566Z |
 | `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `d21794dd` | Multi-dimensional audit evidence | 2026-12-07T11:18:42.978Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `77328c75` | Multi-dimensional audit evidence | 2026-12-07T11:18:45.344Z |
+| `learn-github-axios-axios` | `https://github.com/axios/axios` | `1ac7a189` | Multi-dimensional audit evidence | 2026-12-07T11:32:23.154Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `3996a5a3` | Multi-dimensional audit evidence | 2026-12-07T11:32:23.663Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `1ac54e35` | Multi-dimensional audit evidence | 2026-12-07T11:32:30.240Z |

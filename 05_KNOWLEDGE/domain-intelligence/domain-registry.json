@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T11:18:54.162Z",
+  "last_updated": "2026-12-07T11:32:42.327Z",
   "total_records": 3561,
   "domains": {
     "A": {
@@ -18209,8 +18209,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "90fae2b57878053ab2a30b9a3763cc10b6d7710521d8097cd723572f95861852",
-      "created_at": "2026-12-06T00:57:23.119Z"
+      "content_hash": "2fba4e474ac54f84d78e4543337353768882afa1673a3691abfe8f46a2dde315",
+      "created_at": "2026-12-07T11:32:24.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -18269,8 +18269,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "8201dd5b46d67e6d2fcb601be956453d2604a48488bc0204306720c8eb31bc1c",
-      "created_at": "2026-12-06T00:57:38.986Z"
+      "content_hash": "d953fe357e816d84238f698fbf61260792a3269949e3a443e128d0667e50d786",
+      "created_at": "2026-12-07T11:32:36.635Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -25819,8 +25819,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "b59b46fa6a719f7b0ede749efcf1c44fef4e51fe63eb75f050786fe2257058bf",
-      "created_at": "2026-12-06T22:46:38.243Z"
+      "content_hash": "e4cd42f784cb5e043b5c19883b3b8808e4b6e58fc2a04a505b8d764dd18adb69",
+      "created_at": "2026-12-07T11:32:31.011Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25837,8 +25837,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "7e4dd77280f0f408cbe920e2893e3384f5e584b5e88b2f62f181e51525c621c2",
-      "created_at": "2026-12-06T22:46:45.958Z"
+      "content_hash": "71a7824b449c21687e824832f403e66aa11b9be1a1483bf8f781f4044cbd5974",
+      "created_at": "2026-12-07T11:32:42.327Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -26275,8 +26275,8 @@
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "repository": "axios/axios",
-      "content_hash": "6493aef173667bb4c003be72912a05717c76135ef10ae2cfc8a9a0f19aec9cf7",
-      "created_at": "2026-12-03T04:44:19.201Z"
+      "content_hash": "3ba56eebbe7a9e618b363406fd00c317163aee9e992a003d1b90cea0f8050161",
+      "created_at": "2026-12-07T11:32:24.091Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants",
@@ -26284,8 +26284,8 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-learnings-technical-construction-intelligence-axios-axios-learnings-.md",
       "repository": "axios-axios-learnings",
-      "content_hash": "78e89f73470067a0f87586cc5c3e2463ea95a82cae9d4f660f6cf8ba75ba2c79",
-      "created_at": "2026-12-03T04:44:36.732Z"
+      "content_hash": "d2c8c636a161b29f68de3441fe5da51e2a8ee6e440aa7ad2741fb67cfe2aae03",
+      "created_at": "2026-12-07T11:32:39.067Z"
     },
     "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants",

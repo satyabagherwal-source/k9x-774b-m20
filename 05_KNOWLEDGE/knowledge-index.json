@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T11:18:54.605Z",
+  "last_updated": "2026-12-07T11:32:42.723Z",
   "total_verified_learnings": 9247,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31870,
+  "total_items": 31878,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240305,8 +240305,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "09e8c94b",
-      "content_hash": "2b1a9e5d1639b9614909bd7733900a53f1178ac1c0ebbcbcffc2e08673b28cad",
+      "source_version": "3996a5a3",
+      "content_hash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -240389,6 +240389,11 @@
           "number": 12501,
           "title": "Remove the last nested event loop ticks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12742,
+          "title": "fix races in HTTP/3, zlib, readdir and HTML tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240396,7 +240401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:57:22.274Z",
+      "verified_at": "2026-12-07T11:32:23.173Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240412,10 +240417,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "09e8c94b",
-      "content_hash": "90fae2b57878053ab2a30b9a3763cc10b6d7710521d8097cd723572f95861852",
+      "source_version": "3996a5a3",
+      "content_hash": "2fba4e474ac54f84d78e4543337353768882afa1673a3691abfe8f46a2dde315",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:57:23.119Z"
+      "persisted_at": "2026-12-07T11:32:24.625Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -240424,10 +240429,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "09e8c94b",
-      "content_hash": "c9148dd7a4b24c9a18f94703cf253982d702346eaeacb6ff8f85dd4e5d3a4470",
+      "source_version": "3996a5a3",
+      "content_hash": "6cec163c41e75ea7d1a290319b633eeac33823a9a7476952a7b3445592f55c7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:57:23.361Z"
+      "persisted_at": "2026-12-07T11:32:25.001Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -240476,9 +240481,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "8201dd5b46d67e6d2fcb601be956453d2604a48488bc0204306720c8eb31bc1c",
+      "content_hash": "d953fe357e816d84238f698fbf61260792a3269949e3a443e128d0667e50d786",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:57:38.986Z"
+      "persisted_at": "2026-12-07T11:32:36.635Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -240488,9 +240493,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "c14b7bd877617639c51164e1b72f5e306a208c0588b425452e17ecfecafba3af",
+      "content_hash": "27db642083841241af9802fa36d704d357faf0eabc585e65bfe256fef8e5380c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:57:39.222Z"
+      "persisted_at": "2026-12-07T11:32:37.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -268008,10 +268013,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "09e8c94b",
-      "content_hash": "579c1f22dc09f6d77a85975476c5bc767ed7a139f91f7cce7c5c956d05bac0da",
+      "source_version": "3996a5a3",
+      "content_hash": "af2f659671e6450817e7a2d154da9f4b2f64eafd0650dbf8d810acf4ff057ff4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:57:23.574Z"
+      "persisted_at": "2026-12-07T11:32:25.329Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -268033,9 +268038,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "296e31440812900fcb1034b953ed59130686f9a253535b9793b1d420a96208b9",
+      "content_hash": "a91d404737c949e6f9c3e3951ef12831195278ce9c44c7accd139f2a984b9281",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:57:39.429Z"
+      "persisted_at": "2026-12-07T11:32:37.371Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -270868,8 +270873,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "713a71d3",
-      "content_hash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
+      "source_version": "1ac54e35",
+      "content_hash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -270977,6 +270982,11 @@
           "number": 12668,
           "title": "Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12743,
+          "title": "Take semver-compatible dependency updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270984,7 +270994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T22:46:37.383Z",
+      "verified_at": "2026-12-07T11:32:29.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271026,10 +271036,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "713a71d3",
-      "content_hash": "b59b46fa6a719f7b0ede749efcf1c44fef4e51fe63eb75f050786fe2257058bf",
+      "source_version": "1ac54e35",
+      "content_hash": "e4cd42f784cb5e043b5c19883b3b8808e4b6e58fc2a04a505b8d764dd18adb69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:38.243Z"
+      "persisted_at": "2026-12-07T11:32:31.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -271038,10 +271048,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "713a71d3",
-      "content_hash": "98224ce0a6817cc16e6966fd2c01987aab5967e472fef04fb9f7e625d18967d2",
+      "source_version": "1ac54e35",
+      "content_hash": "103dad49759fb4f7ba85caccda50652c8eadb868ffbdb59bed15939e4be2c87f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:46:38.471Z"
+      "persisted_at": "2026-12-07T11:32:31.381Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -271101,9 +271111,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e4dd77280f0f408cbe920e2893e3384f5e584b5e88b2f62f181e51525c621c2",
+      "content_hash": "71a7824b449c21687e824832f403e66aa11b9be1a1483bf8f781f4044cbd5974",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:45.958Z"
+      "persisted_at": "2026-12-07T11:32:42.327Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -271113,9 +271123,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8ed0dbe1653a6b5d22deb9bb42f1dfe32a480eca9f35e2b77d22e74cfab1138",
+      "content_hash": "29be43ecedbdb1449f8d16d09e1eb5eac1484b6cfa39016504bbd1dead611228",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:46:46.194Z"
+      "persisted_at": "2026-12-07T11:32:42.723Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -273859,8 +273869,8 @@
       "slug": "axios-axios",
       "platform": "github",
       "source_url": "https://github.com/axios/axios",
-      "source_version": "c3ce6ee3",
-      "content_hash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
+      "source_version": "1ac7a189",
+      "content_hash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
       "dossier_path": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "promoted_rules": [
@@ -273888,6 +273898,11 @@
           "number": 11910,
           "title": "clarify timeout error codes by adapter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12741,
+          "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273895,7 +273910,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T04:44:18.351Z",
+      "verified_at": "2026-12-07T11:32:22.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274000,9 +274015,9 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "78e89f73470067a0f87586cc5c3e2463ea95a82cae9d4f660f6cf8ba75ba2c79",
+      "content_hash": "d2c8c636a161b29f68de3441fe5da51e2a8ee6e440aa7ad2741fb67cfe2aae03",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:44:36.732Z"
+      "persisted_at": "2026-12-07T11:32:39.067Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings",
@@ -274012,9 +274027,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for axios-axios-learnings",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc66279a15a5caa65d2b00e37655f92ff0c708eb088fc9b10018b10f6a9cb110",
+      "content_hash": "36f88f14c96a6847585b48f5e4ed00c3c0b4657a31d18c19c4a7865d2b172cf8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:44:36.955Z"
+      "persisted_at": "2026-12-07T11:32:39.453Z"
     },
     "rule-8806": {
       "learning_id": "rule-8806",
@@ -442899,6 +442914,108 @@
       "content_hash": "16f492b6793dcf24ed9d94581d223f611ce8886636b0b77096a72a23d24cf0ea",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T11:18:52.294Z"
+    },
+    "rule-12741": {
+      "learning_id": "rule-12741",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12741,
+      "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "1ac7a189",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T11:32:22.662Z"
+    },
+    "rule-12742": {
+      "learning_id": "rule-12742",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12742,
+      "title": "fix races in HTTP/3, zlib, readdir and HTML tests",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "3996a5a3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T11:32:23.173Z"
+    },
+    "candidate_directive-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs": {
+      "item_id": "candidate_directive-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTXS-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs.md",
+      "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs",
+      "repository": "axios/axios",
+      "source_version": "1ac7a189",
+      "content_hash": "4409563f76a98f9454852436ecc64e74b610030bdf1b0f74fb5368b5dc9c5c0c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:32:23.634Z"
+    },
+    "candidate_directive-fix-races-in-http-3-zlib-readdir-and-html-tests": {
+      "item_id": "candidate_directive-fix-races-in-http-3-zlib-readdir-and-html-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XUAV-fix-races-in-http-3-zlib-readdir-and-html-tests.md",
+      "title": "fix races in HTTP/3, zlib, readdir and HTML tests",
+      "repository": "oven-sh/bun",
+      "source_version": "3996a5a3",
+      "content_hash": "2e007198bcd4c8ad95aaa1a2705f381128455211397b352c06dcde93ac33047b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:32:24.108Z"
+    },
+    "rule-12743": {
+      "learning_id": "rule-12743",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12743,
+      "title": "Take semver-compatible dependency updates",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "1ac54e35",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T11:32:29.788Z"
+    },
+    "candidate_directive-take-semver-compatible-dependency-updates": {
+      "item_id": "candidate_directive-take-semver-compatible-dependency-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y82A-take-semver-compatible-dependency-updates.md",
+      "title": "Take semver-compatible dependency updates",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bd990a4c72d5424fef0d01869ab8cbd56416232eb8a6c4ab67ca46c3bc240d7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:32:41.943Z"
+    },
+    "candidate_directive-test-fix-races-in-http-3-zlib-readdir-and-html-tests": {
+      "item_id": "candidate_directive-test-fix-races-in-http-3-zlib-readdir-and-html-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y3MU-test-fix-races-in-http-3-zlib-readdir-and-html-tests.md",
+      "title": "test: fix races in HTTP/3, zlib, readdir and HTML tests",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "812bde7969baad82d9ba4a0ef204b9ef26c2fe551320c2ad5d1ce9fbbf23ad79",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-07T11:32:36.205Z"
+    },
+    "candidate_directive-deps-dev-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs": {
+      "item_id": "candidate_directive-deps-dev-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5JU-deps-dev-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs.md",
+      "title": "deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /docs",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3a5a85bf6b6bddb006a7d2937a0c3386d867aca90af40701d3f542b7ac65d6b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T11:32:38.682Z"
     }
   },
   "ai-builder-brain": {

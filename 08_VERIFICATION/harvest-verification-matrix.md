@@ -16847,3 +16847,6 @@
 | `CYCLE-20261207-UGG1` | `2026-12-07T11:01:46.561Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12738` | Yes (`7a03befd...`) |
 | `CYCLE-20261207-G8PO` | `2026-12-07T11:18:42.972Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12739` | Yes (`72c60f54...`) |
 | `CYCLE-20261207-GAJF` | `2026-12-07T11:18:45.339Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12740` | Yes (`e572bc8b...`) |
+| `CYCLE-20261207-XTKB` | `2026-12-07T11:32:23.147Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12741` | Yes (`935769af...`) |
+| `CYCLE-20261207-XTYF` | `2026-12-07T11:32:23.655Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12742` | Yes (`af886b2a...`) |
+| `CYCLE-20261207-XZ15` | `2026-12-07T11:32:30.233Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12743` | Yes (`93cdffc0...`) |

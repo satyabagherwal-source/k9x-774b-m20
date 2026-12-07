@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T11:18:45.353Z",
+  "last_updated": "2026-12-07T11:32:30.253Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
-      "verified_at": "2026-12-06T22:46:37.697Z",
+      "content_hash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
+      "verified_at": "2026-12-07T11:32:30.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:46:37.697Z"
+      "last_updated": "2026-12-07T11:32:30.252Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "2b1a9e5d1639b9614909bd7733900a53f1178ac1c0ebbcbcffc2e08673b28cad",
-      "verified_at": "2026-12-06T00:57:22.586Z",
+      "content_hash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
+      "verified_at": "2026-12-07T11:32:23.675Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:57:22.586Z"
+      "last_updated": "2026-12-07T11:32:23.675Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",
@@ -14436,14 +14436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-axios-axios",
-      "content_hash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
-      "verified_at": "2026-12-03T04:44:18.655Z",
+      "content_hash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
+      "verified_at": "2026-12-07T11:32:23.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:44:18.655Z"
+      "last_updated": "2026-12-07T11:32:23.167Z"
     },
     "jasonjmcghee/rem": {
       "repository": "jasonjmcghee/rem",

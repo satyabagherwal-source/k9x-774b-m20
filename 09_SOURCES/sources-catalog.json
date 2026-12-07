@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "713a71d3",
+    "sourceVersion": "1ac54e35",
     "license": "NOASSERTION",
-    "contentHash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
-    "lastHarvestedAt": "2026-12-06T22:46:37.688Z",
+    "contentHash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
+    "lastHarvestedAt": "2026-12-07T11:32:30.240Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "09e8c94b",
+    "sourceVersion": "3996a5a3",
     "license": "NOASSERTION",
-    "contentHash": "2b1a9e5d1639b9614909bd7733900a53f1178ac1c0ebbcbcffc2e08673b28cad",
-    "lastHarvestedAt": "2026-12-06T00:57:22.578Z",
+    "contentHash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
+    "lastHarvestedAt": "2026-12-07T11:32:23.663Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -9593,10 +9593,10 @@
     "repository": "axios/axios",
     "platform": "github",
     "sourceUrl": "https://github.com/axios/axios",
-    "sourceVersion": "c3ce6ee3",
+    "sourceVersion": "1ac7a189",
     "license": "MIT",
-    "contentHash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
-    "lastHarvestedAt": "2026-12-03T04:44:18.646Z",
+    "contentHash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
+    "lastHarvestedAt": "2026-12-07T11:32:23.154Z",
     "learningId": "learn-github-axios-axios"
   },
   "jasonjmcghee-rem": {
