@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T15:38:19.460Z",
-  "total_cycles_completed": 15979,
-  "total_learnings_persisted": 15979,
-  "total_rules_promoted": 13846,
+  "last_updated": "2026-12-07T15:49:38.038Z",
+  "total_cycles_completed": 15982,
+  "total_learnings_persisted": 15982,
+  "total_rules_promoted": 13849,
   "history": [
-    {
-      "timestamp": "2026-12-06T11:25:29.096Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T11:28:46.029Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T11:45:42.372Z",
-      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T11:45:45.043Z",
       "repository": "datalab-to/indra-ocr",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T15:38:19.460Z",
       "repository": "stakater/Reloader",
       "learningId": "learn-github-stakater-reloader",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:49:31.955Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:49:35.965Z",
+      "repository": "webpack/webpack",
+      "learningId": "learn-github-webpack-webpack",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T15:49:38.038Z",
+      "repository": "darrylmorley/whatcable",
+      "learningId": "learn-github-darrylmorley-whatcable",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

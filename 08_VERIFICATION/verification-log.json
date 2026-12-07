@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-GFSQ",
-    "timestamp": "2026-12-05T09:51:32.858Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "e1329383608e3d008a71c406cf354280aaee3e041f95ccefcf2d7a1c1e7107a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-TKMM",
-    "timestamp": "2026-12-05T10:01:45.646Z",
-    "repository": "prof18/feed-flow",
-    "learningId": "learn-github-prof18-feed-flow",
-    "contentHash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-TP93",
-    "timestamp": "2026-12-05T10:01:51.639Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "ca3135569a0b5bb713c45ef93efbe6daa8c09f41e8deccb551ffbe22485a06ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-TR2X",
     "timestamp": "2026-12-05T10:01:54.009Z",
     "repository": "matrixorigin/matrixone",
@@ -7490,6 +7445,51 @@
     "repository": "stakater/Reloader",
     "learningId": "learn-github-stakater-reloader",
     "contentHash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-4IHZ",
+    "timestamp": "2026-12-07T15:49:31.943Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-4LLE",
+    "timestamp": "2026-12-07T15:49:35.954Z",
+    "repository": "webpack/webpack",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-4N6Z",
+    "timestamp": "2026-12-07T15:49:38.027Z",
+    "repository": "darrylmorley/whatcable",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

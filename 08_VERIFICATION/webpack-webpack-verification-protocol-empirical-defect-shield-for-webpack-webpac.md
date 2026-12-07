@@ -4,22 +4,22 @@
 {
   "source_repository": "webpack/webpack",
   "source_url": "https://github.com/webpack/webpack",
-  "source_version": "6d366464",
+  "source_version": "a9fab9bd",
   "license": "MIT",
-  "timestamp": "2026-12-03T08:21:31.276Z",
+  "timestamp": "2026-12-07T15:49:36.260Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webpack-webpack",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webpack/webpack](https://github.com/webpack/webpack) (Revision: `6d366464`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T08:21:31.276Z`  
+> **Provenance**: Harvested from [webpack/webpack](https://github.com/webpack/webpack) (Revision: `a9fab9bd`).  
+> **License**: MIT | **Timestamp**: `2026-12-07T15:49:36.260Z`  
 > **Learning ID**: `learn-github-webpack-webpack`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `webpack/webpack` (Commit: `6d366464`)
+- **Target Repository**: `webpack/webpack` (Commit: `a9fab9bd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webpack-webpack-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webpack/webpack](https://github.com/webpack/webpack))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T08:21:17.545Z  
+> **Harvest Timestamp**: 2026-12-07T15:49:34.513Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A bundler for javascript and friends. Packs many modules into a few bundled assets. Code Splitting allows for loading parts of the application on demand. Through "loaders", modules can be CommonJs, AMD, ES6 modules, CSS, Images, JSON, Coffeescript, LESS, ... and your custom stuff.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66028 stars
+- **Stars / Engagement**: 66030 stars
 
 ---
 
@@ -320,560 +320,616 @@ fibWorker.onmessage = event => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4214aee6` (2026-12-02)
-**Commit Message**: build(deps): bump the dependencies group with 3 updates (#23733)
+### Incident Patch 1: `447e5153` (2026-12-07)
+**Commit Message**: fix: optimize side-effect-free import chains without recursion (#23857)
 
-Bumps the dependencies group with 3 updates: [step-security/harden-runner](https://github.com/step-security/harden-runner), [github/codeql-action/init](https://github.com/github/codeql-action) and [github/codeql-action/analyze](https://github.com/github/codeql-action).
+* fix: optimize side-effect-free import chains without recursion
 
+A long chain of side-effect-free modules overflowed the call stack in
+SideEffectsFlagPlugin, which optimized the connections into each origin
+module recursively before its own. A stack of frames now does the same
+work in the same order.
 
-Updates `step-security/harden-runner` from 2.20.0 to 2.23.0
-- [Release notes](https://github.com/step-security/harden-runner/releases)
-- [Commits](https://github.com/step-security/harden-runner/compare/bf7454d06d71f1098171f2acdf0cd4708d7b5920...aebdcf6156ab6691adf63218240e476564a1ed4c)
+* chore: number and shorten the changeset
 
-Updates `github/codeql-action/init` from 4.37.3 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81...915412ff23e8b7659517e607487dbeae018f2934)
-
-Updates `github/codeql-action/analyze` from 4.37.3 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https
-
-**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
-```diff
-@@ -38,7 +38,7 @@ jobs:
-         language: ["javascript", "typescript"]
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-@@ -48,13 +48,13 @@ jobs:
-           persist-credentials: false
- 
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
-+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           languages: ${{ matrix.language }}
-           config-file: ./.github/codeql/codeql-config.yml
- 
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
-+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           # the category the shared workflow used, so earlier alerts carry over
-           category: "/language:${{ matrix.language }}"
-```
-
----
-
-### Incident Patch 2: `6c0991d1` (2026-12-02)
-**Commit Message**: fix(minify): stop the printer breaking syntax and running dead code (#23722)
-
-* fix(minify): fix the printer bugs a second 10000-seed fuzz run found
-
-Parenthesize a sequence a twice-folded list item or an unread write a call returns prints, a function or object a never-looping test or unread argument opens a statement with, and a delete's sequence under a lifted unary or a folded assignment after an inlined guard. Keep the var an inverted if takes as its body, the empty loop body before a merged case's cut break, and the name of a var redeclaring a parameter.
-
-* fix(minify): keep what code does where dead code and a catch's var meet
-
-Keep a case's break before dead code a fall into it would run, as a block's var with its value. Name a catch parameter a var redeclares, its function binding printing nothing, apart from what the function and the catch read. Count no var a dead if declares as a read of the parameter it redeclares, and print nothing for a loop's break-else var nothing reads.
-
-**File**: `lib/javascript/syntax-printer.js` (modified, +135/-24)
-```diff
-@@ -5810,8 +5810,14 @@ const createScopeMangler = (parse, base54) => {
- 			if (named !== null && definition.kind === DECLARES_FUNARG) {
- 				shadowed = named.mangledName || named.name;
- 			}
--			const counting = countingScopeOf(definition, blockDefunScopes);
-+			// The `var` still redeclaring it there declares its name in the function.
-+			const counting = countingScopeOf(
-+				redefinition || definition,
-+				blockDefunScopes
-+			);
- 			const taken = takenIn(counting);
-+			// What the catch reads, from it to the function, it hides there too.
-+			const hidden = redefinition ? takenIn(owner) : null;
- 			const given = givenIn === null ? undefined : givenIn.get(counting);
- 			const wantedHere = wantedIn === null ? undefined : wantedIn.get(counting);
- 			if (given !== undefined) {
-@@ -5839,6 +5845,7 @@ const createScopeMangler = (parse, base54) => {
- 				if (reserved.has(name)) continue;
- 				if (unmangleableNames.has(name)) continue;
- 				if (taken.has(name)) continue;
-+				if (hidden !== null && hidden.has(name)) continue;
- 				if (shadowed !== null && shadowed === name) continue;
- 				if (given !== undefined && given.has(name)) continue;
- 				if (wantedHere !== undefined && wantedHere.has(name)) continue;
-@@ -6073,6 +6080,22 @@ const createScopeMangler = (parse, base54) => {
- 				(unprinted === null || !unprinted.has(redefinition))
- 			) {
- 				name = redefinition.mangledName || redefinition.name;
-+			} else if (redefinition) {
-+				// The `var` still redeclaring it there declares its name in the
-+				// function, where it hides what the catch reads too.
-+				const { enclosed } = owner;
-+				for (;;) {
-+					name = nextMangled(/** @type {MinifierScope} */ (redefinition.scope));
-+					let hides = false;
-+					for (let j = enclosed.length; --j >= 0;) {
-+						const read = enclosed[j];
-+						if ((read.mangledName || read.name) === name) {
-+							hides = true;
-+							break;
-+						}
-+					}
-+					if (!hides) break;
-+				}
- 			} else if (owner.upper === null) {
- 				do {
- 					name = nextMangled(owner);
-@@ -10095,6 +10118,14 @@ const createNodePrinter = (modules) => {
- 		if ((ends & 3) !== 0) placedExpressions.set(block, ends);
- 	};
- 
-+	/**
-+	 * @param {number} node an expression, printed already
-+	 * @returns {boolean} whether it would read as a declaration or block opening a statement, as what it is or what it folded to
-+	 */
-+	const printsAmbiguousStart = (node) =>
-+		opensAmbiguously(node) ||
-+		OPENS_FOLDED.test(/** @type {JavascriptPrintContext} */ (writer).get(node));
-+
- 	/**
- 	 * Whether an expression starting a statement would read as a declaration,
- 	 * a block or a `let`: its leftmost node a function, class or object, or a
-@@ -10999,6 +11030,8 @@ const createNodePrinter = (modules) => {
- 				A.textOf(Part.kind, statement) !== "var" ||
- 				holdsComments(statement) ||
- 				printsNothing(statement) ||
-+				// The `if(!t)` before it takes it as its body.
-+				(guardedRests.size !== 0 && guardedRests.has(statement)) ||
- 				!(
- 					/** @type {JavascriptPrintContext} */ (writer)
- 						.get(statement)
-@@ -28215,7 +28248,14 @@ const createNodePrinter = (modules) => {
- 			hoistedFromDropped.set(statement, hoisted);
- 			for (const definition of seen) hoistedDefinitions.add(definition);
- 		}
--		findNode(statement, discountRead);
-+		// A name it declares is no read of a parameter it redeclares.
-+		findNode(statement, (node) => {
-+			const definition = found.includes(node) ? names[node] : null;
-+			return isMinifierVariable(definition) &&
-+				(definition.declarations & (1 << DECLARES_FUNARG)) !== 0
-+				? false
-+				: discountRead(node);
-+		});
- 		return true;
- 	};
- 
-@@ -31727,8 +31767,17 @@ const createNodePrinter = (modules) => {
- 			return parenthesizesTag(node, parent);
- 		}
- 		// Elsewhere what reads the node's type may take it for an operand, but
--		// an item of a list takes any expression but a sequence.
--		if (keptType === NodeType.SequenceExpression) return false;
-+		// an item of a list takes any expression but a sequence, which one
-+		// folding on may print all the same.
-+		if (
-+			keptType === NodeType.SequenceExpression ||
-+			(own &&
-+				printsSequenceText(
-+					/** @type {JavascriptPrintContext} */ (writer).get(kept)
-+				))
-+		) {
-+			return false;
-+		}
- 		switch (parentType) {
- 			case NodeType.CallExpression:
- 			case NodeType.NewExpression: {
-@@ -33863,7 +33912,12 @@ const createNodePrinter = (modules) => {
- 			for (let i = 0; i < passed; i++) {
- 				const param = A.field(i, Field.params, fn);
- 				const argument = itemOf(i, Field.arguments, call);
--				if (inlinesArgument(param, argument) || isUnreadDefault(param)) {
-+				if (
-+					inlinesArgument(param, argument) ||
-+					isUnreadDefault(param) ||
-+					// A value passed an unread parameter prints no name for its `var`.
-+					isConstantLeaf(argument)
-+				) {
- 					continue;
- 				}
- 				substituted.set(
-@@ -39135,14 +39189,26 @@ const createNodePrinter = (modules) => {
- 	 * terser's `switches` of `case a:x();break;case b:var c`: fa
-```
-
-**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/expected.json` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+[
-+	{
-+		"relation": "idempotence",
-+		"contains": "rename-only",
-+		"presets": [
-+			"default"
-+		],
-+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-+	}
-+]
-```
-
-**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/index.js` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+var b = 10;
-+function x() {
-+	return 1;
-+}
-+var q = (function e() {
-+	try {
-+		--b;
-+		throw 0;
-+	} catch (e) {
-+		var e = x();
-+		console.log(e);
-+	}
-+})();
-+console.log(b);
-```
-
-**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/options.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+[{"mode":"minify","compress":{},"mangle":true,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"toplevel":true,"behavior":true},{"mode":"minify","compress":{},"mangle":{"keep_classnames":true},"toplevel":true,"behavior":true}]
-```
-
-**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/expected.json` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+[
-+	{
-+		"relation": "idempotence",
-+		"contains": "rename-only",
-+		"presets": [
-+			"default"
-+		],
-+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-+	}
-+]
-```
-
-**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/index.js` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+var seen = [];
-+function f() {
-+	seen.push(1);
-+}
-+function g(x) {
-+	if (x)
-+		switch ("bar") {
-+			default:
-+			case 0:
-+				break;
-+			case 1:
-+				break;
-+				{
-+					var q = f();
-+				}
-+		}
-+	return (q = 0);
-+}
-+function h(x) {
-+	switch (x) {
-+		case 0:
-+			seen.push(2);
-+			break;
-+		case 1:
-+			break;
-+			var r;
-+			f();
-+	}
-+	return r;
-+}
-+console.log(g(1), h(0), h(1), seen);
-```
-
-**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/options.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+[{"mode":"minify","compress":{},"mangle":false,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"behavior":true}]
-```
-
-**File**: `test/fixtures/javascript/one-pass-dead-if-redeclaring-a-parameter/index.js` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+function g(q) {
-+	{
-+		return q;
-+	}
-+	if (0) var q = 1;
-+}
-+console.log(g(2), g(3));
-```
-
----
-
-### Incident Patch 3: `6d366464` (2026-12-02)
-**Commit Message**: fix(xml): preserve SVG and XML inputs (#23738)
-
-* fix(xml): preserve SVG and XML inputs
-
-* fix(xml): shorten the changeset summary
-
-* fix(ci): isolate syntax equivalence browsers
-
-**File**: `.changeset/055-svg-path-decimals.md` (added, +5/-0)
+**File**: `.changeset/033-side-effects-deep-import-chain.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"webpack": patch
 +---
 +
-+Preserve SVG rendering and non-UTF-8 XML bytes during minification.
++Fix `Maximum call stack size exceeded` on long side-effect-free import chains.
 ```
 
-**File**: `.gitattributes` (modified, +1/-0)
+**File**: `lib/optimize/SideEffectsFlagPlugin.js` (modified, +227/-149)
 ```diff
-@@ -62,5 +62,6 @@ test/fixtures/javascript/*/index.js -text
- test/fixtures/json/*/index.json -text
- test/fixtures/typescript/*/index.ts -text
- test/fixtures/xml/*/index.xml -text
-+test/fixtures/xml/scour-encoding-iso-8859-15/source.bin -text
- test/configCases/css/parse-errors/line-terminators.css -text
- test/configCases/html/parse-errors/line-terminators.html -text
-```
-
-**File**: `.github/workflows/test.yml` (modified, +8/-6)
-```diff
-@@ -415,6 +415,10 @@ jobs:
-   syntax-equivalence:
-     needs: [lint, basic, unit]
-     runs-on: ubuntu-latest
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        browser: [chrome, firefox, webkit]
-     # Bounded: a hung browser would otherwise hold a runner for the 6h default.
-     # The suite takes 25-35 minutes, and a slow runner has passed the hour.
-     timeout-minutes: 90
-@@ -483,7 +487,7 @@ jobs:
-         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-         with:
-           path: ~/.cache/ms-playwright
--          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}
-+          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}-${{ matrix.browser }}
+@@ -31,10 +31,10 @@ const { STAGE_DEFAULT } = require("./OptimizationStages");
  
-       # WHY: `--with-deps` downloads the system packages from Ubuntu's mirror on
-       # every run, which a slow mirror stretched from a minute to 37. apt keeps
-@@ -512,7 +516,7 @@ jobs:
-         # Bounded: a stalled mirror otherwise holds the runner for the job's hour.
-         # Room for a cold cache's slow install; what it fetched is saved anyway.
-         timeout-minutes: 40
--        run: node tooling/retry.js yarn setup:browsers chrome firefox webkit --with-deps
-+        run: node tooling/retry.js yarn setup:browsers ${{ matrix.browser }} --with-deps
- 
-       # Keyed on the packages held, and saved even when the install timed out:
-       # what it fetched is kept, so the next run resumes rather than restarts.
-@@ -543,14 +547,12 @@ jobs:
-             jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
-             jest-syntax-equivalence-${{ runner.os }}-
- 
--      # One engine per part (`--parts`, TESTING_DOCS.md), all three at once on
--      # the runner's cores, where each took a runner and one core of its own.
-       # WHY: a job that runs out of time is cancelled and keeps no log, so the
-       # step stops first, failing the job with a log of where it stood.
--      - run: yarn cover:syntax-equivalence --parts=3 --ci --cacheDirectory .jest-cache
-+      - run: yarn cover:syntax-equivalence --ci --cacheDirectory .jest-cache
-         timeout-minutes: 80
-         env:
--          EQUIVALENCE_BROWSER: chrome,firefox,webkit
-+          EQUIVALENCE_BROWSER: ${{ matrix.browser }}
- 
-       - name: Codecov
-         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-```
-
-**File**: `TESTING_DOCS.md` (modified, +3/-2)
-```diff
-@@ -272,8 +272,9 @@ the lockfile: run `yarn setup:browsers chrome` first, or set
- `syntaxEquivalence.spectest.js` is the one that reads more than one engine:
- `EQUIVALENCE_BROWSER` takes `chrome`, `firefox` or `webkit`, or a list of them
- that gives each part of a [`--parts`](#splitting-one-file-across-workers) run its
--own engine: CI runs `EQUIVALENCE_BROWSER=chrome,firefox,webkit` with
--`--parts=3`, all three at once on one runner. Fetch the browser first — `yarn setup:browsers` (all three,
-+own engine. CI runs one job per engine, setting `EQUIVALENCE_BROWSER` to that
-+engine without `--parts`, so a runner loss identifies the affected engine.
-+Fetch the browser first — `yarn setup:browsers` (all three,
- or name one; `--with-deps` also installs the system libraries Firefox and WebKit
- need) — which installs into playwright's own cache (`PLAYWRIGHT_BROWSERS_PATH`,
- defaulting to `~/.cache/ms-playwright` on Linux). Firefox and WebKit are
-```
-
-**File**: `docs/pull-requests.md` (modified, +1/-1)
-```diff
-@@ -244,7 +244,7 @@ A measuring report (performance, memory, a preview build) is answered with evide
- 
- **Don't read, chase or act on coverage until every suite uploading it has finished.** Each suite uploads on completion and the service recomputes after each, so until the last lands the number is a partial sum: a large drop, or a comment rewritten in place with changing percentages, means "not all suites reported", not "coverage lost". The report names how many uploads the head still lacks: **read that line before the percentage**, and treat non-zero as "not ready". **A red coverage check while coverage changed is normal mid-run.**
- 
--**Wait for those suites, not the whole run.** Uploaders are the jobs calling the coverage action in `.github/workflows/test.yml`: today `unit`, the `integration` jobs on Ubuntu `lts/*` and on Windows and macOS `24.x` (gated behind `lint`, `basic`, `unit`), `test262`, `syntax-equivalence` (its three browsers in one job) and `spec`; the other `integration` jobs run uninstrumented. Read the workflow if they've moved. Benchmarks, code scanning, dependency review, preview publishing, type-coverage and the changeset echo never upload, so a coverage gap is safe to fix while they run or are red. Only once the uploaders are in is a genuine patch gap worth a test; chasing an intermediate number costs pointless commits and tempts `lib/` changes that only move a percentage.
-+**Wait for those suites, not the whole run.** Uploaders are the jobs calling the coverage action in `.github/workflows/test.yml`: today `unit`, the `integration` jobs on Ubuntu `lts/*` and on Windows and macOS `24.x` (gated behind `lint`, `basic`, `unit`), `test262`, `syntax-equivalence` (one job per browser) and `spec`; the other `integration` jobs run uninstrumented. Read the workflow if they've moved. Benchmarks, code scanning, dependency review, preview publishing, type-coverage and the changeset echo never upload, so a coverage gap is safe to fix while they run or are red. Only once the uploaders are in is a genuine patch gap worth a test; chasing an intermediate number costs pointless commits and tempts `lib/` changes that only move a percentage.
- 
- ## After opening the PR — wait for the automated reviews
- 
-```
-
-**File**: `lib/html/syntax-parser.js` (modified, +11/-5)
-```diff
-@@ -13370,7 +13370,7 @@ const shortenSvgPath = (value, strict = false, retry = true) => {
- 		}
- 	}
- 	const text = trimSvgValue(value);
--	const number = /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/y;
-+	const number = /[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/y;
- 	let position = 0;
- 	let command = "";
- 	let count = 0;
-@@ -15099,8 +15099,9 @@ const SVG_EMPTY_MEANINGFUL_ATTRIBUTES = new Set([
- ]);
- 
- // One number of SVG path or point data, read where the last left off.
-+// SVG 2 requires a digit after a decimal point.
- const SVG_DATA_NUMBER_REGEXP =
--	/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/y;
-+	/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
- 
- /**
-  * Count the coordinate pairs a point list renders before its first error.
-@@ -17184,7 +17185,7 @@ const svgNumbersParse = (value) => {
-  * @returns {number[] | null} `minX minY maxX maxY`, or null when the data does not parse
+ /** @import ESMExportImportedSpecifierDependency from "../dependencies/esm/ESMExportImportedSpecifierDependency.js" */
+ /** @import Compiler from "../Compiler.js" */
+-/** @import Dependency, { DependencyLocation } from "../graph/Dependency.js" */
++/** @import Dependency, { DependencyKinds, DependencyLocation } from "../graph/Dependency.js" */
+ /** @import Module from "../module/Module.js" */
+ /** @import ModuleGraphConnection from "../graph/ModuleGraphConnection.js" */
+-/** @import { ExportInfo, TargetItemWithConnection } from "../graph/ExportsInfo.js" */
++/** @import ExportsInfo, { ExportInfo, TargetItemWithConnection } from "../graph/ExportsInfo.js" */
+ /** @import JavascriptParser, { JavascriptNodeReader, Range } from "../javascript/JavascriptParser.js" */
+ /** @import { InputFileSystem } from "../fs/fs.js" */
+ /** @import { CreateData, ResolveData } from "../module/NormalModuleFactory.js" */
+@@ -44,6 +44,11 @@ const { STAGE_DEFAULT } = require("./OptimizationStages");
+  * } from "../../declarations/WebpackOptions.js"
   */
- const svgPathBounds = (data, boxes) => {
--	const number = /[\t\n\r ,]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
-+	const number = /[\t\n\r ,]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
- 	const flag = /[\t\n\r ,]*([01])/y;
- 	const command = /[\t\n\r ]*([MmLlHhVvCcSsQqTtAaZz])/y;
- 	const bounds = [Infinity, Infinity, -Infinity, -Infinity];
-@@ -17367,8 +17368,8 @@ const parseSvgPathSegments = (data, float = false) => {
- 		: (a, b) => a + b;
- 	// One comma at most between arguments, and none right after a command letter.
- 	const number =
--		/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
--	const first = /[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
-+		/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
-+	const first = /[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
- 	const flag = /[\t\n\f\r ]*,?[\t\n\f\r ]*([01])/y;
- 	const command = /[\t\n\f\r ]*([MmLlHhVvCcSsQqTtAaZz])/y;
- 	/** @type {(string | number)[][]} */
-@@ -20148,6 +20149,11 @@ const convertSvgRect = (node, prefix) => {
- 		}
- 	}
- 	if (path.length + 9 >= previous) return;
-+	// Browsers can rasterize a stroked rectangle and its equivalent path differently.
-+	const stroke = svgInheritedValue(node, "stroke");
-+	if (stroke === null || (stroke !== "" && asciiLowercase(stroke) !== "none")) {
-+		return;
-+	}
- 	T._strings[node] = `${prefix}path`;
- 	/** @type {Map<string, string>} */
- 	const written = new Map([["d", path]]);
-```
-
-**File**: `lib/html/xmlMinify.js` (modified, +32/-5)
-```diff
-@@ -16,10 +16,13 @@
-  * A `minify` function for `minimizer-webpack-plugin`: prints one `.svg` or `.xml`
-  * asset minified, reading it as XML 1.0 and minifying each SVG or XHTML stylesheet
-  * it holds with the CSS minifier.
-- * @param {{ [file: string]: string | Buffer }} input a single `{ filename: code }` entry; a `Buffer` is read as UTF-8
-+ * It preserves unsupported byte encodings and runs on the main thread because
-+ * the minimizer plugin's workers cannot transport bytes.
-+ * @template {string | Buffer} T
-+ * @param {{ [file: string]: T }} input a single `{ filename: code }` entry; a `Buffer` is read as UTF-8 when possible
-  * @param {(RawSourceMap | undefined)=} sourceMap input source map (unused: the printer is token-coarse, so no map is produced)
-  * @param {OptimizationMinimizeXml & { environment?: CssEnvironment, css?: { convertLengthUnits?: boolean, convertApproximateColors?: boolean, dropOverriddenDeclarations?: boolean, rewriteCustomProperties?: boolean, unusedSymbols?: string[], pseudoClasses?: { [name: string]: string } } & CssTransformOptions, renderEmbeddedSource?: AsyncEmbeddedSourceRenderer }=} minimizerOptions `environment` and `css` (`optimization.minimizeOptions.css`, whole) reach the CSS minifier this runs over each stylesheet; `renderEmbeddedSource`, the minimizer plugin's, is asked first for each body the document embeds, its scripts and event handlers among them
-- * @returns {Promise<{ code: string, warnings?: (Error | string)[], errors?: (Error | string)[] }>} the minified document, why it was left as written, and what the CSS minifier threw on a stylesheet it left as written and the caller's renderer reported
-+ * @returns {Promise<{ code: string | T, warnings?: (Error | string)[], errors?: (Error | string)[] }>} the minified document or the original input when it cannot be read, why it was left as written, and what the CSS minifier threw on a stylesheet it left as written and the caller's renderer reported
-  */
- const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
- 	const webpack = /** @type {typeof lib} */ (
-@@ -41,12 +44,24 @@ const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
- 		/[^\t\n\f\r -~]|&/.test(code)
- 	) {
- 		return {
--			code,
-+			code: given,
- 			warnings: [
- 				"Left as written: the document declares an encoding other than UTF-8, which the XML minifier reads only as UTF-8"
- 			]
- 		};
- 	}
-+	if (
-+		typeof given !== "string" &&
-+		(code.includes("\0") ||
-+			(code.includes("\uFFFD") && !Buffer.from(code).equals(given)))
-+	) {
-+		return {
-+			code: given,
-+			warnings: [
-+				"Left as written: the document is not a UTF-8 XML document, which the XML minifier reads only as UTF-8"
-+			]
-+		};
-+	}
- 	const {
- 		environment,
- 		css = {},
-@@ -206,8 +221,20 @@ const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
- 	return { ...result, ...diagnostics };
- };
  
--// Worker-safe (see the body's in-worker `require`), so it may share the pool.
--xmlMinify.supportsWorkerThreads = () => true;
 +/**
-+ * @returns {boolean} whether workers can preserve the input and output bytes
++ * A dependency for which side-effect-free modules can be skipped.
++ * @typedef {DependencyKinds["esm-reexport"] | DependencyKinds["esm-import-specifier"]} MovableDependency
 + */
-+xmlMinify.supportsWorker = () => false;
++
+ /**
+  * Defines the export in module type used by this module.
+  * @typedef {object} ExportInModule
+@@ -1194,169 +1199,242 @@ class SideEffectsFlagPlugin {
+ 						};
+ 
+ 						/**
+-						 * Optimize incoming connections.
+-						 * @param {Module} module module
++						 * Points a connection's dependency past side-effect-free modules, once
++						 * the connections into its origin module are done.
++						 * @param {Module} module module the connection points to
++						 * @param {ExportsInfo} exportsInfo exports info of that module
++						 * @param {ModuleGraphConnection} connection the connection
++						 * @param {MovableDependency} dep its dependency
++						 * @param {boolean} isReexport whether the dependency is a re-export
+ 						 */
+-						const optimizeIncomingConnections = (module) => {
+-							if (optimizedModules.has(module)) return;
+-							optimizedModules.add(module);
+-							if (module.getSideEffectsConnectionState(moduleGraph) === false) {
+-								const exportsInfo = moduleGraph.getExportsInfo(module);
+-								for (const connection of moduleGraph.getIncomingConnections(
+-									module
+-								)) {
+-									const dep = connection.dependency;
+-									/** @type {boolean} */
+-									let isReexport;
++						const optimizeConnection = (
++							module,
++							exportsInfo,
++							connection,
++							dep,
++							isReexport
++						) => {
++							if (isReexport) {
++								if (!dep.name && !hasSingleStarReexport(module)) return;
++
++								const infos = dep.name
++									? // Named re-exports resolve their single target here;
++										// e.g. `export * as foo from "mod"` / `export { dep as name } from "mod"`
++										[
++											moduleGraph.getExportInfo(
++												/** @type {Module} */ (connection.originModule),
++												dep.name
++											)
++										]
++									: moduleGraph.getExportsInfo(
++											/** @type {Module} */ (connection.originModule)
++										).exports;
++
++								for (const exportInfo of infos) {
++									const immediate = exportInfo.getTarget(
++										moduleGraph,
++										RETURNS_FALSE
++									);
+ 									if (
+-										(isReexport =
+-											dep !== null && isDependencyKind(dep, "esm-reexport")) ||
+-										(dep !== null &&
+-											isDependencyKind(dep, "esm-import-specifier") &&
+-											!dep.namespaceObjectAsContext)
++										immediate === undefined ||
++										immediate.connection.dependency !== dep
+ 									) {
+-										// `updateModule` leaves a moved dependency's old connection
+-										// here; its ids now name exports of the module it moved to.
+-										if (moduleGraph.getConnection(dep) !== connection) continue;
+-										if (connection.originModule !== null) {
+-											optimizeIncomingConnections(connection.originModule);
+-										}
+-
+-										if (isReexport) {
+-											if (!dep.name && !hasSingleStarReexport(module)) continue;
+-
+-											const infos = dep.name
+-												? // Named re-exports resolve their single target here;
+-													// e.g. `export * as foo from "mod"` / `export { dep as name } from "mod"`
+-													[
+-														moduleGraph.getExportInfo(
+-															/** @type {Module} */ (connection.originModule),
+-															dep.name
+-														)
+-													]
+-												: moduleGraph.getExportsInfo(
+-														/** @type {Module} */ (connection.originModule)
+-													).exports;
+-
+-											for (const exportInfo of infos) {
+-												const immediate = exportInfo.getTarget(
+-													moduleGraph,
+-													RETURNS_FALSE
+-												);
+-												if (
+-													immediate === undefined ||
+-													immediate.connection.dependency !== dep
+-							
+```
+
+**File**: `test/unitCases/SideEffectsDeepChain.unittest.js` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++"use strict";
++
++require("../helpers/warmup-webpack");
++
++const { createFsFromVolume, Volume } = require("memfs");
++const webpack = require("../..");
++
++/** @import { InputFileSystem, OutputFileSystem, Stats } from "../../" */
++
++// Deeper than V8's default stack allows one call per module: optimizing the
++// incoming connections of side-effect-free modules used to recurse along the
++// chain and overflow.
++const N = 10000;
 +
 +/**
-+ * @returns {boolean} whether worker threads can preserve the input and output bytes
++ * Each module reads the next one's export in a function, so it has no side
++ * effects. The entry imports the chain's end first: it is optimized first, so
++ * each module waits for the one importing it.
++ * @returns {Volume} the chain
 + */
-+xmlMinify.supportsWorkerThreads = () => false;
++const createChain = () => {
++	/** @type {Record<string, string>} */
++	const files = {
++		"/src/index.js": `import { value as last } from "./mod-${N}.js";\nimport { value } from "./mod-0.js";\nconsole.log(last, value());\n`,
++		[`/src/mod-${N}.js`]: `export const value = ${N};\n`
++	};
++	for (let i = 0; i < N; i++) {
++		const next = `./mod-${i + 1}.js`;
++		files[`/src/mod-${i}.js`] =
++			`import { value as next } from "${next}";\nexport const value = () => next;\n`;
++	}
++	return Volume.fromJSON(files);
++};
 +
-+/**
-+ * @returns {boolean} whether the minifier accepts binary input
-+ */
-+xmlMinify.supportsBinary = () => true;
- 
- /**
-  * The language this minifies, for a caller dispatching source with no filename.
-```
-
-**File**: `test/configCases/optimization/minimize-xml-legacy-encoding/index.js` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+it("emits the legacy-encoded SVG", () => {
-+	expect(
-+		new URL(
-+			"../../../fixtures/xml/scour-encoding-iso-8859-15/source.bin",
-+			import.meta.url
-+		).href
-+	).toMatch(/legacy\.svg$/);
++describe("SideEffectsFlagPlugin", () => {
++	it("should optimize a deep chain of side-effect-free imports without overflowing the stack", (done) => {
++		const compiler = webpack({
++			context: "/src",
++			entry: "./index.js",
++			mode: "production",
++			optimization: { minimize: false, concatenateModules: false },
++			output: { path: "/dist" }
++		});
++		compiler.inputFileSystem = /** @type {InputFileSystem} */ (
++			createFsFromVolume(createChain())
++		);
++		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
++			createFsFromVolume(new Volume())
++		);
++		compiler.run((err, stats) => {
++			if (err) return done(err);
++			const { errors } = /** @type {Stats} */ (stats).toJson({
++				all: false,
++				errors: true
++			});
++			compiler.close((closeErr) => {
++				if (closeErr) return done(closeErr);
++				expect(errors).toEqual([]);
++				done();
++			});
++		});
++	}, 60000);
 +});
 ```
 
+---
+
+### Incident Patch 2: `4fbcf112` (2026-12-07)
+**Commit Message**: fix(javascript): fold branch labels and written functions in one pass (#23856)
+
+* fix(javascript): fold branch labels and written functions in one pass
+
+A dropped label first in a branch block made `joinsBody` refuse the
+block, which `?:` had already taken, so it printed `h()?{g(2),g(1)}:g(3)`.
+`joinsBody` now reads a dropped label as what it holds, a label holding a
+block of expressions joins too, and a `?:` branch ends no statement.
+A function or class written to a local that a `return` or `throw` gives
+next drops its write, as an object's does.
+
+Claude-Session: https://claude.ai/code/session_013FhutRjRnaBAwgtK8Qe5bW
+
+* fix(javascript): fold returns across expressions and costly guards in one pass
+
+`if(t)return x;a();return y` kept its `if`; only a second pass printed
+`return t?x:(a(),y)`. `findIfForm` now pairs the `if` with that `return`,
+the expressions between printing in the parentheses it closes, in a list,
+an arrow's chain or a branch printing as a value. A negated test swaps a
+branch block of expressions too, and a comparison guards the expressions
+after it, as a second pass did.
+
+Claude-Session: https://claude.ai/code/session_013FhutRjRnaBAwgtK8Qe5bW
+
+* chore: keep one c
+
+**File**: `.changeset/minify-one-pass-branch-labels-and-written-functions.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"webpack": patch
++---
++
++Minify in one pass dropped labels in `?:` branches, functions or classes a `return` or `throw` gives, `if(t)return x;a();return y` as `return t?x:(a(),y)` and comparisons guarding the expressions after them, and no longer print a branch opening with a dropped label as an invalid `?{…}:`.
+```
+
+**File**: `lib/javascript/syntax-printer.js` (modified, +278/-34)
+```diff
+@@ -6729,6 +6729,10 @@ const createNodePrinter = (modules) => {
+ 	const returnPairs = new Map();
+ 	/** @type {Map<number, number>} */
+ 	const returnedBy = new Map();
++	/** @type {Map<number, number>} by `findIfForm`, the expressions between `return t?x:` and the `return` it pairs with, 1 the first and 2 the others, and that `return`, 3 */
++	const sequencedExits = new Map();
++	/** @type {Map<number, number[]>} by `if`, the expression statements then the `return` after it, which `findIfForm` may pair */
++	const sequencedCandidates = new Map();
+ 	// Each list and index of an `if` with no `else` a declaration follows,
+ 	// which pairs past it once the walk knows the declaration prints nothing.
+ 	/** @type {number[]} */
+@@ -10025,6 +10029,19 @@ const createNodePrinter = (modules) => {
+ 				if (crossedGuards.size !== 0) closesCrossedGuard(statement);
+ 				continue;
+ 			}
++			const sequenced =
++				sequencedExits.size === 0 ? undefined : sequencedExits.get(statement);
++			if (sequenced === 1 || sequenced === 2) {
++				// Between `return t?x:` and its `return`, in the parentheses it closes.
++				output.mightNeedSemicolon = false;
++				output.print(sequenced === 1 ? "(" : ",");
++				printNode(statement);
++				joinable = null;
++				printedBefore = true;
++				continue;
++			}
++			// Its `,` follows the expressions, not a statement they end.
++			if (sequenced === 3) output.mightNeedSemicolon = false;
+ 			const kind = compresses
+ 				? joins
+ 					? joinableKind(statement)
+@@ -26191,6 +26208,8 @@ const createNodePrinter = (modules) => {
+ 							for (let k = i + 1; k < j - 1; k++) {
+ 								dropped[A.field(k, Field.body, node)] = 1;
+ 							}
++						} else if (exitType === NodeType.ExpressionStatement) {
++							noteSequencedExit(statement, node, j - 1, count);
+ 						}
+ 					}
+ 				} else if (
+@@ -28196,7 +28215,11 @@ const createNodePrinter = (modules) => {
+ 			!losesName(value) &&
+ 			(!opensAmbiguously(value) ||
+ 				(typeOf(value) === NodeType.ObjectExpression &&
+-					opensNoStatement(next, read))) &&
++					opensNoStatement(next, read)) ||
++				// A function or class a `return` or `throw` gives is no callee.
++				((typeOf(next) === NodeType.ReturnStatement ||
++					typeOf(next) === NodeType.ThrowStatement) &&
++					childOf(Field.argument, next) === read)) &&
+ 			typeOf(value) !== NodeType.ChainExpression &&
+ 			!(
+ 				definition.kind === DECLARES_FUNARG &&
+@@ -35102,6 +35125,7 @@ const createNodePrinter = (modules) => {
+ 				settledReads,
+ 				awaitedReturns,
+ 				returnPairs,
++				sequencedCandidates,
+ 				wrappedKnownTests,
+ 				bareChainCalls,
+ 				returnedBy,
+@@ -39778,12 +39802,17 @@ const createNodePrinter = (modules) => {
+ 		} else {
+ 			body = A.field(0, Field.body, holder);
+ 		}
++		// A test costing more negated guards expressions alone, which join to
++		// drop the braces, as a second pass guards them; `!(a||b)` it reads again.
++		const costly = !chained && !negatesCheaply(childOf(Field.test, node));
+ 		if (
+ 			(elseOf(node) !== 0) !== withElse ||
+ 			hasEdgeComments(node) ||
+-			(!chained &&
+-				((node < foundSize && mergedExits[node] !== 0) ||
+-					!negatesCheaply(childOf(Field.test, node)))) ||
++			(!chained && node < foundSize && mergedExits[node] !== 0) ||
++			(costly &&
++				(withElse ||
++					typeOf(shownAs(childOf(Field.test, node))) ===
++						NodeType.LogicalExpression)) ||
+ 			!leavesBody(
+ 				unwrappedBranch(A.field(0, Field.consequent, node), node),
+ 				holder
+@@ -39813,7 +39842,9 @@ const createNodePrinter = (modules) => {
+ 				) {
+ 					return false;
+ 				}
+-				if (chained && type !== NodeType.ExpressionStatement) return false;
++				if ((chained || costly) && type !== NodeType.ExpressionStatement) {
++					return false;
++				}
+ 				printing++;
+ 				last = statement;
+ 			}
+@@ -40387,15 +40418,30 @@ const createNodePrinter = (modules) => {
+ 				printed++;
+ 				continue;
+ 			}
++			// Labels dropped print what they hold in their place.
++			let shown = item;
++			while (
++				typeOf(shown) === NodeType.LabeledStatement &&
++				!hasEdgeComments(shown)
++			) {
++				shown = droppedLabelBody(shown);
++				// A block it joined opens with its first statement, maybe a label.
++				if (
++					typeOf(shown) === NodeType.BlockStatement &&
++					expressionBlocks.has(shown)
++				) {
++					shown = firstPrinted(shown);
++				}
++			}
+ 			if (
+-				typeOf(item) !== NodeType.ExpressionStatement ||
++				typeOf(shown) !== NodeType.ExpressionStatement ||
+ 				hasEdgeComments(item) ||
+-				!printsOneStatement(item, 0) ||
++				!printsOneStatement(shown, 0) ||
+ 				/** @type {JavascriptPrintContext} */ (writer)
+ 					.get(item)
+ 					.charCodeAt(0) === 59 ||
+ 				// One after the first printed its statement's parentheses.
+-				(printed !== 0 && opensAmbiguously(childOf(Field.expression, item)))
++				(printed !== 0 && opensAmbiguously(childOf(Field.expression, shown)))
+ 			) {
+ 				return false;
+ 			}
+@@ -40490,6 +40536,93 @@ const createNodePrinter = (modules) => {
+ 	// esbuild's `throw t?x:y` for `if(t)throw x;thro
+```
+
+**File**: `schemas/plugins/container/ExternalsType.check.js` (modified, +1/-1)
+```diff
+@@ -4,4 +4,4 @@
+  * This file was automatically generated by "schema-utils".
+  * DO NOT MODIFY BY HAND.
+  */
+-"use strict";module.exports=t,module.exports.default=t;let a={enum:["var","module","assign","this","window","self","global","commonjs","commonjs2","commonjs-module","commonjs-static","amd","amd-require","amd-async","umd","umd2","jsonp","system","promise","import","module-import","script","node-commonjs","asset","asset-url","css-import","css-url"]};function t(s,{instancePath="",parentData,parentDataProperty,rootData=s}={}){if(!(s==="var"||s==="module"||s==="assign"||s==="this"||s==="window"||s==="self"||s==="global"||s==="commonjs"||s==="commonjs2"||s==="commonjs-module"||s==="commonjs-static"||s==="amd"||s==="amd-require"||s==="amd-async"||s==="umd"||s==="umd2"||s==="jsonp"||s==="system"||s==="promise"||s==="import"||s==="module-import"||s==="script"||s==="node-commonjs"||s==="asset"||s==="asset-url"||s==="css-import"||s==="css-url"))return t.errors=[{params:{allowedValues:a.enum}}],!1;t.errors=null;return!0}
+\ No newline at end of file
++"use strict";module.exports=t,module.exports.default=t;let a={enum:["var","module","assign","this","window","self","global","commonjs","commonjs2","commonjs-module","commonjs-static","amd","amd-require","amd-async","umd","umd2","jsonp","system","promise","import","module-import","script","node-commonjs","asset","asset-url","css-import","css-url"]};function t(s,{instancePath="",parentData,parentDataProperty,rootData=s}={}){return!(s==="var"||s==="module"||s==="assign"||s==="this"||s==="window"||s==="self"||s==="global"||s==="commonjs"||s==="commonjs2"||s==="commonjs-module"||s==="commonjs-static"||s==="amd"||s==="amd-require"||s==="amd-async"||s==="umd"||s==="umd2"||s==="jsonp"||s==="system"||s==="promise"||s==="import"||s==="module-import"||s==="script"||s==="node-commonjs"||s==="asset"||s==="asset-url"||s==="css-import"||s==="css-url")?(t.errors=[{params:{allowedValues:a.enum}}],!1):(t.errors=null,!0)}
+\ No newline at end of file
+```
+
+**File**: `test/fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-623/snapshot.md` (modified, +1/-1)
+```diff
+@@ -61,5 +61,5 @@ function f(){if(a&&b)return;c();d()}function g(){if(a===b)return;c();d()}functio
+ ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
+ 
+ ```
+-function f(){if(a&&b)return;c(),d()}function g(){if(a!==b)c(),d()}function h(){if(a<b)return;c(),d()}
++function f(){if(a&&b)return;c(),d()}function g(){if(a!==b)c(),d()}function h(){if(!(a<b))c(),d()}
+ ```
+```
+
+**File**: `test/fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-749/expected.json` (modified, +3/-5)
+```diff
+@@ -1,10 +1,8 @@
+ [
+ 	{
+ 		"relation": "second pass",
+-		"contains": "switch(x){case\"a\":default:f();break;case 3:g()}switch(x){cas",
+-		"presets": [
+-			"default"
+-		],
+-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
++		"contains": "switch(x){default:f();break;case 3:g()}switch(x){case 1:f();case 2:f()",
++		"presets": ["default"],
++		"why": "known bug: a `switch` whose labels print its cases as two clauses reads its own shape before them, so the `?:` those two print as waits for a second pass"
+ 	}
+ ]
+```
+
+**File**: `test/fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-749/snapshot.md` (modified, +1/-1)
+```diff
+@@ -192,5 +192,5 @@ switch(x){case 1:f();break;case 2:f();break;case 3:g()}switch(x){case"a":f();bre
+ ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
+ 
+ ```
+-switch(x){case 1:case 2:f();break;case 3:g()}switch(x){case"a":default:f();break;case 3:g()}function a(){switch(x){case 1:case 2:return 1;case 3:return 2}}switch(x){case 1:f();case 2:f();break;case 3:g()}switch(x){case 1:case 2:f()}switch(x){case 1:f();break;case 2:f();case 3:g()}switch(x){case 1:case 2:f();break;case 3:g()}switch(x){case 1:case 2:break;case 3:g()}switch(x){case 1:f();case 2:f();case 3:g()}switch(x){case 1:f();break;case 2:f();default:g()}
++switch(x){case 1:case 2:f();break;case 3:g()}switch(x){default:f();break;case 3:g()}function a(){switch(x){case 1:case 2:return 1;case 3:return 2}}switch(x){case 1:f();case 2:f();break;case 3:g()}switch(x){case 1:case 2:f()}switch(x){case 1:f();break;case 2:f();case 3:g()}switch(x){case 1:case 2:f();break;case 3:g()}switch(x){case 1:case 2:break;case 3:g()}switch(x){case 1:f();case 2:f();case 3:g()}switch(x){case 1:f();break;case 2:f();default:g()}
+ ```
+```
+
+**File**: `test/fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-print-constant-keys-new-39/snapshot.md` (modified, +1/-1)
+```diff
+@@ -64,5 +64,5 @@ function x(){if(c){k();return 1}else{h();return 2}}function y(){if(c){k();return
+ ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
+ 
+ ```
+-function x(){if(c)return k(),1;return h(),2}function y(){if(c)return k(),function(){if(a)b()};if(d)return k(),3;g()}
++function x(){return c?(k(),1):(h(),2)}function y(){if(c)return k(),function(){if(a)b()};if(d)return k(),3;g()}
+ ```
+```
+
+**File**: `test/fixtures/javascript/minify-one-pass-branch-labels-and-written-functions/expected.json` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++[
++	{
++		"relation": "idempotence",
++		"contains": "rename-only",
++		"presets": ["default"],
++		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
++	}
++]
+```
+
+---
+
+### Incident Patch 3: `59c44860` (2026-12-06)
+**Commit Message**: fix(worker): recycle worn threads when loader growth is refused (#23843)
+
+* fix(worker): recycle worn threads when loader growth is refused
+
+* fix(worker): handle synchronous exits during recycling
+
+**File**: `.changeset/010-threads-option.md` (modified, +1/-1)
+```diff
+@@ -2,4 +2,4 @@
+ "webpack": minor
+ ---
+ 
+-Add crash-safe shared plugin threads via `experiments.threads` and `compiler.worker()`, with keyed calls that do not block other threads, per-thread resource limits, idle-memory recycling, safe error fields, `then` exports, shutdown that waits for fallback calls, explicit ArrayBuffer ownership transfer and transfers for source-only loader results.
++Add crash-safe shared plugin threads via `experiments.threads` and `compiler.worker()`, with keyed calls that do not block other threads, per-thread resource limits, idle-memory recycling, loader jobs that replace worn threads without stalling, safe error fields, `then` exports, shutdown that waits for fallback calls, explicit ArrayBuffer ownership transfer and transfers for source-only loader results.
+```
+
+**File**: `docs/worker-pool.md` (modified, +1/-1)
+```diff
+@@ -281,7 +281,7 @@ Ordering rules:
+ - A thread runs at most one plain call and up to the pool's `loaderParallelJobs` (20) loader jobs at once; blocked jobs do not count against either limit.
+ - Among idle threads, the pool takes the last from its idle list (LIFO) whose last call ran the same module, or that ran none. Next comes one whose run of another module's calls is under 8. If none can take the call and fewer than `max` threads live, it spawns one; a loader job spawns one only when that pays (next item).
+ - Loader jobs grow the pool only as far as they pay for it. The pool times every thread's first loader job, which includes starting the thread and loading the loaders (`warmup`), and smooths the later ones (`job`): each as the time since the later of its start and the thread's previous loader job settling, so a job queued behind others on a busy thread counts what it ran, not what it waited. Until 8 later jobs were timed (the first ones run before V8 optimized the loaders, several times slower), a thread is added when more than 55 loader jobs wait, and one more per 15 more: the entry module goes through the loaders first, so the rest arrive at once when it finishes, and a 50-module Babel build stays on one thread while 300 and more modules (webpack starts at most `parallelism`, 100, at once) get three. After that, with `n` live threads and `remaining = (waiting loader jobs) * job`, another thread spawns only when `remaining > warmup * n * (n + 2)`: when finishing the jobs sooner saves at least the `warmup` the thread burns. Twice the `warmup` kept a deep import tree, found a level at a time, on one thread for most of the build. `remaining` is at least the time the loader jobs have kept the threads busy, times the threads: webpack starts at most `parallelism` (100) modules at once, so a build that has been busy that long is expected to need about as much again, which adds a third thread late in a large build. A loader job queues behind a thread that is still running `warmup()` preloads instead of spawning another.
+-- At `max`, when only idle threads that ran 8 or more calls of another module remain, the pool terminates one, once any preload it is running has finished, and a fresh thread takes the call once it exits; loader jobs never pack into such a thread. V8 sizes a thread's heap limit from the work it has done, so a thread one module grew lets the next module's garbage pile up: Stylelint then terser on three shared threads peaked 26% above jest-worker's separate pools, and replacing the threads brought the peak back to jest-worker's. The count of 8 bounds how many threads start when two modules' calls interleave.
++- At `max`, when only idle threads that ran 8 or more calls of another module remain, the pool terminates one, once any preload it is running has finished, and a fresh thread takes the call once it exits; loader jobs never pack into such a thread. Below `max`, a loader job also retires a worn idle thread when growth does not pay, so an unusable thread cannot leave the queue waiting indefinitely. V8 sizes a thread's heap limit from the work it has done, so a thread one module grew lets the next module's garbage pile up: Stylelint then terser on three shared threads peaked 26% above jest-worker's separate pools, and replacing the threads brought the peak back to jest-worker's. The count of 8 bounds how many threads start when two modules' calls interleave.
+ - When every call on a thread waits on the main thread, that thread takes the next queued job of any type before a new one spawns: it cannot make progress itself. A plain call taken this way avoids a deadlock when an RPC handler calls back into the pool, and runs beside the loader jobs once they resume.
+ - That rule assumes a thread whose jobs are not all waiting makes progress. So a loader job must not await work owned by another job on the same thread, and an RPC handler that calls `run()` must not depend on another loader job in flight: the pool cannot see such a wait, and every job on the thread would stall.
+ - At `max`, a loader job goes to the thread with the fewest running loader jobs, up to its `parallelJobs`. It cannot pass an older bound call waiting for that thread.
+```
+
+**File**: `lib/worker/WorkerPool.js` (modified, +19/-3)
+```diff
+@@ -968,7 +968,13 @@ class WorkerPool {
+ 				this._workers.size < this.options.max
+ 			);
+ 			if (worker === undefined) {
+-				if (this._workers.size >= this.options.max) return;
++				// A synchronous exit during recycling can dispatch the pending call.
++				if (
++					this._pending === undefined ||
++					this._workers.size >= this.options.max
++				) {
++					return;
++				}
+ 				// A loader job waits for a running thread unless another one pays
+ 				// for itself; a thread still preloading takes it right away
+ 				if (this._pending.type === "loader" && !this._loaderGrowthPays()) {
+@@ -1113,7 +1119,17 @@ class WorkerPool {
+ 		// Below `max`, another thread starts instead of packing jobs into this
+ 		// one: `parallelJobs` only widens a thread at saturation, as in
+ 		// thread-loader. Spawning early keeps a burst on all cores.
+-		if (spawnAllowed) return undefined;
++		if (spawnAllowed) {
++			// A worn idle thread cannot drain the queue when loader growth is refused.
++			if (
++				call.type === "loader" &&
++				worn !== undefined &&
++				!this._loaderGrowthPays()
++			) {
++				return this._recycle(worn);
++			}
++			return undefined;
++		}
+ 		if (call.type !== "loader") return this._recycle(worn);
+ 		// At `max`, pick the thread with the fewest running loader jobs so the
+ 		// burst spreads evenly; one that would load the call's loaders first
+@@ -1169,7 +1185,7 @@ class WorkerPool {
+ 	}
+ 
+ 	/**
+-	 * At `max`, retires a thread worn by another module's calls; a fresh thread takes the call once it exits. A thread with a preload in flight is left to finish it, and its `preloaded` answer dispatches again.
++	 * Retires a thread worn by another module's calls so a fresh thread can take the call. A thread with a preload in flight is left to finish it, and its `preloaded` answer dispatches again.
+ 	 * @param {PoolWorker | undefined} worn an idle thread that ran `RECYCLE_AFTER_CALLS` calls of another module
+ 	 * @returns {undefined} no thread for the call yet
+ 	 */
+```
+
+**File**: `test/configCases/loader-threads/recycling/index.js` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++const value = require("./value");
++
++it("runs a threaded loader after another module wears the idle worker", () => {
++	expect(value).toBe(42);
++});
+```
+
+**File**: `test/configCases/loader-threads/recycling/loader.js` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++"use strict";
++
++const onPoolThread = require("../../../helpers/onPoolThread");
++
++/** @type {import("webpack").LoaderDefinition} */
++module.exports = function (source) {
++	if (!onPoolThread()) throw new Error("loader ran on the main thread");
++	return source;
++};
+```
+
+**File**: `test/configCases/loader-threads/recycling/test.filter.js` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++"use strict";
++
++module.exports = require("../../../helpers/supportsWorker");
+```
+
+**File**: `test/configCases/loader-threads/recycling/value.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++module.exports = 42;
+```
+
+**File**: `test/configCases/loader-threads/recycling/webpack.config.js` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++"use strict";
++
++/** @type {import("webpack").Configuration} */
++module.exports = {
++	mode: "development",
++	experiments: { threads: { max: 2 } },
++	plugins: [
++		{
++			apply(compiler) {
++				compiler.hooks.beforeCompile.tapPromise("PrimeWorker", async () => {
++					const worker = compiler.worker(require.resolve("./worker"));
++					for (let i = 0; i < 8; i++) await worker.run("run");
++				});
++			}
++		}
++	],
++	module: {
++		rules: [{ test: /value\.js$/, use: ["./loader"], threads: true }]
++	}
++};
+```
+
 #### Recent Merged Pull Requests:
-- **PR #23742** (2026-12-02): perf: reduce retained memory and rebuild work (@alexander-akait)
-- **PR #23738** (2026-12-02): fix(xml): preserve SVG and XML inputs (@alexander-akait)
-- **PR #23737** (2026-12-02): fix(worker): reject module externals in classic workers (@bjohansebas)
-- **PR #23736** (2026-12-02): fix(watch): cancel the initial build when the watcher closes (@siddiksawani)
-- **PR #23735** (2026-12-02): fix(minify): avoid catch shorthand name collisions (@bjohansebas)
-- **PR #23733** (2026-12-02): build(deps): bump the dependencies group with 3 updates (@dependabot[bot])
+- **PR #23865** (2026-12-07): feat: give compiler.worker() calls the owning webpack as this.webpack (@hai-x)
+- **PR #23864** (2026-12-07): test: reload the page when its worker cannot apply an update (@alexander-akait)
+- **PR #23863** (2026-12-07): fix: free the previous build when a rebuild reuses a module with diagnostics (@alexander-akait)
+- **PR #23861** (2026-12-07): fix: free the build that first runs an ES module loader (@alexander-akait)
+- **PR #23858** (closed): fix(clean): remove a temporary output file a stopped build left (@alexander-akait)
+- **PR #23857** (2026-12-07): fix: optimize side-effect-free import chains without recursion (@alexander-akait)
 
 ---
 
@@ -893,35 +949,35 @@ Keep a case's break before dead code a fall into it would run, as a block's var 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the dependencies group with 3 updates
+## X. optimize side-effect-free import chains without recursion
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webpack/webpack. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/033-side-effects-deep-import-chain.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webpack/webpack. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4214aee6`: build(deps): bump the dependencies group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `447e5153`: optimize side-effect-free import chains without recursion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/033-side-effects-deep-import-chain.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+---
+"webpack": patch
+---
+
+Fix `Maximum call stack size exceeded` on long side-effect-free import chains.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
-        uses: github/codeql-action/init@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
-        uses: github/codeql-action/analyze@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4214aee6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `447e5153` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

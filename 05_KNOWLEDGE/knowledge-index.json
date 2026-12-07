@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T15:39:08.111Z",
+  "last_updated": "2026-12-07T15:49:45.910Z",
   "total_verified_learnings": 9252,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32023,
+  "total_items": 32029,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -256398,8 +256398,8 @@
       "slug": "darrylmorley-whatcable",
       "platform": "github",
       "source_url": "https://github.com/darrylmorley/whatcable",
-      "source_version": "dd253886",
-      "content_hash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+      "source_version": "e84daa53",
+      "content_hash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
       "dossier_path": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "promoted_rules": [
@@ -256427,6 +256427,11 @@
           "number": 11750,
           "title": "Mirror from private (3631d4cc)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12793,
+          "title": "Mirror from private (cbefce1e)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256434,7 +256439,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:53:32.913Z",
+      "verified_at": "2026-12-07T15:49:37.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256450,10 +256455,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "repository": "darrylmorley/whatcable",
-      "source_version": "dd253886",
-      "content_hash": "4ff62c9ec549534fdb4ea9cfe2c777689c442a49b80d486d5abbd16744203b4e",
+      "source_version": "e84daa53",
+      "content_hash": "39e98db0a0e116ea63202ae14adf59c6d46582971c2d97d07fcccb820d1e0fc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T09:53:33.968Z"
+      "persisted_at": "2026-12-07T15:49:38.627Z"
     },
     "rule-8609": {
       "learning_id": "rule-8609",
@@ -256551,9 +256556,9 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "3172cdcfe9fab7e5b679178327cdae674bb7633d25ce37e15af207dc5fbe1aee",
+      "content_hash": "bd7fc250096a50fe1efbf814b27b9305c31887297b1c3289fa09f132ff54f7b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T09:53:40.685Z"
+      "persisted_at": "2026-12-07T15:49:45.654Z"
     },
     "learn-github-nasiko-labs-nasiko": {
       "learning_id": "learn-github-nasiko-labs-nasiko",
@@ -270335,8 +270340,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "96c09ae6",
-      "content_hash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
+      "source_version": "15bbde24",
+      "content_hash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -270419,6 +270424,11 @@
           "number": 11273,
           "title": "Empirical Invariant Guard in permissions.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12791,
+          "title": "Empirical Invariant Guard in pipeline_cmd.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270426,7 +270436,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:17:26.112Z",
+      "verified_at": "2026-12-07T15:49:31.624Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270468,10 +270478,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "96c09ae6",
-      "content_hash": "662c73e0dca838a4bd14f734f9ef8f8c6167c08e49f923467b98ab9659ac5935",
+      "source_version": "15bbde24",
+      "content_hash": "1b7159ab6b49631c06d07a9343637a479bf56166431deee107eb929c06396c51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:27.066Z"
+      "persisted_at": "2026-12-07T15:49:32.552Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -270480,10 +270490,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "96c09ae6",
-      "content_hash": "b6c7d6422ed6f9282a7669e606492978e85ed16934ea8f2ca897eb3329c1702b",
+      "source_version": "15bbde24",
+      "content_hash": "a8bf824dde8c2d653d36d2845477a34a76456934cc43463259bc2556011731f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:27.349Z"
+      "persisted_at": "2026-12-07T15:49:32.807Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -270519,9 +270529,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d705874c6b23d4b7942cf96cec1d4d061b5bbd97ed4d19f2d71fb1a04430d8cb",
+      "content_hash": "9087459844462d8011613dd704da7e217d0a52caa9abf5d84e39a4bd36d33d7b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:44.163Z"
+      "persisted_at": "2026-12-07T15:49:42.979Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -270531,9 +270541,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e5526e5df5f6f560dc61b89719ced0dc0b17853f3731b6c00907de8e7cb82ba",
+      "content_hash": "be93e43ed8128a5bae5ad54125c49f0988304ce73014dedda27a242c48b3246e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:44.434Z"
+      "persisted_at": "2026-12-07T15:49:43.244Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -279452,8 +279462,8 @@
       "slug": "webpack-webpack",
       "platform": "github",
       "source_url": "https://github.com/webpack/webpack",
-      "source_version": "6d366464",
-      "content_hash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
+      "source_version": "a9fab9bd",
+      "content_hash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
       "dossier_path": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "promoted_rules": [
@@ -279481,6 +279491,11 @@
           "number": 11951,
           "title": "build(deps): bump the dependencies group with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12792,
+          "title": "optimize side-effect-free import chains without recursion",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279488,7 +279503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T08:21:30.505Z",
+      "verified_at": "2026-12-07T15:49:35.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279530,10 +279545,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "repository": "webpack/webpack",
-      "source_version": "6d366464",
-      "content_hash": "1625b6864c53eeb6a49ce9f4c8faa10b7dc4f732e2feb283523c7dcb55b5fd58",
+      "source_version": "a9fab9bd",
+      "content_hash": "ed8989aa565ec657929065515e218ee080fad2ab71a4207606b3f98f3d0023dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:21:31.649Z"
+      "persisted_at": "2026-12-07T15:49:36.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack",
@@ -279542,10 +279557,10 @@
       "relative_path": "08_VERIFICATION/webpack-webpack-verification-protocol-empirical-defect-shield-for-webpack-webpac.md",
       "title": "Verification Protocol: Empirical Defect Shield for webpack/webpack",
       "repository": "webpack/webpack",
-      "source_version": "6d366464",
-      "content_hash": "b8399b38116131e7e7df219054cdcc11c07c90819988e8e40254bed69061ee60",
+      "source_version": "a9fab9bd",
+      "content_hash": "a672a67811068b3df0598a10bce9e6be0ede57083ba879026aadf7ee85d2bb1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:21:31.964Z"
+      "persisted_at": "2026-12-07T15:49:36.771Z"
     },
     "learn-github-electron-electron": {
       "learning_id": "learn-github-electron-electron",
@@ -279663,9 +279678,9 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "797c5f33bc5d1121b190472ccde890ce1b860bbd97b86e39b711858a44aaffb2",
+      "content_hash": "3006a899a3951fa9e1a4286d5f4aa6ac197ff1c1ae0f3ca75490f6b6ddc04a09",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:21:36.761Z"
+      "persisted_at": "2026-12-07T15:49:44.343Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings",
@@ -279675,9 +279690,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webpack-webpack-learnings",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1df9e4f8ca776e9db3ba9d9aa53ee948d14437d930bab5a6815c93bbd452000",
+      "content_hash": "5d850e6babbe275c4031647a2c3aca1567ff984ec6c32b806a7889ebebe060b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:21:37.099Z"
+      "persisted_at": "2026-12-07T15:49:44.602Z"
     },
     "candidate_directive-build-make-natives-code-cache-generation-deterministic": {
       "item_id": "candidate_directive-build-make-natives-code-cache-generation-deterministic",
@@ -311068,10 +311083,10 @@
       "relative_path": "08_VERIFICATION/darrylmorley-whatcable-verification-protocol-empirical-defect-shield-for-darrylm.md",
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley/whatcable",
       "repository": "darrylmorley/whatcable",
-      "source_version": "dd253886",
-      "content_hash": "a5e79c3d35b16a918b9d0cf738fe08e35dc19770599eae139835005b7ae4b162",
+      "source_version": "e84daa53",
+      "content_hash": "5533062c6446ad0a5e4657cf3e98cd5a66451f9a3bd9c2205a087297d401b9e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:53:34.275Z"
+      "persisted_at": "2026-12-07T15:49:38.877Z"
     },
     "rule-9410": {
       "learning_id": "rule-9410",
@@ -311171,9 +311186,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley-whatcable-learnings",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdc330e541ce282c0312096311b3776408db3709971f68ef9991d0d02c2d9525",
+      "content_hash": "cecbe94407bd74ebab90b479f77550a289d8f7cd7787c6e5be1cf667dcd6db42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:53:40.980Z"
+      "persisted_at": "2026-12-07T15:49:45.910Z"
     },
     "rule-9413": {
       "learning_id": "rule-9413",
@@ -445155,6 +445170,84 @@
       "content_hash": "fb3b0a7edc9e0e673607dca4142378de102840800c920efee1947687788cfe79",
       "domain_letter": "K",
       "persisted_at": "2026-12-07T15:39:07.772Z"
+    },
+    "rule-12791": {
+      "learning_id": "rule-12791",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12791,
+      "title": "Empirical Invariant Guard in pipeline_cmd.rs",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "15bbde24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:49:31.624Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-pipeline_cmd-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-pipeline_cmd-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4QT9-empirical-invariant-guard-in-pipeline_cmd-rs.md",
+      "title": "Empirical Invariant Guard in pipeline_cmd.rs",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fbb9dc4193528855c06f1cafa91a5337b2cd936fd3f67f5a4d5aa3ac03c5eb92",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T15:49:42.718Z"
+    },
+    "rule-12792": {
+      "learning_id": "rule-12792",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12792,
+      "title": "optimize side-effect-free import chains without recursion",
+      "source_url": "https://github.com/webpack/webpack",
+      "source_version": "a9fab9bd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:49:35.656Z"
+    },
+    "candidate_directive-optimize-side-effect-free-import-chains-without-recursion": {
+      "item_id": "candidate_directive-optimize-side-effect-free-import-chains-without-recursion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4RV7-optimize-side-effect-free-import-chains-without-recursion.md",
+      "title": "optimize side-effect-free import chains without recursion",
+      "repository": "webpack-webpack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df794fe46a16797bde907be7605002c42390ac311228baedf59cc6b7040bd1d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T15:49:44.084Z"
+    },
+    "rule-12793": {
+      "learning_id": "rule-12793",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12793,
+      "title": "Mirror from private (cbefce1e)",
+      "source_url": "https://github.com/darrylmorley/whatcable",
+      "source_version": "e84daa53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T15:49:37.717Z"
+    },
+    "candidate_directive-mirror-from-private-cbefce1e": {
+      "item_id": "candidate_directive-mirror-from-private-cbefce1e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4SVQ-mirror-from-private-cbefce1e.md",
+      "title": "Mirror from private (cbefce1e)",
+      "repository": "darrylmorley-whatcable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e036a2b363f9df486778586d3c09d35d75cdf3ef73f68048d53a115441ad6cad",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T15:49:45.402Z"
     }
   },
   "ai-builder-brain": {

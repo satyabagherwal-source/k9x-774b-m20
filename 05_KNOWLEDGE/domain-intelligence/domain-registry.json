@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T15:39:07.772Z",
+  "last_updated": "2026-12-07T15:49:45.654Z",
   "total_records": 3582,
   "domains": {
     "A": {
@@ -22389,8 +22389,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "repository": "darrylmorley/whatcable",
-      "content_hash": "4ff62c9ec549534fdb4ea9cfe2c777689c442a49b80d486d5abbd16744203b4e",
-      "created_at": "2026-12-02T09:53:33.968Z"
+      "content_hash": "39e98db0a0e116ea63202ae14adf59c6d46582971c2d97d07fcccb820d1e0fc1",
+      "created_at": "2026-12-07T15:49:38.627Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants",
@@ -22551,8 +22551,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-learnings-research-knowledge-intelligence-darrylmorley-wh.md",
       "repository": "darrylmorley-whatcable-learnings",
-      "content_hash": "3172cdcfe9fab7e5b679178327cdae674bb7633d25ce37e15af207dc5fbe1aee",
-      "created_at": "2026-12-02T09:53:40.685Z"
+      "content_hash": "bd7fc250096a50fe1efbf814b27b9305c31887297b1c3289fa09f132ff54f7b6",
+      "created_at": "2026-12-07T15:49:45.654Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants",
@@ -25699,8 +25699,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "662c73e0dca838a4bd14f734f9ef8f8c6167c08e49f923467b98ab9659ac5935",
-      "created_at": "2026-12-06T04:17:27.066Z"
+      "content_hash": "1b7159ab6b49631c06d07a9343637a479bf56166431deee107eb929c06396c51",
+      "created_at": "2026-12-07T15:49:32.552Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -25708,8 +25708,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "d705874c6b23d4b7942cf96cec1d4d061b5bbd97ed4d19f2d71fb1a04430d8cb",
-      "created_at": "2026-12-06T04:17:44.163Z"
+      "content_hash": "9087459844462d8011613dd704da7e217d0a52caa9abf5d84e39a4bd36d33d7b",
+      "created_at": "2026-12-07T15:49:42.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -27306,8 +27306,8 @@
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "repository": "webpack/webpack",
-      "content_hash": "1625b6864c53eeb6a49ce9f4c8faa10b7dc4f732e2feb283523c7dcb55b5fd58",
-      "created_at": "2026-12-03T08:21:31.649Z"
+      "content_hash": "ed8989aa565ec657929065515e218ee080fad2ab71a4207606b3f98f3d0023dc",
+      "created_at": "2026-12-07T15:49:36.513Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants",
@@ -27366,8 +27366,8 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-learnings-technical-construction-intelligence-webpack-webpack-le.md",
       "repository": "webpack-webpack-learnings",
-      "content_hash": "797c5f33bc5d1121b190472ccde890ce1b860bbd97b86e39b711858a44aaffb2",
-      "created_at": "2026-12-03T08:21:36.761Z"
+      "content_hash": "3006a899a3951fa9e1a4286d5f4aa6ac197ff1c1ae0f3ca75490f6b6ddc04a09",
+      "created_at": "2026-12-07T15:49:44.343Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants",

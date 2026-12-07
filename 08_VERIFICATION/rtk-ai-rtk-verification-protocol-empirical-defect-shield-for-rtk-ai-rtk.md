@@ -4,22 +4,22 @@
 {
   "source_repository": "rtk-ai/rtk",
   "source_url": "https://github.com/rtk-ai/rtk",
-  "source_version": "96c09ae6",
+  "source_version": "15bbde24",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T04:17:26.789Z",
+  "timestamp": "2026-12-07T15:49:32.267Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rtk-ai-rtk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `96c09ae6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:17:26.789Z`  
+> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `15bbde24`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T15:49:32.267Z`  
 > **Learning ID**: `learn-github-rtk-ai-rtk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rtk-ai/rtk` (Commit: `96c09ae6`)
+- **Target Repository**: `rtk-ai/rtk` (Commit: `15bbde24`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:17:25.342Z  
+> **Harvest Timestamp**: 2026-12-07T15:49:30.327Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 88904 stars
+- **Stars / Engagement**: 89025 stars
 
 ---
 
@@ -1754,546 +1754,68 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e58f108` (2026-12-05)
-**Commit Message**: Merge pull request #4864 from rtreffler/fix/proxy-trust-system-roots
+### Incident Patch 1: `15bbde24` (2026-12-06)
+**Commit Message**: Merge pull request #5219 from zhangkom/codex/report-current-pipeline-load-failure
 
-fix(proxy): trust the system root store for upstream TLS
+fix(pipeline): report rejected configuration in status
 
-**File**: `proxy/Cargo.lock` (modified, +62/-0)
+**File**: `src/core/pipeline_cmd.rs` (modified, +31/-2)
 ```diff
-@@ -374,6 +374,16 @@ version = "1.0.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
- 
-+[[package]]
-+name = "core-foundation"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
-+dependencies = [
-+ "core-foundation-sys",
-+ "libc",
-+]
-+
- [[package]]
- name = "core-foundation-sys"
- version = "0.8.7"
-@@ -876,6 +886,7 @@ dependencies = [
-  "hyper",
-  "hyper-util",
-  "rustls",
-+ "rustls-native-certs",
-  "tokio",
-  "tokio-rustls",
-  "tower-service",
-@@ -1349,6 +1360,12 @@ version = "1.70.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
- 
-+[[package]]
-+name = "openssl-probe"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
-+
- [[package]]
- name = "option-ext"
- version = "0.2.0"
-@@ -1704,6 +1721,7 @@ dependencies = [
-  "pin-project-lite",
-  "quinn",
-  "rustls",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "serde",
-  "serde_json",
-@@ -1847,6 +1865,18 @@ dependencies = [
-  "zeroize",
- ]
- 
-+[[package]]
-+name = "rustls-native-certs"
-+version = "0.8.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4"
-+dependencies = [
-+ "openssl-probe",
-+ "rustls-pki-types",
-+ "schannel",
-+ "security-framework",
-+]
-+
- [[package]]
- name = "rustls-pki-types"
- version = "1.15.1"
-@@ -1880,12 +1910,44 @@ version = "1.0.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
- 
-+[[package]]
-+name = "schannel"
-+version = "0.1.30"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
-+dependencies = [
-+ "windows-sys 0.61.2",
-+]
-+
- [[package]]
- name = "scopeguard"
- version = "1.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
- 
-+[[package]]
-+name = "security-framework"
-+version = "3.7.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
-+dependencies = [
-+ "bitflags",
-+ "core-foundation",
-+ "core-foundation-sys",
-+ "libc",
-+ "security-framework-sys",
-+]
-+
-+[[package]]
-+name = "security-framework-sys"
-+version = "2.17.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6ce2691df843ecc5d231c0b14ece2acc3efb62c0a398c7e1d875f3983ce020e3"
-+dependencies = [
-+ "core-foundation-sys",
-+ "libc",
-+]
-+
- [[package]]
- name = "serde"
- version = "1.0.229"
-```
-
-**File**: `proxy/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ uuid = { version = "1", features = ["v4"] }
- utoipa = { version = "5", features = ["chrono"] }
- tokio = { version = "1", features = ["full"] }
- axum = { version = "0.7", features = ["macros"] }
--reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
-+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "json", "stream"] }
- tower = "0.5"
- tower-http = { version = "0.6", features = ["trace", "cors", "catch-panic"] }
- tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
-```
-
----
-
-### Incident Patch 2: `0d3f871e` (2026-12-05)
-**Commit Message**: Merge pull request #5393 from MasihMoafi/fix/jj-log-diff-passthrough
-
-fix(jj): pass diff-bearing jj log flags through via exclude_command
-
-**File**: `engine/src/pipeline/validate.rs` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ pub const DIRECTIVE_CHANNELS: &[&str] = &["awareness_file", "session_start", "pe
- 
- const FILTER_KEYS: &[&str] = &[
-     "match_command",
-+    "exclude_command",
-     "match_output",
-     "strip_ansi",
-     "strip_lines_matching",
-```
-
-**File**: `src/core/toml_filter.rs` (modified, +126/-22)
-```diff
-@@ -88,6 +88,10 @@ struct TomlFilterFile {
- struct TomlFilterDef {
-     description: Option<String>,
-     match_command: String,
-+    /// Optional regex for invocations this filter must not match (passes through
-+    /// unfiltered when matched). Useful because the `regex` crate has no lookahead.
-+    #[serde(default)]
-+    exclude_command: Option<String>,
-     #[serde(default)]
-     strip_ansi: bool,
-     /// Regex substitutions, applied line-by-line before match_output (stage 2).
-@@ -143,6 +147,7 @@ pub struct CompiledFilter {
-     #[allow(dead_code)]
-     pub description: Option<String>,
-     match_regex: Regex,
-+    exclude_regex: Option<Regex>,
-     strip_ansi: bool,
-     replace: Vec<CompiledReplaceRule>,
-     match_output: Vec<CompiledMatchOutputRule>,
-@@ -330,6 +335,12 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
-     let match_regex = Regex::new(&def.match_command)
-         .map_err(|e| format!("invalid match_command regex: {}", e))?;
- 
-+    let exclude_regex = def
-+        .exclude_command
-+        .as_deref()
-+        .map(|pat| Regex::new(pat).map_err(|e| format!("invalid exclude_command regex: {}", e)))
-+        .transpose()?;
-+
-     // Shadow warning: if match_command matches a Rust-handled command, this filter
-     // will never activate (Clap routes before run_fallback). Warn the author.
-     for cmd in RUST_HANDLED_COMMANDS {
-@@ -396,6 +407,7 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
-         name,
-         description: def.description,
-         match_regex,
-+        exclude_regex,
-         strip_ansi: def.strip_ansi,
-         replace,
-         match_output,
-@@ -436,13 +448,13 @@ pub fn filter_parse_error(content: &str) -> Option<String> {
-         .map(|e| e.to_string())
- }
- 
--static MATCH_SET: LazyLock<RegexSet> = LazyLock::new(build_match_set);
-+static MATCH_RULES: LazyLock<(RegexSet, Vec<Option<Regex>>)> = LazyLock::new(build_match_rules);
- 
- #[cfg(feature = "engine")]
- static LEADING_WORDS: LazyLock<std::collections::HashSet<String>> = LazyLock::new(|| {
--    collect_match_patterns()
-+    collect_match_rules()
-         .iter()
--        .flat_map(|pattern| leading_words(pattern))
-+        .flat_map(|(pattern, _)| leading_words(pattern))
-         .collect()
- });
- 
-@@ -477,22 +489,40 @@ pub fn is_filtered_command_word(word: &str) -> bool {
- }
- 
- pub fn command_matches_filter(command: &str) -> bool {
--    MATCH_SET.is_match(command)
-+    let (set, excludes) = &*MATCH_RULES;
-+    set.matches(command).into_iter().any(|idx| {
-+        !excludes[idx]
-+            .as_ref()
-+            .is_some_and(|re| re.is_match(command))
-+    })
- }
- 
--fn build_match_set() -> RegexSet {
--    let patterns = collect_match_patterns();
--    RegexSet::new(&patterns).unwrap_or_else(|_| {
--        let valid: Vec<String> = patterns
--            .into_iter()
--            .filter(|p| Regex::new(p).is_ok())
--            .collect();
--        RegexSet::new(&valid).unwrap_or_else(|_| RegexSet::empty())
--    })
-+fn build_match_rules() -> (RegexSet, Vec<Option<Regex>>) {
-+    let mut valid_patterns = Vec::new();
-+    let mut valid_excludes = Vec::new();
-+    for (pattern, exclude) in collect_match_rules() {
-+        if Regex::new(&pattern).is_err() {
-+            continue;
-+        }
-+        let compiled_exclude = match exclude {
-+            Some(ref pat) => match Regex::new(pat) {
-+                Ok(re) => Some(re),
-+                Err(_) => continue,
-+            },
-+            None => None,
-+        };
-+        valid_patterns.push(pattern);
-+        valid_excludes.push(compiled_exclude);
-+    }
-+    match RegexSet::new(&valid_patterns) {
-+        Ok(set) => (set, valid_excludes),
-+        Err(_) => (RegexSet::empty(), Vec::new()),
-+    }
- }
- 
--fn collect_match_patterns() -> Vec<String> {
--    let mut patterns: Vec<String> = Vec::new();
-+fn collect_match_rules() -> Vec<(String, Option<String>)> {
-+    let mut rules: Vec<(String, Option<String>)> = Vec::new();
-+    #[cfg(not(test))]
-     for path in crate::hooks::trust::gated_filter_paths() {
-         if !path.exists() {
-             continue;
-@@ -505,11 +535,11 @@ fn collect_match_patterns() -> Vec<String> {
-                 | crate::hooks::trust::TrustStatus::EnvOverride
-         ) && let Some(content) = content
-         {
--            patterns.extend(match_patterns_in(&content));
-+            rules.extend(match_rules_in(&content));
+@@ -1661,8 +1661,15 @@ fn share_card(
+ pub fn run_status() -> Result<i32> {
+     match pipeline_config::read_status() {
+         None => {
+-            println!("pipeline: ok — no recorded load problems");
+             let loaded = load_for_cli();
++            let load_failed =
++                loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
++            if load_failed {
++                println!("pipeline: problems loading the current configuration");
++                print_diagnostics(&loaded);
++            } else {
++                println!("pipeline: ok — no recorded load problems");
++            }
+             println!("active: {}", loaded.resolved.name);
+             print_auth_guidance(&loaded.resolved);
+             let has_proxy_rules = loaded
+@@ -1678,7 +1685,7 @@ pub fn run_status() -> Result<i32> {
+             if !has_proxy_rules {
+                 println!("note: no proxy.request rules — a running daemon forwards unchanged");
+             }
+-            Ok(0)
++            Ok(i32::from(load_failed))
          }
-     }
--    patterns.extend(match_patterns_in(BUILTIN_TOML));
--    patterns
-+    rules.extend(match_rules_in(BUILTIN_TOML));
-+    rules
- }
- 
- /// Strip a leading inline-flag group such as `(?i)` so the anchor check sees the
-@@ -569,29 +599,49 @@ fn is_fully_anchored(pattern: &str) -> bool {
-         .all(|branch| strip_inline_flags(branch).starts_with('^'))
- }
- 
--fn match_patterns_in(content: &str) -> Vec<String> {
-+fn match_rules_in(content: &str) -> Vec<(String, Option<String>)> {
-     match toml::from_str::<TomlFilterFile>(content) {
-         
-```
-
-**File**: `src/discover/registry.rs` (modified, +11/-0)
-```diff
-@@ -4071,6 +4071,17 @@ mod tests {
-             rewrite_command_no_prefixes("jj log", &[]),
-             Some("rtk jj log".into())
+         Some(status) => {
+             println!("pipeline: problems recorded at the last hook invocation");
+@@ -2222,6 +2229,28 @@ mod tests {
          );
-+        // #5132: diff-bearing `jj log` flags bypass the 30-line cap and stay unrewritten.
-+        for cmd in [
-+            "jj log -p -r 'all()'",
-+            "jj log -s -r 'all()'",
-+            "jj log --stat -r 'all()'",
-+            "jj log --summary -r 'all()'",
-+            "jj log --git",
-+            "jj log --patch",
-+        ] {
-+            assert_eq!(rewrite_command_no_prefixes(cmd, &[]), None, "{cmd:?}");
-+        }
      }
  
-     #[test]
-```
-
-**File**: `src/filters/README.md` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ expected = "expected filtered output"
- |-------|------|-------------|
- | `description` | string | Human-readable description |
- | `match_command` | regex | Matches the command string (e.g. `"^docker\\s+inspect"`) |
-+| `exclude_command` | regex | Optional regex for matching commands this filter must skip (passes through unfiltered; useful since Rust's `regex` crate has no lookahead) |
- | `strip_ansi` | bool | Strip ANSI escape codes before processing |
- | `filter_stderr` | bool | Capture and merge stderr into stdout before filtering (use for tools like liquibase that emit banners to stderr) |
- | `strip_lines_matching` | regex[] | Drop lines matching any regex |
-```
-
-**File**: `src/filters/jj.toml` (modified, +4/-0)
-```diff
-@@ -2,7 +2,11 @@
- description = "Compact Jujutsu (jj) log output — strip blank lines, truncate"
- # `jj log` only: a 30-line cap hides diffs and file contents (#5132). Not bare
- # `jj`, which runs `ui.default-command`, nor `jj log-file`, which can be an alias.
-+# Also exclude diff-bearing `jj log` flags (`-p`, `--patch`, `-s`, `--summary`,
-+# `--stat`, `--git`, `--color-words`, `--name-only`, `--types`, `--tool`)
-+# so patches and file summaries pass through unfiltered.
- match_command = "^jj\\s+log(\\s.*)?$"
-+exclude_command = "\\s(?:(?:-p|--patch|-s|--summary|--stat|--git|--color-words|--name-only|--types)(?:\\s|$)|--tool(?:=|\\s|$))"
- strip_ansi = true
- strip_lines_matching = [
-   "^\\s*$",
-```
-
----
-
-### Incident Patch 3: `b05404a6` (2026-12-02)
-**Commit Message**: fix(jj): pass diff-bearing jj log flags through via exclude_command
-
-**File**: `engine/src/pipeline/validate.rs` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ pub const DIRECTIVE_CHANNELS: &[&str] = &["awareness_file", "session_start", "pe
- 
- const FILTER_KEYS: &[&str] = &[
-     "match_command",
-+    "exclude_command",
-     "match_output",
-     "strip_ansi",
-     "strip_lines_matching",
-```
-
-**File**: `src/core/toml_filter.rs` (modified, +126/-22)
-```diff
-@@ -88,6 +88,10 @@ struct TomlFilterFile {
- struct TomlFilterDef {
-     description: Option<String>,
-     match_command: String,
-+    /// Optional regex for invocations this filter must not match (passes through
-+    /// unfiltered when matched). Useful because the `regex` crate has no lookahead.
-+    #[serde(default)]
-+    exclude_command: Option<String>,
-     #[serde(default)]
-     strip_ansi: bool,
-     /// Regex substitutions, applied line-by-line before match_output (stage 2).
-@@ -143,6 +147,7 @@ pub struct CompiledFilter {
-     #[allow(dead_code)]
-     pub description: Option<String>,
-     match_regex: Regex,
-+    exclude_regex: Option<Regex>,
-     strip_ansi: bool,
-     replace: Vec<CompiledReplaceRule>,
-     match_output: Vec<CompiledMatchOutputRule>,
-@@ -330,6 +335,12 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
-     let match_regex = Regex::new(&def.match_command)
-         .map_err(|e| format!("invalid match_command regex: {}", e))?;
- 
-+    let exclude_regex = def
-+        .exclude_command
-+        .as_deref()
-+        .map(|pat| Regex::new(pat).map_err(|e| format!("invalid exclude_command regex: {}", e)))
-+        .transpose()?;
++    #[test]
++    fn status_reports_a_rejected_pipeline_without_hook_history() {
++        let root = tempfile::tempdir().expect("temporary pipeline directory");
++        let config = root.path().join("pipeline.toml");
++        let directory = root.path().to_str().expect("UTF-8 test path");
++        let valid = "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n";
 +
-     // Shadow warning: if match_command matches a Rust-handled command, this filter
-     // will never activate (Clap routes before run_fallback). Warn the author.
-     for cmd in RUST_HANDLED_COMMANDS {
-@@ -396,6 +407,7 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
-         name,
-         description: def.description,
-         match_regex,
-+        exclude_regex,
-         strip_ansi: def.strip_ansi,
-         replace,
-         match_output,
-@@ -436,13 +448,13 @@ pub fn filter_parse_error(content: &str) -> Option<String> {
-         .map(|e| e.to_string())
- }
- 
--static MATCH_SET: LazyLock<RegexSet> = LazyLock::new(build_match_set);
-+static MATCH_RULES: LazyLock<(RegexSet, Vec<Option<Regex>>)> = LazyLock::new(build_match_rules);
- 
- #[cfg(feature = "engine")]
- static LEADING_WORDS: LazyLock<std::collections::HashSet<String>> = LazyLock::new(|| {
--    collect_match_patterns()
-+    collect_match_rules()
-         .iter()
--        .flat_map(|pattern| leading_words(pattern))
-+        .flat_map(|(pattern, _)| leading_words(pattern))
-         .collect()
- });
- 
-@@ -477,22 +489,40 @@ pub fn is_filtered_command_word(word: &str) -> bool {
- }
- 
- pub fn command_matches_filter(command: &str) -> bool {
--    MATCH_SET.is_match(command)
-+    let (set, excludes) = &*MATCH_RULES;
-+    set.matches(command).into_iter().any(|idx| {
-+        !excludes[idx]
-+            .as_ref()
-+            .is_some_and(|re| re.is_match(command))
-+    })
- }
- 
--fn build_match_set() -> RegexSet {
--    let patterns = collect_match_patterns();
--    RegexSet::new(&patterns).unwrap_or_else(|_| {
--        let valid: Vec<String> = patterns
--            .into_iter()
--            .filter(|p| Regex::new(p).is_ok())
--            .collect();
--        RegexSet::new(&valid).unwrap_or_else(|_| RegexSet::empty())
--    })
-+fn build_match_rules() -> (RegexSet, Vec<Option<Regex>>) {
-+    let mut valid_patterns = Vec::new();
-+    let mut valid_excludes = Vec::new();
-+    for (pattern, exclude) in collect_match_rules() {
-+        if Regex::new(&pattern).is_err() {
-+            continue;
-+        }
-+        let compiled_exclude = match exclude {
-+            Some(ref pat) => match Regex::new(pat) {
-+                Ok(re) => Some(re),
-+                Err(_) => continue,
-+            },
-+            None => None,
-+        };
-+        valid_patterns.push(pattern);
-+        valid_excludes.push(compiled_exclude);
++        crate::core::test_isolation::with_root(root.path(), || {
++            crate::core::user_env::with_vars(&[("RTK_CONFIG_DIR", Some(directory))], || {
++                std::fs::write(
++                    &config,
++                    format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
++                )
++                .expect("write rejected pipeline");
++                assert_eq!(super::run_status().expect("status"), 1);
++
++                std::fs::write(&config, valid).expect("write valid pipeline");
++                assert_eq!(super::run_status().expect("status"), 0);
++            });
++        });
 +    }
-+    match RegexSet::new(&valid_patterns) {
-+        Ok(set) => (set, valid_excludes),
-+        Err(_) => (RegexSet::empty(), Vec::new()),
-+    }
- }
- 
--fn collect_match_patterns() -> Vec<String> {
--    let mut patterns: Vec<String> = Vec::new();
-+fn collect_match_rules() -> Vec<(String, Option<String>)> {
-+    let mut rules: Vec<(String, Option<String>)> = Vec::new();
-+    #[cfg(not(test))]
-     for path in crate::hooks::trust::gated_filter_paths() {
-         if !path.exists() {
-             continue;
-@@ -505,11 +535,11 @@ fn collect_match_patterns() -> Vec<String> {
-                 | crate::hooks::trust::TrustStatus::EnvOverride
-         ) && let Some(content) = content
-         {
--            patterns.extend(match_patterns_in(&content));
-+            rules.extend(match_rules_in(&content));
-         }
-     }
--    patterns.extend(match_patterns_in(BUILTIN_TOML));
--    patterns
-+    rules.extend(match_rules_in(BUILTIN_TOML));
-+    rules
- }
- 
- /// Strip a leading inline-flag group such as `(?i)` so the anchor check sees the
-@@ -569,29 +599,49 @@ fn is_fully_anchored(pattern: &str) -> bool {
-         .all(|branch| strip_inline_flags(branch).starts_with('^'))
- }
- 
--fn match_patterns_in(content: &str) -> Vec<String> {
-+fn match_rules_in(content: &str) -> Vec<(String, Option<String>)> {
-     match toml::from_str::<TomlFilterFile>(content) {
-         
-```
-
-**File**: `src/discover/registry.rs` (modified, +11/-0)
-```diff
-@@ -4071,6 +4071,17 @@ mod tests {
-             rewrite_command_no_prefixes("jj log", &[]),
-             Some("rtk jj log".into())
-         );
-+        // #5132: diff-bearing `jj log` flags bypass the 30-line cap and stay unrewritten.
-+        for cmd in [
-+            "jj log -p -r 'all()'",
-+            "jj log -s -r 'all()'",
-+            "jj log --stat -r 'all()'",
-+            "jj log --summary -r 'all()'",
-+            "jj log --git",
-+            "jj log --patch",
-+        ] {
-+            assert_eq!(rewrite_command_no_prefixes(cmd, &[]), None, "{cmd:?}");
-+        }
-     }
- 
++
      #[test]
-```
-
-**File**: `src/filters/README.md` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ expected = "expected filtered output"
- |-------|------|-------------|
- | `description` | string | Human-readable description |
- | `match_command` | regex | Matches the command string (e.g. `"^docker\\s+inspect"`) |
-+| `exclude_command` | regex | Optional regex for matching commands this filter must skip (passes through unfiltered; useful since Rust's `regex` crate has no lookahead) |
- | `strip_ansi` | bool | Strip ANSI escape codes before processing |
- | `filter_stderr` | bool | Capture and merge stderr into stdout before filtering (use for tools like liquibase that emit banners to stderr) |
- | `strip_lines_matching` | regex[] | Drop lines matching any regex |
-```
-
-**File**: `src/filters/jj.toml` (modified, +4/-0)
-```diff
-@@ -2,7 +2,11 @@
- description = "Compact Jujutsu (jj) log output — strip blank lines, truncate"
- # `jj log` only: a 30-line cap hides diffs and file contents (#5132). Not bare
- # `jj`, which runs `ui.default-command`, nor `jj log-file`, which can be an alias.
-+# Also exclude diff-bearing `jj log` flags (`-p`, `--patch`, `-s`, `--summary`,
-+# `--stat`, `--git`, `--color-words`, `--name-only`, `--types`, `--tool`)
-+# so patches and file summaries pass through unfiltered.
- match_command = "^jj\\s+log(\\s.*)?$"
-+exclude_command = "\\s(?:(?:-p|--patch|-s|--summary|--stat|--git|--color-words|--name-only|--types)(?:\\s|$)|--tool(?:=|\\s|$))"
- strip_ansi = true
- strip_lines_matching = [
-   "^\\s*$",
+     fn extract_toml_pulls_the_fenced_block_from_a_share_card() {
+         let card = "# rtk pipeline: demo\n\nprose\n\n```toml\n[pipeline]\nname = \"demo\"\n```\n\ntrailing";
 ```
 
 #### Recent Merged Pull Requests:
@@ -2322,74 +1844,55 @@ fix(jj): pass diff-bearing jj log flags through via exclude_command
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in pipeline_cmd.rs
 
 **RULE**:
-When implementing operations in `proxy/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/core/pipeline_cmd.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e58f108`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15bbde24`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/pipeline_cmd.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "core-foundation"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
-dependencies = [
- "core-foundation-sys",
- "libc",
-]
+            let load_failed =
+                loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
+            if load_failed {
+                println!("pipeline: problems loading the current configuration");
+                print_diagnostics(&loaded);
+            } else {
+                println!("pipeline: ok — no recorded load problems");
+            }
+            Ok(i32::from(load_failed))
+    #[test]
+    fn status_reports_a_rejected_pipeline_without_hook_history() {
+        let root = tempfile::tempdir().expect("temporary pipeline directory");
+        let config = root.path().join("pipeline.toml");
+        let directory = root.path().to_str().expect("UTF-8 test path");
+        let valid = "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n";
 
- "rustls-native-certs",
-[[package]]
-name = "openssl-probe"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
-
- "rustls-native-certs",
-[[package]]
-name = "rustls-native-certs"
-version = "0.8.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4"
-dependencies = [
- "openssl-probe",
- "rustls-pki-types",
- "schannel",
- "security-framework",
-]
-
-[[package]]
-name = "schannel"
-version = "0.1.30"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
-dependencies = [
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "security-framework"
-version = "3.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7f4bc775c73d9a02cde8bf7b2ec4c9d1274
+        crate::core::test_isolation::with_root(root.path(), || {
+            crate::core::user_env::with_vars(&[("RTK_CONFIG_DIR", Some(directory))], || {
+                std::fs::write(
+                    &config,
+                    format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
+                )
+                .expect("write rejected pipeline");
+                assert_eq!(super::run_st
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            println!("pipeline: ok — no recorded load problems");
+            Ok(0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e58f108` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15bbde24` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

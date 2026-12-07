@@ -1893,10 +1893,10 @@
     "repository": "webpack/webpack",
     "platform": "github",
     "sourceUrl": "https://github.com/webpack/webpack",
-    "sourceVersion": "6d366464",
+    "sourceVersion": "a9fab9bd",
     "license": "MIT",
-    "contentHash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
-    "lastHarvestedAt": "2026-12-03T08:21:30.881Z",
+    "contentHash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
+    "lastHarvestedAt": "2026-12-07T15:49:35.959Z",
     "learningId": "learn-github-webpack-webpack"
   },
   "rollup-rollup": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "96c09ae6",
+    "sourceVersion": "15bbde24",
     "license": "Apache-2.0",
-    "contentHash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
-    "lastHarvestedAt": "2026-12-06T04:17:26.432Z",
+    "contentHash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
+    "lastHarvestedAt": "2026-12-07T15:49:31.948Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "dd253886",
+    "sourceVersion": "e84daa53",
     "license": "NOASSERTION",
-    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
-    "lastHarvestedAt": "2026-12-02T09:53:33.268Z",
+    "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
+    "lastHarvestedAt": "2026-12-07T15:49:38.032Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {

@@ -16944,3 +16944,6 @@ Every entry in this ledger must capture:
 | `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `1bec96ef` | Multi-dimensional audit evidence | 2026-12-07T15:38:15.449Z |
 | `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `627abc28` | Multi-dimensional audit evidence | 2026-12-07T15:38:19.453Z |
 | `learn-dom-k-569f4710` | `project://vitejs-vite` | `1bec96ef` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitejs-vite-learnings.md` | 2026-12-07T15:39:04.451Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `15bbde24` | Multi-dimensional audit evidence | 2026-12-07T15:49:31.948Z |
+| `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `a9fab9bd` | Multi-dimensional audit evidence | 2026-12-07T15:49:35.959Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `e84daa53` | Multi-dimensional audit evidence | 2026-12-07T15:49:38.032Z |

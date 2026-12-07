@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source**: github ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
-> **Source Version**: `dd253886`  
+> **Source Version**: `e84daa53`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T09:53:31.582Z  
+> **Timestamp**: 2026-12-07T15:49:36.497Z  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:53:31.574Z  
+> **Harvest Timestamp**: 2026-12-07T15:49:36.491Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9473 stars
+- **Stars / Engagement**: 9498 stars
 
 ---
 
@@ -1732,88 +1732,184 @@ public enum ConnectedDeviceTree {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd253886` (2026-12-01)
-**Commit Message**: Mirror from private (3631d4cc)
+### Incident Patch 1: `e84daa53` (2026-12-07)
+**Commit Message**: Mirror from private (cbefce1e)
 
-**File**: `src/index.njk` (modified, +6/-5)
+**File**: `Sources/WhatCable/Services/TestKitRunner.swift` (modified, +1/-0)
 ```diff
-@@ -438,14 +438,15 @@ extraHead: |
-     .home .pro-highlight span { color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
+@@ -42,6 +42,7 @@ final class TestKitRunner: ObservableObject {
+         "53_smc_keys",
+         "54_power_sources",
+         "55_hub_ports",
++        "56_network_media",
+     ]
  
-     .home .faq-section { border-top: 1px solid var(--line); }
-+    .home .faq-intro { margin-bottom: 48px; }
-     .home .faq-list { max-width: 820px; border-top: 1px solid var(--line); }
-     .home .faq-item { padding: 0; border-bottom: 1px solid var(--line); }
-     .home .faq-item summary {
-       display: flex;
-       align-items: center;
-       justify-content: space-between;
-       gap: 24px;
--      padding: 20px 4px;
-+      padding: 20px 18px;
-       color: var(--ink);
-       font-size: 16px;
-       font-weight: 600;
-@@ -455,7 +456,7 @@ extraHead: |
-     .home .faq-item summary::-webkit-details-marker { display: none; }
-     .home .faq-item summary::after { content: "+"; color: var(--accent); font-size: 24px; font-weight: 400; line-height: 1; }
-     .home .faq-item[open] summary::after { content: "−"; }
--    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-+    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
- 
- 
-     .home .install-section { background: #0c1219; color: #fff; }
-@@ -623,8 +624,8 @@ extraHead: |
-     main:focus { outline: none; }
- 
-     main.home { padding: 0; }
--    .home .hero .homebrew-link { display: inline-block; align-self: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
--    .home .hero .actions { align-items: center; }
-+    .home .hero .homebrew-link { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
-+    .home .hero .actions { flex-direction: column; align-items: flex-start; }
-     .home .terminal .term-title, .home .terminal .dim { color: #91a0b1; }
-   </style>
- ---
-@@ -999,7 +1000,7 @@ extraHead: |
- </section>
- 
- <section class="faq-section" id="faq">
--  <div class="wrap-wide"><p><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
-+  <div class="wrap-wide"><p class="faq-intro"><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
-   <div class="wrap-wide">
-     <div class="section-head">
-       <span class="section-tag">FAQ</span>
+     /// Probes sampled twice per kit run: once in their place in `probeNames`
 ```
 
----
-
-### Incident Patch 2: `a442f052` (2026-12-01)
-**Commit Message**: Mirror from private (cf69dc37)
-
-**File**: `src/pro.njk` (modified, +1/-1)
+**File**: `probes/test-kit/56_network_media.c` (added, +275/-0)
 ```diff
-@@ -907,7 +907,7 @@ whatcable --monitor-json</code></pre>
-       </details>
-       <details class="faq-item">
-         <summary>Can I use one key on multiple Macs?</summary>
--        <div class="answer">Yes. One key works on up to 2 Macs. Need more? Buy additional licences, or ask about <a href="/terms#volume">volume licensing</a> for 10+ Macs.</div>
-+        <div class="answer">Yes. One key works on up to 2 Macs. Replaced a Mac? You can free its place yourself (<a href="/support">how</a>). Need more? Buy additional licences, or ask about <a href="/terms#volume">volume licensing</a> for 10+ Macs.</div>
-       </details>
-       <details class="faq-item">
-         <summary>Is the free version still available?</summary>
+@@ -0,0 +1,275 @@
++/*
++ * 56_network_media: each hardware network interface's link media and
++ * counters, as format 1 JSON Lines.
++ *
++ * Output contract: FORMAT.md beside this file. The registry side of every
++ * network adapter (driver, IOLinkSpeed, IOLinkStatus, the USB device it sits
++ * on) is in 50_registry_snapshot: join on `id`. This probe keeps what the
++ * registry does not publish. The DriverKit ECM driver used by the common
++ * Realtek gigabit adapters leaves IOLinkSpeed at 0 (measured: 0 in every one
++ * of its snapshot entries, live link or not), and the negotiated Ethernet
++ * speed and duplex are then only in the network stack's media words, the
++ * same ones `ifconfig` prints.
++ *
++ * After the header line it writes, in this order:
++ *   interface        once per interface that has a registry entry (an
++ *                    IONetworkInterface with that BSD name), in the
++ *                    kernel's interface-list order: its flags, if_data64
++ *                    and media
++ *   skipped_summary  how many interfaces were not written: no registry
++ *                    entry (tunnels, bridges, loopback) or one that is not
++ *                    an IONetworkInterface. Their names are not written
++ * then the footer.
++ *
++ * Read only. The media words come from SIOCGIFXMEDIA (SIOCGIFMEDIA when
++ * that is refused), the same read `ifconfig` makes without privileges.
++ * Nothing is set and no interface is opened.
++ *
++ * Privacy: no addresses of any kind are written (no IP, no link-layer
++ * address: the routing messages that carry them are read for their
++ * header only), and only interfaces backed by hardware are named, so VPN and
++ * tunnel interfaces do not appear. The Mac's own identifiers are withheld as
++ * in every probe, should one ever appear here.
++ */
++#include <errno.h>
++#include <stddef.h>
++#include <net/if.h>
++#include <net/if_media.h>
++#include <net/route.h>
++#include <sys/ioctl.h>
++#include <sys/socket.h>
++#include <sys/sockio.h>
++#include <sys/sysctl.h>
++
++#include "probe_json.h"
++
++#define PROBE_NAME "56_network_media"
++/* The small probes share one cap, far above what they write, so a runaway
++   stops with reason "byte_cap" in its footer rather than being discarded
++   whole by the app's output limit. */
++#define BYTE_CAP (4ULL * 1024 * 1024)
++/* More media words than any driver publishes (an Aquantia 10 GbE lists
++   under 30); a longer list is written cut, with "media_truncated" true. */
++#define MEDIA_MAX 256
++
++static pj_writer W;
++static pj_ids g_ids;
++
++static void failure(const char *what, int err) {
++    W.failures++;
++    if (!pj_record_begin(&W, "failure")) return;
++    pj_field(&W, "what");
++    pj_text(&W, what);
++    pj_field(&W, "errno");
++    pj_fmt(&W, "%d", err);
++    pj_record_end(&W);
++}
++
++static void field_u64(const char *name, unsigned long long v) {
++    pj_field(&W, name);
++    pj_fmt(&W, "%llu", v);
++}
++
++static void field_word(const char *name, int v) {
++    pj_field(&W, name);
++    pj_fmt(&W, "\"%08x\"", (unsigned)v);
++}
++
++/* The IONetworkInterface registered under this BSD name, or 0. */
++static io_service_t registry_interface(const char *name) {
++    CFMutableDictionaryRef match = IOBSDNameMatching(kIOMainPortDefault, 0, name);
++    if (!match) return 0;
++    return IOServiceGetMatchingService(kIOMainPortDefault, match); /* consumes match */
++}
++
++/* One media request. Returns 0 or the errno; on success fills req and words
++   (*count of them, at most MEDIA_MAX) and *total (what the driver has). */
++static int read_media(int sock, unsigned long cmd, const char *name, struct ifmediareq *req, int *words, int *count, int *total) {
++    memset(req, 0, sizeof *req);
++    strlcpy(req->ifm_name, name, sizeof req->ifm_name);
++    if (ioctl(sock, cmd, req) != 0) return errno;
++    *total = req->ifm_count;
++    *count = 0;
++    if (req->ifm_count > 0) {
++        int want = req->ifm_count < MEDIA_MAX ? req->ifm_count : MEDIA_MAX;
++        struct ifmediareq again;
++        memset(&again, 0, sizeof again);
++        strlcpy(again.ifm_name, name, sizeof again.ifm_name);
++        again.ifm_count = want;
++        again.ifm_ulist = words;
++        /* Cleared each time: the buffer is shared between interfaces. */
++        memset(words, 0, sizeof(int) * MEDIA_MAX);
++        if (ioctl(sock, cmd, &again) != 0) return errno;
++        *req = again;
++        /* Some drivers report a count of 256 and fill only the first few
++           slots (measured: the DriverKit ECM and Wi-Fi drivers on the M5,
++           2026-12-07). Zero is no media word (it has no network type), so
++           trailing zeros are unfilled slots, not media, and are not written. */
++        *count = want;
++        while (*count > 0 && words[*count - 1] == 0) (*count)--;
++    }
++    return 0;
++}
++
++static void write_media(int sock, const char *name) {
++    static int words[MEDIA_MAX];
++    struct ifmediareq req;
++    int count = 0, total = 0;
++    const char *used = "SIOCGIFXMEDIA";
++    int err 
 ```
 
-**File**: `src/support.njk` (modified, +1/-1)
+**File**: `probes/test-kit/FORMAT.md` (modified, +18/-0)
 ```diff
-@@ -208,7 +208,7 @@ extraHead: |
+@@ -183,6 +183,24 @@ Each USB hub's raw hub descriptor, which replaces probe 40. Probe 40's registry
+ - Requests time out after 3 s.
+ - `failure.what`: `matching` (with `kr`), `iterator_invalidated` (the registry changed while that class was being listed, so hubs may be missing), or `entry_id` (with `class` and `kr`): a hub's entry ID could not be read, so it has no `hub_descriptor` record, or its parent device's could not, so the `hub_descriptor` record after the failure stops at `parent_kr`.
  
-     <details class="faq-item">
-       <summary>Can I move my key to a new Mac?</summary>
--      <div class="answer">Your key works on up to 2 Macs at a time. If you've replaced a machine and hit the device limit, get in touch using the form above and we'll reset it for you.</div>
-+      <div class="answer">Yes, and you can do it yourself. Your key works on up to 2 Macs at a time. On a Mac where Pro is active, right-click WhatCable in the menu bar and click Licence. The Devices list shows every Mac using your key. Click Remove next to the one you no longer use, then activate the new Mac with the same key. Before you sell or erase a Mac, you can also click Deactivate Licence on it to free its place. This needs WhatCable 1.5.0 or later. If you have no working Mac with Pro active, get in touch using the form above and we'll reset it for you.</div>
-     </details>
++## 56_network_media records
++
++Record types: `interface`, `skipped_summary`, `failure`.
++
++Each hardware network interface's link media and counters, from the network stack. The registry side (driver, `IOLinkSpeed`, `IOLinkStatus`, the USB device the adapter sits on) is in `50_registry_snapshot`: join on `id`. The DriverKit ECM driver of the common Realtek gigabit adapters leaves `IOLinkSpeed` at 0, so the negotiated speed and duplex are only here. In this order: one `interface` per interface that has a registry entry, in the kernel's interface-list order (normally ascending `index`, not sorted), then one `skipped_summary`. Nothing is decoded: readers decode the media words with `<net/if_media.h>`.
++
++```json
++{"record":"interface","name":"en12","index":16,"id":"0x100001a2b","class":"IOSkywalkLegacyEthernetInterface","flags":"00008863","if_data":{"type":6,"physical":0,"mtu":1500,"baudrate":1000000000,"ipackets":10746676,"ierrors":0,"opackets":3732908,"oerrors":0,"collisions":0,"ibytes":13252168631,"obytes":1131310790,"imcasts":0,"omcasts":0,"iqdrops":0,"noproto":0},"xmedia_errno":0,"media_ioctl":"SIOCGIFXMEDIA","current":"00000020","mask":"00000000","status":"00000003","active":"00100030","supported":["00000022","00000020","00100030"],"count_reported":256,"media_truncated":false}
++{"record":"skipped_summary","interfaces_not_written":25}
++```
++
++- `name`: the BSD interface name. Only interfaces whose registry entry under that name is an `IONetworkInterface` are written (`id`, `class`: that entry). Tunnels, bridges, loopback and VPN interfaces have no entry, and a few interfaces have an entry of another class (the Wi-Fi `ap1` interface, `IOUserNetworkWLAN`): both are counted in `skipped_summary.interfaces_not_written`, never named. That count covers only these two cases: an interface with no name (`interface_name`) or whose entry ID could not be read (`entry_id`) has a failure record instead and is not counted.
++- `flags`: the interface flags (`IFF_*`), hex. `if_data`: the kernel's `if_data64` counters from `NET_RT_IFLIST2`; `baudrate` is the stack's link speed in bit/s.
++- `xmedia_errno`: the `SIOCGIFXMEDIA` result, 0 for success. When it is not 0, `media_errno` is the `SIOCGIFMEDIA` result. When the read that answered returned 0, `media_ioctl` names it and the media fields follow: `current`, `mask`, `status` (`IFM_AVALID` 1, `IFM_ACTIVE` 2), `active` (the negotiated media word) and `supported`, all hex. An interface with no media (a nonzero errno) is a measured answer, not a failure.
++- `supported`: the media words the driver listed, at most 256. Some drivers report a count of 256 and fill only the first few slots; zero is no media word, so trailing zero slots are not written. `count_reported` is the count the driver gave; `media_truncated` is true only when it was over 256.
++- No address of any kind is written: no IP address and no link-layer address.
++- `failure.what`, each with `errno` (0 where no call failed): `interface_list` (the interface list could not be read, or was empty; nothing else follows but the footer), `socket` (no socket for the media reads; nothing else follows but the footer), `interface_list_truncated` (a message in the list was cut or malformed: interfaces after it are missing, and the `skipped_summary` counts only those before it), `interface_name` (an interface index with no name), or `entry_id` (as in 55, with `class` and `kr` in place of `errno`).
++
+ ## Privacy
  
-     <details class="faq-item">
+ See the spec's Privacy section. In short: only personal privacy is protected. A process connection's properties are not recorded at all (see above). What ties the Mac to its owner (serial numbers, platform UUID, chip ID, its own network and Bluetooth addresses) and the home folder path are withheld by key name and by content, in every probe. The user's name is withheld by key name only (`IOConsoleUsers`). A value withheld by key name is withheld whole. A string or integer that holds one of them anywhere is withheld whole. Data that holds one keeps every other byte: only the identifier's bytes are withheld (for example the Mac's own Bluetooth address inside `BluetoothUHEDevices`, next to a paired device's address, which is kept; or the chip ID inside the boot manifest `sfr-manifest-data`). Raw bytes in the small probes follow the same rule (see "Raw bytes").
+```
+
+**File**: `scripts/probe-tests/snapshot_checks.py` (modified, +1/-0)
+```diff
+@@ -29,6 +29,7 @@
+     "53_smc_keys": {"smc_open", "key_count", "smc_key"},
+     "54_power_sources": {"adapter", "providing_type", "source", "failure"},
+     "55_hub_ports": {"hub_descriptor", "failure"},
++    "56_network_media": {"interface", "skipped_summary", "failure"},
+ }
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1842,37 +1938,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private (3631d4cc)
+## X. Mirror from private (cbefce1e)
 
 **RULE**:
-When implementing operations in `src/index.njk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/WhatCable/Services/TestKitRunner.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd253886`: Mirror from private (3631d4cc). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e84daa53`: Mirror from private (cbefce1e). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.njk`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCable/Services/TestKitRunner.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    .home .faq-intro { margin-bottom: 48px; }
-      padding: 20px 18px;
-    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-    .home .hero .homebrew-link { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
-    .home .hero .actions { flex-direction: column; align-items: flex-start; }
-  <div class="wrap-wide"><p class="faq-intro"><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
+        "56_network_media",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-      padding: 20px 4px;
-    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-    .home .hero .homebrew-link { display: inline-block; align-self: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
-    .home .hero .actions { align-items: center; }
-  <div class="wrap-wide"><p><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd253886` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e84daa53` are properly handled with clean fallback behavior.

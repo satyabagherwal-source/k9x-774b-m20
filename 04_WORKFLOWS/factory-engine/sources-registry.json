@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T15:02:02.155Z",
+    "lastChecked": "2026-12-07T15:49:42.116Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T15:02:02.155Z"
+    "lastVerified": "2026-12-07T15:49:42.116Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T15:38:23.332Z",
-    "lastVerified": "2026-12-07T15:38:23.332Z",
+    "lastChecked": "2026-12-07T15:49:42.126Z",
+    "lastVerified": "2026-12-07T15:49:42.126Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,14 +159,14 @@
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T04:17:25.342Z",
-    "lastVerified": "2026-12-06T04:17:25.342Z",
+    "lastChecked": "2026-12-07T15:49:30.327Z",
+    "lastVerified": "2026-12-07T15:49:30.327Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
+    "contentHash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -198,9 +198,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-06T16:12:36.480Z",
+    "lastChecked": "2026-12-07T15:49:34.728Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-06T16:12:36.480Z"
+    "lastVerified": "2026-12-07T15:49:34.728Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -397,9 +397,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-07T09:09:38.298Z",
+    "lastChecked": "2026-12-07T15:49:37.432Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-07T09:09:38.298Z"
+    "lastVerified": "2026-12-07T15:49:37.432Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4329,9 +4329,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-06T13:05:28.359Z",
+    "lastChecked": "2026-12-07T15:49:39.754Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-06T13:05:28.359Z"
+    "lastVerified": "2026-12-07T15:49:39.754Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -8746,22 +8746,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "darrylmorley-whatcable": {
-    "name": "whatcable",
+    "name": "darrylmorley/whatcable",
     "officialUrl": "https://github.com/darrylmorley/whatcable",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-04T22:12:42.967Z",
-    "lastVerified": "2026-12-04T22:12:42.967Z",
+    "lastChecked": "2026-12-07T15:49:36.491Z",
+    "lastVerified": "2026-12-07T15:49:36.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-darrylmorley-whatcable",
-    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+    "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "dd253886"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-arrow": {
     "name": "apache/arrow",
@@ -11670,14 +11669,14 @@
     "officialUrl": "https://github.com/webpack/webpack",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T08:21:17.545Z",
-    "lastVerified": "2026-12-03T08:21:17.545Z",
+    "lastChecked": "2026-12-07T15:49:34.513Z",
+    "lastVerified": "2026-12-07T15:49:34.513Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-webpack-webpack",
-    "contentHash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
+    "contentHash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
     "promotedRulesCount": 1,
-    "recentFixesCount": 28,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
