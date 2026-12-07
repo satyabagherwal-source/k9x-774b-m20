@@ -16784,3 +16784,5 @@
 | `CYCLE-20261207-4MID` | `2026-12-07T01:21:49.045Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12683` | Yes (`b861a962...`) |
 | `CYCLE-20261207-G900` | `2026-12-07T01:30:51.408Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12684` | Yes (`2c0b7e66...`) |
 | `CYCLE-20261207-TS9V` | `2026-12-07T01:41:22.915Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12685` | Yes (`173912fa...`) |
+| `CYCLE-20261207-8NGW` | `2026-12-07T01:52:56.528Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9969` | Yes (`ad646110...`) |
+| `CYCLE-20261207-8U79` | `2026-12-07T01:53:05.253Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12686` | Yes (`dceb24bc...`) |

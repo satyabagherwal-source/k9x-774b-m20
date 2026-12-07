@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "e110eab5",
+    "sourceVersion": "5a2f3d8b",
     "license": "NOASSERTION",
-    "contentHash": "7764990268edf843a891e89a61d619ad6a17ef2599ea6e48ef9771deb7628099",
-    "lastHarvestedAt": "2026-12-02T13:43:56.419Z",
+    "contentHash": "dceb24bce9583c97957298576dbb3b24bd8504d1e20ae322682a6fd225154139",
+    "lastHarvestedAt": "2026-12-07T01:53:05.258Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "d47f9783",
+    "sourceVersion": "4a19f6a3",
     "license": "Apache-2.0",
-    "contentHash": "d0edf23119daf1d2f7ccffc3cbba41809275ab820c1347616868de7ed65f4b67",
-    "lastHarvestedAt": "2026-12-05T17:47:16.776Z",
+    "contentHash": "ad64611035c14acc05838fc55a0930f231ec39ba6f7a7927f9fa49673cd87f7d",
+    "lastHarvestedAt": "2026-12-07T01:52:56.533Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

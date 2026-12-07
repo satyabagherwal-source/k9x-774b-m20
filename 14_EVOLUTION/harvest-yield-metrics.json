@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:41:22.951Z",
-  "total_cycles_completed": 15861,
-  "total_learnings_persisted": 15861,
-  "total_rules_promoted": 13733,
+  "last_updated": "2026-12-07T01:53:05.266Z",
+  "total_cycles_completed": 15863,
+  "total_learnings_persisted": 15863,
+  "total_rules_promoted": 13735,
   "history": [
-    {
-      "timestamp": "2026-12-06T01:40:38.288Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T01:40:41.864Z",
-      "repository": "software-mansion/react-native-screens",
-      "learningId": "learn-github-software-mansion-react-native-screens",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T01:50:40.643Z",
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-07T01:41:22.951Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T01:52:56.540Z",
+      "repository": "yvgude/lean-ctx",
+      "learningId": "learn-github-yvgude-lean-ctx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-07T01:53:05.266Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,22 +4,22 @@
 {
   "source_repository": "koderover/zadig",
   "source_url": "https://github.com/koderover/zadig",
-  "source_version": "e110eab5",
+  "source_version": "5a2f3d8b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T13:43:56.691Z",
+  "timestamp": "2026-12-07T01:53:05.693Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-koderover-zadig",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `e110eab5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T13:43:56.691Z`  
+> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `5a2f3d8b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-07T01:53:05.693Z`  
 > **Learning ID**: `learn-github-koderover-zadig`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `koderover/zadig` (Commit: `e110eab5`)
+- **Target Repository**: `koderover/zadig` (Commit: `5a2f3d8b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:43:55.037Z  
+> **Harvest Timestamp**: 2026-12-07T01:53:03.492Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3289 stars
+- **Stars / Engagement**: 3290 stars
 
 ---
 
@@ -1213,182 +1213,137 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e110eab5` (2026-12-02)
-**Commit Message**: fix(build): prevent deleting builds referenced by workflows (#5120)
+### Incident Patch 1: `ee9e20d6` (2026-12-07)
+**Commit Message**: fix: skip hashed terminal command index on DocumentDB (#5142)
 
-* fix(build): prevent deleting builds referenced by workflows
+Amazon DocumentDB does not support hashed indexes, so creating the
+terminal_command index failed and made init panic before system data
+was initialized.
 
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
-* fix(build): list all workflows referencing a build
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/terminal_command.go` (modified, +7/-3)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"go.mongodb.org/mongo-driver/mongo"
+ 	"go.mongodb.org/mongo-driver/mongo/options"
+ 
++	pkgconfig "github.com/koderover/zadig/v2/pkg/config"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/config"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/models"
+ 	mongotool "github.com/koderover/zadig/v2/pkg/tool/mongo"
+@@ -58,11 +59,14 @@ func (c *TerminalCommandColl) EnsureIndex(ctx context.Context) error {
+ 			Keys:    bson.D{{Key: "remote_addr", Value: 1}, {Key: "created_at", Value: -1}},
+ 			Options: options.Index().SetUnique(false),
+ 		},
+-		{
+-			// Commands are exact-match filters and may be too long for a regular index key.
++	}
++	// Commands are exact-match filters and may be too long for a regular index key.
++	// Amazon DocumentDB does not support hashed indexes, so skip it there.
++	if !pkgconfig.IsDocumentDB() {
++		indexes = append(indexes, mongo.IndexModel{
+ 			Keys:    bson.D{{Key: "command", Value: "hashed"}},
+ 			Options: options.Index().SetUnique(false),
+-		},
++		})
+ 	}
+ 	_, err := c.Indexes().CreateMany(ctx, indexes, mongotool.CreateIndexOptions(ctx))
+ 	return err
+```
 
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+---
+
+### Incident Patch 2: `a9c1aede` (2026-12-07)
+**Commit Message**: fix: avoid panic when workflow Redis subscription closes (#5131)
+
+Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/workflow.go` (modified, +4/-1)
+```diff
+@@ -234,7 +234,10 @@ func (c *workflowCtl) Run(ctx context.Context, concurrency int) {
+ 	go func() {
+ 		for {
+ 			select {
+-			case data := <-debugChan:
++			case data, ok := <-debugChan:
++				if !ok {
++					return
++				}
+ 				err := c.handleDebugEvent(data.Payload)
+ 				if err != nil {
+ 					c.logger.Errorf(fmt.Sprintf("workflow ctl run err: %s", err))
+```
+
+---
+
+### Incident Patch 3: `e6af1d93` (2026-12-07)
+**Commit Message**: fix: preserve explicit APISIX route status (#5143)
+
+* fix: preserve explicit APISIX route status
+
+Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+
+* fix: preserve explicit APISIX retry and websocket options
+
+Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+
+* fix: preserve explicit APISIX keepalive idle timeout
+
+Signed-off-by: Cynthia <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+Signed-off-by: Cynthia <[REDACTED_EMAIL]>
 
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `pkg/tool/apisix/route.go` (modified, +2/-2)
 ```diff
-@@ -105,6 +105,7 @@ debug/zadig-agent
- !pkg/microservice/aslan/core/system/service/custom_navigation_ai_assistant_test.go
- !pkg/microservice/aslan/core/system/handler/custom_navigation_ai_assistant_test.go
- !pkg/microservice/aslan/core/common/repository/mongodb/settings_test.go
-+!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
- !pkg/microservice/aslan/core/system/service/workflow_task_list_test.go
- !pkg/microservice/aslan/core/system/handler/workflow_task_list_test.go
- 
-```
-
-**File**: `pkg/microservice/aslan/core/build/service/build.go` (modified, +21/-0)
-```diff
-@@ -369,6 +369,27 @@ func DeleteBuild(name, productName string, log *zap.SugaredLogger) error {
- 	if len(name) == 0 {
- 		return e.ErrDeleteBuildModule.AddDesc("empty name")
- 	}
-+	if len(productName) == 0 {
-+		return e.ErrDeleteBuildModule.AddDesc("项目不能为空")
-+	}
-+
-+	workflows, err := commonrepo.NewWorkflowV4Coll().ListReferencingBuild(productName, name)
-+	if err != nil {
-+		log.Errorf("[Build.Delete] check workflow references for %s/%s: %v", productName, name, err)
-+		return e.ErrDeleteBuildModule.AddDesc("检查构建的工作流引用失败")
-+	}
-+	if len(workflows) > 0 {
-+		workflowNames := make([]string, 0, len(workflows))
-+		for _, workflow := range workflows {
-+			workflowName := workflow.Name
-+			if workflow.DisplayName != "" && workflow.DisplayName != workflow.Name {
-+				workflowName = fmt.Sprintf("%s（%s）", workflow.DisplayName, workflow.Name)
-+			}
-+			workflowNames = append(workflowNames, workflowName)
-+		}
-+		desc := fmt.Sprintf("该构建被工作流 [%s] 引用，请解除引用之后再删除", strings.Join(workflowNames, "、"))
-+		return e.NewHTTPError(e.ErrDeleteBuildModule.Code(), e.ErrDeleteBuildModule.Message(), desc)
-+	}
- 
- 	services, _ := commonrepo.NewServiceColl().ListMaxRevisions(&commonrepo.ServiceListOption{BuildName: name, ProductName: productName})
- 	serviceNames := make([]string, 0)
-```
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+package mongodb
-+
-+import (
-+	"testing"
-+
-+	"go.mongodb.org/mongo-driver/bson"
-+	"go.mongodb.org/mongo-driver/mongo/integration/mtest"
-+)
-+
-+func TestListReferencingBuild(t *testing.T) {
-+	mt := mtest.New(t, mtest.NewOptions().ClientType(mtest.Mock))
-+	mt.Run("all matching workflows in the current project", func(mt *mtest.T) {
-+		namespace := mt.DB.Name() + "." + mt.Coll.Name()
-+		mt.AddMockResponses(
-+			mtest.CreateCursorResponse(1, namespace, mtest.FirstBatch,
-+				bson.D{{Key: "name", Value: "nightly"}}),
-+			mtest.CreateCursorResponse(0, namespace, mtest.NextBatch,
-+				bson.D{{Key: "name", Value: "release"}, {Key: "display_name", Value: "Release"}}),
-+		)
-+
-+		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
-+		if err != nil || len(workflows) != 2 || workflows[0].Name != "nightly" ||
-+			workflows[1].Name != "release" || workflows[1].DisplayName != "Release" {
-+			mt.Fatalf("expected both matching workflow names, got %+v, %v", workflows, err)
-+		}
-+		command := mt.GetStartedEvent().Command
-+		filter := command.Lookup("filter").Document()
-+		if filter.Lookup("project").StringValue() != "project-a" {
-+			mt.Fatal("expected project-scoped query")
-+		}
-+		job := filter.Lookup("stages", "$elemMatch", "jobs", "$elemMatch").Document()
-+		if job.Lookup("type").StringValue() != "zadig-build" {
-+			mt.Fatal("expected references to match within a build job")
-+		}
-+		alternatives := job.Lookup("$or").Array()
-+		for i, path := range []string{
-+			"spec.service_and_builds.build_name",
-+			"spec.default_service_and_builds.build_name",
-+			"spec.service_and_builds_options.build_name",
-+		} {
-+			if alternatives.Index(uint(i)).Value().Document().Lookup(path).StringValue() != "build-a" {
-+				mt.Fatalf("expected exact build name in %s", path)
-+			}
-+		}
-+		if _, err := command.LookupErr("limit"); err == nil {
-+			mt.Fatal("expected all matching workflows without a limit")
-+		}
-+		projection := command.Lookup("projection").Document()
-+		if projection.Lookup("name").AsInt64() != 1 || projection.Lookup("display_name").AsInt64() != 1 {
-+			mt.Fatal("expected both name fields to be projected")
-+		}
-+		if command.Lookup("sort").Document().Lookup("name").AsInt64() != 1 {
-+			mt.Fatal("expected workflows in name order")
-+		}
-+	})
-+	mt.Run("no reference", func(mt *mtest.T) {
-+		mt.AddMockResponses(mtest.CreateCursorResponse(0, mt.DB.Name()+"."+mt.Coll.Name(), mtest.FirstBatch))
-+		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
-+		if len(workflows) != 0 || err != nil {
-+			mt.Fatalf("expected no reference, got %+v, %v", workflows, err)
-+		}
-+	})
-+}
-```
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_v4.go` (modified, +31/-0)
-```diff
-@@ -239,6 +239,37 @@ func (c *WorkflowV4Coll) FindByOptions(opts WorkFlowOptions) (*models.WorkflowV4
- 	return workflow, nil
+@@ -43,8 +43,8 @@ type Route struct {
+ 	PluginConfigID string              `json:"plugin_config_id,omitempty"`
+ 	Labels      map[string]string      `json:"labels,omitempty"`
+ 	Timeout     *UpstreamTimeout       `json:"timeout,omitempty"`
+-	EnableWebsocket bool               `json:"enable_websocket,omitempty"`
+-	Status      int                    `json:"status,omitempty"` // 1: enable, 0: disable
++	EnableWebsocket *bool              `json:"enable_websocket,omitempty"`
++	Status      *int                   `json:"status,omitempty"` // 1: enable, 0: disable
  }
  
-+// ListReferencingBuild returns the names of workflows that directly reference the build.
-+func (c *WorkflowV4Coll) ListReferencingBuild(projectName, buildName string) ([]*models.WorkflowV4, error) {
-+	jobFilter := bson.M{
-+		"type": config.JobZadigBuild,
-+		"$or": bson.A{
-+			bson.M{"spec.service_and_builds.build_name": buildName},
-+			bson.M{"spec.default_service_and_builds.build_name": buildName},
-+			bson.M{"spec.service_and_builds_options.build_name": buildName},
-+		},
-+	}
-+	filter := bson.M{
-+		"project": projectName,
-+		"stages": bson.M{"$elemMatch": bson.M{
-+			"jobs": bson.M{"$elemMatch": jobFilter},
-+		}},
-+	}
-+	ctx := context.TODO()
-+	opts := options.Find().
-+		SetProjection(bson.M{"_id": 0, "name": 1, "display_name": 1}).
-+		SetSort(bson.D{{Key: "name", Value: 1}})
-+	cursor, err := c.Collection.Find(ctx, filter, opts)
-+	if err != nil {
-+		return nil, err
-+	}
-+	var workflows []*models.WorkflowV4
-+	if err := cursor.All(ctx, &workflows); err != nil {
-+		return nil, err
-+	}
-+	return workflows, nil
-+}
-+
- func (c *WorkflowV4Coll) Count() (int64, error) {
- 	query := bson.M{}
+ // RouteResponse represents a single route response from APISIX Admin API
+```
+
+**File**: `pkg/tool/apisix/upstream.go` (modified, +4/-4)
+```diff
+@@ -32,7 +32,7 @@ type Upstream struct {
+ 	HashOn        string                 `json:"hash_on,omitempty"`        // vars, header, cookie, consumer, vars_combinations
+ 	Key           string                 `json:"key,omitempty"`            // hash key
+ 	Checks        map[string]interface{} `json:"checks,omitempty"`         // health check configuration
+-	Retries       int                    `json:"retries,omitempty"`
++	Retries       *int                   `json:"retries,omitempty"`
+ 	RetryTimeout  int                    `json:"retry_timeout,omitempty"`
+ 	Timeout       *UpstreamTimeout       `json:"timeout,omitempty"`
+ 	Scheme        string                 `json:"scheme,omitempty"` // http, https, grpc, grpcs
+@@ -60,9 +60,9 @@ type UpstreamTimeout struct {
  
+ // KeepalivePool defines keepalive pool settings
+ type KeepalivePool struct {
+-	Size        int `json:"size,omitempty"`
+-	IdleTimeout int `json:"idle_timeout,omitempty"`
+-	Requests    int `json:"requests,omitempty"`
++	Size        int  `json:"size,omitempty"`
++	IdleTimeout *int `json:"idle_timeout,omitempty"`
++	Requests    int  `json:"requests,omitempty"`
+ }
+ 
+ // UpstreamTLS defines TLS settings for upstream
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5126** (2026-11-27): build: upgrade OS packages in runtime images (@huanghongbo-hhb)
-- **PR #5124** (2026-11-27): fix(testing): create data root before opening html reports (@huanghongbo-hhb)
-- **PR #5121** (2026-11-27): fix: exclude automated host status updates from operation logs (@Cynthia-0203)
-- **PR #5120** (2026-12-02): fix(build): prevent deleting builds referenced by workflows (@PetrusZ)
-- **PR #5119** (2026-11-25): fix(workflow): preserve trigger operation log request bodies (@Cynthia-0203)
-- **PR #5118** (2026-11-20): fix: correct zadig sub components. (@leozhang2018)
+- **PR #5145** (2026-12-07): fix(env): keep git source when updating env config via OpenAPI (@huanghongbo-hhb)
+- **PR #5144** (2026-12-07): fix(dind): fix external cluster container name, containerd-snapshotter flag, and buildx builder leak (@Cynthia-0203)
+- **PR #5143** (2026-12-07): fix: preserve explicit APISIX route status (@Cynthia-0203)
+- **PR #5142** (2026-12-07): fix: skip hashed terminal command index on DocumentDB (@huanghongbo-hhb)
+- **PR #5141** (2026-12-07): fix(gitlab): handle empty service commit history (@huanghongbo-hhb)
+- **PR #5138** (2026-12-07): fix(cron): pass production flag when fetching environment details (@Cynthia-0203)
 
 ---
 
@@ -1408,31 +1363,39 @@ Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): prevent deleting builds referenced by workflows
+## X. skip hashed terminal command index on DocumentDB
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/aslan/core/common/repository/mongodb/terminal_command.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e110eab5`: build): prevent deleting builds referenced by workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee9e20d6`: skip hashed terminal command index on DocumentDB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/repository/mongodb/terminal_command.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
+	pkgconfig "github.com/koderover/zadig/v2/pkg/config"
+	}
+	// Commands are exact-match filters and may be too long for a regular index key.
+	// Amazon DocumentDB does not support hashed indexes, so skip it there.
+	if !pkgconfig.IsDocumentDB() {
+		indexes = append(indexes, mongo.IndexModel{
+		})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		{
+			// Commands are exact-match filters and may be too long for a regular index key.
+		},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e110eab5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee9e20d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

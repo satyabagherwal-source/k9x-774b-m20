@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:41:31.677Z",
+  "last_updated": "2026-12-07T01:53:13.951Z",
   "directives": [
     {
       "id": "CD-001",
@@ -46973,14 +46973,14 @@
       "staged_date": "2026-11-22"
     },
     {
-      "id": "CD-0C10",
+      "id": "CD-8YD5",
       "directive_title": "Empirical Invariant Guard in release.yml",
-      "source_repo": "smallstep-cli-learnings",
+      "source_repo": "yvgude-lean-ctx-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0C10-empirical-invariant-guard-in-release-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8YD5-empirical-invariant-guard-in-release-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-23",
+      "date_staged": "2026-12-07",
       "domain_letter": "D"
     },
     {
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RJFB",
+      "id": "CD-90WO",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RJFB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-90WO-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-07",
@@ -116332,6 +116332,44 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6EB8E2-bump-version-number.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-8ZPG",
+      "directive_title": "skip hashed terminal command index on DocumentDB",
+      "source_repo": "koderover-zadig-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8ZPG-skip-hashed-terminal-command-index-on-documentdb.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5326E3",
+      "directive_title": "Empirical Invariant Guard in release.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yvgude-lean-ctx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5326E3-empirical-invariant-guard-in-release-yml.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-21C08D",
+      "directive_title": "skip hashed terminal command index on DocumentDB",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "koderover-zadig",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-21C08D-skip-hashed-terminal-command-index-on-do.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-REV-CCC625",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CCC625-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-07"
     }
   ]
