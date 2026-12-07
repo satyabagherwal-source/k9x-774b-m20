@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T01:53:14.642Z",
+  "last_updated": "2026-12-07T02:04:05.703Z",
   "total_verified_learnings": 9242,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31708,
+  "total_items": 31714,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccc78d901c2b308d9678f2b96cf18cdc1f906d385edb0e1de3d89b20e75d0bcd",
+      "content_hash": "b553d4d60e3885cd6b807353b3af3844ed0e2caf5bc2e2ecf29dd103c5563803",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T23:23:51.329Z"
+      "persisted_at": "2026-12-07T02:04:05.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f3f2f14638f4183778a8babfd7c20e5dfafb9b720b8e4cb5db3a8bc44fc9676",
+      "content_hash": "c4b5791349f7d354b080d1a986c74aa76a6851bb06461bafeb2f894de3b2f409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:23:51.533Z"
+      "persisted_at": "2026-12-07T02:04:05.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -236505,9 +236505,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "428417a3aac50976de5f3f3ed5a2835da9baafe7e125200b90ac78b53614a39f",
+      "content_hash": "93bf549f02ca2b4c3d6e2c2600260f4e1f64d97a73e07ec606f61a10b4435f70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:19:00.592Z"
+      "persisted_at": "2026-12-07T02:03:30.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -236517,9 +236517,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "d536c7574ff46496fb4884ea426345a04bdb6db2bff49a1ad4d18d9b4dfe0edc",
+      "content_hash": "6c86d632b4b4e4070d955ac0ad7af32363cc666e61c6a46e95cf0f28e8902675",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:19:00.932Z"
+      "persisted_at": "2026-12-07T02:03:31.156Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -264653,9 +264653,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d41fcc20e3635258d058730d6b332277ce697fec0ab14365ef3e8470f2e8dc0",
+      "content_hash": "b5e189ceccf127d856f95e7dcd76615a1ded7d1214ef0756d4d45cc8f4eae18c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T23:23:51.090Z"
+      "persisted_at": "2026-12-07T02:04:05.180Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -323451,13 +323451,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "04ceb1f2",
-      "content_hash": "9fcff254c295a65835ee014c8b26e3f7c6002f8652755af3b87bdb8d213fc9ea",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "b3aeefda",
+      "content_hash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -323558,6 +323558,11 @@
           "number": 12636,
           "title": "public suite 2028.7 states what fixed each need-ticket",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12687,
+          "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -323565,7 +323570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T15:31:28.436Z",
+      "verified_at": "2026-12-07T02:03:22.096Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323590,13 +323595,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "04ceb1f2",
-      "content_hash": "2e03a5e99abfb8463f12bd4bc14c8cebc64b3b7fd0f7fc1630aefb1d1a6fc6d4",
+      "source_version": "b3aeefda",
+      "content_hash": "bd67ef7e654a0e09ac3dbfdf39f46a79778c13696b210b826cfc19267b1a548f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T15:31:29.563Z"
+      "persisted_at": "2026-12-07T02:03:23.233Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -331516,13 +331521,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "04ceb1f2",
-      "content_hash": "9e4950814dc046a6c2418ff1f5fbf4ab1b0811d4159967ad1fc9d42d35330fe5",
+      "source_version": "b3aeefda",
+      "content_hash": "2e88da36f23dabf3ec15a765a0c370eaabe62a64f47b6cae3ab5f5576e14b9d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T15:31:29.322Z"
+      "persisted_at": "2026-12-07T02:03:22.981Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -363714,8 +363719,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "5da74c98",
-      "content_hash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
+      "source_version": "e7870c95",
+      "content_hash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -363768,6 +363773,11 @@
           "number": 12494,
           "title": "the replication hub's write buffers are left out whether full or empt",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12688,
+          "title": "a copy of the stream in transit is left out of maxmemory for its wh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -363775,7 +363785,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:38:44.207Z",
+      "verified_at": "2026-12-07T02:03:26.177Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363829,10 +363839,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "5da74c98",
-      "content_hash": "259e6d7f5666a7d0ffb4d772957199ec0e6307805d35ce001e233a92ad3f1ad7",
+      "source_version": "e7870c95",
+      "content_hash": "9f368adfdca6eb39b0374b2120c03f6f1b8d6571949b0a297a2489e3ebda669f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:38:45.296Z"
+      "persisted_at": "2026-12-07T02:03:27.283Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -363930,9 +363940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6995eea7e433b3b64f57fddc28cb637df9cb2e53cc7e347051598a6fb4f7508",
+      "content_hash": "aa1121f684cc2f9ff6612c2edf415a91e599859635af06c86f2eb13371ff4522",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:39:20.251Z"
+      "persisted_at": "2026-12-07T02:04:03.316Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -370782,10 +370792,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "382af66f",
-      "content_hash": "55576d5a676660887bf20525d2726e7e573ac52289f4cbe73c0484a54c78f197",
+      "source_version": "e7870c95",
+      "content_hash": "6b9a204e2a7dfdf5222cb0bb51ee2ab29d2845a9173908fbe1d72635b9c88b24",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:56:40.349Z"
+      "persisted_at": "2026-12-07T02:03:27.034Z"
     },
     "candidate_directive-ios-inherit-text-fonts-for-inline-attachments": {
       "item_id": "candidate_directive-ios-inherit-text-fonts-for-inline-attachments",
@@ -370819,9 +370829,9 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "15ac617f6624696e2bdc1f29ea4e649752873796f23eb8db7184444943601dde",
+      "content_hash": "82ff90b4f77cc48503bc21527ec2a1dc85a54bc52c902d01d623867078da79ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:56:46.134Z"
+      "persisted_at": "2026-12-07T02:04:03.038Z"
     },
     "rule-10833": {
       "learning_id": "rule-10833",
@@ -422982,13 +422992,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WWX7-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZ6M-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "db9e412d301d02ee2d5a7225cc5714236e51c100f0ba12bf107d30173a2bd7f7",
+      "content_hash": "fc8c619a4ccf7c77d8ddff850f02ee6427eb8d6a4b972719821fa7737c544d8c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T23:23:50.831Z"
+      "persisted_at": "2026-12-07T02:04:04.906Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -440500,6 +440510,82 @@
       "content_hash": "c858d7e476898d7daed6ddc22f42ec29539d645722730b27f524d9013d213f7d",
       "domain_letter": "H",
       "persisted_at": "2026-12-07T01:53:12.388Z"
+    },
+    "rule-12687": {
+      "learning_id": "rule-12687",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12687,
+      "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "b3aeefda",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T02:03:22.096Z"
+    },
+    "candidate_directive-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns": {
+      "item_id": "candidate_directive-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2MX-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+      "repository": "dosco/deeporg",
+      "source_version": "b3aeefda",
+      "content_hash": "c6ba7a57d3db3d65d3088048d495940fd0a5355e99781f05f7b49c15319a3974",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T02:03:22.717Z"
+    },
+    "rule-12688": {
+      "learning_id": "rule-12688",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12688,
+      "title": "a copy of the stream in transit is left out of maxmemory for its wh",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "e7870c95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-07T02:03:26.177Z"
+    },
+    "candidate_directive-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh": {
+      "item_id": "candidate_directive-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5RX-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh.md",
+      "title": "a copy of the stream in transit is left out of maxmemory for its wh",
+      "repository": "kividbio/kividb",
+      "source_version": "e7870c95",
+      "content_hash": "a517553dcf39d45e9280dd2b1d92bef261ec5ce2f8920dd9c49330493bf6c6c9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T02:03:26.785Z"
+    },
+    "candidate_directive-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns": {
+      "item_id": "candidate_directive-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8QY-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "title": "eval): public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e6040dcc60e14e5169269b487360ee546be77e3de7d459d8f0544f59eeb77d8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-07T02:03:30.638Z"
+    },
+    "candidate_directive-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh": {
+      "item_id": "candidate_directive-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MXJ4-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh.md",
+      "title": "Replication: a copy of the stream in transit is left out of maxmemory for its wh",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8f372a3f89bd1adf0df6032d9020e2613288217fb9b2db992087fde345987caf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-07T02:04:02.763Z"
     }
   },
   "ai-builder-brain": {

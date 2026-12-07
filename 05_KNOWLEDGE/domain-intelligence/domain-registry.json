@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T01:53:14.279Z",
-  "total_records": 3547,
+  "last_updated": "2026-12-07T02:04:05.180Z",
+  "total_records": 3548,
   "domains": {
     "A": {
       "total": 34,
@@ -1361,7 +1361,7 @@
       ]
     },
     "F": {
-      "total": 156,
+      "total": 157,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1518,7 +1518,8 @@
         "DOM-F-3A08EEDB",
         "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants",
         "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants",
-        "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants",
+        "DOM-F-80056673"
       ]
     },
     "G": {
@@ -17154,8 +17155,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "428417a3aac50976de5f3f3ed5a2835da9baafe7e125200b90ac78b53614a39f",
-      "created_at": "2026-12-06T01:19:00.592Z"
+      "content_hash": "93bf549f02ca2b4c3d6e2c2600260f4e1f64d97a73e07ec606f61a10b4435f70",
+      "created_at": "2026-12-07T02:03:30.909Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -24718,8 +24719,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9d41fcc20e3635258d058730d6b332277ce697fec0ab14365ef3e8470f2e8dc0",
-      "created_at": "2026-12-06T23:23:51.090Z"
+      "content_hash": "b5e189ceccf127d856f95e7dcd76615a1ded7d1214ef0756d4d45cc8f4eae18c",
+      "created_at": "2026-12-07T02:04:05.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -40249,10 +40250,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "9e4950814dc046a6c2418ff1f5fbf4ab1b0811d4159967ad1fc9d42d35330fe5",
-      "created_at": "2026-12-06T15:31:29.322Z"
+      "content_hash": "2e88da36f23dabf3ec15a765a0c370eaabe62a64f47b6cae3ab5f5576e14b9d0",
+      "created_at": "2026-12-07T02:03:22.981Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -48094,8 +48095,8 @@
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "repository": "kividbio/kividb",
-      "content_hash": "55576d5a676660887bf20525d2726e7e573ac52289f4cbe73c0484a54c78f197",
-      "created_at": "2026-12-05T00:56:40.349Z"
+      "content_hash": "6b9a204e2a7dfdf5222cb0bb51ee2ab29d2845a9173908fbe1d72635b9c88b24",
+      "created_at": "2026-12-07T02:03:27.034Z"
     },
     "DOM-D-D749CB6F": {
       "record_id": "DOM-D-D749CB6F",
@@ -48187,8 +48188,8 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-learnings-quality-verification-intelligence-kividbio-kividb-lear.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "15ac617f6624696e2bdc1f29ea4e649752873796f23eb8db7184444943601dde",
-      "created_at": "2026-12-05T00:56:46.134Z"
+      "content_hash": "82ff90b4f77cc48503bc21527ec2a1dc85a54bc52c902d01d623867078da79ab",
+      "created_at": "2026-12-07T02:04:03.038Z"
     },
     "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants",
@@ -61812,6 +61813,40 @@
       "repository": "open-source-legal-opencontracts-learnings",
       "content_hash": "d37eac2d99879ec23f6a0a9fbd0beb31f6a3a52820a6e862bf7118901328c765",
       "created_at": "2026-12-07T00:45:52.083Z"
+    },
+    "DOM-F-80056673": {
+      "record_id": "DOM-F-80056673",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "532 ms / at once / -: 292-336  11-20  501-588 ms Redis blocks all clients by design",
+      "content": "292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design)",
+      "content_hash": "38c1d074a5814087ff64496c913edaeb780568963d5cb3b69497397fc2280a18",
+      "summary": "292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design) -> 292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design)",
+      "provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "another client's `PING` during a `SAVE` of 1.5M keys",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kividbio-kividb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-07T02:04:02.132Z"
     }
   }
 }

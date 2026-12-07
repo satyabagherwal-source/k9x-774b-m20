@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-07T01:21:54.266Z",
+    "lastChecked": "2026-12-07T02:03:23.992Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-07T01:21:54.266Z"
+    "lastVerified": "2026-12-07T02:03:23.992Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-07T01:53:09.224Z",
-    "lastVerified": "2026-12-07T01:53:09.224Z",
+    "lastChecked": "2026-12-07T02:03:30.040Z",
+    "lastVerified": "2026-12-07T02:03:30.040Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2355,8 +2355,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:15:42.776Z",
-    "lastVerified": "2026-12-06T20:15:42.776Z",
+    "lastChecked": "2026-12-07T02:03:18.729Z",
+    "lastVerified": "2026-12-07T02:03:18.729Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -3775,14 +3775,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T01:18:53.484Z",
-    "lastVerified": "2026-12-06T01:18:53.484Z",
+    "lastChecked": "2026-12-07T02:03:20.781Z",
+    "lastVerified": "2026-12-07T02:03:20.781Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "6189eaf1c05d4c8f51b4e1f6b4c2419e3aa767f64926ade832316d782a8060e0",
+    "contentHash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5370,9 +5370,9 @@
   "apsl-react-native-keyboard-aware-scroll-view": {
     "name": "react-native-keyboard-aware-scroll-view",
     "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
-    "lastChecked": "2026-12-04T06:04:50.597Z",
+    "lastChecked": "2026-12-07T02:03:13.740Z",
     "revisionIdentifier": "9eee405f",
-    "lastVerified": "2026-12-04T06:04:50.597Z"
+    "lastVerified": "2026-12-07T02:03:13.740Z"
   },
   "meshery-meshery": {
     "name": "meshery/meshery",
@@ -6576,9 +6576,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-05T17:58:38.239Z",
+    "lastChecked": "2026-12-07T02:03:08.732Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-05T17:58:38.239Z"
+    "lastVerified": "2026-12-07T02:03:08.732Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -7780,14 +7780,14 @@
     "officialUrl": "https://github.com/kividbio/kividb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T23:38:43.065Z",
-    "lastVerified": "2026-12-05T23:38:43.065Z",
+    "lastChecked": "2026-12-07T02:03:25.018Z",
+    "lastVerified": "2026-12-07T02:03:25.018Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
+    "contentHash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10315,9 +10315,9 @@
   "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
     "name": "SEO-tools-by-Ammar-Imtiaz",
     "officialUrl": "https://github.com/4mmar1mtiaz/SEO-tools-by-Ammar-Imtiaz",
-    "lastChecked": "2026-12-02T21:49:53.584Z",
+    "lastChecked": "2026-12-07T02:03:11.240Z",
     "revisionIdentifier": "7ba4d0e7",
-    "lastVerified": "2026-12-02T21:49:53.584Z"
+    "lastVerified": "2026-12-07T02:03:11.240Z"
   },
   "seabdulbasit-musicapp-kmp": {
     "name": "MusicApp-KMP",

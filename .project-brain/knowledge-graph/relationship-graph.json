@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-07T00:32:08.377Z",
+  "updated_at": "2026-12-07T02:04:02.175Z",
   "statistics": {
-    "total_nodes": 801,
+    "total_nodes": 802,
     "total_edges": 301,
     "domain_distribution": {
       "D": 442,
@@ -14,7 +14,7 @@
       "K": 61,
       "L": 14,
       "G": 1,
-      "F": 46,
+      "F": 47,
       "B": 8,
       "E": 3,
       "I": 18,
@@ -17869,6 +17869,28 @@
       ],
       "created_at": "2026-12-07T00:32:08.376Z",
       "updated_at": "2026-12-07T00:32:08.376Z"
+    },
+    "DOM-F-80056673": {
+      "id": "DOM-F-80056673",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "532 ms / at once / -: 292-336  11-20  501-588 ms Redis blocks all clients by design",
+      "summary": "292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design) -> 292-336 / 1.1-2.0 / 501-588 ms (Redis blocks all clients by design)",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "another client's `PING` during a `SAVE` of 1.5M keys",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-07T02:04:02.175Z",
+      "updated_at": "2026-12-07T02:04:02.175Z"
     }
   },
   "edges": [

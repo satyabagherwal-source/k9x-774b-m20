@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-R92U",
-    "timestamp": "2026-12-05T01:08:04.662Z",
-    "repository": "MemTensor/MemT-1.0-Pro",
-    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-    "contentHash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-RB12",
-    "timestamp": "2026-12-05T01:08:07.190Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-RJJF",
     "timestamp": "2026-12-05T01:08:18.219Z",
     "repository": "oracle-devrel/oracle-ai-developer-hub",
@@ -7490,6 +7460,36 @@
     "repository": "koderover/zadig",
     "learningId": "learn-github-koderover-zadig",
     "contentHash": "dceb24bce9583c97957298576dbb3b24bd8504d1e20ae322682a6fd225154139",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-M2E9",
+    "timestamp": "2026-12-07T02:03:22.401Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261207-M5J8",
+    "timestamp": "2026-12-07T02:03:26.468Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

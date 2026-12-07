@@ -16819,3 +16819,6 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `80ca8a71` | Multi-dimensional audit evidence | 2026-12-07T01:41:22.943Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `4a19f6a3` | Multi-dimensional audit evidence | 2026-12-07T01:52:56.533Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `5a2f3d8b` | Multi-dimensional audit evidence | 2026-12-07T01:53:05.258Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `b3aeefda` | Multi-dimensional audit evidence | 2026-12-07T02:03:22.407Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e7870c95` | Multi-dimensional audit evidence | 2026-12-07T02:03:26.473Z |
+| `learn-dom-f-80056673` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-07T02:04:02.179Z |

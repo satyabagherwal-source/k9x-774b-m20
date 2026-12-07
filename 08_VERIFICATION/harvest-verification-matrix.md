@@ -16786,3 +16786,6 @@
 | `CYCLE-20261207-TS9V` | `2026-12-07T01:41:22.915Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12685` | Yes (`173912fa...`) |
 | `CYCLE-20261207-8NGW` | `2026-12-07T01:52:56.528Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9969` | Yes (`ad646110...`) |
 | `CYCLE-20261207-8U79` | `2026-12-07T01:53:05.253Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12686` | Yes (`dceb24bc...`) |
+| `CYCLE-20261207-M2E9` | `2026-12-07T02:03:22.401Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12687` | Yes (`ca6c8620...`) |
+| `CYCLE-20261207-M5J8` | `2026-12-07T02:03:26.468Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12688` | Yes (`aa4e3caa...`) |
+| `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T02:04:02.179Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-80056673` [Domain F] | Yes (`38c1d074...`) |

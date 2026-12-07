@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T01:53:13.951Z",
+  "last_updated": "2026-12-07T02:04:04.906Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105879,14 +105879,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-WWX7",
+      "id": "CD-MZ6M",
       "directive_title": "bench): drive embedding load with independent clients",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WWX7-bench-drive-embedding-load-with-independent-clients.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZ6M-bench-drive-embedding-load-with-independent-clients.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
+      "date_staged": "2026-12-07",
       "domain_letter": "D"
     },
     {
@@ -116370,6 +116370,59 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CCC625-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-M2MX",
+      "directive_title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+      "source_repo": "dosco/deeporg",
+      "source_commit": "b3aeefda",
+      "staged_file": "11_INBOX/candidate-directives/CD-M2MX-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-M5RX",
+      "directive_title": "a copy of the stream in transit is left out of maxmemory for its wh",
+      "source_repo": "kividbio/kividb",
+      "source_commit": "e7870c95",
+      "staged_file": "11_INBOX/candidate-directives/CD-M5RX-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M8QY",
+      "directive_title": "eval): public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
+      "source_repo": "dosco-graphjin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8QY-eval-public-suite-2028-9-accepts-a-row-count-for-not-null-known-columns.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-MXJ4",
+      "directive_title": "Replication: a copy of the stream in transit is left out of maxmemory for its wh",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MXJ4-replication-a-copy-of-the-stream-in-transit-is-left-out-of-maxmemory-for-its-wh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-07",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9AAF9B",
+      "directive_title": "bench): drive embedding load with independent clients",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9AAF9B-bench-drive-embedding-load-with-independ.md",
       "staged_date": "2026-12-07"
     }
   ]

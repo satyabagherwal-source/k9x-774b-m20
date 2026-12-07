@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "833dc799",
+    "sourceVersion": "b3aeefda",
     "license": "Apache-2.0",
-    "contentHash": "6189eaf1c05d4c8f51b4e1f6b4c2419e3aa767f64926ade832316d782a8060e0",
-    "lastHarvestedAt": "2026-12-06T01:18:54.752Z",
+    "contentHash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
+    "lastHarvestedAt": "2026-12-07T02:03:22.407Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "5da74c98",
+    "sourceVersion": "e7870c95",
     "license": "AGPL-3.0",
-    "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
-    "lastHarvestedAt": "2026-12-05T23:38:44.510Z",
+    "contentHash": "aa4e3caaf57fa18d35f7cf1c8cce39994db7e71633afdb8b63f59f400192eaeb",
+    "lastHarvestedAt": "2026-12-07T02:03:26.473Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
